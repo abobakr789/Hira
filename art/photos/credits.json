@@ -1,0 +1,95 @@
+[
+  {
+    "asset": "london.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Thames_Panorama,_London_-_June_2009.jpg",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Resized to fit within 1400x1000, JPEG re-encoded; no crop."
+  },
+  {
+    "asset": "pyramid.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",
+    "author": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Resized to fit within 1400x1000, JPEG re-encoded; no crop."
+  },
+  {
+    "asset": "wall.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
+    "author": "Velatrix",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modification": "Resized to fit within 1400x1000, JPEG re-encoded; no crop."
+  },
+  {
+    "asset": "dhow.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wooden_Dhow_Boat.jpg",
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Resized to 1400 px wide, no crop."
+  },
+  {
+    "asset": "seed-vault.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Storage_containers_in_Svalbard_Global_Seed_Vault_01.jpg",
+    "author": "Dag Endresen / NordGen",
+    "license": "Public domain",
+    "modification": "Resized; no crop; EXIF removed."
+  },
+  {
+    "asset": "samovar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Samovar_with_teapot.jpg",
+    "author": "Sinikka Halme",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modification": "Orientation corrected, resized, no crop, EXIF removed."
+  },
+  {
+    "asset": "indonesia-map.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Indonesia_in_its_region.svg",
+    "author": "TUBS",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Wikimedia PNG rendering of original SVG, no crop."
+  },
+  {
+    "asset": "india-map.png",
+    "source": "https://commons.wikimedia.org/wiki/File:India_(orthographic_projection).svg",
+    "author": "Ssolbergj",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Wikimedia PNG rendering; no crop. Original two-shade territorial legend preserved in Arabic caption."
+  },
+  {
+    "asset": "ney.jpg",
+    "source": "https://www.metmuseum.org/art/collection/search/504821",
+    "author": "The Metropolitan Museum of Art",
+    "license": "Public domain, Open Access",
+    "api_source": "https://collectionapi.metmuseum.org/public/collection/v1/objects/504821",
+    "modification": "Resaved as JPEG, no crop. Caption identifies Iranian late-19th-century example."
+  },
+  {
+    "asset": "germany-map.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Germany_in_its_region.svg",
+    "author": "TUBS",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "modification": "Wikimedia browser-rendered thumbnail converted losslessly from WebP to PNG, no crop."
+  },
+  {
+    "asset": "basketry-sandal.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Basketry_Sandal_LACMA_M.80.202.483.jpg",
+    "author": "Los Angeles County Museum of Art",
+    "license": "Public domain",
+    "modification": "Resized and JPEG re-encoded; material not asserted, Egyptian example explicitly qualified."
+  },
+  {
+    "asset": "falconry-tools-detail.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Falconing_equipment_-_Nat_Geo_Dec_1920.png",
+    "author": "Louis Agassiz Fuertes / National Geographic, 1920",
+    "license": "Public domain, US publication before 1930",
+    "modification": "Cropped hood no.2 and glove no.7; combined vertically, resized and JPEG re-encoded; historical not contemporary Emirati qualifier visible."
+  }
+]
