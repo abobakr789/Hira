@@ -3608,6 +3608,109 @@ dialog.obs-dlg{width:min(860px,100% - 24px)}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.rv-in{opacity:1;transform:none}
 @media (max-width:720px){#homeSubj{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:18px}}
 .hero2 h1{text-wrap:balance}
+/* v225 — الرئيسية: تبويبات الفئات + درس حقيقي + شريط المدارس (أسلوب هادئ) */
+:root{--hx1:#DDF1FB;--hx2:#ECE3F7;--hx3:#FCEBD2;--hx4:#D8F1EA;--hx-ink:var(--hira)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hx1:#16303F;--hx2:#2A2340;--hx3:#3A2C17;--hx4:#173A33}}
+:root[data-theme="dark"]{--hx1:#16303F;--hx2:#2A2340;--hx3:#3A2C17;--hx4:#173A33}
+.hx-aud{padding-top:44px}
+.hx-tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.hx-tab{font:inherit;font-weight:700;font-size:1rem;color:var(--hx-ink);border:0;border-radius:16px 16px 0 0;padding:11px 26px;cursor:pointer;opacity:.78;transition:opacity .2s,transform .2s}
+.hx-tab.k1{background:var(--hx1)}.hx-tab.k2{background:var(--hx2)}.hx-tab.k3{background:var(--hx3)}.hx-tab.k4{background:var(--hx4)}
+.hx-tab:hover{opacity:1}.hx-tab[aria-selected="true"]{opacity:1;box-shadow:inset 0 -3px 0 var(--hx-ink)}
+.hx-tab:focus-visible{outline:3px solid var(--dawn);outline-offset:2px}
+.hx-panel{border-radius:28px;padding:40px 44px;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;transition:background .3s}
+.hx-panel.k1{background:var(--hx1)}.hx-panel.k2{background:var(--hx2)}.hx-panel.k3{background:var(--hx3)}.hx-panel.k4{background:var(--hx4)}
+.hx-ptxt h3{font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--hx-ink);margin:0 0 8px;line-height:1.45}
+.hx-ptxt p{color:var(--ink);opacity:.82;margin:0 0 12px}
+.hx-pts{list-style:none;margin:0 0 22px;padding:0}
+.hx-pts li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:500}
+.hx-pts li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--hira) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.hx-acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hx-more{font-weight:700;color:var(--hx-ink)}
+.hx-shot{margin:0}
+.hx-shot img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;box-shadow:0 24px 48px -28px rgba(16,42,76,.55),0 0 0 1px rgba(16,42,76,.06)}
+.hx-shot figcaption{font-size:.8rem;color:var(--muted);margin-top:8px;text-align:center}
+.hx-show{overflow:hidden}
+.hx-show-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.hx-kick{display:inline-block;font-size:.85rem;font-weight:700;color:var(--gold-deep,#8a6420);background:var(--dawn-soft);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.hx-show-txt h2{margin:0 0 10px;color:var(--hira);font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.hx-show-txt p{color:var(--muted);margin:0 0 20px;max-width:460px}
+.hx-devices{position:relative;min-height:400px}
+.hx-q{position:absolute;top:0;inset-inline-start:0;width:180px;height:180px;background:var(--dawn);border-start-end-radius:180px;opacity:.9}
+.hx-laptop{position:absolute;top:30px;inset-inline-start:40px;width:min(520px,88%);background:#0E1B2E;border-radius:14px;padding:22px 10px 10px;box-shadow:0 34px 60px -30px rgba(16,42,76,.6)}
+.hx-laptop i{position:absolute;top:8px;inset-inline-end:12px;width:30px;height:6px;border-radius:3px;background:radial-gradient(circle,#5a6577 3px,transparent 3.5px) 0 0/10px 6px repeat-x}
+.hx-laptop img{display:block;width:100%;height:auto;border-radius:6px}
+.hx-phone{position:absolute;bottom:0;inset-inline-end:0;width:150px;background:#0E1B2E;border-radius:26px;padding:7px;box-shadow:0 28px 50px -24px rgba(16,42,76,.65)}
+.hx-phone img{display:block;width:100%;height:auto;border-radius:20px}
+.hx-cta{position:relative;overflow:hidden;background:var(--hira);color:#fff;border-radius:28px;padding:44px 52px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hx-cta::before{content:"";position:absolute;top:0;inset-inline-end:0;width:120px;height:120px;background:var(--dawn);border-end-start-radius:120px}
+.hx-cta>*{position:relative}
+.hx-cta h2{color:#fff;margin:0 0 6px;font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.hx-cta p{color:#C9D5E6;margin:0}
+.hx-cta .btn{margin-inline-end:110px;flex:none}
+:root[data-theme="dark"] .hx-cta{background:#13294B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hx-cta{background:#13294B}}
+@media(max-width:860px){
+  .hx-panel{grid-template-columns:1fr;padding:26px 20px;gap:24px}
+  .hx-tab{padding:9px 14px;font-size:.92rem}
+  .hx-show-in{grid-template-columns:1fr}
+  .hx-devices{min-height:300px}.hx-laptop{inset-inline-start:0;width:86%}.hx-phone{width:110px}.hx-q{width:110px;height:110px}
+  .hx-cta{flex-direction:column;align-items:flex-start;padding:34px 24px}.hx-cta::before{display:none}.hx-cta .btn{margin:0}
+}
+@media (prefers-reduced-motion: reduce){.hx-tab,.hx-panel{transition:none}}
+/* v225 — صفحة «حراء للمدارس» */
+.sc-hero{background:var(--hx1);overflow:hidden}
+.sc-hero-in{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;min-height:470px;padding-top:40px;padding-bottom:40px}
+.sc-kick{display:inline-block;font-weight:700;color:var(--hira);background:rgba(255,255,255,.7);border-radius:999px;padding:3px 14px;margin-bottom:12px;font-size:.9rem}
+.sc-hero h1{font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--hira);line-height:1.35;margin:0 0 14px}
+.sc-hero p{color:var(--ink);opacity:.85;margin:0 0 24px;max-width:500px}
+.sc-acts{display:flex;gap:12px;flex-wrap:wrap}
+.sc-stage{position:relative;height:400px;color:var(--hira)}
+.sc-nodes{position:absolute;top:0;inset-inline-end:0;height:100%;width:80px}
+.sc-ring{fill:var(--hx4);stroke:#14B8A6}
+.sc-q1{position:absolute;top:24px;inset-inline-start:90px;width:170px;height:170px;background:var(--dawn);border-start-start-radius:170px}
+.sc-q2{position:absolute;bottom:10px;inset-inline-start:40px;width:90px;height:90px;background:#14B8A6;border-end-end-radius:90px;opacity:.85}
+.sc-lap{top:56px;inset-inline-start:auto;inset-inline-end:60px;width:min(470px,80%)}
+.sc-ph{inset-inline-end:0;inset-inline-start:auto;bottom:-6px;width:128px;z-index:2}
+.sc-over{display:grid;grid-template-columns:220px 1fr;gap:50px;align-items:center}
+.sc-logo{width:190px}
+.sc-kick2{display:block;color:#0F766E;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.sc-over h2,.sc-year h2{margin:0 0 10px;color:var(--hira);font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.45}
+.sc-over p,.sc-year p{color:var(--muted);margin:0;max-width:720px}
+.sc-nums-sec{padding-top:0}
+.sc-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sc-nums>div{background:var(--hx4);border-radius:20px;padding:22px;text-align:center}
+.sc-nums b{display:block;font-size:2rem;color:#0F766E;line-height:1.3}
+.sc-nums span{color:var(--muted);font-size:.92rem}
+.sc-wheel-sec{background:linear-gradient(160deg,#0E2A3F,#0B3B3A);color:#fff;border-radius:34px;margin:10px 24px;padding:64px 0}
+.sc-wheel-sec h2{color:#fff;text-align:center;margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,2rem)}
+.sc-wheel-sec>.wrap>p{text-align:center;color:#A9D6CF;margin:0 0 28px}
+.sc-wheel{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto}
+.sc-wheel>svg{position:absolute;inset:0;width:100%;height:100%}
+.sc-seg.s0{fill:#E9C46A}.sc-seg.s1{fill:#BFEDE4}
+.sc-segic{color:#0B3B3A}.sc-segtx{fill:#0B3B3A;font-weight:700;font-size:17px;font-family:var(--font-ui)}
+.sc-hub{position:absolute;inset:30.4%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+.sc-hub img{width:62%}.sc-hub small{color:#0F766E;font-weight:700}
+.sc-seglist{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sc-year{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.sc-steps{list-style:none;padding:0;margin:22px 0 0;display:flex;gap:10px;counter-reset:st}
+.sc-steps li{flex:1;border-radius:16px;padding:14px;background:var(--hx2);counter-increment:st;position:relative}
+.sc-steps li:nth-child(2){background:var(--hx3)}.sc-steps li:nth-child(3){background:var(--hx4)}
+.sc-steps b{display:block;color:var(--hira)}.sc-steps span{font-size:.85rem;color:var(--muted)}
+.sc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sc-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .2s,box-shadow .2s}
+.sc-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(16,42,76,.4)}
+.sc-card svg{width:44px;height:44px;padding:10px;border-radius:12px;color:var(--hira)}
+.sc-card.c1 svg{background:var(--hx1)}.sc-card.c2 svg{background:var(--hx4)}.sc-card.c3 svg{background:var(--hx2)}.sc-card.c4 svg{background:var(--hx3)}
+.sc-card h3{margin:12px 0 4px;font-size:1.08rem;color:var(--hira)}.sc-card p{margin:0;color:var(--muted);font-size:.93rem}
+@media(max-width:860px){
+  .sc-hero-in{grid-template-columns:1fr;min-height:0}.sc-stage{height:300px}.sc-nodes,.sc-q2{display:none}
+  .sc-q1{width:110px;height:110px;inset-inline-start:auto;inset-inline-end:0}.sc-lap{inset-inline-end:0;width:86%;top:30px}.sc-ph{width:96px}
+  .sc-over{grid-template-columns:1fr;gap:14px}.sc-logo{width:140px}
+  .sc-nums,.sc-cards{grid-template-columns:1fr 1fr}.sc-year{grid-template-columns:1fr}
+  .sc-wheel-sec{margin:10px 10px;padding:44px 0}.sc-segtx{font-size:19px}
+}
+@media (prefers-reduced-motion: reduce){.sc-card{transition:none}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -4564,6 +4667,7 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
         <a href="#/benchmarks" data-nav="bench" class="bench-link">الاختبارات المعيارية</a>
         <a href="#/pricing" data-nav="pricing" class="pricing-link">الباقات</a>
         <a href="#/about" data-nav="about" class="about-link">عن حراء</a>
+        <a href="#/schools" data-nav="schools">للمدارس</a>
         <a href="#/teacher" data-nav="teacher" class="staff-link" hidden>فصولي</a>
         <a href="#/tests" data-nav="tests" class="tests-link" hidden>اختباراتي</a>
         <a href="#/ar-levels" data-nav="arl" class="arl-link" hidden>مستويات العربية</a>
@@ -4593,6 +4697,7 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
       </div>
       <div class="footer-side">
         <a class="btn btn-dawn btn-small" href="#/pricing">الباقات والأسعار</a>
+        <a class="btn btn-ghost btn-small" href="#/schools">للمدارس</a>
         <a class="btn btn-ghost btn-small" href="#/contact">تواصل معنا</a>
       </div>
     </div>
@@ -7539,6 +7644,74 @@ window.HiraArcade = (function () {
     "اختبارات معيارية ثلاث مرات في العام مع التسميع، وتقارير تبيّن المجال الذي يحتاج دعمًا.": "Benchmarks three times a year with recitation, and reports showing which domain needs support.",
     "كيف نعمل": "How it works",
     "المزيد": "More",
+    "لكلٍّ مكانه في حراء": "There's a place for everyone in Hiraa",
+    "اختر من أنت، وانظر ماذا ينتظرك.": "Choose who you are and see what awaits you.",
+    "أولياء الأمور": "Parents",
+    "المدارس": "Schools",
+    "تفهم، ثم تتدرّب، ثم تعرف أين أنت": "Understand, practise, then know where you stand",
+    "كل درس بشرح واضح يغنيك عن الكتاب، ثم ألعاب وتدريب، واختبار تجريبي يعطيك درجتك المتوقعة قبل الامتحان.": "Every lesson has a clear explanation, then games and practice, and a mock test that predicts your grade before the exam.",
+    "ملخّص وبطاقات وألعاب لكل درس": "A summary, flashcards and games for every lesson",
+    "ترى لماذا أخطأت، لا أنك أخطأت فقط": "See why you were wrong, not just that you were",
+    "اختبار تجريبي بدرجة متوقعة وخطة مراجعة": "A mock test with a predicted grade and a revision plan",
+    "تحفظ السور مع الاستماع والتسميع": "Memorise surahs with listening and recitation",
+    "ساحة الألعاب في درس سورة الانفطار": "The games area in the Surat Al-Infitar lesson",
+    "حصّتك جاهزة قبل أن تدخل الصف": "Your lesson is ready before you walk in",
+    "عرض للسبورة، وورقة عمل بأربعة مستويات تُطبع، ومهام مجموعات، واختبار تبنيه في دقائق ويُصحَّح وحده.": "A board presentation, a printable four-level worksheet, group tasks, and a test you build in minutes that marks itself.",
+    "ورقة عمل بالمستويات الأربعة، جاهزة للطباعة": "A four-level worksheet, ready to print",
+    "اختبار من بنك الأسئلة حسب الدرس ومستوى سولو": "Tests from the question bank by lesson and SOLO level",
+    "تحليل لكل سؤال يقول أيّ فكرة تعيد شرحها": "Item analysis that tells you which idea to reteach",
+    "ربط بالهوية الوطنية ونواتج الإطار الوطني": "Linked to national identity and national framework outcomes",
+    "ورقة عمل درس سورة الانفطار": "Worksheet for the Surat Al-Infitar lesson",
+    "تعرف أين وصل ابنك، دون أن تكون خبيرًا": "Know where your child is, without being an expert",
+    "ترى ما تعلّمه ابنك ونتائجه وحفظه، وبعد كل اختبار معياري تعرف المجال الذي يحتاج مساعدتك.": "See what your child learned, their results and memorisation, and after each benchmark know where they need your help.",
+    "الدرس والواجب ونتيجته أولًا بأول": "Lessons, homework and results as they happen",
+    "بصمة المتعلم: قوته وأين يحتاج دعمًا": "Learner profile: strengths and where support is needed",
+    "متابعة الحفظ والتسميع وكتاب الفصل": "Follow memorisation, recitation and the term book",
+    "اشتراك لصف ابنك أو لأكثر من صف": "Subscribe for one grade or several",
+    "تقرير الطالب، نموذج ببيانات افتراضية": "Student report, sample with demo data",
+    "منهج كامل، ودليل جاهز للرقابة": "A complete curriculum, and evidence ready for inspection",
+    "منهج الإمارات درسًا بدرس للصفوف 1–12 بمسارَيه، واختبارات معيارية ثلاث مرات في العام، وتقارير لكل طالب وفصل.": "The UAE curriculum lesson by lesson for Grades 1–12 in both tracks, benchmarks three times a year, and reports for every student and class.",
+    "مساران: الناطقون بالعربية وغير الناطقين": "Two tracks: Arabic speakers and non-Arabic speakers",
+    "اختبارات معيارية موحّدة مع التسميع": "Standardised benchmarks with recitation",
+    "تقرير لكل فصل يقارنه بمتوسط المنصة": "A report for every class compared with the platform average",
+    "نمو موثّق من بداية العام إلى نهايته": "Documented growth from the start of the year to the end",
+    "تقرير الفصل، نموذج ببيانات افتراضية": "Class report, sample with demo data",
+    "تعرّف على حراء للمدارس": "Discover Hiraa for schools",
+    "درس حقيقي، لا صورة دعائية": "A real lesson, not an advert",
+    "هكذا يبدو الدرس في حراء": "This is what a lesson looks like in Hiraa",
+    "سورة الانفطار للصف الخامس كما يراها الطالب: سؤال يفتح الدرس، ثم شرح قصير، ثم تدريب يقول له أين وصل. افتحه الآن مجانًا، بلا تسجيل.": "Surat Al-Infitar for Grade 5 as the student sees it: a question that opens the lesson, a short explanation, then practice that shows where they are. Open it now, free, no sign-up.",
+    "افتح الدرس المجاني": "Open the free lesson",
+    "هل تريد حراء في مدرستك؟": "Want Hiraa in your school?",
+    "نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.": "We'll prepare a demo for your school's grades and tracks, and answer your team's questions.",
+    "للمدارس": "For schools",
+    "حراء للمدارس": "Hiraa for schools",
+    "منهج الإمارات كاملًا، جاهزٌ لصفوف مدرستك": "The full UAE curriculum, ready for your school",
+    "دروس وعروض وأوراق عمل واختبارات معيارية للتربية الإسلامية واللغة العربية والدراسات الاجتماعية، من الصف الأول إلى الثاني عشر، بمسارَي الناطقين بالعربية وغير الناطقين بها.": "Lessons, presentations, worksheets and benchmarks for Islamic Education, Arabic and Social Studies, Grades 1 to 12, for Arabic speakers and non-Arabic speakers.",
+    "شاهد نماذج التقارير": "See sample reports",
+    "نظرة عامة": "Overview",
+    "منصة واحدة للمعلم والطالب ووليّ الأمر وقائد المدرسة": "One platform for teachers, students, parents and school leaders",
+    "يجد المعلم حصته جاهزة، ويتدرّب الطالب حتى يتقن، ويرى وليّ الأمر ما تعلّمه ابنه، ويرى قائد المدرسة مستوى كل صف وفصل بالأرقام، على منهج الإمارات نفسه درسًا بدرس.": "Teachers find their lesson ready, students practise until they master it, parents see what their child learned, and school leaders see every grade and class in numbers, on the UAE curriculum lesson by lesson.",
+    "الدرس في المركز، وحوله كل ما يخدمه": "The lesson at the centre, with everything that serves it around it",
+    "كل درس في حراء يأتي ومعه أدواته، فلا يبدأ المعلم من صفحة بيضاء.": "Every Hiraa lesson comes with its tools, so no teacher starts from a blank page.",
+    "درس واحد": "One lesson",
+    "الشرائح والعرض": "Slides and presentation",
+    "ألعاب الدرس": "Lesson games",
+    "العمل الجماعي": "Group work",
+    "عام دراسي موثّق": "A documented school year",
+    "ترى نموّ طلابك من أول العام إلى آخره": "See your students grow from the start of the year to the end",
+    "ثلاثة اختبارات معيارية في العام، معها التسميع، تعطي كل طالب بصمة تبيّن قوته وأين يحتاج دعمًا، وتعطي كل فصل تقريرًا يقارنه بمتوسط المنصة.": "Three benchmarks a year, with recitation, give every student a profile of strengths and support needs, and every class a report compared with the platform average.",
+    "نقطة الانطلاق": "The starting point",
+    "أين وصلنا؟": "Where are we?",
+    "النمو موثّقًا": "Growth documented",
+    "لقادة المدارس ورؤساء الأقسام": "For school leaders and heads of department",
+    "لوحة لرئيس القسم": "A dashboard for heads of department",
+    "يرى فصول قسمه ونتائجها ومعلميها في صفحة واحدة.": "See the department's classes, results and teachers on one page.",
+    "اعتماد قبل النشر": "Approval before publishing",
+    "تعتمد المدرسة الكتب والأنشطة قبل وصولها إلى الطلاب.": "The school approves books and activities before they reach students.",
+    "ملف أدلة للرقابة": "An inspection evidence file",
+    "ما تطلبه زيارة الرقابة من أدلة، مجموعًا في مكان واحد.": "The evidence an inspection visit asks for, gathered in one place.",
+    "حسابات بلا عناء": "Effortless accounts",
+    "أضف طلابك وفصولك ومعلميك دفعة واحدة.": "Add your students, classes and teachers in one go.",
     "الاشتراكات": "Plans",
     "أبنائي": "My children",
     "المعيارية": "Benchmarks",
@@ -10829,16 +11002,30 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       </div>
     </section>
 
-    <section class="section vp-sec"><div class="wrap"><div class="vp-grid vp4">
-      <div class="vp-card s"><span class="vp-ic">${icon.chart}</span><h3>للطالب: افهم أكثر، واحصل على درجة أعلى</h3><p>كل درس بشرح واضح يغنيك عن الكتاب، وملخص ولعبة، واختبار تجريبي يعطيك درجتك المتوقعة وخطة مراجعة، وتحدّيات ونقاط وأوسمة تجعل المذاكرة متعة.</p>
-        <a class="btn btn-dawn btn-small" href="#/try">جرّب الدرس الأول مجانًا</a></div>
-      <div class="vp-card p"><span class="vp-ic">${icon.home}</span><h3>لولي الأمر: كن قريبًا من تعلّم ابنك</h3><p>اشترك في صف ابنك أو أكثر حسب أبنائك، وتابع كل يوم ما تعلّمه ونتائجه وحفظه للقرآن، واعرف بالضبط أين يحتاج مساعدتك، دون أن تكون خبيرًا في المنهج.</p>
-        <a class="btn btn-ghost btn-small" href="${state.session ? "#/my" : "#/signup?as=parent"}">سجّل وتابع أبناءك</a></div>
-      <div class="vp-card t"><span class="vp-ic">${icon.doc}</span><h3>للمعلم: حصة جاهزة ووقت أكثر</h3><p>عروض تفاعلية وأوراق عمل ومهام مجموعات لكل درس تتيحها لطلابك متى شئت، واختبارات تبنيها في دقائق وتُصحَّح وحدها، وتحليل يخبرك أيّ فكرة تعيد شرحها.</p>
-        <a class="btn btn-primary btn-small" href="${state.session ? "#/tests/new" : "#/signup?as=teacher"}">ابدأ كمعلم</a></div>
-      <div class="vp-card m"><span class="vp-ic">${icon.school}</span><h3>للمدرسة: دليل جاهز للرقابة</h3><p>منهج الإمارات درسًا بدرس للصفوف 1–12، ومساران للناطقين وغير الناطقين، واختبارات معيارية ثلاث مرات في العام، وتقارير نمو لكل طالب وفصل، وربط بالهوية الوطنية في كل درس.</p>
-        <a class="btn btn-ghost btn-small" href="#/pricing?for=school">اطلب عرضًا لمدرستك</a></div>
-    </div></div></section>
+    <section class="section hx-aud"><div class="wrap">
+      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2><p>اختر من أنت، وانظر ماذا ينتظرك.</p></div>
+      <div class="hx-tabs" role="tablist" aria-label="لمن حراء">
+        <button type="button" role="tab" class="hx-tab k1" data-aud="student" aria-selected="true">الطلاب</button>
+        <button type="button" role="tab" class="hx-tab k2" data-aud="teacher" aria-selected="false">المعلمون</button>
+        <button type="button" role="tab" class="hx-tab k3" data-aud="parent" aria-selected="false">أولياء الأمور</button>
+        <button type="button" role="tab" class="hx-tab k4" data-aud="school" aria-selected="false">المدارس</button>
+      </div>
+      <div class="hx-panel k1" id="audPanel" role="tabpanel"></div>
+    </div></section>
+
+    <section class="section hx-show"><div class="wrap hx-show-in">
+      <div class="hx-show-txt">
+        <span class="hx-kick">درس حقيقي، لا صورة دعائية</span>
+        <h2>هكذا يبدو الدرس في حراء</h2>
+        <p>سورة الانفطار للصف الخامس كما يراها الطالب: سؤال يفتح الدرس، ثم شرح قصير، ثم تدريب يقول له أين وصل. افتحه الآن مجانًا، بلا تسجيل.</p>
+        <a class="btn btn-dawn" href="#/lesson/Y5-N-T1-L01">افتح الدرس المجاني</a>
+      </div>
+      <div class="hx-devices" aria-hidden="true">
+        <span class="hx-q"></span>
+        <div class="hx-laptop"><i></i><img src="art/home/lesson.webp" alt="" loading="lazy" width="1440" height="900"></div>
+        <div class="hx-phone"><img src="art/home/lesson-m.webp" alt="" loading="lazy" width="560" height="1149"></div>
+      </div>
+    </div></section>
 
     <section class="section section-alt">
       <div class="wrap">
@@ -10897,39 +11084,39 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <h2>مدارس اختارت الإتقان.</h2>
       <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>
       <a class="mk-join" href="#/pricing?for=school">كن شريك تميّز</a>
-    </section>`);
+    </section>
+
+    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">
+      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>
+      <a class="btn btn-dawn" href="#/pricing?for=school">اطلب عرضًا لمدرستك</a>
+    </div></div></section>`);
 
     const AUD = {
-      student: [
-        ["chart", "اعرف درجتك قبل الامتحان", "اختبار تجريبي يحاكي امتحان المدرسة، يعطيك درجتك المتوقعة والدروس التي ترفعها، وخطة مراجعة لأسبوع."],
-        ["users", "تعلّم وأنت تلعب", "تحدٍّ مباشر في الصف، وتحدّيات مع أصدقائك، ودوري بين الفصول، ونقاط وأوسمة وسلسلة أيام."],
-        ["book", "القرآن معك", "احفظ أي سورة مع الترجمة والنطق والاستماع، وتعود إليك للمراجعة قبل أن تنساها."]
-      ],
-      teacher: [
-        ["doc", "اختبار في دقائق", "اختر من بنك الأسئلة حسب الدرس ومستوى سولو أو اكتب أسئلتك، وأسنده لفصولك، ويُصحَّح تلقائيًّا مع نسخة ورقية بنموذجين."],
-        ["users", "تعرف من يحتاج ماذا", "تحليل لكل سؤال، وخريطة إتقان لكل فصل، واختبارات معيارية ثلاث مرات في العام مع التسميع."],
-        ["flag", "حصة جاهزة", "عروض تفاعلية وأوراق عمل وتذاكر خروج وربط بالهوية الوطنية لكل درس، مرتبطة بنواتج الإطار الوطني."]
-      ],
-      school: [
-        ["school", "دليل جاهز للرقابة", "نتائج معيارية موحّدة لكل الصفوف، ونمو موثّق من بداية العام إلى نهايته."],
-        ["chart", "تقارير تُقرأ في دقيقة", "يرى المدير مستوى كل صف وفصل والمجالات الأضعف، ويعتمد الكتب والأنشطة قبل وصولها إلى الطلاب."],
-        ["users", "مساران في منصة واحدة", "الناطقون بالعربية وغير الناطقين يُقاسون على المعايير نفسها، بمحتوى يناسب كل مسار."]
-      ],
-      parent: [
-        ["home", "ماذا تعلّم ابني اليوم؟", "ترى الدرس والواجب ونتيجته أولًا بأول، وما يحتاج ابنك إلى مراجعته."],
-        ["path", "كيف أساعده؟", "بصمة المتعلم بعد كل اختبار معياري تخبرك بالمجال الذي يحتاج دعمك، مع الدرس المرتبط به."],
-        ["book", "القرآن والقراءة في البيت", "تتابع حفظه وتسميعه وكتاب الفصل، وأوسمة معلمه وإنجازاته."]
-      ]
+      student: { k: 1, h: "تفهم، ثم تتدرّب، ثم تعرف أين أنت", p: "كل درس بشرح واضح يغنيك عن الكتاب، ثم ألعاب وتدريب، واختبار تجريبي يعطيك درجتك المتوقعة قبل الامتحان.",
+        pts: ["ملخّص وبطاقات وألعاب لكل درس", "ترى لماذا أخطأت، لا أنك أخطأت فقط", "اختبار تجريبي بدرجة متوقعة وخطة مراجعة", "تحفظ السور مع الاستماع والتسميع"],
+        cta: ["جرّب الدرس الأول مجانًا", "#/try", "btn-dawn"], img: "games", cap: "ساحة الألعاب في درس سورة الانفطار" },
+      teacher: { k: 2, h: "حصّتك جاهزة قبل أن تدخل الصف", p: "عرض للسبورة، وورقة عمل بأربعة مستويات تُطبع، ومهام مجموعات، واختبار تبنيه في دقائق ويُصحَّح وحده.",
+        pts: ["ورقة عمل بالمستويات الأربعة، جاهزة للطباعة", "اختبار من بنك الأسئلة حسب الدرس ومستوى سولو", "تحليل لكل سؤال يقول أيّ فكرة تعيد شرحها", "ربط بالهوية الوطنية ونواتج الإطار الوطني"],
+        cta: ["ابدأ كمعلم", state.session ? "#/tests/new" : "#/signup?as=teacher", "btn-primary"], img: "work", cap: "ورقة عمل درس سورة الانفطار" },
+      parent: { k: 3, h: "تعرف أين وصل ابنك، دون أن تكون خبيرًا", p: "ترى ما تعلّمه ابنك ونتائجه وحفظه، وبعد كل اختبار معياري تعرف المجال الذي يحتاج مساعدتك.",
+        pts: ["الدرس والواجب ونتيجته أولًا بأول", "بصمة المتعلم: قوته وأين يحتاج دعمًا", "متابعة الحفظ والتسميع وكتاب الفصل", "اشتراك لصف ابنك أو لأكثر من صف"],
+        cta: ["سجّل وتابع أبناءك", state.session ? "#/my" : "#/signup?as=parent", "btn-ghost"], img: "parent", cap: "تقرير الطالب، نموذج ببيانات افتراضية" },
+      school: { k: 4, h: "منهج كامل، ودليل جاهز للرقابة", p: "منهج الإمارات درسًا بدرس للصفوف 1–12 بمسارَيه، واختبارات معيارية ثلاث مرات في العام، وتقارير لكل طالب وفصل.",
+        pts: ["مساران: الناطقون بالعربية وغير الناطقين", "اختبارات معيارية موحّدة مع التسميع", "تقرير لكل فصل يقارنه بمتوسط المنصة", "نمو موثّق من بداية العام إلى نهايته"],
+        cta: ["اطلب عرضًا لمدرستك", "#/pricing?for=school", "btn-primary"], img: "school", cap: "تقرير الفصل، نموذج ببيانات افتراضية", more: ["تعرّف على حراء للمدارس", "#/schools"] }
     };
     const panel = document.getElementById("audPanel");
     sb.rpc("public_stats").then(({ data }) => { if (!data) return; const f = (n) => Number(n).toLocaleString("en"); document.querySelectorAll("#homeStats [data-st]").forEach((b) => { const v = data[b.dataset.st]; if (v) b.textContent = b.dataset.st === "questions" ? f(Math.floor(v / 1000) * 1000) + "+" : f(v); }); });
-    const showAud = (k) => { if (!panel) return;
-      panel.innerHTML = `<div class="aud-panel">${AUD[k].map(([ic, t, d]) =>
-        `<div class="aud-point"><h3>${icon[ic]}${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>`;
+    const showAud = (k) => { if (!panel) return; const A = AUD[k];
+      panel.className = "hx-panel k" + A.k;
+      panel.innerHTML = `<div class="hx-ptxt"><h3>${esc(A.h)}</h3><p>${esc(A.p)}</p>
+        <ul class="hx-pts">${A.pts.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <div class="hx-acts"><a class="btn ${A.cta[2]}" href="${A.cta[1]}">${esc(A.cta[0])}</a>${A.more ? `<a class="hx-more" href="${A.more[1]}">${esc(A.more[0])} ←</a>` : ""}</div></div>
+        <figure class="hx-shot"><img src="art/home/${A.img}.webp" alt="${esc(A.cap)}" width="1440" height="900"><figcaption>${esc(A.cap)}</figcaption></figure>`;
       translateTree(panel); arabicDir(panel);
-      document.querySelectorAll(".aud-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aud === k)));
+      document.querySelectorAll(".hx-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aud === k)));
     };
-    document.querySelectorAll(".aud-tab").forEach((b) => b.addEventListener("click", () => showAud(b.dataset.aud)));
+    document.querySelectorAll(".hx-tab").forEach((b) => b.addEventListener("click", () => showAud(b.dataset.aud)));
     if (panel) showAud("student");
 
     // «أصداء حراء» و«شركاء التميّز»: يظهران فقط حين توجد آراء وشعارات حقيقية معتمدة (visible) في قاعدة البيانات
@@ -10961,6 +11148,102 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { threshold: .12 });
       document.querySelectorAll("#main .vp-card, #main .steps3 li, #main .stats4 > div, #main .why4 > div").forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
     } } catch (e) {}
+  }
+
+  async function pageSchools() {
+    setNav("schools");
+    const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const SEG = [["الشرائح والعرض", '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
+      ["ورقة العمل", '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>'],
+      ["ألعاب الدرس", '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/>'],
+      ["العمل الجماعي", '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/>'],
+      ["بطاقة الخروج", '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],
+      ["الهوية الوطنية", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']];
+    h(`<section class="sc-hero"><div class="wrap sc-hero-in">
+      <div class="sc-hero-txt">
+        <span class="sc-kick">حراء للمدارس</span>
+        <h1>منهج الإمارات كاملًا، جاهزٌ لصفوف مدرستك</h1>
+        <p>دروس وعروض وأوراق عمل واختبارات معيارية للتربية الإسلامية واللغة العربية والدراسات الاجتماعية، من الصف الأول إلى الثاني عشر، بمسارَي الناطقين بالعربية وغير الناطقين بها.</p>
+        <div class="sc-acts"><a class="btn btn-primary" href="#/pricing?for=school">اطلب عرضًا لمدرستك</a><a class="btn btn-ghost" href="#/bench-sample">شاهد نماذج التقارير</a></div>
+      </div>
+      <div class="sc-stage" aria-hidden="true">
+        <svg class="sc-nodes" viewBox="0 0 80 400" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M40 0V400M40 110H0M40 290H0"/><circle cx="40" cy="40" r="6" fill="currentColor"/><circle cx="40" cy="110" r="6" fill="currentColor"/><circle cx="40" cy="200" r="22" stroke-width="2.5" class="sc-ring"/><circle cx="40" cy="290" r="6" fill="currentColor"/><circle cx="40" cy="360" r="6" fill="currentColor"/></svg>
+        <span class="sc-q1"></span><span class="sc-q2"></span>
+        <div class="hx-laptop sc-lap"><i></i><img src="art/home/parent.webp" alt="" width="1440" height="878"></div>
+        <div class="hx-phone sc-ph"><img src="art/home/lesson-m.webp" alt="" width="560" height="1149"></div>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="wrap sc-over">
+      <img src="art/brand/hiraa-lockup-light.svg" alt="" class="sc-logo">
+      <div><span class="sc-kick2">نظرة عامة</span>
+        <h2>منصة واحدة للمعلم والطالب ووليّ الأمر وقائد المدرسة</h2>
+        <p>يجد المعلم حصته جاهزة، ويتدرّب الطالب حتى يتقن، ويرى وليّ الأمر ما تعلّمه ابنه، ويرى قائد المدرسة مستوى كل صف وفصل بالأرقام، على منهج الإمارات نفسه درسًا بدرس.</p></div>
+    </div></section>
+
+    <section class="section sc-nums-sec"><div class="wrap"><div class="sc-nums" id="scStats">
+      <div><b data-st="lessons">756</b><span>درسًا جاهزًا</span></div>
+      <div><b data-st="questions">15,000+</b><span>سؤال تدريب واختبار</span></div>
+      <div><b>12</b><span>صفًّا دراسيًّا</span></div>
+      <div><b>2</b><span>مساران: الناطقون وغير الناطقين</span></div>
+    </div></div></section>
+
+    <section class="sc-wheel-sec"><div class="wrap">
+      <h2>الدرس في المركز، وحوله كل ما يخدمه</h2>
+      <p class="no-brand">كل درس في حراء يأتي ومعه أدواته، فلا يبدأ المعلم من صفحة بيضاء.</p>
+      <div class="sc-wheel"><svg viewBox="0 0 560 560" id="scWheel" aria-hidden="true"></svg>
+        <div class="sc-hub"><img src="art/brand/hiraa-lockup-light.svg" alt=""><small>درس واحد</small></div>
+        <ul class="sc-seglist">${SEG.map(([t, d]) => `<li>${ic(d)}<span>${t}</span></li>`).join("")}</ul>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="wrap sc-year">
+      <div class="sc-year-txt">
+        <span class="sc-kick2">عام دراسي موثّق</span>
+        <h2>ترى نموّ طلابك من أول العام إلى آخره</h2>
+        <p>ثلاثة اختبارات معيارية في العام، معها التسميع، تعطي كل طالب بصمة تبيّن قوته وأين يحتاج دعمًا، وتعطي كل فصل تقريرًا يقارنه بمتوسط المنصة.</p>
+        <ol class="sc-steps"><li><b>بداية العام</b><span>نقطة الانطلاق</span></li><li><b>منتصف العام</b><span>أين وصلنا؟</span></li><li><b>نهاية العام</b><span>النمو موثّقًا</span></li></ol>
+      </div>
+      <figure class="hx-shot"><img src="art/home/school.webp" alt="تقرير الفصل" width="1440" height="630" loading="lazy"><figcaption>تقرير الفصل، نموذج ببيانات افتراضية</figcaption></figure>
+    </div></section>
+
+    <section class="section section-alt"><div class="wrap">
+      <div class="section-head"><h2>لقادة المدارس ورؤساء الأقسام</h2></div>
+      <div class="sc-cards">
+        <div class="sc-card c1">${ic('<path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/>')}<h3>لوحة لرئيس القسم</h3><p>يرى فصول قسمه ونتائجها ومعلميها في صفحة واحدة.</p></div>
+        <div class="sc-card c2">${ic('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>')}<h3>اعتماد قبل النشر</h3><p>تعتمد المدرسة الكتب والأنشطة قبل وصولها إلى الطلاب.</p></div>
+        <div class="sc-card c3">${ic('<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>')}<h3>ملف أدلة للرقابة</h3><p>ما تطلبه زيارة الرقابة من أدلة، مجموعًا في مكان واحد.</p></div>
+        <div class="sc-card c4">${ic('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 8h5M18.5 5.5v5"/>')}<h3>حسابات بلا عناء</h3><p>أضف طلابك وفصولك ومعلميك دفعة واحدة.</p></div>
+      </div>
+    </div></section>
+
+    <section class="mk-partners" id="mkPartners" hidden>
+      <div class="mk-rub">شركاء التميّز</div>
+      <h2>مدارس اختارت الإتقان.</h2>
+      <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>
+    </section>
+
+    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">
+      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>
+      <a class="btn btn-dawn" href="#/pricing?for=school">اطلب عرضًا لمدرستك</a>
+    </div></div></section>`);
+    sb.rpc("public_stats").then(({ data }) => { if (!data) return; const f = (n) => Number(n).toLocaleString("en"); document.querySelectorAll("#scStats [data-st]").forEach((b) => { const v = data[b.dataset.st]; if (v) b.textContent = b.dataset.st === "questions" ? f(Math.floor(v / 1000) * 1000) + "+" : f(v); }); }, () => {});
+    const svg = document.getElementById("scWheel");
+    if (svg) { const cx = 280, R = 275, r = 118, n = SEG.length, gap = 4, P = (a, rad) => [cx + rad * Math.cos(a), cx + rad * Math.sin(a)];
+      svg.innerHTML = SEG.map(([t, d], i) => { const a0 = (i * 360 / n - 90 + gap / 2) * Math.PI / 180, a1 = ((i + 1) * 360 / n - 90 - gap / 2) * Math.PI / 180;
+        const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), [x2, y2] = P(a1, r), [x3, y3] = P(a0, r), [lx, ly] = P((a0 + a1) / 2, (R + r) / 2);
+        return `<path class="sc-seg s${i % 2}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z"/>
+          <g transform="translate(${lx - 14} ${ly - 34})" class="sc-segic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></g>
+          <text x="${lx}" y="${ly + 18}" text-anchor="middle" class="sc-segtx">${t}</text>`; }).join(""); }
+    const okLogo = (u) => /^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u || "");
+    sb.from("site_partners").select("name,logo_url").eq("visible", true).order("sort").limit(40).then(({ data }) => {
+      const sec = document.getElementById("mkPartners"); const rows = (data || []).filter((p) => okLogo(p.logo_url)); if (!sec || !rows.length) return;
+      const one = (p, hid) => `<div class="mk-logo"${hid ? ' aria-hidden="true"' : ""}><img src="${esc(p.logo_url)}" alt="${hid ? "" : esc(p.name)}" loading="lazy"><span>${esc(p.name)}</span></div>`;
+      const tr = document.getElementById("mkTrack");
+      if (rows.length < 5) { tr.classList.add("mk-still"); tr.innerHTML = rows.map((p) => one(p, false)).join(""); }
+      else tr.innerHTML = rows.map((p) => one(p, false)).join("") + rows.map((p) => one(p, true)).join("");
+      sec.hidden = false;
+    }, () => {});
   }
 
   async function pageGrades(params) {
@@ -22433,7 +22716,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const L = { my: role === "parent" ? CT("أبنائي", "My children") : CT("صفحتي", "My page"), grades: role === "teacher" || role === "admin" || role === "super" ? CT("الدروس", "Lessons") : CT("الصفوف", "Grades"), about: CT("كيف نعمل", "How it works"), bench: CT("المعيارية", "Benchmarks"), pricing: CT("الاشتراكات", "Plans") };
     Object.keys(L).forEach((k) => { const el = by(k); if (el) el.textContent = L[k]; });
     const pe = by("prep"); if (pe) { if (role === "student") { pe.href = "#/my-tests"; pe.textContent = CT("اختباراتي", "My tests"); } else { pe.href = "#/prep"; } }
-    const NIC = { my: "🏠", grades: "📚", about: "ℹ️", pricing: "💳", live: "⚡", memo: "🧠", prep: "📝", ach: "🏅", enrich: "🌟", maarij: "🪜", wasabiqu: "🏃", tests: "🧪", bench: "📊", manage: "🏫", teacher: "👩‍🏫", admin: "⚙️", comps: "🏆", eca: "🎯", books: "📘", league: "🥇", duel: "⚔️" };
+    const NIC = { schools: "🏫", my: "🏠", grades: "📚", about: "ℹ️", pricing: "💳", live: "⚡", memo: "🧠", prep: "📝", ach: "🏅", enrich: "🌟", maarij: "🪜", wasabiqu: "🏃", tests: "🧪", bench: "📊", manage: "🏫", teacher: "👩‍🏫", admin: "⚙️", comps: "🏆", eca: "🎯", books: "📘", league: "🥇", duel: "⚔️" };
     P.forEach((k) => { const el = by(k); if (el) { el.hidden = false; nav.appendChild(el); } });
     all.filter((x) => !P.includes(x.dataset.nav)).forEach((x) => { menu.appendChild(x); const ic = NIC[x.dataset.nav]; if (ic && !x.dataset.ic) { x.dataset.ic = 1; x.textContent = ic + "  " + x.textContent; } });
     more.hidden = ![...menu.children].some((x) => !x.hidden);
@@ -26667,6 +26950,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "hifz") return pageHifz(params);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
+      if (p0 === "schools") return pageSchools();
       if (p0 === "pricing") return params.get("for") === "school" ? pagePricing(params) : pagePricing2(params);
       if (p0 === "subscription") return pageSubscription();
       if (p0 === "billing") return pageBilling(params);
