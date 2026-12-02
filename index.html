@@ -3576,6 +3576,21 @@ dialog.obs-dlg{width:min(860px,100% - 24px)}
   .mk-band{margin:0 6px}.mk-voices{margin:52px 6px 0;padding:44px 22px}.mk-end{margin:48px 6px 0}
 }
 
+/* v219: الخطوات الأربع شبكة مرقّمة، ختام بشريط الزخرفة، ظهور هادئ للواجهة */
+.mk-4{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;counter-reset:mk;margin-top:6px}
+.mk-4 p{counter-increment:mk;position:relative;max-width:none;margin:0!important;padding:18px 0 20px;padding-inline-start:58px;border-top:1px solid var(--mk-rule)}
+.mk-4 p::before{content:counter(mk,arabic-indic);position:absolute;inset-inline-start:4px;top:10px;font-family:var(--font-brand);font-weight:800;font-size:2.1rem;line-height:1.3;color:var(--mk-gold)}
+.mk-4 p b{display:block;font-size:1.14rem}
+.mk-who>div{border-top:2px solid var(--mk-gold);padding-top:16px}
+.mk-band-end{margin-top:72px}
+.mk-row{transition:padding .2s}.mk-row:hover{padding-inline-start:6px}
+@media (prefers-reduced-motion:no-preference){
+  .mk-hero>div>*{animation:mkUp .7s both}.mk-hero h1{animation-delay:.08s}.mk-lead{animation-delay:.16s}.mk-cta{animation-delay:.24s}
+  .mk-arch{animation:mkUp .9s .1s both}
+  @keyframes mkUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (max-width:720px){.mk-4{grid-template-columns:1fr}.mk-band-end{margin-top:48px}}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -10780,6 +10795,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <g clip-path="url(#mkA)">
             <rect width="400" height="540" fill="url(#mkSky)"/>
             <rect width="400" height="330" fill="url(#mkSt)"/>
+            <circle cx="292" cy="128" r="15" fill="#F3DDA3"/><circle cx="299" cy="122" r="13.5" fill="#0D2242"/>
+            <g fill="#F3DDA3"><circle cx="110" cy="150" r="1.8"/><circle cx="150" cy="96" r="1.4"/><circle cx="238" cy="78" r="1.6"/><circle cx="330" cy="200" r="1.5"/><circle cx="76" cy="236" r="1.3"/><circle cx="200" cy="130" r="1.2"/><circle cx="262" cy="170" r="1.1"/></g>
             <path d="M0 540V455l52-40 34 18 58-78 30 26 34-52 46 60 40-22 54 58 52-30v145z" fill="#0A1B33"/>
             <path d="M144 355l30 26 34-52" fill="none" stroke="#E3C580" stroke-width="1.2" opacity=".6"/>
             <text x="200" y="232" text-anchor="middle" font-size="46" fill="#F3DDA3">ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ</text>
@@ -10794,16 +10811,17 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
 
     <div class="mk-band" aria-hidden="true"></div>
 
-    <section class="mk-spread">
+    <section class="mk-spread mk-wide">
       <div class="mk-steps">
         <div class="mk-rub">كيف نُعدّ الدرس</div>
         <h2>أربع خطوات قبل أن يصل الدرس إليك.</h2>
+        <div class="mk-4">
         <p><b>من الكتاب.</b> نبدأ من كتاب الوزارة بترتيبه وكلماته، فلا يجد الطالب في الاختبار كلمة لم يرها عندنا.</p>
         <p><b>بالمصدر.</b> الآية بالرسم العثماني، والحديث من مصدره مع درجته.</p>
         <p><b>للصف.</b> نشاط قصير، وورقة تُطبع بالأبيض والأسود، وعرض يبدأ بسؤال وينتهي ببطاقة خروج.</p>
         <p><b>ثم نصحّح.</b> عند كل معلّم زرّ «أبلغ عن خطأ». نقرأ كل بلاغ ونصحّح.</p>
+        </div>
       </div>
-      <aside class="mk-note"><b>على الهامش</b>لا نرسم الأنبياء ولا الصحابة في أيّ درس أو عرض.</aside>
     </section>
 
     <section class="mk-spread">
@@ -10865,11 +10883,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <a class="mk-join" href="#/pricing?for=school">كن شريك تميّز</a>
     </section>
 
-    <div class="mk-end">
-      <span>صُنعت حراء في أبوظبي، لطلاب الإمارات ومعلّميهم وأهلهم.</span>
-      <span>نسأل الله أن ينفع بها.</span>
-      <i aria-hidden="true">◆</i>
-    </div>
+    <div class="mk-band mk-band-end" aria-hidden="true"></div>
     </div>`);
 
     sb.rpc("public_stats").then(({ data }) => { if (!data) return; const f = (n) => Number(n).toLocaleString("en"); document.querySelectorAll("#homeStats [data-st]").forEach((b) => { const v = data[b.dataset.st]; if (v) b.textContent = b.dataset.st === "questions" ? f(Math.floor(v / 1000) * 1000) + "+" : f(v); }); });
