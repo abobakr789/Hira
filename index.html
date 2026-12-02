@@ -8159,6 +8159,8 @@ window.HiraArcade = (function () {
   };
   const loading = () => h('<div class="wrap loading">جارٍ التحميل…</div>');
   const isRealSuper = () => !!state.profile && state.profile.role === "super_admin";
+  // محرّر المحتوى: صلاحية مؤقتة لإضافة مواد الدروس فقط (private.content_editors)، تنتهي تلقائيًّا
+  const isEditor = () => !!state.editorUntil && state.editorUntil > new Date() && !(state.profile && state.profile.role === "super_admin");
   const effRole = () => (isRealSuper() && state.viewAs) || (state.profile && state.profile.role);
   const isSuper = () => !!state.profile && effRole() === "super_admin";
   const isSchoolAdmin = () => !!state.profile && ["super_admin", "school_admin"].includes(effRole());
@@ -10625,13 +10627,14 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   async function loadProfile() {
     const { data } = await sb.auth.getSession();
     state.session = data.session;
-    state.profile = null; state.needMfa = false; state.hasMfa = false; state.mfaRequired = false; state.mfaDue = null;
+    state.profile = null; state.needMfa = false; state.hasMfa = false; state.mfaRequired = false; state.mfaDue = null; state.editorUntil = null;
     // وضع التجهيز: إن تعذّر السؤال (انقطاع) تبقى الحالة السابقة، وتُعدّ المنصة مفتوحة أول مرة (التسجيل مرفوض من الخادم على أي حال)
     try { const { data: st, error: stE } = await sb.rpc("site_status"); if (!stE && st) state.maint = !!st.maintenance; } catch (e) {}
     if (state.session) {
       try { const { data: al } = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); state.hasMfa = !!(al && al.nextLevel === "aal2"); state.needMfa = !!(al && al.nextLevel === "aal2" && al.currentLevel !== "aal2"); } catch (e) {}
       const { data: p } = await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at").eq("id", state.session.user.id).maybeSingle();
       state.profile = p || null;
+      try { const { data: eu } = await sb.rpc("my_editor_until"); state.editorUntil = eu ? new Date(eu) : null; } catch (e) {}
       // mirrors private.is_super / is_school_admin: admin rights need two-step sign-in (school admins after 14 days)
       if (p && !state.hasMfa) {
         if (p.role === "super_admin") state.mfaRequired = true;
@@ -10722,7 +10725,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   function renderAuthSlot() {
     refreshBell(); if (!bellTimer) bellTimer = setInterval(() => { if (!document.hidden) refreshBell(); }, 60000);
     const slot = document.getElementById("authSlot");
-    document.querySelector(".admin-link").hidden = !isSuper();
+    document.querySelector(".admin-link").hidden = !(isSuper() || isEditor());
     document.querySelector(".staff-link").hidden = !isStaff();
     document.querySelector(".manage-link").hidden = !isSchoolAdmin();
     const learner = !!(state.session && (isStudent() || isParent()));
@@ -15127,18 +15130,19 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   async function pageAdmin(params) {
     setNav("admin");
     if (!state.session) { location.hash = "#/login"; return; }
-    if (!isSuper()) { h('<div class="wrap loading">لوحة التحكم متاحة للمشرف العام فقط.</div>'); return; }
+    const ED = !isSuper() && isEditor();
+    if (!isSuper() && !ED) { h('<div class="wrap loading">لوحة التحكم متاحة للمشرف العام فقط.</div>'); return; }
     const year = Number(params.get("year") || 1);
     const track = params.get("track") === "gcse" ? "gcse" : params.get("track") === "igcse" ? "igcse" : params.get("track") === "launch" ? "launch" : params.get("track") === "alevel" ? "alevel" : params.get("track") === "non_native" ? "non_native" : "native";
     const subject = subjOf(params);
     loading();
     const { data: units, error } = await sb.from("units")
-      .select("id, term, sort_order, title_ar, is_published, lessons(id, code, sort_order, title_ar, title_en, is_published, lesson_resources(id, kind, part, title_ar, url, storage_path, is_public, audience))")
+      .select("id, term, sort_order, title_ar, is_published, lessons(id, code, sort_order, title_ar, title_en, is_published, lesson_resources(id, kind, part, title_ar, url, storage_path, is_public, audience, created_by))")
       .eq("year_group", year).eq("track", track).eq("subject_id", SUBJECTS[subject].id).order("term").order("sort_order");
     if (error) { h(`<div class="wrap loading">${esc(error.message)}</div>`); return; }
 
     const rows = (units || []).flatMap((u) => (u.lessons || []).sort((a, b) => a.sort_order - b.sort_order).map((l) => ({ u, l })));
-    const { data: msgs } = await sb.from("contact_messages").select("id, name, contact, sender_role, message, is_read, created_at").order("created_at", { ascending: false }).limit(50);
+    const { data: msgs } = ED ? { data: [] } : await sb.from("contact_messages").select("id, name, contact, sender_role, message, is_read, created_at").order("created_at", { ascending: false }).limit(50);
     const ROLE_AR = { teacher: "معلم", parent: "ولي أمر", school: "إدارة مدرسة", student: "طالب", other: "أخرى" };
     const unread = (msgs || []).filter((m) => !m.is_read).length;
     const msgsHtml = `<details class="msgs" ${unread ? "open" : ""}><summary><strong>رسائل تواصل معنا</strong> <span class="pill ${unread ? "warn" : ""}">${unread} جديدة من ${(msgs || []).length}</span></summary>
@@ -15151,11 +15155,13 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     <section class="page-head"><div class="wrap" style="padding-bottom:30px">
       <div class="crumbs">لوحة التحكم</div>
       <h1>إدارة المحتوى</h1>
-      <p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>
-      <p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>
+      ${ED ? `<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE", { day: "numeric", month: "long" })}</p>
+      <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>` : `<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>
+      <div id="edBox"></div>`}
+      ${ED ? "" : '<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}
     </div></section>
     <section class="section" style="padding-top:34px"><div class="wrap">
-      ${msgsHtml}
+      ${ED ? "" : msgsHtml}
       <form class="admin-filters" id="filters">
         <div class="field"><label for="fs">المادة</label><select id="fs">${Object.keys(SUBJECTS).map((k) => `<option value="${k}" ${k === subject ? "selected" : ""}>${SUBJECTS[k].name}</option>`).join("")}</select></div>
         <div class="field"><label for="fy">الصف</label><select id="fy">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === year ? "selected" : ""}>Grade ${i + 1}</option>`).join("")}</select></div>
@@ -15168,9 +15174,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <tr>
             <td>${u.term}</td>
             <td><a href="#/lesson/${esc(l.code)}">${esc(l.title_ar)}</a><br><span class="code">${esc(l.code)}</span></td>
-            <td>${(l.lesson_resources || []).map((r) => `<div>${KIND[r.kind]}${r.part ? " ج" + r.part : ""}: ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title_ar)}</a>` : `<a href="#" data-file="${esc(r.storage_path)}">${esc(r.title_ar)} (ملف)</a>`}${r.audience === "teacher" ? ' <span class="pill warn">للمعلم</span>' : r.audience === "student" ? ' <span class="pill">للطالب</span>' : ""}${r.is_public ? "" : ' <span class="muted">(للمسجلين)</span>'} <button class="btn btn-ghost btn-small" data-del="${r.id}">حذف</button></div>`).join("") || '<span class="muted">لا شيء بعد</span>'}</td>
-            <td><label class="check"><input type="checkbox" data-pub="${l.id}" ${l.is_published ? "checked" : ""}> منشور</label></td>
-            <td><button class="btn btn-primary btn-small" data-add="${l.id}" data-title="${esc(l.title_ar)}">إضافة مادة</button> <button class="btn btn-ghost btn-small" data-vcx="${l.id}">⭐ تحدّي الفيديو</button></td>
+            <td>${(l.lesson_resources || []).map((r) => `<div>${KIND[r.kind]}${r.part ? " ج" + r.part : ""}: ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title_ar)}</a>` : `<a href="#" data-file="${esc(r.storage_path)}">${esc(r.title_ar)} (ملف)</a>`}${r.audience === "teacher" ? ' <span class="pill warn">للمعلم</span>' : r.audience === "student" ? ' <span class="pill">للطالب</span>' : ""}${r.is_public ? "" : ' <span class="muted">(للمسجلين)</span>'} ${!ED || (state.session && r.created_by === state.session.user.id) ? `<button class="btn btn-ghost btn-small" data-del="${r.id}">حذف</button>` : ""}</div>`).join("") || '<span class="muted">لا شيء بعد</span>'}</td>
+            <td><label class="check"><input type="checkbox" data-pub="${l.id}" ${l.is_published ? "checked" : ""} ${ED ? "disabled" : ""}> منشور</label></td>
+            <td><button class="btn btn-primary btn-small" data-add="${l.id}" data-title="${esc(l.title_ar)}">إضافة مادة</button> ${ED ? "" : `<button class="btn btn-ghost btn-small" data-vcx="${l.id}">⭐ تحدّي الفيديو</button>`}</td>
           </tr>`).join("")}</tbody></table></div>`
         : '<div class="empty"><strong>لا توجد دروس لـ${SUBJECTS[subject].name} في هذا الصف والمسار بعد</strong>أرسل الكتاب ليُوزَّع منهجه.</div>'}
     </div></section>
@@ -15203,6 +15209,29 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       e.preventDefault();
       location.hash = `#/admin?subject=${document.getElementById("fs").value}&year=${document.getElementById("fy").value}&track=${document.getElementById("ft").value}`;
     };
+    const edBox = document.getElementById("edBox");
+    if (edBox) {
+      const drawEd = async () => {
+        const { data: eds, error: ee } = await sb.rpc("editor_list");
+        if (ee) { edBox.innerHTML = ""; return; }
+        const fmt = (d) => new Date(d).toLocaleString("ar-AE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+        edBox.innerHTML = `<details class="msgs" ${(eds || []).some((e) => e.active) ? "open" : ""}><summary><strong>محرّرو المحتوى</strong> <span class="pill ${(eds || []).some((e) => e.active) ? "warn" : ""}">${(eds || []).filter((e) => e.active).length} نشط</span></summary>
+          <p class="muted">حساب مؤقت يضيف مواد الدروس فقط (فيديو، تسجيل، صورة، ملف)، ويُقفل تلقائيًّا في الموعد. أنشئ الحساب أولًا من Supabase ← Authentication ← Add user.</p>
+          ${(eds || []).map((e) => `<div class="msg"><div class="msg-head"><strong dir="ltr">${esc(e.email)}</strong> <span class="muted">· ${e.active ? "نشط حتى " + fmt(e.expires_at) : "مُقفل"} · ${e.edits} تعديل</span>
+            ${e.active ? `<button class="btn btn-ghost btn-small" data-edrev="${e.user_id}">أقفل الآن</button>` : ""}</div></div>`).join("")}
+          <form id="edForm" class="admin-filters"><div class="field"><label for="edMail">بريد الحساب</label><input id="edMail" type="email" dir="ltr" required></div>
+            <div class="field"><label for="edDays">المدة بالأيام</label><input id="edDays" type="number" min="1" max="30" value="7" required></div>
+            <button class="btn btn-primary" type="submit">امنح الصلاحية</button></form></details>`;
+        edBox.querySelectorAll("[data-edrev]").forEach((b) => b.addEventListener("click", async () => {
+          if (!confirm("إقفال صلاحية هذا المحرّر الآن؟")) return;
+          const { error: e } = await sb.rpc("editor_revoke", { p_user: b.dataset.edrev }); if (e) toast("تعذّر: " + e.message); else { toast("أُقفلت الصلاحية"); drawEd(); }
+        }));
+        document.getElementById("edForm").onsubmit = async (ev) => { ev.preventDefault();
+          const { data: until, error: e } = await sb.rpc("editor_grant", { p_email: document.getElementById("edMail").value, p_days: Number(document.getElementById("edDays").value) });
+          if (e) toast("تعذّر: " + e.message); else { toast("مُنحت الصلاحية حتى " + fmt(until)); drawEd(); } };
+      };
+      drawEd();
+    }
     main.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", async () => {
       const { error: e } = await sb.from("contact_messages").update({ is_read: true }).eq("id", b.dataset.read);
       if (e) toast("تعذّر الحفظ: " + e.message); else { b.closest(".msg").classList.remove("unread"); b.remove(); toast("عُلّمت كمقروءة"); }
@@ -22386,9 +22415,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const menu = more.querySelector(".nav-more-menu");
     const all = [...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")];
     const by = (k) => all.find((x) => x.dataset.nav === k);
-    const role = !state.session ? "visitor" : isSuper() ? "super" : isSchoolAdmin() && !state.teacherSchool ? "admin" : isStaff() ? "teacher" : isParent() ? "parent" : "student";
+    const role = !state.session ? "visitor" : isSuper() ? "super" : isEditor() ? "editor" : isSchoolAdmin() && !state.teacherSchool ? "admin" : isStaff() ? "teacher" : isParent() ? "parent" : "student";
     const P0 = { visitor: ["grades", "about", "pricing", "live"], student: ["my", "prep", "enrich", "live"], parent: ["my", "ach", "grades", "pricing"],
-      teacher: ["teacher", "grades", "tests", "live"], admin: ["manage", "teacher", "tests", "grades"], super: ["admin", "manage", "teacher", "grades"] }[role];
+      teacher: ["teacher", "grades", "tests", "live"], admin: ["manage", "teacher", "tests", "grades"], super: ["admin", "manage", "teacher", "grades"], editor: ["admin"] }[role];
     const P = role === "teacher" && isHodAny() ? ["manage"].concat(P0.filter((x) => x !== "manage")) : P0;
     const L = { my: role === "parent" ? CT("أبنائي", "My children") : CT("صفحتي", "My page"), grades: role === "teacher" || role === "admin" || role === "super" ? CT("الدروس", "Lessons") : CT("الصفوف", "Grades"), about: CT("كيف نعمل", "How it works"), bench: CT("المعيارية", "Benchmarks"), pricing: CT("الاشتراكات", "Plans") };
     Object.keys(L).forEach((k) => { const el = by(k); if (el) el.textContent = L[k]; });
@@ -26540,7 +26569,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   /* ---------- router ---------- */
   // ===== وضع التجهيز (site_settings.maintenance): الزائر يرى صفحة «جاري العمل»، والمشرف العام يعمل عاديًّا =====
   function maintBar() {
-    document.body.classList.toggle("maint-on", !!state.maint && !isRealSuper());
+    document.body.classList.toggle("maint-on", !!state.maint && !isRealSuper() && !isEditor());
     let b = document.getElementById("maintBar");
     if (!(state.maint && isRealSuper())) { if (b) b.remove(); return; }
     if (b) return;
@@ -26591,7 +26620,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const p0 = parts[0] || "";
     try {
       maintBar();
-      if (p0 === "maint" || (state.maint && !isRealSuper() && !["login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0))) return pageMaint();
+      if (p0 === "maint" || (state.maint && !isRealSuper() && !isEditor() && !["login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0))) return pageMaint();
+      if (isEditor() && !["admin", "lesson", "login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0)) { location.hash = "#/admin"; return; }
       if (state.needMfa && !["mfa", "privacy", "terms"].includes(p0)) { location.hash = "#/mfa"; return; }
       if (state.mfaRequired && !["security", "privacy", "terms"].includes(p0)) { location.hash = "#/security"; return; }
       if (state.mfaDue && !state.hasMfa && !state.mfaRequired && !sessionStorage.getItem("hira-mfa-nag")) { try { sessionStorage.setItem("hira-mfa-nag", "1"); } catch (e) {} const dl = Math.max(1, Math.ceil((+state.mfaDue - Date.now()) / 864e5)); setTimeout(() => toast(`🔒 فعّل التحقق بخطوتين لحساب الإدارة خلال ${dl} يومًا، وإلا توقفت صلاحيات الإدارة حتى تفعّله. من اسمك في أعلى الصفحة.`), 1200); }
