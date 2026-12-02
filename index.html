@@ -3463,7 +3463,6 @@ dialog.obs-dlg{width:min(860px,100% - 24px)}
 
 /* ===== v218: الصفحة الرئيسية «المخطوط»: إطار مزدوج، قوس الفجر، هوامش، فهرس، خاتمة ===== */
 @font-face { font-family: "MkHafs"; src: url("art/fonts/uthmanic-hafs.woff2") format("woff2"); font-display: swap; }
-.site-footer::before{background:var(--dawn)!important;height:2px!important}
 .mk{--mk-paper:#F8F3E7;--mk-card:#fff;--mk-rub:#9E2B25;--mk-gold:#B98A2C;--mk-rule:#DDD3BC;--mk-dots:#CBBF9F;--mk-navy:#0F2747;--mk-text:#333A47;
   background:var(--mk-paper);border:2px solid var(--hira);outline:1px solid var(--mk-gold);outline-offset:-9px;max-width:1236px;margin:20px auto 0;padding-bottom:9px;font-family:var(--font-text);font-size:1.12rem;line-height:1.9;color:var(--ink)}
 :root[data-theme="dark"] .mk{--mk-paper:var(--paper);--mk-card:var(--stone);--mk-rub:#E69A8F;--mk-gold:#D4AA55;--mk-rule:var(--line);--mk-dots:#3A4757;--mk-text:var(--ink)}
@@ -3590,6 +3589,25 @@ dialog.obs-dlg{width:min(860px,100% - 24px)}
   @keyframes mkUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 @media (max-width:720px){.mk-4{grid-template-columns:1fr}.mk-band-end{margin-top:48px}}
+
+/* v220: عودة التصميم الأصلي للرئيسية مع تحسينات: شبكة صفوف بعرض الصفحة، كشف هادئ، وقسما الأصداء والشركاء */
+.mk-voices,.mk-partners{--mk-rub:#9E2B25;--mk-gold:#B98A2C;font-family:var(--font-text)}
+.mk-voices{margin:0;padding:64px 0 70px}
+.mk-voices h2,.mk-partners h2{font-family:var(--font-brand);font-size:clamp(1.5rem,2.6vw,2rem);margin:6px 0 30px}
+.mk-partners h2{color:var(--hira)}
+.mk-partners{padding:60px 0 50px}.mk-partners .mk-marquee{margin:0}
+#ladder .grade-row{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){#ladder .grade-row{grid-template-columns:repeat(2,1fr)}}
+.grade-tile .y{font-size:.82rem!important;opacity:.8;order:2}
+.grade-tile .g{font-size:1.25rem!important;font-weight:700;color:var(--ink)!important;order:1}
+.grade-tile .status{order:3}
+.grade-tile{display:flex;flex-direction:column}
+.hero2 h1{font-size:clamp(1.8rem,3.8vw,2.9rem)!important;line-height:1.5!important}
+.hero2 p{font-size:1.08rem;max-width:620px!important}
+.vp-card{display:flex;flex-direction:column}.vp-card .btn{margin-top:auto;align-self:flex-start}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.rv-in{opacity:1;transform:none}
+@media (max-width:720px){#homeSubj{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:18px}}
+.hero2 h1{text-wrap:balance}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -4570,7 +4588,7 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
   <footer class="site-footer">
     <div class="wrap footer-row">
       <div>
-        <p class="footer-tagline">حراء: دروس المنهج الإماراتي، جاهزة للصف والبيت.</p>
+        <p class="footer-tagline">منصة حراء التعليمية: رفيقك الأمثل للتميز الأكاديمي</p>
         <p class="muted">التربية الإسلامية واللغة العربية والدراسات الاجتماعية، من الصف الأول إلى الصف الثاني عشر.</p>
       </div>
       <div class="footer-side">
@@ -10771,122 +10789,144 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   /* ---------- pages ---------- */
   async function pageHome() {
     setNav("");
-    const who = [
-      ["للطالب: تفهم ثم تتدرّب", "شرح واضح لكل درس، ثم ملخص ولعبة واختبار قصير. وقبل الامتحان اختبار تجريبي يريك درجتك المتوقعة وما تراجعه.", "#/try", "جرّب الدرس الأول"],
-      ["للمعلّم: حصّتك جاهزة", "تدخل الصف وورقتك مطبوعة وعرضك على السبورة، وتخرج وأنت تعرف أيّ فكرة تعيدها غدًا.", state.session ? "#/tests/new" : "#/signup?as=teacher", "افتح حساب المعلّم"],
-      ["للأهل: تعرف أين وصل ابنك", "ترى ما درسه هذا الأسبوع، وأين تعثّر، ومعه سؤال واحد تبدأ به الحديث معه.", state.session ? "#/my" : "#/signup?as=parent", "تابع ابنك"],
-      ["للمدرسة: كل شيء موثّق", "منهج الإمارات كاملًا بمسارَيه، واختبارات معيارية ثلاث مرات في العام، وتقرير لكل فصل.", "#/pricing?for=school", "اطلب عرضًا لمدرستك"]
-    ];
-    h(`<div class="mk">
-    <section class="mk-hero">
-      <div>
-        <div class="mk-rub">أوّل الطريق</div>
-        <h1 class="no-brand">في حراء نزلت <em>«اقرأ»</em>. <br>ومن هنا نبدأ.</h1>
-        <p class="mk-lead">التربية الإسلامية واللغة العربية والدراسات الاجتماعية، من الصف الأول إلى الثاني عشر. كل درس على كتاب الوزارة، ومعه ما يحتاجه الصف: ورقة عمل، وعرض، وسؤال يبيّن أين توقّف الفهم.</p>
-        <div class="mk-cta"><a class="mk-b" href="#/try">افتح أوّل درس</a><a class="mk-l" href="#/grades">تصفّح فهرس الصفوف</a></div>
-      </div>
-      <figure class="mk-arch no-tr">
-        <svg class="mk-ayah" viewBox="0 0 400 540" role="img" aria-label="قوس يطلّ على جبل النور عند الفجر، وفيه الآية الأولى من سورة العلق">
-          <defs>
-            <clipPath id="mkA"><path d="M14 540V210C14 96 110 28 200 10c90 18 186 86 186 200v330z"/></clipPath>
-            <linearGradient id="mkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1B33"/><stop offset=".55" stop-color="#143463"/><stop offset=".8" stop-color="#8C6A3A"/><stop offset="1" stop-color="#E9C77B"/></linearGradient>
-            <pattern id="mkSt" width="40" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#E3C580" stroke-width=".8" opacity=".22"><path d="M20 4l16 16-16 16L4 20z"/><path d="M8.7 8.7h22.6v22.6H8.7z"/></g></pattern>
-          </defs>
-          <g clip-path="url(#mkA)">
-            <rect width="400" height="540" fill="url(#mkSky)"/>
-            <rect width="400" height="330" fill="url(#mkSt)"/>
-            <circle cx="292" cy="128" r="15" fill="#F3DDA3"/><circle cx="299" cy="122" r="13.5" fill="#0D2242"/>
-            <g fill="#F3DDA3"><circle cx="110" cy="150" r="1.8"/><circle cx="150" cy="96" r="1.4"/><circle cx="238" cy="78" r="1.6"/><circle cx="330" cy="200" r="1.5"/><circle cx="76" cy="236" r="1.3"/><circle cx="200" cy="130" r="1.2"/><circle cx="262" cy="170" r="1.1"/></g>
-            <path d="M0 540V455l52-40 34 18 58-78 30 26 34-52 46 60 40-22 54 58 52-30v145z" fill="#0A1B33"/>
-            <path d="M144 355l30 26 34-52" fill="none" stroke="#E3C580" stroke-width="1.2" opacity=".6"/>
-            <text x="200" y="232" text-anchor="middle" font-size="46" fill="#F3DDA3">ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ</text>
-            <text x="200" y="296" text-anchor="middle" font-size="46" fill="#F3DDA3">ٱلَّذِي خَلَقَ</text>
-          </g>
-          <path d="M14 540V210C14 96 110 28 200 10c90 18 186 86 186 200v330" fill="none" stroke="#0F2747" stroke-width="3"/>
-          <path d="M24 540V212C24 104 114 40 200 22c86 18 176 82 176 190v328" fill="none" stroke="#B98A2C" stroke-width="1.2"/>
-        </svg>
-        <figcaption>سورة العلق، الآية ١</figcaption>
-      </figure>
-    </section>
-
-    <div class="mk-band" aria-hidden="true"></div>
-
-    <section class="mk-spread mk-wide">
-      <div class="mk-steps">
-        <div class="mk-rub">كيف نُعدّ الدرس</div>
-        <h2>أربع خطوات قبل أن يصل الدرس إليك.</h2>
-        <div class="mk-4">
-        <p><b>من الكتاب.</b> نبدأ من كتاب الوزارة بترتيبه وكلماته، فلا يجد الطالب في الاختبار كلمة لم يرها عندنا.</p>
-        <p><b>بالمصدر.</b> الآية بالرسم العثماني، والحديث من مصدره مع درجته.</p>
-        <p><b>للصف.</b> نشاط قصير، وورقة تُطبع بالأبيض والأسود، وعرض يبدأ بسؤال وينتهي ببطاقة خروج.</p>
-        <p><b>ثم نصحّح.</b> عند كل معلّم زرّ «أبلغ عن خطأ». نقرأ كل بلاغ ونصحّح.</p>
+    h(`
+    <section class="hero2">
+      <svg class="h2-art h2-left" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M0 200 C40 200 46 198 52 196"/>
+            <path d="M52 196 L58 70 Q60 52 70 56 L72 70 L66 198"/><path d="M58 70 L72 70"/><path d="M60 88 L70 88"/>
+            <path d="M66 198 C90 204 96 150 110 150"/>
+            <path d="M110 150 L150 92 L232 122 L196 196 Z"/><path d="M150 92 L156 82 L238 112 L232 122"/><path d="M166 112 L214 130 M160 126 L206 144 M156 140 L196 156"/><path d="M118 152 L120 160 M126 140 L130 146 M134 128 L138 134"/>
+            <path d="M196 196 C214 210 232 206 244 190"/>
+            <path d="M244 190 L282 108 L294 112 L258 196 L244 200 Z"/><path d="M282 108 L292 92 L294 112"/><path d="M262 150 L276 120"/>
+            <path d="M258 196 C280 214 300 196 320 186"/>
+            <path d="M320 186 C320 150 338 136 352 136 C368 136 384 150 384 172 C384 194 366 204 352 204 C336 204 320 196 320 186 Z"/><path d="M332 152 C342 160 350 150 360 158 C366 164 374 160 380 166"/><path d="M326 178 C338 174 346 186 360 180"/><path d="M352 136 L352 120 M344 120 L360 120"/><path d="M352 204 L352 216 M336 218 L368 218"/>
+            <path d="M368 218 C392 226 402 214 418 208"/>
+            <path d="M418 208 L418 156 Q418 136 444 136 Q470 136 470 156 L470 208 Z"/><path d="M432 136 Q432 120 444 120 Q456 120 456 136"/><path d="M424 172 L464 172 L464 196 L424 196 Z"/><path d="M444 172 L444 182"/>
+            <path d="M470 208 C490 220 500 206 520 204"/>
+            <path d="M520 204 C540 196 580 196 610 206 L610 220 C580 210 540 210 520 218 Z"/><path d="M520 204 L522 192 C546 184 584 186 612 194 L610 206"/><path d="M524 190 L526 180 C550 172 586 174 612 182 L612 194"/><path d="M540 214 L600 214"/>
+            <path d="M612 206 C640 200 660 214 700 230"/>
+          </svg>
+      <svg class="h2-art h2-right" viewBox="0 0 230 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M46 186 C80 176 140 176 174 186 L174 200 C140 190 80 190 46 200 Z"/><path d="M50 188 L170 188"/>
+            <path d="M54 172 C86 164 136 164 168 172 L168 184 C136 176 86 176 54 184"/><path d="M58 178 L164 178"/>
+            <path d="M60 158 C90 150 132 150 162 158 L162 170 C132 162 90 162 60 170"/>
+            <path d="M74 150 L74 120 C96 112 126 112 148 120 L148 150"/>
+            <path d="M60 116 L111 96 L162 116 L111 136 Z"/><path d="M111 116 L146 126 L146 150"/><path d="M146 150 C142 156 150 160 148 166 M146 150 C150 156 144 160 146 168"/>
+            <path d="M40 210 C60 200 80 206 92 214 C104 222 120 216 132 206"/><path d="M40 210 L32 222 M44 212 L40 226"/>
+            <path d="M174 196 C196 196 212 194 230 192"/>
+          </svg>
+      <div class="hero2-in">
+        <h1>لمعلمك <em class="hl hl-a">وقتٌ أكثر</em>، ولك <em class="hl hl-b">درجةٌ أعلى</em>، ولأهلك <em class="hl hl-c">طمأنينة</em>.</h1>
+        <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>
+        <div class="hero2-actions">
+          <a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a>
+          <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>
         </div>
       </div>
     </section>
 
-    <section class="mk-spread">
-      <div>
-        <div class="mk-rub">الدرس وما حوله</div>
-        <h2>الدرس في الوسط، وحوله كل ما يخدمه.</h2>
-        <div class="mk-page">
-          <div class="mk-sides">
-            <div><b>ورقة العمل</b><span>صفحة واحدة للطباعة، ومفتاحها عند المعلّم وحده.</span></div>
-            <div><b>نشاط الصف</b><span>لعبة أو حوار بخطوات سهلة على أيّ معلّم.</span></div>
-            <div><b>عرض المعلّم</b><span>شرائح للسبورة، جاهزة من الليلة السابقة.</span></div>
-          </div>
-          <div class="mk-matn no-tr">
-            <span class="mk-t">الصف الخامس · الفصل الأول</span>
-            <h3>أوّل ما نزل من القرآن</h3>
-            <div class="mk-ayah">ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ</div>
-            <span class="mk-ref">العلق: ١</span>
-            <p>أوّل كلمة نزلت من القرآن فعلُ أمر: «اقرأ». فبالقراءة يبدأ العلم، وباسم الله تبدأ القراءة.</p>
-          </div>
-          <div class="mk-sides">
-            <div><b>الاختبار القصير</b><span>يرى الطالب لماذا أخطأ، لا أنه أخطأ فقط.</span></div>
-            <div><b>رسالة وليّ الأمر</b><span>ماذا تعلّم ابنك اليوم، وسؤال تسأله إيّاه.</span></div>
-            <div><b>تحليل للمعلّم</b><span>أيّ فكرة تُعاد غدًا، ومَن يحتاج إلى مساعدة.</span></div>
-          </div>
-        </div>
+    <section class="section vp-sec"><div class="wrap"><div class="vp-grid vp4">
+      <div class="vp-card s"><span class="vp-ic">${icon.chart}</span><h3>للطالب: افهم أكثر، واحصل على درجة أعلى</h3><p>كل درس بشرح واضح يغنيك عن الكتاب، وملخص ولعبة، واختبار تجريبي يعطيك درجتك المتوقعة وخطة مراجعة، وتحدّيات ونقاط وأوسمة تجعل المذاكرة متعة.</p>
+        <a class="btn btn-dawn btn-small" href="#/try">جرّب الدرس الأول مجانًا</a></div>
+      <div class="vp-card p"><span class="vp-ic">${icon.home}</span><h3>لولي الأمر: كن قريبًا من تعلّم ابنك</h3><p>اشترك في صف ابنك أو أكثر حسب أبنائك، وتابع كل يوم ما تعلّمه ونتائجه وحفظه للقرآن، واعرف بالضبط أين يحتاج مساعدتك، دون أن تكون خبيرًا في المنهج.</p>
+        <a class="btn btn-ghost btn-small" href="${state.session ? "#/my" : "#/signup?as=parent"}">سجّل وتابع أبناءك</a></div>
+      <div class="vp-card t"><span class="vp-ic">${icon.doc}</span><h3>للمعلم: حصة جاهزة ووقت أكثر</h3><p>عروض تفاعلية وأوراق عمل ومهام مجموعات لكل درس تتيحها لطلابك متى شئت، واختبارات تبنيها في دقائق وتُصحَّح وحدها، وتحليل يخبرك أيّ فكرة تعيد شرحها.</p>
+        <a class="btn btn-primary btn-small" href="${state.session ? "#/tests/new" : "#/signup?as=teacher"}">ابدأ كمعلم</a></div>
+      <div class="vp-card m"><span class="vp-ic">${icon.school}</span><h3>للمدرسة: دليل جاهز للرقابة</h3><p>منهج الإمارات درسًا بدرس للصفوف 1–12، ومساران للناطقين وغير الناطقين، واختبارات معيارية ثلاث مرات في العام، وتقارير نمو لكل طالب وفصل، وربط بالهوية الوطنية في كل درس.</p>
+        <a class="btn btn-ghost btn-small" href="#/pricing?for=school">اطلب عرضًا لمدرستك</a></div>
+    </div></div></section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2><p>بلا بطاقة دفع، وبلا انتظار.</p></div>
+        <ol class="steps3">
+          <li><span>1</span><h3>اختر صفك</h3><p>من الصف الأول إلى الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>
+          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>
+          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>
+        </ol>
+        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a></p>
       </div>
-      <aside class="mk-note"><b>على الهامش</b>لكل صف مساران: للناطقين بالعربية، ولغير الناطقين بها. والمعيار واحد.</aside>
     </section>
 
-    <section class="mk-spread">
-      <div>
-        <div class="mk-rub">فهرس الصفوف</div>
-        <h2>اثنا عشر صفًّا في ثلاث حلقات.</h2>
-        <div class="mk-tabs" role="group" aria-label="المادة" id="homeSubj">${listedSubjects().map((k, i) =>
+    <section class="section">
+      <div class="wrap">
+        <div class="stats4" id="homeStats">
+          <div><b data-st="lessons">756</b><span>درسًا جاهزًا</span></div>
+          <div><b data-st="questions">15,000+</b><span>سؤال تدريب واختبار</span></div>
+          <div><b data-st="grades">12</b><span>صفًّا دراسيًّا</span></div>
+          <div><b>2</b><span>مساران: الناطقون وغير الناطقين</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><h2>لماذا حراء؟</h2></div>
+        <div class="why4">
+          <div>${icon.flag}<h3>منهج الإمارات نفسه</h3><p>دروس مبنية على كتب وزارة التربية والتعليم ونواتج الإطار الوطني، درسًا بدرس.</p></div>
+          <div>${icon.users}<h3>مساران في منصة واحدة</h3><p>محتوى للناطقين بالعربية وآخر لغير الناطقين بها، يُقاسان على المعايير نفسها.</p></div>
+          <div>${icon.school}<h3>الهوية الوطنية في كل درس</h3><p>كل درس مربوط بقيمة من قيم الهوية الوطنية الإماراتية، كما تطلب الرقابة المدرسية.</p></div>
+          <div>${icon.chart}<h3>تقييم يقول أين نساعد</h3><p>اختبارات معيارية ثلاث مرات في العام مع التسميع، وتقارير تبيّن المجال الذي يحتاج دعمًا.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>المواد والصفوف</h2>
+          <p>لكل صف مساران: للناطقين بالعربية، ولغير الناطقين بها.</p>
+        </div>
+        <div class="seg" role="group" aria-label="المادة" id="homeSubj" style="margin-bottom:28px">${listedSubjects().map((k, i) =>
           `<button type="button" data-subj="${k}" aria-pressed="${i === 0}">${SUBJECTS[k].name}</button>`).join("")}</div>
         <div id="ladder" class="loading">جارٍ التحميل…</div>
       </div>
-      <aside class="mk-note" id="homeStats"><b>على الهامش</b>الدرس الأول في كل صف مفتوح، بلا بطاقة دفع.
-        <span class="mk-nums"><span><i data-st="lessons">756</i> درسًا جاهزًا</span><span><i data-st="questions">15,000+</i> سؤال تدريب واختبار</span></span></aside>
     </section>
-
-    <section class="mk-spread mk-wide">
-      <div>
-        <div class="mk-rub">لمن حراء</div>
-        <div class="mk-who">${who.map((w) => `<div><h3>${w[0]}</h3><p>${w[1]}</p><a href="${w[2]}">${w[3]}</a></div>`).join("")}</div>
-      </div>
-    </section>
-
-    <section class="mk-voices" id="mkVoices" hidden>
+    <section class="mk-voices" id="mkVoices" hidden><div class="wrap">
       <div class="mk-rub no-brand">أصداء حراء</div>
       <h2>ما وصلنا من الصفوف والبيوت.</h2>
       <div class="mk-vg" id="mkVoicesGrid"></div>
-    </section>
+    </div></section>
 
     <section class="mk-partners" id="mkPartners" hidden>
       <div class="mk-rub">شركاء التميّز</div>
       <h2>مدارس اختارت الإتقان.</h2>
       <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>
       <a class="mk-join" href="#/pricing?for=school">كن شريك تميّز</a>
-    </section>
+    </section>`);
 
-    <div class="mk-band mk-band-end" aria-hidden="true"></div>
-    </div>`);
-
+    const AUD = {
+      student: [
+        ["chart", "اعرف درجتك قبل الامتحان", "اختبار تجريبي يحاكي امتحان المدرسة، يعطيك درجتك المتوقعة والدروس التي ترفعها، وخطة مراجعة لأسبوع."],
+        ["users", "تعلّم وأنت تلعب", "تحدٍّ مباشر في الصف، وتحدّيات مع أصدقائك، ودوري بين الفصول، ونقاط وأوسمة وسلسلة أيام."],
+        ["book", "القرآن معك", "احفظ أي سورة مع الترجمة والنطق والاستماع، وتعود إليك للمراجعة قبل أن تنساها."]
+      ],
+      teacher: [
+        ["doc", "اختبار في دقائق", "اختر من بنك الأسئلة حسب الدرس ومستوى سولو أو اكتب أسئلتك، وأسنده لفصولك، ويُصحَّح تلقائيًّا مع نسخة ورقية بنموذجين."],
+        ["users", "تعرف من يحتاج ماذا", "تحليل لكل سؤال، وخريطة إتقان لكل فصل، واختبارات معيارية ثلاث مرات في العام مع التسميع."],
+        ["flag", "حصة جاهزة", "عروض تفاعلية وأوراق عمل وتذاكر خروج وربط بالهوية الوطنية لكل درس، مرتبطة بنواتج الإطار الوطني."]
+      ],
+      school: [
+        ["school", "دليل جاهز للرقابة", "نتائج معيارية موحّدة لكل الصفوف، ونمو موثّق من بداية العام إلى نهايته."],
+        ["chart", "تقارير تُقرأ في دقيقة", "يرى المدير مستوى كل صف وفصل والمجالات الأضعف، ويعتمد الكتب والأنشطة قبل وصولها إلى الطلاب."],
+        ["users", "مساران في منصة واحدة", "الناطقون بالعربية وغير الناطقين يُقاسون على المعايير نفسها، بمحتوى يناسب كل مسار."]
+      ],
+      parent: [
+        ["home", "ماذا تعلّم ابني اليوم؟", "ترى الدرس والواجب ونتيجته أولًا بأول، وما يحتاج ابنك إلى مراجعته."],
+        ["path", "كيف أساعده؟", "بصمة المتعلم بعد كل اختبار معياري تخبرك بالمجال الذي يحتاج دعمك، مع الدرس المرتبط به."],
+        ["book", "القرآن والقراءة في البيت", "تتابع حفظه وتسميعه وكتاب الفصل، وأوسمة معلمه وإنجازاته."]
+      ]
+    };
+    const panel = document.getElementById("audPanel");
     sb.rpc("public_stats").then(({ data }) => { if (!data) return; const f = (n) => Number(n).toLocaleString("en"); document.querySelectorAll("#homeStats [data-st]").forEach((b) => { const v = data[b.dataset.st]; if (v) b.textContent = b.dataset.st === "questions" ? f(Math.floor(v / 1000) * 1000) + "+" : f(v); }); });
+    const showAud = (k) => { if (!panel) return;
+      panel.innerHTML = `<div class="aud-panel">${AUD[k].map(([ic, t, d]) =>
+        `<div class="aud-point"><h3>${icon[ic]}${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>`;
+      translateTree(panel); arabicDir(panel);
+      document.querySelectorAll(".aud-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aud === k)));
+    };
+    document.querySelectorAll(".aud-tab").forEach((b) => b.addEventListener("click", () => showAud(b.dataset.aud)));
+    if (panel) showAud("student");
 
     // «أصداء حراء» و«شركاء التميّز»: يظهران فقط حين توجد آراء وشعارات حقيقية معتمدة (visible) في قاعدة البيانات
     const okLogo = (u) => /^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u || "");
@@ -10905,17 +10945,18 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     }, () => {});
 
     const lad = document.getElementById("ladder");
-    const homeIndex = (ready, subject) => `<div class="mk-cols">${stageGroups().map((s) => `<div><h4>${s.title}</h4>${s.years.map((y) =>
-      `<a class="mk-row ${ready[y] ? "" : "soon"}" href="#/year/${y}?subject=${subject}"><span>الصف ${ORD_GRADE[y] || y}</span><i></i><small>${ready[y] ? "متاح" : "قيد الإعداد"}</small></a>`).join("")}</div>`).join("")}</div>`;
     const loadLadder = async (subject) => {
       document.querySelectorAll("#homeSubj button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.subj === subject)));
       const ready = await readyYears(subject);
       lad.classList.remove("loading");
-      lad.innerHTML = homeIndex(ready, subject);
-      translateTree(lad);
+      lad.innerHTML = gradeLadder(ready, subject);
     };
     document.querySelectorAll("#homeSubj button").forEach((b) => b.addEventListener("click", () => loadLadder(b.dataset.subj)));
     loadLadder("islamic");
+    try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { threshold: .12 });
+      document.querySelectorAll("#main .vp-card, #main .steps3 li, #main .stats4 > div, #main .why4 > div").forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+    } } catch (e) {}
   }
 
   async function pageGrades(params) {
