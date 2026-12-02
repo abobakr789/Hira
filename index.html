@@ -15158,7 +15158,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <h1>إدارة المحتوى</h1>
       ${ED ? `<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE", { day: "numeric", month: "long" })}</p>
       <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>` : `<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>
-      <div id="edBox"></div>`}
+      <div id="edBox"></div><div id="bkBox"></div>`}
       ${ED ? "" : '<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}
     </div></section>
     <section class="section" style="padding-top:34px"><div class="wrap">
@@ -15210,6 +15210,14 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       e.preventDefault();
       location.hash = `#/admin?subject=${document.getElementById("fs").value}&year=${document.getElementById("fy").value}&track=${document.getElementById("ft").value}`;
     };
+    const bkBox = document.getElementById("bkBox");
+    if (bkBox) sb.rpc("backup_status").then(({ data: b }) => {
+      if (!b) return;
+      const gb = (n) => (Number(n || 0) / 1073741824).toFixed(2), last = b.last || {}, bad = ["error", "cap", "config"].includes(last.status);
+      const ago = b.last_ok ? Math.round((Date.now() - new Date(b.last_ok)) / 3600000) : null;
+      const warn = bad || Number(b.bytes) > 7 * 1073741824 || ago === null || ago > 26;
+      bkBox.innerHTML = `<p class="pill ${warn ? "warn" : ""}" style="display:inline-block;margin:6px 0">النسخة الاحتياطية (R2): ${b.files} ملفًّا · ${gb(b.bytes)} من 9 جيجا${b.pending ? " · " + b.pending + " بانتظار النسخ" : ""} · آخر نسخ ناجح ${ago === null ? "لم يحدث بعد" : ago < 1 ? "منذ أقل من ساعة" : "منذ " + ago + " ساعة"}${last.note ? " · " + esc(last.note) : ""}</p>`;
+    }, () => {});
     const edBox = document.getElementById("edBox");
     if (edBox) {
       const drawEd = async () => {
