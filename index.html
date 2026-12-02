@@ -8221,6 +8221,7 @@ window.HiraArcade = (function () {
   async function gradeAccess(year, subjectId = 1) {
     if (!state.session) return "anon";
     if (isStaff()) return "staff";
+    if (isEditor()) return "grant";
     const me = state.session.user.id;
     if (isStudent() && state.myGrades && state.myGrades.includes(Number(year)) && !state.independent) return "class";
     if (state.independent && state.plan && (state.plan.subjects || []).includes(subjectId) && (isParent() || (state.myGrades || []).includes(Number(year)))) return "grant";
@@ -26621,7 +26622,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     try {
       maintBar();
       if (p0 === "maint" || (state.maint && !isRealSuper() && !isEditor() && !["login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0))) return pageMaint();
-      if (isEditor() && !["admin", "lesson", "login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0)) { location.hash = "#/admin"; return; }
+      if (isEditor() && !["admin", "lesson", "year", "login", "mfa", "security", "reset", "privacy", "terms", "contact"].includes(p0)) { location.hash = "#/admin"; return; }
       if (state.needMfa && !["mfa", "privacy", "terms"].includes(p0)) { location.hash = "#/mfa"; return; }
       if (state.mfaRequired && !["security", "privacy", "terms"].includes(p0)) { location.hash = "#/security"; return; }
       if (state.mfaDue && !state.hasMfa && !state.mfaRequired && !sessionStorage.getItem("hira-mfa-nag")) { try { sessionStorage.setItem("hira-mfa-nag", "1"); } catch (e) {} const dl = Math.max(1, Math.ceil((+state.mfaDue - Date.now()) / 864e5)); setTimeout(() => toast(`🔒 فعّل التحقق بخطوتين لحساب الإدارة خلال ${dl} يومًا، وإلا توقفت صلاحيات الإدارة حتى تفعّله. من اسمك في أعلى الصفحة.`), 1200); }
