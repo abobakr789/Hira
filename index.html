@@ -3711,6 +3711,31 @@ dialog.obs-dlg{width:min(860px,100% - 24px)}
   .sc-wheel-sec{margin:10px 10px;padding:44px 0}.sc-segtx{font-size:19px}
 }
 @media (prefers-reduced-motion: reduce){.sc-card{transition:none}}
+/* v226 — ألوان هادئة داخل المواد: لوحات الحلقات، رأس المادة، خطوات الدرس، صفحة الصف */
+.stage{border-radius:26px;padding:22px 22px 24px;margin-bottom:18px}
+.stage.st1{background:var(--hx3)}.stage.st2{background:var(--hx1)}.stage.st3{background:var(--hx2)}
+.stage .stage-title{margin-bottom:14px}
+.stage .stage-title h3{color:var(--hx-ink)}
+.stage .grade-tile{background:var(--paper);border-color:transparent;box-shadow:0 10px 24px -18px rgba(16,42,76,.45);transition:transform .2s,box-shadow .2s}
+.stage .grade-tile:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(16,42,76,.5)}
+html[data-subj] .page-head{background:linear-gradient(180deg,var(--hira-soft),var(--paper));position:relative;overflow:hidden}
+html[data-subj] .page-head::before{content:"";position:absolute;top:0;inset-inline-end:0;width:130px;height:130px;background:var(--dawn);border-end-start-radius:130px;opacity:.85}
+html[data-subj] .page-head>.wrap{position:relative;z-index:1}
+.sj-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sj-steps li{border-radius:24px;padding:24px;position:relative}
+.sj-steps li.k1{background:var(--hx1)}.sj-steps li.k2{background:var(--hx4)}.sj-steps li.k3{background:var(--hx3)}
+.sj-steps span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--hira);font-weight:800;margin-bottom:10px;box-shadow:0 6px 14px -8px rgba(16,42,76,.4)}
+.sj-steps b{display:block;font-size:1.2rem;color:var(--hx-ink)}
+.sj-steps p{margin:4px 0 0;color:var(--ink);opacity:.8}
+html[data-subj] .hx-cta{background:var(--hira-deep)}
+.gate-in.free-gate{border:0;background:var(--hx3);border-radius:24px;padding:20px 22px;position:relative;overflow:hidden}
+.gate-in.free-gate::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:70px;height:70px;background:var(--dawn);border-start-start-radius:70px;opacity:.55}
+.gate-in.free-gate>*{position:relative;z-index:1}
+html[data-subj] .side-card{background:var(--hira-soft);border-radius:24px}
+html[data-subj] .unit-head{border-bottom:0;background:var(--hira-soft);border-radius:16px;padding:12px 16px;align-items:center;margin-bottom:8px}
+html[data-subj] .unit-head .n{display:grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--hira);font-size:1.2rem;box-shadow:0 6px 14px -8px rgba(16,42,76,.35)}
+@media(max-width:860px){.sj-steps{grid-template-columns:1fr}.stage{padding:16px 14px 18px;border-radius:20px}html[data-subj] .page-head::before{width:80px;height:80px}}
+@media (prefers-reduced-motion: reduce){.stage .grade-tile{transition:none}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -7644,6 +7669,15 @@ window.HiraArcade = (function () {
     "اختبارات معيارية ثلاث مرات في العام مع التسميع، وتقارير تبيّن المجال الذي يحتاج دعمًا.": "Benchmarks three times a year with recitation, and reports showing which domain needs support.",
     "كيف نعمل": "How it works",
     "المزيد": "More",
+    "كل درس في ثلاث خطوات": "Every lesson in three steps",
+    "أتعلّم": "Learn",
+    "أتدرّب": "Practise",
+    "أتحقّق": "Check",
+    "الشرائح، ونص الكتاب، والفيديو.": "Slides, the textbook text and video.",
+    "البطاقات التعليمية، وأوراق العمل، والألعاب.": "Flashcards, worksheets and games.",
+    "بطاقة الخروج، وأسئلة تقول له أين وصل.": "An exit card and questions that show where they stand.",
+    "الدرس الأول من كل صف مجاني": "The first lesson of every grade is free",
+    "اختر صفك وجرّب درسًا كاملًا بشرائحه وأوراقه وألعابه، بلا بطاقة دفع.": "Choose your grade and try a full lesson with its slides, worksheets and games, no card needed.",
     "لكلٍّ مكانه في حراء": "There's a place for everyone in Hiraa",
     "اختر من أنت، وانظر ماذا ينتظرك.": "Choose who you are and see what awaits you.",
     "أولياء الأمور": "Parents",
@@ -11262,7 +11296,19 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         ["🏛️", "#/year/11?subject=arabic&track=alevel", "A Level Arabic", "9AA0", "الصفان 11–12 · الترجمة والقراءة والمقال الأدبي والبحث · امتحانات تجريبية بسلّم <bdi dir=\"ltr\">A*–E</bdi>"]
       ].map((q) => `<a class="ig-promo" href="${q[1]}"><span>${q[0]}</span><div><b dir="ltr">${q[2]} <small class="ar-q-code">Pearson Edexcel ${q[3]}</small></b><small>${q[4]}</small></div><span class="btn btn-dawn btn-small">افتح</span></a>`).join("")}</div></section>`}
       ${subject !== "islamic" ? "" : `<section class="section"><div class="wrap"><a class="ig-promo" href="#/igcse" dir="ltr"><span>🎓</span><div><b>IGCSE Islamic Studies — in English</b><small>Pearson Edexcel 4IS1 · 27 topics · slides, worksheets, set passages · mock papers marked instantly</small></div><span class="btn btn-dawn btn-small">Open</span></a></div></section>`}
-      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>`);
+      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>
+      <section class="section sj-how"><div class="wrap">
+        <div class="section-head"><h2>كل درس في ثلاث خطوات</h2><p>هكذا يسير الطالب في كل درس من دروس ${SUBJECTS[subject].name}.</p></div>
+        <ol class="sj-steps">
+          <li class="k1"><span>1</span><b>أتعلّم</b><p>الشرائح، ونص الكتاب، والفيديو.</p></li>
+          <li class="k2"><span>2</span><b>أتدرّب</b><p>البطاقات التعليمية، وأوراق العمل، والألعاب.</p></li>
+          <li class="k3"><span>3</span><b>أتحقّق</b><p>بطاقة الخروج، وأسئلة تقول له أين وصل.</p></li>
+        </ol>
+      </div></section>
+      <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta">
+        <div><h2>الدرس الأول من كل صف مجاني</h2><p>اختر صفك وجرّب درسًا كاملًا بشرائحه وأوراقه وألعابه، بلا بطاقة دفع.</p></div>
+        <a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a>
+      </div></div></section>`);
     const ready = await readyYears(subject);
     document.getElementById("ladder").innerHTML = gradeLadder(ready, subject);
   }
