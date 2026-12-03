@@ -3802,6 +3802,8 @@ html[data-subj] .unit-head .n{display:grid;place-items:center;min-width:38px;hei
 .hp-shl{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
 .hp-pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 14px}
 .hp-pts div{display:grid;gap:4px;background:var(--paper);border:1px solid #E9DBB4;border-radius:14px;padding:12px}.hp-pts span{font-size:1.6rem}.hp-pts b{font-family:var(--font-brand);font-size:1.05rem}.hp-pts small{color:var(--muted);line-height:1.6}
+.pk-days{display:flex;gap:6px;flex-wrap:wrap}.pk-days span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EEE6D2;color:#5B6270;font-weight:700;font-size:.85rem}.pk-days span.on{background:#0F7A55;color:#fff}
+.kid-card .hp-mini p,.kid-card .hp-mini .week-help{font-size:.95rem;line-height:1.7;color:inherit;margin:0}.kid-card .hp-mini h3{font-size:1.05rem}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -17295,6 +17297,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-rec" data-kid-rec="${k.id}"></div>
           <h3>${en ? "Lessons opened this week" : "دروس فتحها هذا الأسبوع"} (${kViews.length})</h3>
           ${kViews.length ? `<ul class="kid-list">${kViews.slice(0, 8).map((v) => `<li><a href="#/lesson/${esc(v.lessons.code)}">${esc(en && v.lessons.title_en ? v.lessons.title_en : v.lessons.title_ar)}</a></li>`).join("")}</ul>` : `<p class="muted">${en ? "No lessons opened this week." : "لم يفتح دروسًا هذا الأسبوع."}</p>`}
@@ -17306,6 +17309,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-read]").forEach((b) => mdrKidRead(b, b.dataset.kidRead, b.dataset.kname, +b.dataset.kg, b.dataset.ktr));
     main.querySelectorAll("[data-kid-rec]").forEach((b) => rtKidBox(b, b.dataset.kidRec));
     main.querySelectorAll("[data-kid-hp]").forEach((b) => hpKidBox(b, b.dataset.kidHp, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-prep]").forEach((b) => prepKidBox(b, b.dataset.kidPrep, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
       const kid = box.dataset.kidWeek, name = box.dataset.kname;
@@ -21788,9 +21792,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     loading();
     const en = state.myTrack === "non_native" || LANG === "en", T2 = (ar, e) => (en ? e : ar);
     const g = myGradeNow() || 7, term = +(params.get("term") || bookTermNow()), N = prepN(g);
+    if (!(await hpSubOk(state.session.user.id))) return prepPaywall(en);
     const { data: runs } = await sb.from("prep_runs").select("*").eq("student_id", state.session.user.id).order("created_at", { ascending: false }).limit(8);
     const last = (runs || []).find((r) => r.term === term);
-    const plan = (() => { try { return JSON.parse(localStorage.getItem("hiraa.prep." + (last ? last.id : "")) || "null"); } catch (e) { return null; } })();
+    /* الخطة محفوظة في الحساب (يراها ولي الأمر)، وما بقي على هذا الجهاز من قبل يُنقل إليها */
+    const { data: pp } = last ? await sb.from("prep_plans").select("days").eq("run_id", last.id).maybeSingle() : { data: null };
+    const plan = (pp && pp.days) || (() => { try { return JSON.parse(localStorage.getItem("hiraa.prep." + (last ? last.id : "")) || "null"); } catch (e) { return null; } })();
     h(`<section class="page-head prep-head"><div class="wrap">${isStudent() ? testsTabs("prep") : ""}<h1>🎯 ${T2("استعد للامتحان واعرف درجتك", "Prepare for your exam and know your grade")}</h1>
       <p class="muted">${T2("اختبار تجريبي يحاكي امتحان نهاية الفصل، تخرج منه بدرجتك المتوقعة والدروس التي لو راجعتها ترتفع درجتك، وخطة مراجعة لأسبوع مبنية على أخطائك أنت.", "A mock exam like your end-of-term exam: get your predicted grade, the lessons that would raise it, and a one-week revision plan built on your own mistakes.")}</p>
       <div class="seg prep-terms">${[1, 2, 3].map((t) => `<a href="#/prep?term=${t}" class="${t === term ? "on" : ""}">${T2("الفصل", "Term")} ${t}</a>`).join("")}</div></div></section>
@@ -21810,13 +21817,61 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const pct = Math.round((run.score / run.max_score) * 100), after = Math.min(100, Math.round(((run.score + gain * 0.8) / run.max_score) * 100));
     return { rows, top, pct, after };
   }
+  /* دروس هذا الفصل التي أخطأ فيها الطالب في اختبارات الدروس (أقل من 70%)، الأضعف أولًا */
+  async function prepWeakQuizzes(run, skip) {
+    const { data } = await sb.from("attempts").select("score, max_score, assessments!inner(kind, subject_id, term, lesson_id)").eq("student_id", run.student_id).not("submitted_at", "is", null)
+      .eq("assessments.kind", "lesson_quiz").eq("assessments.subject_id", 1).eq("assessments.term", run.term).limit(300);
+    const best = {}; (data || []).forEach((a) => { const l = a.assessments && a.assessments.lesson_id; if (!l || !a.max_score) return; best[l] = Math.max(best[l] || 0, a.score / a.max_score); });
+    return Object.entries(best).filter(([id, v]) => v < 0.7 && !(skip || []).includes(id)).sort((a, b) => a[1] - b[1]).map(([id]) => id);
+  }
+  function prepPaywall(en) {
+    const T2 = (ar, e) => (en ? e : ar);
+    h(`<section class="page-head prep-head"><div class="wrap">${isStudent() ? testsTabs("prep") : ""}<h1>🎯 ${T2("استعد للامتحان واعرف درجتك", "Prepare for your exam and know your grade")}</h1></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T2("الاستعداد للامتحان ضمن اشتراك حراء", "Exam preparation is part of the Hiraa subscription")}</h2>
+        <div class="hp-pts">${[["🎯", T2("اختبار تجريبي يحاكي الامتحان", "A mock exam like the real one"), T2("تخرج منه بدرجتك المتوقعة في التربية الإسلامية.", "You leave with your predicted grade in Islamic Education.")],
+          ["🚀", T2("الدروس التي ترفع درجتك", "The lessons that raise your grade"), T2("من أخطائك في الاختبار التجريبي وفي اختبارات الدروس.", "From your mistakes in the mock and in lesson quizzes.")],
+          ["📅", T2("خطة مراجعة لأسبوع", "A one-week revision plan"), T2("مهمة كل يوم مع تدريب من 10 أسئلة، ثم اختبار جديد يقيس تقدّمك.", "A task each day with 10 practice questions, then a new mock to measure progress.")],
+          ["👨‍👧", T2("ولي أمرك معك", "Your parent is with you"), T2("يرى درجتك المتوقعة وخطتك يومًا بيوم، ويرسل لك التشجيع.", "They see your predicted grade and plan day by day, and can send encouragement.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+        <div class="hp-acts"><a class="btn btn-dawn" href="#/pricing?for=family">${T2("اشترك الآن", "Subscribe now")}</a> <a class="btn btn-ghost" href="#/pricing">${T2("الباقات والأسعار", "Plans & prices")}</a></div></div></div></section>`);
+  }
+  /* بطاقة ولي الأمر: آخر اختبار تجريبي لابنه، ودرجته المتوقعة، وخطة المراجعة يومًا بيوم */
+  async function prepKidBox(el, sid, name) {
+    const en = LANG === "en", T2 = (ar, e) => (en ? e : ar), first = String(name || "").split(" ")[0];
+    if (!(await hpSubOk(sid))) return;
+    const { data: runs } = await sb.from("prep_runs").select("*").eq("student_id", sid).order("created_at", { ascending: false }).limit(1);
+    const run = (runs || [])[0];
+    if (!run) { el.innerHTML = `<div class="hp-mini"><h3>🎯 ${T2("الاستعداد للامتحان", "Exam preparation")}</h3><p class="muted">${T2(`لم يؤدِّ ${first} اختبارًا تجريبيًا بعد. اقترح عليه أن يبدأ من «استعد للامتحان» ليعرف درجته المتوقعة وتصله خطة مراجعة لأسبوع.`, `${first} hasn't taken a mock exam yet. Suggest «Prepare for your exam» to see a predicted grade and get a one-week plan.`)}</p></div>`; return; }
+    const { data: pp } = await sb.from("prep_plans").select("days, updated_at").eq("run_id", run.id).maybeSingle();
+    const W = prepWeak(run), P = (pp && pp.days) || [], ids = [...new Set(W.top.map((r) => r.id).concat(P.filter((d) => d.id).map((d) => d.id)))], L = await prepLessonsMap(ids);
+    const nm = (id) => { const l = L[id] || {}; return esc(en && l.title_en ? l.title_en : l.title_ar || ""); };
+    const band = bandOf(W.pct), done = P.filter((d) => d.done).length, nx = P.find((d) => !d.done);
+    const lbl = (d) => d.id ? nm(d.id) : d.k === "mix" ? T2("مراجعة شاملة", "Mixed review") : T2("اختبار تجريبي جديد", "New mock exam");
+    el.innerHTML = `<div class="hp-mini prep-kid"><h3>🎯 ${T2("الاستعداد للامتحان", "Exam preparation")} <small class="muted">· ${T2("الفصل", "Term")} ${run.term} · ${new Date(run.created_at).toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn")}</small></h3>
+      <p><b style="color:${band.c}">${W.pct}%</b> ${T2("الدرجة المتوقعة", "predicted grade")} · ${esc(CT(band.ar, band.en))}${W.top.length ? ` · ${T2("ترتفع إلى", "can rise to")} <b>${W.after}%</b> ${T2("بالمراجعة", "with revision")}` : ""}</p>
+      ${P.length ? `<div class="pk-days">${P.map((d, i) => `<span class="${d.done ? "on" : ""}" title="${lbl(d)}">${d.done ? "✓" : i + 1}</span>`).join("")}</div>
+        <p class="muted">${T2(`أنجز ${done} من ${P.length} أيام`, `${done} of ${P.length} days done`)}${nx ? ` · ${T2("التالي:", "Next:")} ${lbl(nx)}` : ` · 🎉 ${T2("أتمّ الخطة", "plan complete")}`}</p>` : `<p class="muted">${T2("لم يفتح خطته بعد.", "The plan hasn't been opened yet.")}</p>`}
+      ${W.top.length ? `<p class="week-help">💡 <b>${T2("راجع معه:", "Revise together:")}</b> ${W.top.map((r) => `<a href="#/lesson/${esc((L[r.id] || {}).code || "")}">${nm(r.id)}</a>`).join("، ")}</p>` : ""}
+      <button class="btn btn-ghost btn-small" data-cheer>💪 ${T2(`أرسل تشجيعًا لـ${first}`, `Send ${first} encouragement`)}</button></div>`;
+    el.querySelector("[data-cheer]").onclick = async (e) => { const b = e.currentTarget; b.disabled = true;
+      const { error } = await sb.rpc("prep_cheer", { p_student: sid });
+      if (error) { toast(/too many/.test(error.message) ? T2("أرسلت تشجيعين اليوم، أحسنت 🌟", "You've sent two today, well done 🌟") : error.message); return; }
+      b.textContent = "✓ " + T2("وصلته رسالتك", "Sent"); };
+  }
   async function prepReport(run, plan, en, box) {
     const T2 = (ar, e) => (en ? e : ar), W = prepWeak(run), L = await prepLessonsMap(W.rows.map((r) => r.id));
     const nm = (id) => { const l = L[id] || {}; return esc(en && l.title_en ? l.title_en : l.title_ar || ""); };
     const band = bandOf(W.pct);
     let P = plan;
-    if (!P) { P = []; W.top.forEach((r) => P.push({ k: "lesson", id: r.id, done: false })); W.rows.slice(3, 5).forEach((r) => P.push({ k: "lesson", id: r.id, done: false })); while (P.length < 6) P.push({ k: "mix", done: false }); P.push({ k: "mock", done: false }); P = P.slice(0, 7); }
-    const save = () => { try { localStorage.setItem("hiraa.prep." + run.id, JSON.stringify(P)); } catch (e) {} };
+    if (!P) {
+      /* الدروس الأضعف في الاختبار التجريبي، ثم دروس أخطأ فيها في اختبارات الدروس هذا الفصل (أقل من 70%)، ثم مراجعة شاملة واختبار جديد */
+      P = []; W.top.forEach((r) => P.push({ k: "lesson", id: r.id, done: false }));
+      try { const fix = await prepWeakQuizzes(run, P.map((d) => d.id)); fix.slice(0, 2).forEach((id) => P.push({ k: "fix", id, done: false })); Object.assign(L, await prepLessonsMap(fix.slice(0, 2))); } catch (e) {}
+      W.rows.slice(3, 5).forEach((r) => { if (P.length < 5 && !P.some((d) => d.id === r.id)) P.push({ k: "lesson", id: r.id, done: false }); });
+      while (P.length < 6) P.push({ k: "mix", done: false }); P = P.slice(0, 6); P.push({ k: "mock", done: false });
+    }
+    let svT = 0;
+    const save = () => { try { localStorage.setItem("hiraa.prep." + run.id, JSON.stringify(P)); } catch (e) {}
+      clearTimeout(svT); svT = setTimeout(() => sb.rpc("prep_plan_save", { p_run: run.id, p_days: P }).then(({ error }) => { if (error) console.warn("prep plan", error.message); }), 400); };
     save();
     const draw = () => {
       box.innerHTML = `<div class="prep-result"><div class="prep-score" style="--bc:${band.c}"><span>${T2("درجتك المتوقعة", "Your predicted grade")}</span><b>${W.pct}%</b><small>${esc(CT(band.ar, band.en))}</small></div>
@@ -21824,12 +21879,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <ol>${W.top.map((r) => `<li><a href="#/lesson/${esc((L[r.id] || {}).code || "")}">${nm(r.id)}</a> <span class="muted">(${r.ok}/${r.n})</span></li>`).join("")}</ol></div>` : `<p class="prep-up">🌟 ${T2("ممتاز! أجبت إجابات صحيحة في كل الدروس.", "Excellent! You answered every lesson correctly.")}</p>`}</div>
         <h3>📅 ${T2("خطة مراجعة لأسبوع", "One-week revision plan")}</h3>
         <div class="prep-plan">${P.map((d, i) => `<div class="pp-day ${d.done ? "done" : ""}"><span class="pp-n">${T2("اليوم", "Day")} ${i + 1}</span>
-          <div>${d.k === "lesson" ? `<b>${nm(d.id)}</b><small>${T2("اقرأ ملخص الدرس ثم تدرّب على 10 أسئلة", "Read the lesson summary, then practise 10 questions")}</small>` : d.k === "mix" ? `<b>${T2("مراجعة شاملة", "Mixed review")}</b><small>${T2("10 أسئلة من كل دروس الفصل", "10 questions from the whole term")}</small>` : `<b>${T2("اختبار تجريبي جديد", "New mock exam")}</b><small>${T2("قِس تقدّمك بعد المراجعة", "Measure your progress after revising")}</small>`}</div>
-          <div class="pp-acts">${d.k === "lesson" ? `<a class="btn btn-ghost btn-small" href="#/lesson/${esc((L[d.id] || {}).code || "")}">📖</a>` : ""}${d.k !== "mock" ? `<button class="btn btn-primary btn-small" data-drill="${i}">${T2("تدرّب", "Practise")}</button>` : `<button class="btn btn-dawn btn-small" data-mock="1">${T2("ابدأ", "Start")}</button>`}
+          <div>${d.k === "lesson" ? `<b>${nm(d.id)}</b><small>${T2("اقرأ ملخص الدرس ثم تدرّب على 10 أسئلة", "Read the lesson summary, then practise 10 questions")}</small>` : d.k === "fix" ? `<b>${nm(d.id)}</b><small>${T2("أخطأت فيه في اختبار الدرس: راجعه ثم تدرّب", "You slipped on its lesson quiz: revise it, then practise")}</small>` : d.k === "mix" ? `<b>${T2("مراجعة شاملة", "Mixed review")}</b><small>${T2("10 أسئلة من كل دروس الفصل", "10 questions from the whole term")}</small>` : `<b>${T2("اختبار تجريبي جديد", "New mock exam")}</b><small>${T2("قِس تقدّمك بعد المراجعة", "Measure your progress after revising")}</small>`}</div>
+          <div class="pp-acts">${d.id ? `<a class="btn btn-ghost btn-small" href="#/lesson/${esc((L[d.id] || {}).code || "")}">📖</a>` : ""}${d.k !== "mock" ? `<button class="btn btn-primary btn-small" data-drill="${i}">${T2("تدرّب", "Practise")}</button>` : `<button class="btn btn-dawn btn-small" data-mock="1">${T2("ابدأ", "Start")}</button>`}
           <label class="pp-chk"><input type="checkbox" data-done="${i}" ${d.done ? "checked" : ""}> ✓</label></div></div>`).join("")}</div>
         <p class="muted small">${T2("الدرجة المتوقعة تقدير مبني على هذا الاختبار، وتتحسّن دقّتها كلما تدرّبت أكثر.", "The predicted grade is an estimate from this test; it gets more accurate the more you practise.")}</p>`;
       box.querySelectorAll("[data-done]").forEach((c) => c.onchange = () => { P[+c.dataset.done].done = c.checked; save(); draw(); });
-      box.querySelectorAll("[data-drill]").forEach((b) => b.onclick = () => { const d = P[+b.dataset.drill]; prepExam(run.term, 10, en, d.k === "lesson" ? [d.id] : null, () => { d.done = true; save(); }); });
+      box.querySelectorAll("[data-drill]").forEach((b) => b.onclick = () => { const d = P[+b.dataset.drill]; prepExam(run.term, 10, en, d.id ? [d.id] : null, () => { d.done = true; save(); }); });
       const mk = box.querySelector("[data-mock]"); if (mk) mk.onclick = () => prepExam(run.term, prepN(myGradeNow() || 7), en);
     };
     draw();
