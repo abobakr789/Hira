@@ -3736,6 +3736,28 @@ html[data-subj] .unit-head{border-bottom:0;background:var(--hira-soft);border-ra
 html[data-subj] .unit-head .n{display:grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:var(--paper);color:var(--hira);font-size:1.2rem;box-shadow:0 6px 14px -8px rgba(16,42,76,.35)}
 @media(max-width:860px){.sj-steps{grid-template-columns:1fr}.stage{padding:16px 14px 18px;border-radius:20px}html[data-subj] .page-head::before{width:80px;height:80px}}
 @media (prefers-reduced-motion: reduce){.stage .grade-tile{transition:none}}
+/* v227 — لوحة الآراء والشركاء */
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.sh-col h2{font-size:1.25rem;margin:0 0 12px}.sh-col h2 small{font-size:.8rem;font-weight:400}
+.sh-form{margin-bottom:18px}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sh-checks{display:flex;flex-direction:column;gap:6px;justify-content:end}
+.sh-acts{display:flex;gap:10px}
+.sh-list{display:grid;gap:12px}
+.sh-item{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--paper)}
+.sh-item blockquote{margin:0 0 6px;font-weight:500}
+.sh-consent{font-size:.85rem;margin-top:4px}
+.sh-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.sh-del{color:#B42318}
+.sh-p{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.sh-logo,.sh-prev{display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;height:72px;padding:6px}
+.sh-prev{margin-bottom:12px;max-width:240px}
+.sh-logo img,.sh-prev img{max-width:100%;max-height:60px;object-fit:contain}
+@media(max-width:860px){.sh-grid,.sh-two{grid-template-columns:1fr}.sh-p{grid-template-columns:1fr}}
+.sh-form{max-width:none;width:100%;box-sizing:border-box}
+.sh-two>*{min-width:0}
+.sh-form input:not([type=checkbox]),.sh-form textarea{width:100%;box-sizing:border-box}
+.sh-checks .check{white-space:nowrap}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11154,7 +11176,6 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (panel) showAud("student");
 
     // «أصداء حراء» و«شركاء التميّز»: يظهران فقط حين توجد آراء وشعارات حقيقية معتمدة (visible) في قاعدة البيانات
-    const okLogo = (u) => /^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u || "");
     sb.from("site_voices").select("body,name,role,featured").eq("visible", true).order("featured", { ascending: false }).order("sort").limit(3).then(({ data }) => {
       const sec = document.getElementById("mkVoices"); if (!sec || !data || !data.length) return;
       document.getElementById("mkVoicesGrid").innerHTML = data.map((v, i) => `<figure class="${i === 0 ? "mk-big" : ""} no-tr"><blockquote>«${esc(v.body)}»</blockquote><figcaption><b>${esc(v.name)}</b>${esc(v.role || "")}</figcaption></figure>`).join("");
@@ -11182,6 +11203,156 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }), { threshold: .12 });
       document.querySelectorAll("#main .vp-card, #main .steps3 li, #main .stats4 > div, #main .why4 > div").forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
     } } catch (e) {}
+  }
+
+  // شعارات الشركاء: من مجلد الموقع، أو من الحاوية العامة site-public/partners (تُرفع من لوحة المشرف)
+  const LOGO_BASE = "https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/partners/";
+  function okLogo(u) {
+    u = u || "";
+    return /^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u)
+      || (u.startsWith(LOGO_BASE) && /^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(LOGO_BASE.length)));
+  }
+
+  // لوحة «قالوا عن حراء» و«شركاء التميّز» — للمشرف العام وحده
+  async function pageShowcase() {
+    setNav("admin");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isSuper()) { h('<div class="wrap loading">هذه الصفحة للمشرف العام فقط.</div>'); return; }
+    loading();
+    const { data, error } = await sb.rpc("showcase_admin_list");
+    if (error) { h(`<div class="wrap loading">${esc(error.message)}</div>`); return; }
+    const V = data.voices || [], P = data.partners || [];
+    const consentOk = (t) => (t || "").trim().length >= 5;
+    const badge = (x) => x.visible ? '<span class="pill ok">ظاهر في الموقع</span>' : '<span class="pill">مخفي</span>';
+    h(`<section class="page-head"><div class="wrap" style="padding-bottom:28px">
+        <div class="crumbs"><a href="#/admin">لوحة التحكم</a></div>
+        <h1 class="no-brand">قالوا عن حراء وشركاء التميّز</h1>
+        <p class="muted">لا يظهر شيء في الموقع إلا بإذن صاحبه. اكتب في خانة «الإذن» ممن أخذته ومتى وكيف، ولا يقبل الموقع الإظهار من دونها. الإذن لا يظهر للزوار.</p>
+      </div></section>
+      <section class="section" style="padding-top:30px"><div class="wrap sh-grid">
+        <div class="sh-col">
+          <h2 class="no-brand">قالوا عن حراء <small class="muted">(يظهر أول ثلاثة: المميّز أولًا ثم بالترتيب)</small></h2>
+          <form class="form-card sh-form" id="vForm">
+            <input type="hidden" id="vId">
+            <div class="field"><label for="vBody">الرأي (10–400 حرف)</label><textarea id="vBody" rows="3" maxlength="400" required></textarea></div>
+            <div class="sh-two"><div class="field"><label for="vName">الاسم كما يريد أن يظهر</label><input id="vName" maxlength="80" required placeholder="أ. فاطمة، أو: أم عبد الله"></div>
+            <div class="field"><label for="vRole">الصفة (اختياري)</label><input id="vRole" maxlength="120" placeholder="معلمة تربية إسلامية · أبوظبي"></div></div>
+            <div class="field"><label for="vConsent">الإذن</label><input id="vConsent" maxlength="300" placeholder="مثال: وافقت بالواتساب 3 ديسمبر على الاسم والنص"></div>
+            <div class="sh-two"><div class="field"><label for="vSort">الترتيب</label><input id="vSort" type="number" value="0"></div>
+            <div class="field sh-checks"><label class="check"><input type="checkbox" id="vFeat"> مميّز (يظهر كبيرًا)</label><label class="check"><input type="checkbox" id="vVis"> يظهر في الموقع</label></div></div>
+            <div class="sh-acts"><button class="btn btn-primary" type="submit" id="vSave">إضافة الرأي</button><button class="btn btn-ghost" type="button" id="vCancel" hidden>إلغاء التعديل</button></div>
+          </form>
+          <div class="sh-list">${V.length ? V.map((v) => `<div class="sh-item">
+              <blockquote class="no-tr">«${esc(v.body)}»</blockquote>
+              <div class="muted"><b>${esc(v.name)}</b>${v.role ? " · " + esc(v.role) : ""}${v.featured ? " · ⭐ مميّز" : ""} · ترتيب ${v.sort}</div>
+              <div class="muted sh-consent">${consentOk(v.consent_note) ? "الإذن: " + esc(v.consent_note) : "⚠️ لا يوجد إذن مسجّل"}</div>
+              <div class="sh-row">${badge(v)}
+                <button class="btn btn-ghost btn-small" data-vtog="${v.id}" ${!v.visible && !consentOk(v.consent_note) ? "disabled title='سجّل الإذن أولًا'" : ""}>${v.visible ? "إخفاء" : "إظهار"}</button>
+                <button class="btn btn-ghost btn-small" data-vedit="${v.id}">تعديل</button>
+                <button class="btn btn-ghost btn-small sh-del" data-vdel="${v.id}">حذف</button></div></div>`).join("") : '<p class="muted">لا توجد آراء بعد.</p>'}</div>
+        </div>
+        <div class="sh-col">
+          <h2>شركاء التميّز <small class="muted">(تتحرّك الشعارات إذا كانت خمسة أو أكثر)</small></h2>
+          <form class="form-card sh-form" id="pForm">
+            <div class="field"><label for="pName">اسم المدرسة</label><input id="pName" maxlength="120" required></div>
+            <div class="field"><label for="pFile">الشعار (PNG أو JPG أو WebP، يُصغَّر تلقائيًّا)</label><input id="pFile" type="file" accept="image/png,image/jpeg,image/webp" required></div>
+            <div class="sh-prev" id="pPrev" hidden></div>
+            <div class="field"><label for="pConsent">الإذن</label><input id="pConsent" maxlength="300" placeholder="مثال: موافقة مكتوبة من مدير المدرسة بالإيميل 3 ديسمبر"></div>
+            <div class="sh-two"><div class="field"><label for="pSort">الترتيب</label><input id="pSort" type="number" value="0"></div>
+            <div class="field sh-checks"><label class="check"><input type="checkbox" id="pVis"> يظهر في الموقع</label></div></div>
+            <div class="sh-acts"><button class="btn btn-primary" type="submit" id="pSave">إضافة الشريك</button></div>
+          </form>
+          <div class="sh-list">${P.length ? P.map((x) => `<div class="sh-item sh-p">
+              <div class="sh-logo">${okLogo(x.logo_url) ? `<img src="${esc(x.logo_url)}" alt="">` : "—"}</div>
+              <div><b>${esc(x.name)}</b> <span class="muted">· ترتيب ${x.sort}</span>
+              <div class="muted sh-consent">${consentOk(x.consent_note) ? "الإذن: " + esc(x.consent_note) : "⚠️ لا يوجد إذن مسجّل"}</div>
+              <div class="sh-row">${badge(x)}
+                <button class="btn btn-ghost btn-small" data-ptog="${x.id}" ${!x.visible && !consentOk(x.consent_note) ? "disabled title='سجّل الإذن أولًا'" : ""}>${x.visible ? "إخفاء" : "إظهار"}</button>
+                <button class="btn btn-ghost btn-small" data-pcon="${x.id}">تعديل الإذن والترتيب</button>
+                <button class="btn btn-ghost btn-small sh-del" data-pdel="${x.id}">حذف</button></div></div></div>`).join("") : '<p class="muted">لا يوجد شركاء بعد.</p>'}</div>
+        </div>
+      </div></section>`);
+    const again = () => pageShowcase();
+    const fail = (e) => { toast("تعذّر الحفظ: " + (/consent/.test(e.message) ? "سجّل الإذن (5 أحرف على الأقل) قبل الإظهار" : e.message)); };
+    // الآراء
+    const vf = document.getElementById("vForm"), $ = (id) => document.getElementById(id);
+    $("vCancel").onclick = () => { vf.reset(); $("vId").value = ""; $("vSave").textContent = "إضافة الرأي"; $("vCancel").hidden = true; };
+    vf.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const row = { body: $("vBody").value.trim(), name: $("vName").value.trim(), role: $("vRole").value.trim() || null, consent_note: $("vConsent").value.trim() || null,
+        sort: Number($("vSort").value) || 0, featured: $("vFeat").checked, visible: $("vVis").checked };
+      if (row.body.length < 10) return toast("الرأي قصير جدًّا");
+      if (row.visible && !consentOk(row.consent_note)) return toast("لا يمكن الإظهار قبل تسجيل الإذن");
+      $("vSave").disabled = true;
+      const id = $("vId").value;
+      const r = id ? await sb.from("site_voices").update(row).eq("id", id) : await sb.from("site_voices").insert(row);
+      $("vSave").disabled = false;
+      if (r.error) return fail(r.error);
+      toast(id ? "حُفظ التعديل" : "أُضيف الرأي"); again();
+    });
+    document.querySelectorAll("[data-vedit]").forEach((b) => b.onclick = () => {
+      const v = V.find((x) => x.id === b.dataset.vedit); if (!v) return;
+      $("vId").value = v.id; $("vBody").value = v.body; $("vName").value = v.name; $("vRole").value = v.role || ""; $("vConsent").value = v.consent_note || "";
+      $("vSort").value = v.sort; $("vFeat").checked = v.featured; $("vVis").checked = v.visible;
+      $("vSave").textContent = "حفظ التعديل"; $("vCancel").hidden = false; vf.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.querySelectorAll("[data-vtog]").forEach((b) => b.onclick = async () => {
+      const v = V.find((x) => x.id === b.dataset.vtog); b.disabled = true;
+      const r = await sb.from("site_voices").update({ visible: !v.visible }).eq("id", v.id); if (r.error) { b.disabled = false; return fail(r.error); } again();
+    });
+    document.querySelectorAll("[data-vdel]").forEach((b) => b.onclick = async () => {
+      if (!confirm("حذف هذا الرأي نهائيًّا؟")) return;
+      const r = await sb.from("site_voices").delete().eq("id", b.dataset.vdel); if (r.error) return fail(r.error); toast("حُذف"); again();
+    });
+    // الشركاء: يُعاد رسم الشعار في canvas (يصغّره وينظّفه) ثم يُرفع WebP
+    let logoBlob = null;
+    const toWebp = (file) => new Promise((res, rej) => {
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return rej(new Error("الصيغة غير مقبولة"));
+      if (file.size > 8 * 1024 * 1024) return rej(new Error("الملف أكبر من 8 ميغابايت"));
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => { const k = Math.min(1, 480 / img.width, 240 / img.height), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob((b) => b ? res(b) : rej(new Error("تعذّرت المعالجة")), "image/webp", 0.9); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("تعذّرت قراءة الصورة")); };
+      img.src = url;
+    });
+    $("pFile").addEventListener("change", async () => {
+      const f = $("pFile").files[0]; logoBlob = null; $("pPrev").hidden = true; if (!f) return;
+      try { logoBlob = await toWebp(f); const u = URL.createObjectURL(logoBlob); $("pPrev").innerHTML = `<img src="${u}" alt="">`; $("pPrev").hidden = false; }
+      catch (e) { toast(e.message); $("pFile").value = ""; }
+    });
+    document.getElementById("pForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const name = $("pName").value.trim(), consent = $("pConsent").value.trim() || null, vis = $("pVis").checked;
+      if (!logoBlob) return toast("اختر الشعار");
+      if (vis && !consentOk(consent)) return toast("لا يمكن الإظهار قبل تسجيل الإذن");
+      $("pSave").disabled = true;
+      const path = "partners/" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) + ".webp";
+      const up = await sb.storage.from("site-public").upload(path, logoBlob, { contentType: "image/webp", upsert: false });
+      if (up.error) { $("pSave").disabled = false; return fail(up.error); }
+      const r = await sb.from("site_partners").insert({ name, logo_url: LOGO_BASE + path.slice(9), consent_note: consent, sort: Number($("pSort").value) || 0, visible: vis });
+      $("pSave").disabled = false;
+      if (r.error) { await sb.storage.from("site-public").remove([path]); return fail(r.error); }
+      toast("أُضيف الشريك"); again();
+    });
+    document.querySelectorAll("[data-ptog]").forEach((b) => b.onclick = async () => {
+      const x = P.find((y) => y.id === b.dataset.ptog); b.disabled = true;
+      const r = await sb.from("site_partners").update({ visible: !x.visible }).eq("id", x.id); if (r.error) { b.disabled = false; return fail(r.error); } again();
+    });
+    document.querySelectorAll("[data-pcon]").forEach((b) => b.onclick = async () => {
+      const x = P.find((y) => y.id === b.dataset.pcon);
+      const c = prompt("الإذن (ممن ومتى وكيف):", x.consent_note || ""); if (c === null) return;
+      const so = prompt("الترتيب (رقم):", String(x.sort)); if (so === null) return;
+      const r = await sb.from("site_partners").update({ consent_note: c.trim() || null, sort: Number(so) || 0 }).eq("id", x.id); if (r.error) return fail(r.error); toast("حُفظ"); again();
+    });
+    document.querySelectorAll("[data-pdel]").forEach((b) => b.onclick = async () => {
+      if (!confirm("حذف هذا الشريك وشعاره نهائيًّا؟")) return;
+      const x = P.find((y) => y.id === b.dataset.pdel);
+      const r = await sb.from("site_partners").delete().eq("id", x.id); if (r.error) return fail(r.error);
+      if ((x.logo_url || "").startsWith(LOGO_BASE)) await sb.storage.from("site-public").remove(["partners/" + x.logo_url.slice(LOGO_BASE.length)]);
+      toast("حُذف"); again();
+    });
   }
 
   async function pageSchools() {
@@ -11269,7 +11440,6 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         return `<path class="sc-seg s${i % 2}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z"/>
           <g transform="translate(${lx - 14} ${ly - 34})" class="sc-segic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></g>
           <text x="${lx}" y="${ly + 18}" text-anchor="middle" class="sc-segtx">${t}</text>`; }).join(""); }
-    const okLogo = (u) => /^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u || "");
     sb.from("site_partners").select("name,logo_url").eq("visible", true).order("sort").limit(40).then(({ data }) => {
       const sec = document.getElementById("mkPartners"); const rows = (data || []).filter((p) => okLogo(p.logo_url)); if (!sec || !rows.length) return;
       const one = (p, hid) => `<div class="mk-logo"${hid ? ' aria-hidden="true"' : ""}><img src="${esc(p.logo_url)}" alt="${hid ? "" : esc(p.name)}" loading="lazy"><span>${esc(p.name)}</span></div>`;
@@ -15487,7 +15657,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <h1>إدارة المحتوى</h1>
       ${ED ? `<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE", { day: "numeric", month: "long" })}</p>
       <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>` : `<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>
-      <div id="edBox"></div><div id="bkBox"></div>`}
+      <div id="edBox"></div><div id="bkBox"></div><p><a class="btn btn-ghost btn-small" href="#/admin-showcase"><span class="no-brand">قالوا عن حراء وشركاء التميّز ←</span></a></p>`}
       ${ED ? "" : '<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}
     </div></section>
     <section class="section" style="padding-top:34px"><div class="wrap">
@@ -27088,6 +27258,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "competitions") return pageCompetitions(params);
       if (p0 === "competition" && parts[1]) return pageCompetition(parts[1], params);
       if (p0 === "competition-edit" && parts[1]) return pageCompetitionEdit(parts[1], params);
+      if (p0 === "admin-showcase") return pageShowcase();
       if (p0 === "admin") return pageAdmin(params);
       if (p0 === "about") return pageAbout();
       if (p0 === "contact") return pageContact();
