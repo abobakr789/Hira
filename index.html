@@ -3800,6 +3800,8 @@ html[data-subj] .unit-head .n{display:grid;place-items:center;min-width:38px;hei
 .hp-mini{border:1.5px solid #CFE5DA;background:#F7FBF9;border-radius:16px;padding:12px 14px;margin:8px 0;display:grid;gap:6px;text-align:start}.hp-mini h3{margin:0}.hp-mini p{margin:0}
 .hp-mbar{height:8px;border-radius:999px;background:#EEE6D2;overflow:hidden}.hp-mbar i{display:block;height:100%;background:#0F7A55}
 .hp-shl{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+.hp-pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 14px}
+.hp-pts div{display:grid;gap:4px;background:var(--paper);border:1px solid #E9DBB4;border-radius:14px;padding:12px}.hp-pts span{font-size:1.6rem}.hp-pts b{font-family:var(--font-brand);font-size:1.05rem}.hp-pts small{color:var(--muted);line-height:1.6}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -12392,12 +12394,36 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
             : `<div class="form-card empty">${CT("اربط حساب ابنك أولًا من صفحتك.", "Link your child's account first from your page.")}</div>`}</div></section>`); return; }
     }
     if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح مسار الحفظ من صفحة الطالب.", "Open the path from a student's page.")}</div></div>`); return; }
-    const D = await hpLoad(sid);
+    const [D, ok] = await Promise.all([hpLoad(sid), hpSubOk(sid)]);
     const role = sid === me ? "self" : isParent() ? "parent" : "teacher";
     const en = LANG === "en" || (role === "self" && state.myTrack === "non_native");
     const T = (ar, e) => (en ? e : ar);
+    if (!ok) return hpPaywall(D, role, en, T);
     if (!D.path || params.get("edit") === "1") return hpSetup(sid, D, role, en, T);
     hpRender(sid, D, role, en, T);
+  }
+
+  /* المسار للمشتركين فقط: اشتراك يشمل التربية الإسلامية لصف الطالب (اشتراك المدرسة، أو الطالب، أو ولي أمره). القرار في القاعدة (hifz_sub_ok) */
+  const HPS = {};
+  const hpSubOk = (sid) => { const k = (state.session ? state.session.user.id : "") + ":" + sid, c = HPS[k];
+    if (c && Date.now() - c.t < 60000) return c.p;
+    const p = sb.rpc("hifz_sub_ok", { p_student: sid }).then(({ data, error }) => { if (error) { delete HPS[k]; return false; } return !!data; });
+    HPS[k] = { t: Date.now(), p }; return p; };
+  function hpSubLink(role) { return role === "teacher" ? "" : `<a class="btn btn-dawn" href="#/pricing?for=family">${CT("اشترك الآن", "Subscribe now")}</a> <a class="btn btn-ghost" href="#/pricing">${CT("الباقات والأسعار", "Plans & prices")}</a>`; }
+  function hpPaywall(D, role, en, T) {
+    const first = (D.name || "").split(" ")[0];
+    const pts = [["📖", T("وِرد يومي بالقدر الذي تختاره", "A daily wird in the amount you choose"), T("جزء عمّ أو تبارك أو قد سمع أو سور تختارها، بخط المصحف وتلاوة الشيخ خليفة الطنيجي.", "Juz' Amma, Tabarak, Qad Sami'a or surahs you pick, in the Mushaf script with Sheikh Khalifa Al-Tunaiji.")],
+      ["🔁", T("مراجعة لا تنسى", "Review that sticks"), T("يعود كل مقطع للمراجعة في موعده: بعد يوم، ثم 3، ثم أسبوع، ثم أسبوعين، ثم شهر.", "Each passage comes back on time: after a day, 3 days, a week, two weeks, a month.")],
+      ["👨‍👧", T("ولي الأمر شريك في الحفظ", "Parents take part"), T("يسمّع ولي الأمر لابنه من جواله ويقيّمه، ويصله إشعار كلما أتمّ سورة.", "Parents hear their child from their phone, rate the recital, and are notified when a surah is complete.")],
+      ["🏅", T("شهادة لكل سورة", "A certificate for every surah"), T("تصدر بعد تسميع السورة كاملة غيبًا أمام ولي الأمر أو المعلم.", "Issued after the whole surah is recited from memory to a parent or teacher.")]];
+    h(`<section class="page-head"><div class="wrap"><h1>🌱 ${T("مسار الحفظ", "Memorisation path")}${role !== "self" && first ? ` · ${esc(first)}` : ""}</h1>
+        <p class="muted">${T("خطة حفظ للقرآن الكريم خارج المقرر، يتابعها البيت والمدرسة معًا.", "A Qur'an memorisation plan beyond the syllabus, followed at home and at school.")}</p></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay">
+        <h2>🔒 ${T("مسار الحفظ ضمن اشتراك حراء", "The memorisation path is part of the Hiraa subscription")}</h2>
+        <div class="hp-pts">${pts.map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+        <p class="muted">${role === "teacher" ? T("يُتاح حين يشمل اشتراك المدرسة أو اشتراك ولي أمر الطالب مادة التربية الإسلامية.", "Available when the school's or the family's subscription includes Islamic Education.")
+          : T("يُفتح باشتراك يشمل التربية الإسلامية: اشتراك المدرسة، أو الاشتراك العائلي، أو اشتراك الطالب.", "Opens with a subscription that includes Islamic Education: the school's, a family plan, or a student plan.")}</p>
+        <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`);
   }
 
   /* ---- إعداد الخطة أو تعديلها ---- */
@@ -12548,7 +12574,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
 
   /* بطاقة مسار الحفظ: في صفحة ولي الأمر داخل بطاقة كل ابن، وفي «صفحتي» للطالب */
   async function hpKidBox(el, sid, name) {
-    const D = await hpLoad(sid), en = LANG === "en", T = (ar, e) => (en ? e : ar), first = String(name || D.name || "").split(" ")[0];
+    const en = LANG === "en", T = (ar, e) => (en ? e : ar), first = String(name || "").split(" ")[0];
+    if (!(await hpSubOk(sid))) { el.innerHTML = `<div class="hp-mini"><h3>🌱 ${T("مسار الحفظ", "Memorisation path")} <small class="hp-tag">🔒 ${T("للمشتركين", "Subscribers")}</small></h3>
+        <p class="muted">${T(`خطة حفظ يومية لـ${first} بتلاوة الشيخ الطنيجي ومراجعة مجدولة، تسمّع له فيها من جوالك، وشهادة لكل سورة يتقنها.`, `A daily plan for ${first} with Sheikh Al-Tunaiji's recitation and scheduled review. You hear them from your phone, and every surah mastered earns a certificate.`)}</p>
+        <a class="btn btn-dawn btn-small" href="#/hifz-path?student=${sid}">${T("تعرّف على المسار", "Learn more")}</a></div>`; return; }
+    const D = await hpLoad(sid);
     if (!D.path) { el.innerHTML = `<div class="hp-mini"><h3>🌱 ${T("مسار الحفظ", "Memorisation path")}</h3><p class="muted">${T(`ضع لـ${first} هدف حفظ (جزء عمّ مثلًا) ومقدارًا يوميًّا، وسمّع له كل يوم، فإذا أتقن سورة كاملة صدرت شهادته.`, `Set ${first} a memorisation goal and a daily amount, hear them each day, and they earn a certificate for every surah.`)}</p>
         <a class="btn btn-dawn btn-small" href="#/hifz-path?student=${sid}&edit=1">${T("ابدأ مسار الحفظ", "Start the path")}</a></div>`; return; }
     const M = hpModel(D.path, D.logs), pct = M.total ? Math.round((M.done / M.total) * 100) : 0, wait = M.surState.filter((x) => x.full && !x.cert).length;
@@ -12561,9 +12591,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   async function hpShortcut() {
     if (!state.session || !isStudent()) return;
     const m = document.getElementById("main"); if (!m || m.querySelector(".hp-short")) return;
-    const D = await hpLoad(state.session.user.id), en = LANG === "en" || state.myTrack === "non_native", T = (ar, e) => (en ? e : ar);
+    const sid = state.session.user.id, en = LANG === "en" || state.myTrack === "non_native", T = (ar, e) => (en ? e : ar);
+    const ok = await hpSubOk(sid), D = ok ? await hpLoad(sid) : { path: null };
     if (m.querySelector(".hp-short")) return;
-    let line = T("ضع هدفًا لحفظك (جزء عمّ مثلًا) وتقدّم فيه كل يوم.", "Set a memorisation goal (e.g. Juz' Amma) and move forward every day.");
+    let line = ok ? T("ضع هدفًا لحفظك (جزء عمّ مثلًا) وتقدّم فيه كل يوم.", "Set a memorisation goal (e.g. Juz' Amma) and move forward every day.")
+      : "🔒 " + T("ضمن اشتراك حراء: خطة حفظ يومية وشهادة لكل سورة.", "Part of the Hiraa subscription: a daily plan and a certificate for every surah.");
     if (D.path) { const M = hpModel(D.path, D.logs); line = M.newToday ? "✓ " + T("أنجزت وِرد اليوم", "Today's wird done") + (M.due.length ? ` · 🔁 ${M.due.length} ${T("مراجعة", "to review")}` : "")
       : M.next ? "📖 " + T("وِرد اليوم: ", "Today: ") + hpLbl(M.next, en) + (M.due.length ? ` · 🔁 ${M.due.length}` : "") : "🎉 " + T("ختمت خطتك", "Plan completed"); if (M.streak) line += ` · 🔥 ${M.streak}`; }
     const sec = document.createElement("section"); sec.className = "section hp-short";
