@@ -3759,6 +3759,48 @@ html[data-subj] .unit-head .n{display:grid;place-items:center;min-width:38px;hei
 .sh-form input:not([type=checkbox]),.sh-form textarea{width:100%;box-sizing:border-box}
 .sh-checks .check{white-space:nowrap}
 
+/* ===== مسار الحفظ العائلي (v229) ===== */
+.hp-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:14px}
+.hp-kpis{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.hp-kpis div{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-width:120px;display:grid;gap:2px}
+.hp-kpis b{font-size:1.45rem;color:#0F5E44;line-height:1.2}.hp-kpis b.hp-fin{font-size:1rem}.hp-kpis span{font-size:.82rem;color:var(--muted)}
+.hp-week{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.hp-wd{display:grid;justify-items:center;gap:3px}.hp-wd i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:#EEE6D2;border:2px solid transparent}
+.hp-wd.on i{background:#0F7A55}.hp-wd.now i{border-color:#C9A85C}.hp-wd.off i{opacity:.45}.hp-wd small{font-size:.72rem;color:var(--muted)}
+.hp-main{display:grid;gap:16px;max-width:980px;margin-inline:auto}
+.hp-help{background:#F4F8F6;border:1px solid #CFE5DA;border-radius:14px;padding:10px 14px;margin:0;color:#14243F}
+.hp-card{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
+.hp-card h2{font-size:1.2rem;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hp-card h3{margin:0 0 8px}
+.hp-gold{border-color:#C9A85C;background:linear-gradient(#FFFBEF,var(--paper))}
+.hp-unit{display:grid;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}.hp-card h2+.hp-unit,.hp-unit:first-child{border-top:0}
+.hp-uh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hp-uh .btn{margin-inline-start:auto}.hp-big{font-size:1.15rem;color:#0F5E44}
+.hp-rate{display:flex;flex-wrap:wrap;gap:8px}.hp-rate .memo-r{flex:1 1 150px}
+.hp-tag{display:inline-block;font-size:.8rem;background:#FFF3CF;color:#7A5A12;border-radius:999px;padding:2px 10px}.hp-tag.ok{background:#DDF3E6;color:#0F5E44}
+.hp-done{text-align:center;padding:14px;font-size:1.05rem;line-height:1.9}
+.hp-more summary{cursor:pointer;color:#0F5E44;font-weight:700;margin:6px 0}
+.hp-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.hp-ms{position:relative;overflow:hidden;appearance:none;font:inherit;cursor:pointer;text-align:center;border-radius:12px;padding:8px 6px 10px;border:1.5px solid var(--line);background:#F6F4EE;color:#5B6270;display:grid;gap:2px}
+.hp-ms b{font-family:var(--font-brand);font-size:1rem;color:#14243F}.hp-ms small{font-size:.75rem}
+.hp-ms.prog{background:#E4EEFB;border-color:#9DB9E2}.hp-ms.full{background:#DDF3E6;border-color:#0F7A55;color:#0F5E44}
+.hp-ms.cert{background:linear-gradient(#FFF6DD,#F6E9C6);border-color:#C9A85C;color:#7A5A12}
+.hp-ms i{position:absolute;inset-inline-start:0;bottom:0;height:4px;width:var(--p);background:#3D6FB6}
+.hp-leg{font-size:.82rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.hp-leg .hp-ms{display:inline-block;width:16px;height:12px;padding:0;border-radius:4px;cursor:default}
+.hp-log{list-style:none;padding:0;margin:0;display:grid;gap:6px}.hp-r{display:inline-block;width:1.6em}
+.hp-setup h3{margin:22px 0 10px}
+.hp-pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.hp-preb{appearance:none;font:inherit;cursor:pointer;text-align:start;display:grid;gap:3px;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);color:inherit}
+.hp-preb span{font-size:1.6rem}.hp-preb b{font-family:var(--font-brand);font-size:1.15rem}.hp-preb small{color:var(--muted)}
+.hp-preb.on{border-color:#0F7A55;background:#F0F8F4;box-shadow:0 0 0 3px #CFE5DA}
+.hp-sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;max-height:340px;overflow:auto;padding:4px}
+.hp-sb{appearance:none;font:inherit;font-size:.88rem;cursor:pointer;position:relative;text-align:start;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:inherit}
+.hp-sb.on{background:#E6F2EC;border-color:#0F7A55;font-weight:700}.hp-sb i{position:absolute;top:-6px;inset-inline-end:-4px;background:#0F7A55;color:#fff;font-style:normal;font-size:.7rem;border-radius:999px;padding:0 6px}
+.hp-proj{margin:20px 0 12px;padding:12px 16px;border-radius:14px;background:#FFFBEF;border:1px solid #E9DBB4;line-height:1.9}
+.hp-acts{display:flex;gap:10px;flex-wrap:wrap}
+.linkish{appearance:none;border:0;background:none;color:#0F5E44;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.hp-mini{border:1.5px solid #CFE5DA;background:#F7FBF9;border-radius:16px;padding:12px 14px;margin:8px 0;display:grid;gap:6px;text-align:start}.hp-mini h3{margin:0}.hp-mini p{margin:0}
+.hp-mbar{height:8px;border-radius:999px;background:#EEE6D2;overflow:hidden}.hp-mbar i{display:block;height:100%;background:#0F7A55}
+.hp-shl{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -12196,7 +12238,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const own = sid === me;
     h(`<section class="section"><div class="wrap hz">
       <div class="page-head">${clsId ? `<a class="muted" href="#/recite-sheet?class=${clsId}">← كشف التسميع</a>` : ""}<h1>📖 سجل الحفظ</h1>
-        <p class="muted">${esc(D.name)} · Year ${D.year} · مقرر الحفظ في كتاب الطالب</p></div>
+        <p class="muted">${esc(D.name)} · Year ${D.year} · مقرر الحفظ في كتاب الطالب</p>
+        <a class="btn btn-ghost btn-small" href="#/hifz-path${own ? "" : "?student=" + sid}">🌱 مسار الحفظ خارج المقرر</a></div>
       <div class="hz-top"><div class="hz-ring" style="--p:${n ? Math.round((done / n) * 100) : 0}"><b>${done}/${n}</b><small>مقطعًا متقنًا</small></div>
         <div class="hz-legend">${Object.keys(HZ_ST).map((k) => `<span style="--c:${HZ_ST[k][1]};--b:${HZ_ST[k][2]}">${HZ_ST[k][0]} · ${I.filter((x) => x.st === k).length}</span>`).join("")}</div>
         <div class="hz-cert">${n && done === n ? `<button class="btn btn-dawn" data-cert="all">🏅 شهادة إتمام مقرر الحفظ</button>` : ""}
@@ -12263,6 +12306,269 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       return `<li><b class="kid-rt-s" style="--c:${pct >= 0.8 ? "#0F7A55" : pct >= 0.6 ? "#A8741F" : "#C0392B"}">${+r.score}/${+r.max_score}</b> ${RT_SK[r.skill][0]}${r.ref ? " · " + esc(r.ref) : ""}
         <small class="muted">${new Date(r.created_at).toLocaleDateString("ar-AE")}</small>${r.note ? `<br><small>📝 ${esc(r.note)}</small>` : ""}</li>`; }).join("")}</ul>`
       : `<p class="muted">لم يسجّل المعلم تقييمًا للتلاوة أو الحفظ بعد.</p>`}<a class="btn btn-ghost btn-small" href="#/hifz?student=${sid}">📖 سجل الحفظ في المقرر</a>`;
+  }
+
+  /* =================== مسار الحفظ العائلي (v229) ===================
+     خطة حفظ خارج المقرر: جزء عمّ أو تبارك أو قد سمع أو سور يختارها الطالب أو ولي أمره.
+     كل يوم: وِرد جديد بالقدر المختار + مراجعات مجدولة بالتكرار المتباعد (1، 3، 7، 14، 30، 60 يومًا).
+     الطالب يقيّم نفسه، وولي الأمر أو المعلم يسمّع له ويؤكّد، والشهادة لا تصدر إلا بتسميع السورة كاملة أمام ولي الأمر أو المعلم.
+     الجداول: hifz_paths، hifz_path_log. الكتابة بالدالتين hifz_path_save وhifz_log_add فقط. */
+  const HP_PRE = { juz30: [78, 114], juz29: [67, 77], juz28: [58, 66] };
+  const HP_INT = [1, 3, 7, 14, 30, 60];
+  const HP_DAYS = [["الأحد", "Sun", "أحد"], ["الإثنين", "Mon", "إثنين"], ["الثلاثاء", "Tue", "ثلاثاء"], ["الأربعاء", "Wed", "أربعاء"], ["الخميس", "Thu", "خميس"], ["الجمعة", "Fri", "جمعة"], ["السبت", "Sat", "سبت"]];
+  const hpDay = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "Asia/Dubai" });
+  const hpAdd = (day, n) => { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const hpFmt = (day, en) => new Date(day + "T12:00:00Z").toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const hpSur = (s, en) => (en ? "Surah " : "سورة ") + TD_SURAHS[s - 1];
+  const hpLbl = (u, en) => hpSur(u.s, en) + (u.a1 === 1 && u.a2 === TD_AYAHS[u.s - 1] ? "" : ` (${u.a1 === u.a2 ? u.a1 : u.a1 + "–" + u.a2})`);
+  function hpOrder(preset, dir) { const r = HP_PRE[preset]; if (!r) return []; const L = []; for (let s = r[0]; s <= r[1]; s++) L.push(s); return dir === "short" ? L.reverse() : L; }
+
+  /* النموذج: ما حُفظ، والوِرد التالي، والمراجعات المستحقة، وحالة كل سورة */
+  function hpModel(path, logs) {
+    const today = hpDay(Date.now()), L = (logs || []).slice().sort((x, y) => new Date(x.created_at) - new Date(y.created_at));
+    const learned = {}, conf = {}, units = new Map(), cert = {}, check = {};
+    const has = (o, s, a) => o[s] && o[s].has(a);
+    L.forEach((g) => {
+      const day = hpDay(g.created_at), ok = g.rating >= 1, byOther = g.by_role !== "self";
+      if (g.kind === "new" && ok) {
+        for (let a = g.a1; a <= g.a2; a++) { (learned[g.surah] = learned[g.surah] || new Set()).add(a); if (byOther) (conf[g.surah] = conf[g.surah] || new Set()).add(a); }
+        const k = `${g.surah}:${g.a1}-${g.a2}`; if (!units.has(k)) units.set(k, { s: g.surah, a1: g.a1, a2: g.a2, first: day, succ: 1, last: day, conf: byOther });
+        else { const u = units.get(k); u.succ++; u.last = day; u.conf = u.conf || byOther; }
+      }
+      if (g.kind === "review") { const u = units.get(`${g.surah}:${g.a1}-${g.a2}`); if (u) { u.succ = ok ? u.succ + 1 : 0; u.last = day; if (ok && byOther) u.conf = true; } }
+      if (g.kind === "surah") {
+        check[g.surah] = { rating: g.rating, day, by: g.by_role };
+        if (g.rating === 2 && byOther) cert[g.surah] = { day, by: g.by_role };
+        if (ok) units.forEach((u) => { if (u.s === g.surah) { u.succ++; u.last = day; } });
+      }
+    });
+    units.forEach((u) => { u.due = hpAdd(u.last, HP_INT[Math.min(Math.max(u.succ - 1, 0), HP_INT.length - 1)]); });
+    const surahs = (path && path.surahs) || [], daily = (path && path.daily) || 3;
+    let total = 0, done = 0, next = null;
+    surahs.forEach((s) => {
+      const N = TD_AYAHS[s - 1]; total += N; for (let a = 1; a <= N; a++) if (has(learned, s, a)) done++;
+      if (next) return;
+      let a = 1; while (a <= N && has(learned, s, a)) a++;
+      if (a > N) return;
+      let z = a; while (z < N && z - a + 1 < daily && !has(learned, s, z + 1)) z++;
+      if (N - z <= 2 && daily >= 3 && !Array.from({ length: N - z }, (_, i) => z + 1 + i).some((x) => has(learned, s, x))) z = N;   // لا نترك آية أو آيتين وحدهما في آخر السورة
+      next = { s, a1: a, a2: z };
+    });
+    const todayLogs = L.filter((g) => hpDay(g.created_at) === today);
+    const newToday = todayLogs.some((g) => g.kind === "new" && g.rating >= 1);
+    const due = [...units.values()].filter((u) => u.first !== today && u.due <= today).sort((x, y) => (x.due < y.due ? -1 : x.due > y.due ? 1 : x.s - y.s || x.a1 - y.a1));
+    const surState = surahs.map((s) => { const N = TD_AYAHS[s - 1], n = learned[s] ? learned[s].size : 0;
+      return { s, N, n, full: n >= N, cert: cert[s] || null, check: check[s] || null }; });
+    /* المواظبة: أيام متتالية فيها تسميع، تنتهي اليوم أو أمس */
+    const days = new Set(L.map((g) => hpDay(g.created_at)));
+    let streak = 0, d = days.has(today) ? today : hpAdd(today, -1); while (days.has(d)) { streak++; d = hpAdd(d, -1); }
+    /* الموعد المتوقع للختم: عدد الأوراد الباقية على أيام الخطة */
+    let wirds = 0; surahs.forEach((s) => { const N = TD_AYAHS[s - 1]; let left = 0; for (let a = 1; a <= N; a++) if (!has(learned, s, a)) left++; wirds += Math.ceil(left / daily); });
+    const allowed = new Set((path && path.days) || [0, 1, 2, 3, 4, 5, 6]); let finish = null;
+    if (wirds && allowed.size) { let c = 0, dd = newToday ? hpAdd(today, 1) : today; for (let i = 0; i < 3660 && c < wirds; i++) { if (allowed.has(new Date(dd + "T12:00:00Z").getUTCDay())) { c++; if (c === wirds) break; } dd = hpAdd(dd, 1); } finish = dd; }
+    return { today, total, done, next, newToday, due, surState, streak, days, finish, wirds, logs: L };
+  }
+
+  async function hpLoad(sid) {
+    const [{ data: path }, { data: logs }, { data: pr }] = await Promise.all([
+      sb.from("hifz_paths").select("*").eq("student_id", sid).maybeSingle(),
+      sb.from("hifz_path_log").select("kind, surah, a1, a2, rating, by_role, note, created_at").eq("student_id", sid).order("created_at", { ascending: false }).limit(3000),
+      sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle()]);
+    return { path, logs: logs || [], name: (pr && pr.full_name_ar) || "", track: (pr && pr.track) || "native" };
+  }
+
+  async function pageHifzPath(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) {
+      const { data: links } = await sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id", me);
+      const K = links || [];
+      if (K.length === 1) sid = K[0].student_id;
+      else { h(`<section class="section"><div class="wrap" style="max-width:640px"><h1>🌱 ${CT("مسار الحفظ", "Memorisation path")}</h1>
+          ${K.length ? `<p class="muted">${CT("اختر الابن:", "Choose your child:")}</p><div class="chips">${K.map((k) => `<a class="chip" href="#/hifz-path?student=${k.student_id}">${esc((k.profiles && k.profiles.full_name_ar) || "")}</a>`).join("")}</div>`
+            : `<div class="form-card empty">${CT("اربط حساب ابنك أولًا من صفحتك.", "Link your child's account first from your page.")}</div>`}</div></section>`); return; }
+    }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح مسار الحفظ من صفحة الطالب.", "Open the path from a student's page.")}</div></div>`); return; }
+    const D = await hpLoad(sid);
+    const role = sid === me ? "self" : isParent() ? "parent" : "teacher";
+    const en = LANG === "en" || (role === "self" && state.myTrack === "non_native");
+    const T = (ar, e) => (en ? e : ar);
+    if (!D.path || params.get("edit") === "1") return hpSetup(sid, D, role, en, T);
+    hpRender(sid, D, role, en, T);
+  }
+
+  /* ---- إعداد الخطة أو تعديلها ---- */
+  function hpSetup(sid, D, role, en, T) {
+    const P = D.path || {};
+    const F = { preset: P.preset || "juz30", dir: P.preset && P.preset !== "custom" && P.surahs && P.surahs[0] > P.surahs[P.surahs.length - 1] ? "short" : P.preset ? "start" : "short",
+      custom: P.preset === "custom" ? (P.surahs || []).slice() : [], daily: P.daily || 3, days: new Set(P.days || [1, 2, 3, 4, 5]), status: P.status || "active" };
+    const first = (D.name || "").split(" ")[0];
+    const draw = () => {
+      const order = F.preset === "custom" ? F.custom.slice() : hpOrder(F.preset, F.dir);
+      const M = hpModel({ surahs: order, daily: F.daily, days: [...F.days] }, D.logs);
+      const PR = [["juz30", T("جزء عمّ", "Juz' Amma"), T("37 سورة · من النبأ إلى الناس", "37 surahs · An-Naba' to An-Nas"), "🌙"],
+        ["juz29", T("جزء تبارك", "Juz' Tabarak"), T("11 سورة · من الملك إلى المرسلات", "11 surahs · Al-Mulk to Al-Mursalat"), "⭐"],
+        ["juz28", T("جزء قد سمع", "Juz' Qad Sami'a"), T("9 سور · من المجادلة إلى التحريم", "9 surahs · Al-Mujadila to At-Tahrim"), "🌿"],
+        ["custom", T("سور أختارها", "My own choice"), T("اختر السور بالترتيب الذي تريد", "Pick surahs in the order you like"), "✍️"]];
+      h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/hifz-path${role === "self" ? "" : "?student=" + sid}">🌱 ${T("مسار الحفظ", "Memorisation path")}</a></div>
+          <h1>${D.path ? T("تعديل الخطة", "Edit the plan") : T("ابدأ مسار الحفظ", "Start a memorisation path")}${role !== "self" && first ? ` · ${esc(first)}` : ""}</h1>
+          <p class="muted">${T("ضع هدفًا ومقدارًا يوميًّا يناسب", "Choose a goal and a daily amount that suits")} ${role === "self" ? T("وقتك", "you") : T("ابنك", "your child")}. ${T("ما حُفظ من قبل يبقى محسوبًا إذا غيّرت الخطة.", "Anything already memorised stays counted if you change the plan.")}</p></div></section>
+        <section class="section"><div class="wrap hp-setup">
+          <h3>1. ${T("الهدف", "The goal")}</h3>
+          <div class="hp-pre">${PR.map(([k, t, d, ic]) => `<button type="button" class="hp-preb${F.preset === k ? " on" : ""}" data-pre="${k}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+          ${F.preset !== "custom" ? `<div class="seg" style="margin-top:10px"><button type="button" data-dir="short" aria-pressed="${F.dir === "short"}">${T("ابدأ بالسور القصيرة (من آخر الجزء)", "Start with the short surahs (end of the juz')")}</button><button type="button" data-dir="start" aria-pressed="${F.dir === "start"}">${T("ابدأ من أول الجزء", "Start from the beginning")}</button></div>`
+            : `<div class="hp-cust"><p class="muted">${T("اضغط السور بالترتيب الذي تريد حفظها به:", "Tap the surahs in the order you want to memorise them:")} ${F.custom.length ? `<b>${F.custom.length}</b> ${T("سورة", "surahs")} · <button type="button" class="linkish" data-clr>${T("مسح الاختيار", "Clear")}</button>` : ""}</p>
+              <div class="hp-sgrid">${TD_SURAHS.map((n, i) => { const k = F.custom.indexOf(i + 1); return `<button type="button" class="hp-sb${k >= 0 ? " on" : ""}" data-cs="${i + 1}">${k >= 0 ? `<i>${k + 1}</i>` : ""}<span>${i + 1}. ${n}</span></button>`; }).join("")}</div></div>`}
+          <h3>2. ${T("مقدار الحفظ اليومي", "Daily amount")}</h3>
+          <div class="chips">${[1, 2, 3, 5, 7, 10].map((n) => `<button type="button" class="chip" data-daily="${n}" aria-current="${F.daily === n}">${n} ${n === 1 ? T("آية", "ayah") : n === 2 ? T("آيتان", "ayat") : T("آيات", "ayat")}</button>`).join("")}</div>
+          <p class="muted" style="font-size:.88rem">${T("في السور القصيرة جدًّا قد يكون الوِرد سورة كاملة. وتضاف إليه كل يوم مراجعة ما حُفظ قبله.", "Very short surahs may be a whole wird. Each day also includes review of what was memorised before.")}</p>
+          <h3>3. ${T("أيام الحفظ", "Memorisation days")}</h3>
+          <div class="chips">${HP_DAYS.map((d, i) => `<button type="button" class="chip" data-day="${i}" aria-current="${F.days.has(i)}">${T(d[0], d[1])}</button>`).join("")}</div>
+          <div class="hp-proj">${order.length ? `<b>${M.total}</b> ${T("آية في", "ayat in")} <b>${order.length}</b> ${T("سورة", "surahs")}${M.done ? ` · ${T("محفوظ منها", "already memorised")} <b>${M.done}</b>` : ""}
+            ${M.finish ? `<br>${T("الختم المتوقع بإذن الله:", "Expected completion, in sha' Allah:")} <b>${hpFmt(M.finish, en)}</b> <small class="muted">(${M.wirds} ${T("وِردًا", "wirds")})</small>` : ""}` : T("اختر سورة واحدة على الأقل.", "Choose at least one surah.")}</div>
+          <div class="hp-acts"><button class="btn btn-primary" id="hpSave" ${order.length && F.days.size ? "" : "disabled"}>${D.path ? T("احفظ التعديل", "Save changes") : T("ابدأ المسار 🌱", "Start the path 🌱")}</button>
+            ${D.path ? `<a class="btn btn-ghost" href="#/hifz-path${role === "self" ? "" : "?student=" + sid}">${T("إلغاء", "Cancel")}</a>
+              <button class="btn btn-ghost" id="hpPause">${F.status === "paused" ? T("▶ استئناف المسار", "▶ Resume the path") : T("⏸ إيقاف مؤقت", "⏸ Pause")}</button>` : ""}</div>
+        </div></section>`);
+      main.querySelectorAll("[data-pre]").forEach((b) => b.onclick = () => { F.preset = b.dataset.pre; draw(); });
+      main.querySelectorAll("[data-dir]").forEach((b) => b.onclick = () => { F.dir = b.dataset.dir; draw(); });
+      main.querySelectorAll("[data-cs]").forEach((b) => b.onclick = () => { const s = +b.dataset.cs, k = F.custom.indexOf(s); if (k >= 0) F.custom.splice(k, 1); else F.custom.push(s); draw(); });
+      const clr = main.querySelector("[data-clr]"); if (clr) clr.onclick = () => { F.custom = []; draw(); };
+      main.querySelectorAll("[data-daily]").forEach((b) => b.onclick = () => { F.daily = +b.dataset.daily; draw(); });
+      main.querySelectorAll("[data-day]").forEach((b) => b.onclick = () => { const d = +b.dataset.day; F.days.has(d) ? F.days.delete(d) : F.days.add(d); draw(); });
+      const save = async (status) => {
+        const { error } = await sb.rpc("hifz_path_save", { p_student: sid, p_preset: F.preset, p_surahs: order, p_daily: F.daily, p_days: [...F.days].sort(), p_status: status || F.status });
+        if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
+        toast(T("حُفظت الخطة ✓", "Plan saved ✓")); const to = "#/hifz-path" + (role === "self" ? "" : "?student=" + sid);
+        if (location.hash === to) pageHifzPath(new URLSearchParams(role === "self" ? "" : "student=" + sid)); else location.hash = to;
+      };
+      document.getElementById("hpSave").onclick = () => save();
+      const pz = document.getElementById("hpPause"); if (pz) pz.onclick = () => save(F.status === "paused" ? "active" : "paused");
+    };
+    draw();
+  }
+
+  /* ---- الصفحة الرئيسة للمسار ---- */
+  function hpRender(sid, D, role, en, T) {
+    const M = hpModel(D.path, D.logs), P = D.path, first = (D.name || "").split(" ")[0] || T("ابنك", "your child");
+    const self = role === "self", q = self ? "" : "?student=" + sid;
+    const pct = M.total ? Math.round((M.done / M.total) * 100) : 0;
+    const nCert = M.surState.filter((x) => x.cert).length;
+    const RATE = self ? [[2, T("😊 حفظته جيدًا", "😊 I know it well")], [1, T("🤔 بتردد يسير", "🤔 With a little hesitation")], [0, T("😕 أحتاج وقتًا", "😕 I need more time")]]
+      : [[2, T("✅ أتقن", "✅ Mastered")], [1, T("👍 تردد يسير", "👍 Slight hesitation")], [0, T("🔁 يعيده غدًا", "🔁 Again tomorrow")]];
+    const rateBtns = (kind, u) => `<div class="hp-rate" data-kind="${kind}" data-s="${u.s}" data-a1="${u.a1}" data-a2="${u.a2}">${RATE.map(([v, t]) => `<button type="button" class="memo-r r${v}" data-v="${v}">${t}</button>`).join("")}</div>`;
+    const mus = (u, open) => `<div class="mus" data-mus="${u.a1}-${u.a2}" data-mus-s="${u.s}" data-mus-c="1"${en ? ' data-mus-tr="en" data-mus-en="1"' : ""}${open ? "" : " hidden"}><p class="muted" style="text-align:center">${T("جارٍ فتح الآيات…", "Opening the ayat…")}</p></div>`;
+    /* أسبوع المواظبة */
+    const week = Array.from({ length: 7 }, (_, i) => hpAdd(M.today, i - 6)).map((d) => { const wd = new Date(d + "T12:00:00Z").getUTCDay(), plan = (P.days || []).includes(wd);
+      return `<span class="hp-wd${M.days.has(d) ? " on" : ""}${plan ? "" : " off"}${d === M.today ? " now" : ""}" title="${d}"><i>${M.days.has(d) ? "✓" : ""}</i><small>${T(HP_DAYS[wd][2], HP_DAYS[wd][1])}</small></span>`; }).join("");
+    const toCheck = M.surState.filter((x) => x.full && !x.cert);
+    const helpLine = self ? T("استمع للآيات بصوت الشيخ خليفة الطنيجي، وجرّب «الحفظ بالربط» ثم «أخفِ الكلمات»، ثم سمّع لنفسك وقيّم حفظك.", "Listen with Sheikh Khalifa Al-Tunaiji, try «Link & memorise», then «Hide words», recite from memory and rate yourself.")
+      : T(`اطلب من ${first} أن يسمّع لك الوِرد غيبًا والمصحف أمامك، ثم اختر التقييم. تسميعك معه هو ما يثبّت الحفظ.`, `Ask ${first} to recite the wird from memory while you follow in the Mushaf, then choose a rating.`);
+    h(`<section class="page-head"><div class="wrap" style="padding-bottom:20px">
+        <div class="crumbs">${self ? `<a href="#/my">${T("صفحتي", "My page")}</a> · <a href="#/hifz">${T("سجل الحفظ في المقرر", "School memorisation record")}</a>` : role === "parent" ? `<a href="#/my">${T("صفحتي", "My page")}</a>` : `<a href="#/hifz?student=${sid}">${T("سجل الحفظ", "Memorisation record")}</a>`}</div>
+        <h1>🌱 ${self ? T("مسار حفظي", "My memorisation path") : T("مسار الحفظ", "Memorisation path") + " · " + esc(D.name)}</h1>
+        <p class="muted">${P.preset === "custom" ? T(`${P.surahs.length} سورة اختيرت`, `${P.surahs.length} chosen surahs`) : T({ juz30: "جزء عمّ", juz29: "جزء تبارك", juz28: "جزء قد سمع" }[P.preset], { juz30: "Juz' Amma", juz29: "Juz' Tabarak", juz28: "Juz' Qad Sami'a" }[P.preset])}
+          · ${P.daily} ${T("آيات يوميًّا", "ayat a day")} · ${(P.days || []).length} ${T("أيام في الأسبوع", "days a week")} · <a href="#/hifz-path${q ? q + "&" : "?"}edit=1">✏️ ${T("تعديل الخطة", "Edit plan")}</a></p>
+        <div class="hp-top"><div class="hz-ring" style="--p:${pct}"><b>${pct}%</b><small>${M.done}/${M.total} ${T("آية", "ayat")}</small></div>
+          <div class="hp-kpis"><div><b>${nCert}/${P.surahs.length}</b><span>🏅 ${T("سورة بشهادة", "surahs certified")}</span></div>
+            <div><b>${M.streak}</b><span>🔥 ${T("يومًا متتاليًا", "day streak")}</span></div>
+            <div><b>${M.due.length}</b><span>🔁 ${T("مراجعة اليوم", "to review today")}</span></div>
+            ${M.finish ? `<div><b class="hp-fin">${hpFmt(M.finish, en)}</b><span>🎯 ${T("الختم المتوقع", "expected completion")}</span></div>` : ""}</div></div>
+        <div class="hp-week">${week}</div></div></section>
+      <section class="section" style="padding-top:20px"><div class="wrap hp-main">
+        ${P.status === "paused" ? `<div class="gate-in"><strong>⏸ ${T("المسار متوقف مؤقتًا", "The path is paused")}</strong><span><a href="#/hifz-path${q ? q + "&" : "?"}edit=1">${T("استأنفه من تعديل الخطة", "Resume it from Edit plan")}</a></span></div>` : ""}
+        <p class="hp-help">💡 ${helpLine}</p>
+        ${toCheck.length ? `<div class="hp-card hp-gold"><h2>🏅 ${self ? T("سمّع السورة كاملة لتنال شهادتك", "Recite the whole surah to earn your certificate") : T("سورة كاملة تنتظر تسميعك", "A whole surah is waiting for you to hear")}</h2>
+          ${toCheck.map((x) => `<div class="hp-unit"><div class="hp-uh"><b>${hpSur(x.s, en)}</b> <small class="muted">(${x.N} ${T("آية", "ayat")})</small>
+            ${x.check && x.check.rating < 2 ? `<small class="hp-tag">${T("آخر تسميع: يحتاج تثبيتًا", "Last check: needs more work")} · ${x.check.day}</small>` : ""}
+            <button type="button" class="btn btn-ghost btn-small" data-open>📖 ${T("المصحف", "Mushaf")}</button></div>${mus({ s: x.s, a1: 1, a2: x.N }, false)}
+            ${self ? `<p class="muted">${T("اطلب من ولي أمرك أو معلمك أن يسمّع لك السورة كاملة غيبًا، فإذا أتقنتها صدرت شهادتك من حراء.", "Ask your parent or teacher to hear the whole surah from memory. When you master it, Hiraa issues your certificate.")}</p>`
+              : `<div class="hp-rate" data-kind="surah" data-s="${x.s}" data-a1="1" data-a2="${x.N}"><button type="button" class="memo-r r2" data-v="2">🏅 ${T("أتقنها كاملة: أصدِر الشهادة", "Mastered it all: issue the certificate")}</button><button type="button" class="memo-r r1" data-v="1">👍 ${T("جيد، يحتاج تثبيتًا", "Good, needs more work")}</button><button type="button" class="memo-r r0" data-v="0">🔁 ${T("يراجعها ثم يعيد", "Review, then try again")}</button></div>`}</div>`).join("")}</div>` : ""}
+        <div class="hp-card"><h2>📖 ${T("وِرد اليوم", "Today's wird")}${M.newToday ? ` <span class="lv mastered">✓ ${T("أُنجز", "done")}</span>` : ""}</h2>
+          ${!M.next ? `<div class="hp-done">🎉 <b>${T("ختمتم الخطة كلها، بارك الله فيكم!", "The whole plan is memorised. Barak Allahu fikum!")}</b><br>${T("استمروا في المراجعة، واختاروا هدفًا جديدًا من «تعديل الخطة».", "Keep reviewing, and choose a new goal from Edit plan.")}</div>`
+            : M.newToday ? `<p>${T("أحسنت! أُنجز وِرد اليوم. الوِرد القادم:", "Well done! Today's wird is done. The next wird:")} <b>${hpLbl(M.next, en)}</b></p>
+              <details class="hp-more"><summary>${T("أريد أن أزيد اليوم", "I'd like to do more today")}</summary><div class="hp-unit">${mus(M.next, true)}${rateBtns("new", M.next)}</div></details>`
+            : `<div class="hp-unit"><div class="hp-uh"><b class="hp-big">${hpLbl(M.next, en)}</b></div>${mus(M.next, true)}${rateBtns("new", M.next)}</div>`}</div>
+        <div class="hp-card"><h2>🔁 ${T("مراجعة اليوم", "Today's review")} <small class="muted">(${M.due.length})</small></h2>
+          ${M.due.length ? M.due.map((u, i) => `<div class="hp-unit${i >= 3 ? " hp-x" : ""}"${i >= 3 ? " hidden" : ""}><div class="hp-uh"><b>${hpLbl(u, en)}</b>${u.conf ? ` <small class="hp-tag ok">✔ ${T("سمّعه لولي الأمر أو المعلم", "heard by parent/teacher")}</small>` : ""}
+              <button type="button" class="btn btn-ghost btn-small" data-open>📖 ${T("افتح", "Open")}</button></div>${mus(u, false)}${rateBtns("review", u)}</div>`).join("")
+              + (M.due.length > 3 ? `<button type="button" class="btn btn-ghost btn-small" id="hpMoreRev">${T(`اعرض ${M.due.length - 3} مراجعات أخرى`, `Show ${M.due.length - 3} more`)}</button>` : "")
+            : `<p class="muted">${M.done ? T("لا مراجعة مستحقة اليوم. أحسنت المحافظة!", "Nothing due today. Well kept!") : T("تظهر هنا المراجعات بعد أول وِرد.", "Reviews appear here after the first wird.")}</p>`}</div>
+        <div class="hp-card"><h2>🗺️ ${T("خريطة المسار", "Path map")}</h2>
+          <div class="hp-map">${M.surState.map((x) => `<button type="button" class="hp-ms ${x.cert ? "cert" : x.full ? "full" : x.n ? "prog" : ""}"${x.cert ? ` data-cert="${x.s}"` : ` data-mushaf="${x.s}"`} title="${x.cert ? T("اطبع الشهادة", "Print the certificate") : T("افتح السورة", "Open the surah")}">
+              <b>${TD_SURAHS[x.s - 1]}</b><small>${x.cert ? "🏅 " + T("شهادة", "certificate") : x.full ? "✓ " + T("محفوظة", "memorised") : x.n ? `${x.n}/${x.N}` : `${x.N} ${T("آية", "ayat")}`}</small>${x.n && !x.full ? `<i style="--p:${Math.round((x.n / x.N) * 100)}%"></i>` : ""}</button>`).join("")}</div>
+          <p class="muted hp-leg"><span class="hp-ms cert"></span> ${T("بشهادة", "certified")} <span class="hp-ms full"></span> ${T("محفوظة وتنتظر التسميع الكامل", "memorised, awaiting full recital")} <span class="hp-ms prog"></span> ${T("قيد الحفظ", "in progress")}</p></div>
+        ${M.logs.length ? `<div class="hp-card"><h3>${T("آخر التسميع", "Recent recitals")}</h3><ul class="hp-log">${M.logs.slice(-12).reverse().map((g) => `<li><span class="hp-r r${g.rating}">${["🔁", "👍", "✅"][g.rating]}</span>
+            ${{ new: T("حفظ", "New"), review: T("مراجعة", "Review"), surah: T("تسميع السورة كاملة", "Whole surah") }[g.kind]}: ${hpLbl({ s: g.surah, a1: g.a1, a2: g.a2 }, en)}
+            <small class="muted">· ${{ self: T("تقييم ذاتي", "self"), parent: T("ولي الأمر", "parent"), teacher: T("المعلم", "teacher") }[g.by_role]} · ${new Date(g.created_at).toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn")}</small></li>`).join("")}</ul></div>` : ""}
+      </div></section>`);
+    main.querySelectorAll("[data-open]").forEach((b) => b.onclick = () => { const m = b.closest(".hp-unit").querySelector(".mus"); m.hidden = !m.hidden; });
+    const mr = document.getElementById("hpMoreRev"); if (mr) mr.onclick = () => { main.querySelectorAll(".hp-x").forEach((x) => (x.hidden = false)); mr.remove(); };
+    main.querySelectorAll("[data-cert]").forEach((b) => b.onclick = () => { const x = M.surState.find((y) => y.s === +b.dataset.cert); hpCert(D.name, x, en); });
+    main.querySelectorAll(".hp-rate").forEach((box) => box.querySelectorAll("[data-v]").forEach((b) => b.onclick = async () => {
+      const kind = box.dataset.kind, v = +b.dataset.v, s = +box.dataset.s;
+      box.querySelectorAll("button").forEach((x) => (x.disabled = true));
+      const { error } = await sb.rpc("hifz_log_add", { p_student: sid, p_kind: kind, p_surah: s, p_a1: +box.dataset.a1, p_a2: +box.dataset.a2, p_rating: v, p_note: null });
+      if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); box.querySelectorAll("button").forEach((x) => (x.disabled = false)); return; }
+      if (kind === "surah" && v === 2) toast(T("مبارك! صدرت الشهادة 🏅 تجدها في خريطة المسار.", "Congratulations! The certificate is ready 🏅 Find it in the path map."));
+      else toast(v === 0 ? T("لا بأس، يعود إليك غدًا بإذن الله 💪", "No problem, it will come back tomorrow 💪") : kind === "new" ? T("بارك الله فيك! ✓", "Barak Allahu fik! ✓") : T("أحسنت المراجعة ✓", "Good review ✓"));
+      const D2 = await hpLoad(sid); hpRender(sid, D2, role, en, T);
+    }));
+  }
+
+  /* شهادة سورة من مسار الحفظ (لا تصدر إلا بعد تسميعها كاملة أمام ولي الأمر أو المعلم) */
+  function hpCert(name, x, en) {
+    const dt = new Date(x.cert.day + "T12:00:00Z"); let hj = ""; try { hj = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(dt); } catch (e) {}
+    let faces = ""; for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.type === 5) faces += r.cssText + "\n"; } catch (e) {} }
+    const w = window.open("", "_blank"); if (!w) { toast("اسمح بالنوافذ المنبثقة لطباعة الشهادة."); return; }
+    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>شهادة حفظ سورة ${esc(TD_SURAHS[x.s - 1])} · ${esc(name)}</title>
+      <style>${faces}@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"ThmanyahSans","Readex Pro",system-ui,sans-serif;color:#14243F}
+      .c{width:297mm;height:210mm;box-sizing:border-box;padding:12mm;background:#FFFDF6}
+      .f{height:100%;box-sizing:border-box;border:2.5mm double #C9A85C;border-radius:6mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm 18mm;
+        background:radial-gradient(circle at 50% 0,#FFF6DD,transparent 60%),#FFFDF6;box-shadow:inset 0 0 0 3mm #FBF4E2,inset 0 0 0 3.6mm #E9DBB4}
+      .b{font-family:"ThmanyahDisplay","ThmanyahSans",serif;font-weight:800;color:#0F5E44;font-size:15mm;margin:0}
+      .s{font-size:5mm;color:#667;margin:2mm 0 8mm}.n{font-family:"ThmanyahDisplay","ThmanyahSans",serif;font-size:13mm;font-weight:800;margin:3mm 0;border-bottom:.6mm solid #C9A85C;padding:0 12mm 2mm}
+      .t{font-size:6.2mm;line-height:1.9;margin:4mm 0}.w{font-family:"ThmanyahDisplay","ThmanyahSans",serif;font-weight:800;color:#A8741F;font-size:9mm}
+      .d{font-family:"HiraaMushaf","Amiri Quran",serif;font-size:7mm;color:#0F5E44;margin:4mm 0}
+      .ft{display:flex;justify-content:space-between;width:100%;margin-top:auto;font-size:4.4mm}.ft div{min-width:70mm;border-top:.4mm solid #9a8a5a;padding-top:2mm}</style></head>
+      <body><div class="c"><div class="f">
+        <p class="b">شهادة حفظ</p><p class="s">منصة حراء · مسار الحفظ</p>
+        <p class="t">يسرّنا أن نشهد بأن الطالب/ة</p><p class="n">${esc(name || "....................")}</p>
+        <p class="t">قد أتمّ حفظ <span class="w">سورة ${esc(TD_SURAHS[x.s - 1])}</span> كاملةً (${x.N} آية)،<br>وسمّعها غيبًا ${x.cert.by === "teacher" ? "أمام معلمه" : "أمام ولي أمره"} حفظًا متقنًا. نسأل الله أن يجعل القرآن ربيع قلبه.</p>
+        <p class="d">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾ <small>[القمر: 17]</small></p>
+        <div class="ft"><div>${x.cert.by === "teacher" ? "المعلم" : "ولي الأمر"}</div><div>${dt.toLocaleDateString("ar-AE-u-nu-latn", { day: "numeric", month: "long", year: "numeric" })}${hj ? "<br>" + hj : ""}</div><div>منصة حراء</div></div>
+      </div></div></body></html>`);
+    w.document.close();
+    let done = false; const go = () => { if (done) return; done = true; setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 300); };
+    setTimeout(go, 3000); try { w.document.fonts.ready.then(go); } catch (e) {}
+  }
+
+  /* بطاقة مسار الحفظ: في صفحة ولي الأمر داخل بطاقة كل ابن، وفي «صفحتي» للطالب */
+  async function hpKidBox(el, sid, name) {
+    const D = await hpLoad(sid), en = LANG === "en", T = (ar, e) => (en ? e : ar), first = String(name || D.name || "").split(" ")[0];
+    if (!D.path) { el.innerHTML = `<div class="hp-mini"><h3>🌱 ${T("مسار الحفظ", "Memorisation path")}</h3><p class="muted">${T(`ضع لـ${first} هدف حفظ (جزء عمّ مثلًا) ومقدارًا يوميًّا، وسمّع له كل يوم، فإذا أتقن سورة كاملة صدرت شهادته.`, `Set ${first} a memorisation goal and a daily amount, hear them each day, and they earn a certificate for every surah.`)}</p>
+        <a class="btn btn-dawn btn-small" href="#/hifz-path?student=${sid}&edit=1">${T("ابدأ مسار الحفظ", "Start the path")}</a></div>`; return; }
+    const M = hpModel(D.path, D.logs), pct = M.total ? Math.round((M.done / M.total) * 100) : 0, wait = M.surState.filter((x) => x.full && !x.cert).length;
+    el.innerHTML = `<div class="hp-mini"><h3>🌱 ${T("مسار الحفظ", "Memorisation path")}</h3>
+      <div class="hp-mbar"><i style="width:${pct}%"></i></div><p class="muted">${M.done}/${M.total} ${T("آية", "ayat")} · 🏅 ${M.surState.filter((x) => x.cert).length} · 🔥 ${M.streak}</p>
+      <p>${M.newToday ? "✓ " + T("أنجز وِرد اليوم", "Today's wird is done") : M.next ? "📖 " + T("وِرد اليوم: ", "Today's wird: ") + hpLbl(M.next, en) : "🎉 " + T("ختم الخطة", "Plan completed")}${M.due.length ? ` · 🔁 ${M.due.length} ${T("مراجعة", "to review")}` : ""}</p>
+      ${wait ? `<p class="hp-tag">🏅 ${T(`${wait} سورة تنتظر أن تسمّعها له كاملة`, `${wait} surah(s) waiting for your full hearing`)}</p>` : ""}
+      <a class="btn btn-dawn btn-small" href="#/hifz-path?student=${sid}">${T(`سمّع لـ${first} الآن`, `Hear ${first} now`)}</a></div>`;
+  }
+  async function hpShortcut() {
+    if (!state.session || !isStudent()) return;
+    const m = document.getElementById("main"); if (!m || m.querySelector(".hp-short")) return;
+    const D = await hpLoad(state.session.user.id), en = LANG === "en" || state.myTrack === "non_native", T = (ar, e) => (en ? e : ar);
+    if (m.querySelector(".hp-short")) return;
+    let line = T("ضع هدفًا لحفظك (جزء عمّ مثلًا) وتقدّم فيه كل يوم.", "Set a memorisation goal (e.g. Juz' Amma) and move forward every day.");
+    if (D.path) { const M = hpModel(D.path, D.logs); line = M.newToday ? "✓ " + T("أنجزت وِرد اليوم", "Today's wird done") + (M.due.length ? ` · 🔁 ${M.due.length} ${T("مراجعة", "to review")}` : "")
+      : M.next ? "📖 " + T("وِرد اليوم: ", "Today: ") + hpLbl(M.next, en) + (M.due.length ? ` · 🔁 ${M.due.length}` : "") : "🎉 " + T("ختمت خطتك", "Plan completed"); if (M.streak) line += ` · 🔥 ${M.streak}`; }
+    const sec = document.createElement("section"); sec.className = "section hp-short";
+    sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a></div>`;
+    const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -16956,6 +17262,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
+          <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-rec" data-kid-rec="${k.id}"></div>
           <h3>${en ? "Lessons opened this week" : "دروس فتحها هذا الأسبوع"} (${kViews.length})</h3>
           ${kViews.length ? `<ul class="kid-list">${kViews.slice(0, 8).map((v) => `<li><a href="#/lesson/${esc(v.lessons.code)}">${esc(en && v.lessons.title_en ? v.lessons.title_en : v.lessons.title_ar)}</a></li>`).join("")}</ul>` : `<p class="muted">${en ? "No lessons opened this week." : "لم يفتح دروسًا هذا الأسبوع."}</p>`}
@@ -16966,6 +17273,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       </div></section>`);
     main.querySelectorAll("[data-kid-read]").forEach((b) => mdrKidRead(b, b.dataset.kidRead, b.dataset.kname, +b.dataset.kg, b.dataset.ktr));
     main.querySelectorAll("[data-kid-rec]").forEach((b) => rtKidBox(b, b.dataset.kidRec));
+    main.querySelectorAll("[data-kid-hp]").forEach((b) => hpKidBox(b, b.dataset.kidHp, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
       const kid = box.dataset.kidWeek, name = box.dataset.kname;
@@ -26318,7 +26626,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   }
 
   function memoTabs(cur, en) {
-    return `<div class="memo-tabs"><a href="#/memorize?t=quran" class="${cur === "quran" ? "on" : ""}">📖 ${en ? "The Holy Qur'an" : "القرآن الكريم"}</a><a href="#/memorize?t=hadith" class="${cur === "hadith" ? "on" : ""}">📜 ${en ? "Forty Hadith" : "الأربعون النووية"}</a></div>`;
+    return `<div class="memo-tabs"><a href="#/memorize?t=quran" class="${cur === "quran" ? "on" : ""}">📖 ${en ? "The Holy Qur'an" : "القرآن الكريم"}</a><a href="#/memorize?t=hadith" class="${cur === "hadith" ? "on" : ""}">📜 ${en ? "Forty Hadith" : "الأربعون النووية"}</a><a href="#/hifz-path">🌱 ${en ? "My memorisation path" : "مسار حفظي"}</a></div>`;
   }
   /* ---- Memorise the Qur'an: choose surah + ayah range, show translation / transliteration, test yourself, spaced review */
   async function pageMemoQuran(params) {
@@ -27166,7 +27474,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "join" && parts[1]) return pageJoin(parts[1]);
       if (p0 === "signup") return pageSignup(params);
       if (p0 === "try") return pageSignup(new URLSearchParams("as=student"));
-      if (p0 === "my") { await pageMy(); await arMyCard(); if (isStudent()) wsqShortcut(false); liveJourneyCard().catch(() => {}); return injectNow(); }
+      if (p0 === "my") { await pageMy(); await arMyCard(); if (isStudent()) { wsqShortcut(false); hpShortcut().catch(() => {}); } liveJourneyCard().catch(() => {}); return injectNow(); }
       if (p0 === "ar-levels") return pageArLevels(params);
       if (p0 === "ar-place") return pageArPlace();
       if (p0 === "manage") return pageManage(params);
@@ -27178,6 +27486,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "recite-sheet") return pageReciteSheet(params);
       if (p0 === "recite-turn") return pageReciteTurn(params);
       if (p0 === "hifz") return pageHifz(params);
+      if (p0 === "hifz-path") return pageHifzPath(params);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
       if (p0 === "schools") return pageSchools();
