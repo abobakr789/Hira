@@ -15657,7 +15657,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <h1>إدارة المحتوى</h1>
       ${ED ? `<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE", { day: "numeric", month: "long" })}</p>
       <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>` : `<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>
-      <div id="edBox"></div><div id="bkBox"></div><p><a class="btn btn-ghost btn-small" href="#/admin-showcase"><span class="no-brand">قالوا عن حراء وشركاء التميّز ←</span></a></p>`}
+      <div id="edBox"></div><div id="bkBox"></div><div id="delBox"></div><p><a class="btn btn-ghost btn-small" href="#/admin-showcase"><span class="no-brand">قالوا عن حراء وشركاء التميّز ←</span></a></p>`}
       ${ED ? "" : '<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}
     </div></section>
     <section class="section" style="padding-top:34px"><div class="wrap">
@@ -15716,6 +15716,19 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const ago = b.last_ok ? Math.round((Date.now() - new Date(b.last_ok)) / 3600000) : null;
       const warn = bad || Number(b.bytes) > 7 * 1073741824 || ago === null || ago > 26;
       bkBox.innerHTML = `<p class="pill ${warn ? "warn" : ""}" style="display:inline-block;margin:6px 0">النسخة الاحتياطية (R2): ${b.files} ملفًّا · ${gb(b.bytes)} من 9 جيجا${b.pending ? " · " + b.pending + " بانتظار النسخ" : ""} · آخر نسخ ناجح ${ago === null ? "لم يحدث بعد" : ago < 1 ? "منذ أقل من ساعة" : "منذ " + ago + " ساعة"}${last.note ? " · " + esc(last.note) : ""}</p>`;
+    }, () => {});
+    const delBox = document.getElementById("delBox");
+    if (delBox) sb.rpc("school_deletion_list").then(({ data: dl }) => {
+      const rows = (dl || []).filter((d) => d.status === "pending" || (d.status !== "done" && d.note)); if (!rows.length) return;
+      const dt = (x) => new Date(x).toLocaleDateString("ar-AE", { day: "numeric", month: "long" });
+      delBox.innerHTML = rows.map((d) => `<div class="pill warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0;border-radius:14px;padding:8px 14px">
+        <span>🗑️ «${esc(d.school_name || "")}» طلبت حذف بياناتها: قُفلت ${d.users} حسابًا، والحذف النهائي ${d.status === "pending" ? "يوم " + dt(d.due_at) : "—"}${d.note ? " · " + esc(d.note) : ""}</span>
+        ${d.status === "pending" ? `<button class="btn btn-ghost btn-small" data-delcancel="${d.school_id}">إلغاء الحذف وإعادة الحسابات</button>` : ""}</div>`).join("");
+      delBox.querySelectorAll("[data-delcancel]").forEach((b) => b.onclick = async () => {
+        if (!confirm("إلغاء حذف هذه المدرسة وإعادة فتح حساباتها؟")) return;
+        b.disabled = true; const { error } = await sb.rpc("school_deletion_cancel", { p_school: b.dataset.delcancel });
+        if (error) { b.disabled = false; toast(error.message); return; } toast("أُلغي الحذف وعادت الحسابات"); pageAdmin(params);
+      });
     }, () => {});
     const edBox = document.getElementById("edBox");
     if (edBox) {
@@ -16571,7 +16584,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           </div>
           <div class="form-card staff-card">
             <h3>🗑️ طلب حذف أو تصحيح</h3>
-            <p class="muted">عند انتهاء التعاقد تطلب المدرسة حذف بياناتها كلها، فنحذفها خلال 30 يومًا كما في <a href="#/privacy" target="_blank">سياسة الخصوصية</a>. ونزّل نسخة من بياناتك قبل الطلب.</p>
+            <p class="muted">عند انتهاء التعاقد تطلب المدرسة حذف بياناتها كلها: تُقفل الحسابات فور الطلب، ويُحذف كل شيء بعد 7 أيام، أي قبل مهلة الثلاثين يومًا في <a href="#/privacy" target="_blank">سياسة الخصوصية</a>. نزّل نسخة من بياناتك قبل الطلب.</p>
             <div class="field"><label for="dxKind">نوع الطلب</label><select id="dxKind">
               <option value="correct">تصحيح بيانات</option><option value="delete_student">حذف بيانات طالب (اكتب اسمه)</option><option value="other">طلب آخر</option>
               ${openDel ? "" : '<option value="delete_school">حذف بيانات المدرسة كلها</option>'}</select></div>
@@ -16666,7 +16679,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const kind = document.getElementById("dxKind").value, note = document.getElementById("dxNote").value.trim();
       if (kind !== "delete_school" && note.length < 3) { toast("اكتب تفاصيل الطلب."); return; }
       if (kind === "delete_school") {
-        const typed = prompt(`سيُحذف كل ما يخص «${school.name_ar}» من حراء خلال 30 يومًا: الطلاب والمعلمون والنتائج والتسجيلات، ولا يمكن استرجاعه.\nنزّلت نسخة من البيانات؟ للتأكيد اكتب رمز المدرسة: ${school.code}`);
+        const typed = prompt(`ستُقفل كل حسابات «${school.name_ar}» فورًا (وحسابك أنت أيضًا)، وبعد 7 أيام يُحذف كل ما يخصها من حراء: الطلاب والمعلمون والنتائج والتسجيلات، ولا يمكن استرجاعه.\nللتراجع خلال الأيام السبعة راسل حراء.\nنزّلت نسخة من البيانات؟ للتأكيد اكتب رمز المدرسة: ${school.code}`);
         if (typed === null) return;
         if (typed.trim().toLowerCase() !== String(school.code).toLowerCase()) { toast("الرمز غير مطابق، فلم يُرسل الطلب."); return; }
       }
@@ -16674,6 +16687,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const { error } = await sb.from("data_requests").insert({ school_id: sid, kind, note: note || null });
       dxS.disabled = false;
       if (error) { toast(error.message); return; }
+      if (kind === "delete_school") { toast("قُفلت الحسابات، وسيُحذف كل شيء بعد 7 أيام."); setTimeout(() => sb.auth.signOut().then(() => { location.hash = "#/"; }), 2500); return; }
       toast("أُرسل الطلب، وسنرد خلال 30 يومًا."); pageManage(params);
     };
     document.querySelectorAll("[data-dxdone],[data-dxno]").forEach((b) => b.onclick = async () => {
