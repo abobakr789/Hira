@@ -24,9 +24,9 @@
     const T2 = (a, e) => (nn ? e : a);
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const canSpeak = "speechSynthesis" in window;
-    const fig = document.createElement("button"); fig.id = "buddyFab"; fig.className = "salem" + (F ? " is-salama" : ""); fig.type = "button";
+    const fig = document.createElement("button"); fig.id = "buddyFab"; fig.className = "salem enter" + (F ? " is-salama" : ""); setTimeout(() => fig.classList.remove("enter"), 950); fig.type = "button";
     fig.setAttribute("aria-label", T2("افتح " + NM + "، " + (F ? "رفيقة" : "رفيق") + " المذاكرة", "Open " + NE + ", your study buddy"));
-    fig.innerHTML = `<img class="salem-img" src="${ART}full.webp" alt="" draggable="false"><span class="salem-face" aria-hidden="true"><img alt="" src="${ART}think.webp"></span><span class="salem-tip">${T2("اسألني عن الدرس!", "Ask me about the lesson!")}</span>`;
+    fig.innerHTML = `<span class="salem-body"><img class="salem-img" src="${ART}full.webp" alt="" draggable="false"></span><span class="salem-face" aria-hidden="true"><img alt="" src="${ART}think.webp"></span><span class="salem-tip">${T2("اسألني عن الدرس!", "Ask me about the lesson!")}</span>`;
     const box = document.createElement("div"); box.id = "buddyBox"; box.className = "buddy-box"; box.hidden = true; box.dir = nn ? "ltr" : "rtl";
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", NM);
     box.innerHTML = `<div class="bd-head"><span class="bd-av"><img alt="" src="${ART}head.webp"></span><div><b>${NM}</b><small class="bd-state">${T2(F ? "زميلتك في المذاكرة" : "زميلك في المذاكرة", "Your study buddy")}</small></div><button class="bd-x" type="button" aria-label="إغلاق">✕</button></div>

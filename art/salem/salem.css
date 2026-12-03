@@ -1,10 +1,19 @@
 /* سالم — رفيق الدراسة: شخصية + تعابير + نافذة المحادثة */
 .salem{position:fixed;bottom:4px;inset-inline-start:12px;z-index:55;width:128px;height:194px;padding:0;border:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .salem:focus-visible{outline:3px solid #0f7a5c;outline-offset:4px;border-radius:14px}
-.salem-img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transform-origin:50% 100%;animation:sfBob 3.2s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
-.salem:hover .salem-img{animation:sfSway .9s ease-in-out infinite alternate}
-.salem.hint .salem-img,.salem.wave .salem-img{animation:sfHop .7s ease-in-out 3}
-.salem.talk .salem-img{animation:sfBob .7s ease-in-out infinite}
+/* الحركة (v230): طبقتان مستقلتان حتى لا تقفز الشخصية عند تغيّر الحالة.
+   .salem-img = حركة الهدوء الدائمة: تنفّس وتمايل بدورتين مختلفتين فلا تتكرر الحركة نفسها.
+   .salem-body = حركات الحالة: الدخول، القفزة بتمهيد وهبوط مرن، التلويح، الإيماء عند الكلام، والميل عند المرور. */
+.salem-body{position:absolute;inset:0;display:block;transform-origin:50% 100%;translate:0 0;rotate:0deg;scale:1;transition:translate .5s cubic-bezier(.34,1.4,.64,1),rotate .5s cubic-bezier(.34,1.4,.64,1),scale .5s cubic-bezier(.34,1.4,.64,1)}
+.salem.enter .salem-body{animation:sfEnter .9s cubic-bezier(.34,1.45,.64,1) both}
+.salem-img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transform-origin:50% 100%;animation:sfBreathe 4.6s cubic-bezier(.45,.05,.55,.95) infinite,sfDrift 7.3s cubic-bezier(.45,.05,.55,.95) infinite;user-select:none;-webkit-user-drag:none;will-change:translate,rotate,scale}
+.salem:hover:not(.open) .salem-body{translate:0 -5px;rotate:-2.5deg;scale:1.03}
+.salem:active .salem-body{scale:.96 1.03;transition-duration:.15s}
+.salem.hint .salem-body{animation:sfHop 2.4s cubic-bezier(.3,.7,.4,1) 2}
+.salem.wave .salem-body{animation:sfWave 1.3s cubic-bezier(.3,.7,.4,1) 1}
+.salem.talk .salem-body{animation:sfNod 1.15s ease-in-out infinite}
+.salem.talk .salem-img{animation-duration:2.6s,7.3s}
+.salem[data-face] .salem-face img{animation:sfFloat 2.8s ease-in-out infinite}
 .salem-face{position:absolute;top:-30px;inset-inline-end:-26px;width:62px;height:62px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;transform:scale(.4) translateY(10px);transition:.28s cubic-bezier(.3,1.5,.6,1);pointer-events:none}
 .salem-face img{width:100%;height:100%;border-radius:50%;display:block}
 .salem-face::after{content:"";position:absolute;bottom:-5px;inset-inline-start:10px;width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.12)}
@@ -16,9 +25,13 @@
 .bd-dots i{width:6px;height:6px;border-radius:50%;background:#0f7a5c;animation:sfDot 1s infinite}
 .bd-dots i:nth-child(2){animation-delay:.15s}.bd-dots i:nth-child(3){animation-delay:.3s}
 .bd-dots{display:inline-flex;gap:4px;padding:4px 2px}
-@keyframes sfBob{50%{transform:translateY(-4px)}}
-@keyframes sfSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-@keyframes sfHop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
+@keyframes sfBreathe{0%,100%{translate:0 0;scale:1 1}45%{translate:0 -3px;scale:1.008 1.014}70%{translate:0 -1px;scale:1.004 1.006}}
+@keyframes sfDrift{0%,100%{rotate:0deg}22%{rotate:-1.1deg}48%{rotate:.7deg}73%{rotate:-.4deg}}
+@keyframes sfEnter{0%{opacity:0;translate:0 40px;scale:.86 .92}60%{opacity:1;translate:0 -6px;scale:1.02 .99}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes sfHop{0%,52%,100%{translate:0 0;rotate:0deg;scale:1}6%{translate:0 2px;scale:1.07 .91}16%{translate:0 -15px;rotate:-3deg;scale:.95 1.07}24%{translate:0 -18px;rotate:-1deg;scale:1}33%{translate:0 0;rotate:1.5deg;scale:1.06 .93}40%{translate:0 -3px;rotate:0deg;scale:.99 1.02}46%{translate:0 0;scale:1}}
+@keyframes sfWave{0%,100%{rotate:0deg;translate:0 0;scale:1}12%{scale:1.05 .93}28%{translate:0 -14px;rotate:-5deg;scale:.97 1.05}44%{translate:0 -6px;rotate:4deg}60%{translate:0 0;rotate:-2.5deg;scale:1.03 .97}76%{rotate:1.2deg;scale:1}88%{rotate:-.4deg}}
+@keyframes sfNod{0%,100%{rotate:0deg;translate:0 0}30%{rotate:-1.6deg;translate:0 -3px}65%{rotate:1deg;translate:0 -1px}}
+@keyframes sfFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @keyframes sfDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 .buddy-box{position:fixed;bottom:24px;inset-inline-start:150px;z-index:60;width:min(380px,calc(100vw - 164px));max-height:min(560px,calc(100vh - 48px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;animation:bdIn .25s ease}
 .buddy-box[hidden]{display:none}
@@ -47,7 +60,7 @@
 @keyframes bdPulse{50%{box-shadow:0 0 0 8px rgba(224,72,72,.2)}}
 .bd-note{margin:0;padding:0 12px 10px;font-size:.78rem;color:#6b7c74}
 @media (max-width:640px){.salem{width:84px;height:128px}.salem-face{width:48px;height:48px;top:-24px;inset-inline-end:-16px}.salem-tip{bottom:134px;font-size:.8rem}.buddy-box{inset-inline-start:8px;bottom:136px;width:calc(100vw - 16px);max-height:calc(100vh - 156px)}}
-@media (prefers-reduced-motion:reduce){.salem-img,.salem-face{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.salem-body,.salem-img,.salem-face,.salem-face img{animation:none!important;transition:none!important}}
 @media print{.salem,.buddy-box{display:none}}
 .bd-list{margin:6px 0 0;padding-inline-start:18px}
 .bd-off{margin:6px 0 0;font-size:.78rem;color:#6b7c74}
