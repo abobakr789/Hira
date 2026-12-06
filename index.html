@@ -11303,12 +11303,15 @@ window.HiraArcade = (function () {
   const bkHL = (html) => String(html).replace(/\[\[([^\]]+?)\]\]/g, '<mark class="bk-key">$1</mark>');
   const bkPlain = (t) => String(t || "").replace(/\[\[|\]\]/g, "");
   const HUB_SUBJ = [["arabic", "📖", "اللغة العربية", "Arabic"], ["islamic", "🕌", "التربية الإسلامية", "Islamic Education"], ["social", "🌍", "الدراسات الاجتماعية", "Social Studies"]];
-  const HUB_SID = { islamic: 1, arabic: 2, social: 3 };
+  const HUB_SID = { islamic: 1, arabic: 2, social: 3, ittihad: 6 };
+  // «روح الاتحاد» is a benchmark-only subject: its tab shows on the benchmark pages only
+  const HUB_BENCH = [["ittihad", "🇦🇪", "روح الاتحاد", "Spirit of the Union"]];
   const ECA_KIND_SUBJ = { prayer: "islamic", tajweed: "islamic", seerah: "islamic", nabati: "arabic", speech: "arabic", reading: "arabic", writing: "arabic", arabic: "arabic", identity: "social" };
-  function hubSubj(params) { const OK = ["arabic", "islamic", "social"]; const q = params && params.get ? params.get("subject") : null; let v = OK.includes(q) ? q : null; if (!v) { try { v = localStorage.getItem("hubSubj"); } catch (e) {} } if (!OK.includes(v)) v = "islamic"; try { localStorage.setItem("hubSubj", v); } catch (e) {} return v; }
-  function hubTabs(route, cur, extra) { return `<div class="hub-tabs" role="tablist">${HUB_SUBJ.map(([k, ic, ar, en]) => `<a role="tab" class="hub-tab ${k === cur ? "on" : ""}" aria-selected="${k === cur}" href="#/${route}?subject=${k}${extra || ""}"><span>${ic}</span> ${LANG === "en" ? en : ar}</a>`).join("")}</div>`; }
+  function hubSubj(params, bench) { const BASE = ["arabic", "islamic", "social"], OK = bench ? BASE.concat(HUB_BENCH.map((x) => x[0])) : BASE; const q = params && params.get ? params.get("subject") : null; let v = OK.includes(q) ? q : null; if (!v) { try { v = localStorage.getItem("hubSubj"); } catch (e) {} } if (!OK.includes(v)) v = "islamic"; if (BASE.includes(v)) { try { localStorage.setItem("hubSubj", v); } catch (e) {} } return v; }
+  function hubTabs(route, cur, extra) { return `<div class="hub-tabs" role="tablist">${(String(route).startsWith("bench") ? HUB_SUBJ.concat(HUB_BENCH) : HUB_SUBJ).map(([k, ic, ar, en]) => `<a role="tab" class="hub-tab ${k === cur ? "on" : ""}" aria-selected="${k === cur}" href="#/${route}?subject=${k}${extra || ""}"><span>${ic}</span> ${LANG === "en" ? en : ar}</a>`).join("")}</div>`; }
   function hubSoon(ar, en) { return `<div class="empty"><strong>${LANG === "en" ? "Coming soon" : "قريبًا"}</strong>${LANG === "en" ? en : ar}</div>`; }
-  const hubName = (k) => { const x = HUB_SUBJ.find((y) => y[0] === k); return x ? (LANG === "en" ? x[3] : x[2]) : ""; };
+  const clsBySubj = (q, sid) => (sid === 6 ? q.in("subject_id", [1, 2, 3]) : q.eq("subject_id", sid));
+  const hubName = (k) => { const x = HUB_SUBJ.concat(HUB_BENCH).find((y) => y[0] === k); return x ? (LANG === "en" ? x[3] : x[2]) : ""; };
   const MK_TERMS = ["تشبيه", "استعاره", "كنايه", "طباق", "مقابله", "جناس", "سجع", "تكرار", "استفهام", "نداء", "امر", "نهي", "تعجب", "اسلوب خبري", "اسلوب انشائي", "تشخيص", "تجسيد", "صوره", "ايحاء", "ترادف", "توكيد", "مجاز", "التضاد", "الحوار", "الوصف"];
   const MK_EFF = ["يدل", "يوحي", "يبرز", "يجعل", "اثر", "يصور", "يعبر", "يقرب", "يوضح", "يؤكد", "يثير", "يشعر", "القارئ", "يعمق", "يقوي", "يظهر", "يكشف"];
   const MK_CMP = ["بينما", "في حين", "كلاهما", "كلا الكاتبين", "كلا النصين", "النص الاول", "النص الثاني", "اما ", "على عكس", "يتفق", "يختلف", "بالمقابل", "كذلك", "في المقابل", "الكاتب الاول", "الكاتبه"];
@@ -20120,7 +20123,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const xam = { on: bench, secs: [], secOf: {}, deadline: null, off: 0, pending: new Set(), state: "ok", warned: {}, done: false, timer: null };
     if (bench) {
       const msc = a.subject_id === 3 && a.track === "non_native";
-      const SEC = a.subject_id === 2 ? DOMS_AR : a.subject_id === 3 ? DOMS_SS : DOMS;
+      const SEC = domsOf(a.subject_id);
       const secId = (q) => { const d = q.bench_domain || 0; return msc ? (MSC_STRAND[d] || 8) : d; };
       qs.forEach((q) => { xam.secOf[q.id] = secId(q); });
       const ids = [...new Set(qs.map((q) => xam.secOf[q.id]))].sort((x, y) => x - y);
@@ -21790,8 +21793,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     7: ["التربية الأخلاقية", "Moral education"], 8: ["الدراسات الاجتماعية", "Social studies"], 9: ["الثقافة والتراث", "Culture & heritage"] };
   // MSC strands: values & health → moral; geography, economics, sources → social; history & heritage → cultural
   const MSC_STRAND = { 3: 7, 2: 8, 4: 8, 5: 8, 1: 9 };
+  // «روح الاتحاد» domains
+  const DOMS_RI = { 1: ["المواطنة", "Citizenship"], 2: ["الثقافة", "Culture"], 3: ["القيم", "Values"] };
+  const domsOf = (sid) => (sid === 2 ? DOMS_AR : sid === 3 ? DOMS_SS : sid === 6 ? DOMS_RI : DOMS);
   const DKEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const domName = (d) => { const D = benchSubjId === 2 ? DOMS_AR : benchSubjId === 3 ? DOMS_SS : DOMS; return CT(D[d][0], D[d][1]); };
+  const domName = (d) => { const D = domsOf(benchSubjId); return D[d] ? CT(D[d][0], D[d][1]) : ""; };
   const winState = (w) => { const n = Date.now(); if (w.opens_at && n < new Date(w.opens_at)) return "soon"; if (w.closes_at && n > new Date(w.closes_at)) return "closed"; return "open"; };
   const WSTATE = { soon: ["قادمة", "Upcoming"], open: ["مفتوحة الآن", "Open now"], closed: ["انتهت", "Closed"] };
   const fpIcon = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-9.9 0-18 8.1-18 18M24 12c-6.6 0-12 5.4-12 12v6M24 18c-3.3 0-6 2.7-6 6v10M24 24v14M30 24c0 5-1 9-3 13M36 24c0 7-2 12-5 16M42 24c0-9.9-8.1-18-18-18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -21818,7 +21824,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   const bandChip = (pct) => { const b = bandOf(pct); return `<span class="band-chip" style="--bc:${b.c}">${esc(CT(b.ar, b.en))}</span>`; };
   // Islamic Education moves to the 50-point model (44 items) grade by grade; listed grades already use it
   const BENCH50 = { islamic: [8] };
-  const benchN = (g, subj) => ((BENCH50[subj] || []).includes(Number(g)) ? 44 : g <= 2 ? 20 : g <= 6 ? 30 : 40);
+  const benchN = (g, subj) => (subj === "ittihad" ? (g <= 2 ? 20 : g <= 6 ? 24 : 30) : (BENCH50[subj] || []).includes(Number(g)) ? 44 : g <= 2 ? 20 : g <= 6 ? 30 : 40);
   const BENCH_META = {};
   async function benchMeta(formId) {
     if (!BENCH_META[formId]) BENCH_META[formId] = sb.rpc("bench_form_meta", { p_form: formId }).then(({ data }) => data || []);
@@ -22314,14 +22320,15 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
      nothing reaches a parent until the school admin enables reports AND the head of department releases the window for the subject ===== */
   const BPR_SECS = [["score", "الدرجة والمستوى", "Score and level", true], ["domains", "المجالات", "Domains"], ["outcomes", "النواتج التي تحتاج دعمًا ودروسها", "Outcomes to work on, with lessons"], ["growth", "النموّ عبر نوافذ العام", "Growth through the year"],
     ["manual", "الأجزاء اليدوية (التسميع، الكتابة، التحدث)", "Teacher-marked parts"], ["platform", "متوسط المنصة", "Platform average"], ["note", "ملاحظة المعلم", "Teacher's note"]];
-  const BPR_SUBJ = { 1: ["التربية الإسلامية", "Islamic Education", "islamic"], 2: ["اللغة العربية", "Arabic", "arabic"], 3: ["الدراسات الاجتماعية", "Social Studies", "social"] };
+  const BPR_SUBJ = { 1: ["التربية الإسلامية", "Islamic Education", "islamic"], 2: ["اللغة العربية", "Arabic", "arabic"], 3: ["الدراسات الاجتماعية", "Social Studies", "social"], 6: ["روح الاتحاد", "Spirit of the Union", "ittihad"] };
   const BPR_TIPS = {
     1: [["اقرأ مع ابنك آية أو حديثًا من دروسه، واسأله عن معناه وكيف يعمل به.", "Read a verse or hadith from their lessons together and ask what it means and how to act on it."], ["ثبّت ورد التسميع اليومي ولو خمس دقائق.", "Keep a short daily recitation routine, even five minutes."], ["افتح معه درس حراء المقترح لكل ناتج يحتاج دعمًا.", "Open the suggested Hiraa lesson for each outcome to work on."]],
     2: [["خصّص 15 دقيقة يوميًّا لقراءة قصة أو مقال بالعربية، ثم اسأله عن الفكرة الرئيسة.", "Read an Arabic story or article for 15 minutes a day and ask about the main idea."], ["شجّعه على الكتابة: فقرة قصيرة عن يومه.", "Encourage a short paragraph about their day."], ["تحدّثا بالفصحى في موقف يومي واحد.", "Use standard Arabic in one everyday situation."]],
+    6: [["حدّثه عن مناسبة وطنية قريبة: متى هي؟ وماذا تعني لنا؟", "Talk about an upcoming national occasion: when is it, and what does it mean to us?"], ["اصطحبه إلى مجلس العائلة، ودعه يقدّم القهوة ويرحّب بالضيوف بعبارات السنع.", "Take them to the family majlis and let them serve coffee and greet guests with Sanaa phrases."], ["ناقشا موقفًا يوميًّا: ماذا تفعل لو رأيت زميلًا يُستبعد؟", "Discuss an everyday situation: what would you do if a classmate were left out?"]],
     3: [["ناقش معه خبرًا وطنيًّا أو حدثًا تاريخيًّا من دروسه.", "Discuss a national news item or historical event from their lessons."], ["استعملا الخريطة: أين تقع الأماكن التي يدرسها؟", "Use a map: where are the places they study?"], ["زوروا متحفًا أو موقعًا تراثيًّا وربطوه بالدرس.", "Visit a museum or heritage site and link it to the lesson."]] };
   async function renderBenchParentReport(r, formId, opts) {
     const en = r.student && r.student.track === "non_native", T = (a, b) => (en ? b : a);
-    const sj = BPR_SUBJ[r.subject_id] || ["", "", ""], D = r.subject_id === 2 ? DOMS_AR : r.subject_id === 3 ? DOMS_SS : DOMS;
+    const sj = BPR_SUBJ[r.subject_id] || ["", "", ""], D = domsOf(r.subject_id);
     const has = (k) => (r.sections || []).includes(k);
     const band = r.pct != null ? bandOf(r.pct) : null;
     return `<div class="bpr ${en ? "ltr" : ""}" ${en ? 'dir="ltr"' : ""}>
@@ -22364,7 +22371,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     setNav("teacher");
     if (!state.session) { location.hash = "#/login"; return; }
     if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>'); return; }
-    const subj = params.get("subject") || "islamic", sid = SUBJECTS[subj] ? SUBJECTS[subj].id : 1, school = state.profile.school_id;
+    const subj = params.get("subject") || "islamic", sid = HUB_SID[subj] || (SUBJECTS[subj] ? SUBJECTS[subj].id : 1), school = state.profile.school_id;
     if (!school) { h('<div class="wrap loading">هذه الصفحة لموظفي المدارس.</div>'); return; }
     loading();
     const me = state.session.user.id;
@@ -22372,7 +22379,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       sb.from("bench_parent_policy").select("enabled, allowed").eq("school_id", school).maybeSingle(),
       sb.from("bench_parent_release").select("window_id, released_at, sections, message_ar, message_en").eq("school_id", school).eq("subject_id", sid),
       sb.from("benchmark_windows").select("id, code, name_ar, name_en, opens_at, closes_at").order("opens_at"),
-      sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id)").eq("subject_id", sid).order("year_group").order("name")]);
+      clsBySubj(sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id)"), sid).order("year_group").order("name")]);
     const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
     const { data: forms } = mine.length ? await sb.from("assessments").select("id, window_id, year_group, track").eq("kind", "benchmark").eq("subject_id", sid).in("year_group", [...new Set(mine.map((c) => c.year_group))]) : { data: [] };
     const allowed = (pol && pol.allowed) || ["score", "domains", "outcomes", "growth", "manual", "note"];
@@ -22496,7 +22503,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   async function pageBenchmarks(params) {
     setNav("bench");
     loading();
-    const subj = hubSubj(params), sid = HUB_SID[subj];
+    const subj = hubSubj(params, true), sid = HUB_SID[subj];
     const { data: wins } = await sb.from("benchmark_windows").select("*").eq("is_active", true).order("opens_at");
     const W = wins || [];
     let roleHtml = "";
@@ -22524,12 +22531,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
             : st === "open" && f ? `<a class="btn btn-dawn btn-small" href="#/test/${f.id}">${CT("ابدأ الاختبار", "Start the test")}</a><p class="muted" style="font-size:.82rem">${subj === "arabic" ? CT("القراءة والاستماع: 55 سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل", "Reading & listening: 55 questions · once · your teacher opens it") : CT(`الجزء المكتوب: ${benchN(g, subj)} سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل`, `Written part: ${benchN(g, subj)} questions · once · your teacher opens it`)}</p>` : `<p class="muted">${st === "soon" ? CT("تفتح في موعدها", "Opens on schedule") : CT("لم تؤدِّه", "Not taken")}</p>`}</div>`; }).join("")}</div>`;
     } else if (isStaff()) {
       const me = state.session.user.id;
-      const { data: all } = await sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)").eq("subject_id", sid).order("year_group").order("name");
+      const { data: all } = await clsBySubj(sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)"), sid).order("year_group").order("name");
       const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
       const { data: forms } = mine.length ? await sb.from("assessments").select("id, window_id, year_group, track").eq("kind", "benchmark").eq("subject_id", sid).in("year_group", [...new Set(mine.map((c) => c.year_group))]) : { data: [] };
       const formFor = (c, w) => (forms || []).find((f) => f.year_group === c.year_group && f.track === c.track && f.window_id === w.id);
       roleHtml = `<h2>إدارة الاختبار في فصولي</h2><p class="muted">يبقى الاختبار مقفلًا حتى تفتحه لفصلك خلال نافذته، في الحصة التي تحددها للاختبار.</p>
-        ${mine.length ? `<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role === "teacher" ? "ملخّص فصولي" : "ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a> <a class="btn btn-ghost btn-small" href="#/bench-parents?subject=${subj}">👪 تقارير أولياء الأمور</a>${subj !== "social" ? ` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj === "islamic" ? "التسميع" : "الكتابة والتحدث"})</a>` : ""}</p>` : ""}
+        ${mine.length ? `<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role === "teacher" ? "ملخّص فصولي" : "ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a> <a class="btn btn-ghost btn-small" href="#/bench-parents?subject=${subj}">👪 تقارير أولياء الأمور</a>${subj === "islamic" || subj === "arabic" ? ` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj === "islamic" ? "التسميع" : "الكتابة والتحدث"})</a>` : ""}</p>` : ""}
         ${mine.length ? `<div class="table-wrap"><table class="admin-table bench-tbl"><thead><tr><th>الفصل</th>${W.map((w) => { const st = winState(w); const forms = mine.map((c) => formFor(c, w)).filter(Boolean); const openN = mine.filter((c) => { const f = formFor(c, w); return f && (c.class_assessments || []).some((x) => x.assessment_id === f.id); }).length;
             return `<th>${esc(w.name_ar)}<br><small class="muted">${CT(WSTATE[st][0], "")}${st === "open" ? ` · مفتوح لـ ${openN} من ${forms.length}` : ""}</small>
               ${st === "open" && forms.length ? `<div class="bulk-acts"><button class="btn btn-primary btn-small" data-bulk="${w.id}" data-on="1">${unlockIcon} فتح للجميع</button><button class="btn btn-ghost btn-small" data-bulk="${w.id}" data-on="0">${lockIcon} قفل الجميع</button></div>` : ""}</th>`; }).join("")}</tr></thead><tbody>
@@ -22544,7 +22551,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     } else if (!state.session) roleHtml = `<div class="cp-panel"><strong>${CT("سجّل الدخول لأداء الاختبار أو متابعة النتائج", "Sign in to take the test or see results")}</strong><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول", "Sign in")}</a></div>`;
     h(`<section class="bench-hero"><div class="wrap">
         <div class="bh-badge">${fpIcon}<span>${CT("معيار حراء", "Hiraa Benchmark")}</span></div>
-        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
+        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj === "ittihad" ? `<p>${CT("اختبار معياري وطني يقيس ثلاثة مجالات: <b>المواطنة</b> و<b>الثقافة</b> و<b>القيم</b>، ثلاث مرات في العام، بثلث أسئلته على الأقل مواقفَ من الحياة اليومية. أسئلته مبنية على دروس الدراسات الاجتماعية والسنع الإماراتي والتربية الأخلاقية في حراء، ويدخل في باقتي «الكاملة» و«معيار حراء وحده».", "A national benchmark measuring three domains: <b>Citizenship</b>, <b>Culture</b> and <b>Values</b>, three times a year, with at least a third of the items set in everyday situations. Items are built on Hiraa's Social Studies, Emirati Sanaa and Moral Education lessons, and it comes with the «Complete» and «Benchmark only» plans.")}</p><p class="muted">${CT("المتاح الآن: الصف الثامن بمساريه في النوافذ الثلاث (نموذج تجريبي). وتُضاف بقية الصفوف تباعًا.", "Available now: Grade 8, both tracks, all three windows (pilot). Other grades follow.")}</p>` : subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
         <div class="bh-actions"><a class="btn btn-dawn" href="#/bench-guide?subject=${subj}">${CT("دليل المعيار", "Benchmark guide")}</a><a class="btn btn-ghost" href="#/bench-sample?subject=${subj}">${CT("نماذج التقارير", "Sample reports")}</a></div>
       </div></section>
       <section class="section" style="padding-top:30px"><div class="wrap">
@@ -22562,9 +22569,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       </div></section>`);
     main.querySelectorAll("[data-bulk]").forEach((b) => b.onclick = async () => {
       const w = W.find((x) => x.id === b.dataset.bulk), on = b.dataset.on === "1";
-      const { data: all } = await sb.from("classes").select("id, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)").eq("subject_id", 1);
+      const { data: all } = await clsBySubj(sb.from("classes").select("id, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)"), sid);
       const me = state.session.user.id; const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
-      const { data: forms } = await sb.from("assessments").select("id, year_group, track").eq("kind", "benchmark").eq("window_id", w.id);
+      const { data: forms } = await sb.from("assessments").select("id, year_group, track").eq("kind", "benchmark").eq("subject_id", sid).eq("window_id", w.id);
       const pairs = mine.map((c) => { const f = (forms || []).find((x) => x.year_group === c.year_group && x.track === c.track); return f ? { c, f } : null; }).filter(Boolean);
       if (!confirm(`${on ? "فتح" : "قفل"} «${w.name_ar}» لـ ${pairs.length} فصل؟`)) return;
       b.disabled = true; let n = 0;
@@ -22858,7 +22865,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     setNav("bench");
     if (!isStaff()) { h('<div class="wrap loading">ملخّص المدرسة للمعلمين وإدارات المدارس.</div>'); return; }
     loading();
-    const subj = hubSubj(params), sid = HUB_SID[subj]; benchSubjId = sid;
+    const subj = hubSubj(params, true), sid = HUB_SID[subj]; benchSubjId = sid;
     const ord = { BOY: 1, MOY: 2, EOY: 3 };
     const { data: wins } = await sb.from("benchmark_windows").select("*").eq("is_active", true).order("opens_at");
     const W = (wins || []).slice().sort((x, y) => ord[x.code] - ord[y.code]);
@@ -22866,7 +22873,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (!w) { h('<div class="wrap loading">لا توجد نوافذ اختبار.</div>'); return; }
     const pw = W.find((x) => ord[x.code] === ord[w.code] - 1);
     const me = state.session.user.id;
-    const { data: all } = await sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)").eq("subject_id", sid);
+    const { data: all } = await clsBySubj(sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)"), sid);
     const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
     const ygs = [...new Set(mine.map((c) => c.year_group))];
     const [{ data: forms }, { data: cs }] = await Promise.all([
@@ -22995,14 +23002,14 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     setNav("bench");
     if (!isStaff()) { h('<div class="wrap loading">المقارنة بالاختبار الخارجي للمعلمين وإدارات المدارس.</div>'); return; }
     loading();
-    const subj = hubSubj(params), sid = HUB_SID[subj];
+    const subj = hubSubj(params, true), sid = HUB_SID[subj];
     const ord = { BOY: 1, MOY: 2, EOY: 3 };
     const { data: wins } = await sb.from("benchmark_windows").select("*").eq("is_active", true).order("opens_at");
     const W = (wins || []).slice().sort((x, y) => ord[x.code] - ord[y.code]);
     const w = W.find((x) => x.id === params.get("w")) || W.slice().reverse().find((x) => winState(x) !== "soon") || W[0];
     if (!w) { h('<div class="wrap loading">لا توجد نوافذ اختبار.</div>'); return; }
     const me = state.session.user.id;
-    const { data: all } = await sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)").eq("subject_id", sid);
+    const { data: all } = await clsBySubj(sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)"), sid);
     const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
     const ygs = [...new Set(mine.map((c) => c.year_group))];
     const [{ data: forms }, { data: cs }] = await Promise.all([
@@ -23261,9 +23268,38 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
 
   function pageBenchGuide(params) {
     setNav("bench");
-    const subj = hubSubj(params);
+    const subj = hubSubj(params, true);
     const head = (sub) => `<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks?subject=${subj}">الاختبارات المعيارية</a></div>
         <div class="bh-badge">${fpIcon}<span>معيار حراء</span></div><h1>دليل المعيار</h1>${hubTabs("bench-guide", subj)}<p>${sub}</p></div></section>`;
+    if (subj === "ittihad") {
+      h(head("روح الاتحاد: اختبار المواطنة والثقافة والقيم، مواصفاته وخطوات تطبيقه.") + `
+      <section class="section" style="padding-top:26px"><div class="wrap prose bench-guide">
+        <h2>ما هو «روح الاتحاد»؟</h2>
+        <p>اختبار معياري وطني من «معيار حراء» يقيس ما يعرفه الطالب عن وطنه وتراثه، وكيف يتصرف في مواقف الحياة اليومية بقيم مجتمعه. يُطبَّق ثلاث مرات في العام مع بقية المواد، وأسئلته مبنية على دروس حراء في الدراسات الاجتماعية والسنع الإماراتي (للناطقين بالعربية)، ودروس الدراسات الاجتماعية والتربية الأخلاقية (لغير الناطقين بها، بالإنجليزية). ولا يكرر أي سؤال من اختبار الدراسات الاجتماعية، فالمدرسة التي تشتري المادتين لا يرى طلابها السؤال نفسه مرتين.</p>
+        <p class="br-judge">المتاح الآن: الصف الثامن بمساريه في النوافذ الثلاث (نموذج تجريبي). وتُضاف بقية الصفوف تباعًا.</p>
+        <h2>المجالات الثلاثة</h2>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>المجال</th><th>ما يقيسه</th><th>نصيبه</th></tr></thead><tbody>
+          <tr><td><b>المواطنة</b></td><td>قيام الاتحاد ورموزه ومناسباته، والدولة والحكومة والشورى، والأمن الوطني والخدمة الوطنية، والحقوق والواجبات</td><td rowspan="3">نحو الثلث لكل مجال</td></tr>
+          <tr><td><b>الثقافة</b></td><td>التراث والحضارات القديمة، والمجالس والضيافة والقهوة، ودور الشيخ زايد وجهود الدولة في حفظ التراث</td></tr>
+          <tr><td><b>القيم</b></td><td>مبادئ السنع: الكرم والفزعة والتسامح والأمانة، وسنع الأسرة والجيران والمدرسة، والسلوك المسؤول في العالم الرقمي</td></tr>
+        </tbody></table></div>
+        <h2>المواصفات</h2>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصفوف</th><th>عدد الأسئلة</th><th>الزمن</th></tr></thead><tbody>
+          <tr><td>1–2</td><td>20 سؤالًا</td><td>25 دقيقة</td></tr><tr><td>3–6</td><td>24 سؤالًا</td><td>30 دقيقة</td></tr><tr><td>7–12</td><td>30 سؤالًا</td><td>30 دقيقة</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li>أنواع الأسئلة: اختيار من متعدد، وصواب وخطأ، ومطابقة رباعية (أربع درجات، تُصحَّح جزئيًّا)، و<b>أسئلة مواقف</b> بنسبة الثلث على الأقل: موقف يومي، وتصرّف صحيح واحد من نص الدرس.</li>
+          <li>نحو 20% من الأسئلة ثابتة في النوافذ الثلاث لقياس النمو، ولا تدخل في الدرجة.</li>
+          <li>النطاق: البداية تقيس الصف السابق، والمنتصف الفصل الأول، والنهاية العام كله.</li>
+          <li>الحقائق الوطنية من نص الدرس نفسه، والمناصب والأرقام المتغيرة تُراجَع قبل كل نافذة.</li>
+        </ul>
+        <h2>خطوات التطبيق</h2>
+        <ol><li>يفتح المعلم الاختبار لفصله من صفحة «الاختبارات المعيارية» (تبويب «روح الاتحاد») خلال النافذة. تظهر فيه فصول المعلم في كل مواده.</li>
+          <li>يؤدي الطلاب الاختبار في حصة واحدة، ويُصحَّح فورًا.</li>
+          <li>يظهر لكل طالب تقريره ببصمة المجالات الثلاثة، وللمدرسة ملخّص بلغة الرقابة، ولولي الأمر تقرير ونصائح للبيت.</li></ol>
+      </div></section>`);
+      return;
+    }
     if (subj === "social") {
       h(head("الدراسات الاجتماعية والسنع الإماراتي: المنهجية، ومواصفات الاختبار، وخطوات التطبيق.") + `
       <section class="section" style="padding-top:26px"><div class="wrap prose bench-guide">
@@ -23390,7 +23426,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
 
   function pageBenchSample(params) {
     setNav("bench");
-    const subj = hubSubj(params);
+    const subj = hubSubj(params, true);
     const head = `<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks?subject=${subj}">الاختبارات المعيارية</a></div>
         <div class="bh-badge">${fpIcon}<span>نموذج توضيحي ببيانات افتراضية</span></div><h1>نماذج التقارير</h1>${hubTabs("bench-sample", subj)}</div></section>`;
     const legend = (n) => `<div class="radar-legend"><span><i style="background:var(--hira)"></i>${n}</span><span><i style="background:#8A94A6"></i>متوسط المنصة</span><span><i class="dash"></i>المستوى المتوقع</span></div>`;
@@ -23401,6 +23437,24 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <div class="dist"><span>المنصة</span><div class="stack">${plat.map((x, i) => `<i style="width:${x}%;background:${BANDS[i].c}">${x}%</i>`).join("")}</div></div>
         <div class="legend">${BANDS.map((b) => `<span class="lgb"><i style="background:${b.c}"></i>${b.ar}</span>`).join("")}</div>`;
 
+    if (subj === "ittihad") {
+      benchSubjId = 6;
+      const v = { 1: 81, 2: 66, 3: 88 }, nm = { 1: 72, 2: 64, 3: 79 };
+      h(head + `<section class="section" style="padding-top:26px"><div class="wrap">
+        <p class="br-judge">مثال لطالب في الصف الثامن في معيار نهاية العام «روح الاتحاد». البيانات افتراضية.</p>
+        <h2>تقرير الطالب: بصمة المتعلم</h2>
+        <div class="br-top">${top(78, 71)}<div class="br-radar">${radarSVG(v, nm)}${legend("الطالب")}</div></div>
+        <h2>المستوى في كل مجال</h2>${bars(v, nm)}
+        <h2>النمو عبر العام</h2>${growth([["بداية العام", 63], ["منتصف العام", 71], ["نهاية العام", 78]])}
+        <div class="br-cols"><div><h2>نقاط القوة</h2><ul>${[3, 1].map((d) => `<li>${esc(domName(d))} (${v[d]}%)</li>`).join("")}</ul></div>
+          <div><h2>خطة الدعم المقترحة</h2><p><b>${esc(domName(2))}</b> (66%): دروس التراث والمجالس والضيافة في حراء، مع زيارة متحف أو مجلس.</p></div></div>
+        <h2 style="margin-top:30px">تقرير الفصل</h2>
+        <div class="kpis"><div><b>26/28</b><span>أدّوا الاختبار</span></div><div><b>73%</b><span>متوسط الفصل</span></div><div><b>81%</b><span>في المستوى المتوقع أو أعلى</span></div><div><b>69%</b><span>متوسط المنصة</span></div></div>
+        ${dist([2, 3, 11, 7, 3], [11, 21, 33, 21, 14], 26)}
+        <h2>مجالات الفصل</h2>${bars({ 1: 76, 2: 64, 3: 82 }, nm)}
+      </div></section>`);
+      return;
+    }
     if (subj === "social") {
       benchSubjId = 3;
       const v = { 1: 78, 2: 64, 3: 85, 4: 57, 5: 70, 6: 88 }, nm = { 1: 71, 2: 66, 3: 76, 4: 62, 5: 64, 6: 79 };
@@ -29008,7 +29062,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           feats: [CT("كل ما في الأساسية", "Everything in Core"), CT("معيار حراء: ثلاث نوافذ في العام", "Hiraa Benchmark: 3 windows a year"), CT("بصمة المتعلم والنمو", "Learner fingerprint and growth"), CT("تقارير جاهزة للتفتيش", "Inspection-ready reports"), CT("مقارنة بمتوسط المنصة", "Platform comparison")],
           cta: trialBtn("full", CT("جرّب مدرستك 30 يومًا مجانًا", "Try free for 30 days")) + buyBtn("full") }),
         card({ name: CT("معيار حراء وحده", "Benchmark only"), desc: CT("لمن لديه منصة محتوى أخرى", "If you use another platform"), price: P.benchmark[i], unit: CT("درهم / طالب / سنة", "AED / student / year"),
-          feats: [CT("ثلاث نوافذ في العام: البداية والمنتصف والنهاية", "Three windows: beginning, middle, end of year"), CT("الصفوف 1–12 بالمسارين: الناطقون وغير الناطقين", "Grades 1–12, Arabic and non-Arabic speakers"), CT("أجزاء شفهية: التسميع، والقراءة والكتابة والمحادثة في العربية", "Oral parts: recitation; reading, writing, speaking in Arabic"), CT("بطاقات دخول ومتابعة حيّة ووقت إضافي", "Login cards, live monitoring, extra time"), CT("النتائج فورًا: بصمة الطالب وتقرير الفصل والنمو", "Instant results: learner fingerprint, class report, growth"), CT("حزم علاجية مطبوعة لكل ناتج ضعيف", "Printable support packs for every weak outcome"), CT("تقارير أولياء الأمور بالعربية والإنجليزية", "Parent reports in Arabic and English")], cta: buyBtn("benchmark") })
+          feats: [CT("ثلاث نوافذ في العام: البداية والمنتصف والنهاية", "Three windows: beginning, middle, end of year"), CT("الصفوف 1–12 بالمسارين: الناطقون وغير الناطقين", "Grades 1–12, Arabic and non-Arabic speakers"), CT("ومعه «روح الاتحاد»: المواطنة والثقافة والقيم", "Plus «Spirit of the Union»: citizenship, culture and values"), CT("أجزاء شفهية: التسميع، والقراءة والكتابة والمحادثة في العربية", "Oral parts: recitation; reading, writing, speaking in Arabic"), CT("بطاقات دخول ومتابعة حيّة ووقت إضافي", "Login cards, live monitoring, extra time"), CT("النتائج فورًا: بصمة الطالب وتقرير الفصل والنمو", "Instant results: learner fingerprint, class report, growth"), CT("حزم علاجية مطبوعة لكل ناتج ضعيف", "Printable support packs for every weak outcome"), CT("تقارير أولياء الأمور بالعربية والإنجليزية", "Parent reports in Arabic and English")], cta: buyBtn("benchmark") })
       ].join("");
     } else if (aud === "family") {
       const S = PRICES.student, F = PRICES.family;
