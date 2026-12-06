@@ -3924,6 +3924,18 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 @media print{.print-only{display:inline}.dl-pack textarea{display:none}}
 .dl-pack textarea{font:inherit;min-width:220px}
 
+/* ===== رمضان في حراء (v240) ===== */
+.rm-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px;max-width:560px}
+.rm-d{appearance:none;font:inherit;font-weight:700;cursor:pointer;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:inherit}
+.rm-d.task{background:#DDF3E6;border-color:#0F7A55}.rm-d.full{box-shadow:inset 0 -4px 0 #C9A85C}.rm-d.now{outline:2px solid #C9A85C}.rm-d.cur{background:#14243F;color:#fff;border-color:#14243F}
+.rm-day h3{margin:16px 0 8px}.rm-h{background:#FFFBEF;border:1px solid #E9DBB4;border-radius:14px;padding:12px 16px}
+.rm-ht{margin:0;color:var(--muted)}.rm-hm{font-family:var(--font-brand);font-size:1.3rem;line-height:1.9;margin:4px 0;color:#0F5E44}.rm-he{margin:4px 0;line-height:1.7}
+.srcl{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.rm-task{font-size:1.15rem;font-weight:700;background:#F4F8F6;border:1px solid #CFE5DA;border-radius:14px;padding:10px 14px}
+.rm-log{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.rm-log label{display:flex;gap:8px;align-items:center;cursor:pointer}.rm-fast{display:flex;flex-wrap:wrap;gap:6px}
+.rm-rules ol{display:grid;gap:10px;padding-inline-start:22px}.rm-rules li p{margin:0;font-weight:600}.rm-rules summary{cursor:pointer}
+@media(max-width:600px){.rm-grid{grid-template-columns:repeat(6,1fr)}}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -12802,8 +12814,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       : M.next ? "📖 " + T("وِرد اليوم: ", "Today: ") + hpLbl(M.next, en) + (M.due.length ? ` · 🔁 ${M.due.length}` : "") : "🎉 " + T("ختمت خطتك", "Plan completed"); if (M.streak) line += ` · 🔥 ${M.streak}`; }
     const sec = document.createElement("section"); sec.className = "section hp-short";
     sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>
-      <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a></div>`;
+      <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
+    rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
   }
 
   /* =================== مختبر العبادات (v234): الوضوء والصلاة ===================
@@ -13072,6 +13085,175 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     el.innerHTML = `<div class="hp-mini ft-mini"><h3>🍽️ ${T("حديث المائدة", "Dinner talk")} ${S.talked ? `<small class="hp-tag ok">✓ ${T("تحدّثتم", "done")}</small>` : ""}</h3>
       <p>🗣️ «${esc(c.think || "")}»</p><p class="muted">${T("من درس", "From")}: ${esc(en && c.title_en ? c.title_en : c.title_ar)}</p>
       <a class="btn ${S.talked ? "btn-ghost" : "btn-dawn"} btn-small" href="#/family-talk?student=${sid}">${S.talked ? T("افتح البطاقة", "Open the card") : T(`تحدّث مع ${first} الليلة`, `Talk with ${first} tonight`)}</a></div>`;
+  }
+
+  /* =================== رمضان في حراء (v240) ===================
+     30 يومًا: آية (تُعرض بخط المصحف من بيانات المصحف نفسها، مع تلاوة الشيخ الطنيجي)، وحديث موثّق (20 يومًا) من صحيح البخاري
+     (ط السلطانية، بترقيم فتح الباري) وصحيح مسلم (ت عبد الباقي)، ومهمة يومية. وأحكام الصيام: ما أجمع عليه العلماء أو قول الجمهور،
+     من «الإجماع» لابن المنذر و«اختلاف الأئمة العلماء» لابن هبيرة. كل نص حديث نُقل بحروفه من الشاملة في 6 ديسمبر 2026.
+     الجداول: seasons (بداية الموسم، يعدّلها المشرف)، ramadan_log (المتابعة). للمشتركين فقط. */
+  const RM_KEY = "ramadan-1448";
+  const RM_H = {
+    b38: ["مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ", "Whoever fasts Ramadan out of faith and seeking its reward, his past sins are forgiven.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (38)"],
+    b1909: ["صُومُوا لِرُؤْيَتِهِ، وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ", "Fast when you see it (the crescent) and stop fasting when you see it; if it is hidden from you, complete Sha‘bān as thirty days.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1909)"],
+    b1898: ["إِذَا جَاءَ رَمَضَانُ فُتِحَتْ أَبْوَابُ الْجَنَّةِ", "When Ramadan comes, the gates of Paradise are opened.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1898)"],
+    b1923: ["تَسَحَّرُوا، فَإِنَّ فِي السَّحُورِ بَرَكَةً", "Eat suḥūr, for there is blessing in suḥūr.", "عن أنس بن مالك رضي الله عنه", "صحيح البخاري (1923)"],
+    b1957: ["لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ", "People will remain upon good as long as they hasten to break the fast.", "عن سهل بن سعد رضي الله عنه", "صحيح البخاري (1957)"],
+    b1904a: ["قَالَ اللهُ: كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلَّا الصِّيَامَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ", "Allah said: Every deed of the son of Adam is for him except fasting; it is for Me and I shall reward it.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1904)"],
+    b37: ["مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ", "Whoever prays at night in Ramadan out of faith and seeking its reward, his past sins are forgiven.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (37)"],
+    b1902: ["كَانَ النَّبِيُّ ﷺ أَجْوَدَ النَّاسِ بِالْخَيْرِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ", "The Prophet ﷺ was the most generous of people in doing good, and he was most generous in Ramadan.", "عن ابن عباس رضي الله عنهما", "صحيح البخاري (1902)"],
+    b1904b: ["وَالصِّيَامُ جُنَّةٌ، وَإِذَا كَانَ يَوْمُ صَوْمِ أَحَدِكُمْ فَلَا يَرْفُثْ وَلَا يَصْخَبْ، فَإِنْ سَابَّهُ أَحَدٌ أَوْ قَاتَلَهُ فَلْيَقُلْ: إِنِّي امْرُؤٌ صَائِمٌ", "Fasting is a shield. On a day one of you fasts, let him not speak obscenely or shout; if someone insults him or fights him, let him say: I am fasting.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1904)"],
+    b1903: ["مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ، فَلَيْسَ لِلهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ", "Whoever does not give up false speech and acting upon it, Allah has no need of his giving up his food and drink.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1903)"],
+    b1896: ["إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ، لَا يَدْخُلُ مِنْهُ أَحَدٌ غَيْرُهُمْ", "In Paradise there is a gate called ar-Rayyān; those who fast will enter through it on the Day of Resurrection, and no one else will enter through it.", "عن سهل بن سعد رضي الله عنه", "صحيح البخاري (1896)"],
+    b1933: ["إِذَا نَسِيَ فَأَكَلَ وَشَرِبَ فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللهُ وَسَقَاهُ", "If he forgets and eats or drinks, let him complete his fast, for it is Allah who fed him and gave him drink.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1933)"],
+    b1954: ["إِذَا أَقْبَلَ اللَّيْلُ مِنْ هَا هُنَا، وَأَدْبَرَ النَّهَارُ مِنْ هَا هُنَا، وَغَرَبَتِ الشَّمْسُ، فَقَدْ أَفْطَرَ الصَّائِمُ", "When night comes from here, the day departs from here, and the sun sets, the fasting person may break the fast.", "عن عمر بن الخطاب رضي الله عنه", "صحيح البخاري (1954)"],
+    b2024: ["كَانَ النَّبِيُّ ﷺ إِذَا دَخَلَ الْعَشْرُ شَدَّ مِئْزَرَهُ، وَأَحْيَا لَيْلَهُ، وَأَيْقَظَ أَهْلَهُ", "When the last ten nights began, the Prophet ﷺ would tighten his waist-wrap, spend the night in worship, and wake his family.", "عن عائشة رضي الله عنها", "صحيح البخاري (2024)"],
+    b2017: ["تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ، مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ", "Seek Laylat al-Qadr in the odd nights of the last ten of Ramadan.", "عن عائشة رضي الله عنها", "صحيح البخاري (2017)"],
+    b1901: ["مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا، غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ", "Whoever prays on Laylat al-Qadr out of faith and seeking its reward, his past sins are forgiven.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1901)"],
+    b2025: ["كَانَ رَسُولُ اللهِ ﷺ يَعْتَكِفُ الْعَشْرَ الْأَوَاخِرَ مِنْ رَمَضَانَ", "The Messenger of Allah ﷺ used to stay in the mosque in i‘tikāf during the last ten days of Ramadan.", "عن عبد الله بن عمر رضي الله عنهما", "صحيح البخاري (2025)"],
+    b1904c: ["لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا: إِذَا أَفْطَرَ فَرِحَ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ", "The fasting person has two joys: when he breaks his fast he rejoices, and when he meets his Lord he rejoices in his fasting.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1904)"],
+    b1503: ["فَرَضَ رَسُولُ اللهِ ﷺ زَكَاةَ الْفِطْرِ، صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ، عَلَى الْعَبْدِ وَالْحُرِّ، وَالذَّكَرِ وَالْأُنْثَى، وَالصَّغِيرِ وَالْكَبِيرِ مِنَ الْمُسْلِمِينَ، وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلَاةِ", "The Messenger of Allah ﷺ made Zakāt al-Fiṭr obligatory — a ṣā‘ of dates or a ṣā‘ of barley — on every Muslim, young and old, male and female, and ordered that it be given before people go out to the (Eid) prayer.", "عن عبد الله بن عمر رضي الله عنهما", "صحيح البخاري (1503)"],
+    m1164: ["مَنْ صَامَ رَمَضَانَ، ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ، كَانَ كَصِيَامِ الدَّهْرِ", "Whoever fasts Ramadan and follows it with six days of Shawwāl, it is as if he fasted the whole year.", "عن أبي أيوب الأنصاري رضي الله عنه", "صحيح مسلم (1164)"]
+  };
+  /* [سورة، من، إلى، الحديث أو null، المهمة، المهمة بالإنجليزية] */
+  const RM_DAYS = [
+    [2, 183, 183, "b38", "اكتب ثلاثة أهداف لرمضان، وعلّقها في غرفتك.", "Write three goals for Ramadan and hang them in your room."],
+    [2, 184, 184, "b1909", "تعلّم مع أسرتك كيف يُعرف دخول شهر رمضان وخروجه.", "Learn with your family how the start and end of Ramadan are known."],
+    [2, 185, 185, "b1898", "اختر وقتًا ثابتًا كل يوم تقرأ فيه القرآن، وابدأ اليوم.", "Choose a fixed time each day to read the Qur'an, and start today."],
+    [2, 186, 186, null, "ادعُ لوالديك قبل الإفطار بدعاء من قلبك.", "Make a heartfelt du‘ā’ for your parents before iftar."],
+    [7, 31, 31, "b1923", "تسحّر مع أسرتك اليوم.", "Eat suḥūr with your family today."],
+    [17, 23, 24, "b1957", "ساعد أهلك في تجهيز الإفطار.", "Help your family prepare iftar."],
+    [2, 152, 152, "b1904a", "أكثِر اليوم من ذكر الله: سبحان الله، والحمد لله، والله أكبر.", "Remember Allah often today: subḥān Allāh, al-ḥamdu lillāh, Allāhu akbar."],
+    [23, 1, 2, "b37", "صلِّ التراويح مع أسرتك أو في المسجد.", "Pray tarāwīḥ with your family or at the mosque."],
+    [76, 8, 9, "b1902", "شارك في إفطار صائم، أو تصدّق بشيء.", "Share iftar with someone fasting, or give in charity."],
+    [3, 92, 92, null, "أعطِ شيئًا تحبه لمن يحتاجه.", "Give something you love to someone who needs it."],
+    [49, 10, 10, "b1904b", "إذا غضبت اليوم فقل: إني صائم، وابتسم.", "If you get angry today, say: I am fasting — and smile."],
+    [29, 45, 45, "b1903", "احفظ لسانك اليوم من الكذب والكلام السيئ.", "Guard your tongue today from lies and unkind words."],
+    [2, 201, 201, null, "احفظ هذا الدعاء وادعُ به.", "Memorise this du‘ā’ and make it."],
+    [13, 28, 28, "b1896", "اكتب صفات الصائم التي تحب أن تكون فيك.", "Write the qualities of a fasting person you want to have."],
+    [2, 261, 261, null, "اجعل لك حصّالة رمضان، وتصدّق بما فيها في آخر الشهر.", "Make a Ramadan money box and give what is in it at the end of the month."],
+    [3, 133, 134, "b1933", "سامح من أخطأ في حقك.", "Forgive someone who wronged you."],
+    [20, 114, 114, null, "تعلّم معنى ثلاث كلمات من سورة تحفظها.", "Learn the meaning of three words from a sūrah you know."],
+    [14, 40, 41, null, "ادعُ بهذا الدعاء لأسرتك بعد كل صلاة اليوم.", "Make this du‘ā’ for your family after each prayer today."],
+    [31, 17, 17, "b1954", "راقب غروب الشمس مع أسرتك، وتعرّف على وقت المغرب.", "Watch the sunset with your family and learn when Maghrib begins."],
+    [25, 74, 74, null, "اكتب رسالة شكر لأمك أو أبيك.", "Write a thank-you note to your mother or father."],
+    [97, 1, 5, "b2024", "اجعل لك في العشر الأواخر عبادة زائدة على ما تعوّدته.", "In the last ten nights, add an act of worship beyond your routine."],
+    [44, 3, 3, "b2017", "احفظ سورة القدر.", "Memorise Sūrat al-Qadr."],
+    [3, 8, 8, "b1901", "صلِّ ركعتين في الليل.", "Pray two rak‘ahs at night."],
+    [33, 41, 42, "b2025", "اجلس في المسجد وقتًا تذكر الله فيه.", "Sit in the mosque for a while remembering Allah."],
+    [39, 53, 53, "b1904c", "استغفر الله كثيرًا اليوم.", "Seek Allah’s forgiveness often today."],
+    [59, 18, 18, null, "راجع أهدافك التي كتبتها في اليوم الأول.", "Review the goals you wrote on day one."],
+    [16, 97, 97, null, "افعل عملًا صالحًا خفيًّا لا يعلمه إلا الله.", "Do a hidden good deed that only Allah knows about."],
+    [94, 5, 8, null, "أكمل سورة بدأت في حفظها أو قراءتها.", "Complete a sūrah you started memorising or reading."],
+    [2, 110, 110, "b1503", "شارك أسرتك في إخراج زكاة الفطر.", "Take part with your family in giving Zakāt al-Fiṭr."],
+    [87, 14, 15, "m1164", "جهّز تهنئة العيد لأقاربك.", "Prepare Eid greetings for your relatives."]
+  ];
+  /* أحكام الصيام بمراجعها: [الحكم، بالإنجليزية، المرجع] */
+  const RM_RULES = [
+    ["الصيام: إمساك عن الأكل والشرب من طلوع الفجر إلى غروب الشمس.", "Fasting means not eating or drinking from dawn until sunset.", "سورة البقرة، الآية 187؛ وصحيح البخاري (1954)"],
+    ["السحور سنة مستحبة.", "Suḥūr is a recommended sunnah.", "ابن المنذر، الإجماع: «وأجمعوا على أن السحور مندوب إليه»؛ وصحيح البخاري (1923)"],
+    ["يُستحب تعجيل الفطر إذا غربت الشمس.", "It is recommended to break the fast soon after sunset.", "صحيح البخاري (1957)"],
+    ["من أكل أو شرب ناسيًا فلا يفسد صومه، ويُتمّه، عند الجمهور؛ وعند مالك يقضيه.", "Whoever eats or drinks forgetfully: the fast is not broken and he completes it (majority); Mālik held he makes it up.", "ابن هبيرة، اختلاف الأئمة العلماء؛ وصحيح البخاري (1933)"],
+    ["من تعمّد الأكل أو الشرب في نهار رمضان بلا عذر فقد أفطر، ووجب عليه القضاء باتفاق.", "Whoever deliberately eats or drinks in a Ramadan day without excuse has broken the fast and must make it up — agreed.", "ابن هبيرة، اختلاف الأئمة العلماء"],
+    ["من غلبه القيء دون اختيار منه فلا شيء عليه.", "Whoever vomits involuntarily owes nothing.", "ابن المنذر، الإجماع"],
+    ["ما يجري مع الريق مما بين الأسنان ولا يقدر الصائم على الامتناع منه، لا شيء فيه.", "What goes down with saliva from between the teeth, and cannot be avoided, does not matter.", "ابن المنذر، الإجماع"],
+    ["المريض والمسافر لهما أن يفطرا، ويقضيا بعد رمضان.", "The sick and the traveller may break the fast and make it up after Ramadan.", "سورة البقرة، الآية 184"],
+    ["الكبير في السن العاجز عن الصوم له أن يفطر.", "An elderly person unable to fast may break the fast.", "ابن المنذر، الإجماع"],
+    ["كان الصحابة يعوّدون صغارهم على الصيام، ويشغلونهم باللعب حتى يحين الإفطار.", "The Companions trained their young children to fast, keeping them busy with toys until iftar.", "صحيح البخاري (1960)"]
+  ];
+  const RM_FAST = [["—", "—"], ["🌗 صمت بعض اليوم", "🌗 Fasted part of the day"], ["🌕 صمت اليوم كله", "🌕 Fasted the whole day"], ["🤍 معذور اليوم", "🤍 Excused today"]];
+  async function rmSeason() { const { data } = await sb.from("seasons").select("*").eq("key", RM_KEY).maybeSingle(); return data || { key: RM_KEY, starts_on: "2027-02-08", days: 30 }; }
+  const rmToday = (S) => Math.floor((new Date(hpDay(Date.now()) + "T12:00:00Z") - new Date(S.starts_on + "T12:00:00Z")) / 864e5) + 1;
+
+  async function pageRamadan(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    const role = !sid ? "staff" : sid === me ? "self" : isParent() ? "parent" : "teacher";
+    const [S, ok, pr] = await Promise.all([rmSeason(), sid ? hpSubOk(sid) : Promise.resolve(true), sid ? sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle().then((r) => r.data) : Promise.resolve(null)]);
+    const en = LANG === "en" || (pr && pr.track === "non_native" && role === "self"), T = (a, b) => (en ? b : a), first = ((pr && pr.full_name_ar) || "").split(" ")[0];
+    if (sid && !ok) return rmPaywall(role, T, first);
+    const today = rmToday(S), live = today >= 1 && today <= S.days;
+    let day = Math.max(1, Math.min(30, +(params.get("d") || (live ? today : 1))));
+    const { data: L } = sid ? await sb.from("ramadan_log").select("day, fast, ayah, task, by_role").eq("student_id", sid).eq("season", RM_KEY) : { data: [] };
+    const LOG = {}; (L || []).forEach((r) => (LOG[r.day] = r));
+    const canEdit = (d) => (role === "self" || role === "parent") && d <= today && d >= 1;
+    const draw = () => {
+      const D = RM_DAYS[day - 1], H = D[3] && RM_H[D[3]], g = LOG[day] || { fast: 0, ayah: false, task: false };
+      const date = new Date(S.starts_on + "T12:00:00Z"); date.setUTCDate(date.getUTCDate() + day - 1);
+      const tasks = Object.values(LOG).filter((r) => r.task).length, fasted = Object.values(LOG).filter((r) => r.fast === 2).length;
+      h(`<section class="page-head rm-head"><div class="wrap"><div class="crumbs"><a href="#/my">${T("صفحتي", "My page")}</a></div>
+          <h1>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}${role === "parent" || role === "teacher" ? " · " + esc(first) : ""}</h1>
+          <p class="muted">${today < 1 ? T(`يبدأ رمضان بإذن الله بعد ${1 - today} ${1 - today === 1 ? "يوم" : "أيام"} (${fmtD(S.starts_on)})، والموعد يُضبط بعد إعلان الرؤية. تصفّح الأيام وتجهّز من الآن.`, `Ramadan begins, in sha’ Allah, in ${1 - today} days (${fmtD(S.starts_on)}); the date is confirmed after the moon sighting. Browse the days and get ready.`)
+            : live ? T(`اليوم ${today} من رمضان`, `Day ${today} of Ramadan`) : T("انتهى رمضان، تقبّل الله منا ومنكم.", "Ramadan has ended — may Allah accept from us and you.")}</p>
+          ${sid ? `<div class="hp-kpis" style="margin-top:12px"><div><b>${fasted}</b><span>🌕 ${T("يومًا صامه كاملًا", "full days fasted")}</span></div><div><b>${tasks}/30</b><span>✅ ${T("مهمة أنجزها", "tasks done")}</span></div></div>` : ""}
+          <div class="rm-grid">${RM_DAYS.map((_, i) => { const d = i + 1, r = LOG[d]; return `<button type="button" class="rm-d${d === day ? " cur" : ""}${d === today ? " now" : ""}${r && r.task ? " task" : ""}${r && r.fast === 2 ? " full" : ""}" data-d="${d}">${d}</button>`; }).join("")}</div>
+          ${isSuper() ? `<p class="muted" style="margin-top:8px">⚙️ ${T("بداية رمضان", "Ramadan starts")} <input type="date" id="rmStart" value="${S.starts_on}"> <button class="btn btn-ghost btn-small" id="rmStartSave">${T("حفظ", "Save")}</button></p>` : ""}</div></section>
+        <section class="section"><div class="wrap hp-main">
+          <div class="hp-card rm-day"><h2>${T("اليوم", "Day")} ${day} <small class="muted">${date.toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })}</small></h2>
+            <h3>📖 ${T("آية اليوم", "Āyah of the day")}</h3>
+            <div class="mus" data-mus="${D[1]}-${D[2]}" data-mus-s="${D[0]}" data-mus-c="1"${en ? ' data-mus-tr="en" data-mus-en="1"' : ""}><p class="muted" style="text-align:center">${T("جارٍ فتح الآيات…", "Opening the āyāt…")}</p></div>
+            ${H ? `<h3>💬 ${T("حديث اليوم", "Ḥadīth of the day")}</h3><div class="rm-h"><p class="rm-ht">قال رسول الله ﷺ:</p><p class="rm-hm" dir="rtl">«${esc(H[0])}»</p>${en ? `<p class="rm-he" dir="ltr">“${esc(H[1])}”</p>` : ""}<p class="srcl">${esc(H[2])} · ${esc(H[3])}</p></div>` : ""}
+            <h3>🌟 ${T("مهمة اليوم", "Today's task")}</h3><p class="rm-task">${esc(T(D[4], D[5]))}</p>
+            ${canEdit(day) ? `<div class="rm-log"><div class="rm-fast">${RM_FAST.slice(1).map((f, j) => `<button type="button" class="chip" data-f="${j + 1}" aria-current="${g.fast === j + 1}">${T(f[0], f[1])}</button>`).join("")}</div>
+                <label><input type="checkbox" data-k="ayah" ${g.ayah ? "checked" : ""}> 📖 ${T("قرأت آية اليوم وتأمّلتها", "I read and reflected on today's āyah")}</label>
+                <label><input type="checkbox" data-k="task" ${g.task ? "checked" : ""}> 🌟 ${T("أنجزت مهمة اليوم", "I did today's task")}</label>
+                ${g.by_role === "parent" && role === "self" ? `<small class="hp-tag ok">✔ ${T("سجّله ولي أمرك", "Recorded by your parent")}</small>` : ""}</div>`
+              : sid && day > today ? `<p class="muted">🔒 ${T("يُفتح التسجيل في هذا اليوم حين يأتي.", "Recording opens on the day itself.")}</p>` : ""}
+            <div class="hp-acts"><button class="btn btn-ghost btn-small" data-nav="-1" ${day === 1 ? "disabled" : ""}>${T("‹ اليوم السابق", "‹ Previous day")}</button><button class="btn btn-ghost btn-small" data-nav="1" ${day === 30 ? "disabled" : ""}>${T("اليوم التالي ›", "Next day ›")}</button></div></div>
+          <details class="hp-card rm-rules"${today < 1 ? " open" : ""}><summary><h2 style="display:inline">⚖️ ${T("أحكام الصيام باختصار", "Fasting rulings in brief")}</h2></summary>
+            <ol>${RM_RULES.map((r) => `<li><p>${esc(T(r[0], r[1]))}</p><small class="srcl">📚 ${esc(r[2])}</small></li>`).join("")}</ol></details>
+          ${sid && Object.values(LOG).filter((r) => r.task).length >= 20 ? `<div class="hp-card hp-gold"><h2>🏅 ${T("أتممت برنامج رمضان في حراء", "You completed the Ramadan programme")}</h2><button class="btn btn-dawn" id="rmCert">${T("اطبع الشهادة", "Print the certificate")}</button></div>` : ""}
+        </div></section>`);
+      main.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { day = +b.dataset.d; draw(); });
+      main.querySelectorAll("[data-nav]").forEach((b) => b.onclick = () => { day = Math.max(1, Math.min(30, day + +b.dataset.nav)); draw(); });
+      const save = async (patch) => { const cur = Object.assign({ fast: 0, ayah: false, task: false }, LOG[day], patch);
+        const { error } = await sb.rpc("ramadan_log_save", { p_student: sid, p_day: day, p_fast: cur.fast, p_ayah: cur.ayah, p_task: cur.task });
+        if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
+        LOG[day] = Object.assign(cur, { by_role: role }); draw(); };
+      main.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => save({ fast: +b.dataset.f }));
+      main.querySelectorAll("[data-k]").forEach((c) => c.onchange = () => save({ [c.dataset.k]: c.checked }));
+      const ss = document.getElementById("rmStartSave"); if (ss) ss.onclick = async () => { const v = document.getElementById("rmStart").value;
+        const { error } = await sb.from("seasons").update({ starts_on: v, updated_at: new Date().toISOString() }).eq("key", RM_KEY); if (error) toast(error.message); else { toast("✓"); pageRamadan(params); } };
+      const c = document.getElementById("rmCert"); if (c) c.onclick = () => rmCert(pr ? pr.full_name_ar : "", Object.values(LOG).filter((r) => r.task).length, Object.values(LOG).filter((r) => r.fast === 2).length);
+    };
+    draw();
+  }
+  function rmPaywall(role, T, first) {
+    h(`<section class="page-head"><div class="wrap"><h1>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}${role !== "self" && first ? " · " + esc(first) : ""}</h1></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T("برنامج رمضان ضمن اشتراك حراء", "The Ramadan programme is part of the Hiraa subscription")}</h2>
+        <div class="hp-pts">${[["📖", T("آية كل يوم", "An āyah every day"), T("بخط المصحف وتلاوة الشيخ خليفة الطنيجي.", "In the Mushaf script with Sheikh Khalifa Al-Tunaiji.")],
+          ["💬", T("حديث موثّق", "An authenticated ḥadīth"), T("من صحيحي البخاري ومسلم بأرقامها.", "From al-Bukhārī and Muslim, with numbers.")],
+          ["🌟", T("مهمة يومية", "A daily task"), T("ثلاثون مهمة تبني عادات رمضان في البيت.", "Thirty tasks that build Ramadan habits at home.")],
+          ["👨‍👧", T("متابعة الأسرة وشهادة", "Family tracking and a certificate"), T("يتابع ولي الأمر صيام ابنه ومهامه يومًا بيوم.", "Parents follow their child's fasting and tasks day by day.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+        <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`);
+  }
+  function rmCert(name, tasks, fasted) {
+    const w = window.open("", "_blank"); if (!w) { toast("اسمح بالنوافذ المنبثقة لطباعة الشهادة."); return; }
+    let faces = ""; for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.type === 5) faces += r.cssText + "\n"; } catch (e) {} }
+    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>شهادة رمضان · ${esc(name)}</title>
+      <style>${faces}@page{size:A4 landscape;margin:0}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"ThmanyahSans",system-ui,sans-serif;color:#14243F}
+      .c{width:297mm;height:210mm;box-sizing:border-box;padding:12mm;background:#0F1F3A}.f{height:100%;box-sizing:border-box;border:2.5mm double #C9A85C;border-radius:6mm;background:radial-gradient(circle at 50% 0,#FFF6DD,#FFFDF6 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm 18mm}
+      .b{font-family:"ThmanyahDisplay",serif;font-weight:800;color:#0F5E44;font-size:15mm;margin:0}.s{color:#667;font-size:5mm;margin:2mm 0 8mm}.n{font-family:"ThmanyahDisplay",serif;font-size:13mm;font-weight:800;border-bottom:.6mm solid #C9A85C;padding:0 12mm 2mm;margin:3mm 0}
+      .t{font-size:6.2mm;line-height:1.9}.w{color:#A8741F;font-weight:800}.ft{display:flex;justify-content:space-between;width:100%;margin-top:auto;font-size:4.4mm}.ft div{min-width:70mm;border-top:.4mm solid #9a8a5a;padding-top:2mm}</style></head>
+      <body><div class="c"><div class="f"><p class="b">🌙 شهادة رمضان</p><p class="s">منصة حراء · رمضان 1448هـ</p><p class="t">يسرّنا أن نشهد بأن الطالب/ة</p><p class="n">${esc(name || "....................")}</p>
+      <p class="t">قد أتمّ برنامج «رمضان في حراء»، فأنجز <span class="w">${tasks}</span> مهمة من ثلاثين${fasted ? `، وصام <span class="w">${fasted}</span> يومًا كاملًا` : ""}.<br>تقبّل الله منه، وجعله من أهل باب الريّان.</p>
+      <div class="ft"><div>ولي الأمر</div><div>${new Date().toLocaleDateString("ar-AE-u-nu-latn", { day: "numeric", month: "long", year: "numeric" })}</div><div>منصة حراء</div></div></div></div></body></html>`);
+    w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 1500);
+  }
+  /* بطاقة صغيرة لولي الأمر وللطالب (تظهر قبل رمضان بثلاثين يومًا، وأثناءه، وبعده بأسبوع) */
+  async function rmKidBox(el, sid, name) {
+    const S = await rmSeason(), t = rmToday(S); if (t < -30 || t > S.days + 7) return;
+    if (!(await hpSubOk(sid))) return;
+    const en = LANG === "en", T = (a, b) => (en ? b : a), first = String(name || "").split(" ")[0];
+    const { data: L } = await sb.from("ramadan_log").select("day, fast, task").eq("student_id", sid).eq("season", RM_KEY);
+    const tasks = (L || []).filter((r) => r.task).length, fasted = (L || []).filter((r) => r.fast === 2).length;
+    el.innerHTML = `<div class="hp-mini rm-mini"><h3>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}</h3>
+      <p>${t < 1 ? T(`يبدأ بعد ${1 - t} يومًا. جهّز ${first} من الآن.`, `Starts in ${1 - t} days.`) : t <= S.days ? T(`اليوم ${t} · ${fasted} يومًا صامها كاملة · ${tasks} مهمة`, `Day ${t} · ${fasted} full days · ${tasks} tasks`) : T(`أنجز ${tasks} مهمة من 30`, `${tasks}/30 tasks`)}</p>
+      <a class="btn btn-dawn btn-small" href="#/ramadan?student=${sid}">${T("افتح برنامج رمضان", "Open the programme")}</a></div>`;
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -17778,6 +17960,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
+          <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -17796,6 +17979,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-prep]").forEach((b) => prepKidBox(b, b.dataset.kidPrep, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ib]").forEach((b) => ibKidBox(b, b.dataset.kidIb, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
       const kid = box.dataset.kidWeek, name = box.dataset.kname;
@@ -28487,6 +28671,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "hifz-path") return pageHifzPath(params);
       if (p0 === "ibada") return pageIbada(params);
       if (p0 === "family-talk") return pageFamilyTalk(params);
+      if (p0 === "ramadan") return pageRamadan(params);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
       if (p0 === "schools") return pageSchools();
