@@ -4325,6 +4325,16 @@ p.err { color: #a0221b; }
 .arp-q{background:#FFF9E8;border-radius:12px;padding:10px 12px}
 .arp-abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.arp-abc>div{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center;display:grid;gap:2px}.arp-abc>div[role=button]{cursor:pointer}.arp-abc b{font-size:2rem;line-height:1.3}.arp-abc span{font-weight:700}.arp-abc small{color:var(--muted);font-size:.8rem}
 .sp-mk b{display:grid;text-align:start}.sp-mk b small{font-size:.85rem;color:var(--muted);font-weight:400}
+/* v303 أسبوع لغة الضاد */
+.ad-head h1{font-family:var(--font-brand)}.ad-top{display:grid;gap:8px}.ad-prog{display:flex;align-items:baseline;gap:10px}.ad-prog b{font-size:2.6rem;color:#0E5A4A}.ad-prog small{font-size:1.1rem;color:var(--muted)}
+.ad-bar{position:relative;height:12px;border-radius:9px;background:#E9EEEB}.ad-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#0E5A4A,#2E8B6E)}.ad-bar em{position:absolute;top:-4px;width:3px;height:20px;background:#C9A227;border-radius:2px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ad-day{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:grid;gap:8px;align-content:start}.ad-day.today{border:2px solid #C9A227;box-shadow:0 4px 18px rgba(201,162,39,.18)}.ad-day.done{background:#F4FBF7;border-color:#8FD0AE}.ad-day.locked{opacity:.6}
+.ad-dh{display:flex;gap:10px;align-items:center}.ad-dh>div{flex:1;display:grid}.ad-dh small{color:var(--muted)}.ad-dh b{font-size:1.15rem}.ad-ic{font-size:1.8rem}.ad-ok{color:#1F8A55;font-size:1.4rem;font-weight:700}
+.ad-day p{margin:0}.ad-day textarea{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font:inherit}.ad-note{background:#fff;border-inline-start:3px solid #8FD0AE;padding:6px 10px;border-radius:8px;font-style:italic}
+.ad-about{background:#F7F3E6}.ad-tw{overflow-x:auto}.ad-tbl th,.ad-tbl td{text-align:center}.ad-tbl td:first-child,.ad-tbl th:first-child{text-align:start;white-space:nowrap}
+.ad-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.ad-qs blockquote{margin:0;background:#F4FBF7;border-radius:12px;padding:12px;font-size:1.1rem;line-height:1.8}.ad-qs cite{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+.ad-shl{border-color:#C9A227!important;background:#FFFBEF!important}.ad-shl>span:first-child{font-family:var(--font-brand);color:#0E5A4A;width:40px;text-align:center}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11770,6 +11780,114 @@ window.HiraArcade = (function () {
     spWireSay(document.getElementById("main") || document);
   }
 
+  /* ===== v303: «أسبوع لغة الضاد» قبل اليوم العالمي للغة العربية (18 ديسمبر) — #/arabic-day و#/arabic-day-class =====
+     عشرة تحديات أسرية من 9 إلى 18 ديسمبر، يُفتح كل تحدٍّ في يومه ويبقى مفتوحًا للمتأخر حتى 25 ديسمبر. مجانية لكل الطلاب،
+     وشهادة «سفير لغة الضاد» عند إنجاز سبعة. المناسبة: قرار الجمعية العامة للأمم المتحدة 3190 في 18/12/1973 (موقع الأمم المتحدة). */
+  const AD_DAYS = [
+    ["📢", "اقرأ بصوتك", "Read aloud", "اقرأ عشر دقائق بصوت مسموع أمام أحد أفراد أسرتك.", "Read aloud for ten minutes to someone in your family.", null, "#/read-daily"],
+    ["✍️", "أسماؤنا جميلة", "Our beautiful names", "اكتب اسمك وأسماء أفراد أسرتك بأجمل خطّك، وزيّن الورقة وعلّقها في البيت.", "Write your name and your family's names in your best handwriting, decorate the page and hang it up.", null, null],
+    ["🍽️", "عشاء بالفصحى", "Fusha dinner", "تحدّثوا على العشاء خمس دقائق بالعربية الفصحى.", "Speak Standard Arabic for five minutes at dinner.", "اكتب جملة قلتها أو سمعتها", "Write one sentence you said or heard"],
+    ["🏷️", "بيتي يتكلم العربية", "My home speaks Arabic", "اكتب أسماء خمسة أشياء في البيت على بطاقات بالعربية وألصقها عليها.", "Label five things at home with their Arabic names.", "ما الأشياء الخمسة؟", "Which five things?"],
+    ["🔎", "كلمة جديدة", "A new word", "ابحث في معجم أو كتاب عن كلمة جديدة، واستعملها في جملة ثلاث مرات اليوم.", "Find a new word in a dictionary or book and use it three times today.", "الكلمة وجملتها", "The word and your sentence"],
+    ["✏️", "إملاء الأسرة", "Family dictation", "أملِ على أحد أفراد أسرتك عشر كلمات، أو اطلب منه أن يمليها عليك، ثم صحّحا معًا.", "Dictate ten words to a family member, or have them dictate to you, then check together.", null, "#/spell"],
+    ["👴", "حكمة الكبار", "Wisdom of the elders", "اسأل جدّك أو جدّتك أو أحد الكبار عن مثلٍ عربي يحبه، واكتبه واشرح معناه.", "Ask a grandparent or an older relative for an Arabic proverb they love; write it and explain it.", "المثل ومعناه", "The proverb and its meaning"],
+    ["💌", "شكرًا بالعربية", "Thank you in Arabic", "اكتب بطاقة شكر بالعربية لمعلّم أو صديق أو أحد العاملين في مدرستك.", "Write a thank-you card in Arabic to a teacher, a friend or a school staff member.", "لمن كتبت؟ وماذا كتبت؟", "Who was it for, and what did you write?"],
+    ["📚", "احكِ لي", "Tell me a story", "احكِ قصة قرأتها لأحد أفراد أسرتك في دقيقتين بالعربية.", "Retell a story you read to a family member in two minutes, in Arabic.", null, null],
+    ["💚", "أحبّ العربية لأن…", "I love Arabic because…", "في اليوم العالمي للغة العربية: اكتب ثلاث جمل تبدأ بـ«أحبّ العربية لأنّ…».", "On World Arabic Language Day, write three sentences starting \"I love Arabic because…\".", "جملك الثلاث", "Your three sentences"]];
+  const adDate = (start, d) => { const x = new Date(start + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + d - 1); return x.toISOString().slice(0, 10); };
+  const adFmt = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  // نافذة ظهور الحملة: من 1 إلى 25 ديسمبر
+  const adWindow = () => { const t = rdDay(0); return t.slice(5) >= "12-01" && t.slice(5) <= "12-25"; };
+  function adCert(name, n, g) {
+    const F = g === "F";
+    const w = window.open("", "_blank"); if (!w) return;
+    w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>شهادة سفير لغة الضاد</title><style>
+      @page{size:A4 landscape;margin:0}body{margin:0;font-family:'Amiri','Noto Naskh Arabic',serif;background:#fff}
+      .c{box-sizing:border-box;width:297mm;height:210mm;padding:18mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:10mm solid #0E5A4A;outline:2mm solid #C9A227;outline-offset:-14mm}
+      h1{font-size:46px;color:#0E5A4A;margin:0 0 6mm}h2{font-size:40px;margin:4mm 0;color:#7A4E00}p{font-size:22px;line-height:1.9;margin:2mm 0;max-width:220mm}.s{margin-top:10mm;font-size:16px;color:#555}.np{position:fixed;top:10px;left:10px}@media print{.np{display:none}}</style></head><body>
+      <div class="c"><div style="font-size:60px">ض</div><h1>${F ? "شهادة سفيرة لغة الضاد" : "شهادة سفير لغة الضاد"}</h1><p>تشهد منصة حراء التعليمية بأنّ</p><h2>${esc(name)}</h2>
+      <p>${F ? `أنجزت ${n} من تحديات «أسبوع لغة الضاد» مع أسرتها، احتفاءً باليوم العالمي للغة العربية، فكانت سفيرةً للعربية في بيتها ومدرستها.` : `أنجز ${n} من تحديات «أسبوع لغة الضاد» مع أسرته، احتفاءً باليوم العالمي للغة العربية، فكان سفيرًا للعربية في بيته ومدرسته.`}</p>
+      <p class="s">18 ديسمبر ${rdDay(0).slice(0, 4)} · hiraa.ae</p></div><button class="np" onclick="print()">طباعة</button></body></html>`); w.document.close();
+  }
+
+  async function pageArabicDay(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    const intro = `<div class="wkp-card ad-about"><h2>🌍 ${CT("لماذا 18 ديسمبر؟", "Why 18 December?")}</h2><p>${CT("في 18 ديسمبر 1973 أصدرت الجمعية العامة للأمم المتحدة القرار 3190 باعتماد العربية لغةً رسمية سادسة لها، ومنذ 2012 يُحتفل بهذا اليوم كل عام يومًا عالميًا للغة العربية.", "On 18 December 1973 the UN General Assembly adopted resolution 3190, making Arabic its sixth official language. Since 2012 the day has been celebrated every year as World Arabic Language Day.")}</p></div>`;
+    if (!sid) {
+      const cls = isStaff() ? await sb.from("classes").select("id,name,subject_id").eq("subject_id", 2).eq("archived", false).then((x) => x.data || []).catch(() => []) : [];
+      h(`<section class="page-head ad-head"><div class="wrap"><h1>ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</h1><p class="muted">${CT("عشرة تحديات أسرية من 9 إلى 18 ديسمبر احتفاءً باليوم العالمي للغة العربية.", "Ten family challenges, 9–18 December, for World Arabic Language Day.")}</p></div></section>
+        <section class="section" style="padding-top:16px"><div class="wrap sp-main">${intro}${cls.length ? `<div class="wkp-card"><h2>${CT("لوحة متابعة فصولك", "Your classes")}</h2><div class="sp-acts">${cls.map((c) => `<a class="btn btn-ghost" href="#/arabic-day-class?class=${c.id}">${esc(c.name)}</a>`).join("")}</div></div>` : ""}</div></section>`); return;
+    }
+    const { data: R, error } = await sb.rpc("arday_get", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const can = R.role === "self" || R.role === "parent", first = String(R.name || "").split(" ")[0], done = R.done || {}, nd = Object.keys(done).length;
+    const today = R.today, last = adDate(R.start, 10), closed = today > R.start.slice(0, 4) + "-12-25";
+    const left = Math.round((new Date(R.start + "T00:00:00Z") - new Date(today + "T00:00:00Z")) / 864e5);
+    const cards = AD_DAYS.map((x, i) => { const d = i + 1, iso = adDate(R.start, d), open = iso <= today && !closed, dn = done[d], isT = iso === today;
+      return `<div class="ad-day ${dn ? "done" : ""} ${isT ? "today" : ""} ${open ? "" : "locked"}" id="ad${d}">
+        <div class="ad-dh"><span class="ad-ic">${x[0]}</span><div><small>${CT(`اليوم ${d}`, `Day ${d}`)} · ${esc(adFmt(iso))}</small><b>${esc(CT(x[1], x[2]))}</b></div>${dn ? `<span class="ad-ok">✔</span>` : ""}</div>
+        <p>${esc(CT(x[3], x[4]))}</p>
+        ${dn && dn.note ? `<p class="ad-note">“${esc(dn.note)}”</p>` : ""}
+        ${!open ? `<p class="muted">🔒 ${iso > today ? CT("يُفتح في يومه", "Opens on its day") : CT("انتهت الحملة", "Campaign closed")}</p>` : !can ? "" : dn ? `<button class="btn btn-ghost btn-small" data-adu="${d}">${CT("تراجع", "Undo")}</button>`
+          : `${x[5] ? `<textarea rows="2" data-adn="${d}" maxlength="400" placeholder="${esc(CT(x[5], x[6]))}"></textarea>` : ""}<div class="sp-acts"><button class="btn btn-dawn btn-small" data-add="${d}">✔ ${CT("أنجزنا التحدي", "We did it")}</button>${x[6] && x[6].startsWith("#/") ? `<a class="btn btn-ghost btn-small" href="${x[6]}?student=${sid}">${CT("افعلها في حراء", "Do it in Hiraa")}</a>` : ""}</div>`}</div>`; }).join("");
+    h(`<section class="page-head ad-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</div>
+      <h1>ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}${R.role !== "self" ? `: ${esc(first)}` : ""}</h1>
+      <p class="muted">${CT("عشرة تحديات صغيرة مع الأسرة، تحدٍّ كل يوم من 9 إلى 18 ديسمبر، احتفاءً باليوم العالمي للغة العربية. أنجز سبعة لتنال شهادة «سفير لغة الضاد».", "Ten small family challenges, one a day from 9 to 18 December. Complete seven to earn the Arabic Ambassador certificate.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card ad-top"><div class="ad-prog"><b>${nd}<small>/10</small></b><span>${CT("تحديات أُنجزت", "challenges done")}</span></div>
+        <div class="ad-bar"><i style="width:${nd * 10}%"></i><em style="inset-inline-start:70%"></em></div>
+        <p>${left > 0 ? `⏳ ${CT(`تبدأ الحملة بعد ${left === 1 ? "يوم واحد" : left === 2 ? "يومين" : rdCnt(left, RD_DAYS)}، يوم ${esc(adFmt(R.start))}.`, `Starts in ${left} day(s), on ${esc(adFmt(R.start))}.`)}` : nd >= 7 ? `🏅 ${CT("أحسنتم! استحققتم الشهادة.", "Well done! The certificate is yours.")}` : CT(`بقي ${7 - nd} على الشهادة.`, `${7 - nd} more for the certificate.`)}</p>
+        ${nd >= 7 ? `<button class="btn btn-dawn" id="adCert">🏅 ${CT("اطبع شهادة سفير لغة الضاد", "Print the certificate")}</button>` : ""}</div>
+      <div class="ad-grid">${cards}</div>
+      ${intro}
+      ${!R.sub && R.role === "parent" ? `<div class="wkp-card hp-gold"><h2>🌱 ${CT("اجعلوها عادة بعد الحملة", "Keep the habit going")}</h2><p>${CT(`مع اشتراك حراء في العربية: ${esc(first)} يقرأ عشر دقائق كل يوم بمؤقّت وتسجيل صوتي توقّعون عليه، ويتدرّب على إملاء الأسبوع مع تصحيح فوري، ويرى معلمه تقدّمه.`, `With the Hiraa Arabic subscription, ${esc(first)} reads ten minutes a day with a timer and recordings you can sign, and practises the weekly spelling with instant marking.`)}</p><div class="hp-acts">${hpSubLink("parent")}</div></div>` : ""}
+      </div></section>`);
+    const main = document.getElementById("main") || document;
+    const c = document.getElementById("adCert"); if (c) c.onclick = () => adCert(R.name || "", nd, R.gender);
+    main.querySelectorAll("[data-add]").forEach((b) => b.onclick = async () => { const d = +b.dataset.add, n = main.querySelector(`[data-adn="${d}"]`);
+      if (n && AD_DAYS[d - 1][5] && !n.value.trim() && d === 10) { toast(CT("اكتب جملك أولًا 💚", "Write your sentences first 💚")); n.focus(); return; }
+      b.disabled = true; const { error: e } = await sb.rpc("arday_save", { p_student: sid, p_day: d, p_note: n ? n.value : null, p_done: true });
+      if (e) { b.disabled = false; toast(/closed/.test(e.message) ? CT("هذا التحدي غير مفتوح الآن", "Not open now") : e.message); return; }
+      toast(CT("أحسنتم! 🌟", "Well done! 🌟")); pageArabicDay(params); });
+    main.querySelectorAll("[data-adu]").forEach((b) => b.onclick = async () => { const { error: e } = await sb.rpc("arday_save", { p_student: sid, p_day: +b.dataset.adu, p_note: null, p_done: false }); if (e) { toast(e.message); return; } pageArabicDay(params); });
+    const t = main.querySelector(".ad-day.today"); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+  }
+
+  async function pageArabicDayClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const cid = params.get("class"), { data: D, error } = await sb.rpc("arday_class", { p_class: cid });
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح لوحة هذا الفصل.", "Cannot open this class board.")}</div></div>`); return; }
+    const S = D.students || [], cnt = (s) => Object.keys(s.done || {}).length, amb = S.filter((s) => cnt(s) >= 7).length, part = S.filter((s) => cnt(s) > 0).length;
+    const quotes = (d) => S.filter((s) => (s.done || {})[d]).map((s) => ({ n: String(s.name || "").split(" ")[0], t: s.done[d] }));
+    const q10 = quotes(10), q7 = quotes(7);
+    h(`<section class="page-head ad-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</div>
+      <h1>ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}: ${esc(D.cls.name)}</h1>
+      <p class="muted">${CT("التحديات مجانية لكل الطلاب. شارِك الرابط مع الأسر: hiraa.ae/#/arabic-day", "Free for every student. Share with families: hiraa.ae/#/arabic-day")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card"><div class="kpis">${[[part, CT("شارك", "took part")], [amb, CT("سفير للضاد (7+)", "ambassadors (7+)")], [S.length, CT("طالب في الفصل", "students")]].map((x) => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>
+      <div class="wkp-card"><h2>${CT("المتابعة", "Progress")}</h2><div class="ad-tw"><table class="sp-tbl ad-tbl"><thead><tr><th>${CT("الطالب", "Student")}</th>${AD_DAYS.map((x, i) => `<th title="${esc(x[1])}">${x[0]}<br><small>${i + 1}</small></th>`).join("")}<th>∑</th></tr></thead>
+        <tbody>${S.map((s) => `<tr><td>${esc(s.name)}</td>${AD_DAYS.map((x, i) => `<td>${(s.done || {})[i + 1] !== undefined ? "✔" : ""}</td>`).join("")}<td><b>${cnt(s)}</b>${cnt(s) >= 7 ? " 🏅" : ""}</td></tr>`).join("")}</tbody></table></div></div>
+      ${q10.length ? `<div class="wkp-card"><h2>💚 ${CT("أحبّ العربية لأنّ…", "I love Arabic because…")}</h2><p class="muted">${CT("للعرض في الفصل أو في الإذاعة المدرسية يوم 18 ديسمبر.", "To share in class or assembly on 18 December.")}</p><div class="ad-qs">${q10.map((q) => `<blockquote>${esc(q.t)}<cite>${esc(q.n)}</cite></blockquote>`).join("")}</div></div>` : ""}
+      ${q7.length ? `<div class="wkp-card"><h2>👴 ${CT("حكمة الكبار: أمثال جمعها الطلاب من أسرهم", "Proverbs collected from families")}</h2><p class="muted">${CT("كتبها الطلاب كما سمعوها؛ راجِع صياغتها قبل عرضها.", "Written as heard; review before displaying.")}</p><div class="ad-qs">${q7.map((q) => `<blockquote>${esc(q.t)}<cite>${esc(q.n)}</cite></blockquote>`).join("")}</div></div>` : ""}
+      </div></section>`);
+  }
+
+  async function adKidBox(el, sid, name) {
+    if (!el || !adWindow()) return;
+    const { data: R, error } = await sb.rpc("arday_get", { p_student: sid }); if (error || !R) return;
+    const nd = Object.keys(R.done || {}).length, first = String(name || "").split(" ")[0], today = R.today, d = Math.round((new Date(today + "T00:00:00Z") - new Date(R.start + "T00:00:00Z")) / 864e5) + 1;
+    el.innerHTML = `<div class="hp-mini ad-mini"><h3>ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")} <small class="hp-tag">${nd}/10</small></h3>
+      <p>${d < 1 ? CT(`يبدأ ${esc(adFmt(R.start))}: عشرة تحديات أسرية صغيرة احتفاءً باليوم العالمي للغة العربية.`, `Starts ${esc(adFmt(R.start))}: ten small family challenges.`) : d <= 10 ? `${AD_DAYS[d - 1][0]} ${CT("تحدي اليوم", "Today")}: <b>${esc(CT(AD_DAYS[d - 1][1], AD_DAYS[d - 1][2]))}</b>` : nd >= 7 ? "🏅 " + CT(`${esc(first)} سفير للضاد! اطبعوا شهادته.`, "Ambassador! Print the certificate.") : CT("أكملوا ما فاتكم حتى 25 ديسمبر.", "Catch up until 25 December.")}</p>
+      <a class="btn btn-dawn btn-small" href="#/arabic-day?student=${sid}">${CT("افتح التحديات", "Open the challenges")}</a></div>`;
+  }
+
   function fcRun(l, cards0, en) {
     const box = document.getElementById("fcBox"); if (!box) return;
     const deck = "lesson:" + l.code, me = state.session && state.session.user && state.session.user.id;
@@ -14396,6 +14514,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>
+      ${adWindow() ? `<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد", "Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».", "Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>` : ""}
       <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع", "Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.", "Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
@@ -19737,7 +19856,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a>` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -20554,6 +20673,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-sp" data-kid-sp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-ad" data-kid-ad="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -20579,6 +20699,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-ad]").forEach((b) => adKidBox(b, b.dataset.kidAd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
@@ -32724,6 +32845,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "spell") return pageSpell(params);
       if (p0 === "spell-class") return pageSpellClass(params);
       if (p0 === "ar-parent") return pageArParent(params);
+      if (p0 === "arabic-day") return pageArabicDay(params);
+      if (p0 === "arabic-day-class") return pageArabicDayClass(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
