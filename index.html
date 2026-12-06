@@ -4335,6 +4335,20 @@ p.err { color: #a0221b; }
 .ad-about{background:#F7F3E6}.ad-tw{overflow-x:auto}.ad-tbl th,.ad-tbl td{text-align:center}.ad-tbl td:first-child,.ad-tbl th:first-child{text-align:start;white-space:nowrap}
 .ad-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.ad-qs blockquote{margin:0;background:#F4FBF7;border-radius:12px;padding:12px;font-size:1.1rem;line-height:1.8}.ad-qs cite{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
 .ad-shl{border-color:#C9A227!important;background:#FFFBEF!important}.ad-shl>span:first-child{font-family:var(--font-brand);color:#0E5A4A;width:40px;text-align:center}
+/* v304 الكتابة الأسبوعية */
+.wr-st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.wr-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0}.wr-sub{display:grid;gap:3px;text-align:start;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer}.wr-sub:hover{border-color:var(--hira-deep)}.wr-sub small{color:var(--muted)}
+.wr-panel{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:10px}.wr-panel label{display:grid;gap:4px;font-weight:600}.wr-panel textarea{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit}
+.wr-body{background:#FBFAF6;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:1.15rem;line-height:2;white-space:normal}.wr-prev{opacity:.75}
+.wr-lvs{display:flex;gap:4px}.wr-lvb{width:38px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}.wr-lvb.on.l0{background:#FDECEA;border-color:#C0392B;color:#C0392B}.wr-lvb.on.l1{background:#FFF4DC;border-color:#B7791F;color:#B7791F}.wr-lvb.on.l2{background:#E5F5EC;border-color:#1F8A55;color:#1F8A55}
+.wr-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.wr-tab{display:grid;gap:2px;min-width:190px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:inherit;text-decoration:none}.wr-tab.on{border:2px solid var(--hira-deep)}.wr-tab small{color:var(--muted)}
+.wr-prompt{background:#F7F3E6;border-radius:12px;padding:10px 14px;line-height:1.9}.wr-starters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.wr-starters .sp-chip{border:0;cursor:pointer;font:inherit}
+.wr-ed{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:1.2rem;line-height:2;resize:vertical}.wr-ed:focus{outline:2px solid var(--hira-deep)}
+.wr-cnt{display:flex;align-items:center;gap:10px}.wr-cnt .sp-prog{flex:1;margin:0}.wr-cnt .sp-prog.ok i{background:#1F8A55}
+.wr-self{display:grid;gap:6px;margin:12px 0;padding:12px;border-radius:12px;background:#F4FBF7}.wr-self h3{margin:0 0 4px}.wr-self label{display:flex;gap:8px;align-items:flex-start}
+.wr-fb{border-radius:12px;background:#F6F8FF;padding:12px;margin:10px 0}.wr-fb h3{margin:0 0 6px}.wr-cl{list-style:none;padding:0;margin:0;display:grid;gap:6px}.wr-c{display:flex;gap:10px;align-items:center}.wr-lv{min-width:92px;font-size:.85rem}.wr-lv.l0{color:#C0392B}.wr-lv.l1{color:#B7791F}.wr-lv.l2{color:#1F8A55}.wr-tn{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0 0}
+.wr-par{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:6px}.wr-par textarea{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font:inherit}
+@media (max-width:640px){.wr-rt{font-size:.85rem}.wr-lvb{width:32px}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11888,6 +11902,154 @@ window.HiraArcade = (function () {
       <a class="btn btn-dawn btn-small" href="#/arabic-day?student=${sid}">${CT("افتح التحديات", "Open the challenges")}</a></div>`;
   }
 
+  /* ===== v304: الكتابة الأسبوعية (#/write للطالب وولي الأمر، #/write-class للمعلم) =====
+     دورة ورشة الكتابة: مهمة بمعايير نجاح وبدايات جمل ← يكتب الطالب في البيت مع عدّاد كلمات ويقيّم نفسه ← يقرؤها ولي الأمر ويشجّع
+     ← يقيّم المعلم كل معيار (لم يتحقق/جزئيًا/تحقق) ويكتب ملاحظة، أو يطلب إعادة الصياغة فيسلّم الطالب نسخة ثانية. */
+  const WR_BANK = {
+    "وصف": { c: ["أبدأ بمقدمة تعرّف بما أصفه", "أستعمل حواسي: ما أراه وأسمعه وأشمّه وألمسه", "أستعمل صفات وتشبيهًا واحدًا على الأقل", "أختم بجملة تعبّر عن شعوري", "أراعي علامات الترقيم"], s: ["يقع … في …", "أرى … وأسمع …", "كأنّ …", "أشعر حين أكون هنا بـ …"] },
+    "سرد قصة": { c: ["بداية تعرّف بالشخصيات والمكان والزمان", "حدث أو مشكلة تشدّ القارئ", "نهاية واضحة تحلّ المشكلة", "أستعمل أدوات ربط: ثمّ، بعد ذلك، فجأةً، وأخيرًا", "أراعي علامات الترقيم والحوار"], s: ["في يومٍ من الأيام …", "وفجأةً …", "ثمّ قرّر …", "وفي النهاية …"] },
+    "رسالة": { c: ["تحية ومقدمة مناسبة للمرسَل إليه", "غرض واضح من الرسالة", "تفاصيل تخدم الغرض", "خاتمة وتوقيع", "لغة مهذّبة مناسبة"], s: ["عزيزي …، تحية طيبة وبعد،", "أكتب إليك لأنّ …", "أرجو أن …", "مع خالص الودّ،"] },
+    "رأي": { c: ["أذكر رأيي بوضوح في البداية", "أدعمه بسببين على الأقل", "أضرب مثالًا من الواقع", "أردّ على رأي مخالف", "أختم بجملة تؤكد رأيي"], s: ["أرى أنّ …", "والسبب الأول …", "فمثلًا …", "قد يرى بعضهم … لكنّ …", "لذلك …"] },
+    "تعبير حر": { c: ["فكرة واضحة", "فقرات مرتّبة", "مفردات متنوّعة", "علامات الترقيم"], s: [] }};
+  const WR_LV = [["✗", "لم يتحقق", "Not yet"], ["◐", "جزئيًا", "Partly"], ["✓", "تحقّق", "Achieved"]];
+  const wrWords = (t) => (String(t || "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().match(/\S+/g) || []).length;
+  const WR_ST = { draft: ["مسودة", "Draft", "#888"], submitted: ["سُلّم، بانتظار المعلم", "Submitted", "#B7791F"], returned: ["المعلم يطلب تحسينه", "Revise", "#C0392B"], done: ["قيّمه المعلم", "Reviewed", "#1F8A55"] };
+  const wrBadge = (s) => { const x = WR_ST[s] || WR_ST.draft; return `<span class="wr-st" style="--c:${x[2]}">${CT(x[0], x[1])}</span>`; };
+  const wrScores = (t, sc) => (t.criteria || []).map((c, i) => { const v = sc ? sc[i] : null; return `<li class="wr-c">${v != null ? `<b class="wr-lv l${v}">${WR_LV[v][0]} ${CT(WR_LV[v][1], WR_LV[v][2])}</b>` : ""}<span>${esc(c)}</span></li>`; }).join("");
+
+  async function pageWriteClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const cid = params.get("class"), { data: D, error } = await sb.rpc("write_class", { p_class: cid });
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح كتابة هذا الفصل.", "Cannot open writing for this class.")}</div></div>`); return; }
+    const S = D.students || [], T = D.tasks || [], cur = spMonday(), nxt = (() => { const x = new Date(cur + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 7); return x.toISOString().slice(0, 10); })();
+    const ed = T.find((t) => t.week === params.get("week")) || (params.get("week") ? null : T.find((t) => t.week === cur));
+    const nm = (id) => (S.find((s) => s.id === id) || {}).name || "";
+    const card = (t) => { const subs = t.subs || [], pend = subs.filter((s) => s.status === "submitted"), miss = S.filter((s) => !subs.find((x) => x.student === s.id));
+      return `<div class="wkp-card"><div class="sp-lh"><h3>${t.week === cur ? "📌 " : t.week > cur ? "🗓️ " : ""}${esc(t.title)} <small class="muted">${esc(t.genre || "")} · ${esc(spWeekLbl(t.week))}</small></h3>
+          <div><a class="btn btn-ghost btn-small" href="#/write-class?class=${cid}&week=${t.week}">✎ ${CT("تعديل", "Edit")}</a> <button class="btn btn-ghost btn-small" data-wrd="${t.id}">🗑</button></div></div>
+        <p><b>${CT(`سلّم ${subs.length} من ${S.length}`, `${subs.length} of ${S.length} submitted`)}</b>${pend.length ? ` · <span class="wr-st" style="--c:#B7791F">${CT(`${pend.length} بانتظار تقييمك`, `${pend.length} to review`)}</span>` : ""}</p>
+        <div class="wr-subs">${subs.sort((a, b) => (a.status === "submitted" ? -1 : 1) - (b.status === "submitted" ? -1 : 1)).map((s) => `<button class="wr-sub" data-wrt="${t.id}" data-wrs="${s.student}"><b>${esc(nm(s.student))}</b><small>${s.words} ${CT("كلمة", "words")}${s.version > 1 ? ` · ${CT("نسخة", "v")} ${s.version}` : ""}${s.pseen ? " · 👨‍👩‍👧" : ""}</small>${wrBadge(s.status)}</button>`).join("")}</div>
+        ${miss.length ? `<details><summary class="muted">${CT(`لم يسلّم بعد (${miss.length})`, `Not submitted (${miss.length})`)}</summary><p class="muted">${miss.map((s) => esc(s.name)).join("، ")}</p></details>` : ""}
+        <div class="wr-rev" id="rv-${t.id}"></div></div>`; };
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / 📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</div>
+      <h1>📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}: ${esc(D.cls.name)}</h1>
+      <p class="muted">${CT("ضع مهمة الأسبوع بمعايير نجاح واضحة؛ يكتب الطلاب في البيت ويقيّمون أنفسهم، ويقرأ أولياء الأمور ويشجّعون، ثم تقيّم كل معيار بضغطة وتطلب التحسين عند الحاجة.", "Set the week's task with clear success criteria. Students write at home and self-assess, parents read and encourage, and you mark each criterion with one tap.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card"><h2>${ed ? "✎ " + CT("تعديل المهمة", "Edit task") : "➕ " + CT("مهمة جديدة", "New task")}</h2>
+        <div class="sp-form"><label>${CT("الأسبوع", "Week")}<select id="wW">${[...new Set([cur, nxt, ...(ed ? [ed.week] : [])])].map((w) => `<option value="${w}" ${(ed ? ed.week : cur) === w ? "selected" : ""}>${w === cur ? CT("هذا الأسبوع", "This week") : w === nxt ? CT("الأسبوع القادم", "Next week") : ""} · ${esc(spWeekLbl(w))}</option>`).join("")}</select></label>
+          <label>${CT("نوع الكتابة", "Genre")}<select id="wG">${Object.keys(WR_BANK).map((g) => `<option ${ed && ed.genre === g ? "selected" : ""}>${g}</option>`).join("")}</select></label>
+          <label class="sp-wide">${CT("عنوان المهمة", "Task title")}<input id="wT" maxlength="140" value="${esc(ed ? ed.title : "")}" placeholder="${esc(CT("مثلًا: يوم لا أنساه", "e.g. A day I will never forget"))}"></label>
+          <label class="sp-wide">${CT("التعليمات (اختياري)", "Instructions (optional)")}<textarea id="wP" rows="3">${esc(ed && ed.prompt || "")}</textarea></label>
+          <label>${CT("أقل عدد من الكلمات", "Minimum words")}<input id="wM" type="number" min="10" max="800" value="${ed ? ed.min : 80}"></label><span></span>
+          <label>${CT("معايير النجاح (سطر لكل معيار، حتى 6)", "Success criteria (one per line, max 6)")}<textarea id="wC" rows="6">${esc((ed ? ed.criteria : WR_BANK["سرد قصة"].c).join("\n"))}</textarea></label>
+          <label>${CT("بدايات جمل تساعد الطالب (اختياري)", "Sentence starters (optional)")}<textarea id="wS" rows="6">${esc((ed ? ed.starters : WR_BANK["سرد قصة"].s).join("\n"))}</textarea></label></div>
+        <p class="muted">${CT("تغيير النوع يملأ المعايير وبدايات الجمل من البنك الجاهز، وعدّلها كما تشاء.", "Changing the genre fills criteria and starters from the bank; edit freely.")}</p>
+        <p class="form-error" id="wErr"></p><button class="btn btn-dawn" id="wSave">💾 ${CT("احفظ وأرسل للطلاب", "Save and send")}</button></div>
+      ${T.length ? T.map(card).join("") : `<div class="wkp-card"><p class="muted">${CT("لا مهام بعد.", "No tasks yet.")}</p></div>`}
+      </div></section>`);
+    const main = document.getElementById("main") || document, $ = (i) => document.getElementById(i);
+    if (!ed) $("wG").value = "سرد قصة";
+    $("wG").onchange = () => { const B = WR_BANK[$("wG").value]; if (($("wC").value.trim() || $("wS").value.trim()) && !confirm(CT("استبدال المعايير وبدايات الجمل؟", "Replace criteria and starters?"))) return; $("wC").value = B.c.join("\n"); $("wS").value = B.s.join("\n"); };
+    $("wSave").onclick = async (ev) => { const ln = (id) => $(id).value.split("\n").map((x) => x.trim()).filter(Boolean);
+      if ($("wT").value.trim().length < 2) { $("wErr").textContent = CT("اكتب عنوان المهمة.", "Add a title."); return; }
+      if (ln("wC").length > 6) { $("wErr").textContent = CT("المعايير ستة على الأكثر.", "Max 6 criteria."); return; }
+      ev.target.disabled = true;
+      const { error: e } = await sb.rpc("write_task_set", { p_class: cid, p_week: $("wW").value, p_title: $("wT").value, p_genre: $("wG").value, p_prompt: $("wP").value, p_min: Math.max(10, Math.min(800, +$("wM").value || 60)), p_criteria: ln("wC"), p_starters: ln("wS").slice(0, 8) });
+      ev.target.disabled = false; if (e) { $("wErr").textContent = CT("تعذّر الحفظ: ", "Save failed: ") + e.message; return; }
+      toast(CT("حُفظت المهمة ✔", "Saved ✔")); location.hash = `#/write-class?class=${cid}`; if (!params.get("week")) pageWriteClass(params); };
+    main.querySelectorAll("[data-wrd]").forEach((b) => b.onclick = async () => { if (!confirm(CT("حذف المهمة وكل ما كتبه الطلاب فيها؟", "Delete the task and all submissions?"))) return; const { error: e } = await sb.rpc("write_task_del", { p_task: b.dataset.wrd }); if (e) { toast(e.message); return; } pageWriteClass(params); });
+    main.querySelectorAll("[data-wrs]").forEach((b) => b.onclick = () => {
+      const t = T.find((x) => x.id === b.dataset.wrt), s = t.subs.find((x) => x.student === b.dataset.wrs), box = $("rv-" + t.id), sc = (s.scores || []).slice();
+      box.innerHTML = `<div class="wr-panel"><div class="sp-lh"><h3>${esc(nm(s.student))} ${wrBadge(s.status)}</h3><small class="muted">${s.words} ${CT("كلمة", "words")} · ${CT("الحد الأدنى", "min")} ${t.min}</small></div>
+        <div class="wr-body">${esc(s.body).replace(/\n/g, "<br>")}</div>
+        ${s.prev && s.version > 1 ? `<details><summary>${CT("النسخة السابقة", "Previous version")}</summary><div class="wr-body wr-prev">${esc(s.prev).replace(/\n/g, "<br>")}</div></details>` : ""}
+        ${s.pnote ? `<p class="rd-note">👨‍👩‍👧 ${esc(s.pnote)}</p>` : ""}
+        <table class="sp-tbl wr-rt"><thead><tr><th>${CT("المعيار", "Criterion")}</th><th>${CT("تقييم الطالب لنفسه", "Self")}</th><th>${CT("تقييمك", "Yours")}</th></tr></thead><tbody>
+        ${t.criteria.map((c, i) => `<tr><td>${esc(c)}</td><td>${(s.self || [])[i] ? "✓" : "—"}</td><td><div class="wr-lvs">${WR_LV.map((l, v) => `<button class="wr-lvb ${sc[i] === v ? "on" : ""} l${v}" data-i="${i}" data-v="${v}" title="${esc(l[1])}">${l[0]}</button>`).join("")}</div></td></tr>`).join("")}</tbody></table>
+        <label>${CT("ملاحظتك للطالب", "Your note")}<textarea id="wN-${t.id}" rows="3" maxlength="1000" placeholder="${esc(CT("نجمتان وأمنية: ما أحسنتَ فيه، وخطوة واحدة للتحسين", "Two stars and a wish"))}">${esc(s.tnote || "")}</textarea></label>
+        <div class="sp-acts"><button class="btn btn-dawn" data-go="done">✔ ${CT("تم التقييم", "Mark reviewed")}</button><button class="btn btn-ghost" data-go="returned">↺ ${CT("اطلب إعادة الصياغة", "Ask for a revision")}</button></div></div>`;
+      box.querySelectorAll(".wr-lvb").forEach((x) => x.onclick = () => { sc[+x.dataset.i] = +x.dataset.v; box.querySelectorAll(`.wr-lvb[data-i="${x.dataset.i}"]`).forEach((y) => y.classList.toggle("on", y === x)); });
+      box.querySelectorAll("[data-go]").forEach((x) => x.onclick = async () => {
+        if (t.criteria.length && t.criteria.some((c, i) => sc[i] == null)) { toast(CT("قيّم كل المعايير أولًا", "Rate every criterion first")); return; }
+        x.disabled = true; const { error: e } = await sb.rpc("write_review", { p_task: t.id, p_student: s.student, p_scores: t.criteria.map((c, i) => sc[i]), p_note: $("wN-" + t.id).value, p_status: x.dataset.go });
+        if (e) { x.disabled = false; toast(e.message); return; } toast(CT("أُرسل التقييم للطالب وولي أمره ✔", "Sent ✔")); pageWriteClass(params); });
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  async function pageWrite(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح الكتابة من صفحة ولي الأمر أو من حساب الطالب.", "Open writing from the parent page or a student account.")}</div></div>`); return; }
+    const { data: R, error } = await sb.rpc("write_student", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const self = R.role === "self", par = R.role === "parent", first = String(R.name || "").split(" ")[0], Ts = R.tasks || [], tid = params.get("task");
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</div>
+      <h1>📝 ${self ? CT("كتاباتي", "My writing") : CT(`كتابات ${esc(first)}`, `${esc(first)}'s writing`)}</h1>
+      <p class="muted">${CT("موضوع كل أسبوع يضعه معلم العربية بمعايير واضحة. اكتب، وقيّم نفسك، ثم سلّم؛ ويقرؤه أهلك ويقيّمه معلمك.", "A weekly task from your Arabic teacher with clear criteria. Write, self-assess and submit; your family reads it and your teacher reviews it.")}</p></div></section>`;
+    if (!Ts.length) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card"><p class="muted">${CT("لم يضع معلم العربية مهمة كتابة بعد.", "No writing task yet.")}</p></div></div></section>`); return; }
+    if (!R.sub) { const t0 = Ts[0];
+      h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>📌 ${CT("مهمة هذا الأسبوع", "This week's task")}: ${esc(t0.title)}</h2>
+        <p>🔒 ${CT("الكتابة في البيت ضمن اشتراك حراء في اللغة العربية:", "Writing at home is part of the Hiraa Arabic subscription:")}</p><ul>
+        <li>✍️ ${CT("محرّر بعدّاد كلمات، وبدايات جمل تساعده على الانطلاق", "An editor with a word counter and sentence starters")}</li>
+        <li>✅ ${CT("يقيّم نفسه على معايير النجاح قبل التسليم", "Self-assessment against success criteria")}</li>
+        <li>👨‍👩‍👧 ${CT("تقرؤون ما كتب وتشجّعونه بكلمة يراها", "You read and encourage")}</li>
+        <li>🧑‍🏫 ${CT("ملاحظة المعلم على كل معيار، ونسخة ثانية محسّنة", "Teacher feedback on every criterion, and a second draft")}</li></ul>
+        <div class="hp-acts">${hpSubLink(par ? "parent" : "self")}</div></div></div></section>`); return; }
+    const t = Ts.find((x) => x.id === tid) || Ts[0], s = t.sub || {}, st = s.status || "draft", editable = self && (st === "draft" || st === "returned");
+    const list = Ts.map((x) => `<a class="wr-tab ${x.id === t.id ? "on" : ""}" href="#/write?student=${sid}&task=${x.id}"><b>${esc(x.title)}</b><small>${esc(spWeekLbl(x.week))}</small>${wrBadge((x.sub || {}).status || "draft")}</a>`).join("");
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wr-tabs">${list}</div>
+      <div class="wkp-card"><div class="sp-lh"><h2>${esc(t.title)}</h2>${wrBadge(st)}</div><p class="muted">${esc(t.genre || "")} · ${CT("لا يقلّ عن", "at least")} ${t.min} ${CT("كلمة", "words")}</p>
+        ${t.prompt ? `<p class="wr-prompt">${esc(t.prompt).replace(/\n/g, "<br>")}</p>` : ""}
+        ${st === "returned" || st === "done" ? `<div class="wr-fb"><h3>🧑‍🏫 ${CT("ملاحظة المعلم", "Teacher feedback")}</h3><ul class="wr-cl">${wrScores(t, s.scores)}</ul>${s.tnote ? `<p class="wr-tn">${esc(s.tnote)}</p>` : ""}${st === "returned" && self ? `<p><b>${CT("حسّن موضوعك بحسب الملاحظة ثم سلّمه مرة أخرى.", "Improve it using the feedback, then submit again.")}</b></p>` : ""}</div>` : ""}
+        ${editable ? `
+          ${t.starters.length ? `<div class="wr-starters"><small class="muted">${CT("بدايات تساعدك (اضغط لإضافتها):", "Starters (tap to add):")}</small> ${t.starters.map((x) => `<button class="sp-chip" data-st="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
+          <textarea id="wrB" class="wr-ed" dir="rtl" lang="ar" rows="12" placeholder="${esc(CT("ابدأ الكتابة هنا…", "Start writing here…"))}">${esc(s.body || "")}</textarea>
+          <div class="wr-cnt"><div class="sp-prog"><i id="wrPg"></i></div><span id="wrN"></span><small class="muted" id="wrSv"></small></div>
+          ${t.criteria.length ? `<div class="wr-self"><h3>✅ ${CT("قبل أن تسلّم: هل حقّقت المعايير؟", "Before submitting: did you meet the criteria?")}</h3>${t.criteria.map((c, i) => `<label><input type="checkbox" data-sc="${i}" ${(s.self || [])[i] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>` : ""}
+          <p class="form-error" id="wrErr"></p><div class="sp-acts"><button class="btn btn-ghost" id="wrDraft">💾 ${CT("احفظ المسودة", "Save draft")}</button><button class="btn btn-dawn" id="wrSub">📤 ${CT("سلّم للمعلم", "Submit")}</button></div>`
+        : s.body ? `<div class="wr-body">${esc(s.body).replace(/\n/g, "<br>")}</div><p class="muted">${s.words} ${CT("كلمة", "words")}${s.version > 1 ? ` · ${CT("النسخة", "version")} ${s.version}` : ""}</p>`
+        : `<p class="muted">${par ? CT(`لم يبدأ ${esc(first)} الكتابة بعد. شجّعوه على عشر دقائق من الكتابة اليوم.`, `${esc(first)} has not started yet.`) : CT("لا كتابة بعد.", "Nothing yet.")}</p>`}
+        ${s.pnote ? `<p class="rd-note">👨‍👩‍👧 ${esc(s.pnote)}</p>` : ""}
+        ${par && s.body && st !== "draft" && !s.pseen ? `<div class="wr-par"><h3>👨‍👩‍👧 ${CT("اقرؤوا ما كتب، واكتبوا له كلمة تشجيع", "Read it and leave a word of encouragement")}</h3><p class="muted">${CT("امدحوا فكرة أو جملة أعجبتكم تحديدًا، ولا تصحّحوا الأخطاء؛ هذا دور المعلم.", "Praise a specific idea or sentence; leave corrections to the teacher.")}</p><textarea id="wrPN" rows="2" maxlength="300"></textarea><button class="btn btn-dawn btn-small" id="wrPS">✍️ ${CT("قرأتُه", "I read it")}</button></div>` : ""}
+      </div>
+      ${par ? `<a class="mdr-rlog-link" href="#/ar-parent?student=${sid}" dir="ltr" lang="en"><span>🌍</span><div><b>Don't read Arabic?</b><small>Ask your child to read their writing aloud and explain it to you in your language; that is a great way to encourage them.</small></div><i>→</i></a>` : ""}
+      </div></section>`);
+    const $ = (i) => document.getElementById(i), main = document.getElementById("main") || document;
+    const ps = $("wrPS"); if (ps) ps.onclick = async () => { ps.disabled = true; const { error: e } = await sb.rpc("write_parent", { p_student: sid, p_task: t.id, p_note: $("wrPN").value }); if (e) { ps.disabled = false; toast(e.message); return; } toast(CT("شكرًا لكم 🌟", "Thank you 🌟")); pageWrite(params); };
+    if (!editable) return;
+    const B = $("wrB"), upd = () => { const n = wrWords(B.value); $("wrN").textContent = `${n} / ${t.min} ${CT("كلمة", "words")}`; $("wrPg").style.width = Math.min(100, Math.round(n / t.min * 100)) + "%"; $("wrPg").parentNode.classList.toggle("ok", n >= t.min); };
+    upd(); let tm = null, dirty = false;
+    const selfv = () => t.criteria.map((c, i) => { const x = main.querySelector(`[data-sc="${i}"]`); return x && x.checked ? 1 : 0; });
+    const save = async (submit) => { const { data, error: e } = await sb.rpc("write_save", { p_student: sid, p_task: t.id, p_body: B.value, p_self: selfv(), p_submit: submit }); return { data, e }; };
+    B.oninput = () => { upd(); dirty = true; clearTimeout(tm); tm = setTimeout(async () => { if (!dirty) return; dirty = false; const r = await save(false); $("wrSv").textContent = r.e ? "" : "✓ " + CT("حُفظت المسودة", "Draft saved"); }, 2500); };
+    main.querySelectorAll("[data-st]").forEach((b) => b.onclick = () => { const p = B.selectionStart || B.value.length; B.value = B.value.slice(0, p) + (p && !/\s$/.test(B.value.slice(0, p)) ? " " : "") + b.dataset.st + " " + B.value.slice(p); B.focus(); B.oninput(); });
+    $("wrDraft").onclick = async () => { clearTimeout(tm); const r = await save(false); if (r.e) { $("wrErr").textContent = r.e.message; return; } toast(CT("حُفظت المسودة ✔", "Draft saved ✔")); };
+    $("wrSub").onclick = async (ev) => { const n = wrWords(B.value);
+      if (n < t.min) { $("wrErr").textContent = CT(`أكمل موضوعك: ${n} من ${t.min} كلمة على الأقل.`, `Keep going: ${n} of ${t.min} words.`); return; }
+      if (t.criteria.length && selfv().some((v) => !v) && !confirm(CT("لم تُحقّق كل المعايير بحسب تقييمك. هل تسلّم الآن؟", "You have not ticked every criterion. Submit anyway?"))) return;
+      clearTimeout(tm); ev.target.disabled = true; const r = await save(true); ev.target.disabled = false;
+      if (r.e) { $("wrErr").textContent = /too_short/.test(r.e.message) ? CT("النص أقصر من المطلوب.", "Too short.") : r.e.message; return; }
+      toast(CT("سُلّم موضوعك، أحسنت! 🌟", "Submitted, well done! 🌟")); pageWrite(params); };
+  }
+
+  async function wrKidBox(el, sid, name) {
+    if (!el) return;
+    const { data: R, error } = await sb.rpc("write_student", { p_student: sid }); if (error || !R || !(R.tasks || []).length) { el.innerHTML = ""; return; }
+    const t = R.tasks[0], s = t.sub || {}, st = s.status || "draft", first = String(name || "").split(" ")[0];
+    el.innerHTML = `<div class="hp-mini"><h3>📝 ${CT("الكتابة الأسبوعية", "Weekly writing")} ${!R.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : wrBadge(st)}</h3>
+      <p>«${esc(t.title)}». ${!R.sub ? CT("الكتابة في البيت بمعايير واضحة وملاحظة المعلم ضمن الاشتراك.", "Home writing with clear criteria and teacher feedback is for subscribers.")
+        : st === "draft" ? CT(`لم يسلّم ${esc(first)} بعد.`, "Not submitted yet.") : st === "submitted" && !s.pseen ? CT("سلّمه؛ اقرؤوه واكتبوا له كلمة تشجيع.", "Submitted; read it and encourage.") : st === "returned" ? CT("المعلم يطلب تحسينه.", "The teacher asked for a revision.") : st === "done" ? CT("قيّمه المعلم؛ اطّلعوا على ملاحظته.", "Reviewed; see the feedback.") : CT("بانتظار تقييم المعلم.", "Waiting for the teacher.")}</p>
+      <a class="btn btn-ghost btn-small" href="#/write?student=${sid}">${R.sub ? CT("افتح الكتابة", "Open writing") : CT("تعرّف عليها", "Learn more")}</a></div>`;
+  }
+
   function fcRun(l, cards0, en) {
     const box = document.getElementById("fcBox"); if (!box) return;
     const deck = "lesson:" + l.code, me = state.session && state.session.user && state.session.user.id;
@@ -14515,6 +14677,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>
       ${adWindow() ? `<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد", "Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».", "Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>` : ""}
+      <a href="#/write" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📝</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("الكتابة الأسبوعية", "Weekly writing")}</b><br><small class="muted">${T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.", "A weekly task: write, self-assess, get teacher feedback.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع", "Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.", "Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
@@ -15915,10 +16078,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
         ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
         ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
-      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpJr"></div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpWr"></div><div class="wkp-card" id="wkpJr"></div>
       ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
       </div></section>`);
     rdKidBox(document.getElementById("wkpRd"), sid, W.name).catch(() => {});
+    wrKidBox(document.getElementById("wkpWr"), sid, W.name).then(() => { const e = document.getElementById("wkpWr"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     spKidBox(document.getElementById("wkpSp"), sid, W.name).then(() => { const e = document.getElementById("wkpSp"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
   }
@@ -19856,7 +20020,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -20673,6 +20837,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-sp" data-kid-sp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-wr" data-kid-wr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ad" data-kid-ad="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -20699,6 +20864,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-wr]").forEach((b) => wrKidBox(b, b.dataset.kidWr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ad]").forEach((b) => adKidBox(b, b.dataset.kidAd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
@@ -32847,6 +33013,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "ar-parent") return pageArParent(params);
       if (p0 === "arabic-day") return pageArabicDay(params);
       if (p0 === "arabic-day-class") return pageArabicDayClass(params);
+      if (p0 === "write") return pageWrite(params);
+      if (p0 === "write-class") return pageWriteClass(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
