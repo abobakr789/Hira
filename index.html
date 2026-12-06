@@ -4286,6 +4286,21 @@ p.err { color: #a0221b; }
   .pl-tc-day .pl-tc{white-space:normal}
   .wk-it{grid-template-columns:64px 1fr}
 }
+/* v290 القراءة اليومية مع الأسرة */
+.rd-main{display:grid;gap:14px}.rd-kpis small{font-size:.9rem;color:var(--muted)}.rd-kpis a{color:inherit}
+.rd-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.rd-badge{border:1.5px dashed var(--line);border-radius:14px;padding:10px;text-align:center;display:grid;gap:2px;opacity:.55;filter:grayscale(1)}.rd-badge.on{opacity:1;filter:none;border-style:solid;border-color:#E8C873;background:#FFF9E8}.rd-badge span{font-size:1.8rem}.rd-badge small{color:var(--muted)}
+.rd-today .rd-timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 12px}.rd-timer b{font-size:2.4rem;font-variant-numeric:tabular-nums;color:var(--hira-deep);min-width:5ch}.rd-timer b.done{color:#1F8A55}
+.rd-row{display:grid;grid-template-columns:140px 1fr;gap:10px}.rd-row label{display:grid;gap:4px}.rd-y{display:flex;gap:8px;align-items:center;margin:8px 0}
+.rd-rec{margin:10px 0}.rd-rec summary{cursor:pointer;font-weight:600}.rd-recrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.rd-recrow audio{max-width:100%}#rdRec.on{background:#C0392B;color:#fff;border-color:#C0392B}
+.rd-cal h3{margin:0 0 8px}.rd-wd,.rd-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.rd-wd b{font-size:.8rem;color:var(--muted)}
+.rd-grid i{font-style:normal;border-radius:10px;padding:8px 0;background:#F4F6F5;position:relative;font-size:.9rem}.rd-grid i:empty{background:none}.rd-grid i.on{background:#CFE9DB;font-weight:700}.rd-grid i.ok{background:#8FD0AE}.rd-grid i.td{outline:2px solid var(--hira-deep)}.rd-grid i.fu{opacity:.45}.rd-grid em{position:absolute;top:-6px;inset-inline-end:-2px;font-style:normal;font-size:.7rem}
+.rd-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;background:#CFE9DB}.rd-leg i.ok{background:#8FD0AE}
+.rd-list{display:grid;gap:8px}.rd-it{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;flex-wrap:wrap}.rd-it.ok{border-color:#8FD0AE;background:#F4FBF7}.rd-it>div:first-child{display:grid;gap:2px;flex:1;min-width:200px}
+.rd-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rd-ok{color:#1F8A55;font-weight:700}.rd-note{margin:4px 0 0;color:#1F6B46}.rd-aud{height:36px;max-width:240px}
+.rd-sign{display:flex;gap:8px;width:100%}.rd-sign input{flex:1}.rd-tips{margin:0;padding-inline-start:20px;line-height:1.9}.rd-lock ul{line-height:2}
+.rd-week{display:flex;gap:5px}.rd-week i{width:22px;height:22px;border-radius:6px;background:#E9EEEB}.rd-week i.on{background:#CFE9DB}.rd-week i.ok{background:#8FD0AE}
+@media (max-width:640px){.rd-row{grid-template-columns:1fr}.rd-badges{gap:6px}.rd-badge b{font-size:.8rem}.rd-timer b{font-size:2rem}}
+.rd-row label{font-weight:600}.rd-row input,.rd-sign input{display:block;width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}.rd-row input:focus,.rd-sign input:focus{outline:2px solid var(--hira-deep);outline-offset:1px}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -10199,6 +10214,7 @@ window.HiraArcade = (function () {
         ${mdrLeague(all, mine, year, term)}
         <div id="mdrCB"></div>
         <a class="mdr-rlog-link" href="#/readlog"><span>📚</span><div><b>سِجِلُّ الْقِراءَةِ الْحُرَّةِ</b><small>اقْرَأْ كُتُبًا مِنِ اخْتِيارِكَ وَلَخِّصْها، وَامْلَأْ جَوازاتِ التَّحَدّي الْخَمْسَةَ (50 كِتابًا)</small></div><i>←</i></a>
+        <a class="mdr-rlog-link" href="#/read-daily"><span>⏱️</span><div><b>عَشْرُ دَقائِقَ كُلَّ يَوْمٍ</b><small>اقْرَأْ في كِتابِكَ كُلَّ يَوْمٍ مَعَ أُسْرَتِكَ، وَسَجِّلْ صَفْحَةً بِصَوْتِكَ، وَاجْمَعِ الْأَوْسِمَةَ</small></div><i>←</i></a>
         <a class="mdr-rlog-link rb-link" href="#/rbench"><span>📏</span><div><b>قِياسُ الْقِراءَةِ (${MDR_RND[mdrRound()][1]})</b><small>اقْرَأْ نَصَّ الْقِياسِ بِصَوْتٍ مَسْموعٍ، وَأَجِبْ عَنْ أَسْئِلَتِهِ؛ لِتَرى نُمُوَّكَ خِلالَ السَّنَةِ</small></div><i>←</i></a></div>` : "";
     const staffBox = isStaff() && state.session ? `<div class="mdr-staff" id="mdrStaff"><div class="loading">جارٍ تحميل خريطة الفصل…</div></div>` : "";
     if (staffBox) mdrDefer("mdrStaff", (el) => mdrStaffPanel(el, year, all, target));
@@ -11191,7 +11207,7 @@ window.HiraArcade = (function () {
     const L = data || []; const ap = L.filter((x) => x.status === "approved").length; let edit = null;
     const draw = () => {
       const e = edit ? L.find((x) => x.id === edit) : null;
-      box.innerHTML = `<div class="mdr-card"><div class="mdr-lg-h"><h3>🛂 جَوازاتُ التَّحَدّي</h3><b class="mdr-pts">${ap} <small>كِتابًا مُعْتَمَدًا من 50</small></b></div>${rlogPassports(ap)}
+      box.innerHTML = `<a class="mdr-rlog-link" href="#/read-daily"><span>⏱️</span><div><b>القراءة اليومية</b><small>عشر دقائق كل يوم مع أسرتك، بمؤقّت وسلسلة أيام وأوسمة</small></div><i>←</i></a><div class="mdr-card"><div class="mdr-lg-h"><h3>🛂 جَوازاتُ التَّحَدّي</h3><b class="mdr-pts">${ap} <small>كِتابًا مُعْتَمَدًا من 50</small></b></div>${rlogPassports(ap)}
           ${L.some((x) => x.status === "pending") ? `<p class="muted">⏳ ${L.filter((x) => x.status === "pending").length} بانتظار اعتماد معلمك.</p>` : ""}</div>
         <div class="mdr-card rlog-form" id="rlogF"><h3>${e ? "✏️ تعديل التلخيص" : "➕ أضفْ كتابًا قرأتَه"}</h3>
           <div class="rlog-grid"><label>عنوان الكتاب<input id="rlT" maxlength="200" value="${esc(e ? e.title : "")}"></label><label>المؤلف<input id="rlA" maxlength="120" value="${esc(e ? e.author || "" : "")}"></label><label>عدد الصفحات<input id="rlP" type="number" min="1" max="3000" value="${e && e.pages ? e.pages : ""}"></label></div>
@@ -11287,6 +11303,161 @@ window.HiraArcade = (function () {
       <h3>«${esc(it.t)}»</h3><p class="muted">${it.kind === "i" ? "نص معلوماتي" : "نص سردي"} · ${it.si} أسلوب القراءة: ${esc(it.sn)} · ${it.w} كلمة</p>
       <p>نص القراءة المقترح مع هذا الدرس: قبل القراءة، وقياس الطلاقة والقراءة الجهرية، وأنشطة المفردات والتسلسل، وأسئلة الفهم في مستويات بيرلز، والتعبير.</p>
       <a class="btn btn-primary" href="#/reading/${it.id}">📖 افتح النص</a> <a class="btn btn-ghost" href="#/year/${u.year_group}?subject=arabic&track=native&term=${u.term}&mdr=1">كل نصوص الصف</a></div></div>`;
+  }
+
+  /* ===== v290: القراءة اليومية مع الأسرة (#/read-daily) =====
+     طبقة يومية فوق جوازات «تحدي القراءة العربي»: عشر دقائق كل يوم بمؤقّت، وعنوان ما قرأ، وتسجيل جهري اختياري (3 دقائق)،
+     ويوقّع ولي الأمر «قرأ معي» ويستمع للتسجيل، أو يسجّل اليوم بنفسه لابنه الصغير (الصفوف 1–3) بلا تلخيص مكتوب.
+     سلسلة أيام وأوسمة 7 / 30 / 100، وتقويم الشهر. للمشتركين. rday_save / rday_sign / rday_get. */
+  const RD_MAX_REC = 180;
+  const rdDay = (off) => { const d = new Date(Date.now() - (off || 0) * 864e5); return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dubai" }).format(d); };
+  const rdCnt = (n, f) => LANG === "en" ? `${n} ${n === 1 ? f[4] : f[5]}` : n === 0 ? `0 ${f[3]}` : n === 1 ? f[0] : n === 2 ? f[1] : n <= 10 ? `${n} ${f[2]}` : `${n} ${f[3]}`;
+  const RD_DAYS = ["يوم واحد", "يومان", "أيام", "يومًا", "day", "days"], RD_MIN = ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة", "minute", "minutes"];
+  const RD_BADGES = [[7, "🥉", "أسبوع متصل", "A week in a row", "best"], [30, "🥈", "ثلاثون يوم قراءة", "30 reading days", "days"], [100, "🥇", "مئة يوم قراءة", "100 reading days", "days"]];
+  const RD_TIPS = [
+    ["اجلسوا معه عشر دقائق بلا جوال ولا تلفاز، في وقت ثابت (بعد العشاء مثلًا).", "Sit with them for ten minutes, no screens, at a fixed time."],
+    ["دعوه يختار الكتاب، ولو كان قصيرًا أو مصوّرًا؛ المهم أن يحبّ القراءة.", "Let them choose the book, even a short or picture book."],
+    ["اطلبوا منه أن يقرأ صفحة بصوت مسموع، ثم اسألوه: ماذا حدث؟ ولماذا؟", "Ask them to read a page aloud, then ask: what happened, and why?"],
+    ["إن أخطأ في كلمة فلا تقاطعوه؛ أكمِلوا الجملة ثم أعيدوا الكلمة معه بلطف.", "Do not interrupt a mistake; finish the sentence, then go back to the word gently."]];
+
+  function rdBadges(R) {
+    return `<div class="rd-badges">${RD_BADGES.map((b) => { const v = b[4] === "best" ? R.best : R.days, on = v >= b[0];
+      return `<div class="rd-badge ${on ? "on" : ""}" title="${esc(CT(b[2], b[3]))}"><span>${b[1]}</span><b>${esc(CT(b[2], b[3]))}</b><small>${on ? "✔" : `<bdi dir="ltr">${Math.min(v, b[0])}/${b[0]}</bdi>`}</small></div>`; }).join("")}</div>`;
+  }
+  function rdCal(R) {
+    const today = rdDay(0), [y, m] = today.split("-").map(Number), first = new Date(Date.UTC(y, m - 1, 1)), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const lead = (first.getUTCDay() + 6) % 7, by = {}; (R.log || []).forEach((x) => { by[x.d] = x; });
+    const cells = []; for (let i = 0; i < lead; i++) cells.push(`<i></i>`);
+    for (let d = 1; d <= n; d++) { const k = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, x = by[k];
+      cells.push(`<i class="${x ? "on" : ""} ${x && x.ok ? "ok" : ""} ${k === today ? "td" : ""} ${k > today ? "fu" : ""}" title="${x ? esc(rdCnt(x.m, RD_MIN) + (x.t ? " · " + x.t : "")) : ""}">${d}${x && x.ok ? "<em>✍️</em>" : ""}</i>`); }
+    const mn = new Intl.DateTimeFormat(LANG === "en" ? "en-GB" : "ar-AE", { month: "long", year: "numeric", timeZone: "UTC" }).format(first);
+    return `<div class="rd-cal"><h3>📅 ${esc(mn)}</h3><div class="rd-wd">${(LANG === "en" ? ["M", "T", "W", "T", "F", "S", "S"] : ["ن", "ث", "ر", "خ", "ج", "س", "ح"]).map((w) => `<b>${w}</b>`).join("")}</div><div class="rd-grid">${cells.join("")}</div>
+      <p class="muted rd-leg"><i class="on"></i> ${CT("قرأ", "Read")} · <i class="on ok"></i> ${CT("وقّع ولي الأمر", "Signed by a parent")}</p></div>`;
+  }
+  async function rdPlay(btn, path) {
+    if (btn.dataset.u) return; btn.disabled = true;
+    const { data, error } = await sb.storage.from("recitations").createSignedUrl(path, 3600); btn.disabled = false;
+    if (error || !data) { toast(CT("تعذّر فتح التسجيل", "Could not open the recording")); return; }
+    const a = document.createElement("audio"); a.controls = true; a.src = data.signedUrl; a.className = "rd-aud"; btn.dataset.u = 1; btn.replaceWith(a); a.play().catch(() => {});
+  }
+
+  async function pageReadDaily(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح القراءة اليومية من صفحة ولي الأمر أو من حساب الطالب.", "Open daily reading from the parent page or a student account.")}</div></div>`); return; }
+    const { data: R, error } = await sb.rpc("rday_get", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const role = R.role, first = String(R.name || "").split(" ")[0], par = role === "parent", self = role === "self";
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 📖 ${CT("القراءة اليومية", "Daily reading")}</div>
+      <h1>📖 ${self ? CT("عشر دقائق أقرؤها كل يوم", "My ten minutes a day") : CT(`القراءة اليومية: ${esc(first)}`, `Daily reading: ${esc(first)}`)}</h1>
+      <p class="muted">${CT("عشر دقائق من القراءة كل يوم، في كتاب يختاره الطالب، مع أسرته. كل كتاب يُكمله يلخّصه في سجل القراءة الحرة فيعتمده معلمه ويُحسب في جوازات تحدي القراءة.", "Ten minutes of reading every day, in a book the student chooses, with the family. Each finished book goes into the free reading log for the teacher to approve.")}</p></div></section>`;
+    if (!R.sub) {
+      h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("ضمن اشتراك حراء", "Part of the Hiraa subscription")}</h2>
+        <ul><li>⏱️ ${CT("مؤقّت عشر دقائق وسلسلة أيام متتالية وأوسمة 7 و30 و100 يوم", "A ten-minute timer, a daily streak and 7, 30 and 100-day badges")}</li>
+        <li>🎙️ ${CT("تسجيل قراءة جهرية قصيرة تستمعون إليها من جوالكم", "A short read-aloud recording you can listen to on your phone")}</li>
+        <li>✍️ ${CT("توقيع «قرأ معي» وكلمة تشجيع يراها ابنكم", "A «read with me» signature and a note of encouragement")}</li>
+        <li>👶 ${CT("للصغار (الصفوف 1–3): ولي الأمر يسجّل القراءة بنفسه دون تلخيص مكتوب", "For young children (Grades 1–3): the parent logs the reading, no written summary")}</li></ul>
+        <div class="hp-acts">${hpSubLink(role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
+    }
+    const today = rdDay(0), yest = rdDay(1), L = R.log || [], tE = L.find((x) => x.d === today), yE = L.find((x) => x.d === yest);
+    const can = self || par, young = R.year && +R.year <= 3;
+    const stat = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+    const it = (x) => `<div class="rd-it ${x.ok ? "ok" : ""}"><div><b>${new Date(x.d + "T12:00:00Z").toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</b>
+        <span>${esc(rdCnt(x.m, RD_MIN))}${x.t ? " · «" + esc(x.t) + "»" : ""}${x.by === "parent" ? ` · <small>${CT("سجّله ولي الأمر", "logged by a parent")}</small>` : ""}</span>
+        ${x.note ? `<p class="rd-note">✍️ ${esc(x.note)}</p>` : ""}</div>
+      <div class="rd-acts">${x.rec ? `<button class="btn btn-ghost btn-small" data-rdp="${esc(x.rec)}">🎧 ${CT("استمع", "Listen")} ${x.sec ? `<small><bdi dir="ltr">${Math.floor(x.sec / 60)}:${String(x.sec % 60).padStart(2, "0")}</bdi></small>` : ""}</button>` : ""}
+        ${x.ok ? `<span class="rd-ok">✍️ ${CT("قرأ معي", "Read with me")}</span>` : par ? `<button class="btn btn-dawn btn-small" data-rds="${x.d}">✍️ ${CT("قرأ معي", "Read with me")}</button>` : `<small class="muted">${CT("لم يوقّع ولي الأمر بعد", "Not signed yet")}</small>`}</div></div>`;
+    const form = !can ? "" : `<div class="wkp-card rd-today" id="rdF"><h2>${tE ? "✅ " + CT("سُجّلت قراءة اليوم", "Today's reading is logged") : par ? "👨‍👩‍👧 " + CT(`سجّلوا قراءة ${esc(first)} اليوم`, `Log ${esc(first)}'s reading today`) : "⏱️ " + CT("قراءة اليوم", "Today's reading")}</h2>
+      ${tE ? `<p>${esc(rdCnt(tE.m, RD_MIN))}${tE.t ? " · «" + esc(tE.t) + "»" : ""}. ${CT("يمكنك تعديلها أو إضافة تسجيل.", "You can update it or add a recording.")}</p>` : ""}
+      ${par ? `<p class="muted">${CT(`إن قرأ ${esc(first)} أمامكم فسجّلوا اليوم هنا ويُحسب موقَّعًا.${young ? " للصغار يكفي أن يقرأ معكم بصوت مسموع ولو صفحتين." : ""}`, "If they read with you, log it here and it counts as signed.")}</p>` : ""}
+      <div class="rd-timer" ${tE ? "hidden" : ""}><b id="rdClock"><bdi dir="ltr">10:00</bdi></b><button class="btn btn-primary" id="rdGo">▶ ${CT("ابدأ المؤقّت", "Start the timer")}</button></div>
+      <div class="rd-row"><label>${CT("كم دقيقة قرأ؟", "Minutes read")}<input id="rdM" type="number" min="1" max="180" value="${tE ? tE.m : 10}"></label>
+        <label class="rd-wide">${CT("ماذا قرأ؟ (عنوان الكتاب أو القصة)", "What was read? (book or story title)")}<input id="rdT" maxlength="200" value="${esc(tE && tE.t ? tE.t : "")}"></label></div>
+      ${!tE && !yE ? `<label class="rd-y"><input type="checkbox" id="rdY"> ${CT("هذه قراءة الأمس (نسيت تسجيلها)", "This was yesterday's reading (forgot to log it)")}</label>` : ""}
+      <details class="rd-rec" ${tE && tE.rec ? "" : "open"}><summary>🎙️ ${CT("سجّل صفحة بصوتك (اختياري، 3 دقائق على الأكثر)", "Record a page aloud (optional, up to 3 minutes)")}</summary>
+        <div class="rd-recrow"><button class="btn btn-ghost" id="rdRec">⏺ ${CT("سجّل", "Record")}</button><span id="rdRT"><bdi dir="ltr">0:00</bdi></span><audio id="rdRP" controls hidden></audio><button class="btn btn-ghost btn-small" id="rdRX" hidden>${CT("أعد التسجيل", "Record again")}</button></div></details>
+      <p class="form-error" id="rdErr"></p><button class="btn btn-dawn" id="rdSave">💾 ${tE ? CT("حفظ التعديل", "Save changes") : CT("سجّل قراءة اليوم", "Log today's reading")}</button></div>`;
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap rd-main">
+      <div class="wkp-card"><div class="kpis rd-kpis">${stat("🔥 " + R.streak, CT("أيام متتالية", "day streak"))}${stat(R.days, CT("يوم قراءة", "reading days"))}${stat(R.minutes, CT("دقيقة", "minutes"))}${stat(`${R.books}<small>/50</small>`, `<a href="#/readlog">${CT("كتب معتمدة في الجوازات", "approved books")}</a>`)}</div>
+        ${rdBadges(R)}${R.pending ? `<p class="muted">⏳ ${R.pending} ${CT("كتاب بانتظار اعتماد المعلم", "book(s) awaiting the teacher")}</p>` : ""}</div>
+      ${form}
+      <div class="wkp-card">${rdCal(R)}</div>
+      <div class="wkp-card"><h2>📒 ${CT("آخر الأيام", "Recent days")}</h2>${L.length ? `<div class="rd-list">${L.slice(0, 14).map(it).join("")}</div>` : `<p class="muted">${CT("لا قراءة مسجّلة بعد. ابدؤوا اليوم بعشر دقائق.", "Nothing logged yet. Start today with ten minutes.")}</p>`}</div>
+      ${par || role === "teacher" ? `<div class="wkp-card"><h2>💡 ${CT("كيف تساعدونه؟", "How to help")}</h2><ul class="rd-tips">${RD_TIPS.map((t) => `<li>${esc(CT(t[0], t[1]))}</li>`).join("")}</ul></div>` : ""}
+      ${self ? `<a class="mdr-rlog-link" href="#/readlog"><span>📚</span><div><b>${CT("أنهيت كتابًا؟", "Finished a book?")}</b><small>${CT("لخّصه في سجل القراءة الحرة ليعتمده معلمك ويُحسب في جوازات التحدي.", "Summarise it in the free reading log for your teacher to approve.")}</small></div><i>←</i></a>` : ""}
+      </div></section>`);
+    const main = document.getElementById("main") || document;
+    main.querySelectorAll("[data-rdp]").forEach((b) => b.onclick = () => rdPlay(b, b.dataset.rdp));
+    main.querySelectorAll("[data-rds]").forEach((b) => b.onclick = () => {
+      const row = b.closest(".rd-it"); if (row.querySelector(".rd-sign")) return;
+      const f = document.createElement("div"); f.className = "rd-sign";
+      f.innerHTML = `<input maxlength="300" placeholder="${esc(CT("كلمة تشجيع يراها (اختياري)", "A word of encouragement (optional)"))}"><button class="btn btn-dawn btn-small">${CT("وقّع", "Sign")}</button>`;
+      row.appendChild(f); f.querySelector("input").focus();
+      f.querySelector("button").onclick = async () => { f.querySelector("button").disabled = true;
+        const { error: e } = await sb.rpc("rday_sign", { p_student: sid, p_day: b.dataset.rds, p_ok: true, p_note: f.querySelector("input").value });
+        if (e) { toast(CT("تعذّر التوقيع", "Could not sign")); f.querySelector("button").disabled = false; return; }
+        toast(CT("وُقّع، شكرًا لكم 🌟", "Signed, thank you 🌟")); pageReadDaily(params); };
+    });
+    if (!can) return;
+    // المؤقّت
+    let left = 600, tmr = null, run = false; const clk = document.getElementById("rdClock"), go = document.getElementById("rdGo");
+    const show = () => { clk.innerHTML = `<bdi dir="ltr">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</bdi>`; };
+    go.onclick = () => { if (run) { clearInterval(tmr); run = false; go.textContent = "▶ " + CT("تابع", "Resume"); return; }
+      run = true; go.textContent = "⏸ " + CT("إيقاف مؤقّت", "Pause");
+      tmr = setInterval(() => { left--; show(); const used = Math.max(1, Math.round((600 - left) / 60)); const mi = document.getElementById("rdM"); if (mi && !tE) mi.value = used;
+        if (left <= 0) { clearInterval(tmr); run = false; clk.classList.add("done"); go.textContent = "✔ " + CT("انتهت العشر دقائق", "Ten minutes done"); go.disabled = true; toast(CT("أحسنت! أتممت عشر دقائق 🌟", "Well done! Ten minutes 🌟")); } }, 1000); };
+    // التسجيل
+    let rec = null, chunks = [], blob = null, sec = 0, rt = null, stream = null;
+    const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    const rb = document.getElementById("rdRec"), rtEl = document.getElementById("rdRT"), rp = document.getElementById("rdRP"), rx = document.getElementById("rdRX");
+    const stopRec = () => { if (rec && rec.state === "recording") rec.stop(); clearInterval(rt); rb.classList.remove("on"); rb.textContent = "⏺ " + CT("سجّل", "Record"); if (stream) stream.getTracks().forEach((t) => t.stop()); };
+    rb.onclick = async () => {
+      if (rec && rec.state === "recording") { stopRec(); return; }
+      if (!window.MediaRecorder) { toast(CT("المتصفح لا يدعم التسجيل الصوتي", "Recording is not supported in this browser")); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(CT("اسمح للموقع باستخدام الميكروفون", "Please allow the microphone")); return; }
+      chunks = []; blob = null; rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); rp.src = URL.createObjectURL(blob); rp.hidden = false; rx.hidden = false; };
+      rec.start(); sec = 0; rb.classList.add("on"); rb.textContent = "⏹ " + CT("أوقف", "Stop"); rp.hidden = true; rx.hidden = true;
+      rt = setInterval(() => { sec++; rtEl.innerHTML = `<bdi dir="ltr">${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</bdi>`; if (sec >= RD_MAX_REC) stopRec(); }, 1000);
+    };
+    rx.onclick = () => { blob = null; sec = 0; rp.hidden = true; rx.hidden = true; rtEl.innerHTML = `<bdi dir="ltr">0:00</bdi>`; };
+    document.getElementById("rdSave").onclick = async (ev) => {
+      const err = document.getElementById("rdErr"), m = Math.round(+document.getElementById("rdM").value || 0), yb = document.getElementById("rdY");
+      if (!(m >= 1 && m <= 180)) { err.textContent = CT("اكتب عدد الدقائق (من 1 إلى 180).", "Enter minutes (1–180)."); return; }
+      if (rec && rec.state === "recording") stopRec();
+      const day = yb && yb.checked ? yest : today; ev.target.disabled = true; err.textContent = "";
+      let path = null;
+      if (blob) { const ext = (blob.type.includes("mp4") || blob.type.includes("aac")) ? "m4a" : "webm";
+        path = `${me}/rd-${day}-${Date.now()}.${ext}`;
+        const up = await sb.storage.from("recitations").upload(path, blob, { contentType: blob.type.split(";")[0] });
+        if (up.error) { err.textContent = CT("تعذّر رفع التسجيل: ", "Upload failed: ") + up.error.message; ev.target.disabled = false; return; } }
+      const { error: e } = await sb.rpc("rday_save", { p_student: sid, p_day: day, p_minutes: m, p_title: document.getElementById("rdT").value, p_rec_path: path, p_rec_sec: path ? Math.max(1, Math.min(600, sec)) : null });
+      ev.target.disabled = false;
+      if (e) { err.textContent = /subscription/.test(e.message) ? CT("هذه الميزة للمشتركين.", "This is for subscribers.") : /bad_day/.test(e.message) ? CT("يُسجَّل اليوم أو الأمس فقط.", "Only today or yesterday.") : CT("تعذّر الحفظ: ", "Could not save: ") + e.message; return; }
+      clearInterval(tmr); toast(par ? CT("سُجّلت القراءة، بارك الله فيكم 🌟", "Logged, thank you 🌟") : CT("أحسنت! سُجّلت قراءتك 🌟", "Well done! Logged 🌟")); pageReadDaily(params);
+    };
+  }
+
+  // صندوق مختصر في بطاقة الابن (ولي الأمر) وفي «أسبوع ابنكم»
+  async function rdKidBox(el, sid, name) {
+    if (!el) return; const first = String(name || "").split(" ")[0];
+    if (!(await hpSubOk(sid))) { el.innerHTML = `<div class="hp-mini"><h3>📖 ${CT("القراءة اليومية", "Daily reading")} <small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small></h3>
+      <p class="muted">${CT(`عشر دقائق قراءة كل يوم لـ${esc(first)} بمؤقّت وسلسلة أيام، وتسجيل صفحة بصوته تستمعون إليها، وتوقيعكم «قرأ معي».`, `Ten minutes a day for ${esc(first)} with a timer and streak, a read-aloud recording you can hear, and your «read with me» signature.`)}</p>
+      <a class="btn btn-dawn btn-small" href="#/read-daily?student=${sid}">${CT("تعرّف عليها", "Learn more")}</a></div>`; return; }
+    const { data: R, error } = await sb.rpc("rday_get", { p_student: sid }); if (error || !R) return;
+    const L = R.log || [], by = {}; L.forEach((x) => { by[x.d] = x; });
+    const week = [6, 5, 4, 3, 2, 1, 0].map((o) => { const d = rdDay(o), x = by[d]; return `<i class="${x ? "on" : ""} ${x && x.ok ? "ok" : ""}" title="${d}"></i>`; }).join("");
+    const unsigned = L.filter((x) => !x.ok && x.d >= rdDay(6)).length, recs = L.filter((x) => x.rec && !x.ok).length;
+    el.innerHTML = `<div class="hp-mini rd-mini"><h3>📖 ${CT("القراءة اليومية", "Daily reading")} ${R.streak ? `<small class="hp-tag">🔥 ${esc(rdCnt(R.streak, RD_DAYS))}</small>` : ""}</h3>
+      <div class="rd-week" aria-label="${esc(CT("آخر سبعة أيام", "Last seven days"))}">${week}</div>
+      <p>${by[rdDay(0)] ? "✅ " + CT(`قرأ اليوم ${esc(rdCnt(by[rdDay(0)].m, RD_MIN))}`, `Read today: ${esc(rdCnt(by[rdDay(0)].m, RD_MIN))}`) : CT(`لم تُسجَّل قراءة اليوم بعد. عشر دقائق مع ${esc(first)} تكفي.`, `Nothing logged today yet. Ten minutes with ${esc(first)} is enough.`)}
+        ${unsigned ? ` · ✍️ ${CT(`${unsigned} بانتظار توقيعكم`, `${unsigned} to sign`)}` : ""}${recs ? ` · 🎧 ${CT(`${recs} تسجيل`, `${recs} recording(s)`)}` : ""}</p>
+      <a class="btn btn-ghost btn-small" href="#/read-daily?student=${sid}">${CT("افتح القراءة اليومية", "Open daily reading")}</a></div>`;
   }
 
   function fcRun(l, cards0, en) {
@@ -13913,7 +14084,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const sec = document.createElement("section"); sec.className = "section hp-short";
     sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
-      <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
+      <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${ok ? T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
   }
@@ -15313,9 +15485,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
         ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
         ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
-      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpJr"></div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpJr"></div>
       ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
       </div></section>`);
+    rdKidBox(document.getElementById("wkpRd"), sid, W.name).catch(() => {});
     if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
   }
 
@@ -20067,6 +20240,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           ${state.independent ? `<div class="kid-acc" data-kid-acc="${k.id}" data-kg="${k.year_group}"></div>` : ""}
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -20090,6 +20264,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-ib]").forEach((b) => ibKidBox(b, b.dataset.kidIb, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
@@ -32231,6 +32406,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "unit" && parts[1]) return pageUnit(parts[1], params);
       if (p0 === "reading" && parts[1]) return pageReading(parts[1]);
       if (p0 === "readlog") return pageReadLog();
+      if (p0 === "read-daily") return pageReadDaily(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
