@@ -24292,7 +24292,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     } else if (!state.session) roleHtml = `<div class="cp-panel"><strong>${CT("سجّل الدخول لأداء الاختبار أو متابعة النتائج", "Sign in to take the test or see results")}</strong><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول", "Sign in")}</a></div>`;
     h(`<section class="bench-hero"><div class="wrap">
         <div class="bh-badge">${fpIcon}<span>${CT("معيار حراء", "Hiraa Benchmark")}</span></div>
-        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj === "ittihad" ? `<p>${CT("اختبار معياري وطني يقيس ثلاثة مجالات: <b>المواطنة</b> و<b>الثقافة</b> و<b>القيم</b>، ثلاث مرات في العام، بثلث أسئلته على الأقل مواقفَ من الحياة اليومية. أسئلته مبنية على دروس الدراسات الاجتماعية والسنع الإماراتي والتربية الأخلاقية في حراء، ويدخل في باقتي «الكاملة» و«معيار حراء وحده».", "A national benchmark measuring three domains: <b>Citizenship</b>, <b>Culture</b> and <b>Values</b>, three times a year, with at least a third of the items set in everyday situations. Items are built on Hiraa's Social Studies, Emirati Sanaa and Moral Education lessons, and it comes with the «Complete» and «Benchmark only» plans.")}</p><p class="muted">${CT("المتاح الآن: الصفوف من الرابع إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 4–12، وغير الناطقين بها 4–10). كل نموذج مبني على ثلاثة نصوص (وثيقة أو جدول، ونص تراثي، وموقف)، وفيه ستة أسئلة مشتركة ثابتة لقياس النمو بين النوافذ. وتُضاف بقية الصفوف تباعًا.", "Available now: Grades 4 to 12 in all three windows (Arabic-speaking track 4–12, non-Arabic-speaking track 4–10). Every form is built on three stimuli (a document or table, a heritage text and a scenario), with six fixed anchor items that measure growth across windows. Other grades follow.")}</p>` : subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
+        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj === "ittihad" ? `<p>${CT("اختبار معياري وطني يقيس ثلاثة مجالات: <b>المواطنة</b> و<b>الثقافة</b> و<b>القيم</b>، ثلاث مرات في العام، بثلث أسئلته على الأقل مواقفَ من الحياة اليومية. أسئلته مبنية على دروس الدراسات الاجتماعية والسنع الإماراتي والتربية الأخلاقية في حراء، ويدخل في باقتي «الكاملة» و«معيار حراء وحده».", "A national benchmark measuring three domains: <b>Citizenship</b>, <b>Culture</b> and <b>Values</b>, three times a year, with at least a third of the items set in everyday situations. Items are built on Hiraa's Social Studies, Emirati Sanaa and Moral Education lessons, and it comes with the «Complete» and «Benchmark only» plans.")}</p><p class="muted">${CT("المتاح الآن: الصفوف من الثالث إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 3–12، وغير الناطقين بها 3–10). كل نموذج مبني على ثلاثة نصوص (وثيقة أو جدول، ونص تراثي، وموقف)، وفيه ستة أسئلة مشتركة ثابتة لقياس النمو بين النوافذ. وتُضاف بقية الصفوف تباعًا.", "Available now: Grades 3 to 12 in all three windows (Arabic-speaking track 3–12, non-Arabic-speaking track 3–10). Every form is built on three stimuli (a document or table, a heritage text and a scenario), with six fixed anchor items that measure growth across windows. Other grades follow.")}</p>` : subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
         <div class="bh-actions"><a class="btn btn-dawn" href="#/bench-guide?subject=${subj}">${CT("دليل المعيار", "Benchmark guide")}</a><a class="btn btn-ghost" href="#/bench-sample?subject=${subj}">${CT("نماذج التقارير", "Sample reports")}</a></div>
       </div></section>
       <section class="section" style="padding-top:30px"><div class="wrap">
@@ -25017,7 +25017,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <section class="section" style="padding-top:26px"><div class="wrap prose bench-guide">
         <h2>ما هو «روح الاتحاد»؟</h2>
         <p>اختبار معياري وطني من «معيار حراء» يقيس ما يعرفه الطالب عن وطنه وتراثه، وكيف يتصرف في مواقف الحياة اليومية بقيم مجتمعه. يُطبَّق ثلاث مرات في العام مع بقية المواد، وأسئلته مبنية على دروس حراء في الدراسات الاجتماعية والسنع الإماراتي (للناطقين بالعربية)، ودروس الدراسات الاجتماعية والتربية الأخلاقية (لغير الناطقين بها، بالإنجليزية). ولا يكرر أي سؤال من اختبار الدراسات الاجتماعية، فالمدرسة التي تشتري المادتين لا يرى طلابها السؤال نفسه مرتين.</p>
-        <p class="br-judge">المتاح الآن: الصفوف من الرابع إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 4–12، وغير الناطقين بها 4–10). وتُضاف بقية الصفوف تباعًا.</p>
+        <p class="br-judge">المتاح الآن: الصفوف من الثالث إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 3–12، وغير الناطقين بها 3–10). وتُضاف بقية الصفوف تباعًا.</p>
         <h2>المجالات الثلاثة</h2>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>المجال</th><th>ما يقيسه</th><th>نصيبه</th></tr></thead><tbody>
           <tr><td><b>المواطنة</b></td><td>قيام الاتحاد ورموزه ومناسباته، والدولة والحكومة والشورى، والأمن الوطني والخدمة الوطنية، والحقوق والواجبات</td><td rowspan="3">نحو الثلث لكل مجال</td></tr>
@@ -28906,6 +28906,25 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     }
 
     /* ===== الشريط تحت النص ===== */
+    /* الضغط على كلمة في النص («كلمة كلمة» و«اختبر حفظك»)؛ يُربط بكل كتلة نص مرة واحدة */
+    function blockClick(b, bl) {
+      if (bl._tilBC === b) return; bl._tilBC = b;
+      bl.addEventListener("click", (e) => {
+        if ((!b._wordMode && !b._hide) || bl.isContentEditable) return;
+        const d = bl.ownerDocument; let n = null, o = 0;
+        if (d.caretPositionFromPoint) { const c = d.caretPositionFromPoint(e.clientX, e.clientY); if (c) { n = c.offsetNode; o = c.offset; } }
+        else if (d.caretRangeFromPoint) { const c = d.caretRangeFromPoint(e.clientX, e.clientY); if (c) { n = c.startContainer; o = c.startOffset; } }
+        if (!n) return;
+        const hits = b._words.filter((x) => { try { return x.r.isPointInRange(n, o); } catch (err) { return false; } });
+        const hit = hits.find((x) => !(x.r.endContainer === n && x.r.endOffset === o)) || hits[0];
+        if (!hit) return;
+        if (b._hide && hiddenKeys(b).has(hit.li + ":" + hit.w)) {      // «اختبر حفظك»: الضغط على كلمة مخفية يُظهرها
+          e.preventDefault(); e.stopPropagation(); b._revealed.add(hit.li + ":" + hit.w); applyHide(b.ownerDocument); return;
+        }
+        if (!b._wordMode) return;
+        e.preventDefault(); e.stopPropagation(); playWord(b, hit);
+      }, true);
+    }
     function bar(doc, list, opt) { return inDoc(doc, () => bar0(doc, list, opt)); }
     function bar0(doc, list, opt) {
       opt = opt || {};
@@ -28924,28 +28943,16 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         (opt.words && opt.words.length && list.some((k) => !(TM.ov && TM.ov[k[0]])) ? B("til-word til-x", "word", tx("اضغط على أي كلمة في الآية لتسمعها وحدها", "Tap any word of the ayah to hear it alone")) : "") +
         (opt.words && opt.words.length ? B("til-hide til-x", "hide", tx("اختبر حفظك: تُخفى كلمات الآية تدريجيًا، واضغط على الكلمة المخفية لإظهارها", "Test your memory: hide the words step by step; tap a hidden word to show it")) : "") +
         (hasC() ? B("til-dl til-x", "dl", tx("حفظ تلاوة سور هذه الحصة على الجهاز لتعمل دون إنترنت", "Save this lesson's recitation on the device for use without internet")) : "") +
+        (opt.noMushaf ? "" : B("til-mus", "mus", tx("افتح الآية في المصحف (مصحف المدينة)", "Open this ayah in the Mushaf"))) +
         B("til-more", "more", tx("خيارات أخرى: السرعة، كلمة كلمة، اختبر حفظك، التنزيل للحصة", "More: speed, word by word, test yourself, save for class")) +
         `<span class="til-st"></span>`;
       b.querySelector(".til-stop").textContent = tx("■ إيقاف", "■ Stop"); b.querySelector(".til-more").textContent = "⋯";
+      const mb = b.querySelector(".til-mus"); if (mb) mb.textContent = tx("📗 في المصحف", "📗 Mushaf");
       if (multi) { b.querySelector(".til-prev").textContent = tx("→ السابقة", "← Prev"); b.querySelector(".til-next").textContent = tx("التالية ←", "Next →"); }
       b._til = list; b._base = list; b._onAyah = opt.onAyah || null; b._spans = opt.spans || null; b._src = opt.src || null;
       b._words = opt.words || null; b._blocks = opt.blocks || [];
       if (b._words) b._words.forEach((x) => { if (!x.k && list[x.li]) x.k = kk(list[x.li]); });
-      if (b._words && b._words.length) b._blocks.forEach((bl) => bl.addEventListener("click", (e) => {
-        if ((!b._wordMode && !b._hide) || bl.isContentEditable) return;
-        const d = bl.ownerDocument; let n = null, o = 0;
-        if (d.caretPositionFromPoint) { const c = d.caretPositionFromPoint(e.clientX, e.clientY); if (c) { n = c.offsetNode; o = c.offset; } }
-        else if (d.caretRangeFromPoint) { const c = d.caretRangeFromPoint(e.clientX, e.clientY); if (c) { n = c.startContainer; o = c.startOffset; } }
-        if (!n) return;
-        const hits = b._words.filter((x) => { try { return x.r.isPointInRange(n, o); } catch (err) { return false; } });
-        const hit = hits.find((x) => !(x.r.endContainer === n && x.r.endOffset === o)) || hits[0];
-        if (!hit) return;
-        if (b._hide && hiddenKeys(b).has(hit.li + ":" + hit.w)) {      // «اختبر حفظك»: الضغط على كلمة مخفية يُظهرها
-          e.preventDefault(); e.stopPropagation(); b._revealed.add(hit.li + ":" + hit.w); applyHide(b.ownerDocument); return;
-        }
-        if (!b._wordMode) return;
-        e.preventDefault(); e.stopPropagation(); playWord(b, hit);
-      }, true));
+      if (b._words && b._words.length) b._blocks.forEach((bl) => blockClick(b, bl));
       const swallow = (e) => e.stopPropagation();
       ["pointerdown", "mousedown", "touchstart", "keydown", "keyup", "wheel"].forEach((t) => b.addEventListener(t, swallow));
       b.addEventListener("click", (e) => {
@@ -28955,6 +28962,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         else if (a === "spd") { SET.spd = SPDS[(SPDS.indexOf(SET.spd) + 1) % SPDS.length]; if (E.au && E.bar === b) E.au.playbackRate = SET.spd; save(); }
         else if (a === "mode") { SET.mode = SET.mode === "ayah" ? "range" : SET.mode === "range" ? "link" : "ayah"; E.lk = null; E.done = 0; E.loop = 0; save(); }
         else if (a === "more") { b.classList.toggle("open"); }
+        else if (a === "mus") { const k = (E.bar === b && E.on ? cur(b) : b._til[0]) || []; const u = location.origin + location.pathname + "#/mushaf?k=" + k[0] + ":" + k[1]; stop();
+          try { const tw = b.ownerDocument.defaultView.top; if (tw.location.origin === location.origin) tw.location.href = u; else window.open(u, "_blank"); } catch (e) { window.open(u, "_blank"); } return; }
         else if (a === "rng") { rngPanel(b); return; }
         else if (a === "dl") { const d = b.ownerDocument; ready().then(() => (SAVED ? 0 : loadSaved())).then(() => { if (DL.busy) return; if (docSaved(d)) removeSaved(d); else download(d); }); }
         else if (a === "hide") { b._hide = ((b._hide || 0) + 1) % 5; b._revealed = new Set(); applyHide(b.ownerDocument); }
@@ -28995,6 +29004,7 @@ border:1px solid rgba(16,42,76,.2);font:inherit;line-height:1.2;white-space:nowr
 .til-bar .til-st{opacity:.78;padding:0 .35em;white-space:normal;min-width:0}
 .til-bar.til-sm{gap:.3em;padding:.22em .3em;border-radius:1em}
 .til-bar.til-sm .til-prev,.til-bar.til-sm .til-next{display:none}
+.til-bar .til-mus{background:#EEF7F0;border-color:#8FC29C;color:#1F5A38;font-weight:600}.til-bar.til-sm .til-mus,.til-bar.til-abs .til-mus{display:none}
 .til-bar:not(.open) .til-x:not(.sel){display:none}.til-bar .til-more{font-weight:700;padding-inline:.7em}.til-bar.open .til-more{background:#E6F2EC;border-color:#0F7A55}
 .til-bar.til-sm .til-st{display:none;white-space:normal;font-size:.9em}.til-bar.til-sm.on .til-st{display:block;flex-basis:100%}
 .til-bar.til-abs{position:absolute!important;bottom:.55em;inset-inline-end:.65em;margin:0;background:rgba(255,255,255,.72);backdrop-filter:blur(2px)}
@@ -29350,8 +29360,11 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         let p = o.p || 0;
         if (!p && o.s >= 1 && o.s <= 114) p = L.sp[o.s - 1];
         if (!p && o.j >= 1 && o.j <= 30) p = L.juz.indexOf(o.j) + 1;
+        let fl = null; const km = String(o.k || "").match(/^(\d{1,3}):(\d{1,3})$/);
+        if (km && L.ap[+km[1] - 1] && L.ap[+km[1] - 1][+km[2] - 1]) { p = L.ap[+km[1] - 1][+km[2] - 1]; fl = +km[1] + ":" + +km[2]; }
         if (!p) p = MS.pg || 1;
-        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false, tj: !!MS.tj };
+        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false, tj: !!MS.tj, flash: fl, rec: o.rec || null, hide: 0 };
+        root.innerHTML = `<div class="mf-view"></div><div class="mf-bh"></div><p class="mf-tip">${tx("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب", "Tap an ayah for its meaning & audio · swipe to turn")}</p>`;
         mfDraw(root, false);
         /* لوحة المفاتيح والسحب على الهاتف: التالية إلى اليسار كما في المصحف الورقي */
         if (!root._mfKeys) {
@@ -29370,23 +29383,28 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (E.bar && E.bar === st.b) stop();
       st.p = p; mfDraw(root, !!play);
     }
+    const kOf = (k) => k[0] + ":" + k[1];
+    /* المقطع: كل آيات المدى (قد يمتد على صفحات) */
+    function rngList(s1, a1, s2, a2) { const o = []; let s = s1, a = a1; while (s < s2 || (s === s2 && a <= a2)) { o.push([s, a]); if (a < TM.st[s - 1].length) a++; else { s++; a = 1; } if (s > 114) break; } return o; }
     function mfDraw(root, play) {
       const st = root._mf, L = st.L, p = st.p, d = root.ownerDocument, T = (ar, en) => (st.en ? en : ar);
       MS.pg = p; msave();
       try { const u = new URL(location.href); if (/^#\/mushaf/.test(u.hash)) { u.hash = "#/mushaf?p=" + p; history.replaceState(history.state, "", u.href); } } catch (e) {}
       const tk = st.tk = (st.tk || 0) + 1;
       const fp = st.tj ? "t" + p : p, f1 = st.tj ? "t1" : 1;
+      if (st.rvP !== p) { st.rv = new Set(); st.rvP = p; }
       Promise.all([qLines(p), qFont(d, fp), qLines(1), qFont(d, f1), qFont(d, 0), st.tj ? qTj(p) : null]).then(([lines, , l1, , , tjm]) => {
-        st.tjm = tjm || null;
         if (tk !== st.tk || !root.isConnected) return;
+        st.tjm = tjm || null;
         const nameOf = (s) => TM.names[s - 1][st.en ? 1 : 0];
         const nAy = (s) => TM.st[s - 1].length;
+        const N = (n) => (st.en ? n : adig(n));
         /* البسملة بخط الصفحة الأولى (كلمات الآية الأولى من الفاتحة) */
         const bsm = (l1.find((x) => Array.isArray(x) && x[0] === 1 && x[1] === 1) || [0, 0, 0, ""])[3].split("|").filter((g) => g[0] !== "*").map(hx).join(" ");
         const ti = lines.findIndex(Array.isArray), firstS = ti >= 0 ? lines[ti][0] : 1, hzb = L.hizb[p - 1];
-        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${st.en ? L.juz[p - 1] : adig(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${st.en ? hzb : adig(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}" style="font-family:'qcf-${st.tj ? "t" : "p"}${p}'">`;
+        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${N(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${N(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}" style="font-family:'qcf-${st.tj ? "t" : "p"}${p}'">`;
         const list = [], seen = {};
-        lines.forEach((ln) => {
+        lines.forEach((ln, li) => {
           if (ln === "B") { html += `<div class="mf-line mf-bs"><span class="mf-in" style="font-family:'qcf-${st.tj ? "t" : "p"}1'">${bsm}</span></div>`; return; }
           if (typeof ln === "string" && ln[0] === "H") { const s = +ln.slice(1);
             html += `<div class="mf-line mf-sh"><div class="mf-shb"><span title="${hx("سورة " + nameOf(s))}">${String(s).padStart(3, "0")}</span></div></div>`; return; }
@@ -29398,67 +29416,154 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
             if (g[0] === "*") { pcs.push(`<span class="mf-n" data-k="${K}">${hx(g.slice(1))}</span>`); if (a < nAy(s)) a++; else { s++; a = 1; } w = 1; }
             else { pcs.push(`<span class="mf-ay" data-k="${K}" data-w="${w}">${hx(g)}</span>`); w++; }
           });
-          html += `<div class="mf-line"><span class="mf-in">${pcs.join(" ")}</span></div>`;
+          html += `<div class="mf-line mf-tx${st.rv.has(li) ? " rv" : ""}" data-l="${li}"><span class="mf-in">${pcs.join(" ")}</span></div>`;
         });
-        html += `</div><div class="mf-pn">${st.en ? p : adig(p)}</div>`;
+        html += `</div><div class="mf-pn">${N(p)}</div>`;
         const opt = (n, v, f) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === v ? " selected" : ""}>${f(i + 1)}</option>`).join("");
         const curS = (() => { let s = 1; for (let k = 0; k < 114; k++) if (L.sp[k] <= p) s = k + 1; return s; })();
-        root.innerHTML = `<div class="mf-nav" dir="${st.en ? "ltr" : "rtl"}">
-            <label>${T("السورة", "Surah")} <select class="mf-s">${opt(114, curS, (k) => (st.en ? k + ". " : adig(k) + ". ") + hx(nameOf(k)))}</select></label>
-            <label>${T("الجزء", "Juz")} <select class="mf-j">${opt(30, L.juz[p - 1], (k) => (st.en ? k : adig(k)))}</select></label>
+        const R = st.rng, HD = [T("🙈 تسميع", "🙈 Recite"), T("🙈 تسميع: أوائل الأسطر", "🙈 Recite: line starts"), T("🙈 تسميع: الصفحة مخفية", "🙈 Recite: page hidden")];
+        const view = root.querySelector(".mf-view");
+        view.innerHTML = `<div class="mf-nav" dir="${st.en ? "ltr" : "rtl"}">
+            <label>${T("السورة", "Surah")} <select class="mf-s">${opt(114, curS, (k) => N(k) + ". " + hx(nameOf(k)))}</select></label>
+            <label>${T("الجزء", "Juz")} <select class="mf-j">${opt(30, L.juz[p - 1], N)}</select></label>
             <label>${T("الصفحة", "Page")} <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>
             <button type="button" class="mus-b mf-auto${st.auto ? " sel" : ""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية", "When the page ends, the recitation moves on to the next page")}">${st.auto ? "✓ " : ""}${T("تابع للصفحة التالية", "Continue to next page")}</button>
+            <button type="button" class="mus-b mf-rgb${R ? " sel" : ""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله", "Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ", "Passage")}</button>
+            <button type="button" class="mus-b mf-hdb${st.hide ? " sel" : ""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه", "Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide || 0]}</button>
             <button type="button" class="mus-b mf-tjb${st.tj ? " sel" : ""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها", "Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد", "Tajweed colours")}</button>
-          </div>${st.tj ? `<div class="mf-leg" dir="${st.en ? "ltr" : "rtl"}">${TJL.map((g) => `<span><i style="background:${g[0]}"></i>${st.en ? g[2] : g[1]}</span>`).join("")}</div>` : ""}
+          </div>
+          ${R ? `<div class="mf-chip" dir="${st.en ? "ltr" : "rtl"}">🔁 ${T("المقطع: ", "Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية", "ayat")}
+            <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع", "Clear the passage")}">✕</button></div>` : ""}
+          <div class="mf-rgp" dir="${st.en ? "ltr" : "rtl"}" hidden></div>
+          ${st.hide ? `<div class="mf-hdp" dir="${st.en ? "ltr" : "rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي", "Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة", "Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد", "Hide again")}</button>${st.rec ? `<span class="mf-rec"></span>` : ""}</div>` : ""}
+          ${st.tj ? `<div class="mf-leg" dir="${st.en ? "ltr" : "rtl"}">${TJL.map((g) => `<span><i style="background:${g[0]}"></i>${st.en ? g[2] : g[1]}</span>`).join("")}</div>` : ""}
           <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية", "Next page")}" ${p >= 604 ? "disabled" : ""}>‹</button>
-          <div class="mf-sheet" dir="rtl"><div class="mf-page">${html}</div></div>
-          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>
-          <p class="mf-tip">${T("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب", "Tap an ayah for its meaning & audio · swipe to turn")}</p>`;
-        const page = root.querySelector(".mf-page");
+          <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide ? " mf-hid" + (st.hide === 1 ? " mf-hint" : "") : ""}">${html}</div></div>
+          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>`;
+        const page = view.querySelector(".mf-page");
         /* الكلمات: كل كلمة في خط المجمع لها رقمها في توقيت التلاوة (ترقيم quran.com نفسه) */
-        const at = {}; list.forEach((k, i) => (at[k[0] + ":" + k[1]] = i));
+        const blist = R ? R.list : list, at = {}; blist.forEach((k, i) => (at[kOf(k)] = i));
         const words = [];
-        page.querySelectorAll(".mf-ay[data-w]").forEach((e) => { const r = d.createRange(); r.selectNodeContents(e); words.push({ li: at[e.dataset.k], w: +e.dataset.w, r }); });
+        page.querySelectorAll(".mf-ay[data-w]").forEach((e) => { if (at[e.dataset.k] == null) return; const r = d.createRange(); r.selectNodeContents(e); words.push({ li: at[e.dataset.k], w: +e.dataset.w, r, k: e.dataset.k }); });
         const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now")); if (!k) { st.tfOnly = null; return; }
+          /* المقطع يمتد على صفحات: إن كانت الآية التي تُتلى في صفحة أخرى تُقلب الصفحة دون إيقاف التلاوة */
+          if (R) { const pg = L.ap[k[0] - 1][k[1] - 1]; if (pg !== st.p && !list.some((x) => x[0] === k[0] && x[1] === k[1])) { st.p = pg; mfDraw(root, false); return; } }
           if (st.tfOnly != null) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i !== st.tfOnly) { st.tfOnly = null; return stop(); } }   // «استمع للآية» وحدها
           if (st.tfOpen && st.tfFollow) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i >= 0 && i !== st.tfI) { st.tfW = 0; tfOpen(root, i, true); } }
           const els = [...page.querySelectorAll(`[data-k="${k[0]}:${k[1]}"]`)]; els.forEach((e) => e.classList.add("mf-now"));
           /* الآية التي تُتلى تبقى ظاهرة: إن كانت تحت شريط التلاوة أو فوق الشاشة تُمرَّر إلى الوسط */
           const e0 = els[0]; if (!e0) return; const v = d.defaultView, r = e0.getBoundingClientRect(), bh = st.b && st.b.isConnected ? st.b.getBoundingClientRect().height + 24 : 80;
           if (r.top < 70 || r.bottom > v.innerHeight - bh) e0.scrollIntoView({ block: "center", behavior: "smooth" }); };
-        const old = st.b;
-        const b = bar(d, list, { words, blocks: [page], spans: null, src: page, noRange: true, onAyah: marks });
-        if (old) { b._wordMode = old._wordMode; b._hide = old._hide; b._revealed = new Set(); }
-        b.classList.add("mus-bar", "mf-bar"); root.querySelector(".mf-stage").insertAdjacentElement("afterend", b); st.b = b;
-        /* شريط بسطر واحد: السابقة والتالية سهمان، وبقية الخيارات خلف «⋯» */
-        const bp = b.querySelector(".til-prev"), bn = b.querySelector(".til-next"); if (bp) bp.textContent = "→"; if (bn) bn.textContent = "←";
-        paint(b);
+        const host = root.querySelector(".mf-bh");
+        let b = st.b;
+        if (R && b && b._rng === R && b.isConnected) {
+          /* شريط المقطع نفسه يبقى عبر الصفحات: تتجدد كلمات الصفحة ومواضعها فقط */
+          b._words = words; b._blocks = [page]; b._src = page; b._onAyah = marks; blockClick(b, page); E.hw = null;
+          if (E.on && E.bar === b) marks(cur(b));
+        } else {
+          const old = b; if (old && E.bar === old) stop();
+          b = bar(d, blist, { words, blocks: [page], spans: null, src: page, noRange: true, noMushaf: true, onAyah: marks });
+          b._rng = R || null;
+          if (old) { b._wordMode = old._wordMode; b._hide = old._hide; b._revealed = new Set(); }
+          b.classList.add("mus-bar", "mf-bar"); host.innerHTML = ""; host.appendChild(b); st.b = b;
+          /* شريط بسطر واحد: السابقة والتالية سهمان، وبقية الخيارات خلف «⋯» */
+          const bp = b.querySelector(".til-prev"), bn = b.querySelector(".til-next"); if (bp) bp.textContent = "→"; if (bn) bn.textContent = "←";
+          paint(b);
+          b._onEnd = () => { if (!b._rng && st.auto && st.p < 604 && root.isConnected && root._mf === st) mfGo(root, st.p + 1, true); };
+        }
         if (b._wordMode) page.style.cursor = "pointer";
         if (b._hide) applyHide(d);
-        b._onEnd = () => { if (st.auto && st.p < 604 && root.isConnected && root._mf === st) mfGo(root, st.p + 1, true); };
         page.addEventListener("click", (e) => {
+          /* وضع التسميع: الضغط على سطر مخفي يكشفه */
+          const ln = e.target.closest(".mf-tx");
+          if (st.hide && ln && !ln.classList.contains("rv")) { ln.classList.add("rv"); st.rv.add(+ln.dataset.l); return; }
           const t = e.target.closest("[data-k]"); if (!t || b._wordMode || b._hide) return;
-          const k = list.findIndex((x) => x[0] + ":" + x[1] === t.dataset.k); if (k < 0) return;
+          const k = list.findIndex((x) => kOf(x) === t.dataset.k); if (k < 0) return;
           st.tfW = t.dataset.w ? +t.dataset.w : 0; st.tfTab = st.tj ? "tj" : null; tfOpen(root, k);
         });
         st.list = list; st.page = page;
         if (st.tfOpen) tfOpen(root, 0, true);
-        const nav = root.querySelector(".mf-nav");
+        /* آية مطلوبة بالرابط (#/mushaf?k=سورة:آية): تُظلَّل وتُمرَّر إليها */
+        if (st.flash) { const ek = [...page.querySelectorAll(`[data-k="${st.flash}"]`)]; st.flash = null; ek.forEach((e) => e.classList.add("mf-sel"));
+          if (ek[0]) setTimeout(() => ek[0].scrollIntoView({ block: "center", behavior: "smooth" }), 250); }
+        const nav = view.querySelector(".mf-nav");
         nav.querySelector(".mf-s").onchange = (e) => mfGo(root, L.sp[+e.target.value - 1]);
         nav.querySelector(".mf-j").onchange = (e) => mfGo(root, L.juz.indexOf(+e.target.value) + 1);
         nav.querySelector(".mf-p").onchange = (e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 604) mfGo(root, v); else e.target.value = st.p; };
         nav.querySelector(".mf-tjb").onclick = () => { st.tj = !st.tj; MS.tj = st.tj; msave(); if (E.bar && E.bar === st.b) stop(); mfDraw(root, false); };
+        nav.querySelector(".mf-hdb").onclick = () => { st.hide = ((st.hide || 0) + 1) % 3; st.rv = new Set(); mfDraw(root, false); };
         nav.querySelector(".mf-auto").onclick = () => { st.auto = !st.auto; MS.auto = st.auto; msave(); const x = nav.querySelector(".mf-auto");
           x.classList.toggle("sel", st.auto); x.textContent = (st.auto ? "✓ " : "") + T("تابع للصفحة التالية", "Continue to next page"); };
-        root.querySelector(".mf-next").onclick = () => mfGo(root, st.p + 1);
-        root.querySelector(".mf-prev").onclick = () => mfGo(root, st.p - 1);
+        nav.querySelector(".mf-rgb").onclick = () => rngPanelMf(root, list);
+        const rx = view.querySelector(".mf-rgx"); if (rx) rx.onclick = () => { if (E.bar && E.bar === st.b) stop(); st.rng = null; st.b = null; mfDraw(root, false); };
+        const hp = view.querySelector(".mf-hdp");
+        if (hp) {
+          hp.addEventListener("click", (e) => { const k = e.target.closest("[data-h]"); if (!k) return; const h = k.dataset.h, ls = [...page.querySelectorAll(".mf-tx")];
+            if (h === "next") { const n = ls.find((x) => !x.classList.contains("rv")); if (n) { n.classList.add("rv"); st.rv.add(+n.dataset.l); } }
+            else if (h === "all") ls.forEach((x) => { x.classList.add("rv"); st.rv.add(+x.dataset.l); });
+            else if (h === "again") { ls.forEach((x) => x.classList.remove("rv")); st.rv = new Set(); } });
+          const rh = hp.querySelector(".mf-rec"); if (rh) recUI(root, rh, list);
+        }
+        view.querySelector(".mf-next").onclick = () => mfGo(root, st.p + 1);
+        view.querySelector(".mf-prev").onclick = () => mfGo(root, st.p - 1);
         mfFit(root);
         if (!root._mfRO && window.ResizeObserver) { let w0 = 0; root._mfRO = new ResizeObserver(() => { const w = root.clientWidth; if (w !== w0) { w0 = w; mfFit(root); } }); root._mfRO.observe(root); }
-        /* البداية من أول آية تبدأ في هذه الصفحة (لا من بقية آية الصفحة السابقة) */
-        if (play) { const f = page.querySelector(".mf-ay"), cont = f && +f.dataset.w > 1 ? 1 : 0; start(b, Math.min(cont, list.length - 1)); }
+        /* البداية: في المقطع من أوله، وإلا من أول آية تبدأ في هذه الصفحة (لا من بقية آية الصفحة السابقة) */
+        if (play) { if (R) start(b, 0); else { const f = page.querySelector(".mf-ay"), cont = f && +f.dataset.w > 1 ? 1 : 0; start(b, Math.min(cont, list.length - 1)); } }
         /* تجهيز الصفحة التالية: أسطرها وخطها */
-        if (p < 604) { qLines(p + 1).catch(() => {}); qFont(d, p + 1).catch(() => {}); }
-      }).catch((e) => { if (tk !== st.tk) return; root.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل صفحة المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load this page of the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
+        if (p < 604) { qLines(p + 1).catch(() => {}); qFont(d, st.tj ? "t" + (p + 1) : p + 1).catch(() => {}); }
+      }).catch((e) => { if (tk !== st.tk) return; const v = root.querySelector(".mf-view"); if (v) v.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل صفحة المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load this page of the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
+    }
+    /* لوحة «مقطع للحفظ»: من سورة/آية إلى سورة/آية؛ الافتراضي آيات الصفحة */
+    function rngPanelMf(root, list) {
+      const st = root._mf, T = (ar, en) => (st.en ? en : ar), pn = root.querySelector(".mf-rgp"); if (!pn) return;
+      if (!pn.hidden) { pn.hidden = true; return; }
+      const R = st.rng || { s1: list[0][0], a1: list[0][1], s2: list[list.length - 1][0], a2: list[list.length - 1][1] };
+      const sOpt = (v) => TM.names.map((n, i) => `<option value="${i + 1}"${i + 1 === v ? " selected" : ""}>${i + 1}. ${hx(n[st.en ? 1 : 0])}</option>`).join("");
+      pn.innerHTML = `<label>${T("من", "From")} <select class="r-s1">${sOpt(R.s1)}</select> ${T("آية", "ayah")} <input class="r-a1" type="number" min="1" value="${R.a1}" inputmode="numeric"></label>
+        <label>${T("إلى", "To")} <select class="r-s2">${sOpt(R.s2)}</select> ${T("آية", "ayah")} <input class="r-a2" type="number" min="1" value="${R.a2}" inputmode="numeric"></label>
+        <button type="button" class="mf-tf-pl r-go">▶ ${T("ابدأ المقطع", "Start")}</button><small>${T("التكرار و«الحفظ بالربط» من شريط التلاوة يعملان على المقطع كله، والصفحات تُقلب وحدها.", "Repeat and link-memorise from the player apply to the whole passage; pages turn by themselves.")}</small>`;
+      pn.hidden = false;
+      const q = (c) => pn.querySelector(c);
+      q(".r-go").onclick = () => {
+        let s1 = +q(".r-s1").value, s2 = +q(".r-s2").value, a1 = Math.round(+q(".r-a1").value) || 1, a2 = Math.round(+q(".r-a2").value) || 1;
+        a1 = Math.max(1, Math.min(TM.st[s1 - 1].length, a1)); a2 = Math.max(1, Math.min(TM.st[s2 - 1].length, a2));
+        if (s2 < s1 || (s2 === s1 && a2 < a1)) [s1, a1, s2, a2] = [s2, a2, s1, a1];
+        const lst = rngList(s1, a1, s2, a2);
+        if (lst.length > 700) { try { toast(T("المقطع طويل جدًّا؛ اختر 700 آية أو أقل.", "Passage too long (max 700 ayat).")); } catch (e) {} return; }
+        if (E.bar && E.bar === st.b) stop();
+        st.rng = { s1, a1, s2, a2, list: lst }; st.b = null; st.p = st.L.ap[s1 - 1][a1 - 1]; mfDraw(root, true);
+      };
+    }
+    /* «سجّل تسميعي»: يُسجَّل الطالب ويُرسَل إلى معلمه (st.rec من صفحة المصحف: can وsend) */
+    function recUI(root, host, list) {
+      const st = root._mf, T = (ar, en) => (st.en ? en : ar), R = st.rec;
+      if (!R.can) { host.innerHTML = `<a class="mus-b" href="#/login">🎙️ ${T("سجّل دخولك لترسل تسميعك لمعلمك", "Sign in to send your recitation")}</a>`; return; }
+      const nm = (s) => TM.names[s - 1][st.en ? 1 : 0];
+      const ref = st.rng ? `${nm(st.rng.s1)} ${st.rng.a1} – ${nm(st.rng.s2)} ${st.rng.a2}` : `${T("صفحة ", "Page ")}${st.p}: ${nm(list[0][0])} ${list[0][1]} – ${nm(list[list.length - 1][0])} ${list[list.length - 1][1]}`;
+      const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+      host.innerHTML = `<button type="button" class="mus-b mf-rb">🎙️ ${T("سجّل تسميعي", "Record my recitation")}</button><span class="mf-rt"></span><audio controls hidden></audio><button type="button" class="mf-tf-pl mf-rs" hidden>${T("أرسل لمعلمي", "Send to my teacher")}</button><button type="button" class="mus-b mf-ra" hidden>${T("أعد", "Again")}</button>`;
+      const q = (c) => host.querySelector(c), btn = q(".mf-rb"), au = q("audio"), send = q(".mf-rs"), again = q(".mf-ra"), tm = q(".mf-rt");
+      let rec = null, chunks = [], blob = null, t0 = 0, tmr = null, stream = null, dur = 0;
+      const end = () => { if (rec && rec.state === "recording") rec.stop(); clearInterval(tmr); btn.classList.remove("sel"); if (stream) stream.getTracks().forEach((t) => t.stop()); };
+      btn.onclick = async () => {
+        if (rec && rec.state === "recording") { end(); return; }
+        if (!window.MediaRecorder) { try { toast(T("المتصفح لا يدعم التسجيل الصوتي", "Recording is not supported in this browser")); } catch (e) {} return; }
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { try { toast(T("اسمح للموقع باستخدام الميكروفون", "Please allow microphone access")); } catch (x) {} return; }
+        if (E.on) stop();
+        chunks = []; rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = () => { blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); dur = Math.round((Date.now() - t0) / 1000); au.src = URL.createObjectURL(blob); au.hidden = false; send.hidden = false; again.hidden = false; btn.textContent = "🎙️ " + T("سجّل تسميعي", "Record my recitation"); };
+        rec.start(); btn.classList.add("sel"); btn.textContent = "■ " + T("إنهاء التسجيل", "Stop recording"); au.hidden = true; send.hidden = true; again.hidden = true; t0 = Date.now();
+        tmr = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s >= 600) end(); }, 250);
+      };
+      again.onclick = () => { blob = null; au.hidden = true; send.hidden = true; again.hidden = true; tm.textContent = ""; };
+      send.onclick = async () => {
+        if (!blob) return; send.disabled = true;
+        const ok = await R.send(blob, dur, T("تسميع من المصحف: ", "Mushaf recitation: ") + ref).catch(() => false);
+        send.disabled = false; if (!ok) return;
+        blob = null; au.hidden = true; send.hidden = true; again.hidden = true; tm.textContent = "✓ " + T("أُرسل لمعلمك", "Sent to your teacher");
+      };
     }
     /* ===== التجويد في المصحف: خطوط المجمع الملوّنة (QCF V4) وأحكام كل كلمة (api.quran.com، text_uthmani_tajweed) في art/qcf/t/N.json:
        {"سورة:آية:كلمة": ["رمز:الحروف", …]}. التعريفات مختصرة بتصرف من «غاية المريد في علم التجويد» لعطية قابل نصر (الشاملة 7311)،
@@ -29538,7 +29643,9 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         const k = e.target.closest("[data-t]"); if (!k) return; const t = k.dataset.t;
         if (t === "x") tfClose(root);
         else if (t === "prev" || t === "next") { st.tfW = 0; tfOpen(root, st.tfI + (t === "next" ? 1 : -1), true); }
-        else if (t === "play") { const b = st.b; if (!b) return; st.tfOnly = st.tfFollow ? null : st.tfI; start(b, st.tfI); }
+        else if (t === "play") { const b = st.b; if (!b) return; const K = kOf(st.list[st.tfI]), bi = b._til.findIndex((x) => kOf(x) === K);
+          if (bi < 0) { try { toast(T("هذه الآية خارج المقطع المختار.", "This ayah is outside the chosen passage.")); } catch (x) {} return; }
+          st.tfOnly = st.tfFollow ? null : st.tfI; start(b, bi); }
         else if (t === "follow") { st.tfFollow = k.checked; MS.tff = k.checked; msave(); }
       };
       if (c === "tj") { tjBody(root, el, s, a); } else getT(c, s).then((rows) => {
@@ -29611,10 +29718,20 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .tj-r b{display:flex;align-items:center;gap:6px;color:#1F3A2A}.tj-r small{font-size:11.5px;color:#7A8F80}
 .tj-l{font-family:"HiraaMushaf","HiraaQuran",serif;font-weight:400;font-size:1.15em;color:#1B1B1B}
 .tj-all{margin-top:6px}
+.mf-chip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-4px auto 10px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:14px;color:#1F5A38;background:#EEF7F0;border:1px solid #BCD9C3;border-radius:999px;padding:4px 6px 4px 14px;width:fit-content;max-width:100%}
+.mf-chip .mus-b{padding:.1em .6em}
+.mf-rgp,.mf-hdp{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;margin:-2px auto 12px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:14px;color:#1F4A33;background:#FFFDF4;border:1px solid #D6E6DA;border-radius:14px;padding:10px 12px;max-width:720px}
+.mf-rgp[hidden]{display:none}.mf-rgp label{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.mf-rgp select,.mf-rgp input{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid #A9CDB2;background:#fff;max-width:10em}.mf-rgp input{width:4.2em}
+.mf-rgp small{flex-basis:100%;text-align:center;color:#5B7A66;font-size:12.5px}
+.mf-rec{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.mf-rec audio{height:34px;max-width:220px}.mf-rec .mf-rb.sel{background:#FDECEC;border-color:#C0392B;color:#C0392B}.mf-rt{font-variant-numeric:tabular-nums;color:#5B7A66}
+.mf-hid .mf-tx:not(.rv) .mf-ay,.mf-hid .mf-tx:not(.rv) .mf-n{opacity:0}
+.mf-hint .mf-tx:not(.rv) .mf-in>.mf-ay:first-child{opacity:1}
+.mf-hid .mf-tx:not(.rv){cursor:pointer;background-image:linear-gradient(90deg,#CFE5D5 50%,transparent 0);background-size:10px 1.5px;background-repeat:repeat-x;background-position:0 78%}
 .mf-pn{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#2E6B45;margin-top:6px}
 .mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13.5px;font-weight:500;color:#5B7A66;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .til-bar.mf-bar::-webkit-scrollbar{display:none}
+.mf-view .mf-tip{display:none}
 .til-bar.mf-bar .til-prev,.til-bar.mf-bar .til-next{padding-inline:.65em;font-weight:700}
 .til-bar.mf-bar:not(.open):not(.gap) .til-st{display:none}
 .til-bar.mf-bar:not(.open) .til-echo:not(.sel){display:none}
@@ -32023,7 +32140,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <h1>${en ? "The Holy Qur'an — Madinah Mushaf" : "المصحف الشريف — مصحف المدينة"}</h1>
       <p class="muted">${en ? "Read page by page in the Madinah print, and listen as each ayah lights up with the recitation of Sheikh Khalifa Al-Tunaiji." : "اقرأ صفحةً صفحة برسم مصحف المدينة، واستمع إلى تلاوة الشيخ خليفة الطنيجي والآية تُظلَّل أمامك."}</p></div></section>
       <section class="section" style="padding-top:8px"><div class="wrap"><div class="mf-root" id="mfRoot"></div></div></section>`);
-    TIL.mushaf(document.getElementById("mfRoot"), { p: +(params.get("p") || 0), s: +(params.get("s") || 0), j: +(params.get("j") || 0), en });
+    /* «سجّل تسميعي» في وضع التسميع: يُرفع التسجيل ويصل إلى معلم الطالب في صفحة «التسميع» (بلا درس مرتبط) */
+    const rec = { can: !!(state.session && state.profile && state.profile.school_id && isStudent()), send: async (blob, dur, title) => {
+      const ext = (blob.type.includes("mp4") || blob.type.includes("aac")) ? "m4a" : "webm", path = `${state.session.user.id}/${Date.now()}.${ext}`;
+      const up = await sb.storage.from("recitations").upload(path, blob, { contentType: blob.type.split(";")[0] });
+      if (up.error) { toast((en ? "Upload failed: " : "تعذّر الرفع: ") + up.error.message); return false; }
+      const ins = await sb.from("recitations").insert({ student_id: state.session.user.id, school_id: state.profile.school_id, lesson_id: null, title, audio_path: path, duration_sec: dur });
+      if (ins.error) { toast((en ? "Could not save: " : "تعذّر الحفظ: ") + ins.error.message); sb.storage.from("recitations").remove([path]).catch(() => {}); return false; }
+      toast(en ? "Sent to your teacher" : "أُرسل التسميع لمعلمك"); return true; } };
+    TIL.mushaf(document.getElementById("mfRoot"), { p: +(params.get("p") || 0), s: +(params.get("s") || 0), j: +(params.get("j") || 0), k: params.get("k") || "", en, rec });
   }
   /* ---- Memorise the Qur'an: choose surah + ayah range, show translation / transliteration, test yourself, spaced review */
   async function pageMemoQuran(params) {
