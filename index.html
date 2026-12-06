@@ -29277,7 +29277,10 @@ border:1px solid rgba(16,42,76,.2);font:inherit;line-height:1.2;white-space:nowr
     function musRender(el) {
       const st = el._mus, d = el.ownerDocument, T = (ar, en) => (st.en ? en : ar), s = st.s;
       const need = ["ar/" + s + ".json", "ar/1.json"]; if (st.lat) need.push("lat/" + s + ".json"); if (st.tr) need.push("tr/" + st.tr + "/" + s + ".json");
-      Promise.all([...need.map(getQ), getW(s)]).then(([ar, ar1, ...rest]) => {
+      /* خط مصحف المدينة (QCF): رموز كل آية بخط صفحتها؛ إن تعذّر يبقى العرض بخط حفص العادي */
+      const qa = st.noQcf ? Promise.resolve(null) : qAyahs(d, s, st.a1, st.a2, st.a1 === 1 && s !== 1 && s !== 9).catch((e) => { try { console.warn("TIL qcf", e && e.message); } catch (x) {} return null; });
+      Promise.all([...need.map(getQ), getW(s), qa]).then(([ar, ar1, ...rest]) => {
+        const Q = rest.pop(); rest.pop();
         const lat = st.lat ? rest.shift() : null, tr = st.tr ? rest.shift() : null, rtl = st.tr === "ur";
         if (el._bar && E.bar === el._bar) stop();
         const opt = (v) => Array.from({ length: st.N }, (_, i) => `<option value="${i + 1}"${i + 1 === v ? " selected" : ""}>${i + 1}</option>`).join("");
@@ -29295,10 +29298,12 @@ border:1px solid rgba(16,42,76,.2);font:inherit;line-height:1.2;white-space:nowr
             ${Bt("lat", (st.lat ? "✓ " : "") + T("حروف لاتينية", "Transliteration"), st.lat, T("قراءة الآيات بالحروف اللاتينية", "The ayat in Latin letters"))}
             ${Bt("fs-", "A−", false, T("تصغير الخط", "Smaller text"))}${Bt("fs+", "A+", false, T("تكبير الخط", "Larger text"))}</span>
           </div><div class="mus-page${rows ? " mus-rows" : ""}" style="font-size:${(st.fs * 100).toFixed(0)}%">`;
-        if (st.a1 === 1 && s !== 1 && s !== 9) h += `<div class="mus-bsm">${hx(mtext(ar1[0]))}</div>`;
+        if (st.a1 === 1 && s !== 1 && s !== 9) h += Q && Q.bsm ? `<div class="mus-bsm mus-q" style="font-family:'qcf-p1'">${Q.bsm.map(hx).join(" ")}</div>` : `<div class="mus-bsm">${hx(mtext(ar1[0]))}</div>`;
         let flow = "";
         for (let a = st.a1; a <= st.a2; a++) {
-          const ayah = `<span class="mus-ay" data-a="${a}"><span class="mus-t">${hx(mtext(ar[a - 1]))}</span> <span class="mus-n">${adig(a)}</span></span>`;
+          const qw = Q && Q.ay[a];
+          const ayah = qw ? `<span class="mus-ay mus-q" data-a="${a}"><span class="mus-t">${qw.filter((x) => x[0]).map((x) => `<span data-qw="${x[0]}" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join(" ")}</span> ${qw.filter((x) => !x[0]).map((x) => `<span class="mus-n" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join("")}</span>`
+            : `<span class="mus-ay" data-a="${a}"><span class="mus-t">${hx(mtext(ar[a - 1]))}</span> <span class="mus-n">${adig(a)}</span></span>`;
           if (!rows) { flow += ayah + " "; continue; }
           h += `<div class="mus-row" data-a="${a}"><div class="mus-ar">${ayah}</div>` +
             (lat ? `<div class="mus-lat" dir="ltr">${(lat[a - 1] || []).map((w, i) => `<span data-w="${i + 1}">${hx(w)}</span>`).join(" ")} <span class="mus-ln">(${a})</span></div>` : "") +
@@ -29315,7 +29320,8 @@ border:1px solid rgba(16,42,76,.2);font:inherit;line-height:1.2;white-space:nowr
           const ayEl = page.querySelector(`.mus-ay[data-a="${a}"]`), tEl = ayEl.querySelector(".mus-t"), row = ayEl.closest(".mus-row");
           spans.push(row || ayEl);
           const Tx = tEl.textContent;
-          mapWords(Tx, { a: 0, b: Tx.length }, [i, i, 0, 0, 0, IX.offs[i], 0]).forEach((x) => { const r = rangeAt(tEl, x.a, x.z); if (r) words.push({ li, w: x.w, r }); });
+          if (tEl.querySelector("[data-qw]")) tEl.querySelectorAll("[data-qw]").forEach((sp) => { const r = d.createRange(); r.selectNodeContents(sp); words.push({ li, w: +sp.dataset.qw, r }); });
+          else mapWords(Tx, { a: 0, b: Tx.length }, [i, i, 0, 0, 0, IX.offs[i], 0]).forEach((x) => { const r = rangeAt(tEl, x.a, x.z); if (r) words.push({ li, w: x.w, r }); });
           if (row) row.querySelectorAll(".mus-lat [data-w]").forEach((sp) => { const r = d.createRange(); r.selectNodeContents(sp); words.push({ li, w: +sp.dataset.w, r }); });
         }
         const b = bar(d, list, { words, blocks: [page], spans, src: page, noRange: true });
@@ -29351,7 +29357,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mus-b:hover{background:#F6EEDC}.mus-b.sel{background:#E6F2EC;border-color:#0F7A55;color:#0F7A55;font-weight:700}
 .mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#14243F;font-size:100%}
 .mus-flow,.mus-ar,.mus-bsm{font-size:clamp(24px,2.6vw,34px);line-height:2.15;font-weight:400}
-.mus-flow{text-align:justify;text-align-last:center}.mus-bsm{text-align:center;margin-bottom:.1em}
+.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}
 .mus-n{font-family:"HiraaMushaf",serif;color:#0F5E44;white-space:nowrap}
 .mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(201,168,92,.13)}
 .mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(15,122,85,.12)}.mus-row.til-now{background:rgba(15,122,85,.05)}
@@ -29387,6 +29393,28 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const nm = tj ? "qcf-t" + n : p ? "qcf-p" + p : "qcf-sn", u = QF + (tj ? "t" + n + ".woff2" : p ? "p" + p + ".woff2" : "sura_names.woff2");
       const v = d.defaultView; if (!v.FontFace) return (F[p] = Promise.reject(new Error("FontFace")));
       return (F[p] = new v.FontFace(nm, `url("${u}") format("woff2")`, { display: "block" }).load().then((f) => { d.fonts.add(f); return f; }).catch((e) => { delete F[p]; throw e; }));
+    }
+    /* رموز آيات من سورة واحدة بخطوط صفحاتها: {ay: {آية: [[رقم الكلمة (0 = علامة الآية)، الرمز، الصفحة]…]}, bsm: [رموز البسملة]} */
+    function qAyahs(d, s, a1, a2, wantB) {
+      return getPG().then((L) => {
+        const ap = L.ap[s - 1]; if (!ap || !ap[a1 - 1] || !ap[a2 - 1]) throw new Error("ayah");
+        const ps = []; for (let p = ap[a1 - 1]; p <= Math.min(604, ap[a2 - 1] + 1); p++) ps.push(p);
+        if (wantB && !ps.includes(1)) ps.push(1);
+        return Promise.all(ps.map(qLines)).then((Ls) => {
+          const ay = {}; let bsm = null;
+          Ls.forEach((lines, k) => { const p = ps[k];
+            lines.forEach((ln) => { if (!Array.isArray(ln)) return; let [ss, a, w] = ln;
+              ln[3].split("|").forEach((g) => {
+                const end = g[0] === "*";
+                if (ss === 1 && a === 1 && p === 1 && wantB && !end) (bsm = bsm || []).push(g);
+                if (ss === s && a >= a1 && a <= a2) (ay[a] = ay[a] || []).push(end ? [0, g.slice(1), p] : [w, g, p]);
+                if (end) { if (a < TM.st[ss - 1].length) a++; else { ss++; a = 1; } w = 1; } else w++;
+              }); }); });
+          for (let a = a1; a <= a2; a++) if (!ay[a] || !ay[a].some((x) => !x[0])) throw new Error("ayah " + a);
+          const used = new Set(); Object.values(ay).forEach((v) => v.forEach((x) => used.add(x[2]))); if (bsm) used.add(1);
+          return Promise.all([...used].map((p) => qFont(d, p))).then(() => ({ ay, bsm }));
+        });
+      });
     }
     function mushaf(root, o) {
       o = o || {}; const d = root.ownerDocument; css(d);
