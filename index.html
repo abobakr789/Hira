@@ -3892,6 +3892,33 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .x-miss{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff3cd;border:1px solid #e8c766}
 .q-stem b.neg{text-decoration:underline;text-underline-offset:3px}
 .ft-pref{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px}.ft-rem{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700}.ft-days{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* الأدوار القيادية */
+.lead-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px;background:var(--paper);scroll-margin-top:90px}
+.lead-card.ended{opacity:.7}
+.lead-card header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.lead-card h3{margin:0;font-size:1.1rem}
+.lead-pct{text-align:center;min-width:110px}.lead-pct b{font-size:1.3rem}
+.lead-acts tr.late td{background:#fdecea55}
+.lead-form{display:grid;gap:8px;margin:8px 0}.lead-form input[type=text],.lead-form textarea,.lead-form select{width:100%}
+.lead-log{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lead-log li{border-inline-start:3px solid var(--line);padding:4px 10px}
+.lead-log li.update{border-color:#2f9e6a}.lead-log li.review{border-color:#c9a227;background:#fff8e6}
+.lead-acts input[type=range]{width:90px;vertical-align:middle}
+@media print{.lead-card{break-inside:avoid}}
+
+/* v239 — عجلة «حصّة المعلم» في ركن صندوق المعلمين */
+.hx-panel{position:relative}
+.hx-panel.k2{padding-bottom:118px}
+.hxw{position:absolute;bottom:-112px;inset-inline-start:-30px;width:222px;height:222px;pointer-events:auto;z-index:2}
+.hxw svg{display:block;width:100%;height:100%;overflow:visible}
+.hxw-ring{transform-box:view-box;transform-origin:center;animation:hxwSpin 48s linear infinite}
+.hxw-l{transform-box:fill-box;transform-origin:center;animation:hxwSpin 48s linear infinite reverse}
+.hxw text{font-family:inherit;font-size:11px;font-weight:700;fill:#102A4C}
+.hxw:hover .hxw-ring,.hxw:hover .hxw-l{animation-play-state:paused}
+.hx-aud .wrap:has(.hx-panel.k2){padding-bottom:124px}
+@keyframes hxwSpin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hxw{position:relative;bottom:auto;inset-inline-start:auto;margin:-4px auto -8px;width:200px;height:200px}.hx-panel.k2{padding-bottom:26px}.hx-aud .wrap:has(.hx-panel.k2){padding-bottom:0}}
+@media (prefers-reduced-motion: reduce){.hxw-ring,.hxw-l{animation:none}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11291,6 +11318,32 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         pts: ["مساران: الناطقون بالعربية وغير الناطقين", "اختبارات معيارية موحّدة مع التسميع", "تقرير لكل فصل يقارنه بمتوسط المنصة", "نمو موثّق من بداية العام إلى نهايته"],
         cta: ["اطلب عرضًا لمدرستك", "#/pricing?for=school", "btn-primary"], img: "school", cap: "تقرير الفصل، نموذج ببيانات افتراضية", more: ["تعرّف على حراء للمدارس", "#/schools"] }
     };
+    // v239 — عجلة «حصّة المعلم» في ركن صندوق المعلمين: تدور مع عقارب الساعة والكتابة قائمة، والشعار ثابت في الوسط
+    const hxWheel = () => {
+      const SEG = [["ورقة العمل", "", "#8EC8F2", "#4F9BD8", '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>'],
+        ["عرض", "المعلم", "#F7D37A", "#E3A72F", '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
+        ["اختبار", "قصير", "#C9B8F2", "#9A82DD", '<path d="M9 5H6v16h12V5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/>'],
+        ["لعبة", "الدرس", "#F8B7A2", "#E9826A", '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/>'],
+        ["رسالة", "وليّ الأمر", "#93DCCB", "#4DB59F", '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'],
+        ["تقرير", "المعلم", "#F9D3B2", "#EBA472", '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>']];
+      const C = 120, R = 114, r = 44, n = SEG.length, gap = 0.035;
+      const P = (a, d) => [+(C + d * Math.cos(a)).toFixed(2), +(C + d * Math.sin(a)).toFixed(2)];
+      let defs = "", segs = "", lbl = "";
+      SEG.forEach(([t1, t2, c1, c2, ic], i) => {
+        const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / n + gap, a1 = -Math.PI / 2 + ((i + 1) * 2 * Math.PI) / n - gap, m = (a0 + a1) / 2;
+        const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), [x2, y2] = P(a1, r), [x3, y3] = P(a0, r);
+        defs += `<radialGradient id="hxw${i}" cx="${C}" cy="${C}" r="${R}" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
+        segs += `<path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="url(#hxw${i})"/>`;
+        const [lx, ly] = P(m, (R + r) / 2 + 2);
+        lbl += `<g class="hxw-l"><rect x="${(lx - 30).toFixed(1)}" y="${(ly - 25).toFixed(1)}" width="60" height="50" fill="none"/>
+          <g transform="translate(${(lx - 8).toFixed(1)} ${(ly - (t2 ? 24 : 18)).toFixed(1)}) scale(.67)" fill="none" stroke="#102A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</g>
+          <text x="${lx}" y="${(ly + (t2 ? 3 : 8)).toFixed(1)}" text-anchor="middle">${t1}</text>${t2 ? `<text x="${lx}" y="${(ly + 15).toFixed(1)}" text-anchor="middle">${t2}</text>` : ""}</g>`;
+      });
+      return `<div class="hxw" aria-hidden="true"><svg viewBox="0 0 240 240"><defs>${defs}<filter id="hxwSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#102A4C" flood-opacity=".28"/></filter></defs>
+        <g class="hxw-ring" filter="url(#hxwSh)">${segs}<circle cx="${C}" cy="${C}" r="${R - 1}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${lbl}</g>
+        <circle cx="${C}" cy="${C}" r="${r - 3}" fill="#fff" stroke="#C4943A" stroke-width="5" filter="url(#hxwSh)"/>
+        <image href="art/brand/hiraa-emblem-on-light.svg" x="${C - 14}" y="${C - 28}" width="28" height="56"/></svg></div>`;
+    };
     const panel = document.getElementById("audPanel");
     sb.rpc("public_stats").then(({ data }) => { if (!data) return; const f = (n) => Number(n).toLocaleString("en"); document.querySelectorAll("#homeStats [data-st]").forEach((b) => { const v = data[b.dataset.st]; if (v) b.textContent = b.dataset.st === "questions" ? f(Math.floor(v / 1000) * 1000) + "+" : f(v); }); });
     const showAud = (k) => { if (!panel) return; const A = AUD[k];
@@ -11298,7 +11351,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       panel.innerHTML = `<div class="hx-ptxt"><h3>${esc(A.h)}</h3><p>${esc(A.p)}</p>
         <ul class="hx-pts">${A.pts.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
         <div class="hx-acts"><a class="btn ${A.cta[2]}" href="${A.cta[1]}">${esc(A.cta[0])}</a>${A.more ? `<a class="hx-more" href="${A.more[1]}">${esc(A.more[0])} ←</a>` : ""}</div></div>
-        <figure class="hx-shot"><img src="art/home/${A.img}.webp" alt="${esc(A.cap)}" width="1440" height="900"><figcaption>${esc(A.cap)}</figcaption></figure>`;
+        <figure class="hx-shot"><img src="art/home/${A.img}.webp" alt="${esc(A.cap)}" width="1440" height="900"><figcaption>${esc(A.cap)}</figcaption></figure>${A.k === 2 ? hxWheel() : ""}`;
       translateTree(panel); arabicDir(panel);
       document.querySelectorAll(".hx-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aud === k)));
     };
@@ -16332,13 +16385,15 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           const { data: mc } = await sb.rpc("tt_my_covers");
           (Array.isArray(mc) ? mc : []).slice(0, 2).forEach((c) => cards.push(card("🔁", CT("حصة بديلة", "Cover lesson"), `${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""} · ${esc(c.class_name || "")}${c.room ? " · 🚪 " + esc(c.room) : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.lesson_title ? " · 📖 " + esc(c.lesson_title) : ""}${c.note ? " · " + esc(c.note) : ""}`, c.lesson_code ? "#/lesson/" + c.lesson_code : "#/teacher", c.lesson_code ? CT("افتح الدرس", "Open lesson") : CT("فصولي", "My classes"))));
           const { data: me2 } = await sb.rpc("tt_my_events"); const evs = Array.isArray(me2) ? me2 : [], td = ttToday(), ts = state._ttSet || {};
+          try { const { data: LD } = await sb.rpc("lead_list", { p_school: null }); const mine = ((LD && LD.roles) || []).filter((r) => r.teacher === LD.me && r.status === "active");
+            if (mine.length) { const late = mine.flatMap((r) => r.actions).filter(leadLate).length; cards.push(card("🎖️", CT("أدواري القيادية", "My leadership roles"), `${mine.length} · ${esc(mine[0].title)}${late ? ` · ⚠️ ${late} ${CT("متأخر", "overdue")}` : ""}`, "#/my-lead", CT("افتح", "Open"))); } } catch (e) {}
           const { data: tks } = await sb.rpc("tt_my_tasks"); const ot = (Array.isArray(tks) ? tks : []).filter((t) => !t.done);
           if (ot.length) cards.push(card("🎯", CT("مهام من الاجتماعات", "Tasks from meetings"), `${ot.length} · ${esc(ot[0].title)}${ot[0].due ? ` · ${CT("الموعد", "due")} ${esc(ot[0].due)}` : ""}`, "#/teacher", CT("افتح", "Open")));
           evs.filter((e) => e.review_due).slice(0, 1).forEach((e) => cards.push(card("📝", CT("اكتب تقرير المشاهدة", "Write the observation report"), `${esc(e.observed_name || "")} · ${esc(e.date)}${e.period ? ` · ${CT("ح", "P")}${e.period}` : ""}`, "#/teacher", CT("اكتب", "Write"))));
           evs.filter((e) => e.status === "pending" && e.me_observed).slice(0, 1).forEach((e) => cards.push(card("👁️", CT("اختر حصة المشاهدة", "Choose your observed lesson"), `${esc(e.title)} · ${CT("بين", "between")} ${esc(e.from)} ${CT("و", "and")} ${esc(e.to)}`, "#/teacher", CT("اختر", "Choose"))));
           evs.filter((e) => e.status === "scheduled" && (e.recur ? e.day === ttDow(td) && ttWkOk(e.week, ttWeekOf(td, ts)) && !ttHoliday(td, ts) : e.date === td)).slice(0, 2)
             .forEach((e) => { const k = ttEvK(e.kind); cards.push(card(k[0], `${CT("اليوم", "Today")} · ${CT(k[1], k[2])}`, `${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room ? " · 🚪 " + esc(e.room) : ""}${e.kind === "observation" && e.me_observed ? " · " + CT("حصتك مُشاهَدة", "your lesson is observed") : e.observed_name ? " · 👁️ " + esc(e.observed_name) : ""}`, "#/teacher", CT("التفاصيل", "Details"))); });
-          if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) cards.push(card("🗓️", CT("جداول القسم", "Department timetables"), CT("من يدرّس الآن ومن متفرّغ", "Who is teaching and who is free now"), "#/dept-timetable", CT("افتح", "Open")));
+          if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) { cards.push(card("🗓️", CT("جداول القسم", "Department timetables"), CT("من يدرّس الآن ومن متفرّغ", "Who is teaching and who is free now"), "#/dept-timetable", CT("افتح", "Open"))); cards.push(card("🧭", CT("عُدّة رئيس القسم", "Head of department toolkit"), CT("أدلة التفتيش: الزمن الأسبوعي وغيره", "Inspection evidence: weekly time and more"), "#/dept-lead", CT("افتح", "Open"))); }
         } catch (e) {}
         const { count: pend } = await sb.from("enrich_work").select("id", { count: "exact", head: true }).eq("status", "submitted");
         cards.push(card("📊", CT("ينتظر تقييمك", "Awaiting your marking"), CT(`${pend || 0} منتجًا إثرائيًّا`, `${pend || 0} enrichment products`), "#/enrich-mark", CT("قيّم", "Assess")));
@@ -16941,7 +16996,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <div class="crumbs">فصولي</div>
         <h1>لوحة الفصل</h1>
         <p class="muted" style="margin:0">درس اليوم، والاختبارات، والطلاب، وقفل الدروس، في مكان واحد.</p>
-         <p style="margin:10px 0 0"><a class="btn btn-small btn-primary" href="#/inspection">📊 تقرير التفتيش للمدرسة</a>${isSchoolAdmin() || ((state.profile || {}).hod_subjects || []).length ? ` <a class="btn btn-small btn-dawn" href="#/dept-timetable">🗓️ ${isSchoolAdmin() ? "جداول المدرسة" : "جداول القسم"}</a>` : ""}${isSuper() ? ` <a class="btn btn-small btn-ghost" href="#/reports">🛠️ بلاغات المحتوى</a>` : ""} <a class="btn btn-small btn-ghost" href="#/archive">🗄️ الأرشيف</a></p>
+         <p style="margin:10px 0 0"><a class="btn btn-small btn-primary" href="#/inspection">📊 تقرير التفتيش للمدرسة</a>${isSchoolAdmin() || ((state.profile || {}).hod_subjects || []).length ? ` <a class="btn btn-small btn-dawn" href="#/dept-lead">🧭 عُدّة رئيس القسم</a>` : ""}${isSchoolAdmin() || ((state.profile || {}).hod_subjects || []).length ? ` <a class="btn btn-small btn-dawn" href="#/dept-timetable">🗓️ ${isSchoolAdmin() ? "جداول المدرسة" : "جداول القسم"}</a>` : ""}${isSuper() ? ` <a class="btn btn-small btn-ghost" href="#/reports">🛠️ بلاغات المحتوى</a>` : ""} <a class="btn btn-small btn-ghost" href="#/archive">🗄️ الأرشيف</a></p>
 
       </div></section>
       <section class="section" style="padding-top:34px"><div class="wrap">
@@ -27353,6 +27408,260 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         </tbody></table></div></div></section>`);
   }
 
+  /* ---------- عُدّة رئيس القسم: أدوات التفتيش (الزمن الأسبوعي، …) ---------- */
+  // أرقام مقترحة للحد الأدنى الأسبوعي (دقائق) لكل صف، نقلتها سياسة مدرسة في دبي عن جدول KHDA 2026-27، وليست من وثيقة رسمية مباشرة
+  const DL_SUGGEST = {
+    2: { native: { 2: 240, 3: 240, 4: 240, 5: 240, 6: 240, 7: 240, 8: 180, 9: 180, 10: 180 }, non_native: { 1: 200, 2: 160, 3: 160, 4: 160, 5: 160, 6: 160, 7: 160, 8: 160, 9: 160, 10: 160 } },
+    1: { native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 }, non_native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 } },
+    3: { native: { 2: 60, 3: 60, 4: 60, 5: 60, 6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 60 } }
+  };
+  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"]];
+  async function pageDeptLead(params) {
+    setNav("manage");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!(isSchoolAdmin() || isHodAny())) { h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>'); return; }
+    const tab = DL_TABS.some((t) => t[0] === params.get("tab")) ? params.get("tab") : "time";
+    const school = params.get("school") || state.profile.school_id;
+    const qs = (o) => "#/dept-lead?" + new URLSearchParams(Object.assign({ tab, ...(params.get("school") ? { school } : {}) }, o)).toString();
+    const head = (sub) => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a> ← عُدّة رئيس القسم</div>
+        <h1>🧭 عُدّة رئيس القسم</h1><p class="muted" style="margin:0">أدلة التفتيش التي يطلبها المفتشون من القسم، من بيانات المنصة نفسها.${sub || ""}</p>
+        <div class="term-tabs" role="tablist" style="margin-top:12px">${DL_TABS.map((t) => `<a class="term-tab" role="tab" href="${qs({ tab: t[0] })}" aria-selected="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div></section>`;
+    loading();
+    if (tab === "curr") return dlCurr(params, school, head, qs);
+    if (tab === "roles") { h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`); return leadRender(document.getElementById("leadBox"), school, true); }
+    return dlTime(params, school, head, qs);
+  }
+  async function dlCurr(params, school, head, qs) {
+    const pr = state.profile || {};
+    const subs = (isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 5].includes(x)));
+    const subj = subs.includes(Number(params.get("subject"))) ? Number(params.get("subject")) : (subs[0] || 1);
+    const year = Math.min(12, Math.max(1, Number(params.get("year")) || 7)), track = params.get("track") === "non_native" ? "non_native" : "native";
+    const { data: D, error } = await sb.rpc("dept_curr", { p_school: school, p_subject: subj, p_year: year, p_track: track });
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح خريطة المنهج</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const sName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
+    const U = D.units || [], C = D.classes || [], starts = D.term_starts || [];
+    const today = new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10);
+    // الحصص في الأسبوع: من جدول أول فصل له حصص، وإلا 2
+    const ppwOf = (c) => Number(c && c.periods) || 0;
+    const ppw = ppwOf(C.find((c) => ppwOf(c))) || 2;
+    const terms = [1, 2, 3].map((t) => ({ t, units: U.filter((u) => u.term === t) })).filter((x) => x.units.length);
+    // الأسبوع المتوقع لكل درس داخل فصله الدراسي من مجموع حصص ما قبله
+    const plan = {}; terms.forEach((T) => { let cum = 0; T.units.forEach((u) => u.lessons.forEach((l) => { const p = Number(l.periods) || 1; plan[l.id] = { t: T.t, from: Math.floor(cum / ppw) + 1, to: Math.floor((cum + p - 1) / ppw) + 1, end: cum + p }; cum += p; })); });
+    // الفصل الدراسي الجاري والأسابيع المنقضية منه
+    const curT = [3, 2, 1].find((t) => starts[t - 1] && starts[t - 1] <= today);
+    const weeksIn = curT ? Math.floor((Date.parse(today) - Date.parse(starts[curT - 1])) / (7 * 864e5)) + 1 : null;
+    const allL = U.flatMap((u) => u.lessons.map((l) => ({ ...l, term: u.term })));
+    const covStat = (c) => { const tl = allL.filter((l) => !curT || l.term === curT), tc = tl.filter((l) => c.taught[l.id]).length;
+      const p = ppwOf(c) || ppw, exp = curT && weeksIn ? tl.filter((l) => plan[l.id].end <= weeksIn * p).length : null;
+      return { n: tl.length, tc, exp, behind: exp != null ? Math.max(0, exp - tc) : null }; };
+    const srcTxt = (s) => !s ? "" : s.startsWith("manual:") ? "سجّله المعلم " + s.slice(7) : s === "unlock" ? "فُتح للطلاب" : "عُرض في حصة مباشرة";
+    const sel = (name, opts, cur) => `<select data-q="${name}">${opts.map(([v, t]) => `<option value="${v}" ${String(v) === String(cur) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
+      <div class="controls no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        ${subs.length > 1 ? `<div class="chips">${subs.map((x) => `<a class="chip" href="${qs({ subject: x, year, track })}" aria-current="${x === subj}">${esc(sName(x))}</a>`).join("")}</div>` : ""}
+        <label>الصف ${sel("year", Array.from({ length: 12 }, (_, i) => [i + 1, "G" + (i + 1)]), year)}</label>
+        <label>المسار ${sel("track", [["native", "الناطقون"], ["non_native", "غير الناطقين"]], track)}</label></div>
+      <h2 style="margin:0 0 6px">🗺️ خريطة المنهج وخطة التسلسل: ${esc(sName(subj))} · G${year} · ${track === "native" ? "الناطقون" : "غير الناطقين"}</h2>
+      <p class="muted" style="margin:0 0 12px">الدروس بعناوين كتاب الوزارة وترتيبه، ونواتج كل درس، وعدد حصصه، والأسبوع المتوقع له بحساب ${ppw} ${ppw === 1 ? "حصة" : "حصص"} في الأسبوع${C.some((c) => ppwOf(c)) ? " (من جدول الفصل)" : " (افتراضيًّا؛ لا جدول مرفوع لهذا الصف)"}. وعلامة ✓ لكل فصل تعني أن الدرس دُرّس فيه.</p>
+      ${C.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>المعلم</th><th>حصص/أسبوع</th><th>دُرّس${curT ? ` (الفصل ${curT})` : ""}</th><th>المتوقع حتى اليوم</th><th>الحالة</th></tr></thead><tbody>
+        ${C.map((c) => { const s = covStat(c); return `<tr><td><b>${esc(c.name)}</b></td><td>${esc((c.teachers || []).join("، ") || "—")}</td><td>${ppwOf(c) || "—"}</td><td>${s.tc} من ${s.n}</td><td>${s.exp != null ? s.exp : "—"}</td>
+          <td>${s.exp == null ? '<span class="pill">حدّد بداية الفصل الدراسي</span>' : s.behind ? `<span class="pill bad">متأخر ${s.behind === 1 ? "درسًا واحدًا" : s.behind === 2 ? "درسين" : s.behind + (s.behind <= 10 ? " دروس" : " درسًا")}</span>` : '<span class="pill ok">✓ في موعده</span>'}</td></tr>`; }).join("")}
+        </tbody></table></div>` : `<div class="gate-in"><strong>لا فصول على المنصة لهذا الصف والمسار</strong><span>الخريطة تظهر كاملة، والتغطية تحتاج فصلًا.</span></div>`}
+      ${terms.map((T) => `<h3 style="margin:22px 0 8px">الفصل الدراسي ${T.t}${starts[T.t - 1] ? ` <span class="muted" style="font-weight:400">· يبدأ <span dir="ltr">${esc(starts[T.t - 1])}</span></span>` : ""}</h3>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الوحدة</th><th>الدرس</th><th>النواتج</th><th>الحصص</th><th>الأسبوع</th>${C.map((c) => `<th>${esc(c.name)}</th>`).join("")}</tr></thead><tbody>
+        ${T.units.map((u) => u.lessons.map((l, i) => `<tr>${i === 0 ? `<td rowspan="${u.lessons.length}"><b>${esc(u.title)}</b></td>` : ""}<td><a href="#/lesson/${esc(l.code)}">${esc(l.title)}</a></td>
+          <td dir="ltr" style="font-size:.8rem">${(l.outcomes || []).map(esc).join(" · ") || "—"}</td><td>${l.periods || 1}</td><td dir="ltr">${plan[l.id].from === plan[l.id].to ? plan[l.id].from : plan[l.id].from + "–" + plan[l.id].to}</td>
+          ${C.map((c) => { const s = c.taught[l.id]; return `<td><button class="btn btn-small ${s ? "btn-primary" : "btn-ghost"} dl-tg" data-c="${c.id}" data-l="${l.id}" data-on="${s ? 1 : 0}" title="${esc(srcTxt(s))}${s && !String(s).startsWith("manual:") ? " (اضغط لتسجيله يدويًّا)" : ""}">${s ? "✓" : "·"}</button></td>`; }).join("")}</tr>`).join("")).join("")}
+        </tbody></table></div>`).join("") || '<div class="empty"><strong>لا دروس منشورة لهذا الصف والمسار في هذه المادة</strong></div>'}
+      <p class="no-print" style="margin:14px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      <details class="no-print" ${starts.length ? "" : "open"}><summary><b>📅 بدايات الفصول الدراسية</b></summary>
+        <p class="muted">لحساب «المتوقع حتى اليوم». الحساب بالأسابيع المنقضية ولا يطرح الإجازات، فراجعه بعين المعلم.</p>
+        ${[1, 2, 3].map((t) => `<label style="margin-inline-end:12px">الفصل ${t} <input type="date" class="dl-ts" value="${esc(starts[t - 1] || "")}"></label>`).join("")}
+        <button class="btn btn-primary btn-small" id="dlTs">احفظ</button></details>
+    </div></section>`);
+    document.querySelectorAll("select[data-q]").forEach((s) => s.onchange = () => { const o = { subject: subj, year, track }; o[s.dataset.q] = s.value; location.hash = qs(o); });
+    document.getElementById("dlPrint").onclick = () => window.print();
+    document.getElementById("dlTs").onclick = async () => { const v = [...document.querySelectorAll(".dl-ts")].map((i) => i.value || null);
+      if (!v[0]) { toast("اكتب بداية الفصل الأول على الأقل."); return; }
+      const { error: e } = await sb.rpc("dept_terms_set", { p_school: school, p_starts: v.filter(Boolean) }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } toast("حُفظ."); route(); };
+    document.querySelectorAll(".dl-tg").forEach((b) => b.onclick = async () => {
+      const c = C.find((x) => x.id === b.dataset.c), s = c && c.taught[b.dataset.l], manual = s && String(s).startsWith("manual:");
+      const on = !manual; // غير المسجّل يدويًّا يُسجَّل، والمسجّل يدويًّا يُلغى
+      const { error: e } = await sb.rpc("lesson_taught_set", { p_class: b.dataset.c, p_lesson: b.dataset.l, p_on: on, p_date: null });
+      if (e) { toast("تعذّر التسجيل: " + e.message); return; }
+      if (on) c.taught[b.dataset.l] = "manual:" + today; else delete c.taught[b.dataset.l];
+      route(); });
+  }
+  // الدقائق الأسبوعية لفصل: حصص كل أسبوع كاملة، وحصص A وB بنصفها؛ ودقائق الحصة من وقتها أو من جدول الجرس، وإلا من «مدة الحصة» الافتراضية
+  function dlWeekly(c, ab, pmin) {
+    let sure = 0, est = 0, unk = 0, n = 0;
+    (c.slots || []).forEach((s) => { const f = s.week === "*" || !ab ? 1 : 0.5; n += f;
+      if (s.min > 0) sure += s.min * f; else if (pmin) est += pmin * f; else unk += f; });
+    return { min: Math.round(sure + est), est: est > 0, unk, periods: n };
+  }
+  async function dlTime(params, school, head, qs) {
+    const { data: D, error } = await sb.rpc("dept_time", { p_school: school });
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الصفحة</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const sName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
+    const C = D.classes || [];
+    const subs = [...new Set([...C.map((c) => c.subject_id), ...(D.mode === "hod" ? D.subjects : [])])].filter((x) => [1, 2, 3, 5].includes(x)).sort();
+    const want = Number(params.get("subject") || 0), subj = subs.includes(want) ? want : (subs[0] || 1);
+    const minOf = (sid, tr, y) => { const r = (D.mins || []).find((m) => m.subject_id === sid && m.track === tr && m.year === y); return r ? r.minutes : null; };
+    const trName = (t) => t === "native" ? "الناطقون" : t === "non_native" ? "غير الناطقين" : String(t || "").toUpperCase();
+    const rows = C.filter((c) => c.subject_id === subj).map((c) => {
+      const w = dlWeekly(c, D.ab, D.period_min), req = ["native", "non_native"].includes(c.track) ? minOf(subj, c.track, c.year) : null;
+      const st = !c.slots.length ? "none" : req == null ? "nomin" : w.unk ? "unk" : w.min >= req ? "ok" : "low";
+      return { c, w, req, st }; });
+    const cnt = (k) => rows.filter((r) => r.st === k).length;
+    const pill = (r) => ({ ok: '<span class="pill ok">✓ مطابق</span>', low: `<span class="pill bad">✗ ينقص ${r.req - r.w.min} دقيقة</span>`, none: '<span class="pill">لا حصص في الجداول</span>',
+      nomin: '<span class="pill">الحدّ غير محدّد</span>', unk: '<span class="pill">وقت الحصص غير معروف</span>' })[r.st];
+    const years = Array.from({ length: 12 }, (_, i) => i + 1), tracks = ["native", "non_native"];
+    const sug = DL_SUGGEST[subj];
+    h(head(D.school_name ? ` · ${esc(D.school_name)}` : "") + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
+      ${subs.length > 1 ? `<div class="chips no-print" style="margin-bottom:12px">${subs.map((x) => `<a class="chip" href="${qs({ subject: x })}" aria-current="${x === subj}">${esc(sName(x))}</a>`).join("")}</div>` : ""}
+      <h2 style="margin:0 0 6px">⏱️ الزمن الأسبوعي: ${esc(sName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">يطلب المفتشون التأكد من أن كل صف وكل مجموعة (الناطقون وغير الناطقين) يأخذ الحد الأدنى من الدقائق أسبوعيًّا. الحساب من جداول المعلمين المرفوعة على المنصة${D.ab ? "، وحصص أسبوعي A وB تُحسب بمتوسطهما" : ""}.</p>
+      <div class="kpis"><div><b>${rows.length}</b><span>فصلًا</span></div><div><b>${cnt("ok")}</b><span>مطابق</span></div><div><b>${cnt("low")}</b><span>دون الحد</span></div><div><b>${cnt("none")}</b><span>بلا حصص في الجداول</span></div><div><b>${cnt("nomin") + cnt("unk")}</b><span>ينقصه حدّ أو وقت</span></div></div>
+      ${D.unlinked ? `<div class="gate-in no-print" style="margin:14px 0"><strong>حصص في جداول المعلمين غير مربوطة بفصل: ${D.unlinked}</strong><span>لا تُحسب حتى تُربط. <a href="#/dept-timetable">اربطها من جداول القسم</a></span></div>` : ""}
+      <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>الفصل</th><th>المسار</th><th>المعلم</th><th>حصص/أسبوع</th><th>الدقائق</th><th>الحد الأدنى</th><th>الحالة</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td><b>${esc(r.c.name)}</b> <span class="muted" dir="ltr">G${r.c.year}</span></td><td>${esc(trName(r.c.track))}</td><td>${esc((r.c.teachers || []).join("، ") || "—")}</td>
+        <td>${r.w.periods || 0}</td><td>${r.c.slots.length ? (r.w.unk ? '<span title="حصص بلا وقت في الجدول ولا جرس؛ حدّد مدة الحصة الافتراضية">؟</span>' : "") + (r.w.unk && !r.w.min ? "" : r.w.min) + (r.w.est ? ' <span class="muted" title="بعض الحصص بلا وقت، فحُسبت بمدة الحصة الافتراضية">~</span>' : "") : "—"}</td><td>${r.req != null ? r.req : "—"}</td><td>${pill(r)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">لا فصول لهذه المادة.</td></tr>'}
+      </tbody></table></div>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      <details class="no-print" style="margin-top:18px" ${(D.mins || []).some((m) => m.subject_id === subj) ? "" : "open"}><summary><b>⚙️ الحد الأدنى لكل صف (بالدقائق في الأسبوع)</b></summary>
+        <p class="muted">اكتب الحد الذي تفرضه جهتك (ADEK أو KHDA أو الوزارة). الخانة الفارغة تعني أن الحد غير محدّد لذلك الصف. «الصف» هنا صف الوزارة (Grade).</p>
+        ${sug ? `<p class="muted"><button class="btn btn-ghost btn-small" id="dlSug">املأ الفارغ بأرقام مقترحة</button> الأرقام المقترحة نقلتها سياسة مدرسة في دبي عن جدول KHDA، وليست من وثيقة رسمية مباشرة؛ راجعها على جدول جهتك قبل اعتمادها.</p>` : ""}
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>المسار</th>${years.map((y) => `<th dir="ltr">G${y}</th>`).join("")}</tr></thead><tbody>
+        ${tracks.map((t) => `<tr><td>${trName(t)}</td>${years.map((y) => `<td><input type="number" min="0" max="1000" step="5" class="dl-min" data-t="${t}" data-y="${y}" value="${minOf(subj, t, y) ?? ""}" style="width:64px"></td>`).join("")}</tr>`).join("")}
+        </tbody></table></div>
+        <p style="margin:10px 0">مدة الحصة الافتراضية (للحصص التي لا وقت لها في الجدول ولا جرس): <input type="number" id="dlPmin" min="10" max="120" value="${D.period_min ?? ""}" style="width:70px"> دقيقة</p>
+        <button class="btn btn-primary btn-small" id="dlSave">احفظ</button></details>
+    </div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    const sb2 = document.getElementById("dlSug");
+    if (sb2) sb2.onclick = () => { document.querySelectorAll(".dl-min").forEach((i) => { const v = ((sug[i.dataset.t] || {})[i.dataset.y]); if (!i.value && v) i.value = v; }); toast("مُلئت الخانات الفارغة. راجعها ثم احفظ."); };
+    document.getElementById("dlSave").onclick = async () => {
+      const rowsIn = [...document.querySelectorAll(".dl-min")].map((i) => ({ subject_id: subj, track: i.dataset.t, year: Number(i.dataset.y), minutes: i.value === "" ? null : Number(i.value) }));
+      if (rowsIn.some((r) => r.minutes != null && (r.minutes < 0 || r.minutes > 1000))) { toast("الدقائق بين 0 و1000."); return; }
+      const pm = document.getElementById("dlPmin").value;
+      if (pm !== "" && (pm < 10 || pm > 120)) { toast("مدة الحصة بين 10 و120 دقيقة."); return; }
+      const { error: e } = await sb.rpc("dept_time_set", { p_school: school, p_rows: rowsIn, p_period_min: pm === "" ? null : Number(pm) });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; }
+      toast("حُفظ."); route(); };
+  }
+
+  /* ---------- الأدوار القيادية للمعلمين: الإسناد والإجراءات وسجل المتابعة ---------- */
+  const LEAD_KINDS = [["grade", "منسّق صف أو مرحلة"], ["nid", "مسؤول الهوية الوطنية"], ["data", "مسؤول التقييم وتحليل البيانات"], ["sen", "مسؤول الدمج وأصحاب الهمم"],
+    ["gt", "مسؤول الموهوبين والمتفوقين"], ["read", "مسؤول القراءة والعربية الفصيحة"], ["act", "مسؤول الأنشطة والمسابقات"], ["pd", "مسؤول التطوير المهني"],
+    ["mentor", "مرشد المعلمين الجدد"], ["moder", "مسؤول معايرة التصحيح"], ["curr", "مسؤول خرائط المنهج والتخطيط"], ["other", "دور آخر"]];
+  const LEAD_ST = { todo: "لم يبدأ", doing: "جارٍ", done: "منجز" };
+  const leadToday = () => new Date(Date.now() + 4 * 36e5).toISOString().slice(0, 10);
+  const leadPct = (r) => r.actions.length ? Math.round(r.actions.reduce((a, x) => a + (x.status === "done" ? 100 : x.progress || 0), 0) / r.actions.length) : 0;
+  const leadLate = (x) => x.status !== "done" && x.due && x.due < leadToday();
+  const leadLast = (r) => (r.logs[0] && r.logs[0].on_date) || null;
+  async function leadRender(box, school, asManager) {
+    const { data: D, error } = await sb.rpc("lead_list", { p_school: school });
+    if (error || !D) { box.innerHTML = `<div class="empty"><strong>تعذّر فتح الأدوار القيادية</strong>${esc(error ? error.message : "")}</div>`; return; }
+    const me = D.me, sName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
+    const R = (D.roles || []).filter((r) => asManager ? r.manage : r.teacher === me);
+    const act = R.filter((r) => r.status === "active"), A = act.flatMap((r) => r.actions);
+    const stale = act.filter((r) => { const l = leadLast(r); return !l || (Date.parse(leadToday()) - Date.parse(l)) / 864e5 > 14; });
+    const kindName = (k) => (LEAD_KINDS.find((x) => x[0] === k) || [0, ""])[1];
+    const card = (r) => { const pct = leadPct(r), mine = r.teacher === me, canAct = r.manage || mine;
+      return `<article class="lead-card ${r.status === "ended" ? "ended" : ""}" data-r="${r.id}">
+        <header><div><h3>🎖️ ${esc(r.title)}</h3><p class="muted small">${asManager ? `<b>${esc(r.teacher_name || "")}</b> · ` : ""}${esc(kindName(r.kind))}${r.subject_id ? " · " + esc(sName(r.subject_id)) : ""}${r.starts || r.ends ? ` · <span dir="ltr">${esc(r.starts || "…")} → ${esc(r.ends || "…")}</span>` : ""}${r.status === "ended" ? " · <b>منتهٍ</b>" : ""}</p></div>
+          <div class="lead-pct" title="متوسط تقدّم الإجراءات"><b>${pct}%</b><span class="mini-bar" style="display:block;width:110px"><i style="width:${pct}%"></i></span></div></header>
+        ${r.scope ? `<p class="small"><b>النطاق:</b> ${esc(r.scope)}</p>` : ""}${r.goals ? `<p class="small" style="white-space:pre-line"><b>المسؤوليات والأهداف:</b> ${esc(r.goals)}</p>` : ""}
+        <div class="table-wrap"><table class="admin-table lead-acts"><thead><tr><th>الإجراء</th><th>مؤشر النجاح</th><th>الموعد</th><th>الحالة</th><th>التقدّم</th><th class="no-print"></th></tr></thead><tbody>
+        ${r.actions.map((x) => `<tr class="${leadLate(x) ? "late" : ""}"><td>${esc(x.title)}</td><td class="small">${esc(x.success || "—")}</td><td dir="ltr">${esc(x.due || "—")}${leadLate(x) ? ' <span class="pill bad">متأخر</span>' : ""}</td>
+          <td>${canAct && r.status === "active" ? `<select class="lead-st" data-a="${x.id}">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${x.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>` : esc(LEAD_ST[x.status])}</td>
+          <td>${canAct && r.status === "active" && x.status !== "done" ? `<input type="range" class="lead-pg" data-a="${x.id}" min="0" max="100" step="10" value="${x.progress}"> <span>${x.progress}%</span>` : `${x.status === "done" ? 100 : x.progress}%`}</td>
+          <td class="no-print">${r.manage || (mine && x.created_by === me) ? `<button class="btn btn-ghost btn-small lead-adel" data-a="${x.id}" title="حذف">✕</button>` : ""}</td></tr>`).join("") || '<tr><td colspan="6" class="muted">لا إجراءات بعد.</td></tr>'}
+        </tbody></table></div>
+        ${canAct && r.status === "active" ? `<details class="no-print"><summary>➕ إجراء جديد</summary><div class="lead-form">
+          <input type="text" class="la-t" maxlength="300" placeholder="ما الذي سيُنفَّذ؟"><input type="text" class="la-s" maxlength="300" placeholder="مؤشر النجاح (كيف نعرف أنه تحقق؟)">
+          <label class="small">الموعد <input type="date" class="la-d"></label><button class="btn btn-primary btn-small lead-aadd">أضف</button></div></details>` : ""}
+        <h4 style="margin:14px 0 6px">📒 سجل المتابعة</h4>
+        <ol class="lead-log">${r.logs.map((l) => `<li class="${l.kind}"><span class="muted small" dir="ltr">${esc(l.on_date)}</span> <b>${l.kind === "review" ? "ملاحظة " : ""}${esc(l.author_name || "")}</b>${l.action_id ? ` <span class="muted small">· ${esc((r.actions.find((x) => x.id === l.action_id) || {}).title || "")}</span>` : ""}
+          <div style="white-space:pre-line">${esc(l.body)}</div>${l.impact ? `<div class="small"><b>الأثر:</b> ${esc(l.impact)}</div>` : ""}</li>`).join("") || '<li class="muted">لا تحديثات بعد.</li>'}</ol>
+        ${canAct ? `<details class="no-print"><summary>✍️ ${mine ? "أضف ما أنجزته" : "أضف ملاحظة أو توجيهًا"}</summary><div class="lead-form">
+          <select class="ll-a"><option value="">— عن الدور كله —</option>${r.actions.map((x) => `<option value="${x.id}">${esc(x.title)}</option>`).join("")}</select>
+          <textarea class="ll-b" rows="3" maxlength="3000" placeholder="${mine ? "ماذا نُفّذ؟ ومع من؟" : "ملاحظتك أو توجيهك للمعلم"}"></textarea>
+          ${mine ? '<input type="text" class="ll-i" maxlength="500" placeholder="الأثر (اختياري): ماذا تغيّر عند الطلاب أو المعلمين؟">' : ""}
+          <button class="btn btn-primary btn-small lead-ladd">أضف</button></div></details>` : ""}
+        ${r.manage ? `<p class="no-print" style="margin:10px 0 0"><button class="btn btn-ghost btn-small lead-edit">✏️ تعديل الدور</button> <button class="btn btn-ghost btn-small lead-end">${r.status === "active" ? "⏹ إنهاء الدور" : "↺ إعادة تفعيله"}</button> <button class="btn btn-ghost btn-small lead-del">🗑 حذف</button></p>` : ""}
+      </article>`; };
+    box.innerHTML = `${asManager ? `<p class="muted" style="margin:0 0 10px">أسند إلى المعلمين أدوارًا قيادية في القسم، ولكل دور إجراءات بمواعيد ومؤشرات نجاح. المعلم يحدّث تقدّمه ويسجّل ما أنجزه وأثره، وأنت تتابع وتضيف ملاحظاتك. هذا السجل دليل على «توزيع القيادة» الذي يسأل عنه المفتشون في معيار القيادة والإدارة.</p>
+        <div class="kpis"><div><b>${act.length}</b><span>دورًا نشطًا</span></div><div><b>${A.length ? Math.round(A.filter((x) => x.status === "done").length / A.length * 100) : 0}%</b><span>من الإجراءات منجز</span></div><div><b>${A.filter(leadLate).length}</b><span>إجراء متأخر</span></div><div><b>${stale.length}</b><span>دور بلا تحديث منذ أسبوعين</span></div></div>
+        <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="leadNew">➕ إسناد دور قيادي</button> <button class="btn btn-ghost btn-small" id="leadPrint">🖨️ اطبع / PDF</button></p>
+        ${act.length ? `<div class="table-wrap" style="margin-bottom:16px"><table class="admin-table"><thead><tr><th>المعلم</th><th>الدور</th><th>الإجراءات</th><th>التقدّم</th><th>متأخر</th><th>آخر تحديث</th></tr></thead><tbody>
+          ${act.map((r) => `<tr><td>${esc(r.teacher_name || "")}</td><td><a href="#lead-${r.id}" data-jump="${r.id}">${esc(r.title)}</a></td><td>${r.actions.filter((x) => x.status === "done").length} من ${r.actions.length}</td>
+            <td><span class="mini-bar" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${leadPct(r)}%"></i></span> ${leadPct(r)}%</td><td>${r.actions.filter(leadLate).length || "—"}</td>
+            <td dir="ltr">${esc(leadLast(r) || "—")}${stale.includes(r) ? ' <span class="pill warn">⏳</span>' : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}` : ""}
+      ${R.map(card).join("") || `<div class="empty"><strong>${asManager ? "لم تُسند أدوار قيادية بعد" : "لا أدوار قيادية مسندة إليك"}</strong>${asManager ? "ابدأ بـ«إسناد دور قيادي»." : "يسندها رئيس القسم أو إدارة المدرسة."}</div>`}`;
+    const reload = () => leadRender(box, school, asManager);
+    const call = async (fn, args, ok) => { const { error: e } = await sb.rpc(fn, args); if (e) { toast("تعذّر الحفظ: " + e.message); return false; } if (ok) toast(ok); reload(); return true; };
+    const roleOf = (el) => R.find((r) => r.id === el.closest(".lead-card").dataset.r);
+    const actOf = (r, id) => r.actions.find((x) => x.id === id);
+    const saveAct = (r, x, o) => call("lead_action_save", { p_id: x.id, p_role: r.id, p_title: x.title, p_success: x.success, p_due: x.due, p_status: o.status || x.status, p_progress: o.progress ?? x.progress });
+    box.querySelectorAll(".lead-st").forEach((s) => s.onchange = () => { const r = roleOf(s); saveAct(r, actOf(r, s.dataset.a), { status: s.value, progress: s.value === "todo" ? 0 : undefined }); });
+    box.querySelectorAll(".lead-pg").forEach((s) => { s.oninput = () => { s.nextElementSibling.textContent = s.value + "%"; };
+      s.onchange = () => { const r = roleOf(s), v = Number(s.value); saveAct(r, actOf(r, s.dataset.a), { progress: v, status: v >= 100 ? "done" : v > 0 ? "doing" : "todo" }); }; });
+    box.querySelectorAll(".lead-adel").forEach((b) => b.onclick = () => { if (confirm("حذف هذا الإجراء؟")) call("lead_action_del", { p_id: b.dataset.a }, "حُذف."); });
+    box.querySelectorAll(".lead-aadd").forEach((b) => b.onclick = () => { const f = b.closest(".lead-form"), r = roleOf(b), t = f.querySelector(".la-t").value.trim();
+      if (t.length < 2) { toast("اكتب الإجراء."); return; }
+      call("lead_action_save", { p_id: null, p_role: r.id, p_title: t, p_success: f.querySelector(".la-s").value.trim() || null, p_due: f.querySelector(".la-d").value || null, p_status: "todo", p_progress: 0 }, "أُضيف الإجراء."); });
+    box.querySelectorAll(".lead-ladd").forEach((b) => b.onclick = () => { const f = b.closest(".lead-form"), r = roleOf(b), t = f.querySelector(".ll-b").value.trim();
+      if (t.length < 2) { toast("اكتب ما تريد تسجيله."); return; }
+      call("lead_log_add", { p_role: r.id, p_action: f.querySelector(".ll-a").value || null, p_body: t, p_impact: (f.querySelector(".ll-i") || {}).value || null, p_on: null }, "سُجّل."); });
+    box.querySelectorAll(".lead-del").forEach((b) => b.onclick = () => { const r = roleOf(b); if (confirm(`حذف الدور «${r.title}» بكل إجراءاته وسجله؟ لا يمكن التراجع.`)) call("lead_role_del", { p_id: r.id }, "حُذف الدور."); });
+    box.querySelectorAll(".lead-end").forEach((b) => b.onclick = () => { const r = roleOf(b); leadSaveRole(school, r, { status: r.status === "active" ? "ended" : "active" }).then((ok) => ok && reload()); });
+    box.querySelectorAll(".lead-edit").forEach((b) => b.onclick = () => leadDlg(school, D, roleOf(b), reload));
+    box.querySelectorAll("[data-jump]").forEach((a) => a.onclick = (e) => { e.preventDefault(); const el = box.querySelector(`.lead-card[data-r="${a.dataset.jump}"]`); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    const nb = box.querySelector("#leadNew"); if (nb) nb.onclick = () => leadDlg(school, D, null, reload);
+    const pb = box.querySelector("#leadPrint"); if (pb) pb.onclick = () => window.print();
+  }
+  async function leadSaveRole(school, r, o) {
+    const v = Object.assign({ teacher: r.teacher, subject_id: r.subject_id, kind: r.kind, title: r.title, scope: r.scope, goals: r.goals, starts: r.starts, ends: r.ends, status: r.status }, o);
+    const { error } = await sb.rpc("lead_role_save", { p_id: r.id || null, p_school: school, p_teacher: v.teacher, p_subject: v.subject_id || null, p_kind: v.kind, p_title: v.title,
+      p_scope: v.scope || null, p_goals: v.goals || null, p_starts: v.starts || null, p_ends: v.ends || null, p_status: v.status || "active" });
+    if (error) { toast(error.message === "subject_required" ? "اختر مادة من مواد قسمك." : error.message === "bad_teacher" ? "اختر معلمًا من المدرسة." : "تعذّر الحفظ: " + error.message); return false; }
+    toast("حُفظ."); return true;
+  }
+  function leadDlg(school, D, r, done) {
+    let d = document.getElementById("leadDlg"); if (!d) { d = document.createElement("dialog"); d.id = "leadDlg"; d.className = "tt-dlg"; document.body.appendChild(d); }
+    const subs = D.mode === "hod" ? D.hod_subjects : [1, 2, 3, 5], x = r || { subject_id: subs[0], kind: "nid", status: "active" };
+    const sName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
+    d.innerHTML = `<h2 style="font-size:1.15rem">🎖️ ${r ? "تعديل الدور القيادي" : "إسناد دور قيادي"}</h2>
+      <div class="lead-form">
+      <label class="small">المعلم <select id="ldT">${(D.teachers || []).map((t) => `<option value="${t.id}" ${x.teacher === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>
+      <label class="small">المادة <select id="ldS">${D.mode !== "hod" ? `<option value="">— المدرسة كلها —</option>` : ""}${subs.map((s) => `<option value="${s}" ${x.subject_id === s ? "selected" : ""}>${esc(sName(s))}</option>`).join("")}</select></label>
+      <label class="small">نوع الدور <select id="ldK">${LEAD_KINDS.map((k) => `<option value="${k[0]}" ${x.kind === k[0] ? "selected" : ""}>${k[1]}</option>`).join("")}</select></label>
+      <label class="small">اسم الدور <input type="text" id="ldN" maxlength="120" value="${esc(x.title || (LEAD_KINDS.find((k) => k[0] === x.kind) || [0, ""])[1])}"></label>
+      <label class="small">النطاق (صفوف، مسار، فريق…) <input type="text" id="ldC" maxlength="300" value="${esc(x.scope || "")}"></label>
+      <label class="small">المسؤوليات والأهداف <textarea id="ldG" rows="4" maxlength="3000">${esc(x.goals || "")}</textarea></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">من <input type="date" id="ldA" value="${esc(x.starts || "")}"></label><label class="small">إلى <input type="date" id="ldB" value="${esc(x.ends || "")}"></label></div>
+      </div><p style="margin-top:12px"><button class="btn btn-primary btn-small" id="ldSave">احفظ</button> <button class="btn btn-ghost btn-small" id="ldX">إلغاء</button></p>
+      ${r ? "" : '<p class="muted small">يصل المعلمَ إشعار بالدور، ثم أضف للدور إجراءات بمواعيد ومؤشرات نجاح (أنت أو المعلم).</p>'}`;
+    const k = d.querySelector("#ldK"), n = d.querySelector("#ldN");
+    k.onchange = () => { const prev = LEAD_KINDS.map((z) => z[1]); if (!n.value || prev.includes(n.value)) n.value = k.value === "other" ? "" : (LEAD_KINDS.find((z) => z[0] === k.value) || [0, ""])[1]; };
+    d.querySelector("#ldX").onclick = () => d.close();
+    d.querySelector("#ldSave").onclick = async () => {
+      if (n.value.trim().length < 2) { toast("اكتب اسم الدور."); return; }
+      const ok = await leadSaveRole(school, r || {}, { teacher: d.querySelector("#ldT").value, subject_id: Number(d.querySelector("#ldS").value) || null, kind: k.value, title: n.value.trim(),
+        scope: d.querySelector("#ldC").value.trim(), goals: d.querySelector("#ldG").value.trim(), starts: d.querySelector("#ldA").value, ends: d.querySelector("#ldB").value, status: x.status || "active" });
+      if (ok) { d.close(); done(); } };
+    d.showModal();
+  }
+  async function pageMyLead() {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين.</div>'); return; }
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> ← أدواري القيادية</div><h1>🎖️ أدواري القيادية</h1>
+      <p class="muted" style="margin:0">الأدوار التي أسندها إليك رئيس القسم أو إدارة المدرسة: حدّث تقدّم كل إجراء، وسجّل ما أنجزته وأثره، واقرأ ملاحظات رئيس القسم.</p></div></section>
+      <section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`);
+    return leadRender(document.getElementById("leadBox"), state.profile.school_id, false);
+  }
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
     setNav("teacher");
@@ -28100,6 +28409,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "progress-report") return pageProgressReport(params);
       if (p0 === "rubric") return pageRubric(params);
       if (p0 === "overview") return pageOverview(params);
+      if (p0 === "dept-lead") return pageDeptLead(params);
+      if (p0 === "my-lead") return pageMyLead();
       if (p0 === "archive") return pageArchive(params);
       if (p0 === "benchmarks") return pageBenchmarks(params);
       if (p0 === "bench-report" && parts[1]) return pageBenchReport(parts[1], params).then(() => benchAppend(parts[1], params, false));
