@@ -3908,17 +3908,17 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 @media print{.lead-card{break-inside:avoid}}
 
 /* v245 — عجلة الميزات شارةً على ركن صورة كل جمهور (أسفل يمين اللقطة) */
-.hx-shot{position:relative}
-.hx-panel{padding-bottom:60px}
-.hxw{position:absolute;bottom:-40px;inset-inline-start:-92px;width:216px;height:216px;z-index:2;filter:drop-shadow(0 14px 22px rgba(16,42,76,.18))}
+.hx-shot{position:relative;margin-bottom:166px}
+.hx-panel{padding-bottom:40px}
+.hxw{position:absolute;bottom:-186px;inset-inline-start:-40px;width:236px;height:236px;z-index:2;filter:drop-shadow(0 14px 22px rgba(16,42,76,.18))}
 .hxw svg{display:block;width:100%;height:100%;overflow:visible}
 .hxw-ring{transform-box:view-box;transform-origin:center;animation:hxwSpin 48s linear infinite}
 .hxw-l{transform-box:fill-box;transform-origin:center;animation:hxwSpin 48s linear infinite reverse}
-.hxw text{font-family:inherit;font-size:11px;font-weight:700;fill:#102A4C}
+.hxw text{font-family:inherit;font-size:13.5px;font-weight:800;fill:#102A4C}
 .hxw:hover .hxw-ring,.hxw:hover .hxw-l{animation-play-state:paused}
 @keyframes hxwSpin{to{transform:rotate(360deg)}}
-@media(max-width:1100px){.hxw{width:180px;height:180px;inset-inline-start:-46px}}
-@media(max-width:860px){.hxw{position:relative;bottom:auto;inset-inline-start:auto;margin:10px auto 0;width:220px;height:220px}.hx-panel{padding-bottom:26px}}
+@media(max-width:1100px){.hx-shot{margin-bottom:144px}.hxw{width:210px;height:210px;bottom:-164px;inset-inline-start:-24px}}
+@media(max-width:860px){.hxw{position:relative;bottom:auto;inset-inline-start:auto;margin:10px auto 0;width:240px;height:240px}.hx-shot{margin-bottom:0}.hx-panel{padding-bottom:26px}}
 @media (prefers-reduced-motion: reduce){.hxw-ring,.hxw-l{animation:none}}
 .print-only{display:none}
 @media print{.print-only{display:inline}.dl-pack textarea{display:none}}
@@ -3936,6 +3936,16 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .rm-rules ol{display:grid;gap:10px;padding-inline-start:22px}.rm-rules li p{margin:0;font-weight:600}.rm-rules summary{cursor:pointer}
 @media(max-width:600px){.rm-grid{grid-template-columns:repeat(6,1fr)}}
 .rm-grid10{grid-template-columns:repeat(10,1fr);max-width:560px}
+.dl-pick{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 8px}
+.dl-srow{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:center;margin:4px 0}
+.dl-dlg{max-width:min(860px,96vw)}
+.sf-std header{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sf-std textarea{width:100%;font:inherit}
+.sv-list{display:grid;gap:14px;padding-inline-start:20px}
+.sv-lik{display:flex;flex-wrap:wrap;gap:8px}.sv-lik label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.sv-lik label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}.sv-lik input{position:absolute;opacity:0}
+@media print{.sf-std textarea,.sf-std select{display:none}}
+.dl-tabs{display:flex;flex-wrap:wrap;gap:2px 6px;position:relative;z-index:1}.dl-tabs .term-tab{white-space:nowrap;padding:8px 10px;font-size:.92rem}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11361,10 +11371,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         const [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), [x2, y2] = P(a1, r), [x3, y3] = P(a0, r);
         defs += `<radialGradient id="hxw${i}" cx="${C}" cy="${C}" r="${R}" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
         segs += `<path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="url(#hxw${i})"/>`;
-        const [lx, ly] = P(m, (R + r) / 2 + 2);
+        const [lx, ly] = P(m, (R + r) / 2 + 3);
         lbl += `<g class="hxw-l"><rect x="${(lx - 30).toFixed(1)}" y="${(ly - 25).toFixed(1)}" width="60" height="50" fill="none"/>
-          <g transform="translate(${(lx - 8).toFixed(1)} ${(ly - (t2 ? 24 : 18)).toFixed(1)}) scale(.67)" fill="none" stroke="#102A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</g>
-          <text x="${lx}" y="${(ly + (t2 ? 3 : 8)).toFixed(1)}" text-anchor="middle">${t1}</text>${t2 ? `<text x="${lx}" y="${(ly + 15).toFixed(1)}" text-anchor="middle">${t2}</text>` : ""}</g>`;
+          <g transform="translate(${(lx - 8.5).toFixed(1)} ${(ly - (t2 ? 29 : 21)).toFixed(1)}) scale(.71)" fill="none" stroke="#102A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</g>
+          <text x="${lx}" y="${(ly + (t2 ? 2 : 9)).toFixed(1)}" text-anchor="middle">${t1}</text>${t2 ? `<text x="${lx}" y="${(ly + 17).toFixed(1)}" text-anchor="middle">${t2}</text>` : ""}</g>`;
       });
       return `<div class="hxw" aria-hidden="true"><svg viewBox="0 0 240 240"><defs>${defs}<filter id="hxwSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#102A4C" flood-opacity=".28"/></filter></defs>
         <g class="hxw-ring" filter="url(#hxwSh)">${segs}<circle cx="${C}" cy="${C}" r="${R - 1}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>${lbl}</g>
@@ -27666,7 +27676,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     1: { native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 }, non_native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 } },
     3: { native: { 2: 60, 3: 60, 4: 60, 5: 60, 6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 60 } }
   };
-  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"], ["data", "📈", "الدرجات مقابل المعيار"], ["pack", "🧳", "حقيبة التفتيش"]];
+  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"], ["data", "📈", "الدرجات مقابل المعيار"], ["walks", "🚶", "الجولات وفحص الأعمال"], ["moder", "⚖️", "معايرة التصحيح"], ["survey", "🗳️", "الاستبيانات"], ["sef", "🪞", "التقييم الذاتي وخطة التطوير"], ["pack", "🧳", "حقيبة التفتيش"]];
   async function pageDeptLead(params) {
     setNav("manage");
     if (!state.session) { location.hash = "#/login"; return; }
@@ -27676,11 +27686,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const qs = (o) => "#/dept-lead?" + new URLSearchParams(Object.assign({ tab, ...(params.get("school") ? { school } : {}) }, o)).toString();
     const head = (sub) => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a> ← عُدّة رئيس القسم</div>
         <h1>🧭 عُدّة رئيس القسم</h1><p class="muted" style="margin:0">أدلة التفتيش التي يطلبها المفتشون من القسم، من بيانات المنصة نفسها.${sub || ""}</p>
-        <div class="term-tabs" role="tablist" style="margin-top:12px">${DL_TABS.map((t) => `<a class="term-tab" role="tab" href="${qs({ tab: t[0] })}" aria-selected="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div></section>`;
+        <div class="term-tabs dl-tabs" role="tablist" style="margin-top:12px">${DL_TABS.map((t) => `<a class="term-tab" role="tab" href="${qs({ tab: t[0] })}" aria-selected="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div></section>`;
     loading();
     if (tab === "curr") return dlCurr(params, school, head, qs);
     if (tab === "data") return dlData(params, school, head, qs);
     if (tab === "pack") return dlPack(params, school, head, qs);
+    if (tab === "walks") return dlWalks(params, school, head, qs);
+    if (tab === "moder") return dlModer(params, school, head, qs);
+    if (tab === "survey") return dlSurveys(params, school, head, qs);
+    if (tab === "sef") return dlSef(params, school, head, qs);
     if (tab === "roles") { h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`); return leadRender(document.getElementById("leadBox"), school, true); }
     return dlTime(params, school, head, qs);
   }
@@ -27724,10 +27738,12 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     ["obs", "زيارات صفية وتغذية راجعة موثّقة", (P) => P.obs > 0, (P) => `تقارير المشاهدة في 120 يومًا: ${P.obs} (المعلمون المشاهَدون: ${P.obs_teachers} من ${P.teachers}) · المشاهدات التبادلية: ${P.peer}`, "#/dept-timetable"],
     ["data", "تحليل النتائج حسب المجموعة والصف، ومقارنة الداخلي بالخارجي", (P) => P.bench > 0, (P) => `محاولات الاختبار المعياري في 12 شهرًا: ${P.bench} · فصول لها سجل درجات: ${P.gradebook}`, "tab:data"],
     ["minutes", "محاضر اجتماعات القسم وقراراتها", (P) => P.minutes > 0, (P) => `المحاضر في 120 يومًا: ${P.minutes}`, "#/dept-timetable"],
-    ["moder", "عيّنات معايرة التصحيح بين المعلمين", (P) => P.moder > 0, (P) => `أعمال قُيّمت تقييمًا ثانيًا: ${P.moder}`, "#/bench-moderation"],
+    ["moder", "عيّنات معايرة التصحيح بين المعلمين", (P) => P.moder > 0 || P.cmoder > 0, (P) => `أوراق صفية بدرجتين: ${P.cmoder || 0} · أعمال المعيار بتقييم ثانٍ: ${P.moder}`, "tab:moder"],
     ["roles", "توزيع الأدوار القيادية ومتابعتها", (P) => P.roles > 0, (P) => `الأدوار النشطة: ${P.roles}`, "tab:roles"],
+    ["walks", "جولات تعلّم وفحص أعمال الطلاب", (P) => P.walks > 0 && P.scrutiny > 0, (P) => `جولات التعلّم في 120 يومًا: ${P.walks} · فحوص الأعمال: ${P.scrutiny}`, "tab:walks"],
+    ["survey", "آراء الطلاب وأولياء الأمور والمعلمين", (P) => P.surveys > 0, (P) => `استبيانات لها 5 إجابات فأكثر: ${P.surveys}`, "tab:survey"],
     ["incl", "خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية", null, (P) => `طلاب مصنّفون في فئات الدعم على المنصة: ${P.groups}`, ""],
-    ["sef", "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)", null, null, ""],
+    ["sef", "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)", (P) => P.sef >= 6 && P.sdp > 0, (P) => `معايير لها حكم: ${P.sef || 0} من 6 · أهداف خطة التطوير: ${P.sdp || 0}`, "tab:sef"],
     ["pd", "خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد", null, null, ""],
     ["lic", "موافقات تدريس المعلمين (KHDA أو ADEK أو الوزارة)", null, null, ""],
     ["nid", "أنشطة الهوية الوطنية واللغة العربية مع الصور والأثر", null, null, ""],
@@ -27762,6 +27778,315 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       for (const x of ch) { const { error: e } = await sb.rpc("dept_check_set", { p_school: school, p_subject: subj, p_item: x.k, p_done: x.done, p_note: x.note }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } }
       toast(ch.length ? "حُفظ." : "لا تغييرات."); if (ch.length) route(); };
   }
+  /* ---------- المرحلة الثانية: الجولات وفحص الأعمال، ومعايرة التصحيح، والاستبيانات، والتقييم الذاتي وخطة التطوير ---------- */
+  const DL_SCALE = [[1, "يحتاج تحسينًا"], [2, "مقبول"], [3, "جيد"], [4, "متميّز"]];
+  const DL_CRIT = {
+    walk: [["obj", "وضوح هدف التعلّم ومعايير النجاح"], ["eng", "انخراط الطلاب ومسؤوليتهم عن تعلّمهم"], ["diff", "تكييف التعليم للفئات (الدعم والتحدّي)"], ["q", "الأسئلة والحوار والتفكير الناقد"],
+      ["fus", "استخدام العربية الفصحى في الصف"], ["val", "ربط الدرس بالقيم والهوية الوطنية"], ["afl", "التقويم أثناء الدرس والتغذية الراجعة"]],
+    scrutiny: [["reg", "انتظام التصحيح ومواكبته لسياسة التقييم"], ["fb", "جودة التغذية الراجعة: ما أحسن فيه وكيف يتحسّن"], ["resp", "استجابة الطلاب للتغذية الراجعة"], ["pres", "العناية بالعمل وتنظيمه"],
+      ["plan", "اتساق العمل مع الخطة والمنهج"], ["chal", "مستوى التحدّي للمتفوقين والدعم للفئات"], ["prog", "ظهور التقدّم عبر الزمن في العمل"]] };
+  const DL_KIND = { walk: ["🚶", "جولة تعلّم"], scrutiny: ["📚", "فحص أعمال الطلاب"] };
+  const dlYear = () => { const d = new Date(Date.now() + 4 * 36e5), y = d.getUTCFullYear(); return d.getUTCMonth() >= 7 ? `${y}-${y + 1}` : `${y - 1}-${y}`; };
+  const dlGrp = { gt: "G&T", pod: "أصحاب الهمم", ha: "مرتفع التحصيل", eal: "EAL" };
+  const dlAvg = (xs) => { const v = xs.filter((x) => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
+  function dlDlg(id) { let d = document.getElementById(id); if (!d) { d = document.createElement("dialog"); d.id = id; d.className = "tt-dlg dl-dlg"; document.body.appendChild(d); } return d; }
+
+  async function dlWalks(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const { data: D, error } = await sb.rpc("dept_review_list", { p_school: school, p_subject: subj });
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الجولات</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const T = D.teachers || [], tn = (id) => (T.find((t) => t.id === id) || {}).name || "";
+    const R = D.reviews || [], since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
+    const crSum = (k) => DL_CRIT[k].map(([c, n]) => ({ c, n, a: dlAvg(R.filter((r) => r.kind === k && r.on_date >= since).map((r) => (r.ratings || {})[c] ?? null)) })).filter((x) => x.a != null);
+    const sumHtml = (k) => { const S = crSum(k); if (!S.length) return ""; const lo = S.reduce((a, b) => (b.a < a.a ? b : a)), hi = S.reduce((a, b) => (b.a > a.a ? b : a));
+      return `<p class="small"><b>${DL_KIND[k][0]} ${DL_KIND[k][1]} (آخر 120 يومًا):</b> الأقوى «${esc(hi.n)}» (${hi.a} من 4)، والأحوج إلى تطوير «${esc(lo.n)}» (${lo.a} من 4).</p>`; };
+    const card = (r) => `<article class="lead-card" data-r="${r.id}"><header><div><h3>${DL_KIND[r.kind][0]} ${DL_KIND[r.kind][1]}${r.focus ? `: ${esc(r.focus)}` : ""}</h3>
+        <p class="muted small"><span dir="ltr">${esc(r.on_date)}</span> · ${esc(r.author || "")}${(r.classes || []).length ? " · " + r.classes.map(esc).join("، ") : ""}${(r.teachers || []).length ? " · " + r.teachers.map(tn).map(esc).join("، ") : ""} · ${r.shared ? '<span class="pill ok">مُشارَك مع المعلمين</span>' : '<span class="pill">مسودة</span>'}</p></div></header>
+      <div class="table-wrap"><table class="admin-table"><tbody>${DL_CRIT[r.kind].map(([c, n]) => `<tr><td>${esc(n)}</td><td>${(r.ratings || {})[c] ? `<b>${r.ratings[c]}</b> · ${esc(DL_SCALE[r.ratings[c] - 1][1])}` : '<span class="muted">لم يُلاحظ</span>'}</td></tr>`).join("")}</tbody></table></div>
+      ${(r.sample || []).length ? `<p class="small"><b>العيّنة (${r.sample.length}):</b> ${r.sample.map((s) => `${esc(s.name)}${(s.groups || []).length ? ` <span class="muted">(${s.groups.map((g) => dlGrp[g] || g).join("، ")})</span>` : ""}${s.note ? `: ${esc(s.note)}` : ""}`).join(" · ")}</p>` : ""}
+      ${r.strengths ? `<p class="small" style="white-space:pre-line"><b>✅ نقاط القوة:</b> ${esc(r.strengths)}</p>` : ""}${r.next_steps ? `<p class="small" style="white-space:pre-line"><b>🎯 الخطوات التالية:</b> ${esc(r.next_steps)}</p>` : ""}
+      ${(r.replies || []).map((x) => `<p class="small lead-log"><span style="border-inline-start:3px solid #2f9e6a;padding:2px 8px;display:block"><b>رد ${esc(tn(x.teacher))}:</b> ${esc(x.reply)}</span></p>`).join("")}
+      <p class="no-print"><button class="btn btn-ghost btn-small dl-redit">✏️ تعديل</button> <button class="btn btn-ghost btn-small dl-rdel">🗑 حذف</button></p></article>`;
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🚶 جولات التعلّم وفحص أعمال الطلاب: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">جولة التعلّم زيارات قصيرة لعدة فصول حول محور واحد. وفحص الأعمال مراجعة عيّنة من دفاتر الطلاب وأوراقهم. والمنصة تقترح العيّنة: طالب من كل فئة دعم أولًا، ثم طلاب عشوائيًّا. المقياس من 1 إلى 4، والتقرير المشارَك يصل المعلمين المعنيين ليردّوا عليه.</p>
+      ${sumHtml("walk")}${sumHtml("scrutiny")}
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" data-new="walk">➕ جولة تعلّم</button> <button class="btn btn-primary btn-small" data-new="scrutiny">➕ فحص أعمال</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      ${R.map(card).join("") || '<div class="empty"><strong>لا جولات ولا فحوص بعد</strong>ابدأ بإحداهما.</div>'}</div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    document.querySelectorAll("[data-new]").forEach((b) => b.onclick = () => dlReviewDlg(school, subj, D, { kind: b.dataset.new }));
+    document.querySelectorAll(".dl-redit").forEach((b) => b.onclick = () => dlReviewDlg(school, subj, D, R.find((r) => r.id === b.closest("[data-r]").dataset.r)));
+    document.querySelectorAll(".dl-rdel").forEach((b) => b.onclick = async () => { if (!confirm("حذف هذا التقرير؟")) return; const { error: e } = await sb.rpc("dept_review_del", { p_id: b.closest("[data-r]").dataset.r }); if (e) { toast("تعذّر الحذف: " + e.message); return; } toast("حُذف."); route(); });
+  }
+  function dlReviewDlg(school, subj, D, r) {
+    const d = dlDlg("dlRevDlg"), k = r.kind, C = D.classes || [], T = D.teachers || [];
+    const selC = new Set((r.classes || [])), selT = new Set(r.teachers || []); let sample = (r.sample || []).slice();
+    d.innerHTML = `<h2 style="font-size:1.15rem">${DL_KIND[k][0]} ${DL_KIND[k][1]}</h2><div class="lead-form">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">التاريخ <input type="date" id="rvD" value="${esc(r.on_date || leadToday())}"></label>
+        <label class="small" style="flex:1">المحور <input type="text" id="rvF" maxlength="300" value="${esc(r.focus || "")}" placeholder="${k === "walk" ? "مثل: التمايز في الأنشطة" : "مثل: جودة التغذية الراجعة في الدفاتر"}"></label></div>
+      <div class="small"><b>الفصول</b><div class="dl-pick">${C.map((c) => `<label><input type="checkbox" class="rvC" value="${esc(c.name)}" data-id="${c.id}" ${selC.has(c.name) ? "checked" : ""}> ${esc(c.name)}${c.track === "non_native" ? " NN" : ""}</label>`).join("") || '<span class="muted">لا فصول.</span>'}</div></div>
+      <div class="small"><b>المعلمون</b> <span class="muted">(يُحدَّدون تلقائيًّا من الفصول، ويمكنك التعديل)</span><div class="dl-pick">${T.map((t) => `<label><input type="checkbox" class="rvT" value="${t.id}" ${selT.has(t.id) ? "checked" : ""}> ${esc(t.name)}</label>`).join("")}</div></div>
+      ${k === "scrutiny" ? `<div class="small"><b>عيّنة الطلاب</b> <button type="button" class="btn btn-ghost btn-small" id="rvS">اقترح عيّنة من الفصول المختارة</button><div id="rvSL"></div></div>` : ""}
+      <div class="obs-form">${DL_CRIT[k].map(([c, n]) => `<div class="obs-row"><div class="obs-q">${esc(n)}</div><div class="obs-scale" role="radiogroup">
+        <label class="na"><input type="radio" name="rv_${c}" value="" ${!(r.ratings || {})[c] ? "checked" : ""}><span>لم يُلاحظ</span></label>
+        ${DL_SCALE.map(([v, t]) => `<label class="r${v + 2}"><input type="radio" name="rv_${c}" value="${v}" ${(r.ratings || {})[c] === v ? "checked" : ""}><span>${v}<small>${t}</small></span></label>`).join("")}</div></div>`).join("")}</div>
+      <label class="small">✅ نقاط القوة <textarea id="rvG" rows="3" maxlength="3000">${esc(r.strengths || "")}</textarea></label>
+      <label class="small">🎯 الخطوات التالية <textarea id="rvN" rows="3" maxlength="3000">${esc(r.next_steps || "")}</textarea></label>
+      <label class="small"><input type="checkbox" id="rvSh" ${r.shared ? "checked" : ""}> شارك التقرير مع المعلمين المحدَّدين (يصلهم إشعار، ويستطيعون الرد)</label></div>
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="rvSave">احفظ</button> <button class="btn btn-ghost btn-small" id="rvX">إلغاء</button></p>`;
+    const drawS = () => { const L = d.querySelector("#rvSL"); if (!L) return; L.innerHTML = sample.map((s, i) => `<div class="dl-srow"><span>${esc(s.name)}${(s.groups || []).length ? ` <span class="muted">(${s.groups.map((g) => dlGrp[g] || g).join("، ")})</span>` : ""}</span><input type="text" class="rvSN" data-i="${i}" maxlength="200" placeholder="ملاحظة على عمله" value="${esc(s.note || "")}"></div>`).join(""); };
+    drawS();
+    d.querySelectorAll(".rvC").forEach((x) => x.onchange = () => { const c = C.find((z) => z.id === x.dataset.id); if (x.checked && c) (c.teachers || []).forEach((t) => { const cb = d.querySelector(`.rvT[value="${t}"]`); if (cb) cb.checked = true; }); });
+    const sb2 = d.querySelector("#rvS"); if (sb2) sb2.onclick = async () => { const ids = [...d.querySelectorAll(".rvC:checked")].map((x) => x.dataset.id); if (!ids.length) { toast("اختر فصلًا أولًا."); return; }
+      sample = []; for (const id of ids) { const { data: S, error: e } = await sb.rpc("dept_review_sample", { p_class: id, p_n: ids.length > 1 ? 4 : 6 }); if (e) { toast(e.message); return; } const cn = (C.find((c) => c.id === id) || {}).name;
+        (S || []).forEach((s) => sample.push({ id: s.id, name: s.name + (ids.length > 1 ? ` (${cn})` : ""), groups: s.groups })); } drawS(); };
+    d.querySelector("#rvX").onclick = () => d.close();
+    d.querySelector("#rvSave").onclick = async () => {
+      d.querySelectorAll(".rvSN").forEach((x) => { sample[x.dataset.i].note = x.value.trim(); });
+      const ratings = {}; DL_CRIT[k].forEach(([c]) => { const v = (d.querySelector(`input[name="rv_${c}"]:checked`) || {}).value; if (v) ratings[c] = Number(v); });
+      const share = d.querySelector("#rvSh").checked, tch = [...d.querySelectorAll(".rvT:checked")].map((x) => x.value);
+      if (share && !tch.length) { toast("اختر المعلمين الذين يصلهم التقرير."); return; }
+      const { error: e } = await sb.rpc("dept_review_save", { p_id: r.id || null, p_school: school, p_subject: subj, p_kind: k, p_date: d.querySelector("#rvD").value || null, p_focus: d.querySelector("#rvF").value.trim() || null,
+        p_classes: [...d.querySelectorAll(".rvC:checked")].map((x) => x.value), p_teachers: tch, p_sample: sample.map((s) => ({ name: s.name, groups: s.groups, note: s.note || "" })), p_ratings: ratings,
+        p_strengths: d.querySelector("#rvG").value.trim() || null, p_next: d.querySelector("#rvN").value.trim() || null, p_share: share });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast(share ? "حُفظ وأُرسل إلى المعلمين." : "حُفظ مسودة."); route(); };
+    d.showModal();
+  }
+
+  // معايرة تصحيح الاختبارات والأعمال الصفية: درجة المعلم ودرجة المصحّح الثاني لعيّنة أوراق
+  const dlModStats = (m) => { const P = (m.items || []).filter((i) => i.mark1 != null && i.mark2 != null), tol = Number(m.max_score) * (m.tolerance_pct || 10) / 100;
+    if (!P.length) return null; const diffs = P.map((i) => Number(i.mark1) - Number(i.mark2)), within = diffs.filter((x) => Math.abs(x) <= tol + 1e-9).length / P.length * 100;
+    const bias = diffs.reduce((a, b) => a + b, 0) / P.length, mad = diffs.reduce((a, b) => a + Math.abs(b), 0) / P.length;
+    return { n: P.length, within: Math.round(within), bias: Math.round(bias * 10) / 10, mad: Math.round(mad * 10) / 10, tol: Math.round(tol * 10) / 10, out: P.filter((i, j) => Math.abs(diffs[j]) > tol + 1e-9),
+      j: within >= 90 ? ["ok", "اتفاق عالٍ"] : within >= 75 ? ["warn", "اتفاق مقبول"] : ["bad", "اتفاق منخفض: راجعوا سلّم التصحيح معًا"] }; };
+  async function dlModer(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const [{ data: M, error }, { data: RL }] = await Promise.all([sb.rpc("dept_moder_list", { p_school: school, p_subject: subj }), sb.rpc("dept_review_list", { p_school: school, p_subject: subj })]);
+    if (error) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح المعايرة</strong>${esc(error.message)}</div></div>`); return; }
+    const T = (RL && RL.teachers) || [];
+    const card = (m) => { const s = dlModStats(m);
+      const byT = {}; (m.items || []).filter((i) => i.mark1 != null && i.mark2 != null && i.teacher).forEach((i) => { (byT[i.teacher] = byT[i.teacher] || { n: i.teacher_name, d: [] }).d.push(Number(i.mark1) - Number(i.mark2)); });
+      return `<article class="lead-card" data-m="${m.id}"><header><div><h3>⚖️ ${esc(m.title)}</h3><p class="muted small"><span dir="ltr">${esc(m.on_date || "")}</span> · الدرجة من ${m.max_score} · حدّ الفرق المقبول ${m.tolerance_pct}% (${s ? s.tol : ""} درجة)</p></div>
+        ${s ? `<div class="lead-pct"><b>${s.within}%</b><span class="small">ضمن الحد</span></div>` : ""}</header>
+        ${s ? `<p><span class="pill ${s.j[0]}">${s.j[1]}</span> · أوراق: ${s.n} · متوسط الفرق: ${s.mad} درجة · ${Math.abs(s.bias) > s.tol / 2 ? `<b>الدرجة الأولى ${s.bias > 0 ? "أعلى" : "أقل"} في المتوسط بـ${Math.abs(s.bias)}</b>` : "لا ميل واضح في الدرجة الأولى"}</p>` : '<p class="muted">لا أوراق لها الدرجتان بعد.</p>'}
+        ${Object.keys(byT).length > 1 ? `<p class="small">${Object.values(byT).map((x) => `${esc(x.n)}: متوسط الفرق ${Math.round(x.d.reduce((a, b) => a + b, 0) / x.d.length * 10) / 10}`).join(" · ")}</p>` : ""}
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>الطالب/الورقة</th><th>المعلم</th><th>الدرجة الأولى</th><th>الثانية</th><th>الفرق</th><th>ملاحظة</th></tr></thead><tbody>
+        ${(m.items || []).map((i) => { const df = i.mark1 != null && i.mark2 != null ? Math.round((i.mark1 - i.mark2) * 10) / 10 : null, bad = df != null && s && Math.abs(df) > s.tol + 1e-9;
+          return `<tr class="${bad ? "late" : ""}"><td>${esc(i.class_label || "")}</td><td>${esc(i.student_label)}</td><td>${esc(i.teacher_name || "—")}</td><td>${i.mark1 ?? "—"}</td><td>${i.mark2 ?? "—"}${i.marker2_name ? ` <span class="muted small">(${esc(i.marker2_name)})</span>` : ""}</td><td dir="ltr">${df == null ? "—" : (df > 0 ? "+" : "") + df}${bad ? " ⚠️" : ""}</td><td class="small">${esc(i.note || "")}</td></tr>`; }).join("") || '<tr><td colspan="7" class="muted">لا أوراق.</td></tr>'}
+        </tbody></table></div>${m.notes ? `<p class="small" style="white-space:pre-line"><b>ما اتُّفق عليه:</b> ${esc(m.notes)}</p>` : ""}
+        <p class="no-print"><button class="btn btn-ghost btn-small dl-medit">✏️ تعديل وإدخال الدرجات</button> <button class="btn btn-ghost btn-small dl-mdel">🗑 حذف</button></p></article>`; };
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">⚖️ معايرة تصحيح الاختبارات والأعمال الصفية: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">اختر اختبارًا صفيًّا أو مهمة كتابية، وخذ عيّنة أوراق من كل معلم. يصحّحها زميل تصحيحًا ثانيًا دون أن يرى الدرجة الأولى، ثم تُدخل الدرجتان هنا. وتحسب المنصة نسبة الأوراق التي لا يتجاوز فيها الفرق الحدّ، وميل المصحّح الأول. (تصحيح أجزاء الاختبار المعياري اليدوية له صفحته: «التقييم الثاني المستقل».)</p>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="mNew">➕ جولة معايرة</button> <a class="btn btn-ghost btn-small" href="#/bench-moderation">التقييم الثاني للمعيار</a> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      ${(M || []).map(card).join("") || '<div class="empty"><strong>لا جولات معايرة بعد</strong></div>'}</div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    document.getElementById("mNew").onclick = () => dlModDlg(school, subj, T, { items: [] });
+    document.querySelectorAll(".dl-medit").forEach((b) => b.onclick = () => dlModDlg(school, subj, T, (M || []).find((m) => m.id === b.closest("[data-m]").dataset.m)));
+    document.querySelectorAll(".dl-mdel").forEach((b) => b.onclick = async () => { if (!confirm("حذف جولة المعايرة بكل أوراقها؟")) return; const { error: e } = await sb.rpc("dept_moder_del", { p_id: b.closest("[data-m]").dataset.m }); if (e) { toast(e.message); return; } toast("حُذفت."); route(); });
+  }
+  function dlModDlg(school, subj, T, m) {
+    const d = dlDlg("dlModDlg"); let items = (m.items || []).map((i) => ({ ...i }));
+    if (!items.length) items = [{}, {}, {}];
+    const tOpt = (v) => `<option value="">—</option>` + T.map((t) => `<option value="${t.id}" ${v === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("");
+    const rows = () => items.map((i, k) => `<tr data-k="${k}"><td><input type="text" class="mi-c" maxlength="40" value="${esc(i.class_label || "")}" style="width:60px"></td><td><input type="text" class="mi-s" maxlength="80" value="${esc(i.student_label || "")}" placeholder="اسم أو رقم الورقة"></td>
+      <td><select class="mi-t">${tOpt(i.teacher)}</select></td><td><input type="number" class="mi-1" step="0.5" min="0" value="${i.mark1 ?? ""}" style="width:64px"></td><td><input type="number" class="mi-2" step="0.5" min="0" value="${i.mark2 ?? ""}" style="width:64px"></td>
+      <td><input type="text" class="mi-n" maxlength="500" value="${esc(i.note || "")}"></td><td><button type="button" class="btn btn-ghost btn-small mi-x">✕</button></td></tr>`).join("");
+    d.innerHTML = `<h2 style="font-size:1.15rem">⚖️ جولة معايرة</h2><div class="lead-form">
+      <label class="small">الاختبار أو المهمة <input type="text" id="mT" maxlength="200" value="${esc(m.title || "")}" placeholder="مثل: اختبار الوحدة الثانية، الصف السابع"></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">الدرجة من <input type="number" id="mM" min="1" max="1000" value="${m.max_score ?? 20}" style="width:80px"></label>
+        <label class="small">حدّ الفرق المقبول % <input type="number" id="mP" min="1" max="50" value="${m.tolerance_pct ?? 10}" style="width:70px"></label>
+        <label class="small">التاريخ <input type="date" id="mD" value="${esc(m.on_date || leadToday())}"></label></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>الطالب/الورقة</th><th>المعلم</th><th>الأولى</th><th>الثانية</th><th>ملاحظة</th><th></th></tr></thead><tbody id="mRows">${rows()}</tbody></table></div>
+      <p><button type="button" class="btn btn-ghost btn-small" id="mAdd">➕ ورقة</button></p>
+      <label class="small">ما اتُّفق عليه بعد المعايرة <textarea id="mN" rows="3" maxlength="3000">${esc(m.notes || "")}</textarea></label></div>
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="mSave">احفظ</button> <button class="btn btn-ghost btn-small" id="mX">إلغاء</button></p>`;
+    const read = () => { d.querySelectorAll("#mRows tr").forEach((tr) => { const i = items[tr.dataset.k], n = (s) => tr.querySelector(s).value;
+      Object.assign(i, { class_label: n(".mi-c").trim(), student_label: n(".mi-s").trim(), teacher: n(".mi-t") || null, mark1: n(".mi-1") === "" ? null : Number(n(".mi-1")), mark2: n(".mi-2") === "" ? null : Number(n(".mi-2")), note: n(".mi-n").trim() }); }); };
+    const wire = () => { d.querySelectorAll(".mi-x").forEach((b) => b.onclick = () => { read(); items.splice(Number(b.closest("tr").dataset.k), 1); d.querySelector("#mRows").innerHTML = rows(); wire(); }); };
+    wire();
+    d.querySelector("#mAdd").onclick = () => { read(); const last = items[items.length - 1] || {}; items.push({ class_label: last.class_label, teacher: last.teacher }); d.querySelector("#mRows").innerHTML = rows(); wire(); };
+    d.querySelector("#mX").onclick = () => d.close();
+    d.querySelector("#mSave").onclick = async () => { read(); const t = d.querySelector("#mT").value.trim(), mx = Number(d.querySelector("#mM").value);
+      if (t.length < 2) { toast("اكتب اسم الاختبار."); return; } if (!(mx > 0)) { toast("اكتب الدرجة الكاملة."); return; }
+      const it = items.filter((i) => i.student_label); if (it.some((i) => (i.mark1 != null && (i.mark1 < 0 || i.mark1 > mx)) || (i.mark2 != null && (i.mark2 < 0 || i.mark2 > mx)))) { toast(`الدرجات بين 0 و${mx}.`); return; }
+      const { error: e } = await sb.rpc("dept_moder_save", { p_id: m.id || null, p_school: school, p_subject: subj, p_title: t, p_max: mx, p_tol: Number(d.querySelector("#mP").value) || 10, p_date: d.querySelector("#mD").value || null, p_notes: d.querySelector("#mN").value.trim() || null,
+        p_items: it.map((i) => ({ id: i.id || null, class_label: i.class_label || null, student_label: i.student_label, teacher: i.teacher || "", mark1: i.mark1, mark2: i.mark2, note: i.note || null })) });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+    d.showModal();
+  }
+
+  // الاستبيانات
+  const DL_LIK = [[1, "لا أوافق"], [2, "أوافق قليلًا"], [3, "أوافق"], [4, "أوافق بشدة"]];
+  const DL_AUD = { student: "الطلاب", parent: "أولياء الأمور", teacher: "المعلمون" }, DL_AUD2 = { student: "للطلاب", parent: "لأولياء الأمور", teacher: "للمعلمين" };
+  const DL_SVQ = {
+    student: ["أفهم ما أتعلّمه في كل درس وما المطلوب مني", "يشرح المعلم بطريقة تساعدني على الفهم", "أعرف مستواي وكيف أتحسّن", "يعطيني المعلم مهامّ تجعلني أفكّر", "أشعر بالأمان وأستطيع أن أسأل",
+      "تربط الدروس ما أتعلّمه بحياتي وبالإمارات", "أستمتع بتعلّم هذه المادة", "?ما الذي يساعدك أكثر على التعلّم في هذه المادة؟"],
+    parent: ["أعرف ما يتعلّمه ابني أو ابنتي في هذه المادة", "تصلني معلومات واضحة عن تقدّمه", "يحبّ هذه المادة", "أرى أثر المادة في قيمه وسلوكه", "أستطيع التواصل مع المعلم عند الحاجة",
+      "أنا راضٍ عن تعليم المادة في المدرسة", "?ما اقتراحك لتحسين تعليم المادة؟"],
+    teacher: ["أعرف أولويات القسم وخطته للتطوير", "أتلقّى تغذية راجعة مفيدة عن تدريسي", "يتيح لي القسم فرصًا للتطوير المهني", "أشارك في القرارات وأتحمّل أدوارًا قيادية", "تساعدني بيانات الطلاب على تخطيط دروسي",
+      "الموارد المتاحة كافية لتدريس المادة", "?ما الذي يحتاجه القسم أكثر هذا العام؟"] };
+  async function dlSurveys(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const { data: S, error } = await sb.rpc("dept_survey_list", { p_school: school, p_subject: subj });
+    if (error) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الاستبيانات</strong>${esc(error.message)}</div></div>`); return; }
+    const res = (s) => { if (s.n < 5) return `<p class="muted small">تظهر النتائج بعد 5 إجابات على الأقل، حفاظًا على سرّية المجيبين (الآن ${s.n}).</p>`;
+      return `<div class="table-wrap"><table class="admin-table"><thead><tr><th>السؤال</th><th>المتوسط من 4</th><th>يوافقون</th></tr></thead><tbody>${(s.questions || []).map((q, i) => { const A = (s.answers || []).map((a) => a[i]);
+        if (q.k === "text") { const tx = A.filter((x) => x && String(x).trim()); return `<tr><td colspan="3"><b>${esc(q.t)}</b> <span class="muted small">(${tx.length})</span><ul class="small">${tx.slice(0, 40).map((x) => `<li>${esc(String(x).slice(0, 400))}</li>`).join("")}</ul></td></tr>`; }
+        const v = A.map(Number).filter((x) => x >= 1 && x <= 4), ag = v.length ? Math.round(v.filter((x) => x >= 3).length / v.length * 100) : null;
+        return `<tr><td>${esc(q.t)}</td><td>${dlAvg(v) ?? "—"}</td><td><span class="mini-bar" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${ag || 0}%"></i></span> ${ag ?? "—"}%</td></tr>`; }).join("")}</tbody></table></div>`; };
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🗳️ استبيانات القسم: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">يقرأ المفتشون آراء الطلاب وأولياء الأمور والمعلمين ويقارنونها بالأدلة. هنا تسأل الفئة التي تختارها: طلاب فصول المادة، أو أولياء أمورهم المرتبطين بالمنصة، أو معلمي المادة. يصلهم إشعار برابط الاستبيان، والإجابات لا تظهر بأسماء أصحابها.</p>
+      <p class="no-print" style="margin:12px 0">${Object.entries(DL_AUD).map(([a, n]) => `<button class="btn btn-primary btn-small" data-sv="${a}">➕ استبيان ${DL_AUD2[a]}</button>`).join(" ")} <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      ${(S || []).map((s) => `<article class="lead-card" data-s="${s.id}"><header><div><h3>🗳️ ${esc(s.title)}</h3><p class="muted small">${DL_AUD[s.audience]} · ${s.status === "open" ? '<span class="pill ok">مفتوح</span>' : s.status === "closed" ? '<span class="pill">مغلق</span>' : '<span class="pill warn">مسودة</span>'}${s.closes_on ? ` · يُغلق <span dir="ltr">${esc(s.closes_on)}</span>` : ""}</p></div>
+          <div class="lead-pct"><b>${s.n} من ${s.invited}</b><span class="small">أجابوا</span></div></header>
+        ${s.status !== "draft" ? res(s) : `<ol class="small">${(s.questions || []).map((q) => `<li>${esc(q.t)}${q.k === "text" ? " <span class=\"muted\">(إجابة مكتوبة)</span>" : ""}</li>`).join("")}</ol>`}
+        <p class="no-print">${s.status === "draft" ? '<button class="btn btn-primary btn-small dl-sopen">افتح وأرسل</button> <button class="btn btn-ghost btn-small dl-sedit">✏️ تعديل</button>' : s.status === "open" ? '<button class="btn btn-ghost btn-small dl-sclose">أغلق الاستبيان</button>' : '<button class="btn btn-ghost btn-small dl-sopen">أعد فتحه</button>'}
+          <button class="btn btn-ghost btn-small dl-sdel">🗑 حذف</button></p></article>`).join("") || '<div class="empty"><strong>لا استبيانات بعد</strong>ابدأ باستبيان جاهز الأسئلة لأيّ فئة.</div>'}</div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    const sv = (id) => (S || []).find((s) => s.id === id);
+    const setSt = async (s, st) => { const { error: e } = await sb.rpc("dept_survey_save", { p_id: s.id, p_school: school, p_subject: subj, p_audience: s.audience, p_title: s.title, p_questions: s.questions, p_status: st, p_closes: s.closes_on || null });
+      if (e) { toast("تعذّر: " + e.message); return; } toast(st === "open" ? "فُتح وأُرسل." : "أُغلق."); route(); };
+    document.querySelectorAll("[data-sv]").forEach((b) => b.onclick = () => dlSurveyDlg(school, subj, { audience: b.dataset.sv }));
+    document.querySelectorAll(".dl-sedit").forEach((b) => b.onclick = () => dlSurveyDlg(school, subj, sv(b.closest("[data-s]").dataset.s)));
+    document.querySelectorAll(".dl-sopen").forEach((b) => b.onclick = () => { if (confirm("يصل إشعار بالاستبيان إلى كل الفئة المختارة. متابعة؟")) setSt(sv(b.closest("[data-s]").dataset.s), "open"); });
+    document.querySelectorAll(".dl-sclose").forEach((b) => b.onclick = () => setSt(sv(b.closest("[data-s]").dataset.s), "closed"));
+    document.querySelectorAll(".dl-sdel").forEach((b) => b.onclick = async () => { if (!confirm("حذف الاستبيان وكل إجاباته؟")) return; const { error: e } = await sb.rpc("dept_survey_del", { p_id: b.closest("[data-s]").dataset.s }); if (e) { toast(e.message); return; } toast("حُذف."); route(); });
+  }
+  function dlSurveyDlg(school, subj, s) {
+    const d = dlDlg("dlSvDlg"), a = s.audience, Q = s.questions ? s.questions.map((q) => (q.k === "text" ? "?" : "") + q.t) : DL_SVQ[a];
+    d.innerHTML = `<h2 style="font-size:1.15rem">🗳️ استبيان ${DL_AUD2[a]}</h2><div class="lead-form">
+      <label class="small">العنوان <input type="text" id="svT" maxlength="160" value="${esc(s.title || `استبيان ${DL_AUD2[a]}: ${dlSName(subj)}`)}"></label>
+      <label class="small">الأسئلة: سؤال في كل سطر. السؤال الذي يبدأ بعلامة ? إجابته مكتوبة، والباقي يُجاب بمقياس من أربع درجات (لا أوافق ← أوافق بشدة).
+        <textarea id="svQ" rows="10">${esc(Q.join("\n"))}</textarea></label>
+      <label class="small">يُغلق في (اختياري) <input type="date" id="svC" value="${esc(s.closes_on || "")}"></label></div>
+      <p style="margin-top:12px"><button class="btn btn-ghost btn-small" id="svSave">احفظ مسودة</button> <button class="btn btn-primary btn-small" id="svOpen">احفظ وأرسل</button> <button class="btn btn-ghost btn-small" id="svX">إلغاء</button></p>`;
+    const go = async (st) => { const qs2 = d.querySelector("#svQ").value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 30).map((x) => x.startsWith("?") ? { t: x.slice(1).trim(), k: "text" } : { t: x, k: "likert" }).filter((q) => q.t);
+      if (!qs2.length) { toast("اكتب سؤالًا واحدًا على الأقل."); return; }
+      const { error: e } = await sb.rpc("dept_survey_save", { p_id: s.id || null, p_school: school, p_subject: subj, p_audience: a, p_title: d.querySelector("#svT").value.trim() || "استبيان", p_questions: qs2, p_status: st, p_closes: d.querySelector("#svC").value || null });
+      if (e) { toast(e.message === "has_answers" ? "لا تُعدَّل أسئلة استبيان له إجابات." : "تعذّر الحفظ: " + e.message); return; } d.close(); toast(st === "open" ? "أُرسل." : "حُفظ."); route(); };
+    d.querySelector("#svSave").onclick = () => go("draft");
+    d.querySelector("#svOpen").onclick = () => go("open");
+    d.querySelector("#svX").onclick = () => d.close();
+    d.showModal();
+  }
+  async function pageSurvey(id) {
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const { data: S, error } = await sb.rpc("survey_get", { p_id: id });
+    if (error || !S) { h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>لا يمكن فتح هذا الاستبيان</strong>${error && /not_invited/.test(error.message) ? "هذا الاستبيان لفئة أخرى." : "ربما حُذف."}</div></div>`); return; }
+    const ans = S.questions.map(() => null);
+    h(`<section class="page-head"><div class="wrap"><h1>🗳️ ${esc(S.title)}</h1><p class="muted" style="margin:0">${esc(S.school_name || "")} · ${esc(dlSName(S.subject_id))}. إجاباتك لا تظهر باسمك، وتساعد القسم على التطوير.</p></div></section>
+      <section class="section" style="padding-top:22px"><div class="wrap" style="max-width:760px">
+      ${!S.open ? '<div class="empty"><strong>الاستبيان مغلق</strong></div>' : `${S.done ? '<div class="gate-in" style="margin-bottom:12px"><strong>أجبت عن هذا الاستبيان</strong><span>يمكنك تعديل إجاباتك ثم الإرسال من جديد.</span></div>' : ""}
+      <ol class="sv-list">${S.questions.map((q, i) => `<li><p><b>${esc(q.t)}</b></p>${q.k === "text" ? `<textarea class="sv-t" data-i="${i}" rows="3" maxlength="1500" style="width:100%"></textarea>`
+        : `<div class="sv-lik" role="radiogroup">${DL_LIK.map(([v, t]) => `<label><input type="radio" name="sv${i}" value="${v}"><span>${t}</span></label>`).join("")}</div>`}</li>`).join("")}</ol>
+      <button class="btn btn-primary" id="svGo">أرسل</button>`}</div></section>`);
+    const go = document.getElementById("svGo"); if (!go) return;
+    go.onclick = async () => { S.questions.forEach((q, i) => { if (q.k === "text") ans[i] = (document.querySelector(`.sv-t[data-i="${i}"]`).value || "").trim() || null; else { const r = document.querySelector(`input[name="sv${i}"]:checked`); ans[i] = r ? Number(r.value) : null; } });
+      if (S.questions.some((q, i) => q.k !== "text" && ans[i] == null)) { toast("أجب عن كل الأسئلة ذات الخيارات."); return; }
+      const { error: e } = await sb.rpc("survey_submit", { p_id: id, p_answers: ans }); if (e) { toast(/closed/.test(e.message) ? "أُغلق الاستبيان." : "تعذّر الإرسال: " + e.message); return; }
+      h(`<div class="wrap" style="padding:60px 0;text-align:center"><div class="empty"><strong>شكرًا لك 🌿</strong>وصلت إجاباتك.</div></div>`); };
+  }
+
+  // التقييم الذاتي للقسم (SEF) على المعايير الستة، وخطة التطوير (SDP)
+  const DL_STD = [[1, "تحصيل الطلاب (التحصيل، التقدّم، مهارات التعلّم)"], [2, "التطور الشخصي والاجتماعي وفهم القيم الإسلامية والهوية الوطنية"], [3, "التدريس والتقييم"], [4, "المنهج"],
+    [5, "حماية الطلاب ورعايتهم وتوجيههم ودعمهم"], [6, "القيادة والإدارة"]];
+  const DL_JUD = [[6, "متميّز"], [5, "جيد جدًا"], [4, "جيد"], [3, "مقبول"], [2, "ضعيف"], [1, "ضعيف جدًا"]];
+  const dlAuto = (P, n, subjCode) => ({
+    1: [P.bench ? `محاولات الاختبار المعياري في 12 شهرًا: ${P.bench} (فقرة التقييم الذاتي جاهزة في «ملخّص المعيار للمدرسة»).` : "", P.gradebook ? `فصول لها سجل درجات: ${P.gradebook}، ومقارنتها بالمعيار في «الدرجات مقابل المعيار».` : ""],
+    2: [P.walks ? `جولات تعلّم في 120 يومًا: ${P.walks} (تشمل معيار ربط الدرس بالقيم والهوية الوطنية).` : ""],
+    3: [P.obs ? `تقارير مشاهدة صفية في 120 يومًا: ${P.obs} لـ${P.obs_teachers} من ${P.teachers} معلمين.` : "", P.scrutiny ? `فحوص أعمال الطلاب في 120 يومًا: ${P.scrutiny}.` : "", P.cmoder || P.moder ? `أوراق خضعت لمعايرة التصحيح: ${(P.cmoder || 0) + (P.moder || 0)}.` : ""],
+    4: [P.mins_set ? "الزمن الأسبوعي لكل صف ومجموعة محسوب مقابل الحد الأدنى في «الزمن الأسبوعي»." : "", "خرائط المنهج وخطة التسلسل لكل صف بعناوين كتب الوزارة في «خريطة المنهج والتغطية»."],
+    5: [P.groups ? `طلاب مصنّفون في فئات الدعم (أصحاب الهمم، الموهوبون، مرتفعو التحصيل، EAL): ${P.groups}.` : ""],
+    6: [P.roles ? `أدوار قيادية نشطة للمعلمين: ${P.roles}.` : "", P.minutes ? `محاضر اجتماعات القسم في 120 يومًا: ${P.minutes}.` : "", P.surveys ? `استبيانات لها 5 إجابات فأكثر: ${P.surveys}.` : "", P.sdp ? `أهداف خطة التطوير: ${P.sdp}.` : ""] })[n].filter(Boolean);
+  async function dlSef(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params), year = /^\d{4}-\d{4}$/.test(params.get("year") || "") ? params.get("year") : dlYear();
+    const { data: D, error } = await sb.rpc("dept_sef_get", { p_school: school, p_subject: subj, p_year: year });
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح التقييم الذاتي</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const P = D.pack || {}, sef = (n) => (D.sef || []).find((x) => x.standard === n) || {}, T = D.teachers || [];
+    const years = [...new Set([dlYear(), year, ...(D.years || [])])].sort().reverse();
+    const late = (g) => g.status !== "done" && g.due && g.due < leadToday();
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs, { year })}
+      <div class="no-print" style="margin-bottom:10px"><label>العام الدراسي <select id="sfY">${years.map((y) => `<option ${y === year ? "selected" : ""}>${y}</option>`).join("")}</select></label></div>
+      <h2 style="margin:0 0 6px">🪞 التقييم الذاتي للقسم (SEF): ${esc(dlSName(subj))} · <span dir="ltr">${esc(year)}</span></h2>
+      <p class="muted" style="margin:0 0 12px">حكم القسم على نفسه في معايير الإطار الستة بمقياسه السداسي، مع نقاط القوة وما يحتاج تحسينًا والأدلة. زر «أدرج أدلة المنصة» يضيف ما تعرفه المنصة عن كل معيار، فراجعه وعدّله. الحكم لك، والمفتش يتحقّق من دقّته بالأدلة.</p>
+      ${DL_STD.map(([n, t]) => { const x = sef(n), au = dlAuto(P, n); return `<div class="lead-card sf-std" data-n="${n}"><header><h3>${n}. ${esc(t)}</h3>
+          <select class="sf-j"><option value="">— الحكم —</option>${DL_JUD.map(([v, l]) => `<option value="${v}" ${x.judgement === v ? "selected" : ""}>${l}</option>`).join("")}</select></header>
+        <span class="print-only"><b>الحكم:</b> ${x.judgement ? esc((DL_JUD.find((j) => j[0] === x.judgement) || [])[1]) : "—"}</span>
+        <label class="small">✅ نقاط القوة<textarea class="sf-s" rows="3" maxlength="4000">${esc(x.strengths || "")}</textarea></label>
+        <label class="small">🎯 ما يحتاج تحسينًا<textarea class="sf-i" rows="3" maxlength="4000">${esc(x.improve || "")}</textarea></label>
+        <label class="small">📎 الأدلة<textarea class="sf-e" rows="3" maxlength="4000">${esc(x.evidence || "")}</textarea></label>
+        <span class="print-only sf-print"></span>
+        ${au.length ? `<p class="no-print"><button type="button" class="btn btn-ghost btn-small sf-auto" data-a="${esc(JSON.stringify(au))}">أدرج أدلة المنصة (${au.length})</button></p>` : ""}</div>`; }).join("")}
+      <p class="no-print"><button class="btn btn-primary btn-small" id="sfSave">احفظ التقييم الذاتي</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
+      <h2 style="margin:26px 0 6px">🧭 خطة تطوير القسم (SDP)</h2>
+      <p class="muted" style="margin:0 0 12px">أولويات قليلة من نتائج التقييم الذاتي، ولكل أولوية هدف قابل للقياس، وإجراءات، ومسؤول، وموعد، ومؤشر نجاح. المسؤول يصله إشعار ويحدّث التقدّم من صفحة «أدواري القيادية».</p>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المعيار</th><th>الأولوية والهدف</th><th>الإجراءات</th><th>المسؤول</th><th>الموعد</th><th>مؤشر النجاح</th><th>التقدّم</th><th class="no-print"></th></tr></thead><tbody>
+      ${(D.sdp || []).map((g) => `<tr class="${late(g) ? "late" : ""}" data-g="${g.id}"><td>${g.standard || "—"}</td><td><b>${esc(g.priority)}</b>${g.target ? `<div class="small">${esc(g.target)}</div>` : ""}</td><td class="small" style="white-space:pre-line">${esc(g.actions || "")}</td>
+        <td>${esc(g.owner_name || "—")}</td><td dir="ltr">${esc(g.due || "—")}${late(g) ? ' <span class="pill bad">متأخر</span>' : ""}</td><td class="small">${esc(g.indicator || "")}</td>
+        <td><span class="mini-bar" style="display:inline-block;width:60px;vertical-align:middle"><i style="width:${g.progress}%"></i></span> ${g.progress}% · ${esc(LEAD_ST[g.status])}${g.review ? `<div class="small muted">${esc(g.review)}</div>` : ""}</td>
+        <td class="no-print"><button class="btn btn-ghost btn-small sd-edit">✏️</button> <button class="btn btn-ghost btn-small sd-del">✕</button></td></tr>`).join("") || '<tr><td colspan="8" class="muted">لا أهداف بعد.</td></tr>'}
+      </tbody></table></div>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="sdNew">➕ هدف في خطة التطوير</button></p></div></section>`);
+    document.getElementById("sfY").onchange = (e) => { location.hash = qs({ subject: subj, year: e.target.value }); };
+    document.getElementById("dlPrint").onclick = () => { document.querySelectorAll(".sf-std").forEach((c) => { c.querySelector(".sf-print").innerHTML = [["نقاط القوة", ".sf-s"], ["ما يحتاج تحسينًا", ".sf-i"], ["الأدلة", ".sf-e"]].map(([l, s]) => `<div style="white-space:pre-line"><b>${l}:</b> ${esc(c.querySelector(s).value)}</div>`).join(""); }); window.print(); };
+    document.querySelectorAll(".sf-auto").forEach((b) => b.onclick = () => { const ta = b.closest(".sf-std").querySelector(".sf-e"), add = JSON.parse(b.dataset.a).filter((x) => !ta.value.includes(x)); ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + add.map((x) => "• " + x).join("\n"); });
+    document.getElementById("sfSave").onclick = async () => { const rows = [...document.querySelectorAll(".sf-std")].map((c) => ({ standard: Number(c.dataset.n), judgement: c.querySelector(".sf-j").value, strengths: c.querySelector(".sf-s").value.trim(), improve: c.querySelector(".sf-i").value.trim(), evidence: c.querySelector(".sf-e").value.trim() }));
+      const { error: e } = await sb.rpc("dept_sef_set", { p_school: school, p_subject: subj, p_year: year, p_rows: rows }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } toast("حُفظ التقييم الذاتي."); };
+    const gOf = (b) => (D.sdp || []).find((g) => g.id === b.closest("[data-g]").dataset.g);
+    document.getElementById("sdNew").onclick = () => dlSdpDlg(school, subj, year, T, {});
+    document.querySelectorAll(".sd-edit").forEach((b) => b.onclick = () => dlSdpDlg(school, subj, year, T, gOf(b)));
+    document.querySelectorAll(".sd-del").forEach((b) => b.onclick = async () => { if (!confirm("حذف هذا الهدف؟")) return; const { error: e } = await sb.rpc("dept_sdp_del", { p_id: gOf(b).id }); if (e) { toast(e.message); return; } toast("حُذف."); route(); });
+  }
+  function dlSdpDlg(school, subj, year, T, g) {
+    const d = dlDlg("dlSdpDlg");
+    d.innerHTML = `<h2 style="font-size:1.15rem">🧭 هدف في خطة تطوير القسم</h2><div class="lead-form">
+      <label class="small">المعيار <select id="gS"><option value="">—</option>${DL_STD.map(([n, t]) => `<option value="${n}" ${g.standard === n ? "selected" : ""}>${n}. ${esc(t)}</option>`).join("")}</select></label>
+      <label class="small">الأولوية <input type="text" id="gP" maxlength="300" value="${esc(g.priority || "")}" placeholder="مثل: رفع مهارة التلاوة في الصفوف 7–9"></label>
+      <label class="small">الهدف القابل للقياس <input type="text" id="gT" maxlength="1000" value="${esc(g.target || "")}" placeholder="مثل: 75% من الطلاب «متمكّن» فأعلى في التسميع بنهاية الفصل الثاني"></label>
+      <label class="small">الإجراءات <textarea id="gA" rows="3" maxlength="3000">${esc(g.actions || "")}</textarea></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">المسؤول <select id="gO"><option value="">—</option>${T.map((t) => `<option value="${t.id}" ${g.owner === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>
+        <label class="small">الموعد <input type="date" id="gD" value="${esc(g.due || "")}"></label>
+        <label class="small">الحالة <select id="gSt">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${(g.status || "todo") === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label class="small">التقدّم % <input type="number" id="gG" min="0" max="100" step="10" value="${g.progress ?? 0}" style="width:70px"></label></div>
+      <label class="small">مؤشر النجاح <input type="text" id="gI" maxlength="1000" value="${esc(g.indicator || "")}"></label>
+      <label class="small">المراجعة والمتابعة <textarea id="gR" rows="2" maxlength="3000">${esc(g.review || "")}</textarea></label></div>
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="gSave">احفظ</button> <button class="btn btn-ghost btn-small" id="gX">إلغاء</button></p>`;
+    const v = (s) => d.querySelector(s).value.trim();
+    d.querySelector("#gX").onclick = () => d.close();
+    d.querySelector("#gSave").onclick = async () => { if (v("#gP").length < 2) { toast("اكتب الأولوية."); return; }
+      const { error: e } = await sb.rpc("dept_sdp_save", { p_id: g.id || null, p_school: school, p_subject: subj, p_year: year, p_standard: Number(v("#gS")) || null, p_priority: v("#gP"), p_target: v("#gT") || null,
+        p_actions: v("#gA") || null, p_owner: v("#gO") || null, p_due: v("#gD") || null, p_indicator: v("#gI") || null, p_status: v("#gSt"), p_progress: Number(v("#gG")) || 0, p_review: v("#gR") || null });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+    d.showModal();
+  }
+  // في صفحة «أدواري القيادية»: تقارير الجولات المشارَكة معي، وأهدافي في خطة التطوير
+  async function myLeadExtras(box) {
+    const [{ data: RV }, { data: G }] = await Promise.all([sb.rpc("my_dept_reviews"), sb.rpc("my_sdp")]);
+    const R = Array.isArray(RV) ? RV : [], GG = Array.isArray(G) ? G : [];
+    if (!R.length && !GG.length) return;
+    const el = document.createElement("div");
+    el.innerHTML = `${GG.length ? `<h2 style="margin:26px 0 8px">🧭 أهدافي في خطة تطوير القسم</h2>${GG.map((g) => `<article class="lead-card" data-g="${g.id}"><h3>${esc(g.priority)}</h3>
+        <p class="small">${g.target ? `<b>الهدف:</b> ${esc(g.target)} · ` : ""}${g.due ? `<b>الموعد:</b> <span dir="ltr">${esc(g.due)}</span> · ` : ""}${g.indicator ? `<b>مؤشر النجاح:</b> ${esc(g.indicator)}` : ""}</p>${g.actions ? `<p class="small" style="white-space:pre-line">${esc(g.actions)}</p>` : ""}
+        <div class="lead-form"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><select class="mg-s">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${g.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+          <input type="range" class="mg-p" min="0" max="100" step="10" value="${g.progress}"> <span>${g.progress}%</span></div>
+          <textarea class="mg-r" rows="2" maxlength="3000" placeholder="ما الذي تمّ؟">${esc(g.review || "")}</textarea><button class="btn btn-primary btn-small mg-save">احفظ</button></div></article>`).join("")}` : ""}
+      ${R.length ? `<h2 style="margin:26px 0 8px">📝 تقارير الجولات وفحص الأعمال</h2>${R.map((r) => `<article class="lead-card" data-r="${r.id}"><h3>${DL_KIND[r.kind][0]} ${DL_KIND[r.kind][1]}${r.focus ? `: ${esc(r.focus)}` : ""}</h3>
+        <p class="muted small"><span dir="ltr">${esc(r.on_date)}</span> · ${esc(r.author || "")} · ${esc(dlSName(r.subject_id))}${(r.classes || []).length ? " · " + r.classes.map(esc).join("، ") : ""}</p>
+        <p class="small">${DL_CRIT[r.kind].filter(([c]) => (r.ratings || {})[c]).map(([c, n]) => `${esc(n)}: <b>${r.ratings[c]}</b>`).join(" · ")}</p>
+        ${r.strengths ? `<p class="small" style="white-space:pre-line"><b>✅ نقاط القوة:</b> ${esc(r.strengths)}</p>` : ""}${r.next_steps ? `<p class="small" style="white-space:pre-line"><b>🎯 الخطوات التالية:</b> ${esc(r.next_steps)}</p>` : ""}
+        <div class="lead-form"><textarea class="mr-r" rows="2" maxlength="2000" placeholder="ردّك أو ما ستطبّقه">${esc(r.reply || "")}</textarea><button class="btn btn-ghost btn-small mr-save">أرسل الرد</button></div></article>`).join("")}` : ""}`;
+    box.appendChild(el);
+    el.querySelectorAll(".mg-p").forEach((s) => s.oninput = () => { s.nextElementSibling.textContent = s.value + "%"; });
+    el.querySelectorAll(".mg-save").forEach((b) => b.onclick = async () => { const c = b.closest("[data-g]");
+      const { error: e } = await sb.rpc("my_sdp_update", { p_id: c.dataset.g, p_status: c.querySelector(".mg-s").value, p_progress: Number(c.querySelector(".mg-p").value), p_review: c.querySelector(".mg-r").value.trim() || null });
+      toast(e ? "تعذّر الحفظ: " + e.message : "حُفظ."); });
+    el.querySelectorAll(".mr-save").forEach((b) => b.onclick = async () => { const c = b.closest("[data-r]"), t = c.querySelector(".mr-r").value.trim(); if (!t) { toast("اكتب ردك."); return; }
+      const { error: e } = await sb.rpc("dept_review_reply", { p_id: c.dataset.r, p_reply: t }); toast(e ? "تعذّر الإرسال: " + e.message : "أُرسل الرد."); });
+  }
+
   async function dlCurr(params, school, head, qs) {
     const pr = state.profile || {};
     const subs = (isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 5].includes(x)));
@@ -27991,7 +28316,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> ← أدواري القيادية</div><h1>🎖️ أدواري القيادية</h1>
       <p class="muted" style="margin:0">الأدوار التي أسندها إليك رئيس القسم أو إدارة المدرسة: حدّث تقدّم كل إجراء، وسجّل ما أنجزته وأثره، واقرأ ملاحظات رئيس القسم.</p></div></section>
       <section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`);
-    return leadRender(document.getElementById("leadBox"), state.profile.school_id, false);
+    await leadRender(document.getElementById("leadBox"), state.profile.school_id, false);
+    return myLeadExtras(document.getElementById("leadBox"));
   }
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
@@ -28744,6 +29070,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "overview") return pageOverview(params);
       if (p0 === "dept-lead") return pageDeptLead(params);
       if (p0 === "my-lead") return pageMyLead();
+      if (p0 === "survey" && parts[1]) return pageSurvey(parts[1]);
       if (p0 === "archive") return pageArchive(params);
       if (p0 === "benchmarks") return pageBenchmarks(params);
       if (p0 === "bench-report" && parts[1]) return pageBenchReport(parts[1], params).then(() => benchAppend(parts[1], params, false));
