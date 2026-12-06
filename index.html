@@ -4417,6 +4417,19 @@ p.err { color: #a0221b; }
 .arm{display:grid;gap:14px}.arm-sec h2{margin:0 0 8px}.arm-sec h2 small{font-size:.8rem;color:var(--muted);font-weight:400}.arm-it{padding:8px 0;border-bottom:1px dashed var(--line)}.arm-next{background:#FFF9E8;border-radius:12px;padding:10px 14px}.kpis small{font-size:.8rem;color:var(--muted)}
 
 .hs-st-t h3,.hs-h,.hs-lv b,.hs-kpis b,.hs-give,.hs-fam h2,.hs-left,.hs-got.big,.hs-hero-s b,.hs-fb b,.hs-frow .hs-st-t b{font-family:var(--font-brand)}
+/* v319 ملف الإنجاز */
+.pf{display:grid;gap:16px}.pf-cover{display:flex;gap:16px;align-items:center;border:2px solid #0E5A4A;border-radius:16px;padding:14px;background:linear-gradient(135deg,#F4FBF7,#FFF9E8)}.pf-cover h2{margin:0;font-family:var(--font-brand);color:#0E5A4A}.pf-cover p{margin:2px 0 0}.pf-d{font-family:var(--font-brand);font-size:3.2rem;color:#0E5A4A}
+.pf-sec h3{margin:0 0 8px;border-bottom:2px solid #E8C873;padding-bottom:4px}.pf-sec h3 small{font-weight:400;color:var(--muted);font-size:.85rem}.pf-books{columns:2;line-height:1.9}.pf-books small{color:var(--muted)}
+.pf-bars{display:flex;gap:8px;align-items:flex-end;height:120px;border-bottom:1.5px solid var(--line);padding-top:18px}.pf-bars>div{position:relative;width:34px;height:100%;display:flex;align-items:flex-end;justify-content:center}.pf-bars i{position:absolute;bottom:0;width:100%;border-radius:4px 4px 0 0}.pf-bars i.f{background:#E3E8E6}.pf-bars i.b{background:#2E8B6E;width:55%}.pf-bars small{position:absolute;top:-16px;font-size:.7rem}
+.pf-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}.pf-leg i.f{background:#E3E8E6}.pf-leg i.b{background:#2E8B6E}.pf-w{display:grid;gap:6px;margin-bottom:10px}.pf-w h4{margin:0}
+.pf-badge{border:2px solid #C9A227;border-radius:12px;padding:10px 14px;background:#FFFBEF;font-weight:700}.pf-note textarea{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;margin-bottom:6px}
+@media (max-width:640px){.pf-books{columns:1}}
+/* v320 كلماتي */
+.mw-top{display:grid;gap:10px;justify-items:center;text-align:center}.mw-due b{font-size:3rem;color:var(--hira-deep);display:block;line-height:1}.mw-due span{color:var(--muted)}
+.mw-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}.mw-boxes>div{border:1.5px dashed var(--line);border-radius:12px;padding:8px 4px;display:grid;gap:2px;opacity:.55}.mw-boxes>div.on{opacity:1;border-style:solid;background:#F4FBF7}.mw-boxes span{font-size:1.4rem}.mw-boxes small{font-size:.72rem;color:var(--muted)}
+.mw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.mw-it{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.mw-it b{font-size:1.3rem}.mw-it small{color:var(--muted)}.mw-it.b6{background:#FFFBEF;border-color:#E8C873}
+.mw-b{position:absolute;top:6px;inset-inline-end:8px}.mw-x{position:absolute;bottom:6px;inset-inline-end:8px;border:0;background:none;color:#bbb;cursor:pointer}.mw-x:hover{color:#C0392B}
+@media (max-width:640px){.mw-boxes{grid-template-columns:repeat(3,1fr)}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11695,6 +11708,7 @@ window.HiraArcade = (function () {
         ${i === 0 || isCur ? `<div class="sp-acts">${can ? `<button class="btn btn-dawn" data-spm="self" data-l="${l.id}">✍️ ${CT("اختبر نفسي", "Test myself")}</button><button class="btn btn-primary" data-spm="family" data-l="${l.id}">👨‍👩‍👧 ${CT("إملاء مع الأسرة", "Family dictation")}</button>` : ""}<button class="btn btn-ghost" data-spm="study" data-l="${l.id}">👀 ${CT("ادرس الكلمات", "Study the words")}</button></div>` : `<div class="sp-acts">${can ? `<button class="btn btn-ghost btn-small" data-spm="self" data-l="${l.id}">✍️ ${CT("أعد الاختبار", "Retest")}</button>` : ""}</div>`}
         ${last ? `<p class="muted sp-last">${CT("آخر محاولة", "Last try")}: <bdi dir="ltr">${last.score}/${last.total}</bdi> · ${last.mode === "family" ? CT("مع الأسرة", "with family") : CT("بنفسه", "alone")}${last.results.some((r) => !r.ok) ? ` · ${CT("للتدرّب", "to practise")}: ${last.results.filter((r) => !r.ok).map((r) => `<span class="sp-chip bad">${esc(r.w)}</span>`).join(" ")} <button class="btn btn-ghost btn-small" data-spm="fix" data-l="${l.id}">🔁 ${CT("تدرّب عليها", "Practise them")}</button>` : ""}</p>` : ""}</div>`; };
     h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>${Ls.map(card).join("")}
+      <a class="mdr-rlog-link" href="#/my-words${self ? "" : "?student=" + sid}"><span>🧠</span><div><b>${CT("كلماتي", "My words")}</b><small>${CT("الكلمات التي أخطأت فيها تنتظرك هنا، وتعود في موعدها حتى تتقنها.", "Words you missed wait here and come back on schedule.")}</small></div><i>←</i></a>
       ${par ? `<a class="mdr-rlog-link" href="#/ar-parent?student=${sid}" dir="ltr" lang="en"><span>🌍</span><div><b>Don't read Arabic?</b><small>A parent guide in English: the rule explained, each word read aloud and split letter by letter.</small></div><i>→</i></a>` : ""}
       ${par ? `<div class="wkp-card"><h2>💡 ${CT("الإملاء مع الأسرة", "Dictating at home")}</h2><ul class="rd-tips"><li>${CT("اقرؤوا الكلمة مرتين بوضوح، ثم الجملة إن وُجدت، ثم الكلمة مرة ثالثة.", "Read the word twice, then the sentence, then the word again.")}</li><li>${CT("لا تُظهروا الكلمة للطفل حتى ينتهي، ثم صحّحوا معه كلمة كلمة.", "Do not show the word until they finish; then check together.")}</li><li>${CT("امدحوا المحاولة، وأعيدوا الكلمات الخاطئة في اليوم التالي.", "Praise the effort and revisit missed words the next day.")}</li></ul></div>` : ""}
       </div></section>`);
@@ -12291,7 +12305,7 @@ window.HiraArcade = (function () {
     el.innerHTML = `<div class="hp-mini arw"><h3>🌙 ${CT("العربية هذا الأسبوع", "Arabic this week")} ${!A.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : R.streak ? `<small class="hp-tag">🔥 ${esc(rdCnt(R.streak, RD_DAYS))}</small>` : ""}</h3>
       <div class="arw-ts">${tiles}</div><p class="arw-todo">${todo}</p>
       ${D && D.day >= -6 && D.day <= 16 ? `<a class="arw-ad" href="#/arabic-day${q}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")} · ${D.day < 1 ? CT("يبدأ 9 ديسمبر", "starts 9 Dec") : `${D.done}/10`}</a>` : ""}
-      <div class="sp-acts">${!A.sub ? hpSubLink("parent") : `<a class="btn btn-ghost btn-small" href="#/ar-month${q}">📊 ${CT("التقرير الشهري", "Monthly report")}</a>`}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
+      <div class="sp-acts">${!A.sub ? hpSubLink("parent") : `<a class="btn btn-ghost btn-small" href="#/ar-month${q}">📊 ${CT("التقرير الشهري", "Monthly report")}</a><a class="btn btn-ghost btn-small" href="#/ar-portfolio${q}">📁 ${CT("ملف الإنجاز", "Portfolio")}</a>`}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
   }
 
   /* ===== v316: لوحة «العربية في البيت» للمعلم (#/ar-home-class?class=) =====
@@ -12314,7 +12328,7 @@ window.HiraArcade = (function () {
       wr: (r) => !H.write ? "·" : r.wr && r.wr.status !== "draft" ? `${CT((WR_ST[r.wr.status] || WR_ST.draft)[0], (WR_ST[r.wr.status] || WR_ST.draft)[1])}${r.wr.pseen ? " 👨‍👩‍👧" : ""}` : r.wr ? CT("مسودة", "Draft") : "—",
       hw: (r) => !H.hand ? "·" : r.hw && r.hw.n ? `${r.hw.rated ? "✔" : "📷"}${r.hw.pok ? " 👨‍👩‍👧" : ""}` : "—" };
     const table = `<table class="sp-tbl ahc-t"><thead><tr><th>${CT("الطالب", "Student")}</th><th>📖 ${CT("القراءة", "Reading")}</th><th>✏️ ${CT("الإملاء", "Spelling")}</th><th>📝 ${CT("الكتابة", "Writing")}</th><th>🖋️ ${CT("الخط", "Handwriting")}</th><th>👨‍👩‍👧 ${CT("الأسرة", "Family")}</th></tr></thead>
-      <tbody>${R.map((r) => `<tr class="${act(r) ? "" : "idle"}"><td>${esc(r.name)}${r.parent ? "" : ` <small class="ahc-np">${CT("بلا حساب ولي أمر", "no parent account")}</small>`}</td><td>${cell.rd(r)}</td><td>${cell.sp(r)}</td><td>${cell.wr(r)}</td><td>${cell.hw(r)}</td><td>${"●".repeat(fam(r))}${"○".repeat(4 - fam(r))}</td></tr>`).join("")}</tbody></table>`;
+      <tbody>${R.map((r) => `<tr class="${act(r) ? "" : "idle"}"><td><a href="#/ar-portfolio?student=${r.id}" title="${esc(CT("ملف الإنجاز", "Portfolio"))}">${esc(r.name)}</a>${r.parent ? "" : ` <small class="ahc-np">${CT("بلا حساب ولي أمر", "no parent account")}</small>`}</td><td>${cell.rd(r)}</td><td>${cell.sp(r)}</td><td>${cell.wr(r)}</td><td>${cell.hw(r)}</td><td>${"●".repeat(fam(r))}${"○".repeat(4 - fam(r))}</td></tr>`).join("")}</tbody></table>`;
     const kpis = [[pc(nRead3), CT("قرأ 3 أيام فأكثر", "read 3+ days")], ...(H.spell ? [[pc(nSp), CT("تدرّب على الإملاء", "practised spelling")]] : []), ...(H.write ? [[pc(nWr), CT("سلّم الكتابة", "submitted writing")]] : []),
       ...(H.hand ? [[pc(nHw), CT("أرسل الخط", "sent handwriting")]] : []), [pc(nFam), CT("أسرة شاركت", "families engaged")]];
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / 🏠 ${CT("العربية في البيت", "Arabic at home")}</div>
@@ -12386,6 +12400,118 @@ window.HiraArcade = (function () {
         table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:3px 6px;text-align:right}.hw-grid{display:flex;gap:8px;flex-wrap:wrap}.hw-card{border:1px solid #ccc;border-radius:8px;padding:6px;width:30%;display:grid;gap:4px}.hw-card img{width:100%;max-height:120px;object-fit:contain}
         .wr-tn{background:#f6f6f2;border-radius:6px;padding:4px 8px;margin:4px 0}.arm-next{border:2px solid #C9A227;border-radius:8px;padding:6px 10px}.muted{color:#666}.arm-it{margin:4px 0}@media print{button{display:none}}</style></head><body>
         <h1>تقرير العربية الشهري: ${esc(M.name || "")}</h1><p class="muted">${esc(mName)} · منصة حراء (hiraa.ae)</p>${box.outerHTML}<button onclick="print()">طباعة</button></body></html>`); w.document.close(); };
+  }
+
+  /* ===== v319: ملف إنجاز الطالب في العربية للفصل الدراسي (#/ar-portfolio?student=&term=2026-T1) =====
+     يُجمع تلقائيًا: القراءة والكتب، ونموّ الإملاء أسبوعًا بأسبوع، وأفضل كتابتين بنصّهما، وأفضل صور الخط، وشهادة الضاد، وملاحظة المعلم للفصل (يكتبها معلم العربية هنا). */
+  async function pageArPortfolio(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح الملف من صفحة ولي الأمر أو من حساب الطالب.", "Open from the parent page or a student account.")}</div></div>`); return; }
+    const { data: P, error } = await sb.rpc("ar_portfolio", { p_student: sid, p_term: params.get("term") || null });
+    if (error || !P) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح الملف.", "Cannot open the portfolio.")}</div></div>`); return; }
+    const first = String(P.name || "").split(" ")[0], y = +P.key.slice(0, 4), tn = P.key.slice(-1), TN = { 1: CT("الفصل الأول", "Term 1"), 2: CT("الفصل الثاني", "Term 2"), 3: CT("الفصل الثالث", "Term 3") };
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 📁 ${CT("ملف الإنجاز", "Portfolio")}</div>
+      <h1>📁 ${CT(`ملف إنجاز ${esc(first)} في العربية`, `${esc(first)}'s Arabic portfolio`)}</h1>
+      <div class="sp-acts">${[1, 2, 3].map((n) => `<a class="btn btn-small ${+tn === n ? "btn-dawn" : "btn-ghost"}" href="#/ar-portfolio?student=${sid}&term=${y}-T${n}">${TN[n]} <bdi dir="ltr">${y}–${y + 1}</bdi></a>`).join("")}</div></div></section>`;
+    if (!P.sub && P.role !== "teacher") { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("ملف الإنجاز ضمن اشتراك حراء في العربية", "The portfolio is part of the Arabic subscription")}</h2>
+      <p>${CT("ملف يُطبع لكل فصل دراسي: الكتب التي قرأها، ونموّ الإملاء أسبوعًا بأسبوع، وأفضل ما كتبه بنصّه، وأجمل صور خطه، وملاحظة المعلم. ذكرى جميلة ودليل واضح على التقدّم.", "A printable term portfolio with books, spelling growth, best writing, handwriting and the teacher's note.")}</p><div class="hp-acts">${hpSubLink(P.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
+    const Rd = P.read || {}, Bk = P.books || [], Sp = P.spell || [], Wr = P.write || [], Hw = (P.hand || []).filter((x) => x.img).slice(0, 4);
+    const ach = (sc) => sc ? sc.filter((v) => v === 2).length : -1;
+    const best = Wr.slice().sort((a, b) => ach(b.scores) - ach(a.scores) || (b.words || 0) - (a.words || 0)).slice(0, 2);
+    const spDone = Sp.filter((s) => s.best != null), mastered = Sp.filter((s) => s.best === s.n);
+    const bars = spDone.length ? `<div class="pf-bars">${spDone.map((s) => { const b = Math.round(s.best / s.n * 100), f = s.first != null ? Math.round(s.first / s.n * 100) : b;
+        return `<div title="${esc(s.rule || "")} · ${esc(spWeekLbl(s.week))}"><i class="f" style="height:${f}%"></i><i class="b" style="height:${b}%"></i><small>${b}%</small></div>`; }).join("")}</div><p class="muted pf-leg"><i class="f"></i> ${CT("أول محاولة", "first try")} · <i class="b"></i> ${CT("أفضل نتيجة", "best")}</p>` : "";
+    const body = `<div class="pf">
+      <div class="pf-cover"><div class="pf-d">ض</div><div><h2>${esc(P.name || "")}</h2><p>${esc(P.cls || "")} · ${TN[tn]} <bdi dir="ltr">${y}–${y + 1}</bdi></p></div></div>
+      <div class="pf-sec"><h3>📖 ${CT("القراءة", "Reading")}</h3><div class="kpis">${[[Rd.days, CT("يوم قراءة", "reading days")], [Rd.min, CT("دقيقة", "minutes")], [Rd.best, CT("أطول سلسلة", "longest streak")], [Bk.length, CT("كتب معتمدة", "books approved")]].map((k) => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
+        ${Bk.length ? `<ol class="pf-books">${Bk.map((b) => `<li>«${esc(b.title)}»${b.author ? ` <small>${esc(b.author)}</small>` : ""}</li>`).join("")}</ol>` : ""}</div>
+      ${Sp.length ? `<div class="pf-sec"><h3>✏️ ${CT("الإملاء", "Spelling")} <small>${CT(`أتقن ${mastered.length} من ${Sp.length} قوائم`, `mastered ${mastered.length} of ${Sp.length}`)}</small></h3>${bars}
+        ${mastered.length ? `<p>🌟 ${CT("قواعد أتقنها:", "Rules mastered:")} ${[...new Set(mastered.map((s) => s.rule).filter(Boolean))].map(esc).join("، ")}</p>` : ""}</div>` : ""}
+      ${best.length ? `<div class="pf-sec"><h3>📝 ${CT("من أفضل ما كتب", "Best writing")}</h3>${best.map((w) => `<div class="pf-w"><h4>${esc(w.title)} <small class="muted">${esc(w.genre || "")} · ${w.words} ${CT("كلمة", "words")}</small></h4>
+          <div class="wr-body">${esc(w.body || "").replace(/\n/g, "<br>")}</div>${w.scores ? `<p><b>${ach(w.scores)} ${CT("من", "of")} ${w.scores.length} ${CT("معايير تحققت", "criteria achieved")}</b></p>` : ""}${w.tnote ? `<p class="wr-tn">🧑‍🏫 ${esc(w.tnote)}</p>` : ""}</div>`).join("")}
+        ${Wr.length > best.length ? `<p class="muted">${CT(`ومجموع ما سلّمه في الفصل: ${Wr.length} موضوعات.`, `Total submitted: ${Wr.length}.`)}</p>` : ""}</div>` : ""}
+      ${Hw.length ? `<div class="pf-sec"><h3>🖋️ ${CT("من أجمل خطّه", "Best handwriting")}</h3><div class="hw-grid">${Hw.map((x) => `<div class="hw-card"><b style="font-family:${(HW_FONT[x.style] || HW_FONT.naskh)[0]};font-size:1.25rem">${esc(x.txt)}</b><img data-hw="${esc(x.img)}" alt="">${x.tnote ? `<small>🧑‍🏫 ${esc(x.tnote)}</small>` : ""}</div>`).join("")}</div></div>` : ""}
+      ${P.arday >= 7 ? `<div class="pf-sec pf-badge">🏅 ${CT(P.gender === "F" ? "سفيرة لغة الضاد: أنجزت تحديات أسبوع اليوم العالمي للغة العربية" : "سفير لغة الضاد: أنجز تحديات أسبوع اليوم العالمي للغة العربية", "Arabic Ambassador")} (${P.arday}/10)</div>` : ""}
+      <div class="pf-sec pf-note"><h3>🧑‍🏫 ${CT("ملاحظة المعلم للفصل", "Teacher's term comment")}</h3>
+        ${P.can_note ? `<textarea id="pfN" rows="4" maxlength="1200" placeholder="${esc(CT("نقاط القوة، والتقدّم الذي لاحظته، وهدف للفصل القادم", "Strengths, progress, and a goal for next term"))}">${esc(P.note ? P.note.note : "")}</textarea><button class="btn btn-dawn btn-small" id="pfNs">💾 ${CT("احفظ الملاحظة", "Save")}</button>`
+          : P.note ? `<p>${esc(P.note.note).replace(/\n/g, "<br>")}</p>${P.note.by ? `<p class="muted">— ${esc(P.note.by)}</p>` : ""}` : `<p class="muted">${CT("لم يكتب المعلم ملاحظة الفصل بعد.", "No comment yet.")}</p>`}</div></div>`;
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div class="wkp-card">${body}</div><div class="sp-acts"><button class="btn btn-dawn" id="pfPr">🖨️ ${CT("اطبع الملف أو احفظه PDF", "Print or save as PDF")}</button></div></div></section>`);
+    const main = document.getElementById("main") || document; hwLoadImgs(main);
+    const ns = document.getElementById("pfNs"); if (ns) ns.onclick = async () => { ns.disabled = true; const { error: e } = await sb.rpc("ar_term_note_set", { p_student: sid, p_term: P.key, p_note: document.getElementById("pfN").value }); ns.disabled = false; if (e) { toast(e.message); return; } toast(CT("حُفظت ✔", "Saved ✔")); };
+    document.getElementById("pfPr").onclick = async () => { const w = window.open("", "_blank"); if (!w) return;
+      const box = main.querySelector(".pf").cloneNode(true); for (const im of box.querySelectorAll("img[data-hw]")) im.src = await hwUrl(im.dataset.hw);
+      const ta = box.querySelector("#pfN"); if (ta) { const p = document.createElement("p"); p.textContent = document.getElementById("pfN").value; ta.replaceWith(p); const b = box.querySelector("#pfNs"); if (b) b.remove(); }
+      const styles = [...new Set(Hw.map((x) => x.style))]; let fcss = ""; for (const s of styles) { try { fcss += `@font-face{font-family:${HW_FONT[s][0]};src:url("${await hwFontData(s)}")}`; } catch (e) {} }
+      w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>ملف الإنجاز</title><style>${fcss}
+        body{font-family:'Noto Naskh Arabic',Tahoma,sans-serif;padding:14px;font-size:13px;color:#222}h2{margin:0;font-size:22px;color:#0E5A4A}h3{font-size:15px;color:#0E5A4A;margin:12px 0 4px;border-bottom:2px solid #C9A227;padding-bottom:2px}h4{margin:6px 0 2px}
+        .pf-cover{display:flex;gap:14px;align-items:center;border:2px solid #0E5A4A;border-radius:10px;padding:10px}.pf-d{font-size:46px;color:#0E5A4A}.kpis{display:flex;gap:8px;flex-wrap:wrap}.kpis div{border:1px solid #ccc;border-radius:8px;padding:3px 10px;text-align:center}.kpis b{display:block;font-size:17px}.kpis span{font-size:11px;color:#555}
+        .pf-bars{display:flex;gap:6px;align-items:flex-end;height:90px;border-bottom:1px solid #999}.pf-bars>div{position:relative;width:26px;height:100%;display:flex;align-items:flex-end;justify-content:center}.pf-bars i{position:absolute;bottom:0;width:100%;border-radius:3px 3px 0 0}.pf-bars i.f{background:#ddd}.pf-bars i.b{background:#2E8B6E;width:55%}.pf-bars small{position:absolute;top:-14px;font-size:9px}.pf-leg i{display:inline-block;width:10px;height:10px}.pf-leg i.f{background:#ddd}.pf-leg i.b{background:#2E8B6E}
+        .wr-body{border:1px solid #ddd;border-radius:8px;padding:8px 10px;line-height:1.9;font-size:14px;background:#FBFAF6}.wr-tn{background:#f6f6f2;border-radius:6px;padding:4px 8px}.hw-grid{display:flex;gap:8px;flex-wrap:wrap}.hw-card{border:1px solid #ccc;border-radius:8px;padding:6px;width:22%;display:grid;gap:4px}.hw-card img{width:100%;max-height:110px;object-fit:contain}
+        .pf-badge{border:2px solid #C9A227;border-radius:8px;padding:6px 10px;margin-top:10px}.pf-w{page-break-inside:avoid}.muted{color:#666}@media print{button{display:none}}</style></head><body>${box.outerHTML}<p class="muted">منصة حراء (hiraa.ae)</p><button onclick="print()">طباعة</button></body></html>`); w.document.close(); };
+  }
+
+  /* ===== v320: «كلماتي» (#/my-words): معجم شخصي بالتكرار المتباعد =====
+     كلمات الإملاء الخاطئة تدخله تلقائيًا، ويضيف الطالب كلمات جديدة بمعانيها. خمس درجات: 1، 3، 7، 14، 30 يومًا، ثم «أتقنتها». */
+  const MW_BOX = [["🌱", "جديدة", "New"], ["🌿", "بعد 3 أيام", "In 3 days"], ["🌳", "بعد أسبوع", "In a week"], ["🍎", "بعد أسبوعين", "In 2 weeks"], ["🏆", "بعد شهر", "In a month"], ["⭐", "أتقنتها", "Mastered"]];
+  async function pageMyWords(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح «كلماتي» من حساب الطالب أو من صفحة ولي الأمر.", "Open from a student account or the parent page.")}</div></div>`); return; }
+    const { data: R, error } = await sb.rpc("words_get", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const can = R.role === "self" || R.role === "parent", W = R.words || [], B = R.boxes || {}, due = W.filter((w) => w.box < 6 && w.due <= R.today);
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 🧠 ${CT("كلماتي", "My words")}</div>
+      <h1>🧠 ${CT("كلماتي", "My words")}</h1><p class="muted">${CT("كل كلمة أخطأت فيها في الإملاء تأتي إلى هنا، وتضيف أنت كلمات جديدة من قراءتك. تعود كل كلمة في موعدها: بعد يوم، ثم 3 أيام، ثم أسبوع، ثم أسبوعين، ثم شهر، حتى تتقنها.", "Words you misspell come here, and you add new words from your reading. Each comes back on schedule until you master it.")}</p></div></section>`;
+    if (!R.sub) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("«كلماتي» ضمن اشتراك حراء في العربية", "Part of the Arabic subscription")}</h2>
+      <p>${W.length ? CT(`في معجمك ${rdCnt(W.length, ["كلمة واحدة", "كلمتان", "كلمات", "كلمة", "word", "words"])} تنتظر المراجعة.`, `${W.length} word(s) waiting.`) : ""} ${CT("مراجعة ذكية لكلمات الإملاء الصعبة والمفردات الجديدة، كل كلمة في موعدها حتى تثبت في الذاكرة.", "Smart review of tricky spellings and new vocabulary.")}</p><div class="hp-acts">${hpSubLink(R.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>
+      <div class="wkp-card mw-top"><div class="mw-due"><b>${due.length}</b><span>${CT("كلمة للمراجعة اليوم", "to review today")}</span></div>
+        ${can && due.length ? `<button class="btn btn-dawn" id="mwGo">▶ ${CT("ابدأ المراجعة", "Start review")}</button>` : `<p class="muted">${W.length ? CT("لا شيء للمراجعة اليوم. أحسنت! 🌟", "Nothing due today. Well done! 🌟") : CT("معجمك فارغ. تدخله كلمات الإملاء الخاطئة تلقائيًا، أو أضف كلمة جديدة.", "Empty. Misspelt words arrive automatically, or add a new word.")}</p>`}
+        <div class="mw-boxes">${MW_BOX.map((b, i) => `<div class="${B[i + 1] ? "on" : ""}"><span>${b[0]}</span><b>${B[i + 1] || 0}</b><small>${CT(b[1], b[2])}</small></div>`).join("")}</div></div>
+      ${can ? `<div class="wkp-card"><h2>➕ ${CT("أضف كلمة جديدة", "Add a new word")}</h2><div class="sp-form"><label>${CT("الكلمة", "Word")}<input id="mwW" maxlength="40" dir="rtl"></label><label>${CT("معناها", "Meaning")}<input id="mwM" maxlength="200"></label>
+        <label class="sp-wide">${CT("جملة فيها (اختياري)", "A sentence (optional)")}<input id="mwS" maxlength="200"></label></div><p class="form-error" id="mwErr"></p><button class="btn btn-primary" id="mwAdd">${CT("أضف إلى كلماتي", "Add")}</button></div>` : ""}
+      ${W.length ? `<div class="wkp-card"><h2>📚 ${CT("كل كلماتي", "All my words")} <small class="muted">(${W.length})</small></h2><div class="mw-list">${W.map((w) => `<div class="mw-it b${w.box}"><span class="mw-b" title="${esc(CT(MW_BOX[w.box - 1][1], MW_BOX[w.box - 1][2]))}">${MW_BOX[w.box - 1][0]}</span><b>${esc(w.w)}</b>${w.m ? `<small>${esc(w.m)}</small>` : w.k === "spell" ? `<small class="muted">${CT("من الإملاء", "from spelling")}</small>` : ""}${can ? `<button class="mw-x" data-mwd="${w.id}" title="${esc(CT("حذف", "Delete"))}">✕</button>` : ""}</div>`).join("")}</div></div>` : ""}
+      </div></section>`);
+    const $ = (i) => document.getElementById(i), main = document.getElementById("main") || document;
+    const add = $("mwAdd"); if (add) add.onclick = async () => { if (!$("mwW").value.trim()) { $("mwErr").textContent = CT("اكتب الكلمة.", "Write the word."); return; } add.disabled = true;
+      const { error: e } = await sb.rpc("words_add", { p_student: sid, p_word: $("mwW").value, p_meaning: $("mwM").value, p_sentence: $("mwS").value }); add.disabled = false;
+      if (e) { $("mwErr").textContent = e.message; return; } toast(CT("أُضيفت، وتعود إليك غدًا 🌱", "Added; it comes back tomorrow 🌱")); pageMyWords(params); };
+    main.querySelectorAll("[data-mwd]").forEach((b) => b.onclick = async () => { if (!confirm(CT("حذف الكلمة؟", "Delete?"))) return; await sb.rpc("words_del", { p_student: sid, p_id: +b.dataset.mwd }); pageMyWords(params); });
+    const go = $("mwGo"); if (go) go.onclick = () => mwSession($("spStage"), due.slice(0, 15), sid, params);
+  }
+  function mwSession(st, q, sid, params) {
+    let i = 0, right = 0; st.scrollIntoView({ behavior: "smooth", block: "start" });
+    const res = async (w, typed, ok) => { const { data, error } = await sb.rpc("words_review", { p_student: sid, p_id: w.id, p_typed: typed, p_ok: ok }); if (error) { toast(error.message); return null; } if (data.ok) right++; return data; };
+    const next = () => { i++; show(); };
+    const show = () => {
+      if (i >= q.length) { st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<div class="sp-score ${right === q.length ? "full" : ""}"><b><bdi dir="ltr">${right}/${q.length}</bdi></b><span>${right === q.length ? CT("ممتاز! كل الكلمات صعدت درجة 🌟", "Perfect! 🌟") : CT("أحسنت! الكلمات الخاطئة تعود إليك غدًا.", "Well done! Missed words come back tomorrow.")}</span></div><div class="sp-acts"><button class="btn btn-ghost" id="mwDone">${CT("تم", "Done")}</button></div></div>`; document.getElementById("mwDone").onclick = () => pageMyWords(params); return; }
+      const w = q[i], top = `${spClose}<h2>🧠 ${CT("المراجعة", "Review")} <small class="muted"><bdi dir="ltr">${i + 1}/${q.length}</bdi></small></h2><div class="sp-prog"><i style="width:${Math.round(i / q.length * 100)}%"></i></div>`;
+      if (w.k === "spell") {
+        st.innerHTML = `<div class="wkp-card sp-stage">${top}<p class="muted">① ${CT("انظر إلى الكلمة جيدًا، ثم غطِّها واكتبها", "Look carefully, then cover and write it")}</p><div class="sp-big">${esc(w.w)}</div><div class="sp-acts"><button class="btn btn-dawn" id="mwCv">② ${CT("غطِّها واكتبها", "Cover and write")}</button>${spVoice() ? spSpk(w.w, "") : ""}</div></div>`;
+        spWireSay(st);
+        document.getElementById("mwCv").onclick = () => { st.querySelector(".sp-stage").innerHTML = `${top}<h3>③ ${CT("اكتب الكلمة", "Write the word")}</h3><input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false"><div class="sp-acts"><button class="btn btn-dawn" id="mwCk">④ ${CT("تحقّق", "Check")}</button></div><p id="spFb"></p>`;
+          const inp = document.getElementById("spIn"); inp.focus();
+          const ck = async () => { const b = document.getElementById("mwCk"); b.disabled = true; const r = await res(w, inp.value, null); if (!r) { b.disabled = false; return; }
+            document.getElementById("spFb").innerHTML = r.ok ? `<b class="sp-good">✔ ${CT("صحيح! صعدت إلى", "Correct! Up to")} ${MW_BOX[r.box - 1][0]}</b>` : `<b class="sp-bad">✘ ${CT("الصواب", "Correct form")}: ${esc(w.w)}</b>`;
+            b.disabled = false; b.textContent = CT("التالي ←", "Next →"); b.onclick = next; inp.onkeydown = (e) => { if (e.key === "Enter") next(); }; };
+          document.getElementById("mwCk").onclick = ck; inp.onkeydown = (e) => { if (e.key === "Enter") ck(); }; };
+      } else {
+        st.innerHTML = `<div class="wkp-card sp-stage">${top}<div class="sp-big">${esc(w.w)}</div><p class="muted" style="text-align:center">${CT("ما معناها؟ فكّر ثم اكشف", "What does it mean? Think, then reveal")}</p><div class="sp-acts" style="justify-content:center"><button class="btn btn-primary" id="mwRv">👀 ${CT("اكشف المعنى", "Reveal")}</button></div><div id="mwAns"></div></div>`;
+        document.getElementById("mwRv").onclick = () => { document.getElementById("mwRv").remove();
+          document.getElementById("mwAns").innerHTML = `<p class="sp-sent">${esc(w.m || CT("(لا معنى مكتوب)", "(no meaning)"))}</p>${w.s ? `<p class="muted" style="text-align:center">«${esc(w.s)}»</p>` : ""}<div class="sp-acts" style="justify-content:center"><button class="btn btn-dawn" data-ok="1">✔ ${CT("عرفتها", "I knew it")}</button><button class="btn btn-ghost" data-ok="0">✘ ${CT("لم أعرفها", "I didn't")}</button></div>`;
+          st.querySelectorAll("[data-ok]").forEach((b) => b.onclick = async () => { st.querySelectorAll("[data-ok]").forEach((x) => x.disabled = true); const r = await res(w, null, b.dataset.ok === "1"); if (r) next(); }); };
+      }
+    };
+    show();
   }
 
   function fcRun(l, cards0, en) {
@@ -15018,6 +15144,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       ${adWindow() ? `<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد", "Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».", "Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>` : ""}
       <a href="#/write" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📝</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("الكتابة الأسبوعية", "Weekly writing")}</b><br><small class="muted">${T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.", "A weekly task: write, self-assess, get teacher feedback.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/hand" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🖋️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("خطّي", "My handwriting")}</b><br><small class="muted">${T("سطر كل أسبوع بالنسخ أو الرقعة: اطبع وتدرّب وأرسل.", "A weekly line in Naskh or Ruq'a.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/my-words" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧠</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("كلماتي", "My words")}</b><br><small class="muted">${T("راجع كلماتك الصعبة في موعدها حتى تتقنها.", "Review tricky words on schedule.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع", "Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.", "Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
@@ -33972,6 +34099,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "hand-class") return pageHandClass(params);
       if (p0 === "ar-home-class") return pageArHomeClass(params);
       if (p0 === "ar-month") return pageArMonth(params);
+      if (p0 === "ar-portfolio") return pageArPortfolio(params);
+      if (p0 === "my-words") return pageMyWords(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
