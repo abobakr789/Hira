@@ -4359,6 +4359,52 @@ p.err { color: #a0221b; }
 .hw-card{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start;background:#fff}.hw-card.ok{border-color:#8FD0AE}.hw-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f6f2;border-radius:10px}
 .hw-rate{display:grid;gap:6px}.hw-rate>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.9rem}.hw-rate input{width:100%;padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);font:inherit}
 
+/* ===== v310: خطوات البيت ===== */
+.hs-main{display:grid;gap:14px}
+.hs-hero{background:linear-gradient(160deg,var(--dawn-soft),var(--paper));border-color:var(--dawn);display:grid;gap:10px}
+.hs-hero-n b{font-family:var(--font-brand);font-size:1.6rem;display:block}.hs-hero-n small{color:var(--muted)}
+.hs-hero-s{display:flex;gap:10px;flex-wrap:wrap}.hs-hero-s span{border:1.5px solid var(--dawn);border-radius:999px;padding:4px 14px;background:var(--paper)}
+.hs-next{display:grid;gap:4px}.hs-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}.hs-bar i{display:block;height:100%;background:var(--dawn);border-radius:999px;transition:width .6s}
+.hs-mode{margin:0;font-size:.9rem}
+.hs-h{font-size:1.2rem;margin:6px 0 0}
+.hs-step{border:2px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--paper);display:grid;gap:10px}
+.hs-step.on{border-color:var(--dawn);background:var(--dawn-soft)}.hs-step.wait{border-style:dashed;border-color:var(--dawn)}
+.hs-st-top{display:flex;gap:12px;align-items:center}.hs-ic{font-size:2.2rem;line-height:1}.hs-st-t{flex:1}.hs-st-t h3{margin:0;font-size:1.15rem}
+.hs-end{font-size:.85rem;white-space:nowrap}
+.hs-dots{display:flex;gap:6px}.hs-dot{width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:1rem}
+.hs-dot.star{border:0;background:var(--dawn-soft)}.hs-dot.claimed{border-style:solid;border-color:var(--dawn)}
+.hs-got{margin:0;font-weight:600}.hs-got.big{font-size:1.25rem}.hs-claim{margin:0;background:var(--dawn-soft);border-radius:12px;padding:8px 12px}
+.hs-praise{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}.hs-praise input,.hs-form input,.hs-gl input{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+.hs-give{font-size:1.1rem;padding:12px 20px;justify-self:start}.hs-yest{font-size:.85rem}
+.hs-add-btn{justify-self:start}.hs-add{border-color:var(--dawn)}.hs-srcs{margin-bottom:8px}
+.hs-from{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.hs-fb{font:inherit;text-align:start;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;gap:2px;width:100%}
+.hs-fb s{color:var(--muted);font-size:.85rem}.hs-fb.on{border-color:var(--dawn);background:var(--dawn-soft)}
+.hs-les{display:grid;gap:6px;margin:8px 0}
+.hs-form{display:grid;gap:10px;margin-top:12px}.hs-form label,.hs-gl{display:grid;gap:4px;font-weight:600}
+.hs-icons{display:flex;flex-wrap:wrap;gap:6px}.hs-icons button{font-size:1.4rem;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer}
+.hs-icons button[aria-pressed=true]{border-color:var(--dawn);background:var(--dawn-soft)}
+.hs-gifts{display:grid;gap:10px}.hs-gl span{font-size:.9rem;color:var(--muted)}.hs-ideas .chip{font-size:.85rem}.hs-gedit{margin:0}
+.hs-tch{background:var(--hira-soft);border-radius:16px;padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hs-path{display:grid;gap:10px}.hs-lv{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);opacity:.75}
+.hs-lv.done{opacity:1;border-color:var(--dawn);background:var(--dawn-soft)}.hs-lv.cur{opacity:1;border:2px solid var(--dawn)}.hs-lvn{font-size:1.6rem}
+.hs-tip .hs-hd{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem;line-height:1.9;margin:0}
+.hs-rules ol{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}.hs-rules summary{cursor:pointer}
+.hs-past{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hs-past li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.hs-kpis div{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:2px}.hs-kpis b{font-size:1.5rem;font-family:var(--font-brand)}.hs-kpis small{color:var(--muted)}
+.hs-mini .hs-claim{font-size:.9rem}
+.hs-burst{position:fixed;inset:0;pointer-events:none;z-index:9999;display:grid;place-items:center}
+.hs-burst span{position:absolute;font-size:1.8rem;animation:hsb 1.2s ease-out var(--d) both}
+@keyframes hsb{0%{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-38vmin) scale(1.2);opacity:0}}
+@media (max-width:480px){.hs-dot{width:26px;height:26px;font-size:.85rem}.hs-give{width:100%}}
+
+.hs-say{font:inherit;font-size:1rem;border:0;background:none;cursor:pointer;padding:0 4px;vertical-align:middle}
+.hs-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hs-lsl{margin:8px 0 4px}
+.hs-fam{display:grid;gap:10px}.hs-fam h2{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hs-frow{display:flex;gap:10px;align-items:center;border-top:1px dashed var(--line);padding-top:10px;flex-wrap:wrap}.hs-frow.on .hs-st-t b{color:var(--muted)}
+.hs-fact{display:flex;gap:6px;align-items:center;flex:1 1 100%}.hs-fact input{flex:1;font:inherit;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-width:0}
+.hs-fact .btn{font-size:1.3rem;padding:6px 14px}.hs-fstar{font-size:1.8rem}.hs-left{margin:0;font-weight:700;font-size:1.1rem}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -14828,6 +14874,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/home-steps" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🏡</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("خطوات البيت", "Home steps")}</b><br><small class="muted">${ok ? T("نجومك اليوم، والهدية القادمة التي اتفقت عليها مع أهلك.", "Today's stars and the next gift you agreed with your family.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>
       ${adWindow() ? `<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد", "Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».", "Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>` : ""}
       <a href="#/write" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📝</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("الكتابة الأسبوعية", "Weekly writing")}</b><br><small class="muted">${T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.", "A weekly task: write, self-assess, get teacher feedback.")}</small></span><span aria-hidden="true">‹</span></a>
@@ -15103,6 +15150,359 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     el.innerHTML = `<div class="hp-mini ft-mini"><h3>🍽️ ${T("حديث المائدة", "Dinner talk")} ${S.talked ? `<small class="hp-tag ok">✓ ${T("تحدّثتم", "done")}</small>` : ""}</h3>
       <p>🗣️ «${esc(c.think || "")}»</p><p class="muted">${T("من درس", "From")}: ${esc(en && c.title_en ? c.title_en : c.title_ar)}</p>
       <a class="btn ${S.talked ? "btn-ghost" : "btn-dawn"} btn-small" href="#/family-talk?student=${sid}">${S.talked ? T("افتح البطاقة", "Open the card") : T(`تحدّث مع ${first} الليلة`, `Talk with ${first} tonight`)}</a></div>`;
+  }
+
+  /* =================== خطوات البيت (v310) ===================
+     متابعة سلوك يومية في البيت بالنجوم وهدايا متفق عليها، للمشتركين. الصفحة #/home-steps?student= ، وللمعلم #/home-steps-class?class=
+     القواعد مبنية في القاعدة نفسها: سلوكان على الأكثر، النجمة لا تُسحب (تراجع 3 دقائق لتصحيح ضغطة خاطئة فقط)، لا عقاب ولا أرقام سالبة.
+     الأوضاع: الصفوف 1–4 «نجوم» (ولي الأمر يسجّل)، 5–8 «معًا» (الطالب يقول فعلتُ وولي الأمر يؤكّد)، 9–12 «محاسبة» (الطالب يسجّل لنفسه).
+     السلوك يأتي من التزامات الدرس (do)، أو «خُلق الأسبوع» من المعلم، أو بنك جاهز، أو بكلام ولي الأمر.
+     الأحاديث في «فائدة اليوم» منقولة بحروفها من الشاملة (صحيح البخاري ط السلطانية id=1681، وصحيح مسلم ت عبد الباقي id=1727)، وتطبيقها اقتراح من حراء. */
+  const HS_LV = [10, 25, 45, 70], HS_DAYS = 40;
+  const HS_ICONS = ["⭐", "🙋", "🌙", "🧸", "🍽️", "🤲", "🗣️", "📵", "🦷", "📚", "🤝", "🕌", "📖", "🏫", "👂"];
+  /* ما يضايقك ← سلوك واضح نراه ونمدحه (فكرة صاحب «خطوة»: من الشكوى إلى السلوك) */
+  const HS_FROM = [
+    ["بيزنّ على الحاجة", "Nags for things", "🙋", "يطلب مرة واحدة وينتظر بهدوء", "Asks once and waits calmly", "شكرًا لأنك طلبت مرة وانتظرت بهدوء", "Thank you for asking once and waiting calmly", 1],
+    ["بيزعّق لما يزعل", "Shouts when upset", "🗣️", "يتكلّم بصوت هادئ حين يغضب", "Uses a calm voice when angry", "أعجبني أنك تكلّمت بهدوء وأنت زعلان", "I loved how you spoke calmly while upset", 1],
+    ["بيضرب أخوه", "Hits his sibling", "🤝", "يستعمل كلامه بدل يديه", "Uses words, not hands", "قلتَ لأخيك ما يضايقك بكلامك، هذا تصرّف الكبار", "You used your words with your brother — that's grown-up", 1],
+    ["بينام متأخر", "Sleeps late", "🌙", "يذهب إلى فراشه في موعده", "Goes to bed on time", "ذهبتَ إلى فراشك في موعدك دون تذكير كثير", "You went to bed on time without many reminders", 1],
+    ["الألعاب في كل مكان", "Toys everywhere", "🧸", "يرتّب ألعابه بعد اللعب", "Tidies toys after playing", "لمّيت ألعابك وحدك، الغرفة صارت جميلة", "You tidied your toys by yourself — the room looks great", 1],
+    ["مش راضي يقفل الشاشة", "Won't turn the screen off", "📵", "يغلق الشاشة حين ينتهي الوقت دون جدال", "Turns the screen off when time's up", "أغلقت الشاشة في وقتها من غير نقاش، شكرًا", "You switched off on time without arguing — thank you", 1],
+    ["بيقوم من الأكل", "Leaves the table", "🍽️", "يجلس على المائدة حتى ينتهي", "Stays at the table until done", "جلستَ معنا حتى انتهيت، وسمّيت الله", "You stayed with us until you finished", 1],
+    ["عنيد ومش بيسمع", "Doesn't listen", "👂", "يستجيب من أول مرة نطلب فيها", "Responds the first time we ask", "استجبتَ من أول مرة، هذا يسعدني", "You did it the first time I asked — that makes me happy", 1],
+    ["بيأجّل الواجب", "Puts off homework", "📚", "يبدأ واجبه في وقته المحدد", "Starts homework at the set time", "بدأت واجبك في وقته بنفسك", "You started your homework on time by yourself", 5],
+    ["بيتأخر عن الصلاة", "Delays prayer", "🕌", "يصلّي الصلاة في وقتها", "Prays on time", "صلّيت في الوقت، تقبّل الله منك", "You prayed on time — may Allah accept it", 5],
+    ["ردوده جافة مع الكبار", "Rude replies to elders", "🤲", "يردّ على الكبار بأدب", "Answers elders politely", "ردّك على جدّك كان مؤدبًا وجميلًا", "Your reply to grandpa was polite and kind", 5],
+    ["كثير الشكوى", "Complains a lot", "🤲", "يقول الحمد لله ويذكر نعمة كل يوم", "Names one blessing every day", "ذكرتَ نعمة اليوم، الحمد لله على نعمه", "You named a blessing today", 5]
+  ];
+  const HS_GIFTS = [["كراسة رسم", "A drawing book"], ["خروجة مع بابا", "An outing with Dad"], ["يختار عشاء الجمعة", "Chooses Friday dinner"], ["قصة إضافية قبل النوم", "An extra bedtime story"],
+    ["لعبة يختارها مع الأسرة", "A family game they choose"], ["رحلة إلى الحديقة", "A trip to the park"], ["يطبخ مع ماما", "Cooks with Mum"], ["زيارة الجد والجدة", "Visit to grandparents"]];
+  /* فائدة اليوم: نص الحديث بحروفه من الشاملة، و«تطبيق اليوم» اقتراح من حراء */
+  const HS_TIPS = [
+    ["«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ»", "صحيح مسلم (ت عبد الباقي) 1/ 541", "https://shamela.ws/book/1727/1759", "نجمة صغيرة كل يوم خير من حماسة أسبوع ثم انقطاع. سجّلوا ولو سلوكًا واحدًا الليلة.", "A small star every day beats a big push for a week. Record at least one behaviour tonight."],
+    ["«إِنَّ اللهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ»", "صحيح البخاري (ط السلطانية) 9/ 16", "https://shamela.ws/book/1681/10344", "ذكّروه اليوم بصوت منخفض وكلمة واحدة، ثم انتظروا.", "Remind them today in a low voice and one word, then wait."],
+    ["«إن الرفق لا يكون في شيء إلا زانه. ولا ينزع من شيء إلا شانه»", "صحيح مسلم (ت عبد الباقي) 4/ 2004", "https://shamela.ws/book/1727/6537", "انزلوا إلى مستوى عينيه قبل أن تطلبوا منه شيئًا.", "Get down to their eye level before asking for something."],
+    ["«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»", "صحيح البخاري (ط السلطانية) 8/ 28", "https://shamela.ws/book/1681/9156", "حين تغضبون: اصمتوا دقيقة قبل الكلام. هو يتعلّم ضبط نفسه منكم أولًا.", "When angry, pause a minute before speaking. They learn self-control from you first."],
+    ["«مَنْ لَا يَرْحَمُ لَا يُرْحَمُ»", "صحيح البخاري (ط السلطانية) 8/ 7", "https://shamela.ws/book/1681/8982", "ضمّة وقبلة قبل النوم، مهما كان اليوم صعبًا.", "A hug and a kiss at bedtime, however hard the day was."],
+    ["«خَدَمْتُ النَّبِيَّ ﷺ عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ، وَلَا لِمَ صَنَعْتَ، وَلَا أَلَّا صَنَعْتَ»", "صحيح البخاري (ط السلطانية) 8/ 14", "https://shamela.ws/book/1681/9045", "اليوم بلا لوم على ما فات: ابحثوا عن شيء واحد فعله صحيحًا وسمّوه له.", "No blame for the past today: find one thing done right and name it."],
+    ["«كُلُّكُمْ رَاعٍ، وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ»", "صحيح البخاري (ط السلطانية) 7/ 31", "https://shamela.ws/book/1681/7761", "افعلوا أمامه السلوك الذي تطلبونه منه، فالقدوة أبلغ من الكلام.", "Do in front of them what you ask of them — example speaks louder."],
+    ["«يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا»", "صحيح البخاري (ط السلطانية) 1/ 25", "https://shamela.ws/book/1681/131", "اجعلوا السلوك سهلًا: علبة للألعاب في متناوله، ومنبّه لموعد النوم.", "Make it easy: a toy box within reach, an alarm for bedtime."],
+    ["«وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»", "صحيح البخاري (ط السلطانية) 4/ 56", "https://shamela.ws/book/1681/4733", "امدحوا الفعل نفسه: «لمّيت ألعابك وحدك» تبني أكثر من «شاطر».", "Praise the action itself: \"You tidied up by yourself\" builds more than \"good boy\"."]
+  ];
+  const hsDay = (s, n) => { const x = new Date(s + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const hsLevel = (st) => HS_LV.filter((v) => st >= v).length;
+  /* 🔊 قراءة السلوك بصوت للصغار (صوت الجهاز، عربي إن وُجد) */
+  function hsSay(text, en) {
+    if (!window.speechSynthesis) { toast(CT("القراءة الصوتية غير متاحة في هذا المتصفح", "Read-aloud is not available in this browser")); return; }
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), ar = !en && /[؀-ۿ]/.test(text);
+    const V = speechSynthesis.getVoices() || [], v = ar ? (V.find((x) => /^ar(-|_|$)/i.test(x.lang) && /google|natural|online/i.test(x.name)) || V.find((x) => /^ar(-|_|$)/i.test(x.lang))) : null;
+    u.lang = ar ? "ar-SA" : "en-GB"; if (v) u.voice = v; u.rate = 0.85; speechSynthesis.speak(u);
+    if (ar && !v && V.length) toast(CT("لا يوجد صوت عربي في هذا الجهاز؛ جرّبوا من الجوال.", "No Arabic voice on this device; try a phone."));
+  }
+  /* لوحة الثلاجة: أسبوع يُطبع ويُعلَّق، بدوائر يلوّنها الطفل أو يلصق عليها نجمة */
+  function hsFridge(D, first) {
+    const w = window.open("", "_blank"); if (!w) { toast(CT("اسمح بالنوافذ المنبثقة للطباعة", "Allow pop-ups to print")); return; }
+    const days = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"], st = D.steps || [], lv = hsLevel(D.stars), g = (D.gifts || [])[lv];
+    w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الثلاجة · ${esc(first)}</title><style>
+      @page{size:A4 landscape;margin:10mm}body{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",sans-serif;color:#142033;margin:0}
+      h1{text-align:center;font-size:30pt;margin:0 0 2mm}.sub{text-align:center;font-size:14pt;margin:0 0 6mm;color:#555}
+      table{width:100%;border-collapse:separate;border-spacing:3mm}th{font-size:15pt}td.b{font-size:17pt;font-weight:700;width:30%;border:2px solid #D4AA55;border-radius:12px;padding:3mm}
+      td.b small{display:block;font-size:11pt;font-weight:400;color:#555;margin-top:1mm}td.c{text-align:center;vertical-align:middle}.o{width:21mm;height:21mm;border:2.5px dashed #D4AA55;border-radius:50%;margin:auto}
+      .ic{font-size:26pt}.foot{display:flex;justify-content:space-between;font-size:13pt;margin-top:5mm}.gift{border:2px solid #D4AA55;border-radius:12px;padding:3mm 6mm;background:#FFF8E6}</style></head><body>
+      <h1>⭐ نجوم ${esc(first)} هذا الأسبوع ⭐</h1><p class="sub">ارسم نجمة في الدائرة كل يوم تفعلها فيه 🌟 والنجمة لا تُمسح أبدًا</p>
+      <table><thead><tr><th></th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
+      ${(st.length ? st : [{ icon: "⭐", title: "" }]).map((s) => `<tr><td class="b"><span class="ic">${esc(s.icon || "⭐")}</span> ${esc(s.title)}${s.praise ? `<small>«${esc(s.praise)}»</small>` : ""}</td>${days.map(() => '<td class="c"><div class="o"></div></td>').join("")}</tr>`).join("")}
+      </tbody></table><div class="foot"><span class="gift">🎁 ${g ? `هديتي القادمة: ${esc(g)}` : "هديتي القادمة: ______________"}</span><span>⭐ ${D.stars} نجمة حتى الآن · منصة حراء</span></div>
+      <script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);
+    w.document.close();
+  }
+  /* تذكير المساء باختيار ولي الأمر (إشعار داخل حراء مرة في اليوم، في الساعة التي يختارها) */
+  async function hsPrefBox(el, T) {
+    if (!el) return;
+    const uid = state.session.user.id; if (!hsPrefBox.P || hsPrefBox.u !== uid) { const { data } = await sb.rpc("home_steps_pref_get"); hsPrefBox.P = data || { remind: false, hour: 19 }; hsPrefBox.u = uid; } const P = hsPrefBox.P;
+    const draw = () => { el.innerHTML = `<label class="ft-rem"><input type="checkbox" id="hsRem" ${P.remind ? "checked" : ""}> 🔔 ${T("ذكّرني كل مساء بدقيقة النجوم", "Remind me every evening")}</label>
+      ${P.remind ? `<span class="ft-days">${T("الساعة", "at")} ${[17, 18, 19, 20, 21, 22].map((x) => `<button type="button" class="chip" data-hh="${x}" aria-current="${x === P.hour}">${x > 12 ? x - 12 : x} ${T("م", "pm")}</button>`).join("")} <small class="muted">${T("لا يصل التذكير إن منحتم النجوم قبله", "Skipped if you've already given the stars")}</small></span>` : ""}`;
+      const save = async () => { const { error } = await sb.rpc("home_steps_pref_set", { p_remind: P.remind, p_hour: P.hour }); if (error) toast(error.message); else toast(P.remind ? T("سيصلك التذكير ✓", "Reminder on ✓") : T("أُوقف التذكير", "Reminder off")); };
+      el.querySelector("#hsRem").onchange = (e) => { P.remind = e.target.checked; draw(); save(); };
+      el.querySelectorAll("[data-hh]").forEach((b) => b.onclick = () => { P.hour = +b.dataset.hh; draw(); save(); }); };
+    draw();
+  }
+  async function hsLoad(sid) { const { data, error } = await sb.rpc("home_steps_get", { p_student: sid }); if (error) throw error; return data; }
+  function hsBurst() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const b = document.createElement("div"); b.className = "hs-burst"; b.setAttribute("aria-hidden", "true");
+    b.innerHTML = Array.from({ length: 18 }, (_, i) => `<span style="--a:${i * 20}deg;--d:${(i % 3) * 60}ms">${i % 4 ? "⭐" : "✨"}</span>`).join("");
+    document.body.appendChild(b); setTimeout(() => b.remove(), 1500);
+  }
+
+  async function pageHomeSteps(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح «خطوات البيت» من صفحة ولي الأمر.", "Open «Home steps» from the parent page.")}</div></div>`); return; }
+    const [ok, { data: pr }] = await Promise.all([hpSubOk(sid), sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle()]);
+    const role0 = sid === me ? "self" : isParent() ? "parent" : "teacher";
+    const first = ((pr && pr.full_name_ar) || "").split(" ")[0], en = LANG === "en" || (pr && pr.track === "non_native" && role0 === "self"), T = (a, b) => (en ? b : a);
+    if (role0 === "teacher") { h(`<div class="wrap"><div class="form-card empty">${T("يرى المعلم أعداد الفصل فقط من صفحة «خطوات البيت» في الفصل، احترامًا لخصوصية الأسر.", "Teachers see class totals only, from the class page, to respect family privacy.")}</div></div>`); return; }
+    if (!ok) return hsPaywall(role0, T, first);
+    let D; try { D = await hsLoad(sid); } catch (e) { h(`<div class="wrap"><div class="form-card empty">${esc(e.message)}</div></div>`); return; }
+    let addOpen = params.get("add") === "1", addSrc = "from", pick = null, giftsOpen = params.get("gifts") === "1";
+    const reload = async () => { try { D = await hsLoad(sid); } catch (e) { toast(e.message); } draw(); };
+    const draw = () => {
+      const role = D.role, mode = D.mode, par = role === "parent", today = D.today, yest = hsDay(today, -1);
+      const canAdd = par || (role === "self" && mode === "self"), lv = hsLevel(D.stars), nxt = HS_LV[lv], gifts = D.gifts || [];
+      const prevT = lv ? HS_LV[lv - 1] : 0, pct = nxt ? Math.round(((D.stars - prevT) / (nxt - prevT)) * 100) : 100;
+      const dayN = Math.min(D.star_days, HS_DAYS), steps = D.steps || [];
+      const tip = HS_TIPS[Math.floor(Date.parse(today + "T00:00:00Z") / 864e5) % HS_TIPS.length];
+      const modeTxt = { kids: T("وضع النجوم: أنتم تمنحون النجمة، وهو يفرح بها.", "Stars mode: you give the star, they celebrate."),
+        together: T(`وضع «معًا»: ${role === "self" ? "تضغط" : first + " يضغط"} «فعلتُها»، و${role === "self" ? "يؤكّد أهلك" : "تؤكّدون"} النجمة.`, `Together mode: ${role === "self" ? "you tap" : first + " taps"} «I did it», ${role === "self" ? "your parent confirms" : "you confirm"}.`),
+        self: T("وضع المحاسبة: يسجّل لنفسه كل ليلة، فالهدف أن يصير الخُلق عادة لا مكافأة.", "Self-review mode: they log it themselves each night — the aim is a habit, not a prize.") }[mode];
+      const stepCard = (s) => {
+        const M = s.marks || [], tm = M.find((m) => m.d === today), ym = M.find((m) => m.d === yest), star = tm && tm.state === "star", claimed = tm && tm.state === "claimed";
+        const dots = Array.from({ length: 7 }, (_, i) => hsDay(today, i - 6)).map((d) => { const m = M.find((x) => x.d === d); return `<span class="hs-dot${m ? " " + m.state : ""}" title="${d}">${m ? (m.state === "star" ? "⭐" : "✋") : ""}</span>`; }).join("");
+        const total = M.filter((m) => m.state === "star").length;
+        let act = "";
+        if (par) {
+          if (star) act = `<p class="hs-got">⭐ ${T(`نال ${first} نجمة اليوم`, `${first} earned today's star`)}${tm.note ? ` · «${esc(tm.note)}»` : ""}</p>${tm.fresh && tm.mine ? `<button class="linklike" data-undo="${s.id}" data-d="${today}">↩︎ ${T("ضغطة خاطئة؟ تراجع (خلال 3 دقائق)", "Tapped by mistake? Undo (3 min)")}</button>` : ""}`;
+          else act = `${claimed ? `<p class="hs-claim">✋ ${T(`${first} يقول: فعلتُها! أكّدوا نجمته.`, `${first} says: I did it! Confirm the star.`)}</p>` : ""}
+            <label class="hs-praise">${T("قولوا له جملة مدح محدّدة، واكتبوها إن شئتم:", "Say a specific praise, and note it if you like:")}<input maxlength="140" data-note="${s.id}" placeholder="${esc(s.praise || T("مثال: لمّيت ألعابك وحدك", "e.g. You tidied your toys by yourself"))}"></label>
+            <button class="btn btn-dawn hs-give" data-star="${s.id}" data-d="${today}">⭐ ${claimed ? T("أكّد النجمة", "Confirm the star") : T("امنح نجمة اليوم", "Give today's star")}</button>`;
+          if (!ym || ym.state === "claimed") act += ` <button class="linklike hs-yest" data-star="${s.id}" data-d="${yest}">${ym ? T("✋ أكّدوا «فعلتُها» أمس", "✋ Confirm yesterday's «I did it»") : T("نسيتم تسجيل أمس؟", "Forgot yesterday?")}</button>`;
+        } else if (mode === "kids") {
+          act = star ? `<p class="hs-got big">⭐ ${T("نجمة اليوم لك! أحسنت", "Today's star is yours! Well done")}</p>` : `<p class="muted">${T("حين تفعلها يمنحك أهلك النجمة ⭐", "When you do it, your family gives you the star ⭐")}</p>`;
+        } else if (mode === "together") {
+          act = star ? `<p class="hs-got">⭐ ${T("أكّد أهلك نجمتك اليوم", "Your family confirmed today's star")}${tm.note ? ` · «${esc(tm.note)}»` : ""}</p>`
+            : claimed ? `<p class="hs-claim">✋ ${T("أرسلتَ «فعلتُها». ننتظر تأكيد أهلك.", "Sent. Waiting for your family to confirm.")}</p>${tm.fresh && tm.mine ? `<button class="linklike" data-undo="${s.id}" data-d="${today}">↩︎ ${T("تراجع", "Undo")}</button>` : ""}`
+            : `<button class="btn btn-dawn hs-give" data-star="${s.id}" data-d="${today}">✋ ${T("فعلتُها اليوم", "I did it today")}</button>`;
+        } else {
+          act = star ? `<p class="hs-got">✓ ${T("سجّلتَه اليوم", "Logged today")}${tm.note ? ` · «${esc(tm.note)}»` : ""}</p>${tm.fresh && tm.mine ? `<button class="linklike" data-undo="${s.id}" data-d="${today}">↩︎ ${T("تراجع", "Undo")}</button>` : ""}`
+            : `<label class="hs-praise">${T("محاسبة الليلة (اختياري): ما الذي ساعدك؟", "Tonight's review (optional): what helped you?")}<input maxlength="140" data-note="${s.id}"></label>
+               <button class="btn btn-dawn hs-give" data-star="${s.id}" data-d="${today}">✓ ${T("أنجزتُه اليوم", "Done today")}</button>${!ym ? ` <button class="linklike hs-yest" data-star="${s.id}" data-d="${yest}">${T("نسيتَ تسجيل أمس؟", "Forgot yesterday?")}</button>` : ""}`;
+        }
+        return `<div class="hs-step${star ? " on" : claimed ? " wait" : ""}"><div class="hs-st-top"><span class="hs-ic">${esc(s.icon || "⭐")}</span><div class="hs-st-t"><h3 dir="auto">${esc(s.title)} <button type="button" class="hs-say" data-say="${s.id}" aria-label="${T("استمع", "Listen")}">🔊</button></h3>
+            <small class="muted">${s.source === "lesson" ? "📖 " + T(`تعهّد من الدرس${role === "self" ? "" : " بلسان " + first}`, `A pledge from the lesson${role === "self" ? "" : ", in " + first + "'s words"}`) : s.source === "teacher" ? "🏫 " + T("خُلق الأسبوع من المعلم", "Teacher's value of the week") : ""} ⭐ ${total}</small></div>
+            ${canAdd ? `<button class="linklike hs-end" data-end="${s.id}" title="${T("أتقنه؟ أنهِه وابدأ غيره", "Mastered? End it")}">✓ ${T("أتقنه", "Mastered")}</button>` : ""}</div>
+          <div class="hs-dots" aria-label="${T("آخر سبعة أيام", "Last seven days")}">${dots}</div>${act}</div>`;
+      };
+      const bankFor = HS_FROM.filter((b) => mode === "kids" ? b[7] === 1 : true);
+      const addBox = !canAdd || steps.length >= 2 ? "" : !addOpen ? `<button class="btn ${steps.length ? "btn-ghost" : "btn-dawn"} hs-add-btn" id="hsAdd">＋ ${steps.length ? T("أضف سلوكًا ثانيًا", "Add a second behaviour") : T("ابدأ بسلوك واحد", "Start with one behaviour")}</button>`
+        : `<div class="hp-card hs-add"><h2>＋ ${T("سلوك جديد", "New behaviour")} <small class="muted">${T("سلوكان على الأكثر في الوقت نفسه", "Two at most at a time")}</small></h2>
+          <div class="chips hs-srcs">${[["from", T("ما الذي يضايقك؟", "What bothers you?")], ...(D.lesson_dos || []).length ? [["lesson", T("من درسه", "From the lesson")]] : [], ...(D.class_step ? [["teacher", T("من المعلم", "From the teacher")]] : []), ["own", T("بكلامك", "In your words")]]
+            .map(([k, l]) => `<button type="button" class="chip" data-src="${k}" aria-current="${addSrc === k}">${l}</button>`).join("")}</div>
+          ${addSrc === "from" ? `<p class="muted">${T("اختاروا ما يضايقكم، فنحوّله إلى سلوك واضح نراه ونمدحه:", "Pick what bothers you; we turn it into a clear behaviour to see and praise:")}</p><div class="hs-from">${bankFor.map((b, i) => `<button type="button" class="hs-fb${pick && pick.k === "b" + HS_FROM.indexOf(b) ? " on" : ""}" data-fb="${HS_FROM.indexOf(b)}"><s>${T(b[0], b[1])}</s><b>${b[2]} ${T(b[3], b[4])}</b></button>`).join("")}</div>`
+            : addSrc === "lesson" ? `<p class="muted">${T(`تعهّدات من آخر دروسه في التربية الإسلامية، مكتوبة بلسان ${first} كما تعلّمها، فيلتقي البيت والمدرسة على خُلق واحد. ويمكنكم تعديل الصياغة قبل الحفظ.`, `Pledges from their latest Islamic Education lessons, in ${first}'s own words as learnt in class. You can edit the wording before saving.`)}</p>${(D.lesson_dos || []).map((L) => `<div class="hs-les"><small>📖 ${esc(LANG === "en" && L.title_en ? L.title_en : L.title_ar)}</small>${(L.do || []).map((d, j) => `<button type="button" class="hs-fb${pick && pick.k === "l" + L.lesson_id + j ? " on" : ""}" data-ld="${esc(L.lesson_id)}" data-lj="${j}"><b dir="auto">🗣️ «${esc(d)}»</b></button>`).join("")}</div>`).join("")}`
+            : addSrc === "teacher" ? `<p class="muted">${T(`اقترح معلم ${esc(D.class_step.class)} خُلقًا للفصل كله هذا الأسبوع:`, `${esc(D.class_step.class)}'s teacher suggests this value for the whole class this week:`)}</p><button type="button" class="hs-fb${pick && pick.k === "t" ? " on" : ""}" data-tch="1"><b dir="auto">🏫 ${esc(D.class_step.title)}</b></button>`
+            : `<p class="muted">${T("اكتبوا ما تريدون أن تروه، لا ما يضايقكم: بدل «بيزنّ» اكتبوا «يطلب مرة وينتظر بهدوء». فعل واضح، ووقت محدد إن أمكن.", "Write what you want to see, not what annoys you: instead of «nags», write «asks once and waits calmly».")}</p>`}
+          <div class="hs-form"><label>${T("السلوك", "Behaviour")}<input id="hsT" maxlength="80" value="${esc(pick ? pick.t : "")}" dir="auto"></label>
+            <label>${T("جملة المدح التي ستقولونها", "The praise you will say")}<input id="hsP" maxlength="120" value="${esc(pick ? pick.p : "")}" dir="auto" placeholder="${T("امدحوا الفعل نفسه لا الطفل: «لمّيت ألعابك وحدك»", "Praise the action: \"You tidied up by yourself\"")}"></label>
+            <div class="hs-icons">${HS_ICONS.map((ic) => `<button type="button" data-ic="${ic}" aria-pressed="${(pick ? pick.i : "⭐") === ic}">${ic}</button>`).join("")}</div></div>
+          <div class="hp-acts"><button class="btn btn-dawn" id="hsSave">${T("احفظ وابدأ من اليوم", "Save and start today")}</button> <button class="btn btn-ghost" id="hsCancel">${T("إلغاء", "Cancel")}</button></div></div>`;
+      const giftRows = HS_LV.map((v, i) => `<label class="hs-gl"><span>${T("المستوى", "Level")} ${i + 1} · ⭐ ${v}</span><input maxlength="60" data-gi="${i}" value="${esc(gifts[i] || "")}" placeholder="${T(HS_GIFTS[i][0], HS_GIFTS[i][1])}"></label>`).join("");
+      const giftsBox = par ? (giftsOpen || !gifts.length ? `<div class="hp-card hs-gifts"><h2>🎁 ${T(`هدايا متفق عليها مع ${first}`, `Gifts agreed with ${first}`)}</h2>
+          <p class="muted">${T("اتفقوا عليها معه الليلة. اجعلوا أغلبها وقتًا معًا لا أشياء تُشترى، فالهدية تذكّره بالجهد لا تشتريه.", "Agree them together tonight. Make most of them time together, not things to buy.")}${mode === "self" ? " " + T("في وضع المحاسبة الهدايا اختيارية.", "In self-review mode gifts are optional.") : ""}</p>
+          ${giftRows}<div class="chips hs-ideas">${HS_GIFTS.map((g, i) => `<button type="button" class="chip" data-idea="${i}">${T(g[0], g[1])}</button>`).join("")}</div>
+          <div class="hp-acts"><button class="btn btn-dawn" id="hsGS">${T("احفظ الهدايا", "Save gifts")}</button>${gifts.length ? ` <button class="btn btn-ghost" id="hsGC">${T("إغلاق", "Close")}</button>` : ""}</div></div>`
+        : `<p class="hs-gedit"><button class="linklike" id="hsGO">🎁 ${T("عدّلوا الهدايا المتفق عليها", "Edit the agreed gifts")}</button></p>`) : "";
+      const path = HS_LV.map((v, i) => { const done = D.stars >= v, g = gifts[i];
+          return `<div class="hs-lv${done ? " done" : i === lv ? " cur" : ""}"><span class="hs-lvn">${done ? "🎁" : i === lv ? "⭐" : "🔒"}</span><div><b>${T("المستوى", "Level")} ${i + 1}</b> <small>⭐ ${v}</small><br><small class="muted">${g ? esc(g) : mode === "self" ? T("بلا هدية", "No gift") : T("هدية لم تُحدَّد بعد", "Gift not set yet")}</small></div></div>`; }).join("")
+        + `<div class="hs-lv${D.star_days >= HS_DAYS ? " done" : ""}"><span class="hs-lvn">🏆</span><div><b>${T("رحلة الأربعين يومًا", "The 40-day journey")}</b><br><small class="muted">${T("شهادة «من البيت إلى الفصل» يقدّمها معلمه", "A «From home to class» certificate from the teacher")}</small></div></div>`;
+      h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${T("صفحتي", "My page")}</a></div>
+          <h1>🏡 ${T("خطوات البيت", "Home steps")}${role !== "self" && first ? " · " + esc(first) : ""}</h1>
+          <p class="muted">${T("سلوك أو اثنان فقط، نجمة كل يوم لا تُسحب أبدًا، وهدية متفق عليها. الثبات كل يوم أنفع من أي نصيحة عبقرية.", "One or two behaviours, a daily star that is never taken away, and an agreed gift. Consistency beats any clever tip.")}</p>
+          <div class="hs-tools">${par ? `<a class="btn btn-ghost btn-small" href="#/home-steps-family">🌙 ${T("دقيقة الليلة لكل الأبناء", "Tonight's minute, all children")}</a> ` : ""}${steps.length ? `<button class="btn btn-ghost btn-small" id="hsFr">🖨️ ${T("لوحة الثلاجة", "Fridge chart")}</button>` : ""}</div></div></section>
+        <section class="section" style="padding-top:16px"><div class="wrap hp-main hs-main">${par ? `<div class="ft-pref" id="hsPref"></div>` : ""}
+          <div class="hp-card hs-hero"><div class="hs-hero-n"><b>${T("اليوم", "Day")} ${Math.max(dayN, 1)}</b><small>${T("من رحلة الأربعين", "of the 40-day journey")}</small></div>
+            <div class="hs-hero-s"><span>${T("المستوى", "Level")} <b>${lv}</b></span><span>⭐ <b>${D.stars}</b></span></div>
+            ${nxt ? `<div class="hs-next"><small>${T("هدية المستوى", "Level")} ${lv + 1}${gifts[lv] ? ": " + esc(gifts[lv]) : ""}</small><div class="hs-bar"><i style="width:${Math.max(4, pct)}%"></i></div><small>${T("بقي", "")} ${nxt - D.stars} ⭐ ${T("", "to go")}</small></div>`
+              : `<p class="hs-got">🎉 ${T("أتممتم المستويات كلها!", "All levels complete!")}</p>`}
+            <p class="muted hs-mode">${modeTxt}</p></div>
+          ${D.class_step && !steps.some((s) => s.title === D.class_step.title) && canAdd && steps.length < 2 ? `<div class="hs-tch">🏫 ${T(`خُلق الأسبوع في فصل ${esc(D.class_step.class)}`, `Value of the week in ${esc(D.class_step.class)}`)}: <b dir="auto">${esc(D.class_step.title)}</b> <button class="btn btn-dawn btn-small" id="hsTch">${T("اجعله خطوة", "Make it a step")}</button></div>` : ""}
+          <h2 class="hs-h">${T("مهمات اليوم", "Today's steps")} <small class="muted">${steps.filter((s) => (s.marks || []).some((m) => m.d === today && m.state === "star")).length}/${steps.length}</small></h2>
+          ${steps.length ? steps.map(stepCard).join("") : `<div class="hp-card"><p>${canAdd ? T("لا سلوك بعد. ابدأوا بسلوك واحد فقط، فالتركيز يصنع الفرق.", "No behaviour yet. Start with just one — focus makes the difference.") : T("لم يختر أهلك سلوكًا بعد. اطلب منهم أن يبدؤوا معك!", "Your family hasn't chosen a behaviour yet. Ask them to start with you!")}</p></div>`}
+          ${addBox}
+          ${giftsBox}
+          <div class="hp-card"><h2>🗺️ ${T("رحلة المستويات", "Level journey")}</h2><div class="hs-path">${path}</div></div>
+          <div class="hp-card hs-tip"><h2>🌿 ${T("فائدة اليوم", "Today's reminder")}</h2><p class="hs-hd" dir="rtl" lang="ar">${tip[0]}</p>
+            <small class="muted"><a href="${tip[2]}" target="_blank" rel="noopener">${tip[1]}</a></small>
+            <p><b>${T("تطبيق اليوم (اقتراح حراء):", "Try today (Hiraa's suggestion):")}</b> ${T(tip[3], tip[4])}</p></div>
+          ${par ? `<details class="hp-card hs-rules"><summary><b>📏 ${T("قواعد خطوات البيت", "The rules of Home steps")}</b></summary><ol>
+            <li>${T("سلوك أو اثنان فقط في الوقت نفسه. حين يُتقن، أنهوه وابدأوا غيره.", "One or two behaviours at a time. When mastered, end it and start another.")}</li>
+            <li>${T("امدحوا ما فعله بالضبط: «لمّيت ألعابك وحدك» تفرق أكثر من «شاطر».", "Praise exactly what they did: \"You tidied up by yourself\" beats \"good boy\".")}</li>
+            <li>${T("النجمة التي اكتُسبت لا تُسحب أبدًا، حتى لو أخطأ بعدها. لذلك لا يوجد هنا زر لسحبها.", "An earned star is never taken back, even after a mistake. That's why there is no button to remove it.")}</li>
+            <li>${T("الضرب والصراخ يكبّران المشكلة. حين يخطئ: هدوء، وتذكير قصير، وفرصة جديدة غدًا.", "Hitting and shouting make it worse. After a mistake: calm, a short reminder, a new chance tomorrow.")}</li>
+            <li>${T("مع الكبر تقلّ الهدايا ويكبر الدافع من الداخل: من «نجمة من أهلي» إلى «أحاسب نفسي».", "As they grow, gifts fade and inner motivation grows: from a star from my family to reviewing myself.")}</li></ol></details>` : ""}
+          ${(D.past || []).length ? `<div class="hp-card"><h2>✓ ${T("سلوكيات أتقنها", "Behaviours mastered")}</h2><ul class="hs-past">${D.past.map((p) => `<li>${esc(p.icon)} <span dir="auto">${esc(p.title)}</span> <small class="muted">⭐ ${p.stars}</small></li>`).join("")}</ul></div>` : ""}
+        </div></section>`);
+      const $ = (id) => document.getElementById(id);
+      if (par) hsPrefBox($("hsPref"), T);
+      if ($("hsFr")) $("hsFr").onclick = () => hsFridge(D, first);
+      main.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => { const s = steps.find((x) => x.id === +b.dataset.say); if (s) hsSay(s.title + (s.praise && role !== "parent" ? "، " + s.praise : ""), false); });
+      main.querySelectorAll("[data-star]").forEach((b) => b.onclick = async () => {
+        const id = +b.dataset.star, inp = main.querySelector(`[data-note="${id}"]`), note = inp && inp.value.trim() ? inp.value.trim() : null;
+        b.disabled = true;
+        const { data: st, error } = await sb.rpc("home_step_mark", { p_step: id, p_d: b.dataset.d, p_note: note });
+        if (error) { b.disabled = false; toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
+        if (st === "star") { hsBurst(); toast(par ? T("⭐ نجمة! قولوا له جملة المدح الآن", "⭐ Star! Say the praise now") : T("⭐ أحسنت!", "⭐ Well done!")); }
+        else toast(T("✋ وصل أهلك تنبيه ليؤكّدوا نجمتك", "✋ Your family was notified to confirm"));
+        reload();
+      });
+      main.querySelectorAll("[data-undo]").forEach((b) => b.onclick = async () => {
+        const { error } = await sb.rpc("home_step_undo", { p_step: +b.dataset.undo, p_d: b.dataset.d });
+        if (error) toast(T("مرّت الدقائق الثلاث، والنجمة لا تُسحب بعدها 🙂", "The three minutes have passed; stars are never taken away 🙂")); reload(); });
+      main.querySelectorAll("[data-end]").forEach((b) => b.onclick = async () => {
+        if (!confirm(T("أتقن هذا السلوك؟ ينتقل إلى «سلوكيات أتقنها» وتبقى نجومه كلها.", "Mastered? It moves to «mastered» and keeps all its stars."))) return;
+        const { error } = await sb.rpc("home_step_end", { p_step: +b.dataset.end }); if (error) toast(error.message); else { toast(T("بارك الله فيه ✓", "Well done ✓")); hsBurst(); } reload(); });
+      if ($("hsAdd")) $("hsAdd").onclick = () => { addOpen = true; draw(); $("hsT") && $("hsT").scrollIntoView({ block: "center" }); };
+      if ($("hsCancel")) $("hsCancel").onclick = () => { addOpen = false; pick = null; draw(); };
+      main.querySelectorAll("[data-src]").forEach((b) => b.onclick = () => { addSrc = b.dataset.src; pick = null; draw(); });
+      const keep = () => ({ t: $("hsT").value, p: $("hsP").value, i: (main.querySelector(".hs-icons [aria-pressed=true]") || {}).dataset?.ic || "⭐" });
+      main.querySelectorAll("[data-fb]").forEach((b) => b.onclick = () => { const x = HS_FROM[+b.dataset.fb]; pick = { k: "b" + b.dataset.fb, t: T(x[3], x[4]), p: T(x[5], x[6]), i: x[2], src: "bank" }; draw(); });
+      main.querySelectorAll("[data-ld]").forEach((b) => b.onclick = () => { const L = (D.lesson_dos || []).find((x) => x.lesson_id === b.dataset.ld), d = L.do[+b.dataset.lj];
+        pick = { k: "l" + L.lesson_id + b.dataset.lj, t: String(d).slice(0, 80), p: "", i: "📖", src: "lesson", lesson: L.lesson_id }; draw(); });
+      main.querySelectorAll("[data-tch]").forEach((b) => b.onclick = () => { pick = { k: "t", t: D.class_step.title, p: "", i: "🏫", src: "teacher", lesson: D.class_step.lesson_id }; draw(); });
+      main.querySelectorAll("[data-ic]").forEach((b) => b.onclick = () => { pick = Object.assign({}, pick || { src: "parent" }, keep(), { i: b.dataset.ic }); draw(); });
+      if ($("hsSave")) $("hsSave").onclick = async () => {
+        const k = keep(); if (k.t.trim().length < 2) { toast(T("اكتبوا السلوك أولًا", "Write the behaviour first")); return; }
+        $("hsSave").disabled = true;
+        const src = pick && pick.src && (pick.t === k.t) ? pick.src : "parent";
+        const { error } = await sb.rpc("home_step_add", { p_student: sid, p_title: k.t.trim(), p_icon: k.i, p_source: src, p_lesson: src === "lesson" || src === "teacher" ? (pick.lesson || null) : null, p_praise: k.p.trim() || null });
+        if (error) { $("hsSave").disabled = false; toast(error.message.includes("two steps") ? T("سلوكان على الأكثر", "Two at most") : error.message); return; }
+        addOpen = false; pick = null; toast(T("بدأت الخطوة ✓ أخبروه بها الليلة", "Step started ✓ Tell them tonight")); if (par && !(D.gifts || []).length) giftsOpen = true; reload(); };
+      if ($("hsTch")) $("hsTch").onclick = () => { addOpen = true; addSrc = "teacher"; pick = { k: "t", t: D.class_step.title, p: "", i: "🏫", src: "teacher", lesson: D.class_step.lesson_id }; draw(); $("hsT") && $("hsT").scrollIntoView({ block: "center" }); };
+      let gFocus = 0;
+      main.querySelectorAll("[data-gi]").forEach((inp) => inp.onfocus = () => { gFocus = +inp.dataset.gi; });
+      main.querySelectorAll("[data-idea]").forEach((b) => b.onclick = () => { const inp = main.querySelector(`[data-gi="${gFocus}"]`); if (inp) { inp.value = b.textContent; gFocus = Math.min(gFocus + 1, 3); const n = main.querySelector(`[data-gi="${gFocus}"]`); if (n) n.focus(); } });
+      if ($("hsGO")) $("hsGO").onclick = () => { giftsOpen = true; draw(); };
+      if ($("hsGC")) $("hsGC").onclick = () => { giftsOpen = false; draw(); };
+      if ($("hsGS")) $("hsGS").onclick = async () => {
+        const G = [...main.querySelectorAll("[data-gi]")].map((i) => i.value.trim()); while (G.length && !G[G.length - 1]) G.pop();
+        const { error } = await sb.rpc("home_rewards_set", { p_student: sid, p_gifts: G });
+        if (error) { toast(error.message); return; } giftsOpen = false; toast(T("حُفظت الهدايا ✓ أخبروه بها ليفرح بالرحلة", "Gifts saved ✓")); reload(); };
+    };
+    draw();
+  }
+
+  function hsPaywall(role, T, first) {
+    h(`<section class="page-head"><div class="wrap"><h1>🏡 ${T("خطوات البيت", "Home steps")}${role !== "self" && first ? " · " + esc(first) : ""}</h1></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T("خطوات البيت ضمن اشتراك حراء", "Home steps is part of the Hiraa subscription")}</h2>
+        <div class="hp-pts">${[["🎯", T("سلوك أو اثنان فقط", "One or two behaviours"), T("نحوّل ما يضايقكم إلى سلوك واضح، أو نأخذه من درس التربية الإسلامية.", "We turn what bothers you into a clear behaviour, or take it from the lesson.")],
+          ["⭐", T("نجمة كل يوم لا تُسحب", "A daily star never taken away"), T("مع جملة مدح محددة، ومستويات وهدايا تتفقون عليها.", "With specific praise, levels and agreed gifts.")],
+          ["🏫", T("البيت والمدرسة معًا", "Home and school together"), T("خُلق الأسبوع من المعلم، وشهادة بعد أربعين يومًا.", "The teacher's value of the week, and a certificate after 40 days.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+        <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`);
+  }
+
+  /* بطاقة صغيرة في صفحة ولي الأمر */
+  async function hsKidBox(el, sid, name) {
+    if (!(await hpSubOk(sid))) return;
+    const en = LANG === "en", T = (a, b) => (en ? b : a), first = String(name || "").split(" ")[0];
+    let D; try { D = await hsLoad(sid); } catch (e) { return; }
+    const steps = D.steps || [], today = D.today, lv = hsLevel(D.stars), nxt = HS_LV[lv];
+    const done = steps.filter((s) => (s.marks || []).some((m) => m.d === today && m.state === "star")).length, wait = steps.filter((s) => (s.marks || []).some((m) => m.d === today && m.state === "claimed")).length;
+    el.innerHTML = `<div class="hp-mini hs-mini"><h3>🏡 ${T("خطوات البيت", "Home steps")} ${steps.length && done === steps.length ? `<small class="hp-tag ok">✓ ${T("نجوم اليوم كاملة", "all stars today")}</small>` : ""}</h3>
+      ${steps.length ? `<p>${steps.map((s) => `${esc(s.icon)} ${esc(s.title)}`).join(" · ")}</p><p class="muted">⭐ ${T("اليوم", "Today")} ${done}/${steps.length} · ${T("المستوى", "Level")} ${lv}${nxt ? ` · ${T("بقي", "")} ${nxt - D.stars} ⭐ ${T("للهدية التالية", "to the next gift")}` : ""}</p>${wait ? `<p class="hs-claim">✋ ${T(`${first} يقول: فعلتُها! أكّدوا نجمته.`, `${first} says: I did it! Confirm.`)}</p>` : ""}`
+        : `<p class="muted">${T("حوّلوا ما يضايقكم إلى سلوك واحد واضح، ونجمة كل يوم لا تُسحب.", "Turn what bothers you into one clear behaviour, with a daily star never taken away.")}</p>`}
+      <a class="btn ${steps.length && done === steps.length ? "btn-ghost" : "btn-dawn"} btn-small" href="${steps.length ? "#/home-steps-family" : `#/home-steps?student=${sid}&add=1`}">${steps.length ? (done === steps.length ? T("افتح الصفحة", "Open") : T(`⭐ نجوم ${first} الليلة`, `⭐ ${first}'s stars tonight`)) : T("ابدأ بسلوك واحد", "Start with one behaviour")}</a>${steps.length ? ` <a class="btn btn-ghost btn-small" href="#/home-steps?student=${sid}">${T("الصفحة كاملة", "Full page")}</a>` : ""}</div>`;
+  }
+
+  /* دقيقة الليلة: كل الأبناء في شاشة واحدة، نجمة وجملة مدح لكل سلوك */
+  async function pageHomeStepsFamily() {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isParent()) { location.hash = "#/home-steps"; return; }
+    loading();
+    const en = LANG === "en", T = (a, b) => (en ? b : a);
+    const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", state.session.user.id);
+    const ids = (K || []).map((k) => k.student_id), { data: PR } = ids.length ? await sb.from("profiles").select("id, full_name_ar").in("id", ids) : { data: [] };
+    let kids = ids.map((id) => ({ id, name: ((PR || []).find((x) => x.id === id) || {}).full_name_ar || "" }));
+    if (!kids.length) { h(`<div class="wrap"><div class="form-card empty">${T("لا أبناء مرتبطون بحسابك بعد.", "No children linked yet.")}</div></div>`); return; }
+    const load = async () => Promise.all(kids.map(async (k) => { const ok = await hpSubOk(k.id); let D = null; if (ok) { try { D = await hsLoad(k.id); } catch (e) {} } return Object.assign(k, { ok, D }); }));
+    await load();
+    const draw = () => {
+      const today = (kids.find((k) => k.D) || {}).D?.today;
+      let left = 0;
+      const cards = kids.map((k) => {
+        const first = k.name.split(" ")[0];
+        if (!k.ok) return `<div class="hp-card hs-fam"><h2>${esc(first)}</h2><p class="muted">🔒 ${T("خطوات البيت ضمن اشتراك حراء.", "Part of the Hiraa subscription.")} <a href="#/pricing?for=family">${T("الاشتراك", "Subscribe")}</a></p></div>`;
+        const D = k.D, st = (D && D.steps) || [];
+        if (!st.length) return `<div class="hp-card hs-fam"><h2>${esc(first)}</h2><p class="muted">${T("لا سلوك بعد.", "No behaviour yet.")}</p><a class="btn btn-dawn btn-small" href="#/home-steps?student=${k.id}&add=1">＋ ${T("ابدأ بسلوك واحد", "Start with one behaviour")}</a></div>`;
+        return `<div class="hp-card hs-fam"><h2>${esc(first)} <small class="muted">⭐ ${D.stars} · ${T("المستوى", "Level")} ${hsLevel(D.stars)}</small> <a class="linklike" href="#/home-steps?student=${k.id}" style="margin-inline-start:auto;font-size:.85rem">${T("الصفحة", "Page")} ‹</a></h2>
+          ${st.map((s) => { const tm = (s.marks || []).find((m) => m.d === D.today), star = tm && tm.state === "star", claimed = tm && tm.state === "claimed"; if (!star) left++;
+            return `<div class="hs-frow${star ? " on" : ""}"><span class="hs-ic">${esc(s.icon || "⭐")}</span><div class="hs-st-t"><b dir="auto">${esc(s.title)}</b>${claimed ? `<br><small class="hs-claim">✋ ${T(`${first} يقول: فعلتُها!`, `${first} says: I did it!`)}</small>` : ""}${star && tm.note ? `<br><small class="muted">«${esc(tm.note)}»</small>` : ""}</div>
+              ${star ? `<span class="hs-fstar" aria-label="${T("نال النجمة", "Starred")}">⭐</span>` : `<div class="hs-fact"><input maxlength="140" data-note="${s.id}" placeholder="${esc(s.praise || T("جملة المدح", "Praise"))}"><button class="btn btn-dawn btn-small" data-star="${s.id}" data-d="${D.today}">⭐</button></div>`}</div>`; }).join("")}</div>`; }).join("");
+      h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${T("صفحتي", "My page")}</a></div>
+          <h1>🌙 ${T("دقيقة الليلة", "Tonight's minute")}</h1><p class="muted">${T("نجوم اليوم لكل أبنائك في شاشة واحدة. قل جملة المدح وأنت تنظر في عينيه، ثم اضغط النجمة.", "Today's stars for all your children on one screen. Say the praise looking them in the eye, then tap the star.")}</p></div></section>
+        <section class="section" style="padding-top:16px"><div class="wrap hp-main hs-main"><div class="ft-pref" id="hsPref"></div>
+          ${left ? `<p class="hs-left">${T(`بقي ${left} ${left === 1 ? "نجمة" : "نجوم"} الليلة`, `${left} star${left === 1 ? "" : "s"} left tonight`)}</p>` : today ? `<p class="hs-got big">🎉 ${T("نجوم الليلة كاملة. بارك الله في أسرتكم", "All of tonight's stars are done")}</p>` : ""}
+          ${cards}</div></section>`);
+      hsPrefBox(document.getElementById("hsPref"), T);
+      main.querySelectorAll("[data-star]").forEach((b) => b.onclick = async () => {
+        const id = +b.dataset.star, inp = main.querySelector(`[data-note="${id}"]`), note = inp && inp.value.trim() ? inp.value.trim() : null;
+        b.disabled = true; const { error } = await sb.rpc("home_step_mark", { p_step: id, p_d: b.dataset.d, p_note: note });
+        if (error) { b.disabled = false; toast(error.message); return; }
+        hsBurst(); toast(T("⭐ نجمة! قل جملة المدح الآن", "⭐ Star! Say the praise now")); await load(); draw(); });
+    };
+    draw();
+  }
+
+  /* صفحة المعلم: أعداد فقط، وخُلق الأسبوع، وشهادة الأربعين */
+  async function pageHomeStepsClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const cid = params.get("class");
+    let [{ data: D, error }, { data: LS }] = await Promise.all([sb.rpc("home_class_summary", { p_class: cid }), sb.rpc("home_class_lesson", { p_class: cid })]);
+    let lessonPick = D && D.step ? D.step.lesson_id : null;
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "Cannot open this page.")}</div></div>`); return; }
+    const BANK = [["يرتّب مكانه بعد اللعب", "Tidies up after playing"], ["يستأذن قبل أن يأخذ", "Asks permission before taking"], ["يقول شكرًا وجزاك الله خيرًا", "Says thank you"], ["يساعد في البيت بعمل واحد", "Does one job at home"],
+      ["يصلّي الصلاة في وقتها", "Prays on time"], ["يقول الصدق حتى لو أخطأ", "Tells the truth even after a mistake"], ["يبدأ طعامه بالتسمية", "Says Bismillah before eating"], ["يزور جدّه أو يتصل به", "Visits or calls a grandparent"]];
+    const draw = () => {
+      const pc = D.students ? Math.round((D.families_week / D.students) * 100) : 0;
+      h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.class)}</a> / 🏡 ${CT("خطوات البيت", "Home steps")}</div>
+          <h1>🏡 ${CT("خطوات البيت", "Home steps")}: ${esc(D.class)}</h1>
+          <p class="muted">${CT("تتابع الأسر المشتركة سلوكًا أو اثنين بالنجوم في البيت. ترى هنا أعدادًا فقط، لا السلوكيات ولا كلمات الأهل، احترامًا لخصوصية الأسر.", "Subscribed families track one or two behaviours at home. You see totals only — not the behaviours or the parents' words.")}</p></div></section>
+        <section class="section" style="padding-top:16px"><div class="wrap hp-main hs-main">
+          <div class="hs-kpis">${[[D.families_week + "/" + D.students, CT("أسر شاركت هذا الأسبوع", "Families this week"), pc + "%"], [D.stars_week, CT("نجمة هذا الأسبوع", "Stars this week")], [D.families_ever, CT("أسر بدأت منذ البداية", "Families ever")], [(D.certs || []).length, CT("أتمّوا الأربعين يومًا", "Completed 40 days")]]
+            .map(([n, l, s]) => `<div><b>${n}</b><small>${l}${s ? ` · ${s}` : ""}</small></div>`).join("")}</div>
+          <div class="hp-card"><h2>🏫 ${CT("خُلق الأسبوع لفصلك", "Your class's value of the week")}</h2>
+            <p class="muted">${CT("يظهر لأولياء الأمور اقتراحًا، ويختارون إن كانوا يضيفونه. اربطه بدرس هذا الأسبوع.", "Shown to parents as a suggestion; they choose to add it. Link it to this week's lesson.")}</p>
+            <div class="hs-form"><label>${CT("الخُلق (سلوك واضح يُرى في البيت)", "The value (a clear behaviour seen at home)")}<input id="hcT" maxlength="80" value="${esc(D.step ? D.step.title : "")}" dir="auto"></label></div>
+            ${LS && Array.isArray(LS.do) && LS.do.length ? `<p class="hs-lsl">📖 ${CT("من درس الفصل الحالي", "From the class's current lesson")}: <b>${esc(LANG === "en" && LS.title_en ? LS.title_en : LS.title_ar)}</b></p>
+              <div class="hs-les">${LS.do.map((d, i) => `<button type="button" class="hs-fb" data-cl="${i}"><b dir="auto">🗣️ «${esc(d)}»</b></button>`).join("")}</div><p class="muted" style="margin:6px 0">${CT("أو من الأفكار العامة:", "Or general ideas:")}</p>` : ""}
+            <div class="chips">${BANK.map((b, i) => `<button type="button" class="chip" data-cb="${i}">${CT(b[0], b[1])}</button>`).join("")}</div>
+            <div class="hp-acts"><button class="btn btn-dawn" id="hcS">${CT("احفظ لهذا الأسبوع", "Save for this week")}</button>${D.step ? ` <button class="btn btn-ghost" id="hcD">${CT("إزالة", "Remove")}</button>` : ""}</div></div>
+          <div class="hp-card"><h2>🏆 ${CT("شهادة «من البيت إلى الفصل»", "«From home to class» certificate")}</h2>
+            ${(D.certs || []).length ? `<p class="muted">${CT("أتمّ هؤلاء أربعين يومًا من النجوم مع أسرهم. اطبع الشهادة وقدّمها أمام الفصل.", "These students reached 40 days of stars with their families. Print and present it in class.")}</p>
+              <ul class="hs-past">${D.certs.map((c, i) => `<li>🏆 ${esc(c.name)} <small class="muted">${c.days} ${CT("يومًا", "days")}</small> <button class="btn btn-ghost btn-small" data-cert="${i}">🖨️ ${CT("الشهادة", "Certificate")}</button></li>`).join("")}</ul>
+              <button class="btn btn-dawn btn-small" data-cert="all">🖨️ ${CT("اطبع الكل", "Print all")}</button>`
+              : `<p class="muted">${CT("لم يتمّ أحد أربعين يومًا بعد. تظهر الأسماء هنا حين يتمّونها.", "No one has reached 40 days yet. Names appear here when they do.")}</p>`}</div>
+        </div></section>`);
+      const $ = (id) => document.getElementById(id);
+      main.querySelectorAll("[data-cb]").forEach((b) => b.onclick = () => { $("hcT").value = b.textContent; lessonPick = null; });
+      main.querySelectorAll("[data-cl]").forEach((b) => b.onclick = () => { $("hcT").value = String(LS.do[+b.dataset.cl]).slice(0, 80); lessonPick = LS.lesson_id; });
+      const save = async (t) => { const { error: e } = await sb.rpc("home_class_step_set", { p_class: cid, p_title: t, p_lesson: t ? lessonPick : null }); if (e) { toast(e.message); return; }
+        toast(t ? CT("حُفظ خُلق الأسبوع ✓", "Saved ✓") : CT("أُزيل", "Removed")); const r = await sb.rpc("home_class_summary", { p_class: cid }); if (r.data) D = r.data; draw(); };
+      $("hcS").onclick = () => { const t = $("hcT").value.trim(); if (t.length < 2) { toast(CT("اكتب الخُلق أولًا", "Write it first")); return; } save(t); };
+      if ($("hcD")) $("hcD").onclick = () => save("");
+      main.querySelectorAll("[data-cert]").forEach((b) => b.onclick = () => hsCert(b.dataset.cert === "all" ? D.certs : [D.certs[+b.dataset.cert]], D.class));
+    };
+    draw();
+  }
+  function hsCert(list, cls) {
+    const w = window.open("", "_blank"); if (!w) { toast(CT("اسمح بالنوافذ المنبثقة للطباعة", "Allow pop-ups to print")); return; }
+    const t = esc((state.profile && state.profile.full_name_ar) || ""), d = new Date().toLocaleDateString("ar-AE", { year: "numeric", month: "long", day: "numeric" });
+    w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${CT("شهادة من البيت إلى الفصل", "Certificate")}</title><style>
+      @page{size:A4 landscape;margin:12mm}body{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;margin:0;color:#142033}
+      .c{height:180mm;border:6px double #D4AA55;border-radius:18px;padding:16mm;box-sizing:border-box;text-align:center;page-break-after:always;display:flex;flex-direction:column;justify-content:center;gap:6mm;background:#FFFDF7}
+      .c:last-child{page-break-after:auto}h1{font-size:34pt;margin:0;color:#8A6A1F}.n{font-size:30pt;font-weight:700;border-bottom:2px solid #D4AA55;display:inline-block;padding:0 12mm 2mm}
+      p{font-size:16pt;margin:0;line-height:1.8}.s{display:flex;justify-content:space-between;font-size:13pt;margin-top:8mm}.st{font-size:40pt}</style></head><body>
+      ${list.map((c) => `<div class="c"><div class="st">🏡 ⭐ 🏫</div><h1>من البيت إلى الفصل</h1><p>تشهد منصة حراء ومعلم الفصل بأن</p><div><span class="n">${esc(c.name)}</span></div>
+        <p>أتمّ <b>${c.days}</b> يومًا من «خطوات البيت» مع أسرته، يجاهد نفسه على خُلق حسن كل يوم.</p><p>«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ» <small>(صحيح مسلم)</small></p>
+        <div class="s"><span>الفصل: ${esc(cls)}</span><span>${d}</span><span>المعلم: ${t}</span></div></div>`).join("")}
+      <script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);
+    w.document.close();
   }
 
   /* =================== رمضان في حراء (v240) ===================
@@ -20175,7 +20575,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a> <a class="btn btn-ghost btn-small" href="#/hand-class?class=${cls.id}">🖋️ ${CT("كرّاسة الخط", "Handwriting")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 1 ? ` <a class="btn btn-ghost btn-small" href="#/home-steps-class?class=${cls.id}">🏡 ${CT("خطوات البيت", "Home steps")}</a>` : ""}${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a> <a class="btn btn-ghost btn-small" href="#/hand-class?class=${cls.id}">🖋️ ${CT("كرّاسة الخط", "Handwriting")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -20998,6 +21398,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-hs" data-kid-hs="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <p class="kid-wk"><a class="btn btn-dawn btn-small" href="#/week?student=${k.id}">📬 ${CT("أسبوع", "The week of")} ${esc(String(k.full_name_ar || "").split(" ")[0])}</a></p>
           <div class="kid-jr" data-kid-jr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -21017,6 +21418,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-prep]").forEach((b) => prepKidBox(b, b.dataset.kidPrep, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ib]").forEach((b) => ibKidBox(b, b.dataset.kidIb, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-hs]").forEach((b) => hsKidBox(b, b.dataset.kidHs, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
@@ -23631,7 +24033,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     } else if (!state.session) roleHtml = `<div class="cp-panel"><strong>${CT("سجّل الدخول لأداء الاختبار أو متابعة النتائج", "Sign in to take the test or see results")}</strong><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول", "Sign in")}</a></div>`;
     h(`<section class="bench-hero"><div class="wrap">
         <div class="bh-badge">${fpIcon}<span>${CT("معيار حراء", "Hiraa Benchmark")}</span></div>
-        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj === "ittihad" ? `<p>${CT("اختبار معياري وطني يقيس ثلاثة مجالات: <b>المواطنة</b> و<b>الثقافة</b> و<b>القيم</b>، ثلاث مرات في العام، بثلث أسئلته على الأقل مواقفَ من الحياة اليومية. أسئلته مبنية على دروس الدراسات الاجتماعية والسنع الإماراتي والتربية الأخلاقية في حراء، ويدخل في باقتي «الكاملة» و«معيار حراء وحده».", "A national benchmark measuring three domains: <b>Citizenship</b>, <b>Culture</b> and <b>Values</b>, three times a year, with at least a third of the items set in everyday situations. Items are built on Hiraa's Social Studies, Emirati Sanaa and Moral Education lessons, and it comes with the «Complete» and «Benchmark only» plans.")}</p><p class="muted">${CT("المتاح الآن: الصفوف من السادس إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 6–12، وغير الناطقين بها 6–10). كل نموذج مبني على ثلاثة نصوص (وثيقة أو جدول، ونص تراثي، وموقف)، وفيه ستة أسئلة مشتركة ثابتة لقياس النمو بين النوافذ. وتُضاف بقية الصفوف تباعًا.", "Available now: Grades 6 to 12 in all three windows (Arabic-speaking track 6–12, non-Arabic-speaking track 6–10). Every form is built on three stimuli (a document or table, a heritage text and a scenario), with six fixed anchor items that measure growth across windows. Other grades follow.")}</p>` : subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
+        <h1>${CT("الاختبارات المعيارية", "Benchmark Tests")}</h1>${hubTabs("benchmarks", subj)}${subj === "ittihad" ? `<p>${CT("اختبار معياري وطني يقيس ثلاثة مجالات: <b>المواطنة</b> و<b>الثقافة</b> و<b>القيم</b>، ثلاث مرات في العام، بثلث أسئلته على الأقل مواقفَ من الحياة اليومية. أسئلته مبنية على دروس الدراسات الاجتماعية والسنع الإماراتي والتربية الأخلاقية في حراء، ويدخل في باقتي «الكاملة» و«معيار حراء وحده».", "A national benchmark measuring three domains: <b>Citizenship</b>, <b>Culture</b> and <b>Values</b>, three times a year, with at least a third of the items set in everyday situations. Items are built on Hiraa's Social Studies, Emirati Sanaa and Moral Education lessons, and it comes with the «Complete» and «Benchmark only» plans.")}</p><p class="muted">${CT("المتاح الآن: الصفوف من الخامس إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 5–12، وغير الناطقين بها 5–10). كل نموذج مبني على ثلاثة نصوص (وثيقة أو جدول، ونص تراثي، وموقف)، وفيه ستة أسئلة مشتركة ثابتة لقياس النمو بين النوافذ. وتُضاف بقية الصفوف تباعًا.", "Available now: Grades 5 to 12 in all three windows (Arabic-speaking track 5–12, non-Arabic-speaking track 5–10). Every form is built on three stimuli (a document or table, a heritage text and a scenario), with six fixed anchor items that measure growth across windows. Other grades follow.")}</p>` : subj !== "islamic" ? `<p>${CT("اختبار معياري موحّد في " + hubName(subj) + " ثلاث مرات في العام (بداية العام ومنتصفه ونهايته)، يقيس مستوى الطالب مقابل نواتج صفّه في الإطار الوطني، ويتتبّع نموّه.", "A standardised " + hubName(subj) + " benchmark three times a year that measures each student against the national outcomes for their grade and tracks growth.")}</p>${subj === "social" ? `<p>${CT("يشمل الاختبار مجالات التاريخ والتراث، والجغرافيا، والهوية الوطنية والمواطنة، والاقتصاد، ومهارات المصادر والتفكير، و<b>السنع الإماراتي</b> مجالًا مستقلًّا له درجته في بصمة المتعلم.", "Covers history & heritage, geography, identity & citizenship, economics, sources & thinking skills, and <b>Emirati Sanaa</b> as its own domain.")}</p>` : ""}` : ""}<p ${subj !== "islamic" ? "hidden" : ""}>${CT("اختبار معياري موحّد في التربية الإسلامية للصفوف 1–12 بمساريها، يقيس مستوى الطالب مقابل معايير صفّه، ويرسم <b>بصمته</b> في المجالات الستة للإطار الوطني، ويتتبّع نموّه ثلاث مرات في العام.", "A standardised Islamic Education benchmark for Grades 1–12, measuring each student against grade standards, drawing their <b>fingerprint</b> across the six framework domains, and tracking growth three times a year.")}</p>
         <div class="bh-actions"><a class="btn btn-dawn" href="#/bench-guide?subject=${subj}">${CT("دليل المعيار", "Benchmark guide")}</a><a class="btn btn-ghost" href="#/bench-sample?subject=${subj}">${CT("نماذج التقارير", "Sample reports")}</a></div>
       </div></section>
       <section class="section" style="padding-top:30px"><div class="wrap">
@@ -24356,7 +24758,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <section class="section" style="padding-top:26px"><div class="wrap prose bench-guide">
         <h2>ما هو «روح الاتحاد»؟</h2>
         <p>اختبار معياري وطني من «معيار حراء» يقيس ما يعرفه الطالب عن وطنه وتراثه، وكيف يتصرف في مواقف الحياة اليومية بقيم مجتمعه. يُطبَّق ثلاث مرات في العام مع بقية المواد، وأسئلته مبنية على دروس حراء في الدراسات الاجتماعية والسنع الإماراتي (للناطقين بالعربية)، ودروس الدراسات الاجتماعية والتربية الأخلاقية (لغير الناطقين بها، بالإنجليزية). ولا يكرر أي سؤال من اختبار الدراسات الاجتماعية، فالمدرسة التي تشتري المادتين لا يرى طلابها السؤال نفسه مرتين.</p>
-        <p class="br-judge">المتاح الآن: الصفوف من السادس إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 6–12، وغير الناطقين بها 6–10). وتُضاف بقية الصفوف تباعًا.</p>
+        <p class="br-judge">المتاح الآن: الصفوف من الخامس إلى الثاني عشر في النوافذ الثلاث (الناطقون بالعربية 5–12، وغير الناطقين بها 5–10). وتُضاف بقية الصفوف تباعًا.</p>
         <h2>المجالات الثلاثة</h2>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>المجال</th><th>ما يقيسه</th><th>نصيبه</th></tr></thead><tbody>
           <tr><td><b>المواطنة</b></td><td>قيام الاتحاد ورموزه ومناسباته، والدولة والحكومة والشورى، والأمن الوطني والخدمة الوطنية، والحقوق والواجبات</td><td rowspan="3">نحو الثلث لكل مجال</td></tr>
@@ -28663,12 +29065,20 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mus-box .til-bar.mus-bar .til-hide,.mus-box .til-bar.mus-bar .til-mode{display:inline-block!important}
 .mus-opt{display:block;width:fit-content;margin:8px auto 0;font-size:13.5px}
 @media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`;
-    /* ===== المصحف الكامل (#/mushaf): مصحف المدينة صفحةً صفحة (604 صفحات، 15 سطرًا)، بألوانه الخضراء، مع تلاوة الطنيجي
-       وتظليل الآية والكلمة، والانتقال التلقائي إلى الصفحة التالية. ترتيب الأسطر من art/quran/pages.json (api.quran.com:
-       رقم السطر لكل كلمة، ورقم الكلمة هنا هو ترتيبها في نص المنصة art/quran/ar). سطر النص: [سورة، آية، أول كلمة]،
-       و"H<سورة>" ترويسة السورة، و"B" البسملة ===== */
-    let pPG = null; const getPG = () => pPG || (pPG = getJ(QB + "pages.json").catch((e) => { pPG = null; throw e; }));
-    const cmpK = (x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    /* ===== المصحف الكامل (#/mushaf): مصحف المدينة (طبعة 1421هـ) بخطوط مجمع الملك فهد لكل صفحة (QCF V2)، فتطابق الصفحةُ المطبوعَ
+       رسمًا وسطرًا، مع تلاوة الطنيجي وتظليل الآية والكلمة، والانتقال التلقائي إلى الصفحة التالية. البيانات في art/qcf/:
+       index.json (الجزء والحزب لكل صفحة، وأول صفحة لكل سورة)، وl/N.json أسطر الصفحة: [سورة، آية، أول كلمة، "رموز|…"]
+       (* قبل رمز نهاية الآية) أو "H<سورة>" ترويسة أو "B" بسملة، وf/pN.woff2 خط الصفحة، وsura_names.woff2 أسماء السور ===== */
+    const QC = new URL("art/qcf/", document.baseURI).href;
+    let pPG = null; const getPG = () => pPG || (pPG = getJ(QC + "index.json").catch((e) => { pPG = null; throw e; }));
+    const QL = {}; const qLines = (p) => QL[p] || (QL[p] = getJ(QC + "l/" + p + ".json").catch((e) => { delete QL[p]; throw e; }));
+    /* خط الصفحة (0 = أسماء السور): يُحمَّل مرة واحدة لكل مستند */
+    function qFont(d, p) {
+      const F = d._qcf || (d._qcf = {}); if (F[p]) return F[p];
+      const nm = p ? "qcf-p" + p : "qcf-sn", u = QC + (p ? "f/p" + p + ".woff2" : "sura_names.woff2");
+      const v = d.defaultView; if (!v.FontFace) return (F[p] = Promise.reject(new Error("FontFace")));
+      return (F[p] = new v.FontFace(nm, `url("${u}") format("woff2")`, { display: "block" }).load().then((f) => { d.fonts.add(f); return f; }).catch((e) => { delete F[p]; throw e; }));
+    }
     function mushaf(root, o) {
       o = o || {}; const d = root.ownerDocument; css(d);
       root.innerHTML = `<div class="mf-wait">${tx("… جارٍ فتح المصحف", "… Opening the Mushaf")}</div>`;
@@ -28700,37 +29110,28 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const st = root._mf, L = st.L, p = st.p, d = root.ownerDocument, T = (ar, en) => (st.en ? en : ar);
       MS.pg = p; msave();
       try { const u = new URL(location.href); if (/^#\/mushaf/.test(u.hash)) { u.hash = "#/mushaf?p=" + p; history.replaceState(history.state, "", u.href); } } catch (e) {}
-      const lines = L.p[p - 1], txt = lines.filter(Array.isArray);
-      /* أين ينتهي كل سطر: أول كلمة في السطر التالي (أو أول سطر في الصفحة التالية) */
-      let endK = [115, 1, 1];
-      for (let q = p; q < 604 && endK[0] === 115; q++) { const f = L.p[q].find(Array.isArray); if (f) endK = f; }
-      const surs = [...new Set(txt.map((x) => x[0]))];
-      Promise.all([getQ("ar/1.json"), ...surs.map((s) => getQ("ar/" + s + ".json"))]).then(([ar1, ...ars]) => {
-        const AR = {}; surs.forEach((s, i) => (AR[s] = ars[i].map((t) => mtext(t))));
-        const W = {}; const toks = (s, a) => W[s + ":" + a] || (W[s + ":" + a] = [...AR[s][a - 1].matchAll(/\S+/g)]);
+      const tk = st.tk = (st.tk || 0) + 1;
+      Promise.all([qLines(p), qFont(d, p), qLines(1), qFont(d, 1), qFont(d, 0)]).then(([lines, , l1]) => {
+        if (tk !== st.tk || !root.isConnected) return;
         const nameOf = (s) => TM.names[s - 1][st.en ? 1 : 0];
-        const ti = lines.findIndex(Array.isArray), firstS = ti >= 0 ? lines[ti][0] : 1;
-        const hzb = L.hizb[p - 1];
-        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${st.en ? L.juz[p - 1] : adig(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${st.en ? hzb : adig(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}">`;
+        const nAy = (s) => TM.st[s - 1].length;
+        /* البسملة بخط الصفحة الأولى (كلمات الآية الأولى من الفاتحة) */
+        const bsm = (l1.find((x) => Array.isArray(x) && x[0] === 1 && x[1] === 1) || [0, 0, 0, ""])[3].split("|").filter((g) => g[0] !== "*").map(hx).join(" ");
+        const ti = lines.findIndex(Array.isArray), firstS = ti >= 0 ? lines[ti][0] : 1, hzb = L.hizb[p - 1];
+        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${st.en ? L.juz[p - 1] : adig(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${st.en ? hzb : adig(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}" style="font-family:'qcf-p${p}'">`;
         const list = [], seen = {};
-        lines.forEach((ln, li) => {
-          if (ln === "B") { html += `<div class="mf-line mf-bs"><span class="mf-in">${hx(mtext(ar1[0]))}</span></div>`; return; }
+        lines.forEach((ln) => {
+          if (ln === "B") { html += `<div class="mf-line mf-bs"><span class="mf-in" style="font-family:'qcf-p1'">${bsm}</span></div>`; return; }
           if (typeof ln === "string" && ln[0] === "H") { const s = +ln.slice(1);
-            html += `<div class="mf-line mf-sh"><div class="mf-shb"><span>${hx(st.en ? "Surah " + nameOf(s) : "سُورَةُ " + nameOf(s))}</span></div></div>`; return; }
+            html += `<div class="mf-line mf-sh"><div class="mf-shb"><span title="${hx("سورة " + nameOf(s))}">${String(s).padStart(3, "0")}</span></div></div>`; return; }
           if (!Array.isArray(ln)) { html += `<div class="mf-line"></div>`; return; }
-          let nx = endK; for (let k = li + 1; k < lines.length; k++) if (Array.isArray(lines[k])) { nx = lines[k]; break; }
-          const pcs = []; let [s, a, w] = ln;
-          while (cmpK([s, a, w], nx) < 0 && s <= 114) {
-            const tk = toks(s, a), n = tk.length, same = s === nx[0] && a === nx[1], w2 = same ? nx[2] - 1 : n;
-            if (w2 >= w) {
-              const K = s + ":" + a;
-              if (!seen[K]) { seen[K] = 1; list.push([s, a]); }
-              const cs = tk[w - 1].index, ce = tk[w2 - 1].index + tk[w2 - 1][0].length;
-              pcs.push(`<span class="mf-ay" data-k="${K}" data-c="${cs}">${hx(AR[s][a - 1].slice(cs, ce))}</span>` + (w2 === n ? ` <span class="mf-n" data-k="${K}">${adig(a)}</span>` : ""));
-            }
-            if (same) break;
-            if (w2 === n) { if (a < TM.st[s - 1].length) { a++; w = 1; } else { s++; a = 1; w = 1; if (!AR[s]) break; } } else break;
-          }
+          let [s, a, w] = ln; const pcs = [];
+          ln[3].split("|").forEach((g) => {
+            const K = s + ":" + a;
+            if (!seen[K]) { seen[K] = 1; list.push([s, a]); }
+            if (g[0] === "*") { pcs.push(`<span class="mf-n" data-k="${K}">${hx(g.slice(1))}</span>`); if (a < nAy(s)) a++; else { s++; a = 1; } w = 1; }
+            else { pcs.push(`<span class="mf-ay" data-k="${K}" data-w="${w}">${hx(g)}</span>`); w++; }
+          });
           html += `<div class="mf-line"><span class="mf-in">${pcs.join(" ")}</span></div>`;
         });
         html += `</div><div class="mf-pn">${st.en ? p : adig(p)}</div>`;
@@ -28747,23 +29148,22 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>
           <p class="mf-tip">${T("اضغط على أي آية لتبدأ التلاوة منها · اسحب الصفحة أو استعمل الأسهم للتنقّل", "Tap any ayah to start reciting from it · swipe or use the arrows to turn the page")}</p>`;
         const page = root.querySelector(".mf-page");
-        /* الكلمات: نطابق نص كل آية بترقيم كلمات التوقيت، ثم نوزّع النطاقات على قطعها في الأسطر */
-        if (!IX.at2) { IX.at2 = {}; IX.keys.forEach((k, i) => (IX.at2[k[0] + ":" + k[1]] = i)); }
+        /* الكلمات: كل كلمة في خط المجمع لها رقمها في توقيت التلاوة (ترقيم quran.com نفسه) */
+        const at = {}; list.forEach((k, i) => (at[k[0] + ":" + k[1]] = i));
         const words = [];
-        list.forEach(([s, a], li) => {
-          const K = s + ":" + a, i = IX.at2[K], Tx = AR[s][a - 1], pcs = [...page.querySelectorAll(`.mf-ay[data-k="${K}"]`)];
-          if (i == null) return;
-          mapWords(Tx, { a: 0, b: Tx.length }, [i, i, 0, 0, 0, IX.offs[i], 0]).forEach((x) => {
-            const pc = pcs.find((e) => { const c = +e.dataset.c; return x.a >= c && x.z <= c + e.textContent.length; }); if (!pc) return;
-            const c = +pc.dataset.c, r = rangeAt(pc, x.a - c, x.z - c); if (r) words.push({ li, w: x.w, r });
-          });
-        });
-        const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now"));
-          if (k) page.querySelectorAll(`[data-k="${k[0]}:${k[1]}"]`).forEach((e) => e.classList.add("mf-now")); };
+        page.querySelectorAll(".mf-ay[data-w]").forEach((e) => { const r = d.createRange(); r.selectNodeContents(e); words.push({ li: at[e.dataset.k], w: +e.dataset.w, r }); });
+        const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now")); if (!k) return;
+          const els = [...page.querySelectorAll(`[data-k="${k[0]}:${k[1]}"]`)]; els.forEach((e) => e.classList.add("mf-now"));
+          /* الآية التي تُتلى تبقى ظاهرة: إن كانت تحت شريط التلاوة أو فوق الشاشة تُمرَّر إلى الوسط */
+          const e0 = els[0]; if (!e0) return; const v = d.defaultView, r = e0.getBoundingClientRect(), bh = st.b && st.b.isConnected ? st.b.getBoundingClientRect().height + 24 : 80;
+          if (r.top < 70 || r.bottom > v.innerHeight - bh) e0.scrollIntoView({ block: "center", behavior: "smooth" }); };
         const old = st.b;
         const b = bar(d, list, { words, blocks: [page], spans: null, src: page, noRange: true, onAyah: marks });
         if (old) { b._wordMode = old._wordMode; b._hide = old._hide; b._revealed = new Set(); }
-        b.classList.add("mus-bar", "mf-bar"); root.querySelector(".mf-stage").insertAdjacentElement("afterend", b); st.b = b; paint(b);
+        b.classList.add("mus-bar", "mf-bar"); root.querySelector(".mf-stage").insertAdjacentElement("afterend", b); st.b = b;
+        /* شريط بسطر واحد: السابقة والتالية سهمان، وبقية الخيارات خلف «⋯» */
+        const bp = b.querySelector(".til-prev"), bn = b.querySelector(".til-next"); if (bp) bp.textContent = "→"; if (bn) bn.textContent = "←";
+        paint(b);
         if (b._wordMode) page.style.cursor = "pointer";
         if (b._hide) applyHide(d);
         b._onEnd = () => { if (st.auto && st.p < 604 && root.isConnected && root._mf === st) mfGo(root, st.p + 1, true); };
@@ -28781,10 +29181,11 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         root.querySelector(".mf-prev").onclick = () => mfGo(root, st.p - 1);
         mfFit(root);
         if (!root._mfRO && window.ResizeObserver) { let w0 = 0; root._mfRO = new ResizeObserver(() => { const w = root.clientWidth; if (w !== w0) { w0 = w; mfFit(root); } }); root._mfRO.observe(root); }
-        try { d.fonts && d.fonts.load('30px "HiraaMushaf"').then(() => mfFit(root)); } catch (e) {}
         /* البداية من أول آية تبدأ في هذه الصفحة (لا من بقية آية الصفحة السابقة) */
-        if (play) { const first = page.querySelector(".mf-ay"), cont = first && +first.dataset.c > 0 ? 1 : 0; start(b, Math.min(cont, list.length - 1)); }
-      }).catch((e) => { try { console.error("TIL mf", e && e.stack); } catch (x) {} });
+        if (play) { const f = page.querySelector(".mf-ay"), cont = f && +f.dataset.w > 1 ? 1 : 0; start(b, Math.min(cont, list.length - 1)); }
+        /* تجهيز الصفحة التالية: أسطرها وخطها */
+        if (p < 604) { qLines(p + 1).catch(() => {}); qFont(d, p + 1).catch(() => {}); }
+      }).catch((e) => { if (tk !== st.tk) return; root.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل صفحة المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load this page of the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
     }
     /* حجم الخط: أطول سطر يملأ عرض الصفحة، وكل سطر يُضبط على العرض كاملًا كما في المصحف المطبوع */
     function mfFit(root) {
@@ -28813,16 +29214,23 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mf-open .mf-in{text-align:center;text-align-last:center}.mf-open{padding:8% 9%}
 .mf-measure .mf-in{display:inline-block}
 .mf-bs .mf-in{text-align:center;text-align-last:center}
-.mf-sh{display:flex;align-items:center}.mf-shb{flex:1;height:1.6em;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#CFE8D6,#E6F4EA 18%,#E6F4EA 82%,#CFE8D6);border:1.5px solid #8FC29C;border-radius:.35em;box-shadow:inset 0 0 0 3px #F4FBF5,inset 0 0 0 4px #A9D2B4}
-.mf-shb span{font-family:"HiraaQuran","Amiri Quran","Amiri",serif;font-size:.72em;line-height:1;color:#1F5A38;background:#FFFDF4;border:1px solid #8FC29C;border-radius:999px;padding:.18em 1.6em .3em}
+.mf-sh{display:flex;align-items:center}.mf-shb{flex:1;height:1.75em;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#CFE8D6,#E6F4EA 18%,#E6F4EA 82%,#CFE8D6);border:1.5px solid #8FC29C;border-radius:.35em;box-shadow:inset 0 0 0 3px #F4FBF5,inset 0 0 0 4px #A9D2B4}
+.mf-shb span{font-family:"qcf-sn",serif;font-size:1.6em;line-height:.9;color:#1B1B1B;background:#FFFDF4;border:1px solid #8FC29C;border-radius:999px;padding:0 .9em .05em;direction:ltr}
 .mf-ay,.mf-n{cursor:pointer;border-radius:.25em;transition:background .2s}
 .mf-ay:hover{background:rgba(143,194,156,.16)}
-.mf-n{color:#1F6B45}
+.mf-n{color:inherit}
 .mf-ay.mf-now,.mf-n.mf-now{background:rgba(242,201,76,.32);box-shadow:0 0 0 .08em rgba(242,201,76,.32)}
 .mf-pn{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#2E6B45;margin-top:6px}
 .mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#5B7A66;margin:8px 0 0}
-.til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center}
-@media (max-width:640px){.mf-arr{display:none}.mf-sheet{padding:5px;border-radius:10px}.mf-page{padding:10px 8px 6px;outline-width:3px;outline-offset:-6px}.mf-top,.mf-pn{font-size:11.5px}.til-bar.mf-bar{font-size:13.5px}}
+.til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.til-bar.mf-bar::-webkit-scrollbar{display:none}
+.til-bar.mf-bar .til-prev,.til-bar.mf-bar .til-next{padding-inline:.65em;font-weight:700}
+.til-bar.mf-bar:not(.open):not(.gap) .til-st{display:none}
+.til-bar.mf-bar:not(.open) .til-echo:not(.sel){display:none}
+.til-bar.mf-bar.gap .til-st{white-space:nowrap}
+.til-bar.mf-bar.open{flex-wrap:wrap;border-radius:1.2em}
+@media (max-width:480px){.til-bar.mf-bar:not(.open) .til-rep{display:none}.til-bar.mf-bar{gap:.3em;padding:.3em .35em}.til-bar.mf-bar .til-b{padding:.4em .7em}}
+@media (max-width:640px){.mf-root{margin-inline:-14px}.mf-arr{display:none}.mf-sheet{padding:4px;border-radius:10px}.mf-page{padding:10px 8px 6px;outline-width:3px;outline-offset:-6px}.mf-top,.mf-pn{font-size:11.5px}.til-bar.mf-bar{font-size:13.5px}}
 @media print{.mf-nav,.mf-arr,.mf-tip,.mf-bar{display:none!important}.mf-sheet{box-shadow:none}}`;
     /* الشريط يظهر ويختفي مع نصه (ظهور العناصر خطوة خطوة في العروض) */
     setInterval(() => {
@@ -31014,9 +31422,14 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <table class="ev-t"><thead><tr><th>${CT("الناتج الأضعف", "Weakest outcome")}</th><th>${CT("الإتقان", "Mastery")}</th><th>${CT("الإجراء", "Action")}</th></tr></thead><tbody>
           ${weak.map((r) => `<tr><td><span class="ev-code">${esc(r.o.code)}</span> ${esc(OTX(r.o))}</td><td>${r.p ?? r.d}%</td><td>${CT("مجموعة دعم بدرس", "Support group using lesson")} ${lessonFor(r.o) ? `<a href="#/lesson/${esc(lessonFor(r.o))}">${esc(lessonFor(r.o))}</a>` : ""}${CT("، ثم بطاقة خروج للتحقق، وواجب لعبة الدرس.", ", then an exit ticket to check, and the lesson game as homework.")}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">—</td></tr>`}
         </tbody></table>
+        <div id="evHs"></div>
         <div class="ev-sign"><div>${CT("توقيع المعلم", "Teacher's signature")}: ____________</div><div>${CT("توقيع رئيس القسم", "Head of department")}: ____________</div></div>`}
         <p class="muted ev-foot">${CT("صدر من منصة حراء التعليمية. الأرقام محسوبة من إجابات الطلاب في اختبارات حراء التشخيصية والبعدية.", "Generated by the Hiraa platform from students' answers in Hiraa diagnostic and post-tests.")}</p>
       </div></section>`);
+    if (c.subject_id === 1) sb.rpc("home_class_summary", { p_class: clsId }).then(({ data: hs }) => { const el = document.getElementById("evHs"); if (!el || !hs || !hs.families_ever) return;
+      el.innerHTML = `<h2>${CT("الشراكة مع الأسرة: خطوات البيت", "Partnership with families: Home steps")}</h2><table class="ev-t"><thead><tr><th>${CT("أسر شاركت هذا الأسبوع", "Families this week")}</th><th>${CT("نجوم هذا الأسبوع", "Stars this week")}</th><th>${CT("أسر شاركت منذ البداية", "Families overall")}</th><th>${CT("أتمّوا 40 يومًا", "Completed 40 days")}</th><th>${CT("خُلق الأسبوع", "Value of the week")}</th></tr></thead>
+        <tbody><tr><td>${hs.families_week}/${hs.students}</td><td>${hs.stars_week}</td><td>${hs.families_ever}/${hs.students}</td><td>${(hs.certs || []).length}</td><td>${esc(hs.step ? hs.step.title : "—")}</td></tr></tbody></table>
+        <p class="muted ev-note">${CT("أسر تتابع مع أبنائها في البيت سلوكًا مرتبطًا بدروس التربية الإسلامية. الأرقام من المنصة، ولا تُعرض تفاصيل الأسر.", "Families follow a behaviour linked to Islamic Education lessons at home. Totals only; no family details are shown.")}</p>`; }).catch(() => {});
     document.getElementById("evPrint").onclick = () => { main.classList.add("print-area", "ev-print"); window.print(); setTimeout(() => main.classList.remove("print-area", "ev-print"), 500); };
   }
 
@@ -33281,6 +33694,9 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "hifz-path") return pageHifzPath(params);
       if (p0 === "ibada") return pageIbada(params);
       if (p0 === "family-talk") return pageFamilyTalk(params);
+      if (p0 === "home-steps") return pageHomeSteps(params);
+      if (p0 === "home-steps-class") return pageHomeStepsClass(params);
+      if (p0 === "home-steps-family") return pageHomeStepsFamily();
       if (p0 === "ramadan") return pageRamadan(params);
       if (p0 === "ashr") return pageAshr(params);
       if (p0 === "planner") return pagePlanner(params);
