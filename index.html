@@ -4388,7 +4388,7 @@ p.err { color: #a0221b; }
 .hs-tch{background:var(--hira-soft);border-radius:16px;padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hs-path{display:grid;gap:10px}.hs-lv{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);opacity:.75}
 .hs-lv.done{opacity:1;border-color:var(--dawn);background:var(--dawn-soft)}.hs-lv.cur{opacity:1;border:2px solid var(--dawn)}.hs-lvn{font-size:1.6rem}
-.hs-tip .hs-hd{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem;line-height:1.9;margin:0}
+.hs-tip .hs-hd{font-family:var(--font-text);font-size:1.3rem;line-height:1.9;margin:0}
 .hs-rules ol{margin:10px 0 0;padding-inline-start:20px;display:grid;gap:6px}.hs-rules summary{cursor:pointer}
 .hs-past{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hs-past li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hs-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.hs-kpis div{border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:2px}.hs-kpis b{font-size:1.5rem;font-family:var(--font-brand)}.hs-kpis small{color:var(--muted)}
@@ -4415,6 +4415,8 @@ p.err { color: #a0221b; }
 .ahc-t tr.idle td{background:#FFF6F5}.ahc-np{color:#A93226;font-size:.75rem}.ahc-att{border-color:#E6A09A}.ahc-leg{font-size:.85rem}
 /* v318 التقرير الشهري */
 .arm{display:grid;gap:14px}.arm-sec h2{margin:0 0 8px}.arm-sec h2 small{font-size:.8rem;color:var(--muted);font-weight:400}.arm-it{padding:8px 0;border-bottom:1px dashed var(--line)}.arm-next{background:#FFF9E8;border-radius:12px;padding:10px 14px}.kpis small{font-size:.8rem;color:var(--muted)}
+
+.hs-st-t h3,.hs-h,.hs-lv b,.hs-kpis b,.hs-give,.hs-fam h2,.hs-left,.hs-got.big,.hs-hero-s b,.hs-fb b,.hs-frow .hs-st-t b{font-family:var(--font-brand)}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -15341,7 +15343,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const w = window.open("", "_blank"); if (!w) { toast(CT("اسمح بالنوافذ المنبثقة للطباعة", "Allow pop-ups to print")); return; }
     const days = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"], st = D.steps || [], lv = hsLevel(D.stars), g = (D.gifts || [])[lv];
     w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الثلاجة · ${esc(first)}</title><style>
-      @page{size:A4 landscape;margin:10mm}body{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",sans-serif;color:#142033;margin:0}
+      @font-face{font-family:ThmanyahDisplay;font-weight:700 900;src:url(${location.origin}/art/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2")}@font-face{font-family:ThmanyahSans;font-weight:400;src:url(${location.origin}/art/fonts/thmanyahsans-Regular.woff2) format("woff2")}@font-face{font-family:ThmanyahSans;font-weight:500 900;src:url(${location.origin}/art/fonts/thmanyahsans-Bold.woff2) format("woff2")}@font-face{font-family:ThmanyahText;font-weight:400;src:url(${location.origin}/art/fonts/thmanyahseriftext-Regular.woff2) format("woff2")}
+      h1,.n,td.b,th{font-family:ThmanyahDisplay,ThmanyahSans,Tahoma,sans-serif}
+      @page{size:A4 landscape;margin:10mm}body{font-family:ThmanyahSans,Tahoma,sans-serif;color:#142033;margin:0}
       h1{text-align:center;font-size:30pt;margin:0 0 2mm}.sub{text-align:center;font-size:14pt;margin:0 0 6mm;color:#555}
       table{width:100%;border-collapse:separate;border-spacing:3mm}th{font-size:15pt}td.b{font-size:17pt;font-weight:700;width:30%;border:2px solid #D4AA55;border-radius:12px;padding:3mm}
       td.b small{display:block;font-size:11pt;font-weight:400;color:#555;margin-top:1mm}td.c{text-align:center;vertical-align:middle}.o{width:21mm;height:21mm;border:2.5px dashed #D4AA55;border-radius:50%;margin:auto}
@@ -15350,7 +15354,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <table><thead><tr><th></th>${days.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>
       ${(st.length ? st : [{ icon: "⭐", title: "" }]).map((s) => `<tr><td class="b"><span class="ic">${esc(s.icon || "⭐")}</span> ${esc(s.title)}${s.praise ? `<small>«${esc(s.praise)}»</small>` : ""}</td>${days.map(() => '<td class="c"><div class="o"></div></td>').join("")}</tr>`).join("")}
       </tbody></table><div class="foot"><span class="gift">🎁 ${g ? `هديتي القادمة: ${esc(g)}` : "هديتي القادمة: ______________"}</span><span>⭐ ${D.stars} نجمة حتى الآن · منصة حراء</span></div>
-      <script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);
+      <script>onload=()=>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise((r)=>setTimeout(r,2500))]).then(()=>setTimeout(()=>print(),200))<\/script></body></html>`);
     w.document.close();
   }
   /* تذكير المساء باختيار ولي الأمر (إشعار داخل حراء مرة في اليوم، في الساعة التي يختارها) */
@@ -15631,14 +15635,16 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const w = window.open("", "_blank"); if (!w) { toast(CT("اسمح بالنوافذ المنبثقة للطباعة", "Allow pop-ups to print")); return; }
     const t = esc((state.profile && state.profile.full_name_ar) || ""), d = new Date().toLocaleDateString("ar-AE", { year: "numeric", month: "long", day: "numeric" });
     w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${CT("شهادة من البيت إلى الفصل", "Certificate")}</title><style>
-      @page{size:A4 landscape;margin:12mm}body{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;margin:0;color:#142033}
+      @font-face{font-family:ThmanyahDisplay;font-weight:700 900;src:url(${location.origin}/art/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2")}@font-face{font-family:ThmanyahSans;font-weight:400;src:url(${location.origin}/art/fonts/thmanyahsans-Regular.woff2) format("woff2")}@font-face{font-family:ThmanyahSans;font-weight:500 900;src:url(${location.origin}/art/fonts/thmanyahsans-Bold.woff2) format("woff2")}@font-face{font-family:ThmanyahText;font-weight:400;src:url(${location.origin}/art/fonts/thmanyahseriftext-Regular.woff2) format("woff2")}
+      h1,.n,td.b,th{font-family:ThmanyahDisplay,ThmanyahSans,Tahoma,sans-serif}.hd{font-family:ThmanyahText,serif}
+      @page{size:A4 landscape;margin:12mm}body{font-family:ThmanyahSans,Tahoma,sans-serif;margin:0;color:#142033}
       .c{height:180mm;border:6px double #D4AA55;border-radius:18px;padding:16mm;box-sizing:border-box;text-align:center;page-break-after:always;display:flex;flex-direction:column;justify-content:center;gap:6mm;background:#FFFDF7}
       .c:last-child{page-break-after:auto}h1{font-size:34pt;margin:0;color:#8A6A1F}.n{font-size:30pt;font-weight:700;border-bottom:2px solid #D4AA55;display:inline-block;padding:0 12mm 2mm}
       p{font-size:16pt;margin:0;line-height:1.8}.s{display:flex;justify-content:space-between;font-size:13pt;margin-top:8mm}.st{font-size:40pt}</style></head><body>
       ${list.map((c) => `<div class="c"><div class="st">🏡 ⭐ 🏫</div><h1>من البيت إلى الفصل</h1><p>تشهد منصة حراء ومعلم الفصل بأن</p><div><span class="n">${esc(c.name)}</span></div>
-        <p>أتمّ <b>${c.days}</b> يومًا من «خطوات البيت» مع أسرته، يجاهد نفسه على خُلق حسن كل يوم.</p><p>«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ» <small>(صحيح مسلم)</small></p>
+        <p>أتمّ <b>${c.days}</b> يومًا من «خطوات البيت» مع أسرته، يجاهد نفسه على خُلق حسن كل يوم.</p><p class="hd">«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ» <small>(صحيح مسلم)</small></p>
         <div class="s"><span>الفصل: ${esc(cls)}</span><span>${d}</span><span>المعلم: ${t}</span></div></div>`).join("")}
-      <script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);
+      <script>onload=()=>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise((r)=>setTimeout(r,2500))]).then(()=>setTimeout(()=>print(),200))<\/script></body></html>`);
     w.document.close();
   }
 
