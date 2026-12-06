@@ -3935,6 +3935,7 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .rm-log{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.rm-log label{display:flex;gap:8px;align-items:center;cursor:pointer}.rm-fast{display:flex;flex-wrap:wrap;gap:6px}
 .rm-rules ol{display:grid;gap:10px;padding-inline-start:22px}.rm-rules li p{margin:0;font-weight:600}.rm-rules summary{cursor:pointer}
 @media(max-width:600px){.rm-grid{grid-template-columns:repeat(6,1fr)}}
+.rm-grid10{grid-template-columns:repeat(10,1fr);max-width:560px}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13102,7 +13103,6 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
      (ط السلطانية، بترقيم فتح الباري) وصحيح مسلم (ت عبد الباقي)، ومهمة يومية. وأحكام الصيام: ما أجمع عليه العلماء أو قول الجمهور،
      من «الإجماع» لابن المنذر و«اختلاف الأئمة العلماء» لابن هبيرة. كل نص حديث نُقل بحروفه من الشاملة في 6 ديسمبر 2026.
      الجداول: seasons (بداية الموسم، يعدّلها المشرف)، ramadan_log (المتابعة). للمشتركين فقط. */
-  const RM_KEY = "ramadan-1448";
   const RM_H = {
     b38: ["مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ", "Whoever fasts Ramadan out of faith and seeking its reward, his past sins are forgiven.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (38)"],
     b1909: ["صُومُوا لِرُؤْيَتِهِ، وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ", "Fast when you see it (the crescent) and stop fasting when you see it; if it is hidden from you, complete Sha‘bān as thirty days.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1909)"],
@@ -13171,11 +13171,50 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     ["الكبير في السن العاجز عن الصوم له أن يفطر.", "An elderly person unable to fast may break the fast.", "ابن المنذر، الإجماع"],
     ["كان الصحابة يعوّدون صغارهم على الصيام، ويشغلونهم باللعب حتى يحين الإفطار.", "The Companions trained their young children to fast, keeping them busy with toys until iftar.", "صحيح البخاري (1960)"]
   ];
+  /* ---- العشر من ذي الحجة (v245): نُقلت النصوص بحروفها من الشاملة في 6 ديسمبر 2026 ---- */
+  const AS_H = {
+    athar: ["كَانَ ابْنُ عُمَرَ وَأَبُو هُرَيْرَةَ يَخْرُجَانِ إِلَى السُّوقِ فِي أَيَّامِ الْعَشْرِ يُكَبِّرَانِ، وَيُكَبِّرُ النَّاسُ بِتَكْبِيرِهِمَا", "Ibn ‘Umar and Abū Hurayrah used to go out to the market in the ten days saying takbīr, and people would say takbīr with them.", "أثر عن ابن عمر وأبي هريرة رضي الله عنهم", "ذكره البخاري معلّقًا، صحيح البخاري، كتاب العيدين، باب فضل العمل في أيام التشريق", 1],
+    abbas: ["﴿وَاذْكُرُوا اللهَ فِي أَيَّامٍ مَعْلُومَاتٍ﴾: أَيَّامُ الْعَشْرِ، وَالْأَيَّامُ الْمَعْدُودَاتُ: أَيَّامُ التَّشْرِيقِ", "“Remember Allah on known days”: the ten days; and the “numbered days” are the days of Tashrīq.", "قول ابن عباس رضي الله عنهما", "ذكره البخاري معلّقًا، صحيح البخاري، كتاب العيدين، باب فضل العمل في أيام التشريق", 1],
+    b1521: ["مَنْ حَجَّ لِلهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ", "Whoever performs Hajj for Allah without obscenity or wrongdoing returns as on the day his mother bore him.", "عن أبي هريرة رضي الله عنه", "صحيح البخاري (1521)"],
+    m1162: ["صِيَامُ يَوْمِ عَرَفَةَ، أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ، وَالسَّنَةَ الَّتِي بَعْدَهُ", "Fasting the day of ‘Arafah — I hope from Allah that it expiates the year before it and the year after it.", "عن أبي قتادة رضي الله عنه", "صحيح مسلم (1162)"],
+    b968: ["إِنَّ أَوَّلَ مَا نَبْدَأُ بِهِ فِي يَوْمِنَا هَذَا أَنْ نُصَلِّيَ، ثُمَّ نَرْجِعَ فَنَنْحَرَ، فَمَنْ فَعَلَ ذَلِكَ فَقَدْ أَصَابَ سُنَّتَنَا", "The first thing we begin with on this day of ours is to pray, then return and sacrifice; whoever does so has followed our sunnah.", "عن البراء بن عازب رضي الله عنهما", "صحيح البخاري (968)"],
+    m1141: ["أَيَّامُ التَّشْرِيقِ أَيَّامُ أَكْلٍ وَشُرْبٍ", "The days of Tashrīq are days of eating and drinking.", "عن نبيشة الهذلي رضي الله عنه", "صحيح مسلم (1141)"]
+  };
+  const AS_DAYS = [
+    [89, 1, 2, "athar", "أكثِر اليوم من التكبير والتهليل والتحميد، وذكّر أسرتك بها.", "Say takbīr, tahlīl and taḥmīd often today, and remind your family."],
+    [22, 27, 27, "b1521", "تعرّف مع أسرتك على مناسك الحج بالترتيب.", "Learn the rites of Hajj in order with your family."],
+    [3, 96, 97, null, "ابحث عن موقع مكة المكرمة على الخريطة، وكم تبعد عن مدينتك.", "Find Makkah on the map and how far it is from your city."],
+    [2, 127, 127, null, "ادعُ اليوم بدعاء إبراهيم وإسماعيل عليهما السلام: ربنا تقبّل منا.", "Make the du‘ā’ of Ibrāhīm and Ismā‘īl today: “Our Lord, accept from us.”"],
+    [22, 28, 28, null, "اذكر الله بعد كل صلاة اليوم.", "Remember Allah after every prayer today."],
+    [2, 203, 203, "abbas", "اكتب ثلاثة أعمال صالحة تريد أن تكثر منها في هذه الأيام.", "Write three good deeds you want to do more of in these days."],
+    [22, 32, 32, null, "ساعد أسرتك في الاستعداد للعيد.", "Help your family get ready for Eid."],
+    [22, 37, 37, null, "تصدّق اليوم، أو أطعم محتاجًا.", "Give in charity today, or feed someone in need."],
+    [2, 198, 198, "m1162", "إن استطعت فصُم يوم عرفة، وأكثِر من الدعاء.", "If you can, fast the day of ‘Arafah, and make plenty of du‘ā’."],
+    [108, 1, 3, "b968", "صلِّ العيد مع أسرتك، وهنّئ أقاربك وجيرانك.", "Pray Eid with your family, and greet your relatives and neighbours."]
+  ];
+  const AS_RULES = [
+    ["الأضحية مشروعة باتفاق العلماء؛ وهي سنة عند الجمهور (مالك والشافعي وأحمد)، وواجبة عند أبي حنيفة على المقيم القادر.", "Sacrifice (uḍḥiyah) is legislated by agreement; it is sunnah in the majority view (Mālik, al-Shāfi‘ī, Aḥmad) and obligatory for the resident who can afford it according to Abū Ḥanīfah.", "ابن هبيرة، اختلاف الأئمة العلماء، كتاب الأضحية"],
+    ["تجزئ الأضحية من الإبل والبقر والغنم باتفاق.", "Camels, cattle, sheep and goats are all valid for sacrifice, by agreement.", "ابن هبيرة، اختلاف الأئمة العلماء، كتاب الأضحية"],
+    ["وقت الأضحية بعد صلاة العيد.", "The time for sacrifice is after the Eid prayer.", "صحيح البخاري (968)"],
+    ["يُكره لمن أراد أن يضحّي أن يأخذ من شعره وأظفاره في العشر حتى يضحّي، عند الجمهور؛ وقال أبو حنيفة: لا يُكره.", "Whoever intends to sacrifice should not cut hair or nails in the ten days until he sacrifices (majority); Abū Ḥanīfah held it is not disliked.", "ابن هبيرة، اختلاف الأئمة العلماء، كتاب الأضحية"],
+    ["يُستحب صيام يوم عرفة.", "Fasting the day of ‘Arafah is recommended.", "صحيح مسلم (1162)"],
+    ["يُشرع الإكثار من التكبير في أيام العشر.", "Saying takbīr often in the ten days is legislated.", "صحيح البخاري، كتاب العيدين، باب فضل العمل في أيام التشريق (معلّقًا)"],
+    ["أيام التشريق (11–13 من ذي الحجة) أيام أكل وشرب.", "The days of Tashrīq (11–13 Dhū al-Ḥijjah) are days of eating and drinking.", "صحيح مسلم (1141)"]
+  ];
+  /* ---- محرّك المواسم: رمضان والعشر على نظام واحد ---- */
+  const SZ = {
+    ramadan: { key: "ramadan-1448", route: "ramadan", ic: "🌙", t: ["رمضان في حراء", "Ramadan on Hiraa"], unit: ["من رمضان", "of Ramadan"], H: RM_H, DAYS: RM_DAYS, RULES: RM_RULES, start: "2027-02-08", days: 30, certMin: 20,
+      fast: [1, 2, 3], noFast: [], cert: ["شهادة رمضان", "رمضان 1448هـ", "برنامج «رمضان في حراء»", "وجعله من أهل باب الريّان"], pre: 30, post: 7 },
+    ashr: { key: "dhulhijja-1448", route: "ashr", ic: "🕋", t: ["العشر من ذي الحجة", "The Ten Days of Dhū al-Ḥijjah"], unit: ["من ذي الحجة", "of Dhū al-Ḥijjah"], H: AS_H, DAYS: AS_DAYS, RULES: AS_RULES, start: "2027-05-08", days: 10, certMin: 7,
+      fast: [2], noFast: [10], cert: ["شهادة العشر", "العشر من ذي الحجة 1448هـ", "برنامج «العشر من ذي الحجة»", "وتقبّل منه صالح الأعمال"], pre: 21, post: 4 }
+  };
   const RM_FAST = [["—", "—"], ["🌗 صمت بعض اليوم", "🌗 Fasted part of the day"], ["🌕 صمت اليوم كله", "🌕 Fasted the whole day"], ["🤍 معذور اليوم", "🤍 Excused today"]];
-  async function rmSeason() { const { data } = await sb.from("seasons").select("*").eq("key", RM_KEY).maybeSingle(); return data || { key: RM_KEY, starts_on: "2027-02-08", days: 30 }; }
-  const rmToday = (S) => Math.floor((new Date(hpDay(Date.now()) + "T12:00:00Z") - new Date(S.starts_on + "T12:00:00Z")) / 864e5) + 1;
+  async function szSeason(C) { const { data } = await sb.from("seasons").select("*").eq("key", C.key).maybeSingle(); return data || { key: C.key, starts_on: C.start, days: C.days }; }
+  const szToday = (S) => Math.floor((new Date(hpDay(Date.now()) + "T12:00:00Z") - new Date(S.starts_on + "T12:00:00Z")) / 864e5) + 1;
+  const pageRamadan = (params) => pageSeason(SZ.ramadan, params);
+  const pageAshr = (params) => pageSeason(SZ.ashr, params);
 
-  async function pageRamadan(params) {
+  async function pageSeason(C, params) {
     setNav("");
     if (!state.session) { location.hash = "#/login"; return; }
     loading();
@@ -13183,87 +13222,90 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     let sid = params.get("student") || (isStudent() ? me : null);
     if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
     const role = !sid ? "staff" : sid === me ? "self" : isParent() ? "parent" : "teacher";
-    const [S, ok, pr] = await Promise.all([rmSeason(), sid ? hpSubOk(sid) : Promise.resolve(true), sid ? sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle().then((r) => r.data) : Promise.resolve(null)]);
+    const [S, ok, pr] = await Promise.all([szSeason(C), sid ? hpSubOk(sid) : Promise.resolve(true), sid ? sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle().then((r) => r.data) : Promise.resolve(null)]);
     const en = LANG === "en" || (pr && pr.track === "non_native" && role === "self"), T = (a, b) => (en ? b : a), first = ((pr && pr.full_name_ar) || "").split(" ")[0];
-    if (sid && !ok) return rmPaywall(role, T, first);
-    const today = rmToday(S), live = today >= 1 && today <= S.days;
-    let day = Math.max(1, Math.min(30, +(params.get("d") || (live ? today : 1))));
-    const { data: L } = sid ? await sb.from("ramadan_log").select("day, fast, ayah, task, by_role").eq("student_id", sid).eq("season", RM_KEY) : { data: [] };
+    if (sid && !ok) return szPaywall(C, role, T, first);
+    const N = C.DAYS.length, today = szToday(S), live = today >= 1 && today <= S.days;
+    let day = Math.max(1, Math.min(N, +(params.get("d") || (live ? today : 1))));
+    const { data: L } = sid ? await sb.from("ramadan_log").select("day, fast, ayah, task, by_role").eq("student_id", sid).eq("season", C.key) : { data: [] };
     const LOG = {}; (L || []).forEach((r) => (LOG[r.day] = r));
     const canEdit = (d) => (role === "self" || role === "parent") && d <= today && d >= 1;
     const draw = () => {
-      const D = RM_DAYS[day - 1], H = D[3] && RM_H[D[3]], g = LOG[day] || { fast: 0, ayah: false, task: false };
+      const D = C.DAYS[day - 1], H = D[3] && C.H[D[3]], g = LOG[day] || { fast: 0, ayah: false, task: false };
       const date = new Date(S.starts_on + "T12:00:00Z"); date.setUTCDate(date.getUTCDate() + day - 1);
       const tasks = Object.values(LOG).filter((r) => r.task).length, fasted = Object.values(LOG).filter((r) => r.fast === 2).length;
       h(`<section class="page-head rm-head"><div class="wrap"><div class="crumbs"><a href="#/my">${T("صفحتي", "My page")}</a></div>
-          <h1>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}${role === "parent" || role === "teacher" ? " · " + esc(first) : ""}</h1>
-          <p class="muted">${today < 1 ? T(`يبدأ رمضان بإذن الله بعد ${1 - today} ${1 - today === 1 ? "يوم" : "أيام"} (${fmtD(S.starts_on)})، والموعد يُضبط بعد إعلان الرؤية. تصفّح الأيام وتجهّز من الآن.`, `Ramadan begins, in sha’ Allah, in ${1 - today} days (${fmtD(S.starts_on)}); the date is confirmed after the moon sighting. Browse the days and get ready.`)
-            : live ? T(`اليوم ${today} من رمضان`, `Day ${today} of Ramadan`) : T("انتهى رمضان، تقبّل الله منا ومنكم.", "Ramadan has ended — may Allah accept from us and you.")}</p>
-          ${sid ? `<div class="hp-kpis" style="margin-top:12px"><div><b>${fasted}</b><span>🌕 ${T("يومًا صامه كاملًا", "full days fasted")}</span></div><div><b>${tasks}/30</b><span>✅ ${T("مهمة أنجزها", "tasks done")}</span></div></div>` : ""}
-          <div class="rm-grid">${RM_DAYS.map((_, i) => { const d = i + 1, r = LOG[d]; return `<button type="button" class="rm-d${d === day ? " cur" : ""}${d === today ? " now" : ""}${r && r.task ? " task" : ""}${r && r.fast === 2 ? " full" : ""}" data-d="${d}">${d}</button>`; }).join("")}</div>
-          ${isSuper() ? `<p class="muted" style="margin-top:8px">⚙️ ${T("بداية رمضان", "Ramadan starts")} <input type="date" id="rmStart" value="${S.starts_on}"> <button class="btn btn-ghost btn-small" id="rmStartSave">${T("حفظ", "Save")}</button></p>` : ""}</div></section>
+          <h1>${C.ic} ${T(C.t[0], C.t[1])}${role === "parent" || role === "teacher" ? " · " + esc(first) : ""}</h1>
+          <p class="muted">${today < 1 ? T(`يبدأ بإذن الله بعد ${1 - today} ${1 - today === 1 ? "يوم" : "أيام"} (${fmtD(S.starts_on)})، والموعد يُضبط بعد إعلان الرؤية. تصفّح الأيام وتجهّز من الآن.`, `Begins, in sha’ Allah, in ${1 - today} days (${fmtD(S.starts_on)}); the date is confirmed after the moon sighting. Browse the days and get ready.`)
+            : live ? T(`اليوم ${today} ${C.unit[0]}`, `Day ${today} ${C.unit[1]}`) : T("انتهى الموسم، تقبّل الله منا ومنكم.", "The season has ended — may Allah accept from us and you.")}</p>
+          ${sid ? `<div class="hp-kpis" style="margin-top:12px">${C.fast.length > 1 || fasted ? `<div><b>${fasted}</b><span>🌕 ${T("يومًا صامه", "days fasted")}</span></div>` : ""}<div><b>${tasks}/${N}</b><span>✅ ${T("مهمة أنجزها", "tasks done")}</span></div></div>` : ""}
+          <div class="rm-grid${N <= 10 ? " rm-grid10" : ""}">${C.DAYS.map((_, i) => { const d = i + 1, r = LOG[d]; return `<button type="button" class="rm-d${d === day ? " cur" : ""}${d === today ? " now" : ""}${r && r.task ? " task" : ""}${r && r.fast === 2 ? " full" : ""}" data-d="${d}">${d}</button>`; }).join("")}</div>
+          ${isSuper() ? `<p class="muted" style="margin-top:8px">⚙️ ${T("تاريخ اليوم الأول", "First day")} <input type="date" id="rmStart" value="${S.starts_on}"> <button class="btn btn-ghost btn-small" id="rmStartSave">${T("حفظ", "Save")}</button></p>` : ""}</div></section>
         <section class="section"><div class="wrap hp-main">
           <div class="hp-card rm-day"><h2>${T("اليوم", "Day")} ${day} <small class="muted">${date.toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { weekday: "long", day: "numeric", month: "long" })}</small></h2>
             <h3>📖 ${T("آية اليوم", "Āyah of the day")}</h3>
             <div class="mus" data-mus="${D[1]}-${D[2]}" data-mus-s="${D[0]}" data-mus-c="1"${en ? ' data-mus-tr="en" data-mus-en="1"' : ""}><p class="muted" style="text-align:center">${T("جارٍ فتح الآيات…", "Opening the āyāt…")}</p></div>
-            ${H ? `<h3>💬 ${T("حديث اليوم", "Ḥadīth of the day")}</h3><div class="rm-h"><p class="rm-ht">قال رسول الله ﷺ:</p><p class="rm-hm" dir="rtl">«${esc(H[0])}»</p>${en ? `<p class="rm-he" dir="ltr">“${esc(H[1])}”</p>` : ""}<p class="srcl">${esc(H[2])} · ${esc(H[3])}</p></div>` : ""}
+            ${H ? `<h3>💬 ${H[4] ? T("من آثار السلف", "From the early Muslims") : T("حديث اليوم", "Ḥadīth of the day")}</h3><div class="rm-h">${H[4] ? "" : `<p class="rm-ht">قال رسول الله ﷺ:</p>`}<p class="rm-hm" dir="rtl">«${esc(H[0])}»</p>${en ? `<p class="rm-he" dir="ltr">“${esc(H[1])}”</p>` : ""}<p class="srcl">${esc(H[2])} · ${esc(H[3])}</p></div>` : ""}
             <h3>🌟 ${T("مهمة اليوم", "Today's task")}</h3><p class="rm-task">${esc(T(D[4], D[5]))}</p>
-            ${canEdit(day) ? `<div class="rm-log"><div class="rm-fast">${RM_FAST.slice(1).map((f, j) => `<button type="button" class="chip" data-f="${j + 1}" aria-current="${g.fast === j + 1}">${T(f[0], f[1])}</button>`).join("")}</div>
+            ${canEdit(day) ? `<div class="rm-log">${C.noFast.includes(day) ? "" : `<div class="rm-fast">${C.fast.map((j) => `<button type="button" class="chip" data-f="${j}" aria-current="${g.fast === j}">${T(RM_FAST[j][0], RM_FAST[j][1])}</button>`).join("")}</div>`}
                 <label><input type="checkbox" data-k="ayah" ${g.ayah ? "checked" : ""}> 📖 ${T("قرأت آية اليوم وتأمّلتها", "I read and reflected on today's āyah")}</label>
                 <label><input type="checkbox" data-k="task" ${g.task ? "checked" : ""}> 🌟 ${T("أنجزت مهمة اليوم", "I did today's task")}</label>
                 ${g.by_role === "parent" && role === "self" ? `<small class="hp-tag ok">✔ ${T("سجّله ولي أمرك", "Recorded by your parent")}</small>` : ""}</div>`
               : sid && day > today ? `<p class="muted">🔒 ${T("يُفتح التسجيل في هذا اليوم حين يأتي.", "Recording opens on the day itself.")}</p>` : ""}
-            <div class="hp-acts"><button class="btn btn-ghost btn-small" data-nav="-1" ${day === 1 ? "disabled" : ""}>${T("‹ اليوم السابق", "‹ Previous day")}</button><button class="btn btn-ghost btn-small" data-nav="1" ${day === 30 ? "disabled" : ""}>${T("اليوم التالي ›", "Next day ›")}</button></div></div>
-          <details class="hp-card rm-rules"${today < 1 ? " open" : ""}><summary><h2 style="display:inline">⚖️ ${T("أحكام الصيام باختصار", "Fasting rulings in brief")}</h2></summary>
-            <ol>${RM_RULES.map((r) => `<li><p>${esc(T(r[0], r[1]))}</p><small class="srcl">📚 ${esc(r[2])}</small></li>`).join("")}</ol></details>
-          ${sid && Object.values(LOG).filter((r) => r.task).length >= 20 ? `<div class="hp-card hp-gold"><h2>🏅 ${T("أتممت برنامج رمضان في حراء", "You completed the Ramadan programme")}</h2><button class="btn btn-dawn" id="rmCert">${T("اطبع الشهادة", "Print the certificate")}</button></div>` : ""}
+            <div class="hp-acts"><button class="btn btn-ghost btn-small" data-nav="-1" ${day === 1 ? "disabled" : ""}>${T("‹ اليوم السابق", "‹ Previous day")}</button><button class="btn btn-ghost btn-small" data-nav="1" ${day === N ? "disabled" : ""}>${T("اليوم التالي ›", "Next day ›")}</button></div></div>
+          <details class="hp-card rm-rules"${today < 1 ? " open" : ""}><summary><h2 style="display:inline">⚖️ ${T("أحكام باختصار", "Rulings in brief")}</h2></summary>
+            <ol>${C.RULES.map((r) => `<li><p>${esc(T(r[0], r[1]))}</p><small class="srcl">📚 ${esc(r[2])}</small></li>`).join("")}</ol></details>
+          ${sid && tasks >= C.certMin ? `<div class="hp-card hp-gold"><h2>🏅 ${T(`أتممت برنامج ${C.t[0]}`, "Programme completed")}</h2><button class="btn btn-dawn" id="rmCert">${T("اطبع الشهادة", "Print the certificate")}</button></div>` : ""}
         </div></section>`);
       main.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { day = +b.dataset.d; draw(); });
-      main.querySelectorAll("[data-nav]").forEach((b) => b.onclick = () => { day = Math.max(1, Math.min(30, day + +b.dataset.nav)); draw(); });
+      main.querySelectorAll("[data-nav]").forEach((b) => b.onclick = () => { day = Math.max(1, Math.min(N, day + +b.dataset.nav)); draw(); });
       const save = async (patch) => { const cur = Object.assign({ fast: 0, ayah: false, task: false }, LOG[day], patch);
-        const { error } = await sb.rpc("ramadan_log_save", { p_student: sid, p_day: day, p_fast: cur.fast, p_ayah: cur.ayah, p_task: cur.task });
+        const { error } = await sb.rpc("season_log_save", { p_student: sid, p_season: C.key, p_day: day, p_fast: cur.fast, p_ayah: cur.ayah, p_task: cur.task });
         if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
         LOG[day] = Object.assign(cur, { by_role: role }); draw(); };
-      main.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => save({ fast: +b.dataset.f }));
+      main.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => save({ fast: g.fast === +b.dataset.f ? 0 : +b.dataset.f }));
       main.querySelectorAll("[data-k]").forEach((c) => c.onchange = () => save({ [c.dataset.k]: c.checked }));
       const ss = document.getElementById("rmStartSave"); if (ss) ss.onclick = async () => { const v = document.getElementById("rmStart").value;
-        const { error } = await sb.from("seasons").update({ starts_on: v, updated_at: new Date().toISOString() }).eq("key", RM_KEY); if (error) toast(error.message); else { toast("✓"); pageRamadan(params); } };
-      const c = document.getElementById("rmCert"); if (c) c.onclick = () => rmCert(pr ? pr.full_name_ar : "", Object.values(LOG).filter((r) => r.task).length, Object.values(LOG).filter((r) => r.fast === 2).length);
+        const { error } = await sb.from("seasons").update({ starts_on: v, updated_at: new Date().toISOString() }).eq("key", C.key); if (error) toast(error.message); else { toast("✓"); pageSeason(C, params); } };
+      const c = document.getElementById("rmCert"); if (c) c.onclick = () => szCert(C, pr ? pr.full_name_ar : "", tasks, fasted);
     };
     draw();
   }
-  function rmPaywall(role, T, first) {
-    h(`<section class="page-head"><div class="wrap"><h1>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}${role !== "self" && first ? " · " + esc(first) : ""}</h1></div></section>
-      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T("برنامج رمضان ضمن اشتراك حراء", "The Ramadan programme is part of the Hiraa subscription")}</h2>
+  function szPaywall(C, role, T, first) {
+    h(`<section class="page-head"><div class="wrap"><h1>${C.ic} ${T(C.t[0], C.t[1])}${role !== "self" && first ? " · " + esc(first) : ""}</h1></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T(`برنامج ${C.t[0]} ضمن اشتراك حراء`, "This programme is part of the Hiraa subscription")}</h2>
         <div class="hp-pts">${[["📖", T("آية كل يوم", "An āyah every day"), T("بخط المصحف وتلاوة الشيخ خليفة الطنيجي.", "In the Mushaf script with Sheikh Khalifa Al-Tunaiji.")],
           ["💬", T("حديث موثّق", "An authenticated ḥadīth"), T("من صحيحي البخاري ومسلم بأرقامها.", "From al-Bukhārī and Muslim, with numbers.")],
-          ["🌟", T("مهمة يومية", "A daily task"), T("ثلاثون مهمة تبني عادات رمضان في البيت.", "Thirty tasks that build Ramadan habits at home.")],
-          ["👨‍👧", T("متابعة الأسرة وشهادة", "Family tracking and a certificate"), T("يتابع ولي الأمر صيام ابنه ومهامه يومًا بيوم.", "Parents follow their child's fasting and tasks day by day.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+          ["🌟", T("مهمة يومية", "A daily task"), T("مهام تبني عادات الموسم في البيت.", "Tasks that build the season's habits at home.")],
+          ["👨‍👧", T("متابعة الأسرة وشهادة", "Family tracking and a certificate"), T("يتابع ولي الأمر ابنه يومًا بيوم.", "Parents follow their child day by day.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
         <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`);
   }
-  function rmCert(name, tasks, fasted) {
+  function szCert(C, name, tasks, fasted) {
     const w = window.open("", "_blank"); if (!w) { toast("اسمح بالنوافذ المنبثقة لطباعة الشهادة."); return; }
     let faces = ""; for (const sh of document.styleSheets) { try { for (const r of sh.cssRules) if (r.type === 5) faces += r.cssText + "\n"; } catch (e) {} }
-    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>شهادة رمضان · ${esc(name)}</title>
+    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>${C.cert[0]} · ${esc(name)}</title>
       <style>${faces}@page{size:A4 landscape;margin:0}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"ThmanyahSans",system-ui,sans-serif;color:#14243F}
       .c{width:297mm;height:210mm;box-sizing:border-box;padding:12mm;background:#0F1F3A}.f{height:100%;box-sizing:border-box;border:2.5mm double #C9A85C;border-radius:6mm;background:radial-gradient(circle at 50% 0,#FFF6DD,#FFFDF6 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm 18mm}
       .b{font-family:"ThmanyahDisplay",serif;font-weight:800;color:#0F5E44;font-size:15mm;margin:0}.s{color:#667;font-size:5mm;margin:2mm 0 8mm}.n{font-family:"ThmanyahDisplay",serif;font-size:13mm;font-weight:800;border-bottom:.6mm solid #C9A85C;padding:0 12mm 2mm;margin:3mm 0}
       .t{font-size:6.2mm;line-height:1.9}.w{color:#A8741F;font-weight:800}.ft{display:flex;justify-content:space-between;width:100%;margin-top:auto;font-size:4.4mm}.ft div{min-width:70mm;border-top:.4mm solid #9a8a5a;padding-top:2mm}</style></head>
-      <body><div class="c"><div class="f"><p class="b">🌙 شهادة رمضان</p><p class="s">منصة حراء · رمضان 1448هـ</p><p class="t">يسرّنا أن نشهد بأن الطالب/ة</p><p class="n">${esc(name || "....................")}</p>
-      <p class="t">قد أتمّ برنامج «رمضان في حراء»، فأنجز <span class="w">${tasks}</span> مهمة من ثلاثين${fasted ? `، وصام <span class="w">${fasted}</span> يومًا كاملًا` : ""}.<br>تقبّل الله منه، وجعله من أهل باب الريّان.</p>
+      <body><div class="c"><div class="f"><p class="b">${C.ic} ${C.cert[0]}</p><p class="s">منصة حراء · ${C.cert[1]}</p><p class="t">يسرّنا أن نشهد بأن الطالب/ة</p><p class="n">${esc(name || "....................")}</p>
+      <p class="t">قد أتمّ ${C.cert[2]}، فأنجز <span class="w">${tasks}</span> مهمة من ${C.DAYS.length}${fasted ? `، وصام <span class="w">${fasted}</span> ${fasted <= 10 && fasted > 2 ? "أيام" : "يومًا"}` : ""}.<br>تقبّل الله منه، ${C.cert[3]}.</p>
       <div class="ft"><div>ولي الأمر</div><div>${new Date().toLocaleDateString("ar-AE-u-nu-latn", { day: "numeric", month: "long", year: "numeric" })}</div><div>منصة حراء</div></div></div></div></body></html>`);
     w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 1500);
   }
-  /* بطاقة صغيرة لولي الأمر وللطالب (تظهر قبل رمضان بثلاثين يومًا، وأثناءه، وبعده بأسبوع) */
+  /* بطاقة صغيرة لولي الأمر وللطالب: تظهر قبل الموسم وأثناءه وبعده بقليل (الأقرب من الموسمين) */
   async function rmKidBox(el, sid, name) {
-    const S = await rmSeason(), t = rmToday(S); if (t < -30 || t > S.days + 7) return;
-    if (!(await hpSubOk(sid))) return;
-    const en = LANG === "en", T = (a, b) => (en ? b : a), first = String(name || "").split(" ")[0];
-    const { data: L } = await sb.from("ramadan_log").select("day, fast, task").eq("student_id", sid).eq("season", RM_KEY);
-    const tasks = (L || []).filter((r) => r.task).length, fasted = (L || []).filter((r) => r.fast === 2).length;
-    el.innerHTML = `<div class="hp-mini rm-mini"><h3>🌙 ${T("رمضان في حراء", "Ramadan on Hiraa")}</h3>
-      <p>${t < 1 ? T(`يبدأ بعد ${1 - t} يومًا. جهّز ${first} من الآن.`, `Starts in ${1 - t} days.`) : t <= S.days ? T(`اليوم ${t} · ${fasted} يومًا صامها كاملة · ${tasks} مهمة`, `Day ${t} · ${fasted} full days · ${tasks} tasks`) : T(`أنجز ${tasks} مهمة من 30`, `${tasks}/30 tasks`)}</p>
-      <a class="btn btn-dawn btn-small" href="#/ramadan?student=${sid}">${T("افتح برنامج رمضان", "Open the programme")}</a></div>`;
+    for (const C of [SZ.ramadan, SZ.ashr]) {
+      const S = await szSeason(C), t = szToday(S); if (t < -C.pre || t > S.days + C.post) continue;
+      if (!(await hpSubOk(sid))) return;
+      const en = LANG === "en", T = (a, b) => (en ? b : a), first = String(name || "").split(" ")[0];
+      const { data: L } = await sb.from("ramadan_log").select("day, fast, task").eq("student_id", sid).eq("season", C.key);
+      const tasks = (L || []).filter((r) => r.task).length, fasted = (L || []).filter((r) => r.fast === 2).length;
+      el.innerHTML = `<div class="hp-mini rm-mini"><h3>${C.ic} ${T(C.t[0], C.t[1])}</h3>
+        <p>${t < 1 ? T(`يبدأ بعد ${1 - t} يومًا.${first ? ` جهّز ${first} من الآن.` : ""}`, `Starts in ${1 - t} days.`) : t <= S.days ? T(`اليوم ${t}${fasted ? ` · صام ${fasted}` : ""} · ${tasks} مهمة`, `Day ${t} · ${tasks} tasks`) : T(`أنجز ${tasks} مهمة من ${C.DAYS.length}`, `${tasks}/${C.DAYS.length} tasks`)}</p>
+        <a class="btn btn-dawn btn-small" href="#/${C.route}${sid && !isStudent() ? "?student=" + sid : ""}">${T("افتح البرنامج", "Open the programme")}</a></div>`;
+      return;
+    }
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -28682,6 +28724,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "ibada") return pageIbada(params);
       if (p0 === "family-talk") return pageFamilyTalk(params);
       if (p0 === "ramadan") return pageRamadan(params);
+      if (p0 === "ashr") return pageAshr(params);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
       if (p0 === "schools") return pageSchools();
