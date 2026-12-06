@@ -4018,6 +4018,62 @@ dialog.pl-dlg{width:min(760px,100% - 24px);max-height:88vh;overflow:auto}
 .pl-exp{margin:16px 0}
 @media print{.pl-life{max-width:none}.pl-chip{border:1px solid #ccc}}
 .pl-wk{display:block;white-space:nowrap}
+/* benchmark entry passes (print), pass sign-in, live monitoring, shared-device sign-out (v252) */
+@media print {
+  .print-area:has(.bp-sheet) { display: block !important; padding: 0 !important; }
+  .bp-roster { page-break-after: always; padding: 8mm; font-size: 11pt; }
+  .bp-roster table { width: 100%; border-collapse: collapse; }
+  .bp-roster th, .bp-roster td { border: 1px solid #555; padding: 4px 6px; text-align: start; }
+  .bp-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; padding: 5mm; }
+  .bp-card { break-inside: avoid; height: 67mm; }
+}
+.bp-card { border: 1.5px dashed #555; border-radius: 6px; padding: 3mm 4mm; font-size: 9.5pt; color: #000; background: #fff; box-sizing: border-box; overflow: hidden; }
+.bp-head { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #bbb; padding-bottom: 2mm; margin-bottom: 2mm; }
+.bp-head img { width: 28px; height: 28px; object-fit: contain; }
+.bp-head small { display: block; font-size: 7.5pt; }
+.bp-brand { margin-inline-start: auto; font-weight: 800; color: #14532d; font-size: 8.5pt; }
+.bp-body { display: flex; gap: 3mm; align-items: flex-start; }
+.bp-qr img, .bp-qr canvas { width: 30mm !important; height: 30mm !important; }
+.bp-info { line-height: 1.35; font-size: 9pt; }
+.bp-name { font-weight: 800; font-size: 11pt; }
+.bp-name-en { font-size: 8.5pt; }
+.bp-codes { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 1.5mm 0; }
+.bp-codes b { font-family: ui-monospace, monospace; font-size: 11pt; letter-spacing: 1px; }
+.bp-en { font-size: 7.5pt; }
+.bl-sum { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.bl-st { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #eef0ee; font-size: .85rem; }
+.bl-st.live { background: #dcfce7; color: #14532d; }
+.bl-st.lost { background: #fff3cd; color: #8a5a00; }
+.bl-st.late { background: #fde2e1; color: #a0221b; }
+.bl-st.done, .bl-st.auto { background: #e0ecff; color: #1e3a8a; }
+.bl-tbl select { padding: 2px 4px; }
+.bl-left { font-variant-numeric: tabular-nums; font-weight: 700; }
+.kiosk-out { position: fixed; bottom: 16px; inset-inline-start: 50%; transform: translateX(50%); z-index: 9999; background: #14532d; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; }
+p.err { color: #a0221b; }
+/* benchmark parent report (v252) */
+.bpr { background: #fff; border: 1px solid #e3dccb; border-radius: 14px; padding: 18px 22px; margin: 10px 0; color: #142033; }
+.bpr-head { display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #0E5C5C; padding-bottom: 8px; margin-bottom: 10px; }
+.bpr-head img { width: 44px; height: 44px; object-fit: contain; }
+.bpr-head small { display: block; color: #667; }
+.bpr-brand { margin-inline-start: auto; font-weight: 800; color: #0E5C5C; }
+.bpr h1 { margin: 4px 0; font-size: 1.5rem; }
+.bpr h2 { font-size: 1.05rem; margin: 16px 0 6px; color: #0E5C5C; }
+.bpr-score { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.bpr-pct { font-size: 2.2rem; font-weight: 800; }
+.bpr-dom { display: grid; grid-template-columns: minmax(140px, 220px) 1fr 48px; align-items: center; gap: 8px; margin: 4px 0; }
+.bpr-bar { height: 10px; background: #eef0ee; border-radius: 6px; overflow: hidden; }
+.bpr-bar i { display: block; height: 100%; }
+.bpr-growth { display: flex; gap: 10px; } .bpr-growth div { border: 1px solid #ddd; border-radius: 10px; padding: 6px 12px; text-align: center; } .bpr-growth div.cur { border-color: #0E5C5C; background: #ecf6f4; } .bpr-growth small { display: block; color: #667; }
+.bpr-note { background: #f7f3e8; border-radius: 10px; padding: 8px 12px; }
+.bpr-warn { background: #fff3cd; border-radius: 10px; padding: 6px 12px; }
+.bpc-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid #eee; }
+.bpc-row textarea { width: 100%; }
+.bpr-rel { border-top: 1px dashed #ddd; padding-top: 10px; margin-top: 10px; }
+@media print {
+  .print-area:has(.bpr-print) { display: block !important; padding: 0 !important; }
+  .bpr-print .bpr { border: 0; border-radius: 0; margin: 0; padding: 10mm 12mm; break-after: page; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bpr-print a { color: inherit; text-decoration: none; }
+}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -4686,8 +4742,9 @@ body.mjboard .mj .wrap,body.mjboard .mj{max-width:none}
 .mj .lstrip .lsa:disabled{opacity:.35;cursor:default}
 .mj .cert.lv{max-width:640px;border-color:var(--isl)}
 @media print{
- body *{visibility:hidden}
- .mj .cert,.mj .cert *{visibility:visible}
+ /* only on the Maarij certificate page; a global "body *" rule blanked every other printout on the site */
+ body:has(.mj .cert) *{visibility:hidden}
+ body:has(.mj .cert) .mj .cert,body:has(.mj .cert) .mj .cert *{visibility:visible}
  .mj .cert{position:absolute;inset:0;margin:auto;height:fit-content;box-shadow:none}
 }
 .mj .lstrip .lsd{flex:1 1 180px;min-width:0;justify-content:center}
@@ -18509,7 +18566,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3>${en ? "Lessons opened this week" : "دروس فتحها هذا الأسبوع"} (${kViews.length})</h3>
           ${kViews.length ? `<ul class="kid-list">${kViews.slice(0, 8).map((v) => `<li><a href="#/lesson/${esc(v.lessons.code)}">${esc(en && v.lessons.title_en ? v.lessons.title_en : v.lessons.title_ar)}</a></li>`).join("")}</ul>` : `<p class="muted">${en ? "No lessons opened this week." : "لم يفتح دروسًا هذا الأسبوع."}</p>`}
           <h3>${en ? "Test results" : "نتائج الاختبارات"}</h3>
-          ${kAtts.length ? kAtts.map((a) => `<a class="test-card done" href="#/result/${a.assessment_id}?s=${k.id}"><strong>${esc(tTitle(a.assessments))}</strong>
+          ${kAtts.length ? kAtts.map((a) => `<a class="test-card done" href="${a.assessments && a.assessments.kind === "benchmark" ? `#/parent-report/${a.assessment_id}?s=${k.id}` : `#/result/${a.assessment_id}?s=${k.id}`}"><strong>${esc(tTitle(a.assessments))}</strong>
             <span>${a.score}/${a.max_score} · ${new Date(a.submitted_at).toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE")} · ${en ? "View mastery map" : "اعرض خريطة الإتقان"}</span></a>`).join("") : `<p class="muted">${en ? "No tests taken yet." : "لم يؤدِّ اختبارات بعد."}</p>`}
         </div>`; }).join("")}
       </div></section>`);
@@ -20648,6 +20705,293 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   const domPct = (answers, qDom) => { const t = {}; (answers || []).forEach((a) => { const d = qDom[a.question_id]; if (!d) return; t[d] = t[d] || [0, 0]; t[d][1]++; if (a.is_correct) t[d][0]++; });
     const o = {}; Object.keys(t).forEach((d) => { o[d] = Math.round((t[d][0] / t[d][1]) * 100); }); return o; };
 
+  /* ===== benchmark exam day: entry passes (QR / code), live monitoring, extra time, make-up sittings (rebuilt v252 on the existing database functions) ===== */
+  const BENCH_PARTS = { test: ["الاختبار المكتوب", "Written test"], recite: ["التسميع", "Recitation"], writing: ["الكتابة", "Writing"], speaking: ["التحدث", "Speaking"], reading: ["القراءة الجهرية", "Reading aloud"] };
+  const GROUP_AR = { gt: "موهوب", pod: "من أصحاب الهمم", ha: "مرتفع التحصيل", eal: "العربية لغة إضافية" };
+  const groupsTxt = (g) => (Array.isArray(g) ? g : []).map((x) => GROUP_AR[String(x).toLowerCase()] || x).join("، ");
+  async function pageBenchPasses(formId, params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>'); return; }
+    const classId = params.get("class"), part = params.get("part") || "test";
+    if (!classId) { h('<div class="wrap loading">اختر الفصل من صفحة الاختبارات المعيارية.</div>'); return; }
+    h(`<section class="section"><div class="wrap form-card" style="max-width:720px">
+        <div class="crumbs"><a href="#/benchmarks">الاختبارات المعيارية</a></div>
+        <h1>🎫 بطاقات دخول الاختبار</h1>
+        <p>لكل طالب بطاقة فيها رمز QR ورمز دخول من 8 خانات. يمسح الطالب الرمز فيدخل إلى اختباره مباشرة دون كلمة مرور، أو يفتح <b dir="ltr">${esc(appUrl())}#/pass</b> ويكتب رمز المدرسة ورمز الدخول.</p>
+        <p class="muted">إصدار بطاقات جديدة يُلغي بطاقات هذا الجزء السابقة لهذا الفصل. البطاقة تنتهي بانتهاء نافذة الاختبار. وكل إصدار يُسجَّل في سجل نشاط الإدارة.</p>
+        <label>الجزء <select id="bpPart">${Object.keys(BENCH_PARTS).map((k) => `<option value="${k}" ${k === part ? "selected" : ""}>${BENCH_PARTS[k][0]}</option>`).join("")}</select></label>
+        <p><button class="btn btn-dawn" id="bpGo">إصدار البطاقات وطباعتها</button></p>
+        <div id="bpOut"></div></div></section>`);
+    document.getElementById("bpGo").onclick = async () => {
+      const btn = document.getElementById("bpGo"), p = document.getElementById("bpPart").value;
+      if (!confirm("ستُلغى أي بطاقات سابقة لهذا الجزء في هذا الفصل. متابعة؟")) return;
+      btn.disabled = true;
+      const { data: r, error } = await sb.rpc("bench_issue_passes", { p_class: classId, p_assessment: formId, p_part: p });
+      btn.disabled = false;
+      if (error) { const m = /part not available/.test(error.message) ? "هذا الجزء غير متاح في هذه المادة أو الصف." : /window closed/.test(error.message) ? "نافذة الاختبار مغلقة." : /not allowed/.test(error.message) ? "ليست لك صلاحية على هذا الفصل." : error.message;
+        document.getElementById("bpOut").innerHTML = `<p class="muted">تعذّر الإصدار: ${esc(m)}</p>`; return; }
+      if (!r || !(r.passes || []).length) { document.getElementById("bpOut").innerHTML = '<p class="muted">لا طلاب في هذا الفصل.</p>'; return; }
+      document.getElementById("bpOut").innerHTML = `<p>✓ أُصدرت ${r.passes.length} بطاقة. تُفتح نافذة الطباعة الآن.</p>`;
+      await printBenchPasses(r);
+    };
+  }
+  async function printBenchPasses(r) {
+    const QR = await loadQr();
+    const nn = r.class && r.class.track === "non_native", part = BENCH_PARTS[r.part] || BENCH_PARTS.test;
+    const subj = { 1: ["التربية الإسلامية", "Islamic Education"], 2: ["اللغة العربية", "Arabic"], 3: ["الدراسات الاجتماعية", "Social Studies"] }[r.class.subject_id] || ["", ""];
+    const fmtCode = (c) => String(c).slice(0, 4) + "-" + String(c).slice(4);
+    const dur = r.part === "test" ? (r.form.time_limit_min ? `${r.form.time_limit_min} دقيقة` : "") : (r.task_mins ? `${r.task_mins} دقيقة` : "");
+    const exp = r.expires_at ? new Date(r.expires_at).toLocaleDateString("ar-AE") : "";
+    let area = document.getElementById("printArea");
+    if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
+    const roster = `<div class="bp-roster"><h2>كشف الحضور والمراقبة — ${esc(r.class.name)} · ${esc(subj[0])} · ${esc(r.window.name_ar || "")} · ${esc(part[0])}</h2>
+      <p>${esc(r.school.name_ar || "")} · عدد الطلاب ${r.passes.length}${dur ? ` · المدة ${dur}` : ""}${r.part === "test" ? ` · ${r.n_items} سؤالًا` : ""}</p>
+      <table><thead><tr><th>#</th><th>الطالب</th><th>ترتيبات خاصة (للمراقب فقط)</th><th>حاضر</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>
+      ${r.passes.map((s, k) => `<tr><td>${k + 1}</td><td>${esc(s.name || "")}${s.name_en ? `<br><small dir="ltr">${esc(s.name_en)}</small>` : ""}</td><td>${esc(groupsTxt(s.groups))}</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table></div>`;
+    area.innerHTML = roster + `<div class="bp-sheet">${r.passes.map((s, i) => `<div class="bp-card">
+        <div class="bp-head">${r.school.logo_url ? `<img src="${esc(r.school.logo_url)}" alt="">` : ""}<div><strong>${esc(r.school.name_ar || "")}</strong>${r.school.name_en ? `<small dir="ltr">${esc(r.school.name_en)}</small>` : ""}</div><span class="bp-brand">معيار حراء</span></div>
+        <div class="bp-body"><div class="bp-qr" id="bpq${i}"></div><div class="bp-info">
+          <div class="bp-name">${esc(s.name || "")}</div>${s.name_en ? `<div class="bp-name-en" dir="ltr">${esc(s.name_en)}</div>` : ""}
+          <div>${esc(r.class.name)} · الصف ${r.class.year_group} · ${nn ? "غير الناطقين" : "الناطقون"}</div>
+          <div><b>${esc(subj[0])}</b> · ${esc(r.window.name_ar || "")} · ${esc(part[0])}</div>
+          ${dur || r.part === "test" ? `<div>${r.part === "test" ? `${r.n_items} سؤالًا` : ""}${dur ? ` · ${dur}` : ""}</div>` : ""}
+          <div class="bp-codes"><span>رمز المدرسة <b dir="ltr">${esc(r.school.code || "")}</b></span><span>رمز الدخول <b dir="ltr">${esc(fmtCode(s.code))}</b></span></div>
+          ${nn ? `<div class="bp-en" dir="ltr">${esc(subj[1])} · ${esc(part[1])} · scan the QR or open ${esc(appUrl())}#/pass</div>` : ""}
+          <small class="muted">صالحة حتى ${esc(exp)} · لا تشارك بطاقتك</small></div></div></div>`).join("")}</div>`;
+    r.passes.forEach((s, i) => { try { new QR(document.getElementById("bpq" + i), { text: appUrl() + "#/pass?t=" + encodeURIComponent(s.token), width: 120, height: 120, correctLevel: QR.CorrectLevel.M }); } catch (e) {} });
+    document.body.classList.add("printing-bp");
+    setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove("printing-bp"); area.innerHTML = ""; }, 800); }, 400);
+  }
+  async function pagePass(params) {
+    setNav("");
+    const go = async (payload) => {
+      const out = document.getElementById("psOut"); if (out) out.innerHTML = '<p class="muted">جارٍ التحقق…</p>';
+      let r;
+      try { const res = await fetch(cfg.supabaseUrl + "/functions/v1/manage-users", { method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.supabaseKey, Authorization: "Bearer " + cfg.supabaseKey }, body: JSON.stringify({ action: "bench_pass", ...payload }) });
+        r = await res.json().catch(() => ({ error: "استجابة غير صالحة" })); if (!res.ok || r.error) throw new Error(r.error || ("HTTP " + res.status)); }
+      catch (e) { if (out) out.innerHTML = `<p class="err">${esc(e.message)}</p>`; else h(`<div class="wrap loading">${esc(e.message)} <a href="#/pass">أدخل الرمز يدويًّا</a></div>`); return; }
+      try { await sb.auth.signOut(); } catch (e) {}
+      let { error } = await sb.auth.verifyOtp({ token_hash: r.token_hash, type: "magiclink" });
+      if (error) ({ error } = await sb.auth.verifyOtp({ token_hash: r.token_hash, type: "email" }));
+      if (error) { if (out) out.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+      try { localStorage.setItem("hiraa.benchKiosk", "1"); } catch (e) {}
+      const dest = r.part === "recite" ? "#/bench-recite/" : r.part === "writing" ? "#/bench-write/" : r.part === "speaking" ? "#/bench-speak/" : r.part === "reading" ? "#/bench-read/" : "#/test/";
+      toast("أهلًا " + String(r.name || "").split(" ")[0] + "، بالتوفيق 🌟");
+      location.hash = dest + r.assessment_id; setTimeout(() => location.reload(), 250);
+    };
+    const t = params && params.get("t");
+    if (t) { h('<div class="wrap loading">جارٍ فتح اختبارك…</div>'); return go({ t }); }
+    let lastSchool = ""; try { lastSchool = localStorage.getItem("hiraa.passSchool") || ""; } catch (e) {}
+    h(`<section class="section"><div class="wrap form-card" style="max-width:460px">
+        <h1>🎫 الدخول إلى الاختبار</h1><p class="muted">اكتب الرمزين المطبوعين على بطاقتك.</p>
+        <label>رمز المدرسة<input id="psSchool" dir="ltr" autocomplete="off" value="${esc(lastSchool)}"></label>
+        <label>رمز الدخول<input id="psCode" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX" maxlength="9" style="letter-spacing:3px;text-transform:uppercase"></label>
+        <button class="btn btn-dawn" id="psGo">ادخل</button><div id="psOut"></div></div></section>`);
+    const sc = document.getElementById("psSchool"), cd = document.getElementById("psCode");
+    (lastSchool ? cd : sc).focus();
+    const submit = () => { const s = sc.value.trim(), c = cd.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!s || c.length !== 8) { document.getElementById("psOut").innerHTML = '<p class="err">رمز الدخول 8 خانات، ورمز المدرسة مطلوب.</p>'; return; }
+      try { localStorage.setItem("hiraa.passSchool", s); } catch (e) {} go({ school: s, code: c }); };
+    document.getElementById("psGo").onclick = submit; cd.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+  }
+  // shared lab devices: after signing in with a pass, a "finish and sign out" button stays on screen and returns to #/pass for the next student
+  const kioskBtn = () => {
+    let on = false; try { on = localStorage.getItem("hiraa.benchKiosk") === "1"; } catch (e) {}
+    let b = document.getElementById("kioskOut");
+    if (!on || !state.session || /^#\/test\//.test(location.hash)) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("button"); b.id = "kioskOut"; b.className = "kiosk-out"; b.textContent = "✓ إنهاء وخروج";
+      b.onclick = async () => { try { localStorage.removeItem("hiraa.benchKiosk"); } catch (e) {} await sb.auth.signOut(); location.hash = "#/pass"; setTimeout(() => location.reload(), 200); };
+      document.body.appendChild(b); }
+  };
+  window.addEventListener("hashchange", () => setTimeout(kioskBtn, 600));
+
+  async function pageBenchLive(formId, params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>'); return; }
+    const classId = params.get("class");
+    if (!classId) { h('<div class="wrap loading">اختر الفصل من صفحة الاختبارات المعيارية.</div>'); return; }
+    loading();
+    const [{ data: cls }, { data: f }] = await Promise.all([sb.from("classes").select("id, name, year_group").eq("id", classId).maybeSingle(),
+      sb.from("assessments").select("id, title_ar, time_limit_min, subject_id").eq("id", formId).maybeSingle()]);
+    let R = null, off = 0, timer = null, poll = null;
+    const here = () => location.hash.startsWith("#/bench-live/" + formId);
+    const status = (s, now) => {
+      if (!s.attempt) return ["wait", s.solo ? "لم يبدأ (مفتوح له وحده)" : "لم يبدأ"];
+      if (s.submitted_at) return s.auto ? ["auto", "سُلّم تلقائيًّا"] : ["done", "سلّم"];
+      if (s.deadline_at && now > new Date(s.deadline_at).getTime()) return ["late", "انتهى وقته"];
+      const last = s.saved_at ? new Date(s.saved_at).getTime() : new Date(s.started_at).getTime();
+      if (now - last > 120000) return ["lost", "انقطع؟"];
+      return ["live", "يؤدي الآن"];
+    };
+    const mmss = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
+    const ago = (iso, now) => { if (!iso) return "—"; const s = Math.round((now - new Date(iso).getTime()) / 1000); return s < 60 ? `قبل ${s} ث` : `قبل ${Math.round(s / 60)} د`; };
+    const paint = () => {
+      if (!R || !here()) return;
+      const now = Date.now() + off, S = R.students || [];
+      const cnt = {}; S.forEach((s) => { const k = status(s, now)[0]; cnt[k] = (cnt[k] || 0) + 1; });
+      h(`<section class="section"><div class="wrap">
+        <div class="crumbs"><a href="#/benchmarks">الاختبارات المعيارية</a> · <a href="#/bench-class/${formId}?class=${classId}">تقرير الفصل</a></div>
+        <h1>📡 المتابعة الحية — ${esc(cls ? cls.name : "")}</h1>
+        <p class="muted">${esc(f ? f.title_ar : "")} · ${R.n_q} سؤالًا${f && f.time_limit_min ? ` · ${f.time_limit_min} دقيقة` : ""} · ${R.class_open ? '<b style="color:#2f6b3a">مفتوح للفصل</b>' : '<b>مقفل للفصل</b> (يمكن فتحه لطالب وحده)'} · تتحدّث كل 10 ثوانٍ. لا تظهر هنا أي إجابة.</p>
+        <div class="bl-sum">${[["wait", "لم يبدأ"], ["live", "يؤدي الآن"], ["lost", "انقطع؟"], ["late", "انتهى وقته"], ["done", "سلّم"], ["auto", "سُلّم تلقائيًّا"]].map(([k, t]) => `<span class="bl-st ${k}">${t}: <b>${cnt[k] || 0}</b></span>`).join("")}</div>
+        <div class="table-wrap"><table class="admin-table bl-tbl"><thead><tr><th>الطالب</th><th>الحالة</th><th>أجاب</th><th>الوقت المتبقي</th><th>آخر حفظ</th><th>غادر الصفحة</th><th>الوقت الإضافي</th><th>إجراء</th></tr></thead><tbody>
+        ${S.map((s) => { const [k, t] = status(s, now); const live = k === "live" || k === "lost";
+          return `<tr class="bl-${k}"><td><b>${esc(s.name || "")}</b>${(s.groups || []).length ? `<br><small class="muted">${esc(groupsTxt(s.groups))}</small>` : ""}</td>
+            <td><span class="bl-st ${k}">${t}</span>${s.pct != null ? ` <b>${s.pct}%</b>` : ""}</td>
+            <td>${s.attempt ? `${s.answered}/${R.n_q}` : "—"}</td>
+            <td>${live && s.deadline_at ? `<span class="bl-left" data-dl="${esc(s.deadline_at)}">${mmss(new Date(s.deadline_at).getTime() - now)}</span>` : "—"}</td>
+            <td>${s.attempt && !s.submitted_at ? ago(s.saved_at, now) : "—"}</td>
+            <td>${s.focus_lost ? `<b ${s.focus_lost >= 3 ? 'style="color:#a0221b"' : ""}>${s.focus_lost}</b>` : "0"}</td>
+            <td><select data-xt="${s.id}">${[0, 10, 25, 33, 50, 100].map((v) => `<option value="${v}" ${(s.extra || 0) === v ? "selected" : ""}>${v ? "+" + v + "%" : "لا"}</option>`).join("")}</select></td>
+            <td>${live ? `<button class="btn btn-ghost btn-small" data-add="${s.attempt}">+5 د</button>` : ""}${!s.attempt && !R.class_open ? `<button class="btn btn-ghost btn-small" data-solo="${s.id}" data-on="${s.solo ? 0 : 1}">${s.solo ? "قفل له" : "فتح له وحده"}</button>` : ""}</td></tr>`; }).join("")}
+        </tbody></table></div>
+        <p class="muted small">«انقطع؟»: يؤدي الاختبار ولم تُحفظ له إجابة منذ دقيقتين. «+5 د» لطالب واجه مشكلة تقنية. الوقت الإضافي يسري على الاختبارات القادمة، ويُعاد حساب موعد من بدأ فعلًا. «فتح له وحده» لطالب غائب يؤدي الاختبار داخل النافذة دون فتحه للفصل. كل إجراء يُسجَّل في سجل نشاط الإدارة.</p>
+      </div></section>`);
+      main.querySelectorAll("[data-xt]").forEach((sel) => sel.onchange = async () => { const { error } = await sb.rpc("set_extra_time", { p_student: sel.dataset.xt, p_pct: +sel.value }); toast(error ? "تعذّر: " + error.message : "✓ حُفظ الوقت الإضافي"); load(); });
+      main.querySelectorAll("[data-add]").forEach((b) => b.onclick = async () => { b.disabled = true; const { error } = await sb.rpc("bench_add_time", { p_attempt: b.dataset.add, p_mins: 5 }); toast(error ? "تعذّر: " + error.message : "✓ أُضيفت 5 دقائق"); load(); });
+      main.querySelectorAll("[data-solo]").forEach((b) => b.onclick = async () => { b.disabled = true; const { error } = await sb.rpc("bench_open_student", { p_class: classId, p_assessment: formId, p_student: b.dataset.solo, p_on: b.dataset.on === "1" }); toast(error ? "تعذّر: " + error.message : "✓ تمّ"); load(); });
+    };
+    const load = async () => {
+      if (!here()) { clearInterval(poll); clearInterval(timer); return; }
+      const { data, error } = await sb.rpc("bench_live", { p_class: classId, p_assessment: formId });
+      if (error) { h(`<div class="wrap loading">تعذّر التحميل: ${esc(/not allowed/.test(error.message) ? "ليست لك صلاحية على هذا الفصل." : error.message)}</div>`); clearInterval(poll); clearInterval(timer); return; }
+      R = data; off = new Date(data.now).getTime() - Date.now(); paint();
+    };
+    await load();
+    poll = setInterval(load, 10000);
+    timer = setInterval(() => { if (!here()) { clearInterval(timer); return; } const now = Date.now() + off;
+      main.querySelectorAll("[data-dl]").forEach((el) => { el.textContent = mmss(new Date(el.dataset.dl).getTime() - now); }); }, 1000);
+  }
+
+  /* ===== benchmark reports for parents (rebuilt v252 on the existing database functions and policies):
+     nothing reaches a parent until the school admin enables reports AND the head of department releases the window for the subject ===== */
+  const BPR_SECS = [["score", "الدرجة والمستوى", "Score and level", true], ["domains", "المجالات", "Domains"], ["outcomes", "النواتج التي تحتاج دعمًا ودروسها", "Outcomes to work on, with lessons"], ["growth", "النموّ عبر نوافذ العام", "Growth through the year"],
+    ["manual", "الأجزاء اليدوية (التسميع، الكتابة، التحدث)", "Teacher-marked parts"], ["platform", "متوسط المنصة", "Platform average"], ["note", "ملاحظة المعلم", "Teacher's note"]];
+  const BPR_SUBJ = { 1: ["التربية الإسلامية", "Islamic Education", "islamic"], 2: ["اللغة العربية", "Arabic", "arabic"], 3: ["الدراسات الاجتماعية", "Social Studies", "social"] };
+  const BPR_TIPS = {
+    1: [["اقرأ مع ابنك آية أو حديثًا من دروسه، واسأله عن معناه وكيف يعمل به.", "Read a verse or hadith from their lessons together and ask what it means and how to act on it."], ["ثبّت ورد التسميع اليومي ولو خمس دقائق.", "Keep a short daily recitation routine, even five minutes."], ["افتح معه درس حراء المقترح لكل ناتج يحتاج دعمًا.", "Open the suggested Hiraa lesson for each outcome to work on."]],
+    2: [["خصّص 15 دقيقة يوميًّا لقراءة قصة أو مقال بالعربية، ثم اسأله عن الفكرة الرئيسة.", "Read an Arabic story or article for 15 minutes a day and ask about the main idea."], ["شجّعه على الكتابة: فقرة قصيرة عن يومه.", "Encourage a short paragraph about their day."], ["تحدّثا بالفصحى في موقف يومي واحد.", "Use standard Arabic in one everyday situation."]],
+    3: [["ناقش معه خبرًا وطنيًّا أو حدثًا تاريخيًّا من دروسه.", "Discuss a national news item or historical event from their lessons."], ["استعملا الخريطة: أين تقع الأماكن التي يدرسها؟", "Use a map: where are the places they study?"], ["زوروا متحفًا أو موقعًا تراثيًّا وربطوه بالدرس.", "Visit a museum or heritage site and link it to the lesson."]] };
+  async function renderBenchParentReport(r, formId, opts) {
+    const en = r.student && r.student.track === "non_native", T = (a, b) => (en ? b : a);
+    const sj = BPR_SUBJ[r.subject_id] || ["", "", ""], D = r.subject_id === 2 ? DOMS_AR : r.subject_id === 3 ? DOMS_SS : DOMS;
+    const has = (k) => (r.sections || []).includes(k);
+    const band = r.pct != null ? bandOf(r.pct) : null;
+    return `<div class="bpr ${en ? "ltr" : ""}" ${en ? 'dir="ltr"' : ""}>
+      <div class="bpr-head">${r.school && r.school.logo_url ? `<img src="${esc(r.school.logo_url)}" alt="">` : ""}<div><strong>${esc(r.school ? T(r.school.name_ar, r.school.name_en || r.school.name_ar) : "")}</strong><small>${T("تقرير ولي الأمر", "Parent report")}</small></div><span class="bpr-brand">${T("معيار حراء", "Hiraa Benchmark")}</span></div>
+      <h1>${esc(T(r.student.name_ar, r.student.name_en || r.student.name_ar))}</h1>
+      <p class="muted">${T(sj[0], sj[1])} · ${T("الصف", "Grade")} ${r.student.grade} · ${esc(T(r.window.name_ar, r.window.name_en || r.window.name_ar))} ${esc(r.window.year || "")}</p>
+      ${opts && opts.preview && !r.released ? `<p class="bpr-warn">${T("معاينة: لم يُنشر هذا التقرير لأولياء الأمور بعد.", "Preview: not yet released to parents.")}</p>` : ""}
+      ${!r.taken ? `<p>${T("لم يؤدِّ الطالب هذا الاختبار.", "The student has not taken this test.")}</p>` : `
+      <div class="bpr-score"><span class="bpr-pct">${r.pct}%</span>${band ? `<span class="band-chip" style="--bc:${band.c}">${esc(T(band.ar, band.en))}</span>` : ""}<small>${T("المستوى المتوقع للصف: «متمكّن» (60% فأكثر)", "Expected level for the grade: Proficient (60%+)")}</small></div>
+      ${has("domains") && (r.domains || []).length ? `<h2>${T("المجالات", "Domains")}</h2><div class="bpr-doms">${r.domains.filter((d) => D[d.d]).map((d) => `<div class="bpr-dom"><span>${esc(T(D[d.d][0], D[d.d][1]))}</span><div class="bpr-bar"><i style="width:${d.pct}%;background:${bandOf(d.pct).c}"></i></div><b>${d.pct}%</b></div>`).join("")}</div>` : ""}
+      ${has("outcomes") && r.outcomes_total ? `<h2>${T("نواتج التعلّم", "Learning outcomes")}</h2><p>${T(`أتقن ${r.outcomes_ok} من ${r.outcomes_total} ناتجًا قاسها الاختبار.`, `Secured ${r.outcomes_ok} of ${r.outcomes_total} outcomes measured.`)}</p>
+        ${(r.outcomes_weak || []).length ? `<p><b>${T("ما يحتاج دعمًا، ودرس حراء الذي يعالجه:", "To work on, with the Hiraa lesson for each:")}</b></p><ul class="bpr-out">${r.outcomes_weak.slice(0, 6).map((o) => `<li>${esc(en && o.en ? o.en : o.ar)}${o.lesson ? ` — <a href="#/lesson/${esc(o.lesson)}">${esc(en && o.lesson_en ? o.lesson_en : o.lesson_ar || o.lesson)}</a>` : ""}</li>`).join("")}</ul>` : ""}` : ""}
+      ${has("growth") && (r.growth || []).filter((g) => g.pct != null).length > 1 ? `<h2>${T("النموّ عبر العام", "Growth through the year")}</h2><div class="bpr-growth">${r.growth.map((g) => `<div class="${g.cur ? "cur" : ""}"><small>${esc(T(g.name_ar, g.name_en || g.name_ar))}</small><b>${g.pct != null ? g.pct + "%" : "—"}</b></div>`).join("")}</div>` : ""}
+      ${has("manual") && (r.manual || []).length ? `<h2>${T("أجزاء صحّحها المعلم", "Teacher-marked parts")}</h2><p>${r.manual.map((m) => `${esc(T(BENCH_PARTS[m.task] ? BENCH_PARTS[m.task][0] : m.task, BENCH_PARTS[m.task] ? BENCH_PARTS[m.task][1] : m.task))}: <b>${m.total}/${m.max}</b>`).join(" · ")}</p>` : ""}
+      ${has("platform") && r.platform_avg != null && r.platform_n >= 20 ? `<p class="muted">${T(`متوسط من أدّوا الاختبار نفسه في حراء: ${r.platform_avg}%`, `Average of everyone who took this test on Hiraa: ${r.platform_avg}%`)}</p>` : ""}`}
+      ${has("note") && r.note ? `<h2>${T("ملاحظة المعلم", "Teacher's note")}</h2><p class="bpr-note">${esc(r.note)}</p>` : ""}
+      ${(en ? r.message_en : r.message_ar) || r.message_ar ? `<h2>${T("رسالة القسم", "From the department")}</h2><p>${esc((en ? r.message_en : r.message_ar) || r.message_ar)}</p>` : ""}
+      <h2>${T("كيف تساعد في البيت", "How to help at home")}</h2><ul>${(BPR_TIPS[r.subject_id] || []).map((t) => `<li>${esc(T(t[0], t[1]))}</li>`).join("")}</ul>
+      <p class="muted small">${T("الدرجة نسبة الإجابات الصحيحة في الجزء المكتوب. المستويات: متميّز 90%+، متقدّم 75%+، متمكّن 60%+، نامٍ 45%+، بحاجة إلى دعم دون ذلك.", "Score = % correct in the written part. Levels: Outstanding 90%+, Advanced 75%+, Proficient 60%+, Developing 45%+, Needs support below.")}</p>
+    </div>`;
+  }
+  async function pageParentReport(formId, params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    const sid = params.get("s") || state.session.user.id;
+    loading();
+    const { data: r, error } = await sb.rpc("bench_parent_report", { p_assessment: formId, p_student: sid });
+    if (error) { h(`<div class="wrap loading">${/not released/.test(error.message) ? CT("لم تنشر المدرسة هذا التقرير بعد.", "The school has not released this report yet.") : /not allowed/.test(error.message) ? CT("ليس لك الاطلاع على هذا التقرير.", "You cannot view this report.") : esc(error.message)}</div>`); return; }
+    const html = await renderBenchParentReport(r, formId, { preview: isStaff() });
+    h(`<section class="section"><div class="wrap" style="max-width:820px"><p class="no-print"><button class="btn btn-dawn btn-small" id="bprPrint">🖨️ ${CT("طباعة / PDF", "Print / PDF")}</button></p>${html}</div></section>`);
+    document.getElementById("bprPrint").onclick = () => printBprPages([html]);
+  }
+  function printBprPages(pages) {
+    let area = document.getElementById("printArea");
+    if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
+    area.innerHTML = `<div class="bpr-print">${pages.join("")}</div>`;
+    setTimeout(() => { window.print(); setTimeout(() => { area.innerHTML = ""; }, 800); }, 300);
+  }
+  async function pageBenchParents(params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>'); return; }
+    const subj = params.get("subject") || "islamic", sid = SUBJECTS[subj] ? SUBJECTS[subj].id : 1, school = state.profile.school_id;
+    if (!school) { h('<div class="wrap loading">هذه الصفحة لموظفي المدارس.</div>'); return; }
+    loading();
+    const me = state.session.user.id;
+    const [{ data: pol }, { data: rels }, { data: W }, { data: all }] = await Promise.all([
+      sb.from("bench_parent_policy").select("enabled, allowed").eq("school_id", school).maybeSingle(),
+      sb.from("bench_parent_release").select("window_id, released_at, sections, message_ar, message_en").eq("school_id", school).eq("subject_id", sid),
+      sb.from("benchmark_windows").select("id, code, name_ar, name_en, opens_at, closes_at").order("opens_at"),
+      sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id)").eq("subject_id", sid).order("year_group").order("name")]);
+    const mine = state.profile.role === "teacher" ? (all || []).filter((c) => (c.class_teachers || []).some((x) => x.teacher_id === me)) : (all || []);
+    const { data: forms } = mine.length ? await sb.from("assessments").select("id, window_id, year_group, track").eq("kind", "benchmark").eq("subject_id", sid).in("year_group", [...new Set(mine.map((c) => c.year_group))]) : { data: [] };
+    const allowed = (pol && pol.allowed) || ["score", "domains", "outcomes", "growth", "manual", "note"];
+    const relOf = (w) => (rels || []).find((x) => x.window_id === w.id);
+    h(`<section class="section"><div class="wrap">
+      <div class="crumbs"><a href="#/benchmarks?subject=${subj}">الاختبارات المعيارية</a></div>
+      <h1>👪 تقارير أولياء الأمور — ${esc(BPR_SUBJ[sid][0])}</h1>
+      <p class="muted">لا يرى ولي الأمر أي نتيجة إلا بقرارين: تفعيل مدير المدرسة للتقارير وتحديد الأقسام المسموح بها، ثم نشر رئيس القسم لكل نافذة واختيار ما يظهر منها. الطالب ومعلموه يرون النتيجة دائمًا.</p>
+      <div class="form-card"><h2>1) سياسة المدرسة <small class="muted">(لمدير المدرسة)</small></h2>
+        <label class="chk"><input type="checkbox" id="bpPolOn" ${pol && pol.enabled ? "checked" : ""}> تفعيل تقارير المعيار لأولياء الأمور</label>
+        <div class="chk-grid">${BPR_SECS.map(([k, ar, , must]) => `<label class="chk"><input type="checkbox" data-pal="${k}" ${must ? "checked disabled" : allowed.includes(k) ? "checked" : ""}> ${ar}</label>`).join("")}</div>
+        <button class="btn btn-primary btn-small" id="bpPolSave">حفظ السياسة</button></div>
+      <div class="form-card"><h2>2) النشر حسب النافذة <small class="muted">(لرئيس القسم أو المدير)</small></h2>
+        ${(W || []).map((w) => { const r = relOf(w); return `<div class="bpr-rel" data-w="${w.id}"><h3>${esc(w.name_ar)} ${r && r.released_at ? `<span class="pill" style="background:#dcfce7">منشور منذ ${new Date(r.released_at).toLocaleDateString("ar-AE")}</span>` : '<span class="pill">غير منشور</span>'}</h3>
+          <div class="chk-grid">${BPR_SECS.filter(([k]) => k === "score" || allowed.includes(k)).map(([k, ar, , must]) => `<label class="chk"><input type="checkbox" data-rs="${k}" ${must ? "checked disabled" : !r || !r.sections || r.sections.includes(k) ? "checked" : ""}> ${ar}</label>`).join("")}</div>
+          <label>رسالة رئيس القسم (عربي)<textarea data-ma rows="2" maxlength="600">${esc((r && r.message_ar) || "")}</textarea></label>
+          <label>Message (English, for non-Arabic-speaking families)<textarea data-me rows="2" dir="ltr" maxlength="600">${esc((r && r.message_en) || "")}</textarea></label>
+          <button class="btn btn-dawn btn-small" data-rel="1">${r && r.released_at ? "تحديث النشر" : "نشر لأولياء الأمور"}</button> ${r && r.released_at ? '<button class="btn btn-ghost btn-small" data-rel="0">إيقاف النشر</button>' : ""}</div>`; }).join("")}</div>
+      <div class="form-card"><h2>3) فصولي: ملاحظات المعلم والطباعة</h2>
+        ${mine.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th>${(W || []).map((w) => `<th>${esc(w.name_ar)}</th>`).join("")}</tr></thead><tbody>
+        ${mine.map((c) => `<tr><td><b>${esc(c.name)}</b> <span class="muted" dir="ltr">G${c.year_group}</span></td>${(W || []).map((w) => { const f = (forms || []).find((x) => x.year_group === c.year_group && x.track === c.track && x.window_id === w.id);
+          return `<td>${f ? `<a class="btn btn-ghost btn-small" href="#/bench-parent-class/${f.id}?class=${c.id}">الملاحظات والتقارير</a>` : "—"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>` : '<p class="muted">لا فصول لك في هذه المادة.</p>'}</div>
+    </div></section>`);
+    document.getElementById("bpPolSave").onclick = async () => {
+      const al = ["score", ...[...main.querySelectorAll("[data-pal]:checked:not([disabled])")].map((x) => x.dataset.pal)];
+      const { error } = await sb.rpc("bench_parent_policy_set", { p_school: school, p_enabled: document.getElementById("bpPolOn").checked, p_allowed: al });
+      toast(error ? (/not allowed/.test(error.message) ? "تفعيل السياسة لمدير المدرسة." : "تعذّر: " + error.message) : "✓ حُفظت سياسة المدرسة"); if (!error) route();
+    };
+    main.querySelectorAll("[data-rel]").forEach((b) => b.onclick = async () => {
+      const box = b.closest("[data-w]"), on = b.dataset.rel === "1";
+      if (on && !confirm("سيصل إشعار لكل ولي أمر مرتبط بطالب أدّى الاختبار. متابعة؟")) return;
+      const secs = ["score", ...[...box.querySelectorAll("[data-rs]:checked:not([disabled])")].map((x) => x.dataset.rs)];
+      const { error } = await sb.rpc("bench_parent_release_set", { p_school: school, p_subject: sid, p_window: box.dataset.w, p_release: on, p_sections: secs, p_msg_ar: box.querySelector("[data-ma]").value.trim() || null, p_msg_en: box.querySelector("[data-me]").value.trim() || null });
+      toast(error ? (/policy|disabled/.test(error.message) ? "فعّل مدير المدرسة التقارير أولًا." : /not allowed/.test(error.message) ? "النشر لرئيس القسم أو المدير." : "تعذّر: " + error.message) : on ? "✓ نُشرت التقارير" : "✓ أُوقف النشر"); if (!error) route();
+    });
+  }
+  async function pageBenchParentClass(formId, params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>'); return; }
+    const classId = params.get("class"); loading();
+    const [{ data: cls }, { data: cs }, { data: notes }, { data: f }] = await Promise.all([
+      sb.from("classes").select("id, name, subject_id").eq("id", classId).maybeSingle(),
+      sb.from("class_students").select("student_id, profiles(full_name_ar, role)").eq("class_id", classId),
+      sb.from("bench_parent_notes").select("student_id, note").eq("assessment_id", formId),
+      sb.from("assessments").select("title_ar, subject_id").eq("id", formId).maybeSingle()]);
+    const st = (cs || []).filter((x) => x.profiles && x.profiles.role === "student").sort((x, y) => String(x.profiles.full_name_ar).localeCompare(String(y.profiles.full_name_ar), "ar"));
+    const noteOf = {}; (notes || []).forEach((n) => { noteOf[n.student_id] = n.note; });
+    const subjKey = f && BPR_SUBJ[f.subject_id] ? BPR_SUBJ[f.subject_id][2] : "islamic";
+    h(`<section class="section"><div class="wrap">
+      <div class="crumbs"><a href="#/bench-parents?subject=${subjKey}">تقارير أولياء الأمور</a></div>
+      <h1>${esc(cls ? cls.name : "")} — ملاحظات المعلم</h1><p class="muted">${esc(f ? f.title_ar : "")} · ملاحظة قصيرة لكل طالب (500 حرف) تظهر في تقرير ولي الأمر إن سمحت المدرسة بقسم «ملاحظة المعلم».</p>
+      <p><button class="btn btn-dawn btn-small" id="bpcPrint">🖨️ طباعة تقارير الفصل كله</button></p>
+      <div class="bpc-list">${st.map((x) => `<div class="bpc-row"><strong>${esc(x.profiles.full_name_ar)}</strong>
+        <textarea data-note="${x.student_id}" rows="2" maxlength="500" placeholder="مثال: يتقدّم بثبات في التلاوة، ويحتاج إلى مراجعة درس…">${esc(noteOf[x.student_id] || "")}</textarea>
+        <span><button class="btn btn-ghost btn-small" data-ns="${x.student_id}">حفظ</button> <a class="btn btn-ghost btn-small" href="#/parent-report/${formId}?s=${x.student_id}">معاينة</a></span></div>`).join("")}</div>
+    </div></section>`);
+    main.querySelectorAll("[data-ns]").forEach((b) => b.onclick = async () => { const v = main.querySelector(`[data-note="${b.dataset.ns}"]`).value.trim();
+      const { error } = await sb.rpc("bench_parent_note_set", { p_assessment: formId, p_student: b.dataset.ns, p_note: v }); toast(error ? "تعذّر: " + error.message : "✓ حُفظت الملاحظة"); });
+    document.getElementById("bpcPrint").onclick = async (e) => { e.target.disabled = true; const pages = [];
+      for (const x of st) { const { data: r } = await sb.rpc("bench_parent_report", { p_assessment: formId, p_student: x.student_id }); if (r && r.taken) pages.push(await renderBenchParentReport(r, formId, {})); }
+      e.target.disabled = false; if (!pages.length) { toast("لا طلاب أدّوا الاختبار بعد."); return; } printBprPages(pages); };
+  }
+
   async function pageBenchmarks(params) {
     setNav("bench");
     loading();
@@ -20679,12 +21023,13 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const { data: forms } = mine.length ? await sb.from("assessments").select("id, window_id, year_group, track").eq("kind", "benchmark").eq("subject_id", sid).in("year_group", [...new Set(mine.map((c) => c.year_group))]) : { data: [] };
       const formFor = (c, w) => (forms || []).find((f) => f.year_group === c.year_group && f.track === c.track && f.window_id === w.id);
       roleHtml = `<h2>إدارة الاختبار في فصولي</h2><p class="muted">يبقى الاختبار مقفلًا حتى تفتحه لفصلك خلال نافذته، في الحصة التي تحددها للاختبار.</p>
-        ${mine.length ? `<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role === "teacher" ? "ملخّص فصولي" : "ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a>${subj !== "social" ? ` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj === "islamic" ? "التسميع" : "الكتابة والتحدث"})</a>` : ""}</p>` : ""}
+        ${mine.length ? `<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role === "teacher" ? "ملخّص فصولي" : "ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a> <a class="btn btn-ghost btn-small" href="#/bench-parents?subject=${subj}">👪 تقارير أولياء الأمور</a>${subj !== "social" ? ` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj === "islamic" ? "التسميع" : "الكتابة والتحدث"})</a>` : ""}</p>` : ""}
         ${mine.length ? `<div class="table-wrap"><table class="admin-table bench-tbl"><thead><tr><th>الفصل</th>${W.map((w) => { const st = winState(w); const forms = mine.map((c) => formFor(c, w)).filter(Boolean); const openN = mine.filter((c) => { const f = formFor(c, w); return f && (c.class_assessments || []).some((x) => x.assessment_id === f.id); }).length;
             return `<th>${esc(w.name_ar)}<br><small class="muted">${CT(WSTATE[st][0], "")}${st === "open" ? ` · مفتوح لـ ${openN} من ${forms.length}` : ""}</small>
               ${st === "open" && forms.length ? `<div class="bulk-acts"><button class="btn btn-primary btn-small" data-bulk="${w.id}" data-on="1">${unlockIcon} فتح للجميع</button><button class="btn btn-ghost btn-small" data-bulk="${w.id}" data-on="0">${lockIcon} قفل الجميع</button></div>` : ""}</th>`; }).join("")}</tr></thead><tbody>
           ${mine.map((c) => `<tr><td><b>${esc(c.name)}</b> <span class="muted" dir="ltr">G${c.year_group}</span> <span class="pill">${c.track === "native" ? "ناطقون" : "غير ناطقين"}</span></td>${W.map((w) => { const f = formFor(c, w); if (!f) return "<td>—</td>"; const on = (c.class_assessments || []).some((x) => x.assessment_id === f.id); const st = winState(w);
             return `<td><div class="bt-cell">${st === "open" ? `<button class="tp-lock ${on ? "on" : ""}" data-bopen="${f.id}" data-cl="${c.id}" data-on="${on}">${on ? unlockIcon + " مفتوح" : lockIcon + " مقفل"}</button>` : `<span class="muted">${WSTATE[st][0]}</span>`}
+              ${st === "open" ? `<a class="btn btn-ghost btn-small" href="#/bench-live/${f.id}?class=${c.id}">📡 المتابعة الحية</a>` : ""}${st !== "closed" ? `<a class="btn btn-ghost btn-small" href="#/bench-passes/${f.id}?class=${c.id}">🎫 بطاقات الدخول</a>` : ""}
               <a class="btn btn-ghost btn-small" href="#/bench-class/${f.id}?class=${c.id}">التقرير</a><a class="btn btn-ghost btn-small" href="#/preview/${f.id}?class=${c.id}">معاينة</a>${subj === "arabic" ? `<a class="btn btn-ghost btn-small" href="#/bench-scripts/${f.id}">🎧 نصوص الاستماع</a>` : ""}</div></td>`; }).join("")}</tr>`).join("")}
           </tbody></table></div>` : `<div class="empty"><strong>لا فصول ${hubName(subj)} لك بعد</strong>أنشئ فصلًا من «فصولي».</div>`}
         ${isSuper() ? `<h2 style="margin-top:28px">نوافذ الاختبار (للمنصة كلها)</h2><div class="bw-admin">${W.map((w) => `<div class="bwa-row" data-w="${w.id}"><strong>${esc(w.name_ar)}</strong>
@@ -29737,6 +30082,12 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "bench-recite" && parts[1]) return pageBenchRecite(parts[1]);
       if (p0 === "bench-school") return pageBenchSchool(params);
       if (p0 === "bench-external") return pageBenchExternal(params);
+      if (p0 === "bench-live" && parts[1]) return pageBenchLive(parts[1], params);
+      if (p0 === "bench-passes" && parts[1]) return pageBenchPasses(parts[1], params);
+      if (p0 === "pass") return pagePass(params);
+      if (p0 === "bench-parents") return pageBenchParents(params);
+      if (p0 === "bench-parent-class" && parts[1]) return pageBenchParentClass(parts[1], params);
+      if (p0 === "parent-report" && parts[1]) return pageParentReport(parts[1], params);
       if (p0 === "bench-moderation") return pageBenchModeration(params);
       if (p0 === "bench-guide") return pageBenchGuide(params);
       if (p0 === "bench-sample") return pageBenchSample(params);
@@ -29922,6 +30273,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   } catch (e) {} };
   sb.auth.getSession().then(({ data }) => resCookie(data && data.session)).catch(() => {});
   sb.auth.onAuthStateChange((evt, s) => resCookie(s));
+  setTimeout(kioskBtn, 1800);
   sb.auth.onAuthStateChange((evt) => { if (evt === "PASSWORD_RECOVERY") { setRecovery(true); location.hash = "#/reset"; return; } if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") loadProfile(); });
   (async () => {
     if (BOOT_RECOVERY || BOOT_AUTH_ERROR) {
