@@ -4188,6 +4188,18 @@ p.err { color: #a0221b; }
 .x-recite .rec-ctrl { display: flex; align-items: center; gap: 12px; }
 .x-recite audio { width: 100%; max-width: 460px; }
 .x-recite .brr-rubric { width: 100%; max-width: 460px; text-align: start; }
+/* v268: تقويم الاختبارات */
+.pl-tc-nav{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0}
+.pl-tcal{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.8rem}
+.pl-tcal th,.pl-tcal td{border:1px solid #E5E7EB;padding:4px;vertical-align:top}
+.pl-tcal thead th{background:#F3F4F6}.pl-tcal tbody th{width:110px;text-align:start;font-weight:600}
+.pl-tcal td{height:56px}.pl-tcal td.today{background:#FFF8E6}.pl-tcal td.hol{background:#F6F6F6}
+.pl-tcal td.hot{box-shadow:inset 0 0 0 2px #E58B84;background:#FDF3F2}.pl-tcal tr.hotw th{color:#B3261E}
+.pl-band{display:block;color:#4E37A0;font-weight:400}
+.pl-tc{display:block;margin:2px 0;padding:1px 6px;border-radius:6px;font-size:.74rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid transparent}
+.pl-legend .pl-tc{display:inline-block}
+.pl-tc.ie{background:#DDF3E3;color:#14532D}.pl-tc.ar{background:#DCEBFB;color:#1F3F7A}.pl-tc.ss{background:#FFE7CC;color:#7A3E00}.pl-tc.sn{background:#EFE8FB;color:#4E37A0}
+.pl-tc.mine{border-style:dashed;border-color:#14532D}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13758,7 +13770,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (!clsId && !params.get("year") && mine.length) clsId = (mine.find((c) => (c.class_teachers || []).some((t) => t.teacher_id === me)) || mine[0]).id;
     const year = Math.min(12, Math.max(1, Number(params.get("year")) || 7)), track = params.get("track") === "non_native" ? "non_native" : "native";
     const subject = [1, 2, 3, 5].includes(Number(params.get("subject"))) ? Number(params.get("subject")) : 1;
-    const tab = ["ss", "term", "real", "cov", "vert"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
+    const tab = ["ss", "term", "real", "cov", "vert", "tcal"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
     const args = clsId ? { p_class: clsId } : { p_class: null, p_subject: subject, p_year: year, p_track: track };
     const { data: D, error } = await sb.rpc("planner_get", args);
     if (error || !D) { h(`<div class="wrap loading">${CT("تعذّر فتح المخطِّط", "Could not open the planner")}: ${esc(error ? error.message : "")}</div>`); return; }
@@ -13773,11 +13785,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div>
       <h1>🧭 ${CT("مُخطِّط حراء", "Hiraa Planner")}</h1><p class="muted">${title}</p>
       <div class="controls no-print pl-pick" id="plPick"></div>
-      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"], ["vert", "🪜", "التدرّج الرأسي", "Vertical progression"]]
+      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"], ["vert", "🪜", "التدرّج الرأسي", "Vertical progression"], ["tcal", "📆", "تقويم الاختبارات", "Assessment calendar"]]
         .map(([k, i, a, e]) => `<a href="${qs({ tab: k })}" class="${k === tab ? "on" : ""}">${i} ${CT(a, e)}</a>`).join("")}</div></div></section>`;
     let body = "";
     if (tab === "ss") body = plSS(M, D);
     else if (tab === "term") body = plTerm(M, D);
+    else if (tab === "tcal") body = `<div id="plTcal" class="loading">${CT("جارٍ جمع الاختبارات…", "Collecting assessments…")}</div>`;
     else if (tab === "vert") body = `<div id="plVert" class="loading">${CT("جارٍ بناء التدرّج…", "Building the progression…")}</div>`;
     else if (tab === "cov") body = `<div id="plCov" class="loading">${CT("جارٍ حساب التغطية…", "Calculating coverage…")}</div>`;
     else body = cls ? plReal(M, D) : `<div class="empty"><strong>${CT("اختر فصلًا", "Choose a class")}</strong>${CT("المقارنة بالواقع تحتاج فصلًا على المنصة.", "Comparing with reality needs a class on the platform.")}</div>`;
@@ -13791,6 +13804,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     plWire(M, D, tab);
     if (tab === "cov") plCovLoad(M, D);
     if (tab === "vert") plVertLoad(D);
+    if (tab === "tcal") plTcalLoad(M, D, 0);
   }
 
   async function plPicker(D, clsId, qs) {
@@ -13985,7 +13999,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll(".no-print, button.pl-del").forEach((x) => x.remove());
     main.querySelectorAll("button.linklike").forEach((b) => { const s = document.createElement("span"); s.textContent = b.textContent; b.replaceWith(s); });
     main.querySelectorAll("svg").forEach((s) => s.remove());
-    const nm = { vert: CT("التدرّج الرأسي", "Vertical progression"), cov: CT("تغطية النواتج", "Outcome coverage"), ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
+    const nm = { tcal: CT("تقويم الاختبارات", "Assessment calendar"), vert: CT("التدرّج الرأسي", "Vertical progression"), cov: CT("تغطية النواتج", "Outcome coverage"), ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(nm)}</title>
       <style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1.5cm}body{font-family:'Sakkal Majalla','Arial';direction:${LANG === "en" ? "ltr" : "rtl"};font-size:11pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px;vertical-align:top;font-size:10pt}th{background:#E8F0EC}h1{color:#14524B;font-size:16pt}h2{color:#14524B;font-size:13pt}.pl-chip{display:inline-block;margin:1px 3px;padding:0 4px;border:1px solid #ccc}small{color:#555}</style></head>
       <body dir="${LANG === "en" ? "ltr" : "rtl"}"><h1>${esc(nm)}: ${title}</h1><p>${CT("أُعدّ بمُخطِّط حراء", "Made with the Hiraa Planner")} · ${plFmt(ttToday(), 1)}</p>${main.innerHTML}</body></html>`;
@@ -14053,6 +14067,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const M = plModel(D), S = plSchedule(M, D), weekly = silent ? !!D.weekly : !!(document.getElementById("plWk") || {}).checked;
     const { data, error } = await sb.rpc("planner_apply", { p_class: D.cls.id, p_unlocks: S.unlocks, p_weeks: weekly ? S.weeks : [], p_weekly: weekly });
     if (error) { toast(CT("تعذّر تشغيل الخطة: ", "Could not run the plan: ") + error.message); return false; }
+    try { await sb.rpc("planner_tests_set", { p_class: D.cls.id, p_rows: S.placed.filter((x) => x.k === "t" && x.at).map((x) => ({ u: x.u.id, d: x.at })) }); } catch (e) {}
     toast(silent ? CT("أُعيدت جدولة الدروس القادمة", "Upcoming lessons re-scheduled") : CT(`تعمل الخطة: جُدول ${data.unlocks} درسًا${weekly ? ` و${data.weeks} خطة أسبوعية` : ""}`, `Plan running: ${data.unlocks} lessons scheduled${weekly ? `, ${data.weeks} weekly plans` : ""}`));
     return true;
   }
@@ -14284,6 +14299,45 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <h3>${CT("الدروس", "Lessons")}</h3><ul class="pl-crit">${c.L.map((l) => `<li>${CT("ف", "T")}${l.t} · <a href="#/lesson/${esc(l.c)}">${esc(l.n)}</a></li>`).join("") || `<li class="muted">—</li>`}</ul>
       <p>${nav(y - 1)} ${nav(y + 1)}</p></form>`;
     dlg.showModal(); dlg.querySelectorAll("[data-vn]").forEach((b) => b.onclick = (e) => { e.preventDefault(); plVertCell(a, Number(b.dataset.vn), G, axes); });
+  }
+
+  /* ===== v268: تقويم الاختبارات بين المواد =====
+     كل ما يُقاس به طلاب الصف في المدرسة خلال ثمانية أسابيع، من كل المواد: الواجبات والاختبارات المسندة بموعد،
+     واختبارات الوحدات في الخطط المعتمدة (planned_tests)، ونوافذ المعيار؛ ومعها اختبارات الوحدات في خطتك الحالية.
+     يرصد اليوم الذي فيه اختباران فأكثر، والأسبوع الذي فيه ثلاثة اختبارات فأكثر، فيُعدَّل الموعد قبل أن يتكدّس. */
+  const PL_SC = { 1: "ie", 2: "ar", 3: "ss", 4: "ie", 5: "sn" };
+  async function plTcalLoad(M, D, off) {
+    const box = document.getElementById("plTcal"); if (!box) return;
+    const en = LANG === "en", w0 = ttAdd(ttWeekStart(ttToday()), off * 7), w1 = ttAdd(w0, 8 * 7 - 1);
+    const { data: C, error } = await sb.rpc("planner_tests_cal", { p_year: D.year, p_from: w0, p_to: w1 });
+    if (error || !C) { box.className = "empty"; box.innerHTML = `<strong>${CT("تعذّر جمع الاختبارات", "Could not collect assessments")}</strong>${esc(error ? error.message : "")}`; return; }
+    const items = (C.items || []).slice();
+    // اختبارات وحدات خطتك الحالية إن لم تكن معتمدة بعد
+    if (D.cls && !D.auto) plSchedule(M, D).placed.filter((x) => x.k === "t" && x.at && x.at >= w0 && x.at <= w1)
+      .forEach((x) => items.push({ d: x.at, src: "mine", cls: D.cls.name, subject: D.subject, title: x.u.title, test: true }));
+    const bands = items.filter((x) => x.src === "bench"), pts = items.filter((x) => x.src !== "bench");
+    const byD = {}; pts.forEach((x) => { (byD[x.d] = byD[x.d] || []).push(x); });
+    const tests = (arr) => arr.filter((x) => x.test);
+    const weeks = Array.from({ length: 8 }, (_, i) => ttAdd(w0, i * 7));
+    const hotDays = Object.keys(byD).filter((d) => tests(byD[d]).length >= 2).sort();
+    const hotWeeks = weeks.filter((w) => tests(pts.filter((x) => x.d >= w && x.d <= ttAdd(w, 4))).length >= 3);
+    const chip = (x) => `<span class="pl-tc ${PL_SC[x.subject] || "ie"}${x.test ? " t" : ""}${x.src === "mine" ? " mine" : ""}" title="${esc(x.title || "")}">${x.test ? "📝" : "📌"} ${esc(x.cls || "")} · ${esc(String(x.title || "").slice(0, 28))}</span>`;
+    const hol = (d) => ttHoliday(d, { holidays: D.holidays || [] });
+    box.className = ""; box.innerHTML = `
+      <p class="muted">${CT(`كل ما يُقاس به طلاب الصف ${D.year} في مدرستك، من كل المواد: الاختبارات والواجبات المسندة بموعد، واختبارات الوحدات في الخطط المعتمدة، ونوافذ المعيار. خطّط اختبارك في يوم خفيف.`, `Everything Grade ${D.year} students are assessed on at your school, across subjects: assigned tests and homework with due dates, unit tests in approved plans, and benchmark windows. Put your test on a light day.`)}</p>
+      <div class="pl-legend"><span class="pl-tc ie t">${esc(plSubjName(1))}</span><span class="pl-tc ar t">${esc(plSubjName(2))}</span><span class="pl-tc ss t">${esc(plSubjName(3))}</span><span class="pl-tc sn t">${esc(plSubjName(5))}</span><span class="pl-tc ie t mine">${CT("خطتك (غير معتمدة)", "Your plan (not approved)")}</span><span class="pl-tile-k lo">${CT("تكدّس", "Overload")}</span></div>
+      <div class="pl-tc-nav no-print"><button class="btn btn-ghost btn-small" data-tco="${off - 8}">→ ${CT("الأسابيع السابقة", "Earlier")}</button> <b>${plFmt(w0, 1)} – ${plFmt(ttAdd(w1, -2), 1)}</b> <button class="btn btn-ghost btn-small" data-tco="${off + 8}">${CT("الأسابيع التالية", "Later")} ←</button></div>
+      ${hotDays.length || hotWeeks.length ? `<div class="pl-catch"><h3>⚠️ ${CT("تكدّس", "Overload")}</h3><ul>
+        ${hotDays.map((d) => `<li>${CT("يوم", "")} ${plFmt(d, 1)}: ${plN(tests(byD[d]).length, "اختبار", "اختباران", "اختبارات", "test", "tests")} ${CT("على طلاب الصف نفسه", "for the same grade")} (${[...new Set(tests(byD[d]).map((x) => plSubjName(x.subject)))].map(esc).join("، ")})</li>`).join("")}
+        ${hotWeeks.map((w) => `<li>${CT("أسبوع", "Week of")} ${plFmt(w, 1)}: ${plN(tests(pts.filter((x) => x.d >= w && x.d <= ttAdd(w, 4))).length, "اختبار", "اختباران", "اختبارات", "test", "tests")}${CT(". يُستحسن ألا تزيد على اثنين في الأسبوع.", ". Ideally no more than two a week.")}</li>`).join("")}</ul></div>`
+      : `<div class="pl-cap ok"><b>✓ ${CT("لا تكدّس في هذه الأسابيع", "No overload in these weeks")}</b></div>`}
+      <div class="table-wrap"><table class="pl-tcal"><thead><tr><th>${CT("الأسبوع", "Week")}</th>${[1, 2, 3, 4, 5].map((d) => `<th>${esc(ttDay(d))}</th>`).join("")}</tr></thead><tbody>
+      ${weeks.map((w) => { const bd = bands.filter((b) => b.d <= ttAdd(w, 4) && (b.to || b.d) >= w);
+        return `<tr class="${hotWeeks.includes(w) ? "hotw" : ""}"><th>${plFmt(w)}${bd.length ? `<small class="pl-band">📊 ${bd.map((b) => esc(b.title)).join("، ")}</small>` : ""}</th>${[0, 1, 2, 3, 4].map((k) => { const d = ttAdd(w, k), L = byD[d] || [], h = hol(d);
+          return `<td class="${d === ttToday() ? "today" : ""}${tests(L).length >= 2 ? " hot" : ""}${h ? " hol" : ""}">${h ? `<small class="muted">🏖️ ${esc(h.title || "")}</small>` : ""}${L.map(chip).join("")}</td>`; }).join("")}</tr>`; }).join("")}
+      </tbody></table></div>
+      <p class="muted small">${CT(`الفصول في الصف ${D.year}: ${(C.classes || []).map((c) => esc(c.name) + " (" + esc(plSubjName(c.subject)) + ")").join("، ") || "—"}. يُعدّ الصف كله مجموعة واحدة، لأن طلابه يتنقلون بين فصول المواد.`, `Classes in Grade ${D.year}: ${(C.classes || []).map((c) => esc(c.name) + " (" + esc(plSubjName(c.subject)) + ")").join(", ") || "—"}. The whole grade is treated as one group.`)}</p>`;
+    box.querySelectorAll("[data-tco]").forEach((b) => b.onclick = () => { box.className = "loading"; box.innerHTML = "…"; plTcalLoad(M, D, Number(b.dataset.tco)); });
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
