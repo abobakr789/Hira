@@ -4169,6 +4169,25 @@ p.err { color: #a0221b; }
 .pl-bl-k{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.74rem;color:#222}
 .pl-gap{color:#B3261E;font-size:.72rem}
 .pl-vt tr.pl-hot th,.pl-vt tr.pl-hot td{background:#F3F0FB;font-weight:600}
+.dl-groups{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;position:relative;z-index:1}
+.dl-grp{border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--paper)}
+.dl-grp.on{border-color:var(--ink)}
+.dl-grp-h{display:block;font-size:.75rem;color:var(--muted);margin:0 4px 2px}
+.dl-grp-t{display:flex;flex-wrap:wrap;gap:2px}
+.dl-grp-t a{padding:5px 9px;border-radius:9px;font-size:.88rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.dl-grp-t a[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.dl-grp-t a:hover{background:var(--stone)}
+.dl-todo{display:grid;gap:8px}
+.dl-todo-i{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.dl-todo-i:hover{border-color:var(--ink)}.dl-todo-i.bad{border-inline-start:4px solid #b03a2e}.dl-todo-i.warn{border-inline-start:4px solid #c99a00}
+.dl-todo-ic{font-size:1.3rem}
+
+/* recitation inside the benchmark sitting */
+.x-recite { display: grid; gap: 12px; justify-items: center; text-align: center; margin: 8px 0 4px; }
+.x-recite .brr-passage { width: 100%; max-width: 460px; }
+.x-recite .rec-ctrl { display: flex; align-items: center; gap: 12px; }
+.x-recite audio { width: 100%; max-width: 460px; }
+.x-recite .brr-rubric { width: 100%; max-width: 460px; text-align: start; }
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11250,7 +11269,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   }
   document.addEventListener("click", (e) => { const b = e.target.closest(".ie-deck-open"); if (b) openIeDeck(b.dataset.src, b.dataset.vid); });
   // ===== رحلة القنديل: مصادر الطالب في البيت (صفحة مستقلة لكل درس، تُحفظ نتائجها ويراها المعلم) =====
-  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 12 }, (_, i) => "Y2-N-T2-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
+  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 12 }, (_, i) => "Y2-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T3-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
   const JR_TOTAL = 9;
   const journeySrc = (code) => (/^AR-/.test(code) ? "resources/ar/" + code : "resources/ie/IE-" + code) + "/student-journey.html?embed=1&v=20261126";
   const jrSum = (j) => { j = j || {}; const f = j.first || {}, fk = Object.keys(f);
@@ -17603,7 +17622,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           evs.filter((e) => e.status === "scheduled" && (e.recur ? e.day === ttDow(td) && ttWkOk(e.week, ttWeekOf(td, ts)) && !ttHoliday(td, ts) : e.date === td)).slice(0, 2)
             .forEach((e) => { const k = ttEvK(e.kind); cards.push(card(k[0], `${CT("اليوم", "Today")} · ${CT(k[1], k[2])}`, `${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room ? " · 🚪 " + esc(e.room) : ""}${e.kind === "observation" && e.me_observed ? " · " + CT("حصتك مُشاهَدة", "your lesson is observed") : e.observed_name ? " · 👁️ " + esc(e.observed_name) : ""}`, "#/teacher", CT("التفاصيل", "Details"))); });
           cards.push(card("🧭", CT("مُخطِّط حراء", "Hiraa Planner"), CT("المدى والتتابع، والخطة الفصلية على التقويم، والخطة مقابل الواقع", "Scope & sequence, a dated term plan, and plan vs reality"), "#/planner", CT("افتح", "Open")));
-          if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) { cards.push(card("🗓️", CT("جداول القسم", "Department timetables"), CT("من يدرّس الآن ومن متفرّغ", "Who is teaching and who is free now"), "#/dept-timetable", CT("افتح", "Open"))); cards.push(card("🧭", CT("عُدّة رئيس القسم", "Head of department toolkit"), CT("أدلة التفتيش: الزمن الأسبوعي وغيره", "Inspection evidence: weekly time and more"), "#/dept-lead", CT("افتح", "Open"))); }
+          if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) { cards.push(card("🗓️", CT("جداول القسم", "Department timetables"), CT("من يدرّس الآن ومن متفرّغ", "Who is teaching and who is free now"), "#/dept-timetable", CT("افتح", "Open"))); cards.push(card("🧭", CT("عُدّة رئيس القسم", "Head of department toolkit"), CT("ما يحتاجه قسمك هذا الأسبوع، وأدلة التفتيش", "What your department needs this week, and inspection evidence"), "#/dept-lead", CT("افتح", "Open"))); }
         } catch (e) {}
         const { count: pend } = await sb.from("enrich_work").select("id", { count: "exact", head: true }).eq("status", "submitted");
         cards.push(card("📊", CT("ينتظر تقييمك", "Awaiting your marking"), CT(`${pend || 0} منتجًا إثرائيًّا`, `${pend || 0} enrichment products`), "#/enrich-mark", CT("قيّم", "Assess")));
@@ -19161,8 +19180,21 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         if (st.draft && typeof st.draft === "object") answers = { ...answers, ...st.draft };
         if (st.deadline_at) { xam.deadline = new Date(st.deadline_at).getTime(); xam.off = new Date(st.now).getTime() - Date.now(); }
       }
+      delete answers.__recite;
       // anything answered offline before a reload goes to the server
       Object.keys(answers).forEach((k) => { if (!st || !st.draft || JSON.stringify(st.draft[k]) !== JSON.stringify(answers[k])) xam.pending.add(k); });
+      // Islamic Education: the recitation is part of the same sitting, in its own «Recitation & Tajweed» tab (teacher-marked out of 20)
+      delete answers.__recite;
+      if (a.subject_id === 1) {
+        const { data: rr, error: re } = await sb.rpc("bench_recite_start", { p_form: id });
+        if (!re && rr && rr.surah) {
+          const enR = LANG === "en" || a.track === "non_native", sn = TD_SURAHS[rr.surah - 1] || rr.surah;
+          xam.recite = rr; xam.secOf.__recite = 99;
+          xam.secs.push({ id: 99, name: enR ? "Recitation & Tajweed" : "التلاوة والتجويد" });
+          qs.push({ id: "__recite", qtype: "recite", stem_ar: `اتلُ من حفظك الآيات (${rr.a1}–${rr.a2}) من سورة ${sn}، مراعيًا أحكام التلاوة الصحيحة.`, stem_en: `Recite from memory verses ${rr.a1}–${rr.a2} of Surah ${sn}, applying the rules of tajweed.` });
+          if (rr.submitted_at) answers.__recite = "sent";
+        }
+      }
     }
     // non-native Arabic stays Arabic-first (right to left); only other non-native subjects (e.g. MSC) switch to English
     const nn = (a && a.track === "non_native" && a.subject_id !== 2) || LANG === "en";
@@ -19172,7 +19204,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       el.className = "x-save " + xam.state; el.textContent = xam.state === "off" ? T("⚠ لا اتصال: إجاباتك محفوظة على الجهاز وستُرسل عند عودته", "⚠ Offline: answers kept on this device, sent when back") : xam.state === "busy" ? T("يحفظ…", "Saving…") : T("✓ محفوظ", "✓ Saved"); };
     const flush = async () => {
       if (!xam.on || xam.done || !xam.pending.size) return;
-      const keys = [...xam.pending], part = {}; keys.forEach((k) => { if (answers[k] !== undefined) part[k] = answers[k]; });
+      const keys = [...xam.pending].filter((k) => !k.startsWith("__")), part = {}; xam.pending.forEach((k) => { if (k.startsWith("__")) xam.pending.delete(k); }); if (!keys.length) return; keys.forEach((k) => { if (answers[k] !== undefined) part[k] = answers[k]; });
       xam.state = "busy"; paintSave();
       const { data: r, error: e } = await sb.rpc("attempt_save", { p_attempt: att, p_answers: part });
       if (e) { xam.state = /time up|already submitted/.test(e.message) ? "ok" : "off"; paintSave(); if (/time up/.test(e.message)) finishNow(true); return; }
@@ -19187,7 +19219,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     let submitting = false;
     const finishNow = async (auto) => {
       if (submitting || xam.done) return; submitting = true;
-      const payload = {}; qs.forEach((x) => { if (answers[x.id]) payload[x.id] = answers[x.id]; else if (practice) payload[x.id] = ""; });
+      const payload = {}; qs.forEach((x) => { if (x.qtype === "recite") return; if (answers[x.id]) payload[x.id] = answers[x.id]; else if (practice) payload[x.id] = ""; });
       const { error: e2 } = await sb.rpc("submit_attempt", { p_attempt: att, p_answers: payload });
       if (e2 && !/already submitted|already taken/.test(e2.message)) {
         submitting = false;
@@ -19214,6 +19246,44 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       window.addEventListener("online", flush);
       if (xam.pending.size) setTimeout(flush, 300);
     }
+    const RUB = [["s_hifz", "إتقان الحفظ", "Memorisation", 10], ["s_tajweed", "أحكام التجويد", "Tajweed", 6], ["s_fluency", "الطلاقة وسلامة المخارج", "Fluency & articulation", 4]];
+    const recSt = { blob: null, rec: null, stream: null, t0: 0, tmr: null, sending: false };
+    const reciteCard = () => { const r = xam.recite || {}, sent = answers.__recite === "sent";
+      return `<div class="x-recite">
+        <div class="brr-passage"><span>${T("مقطعك", "Your passage")}</span><strong>${T("سورة", "Surah")} ${esc(TD_SURAHS[r.surah - 1] || "")}</strong><b>${T("من الآية", "Verses")} ${r.a1} ${T("إلى الآية", "to")} ${r.a2}</b></div>
+        ${sent ? `<p class="pill ok">✓ ${T("أُرسل تسجيلك. يمكنك إعادة التسجيل قبل إرسال الاختبار.", "Your recording was sent. You may re-record before submitting the test.")}</p>` : ""}
+        <div class="rec-ctrl"><button class="rec-btn" id="xRec" aria-label="${T("سجّل إجابتك", "Record your answer")}"><span></span></button><span class="rec-time" id="xRecT">🎙️ ${T("سجّل إجابتك", "Record your answer")}</span></div>
+        <p class="muted small">${T("اضغط الدائرة وابدأ بالاستعاذة والبسملة، واقرأ من حفظك دون النظر في المصحف، ثم اضغطها مرة أخرى حين تنتهي.", "Press the circle, begin with the isti'adhah and basmalah, recite from memory, then press it again when you finish.")}</p>
+        <audio id="xRecPlay" controls hidden></audio>
+        <div class="rec-actions" id="xRecActs" hidden><button class="btn btn-primary" id="xRecSend">${T("اعتمد التسجيل", "Use this recording")}</button><button class="btn btn-ghost" id="xRecAgain">${T("سجّل من جديد", "Record again")}</button></div>
+        <details class="brr-rubric"><summary>📋 ${T("كيف يُقيَّم؟ (20 درجة يمنحها معلمك)", "How is it marked? (20 marks, by your teacher)")}</summary><ul>${RUB.map(([, ar, e, mx]) => `<li>${T(ar, e)}: ${mx}</li>`).join("")}</ul></details>
+      </div>`; };
+    const wireRecite = () => {
+      const btn = document.getElementById("xRec"); if (!btn) return;
+      const tEl = document.getElementById("xRecT"), play = document.getElementById("xRecPlay"), acts = document.getElementById("xRecActs");
+      const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+      const stop = () => { if (recSt.rec && recSt.rec.state === "recording") recSt.rec.stop(); clearInterval(recSt.tmr); btn.classList.remove("on"); if (recSt.stream) recSt.stream.getTracks().forEach((t) => t.stop()); };
+      btn.onclick = async () => {
+        if (recSt.rec && recSt.rec.state === "recording") { stop(); return; }
+        if (!window.MediaRecorder || !navigator.mediaDevices) { toast(T("المتصفح لا يدعم التسجيل الصوتي، أخبر معلمك", "This browser cannot record; tell your teacher")); return; }
+        try { recSt.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(T("اسمح للموقع باستخدام الميكروفون", "Please allow the microphone")); return; }
+        const chunks = []; recSt.rec = mime ? new MediaRecorder(recSt.stream, { mimeType: mime }) : new MediaRecorder(recSt.stream);
+        recSt.rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        recSt.rec.onstop = () => { recSt.blob = new Blob(chunks, { type: recSt.rec.mimeType || "audio/webm" }); play.src = URL.createObjectURL(recSt.blob); play.hidden = false; acts.hidden = false; };
+        recSt.rec.start(); btn.classList.add("on"); play.hidden = true; acts.hidden = true; recSt.t0 = Date.now();
+        recSt.tmr = setInterval(() => { const s2 = Math.floor((Date.now() - recSt.t0) / 1000); tEl.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (s2 >= 480) stop(); }, 250);
+      };
+      document.getElementById("xRecAgain").onclick = () => { recSt.blob = null; play.hidden = true; acts.hidden = true; tEl.textContent = "🎙️ " + T("سجّل إجابتك", "Record your answer"); };
+      document.getElementById("xRecSend").onclick = async (e) => {
+        if (!recSt.blob || recSt.sending) return; recSt.sending = true; e.target.disabled = true;
+        const ext = (recSt.blob.type.includes("mp4") || recSt.blob.type.includes("aac")) ? "m4a" : "webm", path = `${state.session.user.id}/${id}.${ext}`;
+        const up = await sb.storage.from("bench-audio").upload(path, recSt.blob, { contentType: recSt.blob.type.split(";")[0], upsert: true });
+        const e2 = up.error || (await sb.rpc("bench_recite_submit", { p_form: id, p_path: path })).error;
+        recSt.sending = false;
+        if (e2) { toast(T("تعذّر رفع التسجيل، حاول مرة أخرى", "Upload failed, please try again")); e.target.disabled = false; return; }
+        answers.__recite = "sent"; recSt.blob = null; toast(T("أُرسل تسجيلك ✓", "Recording sent ✓")); draw();
+      };
+    };
     const draw = () => {
       const q = qs[i];
       const answered = Object.keys(answers).length;
@@ -19227,7 +19297,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         ${stimHtml(q)}
         <div class="q-stem-row" ${nn ? 'dir="ltr"' : ""}><button class="speak-btn" data-say="stem" aria-label="${nn ? "Read aloud" : "استمع للسؤال"}">${spk}</button>
           <h1 class="q-stem">${emphNeg(esc(nn && q.stem_en ? q.stem_en : q.stem_ar))}</h1></div>
-        ${qTypeBody(q, answers, nn, spk)}
+        ${q.qtype === "recite" ? reciteCard() : qTypeBody(q, answers, nn, spk)}
         <div class="test-nav">
           <button class="btn btn-ghost" id="prevQ" ${i === 0 ? "disabled" : ""}>${nn ? "Previous" : "السابق"}</button>
           ${i < qs.length - 1 ? `<button class="btn btn-primary" id="nextQ">${nn ? "Next" : "التالي"}</button>` : `<button class="btn btn-dawn" id="finish">${nn ? "Finish the test" : "إنهاء الاختبار"}</button>`}
@@ -19242,7 +19312,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         else speak(q.opts[Number(k)].text, sayLang);
       });
       if (a && a.year_group <= 2 && draw._started) setTimeout(() => speak(nn && q.stem_en ? q.stem_en : q.stem_ar, sayLang, q.audio_url), 250);
-      qTypeWire(q, answers, () => persist(q.id), draw);
+      if (q.qtype === "recite") wireRecite(); else qTypeWire(q, answers, () => persist(q.id), draw);
       main.querySelectorAll("[data-opt]").forEach((b) => b.onclick = () => {
         draw._started = true;
         answers[q.id] = b.dataset.opt; persist(q.id);
@@ -19256,7 +19326,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const nx = document.getElementById("nextQ"); if (nx) nx.onclick = () => { i++; draw(); };
       const fn = document.getElementById("finish");
       if (fn) fn.onclick = async () => {
-        const miss = qs.map((x, k) => (qAnswered(x, answers[x.id]) ? -1 : k)).filter((k) => k >= 0);
+        const miss = qs.map((x, k) => (x.qtype === "recite" || qAnswered(x, answers[x.id]) ? -1 : k)).filter((k) => k >= 0);
         if (miss.length && xam.on) {
           // like the external benchmark tests: every question must be answered before submitting
           const box = document.getElementById("xMiss"); if (box) { box.hidden = false;
@@ -19266,6 +19336,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           return;
         }
         if (miss.length && !confirm(nn ? `You have not answered ${miss.length} question(s). Finish anyway?` : `لم تجب عن ${miss.length} من الأسئلة. هل تريد إنهاء الاختبار؟`)) return;
+        if (xam.on && xam.recite && answers.__recite !== "sent" && !confirm(T("لم ترسل تسجيل التلاوة بعد. تستطيع تسجيله لاحقًا من «🎙️ التسميع» ما دامت نافذة الاختبار مفتوحة. أترسل الجزء المكتوب الآن؟", "You have not sent your recitation yet. You can record it later from «🎙️ Recitation» while the window is open. Submit the written part now?"))) { const k = qs.findIndex((x) => x.qtype === "recite"); if (k >= 0) { i = k; draw(); } return; }
         if (xam.on && !confirm(T("هل أنت متأكد من إرسال الاختبار؟ لا يمكن تعديل الإجابات بعده.", "Submit the test now? You cannot change your answers afterwards."))) return;
         fn.disabled = true;
         await flush();
@@ -22356,7 +22427,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <h2>بصمة المتعلم</h2>
         <p>شكل سداسي يمثّل كل ضلع فيه مجالًا من مجالات الإطار: الوحي الإلهي، والعقيدة، والقيم والآداب، والأحكام ومقاصدها، والسيرة والشخصيات، والهوية والقضايا المعاصرة. يظهر عليه أداء الطالب، والخط المتقطع للمستوى المتوقع (60%)، ومتوسط المنصة عند توفّر عينة كافية. فيرى المعلم وولي الأمر في نظرة واحدة أين يتميّز الطالب وأين يحتاج دعمًا.</p>
         <h2>خطوات التطبيق في المدرسة</h2>
-        <ol><li>تتأكد الإدارة من إنشاء الفصول وإضافة الطلاب وطباعة بطاقات دخولهم.</li><li>يحدد المعلم حصة الاختبار داخل نافذته.</li><li>يعاين المعلم الأسئلة من «معاينة» إن أراد.</li><li>في الحصة يفتح الاختبار لفصله بضغطة، ويؤديه الطلاب في الزمن المحدد لصفهم (25–50 دقيقة).</li><li>يسجّل الطلاب التسميع من صفحة «🎙️ التسميع»، ويقيّمه المعلم من تقرير الفصل.</li><li>يقفل المعلم الاختبار بعد الحصة.</li><li>تظهر التقارير فورًا: بصمة كل طالب، وتقرير الفصل، والمقارنة بالمنصة.</li><li>يحوّل المعلم المجالات الأضعف إلى خطة علاجية من دروس حراء المقترحة.</li></ol>
+        <ol><li>تتأكد الإدارة من إنشاء الفصول وإضافة الطلاب وطباعة بطاقات دخولهم.</li><li>يحدد المعلم حصة الاختبار داخل نافذته.</li><li>يعاين المعلم الأسئلة من «معاينة» إن أراد.</li><li>في الحصة يفتح الاختبار لفصله بضغطة، ويؤديه الطلاب في الزمن المحدد لصفهم (25–50 دقيقة).</li><li>يسجّل الطالب التلاوة داخل الاختبار نفسه في تبويب «التلاوة والتجويد» (أو لاحقًا من «🎙️ التسميع» ما دامت النافذة مفتوحة)، ويقيّمها المعلم من 20 في تقرير الفصل.</li><li>يقفل المعلم الاختبار بعد الحصة.</li><li>تظهر التقارير فورًا: بصمة كل طالب، وتقرير الفصل، والمقارنة بالمنصة.</li><li>يحوّل المعلم المجالات الأضعف إلى خطة علاجية من دروس حراء المقترحة.</li></ol>
         ${guidePrivacy()}
         <button class="btn btn-ghost" onclick="hiraPrintMain()">طباعة الدليل</button>
       </div></section>`);
@@ -28240,14 +28311,14 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       state._dx = { R, DXW, dt, S, dxBand, aid };
 
     } else if (tab === "meta") {
-      const thisY = new Date().getFullYear(), nn = c.track === "non_native";
+      const nn = c.track === "non_native";
       body = `<p class="muted">هذه البيانات تُستخدم في تحليل النتائج حسب الفئات كما يطلبها التفتيش (ومنها فئة المواطنين). تظهر لكادر المدرسة فقط، ولا يراها الطالب ولا وليّ أمره، ولا تُحفظ الجنسية نفسها بل «إماراتي أو لا» فقط.${nn ? " وسنة بدء تعلّم العربية تحدّد المستوى المتوقع لمتعلم العربية لغةً إضافية، فيُقارن بسنوات دراسته لا بصفّه." : ""}</p>
         <p class="no-print"><button class="btn btn-ghost btn-small" id="gbMetaT">📄 نزّل قالب Excel بأسماء الفصل</button> <label class="btn btn-ghost btn-small" style="cursor:pointer">📥 ارفع الملف بعد تعبئته<input type="file" id="gbMetaX" accept=".xlsx,.xls,.csv" hidden></label>
-          <span class="muted small">الأعمدة: الاسم، مواطن إماراتي (نعم/لا)${nn ? "، سنة بدء تعلّم العربية" : ""}. يُطابَق الطالب باسمه في الفصل.</span></p>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الجنس</th><th>مواطن إماراتي</th>${nn ? "<th>بدأ تعلّم العربية</th>" : ""}<th>الفئات</th></tr></thead><tbody>
+          <span class="muted small">الأعمدة: الاسم، مواطن إماراتي (نعم/لا)${nn ? "، الصف الذي بدأ فيه تعلّم العربية (رقم الصف)" : ""}. يُطابَق الطالب باسمه في الفصل.</span></p>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الجنس</th><th>مواطن إماراتي</th>${nn ? "<th>بدأ تعلّم العربية في</th>" : ""}<th>الفئات</th></tr></thead><tbody>
         ${S.map((s) => `<tr data-meta="${s.id}"><td>${esc(s.name)}</td><td><select class="gb-g"><option value="">—</option><option value="M" ${s.gender === "M" ? "selected" : ""}>ذكر</option><option value="F" ${s.gender === "F" ? "selected" : ""}>أنثى</option></select></td>
           <td><select class="gb-e"><option value="">—</option><option value="1" ${EMI.s.has(s.id) ? "selected" : ""}>نعم</option><option value="0" ${EMI.known.has(s.id) && !EMI.s.has(s.id) ? "selected" : ""}>لا</option></select></td>
-          ${nn ? `<td><select class="gb-ay" title="السنة التي بدأ فيها تعلّم العربية"><option value="">—</option>${Array.from({ length: 14 }, (_, i) => thisY - i).map((y) => `<option value="${y}" ${AR0[s.id] === y ? "selected" : ""}>${y} (${((n) => n === 0 ? "هذا العام" : n === 1 ? "منذ سنة" : n === 2 ? "منذ سنتين" : n <= 10 ? `منذ ${n} سنوات` : `منذ ${n} سنة`)(thisY - y)})</option>`).join("")}</select></td>` : ""}
+          ${nn ? `<td><select class="gb-ay" title="الصف الذي بدأ فيه تعلّم العربية"><option value="">—</option>${Array.from({ length: Math.max(1, c.year_group || 1) }, (_, i) => i + 1).map((g) => { const n = (c.year_group || g) - g + 1; return `<option value="${g}" ${AR0[s.id] === g ? "selected" : ""}>${gradeName(g)} (${n === 1 ? "السنة الأولى" : n === 2 ? "سنتان" : n <= 10 ? `${n} سنوات` : `${n} سنة`})</option>`; }).join("")}</select></td>` : ""}
           <td>${Object.entries(GROUPS).map(([k, n]) => `<label class="check gb-grp"><input type="checkbox" value="${k}" ${s.groups.includes(k) ? "checked" : ""}> ${n}</label>`).join("")}</td></tr>`).join("")}
         </tbody></table></div>`;
     } else {
@@ -28313,7 +28384,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const loadXlsx = async () => { if (!window.XLSX) { await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }).catch(() => toast("تعذّر تحميل أداة Excel")); } return !!window.XLSX; };
     const mT = document.getElementById("gbMetaT"), mX = document.getElementById("gbMetaX");
     if (mT) mT.onclick = async () => { if (!(await loadXlsx())) return; const nn = c.track === "non_native";
-      const rows = [["الاسم", "مواطن إماراتي", ...(nn ? ["سنة بدء تعلّم العربية"] : [])], ...S.map((s) => [s.name, EMI.s.has(s.id) ? "نعم" : EMI.known.has(s.id) ? "لا" : "", ...(nn ? [""] : [])])];
+      const rows = [["الاسم", "مواطن إماراتي", ...(nn ? ["الصف الذي بدأ فيه تعلّم العربية"] : [])], ...S.map((s) => [s.name, EMI.s.has(s.id) ? "نعم" : EMI.known.has(s.id) ? "لا" : "", ...(nn ? [""] : [])])];
       const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(rows); ws["!cols"] = [{ wch: 30 }, { wch: 14 }, { wch: 22 }]; XLSX.utils.book_append_sheet(wb, ws, "الطلاب"); XLSX.writeFile(wb, `بيانات الطلاب ${c.name}.xlsx`); };
     if (mX) mX.onchange = async () => { const f = mX.files[0]; if (!f || !(await loadXlsx())) return;
       const wb = XLSX.read(await f.arrayBuffer()), R = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
@@ -28321,13 +28392,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const col = (r, names) => { const k = Object.keys(r).find((h) => names.some((n) => norm(h).includes(norm(n)))); return k ? r[k] : ""; };
       const yes = (v) => { const t = norm(v); return !t ? null : /^(نعم|yes|y|1|true|اماراتي|uae|emirati|مواطن)$/.test(t) ? true : /^(لا|no|n|0|false|غير)/.test(t) ? false : null; };
       const byName = new Map(S.map((s) => [norm(s.name), s])); let ok = 0, miss = [];
-      const plan = R.map((r) => ({ s: byName.get(norm(col(r, ["الاسم", "name", "الطالب"]))), nm: col(r, ["الاسم", "name", "الطالب"]), e: yes(col(r, ["إماراتي", "مواطن", "emirati", "uae"])), y: Number(col(r, ["سنة", "year"])) || null }))
+      const plan = R.map((r) => ({ s: byName.get(norm(col(r, ["الاسم", "name", "الطالب"]))), nm: col(r, ["الاسم", "name", "الطالب"]), e: yes(col(r, ["إماراتي", "مواطن", "emirati", "uae"])), y: Number(String(col(r, ["الصف الذي بدأ", "بدأ", "سنة", "start", "year"])).replace(/[^0-9]/g, "")) || null }))
         .filter((x) => { if (!x.nm) return false; if (!x.s) { miss.push(x.nm); return false; } return true; });
       if (!plan.length) { toast("لم يُطابَق أي اسم في الملف بأسماء الفصل."); return; }
       if (!confirm(`طلاب سيُحدَّثون: ${plan.length}${miss.length ? `\nأسماء لم تُطابَق (${miss.length}): ${miss.slice(0, 5).join("، ")}${miss.length > 5 ? "…" : ""}` : ""}\nمتابعة؟`)) return;
       for (const x of plan) { let e1 = null;
         if (x.e !== null) ({ error: e1 } = await sb.rpc("student_citizen_set", { p_student: x.s.id, p_emirati: x.e }));
-        if (!e1 && x.y && x.y > 1990 && x.y <= new Date().getFullYear()) ({ error: e1 } = await sb.from("arabic_levels").upsert({ student_id: x.s.id, start_year: x.y, assessed_by: state.session.user.id, updated_at: new Date().toISOString() }, { onConflict: "student_id" }));
+        // صف البداية (1–13)؛ وإن كُتبت سنة ميلادية حُوّلت إلى الصف المقابل لها
+        if (x.y > 1990) x.y = (c.year_group || 0) - (new Date().getFullYear() - x.y);
+        if (!e1 && x.y >= 1 && x.y <= 13) ({ error: e1 } = await sb.from("arabic_levels").upsert({ student_id: x.s.id, start_year: x.y, assessed_by: state.session.user.id, updated_at: new Date().toISOString() }, { onConflict: "student_id" }));
         if (!e1) ok++; }
       toast(`حُدّث: ${ok} من ${plan.length}`); pageGradebook(params); };
     const dxX = document.getElementById("dxXlsx");
@@ -29016,18 +29089,22 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     1: { native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 }, non_native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 } },
     3: { native: { 2: 60, 3: 60, 4: 60, 5: 60, 6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 60 } }
   };
-  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"], ["data", "📈", "الدرجات مقابل المعيار"], ["walks", "🚶", "الجولات وفحص الأعمال"], ["moder", "⚖️", "معايرة التصحيح"], ["survey", "🗳️", "الاستبيانات"], ["sef", "🪞", "التقييم الذاتي وخطة التطوير"], ["staff", "🎓", "التطوير المهني والموافقات"], ["nid", "🇦🇪", "الهوية الوطنية"], ["support", "🤝", "خطط الدعم"], ["pack", "🧳", "حقيبة التفتيش"]];
+  const DL_TABS = [["home", "🏠", "هذا الأسبوع", ""], ["time", "⏱️", "الزمن الأسبوعي", "المنهج والزمن"], ["curr", "🗺️", "خريطة المنهج والتغطية", "المنهج والزمن"],
+    ["walks", "🚶", "الجولات وفحص الأعمال", "التدريس والتقييم"], ["moder", "⚖️", "معايرة التصحيح", "التدريس والتقييم"], ["data", "📈", "الدرجات مقابل المعيار", "التدريس والتقييم"], ["support", "🤝", "خطط الدعم", "التدريس والتقييم"],
+    ["roles", "🎖️", "الأدوار القيادية", "القيادة والفريق"], ["staff", "🎓", "التطوير المهني والموافقات", "القيادة والفريق"], ["survey", "🗳️", "الاستبيانات", "القيادة والفريق"],
+    ["sef", "🪞", "التقييم الذاتي وخطة التطوير", "الأدلة والتقارير"], ["nid", "🇦🇪", "الهوية الوطنية", "الأدلة والتقارير"], ["pack", "🧳", "حقيبة التفتيش", "الأدلة والتقارير"]];
   async function pageDeptLead(params) {
     setNav("manage");
     if (!state.session) { location.hash = "#/login"; return; }
     if (!(isSchoolAdmin() || isHodAny())) { h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>'); return; }
-    const tab = DL_TABS.some((t) => t[0] === params.get("tab")) ? params.get("tab") : "time";
+    const tab = DL_TABS.some((t) => t[0] === params.get("tab")) ? params.get("tab") : "home";
     const school = params.get("school") || state.profile.school_id;
     const qs = (o) => "#/dept-lead?" + new URLSearchParams(Object.assign({ tab, ...(params.get("school") ? { school } : {}) }, o)).toString();
     const head = (sub) => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a> ← عُدّة رئيس القسم</div>
         <h1>🧭 عُدّة رئيس القسم</h1><p class="muted" style="margin:0">أدلة التفتيش التي يطلبها المفتشون من القسم، من بيانات المنصة نفسها.${sub || ""}</p>
-        <div class="term-tabs dl-tabs" role="tablist" style="margin-top:12px">${DL_TABS.map((t) => `<a class="term-tab" role="tab" href="${qs({ tab: t[0] })}" aria-selected="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div></section>`;
+        <nav class="dl-groups no-print" aria-label="أقسام العُدّة">${[...new Set(DL_TABS.map((t) => t[3]))].map((g) => `<div class="dl-grp ${DL_TABS.some((t) => t[3] === g && t[0] === tab) ? "on" : ""}">${g ? `<span class="dl-grp-h">${g}</span>` : ""}<div class="dl-grp-t">${DL_TABS.filter((t) => t[3] === g).map((t) => `<a href="${qs({ tab: t[0] })}" aria-current="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div>`).join("")}</nav></div></section>`;
     loading();
+    if (tab === "home") return dlHome(params, school, head, qs);
     if (tab === "curr") return dlCurr(params, school, head, qs);
     if (tab === "data") return dlData(params, school, head, qs);
     if (tab === "pack") return dlPack(params, school, head, qs);
@@ -29623,6 +29700,67 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     el.querySelector("#mySpC").onchange = go; go();
   }
 
+  // «هذا الأسبوع»: كل ما يحتاج انتباه رئيس القسم في مكان واحد، وكل تنبيه يفتح مكانه
+  async function dlHome(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params), year = dlYear(), today = leadToday(), soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+    const R = async (fn, a) => { try { const { data, error } = await sb.rpc(fn, a); return error ? null : data; } catch (e) { return null; } };
+    const [P, T, MX, L, SF, RG, SP, SV] = await Promise.all([R("dept_pack", { p_school: school, p_subject: subj }), R("dept_time", { p_school: school }), R("dept_mix", { p_school: school }),
+      R("lead_list", { p_school: school }), R("dept_sef_get", { p_school: school, p_subject: subj, p_year: year }), R("dept_reg_get", { p_school: school, p_subject: subj }),
+      R("support_list", { p_school: school, p_subject: subj, p_class: null }), R("dept_survey_list", { p_school: school, p_subject: subj })]);
+    if (!P) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الصفحة</strong></div></div>`); return; }
+    const cur = [3, 2, 1].find((t) => (P.term_starts || 0) >= t) || 1;
+    const TRI = await R("dept_triang", { p_school: school, p_subject: subj, p_term: cur });
+    const A = []; const add = (lvl, ic, txt, tab, extra) => A.push({ lvl, ic, txt, href: tab.startsWith("#") ? tab : qs(Object.assign({ tab, subject: subj }, extra || {})) });
+    // الزمن الأسبوعي والفصول المختلطة
+    const C = ((T && T.classes) || []).filter((c) => c.subject_id === subj);
+    const minOf = (c) => ((T && T.mins) || []).find((m) => m.subject_id === subj && m.track === c.track && m.year === c.year);
+    const low = C.filter((c) => { const m = minOf(c), w = dlWeekly(c, T.ab, T.period_min); return m && c.slots.length && !w.unk && w.min < m.minutes; });
+    const noTT = C.filter((c) => !c.slots.length);
+    if (low.length) add(3, "⏱️", `فصول دون الحد الأدنى للزمن الأسبوعي: ${low.map((c) => esc(c.name)).join("، ")}`, "time");
+    if (noTT.length) add(1, "🗓️", `فصول بلا حصص في الجداول المرفوعة: ${noTT.length}`, "time");
+    const mx = (MX || []).filter((m) => m.subject_id === subj && (m.other_track > 0 || (m.track === "non_native" && m.emirati > 0)));
+    if (mx.length) add(3, "👥", `فصول مختلطة بين العرب وغير العرب: ${mx.map((m) => esc(m.name)).join("، ")}`, "time");
+    // الدرجات مقابل المعيار
+    const flag = (TRI || []).filter((c) => { const S = c.students || [], inn = (s) => s.term ?? s.ca, b = S.filter((s) => inn(s) != null && s.bench != null); if (b.length < 5) return false;
+      const ia = b.reduce((x, s) => x + inn(s), 0) / b.length, ba = b.reduce((x, s) => x + Number(s.bench), 0) / b.length; return ia - ba >= 15; });
+    if (flag.length) add(2, "📈", `درجات داخلية أعلى بوضوح من المعيار في: ${flag.map((c) => esc(c.name)).join("، ")}. خطّط لمعايرة تصحيح.`, "data", { term: cur });
+    // القيادة
+    const roles = ((L && L.roles) || []).filter((r) => r.manage && r.status === "active" && (!r.subject_id || r.subject_id === subj));
+    const lateA = roles.flatMap((r) => r.actions.filter(leadLate).map((x) => ({ r, x })));
+    if (lateA.length) add(2, "🎖️", `إجراءات قيادية متأخرة: ${lateA.slice(0, 3).map((o) => `${esc(o.x.title)} (${esc(o.r.teacher_name || "")})`).join("، ")}${lateA.length > 3 ? ` و${lateA.length - 3} أخرى` : ""}`, "roles");
+    const stale = roles.filter((r) => { const l = leadLast(r); return !l || (Date.parse(today) - Date.parse(l)) / 864e5 > 14; });
+    if (stale.length) add(1, "⏳", `أدوار قيادية بلا تحديث منذ أسبوعين: ${stale.map((r) => esc(r.title)).join("، ")}`, "roles");
+    const sdpLate = ((SF && SF.sdp) || []).filter((g) => g.status !== "done" && g.due && g.due < today);
+    if (sdpLate.length) add(2, "🧭", `أهداف متأخرة في خطة التطوير: ${sdpLate.map((g) => esc(g.priority)).join("، ")}`, "sef");
+    if (SF && (SF.sef || []).filter((x) => x.judgement).length < 6) add(1, "🪞", `التقييم الذاتي للقسم: معايير بلا حكم ${6 - (SF.sef || []).filter((x) => x.judgement).length} من 6`, "sef");
+    // الموافقات والتطوير المهني
+    const T2 = ((RG && RG.teachers) || []).filter((t) => (t.subj || []).includes(subj)), lic = (RG && RG.lic) || [];
+    const noLic = T2.filter((t) => !lic.some((l) => l.teacher === t.id && l.status === "approved" && (!l.expires || l.expires >= today)));
+    const licSoon = lic.filter((l) => l.status === "approved" && l.expires && l.expires >= today && l.expires <= soon);
+    if (noLic.length) add(3, "🪪", `معلمون بلا موافقة تدريس سارية: ${noLic.map((t) => esc(t.name)).join("، ")}`, "staff");
+    if (licSoon.length) add(2, "🪪", `موافقات تنتهي خلال 60 يومًا: ${licSoon.length}`, "staff");
+    // الدعم والاستبيانات
+    const spDue = (SP || []).flatMap((s) => s.plans.filter((p) => p.status === "active" && p.review_on && p.review_on <= today));
+    const spNone = (SP || []).filter((s) => (s.groups || []).some((g) => ["pod", "gt"].includes(g)) && !s.plans.some((p) => p.status === "active"));
+    if (spDue.length) add(2, "🤝", `خطط دعم حان موعد مراجعتها: ${spDue.length}`, "support");
+    if (spNone.length) add(2, "🤝", `طلاب من أصحاب الهمم أو الموهوبين بلا خطة دعم: ${spNone.length}`, "support");
+    (SV || []).filter((s) => s.status === "open" && s.invited && s.n / s.invited < 0.3).forEach((s) => add(1, "🗳️", `استبيان «${esc(s.title)}» مفتوح ونسبة الإجابة ${Math.round(s.n / s.invited * 100)}% فقط`, "survey"));
+    // المشاهدات والجولات في آخر 120 يومًا
+    if (P.teachers && (P.obs_teachers || 0) < P.teachers) add(1, "👁️", `معلمون لم يُشاهَدوا في آخر 120 يومًا: ${P.teachers - (P.obs_teachers || 0)} من ${P.teachers}`, "#/dept-timetable");
+    if (!(P.walks > 0)) add(1, "🚶", "لا جولة تعلّم في آخر 120 يومًا", "walks");
+    if (!(P.scrutiny > 0)) add(1, "📚", "لا فحص لأعمال الطلاب في آخر 120 يومًا", "walks");
+    const ck = P.checks || {}, items = DL_PACK.map(([k, t, auto]) => ({ k, t, ok: (auto ? !!auto(P) : false) || !!(ck[k] || {}).done })), pct = Math.round(items.filter((x) => x.ok).length / items.length * 100);
+    A.sort((a, b) => b.lvl - a.lvl);
+    const lv = { 3: ["bad", "عاجل"], 2: ["warn", "مهم"], 1: ["", "للمتابعة"] };
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🏠 هذا الأسبوع: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">ما يحتاج انتباهك الآن، مرتّبًا من الأعجل. اضغط أي بند لتفتح مكانه.</p>
+      <div class="kpis"><div><b>${pct}%</b><span>اكتمال حقيبة التفتيش</span></div><div><b>${A.filter((a) => a.lvl === 3).length}</b><span>بنود عاجلة</span></div><div><b>${A.filter((a) => a.lvl === 2).length}</b><span>بنود مهمة</span></div><div><b>${P.classes}</b><span>الفصول</span></div></div>
+      <div class="dl-todo" style="margin-top:14px">${A.map((a) => `<a class="dl-todo-i ${lv[a.lvl][0]}" href="${a.href}"><span class="dl-todo-ic">${a.ic}</span><span>${a.txt}</span><span class="pill ${lv[a.lvl][0]}">${lv[a.lvl][1]}</span></a>`).join("")
+        || '<div class="empty"><strong>لا تنبيهات 🌿</strong>القسم في وضع جيد هذا الأسبوع.</div>'}</div>
+      ${items.some((x) => !x.ok) ? `<p class="muted small" style="margin-top:14px">بنود الحقيبة غير المكتملة: ${items.filter((x) => !x.ok).map((x) => esc(x.t)).join("، ")}. <a href="${qs({ tab: "pack", subject: subj })}">افتح الحقيبة</a></p>` : ""}
+    </div></section>`);
+  }
   async function dlCurr(params, school, head, qs) {
     const mgr = isSchoolAdmin() || isHodAny();
     const { subs, subj } = dlSubjPick(params);
