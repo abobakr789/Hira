@@ -4104,6 +4104,20 @@ p.err { color: #a0221b; }
 .pl-adapt h3{margin:0 0 4px}.pl-adapt ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:8px}
 .pl-adapt-b{display:inline-flex;gap:6px;margin-inline-start:8px;vertical-align:middle}
 .pl-term tr.pl-remed td{background:#EEF5FD}
+.dl-thumb{width:64px;height:48px;object-fit:cover;border-radius:6px;margin:2px;vertical-align:middle;border:1px solid var(--line)}.dl-ph{display:inline-flex;align-items:center;gap:2px}
+.pack-book .pb-cover{border:2px solid var(--ink);border-radius:16px;padding:24px;text-align:center;margin-bottom:20px}
+.pack-book .pb-cover h1{margin:0 0 10px}
+.pack-book .pb-sec{margin:22px 0}.pack-book .pb-sec h2{font-size:1.15rem;border-bottom:2px solid var(--line);padding-bottom:4px}
+.pack-book .pb-t td,.pack-book .pb-t th{font-size:.85rem;vertical-align:top}
+@media print{.pack-book .pb-sec{break-inside:auto}.pack-book .pb-cover{break-after:page}.pack-book .pb-t tr{break-inside:avoid}}
+/* v264: خطة التمايز */
+.pl-dt{width:100%;border-collapse:collapse;font-size:.88rem}
+.pl-dt th,.pl-dt td{border:1px solid #DDE3EA;padding:6px 8px;vertical-align:top;text-align:start}
+.pl-dt thead th{background:#EEF2F6}
+.pl-dt tbody th{width:110px;white-space:nowrap}
+.pl-dt tr.ch th{background:#EFE8FB}.pl-dt tr.co th{background:#E7F1FA}.pl-dt tr.sp th{background:#FFF1C9}.pl-dt tr.pod th{background:#E6F4EA}.pl-dt tr.eal th{background:#FDECEA}
+.pl-dt ul{margin:0 0 4px;padding-inline-start:16px}.pl-dt p{margin:4px 0}
+.pl-names{display:flex;flex-wrap:wrap;gap:4px}.pl-names span{background:#F3F4F6;border-radius:999px;padding:1px 8px;font-size:.8rem}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13848,8 +13862,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       ${cls ? `<fieldset class="pl-add"><legend>${CT("حصص هذا الدرس لفصل", "Periods for class")} ${esc(cls.name)}</legend>
         <div class="seg">${[0, 1, 2, 3].map((n) => `<button type="button" data-pp="${n}" aria-pressed="${it.p === n}">${n === 0 ? CT("مقلوب", "Flipped") : n}</button>`).join("")}</div>
         <small class="muted">${CT("في الكتاب", "Book")}: ${it.base}. ${CT("«مقلوب»: يدرسه الطلاب من صفحته في البيت ويُناقش في الحصة التالية.", "“Flipped”: students study it at home and discuss it next lesson.")}</small></fieldset>` : ""}
+      ${cls ? `<h3>🎯 ${CT("خطة التمايز لهذا الفصل", "Differentiation plan for this class")}</h3><div id="plDiffBox"></div>` : ""}
       <p><a class="btn btn-ghost btn-small" href="#/lesson/${esc(l.code)}">${CT("افتح الدرس", "Open the lesson")}</a></p></form>`;
     dlg.showModal();
+    if (cls) plDiffOpen(id);
     dlg.querySelector("#plAdd").onclick = async () => { const n = dlg.querySelector("#plNt").value.trim(); if (n.length < 2) { toast(CT("اكتب النشاط أو الموقف.", "Write the activity or situation.")); return; }
       const { error } = await sb.rpc("planner_link_add", { p_lesson: l.id, p_kind: dlg.querySelector("#plK").value, p_label: dlg.querySelector("#plLb").value, p_note: n, p_global: false });
       if (error) { toast(CT("تعذّر الحفظ: ", "Could not save: ") + (error.message === "no_school" ? CT("حسابك غير مرتبط بمدرسة.", "your account has no school.") : error.message)); return; }
@@ -14104,6 +14120,51 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     document.querySelectorAll("[data-acc]").forEach((b) => b.onclick = async () => { b.disabled = true; const { D } = state._pl;
       if (!(await plRemedSet("acc:" + b.dataset.acc, true))) { b.disabled = false; return; }
       if (await plSave({ adj: Object.assign({}, D.adj || {}, { [b.dataset.acc]: Number(b.dataset.p) }) })) plReload(); });
+  }
+
+  /* ===== v264: خطة التمايز لكل درس، لفصل بعينه =====
+     تُبنى من بيانات الفصل نفسه: فئات الطلاب في ملفاتهم (أصحاب الهمم pod، الموهوبون gt، مرتفعو التحصيل ha، العربية لغة إضافية eal)،
+     ومتوسط كل طالب في آخر خمسة اختبارات دروس في المادة (تحدٍّ ≥80٪، دعم <50٪)، ومن محتوى الدرس نفسه:
+     معاييره مرتبة بمستويات SOLO، ومفرداته، وسؤال التفكير، والموقف الحياتي، وموارده المكيّفة. لا تظهر الأسماء إلا للمعلم. */
+  const PL_GN = { pod: ["أصحاب الهمم", "People of Determination"], gt: ["الموهوبون", "Gifted & talented"], ha: ["مرتفعو التحصيل", "High attainers"], eal: ["العربية لغة إضافية", "EAL"] };
+  function plTiers(D) {
+    const R = D.roster || [], g = (s, k) => (s.g || []).includes(k);
+    const ch = R.filter((s) => g(s, "gt") || g(s, "ha") || (s.avg != null && s.avg >= 80));
+    const sp = R.filter((s) => !ch.includes(s) && s.avg != null && s.avg < 50);
+    const co = R.filter((s) => !ch.includes(s) && !sp.includes(s));
+    return { ch, co, sp, pod: R.filter((s) => g(s, "pod")), eal: R.filter((s) => g(s, "eal")), noData: R.filter((s) => s.avg == null).length, n: R.length };
+  }
+  function plDiffHtml(l, D, res) {
+    const en = LANG === "en", T = plTiers(D), X = (v) => esc(v == null ? "" : v);
+    const crit = (l.crit || []).map((c) => ({ t: en ? c.en || c.ar : c.ar, lv: c.solo || soloOf(c.ar) })).sort((a, b) => a.lv - b.lv);
+    const pick = (a, b) => crit.filter((c) => c.lv >= a && c.lv <= b);
+    const li = (cs) => cs.length ? `<ul>${cs.map((c) => `<li>${soloIcon(c.lv, en, 13)} ${X(c.t)}</li>`).join("")}</ul>` : "";
+    const names = (arr) => arr.length ? `<div class="pl-names">${arr.map((s) => `<span>${X(s.name)}${s.avg != null ? ` <small>${s.avg}%</small>` : ""}</span>`).join("")}</div>` : `<small class="muted">${CT("لا أحد حاليًّا", "No one at present")}</small>`;
+    const words = (l.words || []).slice(0, 6);
+    const r = (re) => (res || []).filter((x) => re.test(String(x.title_ar || "") + " " + String(x.url || "")));
+    const link = (arr) => arr.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">📄 ${X(x.title_ar)}</a>`).join(" · ");
+    const pod = r(/People of Determination|pod-sheet|أصحاب الهمم/i), ws = r(/worksheets-A4|أوراق العمل|Worksheet/i);
+    const row = (ic, cls, ttl, who, body) => `<tr class="${cls}"><th>${ic} ${ttl}</th><td>${who}</td><td>${body}</td></tr>`;
+    return `<div class="pl-diff">
+      <p class="muted small">${CT(`الفصل ${X(D.cls.name)}: ${T.n === 1 ? "طالب واحد" : T.n === 2 ? "طالبان" : T.n <= 10 ? T.n + " طلاب" : T.n + " طالبًا"}. التوزيع من فئات الطلاب في ملفاتهم، ومن متوسط آخر خمسة اختبارات دروس${T.noData ? ` (ومن لا نتائج له بعد في «الأساس»: ${T.noData})` : ""}. عدّل بعين المعلم.`, `Class ${X(D.cls.name)}: ${T.n} students. Groups come from student profiles and the average of their last five lesson quizzes${T.noData ? ` (${T.noData} without results yet are in “Core”)` : ""}. Adjust with your judgement.`)}</p>
+      <table class="pl-dt"><thead><tr><th>${CT("المجموعة", "Group")}</th><th>${CT("الطلاب", "Students")}</th><th>${CT("المهمة والدعم", "Task and support")}</th></tr></thead><tbody>
+      ${row("💎", "ch", CT("تحدٍّ", "Challenge"), names(T.ch), `${li(pick(3, 4))}${l.think ? `<p>❓ ${CT("سؤال مفتوح", "Open question")}: ${X(l.think)}</p>` : ""}${l.scene ? `<p>🌍 ${CT("يحلّل الموقف ويقترح حلًّا بالدليل", "Analyse the situation and propose a solution with evidence")}: ${X(l.scene)}</p>` : ""}<p class="small">HPL: ${[...new Set(pick(3, 4).map((c) => tdHpl(c.t, true)))].map(X).join(" · ") || "ACP: Meta-thinking"} · ${CT("يقود نقاش مجموعته ويعرض نتيجتها.", "Leads the group discussion and presents its outcome.")}</p>`)}
+      ${row("🎯", "co", CT("الأساس", "Core"), names(T.co), `${li(pick(2, 3))}${ws.length ? `<p class="small">${link(ws)} · ${CT("المستوى المتوسط", "middle level")}</p>` : ""}`)}
+      ${row("🤝", "sp", CT("دعم", "Support"), names(T.sp), `${li(pick(1, 2))}${words.length ? `<p>🔤 ${CT("بنك كلمات", "Word bank")}: ${words.map((w) => `<b>${X(w[0])}</b> (${X(String(w[1] || "").replace(/\s*\p{Extended_Pictographic}.*$/u, ""))})`).join("، ")}</p>` : ""}<p>✍️ ${CT("إطار جملة", "Sentence frame")}: «${crit[0] ? X(en ? "I can " + crit[0].t.charAt(0).toLowerCase() + crit[0].t.slice(1) + " because…" : "أستطيع أن " + crit[0].t + "، لأنّ…") : "…"}»</p><p class="small">${CT("نموذج محلول قبل العمل، وتفقّد بعد أول خمس دقائق، وأسئلة اختيار من متعدد قبل الأسئلة المفتوحة.", "A worked example first, a check-in after five minutes, and multiple-choice before open questions.")}</p>`)}
+      ${T.pod.length ? row("♿", "pod", X(PL_GN.pod[en ? 1 : 0]), names(T.pod), `${pod.length ? `<p>${link(pod)}</p>` : ""}<p class="small">${CT("تعليمات مجزّأة خطوة خطوة، ووقت إضافي، وقراءة السؤال بصوت مسموع، ومفردات معروضة على اللوح، ومكان قريب من المعلم. راجع خطة الطالب الفردية.", "Chunked step-by-step instructions, extra time, questions read aloud, key words on display, a seat near the teacher. Check the student's individual plan.")}</p>`) : ""}
+      ${T.eal.length ? row("🌐", "eal", X(PL_GN.eal[en ? 1 : 0]), names(T.eal), `${words.length ? `<p>🔤 ${words.map((w) => X(w[0])).join(" · ")}</p>` : ""}${crit.some((c) => (l.crit || []).find((x) => x.en)) ? `<p class="small" dir="ltr">${(l.crit || []).filter((x) => x.en).map((x) => X(x.en)).join(" · ")}</p>` : ""}<p class="small">${CT("المعايير بالإنجليزية بجانب العربية، ومعجم مصوّر، وزميل داعم، والسماح بالإجابة الشفهية أولًا.", "Criteria in English beside the Arabic, a picture glossary, a buddy, and oral answers first.")}</p>`) : ""}
+      </tbody></table></div>`;
+  }
+  async function plDiffOpen(id) {
+    const { D } = state._pl, M = plModel(D), it = M.all.find((x) => x.l.id === id); if (!it || !D.cls) return;
+    const box = document.getElementById("plDiffBox"); if (!box) return;
+    box.innerHTML = `<p class="muted">…</p>`;
+    let res = []; try { const { data } = await sb.from("lesson_resources").select("title_ar, url, kind").eq("lesson_id", id).in("kind", ["worksheet", "file", "group_pack"]); res = (data || []).filter((x) => x.url); } catch (e) {}
+    box.innerHTML = plDiffHtml(it.l, D, res) + `<p class="no-print"><button type="button" class="btn btn-ghost btn-small" id="plDiffPrint">🖨️ ${CT("اطبع خطة التمايز", "Print the differentiation plan")}</button></p>`;
+    box.querySelector("#plDiffPrint").onclick = () => { const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0"; document.body.appendChild(f);
+      const css = [...document.querySelectorAll("style")].map((s) => s.textContent).filter((t) => t.includes(".pl-dt")).join("\n");
+      f.contentDocument.write(`<!doctype html><html dir="${LANG === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><title>${esc(it.l.title)}</title><style>${css}body{font-family:'Readex Pro',Arial,sans-serif;padding:12mm;font-size:11pt}.no-print{display:none}</style></head><body><h2>${CT("خطة التمايز", "Differentiation plan")}: ${esc(it.l.title)} · ${esc(D.cls.name)}</h2>${box.querySelector(".pl-diff").outerHTML}</body></html>`);
+      f.contentDocument.close(); setTimeout(() => { f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 500); };
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -28858,8 +28919,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     ["minutes", "محاضر اجتماعات القسم وقراراتها", (P) => P.minutes > 0, (P) => `المحاضر في 120 يومًا: ${P.minutes}`, "#/dept-timetable"],
     ["moder", "عيّنات معايرة التصحيح بين المعلمين", (P) => P.moder > 0 || P.cmoder > 0, (P) => `أوراق صفية بدرجتين: ${P.cmoder || 0} · أعمال المعيار بتقييم ثانٍ: ${P.moder}`, "tab:moder"],
     ["roles", "توزيع الأدوار القيادية ومتابعتها", (P) => P.roles > 0, (P) => `الأدوار النشطة: ${P.roles}`, "tab:roles"],
-    ["walks", "جولات تعلّم وفحص أعمال الطلاب", (P) => P.walks > 0 && P.scrutiny > 0, (P) => `جولات التعلّم في 120 يومًا: ${P.walks} · فحوص الأعمال: ${P.scrutiny}`, "tab:walks"],
-    ["survey", "آراء الطلاب وأولياء الأمور والمعلمين", (P) => P.surveys > 0, (P) => `استبيانات لها 5 إجابات فأكثر: ${P.surveys}`, "tab:survey"],
+    ["walks", "جولات تعلّم وفحص أعمال الطلاب", (P) => P.walks > 0 && P.scrutiny > 0, (P) => `جولات التعلّم في 120 يومًا: ${P.walks || 0} · فحوص الأعمال: ${P.scrutiny || 0}`, "tab:walks"],
+    ["survey", "آراء الطلاب وأولياء الأمور والمعلمين", (P) => P.surveys > 0, (P) => `استبيانات لها 5 إجابات فأكثر: ${P.surveys || 0}`, "tab:survey"],
     ["incl", "خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية", (P) => P.plans > 0, (P) => `طلاب مصنّفون في فئات الدعم: ${P.groups} · خطط نشطة: ${P.plans || 0}`, "tab:support"],
     ["sef", "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)", (P) => P.sef >= 6 && P.sdp > 0, (P) => `معايير لها حكم: ${P.sef || 0} من 6 · أهداف خطة التطوير: ${P.sdp || 0}`, "tab:sef"],
     ["pd", "خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد", (P) => P.pd > 0, (P) => `أنشطة تطوير مهني في 12 شهرًا: ${P.pd || 0}`, "tab:staff"],
@@ -28887,7 +28948,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <textarea class="dl-nt" rows="2" maxlength="1000" placeholder="أين يوجد؟ (مثل: ملف القسم، مجلد مشترك، نظام المدرسة)" style="width:100%">${esc(x.note)}</textarea><span class="print-only">${esc(x.note)}</span></td>
         <td class="no-print">${x.link ? `<a class="btn btn-ghost btn-small" href="${x.link}">افتح</a>` : ""}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="dlSave">احفظ</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع فهرس الحقيبة / PDF</button></p>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="dlSave">احفظ</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع فهرس الحقيبة / PDF</button> <a class="btn btn-dawn btn-small" href="#/dept-pack-book?subject=${subj}${params.get("school") ? "&school=" + esc(school) : ""}">📦 الحقيبة كاملة في ملف واحد</a></p>
       <p class="muted small">الفهرس المطبوع يذكر كل دليل وحالته ومكانه. ولكل دليل من المنصة صفحته الخاصة التي تُطبع منها تفاصيله (الزمن الأسبوعي، والخريطة، والمقارنة، والأدوار، وتقارير المشاهدة، والمحاضر).</p>
     </div></section>`);
     const rg = document.getElementById("dlReg"); if (rg) rg.onchange = async () => { const { error: e } = await sb.rpc("dept_regulator_set", { p_school: school, p_reg: rg.value || null }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } toast("حُفظت الجهة المنظمة."); route(); };
@@ -29281,11 +29342,18 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
     d.showModal();
   }
+  // صور الأدلة: تُصغَّر في المتصفح (1280 بكسل، JPEG) وتُحفظ في مخزن خاص يقرؤه كادر المدرسة وحده
+  const dlCompress = (file) => new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); cv.toBlob((b) => (b ? res(b) : rej(new Error("compress"))), "image/jpeg", 0.78); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("image")); }; img.src = u; });
+  const dlSigned = async (paths) => { const P = [...new Set((paths || []).filter(Boolean))]; if (!P.length) return {};
+    try { const { data } = await sb.storage.from("dept-evidence").createSignedUrls(P, 3600); const m = {}; (data || []).forEach((x) => { if (x.signedUrl) m[x.path] = x.signedUrl; }); return m; } catch (e) { return {}; } };
   async function dlNid(params, school, head, qs) {
     const { subs, subj } = dlSubjPick(params);
     const [{ data: D, error }, { data: RL }] = await Promise.all([sb.rpc("dept_reg_get", { p_school: school, p_subject: subj }), sb.rpc("dept_review_list", { p_school: school, p_subject: subj })]);
     if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر الفتح</strong>${esc(error ? error.message : "")}</div></div>`); return; }
-    const A = D.acts || [], C = (RL && RL.classes) || [];
+    const A = D.acts || [], C = (RL && RL.classes) || [], U = await dlSigned(A.flatMap((a) => a.photos || []));
     const byP = Object.keys(DL_PIL).map((k) => ({ k, n: A.filter((a) => a.pillar === k).length, s: A.filter((a) => a.pillar === k).reduce((x, a) => x + (a.participants || 0), 0) }));
     h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
       <h2 style="margin:0 0 6px">🇦🇪 أنشطة الهوية الوطنية واللغة العربية: ${esc(dlSName(subj))}</h2>
@@ -29293,7 +29361,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <div class="kpis">${byP.map((x) => `<div><b>${x.n}</b><span>${esc(DL_PIL[x.k].split(" (")[0])}${x.s ? ` · ${x.s} مشاركًا` : ""}</span></div>`).join("")}</div>
       <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النشاط</th><th>المحور</th><th>الفصول</th><th>المشاركون</th><th>الأثر</th><th>مكان الصور والأدلة</th><th class="no-print"></th></tr></thead><tbody>
       ${A.map((a) => `<tr data-a="${a.id}"><td dir="ltr">${esc(a.on_date || "—")}</td><td><b>${esc(a.title)}</b>${a.description ? `<div class="small" style="white-space:pre-line">${esc(a.description)}</div>` : ""}</td><td class="small">${esc(DL_PIL[a.pillar].split(" (")[0])}</td>
-        <td class="small">${(a.classes || []).map(esc).join("، ") || "—"}</td><td>${a.participants ?? "—"}</td><td class="small" style="white-space:pre-line">${esc(a.impact || "")}</td><td class="small">${esc(a.evidence || "")}</td>
+        <td class="small">${(a.classes || []).map(esc).join("، ") || "—"}</td><td>${a.participants ?? "—"}</td><td class="small" style="white-space:pre-line">${esc(a.impact || "")}</td><td class="small">${(a.photos || []).filter((x) => U[x]).map((x) => `<a href="${esc(U[x])}" target="_blank" rel="noopener"><img src="${esc(U[x])}" alt="" class="dl-thumb"></a>`).join("")}${esc(a.evidence || "")}</td>
         <td class="no-print"><button class="btn btn-ghost btn-small ac-edit">✏️</button> <button class="btn btn-ghost btn-small ac-del">✕</button></td></tr>`).join("") || '<tr><td colspan="8" class="muted">لا أنشطة مسجّلة.</td></tr>'}
       </tbody></table></div>
       <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="acNew">➕ نشاط</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p></div></section>`);
@@ -29306,18 +29374,32 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <div class="small"><b>الفصول</b><div class="dl-pick">${C.map((c) => `<label><input type="checkbox" class="acC" value="${esc(c.name)}" ${sc.has(c.name) ? "checked" : ""}> ${esc(c.name)}</label>`).join("")}</div></div>
         <label class="small">الوصف <textarea id="acS" rows="2" maxlength="3000">${esc(a.description || "")}</textarea></label>
         <label class="small">الأثر (ماذا تغيّر عند الطلاب؟) <textarea id="acI" rows="2" maxlength="3000">${esc(a.impact || "")}</textarea></label>
-        <label class="small">مكان الصور والأدلة <input type="text" id="acE" maxlength="500" value="${esc(a.evidence || "")}" placeholder="مثل: ملف القسم، مجلد المدرسة المشترك"></label></div>
+        <div class="small"><b>الصور</b> <span class="muted">(حتى 4 صور، تُصغَّر تلقائيًّا، ولا يراها إلا كادر المدرسة. تجنّب صور وجوه الطلاب إن لم تأذن سياسة المدرسة.)</span>
+          <div id="acPh" class="dl-pick"></div><input type="file" id="acF" accept="image/*" multiple></div>
+        <label class="small">أدلة أخرى ومكانها <input type="text" id="acE" maxlength="500" value="${esc(a.evidence || "")}" placeholder="مثل: ملف القسم، مجلد المدرسة المشترك"></label></div>
         <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="acSave">احفظ</button> <button class="btn btn-ghost btn-small" id="acX">إلغاء</button></p>`;
       const v = (s) => d.querySelector(s).value.trim();
+      let ph = (a.photos || []).slice(); const removed = [];
+      const drawPh = () => { d.querySelector("#acPh").innerHTML = ph.map((x, i) => `<span class="dl-ph">${U[x] ? `<img src="${esc(U[x])}" alt="" class="dl-thumb">` : "📷"}<button type="button" class="btn btn-ghost btn-small" data-rm="${i}">✕</button></span>`).join("");
+        d.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { removed.push(ph[b.dataset.rm]); ph.splice(Number(b.dataset.rm), 1); drawPh(); }); };
+      drawPh();
+      d.querySelector("#acF").onchange = async (e) => { const F = [...e.target.files].slice(0, Math.max(0, 4 - ph.length)); if (!F.length) { toast("الحد 4 صور."); return; }
+        for (const f of F) { try { const b = await dlCompress(f), path = `${school}/${a.id || "new"}/${crypto.randomUUID()}.jpg`;
+          const { error: ue } = await sb.storage.from("dept-evidence").upload(path, b, { contentType: "image/jpeg" }); if (ue) { toast("تعذّر رفع صورة: " + ue.message); continue; }
+          ph.push(path); Object.assign(U, await dlSigned([path])); } catch (er) { toast("تعذّر قراءة الصورة."); } }
+        e.target.value = ""; drawPh(); };
       d.querySelector("#acX").onclick = () => d.close();
       d.querySelector("#acSave").onclick = async () => { if (v("#acT").length < 2) { toast("اكتب عنوان النشاط."); return; }
         const { error: e } = await sb.rpc("dept_act_save", { p_id: a.id || null, p_school: school, p_subject: subj, p_row: { title: v("#acT"), pillar: v("#acP"), on_date: v("#acD"), participants: v("#acN"),
-          classes: [...d.querySelectorAll(".acC:checked")].map((x) => x.value), description: v("#acS"), impact: v("#acI"), evidence: v("#acE") } });
-        if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+          classes: [...d.querySelectorAll(".acC:checked")].map((x) => x.value), description: v("#acS"), impact: v("#acI"), evidence: v("#acE"), photos: ph } });
+        if (e) { toast("تعذّر الحفظ: " + e.message); return; }
+        if (removed.length) { try { await sb.storage.from("dept-evidence").remove(removed); } catch (er) {} }
+        d.close(); toast("حُفظ."); route(); };
       d.showModal(); };
     document.getElementById("acNew").onclick = () => dlgA({ pillar: "citizenship" });
     document.querySelectorAll(".ac-edit").forEach((b) => b.onclick = () => dlgA(A.find((a) => a.id === b.closest("[data-a]").dataset.a)));
-    document.querySelectorAll(".ac-del").forEach((b) => b.onclick = async () => { if (!confirm("حذف النشاط؟")) return; const { error: e } = await sb.rpc("dept_act_del", { p_id: b.closest("[data-a]").dataset.a }); if (e) { toast(e.message); return; } toast("حُذف."); route(); });
+    document.querySelectorAll(".ac-del").forEach((b) => b.onclick = async () => { if (!confirm("حذف النشاط وصوره؟")) return; const a = A.find((x) => x.id === b.closest("[data-a]").dataset.a);
+      const { error: e } = await sb.rpc("dept_act_del", { p_id: a.id }); if (e) { toast(e.message); return; } if ((a.photos || []).length) { try { await sb.storage.from("dept-evidence").remove(a.photos); } catch (er) {} } toast("حُذف."); route(); });
   }
   // خطط الدعم الفردية (رئيس القسم لكل فصول المادة، والمعلم لفصله)
   const DL_PGRP = { pod: "أصحاب الهمم", gt: "موهوب ومتفوق", eal: "العربية لغةً إضافية", ha: "مرتفع التحصيل", other: "أخرى" };
@@ -29636,6 +29718,75 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     await dlCurr(p2, c.school_id, head, qs);
     document.querySelectorAll("select[data-q]").forEach((x) => { x.closest("label").hidden = true; });
     const mc = document.getElementById("mcC"); if (mc) mc.onchange = () => { location.hash = "#/my-coverage?class=" + mc.value; };
+  }
+  // الحقيبة كاملة في صفحة واحدة تُطبع PDF: كل الأدلة التي تعرفها المنصة عن القسم
+  async function pageDeptPackBook(params) {
+    setNav("manage");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!(isSchoolAdmin() || isHodAny())) { h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>'); return; }
+    const school = params.get("school") || state.profile.school_id, { subj } = dlSubjPick(params), year = dlYear();
+    h('<div class="wrap loading">يُجمع ملف الحقيبة… قد يستغرق ذلك دقيقة.</div>');
+    const R = async (fn, a) => { try { const { data, error } = await sb.rpc(fn, a); return error ? null : data; } catch (e) { return null; } };
+    const [P, T, L, RV, M, SV, SF, RG, SP, MX] = await Promise.all([R("dept_pack", { p_school: school, p_subject: subj }), R("dept_time", { p_school: school }), R("lead_list", { p_school: school }),
+      R("dept_review_list", { p_school: school, p_subject: subj }), R("dept_moder_list", { p_school: school, p_subject: subj }), R("dept_survey_list", { p_school: school, p_subject: subj }),
+      R("dept_sef_get", { p_school: school, p_subject: subj, p_year: year }), R("dept_reg_get", { p_school: school, p_subject: subj }), R("support_list", { p_school: school, p_subject: subj, p_class: null }), R("dept_mix", { p_school: school })]);
+    if (!P) { h('<div class="wrap" style="padding:40px 0"><div class="empty"><strong>تعذّر جمع الحقيبة</strong></div></div>'); return; }
+    const TR = (await Promise.all([1, 2, 3].map((t) => R("dept_triang", { p_school: school, p_subject: subj, p_term: t })))).map((x, i) => ({ t: i + 1, rows: x || [] }));
+    const C = ((T && T.classes) || []).filter((c) => c.subject_id === subj);
+    const combos = [...new Set(C.filter((c) => ["native", "non_native"].includes(c.track)).map((c) => c.year + "|" + c.track))].sort((a, b) => parseInt(a) - parseInt(b));
+    const CU = await Promise.all(combos.map(async (k) => { const [y, tr] = k.split("|"); return { y: Number(y), tr, d: await R("dept_curr", { p_school: school, p_subject: subj, p_year: Number(y), p_track: tr }) }; }));
+    const today = leadToday(), trN = (t) => t === "native" ? "الناطقون" : t === "non_native" ? "غير الناطقين" : String(t || "").toUpperCase();
+    const sec = (n, t, body) => `<section class="pb-sec"><h2>${n}. ${t}</h2>${body}</section>`;
+    const tbl = (head, rows, empty) => rows.length ? `<table class="admin-table pb-t"><thead><tr>${head.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<p class="muted">${empty || "لا بيانات مسجّلة."}</p>`;
+    const ck = P.checks || {};
+    const items = DL_PACK.map(([k, t, auto, info]) => { const c = ck[k] || {}, a = auto ? !!auto(P) : null; return [a === true || c.done ? "✓" : "✗", esc(t), esc(info ? info(P) : ""), esc(c.note || "")]; });
+    const minOf = (c) => ((T && T.mins) || []).find((m) => m.subject_id === subj && m.track === c.track && m.year === c.year);
+    const timeRows = C.map((c) => { const w = dlWeekly(c, T.ab, T.period_min), m = minOf(c); return [`${esc(c.name)} <small dir="ltr">G${c.year}</small>`, trN(c.track), esc((c.teachers || []).join("، ") || "—"), w.periods || 0, c.slots.length ? w.min : "—", m ? m.minutes : "—", !c.slots.length ? "لا حصص" : !m ? "—" : w.min >= m.minutes ? "✓" : `✗ (−${m.minutes - w.min})`]; });
+    const mixBad = ((MX || []).filter((m) => m.subject_id === subj && (m.other_track > 0 || (m.track === "non_native" && m.emirati > 0))));
+    const curRows = CU.flatMap(({ y, tr, d }) => (d && d.classes || []).map((c) => { const all = (d.units || []).flatMap((u) => u.lessons); const n = all.length, tc = all.filter((l) => c.taught[l.id]).length;
+      return [`${esc(c.name)} <small dir="ltr">G${y}</small>`, trN(tr), esc((c.teachers || []).join("، ") || "—"), `${tc} من ${n}`, n ? Math.round(tc / n * 100) + "%" : "—"]; }));
+    const avg = (a) => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+    const triRows = TR.flatMap(({ t, rows }) => rows.map((c) => { const S = c.students || [], inn = (s) => s.term ?? s.ca, both = S.filter((s) => inn(s) != null && s.bench != null); if (both.length < 1) return null;
+      const ia = avg(both.map(inn)), ba = avg(both.map((s) => Number(s.bench))), g = ia - ba; return [`الفصل الدراسي ${t}`, esc(c.name), both.length, ia, ba, (g > 0 ? "+" : "") + g, both.length < 5 ? "عيّنة صغيرة" : g >= 15 ? "الداخلي أعلى" : g <= -15 ? "الداخلي أقل" : "متّسقان"]; }).filter(Boolean));
+    const roles = ((L && L.roles) || []).filter((r) => r.manage && r.status === "active");
+    const rev = (RV && RV.reviews) || [];
+    const revRows = rev.map((r) => [esc(r.on_date), DL_KIND[r.kind][1], esc(r.focus || ""), esc((r.classes || []).join("، ")), DL_CRIT[r.kind].filter(([k]) => (r.ratings || {})[k]).map(([k, n]) => `${esc(n)}: ${r.ratings[k]}`).join("<br>"), esc(r.next_steps || "")]);
+    const modRows = (M || []).map((m) => { const s = dlModStats(m); return [esc(m.on_date || ""), esc(m.title), s ? s.n : 0, s ? s.within + "%" : "—", s ? s.mad : "—", s ? s.j[1] : "—", esc(m.notes || "")]; });
+    const svRows = (SV || []).filter((s) => s.status !== "draft").map((s) => { const lik = (s.questions || []).map((q, i) => ({ q, v: (s.answers || []).map((a) => Number(a[i])).filter((x) => x >= 1 && x <= 4) })).filter((x) => x.q.k !== "text" && x.v.length);
+      return [esc(s.title), DL_AUD[s.audience], `${s.n} من ${s.invited}`, s.n < 5 ? "أقل من 5 إجابات" : lik.map((x) => `${esc(x.q.t)}: ${Math.round(x.v.filter((v) => v >= 3).length / x.v.length * 100)}% يوافقون`).join("<br>")]; });
+    const sef = (SF && SF.sef) || [], sdp = (SF && SF.sdp) || [];
+    const sefRows = DL_STD.map(([n, t]) => { const x = sef.find((z) => z.standard === n) || {}; return [`${n}. ${esc(t)}`, x.judgement ? esc((DL_JUD.find((j) => j[0] === x.judgement) || [])[1]) : "—", esc(x.strengths || ""), esc(x.improve || ""), esc(x.evidence || "").replace(/\n/g, "<br>")]; });
+    const sdpRows = sdp.map((g) => [g.standard || "—", `<b>${esc(g.priority)}</b><br>${esc(g.target || "")}`, esc(g.actions || "").replace(/\n/g, "<br>"), esc(g.owner_name || "—"), esc(g.due || "—"), esc(g.indicator || ""), `${g.progress}% · ${LEAD_ST[g.status]}`]);
+    const Tn = ((RG && RG.teachers) || []), tn = (id) => (Tn.find((t) => t.id === id) || {}).name || "—";
+    const licRows = ((RG && RG.lic) || []).map((l) => [esc(tn(l.teacher)), esc(DL_REG[l.authority] || l.authority), esc(l.expires || "—"), DL_LST[l.status] + (l.status === "approved" && l.expires && l.expires < today ? " (منتهٍ)" : "")]);
+    const pdRows = ((RG && RG.pd) || []).map((d) => [esc(d.on_date || "—"), esc(d.title), DL_PDK[d.kind] || d.kind, d.hours ?? "—", esc((d.attendees || []).map(tn).join("، ")), esc(d.impact || "")]);
+    const acts = (RG && RG.acts) || [], U = await dlSigned(acts.flatMap((a) => a.photos || []));
+    const actRows = acts.map((a) => [esc(a.on_date || "—"), esc(a.title), esc(DL_PIL[a.pillar].split(" (")[0]), a.participants ?? "—", esc(a.impact || ""), (a.photos || []).filter((x) => U[x]).map((x) => `<img src="${esc(U[x])}" alt="" class="dl-thumb">`).join("")]);
+    const spL = SP || [], spAct = spL.filter((s) => s.plans.some((p) => p.status === "active"));
+    const spByG = Object.keys(DL_PGRP).map((g) => [DL_PGRP[g], spL.filter((s) => (s.groups || []).includes(g)).length, spAct.filter((s) => s.plans.some((p) => p.status === "active" && p.grp === g)).length]).filter((r) => r[1] || r[2]);
+    let n = 0;
+    h(`<section class="page-head no-print"><div class="wrap"><div class="crumbs"><a href="#/dept-lead?tab=pack&subject=${subj}">حقيبة التفتيش</a> ← الحقيبة كاملة</div><h1>📦 الحقيبة كاملة في ملف واحد</h1>
+        <p class="muted" style="margin:0">اطبعها أو احفظها PDF من زر الطباعة. الصفحة تجمع ما في المنصة من أدلة القسم، والبنود التي خارج المنصة تظهر بحالتها ومكانها.</p>
+        <p style="margin:10px 0 0"><button class="btn btn-primary btn-small" onclick="window.print()">🖨️ اطبع / احفظ PDF</button></p></div></section>
+      <section class="section" style="padding-top:18px"><div class="wrap print-main pack-book">
+      <div class="pb-cover"><h1>حقيبة أدلة القسم للتفتيش</h1><p><b>${esc(dlSName(subj))}</b>${T && T.school_name ? ` · ${esc(T.school_name)}` : ""}</p>
+        <p>الجهة المنظمة: ${esc(DL_REG[P.regulator] || "—")} · العام الدراسي <span dir="ltr">${esc(year)}</span> · تاريخ الإعداد <span dir="ltr">${esc(today)}</span></p>
+        <p>الفصول: ${P.classes} · المعلمون: ${P.teachers}</p></div>
+      ${sec(++n, "فهرس الحقيبة وحالة كل دليل", tbl(["", "الدليل", "من المنصة", "مكانه"], items))}
+      ${sec(++n, "الزمن الأسبوعي لكل فصل مقابل الحد الأدنى", tbl(["الفصل", "المسار", "المعلم", "حصص/أسبوع", "الدقائق", "الحد الأدنى", "الحالة"], timeRows) + (mixBad.length ? `<p><b>فصول مختلطة:</b> ${mixBad.map((m) => `${esc(m.name)} (مسار مختلف ${m.other_track}، مواطنون ${m.track === "non_native" ? m.emirati : 0})`).join("، ")}</p>` : `<p>✓ لا فصول مختلطة بين العرب وغير العرب.</p>`))}
+      ${sec(++n, "تغطية المنهج حتى اليوم", tbl(["الفصل", "المسار", "المعلم", "دروس دُرّست", "النسبة"], curRows))}
+      ${sec(++n, "درجات المعلمين مقابل الاختبار المعياري", tbl(["الفصل الدراسي", "الفصل", "لهم الدرجتان", "سجل الدرجات", "المعيار", "الفرق", "الحكم"], triRows))}
+      ${sec(++n, "التقييم الذاتي للقسم (SEF)", tbl(["المعيار", "الحكم", "نقاط القوة", "ما يحتاج تحسينًا", "الأدلة"], sefRows))}
+      ${sec(++n, "خطة تطوير القسم (SDP)", tbl(["المعيار", "الأولوية والهدف", "الإجراءات", "المسؤول", "الموعد", "مؤشر النجاح", "التقدّم"], sdpRows))}
+      ${sec(++n, "الأدوار القيادية للمعلمين", tbl(["المعلم", "الدور", "الإجراءات المنجزة", "التقدّم", "آخر تحديث"], roles.map((r) => [esc(r.teacher_name || ""), esc(r.title), `${r.actions.filter((x) => x.status === "done").length} من ${r.actions.length}`, leadPct(r) + "%", esc(leadLast(r) || "—")])))}
+      ${sec(++n, "جولات التعلّم وفحص أعمال الطلاب", tbl(["التاريخ", "النوع", "المحور", "الفصول", "التقديرات (من 4)", "الخطوات التالية"], revRows))}
+      ${sec(++n, "معايرة تصحيح الاختبارات الصفية", tbl(["التاريخ", "الاختبار", "أوراق", "ضمن الحد", "متوسط الفرق", "الحكم", "ما اتُّفق عليه"], modRows))}
+      ${sec(++n, "آراء الطلاب وأولياء الأمور والمعلمين", tbl(["الاستبيان", "الفئة", "المجيبون", "النتائج"], svRows))}
+      ${sec(++n, "موافقات تدريس المعلمين", tbl(["المعلم", "الجهة", "تنتهي", "الحالة"], licRows))}
+      ${sec(++n, "التطوير المهني للقسم", tbl(["التاريخ", "النشاط", "النوع", "الساعات", "الحضور", "الأثر"], pdRows))}
+      ${sec(++n, "أنشطة الهوية الوطنية واللغة العربية", tbl(["التاريخ", "النشاط", "المحور", "المشاركون", "الأثر", "صور"], actRows))}
+      ${sec(++n, "خطط الدعم الفردية", tbl(["الفئة", "طلاب الفئة", "لهم خطة نشطة"], spByG) + `<p class="muted small">أسماء الطلاب وخططهم في تبويب «خطط الدعم»، ولا تُطبع هنا حفاظًا على خصوصيتهم.</p>`)}
+      </div></section>`);
   }
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
@@ -30390,6 +30541,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "dept-lead") return pageDeptLead(params);
       if (p0 === "my-lead") return pageMyLead();
       if (p0 === "my-coverage") return pageMyCoverage(params);
+      if (p0 === "dept-pack-book") return pageDeptPackBook(params);
       if (p0 === "survey" && parts[1]) return pageSurvey(parts[1]);
       if (p0 === "archive") return pageArchive(params);
       if (p0 === "benchmarks") return pageBenchmarks(params);
