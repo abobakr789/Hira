@@ -4201,6 +4201,20 @@ p.err { color: #a0221b; }
 .pl-tc.ie{background:#DDF3E3;color:#14532D}.pl-tc.ar{background:#DCEBFB;color:#1F3F7A}.pl-tc.ss{background:#FFE7CC;color:#7A3E00}.pl-tc.sn{background:#EFE8FB;color:#4E37A0}
 .pl-tc.mine{border-style:dashed;border-color:#14532D}
 
+/* recitation parts: Qur'an text for reading, opening words for memory, microphone check */
+.rc-ayat { font-family: "Amiri Quran", "Amiri", serif; font-size: 1.7rem; line-height: 2.5; text-align: justify; text-align-last: center; direction: rtl; background: #fffdf6; border: 1px solid #eadfbe; border-radius: 14px; padding: 14px 18px; width: 100%; max-width: 720px; color: #1b2430; }
+.rc-n { color: #9a7b1c; font-size: .85em; white-space: nowrap; }
+.rc-open { width: 100%; max-width: 720px; display: grid; gap: 6px; }
+.rc-open > span { color: #556; font-weight: 600; }
+.rc-part { margin-bottom: 18px; display: grid; gap: 10px; }
+.rc-part h2 { margin: 0; }
+.x-rec, .rc-rec, #micBox { display: grid; gap: 10px; justify-items: center; }
+.mic-gate { display: grid; gap: 12px; text-align: center; }
+.mic-gate .row-actions { justify-content: center; }
+.brr-aud small { display: block; color: #556; margin-top: 4px; }
+.brr-aud audio { max-width: 220px; }
+.kpi-100 b { font-size: 2rem; } .kpi-100 b small { font-size: .55em; color: #667; }
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -8738,7 +8752,615 @@ window.HiraArcade = (function () {
     "أرسل رابط إعادة التعيين": "Send reset link",
     "إعادة الإرسال": "Resend",
     "اطلب من معلمك أو إدارة مدرستك إعادة تعيينها. ولأبناء الحسابات المستقلة: يعيّنها ولي الأمر من صفحته.": "Ask your teacher or school to reset it. For independent accounts, the parent resets it from their page.",
-    "الخطة الأسبوعية": "Weekly plan"
+    "الخطة الأسبوعية": "Weekly plan",
+    /* HoD toolkit */
+    "توقيع المعلم": "Teacher signature",
+    "توقيع رئيس القسم": "HoD signature",
+    "آخر 120 يومًا": "Last 120 days",
+    "آخر تحديث": "Last update",
+    "آراء الطلاب وأولياء الأمور والمعلمين": "Views of students, parents and teachers",
+    "أتلقّى تغذية راجعة مفيدة عن تدريسي": "I receive useful feedback on my teaching",
+    "أجب عن كل الأسئلة ذات الخيارات": "Answer all multiple-choice questions",
+    "أدرج أدلة المنصة": "Include platform evidence",
+    "أدلة أخرى ومكانها": "Other evidence and where it is",
+    "أدلة التفتيش التي يطلبها المفتشون من القسم، من بيانات المنصة نفسها": "Inspection evidence inspectors ask the department for, from the platform's own data",
+    "أدوار قيادية بلا تحديث منذ أسبوعين": "Leadership roles with no update for two weeks",
+    "أدوار قيادية نشطة للمعلمين": "Active teacher leadership roles",
+    "أرسل الرد": "Send reply",
+    "أرى أثر المادة في قيمه وسلوكه": "I see the subject's impact on my child's values and behaviour",
+    "أستطيع التواصل مع المعلم عند الحاجة": "I can contact the teacher when needed",
+    "أستمتع بتعلّم هذه المادة": "I enjoy learning this subject",
+    "أشارك في القرارات وأتحمّل أدوارًا قيادية": "I take part in decisions and hold leadership roles",
+    "أشعر بالأمان وأستطيع أن أسأل": "I feel safe and can ask questions",
+    "أصحاب الهمم": "SEND (People of Determination)",
+    "أضف ما أنجزته": "Add what you did",
+    "أضف ملاحظة أو توجيهًا": "Add a note or guidance",
+    "أعرف أولويات القسم وخطته للتطوير": "I know the department's priorities and improvement plan",
+    "أعرف ما يتعلّمه ابني أو ابنتي في هذه المادة": "I know what my child learns in this subject",
+    "أعرف مستواي وكيف أتحسّن": "I know my level and how to improve",
+    "أعمال المعيار بتقييم ثانٍ": "Benchmark work with second marking",
+    "أفهم ما أتعلّمه في كل درس وما المطلوب مني": "I understand what I learn in each lesson and what is expected of me",
+    "أقل من 5 إجابات": "Fewer than 5 responses",
+    "أنا راضٍ عن تعليم المادة في المدرسة": "I am satisfied with how the subject is taught at school",
+    "أنشطة الهوية الوطنية واللغة العربية مع الصور والأثر": "National identity and Arabic language activities with photos and impact",
+    "أُرسل": "Sent",
+    "أُرسل الرد": "Reply sent",
+    "أُضيف الإجراء": "Action added",
+    "أُغلق": "Closed",
+    "أُغلق الاستبيان": "Survey closed",
+    "إجاباتك لا تظهر باسمك، وتساعد القسم على التطوير": "Your answers are anonymous and help the department improve",
+    "ابدأ باستبيان جاهز الأسئلة لأيّ فئة": "Start with a ready-made survey for any group",
+    "ابدأ بـ«إسناد دور قيادي»": "Start with \"Assign a leadership role\"",
+    "اتساق العمل مع الخطة والمنهج": "Work consistent with the plan and curriculum",
+    "اتفاق عالٍ": "High agreement",
+    "اتفاق مقبول": "Acceptable agreement",
+    "اتفاق منخفض: راجعوا سلّم التصحيح معًا": "Low agreement: review the mark scheme together",
+    "احفظ التقييم الذاتي": "Save self-evaluation",
+    "احفظ مسودة": "Save draft",
+    "احفظ وأرسل": "Save and send",
+    "اختر المعلمين الذين يصلهم التقرير": "Choose the teachers who receive the report",
+    "اختر فصلًا أولًا": "Choose a class first",
+    "اختر مادة من مواد قسمك": "Choose a subject in your department",
+    "اختر معلمًا من المدرسة": "Choose a teacher from the school",
+    "استبيان": "Survey",
+    "استبيانات لها 5 إجابات فأكثر": "Surveys with 5 or more responses",
+    "استجابة الطلاب للتغذية الراجعة": "Students' response to feedback",
+    "استخدام العربية الفصحى في الصف": "Use of Standard Arabic in class",
+    "اسم الدور": "Role name",
+    "اطبعها أو احفظها PDF من زر الطباعة. الصفحة تجمع ما في المنصة من أدلة القسم، والبنود التي خارج المنصة تظهر بحالتها ومكانها": "Print it or save as PDF with the print button. The page gathers the department's evidence on the platform; items held outside the platform show their status and location",
+    "افتح": "Open",
+    "اكتب اسم الاختبار": "Enter the test name",
+    "اكتب اسم الدور": "Enter the role name",
+    "اكتب الأولوية": "Enter the priority",
+    "اكتب الإجراء": "Enter the action",
+    "اكتب الدرجة الكاملة": "Enter the full mark",
+    "اكتب العنوان": "Enter the title",
+    "اكتب بداية الفصل الأول على الأقل": "Enter at least the start of Term 1",
+    "اكتب ردك": "Write your reply",
+    "اكتب سؤالًا واحدًا على الأقل": "Write at least one question",
+    "اكتب عنوان النشاط": "Enter the activity title",
+    "اكتب ما تريد تسجيله": "Write what you want to record",
+    "اكتمال الحقيبة": "Pack completeness",
+    "اكتمال حقيبة التفتيش": "Inspection pack completeness",
+    "الأثر": "Impact",
+    "الأدلة": "Evidence",
+    "الأدلة التي يطلبها المفتشون من القسم. ما تعرفه المنصة يُحسب تلقائيًّا، وما هو خارجها تؤكده أنت وتكتب مكانه": "Evidence inspectors ask the department for. What the platform knows is counted automatically; for what is outside it, you confirm it and note where it is",
+    "الأدلة والتقارير": "Evidence & reports",
+    "الأدوار التي أسندها إليك رئيس القسم أو إدارة المدرسة: حدّث تقدّم كل إجراء، وسجّل ما أنجزته وأثره، واقرأ ملاحظات رئيس القسم": "Roles assigned to you by your head of department or school leaders: update each action's progress, log what you did and its impact, and read the HoD's notes",
+    "الأدوار القيادية": "Leadership roles",
+    "الأدوار النشطة": "Active roles",
+    "الأسئلة والحوار والتفكير الناقد": "Questioning, dialogue and critical thinking",
+    "الأقوى «": "Strongest \"",
+    "الأهداف القابلة للقياس": "Measurable targets",
+    "الأولوية": "Priority",
+    "الأولوية والهدف": "Priority and target",
+    "الأولى": "First",
+    "الإجراء": "Action",
+    "الإجراءات": "Actions",
+    "الاحتياجات": "Needs",
+    "الاختبار أو المهمة": "Test or task",
+    "الاستبيان مغلق": "The survey is closed",
+    "الاستبيانات": "Surveys",
+    "التدريس والتقييم": "Teaching & assessment",
+    "التطور الشخصي والاجتماعي وفهم القيم الإسلامية والهوية الوطنية": "Personal and social development, and understanding of Islamic values and national identity",
+    "التطوير المهني والموافقات": "PD & approvals",
+    "التقدّم": "Progress",
+    "التقدّم %": "Progress %",
+    "التقويم أثناء الدرس والتغذية الراجعة": "Assessment in lessons and feedback",
+    "التقييم الثاني المستقل": "Independent second marking",
+    "التقييم الثاني للمعيار": "Benchmark second marking",
+    "التقييم الذاتي للقسم: معايير بلا حكم": "Department self-evaluation: standards without a judgement",
+    "التقييم الذاتي وخطة التطوير": "Self-evaluation & improvement plan",
+    "التكييفات والاستراتيجيات في الصف": "Classroom adaptations and strategies",
+    "الثانية": "Second",
+    "الجهة": "Regulator",
+    "الجهة المنظمة": "Regulator",
+    "الجولات وفحص الأعمال": "Walks & work scrutiny",
+    "الحد 4 صور": "Limit: 4 photos",
+    "الحد الأدنى": "Minimum",
+    "الحضور": "Attendance",
+    "الحكم": "Judgement",
+    "الخرائط جاهزة من الدروس": "Maps are ready from the lessons",
+    "الخطة": "Plan",
+    "الداخلي أعلى": "Internal higher",
+    "الداخلي أعلى بـ": "Internal higher by",
+    "الداخلي أقل": "Internal lower",
+    "الداخلي أقل بـ": "Internal lower by",
+    "الدرجات بين 0 و": "Marks between 0 and",
+    "الدرجات مقابل المعيار": "Marks vs benchmark",
+    "الدرجة الأولى": "First mark",
+    "الدرجة من": "Mark out of",
+    "الدروس بعناوين كتاب الوزارة وترتيبه، ونواتج كل درس، وعدد حصصه، والأسبوع المتوقع له بحساب": "Lessons with the Ministry textbook titles and order, each lesson's outcomes, its periods, and its expected week calculated from",
+    "الدقائق": "Minutes",
+    "الدقائق بين 0 و1000": "Minutes between 0 and 1000",
+    "الدليل": "Evidence",
+    "الزمن الأسبوعي": "Weekly time",
+    "الزمن الأسبوعي لكل صف ومجموعة محسوب مقابل الحد الأدنى في «الزمن الأسبوعي»": "Weekly time for each grade and group, checked against the minimum in \"Weekly time\"",
+    "السؤال": "Question",
+    "الساعات": "Hours",
+    "السجل": "Gradebook",
+    "الصور": "Photos",
+    "الطالب/الورقة": "Student/paper",
+    "العام الدراسي": "Academic year",
+    "العربية لغةً إضافية": "Arabic as an additional language",
+    "العناية بالعمل وتنظيمه": "Care and organisation of work",
+    "الفرق": "Difference",
+    "الفصل الدراسي": "Term",
+    "الفصول المفحوصة": "Classes scrutinised",
+    "القسم في وضع جيد هذا الأسبوع": "The department is in good shape this week",
+    "القيادة والإدارة": "Leadership and management",
+    "القيادة والفريق": "Leadership & team",
+    "المتوسط من 4": "Average out of 4",
+    "المحاضر في 120 يومًا": "Minutes in 120 days",
+    "المحور": "Area",
+    "المراجعة والمتابعة": "Review and follow-up",
+    "المرجع": "Reference",
+    "المسؤول": "Owner",
+    "المسؤوليات والأهداف": "Responsibilities and targets",
+    "المشاركون": "Participants",
+    "المشاهدات التبادلية": "Peer observations",
+    "المعلمون المشاهَدون": "Teachers observed",
+    "المعيار": "Benchmark",
+    "المقدّم أو الجهة": "Provider",
+    "المقياسان مختلفان: سجل الدرجات يقيس ما درّسه المعلم في الفصل الدراسي، والمعيار يقيس نواتج الصف كله. لذلك ننظر إلى الفرق الكبير المتكرر، لا إلى درجة أو درجتين": "The two measures differ: the gradebook measures what the teacher taught this term, while the benchmark measures the whole grade's outcomes. So look for a large, repeated gap, not one or two marks",
+    "المنهج": "Curriculum",
+    "المنهج والزمن": "Curriculum & time",
+    "الموارد المتاحة كافية لتدريس المادة": "Available resources are enough to teach the subject",
+    "الموعد": "Due",
+    "النشاط": "Activity",
+    "الهدف القابل للقياس": "Measurable target",
+    "انتظام التصحيح ومواكبته لسياسة التقييم": "Regular marking in line with the assessment policy",
+    "انخراط الطلاب ومسؤوليتهم عن تعلّمهم": "Student engagement and responsibility for learning",
+    "بعض الحصص بلا وقت، فحُسبت بمدة الحصة الافتراضية": "Some periods have no time, so the default period length was used",
+    "بلا حصص في الجداول": "No periods in the timetables",
+    "بلا خطة": "No plan",
+    "بنود جاهزة": "Items ready",
+    "بنود عاجلة": "Urgent items",
+    "بنود مهمة": "Important items",
+    "تاريخ الإعداد": "Prepared on",
+    "تحليل النتائج حسب المجموعة والصف، ومقارنة الداخلي بالخارجي": "Results analysis by group and grade, and internal vs external comparison",
+    "تدريب تُلزم به الجهة المنظمة": "Regulator-mandated training",
+    "تدريب خارجي": "External training",
+    "تدريب داخلي في القسم": "In-department training",
+    "تربط الدروس ما أتعلّمه بحياتي وبالإمارات": "Lessons link what I learn to my life and to the UAE",
+    "تساعدني بيانات الطلاب على تخطيط دروسي": "Student data helps me plan my lessons",
+    "تشترط الجهات فصولًا منفصلة للناطقين بالعربية وغير الناطقين بها، وألا يوضع الطلاب العرب والإماراتيون في فصول غير الناطقين": "Regulators require separate classes for Arabic speakers and non-speakers, and Arab and Emirati students must not be placed in non-speaker classes",
+    "تشمل معيار ربط الدرس بالقيم والهوية الوطنية": "Includes the criterion on linking the lesson to values and national identity",
+    "تصلني معلومات واضحة عن تقدّمه": "I receive clear information about my child's progress",
+    "تعذّر": "Failed",
+    "تعذّر الإرسال": "Could not send",
+    "تعذّر التسجيل": "Could not record",
+    "تعذّر الحذف": "Could not delete",
+    "تعذّر الحفظ": "Could not save",
+    "تعذّر الفتح": "Could not open",
+    "تعذّر رفع صورة": "Could not upload a photo",
+    "تعذّر فتح الأدوار القيادية": "Could not open leadership roles",
+    "تعذّر فتح الاستبيانات": "Could not open surveys",
+    "تعذّر فتح التقييم الذاتي": "Could not open the self-evaluation",
+    "تعذّر فتح الجولات": "Could not open walks",
+    "تعذّر فتح الحقيبة": "Could not open the pack",
+    "تعذّر فتح الصفحة": "Could not open the page",
+    "تعذّر فتح المعايرة": "Could not open moderation",
+    "تعذّر فتح المقارنة": "Could not open the comparison",
+    "تعذّر فتح خريطة المنهج": "Could not open the curriculum map",
+    "تعذّر فتح خطط الدعم": "Could not open support plans",
+    "تعذّر قراءة الصورة": "Could not read the image",
+    "تعريف معلم جديد": "New teacher induction",
+    "تعزيز اللغة العربية": "Promoting the Arabic language",
+    "تقارير المشاهدة في 120 يومًا": "Observation reports in 120 days",
+    "تقارير مشاهدة صفية في 120 يومًا": "Lesson observation reports in 120 days",
+    "تنتهي": "Expires",
+    "توزيع الأدوار القيادية ومتابعتها": "Distributing and tracking leadership roles",
+    "تُقارَن هنا لغة كل طالب في ملفه بمسار فصله، ويُعدّ المواطنون من «بيانات الطلاب» في سجل الدرجات": "Each student's language on file is compared with their class track; Emiratis are counted from \"Student data\" in the gradebook",
+    "جارٍ": "In progress",
+    "جاهز": "Ready",
+    "جدول الحصص الأسبوعية لكل صف ومجموعة مقابل الحد الأدنى": "Weekly periods per grade and group against the minimum",
+    "جهة أخرى": "Other body",
+    "جودة التغذية الراجعة: ما أحسن فيه وكيف يتحسّن": "Quality of feedback: what went well and how to improve",
+    "جولات التعلّم في 120 يومًا": "Learning walks in 120 days",
+    "جولات تعلّم في 120 يومًا": "Learning walks in 120 days",
+    "جولات تعلّم وفحص أعمال الطلاب": "Learning walks and student work scrutiny",
+    "جولة تعلّم": "Learning walk",
+    "حان موعد مراجعتها": "Due for review",
+    "حتى 4 صور، تُصغَّر تلقائيًّا، ولا يراها إلا كادر المدرسة. تجنّب صور وجوه الطلاب إن لم تأذن سياسة المدرسة": "Up to 4 photos, resized automatically and visible to school staff only. Avoid students' faces unless school policy allows it",
+    "حدّ الفرق المقبول": "Acceptable difference",
+    "حدّ الفرق المقبول %": "Acceptable difference %",
+    "حدّد بداية الفصل الدراسي": "Set the term start",
+    "حذف الاستبيان وكل إجاباته؟": "Delete the survey and all its responses?",
+    "حذف النشاط وصوره؟": "Delete the activity and its photos?",
+    "حذف جولة المعايرة بكل أوراقها؟": "Delete the moderation round and all its papers?",
+    "حذف هذا الإجراء؟": "Delete this action?",
+    "حذف هذا التقرير؟": "Delete this report?",
+    "حذف هذا الهدف؟": "Delete this target?",
+    "حذف؟": "Delete?",
+    "حصص بلا وقت في الجدول ولا جرس؛ حدّد مدة الحصة الافتراضية": "Periods with no time in the timetable and no bell schedule; set the default period length",
+    "حصص/أسبوع": "Periods/week",
+    "حقيبة أدلة القسم للتفتيش": "Department inspection evidence pack",
+    "حقيبة التفتيش": "Inspection pack",
+    "حماية الطلاب ورعايتهم وتوجيههم ودعمهم": "Protection, care, guidance and support of students",
+    "حُذف الدور": "Role deleted",
+    "حُفظ التقييم الذاتي": "Self-evaluation saved",
+    "حُفظ مسودة": "Draft saved",
+    "حُفظ وأُرسل إلى المعلمين": "Saved and sent to teachers",
+    "حُفظت الجهة المنظمة": "Regulator saved",
+    "حُفظت الخطة": "Plan saved",
+    "خرائط المنهج وخطة التسلسل لكل صف بعناوين كتب الوزارة في «خريطة المنهج والتغطية»": "Curriculum maps and sequencing for each grade, with Ministry textbook titles, in \"Curriculum map & coverage\"",
+    "خرائط المنهج وخطة التسلسل لكل صف، وتتبّع التغطية": "Curriculum maps and sequencing for each grade, with coverage tracking",
+    "خريطة المنهج والتغطية": "Curriculum map & coverage",
+    "خريطة دروس صفّك بترتيب الكتاب، وما درّسته منها. اضغط الخانة تحت فصلك لتسجيل الدرس «دُرِّس»، ويراه رئيس القسم في خريطة المنهج": "Your grade's lessons in textbook order and which you have taught. Tap the cell under your class to mark a lesson \"taught\"; your HoD sees it on the curriculum map",
+    "خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد": "Department PD plan, attendance log and new-teacher induction",
+    "خطط الدعم": "Support plans",
+    "خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية": "Support plans for SEND, gifted and talented, and Arabic-as-additional-language learners",
+    "خطط دعم حان موعد مراجعتها": "Support plans due for review",
+    "خطط مغلقة": "Closed plans",
+    "خطط نشطة": "Active plans",
+    "خطّط لمعايرة تصحيح": "Plan a marking moderation",
+    "دائرة المعرفة في رأس الخيمة": "Ras Al Khaimah Department of Knowledge",
+    "درجات داخلية أعلى بوضوح من المعيار في": "Internal marks clearly above the benchmark in",
+    "درجة": "Mark",
+    "درسين": "2 lessons",
+    "درسًا": "lessons",
+    "درسًا واحدًا": "1 lesson",
+    "دروس": "lessons",
+    "دروس مسجّلة يدويًّا": "Lessons recorded manually",
+    "دقيقة": "min",
+    "دور آخر": "Other role",
+    "دورة إلكترونية": "Online course",
+    "دون الحد": "Below minimum",
+    "ربط الدرس بالقيم والهوية الوطنية": "Linking the lesson to values and national identity",
+    "زيارات صفية وتغذية راجعة موثّقة": "Lesson visits with documented feedback",
+    "سجل الكتب وأدلة المعلم المعتمدة، ورصد الدرجات في الأنظمة الرسمية": "Register of approved textbooks and teacher guides, and marks entered in official systems",
+    "سجّله المعلم": "Recorded by the teacher",
+    "سُجّل": "Recorded",
+    "شكرًا لك 🌿": "Thank you 🌿",
+    "صدرت": "Issued",
+    "طلاب في فئات الدعم": "Students in support groups",
+    "طلاب مصنّفون في فئات الدعم": "Students classified in support groups",
+    "طلاب من أصحاب الهمم أو الموهوبين بلا خطة دعم": "SEND or gifted students without a support plan",
+    "ظهور التقدّم عبر الزمن في العمل": "Progress over time visible in the work",
+    "عاجل": "Urgent",
+    "عدد المشاركين": "Participants",
+    "عيّنات معايرة التصحيح بين المعلمين": "Marking moderation samples between teachers",
+    "عيّنة أقل من 5": "Sample under 5",
+    "عيّنة صغيرة": "Small sample",
+    "عُرض في حصة مباشرة": "Shown in a live lesson",
+    "غير موجود": "Missing",
+    "فحص أعمال الطلاب": "Work scrutiny",
+    "فحوص أعمال الطلاب في 120 يومًا": "Work scrutinies in 120 days",
+    "فحوص الأعمال": "Work scrutinies",
+    "فصلًا": "classes",
+    "فصول بلا حصص في الجداول المرفوعة": "Classes with no periods in the uploaded timetables",
+    "فصول دون الحد الأدنى للزمن الأسبوعي": "Classes below the weekly time minimum",
+    "فصول لها حصص في الجداول": "Classes with periods in the timetables",
+    "فصول لها سجل درجات": "Classes with a gradebook",
+    "فصول مختلطة بين العرب وغير العرب": "Classes mixing Arab and non-Arab students",
+    "فقرة التقييم الذاتي جاهزة في «ملخّص المعيار للمدرسة»": "The self-evaluation paragraph is ready in \"School benchmark summary\"",
+    "في الأسبوع": "per week",
+    "في المتوسط بـ": "on average by",
+    "في المعيار": "in the benchmark",
+    "في سجل الدرجات": "in the gradebook",
+    "فُتح للطلاب": "Opened to students",
+    "فُتح وأُرسل": "Opened and sent",
+    "قيد الطلب": "Requested",
+    "لأولياء الأمور": "For parents",
+    "لا أدوار قيادية مسندة إليك": "No leadership roles assigned to you",
+    "لا أنشطة مسجّلة": "No activities recorded",
+    "لا أهداف بعد": "No targets yet",
+    "لا أوافق": "Disagree",
+    "لا أوراق": "No papers",
+    "لا أوراق لها الدرجتان بعد": "No papers have both marks yet",
+    "لا إجراءات بعد": "No actions yet",
+    "لا استبيانات بعد": "No surveys yet",
+    "لا بيانات مشتركة": "No shared data",
+    "لا تحديثات بعد": "No updates yet",
+    "لا تدريب مسجّل": "No training recorded",
+    "لا تغييرات": "No changes",
+    "لا تنبيهات 🌿": "No alerts 🌿",
+    "لا تُعدَّل أسئلة استبيان له إجابات": "Questions cannot be edited once a survey has responses",
+    "لا جولة تعلّم في آخر 120 يومًا": "No learning walk in the last 120 days",
+    "لا حصص": "No periods",
+    "لا دروس منشورة لهذا الصف والمسار في هذه المادة": "No published lessons for this grade and track in this subject",
+    "لا طلاب مصنّفين في فئات الدعم. تُحدَّد الفئات من سجل الدرجات ← بيانات الطلاب": "No students classified in support groups. Groups are set in Gradebook ← Student data",
+    "لا فحص لأعمال الطلاب في آخر 120 يومًا": "No work scrutiny in the last 120 days",
+    "لا فصول": "No classes",
+    "لا فصول لهذه المادة": "No classes for this subject",
+    "لا معلمين مسندين إلى فصول هذه المادة": "No teachers assigned to classes in this subject",
+    "لا ميل واضح في الدرجة الأولى": "No clear bias in the first mark",
+    "لا يمكن فتح هذا الاستبيان": "This survey cannot be opened",
+    "لحساب «المتوقع حتى اليوم». الحساب بالأسابيع المنقضية ولا يطرح الإجازات، فراجعه بعين المعلم": "to calculate \"expected by today\". It counts elapsed weeks and does not subtract holidays, so check it with a teacher's eye",
+    "للجدولة الكاملة وخطة اللحاق وما يحتاج إعادة تعليم": "for full scheduling, a catch-up plan and what needs reteaching",
+    "للطلاب": "For students",
+    "للمتابعة": "To follow up",
+    "للمعلمين": "For teachers",
+    "لم تحدّدها إدارة المدرسة بعد": "Not yet set by school leaders",
+    "لم تُسند أدوار قيادية بعد": "No leadership roles assigned yet",
+    "لم يبدأ": "Not started",
+    "لهم الدرجتان": "With both marks",
+    "لهم خطة نشطة": "With an active plan",
+    "مؤشر النجاح": "Success indicator",
+    "ما اتُّفق عليه بعد المعايرة": "Agreed after moderation",
+    "ما الذي سيُنفَّذ؟": "What will be done?",
+    "ما يحتاج انتباهك الآن، مرتّبًا من الأعجل. اضغط أي بند لتفتح مكانه": "What needs your attention now, most urgent first. Tap any item to open it",
+    "ما يحتاج تحسينًا": "Areas for improvement",
+    "متوسط الفرق": "Average difference",
+    "متوسط المعيار": "Benchmark average",
+    "متوسط سجل الدرجات": "Gradebook average",
+    "متّسقان": "Consistent",
+    "محاضر اجتماعات القسم في 120 يومًا": "Department meeting minutes in 120 days",
+    "محاضر اجتماعات القسم وقراراتها": "Department meeting minutes and decisions",
+    "محاولات الاختبار المعياري في 12 شهرًا": "Benchmark test attempts in 12 months",
+    "مدة الحصة بين 10 و120 دقيقة": "Period length between 10 and 120 minutes",
+    "مرتفع التحصيل": "High attainer",
+    "مرشد المعلمين الجدد": "New-teacher mentor",
+    "مسؤول الأنشطة والمسابقات": "Activities & competitions lead",
+    "مسؤول التطوير المهني": "PD lead",
+    "مسؤول التقييم وتحليل البيانات": "Assessment & data lead",
+    "مسؤول الدمج وأصحاب الهمم": "Inclusion & SEND lead",
+    "مسؤول القراءة والعربية الفصيحة": "Reading & Standard Arabic lead",
+    "مسؤول الموهوبين والمتفوقين": "Gifted & talented lead",
+    "مسؤول الهوية الوطنية": "National identity lead",
+    "مسؤول خرائط المنهج والتخطيط": "Curriculum maps & planning lead",
+    "مسؤول معايرة التصحيح": "Marking moderation lead",
+    "مسار مختلف": "Different track",
+    "مستوى التحدّي للمتفوقين والدعم للفئات": "Challenge for high attainers and support for groups",
+    "مشاركة ممارسة جيدة": "Sharing good practice",
+    "مشاركًا": "participants",
+    "مطابق": "Matches",
+    "معايرة التصحيح": "Marking moderation",
+    "معايير لها حكم": "Standards with a judgement",
+    "معلمون بلا موافقة تدريس سارية": "Teachers without a valid teaching approval",
+    "معلمون بموافقة سارية": "Teachers with a valid approval",
+    "معلمون لم يُشاهَدوا في آخر 120 يومًا": "Teachers not observed in the last 120 days",
+    "معلمين": "teachers",
+    "مغلقة": "Closed",
+    "مكان الصور والأدلة": "Location of photos and evidence",
+    "مكانه وملاحظتك": "Location and your note",
+    "ملاحظات": "Notes",
+    "ملاحظات المراجعة": "Review notes",
+    "ملخّص المعيار للمدرسة": "School benchmark summary",
+    "من 4": "out of 4",
+    "من 6": "out of 6",
+    "من 6 · أهداف خطة التطوير": "out of 6 · improvement plan targets",
+    "من أكثر ما يكتبه المفتشون: «بيانات المدرسة الداخلية أعلى مما يظهر في الدروس وأعمال الطلاب». هنا تقارن لكل فصل متوسط درجات سجل الدرجات للفصل الدراسي": "A frequent inspection finding: \"the school's internal data is higher than what is seen in lessons and students' work\". Here you compare, for each class, the term's gradebook average",
+    "من المنصة": "From the platform",
+    "منتهٍ": "Expired",
+    "منجز": "Done",
+    "منسّق صف أو مرحلة": "Grade or phase coordinator",
+    "مهم": "Important",
+    "مواطنون": "Emiratis",
+    "موافقات تدريس المعلمين من الجهة المنظمة": "Teachers' teaching approvals from the regulator",
+    "موافقات تنتهي خلال 60 يومًا": "Approvals expiring within 60 days",
+    "موعد المراجعة": "Review date",
+    "موهوب ومتفوق": "Gifted and talented",
+    "مُلئت الخانات الفارغة. راجعها ثم احفظ": "Empty fields were filled. Review them, then save",
+    "نشطة": "Active",
+    "نقاط القوة": "Strengths",
+    "نوع الدور": "Role type",
+    "هذا الأسبوع": "This week",
+    "وزارة التربية والتعليم": "Ministry of Education",
+    "وصلت إجاباتك": "Your answers were received",
+    "وضوح هدف التعلّم ومعايير النجاح": "Clarity of the learning objective and success criteria",
+    "وعلامة ✓ لكل فصل تعني أن الدرس دُرّس فيه": "and a ✓ for a class means the lesson was taught there",
+    "وما تسجّله هنا يظهر هناك أيضًا": "and what you record here also appears there",
+    "ومقارنتها بالمعيار في «الدرجات مقابل المعيار»": "and their comparison with the benchmark in \"Marks vs benchmark\"",
+    "يبدأ": "Starts",
+    "يتيح لي القسم فرصًا للتطوير المهني": "The department gives me PD opportunities",
+    "يحبّ هذه المادة": "My child likes this subject",
+    "يحتاج تحسينًا": "Needs improvement",
+    "يسندها رئيس القسم أو إدارة المدرسة": "Assigned by the HoD or school leaders",
+    "يشرح المعلم بطريقة تساعدني على الفهم": "The teacher explains in a way that helps me understand",
+    "يصل إشعار بالاستبيان إلى كل الفئة المختارة. متابعة؟": "Everyone in the chosen group will be notified about the survey. Continue?",
+    "يعطيني المعلم مهامّ تجعلني أفكّر": "The teacher gives me tasks that make me think",
+    "ينتهي قريبًا": "Expires soon",
+    "ينقصه حدّ أو وقت": "Missing a minimum or time",
+    "يوافقون": "agree",
+    "يُحدَّدون تلقائيًّا من الفصول، ويمكنك التعديل": "Set automatically from the classes; you can edit",
+    "يُغلق": "Closes",
+    "← أدواري القيادية": "← My leadership roles",
+    "← الحقيبة كاملة": "← Full pack",
+    "← تغطية المنهج": "← Curriculum coverage",
+    "← عُدّة رئيس القسم": "← HoD toolkit",
+    "↺ إعادة تفعيله": "↺ Reactivate",
+    "⏹ إنهاء الدور": "⏹ End role",
+    "⚖️ معايرة تصحيح الاختبارات والأعمال الصفية": "Moderation of tests and classwork marking",
+    "✏️ تعديل وإدخال الدرجات": "✏️ Edit and enter marks",
+    "✓ في موعده": "✓ On time",
+    "✗ ينقص": "✗ Short",
+    "جولة معايرة": "Moderation round",
+    "فحص أعمال": "Work scrutiny",
+    "موافقة لمعلم آخر": "Approval for another teacher",
+    "نشاط": "Activity",
+    "نشاط تطوير مهني": "PD activity",
+    "هدف في خطة التطوير": "Improvement plan target",
+    "ورقة": "Paper",
+    "أنشطة الهوية الوطنية واللغة العربية": "National identity and Arabic activities",
+    "التطوير المهني للقسم": "Department PD",
+    "أدواري القيادية": "My leadership roles",
+    "الخطوات التالية": "Next steps",
+    "فصل العرب عن غير العرب": "Separating Arab and non-Arab students",
+    "بدايات الفصول الدراسية": "Term start dates",
+    "درجات المعلم مقابل المعيار": "Teacher marks vs benchmark",
+    "سجل المتابعة": "Follow-up log",
+    "الحقيبة كاملة في ملف واحد": "Full pack in one file",
+    "اطبع / PDF": "Print / PDF",
+    "اطبع / احفظ PDF": "Print / save PDF",
+    "اطبع فهرس الحقيبة / PDF": "Print pack index / PDF",
+    "استبيانات القسم": "Department surveys",
+    "تغطية منهج فصولي": "My classes' curriculum coverage",
+    "خريطة المنهج وخطة التسلسل": "Curriculum map & sequencing",
+    "جولات التعلّم وفحص أعمال الطلاب": "Learning walks & student work scrutiny",
+    "خطة دعم": "Support plan",
+    "خطط الدعم الفردية": "Individual support plans",
+    "خطط دعم طلاب فصولي": "Support plans for my students",
+    "عُدّة رئيس القسم": "HoD toolkit",
+    "مُخطِّط الفصل": "Class planner",
+    "هدف في خطة تطوير القسم": "Department improvement plan target",
+    "موافقات تدريس المعلمين": "Teachers' teaching approvals",
+    "موافقة تدريس": "Teaching approval",
+    "فحوص أعمال": "Work scrutinies",
+    "إسناد دور قيادي": "Assign a leadership role",
+    "أين يوجد؟ (مثل: ملف القسم، مجلد مشترك، نظام المدرسة)": "Where is it? (e.g. department file, shared folder, school system)",
+    "الأثر (اختياري): ماذا تغيّر عند الطلاب أو المعلمين؟": "Impact (optional): what changed for students or teachers?",
+    "الأثر (ماذا تغيّر عند الطلاب؟)": "Impact (what changed for students?)",
+    "الأثر في التدريس (ما الذي تغيّر بعده؟)": "Impact on teaching (what changed afterwards?)",
+    "الثقافة (العربية، التاريخ، التراث)": "Culture (Arabic, history, heritage)",
+    "القيم (الاحترام، التعاطف، التفاهم العالمي)": "Values (respect, empathy, global understanding)",
+    "المواطنة (الانتماء، التطوع، البيئة)": "Citizenship (belonging, volunteering, environment)",
+    "النطاق (صفوف، مسار، فريق…)": "Scope (grades, track, team…)",
+    "تحصيل الطلاب (التحصيل، التقدّم، مهارات التعلّم)": "Students' achievement (attainment, progress, learning skills)",
+    "تكييف التعليم للفئات (الدعم والتحدّي)": "Adapting teaching for groups (support and challenge)",
+    "جاهز (تأكيد إضافي)": "Ready (extra confirmation)",
+    "حذف الخطة؟ (للإبقاء على سجلها أغلقها بدل حذفها)": "Delete the plan? (to keep its record, close it instead)",
+    "دائرة التعليم والمعرفة (ADEK)": "Department of Education and Knowledge (ADEK)",
+    "رقم الموافقة أو مرجعها (اختياري)": "Approval number or reference (optional)",
+    "شارك التقرير مع المعلمين المحدَّدين (يصلهم إشعار، ويستطيعون الرد)": "Share the report with selected teachers (they are notified and can reply)",
+    "هيئة الشارقة للتعليم الخاص (SPEA)": "Sharjah Private Education Authority (SPEA)",
+    "هيئة المعرفة والتنمية البشرية (KHDA)": "Knowledge and Human Development Authority (KHDA)",
+    "يطلب المفتشون التأكد من أن كل صف وكل مجموعة (الناطقون وغير الناطقين) يأخذ الحد الأدنى من الدقائق أسبوعيًّا. الحساب من جداول المعلمين المرفوعة على المنصة": "Inspectors check that every grade and group (Arabic speakers and non-speakers) gets the minimum weekly minutes. Calculated from teachers' timetables uploaded to the platform",
+    "يُغلق في (اختياري)": "Closes on (optional)",
+    "الحد الأدنى لكل صف (بالدقائق في الأسبوع)": "Minimum per grade (minutes per week)",
+    "خطة تطوير القسم (SDP)": "Department improvement plan (SDP)",
+    "التقييم الذاتي للقسم (SEF)": "Department self-evaluation (SEF)",
+    "مدة الحصة الافتراضية (للحصص التي لا وقت لها في الجدول ولا جرس)": "Default period length (for periods with no time in the timetable and no bell schedule)",
+    "مؤشر النجاح (كيف نعرف أنه تحقق؟)": "Success indicator (how will we know it is achieved?)",
+    "اجعل الحقيبة مكتملة طوال العام، فبعض الزيارات بإخطار قصير.": "Keep the pack complete all year; some visits come at short notice.",
+    "أهداف متأخرة في خطة التطوير": "Overdue improvement plan targets",
+    "إجراءات قيادية متأخرة": "Overdue leadership actions",
+    "بنود الحقيبة غير المكتملة": "Incomplete pack items",
+    "مفتوح ونسبة الإجابة": "is open, response rate",
+    "مسار الفصل": "Class track",
+    "مسار ملفّهم مختلف": "Different track on file",
+    "مواطنون في فصل غير الناطقين": "Emiratis in a non-speaker class",
+    "لا حصص في الجداول": "No periods in the timetables",
+    "الحدّ غير محدّد": "No minimum set",
+    "اربطها من جداول القسم": "Link them from the department timetables",
+    "حصص في جداول المعلمين غير مربوطة بفصل": "Periods in teachers' timetables not linked to a class",
+    "طلاب بلا مسار لغوي في ملفهم": "Students with no language track on file",
+    "يُضبط المسار من «إدارة المدرسة → الطلاب»": "The track is set in \"School admin → Students\"",
+    "لا تُحسب حتى تُربط": "They are not counted until linked",
+    "دُرّس (الفصل 1)": "Taught (Term 1)",
+    "دُرّس (الفصل 2)": "Taught (Term 2)",
+    "دُرّس (الفصل 3)": "Taught (Term 3)",
+    "المتوقع حتى اليوم": "Expected by today",
+    "متأخر درسين": "2 lessons behind",
+    "متأخر درسًا واحدًا": "1 lesson behind",
+    "في الموعد": "On track",
+    "الوحدة": "Unit",
+    "النواتج": "Outcomes",
+    "الحصص": "Periods",
+    "الأسبوع": "Week",
+    "دروس دُرّست": "Lessons taught",
+    "النسبة": "Rate",
+    "افتح في مُخطِّط حراء": "Open in Hiraa planner",
+    "(HPL، الهوية، الربط بالمواد، المواقف الحياتية)": "(HPL, identity, cross-curricular links, real-life contexts)",
+    "اللغة العربية": "Arabic",
+    "الدراسات الاجتماعية": "Social Studies",
+    "رئيس القسم": "Head of department",
+    "مُشارَك مع المعلمين": "Shared with teachers",
+    "مسودة": "Draft",
+    "لم يُلاحظ": "Not observed",
+    "العيّنة": "Sample",
+    "رد": "Reply from",
+    "جولة التعلّم زيارات قصيرة لعدة فصول حول محور واحد. وفحص الأعمال مراجعة عيّنة من دفاتر الطلاب وأعمالهم": "A learning walk is a short visit to several classes around one focus. Work scrutiny reviews a sample of students' books and work",
+    "فحص أعمال الطلاب (آخر 120 يومًا)": "Work scrutiny (last 120 days)",
+    "جولة تعلّم (آخر 120 يومًا)": "Learning walk (last 120 days)",
+    "ضمن الحد": "Within tolerance",
+    "تساهل": "Lenient",
+    "تشدّد": "Severe",
+    "أوراق": "Papers",
+    "الدرجة الأولى أعلى في المتوسط بـ": "First mark higher on average by",
+    "الدرجة الأولى أقل في المتوسط بـ": "First mark lower on average by",
+    "ما اتُّفق عليه": "Agreed",
+    "اختر اختبارًا صفيًّا أو مهمة كتابية، وخذ عيّنة أوراق من كل معلم. يصحّحها زميل تصحيحًا ثانيًا دون أن يرى الدرجة الأولى، ثم تقارنون": "Choose a class test or written task and take a sample of papers from each teacher. A colleague second-marks them without seeing the first mark, then you compare",
+    "فصول درجاتها الداخلية أعلى بوضوح من المعيار": "Classes whose internal marks are clearly above the benchmark",
+    "اقترح": "Suggestion",
+    "خطة": "Plan",
+    "حان": "Due",
+    "لكل طالب من فئات الدعم (أصحاب الهمم، والموهوبون، ومتعلمو العربية لغةً إضافية، ومرتفعو التحصيل) خطة قصيرة: احتياجاته، والتكييفات في الصف، والأهداف، وموعد المراجعة": "Each student in a support group (SEND, gifted, Arabic-as-additional-language learners, high attainers) gets a short plan: needs, classroom adaptations, targets and a review date",
+    "إجراء متأخر": "Overdue action",
+    "دور بلا تحديث منذ أسبوعين": "Role with no update for two weeks",
+    "دورًا نشطًا": "active roles",
+    "من الإجراءات منجز": "of actions done",
+    "إجراء جديد": "New action",
+    "تعديل الدور": "Edit role",
+    "ملاحظة رئيس القسم": "HoD note",
+    "أسند إلى المعلمين أدوارًا قيادية في القسم، ولكل دور إجراءات بمواعيد ومؤشرات نجاح. المعلم يحدّث التقدّم ويسجّل ما أنجزه، وأنت تتابع وتعلّق": "Give teachers leadership roles in the department, each with dated actions and success indicators. The teacher updates progress and logs what they did; you follow up and comment",
+    "القسم": "Department",
+    "لم تُسجَّل موافقة": "No approval recorded",
+    "ناقصة": "Missing",
+    "سجّل": "Record",
+    "كل تدريب حضره معلمو القسم: نوعه، وتاريخه، وساعاته، ومن حضر، وأثره في التدريس. وتعريف المعلمين الجدد يُسجَّل هنا أيضًا": "Every training the department's teachers attended: type, date, hours, who attended and its impact on teaching. New-teacher induction is recorded here too",
+    "يتحقّق المفتشون من أن كل معلم للعربية أو التربية الإسلامية يحمل موافقة الجهة المنظمة. سجّل لكل معلم رقم موافقته وتاريخ انتهائها": "Inspectors check that every Arabic or Islamic Education teacher holds the regulator's approval. Record each teacher's approval number and expiry date",
+    "أجابوا": "responded",
+    "أغلق الاستبيان": "Close survey",
+    "افتح وأرسل": "Open and send",
+    "اقتراحك": "Your suggestion",
+    "لا": "No",
+    "يقرأ المفتشون آراء الطلاب وأولياء الأمور والمعلمين ويقارنونها بالأدلة. هنا تسأل الفئة التي تريد، وتظهر النتائج بعد 5 إجابات على الأقل": "Inspectors read the views of students, parents and teachers and compare them with the evidence. Ask the group you want here; results appear after at least 5 responses",
+    "استبيان للطلاب": "Student survey",
+    "استبيان لأولياء الأمور": "Parent survey",
+    "استبيان للمعلمين": "Teacher survey",
+    "استبيان الطلاب": "Student survey",
+    "استبيان أولياء الأمور": "Parent survey",
+    "استبيان المعلمين": "Teacher survey",
+    "أوافق": "Agree",
+    "أوافق بشدة": "Strongly agree",
+    "أوافق قليلًا": "Slightly agree",
+    "أرسل": "Send",
+    "— الحكم —": "— Judgement —",
+    "أولويات قليلة من نتائج التقييم الذاتي، ولكل أولوية هدف قابل للقياس، وإجراءات، ومسؤول، وموعد، ومؤشر نجاح": "A few priorities from the self-evaluation, each with a measurable target, actions, an owner, a date and a success indicator",
+    "حكم القسم على نفسه في معايير الإطار الستة بمقياسه السداسي، مع نقاط القوة وما يحتاج تحسينًا والأدلة": "The department's own judgement on the framework's six standards on its six-point scale, with strengths, areas for improvement and evidence",
+    "الهدف": "Target",
+    "الثقافة": "Culture",
+    "القيم": "Values",
+    "المواطنة": "Citizenship",
+    "مسابقة": "Competition",
+    "فعالية": "Event",
+    "مبادرة": "Initiative",
+    "سجلّ موثّق بالأثر لأنشطة القسم على محاور علامة الهوية الوطنية: الثقافة، والقيم، والمواطنة": "An impact-documented record of department activities on the National Identity Mark areas: culture, values and citizenship",
+    "الجهة المنظمة للمدرسة": "School regulator",
+    "الفهرس المطبوع يذكر كل دليل وحالته ومكانه. ولكل دليل من المنصة صفحته الخاصة التي تُطبع منها": "The printed index lists every piece of evidence with its status and location. Each platform item has its own page to print from",
+    "يؤكده رئيس القسم": "Confirmed by the HoD",
+    "أوراق صفية بدرجتين": "Class papers with two marks",
+    "أنشطة تطوير مهني في 12 شهرًا": "PD activities in 12 months",
+    "أنشطة مسجّلة في 12 شهرًا": "Activities recorded in 12 months",
+    "تقارير الجولات وفحص الأعمال": "Walk and scrutiny reports",
+    "فهرس الحقيبة وحالة كل دليل": "Pack index and status of each item",
+    "الزمن الأسبوعي لكل فصل مقابل الحد الأدنى": "Weekly time per class against the minimum",
+    "تغطية المنهج حتى اليوم": "Curriculum coverage to date",
+    "درجات المعلمين مقابل الاختبار المعياري": "Teacher marks vs the benchmark test",
+    "الأدوار القيادية للمعلمين": "Teacher leadership roles",
+    "معايرة تصحيح الاختبارات الصفية": "Moderation of class test marking",
+    "صور": "Photos",
+    "مكانه": "Location",
+    "طلاب الفئة": "Students in group",
+    "الإجراءات المنجزة": "Actions done",
+    "التقديرات (من 4)": "Ratings (out of 4)",
+    "أسماء الطلاب وخططهم في تبويب «خطط الدعم»، ولا تُطبع هنا حفاظًا على خصوصيتهم": "Students' names and plans are in the \"Support plans\" tab and are not printed here, to protect their privacy",
+    "جولة التعلّم زيارات قصيرة لعدة فصول حول محور واحد. وفحص الأعمال مراجعة عيّنة من دفاتر الطلاب وأوراقهم. والمنصة تقترح العيّنة: طالب من كل فئة دعم أولًا، ثم طلاب عشوائيًّا. المقياس من 1 إلى 4، والتقرير المشارَك يصل المعلمين المعنيين ليردّوا عليه": "A learning walk is a short visit to several classes around one focus. Work scrutiny reviews a sample of students' books and papers. The platform suggests the sample: one student from each support group first, then random students. The scale is 1 to 4, and a shared report reaches the teachers concerned so they can reply",
+    "اختر اختبارًا صفيًّا أو مهمة كتابية، وخذ عيّنة أوراق من كل معلم. يصحّحها زميل تصحيحًا ثانيًا دون أن يرى الدرجة الأولى، ثم تُدخل الدرجتان هنا. وتحسب المنصة نسبة الأوراق التي لا يتجاوز فيها الفرق الحدّ، وميل المصحّح الأول. (تصحيح أجزاء الاختبار المعياري اليدوية له صفحته: «التقييم الثاني المستقل».)": "Choose a class test or written task and take a sample of papers from each teacher. A colleague second-marks them without seeing the first mark, then both marks are entered here. The platform calculates the share of papers within tolerance and the first marker's bias. (Manual parts of the benchmark test have their own page: \"Independent second marking\".)",
+    "لكل طالب من فئات الدعم (أصحاب الهمم، والموهوبون، ومتعلمو العربية لغةً إضافية، ومرتفعو التحصيل) خطة تشمل: احتياجاته، وتكييفات تدريسه، وأهدافه، وموعد مراجعتها. المفتشون يطابقون هذه الخطط بما يرونه في الدروس. ومعلمو الطالب يحرّرونها من «أدواري القيادية»": "Each student in a support group (SEND, gifted, Arabic-as-additional-language learners, high attainers) has a plan covering needs, teaching adaptations, targets and a review date. Inspectors match these plans against what they see in lessons. The student's teachers edit them from \"My leadership roles\"",
+    "أسند إلى المعلمين أدوارًا قيادية في القسم، ولكل دور إجراءات بمواعيد ومؤشرات نجاح. المعلم يحدّث تقدّمه ويسجّل ما أنجزه وأثره، وأنت تتابع وتضيف ملاحظاتك. هذا السجل دليل على «توزيع القيادة» الذي يسأل عنه المفتشون في معيار القيادة والإدارة": "Give teachers leadership roles in the department, each with dated actions and success indicators. The teacher updates progress and logs what they did and its impact; you follow up and add notes. This log is evidence of the \"distributed leadership\" inspectors ask about under Leadership and management",
+    "يتحقّق المفتشون من أن كل معلم للعربية أو التربية الإسلامية يحمل موافقة الجهة المنظمة. سجّل لكل معلم الجهة وتاريخ الانتهاء، فتنبّهك الصفحة قبل الانتهاء بستين يومًا. لا تُكتب هنا أرقام الهوية": "Inspectors check that every Arabic or Islamic Education teacher holds the regulator's approval. Record the regulator and expiry date for each teacher, and the page alerts you sixty days before expiry. Do not enter ID numbers here",
+    "يقرأ المفتشون آراء الطلاب وأولياء الأمور والمعلمين ويقارنونها بالأدلة. هنا تسأل الفئة التي تختارها: طلاب فصول المادة، أو أولياء أمورهم المرتبطين بالمنصة، أو معلمي المادة. يصلهم إشعار برابط الاستبيان، والإجابات لا تظهر بأسماء أصحابها": "Inspectors read the views of students, parents and teachers and compare them with the evidence. Here you survey the group you choose: students in the subject's classes, their parents linked to the platform, or the subject's teachers. They get a notification with the survey link, and answers are anonymous",
+    "أولويات قليلة من نتائج التقييم الذاتي، ولكل أولوية هدف قابل للقياس، وإجراءات، ومسؤول، وموعد، ومؤشر نجاح. المسؤول يصله إشعار ويحدّث التقدّم من صفحة «أدواري القيادية»": "A few priorities from the self-evaluation, each with a measurable target, actions, an owner, a date and a success indicator. The owner is notified and updates progress from \"My leadership roles\"",
+    "حكم القسم على نفسه في معايير الإطار الستة بمقياسه السداسي، مع نقاط القوة وما يحتاج تحسينًا والأدلة. زر «أدرج أدلة المنصة» يضيف ما تعرفه المنصة عن كل معيار، فراجعه وعدّله. الحكم لك، والمفتش يتحقّق من دقّته بالأدلة": "The department's own judgement on the framework's six standards on its six-point scale, with strengths, areas for improvement and evidence. \"Include platform evidence\" adds what the platform knows about each standard; review and edit it. The judgement is yours, and the inspector checks its accuracy against the evidence",
+    "سجلّ موثّق بالأثر لأنشطة القسم على محاور علامة الهوية الوطنية: الثقافة، والقيم، والمواطنة، ومعها تعزيز العربية. والمفتش يسأل عن الأثر، لا عن عدد الأنشطة فقط. (أنشطة كل درس على حدة في تبويب «الهوية الوطنية» داخل الدرس)": "An impact-documented record of department activities on the National Identity Mark areas (culture, values, citizenship) plus promoting Arabic. Inspectors ask about impact, not just the number of activities. (Each lesson's own activities are in the \"National identity\" tab inside the lesson.)",
+    "الفهرس المطبوع يذكر كل دليل وحالته ومكانه. ولكل دليل من المنصة صفحته الخاصة التي تُطبع منها تفاصيله (الزمن الأسبوعي، والخريطة، والمقارنة، والأدوار، وتقارير المشاهدة، والمحاضر)": "The printed index lists every piece of evidence with its status and location. Each platform item has its own page to print its details from (weekly time, map, comparison, roles, observation reports, minutes)",
+    "أهدافي في خطة تطوير القسم": "My department improvement plan targets",
+    "افتح في مُخطِّط حراء (HPL، الهوية، الربط بالمواد، المواقف الحياتية)": "Open in Hiraa planner (HPL, identity, cross-curricular links, real-life contexts)",
+    "التقييم الذاتي للقسم": "Department self-evaluation",
+    "معايير بلا حكم": "Standards without a judgement",
+    "فصول مختلطة": "Mixed classes",
+    "الحد الأدنى محدّد": "Minimum set",
+    "الحد الأدنى غير محدّد": "Minimum not set",
+    "بدايات الفصول محدّدة": "Term starts set",
+    "بدايات الفصول غير محدّدة": "Term starts not set",
+    "أهداف خطة التطوير": "Improvement plan targets",
+    "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)": "The subject's section of the SEF and department targets in the SDP",
+    "الاستبيان": "Survey",
+    "المجيبون": "Respondents",
+    "معايرة تصحيح الاختبارات والأعمال الصفية": "Moderation of tests and classwork marking"
   };
   const ORD_EN = { "الأول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4, "الخامس": 5, "السادس": 6, "السابع": 7, "الثامن": 8, "التاسع": 9, "العاشر": 10, "الحادي عشر": 11, "الثاني عشر": 12 };
   const EN_RX = [
@@ -8776,11 +9398,31 @@ window.HiraArcade = (function () {
     [/^الجزء (\S+)$/, (m, x) => `Part ${x === "الأول" ? 1 : 2}`],
     [/^أهلًا (.*)$/, (m, n) => `Welcome ${n}`],
     [/^· (.+)$/, (m, x) => EN[x] ? "· " + EN[x] : null],
+    [/^متأخر (\d+) (?:دروس|درسًا)$/, (m, n) => `${n} lessons behind`],
+    [/^(.+?بـ)\s*([\d.]+)( درجة)?$/, (m, x, n, d) => { const r = trAny(x); return r ? `${r} ${n}${d ? " marks" : ""}` : null; }],
+    [/^(.+?) (\d+) من (\d+)$/, (m, x, a, b) => { const r = trAny(x); return r ? `${r} ${a} of ${b}` : null; }],
+    // generic composites (HoD toolkit etc.): each part is translated through trAny
+    [/^([^\u0600-\u06FFA-Za-z0-9«"(﴿]+)(.+)$/, (m, a, x) => { const r = trAny(x); return r ? a + r : null; }],
+    [/^(.+?)([.؟?!…]+)$/, (m, x, p) => { const r = trAny(x); return r ? r + p.replace(/؟/g, "?") : null; }],
+    [/^(\d+)\.\s+(.+)$/, (m, n, x) => { const r = trAny(x); return r ? n + ". " + r : null; }],
+    [/^(.+?) · (.+)$/, (m) => { const ps = m.split(" · "), rs = ps.map((p) => trAny(p)); return rs.some(Boolean) ? ps.map((p, i) => rs[i] || p).join(" · ") : null; }],
+    [/^([^:]{2,80}?):\s*(.+)$/, (m, l, v) => { const r = trAny(l), vs = v.split("، "), vt = vs.map((x) => trAny(x)); if (!r && !vt.some(Boolean)) return null; return (r || l) + ": " + vs.map((x, i) => vt[i] || x).join(r ? ", " : "، "); }],
+    [/^(.+?)\s*\((\d+)\)$/, (m, x, n) => { const r = trAny(x); return r ? `${r} (${n})` : null; }],
+    [/^(.+?)\s*\((.+)\)$/, (m, x, y) => { const r = trAny(x), q = y.split("، ").map((z) => trAny(z) || z).join(", "); return r || q !== y ? `${r || x} (${q})` : null; }],
+    [/^(.+?)\s+(\d+(?:[.,]\d+)?%?)$/, (m, x, n) => { const r = trAny(x); return r ? `${r} ${n}` : null; }],
+    [/^(\d+(?:[.,]\d+)?%?)\s*(.+)$/, (m, n, x) => { const r = trAny(x); return r ? `${n} ${r}` : null; }],
     [/^\(?(\d+)\)?$/, null]
   ];
+  let _trD = 0;
+  function trAny(t) {
+    t = (t || "").trim(); if (!t) return null; if (!/[\u0600-\u06FF]/.test(t)) return t;
+    if (Object.prototype.hasOwnProperty.call(EN, t)) return EN[t];
+    if (_trD > 4) return null; _trD++;
+    try { for (const [rx, fn] of EN_RX) { if (!fn) continue; const m = t.match(rx); if (m) { const r = fn(...m); if (r) return r; } } return null; } finally { _trD--; }
+  }
   const HERO_EN_P = "To every teacher seeking excellence and professionalism to save preparation and follow-up time, and every parent keen to follow their children's progress closely: Hiraa offers complete learning content for Islamic Education, Arabic and Social Studies from Grade 1 to Grade 12.";
   const trEN = (m) => { if (LANG !== "en" || typeof m !== "string" || !/[\u0600-\u06FF]/.test(m)) return m; const t = m.trim(); if (Object.prototype.hasOwnProperty.call(EN, t)) return EN[t];
-    let best = ""; for (const k in EN) { if (k.length > best.length && k.length > 4 && t.startsWith(k)) best = k; } return best ? EN[best] + t.slice(best.length) : m; };
+    let best = ""; for (const k in EN) { if (k.length > best.length && k.length > 4 && t.startsWith(k)) best = k; } if (best) return EN[best] + t.slice(best.length); return trAny(t) || m; };
   { const _c = window.confirm.bind(window), _p = window.prompt.bind(window); window.confirm = (m) => _c(trEN(m)); window.prompt = (m, d) => _p(trEN(m), d); }
   function translateTree(root) {
     if (LANG !== "en" || !root) return;
@@ -8796,7 +9438,7 @@ window.HiraArcade = (function () {
       if (n.parentElement && n.parentElement.closest("script, style, textarea, .no-tr, [lang='ar-content']")) return;
       const t = n.nodeValue.trim(); if (!t || !/[\u0600-\u06FF]/.test(t)) return;
       if (Object.prototype.hasOwnProperty.call(EN, t)) { n.nodeValue = n.nodeValue.replace(t, EN[t]); return; }
-      for (const [rx, fn] of EN_RX) { const m = t.match(rx); if (m && fn) { const r = fn(...m); if (r) { n.nodeValue = n.nodeValue.replace(t, r); return; } } }
+      const r = trAny(t); if (r && r !== t) n.nodeValue = n.nodeValue.replace(t, r);
     });
     root.querySelectorAll("[placeholder]").forEach((el) => { const v = el.getAttribute("placeholder"); if (EN[v]) el.setAttribute("placeholder", EN[v]); });
   }
@@ -19162,6 +19804,30 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (!state.session) { location.hash = "#/login"; return; }
     if (!isStudent()) { h('<div class="wrap loading">الاختبار للطلاب. يمكن للمعلم معاينة النتائج من صفحة «فصولي».</div>'); return; }
     loading();
+    // Islamic Education benchmark: check the microphone before the clock starts (the recitation is recorded inside the test)
+    if (!localStorage.getItem("hira-mic-" + id)) {
+      const { data: a0 } = await sb.from("assessments").select("kind, subject_id, track").eq("id", id).maybeSingle();
+      if (a0 && a0.kind === "benchmark" && a0.subject_id === 1) {
+        const { data: st0 } = await sb.from("attempts").select("id").eq("assessment_id", id).eq("student_id", state.session.user.id).limit(1);
+        if (!(st0 || []).length) {
+          const enM = LANG === "en" || a0.track === "non_native", TM = (x, y) => (enM ? y : x);
+          await new Promise((go) => {
+            h(`<section class="section"><div class="wrap form-card mic-gate" ${enM ? 'dir="ltr"' : ""} style="max-width:620px">
+              <h1>🎧 ${TM("قبل أن يبدأ الوقت", "Before the clock starts")}</h1>
+              <p>${TM("في آخر الاختبار تسجّل تلاوتك بصوتك. تأكد الآن أن الميكروفون والسماعة يعملان: اضغط الدائرة، وقل «بسم الله الرحمن الرحيم»، ثم استمع.", "At the end of the test you record your recitation. Check now that your microphone and headphones work: press the circle, say «Bismillah ir-Rahman ir-Raheem», then listen.")}</p>
+              <div id="micBox"></div>
+              <p class="mic-st muted" id="micSt"></p>
+              <div class="row-actions"><button class="btn btn-dawn" id="micGo">${TM("ابدأ الاختبار", "Start the test")}</button></div>
+              <p class="muted small">${TM("يبدأ الوقت عند الضغط على «ابدأ الاختبار». إن لم يعمل الميكروفون فأخبر معلمك، وتستطيع أداء الجزء المكتوب الآن وتسجيل التلاوة لاحقًا.", "The clock starts when you press «Start the test». If the microphone does not work, tell your teacher; you can do the written part now and record the recitation later.")}</p>
+            </div></section>`);
+            mkRecorder(document.getElementById("micBox"), TM, null, { test: true,
+              onOk: () => { document.getElementById("micSt").textContent = "✓ " + TM("الميكروفون يعمل.", "The microphone works."); },
+              onFail: () => { document.getElementById("micSt").textContent = "⚠ " + TM("لم يعمل الميكروفون. أخبر معلمك.", "The microphone did not work. Tell your teacher."); } });
+            document.getElementById("micGo").onclick = () => { try { localStorage.setItem("hira-mic-" + id, "1"); } catch (e) {} loading(); go(); };
+          });
+        }
+      }
+    }
     const { data: att, error } = await sb.rpc("start_attempt", { p_assessment: id });
     if (error) {
       if (/already taken/.test(error.message)) { location.hash = "#/result/" + id; return; }
@@ -19234,19 +19900,20 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         if (st.draft && typeof st.draft === "object") answers = { ...answers, ...st.draft };
         if (st.deadline_at) { xam.deadline = new Date(st.deadline_at).getTime(); xam.off = new Date(st.now).getTime() - Date.now(); }
       }
-      delete answers.__recite;
+      ["__recite", "__tilawa", "__hifz"].forEach((k) => { delete answers[k]; });
       // anything answered offline before a reload goes to the server
       Object.keys(answers).forEach((k) => { if (!st || !st.draft || JSON.stringify(st.draft[k]) !== JSON.stringify(answers[k])) xam.pending.add(k); });
       // Islamic Education: the recitation is part of the same sitting, in its own «Recitation & Tajweed» tab (teacher-marked out of 20)
       delete answers.__recite;
+      ["__recite", "__tilawa", "__hifz"].forEach((k) => { delete answers[k]; });
       if (a.subject_id === 1) {
         const { data: rr, error: re } = await sb.rpc("bench_recite_start", { p_form: id });
         if (!re && rr && rr.surah) {
-          const enR = LANG === "en" || a.track === "non_native", sn = TD_SURAHS[rr.surah - 1] || rr.surah;
-          xam.recite = rr; xam.secOf.__recite = 99;
+          const enR = LANG === "en" || a.track === "non_native";
+          const [t1, t2] = await Promise.all([ayahsOf(rr.surah, rr.a1, rr.a2), rr.h_surah ? ayahsOf(rr.h_surah, rr.h_a1, rr.h_a2) : Promise.resolve([])]);
+          xam.recite = rr; xam.ayat = { tilawa: t1, hifz: t2, one: [] };
           xam.secs.push({ id: 99, name: enR ? "Recitation & Tajweed" : "التلاوة والتجويد" });
-          qs.push({ id: "__recite", qtype: "recite", stem_ar: `اتلُ من حفظك الآيات (${rr.a1}–${rr.a2}) من سورة ${sn}، مراعيًا أحكام التلاوة الصحيحة.`, stem_en: `Recite from memory verses ${rr.a1}–${rr.a2} of Surah ${sn}, applying the rules of tajweed.` });
-          if (rr.submitted_at) answers.__recite = "sent";
+          reciteItems(rr, enR).forEach((it) => { xam.secOf[it.id] = 99; qs.push({ ...it, qtype: "recite" }); if (it.sent) answers[it.id] = "sent"; });
         }
       }
     }
@@ -19301,47 +19968,24 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       if (xam.pending.size) setTimeout(flush, 300);
     }
     const RUB = [["s_hifz", "إتقان الحفظ", "Memorisation", 10], ["s_tajweed", "أحكام التجويد", "Tajweed", 6], ["s_fluency", "الطلاقة وسلامة المخارج", "Fluency & articulation", 4]];
-    const recSt = { blob: null, rec: null, stream: null, t0: 0, tmr: null, sending: false };
-    const reciteCard = () => { const r = xam.recite || {}, sent = answers.__recite === "sent";
+    const reciteCard = (q) => { const r = xam.recite || {}, sent = answers[q.id] === "sent", ay = (xam.ayat || {})[q.part] || [];
+      const sur = q.part === "hifz" ? r.h_surah : r.surah, from = q.part === "hifz" ? r.h_a1 : r.a1, to = q.part === "hifz" ? r.h_a2 : r.a2;
+      const crit = q.part === "tilawa" ? RUB.filter((x) => x[0] !== "s_hifz") : q.part === "hifz" ? RUB.filter((x) => x[0] === "s_hifz") : RUB;
       return `<div class="x-recite">
-        <div class="brr-passage"><span>${T("مقطعك", "Your passage")}</span><strong>${T("سورة", "Surah")} ${esc(TD_SURAHS[r.surah - 1] || "")}</strong><b>${T("من الآية", "Verses")} ${r.a1} ${T("إلى الآية", "to")} ${r.a2}</b></div>
+        <div class="brr-passage"><span>${q.part === "tilawa" ? T("اقرأ بالنظر", "Read from the text") : T("من حفظك", "From memory")}</span><strong>${T("سورة", "Surah")} ${esc(TD_SURAHS[sur - 1] || "")}</strong><b>${T("من الآية", "Verses")} ${from} ${T("إلى الآية", "to")} ${to}</b></div>
+        ${q.part === "tilawa" ? ayahsHtml(ay) : q.part === "hifz" && ay.length ? `<div class="rc-open"><span>${T("أكمل من قوله تعالى:", "Continue from:")}</span><div class="rc-ayat" dir="rtl" lang="ar">﴿${esc(openWords(ay))} …﴾</div></div>` : ""}
         ${sent ? `<p class="pill ok">✓ ${T("أُرسل تسجيلك. يمكنك إعادة التسجيل قبل إرسال الاختبار.", "Your recording was sent. You may re-record before submitting the test.")}</p>` : ""}
-        <div class="rec-ctrl"><button class="rec-btn" id="xRec" aria-label="${T("سجّل إجابتك", "Record your answer")}"><span></span></button><span class="rec-time" id="xRecT">🎙️ ${T("سجّل إجابتك", "Record your answer")}</span></div>
-        <p class="muted small">${T("اضغط الدائرة وابدأ بالاستعاذة والبسملة، واقرأ من حفظك دون النظر في المصحف، ثم اضغطها مرة أخرى حين تنتهي.", "Press the circle, begin with the isti'adhah and basmalah, recite from memory, then press it again when you finish.")}</p>
-        <audio id="xRecPlay" controls hidden></audio>
-        <div class="rec-actions" id="xRecActs" hidden><button class="btn btn-primary" id="xRecSend">${T("اعتمد التسجيل", "Use this recording")}</button><button class="btn btn-ghost" id="xRecAgain">${T("سجّل من جديد", "Record again")}</button></div>
-        <details class="brr-rubric"><summary>📋 ${T("كيف يُقيَّم؟ (20 درجة يمنحها معلمك)", "How is it marked? (20 marks, by your teacher)")}</summary><ul>${RUB.map(([, ar, e, mx]) => `<li>${T(ar, e)}: ${mx}</li>`).join("")}</ul></details>
+        <div class="x-rec" id="xRecBox"></div>
+        <p class="muted small">${q.part === "tilawa" ? T("اقرأ من النص بتأنٍّ، وابدأ بالاستعاذة والبسملة.", "Read carefully from the text, beginning with the isti'adhah and basmalah.") : T("اقرأ من حفظك دون النظر في المصحف، وابدأ بالاستعاذة والبسملة.", "Recite from memory without looking at the Mushaf, beginning with the isti'adhah and basmalah.")}</p>
+        <details class="brr-rubric"><summary>📋 ${T("كيف يُقيَّم؟ (يمنح الدرجة معلمك)", "How is it marked? (by your teacher)")}</summary><ul>${crit.map(([, ar, e, mx]) => `<li>${T(ar, e)}: ${mx}</li>`).join("")}</ul></details>
       </div>`; };
-    const wireRecite = () => {
-      const btn = document.getElementById("xRec"); if (!btn) return;
-      const tEl = document.getElementById("xRecT"), play = document.getElementById("xRecPlay"), acts = document.getElementById("xRecActs");
-      const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
-      const stop = () => { if (recSt.rec && recSt.rec.state === "recording") recSt.rec.stop(); clearInterval(recSt.tmr); btn.classList.remove("on"); if (recSt.stream) recSt.stream.getTracks().forEach((t) => t.stop()); };
-      btn.onclick = async () => {
-        if (recSt.rec && recSt.rec.state === "recording") { stop(); return; }
-        if (!window.MediaRecorder || !navigator.mediaDevices) { toast(T("المتصفح لا يدعم التسجيل الصوتي، أخبر معلمك", "This browser cannot record; tell your teacher")); return; }
-        try { recSt.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(T("اسمح للموقع باستخدام الميكروفون", "Please allow the microphone")); return; }
-        const chunks = []; recSt.rec = mime ? new MediaRecorder(recSt.stream, { mimeType: mime }) : new MediaRecorder(recSt.stream);
-        recSt.rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-        recSt.rec.onstop = () => { recSt.blob = new Blob(chunks, { type: recSt.rec.mimeType || "audio/webm" }); play.src = URL.createObjectURL(recSt.blob); play.hidden = false; acts.hidden = false; };
-        recSt.rec.start(); btn.classList.add("on"); play.hidden = true; acts.hidden = true; recSt.t0 = Date.now();
-        recSt.tmr = setInterval(() => { const s2 = Math.floor((Date.now() - recSt.t0) / 1000); tEl.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (s2 >= 480) stop(); }, 250);
-      };
-      document.getElementById("xRecAgain").onclick = () => { recSt.blob = null; play.hidden = true; acts.hidden = true; tEl.textContent = "🎙️ " + T("سجّل إجابتك", "Record your answer"); };
-      document.getElementById("xRecSend").onclick = async (e) => {
-        if (!recSt.blob || recSt.sending) return; recSt.sending = true; e.target.disabled = true;
-        const ext = (recSt.blob.type.includes("mp4") || recSt.blob.type.includes("aac")) ? "m4a" : "webm", path = `${state.session.user.id}/${id}.${ext}`;
-        const up = await sb.storage.from("bench-audio").upload(path, recSt.blob, { contentType: recSt.blob.type.split(";")[0], upsert: true });
-        const e2 = up.error || (await sb.rpc("bench_recite_submit", { p_form: id, p_path: path })).error;
-        recSt.sending = false;
-        if (e2) { toast(T("تعذّر رفع التسجيل، حاول مرة أخرى", "Upload failed, please try again")); e.target.disabled = false; return; }
-        answers.__recite = "sent"; recSt.blob = null; toast(T("أُرسل تسجيلك ✓", "Recording sent ✓")); draw();
-      };
-    };
+    const wireRecite = (q) => mkRecorder(document.getElementById("xRecBox"), T, async (blob) => {
+      const err = await uploadRecite(id, q.part, blob); if (err) return err;
+      answers[q.id] = "sent"; toast(T("أُرسل تسجيلك ✓", "Recording sent ✓")); draw(); return null; });
     const draw = () => {
       const q = qs[i];
       const answered = Object.keys(answers).length;
-      h(`<section class="test-wrap"><div class="wrap test-inner">
+      h(`<section class="test-wrap" ${xam.on ? "data-no-tilawa" : ""}><div class="wrap test-inner">
         <div class="test-top" ${nn ? 'dir="ltr"' : ""}><strong>${esc(tTitle(a))}</strong><span>${nn ? `${answered} of ${qs.length} answered` : `${answered} من ${qs.length} أُجيب`}</span>
           ${xam.on ? `${xam.deadline ? `<span id="xTime" class="x-time">⏱ ${mmss(left())}</span>` : ""}<span id="xSave" class="x-save ok"></span>` : ""}</div>
         ${xam.on && xam.secs.length > 1 ? `<div class="x-tabs" role="tablist" ${nn ? 'dir="ltr"' : ""}>${xam.secs.map((sc) => { const mine = qs.filter((x) => xam.secOf[x.id] === sc.id), ok = mine.filter((x) => qAnswered(x, answers[x.id])).length;
@@ -19351,7 +19995,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         ${stimHtml(q)}
         <div class="q-stem-row" ${nn ? 'dir="ltr"' : ""}><button class="speak-btn" data-say="stem" aria-label="${nn ? "Read aloud" : "استمع للسؤال"}">${spk}</button>
           <h1 class="q-stem">${emphNeg(esc(nn && q.stem_en ? q.stem_en : q.stem_ar))}</h1></div>
-        ${q.qtype === "recite" ? reciteCard() : qTypeBody(q, answers, nn, spk)}
+        ${q.qtype === "recite" ? reciteCard(q) : qTypeBody(q, answers, nn, spk)}
         <div class="test-nav">
           <button class="btn btn-ghost" id="prevQ" ${i === 0 ? "disabled" : ""}>${nn ? "Previous" : "السابق"}</button>
           ${i < qs.length - 1 ? `<button class="btn btn-primary" id="nextQ">${nn ? "Next" : "التالي"}</button>` : `<button class="btn btn-dawn" id="finish">${nn ? "Finish the test" : "إنهاء الاختبار"}</button>`}
@@ -19366,7 +20010,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         else speak(q.opts[Number(k)].text, sayLang);
       });
       if (a && a.year_group <= 2 && draw._started) setTimeout(() => speak(nn && q.stem_en ? q.stem_en : q.stem_ar, sayLang, q.audio_url), 250);
-      if (q.qtype === "recite") wireRecite(); else qTypeWire(q, answers, () => persist(q.id), draw);
+      if (q.qtype === "recite") wireRecite(q); else qTypeWire(q, answers, () => persist(q.id), draw);
       main.querySelectorAll("[data-opt]").forEach((b) => b.onclick = () => {
         draw._started = true;
         answers[q.id] = b.dataset.opt; persist(q.id);
@@ -19390,7 +20034,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           return;
         }
         if (miss.length && !confirm(nn ? `You have not answered ${miss.length} question(s). Finish anyway?` : `لم تجب عن ${miss.length} من الأسئلة. هل تريد إنهاء الاختبار؟`)) return;
-        if (xam.on && xam.recite && answers.__recite !== "sent" && !confirm(T("لم ترسل تسجيل التلاوة بعد. تستطيع تسجيله لاحقًا من «🎙️ التسميع» ما دامت نافذة الاختبار مفتوحة. أترسل الجزء المكتوب الآن؟", "You have not sent your recitation yet. You can record it later from «🎙️ Recitation» while the window is open. Submit the written part now?"))) { const k = qs.findIndex((x) => x.qtype === "recite"); if (k >= 0) { i = k; draw(); } return; }
+        if (xam.on && qs.some((x) => x.qtype === "recite" && answers[x.id] !== "sent") && !confirm(T("لم ترسل كل تسجيلات التلاوة بعد. تستطيع تسجيلها لاحقًا من «🎙️ التسميع» ما دامت نافذة الاختبار مفتوحة. أترسل الجزء المكتوب الآن؟", "You have not sent all your recitation recordings. You can record them later from «🎙️ Recitation» while the window is open. Submit the written part now?"))) { const k = qs.findIndex((x) => x.qtype === "recite" && answers[x.id] !== "sent"); if (k >= 0) { i = k; draw(); } return; }
         if (xam.on && !confirm(T("هل أنت متأكد من إرسال الاختبار؟ لا يمكن تعديل الإجابات بعده.", "Submit the test now? You cannot change your answers afterwards."))) return;
         fn.disabled = true;
         await flush();
@@ -20971,6 +21615,49 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     Object.keys(m).forEach((q) => { if (cnt[m[q]] < 3) delete m[q]; });
     return m;
   }
+  /* ---- benchmark recitation (shared by the test page and the recitation page) ----
+     grades 3-12: two parts — «تلاوة بالنظر» (text shown; tajweed 6 + fluency 4) and «من الحفظ» (continue from the opening words; memorisation 10)
+     grades 1-2: one memorised passage marked on all three criteria */
+  const arNum = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  async function ayahsOf(s, a1, a2) { if (!s) return []; const { data } = await sb.from("quran_ayahs").select("ayah, text_ar").eq("surah", s).gte("ayah", a1).lte("ayah", a2).order("ayah"); return data || []; }
+  const ayahsHtml = (list) => `<div class="rc-ayat" dir="rtl" lang="ar" data-no-tilawa>${list.map((x) => `${esc(x.text_ar)} <span class="rc-n">﴿${arNum(x.ayah)}﴾</span>`).join(" ")}</div>`;
+  const openWords = (list, n = 4) => { const w = []; for (const x of list) { for (const t of String(x.text_ar).split(/\s+/)) { if (w.length < n) w.push(t); } if (w.length >= n) break; } return w.join(" "); };
+  const reciteItems = (r, en) => { const T = (a, b) => (en ? b : a), sn = (s) => TD_SURAHS[s - 1] || s;
+    if (!r || !r.surah) return [];
+    if (!r.h_surah) return [{ id: "__recite", part: "one", sent: !!r.submitted_at, stem_ar: `اتلُ من حفظك الآيات (${r.a1}–${r.a2}) من سورة ${sn(r.surah)}، مراعيًا أحكام التلاوة الصحيحة.`, stem_en: `Recite from memory verses ${r.a1}–${r.a2} of Surah ${sn(r.surah)}, applying the rules of tajweed.` }];
+    return [{ id: "__tilawa", part: "tilawa", sent: !!r.submitted_at, stem_ar: `اقرأ الآيات (${r.a1}–${r.a2}) من سورة ${sn(r.surah)} من النص أمامك، مراعيًا أحكام التجويد.`, stem_en: `Read verses ${r.a1}–${r.a2} of Surah ${sn(r.surah)} from the text, applying the rules of tajweed.` },
+      { id: "__hifz", part: "hifz", sent: !!r.h_submitted_at, stem_ar: `أكمل من حفظك من أول الآية ${r.h_a1} إلى آخر الآية ${r.h_a2} من سورة ${sn(r.h_surah)}.`, stem_en: `Continue from memory, from verse ${r.h_a1} to the end of verse ${r.h_a2} of Surah ${sn(r.h_surah)}.` }]; };
+  async function uploadRecite(formId, part, blob) {
+    const ext = (blob.type.includes("mp4") || blob.type.includes("aac")) ? "m4a" : "webm", path = `${state.session.user.id}/${formId}${part === "hifz" ? "-h" : ""}.${ext}`;
+    const up = await sb.storage.from("bench-audio").upload(path, blob, { contentType: blob.type.split(";")[0], upsert: true });
+    if (up.error) return up.error.message;
+    const { error } = await sb.rpc("bench_recite_submit", { p_form: formId, p_path: path, p_part: part === "hifz" ? "hifz" : "tilawa" });
+    return error ? error.message : null; }
+  // a record → listen → send widget; opts.test = a 3-second microphone check
+  function mkRecorder(box, T, onSend, opts = {}) {
+    if (!box) return;
+    const label = opts.test ? T("اختبر الميكروفون", "Test the microphone") : T("سجّل إجابتك", "Record your answer");
+    box.innerHTML = `<div class="rec-ctrl"><button type="button" class="rec-btn" aria-label="${label}"><span></span></button><span class="rec-time">${opts.test ? "🎧" : "🎙️"} ${label}</span></div>
+      <audio controls hidden></audio><div class="rec-actions" hidden>${opts.test ? `<span class="muted">${T("هل تسمع صوتك بوضوح؟", "Can you hear yourself clearly?")}</span>` : `<button type="button" class="btn btn-primary" data-r="send">${T("اعتمد التسجيل", "Use this recording")}</button>`}<button type="button" class="btn btn-ghost" data-r="again">${opts.test ? T("أعد التجربة", "Try again") : T("سجّل من جديد", "Record again")}</button></div>`;
+    const btn = box.querySelector(".rec-btn"), tEl = box.querySelector(".rec-time"), play = box.querySelector("audio"), acts = box.querySelector(".rec-actions");
+    const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    let rec = null, stream = null, blob = null, tmr = null, t0 = 0, sending = false;
+    const stop = () => { if (rec && rec.state === "recording") rec.stop(); clearInterval(tmr); btn.classList.remove("on"); if (stream) stream.getTracks().forEach((t) => t.stop()); };
+    btn.onclick = async () => {
+      if (rec && rec.state === "recording") { stop(); return; }
+      if (!window.MediaRecorder || !navigator.mediaDevices) { toast(T("المتصفح لا يدعم التسجيل الصوتي، أخبر معلمك", "This browser cannot record; tell your teacher")); if (opts.onFail) opts.onFail(); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(T("اسمح للموقع باستخدام الميكروفون من رمز القفل بجانب العنوان", "Allow the microphone from the lock icon next to the address")); if (opts.onFail) opts.onFail(); return; }
+      const chunks = []; rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); play.src = URL.createObjectURL(blob); play.hidden = false; acts.hidden = false; if (opts.test) { play.play().catch(() => {}); if (opts.onOk) opts.onOk(); } };
+      rec.start(); btn.classList.add("on"); play.hidden = true; acts.hidden = true; t0 = Date.now();
+      const max = opts.test ? 3 : (opts.max || 480);
+      tmr = setInterval(() => { const s2 = Math.floor((Date.now() - t0) / 1000); tEl.textContent = `${Math.floor(s2 / 60)}:${String(s2 % 60).padStart(2, "0")}`; if (s2 >= max) stop(); }, 250);
+    };
+    acts.querySelector('[data-r="again"]').onclick = () => { blob = null; play.hidden = true; acts.hidden = true; tEl.textContent = (opts.test ? "🎧 " : "🎙️ ") + label; };
+    const sb2 = acts.querySelector('[data-r="send"]');
+    if (sb2) sb2.onclick = async () => { if (!blob || sending) return; sending = true; sb2.disabled = true; const err = await onSend(blob); sending = false; if (err) { toast(T("تعذّر رفع التسجيل، حاول مرة أخرى", "Upload failed, please try again")); sb2.disabled = false; } };
+  }
   const RUBRIC = [["s_hifz", "إتقان الحفظ", "Memorisation accuracy", 10, "لا أخطاء = 10 · خطأ واحد = 8 · خطآن أو ثلاثة = 6 · أكثر = 4 أو أقل · لم يحفظ = 0"], ["s_tajweed", "أحكام التجويد", "Tajweed rules", 6, "تطبيق أحكام الصف (المدود، النون والميم الساكنتان، القلقلة…)"], ["s_fluency", "الطلاقة وسلامة المخارج", "Fluency & articulation", 4, "تلاوة متصلة بلا تردد، وحروف من مخارجها"]];
 
   async function benchReciteAppend(formId, params, isClass) {
@@ -20983,9 +21670,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const { data: at } = await sb.from("attempts").select("score, max_score").eq("assessment_id", formId).eq("student_id", sid).not("submitted_at", "is", null).limit(1);
       const w = at && at[0] ? Math.round((at[0].score / at[0].max_score) * 100) : null;
       const rp = r && r.marked_at ? Math.round(r.total * 5) : null;
-      box.innerHTML = `<h2>🎙️ ${CT("التسميع والنتيجة المركّبة", "Recitation & combined score")}</h2>
-        ${r ? `<p>${CT("المقطع", "Passage")}: ${CT("سورة", "Surah")} ${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2})</p>` : ""}
-        ${rp != null ? `<div class="kpis"><div><b>${r.total}/20</b><span>${CT("التسميع", "Recitation")}</span></div>${RUBRIC.map(([k, ar, e, mx]) => `<div><b>${r[k]}/${mx}</b><span>${CT(ar, e)}</span></div>`).join("")}${w != null ? `<div><b>${Math.round(w * 0.8 + rp * 0.2)}%</b><span>${CT("النتيجة المركّبة (80% مكتوب + 20% تسميع)", "Combined (80% written + 20% recitation)")}</span></div>` : ""}</div>${r.note ? `<p>💬 ${esc(r.note)}</p>` : ""}`
+      box.innerHTML = `<h2>🎙️ ${CT("التلاوة والدرجة من 100", "Recitation & score out of 100")}</h2>
+        ${r ? `<p>${r.h_surah ? `📖 ${CT("بالنظر", "Reading")}: ${CT("سورة", "Surah")} ${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2}) · 🧠 ${CT("من الحفظ", "Memory")}: ${esc(TD_SURAHS[r.h_surah - 1])} (${r.h_a1}–${r.h_a2})` : `${CT("المقطع", "Passage")}: ${CT("سورة", "Surah")} ${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2})`}</p>` : ""}
+        ${rp != null ? `<div class="kpis"><div><b>${r.total}/20</b><span>${CT("التسميع", "Recitation")}</span></div>${RUBRIC.map(([k, ar, e, mx]) => `<div><b>${r[k]}/${mx}</b><span>${CT(ar, e)}</span></div>`).join("")}${w != null ? `<div class="kpi-100"><b>${Math.round(w * 0.8 + rp * 0.2)}<small>/100</small></b><span>${CT(`الدرجة من 100: المكتوب ${Math.round(w * 0.8)}/80 + التلاوة ${r.total}/20`, `Score out of 100: written ${Math.round(w * 0.8)}/80 + recitation ${r.total}/20`)}</span></div>` : ""}</div>${r.note ? `<p>💬 ${esc(r.note)}</p>` : ""}`
           : `<p class="muted">${r && r.submitted_at ? CT("التسميع مُرسل وبانتظار تقييم المعلم.", "Recitation sent, awaiting the teacher's mark.") : CT("لم يُسجَّل التسميع بعد.", "Recitation not recorded yet.")}</p>`}`;
       wrap.appendChild(box); return;
     }
@@ -20993,18 +21680,18 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const [{ data: cs }, { data: rs }] = await Promise.all([sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id", clsId), sb.from("bench_recitations").select("*").eq("assessment_id", formId)]);
     const R = new Map((rs || []).map((r) => [r.student_id, r]));
     const S = (cs || []).map((x) => ({ id: x.student_id, name: x.profiles ? x.profiles.full_name_ar : "" })).sort((x, y) => x.name.localeCompare(y.name, "ar"));
-    const urls = {}; await Promise.all([...R.values()].filter((r) => r.audio_path).map(async (r) => { const { data } = await sb.storage.from("bench-audio").createSignedUrl(r.audio_path, 3600); if (data) urls[r.student_id] = data.signedUrl; }));
+    const urls = {}, hurls = {}; await Promise.all([...R.values()].flatMap((r) => [[r.audio_path, urls], [r.h_audio_path, hurls]].filter(([pth]) => pth).map(async ([pth, M]) => { const { data } = await sb.storage.from("bench-audio").createSignedUrl(pth, 3600); if (data) M[r.student_id] = data.signedUrl; })));
     const marked = [...R.values()].filter((r) => r.marked_at && S.some((s) => s.id === r.student_id));
     const avg = marked.length ? Math.round((marked.reduce((x, r) => x + r.total, 0) / marked.length) * 5) : null;
-    box.innerHTML = `<h2>🎙️ التسميع</h2><p class="muted">يُعطى كل طالب مقطعًا عشوائيًّا من سور النافذة ويسجّله من حفظه. قيّم كل تسجيل من 20؛ يدخل التسميع بنسبة 20% في النتيجة المركّبة.</p>
+    box.innerHTML = `<h2>🎙️ التسميع</h2><p class="muted">يُعطى كل طالب مقاطع عشوائية من سور النافذة. من الصف الثالث: تسجيلان، «📖 بالنظر» تقيّم منه التجويد والطلاقة، و«🧠 من الحفظ» تقيّم منه إتقان الحفظ. وفي الصفين 1–2 تسجيل واحد من الحفظ. المجموع من 20، ويدخل بنسبة 20% في الدرجة من 100.</p>
       <div class="kpis"><div><b>${[...R.values()].filter((r) => r.submitted_at && S.some((s) => s.id === r.student_id)).length}/${S.length}</b><span>أرسلوا التسميع</span></div><div><b>${marked.length}</b><span>قُيّم</span></div><div><b>${avg != null ? avg + "%" : "—"}</b><span>متوسط التسميع</span></div></div>
       <details class="brr-rubric"><summary>📋 معايير التقييم</summary><ul>${RUBRIC.map(([k, ar, e, mx, d]) => `<li><b>${ar} (${mx})</b>: ${d}</li>`).join("")}</ul></details>
       <div class="table-wrap"><table class="admin-table brr-table"><thead><tr><th>الطالب</th><th>المقطع</th><th>التسجيل</th>${RUBRIC.map(([k, ar, e, mx]) => `<th>${ar}<br><small>/${mx}</small></th>`).join("")}<th>ملاحظة</th><th></th></tr></thead><tbody>
       ${S.map((s) => { const r = R.get(s.id);
         if (!r) return `<tr><td>${esc(s.name)}</td><td colspan="${RUBRIC.length + 4}" class="muted">لم يبدأ التسميع</td></tr>`;
-        return `<tr data-st="${s.id}"><td>${esc(s.name)}</td><td>${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2})</td><td>${urls[s.id] ? `<audio controls preload="none" src="${urls[s.id]}"></audio>` : '<span class="muted">لم يُرسل</span>'}</td>
-          ${RUBRIC.map(([k, ar, e, mx]) => `<td><input type="number" min="0" max="${mx}" class="brr-in" data-k="${k}" value="${r[k] != null ? r[k] : ""}" ${urls[s.id] ? "" : "disabled"}></td>`).join("")}
-          <td><input class="brr-note" value="${esc(r.note || "")}" ${urls[s.id] ? "" : "disabled"}></td><td>${urls[s.id] ? `<button class="btn btn-primary btn-small" data-save="${s.id}">${r.marked_at ? "تحديث" : "حفظ"}</button>` : ""}${r.marked_at ? ` <b>${r.total}/20</b>` : ""}</td></tr>`; }).join("")}
+        return `<tr data-st="${s.id}"><td>${esc(s.name)}</td><td>${r.h_surah ? `📖 ${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2})<br>🧠 ${esc(TD_SURAHS[r.h_surah - 1])} (${r.h_a1}–${r.h_a2})` : `${esc(TD_SURAHS[r.surah - 1])} (${r.a1}–${r.a2})`}</td><td class="brr-aud">${urls[s.id] ? `${r.h_surah ? "<small>📖 بالنظر</small>" : ""}<audio controls preload="none" src="${urls[s.id]}"></audio>` : `<span class="muted">${r.h_surah ? "📖 " : ""}لم يُرسل</span>`}${r.h_surah ? (hurls[s.id] ? `<small>🧠 من الحفظ</small><audio controls preload="none" src="${hurls[s.id]}"></audio>` : '<br><span class="muted">🧠 لم يُرسل</span>') : ""}</td>
+          ${RUBRIC.map(([k, ar, e, mx]) => `<td><input type="number" min="0" max="${mx}" class="brr-in" data-k="${k}" value="${r[k] != null ? r[k] : ""}" ${urls[s.id] || hurls[s.id] ? "" : "disabled"}></td>`).join("")}
+          <td><input class="brr-note" value="${esc(r.note || "")}" ${urls[s.id] || hurls[s.id] ? "" : "disabled"}></td><td>${urls[s.id] || hurls[s.id] ? `<button class="btn btn-primary btn-small" data-save="${s.id}">${r.marked_at ? "تحديث" : "حفظ"}</button>` : ""}${r.marked_at ? ` <b>${r.total}/20</b>` : ""}</td></tr>`; }).join("")}
       </tbody></table></div>`;
     wrap.appendChild(box);
     box.querySelectorAll("[data-save]").forEach((b) => b.onclick = async () => { const tr = b.closest("tr"), v = {}; let bad = false;
@@ -21201,50 +21888,30 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const en = state.myTrack === "non_native" || LANG === "en", T2 = (ar, e) => (en ? e : ar);
     const { data: r, error } = await sb.rpc("bench_recite_start", { p_form: formId });
     if (error) { h(`<div class="wrap loading">${/locked/.test(error.message) ? T2("لم يفتح معلمك الاختبار لفصلك بعد.", "Your teacher has not opened the test for your class yet.") : /window/.test(error.message) ? T2("نافذة الاختبار مغلقة.", "The test window is closed.") : /passage/.test(error.message) ? T2("لا توجد سور مقررة للتسميع في هذا الاختبار.", "No recitation passage for this test.") : T2("تعذّر فتح التسميع.", "Could not open the recitation.")} <a href="#/benchmarks">${T2("رجوع", "Back")}</a></div>`); return; }
-    const sName = TD_SURAHS[r.surah - 1];
-    const { data: first } = await sb.from("quran_ayahs").select("text_ar").eq("surah", r.surah).eq("ayah", r.a1).maybeSingle();
-    const hint = first ? first.text_ar.split(" ").slice(0, 3).join(" ") : "";
-    let audio = "";
-    if (r.audio_path) { const { data: su } = await sb.storage.from("bench-audio").createSignedUrl(r.audio_path, 3600); audio = su ? su.signedUrl : ""; }
+    const items = reciteItems(r, en);
+    const [t1, t2] = await Promise.all([ayahsOf(r.surah, r.a1, r.a2), r.h_surah ? ayahsOf(r.h_surah, r.h_a1, r.h_a2) : Promise.resolve([])]);
+    const AY = { tilawa: t1, hifz: t2, one: t1 };
+    const urlOf = async (pth) => { if (!pth) return ""; const { data: su } = await sb.storage.from("bench-audio").createSignedUrl(pth, 3600); return su ? su.signedUrl : ""; };
+    const [u1, u2] = await Promise.all([urlOf(r.audio_path), urlOf(r.h_audio_path)]);
     const marked = !!r.marked_at;
-    h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks">${T2("الاختبارات المعيارية", "Benchmarks")}</a></div><h1>🎙️ ${T2("التسميع", "Recitation")}</h1>
-        <p>${T2("اقرأ المقطع التالي من حفظك دون النظر في المصحف، ثم أرسل التسجيل لمعلمك.", "Recite this passage from memory without looking at the Mushaf, then send the recording to your teacher.")}</p></div></section>
-      <section class="section"><div class="wrap" style="max-width:720px"><div class="br-recite">
-        <div class="brr-passage"><span>${T2("مقطعك", "Your passage")}</span><strong>${T2("سورة", "Surah")} ${esc(sName)}</strong><b>${T2("من الآية", "Verses")} ${r.a1} ${T2("إلى الآية", "to")} ${r.a2}</b></div>
-        ${!marked ? `<details class="brr-hint"><summary>💡 ${T2("أحتاج بداية المقطع", "I need the opening words")}</summary><p class="mq-ar" dir="rtl">${esc(hint)} …</p></details>` : ""}
-        ${marked ? `<div class="brr-score"><div class="score-big">${r.total}<small>/20</small></div>${RUBRIC.map(([k, ar, e, mx]) => `<div><span>${T2(ar, e)}</span><b>${r[k]}/${mx}</b></div>`).join("")}${r.note ? `<p>💬 ${esc(r.note)}</p>` : ""}</div>${audio ? `<audio controls src="${audio}"></audio>` : ""}`
-        : `${r.submitted_at ? `<p class="pill warn">⏳ ${T2("أرسلت تسجيلك، وهو بانتظار تقييم معلمك. يمكنك إعادة التسجيل حتى يقيّمه.", "Sent. Waiting for your teacher; you may re-record until it is marked.")}</p>${audio ? `<audio controls src="${audio}"></audio>` : ""}` : ""}
-          <div class="rec-ctrl"><button class="rec-btn" id="recBtn" aria-label="${T2("ابدأ التسجيل", "Record")}"><span></span></button><span class="rec-time" id="recTime">0:00</span></div>
-          <p class="muted small">${T2("اضغط الدائرة لتبدأ، واضغطها مرة أخرى حين تنتهي. ابدأ بالاستعاذة والبسملة.", "Press the circle to start and again when you finish. Begin with the isti'adhah and basmalah.")}</p>
-          <audio id="recPlay" controls hidden></audio><div class="rec-actions" id="recActions" hidden><button class="btn btn-primary" id="recSend">${T2("أرسل التسميع", "Send")}</button><button class="btn btn-ghost" id="recAgain">${T2("سجّل من جديد", "Record again")}</button></div>`}
-        <details class="brr-rubric"><summary>📋 ${T2("كيف يُقيَّم التسميع؟", "How is it marked?")}</summary><ul>${RUBRIC.map(([k, ar, e, mx, d]) => `<li><b>${T2(ar, e)} (${mx})</b>${en ? "" : ": " + d}</li>`).join("")}</ul></details>
-      </div></div></section>`);
+    const partHtml = (it) => { const ay = AY[it.part] || [], sent = it.part === "hifz" ? !!r.h_submitted_at : !!r.submitted_at, u = it.part === "hifz" ? u2 : u1;
+      return `<div class="br-recite rc-part" data-no-tilawa><h2>${it.part === "tilawa" ? "📖 " + T2("التلاوة بالنظر", "Reading from the text") : it.part === "hifz" ? "🧠 " + T2("من الحفظ", "From memory") : "🎙️ " + T2("التسميع", "Recitation")}</h2>
+        <p>${esc(en ? it.stem_en : it.stem_ar)}</p>
+        ${it.part === "tilawa" ? ayahsHtml(ay) : it.part === "hifz" && ay.length && !marked ? `<div class="rc-open"><span>${T2("أكمل من قوله تعالى:", "Continue from:")}</span><div class="rc-ayat" dir="rtl" lang="ar">﴿${esc(openWords(ay))} …﴾</div></div>` : it.part === "one" && ay.length && !marked ? `<details class="brr-hint"><summary>💡 ${T2("أحتاج بداية المقطع", "I need the opening words")}</summary><p class="mq-ar" dir="rtl">${esc(openWords(ay, 3))} …</p></details>` : ""}
+        ${sent && !marked ? `<p class="pill warn">⏳ ${T2("أرسلت تسجيلك، وهو بانتظار تقييم معلمك. يمكنك إعادة التسجيل حتى يقيّمه.", "Sent. Waiting for your teacher; you may re-record until it is marked.")}</p>` : ""}
+        ${u ? `<audio controls src="${u}"></audio>` : ""}
+        ${marked ? "" : `<div class="rc-rec" data-part="${it.part}"></div>`}</div>`; };
+    h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks">${T2("الاختبارات المعيارية", "Benchmarks")}</a></div><h1>🎙️ ${T2("التلاوة والتجويد", "Recitation & Tajweed")}</h1>
+        <p>${items.length > 1 ? T2("جزآن: تقرأ مقطعًا من النص أمامك، ثم تكمل مقطعًا آخر من حفظك. أرسل كل تسجيل لمعلمك.", "Two parts: read a passage from the text, then continue another passage from memory. Send each recording to your teacher.") : T2("اقرأ المقطع التالي من حفظك دون النظر في المصحف، ثم أرسل التسجيل لمعلمك.", "Recite this passage from memory without looking at the Mushaf, then send the recording to your teacher.")}</p></div></section>
+      <section class="section"><div class="wrap" style="max-width:760px">
+        ${marked ? `<div class="brr-score"><div class="score-big">${r.total}<small>/20</small></div>${RUBRIC.map(([k, ar, e, mx]) => `<div><span>${T2(ar, e)}</span><b>${r[k]}/${mx}</b></div>`).join("")}${r.note ? `<p>💬 ${esc(r.note)}</p>` : ""}</div>` : ""}
+        ${items.map(partHtml).join("")}
+        <details class="brr-rubric"><summary>📋 ${T2("كيف يُقيَّم؟", "How is it marked?")}</summary><ul>${RUBRIC.map(([k, ar, e, mx, d]) => `<li><b>${T2(ar, e)} (${mx})</b>${en ? "" : ": " + d}${items.length > 1 ? ` <small class="muted">${k === "s_hifz" ? T2("— من جزء الحفظ", "— from the memory part") : T2("— من جزء التلاوة بالنظر", "— from the reading part")}</small>` : ""}</li>`).join("")}</ul></details>
+      </div></section>`);
     if (marked) return;
-    const btn = document.getElementById("recBtn"), time = document.getElementById("recTime"), play = document.getElementById("recPlay"), acts = document.getElementById("recActions");
-    let rec = null, chunks = [], blob = null, t0 = 0, tmr = null, stream = null;
-    const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"].find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
-    const stop = () => { if (rec && rec.state === "recording") rec.stop(); clearInterval(tmr); btn.classList.remove("on"); if (stream) stream.getTracks().forEach((t) => t.stop()); };
-    btn.onclick = async () => {
-      if (rec && rec.state === "recording") { stop(); return; }
-      if (!window.MediaRecorder) { toast(T2("المتصفح لا يدعم التسجيل الصوتي", "Recording is not supported in this browser")); return; }
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast(T2("اسمح للموقع باستخدام الميكروفون", "Please allow the microphone")); return; }
-      chunks = []; rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-      rec.onstop = () => { blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); play.src = URL.createObjectURL(blob); play.hidden = false; acts.hidden = false; };
-      rec.start(); btn.classList.add("on"); play.hidden = true; acts.hidden = true; t0 = Date.now();
-      tmr = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s >= 600) stop(); }, 250);
-    };
-    document.getElementById("recAgain").onclick = () => { blob = null; play.hidden = true; acts.hidden = true; time.textContent = "0:00"; };
-    document.getElementById("recSend").onclick = async (e) => {
-      if (!blob) return; e.target.disabled = true;
-      const ext = (blob.type.includes("mp4") || blob.type.includes("aac")) ? "m4a" : "webm";
-      const path = `${state.session.user.id}/${formId}.${ext}`;
-      const up = await sb.storage.from("bench-audio").upload(path, blob, { contentType: blob.type.split(";")[0], upsert: true });
-      if (up.error) { toast(T2("تعذّر الرفع: ", "Upload failed: ") + up.error.message); e.target.disabled = false; return; }
-      const { error: e2 } = await sb.rpc("bench_recite_submit", { p_form: formId, p_path: path });
-      if (e2) { toast(e2.message); e.target.disabled = false; return; }
-      toast(T2("أُرسل التسميع ✓", "Recitation sent ✓")); pageBenchRecite(formId);
-    };
+    document.querySelectorAll(".rc-rec").forEach((bx) => mkRecorder(bx, T2, async (blob) => {
+      const err = await uploadRecite(formId, bx.dataset.part, blob); if (err) return err;
+      toast(T2("أُرسل التسجيل ✓", "Recording sent ✓")); pageBenchRecite(formId); return null; }));
   }
   const domPct = (answers, qDom) => { const t = {}; (answers || []).forEach((a) => { const d = qDom[a.question_id]; if (!d) return; t[d] = t[d] || [0, 0]; t[d][1]++; if (a.is_correct) t[d][0]++; });
     const o = {}; Object.keys(t).forEach((d) => { o[d] = Math.round((t[d][0] / t[d][1]) * 100); }); return o; };
@@ -29174,7 +29841,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   }
   const dlSubjPick = (params) => { const subs = isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 4, 5].includes(x)), want = Number(params.get("subject"));
     return { subs, subj: subs.includes(want) ? want : (!subs.length && want ? want : (subs[0] || 1)) }; };
-  const dlSName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
+  const dlSName = (id) => { const x = SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }; return CT(x.name, x.en); };
   const dlChips = (subs, subj, qs, extra) => subs.length > 1 ? `<div class="chips no-print" style="margin-bottom:12px">${subs.map((x) => `<a class="chip" href="${qs(Object.assign({ subject: x }, extra || {}))}" aria-current="${x === subj}">${esc(dlSName(x))}</a>`).join("")}</div>` : "";
   // مقارنة درجات المعلم (سجل الدرجات) بنتيجة اختبار حراء المعياري لكل فصل
   async function dlData(params, school, head, qs) {
@@ -29193,8 +29860,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       ${dlChips(subs, subj, qs, { term })}
       <div class="chips no-print" style="margin-bottom:12px">${[1, 2, 3].map((t) => `<a class="chip" href="${qs({ subject: subj, term: t })}" aria-current="${t === term}">الفصل الدراسي ${t}</a>`).join("")}</div>
       <h2 style="margin:0 0 6px">📈 درجات المعلم مقابل المعيار: ${esc(dlSName(subj))}</h2>
-      <p class="muted" style="margin:0 0 12px">من أكثر ما يكتبه المفتشون: «بيانات المدرسة الداخلية أعلى مما يظهر في الدروس وأعمال الطلاب». هنا تقارن لكل فصل متوسط درجات سجل الدرجات للفصل الدراسي ${term} (الدرجة النهائية إن اكتملت، وإلا التقييم المستمر من 100) بآخر نتيجة لكل طالب في اختبار حراء المعياري، للطلاب الذين لهم الدرجتان معًا. فرق 15 درجة فأكثر إشارة تستحق معايرة التصحيح، لا حكمًا على المعلم.</p>
-      ${flagged.length ? `<div class="gate-in" style="margin-bottom:14px"><strong>فصول درجاتها الداخلية أعلى بوضوح من المعيار (${flagged.length})</strong><span>${flagged.map((r) => esc(r.c.name)).join("، ")}. اقترح: عيّنة أوراق لكل منها تصحّحها مع معلمها، أو إسناد دور «مسؤول معايرة التصحيح».</span></div>` : ""}
+      <p class="muted" style="margin:0 0 12px">${CT(`من أكثر ما يكتبه المفتشون: «بيانات المدرسة الداخلية أعلى مما يظهر في الدروس وأعمال الطلاب». هنا تقارن لكل فصل متوسط درجات سجل الدرجات للفصل الدراسي ${term} (الدرجة النهائية إن اكتملت، وإلا التقييم المستمر من 100) بآخر نتيجة لكل طالب في اختبار حراء المعياري، للطلاب الذين لهم الدرجتان معًا. فرق 15 درجة فأكثر إشارة تستحق معايرة التصحيح، لا حكمًا على المعلم.`, `A frequent inspection finding: "the school's internal data is higher than what is seen in lessons and students' work". Here you compare, for each class, the Term ${term} gradebook average (the final mark if complete, otherwise continuous assessment out of 100) with each student's latest Hiraa benchmark result, for students who have both. A gap of 15 marks or more is a signal worth moderating, not a judgement on the teacher.`)}</p>
+      ${flagged.length ? `<div class="gate-in" style="margin-bottom:14px"><strong>فصول درجاتها الداخلية أعلى بوضوح من المعيار (${flagged.length})</strong><span>${flagged.map((r) => esc(r.c.name)).join(CT("، ", ", "))}. ${CT("اقترح: عيّنة أوراق لكل منها تصحّحها مع معلمها، أو إسناد دور «مسؤول معايرة التصحيح».", "Suggestion: a sample of papers from each, marked together with its teacher, or assign a \"Marking moderation lead\" role.")}</span></div>` : ""}
       <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>المعلم</th><th>الطلاب</th><th>لهم الدرجتان</th><th>متوسط سجل الدرجات</th><th>متوسط المعيار</th><th>الفرق</th><th title="سجل الدرجات 70 فأكثر، والمعيار 75 فأكثر">أعلى من المتوقع</th><th>الحكم</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td><b>${esc(r.c.name)}</b> <span class="muted" dir="ltr">G${r.c.year}${r.c.track === "non_native" ? " NN" : ""}</span></td><td>${esc((r.c.teachers || []).join("، ") || "—")}</td><td>${r.n}</td>
         <td title="في سجل الدرجات ${r.gb} · في المعيار ${r.bn}">${r.both}</td><td>${r.ia ?? "—"}</td><td>${r.ba ?? "—"}</td><td dir="ltr">${r.gap == null ? "—" : (r.gap > 0 ? "+" : "") + r.gap}</td>
@@ -29233,7 +29900,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
       ${dlChips(subs, subj, qs)}
       <h2 style="margin:0 0 6px">🧳 حقيبة التفتيش: ${esc(dlSName(subj))}</h2>
-      <p class="muted" style="margin:0 0 8px">الأدلة التي يطلبها المفتشون من القسم. ما تعرفه المنصة يُحسب تلقائيًّا، وما هو خارجها تؤكده أنت وتكتب مكانه. ${({ khda: "في دبي قد يأتي الإخطار قبل الزيارة بـ24 ساعة فقط، فاجعل الحقيبة مكتملة طوال العام.", adek: "في أبوظبي يقيس «ارتقاء» الإطار الموحّد، وتُطلب أدلة القسم أيضًا في علامة الهوية الوطنية والتقييم الذاتي على SIMS.", spea: "في الشارقة يقيس برنامج «إتقان» الإطار الموحّد، ويطابق المفتشون البيانات الداخلية بما يرونه في الدروس.", moe: "زيارات الامتثال في مدارس الوزارة غير معلنة غالبًا، فاجعل الحقيبة مكتملة طوال العام.", rak: "زيارات الامتثال في رأس الخيمة غير معلنة غالبًا، ويُطلب إنجاز الخطة التصحيحية سريعًا." })[P.regulator] || "اجعل الحقيبة مكتملة طوال العام، فبعض الزيارات بإخطار قصير."}</p>
+      <p class="muted" style="margin:0 0 8px">${CT("الأدلة التي يطلبها المفتشون من القسم. ما تعرفه المنصة يُحسب تلقائيًّا، وما هو خارجها تؤكده أنت وتكتب مكانه.", "Evidence inspectors ask the department for. What the platform knows is counted automatically; for what is outside it, you confirm it and note where it is.")} ${CT(({ khda: "في دبي قد يأتي الإخطار قبل الزيارة بـ24 ساعة فقط، فاجعل الحقيبة مكتملة طوال العام.", adek: "في أبوظبي يقيس «ارتقاء» الإطار الموحّد، وتُطلب أدلة القسم أيضًا في علامة الهوية الوطنية والتقييم الذاتي على SIMS.", spea: "في الشارقة يقيس برنامج «إتقان» الإطار الموحّد، ويطابق المفتشون البيانات الداخلية بما يرونه في الدروس.", moe: "زيارات الامتثال في مدارس الوزارة غير معلنة غالبًا، فاجعل الحقيبة مكتملة طوال العام.", rak: "زيارات الامتثال في رأس الخيمة غير معلنة غالبًا، ويُطلب إنجاز الخطة التصحيحية سريعًا." })[P.regulator] || "اجعل الحقيبة مكتملة طوال العام، فبعض الزيارات بإخطار قصير.", ({ khda: "In Dubai, notice can come just 24 hours before a visit, so keep the pack complete all year.", adek: "In Abu Dhabi, Irtiqaa applies the common framework, and department evidence is also requested for the National Identity Mark and the SEF on SIMS.", spea: "In Sharjah, Itqan applies the common framework, and inspectors match internal data against what they see in lessons.", moe: "Compliance visits in Ministry schools are often unannounced, so keep the pack complete all year.", rak: "Compliance visits in Ras Al Khaimah are often unannounced, and the corrective plan must be completed quickly." })[P.regulator] || "Keep the pack complete all year; some visits come at short notice.")}</p>
       <p style="margin:0 0 12px">الجهة المنظمة للمدرسة: ${isSchoolAdmin() ? `<select id="dlReg" class="no-print"><option value="">— اختر —</option>${["adek", "khda", "spea", "moe", "rak"].map((k) => `<option value="${k}" ${P.regulator === k ? "selected" : ""}>${esc(DL_REG[k])}</option>`).join("")}</select><span class="print-only">${esc(DL_REG[P.regulator] || "—")}</span>` : `<b>${esc(DL_REG[P.regulator] || "لم تحدّدها إدارة المدرسة بعد")}</b>`}</p>
       <div class="kpis"><div><b>${pct}%</b><span>اكتمال الحقيبة</span></div><div><b>${items.filter((x) => x.ok).length} من ${items.length}</b><span>بنود جاهزة</span></div><div><b>${P.classes}</b><span>الفصول</span></div><div><b>${P.teachers}</b><span>المعلمون</span></div></div>
       <div class="table-wrap" style="margin-top:14px"><table class="admin-table dl-pack"><thead><tr><th></th><th>الدليل</th><th>من المنصة</th><th>مكانه وملاحظتك</th><th class="no-print"></th></tr></thead><tbody>
@@ -29275,13 +29942,13 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const R = D.reviews || [], since = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10);
     const crSum = (k) => DL_CRIT[k].map(([c, n]) => ({ c, n, a: dlAvg(R.filter((r) => r.kind === k && r.on_date >= since).map((r) => (r.ratings || {})[c] ?? null)) })).filter((x) => x.a != null);
     const sumHtml = (k) => { const S = crSum(k); if (!S.length) return ""; const lo = S.reduce((a, b) => (b.a < a.a ? b : a)), hi = S.reduce((a, b) => (b.a > a.a ? b : a));
-      return `<p class="small"><b>${DL_KIND[k][0]} ${DL_KIND[k][1]} (آخر 120 يومًا):</b> الأقوى «${esc(hi.n)}» (${hi.a} من 4)، والأحوج إلى تطوير «${esc(lo.n)}» (${lo.a} من 4).</p>`; };
+      return `<p class="small"><b>${DL_KIND[k][0]} ${DL_KIND[k][1]} (آخر 120 يومًا):</b> ${CT(`الأقوى «${esc(hi.n)}» (${hi.a} من 4)، والأحوج إلى تطوير «${esc(lo.n)}» (${lo.a} من 4).`, `strongest "${esc(trEN(hi.n))}" (${hi.a} of 4); most in need of development "${esc(trEN(lo.n))}" (${lo.a} of 4).`)}</p>`; };
     const card = (r) => `<article class="lead-card" data-r="${r.id}"><header><div><h3>${DL_KIND[r.kind][0]} ${DL_KIND[r.kind][1]}${r.focus ? `: ${esc(r.focus)}` : ""}</h3>
         <p class="muted small"><span dir="ltr">${esc(r.on_date)}</span> · ${esc(r.author || "")}${(r.classes || []).length ? " · " + r.classes.map(esc).join("، ") : ""}${(r.teachers || []).length ? " · " + r.teachers.map(tn).map(esc).join("، ") : ""} · ${r.shared ? '<span class="pill ok">مُشارَك مع المعلمين</span>' : '<span class="pill">مسودة</span>'}</p></div></header>
       <div class="table-wrap"><table class="admin-table"><tbody>${DL_CRIT[r.kind].map(([c, n]) => `<tr><td>${esc(n)}</td><td>${(r.ratings || {})[c] ? `<b>${r.ratings[c]}</b> · ${esc(DL_SCALE[r.ratings[c] - 1][1])}` : '<span class="muted">لم يُلاحظ</span>'}</td></tr>`).join("")}</tbody></table></div>
-      ${(r.sample || []).length ? `<p class="small"><b>العيّنة (${r.sample.length}):</b> ${r.sample.map((s) => `${esc(s.name)}${(s.groups || []).length ? ` <span class="muted">(${s.groups.map((g) => dlGrp[g] || g).join("، ")})</span>` : ""}${s.note ? `: ${esc(s.note)}` : ""}`).join(" · ")}</p>` : ""}
+      ${(r.sample || []).length ? `<p class="small"><b>${CT("العيّنة", "Sample")} (${r.sample.length}):</b> ${r.sample.map((s) => `${esc(s.name)}${(s.groups || []).length ? ` <span class="muted">(${s.groups.map((g) => dlGrp[g] || g).join("، ")})</span>` : ""}${s.note ? `: ${esc(s.note)}` : ""}`).join(" · ")}</p>` : ""}
       ${r.strengths ? `<p class="small" style="white-space:pre-line"><b>✅ نقاط القوة:</b> ${esc(r.strengths)}</p>` : ""}${r.next_steps ? `<p class="small" style="white-space:pre-line"><b>🎯 الخطوات التالية:</b> ${esc(r.next_steps)}</p>` : ""}
-      ${(r.replies || []).map((x) => `<p class="small lead-log"><span style="border-inline-start:3px solid #2f9e6a;padding:2px 8px;display:block"><b>رد ${esc(tn(x.teacher))}:</b> ${esc(x.reply)}</span></p>`).join("")}
+      ${(r.replies || []).map((x) => `<p class="small lead-log"><span style="border-inline-start:3px solid #2f9e6a;padding:2px 8px;display:block"><b>${CT("رد", "Reply from")} ${esc(tn(x.teacher))}:</b> ${esc(x.reply)}</span></p>`).join("")}
       <p class="no-print"><button class="btn btn-ghost btn-small dl-redit">✏️ تعديل</button> <button class="btn btn-ghost btn-small dl-rdel">🗑 حذف</button></p></article>`;
     h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
       <h2 style="margin:0 0 6px">🚶 جولات التعلّم وفحص أعمال الطلاب: ${esc(dlSName(subj))}</h2>
@@ -29342,7 +30009,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const T = (RL && RL.teachers) || [];
     const card = (m) => { const s = dlModStats(m);
       const byT = {}; (m.items || []).filter((i) => i.mark1 != null && i.mark2 != null && i.teacher).forEach((i) => { (byT[i.teacher] = byT[i.teacher] || { n: i.teacher_name, d: [] }).d.push(Number(i.mark1) - Number(i.mark2)); });
-      return `<article class="lead-card" data-m="${m.id}"><header><div><h3>⚖️ ${esc(m.title)}</h3><p class="muted small"><span dir="ltr">${esc(m.on_date || "")}</span> · الدرجة من ${m.max_score} · حدّ الفرق المقبول ${m.tolerance_pct}% (${s ? s.tol : ""} درجة)</p></div>
+      return `<article class="lead-card" data-m="${m.id}"><header><div><h3>⚖️ ${esc(m.title)}</h3><p class="muted small"><span dir="ltr">${esc(m.on_date || "")}</span> · ${CT("الدرجة من", "Out of")} ${m.max_score} · ${CT("حدّ الفرق المقبول", "Tolerance")} ${m.tolerance_pct}% (${s ? s.tol : ""} ${CT("درجة", "marks")})</p></div>
         ${s ? `<div class="lead-pct"><b>${s.within}%</b><span class="small">ضمن الحد</span></div>` : ""}</header>
         ${s ? `<p><span class="pill ${s.j[0]}">${s.j[1]}</span> · أوراق: ${s.n} · متوسط الفرق: ${s.mad} درجة · ${Math.abs(s.bias) > s.tol / 2 ? `<b>الدرجة الأولى ${s.bias > 0 ? "أعلى" : "أقل"} في المتوسط بـ${Math.abs(s.bias)}</b>` : "لا ميل واضح في الدرجة الأولى"}</p>` : '<p class="muted">لا أوراق لها الدرجتان بعد.</p>'}
         ${Object.keys(byT).length > 1 ? `<p class="small">${Object.values(byT).map((x) => `${esc(x.n)}: متوسط الفرق ${Math.round(x.d.reduce((a, b) => a + b, 0) / x.d.length * 10) / 10}`).join(" · ")}</p>` : ""}
@@ -29453,7 +30120,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const { data: S, error } = await sb.rpc("survey_get", { p_id: id });
     if (error || !S) { h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>لا يمكن فتح هذا الاستبيان</strong>${error && /not_invited/.test(error.message) ? "هذا الاستبيان لفئة أخرى." : "ربما حُذف."}</div></div>`); return; }
     const ans = S.questions.map(() => null);
-    h(`<section class="page-head"><div class="wrap"><h1>🗳️ ${esc(S.title)}</h1><p class="muted" style="margin:0">${esc(S.school_name || "")} · ${esc(dlSName(S.subject_id))}. إجاباتك لا تظهر باسمك، وتساعد القسم على التطوير.</p></div></section>
+    h(`<section class="page-head"><div class="wrap"><h1>🗳️ ${esc(S.title)}</h1><p class="muted" style="margin:0">${esc(S.school_name || "")} · ${esc(dlSName(S.subject_id))}. ${CT("إجاباتك لا تظهر باسمك، وتساعد القسم على التطوير.", "Your answers are anonymous and help the department improve.")}</p></div></section>
       <section class="section" style="padding-top:22px"><div class="wrap" style="max-width:760px">
       ${!S.open ? '<div class="empty"><strong>الاستبيان مغلق</strong></div>' : `${S.done ? '<div class="gate-in" style="margin-bottom:12px"><strong>أجبت عن هذا الاستبيان</strong><span>يمكنك تعديل إجاباتك ثم الإرسال من جديد.</span></div>' : ""}
       <ol class="sv-list">${S.questions.map((q, i) => `<li><p><b>${esc(q.t)}</b></p>${q.k === "text" ? `<textarea class="sv-t" data-i="${i}" rows="3" maxlength="1500" style="width:100%"></textarea>`
@@ -29587,7 +30254,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       </tbody></table></div>
       <p class="no-print" style="margin:10px 0"><button class="btn btn-ghost btn-small lc-add" data-t="">➕ موافقة لمعلم آخر</button></p>
       <h2 style="margin:26px 0 6px">🎓 التطوير المهني للقسم</h2>
-      <p class="muted" style="margin:0 0 12px">كل تدريب حضره معلمو القسم: نوعه، وتاريخه، وساعاته، ومن حضر، وأثره في التدريس. وتعريف المعلمين الجدد يُسجَّل هنا أيضًا. مجموع الساعات المسجّلة (ساعات × حضور): <b>${Math.round(pdH * 10) / 10}</b>.</p>
+      <p class="muted" style="margin:0 0 12px">${CT("كل تدريب حضره معلمو القسم: نوعه، وتاريخه، وساعاته، ومن حضر، وأثره في التدريس. وتعريف المعلمين الجدد يُسجَّل هنا أيضًا. مجموع الساعات المسجّلة (ساعات × حضور):", "Every training the department's teachers attended: type, date, hours, who attended and its impact on teaching. New-teacher induction is recorded here too. Total hours recorded (hours × attendees):")} <b>${Math.round(pdH * 10) / 10}</b>.</p>
       <div class="table-wrap"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النشاط</th><th>النوع</th><th>الساعات</th><th>الحضور</th><th>الأثر</th><th class="no-print"></th></tr></thead><tbody>
       ${(D.pd || []).map((d) => `<tr data-p="${d.id}"><td dir="ltr">${esc(d.on_date || "—")}</td><td><b>${esc(d.title)}</b>${d.provider ? `<div class="small muted">${esc(d.provider)}</div>` : ""}</td><td class="small">${esc(DL_PDK[d.kind] || d.kind)}</td><td>${d.hours ?? "—"}</td>
         <td class="small">${(d.attendees || []).map(tn).map(esc).join("، ") || "—"}</td><td class="small" style="white-space:pre-line">${esc(d.impact || "")}</td><td class="no-print"><button class="btn btn-ghost btn-small pd-edit">✏️</button> <button class="btn btn-ghost btn-small pd-del">✕</button></td></tr>`).join("") || '<tr><td colspan="7" class="muted">لا تدريب مسجّل.</td></tr>'}
@@ -29777,7 +30444,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     // الدرجات مقابل المعيار
     const flag = (TRI || []).filter((c) => { const S = c.students || [], inn = (s) => s.term ?? s.ca, b = S.filter((s) => inn(s) != null && s.bench != null); if (b.length < 5) return false;
       const ia = b.reduce((x, s) => x + inn(s), 0) / b.length, ba = b.reduce((x, s) => x + Number(s.bench), 0) / b.length; return ia - ba >= 15; });
-    if (flag.length) add(2, "📈", `درجات داخلية أعلى بوضوح من المعيار في: ${flag.map((c) => esc(c.name)).join("، ")}. خطّط لمعايرة تصحيح.`, "data", { term: cur });
+    if (flag.length) add(2, "📈", CT(`درجات داخلية أعلى بوضوح من المعيار في: ${flag.map((c) => esc(c.name)).join("، ")}. خطّط لمعايرة تصحيح.`, `Internal marks clearly above the benchmark in: ${flag.map((c) => esc(c.name)).join(", ")}. Plan a marking moderation.`), "data", { term: cur });
     // القيادة
     const roles = ((L && L.roles) || []).filter((r) => r.manage && r.status === "active" && (!r.subject_id || r.subject_id === subj));
     const lateA = roles.flatMap((r) => r.actions.filter(leadLate).map((x) => ({ r, x })));
@@ -29798,7 +30465,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const spNone = (SP || []).filter((s) => (s.groups || []).some((g) => ["pod", "gt"].includes(g)) && !s.plans.some((p) => p.status === "active"));
     if (spDue.length) add(2, "🤝", `خطط دعم حان موعد مراجعتها: ${spDue.length}`, "support");
     if (spNone.length) add(2, "🤝", `طلاب من أصحاب الهمم أو الموهوبين بلا خطة دعم: ${spNone.length}`, "support");
-    (SV || []).filter((s) => s.status === "open" && s.invited && s.n / s.invited < 0.3).forEach((s) => add(1, "🗳️", `استبيان «${esc(s.title)}» مفتوح ونسبة الإجابة ${Math.round(s.n / s.invited * 100)}% فقط`, "survey"));
+    (SV || []).filter((s) => s.status === "open" && s.invited && s.n / s.invited < 0.3).forEach((s) => add(1, "🗳️", CT(`استبيان «${esc(s.title)}» مفتوح ونسبة الإجابة ${Math.round(s.n / s.invited * 100)}% فقط`, `Survey "${esc(s.title)}" is open with only ${Math.round(s.n / s.invited * 100)}% responding`), "survey"));
     // المشاهدات والجولات في آخر 120 يومًا
     if (P.teachers && (P.obs_teachers || 0) < P.teachers) add(1, "👁️", `معلمون لم يُشاهَدوا في آخر 120 يومًا: ${P.teachers - (P.obs_teachers || 0)} من ${P.teachers}`, "#/dept-timetable");
     if (!(P.walks > 0)) add(1, "🚶", "لا جولة تعلّم في آخر 120 يومًا", "walks");
@@ -29845,7 +30512,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <label>الصف ${sel("year", Array.from({ length: 12 }, (_, i) => [i + 1, "G" + (i + 1)]), year)}</label>
         <label>المسار ${sel("track", [["native", "الناطقون"], ["non_native", "غير الناطقين"]], track)}</label></div>
       <h2 style="margin:0 0 6px">🗺️ خريطة المنهج وخطة التسلسل: ${esc(sName(subj))} · G${year} · ${track === "native" ? "الناطقون" : "غير الناطقين"}</h2>
-      <p class="muted" style="margin:0 0 12px">الدروس بعناوين كتاب الوزارة وترتيبه، ونواتج كل درس، وعدد حصصه، والأسبوع المتوقع له بحساب ${ppw} ${ppw === 1 ? "حصة" : "حصص"} في الأسبوع${C.some((c) => ppwOf(c)) ? " (من جدول الفصل)" : " (افتراضيًّا؛ لا جدول مرفوع لهذا الصف)"}. وعلامة ✓ لكل فصل تعني أن الدرس دُرّس فيه.</p>
+      <p class="muted" style="margin:0 0 12px">${CT(`الدروس بعناوين كتاب الوزارة وترتيبه، ونواتج كل درس، وعدد حصصه، والأسبوع المتوقع له بحساب ${ppw} ${ppw === 1 ? "حصة" : "حصص"} في الأسبوع${C.some((c) => ppwOf(c)) ? " (من جدول الفصل)" : " (افتراضيًّا؛ لا جدول مرفوع لهذا الصف)"}. وعلامة ✓ لكل فصل تعني أن الدرس دُرّس فيه.`, `Lessons with the Ministry textbook titles and order, each lesson's outcomes and periods, and its expected week at ${ppw} ${ppw === 1 ? "period" : "periods"} a week${C.some((c) => ppwOf(c)) ? " (from the class timetable)" : " (default; no timetable uploaded for this grade)"}. A ✓ for a class means the lesson was taught there.`)}</p>
       ${C.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>المعلم</th><th>حصص/أسبوع</th><th>دُرّس${curT ? ` (الفصل ${curT})` : ""}</th><th>المتوقع حتى اليوم</th><th>الحالة</th></tr></thead><tbody>
         ${C.map((c) => { const s = covStat(c); return `<tr><td><b>${esc(c.name)}</b></td><td>${esc((c.teachers || []).join("، ") || "—")}</td><td>${ppwOf(c) || "—"}</td><td>${s.tc} من ${s.n}</td><td>${s.exp != null ? s.exp : "—"}</td>
           <td>${s.exp == null ? '<span class="pill">حدّد بداية الفصل الدراسي</span>' : s.behind ? `<span class="pill bad">متأخر ${s.behind === 1 ? "درسًا واحدًا" : s.behind === 2 ? "درسين" : s.behind + (s.behind <= 10 ? " دروس" : " درسًا")}</span>` : '<span class="pill ok">✓ في موعده</span>'}</td></tr>`; }).join("")}
@@ -29856,7 +30523,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <td dir="ltr" style="font-size:.8rem">${(l.outcomes || []).map(esc).join(" · ") || "—"}</td><td>${l.periods || 1}</td><td dir="ltr">${plan[l.id].from === plan[l.id].to ? plan[l.id].from : plan[l.id].from + "–" + plan[l.id].to}</td>
           ${C.map((c) => { const s = c.taught[l.id]; return `<td><button class="btn btn-small ${s ? "btn-primary" : "btn-ghost"} dl-tg" data-c="${c.id}" data-l="${l.id}" data-on="${s ? 1 : 0}" title="${esc(srcTxt(s))}${s && !String(s).startsWith("manual:") ? " (اضغط لتسجيله يدويًّا)" : ""}">${s ? "✓" : "·"}</button></td>`; }).join("")}</tr>`).join("")).join("")}
         </tbody></table></div>`).join("") || '<div class="empty"><strong>لا دروس منشورة لهذا الصف والمسار في هذه المادة</strong></div>'}
-      <p class="no-print" style="margin:14px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button> <a class="btn btn-dawn btn-small" href="#/planner?subject=${subj}&year=${year}&track=${track}&tab=ss">🧭 افتح في مُخطِّط حراء (HPL، الهوية، الربط بالمواد، المواقف الحياتية)</a></p>
+      <p class="no-print" style="margin:14px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button> <a class="btn btn-dawn btn-small" href="#/planner?subject=${subj}&year=${year}&track=${track}&tab=ss">🧭 ${CT("افتح في مُخطِّط حراء (HPL، الهوية، الربط بالمواد، المواقف الحياتية)", "Open in Hiraa planner (HPL, identity, cross-curricular links, real-life contexts)")}</a></p>
       ${!mgr ? (starts.length ? "" : '<p class="muted small">حين يحدّد رئيس القسم بدايات الفصول الدراسية يظهر «المتوقع حتى اليوم».</p>') : ""}<details class="no-print" ${starts.length ? "" : "open"} ${mgr ? "" : "hidden"}><summary><b>📅 بدايات الفصول الدراسية</b></summary>
         <p class="muted">لحساب «المتوقع حتى اليوم». الحساب بالأسابيع المنقضية ولا يطرح الإجازات، فراجعه بعين المعلم.</p>
         ${[1, 2, 3].map((t) => `<label style="margin-inline-end:12px">الفصل ${t} <input type="date" class="dl-ts" value="${esc(starts[t - 1] || "")}"></label>`).join("")}
@@ -29903,7 +30570,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     h(head(D.school_name ? ` · ${esc(D.school_name)}` : "") + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
       ${subs.length > 1 ? `<div class="chips no-print" style="margin-bottom:12px">${subs.map((x) => `<a class="chip" href="${qs({ subject: x })}" aria-current="${x === subj}">${esc(sName(x))}</a>`).join("")}</div>` : ""}
       <h2 style="margin:0 0 6px">⏱️ الزمن الأسبوعي: ${esc(sName(subj))}</h2>
-      <p class="muted" style="margin:0 0 12px">يطلب المفتشون التأكد من أن كل صف وكل مجموعة (الناطقون وغير الناطقين) يأخذ الحد الأدنى من الدقائق أسبوعيًّا. الحساب من جداول المعلمين المرفوعة على المنصة${D.ab ? "، وحصص أسبوعي A وB تُحسب بمتوسطهما" : ""}.</p>
+      <p class="muted" style="margin:0 0 12px">${CT(`يطلب المفتشون التأكد من أن كل صف وكل مجموعة (الناطقون وغير الناطقين) يأخذ الحد الأدنى من الدقائق أسبوعيًّا. الحساب من جداول المعلمين المرفوعة على المنصة${D.ab ? "، وحصص أسبوعي A وB تُحسب بمتوسطهما" : ""}.`, `Inspectors check that every grade and group (Arabic speakers and non-speakers) gets the minimum weekly minutes. Calculated from teachers' timetables uploaded to the platform${D.ab ? "; week A and week B periods are averaged" : ""}.`)}</p>
       <div class="kpis"><div><b>${rows.length}</b><span>فصلًا</span></div><div><b>${cnt("ok")}</b><span>مطابق</span></div><div><b>${cnt("low")}</b><span>دون الحد</span></div><div><b>${cnt("none")}</b><span>بلا حصص في الجداول</span></div><div><b>${cnt("nomin") + cnt("unk")}</b><span>ينقصه حدّ أو وقت</span></div></div>
       ${D.unlinked ? `<div class="gate-in no-print" style="margin:14px 0"><strong>حصص في جداول المعلمين غير مربوطة بفصل: ${D.unlinked}</strong><span>لا تُحسب حتى تُربط. <a href="#/dept-timetable">اربطها من جداول القسم</a></span></div>` : ""}
       <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>الفصل</th><th>المسار</th><th>المعلم</th><th>حصص/أسبوع</th><th>الدقائق</th><th>الحد الأدنى</th><th>الحالة</th></tr></thead><tbody>
@@ -29925,7 +30592,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     if (mixBox && [1, 2, 3].includes(subj)) { const { data: MX } = await sb.rpc("dept_mix", { p_school: school });
       const M = (Array.isArray(MX) ? MX : []).filter((m) => m.subject_id === subj), bad = M.filter((m) => m.other_track > 0 || (m.track === "non_native" && m.emirati > 0)), unk = M.reduce((a, m) => a + m.unknown, 0);
       mixBox.innerHTML = `<h2 style="margin:22px 0 6px">👥 فصل العرب عن غير العرب</h2>
-        <p class="muted" style="margin:0 0 10px">تشترط الجهات فصولًا منفصلة للناطقين بالعربية وغير الناطقين بها، وألا يوضع الطلاب العرب والإماراتيون في فصول غير الناطقين${subj === 3 ? " (ومنها فصول MSC)" : ""}. تُقارَن هنا لغة كل طالب في ملفه بمسار فصله، ويُعدّ المواطنون من «بيانات الطلاب» في سجل الدرجات.</p>
+        <p class="muted" style="margin:0 0 10px">${CT(`تشترط الجهات فصولًا منفصلة للناطقين بالعربية وغير الناطقين بها، وألا يوضع الطلاب العرب والإماراتيون في فصول غير الناطقين${subj === 3 ? " (ومنها فصول MSC)" : ""}. تُقارَن هنا لغة كل طالب في ملفه بمسار فصله، ويُعدّ المواطنون من «بيانات الطلاب» في سجل الدرجات.`, `Regulators require separate classes for Arabic speakers and non-speakers, and Arab and Emirati students must not be placed in non-speaker classes${subj === 3 ? " (including MSC classes)" : ""}. Each student's language on file is compared with their class track; Emiratis are counted from "Student data" in the gradebook.`)}</p>
         ${bad.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>مسار الفصل</th><th>الطلاب</th><th>مسار ملفّهم مختلف</th><th>مواطنون في فصل غير الناطقين</th></tr></thead><tbody>
           ${bad.map((m) => `<tr><td><b>${esc(m.name)}</b> <span class="muted" dir="ltr">G${m.year}</span></td><td>${m.track === "native" ? "الناطقون" : "غير الناطقين"}</td><td>${m.n}</td><td>${m.other_track ? `<span class="pill bad">${m.other_track}</span>` : "—"}</td><td>${m.track === "non_native" && m.emirati ? `<span class="pill bad">${m.emirati}</span>` : "—"}</td></tr>`).join("")}</tbody></table></div>`
           : `<p><span class="pill ok">✓ لا فصول مختلطة</span> ${M.length ? `(الفصول المفحوصة: ${M.length})` : ""}</p>`}
