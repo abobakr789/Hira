@@ -4079,6 +4079,13 @@ p.err { color: #a0221b; }
 .q-tf .q-opt { text-align: center; font-weight: 800; }
 .q-tf .q-tf-t.sel { background: #dcfce7; border-color: #2f6b3a; color: #14532d; }
 .q-tf .q-tf-f.sel { background: #fde2e1; border-color: #a0221b; color: #a0221b; }
+/* v256: تشغيل الخطة */
+.pl-auto{border:1.5px solid #CBB6F0;background:linear-gradient(180deg,#F7F3FE,#fff);border-radius:16px;padding:14px 18px;margin:6px 0 14px}
+.pl-auto.on{border-color:#9ED4AE;background:linear-gradient(180deg,#F1FAF3,#fff)}
+.pl-auto h3{margin:0 0 6px}.pl-auto ul{margin:0 0 8px;padding-inline-start:20px;display:grid;gap:3px}
+.pl-auto-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pl-dlg .pp-tab{overflow:auto}.pl-dlg .pp{max-width:100%;box-shadow:none}
+.pl-miss{background:#FDF3F2;border:1px solid #F2C6C2;border-radius:10px;padding:8px 12px;margin:6px 0}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13724,8 +13731,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       : `<p class="muted small">${CT("بلا فصل: اختر تاريخ البداية لتجربة التوزيع (لا يُحفظ). اختر فصلك من الأعلى ليُبنى التوزيع على جدوله وإجازات مدرستك.", "Without a class: pick a start date to try the layout (not saved). Choose your class above to use its timetable and your school's holidays.")}</p>
         <div class="pl-grid">${[1, 2, 3].map((t) => `<label>${CT("بداية الفصل", "Term")} ${t} <input type="date" class="pl-s" value="${esc(M.starts[t - 1] || "")}"></label>`).join("")}<label>${CT("حصص في الأسبوع", "Periods per week")} <input type="number" id="plPpw" min="1" max="10" step="0.5" value="${M.ppw}"></label></div>
         <button class="btn btn-primary btn-small" id="plTry">${CT("وزّع", "Lay out")}</button>`}</details>`;
+    const autoBox = plAutoBox(M, D);
     if (!M.terms.length) return setBox + `<div class="empty"><strong>${CT("لا دروس منشورة لهذا الصف والمسار", "No published lessons")}</strong></div>`;
-    return setBox + M.terms.map((T) => {
+    return autoBox + setBox + M.terms.map((T) => {
       const st = !T.s ? "none" : T.need <= T.cap ? "ok" : "over";
       const weeks = new Map(); T.items.forEach((it) => { const k = it.from ? ttWeekStart(it.from) : "~"; if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(it); });
       const hol = (D.holidays || []).filter((x) => T.s && x.ends >= T.s && x.starts <= (T.e || x.starts));
@@ -13763,6 +13771,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     // خطة اللحاق: دروس لم تُدرَّس بحصتين فأكثر، ثم مرشّحات للتعلّم المقلوب
     const comp = rest.filter((x) => x.k === "l" && x.p >= 2).slice(0, Math.max(0, short));
     const flips = short > comp.length ? rest.filter((x) => x.k === "l" && x.p === 1 && !comp.includes(x)).slice(-(short - comp.length)) : [];
+    const held = new Set(D.held || []);
     const weak = taught.filter((x) => x.l.mastery && x.l.mastery.n >= 3 && x.l.mastery.pct < 60);
     const bar = (m) => m ? `<span class="pl-bar ${m.pct >= 75 ? "hi" : m.pct >= 60 ? "mid" : "lo"}"><i style="width:${Math.max(4, m.pct)}%"></i></span><small>${m.pct}% · ${m.n}</small>` : `<span class="muted">—</span>`;
     return `<p class="muted">${CT("«دُرّس» يُحسب من فتح الدرس للطلاب أو عرضه في حصة مباشرة أو تسجيلك له، و«الإتقان» من اختبار الدرس لطلاب هذا الفصل.", "“Taught” counts opening the lesson to students, presenting it live, or marking it yourself; “mastery” comes from the lesson quiz for this class's students.")}</p>
@@ -13777,7 +13786,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="table-wrap"><table class="admin-table pl-real"><thead><tr><th>${CT("الدرس", "Lesson")}</th><th>${CT("المخطّط", "Planned")}</th><th>${CT("الفعلي", "Actual")}</th><th>${CT("الفرق", "Gap")}</th><th>${CT("الجدولة الجديدة", "Re-planned")}</th><th>${CT("الإتقان", "Mastery")}</th></tr></thead><tbody>
       ${L.map((x) => { const t = x.l.taught, gap = t && x.from ? Math.round((ttParse(t) - ttParse(x.from)) / 864e5) : null, n = fc.get(x);
         return `<tr class="${!t && x.from && x.from < today ? "pl-late" : ""}"><td><button class="linklike" data-pl-l="${x.l.id}">${esc(en && x.l.title_en ? x.l.title_en : x.l.title)}</button></td><td>${plFmt(x.from)}</td>
-          <td>${t ? "✓ " + plFmt(t) : !x.from || x.from > today ? "—" : `<span class="pill bad">${CT("لم يُدرَّس", "Not yet")}</span>`}</td>
+          <td>${t ? "✓ " + plFmt(t) + ` <button class="linklike small no-print" data-hold="${x.l.id}" data-on="1" title="${CT("فُتح للطلاب لكنه لم يُدرَّس في الحصة", "Opened to students but not taught in class")}">${CT("لم يُدرَّس؟", "Not taught?")}</button>`
+            : held.has(x.l.id) ? `<span class="pill">⏸️ ${CT("مؤجّل", "Postponed")}</span> <button class="linklike small no-print" data-hold="${x.l.id}" data-on="0">${CT("✓ دُرّس", "✓ Taught")}</button>`
+            : !x.from || x.from > today ? "—" : `<span class="pill bad">${CT("لم يُدرَّس", "Not yet")}</span>`}</td>
           <td>${gap == null ? "" : gap > 3 ? `<span class="pill bad">+${plN(gap, "يوم", "يومان", "أيام", "day", "days")}</span>` : gap < -3 ? `<span class="pill ok">${CT("قبل الموعد", "Early")}</span>` : `<span class="pill ok">${CT("في موعده", "On time")}</span>`}</td>
           <td>${t ? "" : n ? plFmt(n) : `<span class="pill bad">${CT("بعد نهاية الفصل", "After term end")}</span>`}</td><td class="pl-m">${bar(x.l.mastery)}</td></tr>`; }).join("")}
       </tbody></table></div>`;
@@ -13827,7 +13838,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const clean = (x) => { const v = (x || []).slice(0, 3); while (v.length && !v[v.length - 1]) v.pop(); return v.length ? v : null; };
     const { error } = await sb.rpc("planner_set", { p_class: D.cls.id, p_starts: clean(a.starts), p_ends: clean(a.ends), p_ppw: a.ppw ? Number(a.ppw) : null, p_adj: a.adj });
     if (error) { toast(CT("تعذّر الحفظ: ", "Could not save: ") + error.message); return false; }
-    toast(CT("حُفظ", "Saved")); return true;
+    toast(CT("حُفظ", "Saved"));
+    if (D.auto) { const { data } = await sb.rpc("planner_get", { p_class: D.cls.id }); if (data) { state._pl.D = data; await plApply(true); } }
+    return true;
   }
   async function plReload(openId) {
     const { clsId, D } = state._pl; const tab = new URLSearchParams(location.hash.split("?")[1] || "").get("tab") || (clsId ? "term" : "ss");
@@ -13835,6 +13848,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (data) state._pl.D = data; plDraw(tab); if (openId) plLesson(openId);
   }
   function plWire(M, D, tab) {
+    plAutoWire();
+    document.querySelectorAll("[data-hold]").forEach((b) => b.onclick = async () => { b.disabled = true;
+      const { error } = await sb.rpc("planner_hold", { p_class: D.cls.id, p_lesson: b.dataset.hold, p_on: b.dataset.on === "1" });
+      if (error) { toast(error.message); b.disabled = false; return; }
+      if (D.auto) { const { data } = await sb.rpc("planner_get", { p_class: D.cls.id }); if (data) { state._pl.D = data; await plApply(true); } }
+      plReload(); });
     const sv = document.getElementById("plSave");
     if (sv) sv.onclick = async () => { const s = [...document.querySelectorAll(".pl-s")].map((i) => i.value || null), e = [...document.querySelectorAll(".pl-e")].map((i) => i.value || null);
       if (s.some((x, i) => x && e[i] && e[i] <= x)) { toast(CT("نهاية الفصل قبل بدايته.", "A term ends before it starts.")); return; }
@@ -13856,6 +13875,104 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <body dir="${LANG === "en" ? "ltr" : "rtl"}"><h1>${esc(nm)}: ${title}</h1><p>${CT("أُعدّ بمُخطِّط حراء", "Made with the Hiraa Planner")} · ${plFmt(ttToday(), 1)}</p>${main.innerHTML}</body></html>`;
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + html], { type: "application/msword" }));
     a.download = (nm + " " + title.replace(/<[^>]+>/g, "")).replace(/[^\p{L}\p{N} _.-]+/gu, " ").replace(/\s+/g, " ").trim() + ".doc"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ===== v256: «خطّط مرة والمنصة تنفّذ» =====
+     اعتماد الخطة: يجدول فتح كل درس قادم مع أول حصة له (بوقت بدايتها من الجدول)، ويجهّز خطة أسبوعية لكل أسبوع
+     تُرسل لأولياء الأمور مساء الأحد (private.plan_weeks_send). وكلما أُجّل درس («لم يُدرَّس») أو تغيّرت حصص درس أو تقويم
+     الفصل، تُعاد جدولة ما بعده تلقائيًّا. الدروس المفتوحة قبل اليوم لا تُغلق. */
+  function plSchedule(M, D) {
+    const today = ttToday(), held = new Set(D.held || []), slots = M.slots || [];
+    const timeOf = (d) => { const dw = ttDow(d), w = ttWeekOf(d, M.set); const t = slots.filter((s) => s.day === dw && ttWkOk(s.week, w) && s.starts).map((s) => s.starts).sort()[0]; return t || "07:00"; };
+    const placed = [];
+    M.terms.forEach((T) => { if (!T.s || (T.e && T.e < today)) return;
+      const fut = T.occ.filter((d) => d > today); let i = 0;
+      T.items.forEach((it) => {
+        const done = it.k === "l" ? !!it.l.taught && !held.has(it.l.id) : it.u.lessons.length && it.u.lessons.every((l) => l.taught && !held.has(l.id));
+        if (done) return;
+        const d = fut[i] || null; placed.push(Object.assign({}, it, { at: d, term: T.t })); i += it.p; }); });
+    const unlocks = placed.filter((x) => x.k === "l" && x.at).map((x) => ({ l: x.l.id, at: `${x.at}T${timeOf(x.at)}:00+04:00` }));
+    const byW = new Map(); placed.filter((x) => x.at).forEach((x) => { const w = ttWeekStart(x.at); if (!byW.has(w)) byW.set(w, []); byW.get(w).push(x); });
+    const wk = [...byW.keys()].sort(), en = LANG === "en";
+    const lastTaught = M.all.filter((x) => x.l.taught && !held.has(x.l.id)).sort((a, b) => (a.l.taught < b.l.taught ? -1 : 1)).pop();
+    const weeks = wk.map((w, k) => { const its = byW.get(w), ls = its.filter((x) => x.k === "l");
+      const prev = k ? byW.get(wk[k - 1]).filter((x) => x.k === "l").map((x) => x.l.title) : lastTaught ? [lastTaught.l.title] : [];
+      const nxt = wk[k + 1] ? byW.get(wk[k + 1]).find((x) => x.k === "l") : null;
+      const first = ls[0] || null;
+      return { w, l: first ? first.l.id : "", title: CT("الخطة الأسبوعية: ", "Weekly plan: ") + (first ? (en && first.l.title_en ? first.l.title_en : first.l.title) : CT("مراجعة واختبار", "Review and test")) + (ls.length > 1 ? " …" : ""),
+        html: plWeekHtml(D, w, its, prev, nxt) }; });
+    return { unlocks, weeks, placed };
+  }
+  function plWeekHtml(D, w, its, prev, nxt) {
+    const en = LANG === "en", T = (a, e) => (en ? e : a), X = (v) => esc(v == null ? "" : v), cls = D.cls || {};
+    const fd = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+    const fs = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { timeZone: "UTC", day: "numeric", month: "long" });
+    const row = (ic, t, body) => `<tr><th>${ic} ${t}</th><td>${body}</td></tr>`;
+    const lessonRows = its.map((x) => { if (x.k === "t") return row("📝", T("اختبار الوحدة", "Unit test"), `${X(en && x.u.title_en ? x.u.title_en : x.u.title)} · ${X(fd(x.at))}<br><small>${T("يراجع الطالب دروس الوحدة على حراء قبل الاختبار.", "Review the unit's lessons on Hiraa before the test.")}</small>`);
+      const l = x.l, ttl = en && l.title_en ? l.title_en : l.title;
+      const crit = (l.crit || []).map((c) => ({ t: en ? c.en || c.ar : c.ar, lv: c.solo || soloOf(c.ar) })).sort((a, b) => a.lv - b.lv);
+      const hpl = [...new Set(crit.map((c) => tdHpl(c.t, true)))];
+      const words = (l.words || []).slice(0, 4).map((wd) => wd[0]).join("، ");
+      return row("📘", `${T("الدرس", "Lesson")}<br><small>${X(fd(x.at))}</small>`, `<b>${X(ttl)}</b>${x.p === 0 ? ` <small>(${T("تعلّم مقلوب: يدرسه الطالب في البيت", "Flipped: studied at home")})</small>` : x.p > 1 ? ` <small>(${x.p === 2 ? T("حصتان", "2 lessons") : x.p + " " + T("حصص", "lessons")})</small>` : ""}
+        ${l.obj ? `<p>🎯 ${X(en ? l.obj_en || l.obj : l.obj)}</p>` : ""}
+        ${crit.length ? `<ol class="wp-sc">${crit.map((c) => `<li>${soloIcon(c.lv, en, 12)} ${X(en ? "I can " + c.t.charAt(0).toLowerCase() + c.t.slice(1) : "أستطيع أن " + c.t)}</li>`).join("")}</ol>` : ""}
+        ${hpl.length ? `<p>${hpl.map((hh) => `<span class="wp-tag">${X(hh)}</span>`).join(" ")}</p>` : ""}
+        ${(l.ident || []).length ? `<p>🇦🇪 ${l.ident.map((i) => X(en ? i.en || i.ar : i.ar)).join(" · ")}</p>` : ""}
+        ${words ? `<p>🔤 ${T("مفردات", "Key words")}: ${X(words)}</p>` : ""}
+        ${l.think ? `<p>🍽️ ${T("سؤال للحوار في البيت", "A question to talk about at home")}: ${X(l.think)}</p>` : ""}
+        ${(l.do || []).length ? `<p>🤝 ${T("تطبيق في البيت", "Live it at home")}: ${X(l.do[0])}</p>` : ""}`); }).join("");
+    return `<div class="pp no-tr port wp" dir="${en ? "ltr" : "rtl"}">
+      <div class="wp-head"><div><h1>${T("الخطة الأسبوعية", "Weekly plan")}</h1><div class="wp-sub">${X(plSubjName(D.subject))} · Grade ${D.year} · ${X(D.track === "native" ? T("الناطقون", "Native") : T("غير الناطقين", "Non-native"))}${cls.name ? " · " + X(cls.name) : ""}</div></div>
+        <div class="wp-meta"><div>${T("الأسبوع", "Week")}: ${fs(w)} – ${fs(ttAdd(w, 4))}</div><div>${T("المعلم", "Teacher")}: ${X((state.profile || {}).full_name_ar || "")}</div></div></div>
+      <table class="wp-t">
+        ${row("✅", T("ما تمّ الانتهاء منه", "Completed"), X(prev.join("، ") || T("بداية الفصل الدراسي", "Start of term")))}
+        ${lessonRows}
+        ${row("➡️", T("الأسبوع القادم", "Next week"), nxt ? `<b>${X(en && nxt.l.title_en ? nxt.l.title_en : nxt.l.title)}</b>` : T("مراجعة", "Review"))}
+        ${row("📝", T("المطلوب من الطالب", "What the student needs to do"), `<ul class="wp-todo"><li>${T("مراجعة ملخص الدرس على منصة حراء.", "Review the lesson summary on Hiraa.")}</li><li>${T("حلّ اختبار الدرس بعد الحصة.", "Take the lesson quiz after class.")}</li></ul>`)}
+        ${row("👪", T("رسالة لولي الأمر", "Note to parents"), T("نشكر متابعتكم. اسألوا أبناءكم سؤال الحوار، وشجّعوهم على تطبيق الدرس في البيت.", "Thank you for your support. Ask your child the talk question and encourage them to live the lesson at home."))}
+      </table></div>`;
+  }
+  async function plApply(silent) {
+    const { D } = state._pl; if (!D.cls) return false;
+    const M = plModel(D), S = plSchedule(M, D), weekly = silent ? !!D.weekly : !!(document.getElementById("plWk") || {}).checked;
+    const { data, error } = await sb.rpc("planner_apply", { p_class: D.cls.id, p_unlocks: S.unlocks, p_weeks: weekly ? S.weeks : [], p_weekly: weekly });
+    if (error) { toast(CT("تعذّر تشغيل الخطة: ", "Could not run the plan: ") + error.message); return false; }
+    toast(silent ? CT("أُعيدت جدولة الدروس القادمة", "Upcoming lessons re-scheduled") : CT(`تعمل الخطة: جُدول ${data.unlocks} درسًا${weekly ? ` و${data.weeks} خطة أسبوعية` : ""}`, `Plan running: ${data.unlocks} lessons scheduled${weekly ? `, ${data.weeks} weekly plans` : ""}`));
+    return true;
+  }
+  function plAutoBox(M, D) {
+    if (!D.cls) return "";
+    const ready = M.terms.some((T) => T.s), today = ttToday();
+    const nextW = (D.weeks || []).find((x) => !x.sent && x.w >= ttWeekStart(today));
+    const miss = ready ? plSchedule(M, D).placed.filter((x) => x.k === "l" && !x.at) : [];
+    const missBox = miss.length ? `<p class="pl-miss">⚠️ ${CT(`${plN(miss.length, "درس واحد", "درسان", "دروس", "lesson", "lessons")} لا ${miss.length > 2 ? "تتسع" : "يتسع"} في تقويم الفصل الدراسي، فلن ${miss.length > 2 ? "تُفتح" : "يُفتح"} تلقائيًّا: ${miss.slice(0, 4).map((x) => "«" + x.l.title + "»").join("، ")}${miss.length > 4 ? "…" : ""}. استعمل «خطة اللحاق» في الخطة مقابل الواقع، أو افتحه من صفحة الفصل.`, `${miss.length} lesson(s) do not fit in the term calendar and will not open automatically. Use the catch-up plan, or open them from the class page.`)}</p>` : "";
+    if (D.auto) return `<div class="pl-auto on no-print"><h3>⚡ ${CT("الخطة تعمل", "The plan is running")}</h3>
+      <p>${CT("تُفتح الدروس لطلاب الفصل مع أول حصة لكل درس", "Lessons open for the class at each lesson's first period")}${D.weekly ? CT("، وتصل الخطة الأسبوعية لأولياء الأمور مساء كل أحد", ", and the weekly plan reaches parents every Sunday evening") : ""}. ${CT("إذا أجّلت درسًا من «الخطة مقابل الواقع» أو غيّرت حصصه، تتزحزح المواعيد بعده وحدها.", "If you postpone a lesson in Plan vs reality or change its periods, everything after it moves by itself.")}</p>
+      ${nextW ? `<p class="small">📅 ${CT("الخطة الأسبوعية القادمة", "Next weekly plan")}: <b>${esc(nextW.title)}</b> · ${CT("تُرسل مساء الأحد", "sent Sunday evening")} ${plFmt(ttAdd(nextW.w, -1))}</p>` : ""}
+      <p class="muted small">${CT("آخر مزامنة", "Last sync")}: ${D.applied_at ? new Date(D.applied_at).toLocaleString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"} · ${CT("الخطط المرسلة", "Plans sent")}: ${(D.weeks || []).filter((x) => x.sent).length}</p>
+      ${missBox}<label><input type="checkbox" id="plWk" ${D.weekly ? "checked" : ""}> ${CT("أرسل الخطة الأسبوعية لأولياء الأمور تلقائيًّا", "Send the weekly plan to parents automatically")}</label>
+      <div class="pl-auto-b"><button class="btn btn-primary btn-small" id="plSync">🔄 ${CT("زامن الآن", "Sync now")}</button> <button class="btn btn-ghost btn-small" id="plPrev">👁️ ${CT("معاينة خطة الأسبوع القادم", "Preview next week's plan")}</button> <button class="btn btn-ghost btn-small" id="plOff">⏸️ ${CT("أوقف التشغيل", "Stop")}</button></div></div>`;
+    return `<div class="pl-auto no-print"><h3>⚡ ${CT("خطّط مرة، والمنصة تنفّذ", "Plan once, the platform runs it")}</h3>
+      <ul><li>${CT("يُفتح كل درس لطلاب الفصل مع أول حصة له، بوقتها من جدولك، وتبقى الدروس التالية مقفلة حتى موعدها.", "Each lesson opens for the class at its first period, at the time in your timetable; later lessons stay locked until then.")}</li>
+        <li>${CT("تُجهَّز خطة أسبوعية لكل أسبوع (الأهداف، ومعايير النجاح، والهوية، والمفردات، وسؤال حوار للبيت) وتصل لأولياء الأمور مساء الأحد.", "A weekly plan is prepared for every week (objectives, success criteria, identity, key words, a talk question for home) and reaches parents on Sunday evening.")}</li>
+        <li>${CT("إذا تأخرت، أجّل الدرس بنقرة فتتزحزح المواعيد بعده وحدها.", "If you fall behind, postpone a lesson with one click and everything after it moves.")}</li></ul>
+      ${missBox}<label><input type="checkbox" id="plWk" checked> ${CT("أرسل الخطة الأسبوعية لأولياء الأمور تلقائيًّا", "Send the weekly plan to parents automatically")}</label>
+      <div class="pl-auto-b"><button class="btn btn-dawn" id="plRun" ${ready ? "" : "disabled"}>▶️ ${CT("اعتمد الخطة وشغّلها", "Approve and run the plan")}</button> <button class="btn btn-ghost btn-small" id="plPrev" ${ready ? "" : "disabled"}>👁️ ${CT("معاينة خطة الأسبوع القادم", "Preview next week's plan")}</button>
+      ${ready ? "" : `<span class="muted small">${CT("حدّد بداية الفصل الدراسي أولًا من «التقويم والحصص».", "Set the term start first under Calendar and periods.")}</span>`}</div></div>`;
+  }
+  function plAutoWire() {
+    const { D } = state._pl; const $ = (id) => document.getElementById(id);
+    if ($("plRun")) $("plRun").onclick = async () => {
+      if (!confirm(CT("سيُقفل الفصل على الدروس المجدولة: لا يرى الطلاب درسًا قبل موعده، وتبقى الدروس المفتوحة مفتوحة. متابعة؟", "The class will be locked to the schedule: students see a lesson only from its date; open lessons stay open. Continue?"))) return;
+      $("plRun").disabled = true; if (await plApply(false)) plReload(); else $("plRun").disabled = false; };
+    if ($("plSync")) $("plSync").onclick = async () => { $("plSync").disabled = true; if (await plApply(false)) plReload(); };
+    if ($("plOff")) $("plOff").onclick = async () => { const clear = confirm(CT("أوقف التشغيل. هل تريد أيضًا إلغاء مواعيد فتح الدروس القادمة؟ (موافق = ألغِها، إلغاء = أبقِها)", "Stop the plan. Also cancel the upcoming unlock dates? (OK = cancel them, Cancel = keep them)"));
+      const { error } = await sb.rpc("planner_auto_off", { p_class: D.cls.id, p_clear: clear }); if (error) { toast(error.message); return; } toast(CT("أُوقف التشغيل", "Stopped")); plReload(); };
+    if ($("plPrev")) $("plPrev").onclick = () => { const S = plSchedule(plModel(D), D), w = S.weeks[0];
+      if (!w) { toast(CT("لا دروس قادمة في التقويم", "No upcoming lessons in the calendar")); return; }
+      if (!document.getElementById("ppCss")) { const st = document.createElement("style"); st.id = "ppCss"; st.textContent = TD_PAPER_CSS; document.head.appendChild(st); }
+      const dlg = document.getElementById("plDlg"); dlg.innerHTML = `<form method="dialog" class="pl-d"><button class="pl-x" value="x">✕</button><p class="muted small">${CT("هكذا تصل لولي الأمر", "This is what parents receive")}: ${esc(w.title)}</p><div class="pp-tab">${w.html}</div></form>`; dlg.showModal(); };
+    if ($("plWk") && D.auto) $("plWk").onchange = async () => { if (await plApply(false)) plReload(); };
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
