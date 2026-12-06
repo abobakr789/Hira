@@ -4358,6 +4358,7 @@ p.err { color: #a0221b; }
 .hw-file{cursor:pointer}.hw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .hw-card{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start;background:#fff}.hw-card.ok{border-color:#8FD0AE}.hw-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f6f2;border-radius:10px}
 .hw-rate{display:grid;gap:6px}.hw-rate>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.9rem}.hw-rate input{width:100%;padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);font:inherit}
+<<<<<<< Updated upstream
 
 /* ===== v310: خطوات البيت ===== */
 .hs-main{display:grid;gap:14px}
@@ -4404,6 +4405,14 @@ p.err { color: #a0221b; }
 .hs-frow{display:flex;gap:10px;align-items:center;border-top:1px dashed var(--line);padding-top:10px;flex-wrap:wrap}.hs-frow.on .hs-st-t b{color:var(--muted)}
 .hs-fact{display:flex;gap:6px;align-items:center;flex:1 1 100%}.hs-fact input{flex:1;font:inherit;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-width:0}
 .hs-fact .btn{font-size:1.3rem;padding:6px 14px}.hs-fstar{font-size:1.8rem}.hs-left{margin:0;font-weight:700;font-size:1.1rem}
+=======
+/* v311 بطاقة العربية هذا الأسبوع */
+.arw-ts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.arw-t{display:grid;gap:2px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:inherit;text-decoration:none;text-align:center}.arw-t:hover{border-color:var(--hira-deep)}
+.arw-t>span{font-size:1.4rem}.arw-t small{color:var(--muted)}.arw-t b{font-size:.95rem;display:grid;gap:4px;justify-items:center}.arw-t.ok{border-color:#8FD0AE;background:#F4FBF7}.arw-t.warn{border-color:#E6A09A;background:#FDF3F2}
+.arw-t .rd-week i{width:12px;height:12px;border-radius:3px}.arw-todo{background:#FFF9E8;border-radius:10px;padding:8px 12px;margin:6px 0}
+.arw-ad{display:block;text-align:center;padding:6px;border-radius:10px;background:#F7F3E6;color:#0E5A4A;font-weight:700;text-decoration:none;margin-bottom:6px}
+>>>>>>> Stashed changes
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -12249,6 +12258,38 @@ window.HiraArcade = (function () {
       <a class="btn btn-ghost btn-small" href="#/hand?student=${sid}">${CT("افتح الكرّاسة", "Open")}</a></div>`;
   }
 
+  /* ===== v311: بطاقة «العربية هذا الأسبوع» لولي الأمر =====
+     تحلّ محل خمسة صناديق (القراءة، الإملاء، الكتابة، الخط، الحملة) في بطاقة الابن وصفحة «أسبوع ابنكم»: أربعة مؤشرات، وجملة واحدة بما يُفعل اليوم. طلب واحد: ar_week. */
+  async function arWeekBox(el, sid, name) {
+    if (!el) return;
+    const { data: A, error } = await sb.rpc("ar_week", { p_student: sid }); if (error || !A) { el.innerHTML = ""; return; }
+    const first = String(name || "").split(" ")[0], R = A.read || {}, S = A.spell, W = A.write, H = A.hand, D = A.arday, q = `?student=${sid}`;
+    if (!A.has_ar && !R.days7 && !A.sub) { el.innerHTML = ""; return; }
+    const days = [6, 5, 4, 3, 2, 1, 0].map((o) => { const d = rdDay(o); return `<i class="${(R.week || []).includes(d) ? "on" : ""}" title="${d}"></i>`; }).join("");
+    const nW = (n) => n <= 10 ? `${n} كلمات` : `${n} كلمة`;
+    const tile = (ic, lbl, val, href, cls) => `<a class="arw-t ${cls || ""}" href="${href}"><span>${ic}</span><small>${lbl}</small><b>${val}</b></a>`;
+    const tiles = [
+      tile("📖", CT("القراءة", "Reading"), `<span class="rd-week">${days}</span>${CT(`${R.min7} دقيقة`, `${R.min7} min`)}`, `#/read-daily${q}`, R.today ? "ok" : ""),
+      A.has_ar ? tile("✏️", CT("الإملاء", "Spelling"), !S ? CT("لا قائمة بعد", "No list yet") : S.best == null ? CT(`${nW(S.n)} · لم يتدرّب`, `${S.n} words · not yet`) : `<bdi dir="ltr">${S.best}/${S.n}</bdi>${S.best === S.n ? " 🌟" : ""}`, `#/spell${q}`, S && S.best === S.n ? "ok" : "") : "",
+      A.has_ar ? tile("📝", CT("الكتابة", "Writing"), !W ? CT("لا مهمة بعد", "No task yet") : W.status === "none" || W.status === "draft" ? CT(W.status === "draft" ? "مسودة" : "لم يبدأ", W.status === "draft" ? "Draft" : "Not started") : CT((WR_ST[W.status] || WR_ST.draft)[0], (WR_ST[W.status] || WR_ST.draft)[1]), `#/write${q}`, W && W.status === "done" ? "ok" : W && W.status === "returned" ? "warn" : "") : "",
+      A.has_ar ? tile("🖋️", CT("الخط", "Handwriting"), !H ? CT("لا سطر بعد", "No line yet") : H.rated ? CT("قيّمه المعلم", "Rated") : H.n ? CT("أُرسل", "Sent") : CT("لم يُرسل", "Not sent"), `#/hand${q}`, H && H.rated ? "ok" : "") : ""].join("");
+    // ما يُفعل اليوم: أول ما ينطبق
+    let todo;
+    if (!A.sub) todo = CT(`${S ? `وضع المعلم ${nW(S.n)} للإملاء` : W ? `مهمة كتابة: «${esc(W.title)}»` : "معلم العربية يضع مهام أسبوعية"}. التدرّب في البيت مع التصحيح الفوري وملاحظات المعلم ضمن الاشتراك.`, "Home practice with instant marking and teacher feedback is part of the subscription.");
+    else if (W && W.status === "submitted" && !W.pseen) todo = `📝 ${CT(`سلّم ${esc(first)} موضوعه؛ اقرؤوه واكتبوا له كلمة تشجيع.`, "Read their writing and leave a word of encouragement.")}`;
+    else if (H && H.unseen) todo = `🖋️ ${CT(`أرسل ${esc(first)} صورة خطّه؛ شاهدوها وشجّعوه.`, "See their handwriting and encourage them.")}`;
+    else if (R.unsigned) todo = `✍️ ${CT(`وقّعوا «قرأ معي» على ${R.unsigned === 1 ? "يوم واحد" : R.unsigned === 2 ? "يومين" : R.unsigned + " أيام"} من القراءة.`, `Sign «read with me» for ${R.unsigned} day(s).`)}`;
+    else if (!R.today) todo = `📖 ${CT(`لم يقرأ ${esc(first)} اليوم بعد؛ عشر دقائق معكم تكفي.`, "No reading today yet; ten minutes is enough.")}`;
+    else if (S && S.best == null) todo = `✏️ ${CT(`أملوا عليه كلمات الإملاء (${nW(S.n)})، خمس دقائق.`, "Dictate this week's spelling words.")}`;
+    else if (W && (W.status === "none" || W.status === "draft" || W.status === "returned")) todo = `📝 ${CT(W.status === "returned" ? "المعلم طلب تحسين الموضوع؛ شجّعوه على إعادة صياغته." : "شجّعوه على إكمال موضوع الكتابة.", "Encourage them to finish the writing task.")}`;
+    else if (H && !H.n) todo = `🖋️ ${CT("ذكّروه بكرّاسة الخط وإرسال صورتها.", "Remind them to send the handwriting sheet.")}`;
+    else todo = `🌟 ${CT("أحسنتم! كل مهام العربية لهذا الأسبوع ماضية على ما يرام.", "Great! All Arabic tasks are on track this week.")}`;
+    el.innerHTML = `<div class="hp-mini arw"><h3>🌙 ${CT("العربية هذا الأسبوع", "Arabic this week")} ${!A.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : R.streak ? `<small class="hp-tag">🔥 ${esc(rdCnt(R.streak, RD_DAYS))}</small>` : ""}</h3>
+      <div class="arw-ts">${tiles}</div><p class="arw-todo">${todo}</p>
+      ${D && D.day >= -6 && D.day <= 16 ? `<a class="arw-ad" href="#/arabic-day${q}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")} · ${D.day < 1 ? CT("يبدأ 9 ديسمبر", "starts 9 Dec") : `${D.done}/10`}</a>` : ""}
+      <div class="sp-acts">${!A.sub ? hpSubLink("parent") : ""}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
+  }
+
   function fcRun(l, cards0, en) {
     const box = document.getElementById("fcBox"); if (!box) return;
     const deck = "lesson:" + l.code, me = state.session && state.session.user && state.session.user.id;
@@ -16632,13 +16673,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
         ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
         ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
-      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpWr"></div><div class="wkp-card" id="wkpHw"></div><div class="wkp-card" id="wkpJr"></div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpAr"></div><div class="wkp-card" id="wkpJr"></div>
       ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
       </div></section>`);
-    rdKidBox(document.getElementById("wkpRd"), sid, W.name).catch(() => {});
-    hwKidBox(document.getElementById("wkpHw"), sid, W.name).then(() => { const e = document.getElementById("wkpHw"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
-    wrKidBox(document.getElementById("wkpWr"), sid, W.name).then(() => { const e = document.getElementById("wkpWr"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
-    spKidBox(document.getElementById("wkpSp"), sid, W.name).then(() => { const e = document.getElementById("wkpSp"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
+    arWeekBox(document.getElementById("wkpAr"), sid, W.name).then(() => { const e = document.getElementById("wkpAr"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
   }
 
@@ -21390,11 +21428,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           ${state.independent ? `<div class="kid-acc" data-kid-acc="${k.id}" data-kg="${k.year_group}"></div>` : ""}
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
-          <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
-          <div class="kid-sp" data-kid-sp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
-          <div class="kid-wr" data-kid-wr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
-          <div class="kid-hw" data-kid-hw="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
-          <div class="kid-ad" data-kid-ad="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-ar" data-kid-ar="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -21420,11 +21454,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-hs]").forEach((b) => hsKidBox(b, b.dataset.kidHs, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
-    main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
-    main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
-    main.querySelectorAll("[data-kid-wr]").forEach((b) => wrKidBox(b, b.dataset.kidWr, b.dataset.kname).catch(() => {}));
-    main.querySelectorAll("[data-kid-hw]").forEach((b) => hwKidBox(b, b.dataset.kidHw, b.dataset.kname).catch(() => {}));
-    main.querySelectorAll("[data-kid-ad]").forEach((b) => adKidBox(b, b.dataset.kidAd, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-ar]").forEach((b) => arWeekBox(b, b.dataset.kidAr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
