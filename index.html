@@ -4156,6 +4156,19 @@ p.err { color: #a0221b; }
 .rem-learn { margin: 6px 0 0; padding-inline-start: 20px; line-height: 1.8; }
 .rem-lines { height: 64px; background: repeating-linear-gradient(to bottom, transparent 0 30px, #c9d0da 30px 31px); margin-bottom: 8px; }
 .rem-do { line-height: 1.9; }
+/* v266: التدرّج الرأسي */
+.pl-vt{border-collapse:collapse;width:100%;font-size:.82rem}
+.pl-vt th,.pl-vt td{border:1px solid #E5E7EB;padding:3px;text-align:center;vertical-align:middle}
+.pl-vt tbody th{text-align:start;white-space:nowrap;font-weight:600;padding:4px 8px;background:#FAFAFA}
+.pl-vt .cur{background:#FFF8E6}
+.pl-vt td.gap{outline:2px dashed #E58B84;outline-offset:-3px}.pl-vt td.drop .pl-vc{box-shadow:inset 0 0 0 2px #E58B84}
+.pl-vc{display:grid;gap:2px;width:100%;min-width:52px;border:0;background:#F6F8FA;border-radius:8px;padding:4px;cursor:pointer;font:inherit}
+.pl-vc:hover{background:#EEF2F6}.pl-vc b{font-size:1rem}.pl-vc small{font-size:.66rem;color:#555}
+.pl-bloom{display:flex;height:6px;border-radius:3px;overflow:hidden}
+.pl-bloom i,.pl-bl-k{display:block}.b1{background:#CFE3F7}.b2{background:#9CC9EE}.b3{background:#8FD3A8}.b4{background:#F2C14E}.b5{background:#F29E5C}.b6{background:#B98BE0}
+.pl-bl-k{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.74rem;color:#222}
+.pl-gap{color:#B3261E;font-size:.72rem}
+.pl-vt tr.pl-hot th,.pl-vt tr.pl-hot td{background:#F3F0FB;font-weight:600}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13726,7 +13739,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (!clsId && !params.get("year") && mine.length) clsId = (mine.find((c) => (c.class_teachers || []).some((t) => t.teacher_id === me)) || mine[0]).id;
     const year = Math.min(12, Math.max(1, Number(params.get("year")) || 7)), track = params.get("track") === "non_native" ? "non_native" : "native";
     const subject = [1, 2, 3, 5].includes(Number(params.get("subject"))) ? Number(params.get("subject")) : 1;
-    const tab = ["ss", "term", "real", "cov"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
+    const tab = ["ss", "term", "real", "cov", "vert"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
     const args = clsId ? { p_class: clsId } : { p_class: null, p_subject: subject, p_year: year, p_track: track };
     const { data: D, error } = await sb.rpc("planner_get", args);
     if (error || !D) { h(`<div class="wrap loading">${CT("تعذّر فتح المخطِّط", "Could not open the planner")}: ${esc(error ? error.message : "")}</div>`); return; }
@@ -13741,11 +13754,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div>
       <h1>🧭 ${CT("مُخطِّط حراء", "Hiraa Planner")}</h1><p class="muted">${title}</p>
       <div class="controls no-print pl-pick" id="plPick"></div>
-      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"]]
+      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"], ["vert", "🪜", "التدرّج الرأسي", "Vertical progression"]]
         .map(([k, i, a, e]) => `<a href="${qs({ tab: k })}" class="${k === tab ? "on" : ""}">${i} ${CT(a, e)}</a>`).join("")}</div></div></section>`;
     let body = "";
     if (tab === "ss") body = plSS(M, D);
     else if (tab === "term") body = plTerm(M, D);
+    else if (tab === "vert") body = `<div id="plVert" class="loading">${CT("جارٍ بناء التدرّج…", "Building the progression…")}</div>`;
     else if (tab === "cov") body = `<div id="plCov" class="loading">${CT("جارٍ حساب التغطية…", "Calculating coverage…")}</div>`;
     else body = cls ? plReal(M, D) : `<div class="empty"><strong>${CT("اختر فصلًا", "Choose a class")}</strong>${CT("المقارنة بالواقع تحتاج فصلًا على المنصة.", "Comparing with reality needs a class on the platform.")}</div>`;
     h(head + `<section class="section" style="padding-top:18px"><div class="wrap print-main pl-main" id="plMain">${body}
@@ -13757,6 +13771,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     document.querySelectorAll("[data-pl-l]").forEach((b) => b.onclick = () => plLesson(b.dataset.plL));
     plWire(M, D, tab);
     if (tab === "cov") plCovLoad(M, D);
+    if (tab === "vert") plVertLoad(D);
   }
 
   async function plPicker(D, clsId, qs) {
@@ -13951,7 +13966,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll(".no-print, button.pl-del").forEach((x) => x.remove());
     main.querySelectorAll("button.linklike").forEach((b) => { const s = document.createElement("span"); s.textContent = b.textContent; b.replaceWith(s); });
     main.querySelectorAll("svg").forEach((s) => s.remove());
-    const nm = { cov: CT("تغطية النواتج", "Outcome coverage"), ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
+    const nm = { vert: CT("التدرّج الرأسي", "Vertical progression"), cov: CT("تغطية النواتج", "Outcome coverage"), ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(nm)}</title>
       <style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1.5cm}body{font-family:'Sakkal Majalla','Arial';direction:${LANG === "en" ? "ltr" : "rtl"};font-size:11pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px;vertical-align:top;font-size:10pt}th{background:#E8F0EC}h1{color:#14524B;font-size:16pt}h2{color:#14524B;font-size:13pt}.pl-chip{display:inline-block;margin:1px 3px;padding:0 4px;border:1px solid #ccc}small{color:#555}</style></head>
       <body dir="${LANG === "en" ? "ltr" : "rtl"}"><h1>${esc(nm)}: ${title}</h1><p>${CT("أُعدّ بمُخطِّط حراء", "Made with the Hiraa Planner")} · ${plFmt(ttToday(), 1)}</p>${main.innerHTML}</body></html>`;
@@ -14203,6 +14218,53 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const css = [...document.querySelectorAll("style")].map((s) => s.textContent).filter((t) => t.includes(".pl-dt")).join("\n");
       f.contentDocument.write(`<!doctype html><html dir="${LANG === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><title>${esc(it.l.title)}</title><style>${css}body{font-family:'Readex Pro',Arial,sans-serif;padding:12mm;font-size:11pt}.no-print{display:none}</style></head><body><h2>${CT("خطة التمايز", "Differentiation plan")}: ${esc(it.l.title)} · ${esc(D.cls.name)}</h2>${box.querySelector(".pl-diff").outerHTML}</body></html>`);
       f.contentDocument.close(); setTimeout(() => { f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 500); };
+  }
+
+  /* ===== v266: التدرّج الرأسي من الصف الأول إلى الثاني عشر =====
+     مصفوفة المحاور × الصفوف للمادة والمسار: عدد الدروس، وتوزيع مستويات التفكير في النواتج (بلوم)، وأعلى مستوى.
+     ويرصد آليًّا: فجوة (محور غائب في صف وحاضر قبله وبعده)، وتراجع قمة التفكير في محور، وتراجع نسبة التفكير العالي في صف. */
+  const PL_BL = { remember: 1, understand: 2, apply: 3, analyse: 4, analyze: 4, evaluate: 5, create: 6 };
+  const PL_BLN = [null, ["تذكّر", "Remember"], ["فهم", "Understand"], ["تطبيق", "Apply"], ["تحليل", "Analyse"], ["تقويم", "Evaluate"], ["إبداع", "Create"]];
+  async function plVertLoad(D) {
+    const box = document.getElementById("plVert"); if (!box) return;
+    const { data: V, error } = await sb.rpc("planner_vertical", { p_subject: D.subject, p_track: D.track });
+    if (error || !V) { box.className = "empty"; box.innerHTML = `<strong>${CT("تعذّر بناء التدرّج", "Could not build the progression")}</strong>${esc(error ? error.message : "")}`; return; }
+    state._pl.V = V; const en = LANG === "en", Y = Array.from({ length: 12 }, (_, i) => i + 1);
+    const used = [...new Set([...(V.lessons || []).map((l) => l.a), ...(V.outcomes || []).map((o) => o.a)].filter(Boolean))];
+    const axes = (V.axes || []).filter((a) => used.includes(a.code));
+    const cell = (a, y) => { const L = V.lessons.filter((l) => l.a === a && l.y === y), O = V.outcomes.filter((o) => o.a === a && o.y === y);
+      const lv = O.map((o) => PL_BL[o.lv] || 0).filter(Boolean); return { L, O, lv, peak: lv.length ? Math.max(...lv) : 0 }; };
+    const G = {}; axes.forEach((a) => { G[a.code] = {}; Y.forEach((y) => { G[a.code][y] = cell(a.code, y); }); });
+    const has = (a, y) => G[a][y] && (G[a][y].L.length || G[a][y].O.length);
+    const finds = [];
+    axes.forEach((a) => { Y.forEach((y) => { if (y > 1 && y < 12 && !has(a.code, y) && Y.some((z) => z < y && has(a.code, z)) && Y.some((z) => z > y && has(a.code, z))) { G[a.code][y].gap = true; finds.push({ k: "gap", a, y }); }
+      const prev = [...Y].reverse().find((z) => z < y && G[a.code][z].peak); if (prev && G[a.code][y].peak && G[a.code][y].peak <= G[a.code][prev].peak - 2) { G[a.code][y].drop = prev; finds.push({ k: "drop", a, y, prev }); } }); });
+    const hot = Y.map((y) => { const O = V.outcomes.filter((o) => o.y === y && PL_BL[o.lv]); return O.length ? Math.round(O.filter((o) => PL_BL[o.lv] >= 4).length * 100 / O.length) : null; });
+    Y.forEach((y, i) => { const p = hot.slice(0, i).filter((x) => x != null).pop(); if (hot[i] != null && p != null && hot[i] < p - 15) finds.push({ k: "hot", y, v: hot[i], p }); });
+    const bar = (lv) => { if (!lv.length) return ""; const c = [1, 2, 3, 4, 5, 6].map((k) => lv.filter((x) => x === k).length); return `<span class="pl-bloom">${c.map((n, i) => n ? `<i class="b${i + 1}" style="flex:${n}"></i>` : "").join("")}</span>`; };
+    const curY = D.year;
+    box.className = ""; box.innerHTML = `
+      <p class="muted">${CT("كل محور في المادة عبر الصفوف الاثني عشر: عدد الدروس، وتوزيع مستويات التفكير في نواتجه، وأعلى مستوى. اضغط أي خانة لترى دروسها ونواتجها.", "Each strand across the twelve grades: number of lessons, the spread of thinking levels in its outcomes, and the highest level. Click a cell to see its lessons and outcomes.")} <b>${esc(plSubjName(D.subject))} · ${D.track === "native" ? CT("الناطقون", "Native") : CT("غير الناطقين", "Non-native")}</b></p>
+      <div class="pl-legend">${[1, 2, 3, 4, 5, 6].map((k) => `<span class="pl-bl-k b${k}">${esc(PL_BLN[k][en ? 1 : 0])}</span>`).join("")}<span class="pl-tile-k late">${CT("فجوة", "Gap")}</span><span class="pl-tile-k lo">${CT("تراجع التفكير", "Thinking drops")}</span></div>
+      <div class="table-wrap"><table class="pl-vt"><thead><tr><th>${CT("المحور", "Strand")}</th>${Y.map((y) => `<th class="${y === curY ? "cur" : ""}">G${y}</th>`).join("")}</tr></thead><tbody>
+      ${axes.map((a) => `<tr><th><span dir="ltr">${esc(a.code)}</span> ${esc(a.name)}</th>${Y.map((y) => { const c = G[a.code][y];
+        return `<td class="${y === curY ? "cur" : ""}${c.gap ? " gap" : ""}${c.drop ? " drop" : ""}">${has(a.code, y) ? `<button type="button" class="pl-vc" data-va="${esc(a.code)}" data-vy="${y}"><b>${c.L.length || "·"}</b>${bar(c.lv)}${c.peak ? `<small>${esc(PL_BLN[c.peak][en ? 1 : 0])}</small>` : ""}</button>` : c.gap ? `<span class="pl-gap">${CT("فجوة", "Gap")}</span>` : ""}</td>`; }).join("")}</tr>`).join("")}
+      <tr class="pl-hot"><th>${CT("نسبة التفكير العالي (تحليل فما فوق)", "Higher-order share (analyse and above)")}</th>${hot.map((v, i) => `<td class="${i + 1 === curY ? "cur" : ""}">${v == null ? "—" : v + "%"}</td>`).join("")}</tr>
+      </tbody></table></div>
+      ${finds.length ? `<div class="pl-catch"><h3>🔎 ${CT("ما رصده المخطِّط", "What the planner found")}</h3><ul>${finds.slice(0, 20).map((f) => `<li>${f.k === "gap"
+        ? CT(`فجوة: محور <b>${esc(f.a.name)}</b> غائب في الصف ${f.y} مع حضوره قبله وبعده. تأكّد أن الطلاب لا ينقطعون عنه سنة كاملة (نشاط مراجعة أو ربط في درس آخر).`, `Gap: strand <b>${esc(f.a.name)}</b> is missing in Grade ${f.y} but present before and after. Make sure students do not lose it for a whole year.`)
+        : f.k === "drop" ? CT(`تراجع: أعلى مستوى تفكير في <b>${esc(f.a.name)}</b> بالصف ${f.y} أدنى بوضوح من الصف ${f.prev}. ارفع سقف مهمة واحدة على الأقل (تحليل أو تقويم).`, `Drop: the highest thinking level in <b>${esc(f.a.name)}</b> in Grade ${f.y} is clearly lower than in Grade ${f.prev}. Raise at least one task (analyse or evaluate).`)
+        : CT(`الصف ${f.y}: نسبة نواتج التفكير العالي ${f.v}% بعد ${f.p}% في صف سابق. خطّط لمهام تحليل وتقويم إضافية.`, `Grade ${f.y}: higher-order outcomes ${f.v}% after ${f.p}% earlier. Plan extra analyse/evaluate tasks.`)}</li>`).join("")}</ul></div>` : `<div class="pl-cap ok"><b>✓ ${CT("لا فجوات ولا تراجع ملحوظ في التدرّج", "No gaps or notable drops in the progression")}</b></div>`}`;
+    box.querySelectorAll("[data-va]").forEach((b) => b.onclick = () => plVertCell(b.dataset.va, Number(b.dataset.vy), G, axes));
+  }
+  function plVertCell(a, y, G, axes) {
+    const en = LANG === "en", c = G[a][y], ax = axes.find((x) => x.code === a), dlg = document.getElementById("plDlg");
+    const nav = (yy) => G[a][yy] && (G[a][yy].L.length || G[a][yy].O.length) ? `<button type="button" class="btn btn-ghost btn-small" data-vn="${yy}">G${yy}</button>` : "";
+    dlg.innerHTML = `<form method="dialog" class="pl-d"><button class="pl-x" value="x">✕</button><small class="muted"><span dir="ltr">${esc(a)}</span> · G${y}</small><h2>${esc(ax ? ax.name : a)}</h2>
+      <h3>${CT("النواتج", "Outcomes")}</h3><ul class="pl-crit">${c.O.map((o) => `<li><span class="pl-bl-k b${PL_BL[o.lv] || 2}">${esc((PL_BLN[PL_BL[o.lv]] || ["", ""])[en ? 1 : 0])}</span> <span dir="ltr" class="muted small">${esc(o.c)}</span> ${esc(o.n)}</li>`).join("") || `<li class="muted">—</li>`}</ul>
+      <h3>${CT("الدروس", "Lessons")}</h3><ul class="pl-crit">${c.L.map((l) => `<li>${CT("ف", "T")}${l.t} · <a href="#/lesson/${esc(l.c)}">${esc(l.n)}</a></li>`).join("") || `<li class="muted">—</li>`}</ul>
+      <p>${nav(y - 1)} ${nav(y + 1)}</p></form>`;
+    dlg.showModal(); dlg.querySelectorAll("[data-vn]").forEach((b) => b.onclick = (e) => { e.preventDefault(); plVertCell(a, Number(b.dataset.vn), G, axes); });
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
