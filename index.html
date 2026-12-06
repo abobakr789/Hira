@@ -4349,6 +4349,15 @@ p.err { color: #a0221b; }
 .wr-fb{border-radius:12px;background:#F6F8FF;padding:12px;margin:10px 0}.wr-fb h3{margin:0 0 6px}.wr-cl{list-style:none;padding:0;margin:0;display:grid;gap:6px}.wr-c{display:flex;gap:10px;align-items:center}.wr-lv{min-width:92px;font-size:.85rem}.wr-lv.l0{color:#C0392B}.wr-lv.l1{color:#B7791F}.wr-lv.l2{color:#1F8A55}.wr-tn{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0 0}
 .wr-par{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:6px}.wr-par textarea{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font:inherit}
 @media (max-width:640px){.wr-rt{font-size:.85rem}.wr-lvb{width:32px}}
+/* v306 كرّاسة الخط */
+@font-face { font-family: "HiraNaskh"; src: url("art/fonts/amiri-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "HiraRuqaa"; src: url("art/fonts/aref-ruqaa-400.woff2") format("woff2"); font-display: swap; }
+.hw-model{font-size:clamp(2.2rem,7vw,4rem);text-align:center;padding:16px 8px 26px;line-height:1.5;border-bottom:2px solid #333;margin:8px 0 12px}
+.hw-prev{font-size:2.2rem;text-align:center;min-height:1em;padding:6px}
+.hw-pad{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}.hw-pad canvas{display:block;touch-action:none;cursor:crosshair}
+.hw-file{cursor:pointer}.hw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hw-card{border:1.5px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;align-content:start;background:#fff}.hw-card.ok{border-color:#8FD0AE}.hw-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f6f6f2;border-radius:10px}
+.hw-rate{display:grid;gap:6px}.hw-rate>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.9rem}.hw-rate input{width:100%;padding:7px 9px;border-radius:9px;border:1.5px solid var(--line);font:inherit}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -12050,6 +12059,150 @@ window.HiraArcade = (function () {
       <a class="btn btn-ghost btn-small" href="#/write?student=${sid}">${R.sub ? CT("افتح الكتابة", "Open writing") : CT("تعرّف عليها", "Learn more")}</a></div>`;
   }
 
+  /* ===== v306: «خطّي» كرّاسة الخط الأسبوعية (#/hand للطالب وولي الأمر، #/hand-class للمعلم) =====
+     سطر بخط النسخ (أميري) أو الرقعة (عارف رقعة)، كلاهما برخصة OFL. كرّاسة تُطبع (نموذج، وسطران للمحاكاة، وأسطر فارغة بخط الكتابة)،
+     ولوحة تدريب على الشاشة، وصورة الكرّاسة تُرسل للمعلم (مستودع handwriting الخاص). التقييم على ثلاثة معايير. */
+  const HW_FONT = { naskh: ["HiraNaskh", "النسخ", "Naskh"], ruqaa: ["HiraRuqaa", "الرقعة", "Ruq'a"] };
+  const HW_CRIT = [["الالتزام بالسطر", "Sitting on the line"], ["تناسب الحروف ومواضع النقاط", "Letter proportions and dots"], ["المسافات والنظافة", "Spacing and neatness"]];
+  const HW_BANK = [["ب ت ث ن ي", "النقاط: فوق الحرف وتحته وعددها", "naskh"], ["جاءَ خالدٌ حاملًا حقيبتَه", "الجيم والحاء والخاء: الكأس تحت السطر", "naskh"], ["دَرَسَ زيدٌ ورسمَ ذئبًا", "الدال والذال فوق السطر، والراء والزاي تنزلان تحته", "naskh"],
+    ["صَبَرَ الشّابُّ وسعى", "أسنان السين والشين، وعين الصاد", "naskh"], ["طَلَعَ الصباحُ وظهرَ الضّوءُ", "الطاء والظاء: القائم مستقيم", "naskh"], ["عادَ غانمٌ إلى البيت", "رأس العين والغين", "naskh"],
+    ["مَن جَدَّ وَجَد", "مثل عربي؛ انتبه لحجم الجيم", "ruqaa"], ["العلمُ نورٌ", "اللام والألف بارتفاع واحد", "ruqaa"], ["بلادي الإماراتُ دارُ السعادة", "تناسب الحروف في الرقعة", "ruqaa"], ["اللغةُ العربيةُ لغةُ الضّاد", "الهمزة واللام ألف", "ruqaa"]];
+  // الخط يُضمَّن في ورقة الطباعة نفسها (data URL) لأن النافذة الجديدة قد لا تحمّل ملف الخط قبل الطباعة
+  const HW_FDATA = {};
+  const hwFontData = async (style) => { const file = style === "ruqaa" ? "aref-ruqaa-400.woff2" : "amiri-400.woff2"; if (HW_FDATA[file]) return HW_FDATA[file];
+    const b = await fetch("art/fonts/" + file).then((r) => r.blob()); return (HW_FDATA[file] = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); })); };
+  async function hwPrint(t, name) {
+    const f = (HW_FONT[t.style] || HW_FONT.naskh)[0], w = window.open("", "_blank"); if (!w) return;
+    w.document.write(`<p dir="rtl" style="font-family:sans-serif;padding:20px">جارٍ تجهيز الكرّاسة…</p>`);
+    let fd = ""; try { fd = await hwFontData(t.style); } catch (e) {}
+    const hwFontCss = () => fd ? `@font-face{font-family:${f};src:url("${fd}") format("woff2")}` : "";
+    w.document.open();
+    const ln = (cls, txt) => `<div class="l ${cls}"><span>${txt ? esc(txt) : "&nbsp;"}</span></div>`;
+    w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>كرّاسة الخط</title><style>${hwFontCss()}
+      @page{size:A4;margin:14mm}body{font-family:'Amiri',serif;margin:0}h1{font-size:20px;margin:0 0 2mm}.k{color:#555;font-size:13px;margin:0 0 5mm}
+      .l{height:24mm;border-bottom:1.4px solid #333;position:relative;margin-bottom:3mm}.l:before{content:"";position:absolute;left:0;right:0;bottom:8mm;border-bottom:1px dashed #bbb}
+      .l span{position:absolute;right:4mm;bottom:-2mm;font-family:${f};font-size:56px;line-height:1;white-space:nowrap}
+      .m span{color:#111}.t span{color:transparent;-webkit-text-stroke:1px #9a9a9a}.np{position:fixed;top:8px;left:8px}@media print{.np{display:none}}</style></head><body>
+      <h1>🖋️ كرّاسة الخط: ${esc(HW_FONT[t.style][1])}</h1><p class="k">${name ? "الاسم: " + esc(name) + " · " : "الاسم: .................... · "}${t.focus ? "التركيز: " + esc(t.focus) + " · " : ""}الأسبوع: ${esc(spWeekLbl(t.week))}</p>
+      ${ln("m", t.txt)}${ln("t", t.txt)}${ln("t", t.txt)}${ln("", "")}${ln("", "")}${ln("", "")}${ln("", "")}${ln("", "")}
+      <p class="k">اكتب بقلم رصاص، وابدأ من اليمين، واجعل الحروف تجلس على الخط المتصل، وما ينزل منها يتجاوزه. ثم صوّر الورقة وأرسلها من صفحة «خطّي».</p>
+      <button class="np" onclick="print()">طباعة</button></body></html>`); w.document.close();
+  }
+  async function hwImg(file) {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((r) => c.toBlob(r, "image/webp", .82));
+  }
+  const hwUrl = async (p) => { const { data } = await sb.storage.from("handwriting").createSignedUrl(p, 3600); return data ? data.signedUrl : ""; };
+  const hwLoadImgs = (root) => root.querySelectorAll("img[data-hw]").forEach(async (im) => { im.src = await hwUrl(im.dataset.hw); });
+  const hwScore = (sc) => sc ? `<ul class="wr-cl">${HW_CRIT.map((c, i) => `<li class="wr-c"><b class="wr-lv l${sc[i]}">${WR_LV[sc[i]][0]} ${CT(WR_LV[sc[i]][1], WR_LV[sc[i]][2])}</b><span>${esc(CT(c[0], c[1]))}</span></li>`).join("")}</ul>` : "";
+
+  async function pageHandClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const cid = params.get("class"), { data: D, error } = await sb.rpc("hand_class", { p_class: cid });
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "Cannot open this page.")}</div></div>`); return; }
+    const S = D.students || [], T = D.tasks || [], cur = spMonday(), nxt = (() => { const x = new Date(cur + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 7); return x.toISOString().slice(0, 10); })();
+    const ed = T.find((t) => t.week === params.get("week")) || (params.get("week") ? null : T.find((t) => t.week === cur)), nm = (id) => (S.find((s) => s.id === id) || {}).name || "";
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / 🖋️ ${CT("كرّاسة الخط", "Handwriting")}</div>
+      <h1>🖋️ ${CT("كرّاسة الخط", "Handwriting")}: ${esc(D.cls.name)}</h1><p class="muted">${CT("سطر واحد كل أسبوع بالنسخ أو الرقعة. يطبع الطالب الكرّاسة أو يتدرّب على الشاشة، ثم يرسل صورة كرّاسته فتقيّمها بثلاث ضغطات.", "One line a week in Naskh or Ruq'a. Students print or practise on screen, then send a photo for you to rate.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card"><h2>${ed ? "✎ " + CT("تعديل السطر", "Edit") : "➕ " + CT("سطر الأسبوع", "This week's line")}</h2>
+        <div class="sp-form"><label>${CT("الأسبوع", "Week")}<select id="hW">${[...new Set([cur, nxt, ...(ed ? [ed.week] : [])])].map((w) => `<option value="${w}" ${(ed ? ed.week : cur) === w ? "selected" : ""}>${w === cur ? CT("هذا الأسبوع", "This week") : w === nxt ? CT("الأسبوع القادم", "Next week") : ""} · ${esc(spWeekLbl(w))}</option>`).join("")}</select></label>
+          <label>${CT("الخط", "Script")}<select id="hS">${Object.keys(HW_FONT).map((k) => `<option value="${k}" ${(ed ? ed.style : "naskh") === k ? "selected" : ""}>${HW_FONT[k][1]}</option>`).join("")}</select></label>
+          <label class="sp-wide">${CT("السطر (حتى 120 حرفًا)", "Line (max 120 chars)")}<input id="hT" maxlength="120" value="${esc(ed ? ed.txt : "")}"></label>
+          <label class="sp-wide">${CT("التركيز (اختياري)", "Focus (optional)")}<input id="hF" maxlength="160" value="${esc(ed && ed.focus || "")}"></label></div>
+        <div class="hw-prev" id="hPv"></div>
+        <details class="sp-bank"><summary>📚 ${CT("سطور جاهزة", "Ready lines")}</summary><div class="sp-bank-l">${HW_BANK.map((b, i) => `<button class="btn btn-ghost btn-small" data-hb="${i}"><span style="font-family:${HW_FONT[b[2]][0]};font-size:1.2rem">${esc(b[0])}</span> <small>${HW_FONT[b[2]][1]}</small></button>`).join("")}</div></details>
+        <p class="form-error" id="hErr"></p><button class="btn btn-dawn" id="hSave">💾 ${CT("احفظ وأرسل للطلاب", "Save and send")}</button></div>
+      ${T.map((t) => { const by = {}; t.subs.forEach((s) => { (by[s.student] = by[s.student] || []).push(s); }); const pend = t.subs.filter((s) => !s.scores).length;
+        return `<div class="wkp-card"><div class="sp-lh"><h3><span style="font-family:${HW_FONT[t.style][0]};font-size:1.5rem">${esc(t.txt)}</span> <small class="muted">${HW_FONT[t.style][1]} · ${esc(spWeekLbl(t.week))}</small></h3>
+          <div><a class="btn btn-ghost btn-small" href="#/hand-class?class=${cid}&week=${t.week}">✎</a> <button class="btn btn-ghost btn-small" data-hp="${t.id}">🖨️ ${CT("الكرّاسة", "Sheet")}</button> <button class="btn btn-ghost btn-small" data-hd="${t.id}">🗑</button></div></div>
+          <p><b>${CT(`أرسل ${Object.keys(by).length} من ${S.length}`, `${Object.keys(by).length} of ${S.length} sent`)}</b>${pend ? ` · <span class="wr-st" style="--c:#B7791F">${CT(`${pend} بانتظار تقييمك`, `${pend} to rate`)}</span>` : ""}</p>
+          <div class="hw-grid">${t.subs.map((s) => `<div class="hw-card ${s.scores ? "ok" : ""}"><img data-hw="${esc(s.img)}" alt=""><b>${esc(nm(s.student))}</b><small>${s.kind === "trace" ? CT("لوحة الشاشة", "On screen") : CT("صورة الكرّاسة", "Photo")}${s.pok ? " · 👨‍👩‍👧" : ""}</small>
+            ${s.scores ? hwScore(s.scores) + (s.tnote ? `<p class="wr-tn">${esc(s.tnote)}</p>` : "") : `<div class="hw-rate" data-sub="${s.id}">${HW_CRIT.map((c, i) => `<div><span>${esc(CT(c[0], c[1]))}</span><div class="wr-lvs">${WR_LV.map((l, v) => `<button class="wr-lvb l${v}" data-i="${i}" data-v="${v}">${l[0]}</button>`).join("")}</div></div>`).join("")}<input maxlength="600" placeholder="${esc(CT("ملاحظة قصيرة", "Short note"))}"><button class="btn btn-dawn btn-small" data-hr>${CT("أرسل التقييم", "Send")}</button></div>`}</div>`).join("") || `<p class="muted">${CT("لم يرسل أحد بعد.", "Nothing yet.")}</p>`}</div></div>`; }).join("")}
+      </div></section>`);
+    const main = document.getElementById("main") || document, $ = (i) => document.getElementById(i);
+    const pv = () => { $("hPv").innerHTML = $("hT").value.trim() ? `<span style="font-family:${HW_FONT[$("hS").value][0]}">${esc($("hT").value)}</span>` : ""; };
+    $("hT").oninput = pv; $("hS").onchange = pv; pv(); hwLoadImgs(main);
+    main.querySelectorAll("[data-hb]").forEach((b) => b.onclick = () => { const B = HW_BANK[+b.dataset.hb]; $("hT").value = B[0]; $("hF").value = B[1]; $("hS").value = B[2]; pv(); });
+    $("hSave").onclick = async (ev) => { if (!$("hT").value.trim()) { $("hErr").textContent = CT("اكتب السطر.", "Add the line."); return; } ev.target.disabled = true;
+      const { error: e } = await sb.rpc("hand_task_set", { p_class: cid, p_week: $("hW").value, p_txt: $("hT").value, p_style: $("hS").value, p_focus: $("hF").value }); ev.target.disabled = false;
+      if (e) { $("hErr").textContent = e.message; return; } toast(CT("حُفظ ✔", "Saved ✔")); location.hash = `#/hand-class?class=${cid}`; if (!params.get("week")) pageHandClass(params); };
+    main.querySelectorAll("[data-hp]").forEach((b) => b.onclick = () => hwPrint(T.find((t) => t.id === b.dataset.hp), ""));
+    main.querySelectorAll("[data-hd]").forEach((b) => b.onclick = async () => { if (!confirm(CT("حذف السطر وكل الصور؟", "Delete?"))) return; const { error: e } = await sb.rpc("hand_task_del", { p_task: b.dataset.hd }); if (e) { toast(e.message); return; } pageHandClass(params); });
+    main.querySelectorAll(".hw-rate").forEach((r) => { const sc = [];
+      r.querySelectorAll(".wr-lvb").forEach((x) => x.onclick = () => { sc[+x.dataset.i] = +x.dataset.v; r.querySelectorAll(`.wr-lvb[data-i="${x.dataset.i}"]`).forEach((y) => y.classList.toggle("on", y === x)); });
+      r.querySelector("[data-hr]").onclick = async (ev) => { if ([0, 1, 2].some((i) => sc[i] == null)) { toast(CT("قيّم المعايير الثلاثة", "Rate all three")); return; } ev.target.disabled = true;
+        const { error: e } = await sb.rpc("hand_review", { p_sub: +r.dataset.sub, p_scores: [sc[0], sc[1], sc[2]], p_note: r.querySelector("input").value }); if (e) { ev.target.disabled = false; toast(e.message); return; } toast(CT("أُرسل ✔", "Sent ✔")); pageHandClass(params); }; });
+  }
+
+  async function pageHand(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح كرّاسة الخط من صفحة ولي الأمر أو من حساب الطالب.", "Open from the parent page or a student account.")}</div></div>`); return; }
+    const { data: R, error } = await sb.rpc("hand_student", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const self = R.role === "self", par = R.role === "parent", can = self || par, Ts = R.tasks || [], t = Ts.find((x) => x.id === params.get("task")) || Ts[0];
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 🖋️ ${CT("خطّي", "My handwriting")}</div>
+      <h1>🖋️ ${self ? CT("خطّي", "My handwriting") : CT(`خطّ ${esc(String(R.name || "").split(" ")[0])}`, "Handwriting")}</h1><p class="muted">${CT("سطر واحد كل أسبوع يضعه معلم العربية. اطبع الكرّاسة واكتب عليها، أو تدرّب على الشاشة، ثم أرسل صورة كرّاستك.", "One line a week from your Arabic teacher. Print the sheet or practise on screen, then send a photo.")}</p></div></section>`;
+    if (!t) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card"><p class="muted">${CT("لم يضع المعلم سطر هذا الأسبوع بعد.", "No line yet.")}</p></div></div></section>`); return; }
+    const F = HW_FONT[t.style] || HW_FONT.naskh;
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      ${Ts.length > 1 ? `<div class="wr-tabs">${Ts.map((x) => `<a class="wr-tab ${x.id === t.id ? "on" : ""}" href="#/hand?student=${sid}&task=${x.id}"><b style="font-family:${HW_FONT[x.style][0]}">${esc(x.txt)}</b><small>${esc(spWeekLbl(x.week))}${x.subs.length ? " · ✔" : ""}</small></a>`).join("")}</div>` : ""}
+      <div class="wkp-card"><div class="sp-lh"><h2>${CT("سطر الأسبوع", "This week's line")} · ${F[1]}</h2><button class="btn btn-ghost" id="hwPr">🖨️ ${CT("اطبع الكرّاسة", "Print the sheet")}</button></div>
+        <div class="hw-model" style="font-family:${F[0]}">${esc(t.txt)}</div>${t.focus ? `<p class="wr-prompt">🎯 ${esc(t.focus)}</p>` : ""}</div>
+      ${!R.sub ? `<div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("التدريب على الشاشة وإرسال الكرّاسة للمعلم ضمن اشتراك حراء في العربية", "On-screen practice and sending to the teacher are for subscribers")}</h2><p>${CT("الكرّاسة المطبوعة متاحة للجميع. ومع الاشتراك: لوحة تدريب بالإصبع أو القلم فوق السطر، وإرسال صورة الكرّاسة، وتقييم المعلم على ثلاثة معايير يراه ولي الأمر.", "The printable sheet is free. With a subscription: on-screen tracing, sending a photo, and teacher ratings.")}</p><div class="hp-acts">${hpSubLink(par ? "parent" : "self")}</div></div>`
+      : can ? `<div class="wkp-card"><h2>✍️ ${CT("تدرّب على الشاشة", "Practise on screen")}</h2><p class="muted">${CT("امشِ بإصبعك أو بالقلم فوق الحروف الباهتة، من اليمين إلى اليسار.", "Trace over the faint letters with your finger or a stylus, right to left.")}</p>
+          <div class="hw-pad"><canvas id="hwC"></canvas></div><div class="sp-acts"><button class="btn btn-ghost" id="hwClr">🧽 ${CT("امسح", "Clear")}</button><button class="btn btn-dawn" id="hwSendC">📤 ${CT("أرسل للمعلم", "Send to teacher")}</button></div></div>
+        <div class="wkp-card"><h2>📷 ${CT("أرسل صورة كرّاستك", "Send a photo of your sheet")}</h2><p class="muted">${CT("صوّر الورقة من فوق في ضوء جيد، واجعلها تملأ الصورة.", "Photograph the page from above in good light.")}</p>
+          <label class="btn btn-primary hw-file">📷 ${CT("التقط صورة أو اختر ملفًا", "Take or choose a photo")}<input type="file" id="hwF" accept="image/*" capture="environment" hidden></label><p class="form-error" id="hwErr"></p></div>` : ""}
+      ${t.subs.length ? `<div class="wkp-card"><h2>🗂️ ${CT("ما أُرسل", "Sent")}</h2><div class="hw-grid">${t.subs.map((s) => `<div class="hw-card ${s.scores ? "ok" : ""}"><img data-hw="${esc(s.img)}" alt="">
+          <small>${new Date(s.at).toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short" })} · ${s.kind === "trace" ? CT("لوحة الشاشة", "On screen") : CT("صورة الكرّاسة", "Photo")}</small>
+          ${s.scores ? `<b>🧑‍🏫 ${CT("تقييم المعلم", "Teacher")}</b>${hwScore(s.scores)}${s.tnote ? `<p class="wr-tn">${esc(s.tnote)}</p>` : ""}` : `<small class="muted">${CT("بانتظار تقييم المعلم", "Waiting for the teacher")}</small>`}
+          ${s.pnote ? `<p class="rd-note">👨‍👩‍👧 ${esc(s.pnote)}</p>` : par && !s.pok ? `<div class="rd-sign"><input maxlength="300" placeholder="${esc(CT("كلمة تشجيع", "A word of encouragement"))}"><button class="btn btn-dawn btn-small" data-hpk="${s.id}">✍️ ${CT("رأيتُه", "Seen")}</button></div>` : ""}</div>`).join("")}</div></div>` : ""}
+      </div></section>`);
+    const main = document.getElementById("main") || document, $ = (i) => document.getElementById(i);
+    hwLoadImgs(main); $("hwPr").onclick = () => hwPrint(t, R.name);
+    main.querySelectorAll("[data-hpk]").forEach((b) => b.onclick = async () => { b.disabled = true; const { error: e } = await sb.rpc("hand_parent", { p_sub: +b.dataset.hpk, p_note: b.previousElementSibling.value }); if (e) { b.disabled = false; toast(e.message); return; } toast(CT("شكرًا لكم 🌟", "Thank you 🌟")); pageHand(params); });
+    if (!R.sub || !can) return;
+    const send = async (blob, kind) => { const path = `${me}/hw-${t.id.slice(0, 8)}-${Date.now()}.webp`;
+      const up = await sb.storage.from("handwriting").upload(path, blob, { contentType: "image/webp" }); if (up.error) { toast(CT("تعذّر الرفع: ", "Upload failed: ") + up.error.message); return false; }
+      const { error: e } = await sb.rpc("hand_submit", { p_student: sid, p_task: t.id, p_path: path, p_kind: kind });
+      if (e) { toast(/too_many/.test(e.message) ? CT("خمس صور على الأكثر لكل أسبوع", "Max five per week") : e.message); return false; } toast(CT("أُرسلت إلى المعلم 🌟", "Sent 🌟")); pageHand(params); return true; };
+    $("hwF").onchange = async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const b = await hwImg(f); await send(b, "photo"); } catch (e) { $("hwErr").textContent = CT("تعذّرت قراءة الصورة.", "Could not read the image."); } };
+    // لوحة التدريب
+    const c = $("hwC"), x = c.getContext("2d"), pad = c.parentNode; let drawn = false;
+    const bg = async () => { const W = pad.clientWidth, H = Math.max(180, Math.min(320, Math.round(W * .32))), dpr = window.devicePixelRatio || 1;
+      c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      try { await document.fonts.load(`64px ${F[0]}`); } catch (e) {}
+      x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.strokeStyle = "#c9d3cf"; x.lineWidth = 1; x.beginPath(); x.moveTo(8, H * .68); x.lineTo(W - 8, H * .68); x.stroke();
+      let fs = Math.round(H * .45); x.font = `${fs}px ${F[0]}`; x.direction = "rtl"; x.textAlign = "right"; while (x.measureText(t.txt).width > W - 24 && fs > 18) { fs -= 2; x.font = `${fs}px ${F[0]}`; }
+      x.fillStyle = "rgba(30,60,50,.16)"; x.fillText(t.txt, W - 12, H * .68); drawn = false; };
+    await bg();
+    let down = false, lp = null;
+    c.onpointerdown = (e) => { down = true; c.setPointerCapture(e.pointerId); lp = [e.offsetX, e.offsetY]; };
+    c.onpointermove = (e) => { if (!down) return; x.strokeStyle = "#13322a"; x.lineWidth = e.pressure && e.pointerType === "pen" ? 1.5 + e.pressure * 4 : 3.2; x.lineCap = "round"; x.lineJoin = "round";
+      x.beginPath(); x.moveTo(lp[0], lp[1]); x.lineTo(e.offsetX, e.offsetY); x.stroke(); lp = [e.offsetX, e.offsetY]; drawn = true; };
+    c.onpointerup = c.onpointercancel = () => { down = false; };
+    $("hwClr").onclick = bg;
+    $("hwSendC").onclick = async (ev) => { if (!drawn) { toast(CT("اكتب فوق السطر أولًا ✍️", "Trace the line first ✍️")); return; } ev.target.disabled = true; const b = await new Promise((r) => c.toBlob(r, "image/webp", .85)); const ok = await send(b, "trace"); if (!ok) ev.target.disabled = false; };
+  }
+
+  async function hwKidBox(el, sid, name) {
+    if (!el) return;
+    const { data: R, error } = await sb.rpc("hand_student", { p_student: sid }); if (error || !R || !(R.tasks || []).length) { el.innerHTML = ""; return; }
+    const t = R.tasks[0], last = t.subs[0], first = String(name || "").split(" ")[0];
+    el.innerHTML = `<div class="hp-mini"><h3>🖋️ ${CT("كرّاسة الخط", "Handwriting")} ${!R.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : ""}</h3>
+      <p><span style="font-family:${HW_FONT[t.style][0]};font-size:1.3rem">${esc(t.txt)}</span> · ${!R.sub ? CT("الكرّاسة المطبوعة متاحة؛ والإرسال للمعلم ضمن الاشتراك.", "Printable sheet free; sending is for subscribers.") : !last ? CT(`لم يرسل ${esc(first)} كرّاسته بعد.`, "Not sent yet.") : last.scores ? CT("قيّمها المعلم.", "Rated by the teacher.") : CT("أرسلها؛ بانتظار المعلم.", "Sent; waiting for the teacher.")}</p>
+      <a class="btn btn-ghost btn-small" href="#/hand?student=${sid}">${CT("افتح الكرّاسة", "Open")}</a></div>`;
+  }
+
   function fcRun(l, cards0, en) {
     const box = document.getElementById("fcBox"); if (!box) return;
     const deck = "lesson:" + l.code, me = state.session && state.session.user && state.session.user.id;
@@ -14678,6 +14831,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>
       ${adWindow() ? `<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد", "Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».", "Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>` : ""}
       <a href="#/write" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📝</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("الكتابة الأسبوعية", "Weekly writing")}</b><br><small class="muted">${T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.", "A weekly task: write, self-assess, get teacher feedback.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/hand" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🖋️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("خطّي", "My handwriting")}</b><br><small class="muted">${T("سطر كل أسبوع بالنسخ أو الرقعة: اطبع وتدرّب وأرسل.", "A weekly line in Naskh or Ruq'a.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع", "Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.", "Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
@@ -16078,10 +16232,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
         ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
         ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
-      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpWr"></div><div class="wkp-card" id="wkpJr"></div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpWr"></div><div class="wkp-card" id="wkpHw"></div><div class="wkp-card" id="wkpJr"></div>
       ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
       </div></section>`);
     rdKidBox(document.getElementById("wkpRd"), sid, W.name).catch(() => {});
+    hwKidBox(document.getElementById("wkpHw"), sid, W.name).then(() => { const e = document.getElementById("wkpHw"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     wrKidBox(document.getElementById("wkpWr"), sid, W.name).then(() => { const e = document.getElementById("wkpWr"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     spKidBox(document.getElementById("wkpSp"), sid, W.name).then(() => { const e = document.getElementById("wkpSp"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
@@ -20020,7 +20175,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a> <a class="btn btn-ghost btn-small" href="#/hand-class?class=${cls.id}">🖋️ ${CT("كرّاسة الخط", "Handwriting")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -20838,6 +20993,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-sp" data-kid-sp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-wr" data-kid-wr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-hw" data-kid-hw="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ad" data-kid-ad="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -20865,6 +21021,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-wr]").forEach((b) => wrKidBox(b, b.dataset.kidWr, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-hw]").forEach((b) => hwKidBox(b, b.dataset.kidHw, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ad]").forEach((b) => adKidBox(b, b.dataset.kidAd, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
@@ -33015,6 +33172,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "arabic-day-class") return pageArabicDayClass(params);
       if (p0 === "write") return pageWrite(params);
       if (p0 === "write-class") return pageWriteClass(params);
+      if (p0 === "hand") return pageHand(params);
+      if (p0 === "hand-class") return pageHandClass(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
