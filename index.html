@@ -3864,6 +3864,19 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .sh-vp{width:96px;height:96px;border-radius:50%;overflow:hidden;margin:8px 0;border:1px solid var(--line)}.sh-vp img{width:100%;height:100%;object-fit:cover}
 .sh-vthumb{width:44px;height:44px;border-radius:50%;object-fit:cover;float:inline-start;margin-inline-end:10px}
 
+/* ===== حديث المائدة (v236) ===== */
+.ft-card{display:grid;gap:14px}
+.ft-head{display:flex;gap:12px;align-items:center}.ft-head h2{margin:2px 0 0}.ft-plate{font-size:2.4rem}
+.ft-q{background:#F4F8F6;border:1px solid #CFE5DA;border-radius:16px;padding:14px 16px}.ft-q p{font-family:var(--font-brand);font-size:1.35rem;line-height:1.7;margin:6px 0;color:#0F5E44}
+.ft-idea{background:#FFFBEF;border:1px solid #E9DBB4;border-radius:14px;padding:10px 14px}.ft-idea p{margin:4px 0 0;line-height:1.8}
+.ft-card small{color:var(--muted);font-weight:700}
+.ft-dos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ft-do{appearance:none;font:inherit;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:inherit}
+.ft-do.on{background:#E6F2EC;border-color:#0F7A55;font-weight:700}.ft-do:disabled{cursor:default}.ft-do:disabled:not(.on){opacity:.55}
+.ft-acts{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}.ft-acts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.ft-note{flex-direction:column;align-items:stretch!important}.ft-note textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;box-sizing:border-box}
+.ft-acts .btn{justify-self:start}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -12896,6 +12909,85 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <a class="btn ${waiting ? "btn-dawn" : "btn-ghost"} btn-small" href="#/ibada?student=${sid}">${waiting ? T(`شاهِد ${first} الآن`, `Watch ${first} now`) : T("افتح المختبر", "Open the lab")}</a></div>`;
   }
 
+  /* =================== حديث المائدة (v236) ===================
+     بطاقة أسبوعية لولي الأمر من آخر دروس ابنه في التربية الإسلامية (آخر 21 يومًا، حتى 3 دروس):
+     سؤال للحوار (think)، وفكرة الدرس (idea)، وتحدٍّ للأسرة يختاره ولي الأمر من التزامات الدرس (do)، وكلمات الدرس.
+     كل المحتوى من ملخص الدرس نفسه، فلا محتوى شرعي جديد. يحفظ ولي الأمر: تحدّثنا، وما قاله ابنه، وأنجزنا التحدي.
+     القراءة بالدالة family_talk_cards، والحفظ بالدالة family_talk_save (لولي الأمر فقط). للمشتركين. */
+  const ftWeekIdx = () => Math.floor(Date.now() / (7 * 864e5));
+  async function ftLoad(sid) { const { data, error } = await sb.rpc("family_talk_cards", { p_student: sid }); if (error) throw error; return data || []; }
+  function ftCardHtml(c, role, first, T, en) {
+    const S = c.saved || {}, DO = c.do || [], ch = S.challenge != null ? S.challenge : ftWeekIdx() % Math.max(DO.length, 1), par = role === "parent";
+    const title = en && c.title_en ? c.title_en : c.title_ar;
+    return `<div class="hp-card ft-card${S.talked ? " hp-gold" : ""}" dir="${en ? "ltr" : "rtl"}">
+      <div class="ft-head"><span class="ft-plate">🍽️</span><div><small class="muted">${T("من درس هذا الأسبوع", "From this week's lesson")}</small><h2>${esc(title)}</h2></div></div>
+      <div class="ft-q"><small>${T("🗣️ سؤال المائدة", "🗣️ The dinner question")}</small><p dir="auto">${esc(c.think || "")}</p>
+        ${par ? `<span class="muted">${T(`اسألوه ثم استمعوا إلى ${first} قبل أن تجيبوا.`, `Ask it, then let ${first} answer before you do.`)}</span>` : role === "self" ? `<span class="muted">${T("سيسألك أهلك هذا السؤال. فكّر في جوابك!", "Your family will ask you this. Think about your answer!")}</span>` : ""}</div>
+      ${c.idea ? `<div class="ft-idea"><small>${T("💡 فكرة الدرس، لتساعدكم في الحوار", "💡 The lesson's idea, to help the talk")}</small><p dir="auto">${esc(c.idea)}</p></div>` : ""}
+      ${(c.words || []).length ? `<div class="pn-words">${c.words.map((w) => `<span><b>${esc(w[0])}</b><small>${esc(String(w[1] || "").replace(/\s*\p{Extended_Pictographic}.*$/u, ""))}</small></span>`).join("")}</div>` : ""}
+      ${DO.length ? `<div class="ft-ch"><small>${T("🤝 تحدّي الأسرة هذا الأسبوع: نلتزم به معًا", "🤝 This week's family challenge: we do it together")}</small>
+        <div class="ft-dos">${DO.map((d, i) => `<button type="button" class="ft-do${i === ch ? " on" : ""}" data-ch="${i}" ${par ? "" : "disabled"}>${esc(d)}</button>`).join("")}</div></div>` : ""}
+      ${par ? `<div class="ft-acts"><label><input type="checkbox" data-ft="talked" ${S.talked ? "checked" : ""}> ${T("✅ تحدّثنا عنه على المائدة", "✅ We talked about it at the table")}</label>
+          <label class="ft-note">${T(`ماذا قال ${first}؟ (اختياري)`, `What did ${first} say? (optional)`)}<textarea rows="2" maxlength="300" data-ft="note">${esc(S.note || "")}</textarea></label>
+          <label><input type="checkbox" data-ft="done" ${S.challenge_done ? "checked" : ""}> ${T("🤝 أنجزنا التحدي هذا الأسبوع", "🤝 We completed the challenge this week")}</label>
+          <button class="btn btn-dawn" data-ftsave>${T("احفظ", "Save")}</button></div>`
+        : S.talked ? `<p class="hp-tag ok">✓ ${T("تحدّث أهلك معك عن هذا الدرس", "Your family talked with you about this lesson")}${S.challenge_done ? " · " + T("وأنجزتم التحدي 🤝", "and completed the challenge 🤝") : ""}</p>${S.note ? `<p class="muted">«${esc(S.note)}»</p>` : ""}` : ""}
+    </div>`;
+  }
+  async function pageFamilyTalk(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح «حديث المائدة» من صفحة ولي الأمر.", "Open «Dinner talk» from the parent page.")}</div></div>`); return; }
+    const role = sid === me ? "self" : isParent() ? "parent" : "teacher";
+    const [ok, { data: pr }] = await Promise.all([hpSubOk(sid), sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle()]);
+    const first = ((pr && pr.full_name_ar) || "").split(" ")[0], en = LANG === "en" || (pr && pr.track === "non_native" && role === "self"), T = (a, b) => (en ? b : a);
+    if (!ok) return ftPaywall(role, T, first);
+    let cards = []; try { cards = await ftLoad(sid); } catch (e) { toast(e.message); }
+    let cur = Math.min(+(params.get("i") || 0), Math.max(cards.length - 1, 0));
+    const draw = () => {
+      const c = cards[cur], cen = c && c.track === "non_native" && LANG !== "ar" ? true : en, CT2 = (a, b) => (cen ? b : a);
+      h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${T("صفحتي", "My page")}</a></div>
+          <h1>🍽️ ${T("حديث المائدة", "Dinner talk")}${role !== "self" && first ? " · " + esc(first) : ""}</h1>
+          <p class="muted">${T("سؤال واحد من درس الأسبوع، تتحاورون فيه على المائدة، وتحدٍّ صغير تلتزم به الأسرة معًا.", "One question from this week's lesson to talk about at the table, and a small challenge the whole family takes on.")}</p>
+          ${cards.length > 1 ? `<div class="chips" style="margin-top:10px">${cards.map((x, i) => `<button type="button" class="chip" data-i="${i}" aria-current="${i === cur}">${esc(LANG === "en" && x.title_en ? x.title_en : x.title_ar)}${x.saved && x.saved.talked ? " ✓" : ""}</button>`).join("")}</div>` : ""}</div></section>
+        <section class="section"><div class="wrap hp-main">${c ? ftCardHtml(c, role, first, CT2, cen)
+          : `<div class="hp-card"><p>${T(`لم يفتح ${role === "self" ? "حسابك" : first} درسًا في التربية الإسلامية في الأسابيع الثلاثة الماضية. حين يدرس درسًا تظهر هنا بطاقته.`, `No Islamic Education lesson was opened in the last three weeks. The card appears here once a lesson is studied.`)}</p></div>`}</div></section>`);
+      main.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => { cur = +b.dataset.i; draw(); });
+      main.querySelectorAll("[data-ch]").forEach((b) => b.onclick = () => { c.saved = Object.assign({}, c.saved, { challenge: +b.dataset.ch }); main.querySelectorAll("[data-ch]").forEach((x) => x.classList.toggle("on", x === b)); });
+      const sv = main.querySelector("[data-ftsave]"); if (sv) sv.onclick = async () => {
+        const talked = main.querySelector('[data-ft="talked"]').checked, done = main.querySelector('[data-ft="done"]').checked, note = main.querySelector('[data-ft="note"]').value;
+        const chB = main.querySelector(".ft-do.on"), chI = chB ? +chB.dataset.ch : 0;
+        sv.disabled = true;
+        const { error } = await sb.rpc("family_talk_save", { p_student: sid, p_lesson: c.lesson_id, p_talked: talked, p_done: done, p_note: note || null, p_challenge: chI });
+        sv.disabled = false; if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
+        c.saved = { talked, challenge_done: done, note, challenge: chI }; toast(T("حُفظ ✓ بارك الله في أسرتكم", "Saved ✓")); draw(); };
+    };
+    draw();
+  }
+  function ftPaywall(role, T, first) {
+    h(`<section class="page-head"><div class="wrap"><h1>🍽️ ${T("حديث المائدة", "Dinner talk")}${role !== "self" && first ? " · " + esc(first) : ""}</h1></div></section>
+      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T("حديث المائدة ضمن اشتراك حراء", "Dinner talk is part of the Hiraa subscription")}</h2>
+        <div class="hp-pts">${[["🗣️", T("سؤال من درس الأسبوع", "A question from this week's lesson"), T("يفتح حوارًا مع ابنكم عمّا تعلّمه في المدرسة.", "Opens a conversation about what your child learned.")],
+          ["💡", T("فكرة الدرس وكلماته", "The lesson's idea and words"), T("لتعرفوا ما درسه، فتحاوروه بثقة.", "So you know what they studied.")],
+          ["🤝", T("تحدٍّ للأسرة كلها", "A challenge for the whole family"), T("قيمة من الدرس تلتزمون بها معًا هذا الأسبوع.", "A value from the lesson you live together this week.")]].map(([i, t, d]) => `<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>
+        <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`);
+  }
+  /* بطاقة صغيرة في صفحة ولي الأمر */
+  async function ftKidBox(el, sid, name) {
+    if (!(await hpSubOk(sid))) return;
+    const en = LANG === "en", T = (a, b) => (en ? b : a), first = String(name || "").split(" ")[0];
+    let cards = []; try { cards = await ftLoad(sid); } catch (e) { return; }
+    const c = cards[0]; if (!c) return;
+    const S = c.saved || {};
+    el.innerHTML = `<div class="hp-mini ft-mini"><h3>🍽️ ${T("حديث المائدة", "Dinner talk")} ${S.talked ? `<small class="hp-tag ok">✓ ${T("تحدّثتم", "done")}</small>` : ""}</h3>
+      <p>🗣️ «${esc(c.think || "")}»</p><p class="muted">${T("من درس", "From")}: ${esc(en && c.title_en ? c.title_en : c.title_ar)}</p>
+      <a class="btn ${S.talked ? "btn-ghost" : "btn-dawn"} btn-small" href="#/family-talk?student=${sid}">${S.talked ? T("افتح البطاقة", "Open the card") : T(`تحدّث مع ${first} الليلة`, `Talk with ${first} tonight`)}</a></div>`;
+  }
+
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
   const TCC = {};
   const tcLoad = (s) => TCC[s] || (TCC[s] = sb.from("tafsir_cards").select("*").eq("surah", s).order("a1").then(({ data }) => data || []));
@@ -17587,6 +17679,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
+          <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ib" data-kid-ib="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -17603,6 +17696,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-hp]").forEach((b) => hpKidBox(b, b.dataset.kidHp, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-prep]").forEach((b) => prepKidBox(b, b.dataset.kidPrep, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ib]").forEach((b) => ibKidBox(b, b.dataset.kidIb, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
       const kid = box.dataset.kidWeek, name = box.dataset.kname;
@@ -27868,6 +27962,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "hifz") return pageHifz(params);
       if (p0 === "hifz-path") return pageHifzPath(params);
       if (p0 === "ibada") return pageIbada(params);
+      if (p0 === "family-talk") return pageFamilyTalk(params);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
       if (p0 === "schools") return pageSchools();
