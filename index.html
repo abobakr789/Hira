@@ -4271,6 +4271,21 @@ p.err { color: #a0221b; }
 .wk-it.today{border-color:#F2C14E;background:#FFFBEF}.wk-it.done{opacity:.8}.wk-it.late{border-color:#F2C6C2;background:#FDF3F2}
 .wk-list.nx .wk-it{opacity:.75}
 .wk-acts{margin:0;padding-inline-start:18px;display:grid;gap:8px}
+/* v287: أسبوع ابنكم */
+.wkp-main{display:grid;gap:14px;max-width:860px}
+.wkp-card{border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;background:var(--paper)}.wkp-card:empty{display:none}.wkp-card h2{margin:0 0 8px;font-size:1.2rem}
+.wkp-plans{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.kid-wk{margin:8px 0}
+/* v287: المخطِّط على الجوال */
+.pl-tc-list{display:none}
+@media (max-width:640px){
+  .pl-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .pl-tabs::-webkit-scrollbar{display:none}.pl-tabs a{white-space:nowrap;flex:0 0 auto}
+  .pl-tcal{display:none}.pl-tc-list{display:grid;gap:8px}
+  .pl-tc-day{border:1px solid #E5E7EB;border-radius:12px;padding:8px 10px}.pl-tc-day.hot{border-color:#E58B84;background:#FDF3F2}
+  .pl-tc-day .pl-tc{white-space:normal}
+  .wk-it{grid-template-columns:64px 1fr}
+}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -14416,7 +14431,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   const plHijri = (s) => { try { plHijriF = plHijriF || new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "UTC", month: "numeric", day: "numeric" });
     const p = plHijriF.formatToParts(ttParse(s)); return { m: Number(p.find((x) => x.type === "month").value), d: Number(p.find((x) => x.type === "day").value) }; } catch (e) { return null; } };
   const plFmt = (s, long) => s ? new Date(s + "T00:00:00Z").toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { timeZone: "UTC", day: "numeric", month: long ? "long" : "short" }) : "—";
-  const plN = (n, one, two, few, en1, enN) => LANG === "en" ? `${n} ${n === 1 ? en1 : enN}` : n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${one}`;
+  const plN = (n, one, two, few, en1, enN) => LANG === "en" ? `${n} ${n === 1 ? en1 : enN}` : n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${one === "يوم" ? "يومًا" : one === "طالب" ? "طالبًا" : one === "درس" ? "درسًا" : one}`;
   const plP = (n) => plN(n, "حصة", "حصتان", "حصص", "period", "periods");
   const plStrip = (s) => String(s || "").replace(/^(أن|to)\s+/i, "").trim();
 
@@ -14500,7 +14515,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div>
       <h1>🧭 ${CT("مُخطِّط حراء", "Hiraa Planner")}</h1><p class="muted">${title}</p>
       <div class="controls no-print pl-pick" id="plPick"></div>
-      <div class="tt-tabs no-print">${[...(cls ? [["week", "⭐", "هذا الأسبوع", "This week"]] : []), ["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"], ["vert", "🪜", "التدرّج الرأسي", "Vertical progression"], ["tcal", "📆", "تقويم الاختبارات", "Assessment calendar"]]
+      <div class="tt-tabs pl-tabs no-print">${[...(cls ? [["week", "⭐", "هذا الأسبوع", "This week"]] : []), ["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"], ["vert", "🪜", "التدرّج الرأسي", "Vertical progression"], ["tcal", "📆", "تقويم الاختبارات", "Assessment calendar"]]
         .map(([k, i, a, e]) => `<a href="${qs({ tab: k })}" class="${k === tab ? "on" : ""}">${i} ${CT(a, e)}</a>`).join("")}</div></div></section>`;
     let body = "";
     if (tab === "week") body = cls ? `<div id="plWeek" class="loading">…</div>` : plSS(M, D);
@@ -15055,6 +15070,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         return `<tr class="${hotWeeks.includes(w) ? "hotw" : ""}"><th>${plFmt(w)}${bd.length ? `<small class="pl-band">📊 ${bd.map((b) => esc(b.title)).join("، ")}</small>` : ""}</th>${[0, 1, 2, 3, 4].map((k) => { const d = ttAdd(w, k), L = byD[d] || [], h = hol(d);
           return `<td class="${d === ttToday() ? "today" : ""}${tests(L).length >= 2 ? " hot" : ""}${h ? " hol" : ""}">${h ? `<small class="muted">🏖️ ${esc(h.title || "")}</small>` : ""}${L.map(chip).join("")}</td>`; }).join("")}</tr>`; }).join("")}
       </tbody></table></div>
+      <div class="pl-tc-list">${Object.keys(byD).sort().map((d) => `<div class="pl-tc-day ${tests(byD[d]).length >= 2 ? "hot" : ""}"><b>${esc(ttDay(ttDow(d)))} ${plFmt(d)}</b>${byD[d].map(chip).join("")}</div>`).join("") || `<p class="muted">${CT("لا شيء في هذه الأسابيع.", "Nothing in these weeks.")}</p>`}</div>
       <p class="muted small">${CT(`الفصول في الصف ${D.year}: ${(C.classes || []).map((c) => esc(c.name) + " (" + esc(plSubjName(c.subject)) + ")").join("، ") || "—"}. يُعدّ الصف كله مجموعة واحدة، لأن طلابه يتنقلون بين فصول المواد.`, `Classes in Grade ${D.year}: ${(C.classes || []).map((c) => esc(c.name) + " (" + esc(plSubjName(c.subject)) + ")").join(", ") || "—"}. The whole grade is treated as one group.`)}</p>`;
     box.querySelectorAll("[data-tco]").forEach((b) => b.onclick = () => { box.className = "loading"; box.innerHTML = "…"; plTcalLoad(M, D, Number(b.dataset.tco)); });
   }
@@ -15271,6 +15287,74 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (wd) wd.onclick = async () => { const s = [...box.querySelectorAll(".wz-s")].map((i) => i.value || null); if (!s[0]) { toast(CT("اختر بداية الفصل الأول.", "Pick the first term's start.")); return; } if (await plSave({ starts: s })) plReload(); };
     const ws = document.getElementById("wzSlots");
     if (ws) ws.onclick = async () => { if (await plSave({ ppw: Number(document.getElementById("wzPpw").value) || 2 })) plReload(); };
+  }
+
+  /* ===== v287: «أسبوع ابنكم» (#/week?student=) — الرسالة الأسبوعية الموحّدة لولي الأمر =====
+     إشعار واحد مساء الأحد (private.parent_weekly_digest، من مهمة hira-plan-weeks) يفتح هذه الصفحة:
+     خطة الأسبوع من معلمي الفصول، وإنجاز الأسبوع الماضي، والواجبات القادمة، وسؤال المائدة، ورحلة الفصل. parent_week. */
+  async function pageWeek(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح «أسبوع ابنكم» من صفحة ولي الأمر.", "Open the weekly page from the parent page.")}</div></div>`); return; }
+    const { data: W, error } = await sb.rpc("parent_week", { p_student: sid });
+    if (error || !W) { h(`<div class="wrap loading">${CT("تعذّر فتح الصفحة", "Could not open the page")}</div>`); return; }
+    const en = LANG === "en", first = String(W.name || "").split(" ")[0], ok = await hpSubOk(sid);
+    const st = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+    h(`<section class="page-head"><div class="wrap"><h1>📬 ${CT("أسبوع", "The week of")} ${esc(first)}</h1><p class="muted">${CT("كل ما يهمّك في رسالة واحدة: خطة هذا الأسبوع، وما أنجزه في الأسبوع الماضي، وسؤال للمائدة.", "Everything in one place: this week's plan, last week's progress, and a dinner question.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap wkp-main">
+      <div class="wkp-card"><h2>📅 ${CT("خطة هذا الأسبوع", "This week's plan")}</h2>
+        ${(W.plans || []).length ? `<ul class="wkp-plans">${W.plans.map((p) => `<li><a class="btn btn-primary btn-small" href="#/plan/${esc(p.id)}">${esc(plSubjName(p.subject))} · ${esc(String(p.title || "").replace(/^(الخطة الأسبوعية|Weekly plan):\s*/, ""))}</a> <small class="muted">${esc(p.cls || "")}</small></li>`).join("")}</ul>`
+          : `<p class="muted">${CT("لم يُرسل المعلم خطة لهذا الأسبوع بعد.", "No plan has been sent for this week yet.")}</p>`}
+        ${(W.hw || []).length ? `<h3>📝 ${CT("واجبات واختبارات قادمة", "Coming up")}</h3><ul>${W.hw.map((x) => `<li>${esc(x.title || "")} · <b>${plFmt(x.due, 1)}</b></li>`).join("")}</ul>` : ""}</div>
+      <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
+        ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
+        ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpJr"></div>
+      ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
+      </div></section>`);
+    if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
+  }
+
+  /* ===== v287: متابعة المخطِّط في القسم (#/planner-dept) =====
+     لرئيس القسم والإدارة: لكل فصل هل الخطة تعمل؟ وهل له جدول؟ وكم دُرّس من دروس الفصل الدراسي الحالي مقابل ما مضى من وقته،
+     وآخر نشاط، والدروس المؤجلة، وعدد التأمّلات في 30 يومًا (العدد فقط)، والحصص البديلة وتقاريرها. planner_dept. */
+  async function pagePlannerDept(params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const { data: R, error } = await sb.rpc("planner_dept");
+    if (error) { h(`<div class="wrap loading">${/not_allowed/.test(error.message) ? CT("هذه الصفحة لرئيس القسم وإدارة المدرسة.", "This page is for heads of department and school leaders.") : esc(error.message)}</div>`); return; }
+    const en = LANG === "en", today = ttToday(), subj = Number(params.get("subject")) || 0;
+    const all = R || [], L = subj ? all.filter((c) => c.subject === subj) : all;
+    const days = (a, b) => Math.round((ttParse(b) - ttParse(a)) / 864e5);
+    L.forEach((c) => { const s = c.term_start, e = c.term_end || (s ? ttAdd(s, 7 * 14 - 3) : null);
+      c.exp = s && e && c.total ? Math.round(c.total * Math.min(1, Math.max(0, days(s, today) / Math.max(1, days(s, e))))) : null;
+      c.behind = c.exp != null && c.taught < c.exp - Math.max(1, Math.round(c.total * 0.1));
+      c.idle = c.last ? days(c.last, today) : null; });
+    const subs = [...new Set(all.map((c) => c.subject))].sort();
+    const run = L.filter((c) => c.auto).length, beh = L.filter((c) => c.behind).length, noTT = L.filter((c) => !c.slots).length;
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a> / <a href="#/planner">🧭 ${CT("المخطِّط", "Planner")}</a></div>
+      <h1>📊 ${CT("متابعة المخطِّط في القسم", "Planner follow-up for the department")}</h1>
+      <p class="muted">${CT("كل فصول قسمك في جدول واحد: من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا. التأمّلات تُعدّ ولا تُعرض، فهي خاصة بالمعلم.", "All your department's classes in one table: who runs their plan, who is on pace, who needs support. Reflections are counted, never shown: they are private to the teacher.")}</p>
+      <div class="seg no-print">${[[0, CT("كل المواد", "All subjects")], ...subs.map((s) => [s, plSubjName(s)])].map(([k, n]) => `<a role="button" href="#/planner-dept${k ? "?subject=" + k : ""}" aria-pressed="${subj === k}">${esc(n)}</a>`).join("")}</div></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap print-main">
+      <div class="kpis"><div><b>${L.length}</b><span>${CT("فصلًا", "classes")}</span></div><div><b>${L.length ? Math.round(run * 100 / L.length) : 0}%</b><span>${CT("خطتها تعمل", "plan running")}</span></div>
+        <div class="${beh ? "bad" : ""}"><b>${beh}</b><span>${CT("متأخر عن الوقت", "behind pace")}</span></div><div class="${noTT ? "bad" : ""}"><b>${noTT}</b><span>${CT("بلا جدول مرفوع", "no timetable")}</span></div></div>
+      <div class="table-wrap"><table class="admin-table pl-dept"><thead><tr><th>${CT("الفصل", "Class")}</th><th>${CT("المعلم", "Teacher")}</th><th>${CT("الخطة", "Plan")}</th><th>${CT("دُرّس هذا الفصل الدراسي", "Taught this term")}</th><th>${CT("آخر نشاط", "Last activity")}</th><th>${CT("مؤجّل", "Postponed")}</th><th>${CT("تأمّلات (30 يومًا)", "Reflections (30 days)")}</th><th>${CT("حصص بديلة", "Covers")}</th></tr></thead><tbody>
+      ${L.map((c) => { const pct = c.total ? Math.round(c.taught * 100 / c.total) : 0;
+        return `<tr class="${c.behind ? "pl-late" : ""}"><td><a href="#/planner?class=${esc(c.id)}"><b>${esc(c.name)}</b></a><br><small class="muted">${esc(plSubjName(c.subject))} · G${c.year} · ${c.track === "native" ? CT("ناطقون", "Native") : CT("غير ناطقين", "Non-native")}</small></td>
+          <td class="small">${(c.teachers || []).map(esc).join("، ") || "—"}</td>
+          <td>${c.auto ? `<span class="pill ok">🟢 ${CT("تعمل", "Running")}</span>${c.weekly ? `<br><small class="muted">📬 ${CT("ترسل الخطة الأسبوعية", "sends weekly plan")}</small>` : ""}` : !c.slots ? `<span class="pill bad">⚠️ ${CT("بلا جدول", "No timetable")}</span>` : `<span class="pill">⚪ ${CT("لم تُشغَّل", "Not running")}</span>`}</td>
+          <td><span class="pl-bar ${c.behind ? "lo" : pct >= 50 ? "hi" : "mid"}"><i style="width:${Math.max(3, pct)}%"></i></span> ${c.taught}/${c.total}${c.exp != null ? `<br><small class="${c.behind ? "" : "muted"}">${CT("المتوقع حتى اليوم", "expected by today")} ${c.exp}${c.behind ? " ⚠️" : ""}</small>` : `<br><small class="muted">${CT("لا تواريخ للفصل الدراسي", "no term dates")}</small>`}</td>
+          <td>${c.idle == null ? "—" : c.idle === 0 ? CT("اليوم", "today") : `${plN(c.idle, "يوم", "يومان", "أيام", "day", "days")}${c.idle > 10 ? " ⚠️" : ""}`}</td>
+          <td>${c.held || "—"}</td><td>${c.refl || "—"}</td><td>${c.covers ? `${c.cover_done}/${c.covers} ${CT("دُرّست كاملة", "fully taught")}` : "—"}</td></tr>`; }).join("") || `<tr><td colspan="8" class="muted">${CT("لا فصول", "No classes")}</td></tr>`}
+      </tbody></table></div>
+      <p class="muted small">${CT("«المتوقع حتى اليوم» = دروس الفصل الدراسي × ما مضى من وقته، و«متأخر» إن نقص المدرَّس عنه بأكثر من 10٪ من الدروس. «آخر نشاط» من تسجيل «دُرّس» أو حصة مباشرة.", "“Expected by today” = term lessons × the share of the term elapsed; “behind” when taught is short by more than 10% of the lessons. “Last activity” comes from “taught” marks or live lessons.")}</p>
+      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع", "Print")}</button></p></div></section>`);
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -18613,6 +18697,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           evs.filter((e) => e.status === "scheduled" && (e.recur ? e.day === ttDow(td) && ttWkOk(e.week, ttWeekOf(td, ts)) && !ttHoliday(td, ts) : e.date === td)).slice(0, 2)
             .forEach((e) => { const k = ttEvK(e.kind); cards.push(card(k[0], `${CT("اليوم", "Today")} · ${CT(k[1], k[2])}`, `${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room ? " · 🚪 " + esc(e.room) : ""}${e.kind === "observation" && e.me_observed ? " · " + CT("حصتك مُشاهَدة", "your lesson is observed") : e.observed_name ? " · 👁️ " + esc(e.observed_name) : ""}`, "#/teacher", CT("التفاصيل", "Details"))); });
           cards.push(card("🧭", CT("مُخطِّط حراء", "Hiraa Planner"), CT("المدى والتتابع، والخطة الفصلية على التقويم، والخطة مقابل الواقع", "Scope & sequence, a dated term plan, and plan vs reality"), "#/planner", CT("افتح", "Open")));
+          if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) cards.push(card("📊", CT("متابعة المخطِّط في القسم", "Planner follow-up"), CT("من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا", "Who runs their plan, who is on pace, who needs support"), "#/planner-dept", CT("افتح", "Open")));
           if (((state.profile || {}).hod_subjects || []).length || isSchoolAdmin()) { cards.push(card("🗓️", CT("جداول القسم", "Department timetables"), CT("من يدرّس الآن ومن متفرّغ", "Who is teaching and who is free now"), "#/dept-timetable", CT("افتح", "Open"))); cards.push(card("🧭", CT("عُدّة رئيس القسم", "Head of department toolkit"), CT("ما يحتاجه قسمك هذا الأسبوع، وأدلة التفتيش", "What your department needs this week, and inspection evidence"), "#/dept-lead", CT("افتح", "Open"))); }
         } catch (e) {}
         const { count: pend } = await sb.from("enrich_work").select("id", { count: "exact", head: true }).eq("status", "submitted");
@@ -19985,6 +20070,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <p class="kid-wk"><a class="btn btn-dawn btn-small" href="#/week?student=${k.id}">📬 ${CT("أسبوع", "The week of")} ${esc(String(k.full_name_ar || "").split(" ")[0])}</a></p>
           <div class="kid-jr" data-kid-jr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -32093,6 +32179,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "planner") return pagePlanner(params);
       if (p0 === "reflections") return pageReflections(params);
       if (p0 === "journey") return pageJourney(params);
+      if (p0 === "week") return pageWeek(params);
+      if (p0 === "planner-dept") return pagePlannerDept(params);
       if (p0 === "cover" && parts[1]) return pageCover(parts[1]);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
