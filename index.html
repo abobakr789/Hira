@@ -4240,6 +4240,12 @@ p.err { color: #a0221b; }
 .mapj-card .mapj-ic svg{width:30px;height:30px}
 .mapj-card b{display:block;font-size:20px}
 .mapj-card small{display:block;color:#5B6676;font-size:15px;margin-top:2px}
+/* v279: تأمّل بعد الحصة */
+.rf-form{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;background:#FCFCFD}
+.rf-tags{display:flex;flex-wrap:wrap;gap:4px}.rf-tags .pl-chip{cursor:pointer;border:1px solid #D1D5DB;background:#fff}.rf-tags .pl-chip[aria-pressed="true"]{background:#14524B;color:#fff;border-color:#14524B}
+.rf-past{background:#FFF8E6;border-inline-start:4px solid #E0B25A;border-radius:10px;padding:8px 12px;margin:8px 0}
+.rf-item{border-bottom:1px solid #EEF0F3;padding:10px 2px;display:grid;gap:3px}.rf-item p{margin:2px 0}.rf-chg{color:#7A3E00}
+.rf-due{margin:6px 0}.rf-due summary{cursor:pointer}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -14629,9 +14635,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <div class="seg">${[0, 1, 2, 3].map((n) => `<button type="button" data-pp="${n}" aria-pressed="${it.p === n}">${n === 0 ? CT("مقلوب", "Flipped") : n}</button>`).join("")}</div>
         <small class="muted">${CT("في الكتاب", "Book")}: ${it.base}. ${CT("«مقلوب»: يدرسه الطلاب من صفحته في البيت ويُناقش في الحصة التالية.", "“Flipped”: students study it at home and discuss it next lesson.")}</small></fieldset>` : ""}
       ${cls ? `<h3>🎯 ${CT("خطة التمايز لهذا الفصل", "Differentiation plan for this class")}</h3><div id="plDiffBox"></div>` : ""}
+      <h3>🪞 ${CT("تأمّلي بعد الحصة", "My post-lesson reflection")}${cls ? ` · ${esc(cls.name)}` : ""}</h3><div id="plReflBox"></div>
       <p><a class="btn btn-ghost btn-small" href="#/lesson/${esc(l.code)}">${CT("افتح الدرس", "Open the lesson")}</a></p></form>`;
     dlg.showModal();
     if (cls) plDiffOpen(id);
+    plReflBox(id, cls ? cls.id : null);
     dlg.querySelector("#plAdd").onclick = async () => { const n = dlg.querySelector("#plNt").value.trim(); if (n.length < 2) { toast(CT("اكتب النشاط أو الموقف.", "Write the activity or situation.")); return; }
       const { error } = await sb.rpc("planner_link_add", { p_lesson: l.id, p_kind: dlg.querySelector("#plK").value, p_label: dlg.querySelector("#plLb").value, p_note: n, p_global: false });
       if (error) { toast(CT("تعذّر الحفظ: ", "Could not save: ") + (error.message === "no_school" ? CT("حسابك غير مرتبط بمدرسة.", "your account has no school.") : error.message)); return; }
@@ -15070,6 +15078,73 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (sendB) sendB.onclick = async () => { if (!done) { toast(CT("اختر ما أُنجز.", "Choose what was done.")); return; } sendB.disabled = true;
       const { error: e } = await sb.rpc("cover_report", { p_cover: id, p_done: done, p_note: document.getElementById("cvNote").value });
       if (e) { toast(e.message); sendB.disabled = false; return; } toast(CT("وصل التقرير للمعلم", "Report sent to the teacher")); pageCover(id); };
+  }
+
+  /* ===== v279: تأمّل بعد الحصة =====
+     سجل شخصي للمعلم (لا يراه غيره): لكل درس في كل فصل، هل تحقّق الهدف؟ وما الذي نجح؟ وما الذي أغيّره؟ ووسوم سريعة.
+     يعود التأمّل إلى المعلم عند الدرس نفسه: في نافذة الدرس بالمخطِّط، وفي أعلى صفحة الدرس («💡 من تدريسك السابق»)،
+     وتذكّره لوحة «فصولي» بالحصص التي دُرّست هذا الأسبوع بلا تأمّل. والسجل كله في #/reflections للطباعة وملف الأداء. */
+  const RF_TAGS = [["engaged", "تفاعل الطلاب", "Students engaged"], ["time", "الوقت لم يكفِ", "Ran out of time"], ["example", "يحتاج مثالًا أوضح", "Needs a clearer example"], ["group", "العمل الجماعي نجح", "Group work worked"],
+    ["diff", "التمايز نجح", "Differentiation worked"], ["reteach", "يحتاج إعادة تعليم", "Needs reteaching"], ["behaviour", "إدارة الصف تحتاج ضبطًا", "Behaviour needs attention"], ["hot", "أسئلة تفكير عالية نجحت", "Higher-order questions worked"]];
+  const RF_GOAL = [null, ["🌱", "لم يتحقق", "Not met"], ["🌿", "تحقق جزئيًّا", "Partly met"], ["🌳", "تحقق", "Met"]];
+  const rfTag = (k) => { const t = RF_TAGS.find((x) => x[0] === k); return t ? (LANG === "en" ? t[2] : t[1]) : k; };
+  function rfForm(pre, id) {
+    const en = LANG === "en", p = pre || {};
+    return `<div class="rf-form" data-rf="${id}">
+      <div class="seg rf-goal">${[1, 2, 3].map((g) => `<button type="button" data-g="${g}" aria-pressed="${p.goal === g}">${RF_GOAL[g][0]} ${RF_GOAL[g][en ? 2 : 1]}</button>`).join("")}</div>
+      <div class="rf-tags">${RF_TAGS.map(([k, a, e]) => `<button type="button" class="pl-chip" data-t="${k}" aria-pressed="${(p.tags || []).includes(k)}">${en ? e : a}</button>`).join("")}</div>
+      <textarea class="rf-w" rows="2" maxlength="800" placeholder="${CT("ما الذي نجح؟", "What worked?")}">${esc(p.worked || "")}</textarea>
+      <textarea class="rf-c" rows="2" maxlength="800" placeholder="${CT("ما الذي أغيّره في المرة القادمة؟", "What will I change next time?")}">${esc(p.change || "")}</textarea>
+      <button type="button" class="btn btn-primary btn-small rf-save">${CT("احفظ التأمّل", "Save reflection")}</button></div>`;
+  }
+  function rfWire(root, after) {
+    root.querySelectorAll(".rf-form").forEach((f) => {
+      let goal = Number((f.querySelector(".rf-goal [aria-pressed='true']") || {}).dataset ? (f.querySelector(".rf-goal [aria-pressed='true']") || { dataset: {} }).dataset.g : 0) || null;
+      f.querySelectorAll(".rf-goal [data-g]").forEach((b) => b.onclick = () => { goal = Number(b.dataset.g); f.querySelectorAll(".rf-goal [data-g]").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+      f.querySelectorAll(".rf-tags [data-t]").forEach((b) => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+      f.querySelector(".rf-save").onclick = async () => {
+        const [cls, les] = f.dataset.rf.split("|"); const tags = [...f.querySelectorAll(".rf-tags [aria-pressed='true']")].map((b) => b.dataset.t);
+        const w = f.querySelector(".rf-w").value, c = f.querySelector(".rf-c").value;
+        if (!goal && !tags.length && !w.trim() && !c.trim()) { toast(CT("اكتب شيئًا أو اختر وسمًا.", "Write something or pick a tag.")); return; }
+        const { error } = await sb.rpc("reflect_save", { p_class: cls || null, p_lesson: les, p_goal: goal, p_worked: w, p_change: c, p_tags: tags });
+        if (error) { toast(error.message); return; } toast(CT("حُفظ التأمّل", "Reflection saved")); if (after) after(); };
+    });
+  }
+  const rfItem = (r, en) => `<div class="rf-item"><small class="muted">${new Date(r.at).toLocaleDateString(en ? "en-GB" : "ar-AE", { day: "numeric", month: "short", year: "numeric" })}${r.cls ? " · " + esc(r.cls) : ""}${r.goal ? " · " + RF_GOAL[r.goal][0] + " " + esc(RF_GOAL[r.goal][en ? 2 : 1]) : ""}</small>
+    ${r.title ? `<b><a href="#/lesson/${esc(r.code)}">${esc(r.title)}</a></b>` : ""}${(r.tags || []).length ? `<div>${r.tags.map((t) => `<span class="pl-chip">${esc(rfTag(t))}</span>`).join("")}</div>` : ""}
+    ${r.worked ? `<p>✅ ${esc(r.worked)}</p>` : ""}${r.change ? `<p class="rf-chg">🔁 ${esc(r.change)}</p>` : ""}</div>`;
+  async function plReflBox(lessonId, clsId) {
+    const box = document.getElementById("plReflBox"); if (!box) return; const en = LANG === "en";
+    const { data } = await sb.rpc("reflect_get", { p_lesson: lessonId }); const R = Array.isArray(data) ? data : [];
+    const yr = new Date().getFullYear(), mine = R.find((r) => r.class_id === clsId && new Date(r.at).getFullYear() === yr), past = R.filter((r) => r !== mine);
+    box.innerHTML = `${past.filter((r) => r.change).length ? `<div class="rf-past">💡 ${CT("من تدريسك السابق لهذا الدرس", "From when you taught this lesson before")}: ${past.filter((r) => r.change).slice(0, 2).map((r) => `<b>${esc(r.change)}</b> <small class="muted">(${esc(r.cls || "")} ${new Date(r.at).getFullYear()})</small>`).join(" · ")}</div>` : ""}
+      ${rfForm(mine, (clsId || "") + "|" + lessonId)}${past.length ? `<details><summary>${CT("تأمّلاتي السابقة", "My earlier reflections")} (${past.length})</summary>${past.map((r) => rfItem(r, en)).join("")}</details>` : ""}`;
+    rfWire(box, () => plReflBox(lessonId, clsId));
+  }
+  async function plReflBanner(lessonId) {
+    const box = document.getElementById("reflBanner"); if (!box) return;
+    try { const { data } = await sb.rpc("reflect_get", { p_lesson: lessonId }); const R = (Array.isArray(data) ? data : []).filter((r) => r.change || r.worked); if (!R.length) return;
+      const r = R[0]; box.innerHTML = `<div class="rf-past">💡 ${CT("من تدريسك السابق", "From your earlier teaching")} (${esc(r.cls || "")} ${new Date(r.at).toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { month: "short", year: "numeric" })}): ${r.change ? `<b>${esc(r.change)}</b>` : ""}${r.worked ? ` <span class="muted">· ✅ ${esc(r.worked)}</span>` : ""} <a href="#/reflections">🪞</a></div>`; } catch (e) {}
+  }
+  async function pageReflections(params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h(`<div class="wrap loading">${CT("هذه الصفحة للمعلمين.", "This page is for teachers.")}</div>`); return; }
+    loading(); const en = LANG === "en";
+    const { data: RL, error } = await sb.rpc("reflect_list");
+    if (error || !RL) { h(`<div class="wrap loading">${CT("تعذّر فتح السجل", "Could not open the log")}</div>`); return; }
+    const I = RL.items || [], due = RL.due || [];
+    const g = [1, 2, 3].map((k) => I.filter((r) => r.goal === k).length), tg = {}; I.forEach((r) => (r.tags || []).forEach((t) => { tg[t] = (tg[t] || 0) + 1; }));
+    const top = Object.entries(tg).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div><h1>🪞 ${CT("تأمّلاتي بعد الحصص", "My post-lesson reflections")}</h1>
+      <p class="muted">${CT("سجلّك الشخصي، لا يراه غيرك. يعود إليك تأمّلك عند الدرس نفسه في المخطِّط وصفحة الدرس، ويمكنك طباعته لملف الأداء.", "Your private log. Your reflection comes back at the same lesson in the planner and the lesson page, and you can print it for your appraisal file.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap print-main">
+      ${due.length ? `<div class="pl-adapt no-print"><h3>⏳ ${CT("دُرّست هذا الأسبوع بلا تأمّل", "Taught this week, no reflection yet")}</h3>${due.slice(0, 6).map((d) => `<details class="rf-due"><summary><b>${esc(d.title)}</b> · ${esc(d.cls)} · ${plFmt(d.d)}</summary>${rfForm(null, d.class_id + "|" + d.lesson_id)}</details>`).join("")}</div>` : ""}
+      <div class="kpis"><div><b>${I.length}</b><span>${CT("تأمّلًا", "reflections")}</span></div>${[3, 2, 1].map((k) => `<div><b>${g[k - 1]}</b><span>${RF_GOAL[k][0]} ${esc(RF_GOAL[k][en ? 2 : 1])}</span></div>`).join("")}</div>
+      ${top.length ? `<p>${CT("الأكثر تكرارًا", "Most frequent")}: ${top.map(([t, n]) => `<span class="pl-chip">${esc(rfTag(t))} · ${n}</span>`).join("")}</p>` : ""}
+      ${I.length ? I.map((r) => rfItem(r, en)).join("") : `<div class="empty"><strong>${CT("لا تأمّلات بعد", "No reflections yet")}</strong>${CT("بعد كل حصة، دقيقة واحدة: هل تحقّق الهدف؟ وما الذي ستغيّره؟", "After each lesson, one minute: was the goal met? What will you change?")}</div>`}
+      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع السجل", "Print the log")}</button></p></div></section>`);
+    rfWire(document, () => pageReflections(params));
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -15527,6 +15602,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       ${(nn || LANG === "en") && l.title_en ? `<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG === "en" ? "" : `<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`
         : `<h1>${esc(l.title_ar)}</h1>${l.title_en ? `<p class="muted" dir="ltr" style="text-align:start">${esc(l.title_en)}</p>` : ""}`}
       ${isStaff() ? `<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>` : ""}
+      ${isStaff() ? (setTimeout(() => plReflBanner(l.id), 300), `<div id="reflBanner"></div>`) : ""}
       ${!isStaff() && state.session && rubFor(l.code) ? `<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي", "My teacher's rubric")}</a>` : ""}
       <div class="head-meta">
         ${QUAL_TRACKS.includes(u.track) ? "" : `<span class="pill axis">${esc(axisName)}</span>`}
@@ -18401,6 +18477,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           (Array.isArray(mc) ? mc : []).slice(0, 2).forEach((c) => cards.push(card("🔁", CT("حصة بديلة", "Cover lesson"), `${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""} · ${esc(c.class_name || "")}${c.room ? " · 🚪 " + esc(c.room) : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.lesson_title ? " · 📖 " + esc(c.lesson_title) : ""}${c.note ? " · " + esc(c.note) : ""}`, "#/cover/" + c.id, CT("حقيبة الحصة", "Cover pack"))));
           const { data: me2 } = await sb.rpc("tt_my_events"); const evs = Array.isArray(me2) ? me2 : [], td = ttToday(), ts = state._ttSet || {};
           try { const { data: LD } = await sb.rpc("lead_list", { p_school: null }); const mine = ((LD && LD.roles) || []).filter((r) => r.teacher === LD.me && r.status === "active");
+            try { const { data: RL } = await sb.rpc("reflect_list"); const due = (RL && RL.due) || []; cards.push(card("🪞", CT("تأمّل بعد الحصة", "Post-lesson reflection"), due.length ? CT(`${due.length} ${due.length === 1 ? "حصة دُرّست" : "حصص دُرّست"} هذا الأسبوع بلا تأمّل · ${esc(due[0].title)}`, `${due.length} taught this week without a reflection · ${esc(due[0].title)}`) : CT("سجلّ تأمّلاتك، يعود إليك عند الدرس نفسه العام القادم", "Your reflection log, back to you at the same lesson next year"), "#/reflections", due.length ? CT("تأمّل الآن", "Reflect now") : CT("افتح", "Open"))); } catch (e) {}
             cards.push(card("🗺️", CT("تغطية منهج فصولي", "My curriculum coverage"), CT("سجّل ما درّسته من دروس الكتاب", "Record which textbook lessons you have taught"), "#/my-coverage", CT("افتح", "Open")));
             if (mine.length) { const late = mine.flatMap((r) => r.actions).filter(leadLate).length; cards.push(card("🎖️", CT("أدواري القيادية", "My leadership roles"), `${mine.length} · ${esc(mine[0].title)}${late ? ` · ⚠️ ${late} ${CT("متأخر", "overdue")}` : ""}`, "#/my-lead", CT("افتح", "Open"))); } } catch (e) {}
           const { data: tks } = await sb.rpc("tt_my_tasks"); const ot = (Array.isArray(tks) ? tks : []).filter((t) => !t.done);
@@ -31827,6 +31904,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "ramadan") return pageRamadan(params);
       if (p0 === "ashr") return pageAshr(params);
       if (p0 === "planner") return pagePlanner(params);
+      if (p0 === "reflections") return pageReflections(params);
       if (p0 === "cover" && parts[1]) return pageCover(parts[1]);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
