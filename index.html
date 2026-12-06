@@ -29398,7 +29398,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         st.tjm = tjm || null;
         const nameOf = (s) => TM.names[s - 1][st.en ? 1 : 0];
         const nAy = (s) => TM.st[s - 1].length;
-        const N = (n) => (st.en ? n : adig(n));
+        const N = (n) => String(n);   // أرقام المصحف في الواجهة بالأرقام الإنجليزية (طلب المعلم)
         /* البسملة بخط الصفحة الأولى (كلمات الآية الأولى من الفاتحة) */
         const bsm = (l1.find((x) => Array.isArray(x) && x[0] === 1 && x[1] === 1) || [0, 0, 0, ""])[3].split("|").filter((g) => g[0] !== "*").map(hx).join(" ");
         const ti = lines.findIndex(Array.isArray), firstS = ti >= 0 ? lines[ti][0] : 1, hzb = L.hizb[p - 1];
@@ -29601,7 +29601,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (!rows.length) { body.innerHTML = `<div class="mf-tf-t">${T("لا حكم ملوّن في هذه الآية في هذه الصفحة.", "No colour-coded rule here.")}</div>`; return; }
       body.innerHTML = rows.map(([w, g, rs]) => `<div class="tj-w"><span class="tj-g" style="font-family:'${fam}'">${hx(g)}</span><div class="tj-rs">${rs.length ? rs.map((x) => {
         const [k, l] = [x.slice(0, 2), x.slice(3)], R = TJR[k]; if (!R) return "";
-        return `<div class="tj-r"><b><i style="background:${R[0]}"></i>${hx(st.en ? R[2] : R[1])}${l ? ` <span class="tj-l">«${hx(l)}»</span>` : ""}</b><span>${hx(st.en ? R[4] : R[3])}</span><small>${T("غاية المريد، ص ", "Ghāyat al-Murīd, p. ")}${st.en ? R[5] : adig(R[5])}</small></div>`;
+        return `<div class="tj-r"><b><i style="background:${R[0]}"></i>${hx(st.en ? R[2] : R[1])}${l ? ` <span class="tj-l">«${hx(l)}»</span>` : ""}</b><span>${hx(st.en ? R[4] : R[3])}</span><small>${T("غاية المريد، ص ", "Ghāyat al-Murīd, p. ")}${R[5]}</small></div>`;
       }).join("") : `<div class="tj-r"><span>${T("لا حكم ملوّن في هذه الكلمة.", "No colour-coded rule in this word.")}</span></div>`}</div></div>`).join("") +
         (st.tfW ? `<button type="button" class="mus-b tj-all" data-t="tjall">${T("كل أحكام الآية", "All rules in this ayah")}</button>` : "");
       const b = body.querySelector(".tj-all"); if (b) b.onclick = (e) => { e.stopPropagation(); st.tfW = 0; tjBody(root, el, s, a); };
@@ -29631,7 +29631,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (!el) { el = d.createElement("div"); el.className = "mf-tf"; el.setAttribute("role", "dialog"); root.appendChild(el); }
       const nm = TM.names[s - 1][st.en ? 1 : 0];
       el.dir = st.en ? "ltr" : "rtl";
-      el.innerHTML = `<div class="mf-tf-hd"><b>${hx(T("تفسير ", "Meaning: ") + (st.en ? "Surah " : "") + nm)} — ${T("الآية ", "Ayah ")}${st.en ? a : adig(a)}</b>
+      el.innerHTML = `<div class="mf-tf-hd"><b>${hx(T("تفسير ", "Meaning: ") + (st.en ? "Surah " : "") + nm)} — ${T("الآية ", "Ayah ")}${a}</b>
           <span class="mf-tf-nv"><button type="button" class="mus-b" data-t="prev" ${i ? "" : "disabled"} title="${T("الآية السابقة", "Previous ayah")}">${st.en ? "‹" : "›"}</button><button type="button" class="mus-b" data-t="next" ${i < list.length - 1 ? "" : "disabled"} title="${T("الآية التالية", "Next ayah")}">${st.en ? "›" : "‹"}</button><button type="button" class="mf-tf-x" data-t="x" aria-label="${T("إغلاق", "Close")}">×</button></span></div>
         <div class="mf-tf-tabs" role="tablist">${TABS.map((x) => `<button type="button" role="tab" class="mf-tf-tab${x[0] === c ? " sel" : ""}" data-c="${x[0]}" aria-selected="${x[0] === c}">${st.en ? x[2] : x[1]}</button>`).join("")}</div>
         <div class="mf-tf-body" dir="${tf[4]}"><div class="mf-tf-t">…</div></div>
@@ -29654,7 +29654,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         /* الميسّر قد يجمع آيات متتالية في تفسير واحد */
         while (a1 > 1 && rows[a1 - 2] && rows[a1 - 2][0] === r[0]) a1--;
         while (rows[a2] && rows[a2][0] === r[0]) a2++;
-        const grp = a1 !== a2 ? `<div class="mf-tf-grp">${T("تفسير الآيات ", "Meaning of ayat ")}${st.en ? a1 + "–" + a2 : adig(a1) + "–" + adig(a2)}</div>` : "";
+        const grp = a1 !== a2 ? `<div class="mf-tf-grp">${T("تفسير الآيات ", "Meaning of ayat ")}${iso(a1 + "–" + a2)}</div>` : "";
         el.querySelector(".mf-tf-body").innerHTML = grp + `<div class="mf-tf-t">${hx(r[0])}</div>` + (r[1] ? `<div class="mf-tf-fn">${hx(r[1])}</div>` : "");
       }).catch(() => { if (el.isConnected) el.querySelector(".mf-tf-body").textContent = T("تعذّر تحميل التفسير. تحقّق من الاتصال.", "Could not load. Check your connection."); });
       if (!keep) { try { el.querySelector(".mf-tf-tab.sel").focus({ preventScroll: true }); } catch (e) {} }
