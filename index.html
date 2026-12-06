@@ -4098,6 +4098,12 @@ p.err { color: #a0221b; }
 .pl-tile.late,.pl-tile-k.late{background:#fff;color:#B3261E;border-color:#E58B84}.pl-tile.todo,.pl-tile-k.todo{background:#F3F4F6;color:#4B5563}.pl-tile.none,.pl-tile-k.none{background:#fff;color:#9CA3AF;border:1px dashed #D1D5DB}
 .pl-tile-k{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.76rem}
 @media print{.pl-heat{grid-template-columns:repeat(4,1fr)}.pl-tile{border:1px solid #999}}
+/* v262: الإيقاع المتكيّف */
+.pl-adapt{border:1.5px solid #9CC3F0;background:linear-gradient(180deg,#F1F7FE,#fff);border-radius:16px;padding:12px 16px;margin:6px 0 14px}
+.pl-adapt.ok{padding:8px 14px;border-color:#CFE6D6;background:#F6FBF7}
+.pl-adapt h3{margin:0 0 4px}.pl-adapt ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:8px}
+.pl-adapt-b{display:inline-flex;gap:6px;margin-inline-start:8px;vertical-align:middle}
+.pl-term tr.pl-remed td{background:#EEF5FD}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11179,7 +11185,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   }
   document.addEventListener("click", (e) => { const b = e.target.closest(".ie-deck-open"); if (b) openIeDeck(b.dataset.src, b.dataset.vid); });
   // ===== رحلة القنديل: مصادر الطالب في البيت (صفحة مستقلة لكل درس، تُحفظ نتائجها ويراها المعلم) =====
-  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T1-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
+  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 12 }, (_, i) => "Y2-N-T2-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
   const JR_TOTAL = 9;
   const journeySrc = (code) => (/^AR-/.test(code) ? "resources/ar/" + code : "resources/ie/IE-" + code) + "/student-journey.html?embed=1&v=20261126";
   const jrSum = (j) => { j = j || {}; const f = j.first || {}, fk = Object.keys(f);
@@ -13614,11 +13620,18 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const k = Math.round(ppw); let n = 0; for (let i = 0; i < k; i++) if (vDays[i % 5] === dw) n++; return n; };
     const starts = D.starts || [], ends = D.ends || [];
     const termEnd = (t) => ends[t - 1] || (starts[t] ? ttAdd(starts[t], -3) : starts[t - 1] ? ttAdd(starts[t - 1], 7 * 14 - 3) : null);
+    // v262: حصص المعالجة المقبولة: تُدرج قبل أول درس لم يُدرَّس بعد الدرس الضعيف (من محوره إن وُجد)
+    const held0 = new Set(D.held || []), flat = (D.units || []).flatMap((u) => u.lessons), rTo = new Map();
+    Object.keys(D.remed || {}).filter((k) => D.remed[k] === true && !k.startsWith("acc:")).forEach((wid) => {
+      const wi = flat.findIndex((l) => l.id === wid); if (wi < 0) return; const w = flat[wi];
+      const after = flat.slice(wi + 1).filter((l) => !l.taught || held0.has(l.id));
+      const tgt = after.slice(0, 4).find((l) => l.axis && l.axis === w.axis) || after[0]; if (!tgt) return;
+      if (!rTo.has(tgt.id)) rTo.set(tgt.id, []); rTo.get(tgt.id).push(w); });
     const terms = [1, 2, 3].map((t) => {
       const units = (D.units || []).filter((u) => u.term === t); if (!units.length) return null;
       const s = starts[t - 1] || null, e = s ? termEnd(t) : null;
       const occ = []; if (s && e) for (let d = s; d <= e; d = ttAdd(d, 1)) { const n = perDay(d); for (let i = 0; i < n; i++) occ.push(d); }
-      const items = []; units.forEach((u) => { u.lessons.forEach((l) => { const p = adj[l.id] != null ? Number(adj[l.id]) : Number(l.periods) || 1; items.push({ k: "l", l, u, p, base: Number(l.periods) || 1 }); });
+      const items = []; units.forEach((u) => { u.lessons.forEach((l) => { (rTo.get(l.id) || []).forEach((w) => items.push({ k: "r", w, u, p: 1, before: l })); const p = adj[l.id] != null ? Number(adj[l.id]) : Number(l.periods) || 1; items.push({ k: "l", l, u, p, base: Number(l.periods) || 1 }); });
         if (u.test) items.push({ k: "t", u, p: 1 }); });
       let i = 0; items.forEach((it) => { const a = Math.min(i, occ.length); it.from = occ[a] || null; it.to = occ[Math.min(i + Math.max(it.p, 1) - 1, occ.length - 1)] || null; if (i >= occ.length) { it.from = it.to = null; } it.over = i + it.p > occ.length; i += it.p; });
       const need = i, cap = occ.length;
@@ -13747,7 +13760,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <button class="btn btn-primary btn-small" id="plTry">${CT("وزّع", "Lay out")}</button>`}</details>`;
     const autoBox = plAutoBox(M, D);
     if (!M.terms.length) return setBox + `<div class="empty"><strong>${CT("لا دروس منشورة لهذا الصف والمسار", "No published lessons")}</strong></div>`;
-    return autoBox + setBox + M.terms.map((T) => {
+    return plAdaptBox(M, D) + autoBox + setBox + M.terms.map((T) => {
       const st = !T.s ? "none" : T.need <= T.cap ? "ok" : "over";
       const weeks = new Map(); T.items.forEach((it) => { const k = it.from ? ttWeekStart(it.from) : "~"; if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(it); });
       const hol = (D.holidays || []).filter((x) => T.s && x.ends >= T.s && x.starts <= (T.e || x.starts));
@@ -13760,8 +13773,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         ${[...weeks.entries()].map(([wk, its], wi) => its.map((it, i) => { const l = it.l;
           const sea = l ? plSeason(it, T, en) : [];
           const cur = it.from && it.from <= today && (it.to || it.from) >= today;
-          return `<tr class="${it.k === "t" ? "pl-test" : ""}${cur ? " pl-now" : ""}${it.over ? " pl-over" : ""}">${i === 0 ? `<td rowspan="${its.length}"><b>${wk === "~" ? "—" : wi + 1}</b>${wk !== "~" ? `<small class="muted pl-wk">${plFmt(wk)}</small>` : ""}</td>` : ""}
-            <td>${it.k === "t" ? `📝 ${CT("اختبار الوحدة", "Unit test")}: ${esc(en && it.u.title_en ? it.u.title_en : it.u.title)}` : `<button class="linklike" data-pl-l="${l.id}">${esc(en && l.title_en ? l.title_en : l.title)}</button>${it.p === 0 ? ` <span class="pl-chip flip">${CT("تعلّم مقلوب", "Flipped")}</span>` : ""}`}</td>
+          return `<tr class="${it.k === "t" ? "pl-test" : it.k === "r" ? "pl-remed" : ""}${cur ? " pl-now" : ""}${it.over ? " pl-over" : ""}">${i === 0 ? `<td rowspan="${its.length}"><b>${wk === "~" ? "—" : wi + 1}</b>${wk !== "~" ? `<small class="muted pl-wk">${plFmt(wk)}</small>` : ""}</td>` : ""}
+            <td>${it.k === "t" ? `📝 ${CT("اختبار الوحدة", "Unit test")}: ${esc(en && it.u.title_en ? it.u.title_en : it.u.title)}` : it.k === "r" ? `🔁 ${CT("حصة معالجة", "Reteach period")}: <button class="linklike" data-pl-l="${it.w.id}">${esc(en && it.w.title_en ? it.w.title_en : it.w.title)}</button> <small class="muted">(${CT("الإتقان", "mastery")} ${it.w.mastery ? it.w.mastery.pct + "%" : "—"})</small> <button class="linklike small no-print" data-remed="${it.w.id}" data-on="">${CT("أزلها", "Remove")}</button>` : `<button class="linklike" data-pl-l="${l.id}">${esc(en && l.title_en ? l.title_en : l.title)}</button>${it.p === 0 ? ` <span class="pl-chip flip">${CT("تعلّم مقلوب", "Flipped")}</span>` : ""}`}</td>
             <td>${it.from ? plFmt(it.from) + (it.to && it.to !== it.from ? " – " + plFmt(it.to) : "") : it.over ? `<span class="pill bad">${CT("خارج الفصل", "Beyond term")}</span>` : "—"}</td>
             <td>${it.p}</td><td class="small">${l ? esc((en ? l.obj_en || l.obj : l.obj) || "") : ""}</td>
             <td>${sea.map((s) => `<span class="pl-chip ${s.ok ? "sea-ok" : "sea"}">${s.ok ? "🌙" : "💡"} ${esc(s.txt)}</span>`).join("")}</td></tr>`; }).join("")).join("")}
@@ -13778,7 +13791,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const planned = L.filter((x) => x.from && x.from <= today), taught = L.filter((x) => x.l.taught), ontime = planned.filter((x) => x.l.taught).length;
     const behind = planned.length - ontime;
     // إعادة الجدولة: ما لم يُدرَّس يوزَّع على الحصص من الغد
-    const rest = T.items.filter((x) => x.k === "t" ? !x.u.lessons.every((l) => l.taught) || !x.u.lessons.length : !x.l.taught);
+    const rest = T.items.filter((x) => x.k === "t" ? !x.u.lessons.every((l) => l.taught) || !x.u.lessons.length : x.k === "r" ? !x.before.taught : !x.l.taught);
     const fut = T.occ.filter((d) => d > today); let i = 0; const fc = new Map();
     rest.forEach((x) => { fc.set(x, fut[i] || null); i += x.p; });
     const needRest = i, capRest = fut.length, short = needRest - capRest, finish = fut[Math.min(needRest, fut.length) - 1] || null;
@@ -13788,7 +13801,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const held = new Set(D.held || []);
     const weak = taught.filter((x) => x.l.mastery && x.l.mastery.n >= 3 && x.l.mastery.pct < 60);
     const bar = (m) => m ? `<span class="pl-bar ${m.pct >= 75 ? "hi" : m.pct >= 60 ? "mid" : "lo"}"><i style="width:${Math.max(4, m.pct)}%"></i></span><small>${m.pct}% · ${m.n}</small>` : `<span class="muted">—</span>`;
-    return `<p class="muted">${CT("«دُرّس» يُحسب من فتح الدرس للطلاب أو عرضه في حصة مباشرة أو تسجيلك له، و«الإتقان» من اختبار الدرس لطلاب هذا الفصل.", "“Taught” counts opening the lesson to students, presenting it live, or marking it yourself; “mastery” comes from the lesson quiz for this class's students.")}</p>
+    return plAdaptBox(M, D) + `<p class="muted">${CT("«دُرّس» يُحسب من فتح الدرس للطلاب أو عرضه في حصة مباشرة أو تسجيلك له، و«الإتقان» من اختبار الدرس لطلاب هذا الفصل.", "“Taught” counts opening the lesson to students, presenting it live, or marking it yourself; “mastery” comes from the lesson quiz for this class's students.")}</p>
       <div class="kpis"><div><b>${taught.length}/${L.length}</b><span>${CT("دُرّس في الفصل", "taught this term")} ${T.t}</span></div><div><b>${planned.length}</b><span>${CT("المخطّط حتى اليوم", "planned to date")}</span></div>
         <div class="${behind > 0 ? "bad" : ""}"><b>${behind}</b><span>${CT("متأخر عن الخطة", "behind plan")}</span></div><div><b>${short > 0 ? CT("بعد نهاية الفصل", "After term end") : finish ? plFmt(finish) : "—"}</b><span>${CT("الإنهاء المتوقع", "projected finish")}</span></div><div><b>${plFmt(T.e)}</b><span>${CT("نهاية الفصل", "term end")}</span></div></div>
       ${short > 0 ? `<div class="pl-catch"><h3>🧩 ${CT("خطة اللحاق", "Catch-up plan")}</h3><p>${CT(`بقي من العمل ${needRest === 1 ? "حصة" : needRest === 2 ? "حصتان" : plP(needRest)}، وفي التقويم ${capRest === 1 ? "حصة" : capRest === 2 ? "حصتان" : plP(capRest)}: ينقص ${short === 1 ? "حصة" : short === 2 ? "حصتان" : plP(short)}. اقتراح المخطِّط:`, `${needRest} periods of work remain and ${capRest} in the calendar: ${short} short. Suggested:`)}</p>
@@ -13863,6 +13876,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   }
   function plWire(M, D, tab) {
     plAutoWire();
+    plAdaptWire();
     document.querySelectorAll("[data-hold]").forEach((b) => b.onclick = async () => { b.disabled = true;
       const { error } = await sb.rpc("planner_hold", { p_class: D.cls.id, p_lesson: b.dataset.hold, p_on: b.dataset.on === "1" });
       if (error) { toast(error.message); b.disabled = false; return; }
@@ -13902,7 +13916,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     M.terms.forEach((T) => { if (!T.s || (T.e && T.e < today)) return;
       const fut = T.occ.filter((d) => d > today); let i = 0;
       T.items.forEach((it) => {
-        const done = it.k === "l" ? !!it.l.taught && !held.has(it.l.id) : it.u.lessons.length && it.u.lessons.every((l) => l.taught && !held.has(l.id));
+        const done = it.k === "r" ? !!it.before.taught && !held.has(it.before.id) : it.k === "l" ? !!it.l.taught && !held.has(it.l.id) : it.u.lessons.length && it.u.lessons.every((l) => l.taught && !held.has(l.id));
         if (done) return;
         const d = fut[i] || null; placed.push(Object.assign({}, it, { at: d, term: T.t })); i += it.p; }); });
     const unlocks = placed.filter((x) => x.k === "l" && x.at).map((x) => ({ l: x.l.id, at: `${x.at}T${timeOf(x.at)}:00+04:00` }));
@@ -13922,7 +13936,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const fd = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
     const fs = (s) => new Date(s + "T00:00:00Z").toLocaleDateString(en ? "en-GB" : "ar-AE-u-nu-latn", { timeZone: "UTC", day: "numeric", month: "long" });
     const row = (ic, t, body) => `<tr><th>${ic} ${t}</th><td>${body}</td></tr>`;
-    const lessonRows = its.map((x) => { if (x.k === "t") return row("📝", T("اختبار الوحدة", "Unit test"), `${X(en && x.u.title_en ? x.u.title_en : x.u.title)} · ${X(fd(x.at))}<br><small>${T("يراجع الطالب دروس الوحدة على حراء قبل الاختبار.", "Review the unit's lessons on Hiraa before the test.")}</small>`);
+    const lessonRows = its.map((x) => { if (x.k === "r") return row("🔁", `${T("حصة معالجة", "Reteach period")}<br><small>${X(fd(x.at))}</small>`, `${T("نعود إلى", "We revisit")} <b>${X(en && x.w.title_en ? x.w.title_en : x.w.title)}</b> ${T("لنثبّت ما لم يتقنه الطلاب بعد، بأمثلة جديدة ونشاط قصير.", "to secure what students have not mastered yet, with new examples and a short task.")}<br><small>${T("يساعد ابنكم أن يراجع ملخص هذا الدرس قبل الحصة.", "It helps if your child reviews this lesson's summary before the class.")}</small>`); if (x.k === "t") return row("📝", T("اختبار الوحدة", "Unit test"), `${X(en && x.u.title_en ? x.u.title_en : x.u.title)} · ${X(fd(x.at))}<br><small>${T("يراجع الطالب دروس الوحدة على حراء قبل الاختبار.", "Review the unit's lessons on Hiraa before the test.")}</small>`);
       const l = x.l, ttl = en && l.title_en ? l.title_en : l.title;
       const crit = (l.crit || []).map((c) => ({ t: en ? c.en || c.ar : c.ar, lv: c.solo || soloOf(c.ar) })).sort((a, b) => a.lv - b.lv);
       const hpl = [...new Set(crit.map((c) => tdHpl(c.t, true)))];
@@ -13962,7 +13976,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const missBox = miss.length ? `<p class="pl-miss">⚠️ ${CT(`${plN(miss.length, "درس واحد", "درسان", "دروس", "lesson", "lessons")} لا ${miss.length > 2 ? "تتسع" : "يتسع"} في تقويم الفصل الدراسي، فلن ${miss.length > 2 ? "تُفتح" : "يُفتح"} تلقائيًّا: ${miss.slice(0, 4).map((x) => "«" + x.l.title + "»").join("، ")}${miss.length > 4 ? "…" : ""}. استعمل «خطة اللحاق» في الخطة مقابل الواقع، أو افتحه من صفحة الفصل.`, `${miss.length} lesson(s) do not fit in the term calendar and will not open automatically. Use the catch-up plan, or open them from the class page.`)}</p>` : "";
     if (D.auto) return `<div class="pl-auto on no-print"><h3>⚡ ${CT("الخطة تعمل", "The plan is running")}</h3>
       <p>${CT("تُفتح الدروس لطلاب الفصل مع أول حصة لكل درس", "Lessons open for the class at each lesson's first period")}${D.weekly ? CT("، وتصل الخطة الأسبوعية لأولياء الأمور مساء كل أحد", ", and the weekly plan reaches parents every Sunday evening") : ""}. ${CT("إذا أجّلت درسًا من «الخطة مقابل الواقع» أو غيّرت حصصه، تتزحزح المواعيد بعده وحدها.", "If you postpone a lesson in Plan vs reality or change its periods, everything after it moves by itself.")}</p>
-      ${nextW ? `<p class="small">📅 ${CT("الخطة الأسبوعية القادمة", "Next weekly plan")}: <b>${esc(nextW.title)}</b> · ${CT("تُرسل مساء الأحد", "sent Sunday evening")} ${plFmt(ttAdd(nextW.w, -1))}</p>` : ""}
+      ${nextW ? `<p class="small">📅 ${CT("الخطة الأسبوعية القادمة", "Next weekly plan")}: <b>${esc(String(nextW.title).replace(/^(الخطة الأسبوعية|Weekly plan):\s*/, ""))}</b> · ${CT("تُرسل مساء الأحد", "sent Sunday evening")} ${plFmt(ttAdd(nextW.w, -1))}</p>` : ""}
       <p class="muted small">${CT("آخر مزامنة", "Last sync")}: ${D.applied_at ? new Date(D.applied_at).toLocaleString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—"} · ${CT("الخطط المرسلة", "Plans sent")}: ${(D.weeks || []).filter((x) => x.sent).length}</p>
       ${missBox}<label><input type="checkbox" id="plWk" ${D.weekly ? "checked" : ""}> ${CT("أرسل الخطة الأسبوعية لأولياء الأمور تلقائيًّا", "Send the weekly plan to parents automatically")}</label>
       <div class="pl-auto-b"><button class="btn btn-primary btn-small" id="plSync">🔄 ${CT("زامن الآن", "Sync now")}</button> <button class="btn btn-ghost btn-small" id="plPrev">👁️ ${CT("معاينة خطة الأسبوع القادم", "Preview next week's plan")}</button> <button class="btn btn-ghost btn-small" id="plOff">⏸️ ${CT("أوقف التشغيل", "Stop")}</button></div></div>`;
@@ -14047,6 +14061,49 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <h3>${CT("الدروس", "Lessons")}</h3><ul class="pl-crit">${(o.lessons || []).map((l) => `<li>${l.n > 0 ? "✅" : "⏳"} <a href="#/lesson/${esc(l.code)}">${esc(l.title)}</a>${!D.cls && l.n ? ` <small class="muted">(${l.n} ${CT("فصول", "classes")})</small>` : ""}</li>`).join("") || `<li class="muted">—</li>`}</ul>
         <h3>${CT("القياس", "Assessment")}</h3><p>${o.answers ? `${o.assessed} ${CT("طالبًا", "students")}، ${o.answers} ${CT("إجابة", "answers")} · ${CT("الإتقان", "mastery")} ${o.pct}% (✅ ${o.m} ${CT("متقن", "secure")} · 🟡 ${o.d} ${CT("نامٍ", "developing")} · 🔴 ${o.s} ${CT("يحتاج دعمًا", "need support")})${o.base != null ? ` · ${CT("التشخيصي", "diagnostic")} ${o.base}%` : ""}` : CT(o.q ? `في بنك حراء ${o.q} سؤالًا على هذا الناتج، ولم يُجب عنها طلاب ${D.cls ? "الفصل" : "الصف"} بعد.` : "لا أسئلة على هذا الناتج؛ يُقاس بالأداء (تسميع أو منتج).", o.q ? `Hiraa has ${o.q} questions on this outcome; none answered yet.` : "No questions on this outcome; assess it by performance (recitation or a product).")}</p>
         ${(o.tests || []).length ? `<p class="small">📎 ${CT("الأدلة", "Evidence")}: ${o.tests.map(esc).join(" · ")}</p>` : ""}</form>`; dlg.showModal(); });
+  }
+
+  /* ===== v262: الإيقاع المتكيّف مع الإتقان =====
+     - درس دُرّس وإتقان الفصل فيه دون 60٪ (3 طلاب فأكثر): اقتراح حصة معالجة قبل الدرس التالي من محوره.
+     - محور أتقنه الفصل (85٪ فأكثر في درسين على الأقل): اقتراح ضغط درسه القادم ذي الحصتين إلى حصة.
+     قرار المعلم يُحفظ في class_plan.remed، والجدولة والخطط الأسبوعية تتبعه (وتُعاد إن كانت الخطة تعمل). */
+  function plAdaptive(M, D) {
+    if (!D.cls) return { weak: [], acc: [], any: false };
+    const R = D.remed || {}, held = new Set(D.held || []), flat = (D.units || []).flatMap((u) => u.lessons);
+    const taughtM = M.all.filter((x) => x.l.taught && !held.has(x.l.id) && x.l.mastery && x.l.mastery.n >= 3);
+    const weak = taughtM.filter((x) => x.l.mastery.pct < 60 && R[x.l.id] === undefined && flat.slice(flat.findIndex((l) => l.id === x.l.id) + 1).some((l) => !l.taught));
+    const axes = {}; taughtM.forEach((x) => { if (x.l.axis) (axes[x.l.axis] = axes[x.l.axis] || []).push(x.l.mastery.pct); });
+    const acc = [];
+    Object.entries(axes).forEach(([ax, v]) => { if (v.length < 2) return; const avg = Math.round(v.reduce((a, b) => a + b, 0) / v.length); if (avg < 85) return;
+      const nx = M.all.find((x) => x.l.axis === ax && !x.l.taught && x.p >= 2 && (D.adj || {})[x.l.id] == null && R["acc:" + x.l.id] === undefined);
+      if (nx) acc.push({ it: nx, ax, avg, n: v.length }); });
+    return { weak, acc, any: taughtM.length > 0 };
+  }
+  function plAdaptBox(M, D) {
+    const A = plAdaptive(M, D); if (!D.cls || (!A.weak.length && !A.acc.length && !A.any)) return "";
+    const en = LANG === "en", t = (x) => esc(en && x.title_en ? x.title_en : x.title);
+    if (!A.weak.length && !A.acc.length) return `<div class="pl-adapt ok no-print"><b>🧠 ${CT("الإيقاع المتكيّف", "Adaptive pacing")}</b> · <span class="muted">${CT("لا اقتراحات الآن: الإيقاع مناسب لإتقان الفصل.", "No suggestions now: the pace suits the class's mastery.")}</span></div>`;
+    return `<div class="pl-adapt no-print"><h3>🧠 ${CT("الإيقاع المتكيّف مع الإتقان", "Pacing that adapts to mastery")}</h3>
+      <p class="muted small">${CT("اقتراحات من نتائج طلاب الفصل في اختبارات الدروس. القرار لك، والخطة والخطط الأسبوعية تتبعه.", "Suggestions from the class's lesson-quiz results. You decide; the plan and weekly plans follow.")}</p><ul>
+      ${A.weak.map((x) => `<li>🔁 ${CT("إتقان الفصل في", "Class mastery in")} «${t(x.l)}» <b>${x.l.mastery.pct}%</b> (${x.l.mastery.n} ${CT("طالبًا", "students")}): ${CT("أضف حصة معالجة قبل الدرس التالي المبني عليه.", "add a reteach period before the next lesson that builds on it.")}
+        <span class="pl-adapt-b"><button class="btn btn-dawn btn-small" data-remed="${x.l.id}" data-on="1">${CT("أضف حصة معالجة", "Add reteach period")}</button><button class="btn btn-ghost btn-small" data-remed="${x.l.id}" data-on="0">${CT("تجاهل", "Dismiss")}</button></span></li>`).join("")}
+      ${A.acc.map((a) => `<li>⚡ ${CT(`الفصل متقن لمحور ${esc(a.ax)} (${a.avg}% في ${a.n === 2 ? "درسين" : a.n + " دروس"})`, `The class is secure in strand ${esc(a.ax)} (${a.avg}% across ${a.n} lessons)`)}: ${CT("يمكن ضغط", "you could compress")} «${t(a.it.l)}» ${CT(`من ${a.it.p} إلى ${a.it.p - 1}`, `from ${a.it.p} to ${a.it.p - 1}`)} ${CT("واستثمار الحصة في الإثراء أو المعالجة.", "and use the period for enrichment or reteaching.")}
+        <span class="pl-adapt-b"><button class="btn btn-primary btn-small" data-acc="${a.it.l.id}" data-p="${a.it.p - 1}">${CT("اضغطه", "Compress")}</button><button class="btn btn-ghost btn-small" data-remed="acc:${a.it.l.id}" data-on="0">${CT("تجاهل", "Dismiss")}</button></span></li>`).join("")}</ul></div>`;
+  }
+  async function plRemedSet(key, on) {
+    const { D } = state._pl;
+    const { error } = await sb.rpc("planner_remed", { p_class: D.cls.id, p_key: key, p_on: on });
+    if (error) { toast(error.message); return false; }
+    if (D.auto) { const { data } = await sb.rpc("planner_get", { p_class: D.cls.id }); if (data) { state._pl.D = data; await plApply(true); } }
+    return true;
+  }
+  function plAdaptWire() {
+    document.querySelectorAll("[data-remed]").forEach((b) => b.onclick = async () => { b.disabled = true;
+      const on = b.dataset.on === "1" ? true : b.dataset.on === "0" ? false : null;
+      if (await plRemedSet(b.dataset.remed, on)) { toast(on ? CT("أُضيفت حصة معالجة إلى الخطة", "Reteach period added to the plan") : CT("حُفظ", "Saved")); plReload(); } else b.disabled = false; });
+    document.querySelectorAll("[data-acc]").forEach((b) => b.onclick = async () => { b.disabled = true; const { D } = state._pl;
+      if (!(await plRemedSet("acc:" + b.dataset.acc, true))) { b.disabled = false; return; }
+      if (await plSave({ adj: Object.assign({}, D.adj || {}, { [b.dataset.acc]: Number(b.dataset.p) }) })) plReload(); });
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
