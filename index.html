@@ -4430,6 +4430,9 @@ p.err { color: #a0221b; }
 .mw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.mw-it{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:2px}.mw-it b{font-size:1.3rem}.mw-it small{color:var(--muted)}.mw-it.b6{background:#FFFBEF;border-color:#E8C873}
 .mw-b{position:absolute;top:6px;inset-inline-end:8px}.mw-x{position:absolute;bottom:6px;inset-inline-end:8px;border:0;background:none;color:#bbb;cursor:pointer}.mw-x:hover{color:#C0392B}
 @media (max-width:640px){.mw-boxes{grid-template-columns:repeat(3,1fr)}}
+/* v324 صف التجربة وتجربة العربية */
+.tg-pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.tg-pick select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit}
+.ar-trial{display:inline-block}.ar-trial-on{display:inline-block;padding:4px 12px;border-radius:999px;background:#EAF6EF;color:#1F6B46;font-weight:700;font-size:.9rem}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -8372,6 +8375,7 @@ window.HiraArcade = (function () {
     "البطاقات التعليمية، وأوراق العمل، والألعاب.": "Flashcards, worksheets and games.",
     "بطاقة الخروج، وأسئلة تقول له أين وصل.": "An exit card and questions that show where they stand.",
     "الدرس الأول من كل صف مجاني": "The first lesson of every grade is free",
+    "جرّب حراء مجانًا": "Try Hiraa free",
     "اختر صفك وجرّب درسًا كاملًا بشرائحه وأوراقه وألعابه، بلا بطاقة دفع.": "Choose your grade and try a full lesson with its slides, worksheets and games, no card needed.",
     "لكلٍّ مكانه في حراء": "There's a place for everyone in Hiraa",
     "اختر من أنت، وانظر ماذا ينتظرك.": "Choose who you are and see what awaits you.",
@@ -9887,7 +9891,7 @@ window.HiraArcade = (function () {
   }
 
   function paywallBox() {
-    return `<div class="grade-gate"><div class="gate-in pay-gate">${lockIcon}<strong>${CT("اشترك أولًا", "Subscribe first")}</strong>${CT("الدرس الأول من كل صف مجاني للتجربة. أما بقية الدروس والاختبارات فللمشتركين.", "The first lesson of each grade is free to try. The other lessons and the tests are for subscribers.")}
+    return `<div class="grade-gate"><div class="gate-in pay-gate">${lockIcon}<strong>${CT("اشترك أولًا", "Subscribe first")}</strong>${CT("جرّب درس العرض مجانًا، أو أنشئ حسابًا واختر صفك فيُفتح لك أول درس فيه. أما بقية الدروس والاختبارات فللمشتركين.", "Try the free sample lesson, or sign up and pick your grade to open its first lesson. Other lessons and tests are for subscribers.")}
       <span><a class="btn btn-dawn btn-small" href="#/pricing">${CT("اشترك في الصف", "Subscribe to the grade")}</a> <a class="btn btn-ghost btn-small" href="#/try">${CT("جرّب مجانًا", "Try free")}</a> <a class="btn btn-ghost btn-small" href="#/login">${CT("تسجيل الدخول", "Sign in")}</a></span></div></div>`;
   }
   function paywallDlg() {
@@ -9902,16 +9906,36 @@ window.HiraArcade = (function () {
   function accessBox(status, year) {
     const en = LANG === "en";
     if (status === "anon") return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "Sign in to open the content" : "سجّل الدخول لفتح المحتوى"}</strong>${en ? "Titles are open to everyone; lessons open with permission from a teacher or the platform." : "العناوين متاحة للجميع، والمحتوى يُفتح بإذن من المعلم أو الإدارة."}<a class="btn btn-primary" style="margin-top:12px" href="#/login">${en ? "Sign in" : "تسجيل الدخول"}</a> <a class="btn btn-ghost" style="margin-top:8px" href="#/signup">${en ? "Create a free account" : "أنشئ حسابًا مجانيًا"}</a></div>`;
+    if (status === "pick_grade") return `<div class="empty locked-box access-box tg-box">${lockIcon}<strong>${en ? "Pick the grade for your free trial" : "اختر صف تجربتك المجانية"}</strong>${en ? "The first lesson of the grade you choose opens in all subjects. You can change it once." : "يُفتح لك أول درس في الصف الذي تختاره، في كل المواد. وتستطيع تغييره مرة واحدة فقط."}
+      <div class="tg-pick"><select id="tgSel">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i + 1 === Number(year) ? "selected" : ""}>${en ? "Grade" : "الصف"} ${i + 1}</option>`).join("")}</select><button class="btn btn-dawn" data-tg-set>${en ? "Choose this grade" : "اختر هذا الصف"}</button></div></div>`;
+    if (status === "other_grade") return `<div class="empty locked-box access-box tg-box" data-tg-other="${year}">${lockIcon}<strong>${en ? "Your free lesson is in another grade" : "درسك المجاني في صف آخر"}</strong><span class="tg-info">${en ? "The first lesson is free only in your grade." : "الدرس الأول مجاني في صفك فقط."}</span>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dawn" href="#/pricing?g=${year}">${en ? "Subscribe to Grade " + year : "اشترك في الصف " + year}</a><a class="btn btn-ghost" href="#/pricing">${en ? "See plans" : "الباقات"}</a></div></div>`;
     if (status === "pending") return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "Your request is under review" : "طلبك قيد المراجعة"}</strong>${en ? "You will get access once a teacher or the platform approves it." : "يُفتح المحتوى فور موافقة المعلم أو إدارة المنصة."}</div>`;
     if (status === "locked") return `<div class="empty locked-box">${lockIcon}<strong>${en ? "This lesson is locked for now" : "هذا الدرس مقفل حاليًا"}</strong>${en ? "Your teacher will open it when it is time." : "سيفتحه معلمك عندما يحين موعده."}</div>`;
     if (status === "need_sub") { const used = state.plan && state.plan.trial_used;
-      return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "This lesson is part of the subscription" : "هذا الدرس ضمن الاشتراك"}</strong>${en ? "The first lesson of every grade is free. Subscribe to open all lessons." : "الدرس الأول من كل صف مجاني. اشترك لتفتح كل الدروس والألعاب والاختبارات."}
+      return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "This lesson is part of the subscription" : "هذا الدرس ضمن الاشتراك"}</strong>${en ? "The first lesson of your grade is free. Subscribe to open all lessons." : "الدرس الأول من صفك مجاني. اشترك لتفتح كل الدروس والألعاب والاختبارات."}
         <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dawn" href="#/pricing?g=${year}">${en ? "Subscribe to Grade " + year : "اشترك في Grade " + year}</a><a class="btn btn-ghost" href="#/pricing?for=family">${en ? "See plans" : "الباقات"}</a></div></div>`; }
-    if (status === "school_nosub") return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "Your school's subscription does not include this" : "اشتراك مدرستك لا يشمل هذا المحتوى"}</strong>${en ? "The first lesson of every grade stays free." : (state.teacherSchool ? "الدرس الأول من الفصل الأول في كل صف مجاني. اشترك في باقة المعلم (3 صفوف) لتفتح بقية المحتوى لك ولطلاب فصولك." : "الدرس الأول من كل صف يبقى مجانيًا. يستطيع مدير المدرسة طلب تجربة موجّهة 30 يومًا أو اشتراك من صفحة الباقات.")}
+    if (status === "school_nosub") return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "Your school's subscription does not include this" : "اشتراك مدرستك لا يشمل هذا المحتوى"}</strong>${en ? "Your school's administrator can request a pilot or a subscription." : (state.teacherSchool ? "الدرس الأول من صف تجربتك مجاني. اشترك في باقة المعلم (3 صفوف) لتفتح بقية المحتوى لك ولطلاب فصولك." : "يستطيع مدير المدرسة طلب تجربة موجّهة 30 يومًا أو اشتراك من صفحة الباقات.")}
         <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${isSchoolAdmin() && state.teacherSchool ? `<a class="btn btn-dawn" href="#/pricing?for=teacher">${en ? "Teacher plans (3 grades)" : "باقات المعلم (3 صفوف)"}</a>` : ""}<a class="btn btn-ghost" href="#/pricing?for=${state.teacherSchool ? "teacher" : "school"}">${en ? "See plans" : "الباقات"}</a></div></div>`;
     return `<div class="empty locked-box access-box">${lockIcon}<strong>${en ? "This content needs permission" : "هذا المحتوى يحتاج إذنًا"}</strong>${en ? "Ask your teacher or the platform to open Grade " + year + " for you." : "اطلب من معلمك أو من إدارة المنصة فتح محتوى Grade " + year + " لك."}
       <button class="btn btn-dawn" style="margin-top:12px" data-req-access="${year}">${en ? "Request access" : "طلب الإذن"} · Grade ${year}</button></div>`;
   }
+  // صف التجربة: اختيار المعلم المستقل، وبيان صف الدرس المجاني لمن يفتح صفًّا آخر
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-tg-set], [data-tg-change]"); if (!b) return;
+    const g = Number(b.dataset.tgChange || (document.getElementById("tgSel") || {}).value);
+    if (b.dataset.tgChange && !confirm(LANG === "en" ? `Move your free trial to Grade ${g}? You cannot change it again.` : `نقل تجربتك المجانية إلى الصف ${g}؟ لن تستطيع تغييره بعد ذلك.`)) return;
+    b.disabled = true; const { error } = await sb.rpc("set_trial_grade", { p_grade: g });
+    if (error) { b.disabled = false; toast(/locked/.test(error.message) ? (LANG === "en" ? "You have already changed your grade once." : "غيّرت صف التجربة من قبل.") : error.message); return; }
+    toast(LANG === "en" ? "Done ✔" : "تم ✔"); route();
+  });
+  const tgObs = new MutationObserver(() => document.querySelectorAll("[data-tg-other]:not([data-done])").forEach(async (box) => {
+    box.dataset.done = 1; const { data: T } = await sb.rpc("my_trial_grade"); if (!T) return; const en = LANG === "en", gs = T.grades || [], y = box.dataset.tgOther;
+    const info = box.querySelector(".tg-info");
+    if (info && gs.length) info.innerHTML = en ? `Your free lesson is in Grade ${gs.join(", ")}. <a href="#/year/${gs[0]}">Open it</a>` : `درسك المجاني في الصف ${gs.join("، ")}. <a href="#/year/${gs[0]}">افتحه</a>`;
+    if (T.can_change && T.chosen && (T.role === "teacher" || T.role === "school_admin")) box.querySelector("div").insertAdjacentHTML("beforeend", `<button class="btn btn-ghost" data-tg-change="${y}">${en ? "Move my trial to Grade " + y + " (once)" : "انقل تجربتي إلى الصف " + y + " (مرة واحدة)"}</button>`);
+  }));
+  tgObs.observe(document.body, { childList: true, subtree: true });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-req-access]"); if (!b) return;
     b.disabled = true;
@@ -11440,6 +11464,17 @@ window.HiraArcade = (function () {
      ويوقّع ولي الأمر «قرأ معي» ويستمع للتسجيل، أو يسجّل اليوم بنفسه لابنه الصغير (الصفوف 1–3) بلا تلخيص مكتوب.
      سلسلة أيام وأوسمة 7 / 30 / 100، وتقويم الشهر. للمشتركين. rday_save / rday_sign / rday_get. */
   const RD_MAX_REC = 180;
+  /* v324: تجربة أدوات العربية في البيت 14 يومًا (مرة لكل طالب). arSubLink يضيف زر التجربة إلى بطاقات القفل، وشارة الأيام الباقية تملؤها المراقبة أدناه. */
+  const arSubLink = (sid, role) => hpSubLink(role) + (sid && role !== "teacher" ? ` <span class="ar-trial" data-artrial="${sid}"></span>` : "");
+  const arTrialObs = new MutationObserver(() => document.querySelectorAll("[data-artrial]:not([data-done])").forEach(async (el) => {
+    el.dataset.done = 1; const sid = el.dataset.artrial, { data: T } = await sb.rpc("ar_trial_status", { p_student: sid }); if (!T) return;
+    if (T.active) el.innerHTML = `<span class="ar-trial-on">🎁 ${CT(`تجربة مجانية: بقي ${T.days_left === 1 ? "يوم واحد" : T.days_left === 2 ? "يومان" : T.days_left + (T.days_left <= 10 ? " أيام" : " يومًا")}`, `Free trial: ${T.days_left} day(s) left`)}</span>`;
+    else if (T.eligible) { el.innerHTML = `<button class="btn btn-primary">🎁 ${CT("جرّب أدوات العربية في البيت مجانًا 14 يومًا", "Try the Arabic home tools free for 14 days")}</button>`;
+      el.querySelector("button").onclick = async (ev) => { ev.target.disabled = true; const { error } = await sb.rpc("ar_trial_start", { p_student: sid });
+        if (error) { ev.target.disabled = false; toast(/used/.test(error.message) ? CT("استُعملت التجربة من قبل.", "The trial was already used.") : error.message); return; }
+        toast(CT("بدأت التجربة 🎁 أمامكم 14 يومًا", "Your 14-day trial has started 🎁")); route(); }; }
+  }));
+  arTrialObs.observe(document.body, { childList: true, subtree: true });
   const rdDay = (off) => { const d = new Date(Date.now() - (off || 0) * 864e5); return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dubai" }).format(d); };
   const rdCnt = (n, f) => LANG === "en" ? `${n} ${n === 1 ? f[4] : f[5]}` : n === 0 ? `0 ${f[3]}` : n === 1 ? f[0] : n === 2 ? f[1] : n <= 10 ? `${n} ${f[2]}` : `${n} ${f[3]}`;
   const RD_DAYS = ["يوم واحد", "يومان", "أيام", "يومًا", "day", "days"], RD_MIN = ["دقيقة واحدة", "دقيقتان", "دقائق", "دقيقة", "minute", "minutes"];
@@ -11491,7 +11526,7 @@ window.HiraArcade = (function () {
         <li>🎙️ ${CT("تسجيل قراءة جهرية قصيرة تستمعون إليها من جوالكم", "A short read-aloud recording you can listen to on your phone")}</li>
         <li>✍️ ${CT("توقيع «قرأ معي» وكلمة تشجيع يراها ابنكم", "A «read with me» signature and a note of encouragement")}</li>
         <li>👶 ${CT("للصغار (الصفوف 1–3): ولي الأمر يسجّل القراءة بنفسه دون تلخيص مكتوب", "For young children (Grades 1–3): the parent logs the reading, no written summary")}</li></ul>
-        <div class="hp-acts">${hpSubLink(role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
+        <div class="hp-acts">${arSubLink(sid, role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
     }
     const today = rdDay(0), yest = rdDay(1), L = R.log || [], tE = L.find((x) => x.d === today), yE = L.find((x) => x.d === yest);
     const can = self || par, young = R.year && +R.year <= 3;
@@ -11698,7 +11733,7 @@ window.HiraArcade = (function () {
         <li>👨‍👩‍👧 ${CT("إملاء مع الأسرة: الجهاز يعرض الكلمات لمن يملي، والطفل يكتب على الورق", "Family dictation: the device shows words to whoever dictates; the child writes on paper")}</li>
         <li>🔁 ${CT("تدريب على الكلمات الخاطئة حتى يتقنها: انظر، غطِّ، اكتب، تحقّق", "Practise the missed words: look, cover, write, check")}</li>
         <li>📈 ${CT("يرى المعلم من تدرّب ونتيجته قبل إملاء الفصل", "The teacher sees who practised before the class test")}</li></ul>
-        <div class="hp-acts">${hpSubLink(role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
+        <div class="hp-acts">${arSubLink(sid, role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
     }
     const can = self || par;
     const card = (l, i) => { const best = l.tries.length ? Math.max(...l.tries.map((t) => t.score)) : null, last = l.tries[0], isCur = l.week === cur;
@@ -11844,7 +11879,7 @@ window.HiraArcade = (function () {
     const talk = AR_TALK[(new Date().getUTCDate()) % AR_TALK.length], hasV = !!spVoice();
     const lock = `<div class="wkp-card hp-gold"><h2>🔒 Personal weekly guide, part of the Hiraa Arabic subscription</h2><ul class="rd-tips">
       <li>This week's spelling rule explained in plain English, with each word read aloud.</li><li>Every word split letter by letter, so you can check your child's paper without reading Arabic.</li>
-      <li>Your child's daily reading and recordings, with questions you can ask in your own language.</li></ul><div class="hp-acts">${hpSubLink("parent")}</div></div>`;
+      <li>Your child's daily reading and recordings, with questions you can ask in your own language.</li></ul><div class="hp-acts">${arSubLink(sid, "parent")}</div></div>`;
     h(`<section class="page-head" dir="ltr" lang="en"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Arabic / 🌍 Parent companion</div>
       <h1>🌍 Arabic at home: a guide for parents who do not read Arabic</h1>
       <p class="muted">You do not need to read Arabic to help. Your interest, a fixed routine and ten minutes of listening each day make the biggest difference.</p>
@@ -11941,7 +11976,7 @@ window.HiraArcade = (function () {
         ${nd >= 7 ? `<button class="btn btn-dawn" id="adCert">🏅 ${CT("اطبع شهادة سفير لغة الضاد", "Print the certificate")}</button>` : ""}</div>
       <div class="ad-grid">${cards}</div>
       ${intro}
-      ${!R.sub && R.role === "parent" ? `<div class="wkp-card hp-gold"><h2>🌱 ${CT("اجعلوها عادة بعد الحملة", "Keep the habit going")}</h2><p>${CT(`مع اشتراك حراء في العربية: ${esc(first)} يقرأ عشر دقائق كل يوم بمؤقّت وتسجيل صوتي توقّعون عليه، ويتدرّب على إملاء الأسبوع مع تصحيح فوري، ويرى معلمه تقدّمه.`, `With the Hiraa Arabic subscription, ${esc(first)} reads ten minutes a day with a timer and recordings you can sign, and practises the weekly spelling with instant marking.`)}</p><div class="hp-acts">${hpSubLink("parent")}</div></div>` : ""}
+      ${!R.sub && R.role === "parent" ? `<div class="wkp-card hp-gold"><h2>🌱 ${CT("اجعلوها عادة بعد الحملة", "Keep the habit going")}</h2><p>${CT(`مع اشتراك حراء في العربية: ${esc(first)} يقرأ عشر دقائق كل يوم بمؤقّت وتسجيل صوتي توقّعون عليه، ويتدرّب على إملاء الأسبوع مع تصحيح فوري، ويرى معلمه تقدّمه.`, `With the Hiraa Arabic subscription, ${esc(first)} reads ten minutes a day with a timer and recordings you can sign, and practises the weekly spelling with instant marking.`)}</p><div class="hp-acts">${arSubLink(sid, "parent")}</div></div>` : ""}
       </div></section>`);
     const main = document.getElementById("main") || document;
     const c = document.getElementById("adCert"); if (c) c.onclick = () => adCert(R.name || "", nd, R.gender);
@@ -12083,7 +12118,7 @@ window.HiraArcade = (function () {
         <li>✅ ${CT("يقيّم نفسه على معايير النجاح قبل التسليم", "Self-assessment against success criteria")}</li>
         <li>👨‍👩‍👧 ${CT("تقرؤون ما كتب وتشجّعونه بكلمة يراها", "You read and encourage")}</li>
         <li>🧑‍🏫 ${CT("ملاحظة المعلم على كل معيار، ونسخة ثانية محسّنة", "Teacher feedback on every criterion, and a second draft")}</li></ul>
-        <div class="hp-acts">${hpSubLink(par ? "parent" : "self")}</div></div></div></section>`); return; }
+        <div class="hp-acts">${arSubLink(sid, par ? "parent" : "self")}</div></div></div></section>`); return; }
     const t = Ts.find((x) => x.id === tid) || Ts[0], s = t.sub || {}, st = s.status || "draft", editable = self && (st === "draft" || st === "returned");
     const list = Ts.map((x) => `<a class="wr-tab ${x.id === t.id ? "on" : ""}" href="#/write?student=${sid}&task=${x.id}"><b>${esc(x.title)}</b><small>${esc(spWeekLbl(x.week))}</small>${wrBadge((x.sub || {}).status || "draft")}</a>`).join("");
     h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main">
@@ -12230,7 +12265,7 @@ window.HiraArcade = (function () {
       ${Ts.length > 1 ? `<div class="wr-tabs">${Ts.map((x) => `<a class="wr-tab ${x.id === t.id ? "on" : ""}" href="#/hand?student=${sid}&task=${x.id}"><b style="font-family:${HW_FONT[x.style][0]}">${esc(x.txt)}</b><small>${esc(spWeekLbl(x.week))}${x.subs.length ? " · ✔" : ""}</small></a>`).join("")}</div>` : ""}
       <div class="wkp-card"><div class="sp-lh"><h2>${CT("سطر الأسبوع", "This week's line")} · ${F[1]}</h2><button class="btn btn-ghost" id="hwPr">🖨️ ${CT("اطبع الكرّاسة", "Print the sheet")}</button></div>
         <div class="hw-model" style="font-family:${F[0]}">${esc(t.txt)}</div>${t.focus ? `<p class="wr-prompt">🎯 ${esc(t.focus)}</p>` : ""}</div>
-      ${!R.sub ? `<div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("التدريب على الشاشة وإرسال الكرّاسة للمعلم ضمن اشتراك حراء في العربية", "On-screen practice and sending to the teacher are for subscribers")}</h2><p>${CT("الكرّاسة المطبوعة متاحة للجميع. ومع الاشتراك: لوحة تدريب بالإصبع أو القلم فوق السطر، وإرسال صورة الكرّاسة، وتقييم المعلم على ثلاثة معايير يراه ولي الأمر.", "The printable sheet is free. With a subscription: on-screen tracing, sending a photo, and teacher ratings.")}</p><div class="hp-acts">${hpSubLink(par ? "parent" : "self")}</div></div>`
+      ${!R.sub ? `<div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("التدريب على الشاشة وإرسال الكرّاسة للمعلم ضمن اشتراك حراء في العربية", "On-screen practice and sending to the teacher are for subscribers")}</h2><p>${CT("الكرّاسة المطبوعة متاحة للجميع. ومع الاشتراك: لوحة تدريب بالإصبع أو القلم فوق السطر، وإرسال صورة الكرّاسة، وتقييم المعلم على ثلاثة معايير يراه ولي الأمر.", "The printable sheet is free. With a subscription: on-screen tracing, sending a photo, and teacher ratings.")}</p><div class="hp-acts">${arSubLink(sid, par ? "parent" : "self")}</div></div>`
       : can ? `<div class="wkp-card"><h2>✍️ ${CT("تدرّب على الشاشة", "Practise on screen")}</h2><p class="muted">${CT("امشِ بإصبعك أو بالقلم فوق الحروف الباهتة، من اليمين إلى اليسار.", "Trace over the faint letters with your finger or a stylus, right to left.")}</p>
           <div class="hw-pad"><canvas id="hwC"></canvas></div><div class="sp-acts"><button class="btn btn-ghost" id="hwClr">🧽 ${CT("امسح", "Clear")}</button><button class="btn btn-dawn" id="hwSendC">📤 ${CT("أرسل للمعلم", "Send to teacher")}</button></div></div>
         <div class="wkp-card"><h2>📷 ${CT("أرسل صورة كرّاستك", "Send a photo of your sheet")}</h2><p class="muted">${CT("صوّر الورقة من فوق في ضوء جيد، واجعلها تملأ الصورة.", "Photograph the page from above in good light.")}</p>
@@ -12303,9 +12338,9 @@ window.HiraArcade = (function () {
     else if (H && !H.n) todo = `🖋️ ${CT("ذكّروه بكرّاسة الخط وإرسال صورتها.", "Remind them to send the handwriting sheet.")}`;
     else todo = `🌟 ${CT("أحسنتم! كل مهام العربية لهذا الأسبوع ماضية على ما يرام.", "Great! All Arabic tasks are on track this week.")}`;
     el.innerHTML = `<div class="hp-mini arw"><h3>🌙 ${CT("العربية هذا الأسبوع", "Arabic this week")} ${!A.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : R.streak ? `<small class="hp-tag">🔥 ${esc(rdCnt(R.streak, RD_DAYS))}</small>` : ""}</h3>
-      <div class="arw-ts">${tiles}</div><p class="arw-todo">${todo}</p>
+      <div class="arw-ts">${tiles}</div><p class="arw-todo">${todo}</p>${A.sub ? `<span class="ar-trial" data-artrial="${sid}"></span>` : ""}
       ${D && D.day >= -6 && D.day <= 16 ? `<a class="arw-ad" href="#/arabic-day${q}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")} · ${D.day < 1 ? CT("يبدأ 9 ديسمبر", "starts 9 Dec") : `${D.done}/10`}</a>` : ""}
-      <div class="sp-acts">${!A.sub ? hpSubLink("parent") : `<a class="btn btn-ghost btn-small" href="#/ar-month${q}">📊 ${CT("التقرير الشهري", "Monthly report")}</a><a class="btn btn-ghost btn-small" href="#/ar-portfolio${q}">📁 ${CT("ملف الإنجاز", "Portfolio")}</a>`}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
+      <div class="sp-acts">${!A.sub ? arSubLink(sid, "parent") : `<a class="btn btn-ghost btn-small" href="#/ar-month${q}">📊 ${CT("التقرير الشهري", "Monthly report")}</a><a class="btn btn-ghost btn-small" href="#/ar-portfolio${q}">📁 ${CT("ملف الإنجاز", "Portfolio")}</a>`}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
   }
 
   /* ===== v316: لوحة «العربية في البيت» للمعلم (#/ar-home-class?class=) =====
@@ -12367,7 +12402,7 @@ window.HiraArcade = (function () {
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 📊 ${CT("التقرير الشهري", "Monthly report")}</div>
       <h1>📊 ${CT(`تقرير العربية الشهري: ${esc(first)}`, `Monthly Arabic report: ${esc(first)}`)}</h1></div></section>`;
     if (!M.sub) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("التقرير الشهري ضمن اشتراك حراء في العربية", "The monthly report is part of the Arabic subscription")}</h2>
-      <p>${CT("صفحة واحدة كل شهر تُطبع أو تُحفظ: أيام القراءة ودقائقها والكتب المعتمدة، وتطوّر الإملاء من أول محاولة إلى أفضلها، وما كتبه ومعايير المعلم، وصورة خطّه وتقييمه، وخطوة مقترحة للشهر القادم.", "One printable page a month: reading days, minutes and books, spelling progress, writing with the teacher's criteria, handwriting, and a next step.")}</p><div class="hp-acts">${hpSubLink("parent")}</div></div></div></section>`); return; }
+      <p>${CT("صفحة واحدة كل شهر تُطبع أو تُحفظ: أيام القراءة ودقائقها والكتب المعتمدة، وتطوّر الإملاء من أول محاولة إلى أفضلها، وما كتبه ومعايير المعلم، وصورة خطّه وتقييمه، وخطوة مقترحة للشهر القادم.", "One printable page a month: reading days, minutes and books, spelling progress, writing with the teacher's criteria, handwriting, and a next step.")}</p><div class="hp-acts">${arSubLink(sid, "parent")}</div></div></div></section>`); return; }
     const Rd = M.read || {}, elapsed = isCur ? +rdDay(0).slice(8) : +M.m1.slice(8), Sp = M.spell || [], Wr = M.write || [], Hw = M.hand || [];
     const spDone = Sp.filter((s) => s.best != null), spAvg = spDone.length ? Math.round(spDone.reduce((a, s) => a + s.best / s.n, 0) / spDone.length * 100) : null;
     const wrDone = Wr.filter((w) => w.status && w.status !== "draft"), hwDone = Hw.filter((x) => x.n);
@@ -12419,7 +12454,7 @@ window.HiraArcade = (function () {
       <h1>📁 ${CT(`ملف إنجاز ${esc(first)} في العربية`, `${esc(first)}'s Arabic portfolio`)}</h1>
       <div class="sp-acts">${[1, 2, 3].map((n) => `<a class="btn btn-small ${+tn === n ? "btn-dawn" : "btn-ghost"}" href="#/ar-portfolio?student=${sid}&term=${y}-T${n}">${TN[n]} <bdi dir="ltr">${y}–${y + 1}</bdi></a>`).join("")}</div></div></section>`;
     if (!P.sub && P.role !== "teacher") { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("ملف الإنجاز ضمن اشتراك حراء في العربية", "The portfolio is part of the Arabic subscription")}</h2>
-      <p>${CT("ملف يُطبع لكل فصل دراسي: الكتب التي قرأها، ونموّ الإملاء أسبوعًا بأسبوع، وأفضل ما كتبه بنصّه، وأجمل صور خطه، وملاحظة المعلم. ذكرى جميلة ودليل واضح على التقدّم.", "A printable term portfolio with books, spelling growth, best writing, handwriting and the teacher's note.")}</p><div class="hp-acts">${hpSubLink(P.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
+      <p>${CT("ملف يُطبع لكل فصل دراسي: الكتب التي قرأها، ونموّ الإملاء أسبوعًا بأسبوع، وأفضل ما كتبه بنصّه، وأجمل صور خطه، وملاحظة المعلم. ذكرى جميلة ودليل واضح على التقدّم.", "A printable term portfolio with books, spelling growth, best writing, handwriting and the teacher's note.")}</p><div class="hp-acts">${arSubLink(sid, P.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
     const Rd = P.read || {}, Bk = P.books || [], Sp = P.spell || [], Wr = P.write || [], Hw = (P.hand || []).filter((x) => x.img).slice(0, 4);
     const ach = (sc) => sc ? sc.filter((v) => v === 2).length : -1;
     const best = Wr.slice().sort((a, b) => ach(b.scores) - ach(a.scores) || (b.words || 0) - (a.words || 0)).slice(0, 2);
@@ -12472,7 +12507,7 @@ window.HiraArcade = (function () {
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 🧠 ${CT("كلماتي", "My words")}</div>
       <h1>🧠 ${CT("كلماتي", "My words")}</h1><p class="muted">${CT("كل كلمة أخطأت فيها في الإملاء تأتي إلى هنا، وتضيف أنت كلمات جديدة من قراءتك. تعود كل كلمة في موعدها: بعد يوم، ثم 3 أيام، ثم أسبوع، ثم أسبوعين، ثم شهر، حتى تتقنها.", "Words you misspell come here, and you add new words from your reading. Each comes back on schedule until you master it.")}</p></div></section>`;
     if (!R.sub) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("«كلماتي» ضمن اشتراك حراء في العربية", "Part of the Arabic subscription")}</h2>
-      <p>${W.length ? CT(`في معجمك ${rdCnt(W.length, ["كلمة واحدة", "كلمتان", "كلمات", "كلمة", "word", "words"])} تنتظر المراجعة.`, `${W.length} word(s) waiting.`) : ""} ${CT("مراجعة ذكية لكلمات الإملاء الصعبة والمفردات الجديدة، كل كلمة في موعدها حتى تثبت في الذاكرة.", "Smart review of tricky spellings and new vocabulary.")}</p><div class="hp-acts">${hpSubLink(R.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
+      <p>${W.length ? CT(`في معجمك ${rdCnt(W.length, ["كلمة واحدة", "كلمتان", "كلمات", "كلمة", "word", "words"])} تنتظر المراجعة.`, `${W.length} word(s) waiting.`) : ""} ${CT("مراجعة ذكية لكلمات الإملاء الصعبة والمفردات الجديدة، كل كلمة في موعدها حتى تثبت في الذاكرة.", "Smart review of tricky spellings and new vocabulary.")}</p><div class="hp-acts">${arSubLink(sid, R.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
     h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>
       <div class="wkp-card mw-top"><div class="mw-due"><b>${due.length}</b><span>${CT("كلمة للمراجعة اليوم", "to review today")}</span></div>
         ${can && due.length ? `<button class="btn btn-dawn" id="mwGo">▶ ${CT("ابدأ المراجعة", "Start review")}</button>` : `<p class="muted">${W.length ? CT("لا شيء للمراجعة اليوم. أحسنت! 🌟", "Nothing due today. Well done! 🌟") : CT("معجمك فارغ. تدخله كلمات الإملاء الخاطئة تلقائيًا، أو أضف كلمة جديدة.", "Empty. Misspelt words arrive automatically, or add a new word.")}</p>`}
@@ -14057,7 +14092,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         </ol>
       </div></section>
       <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta">
-        <div><h2>الدرس الأول من كل صف مجاني</h2><p>اختر صفك وجرّب درسًا كاملًا بشرائحه وأوراقه وألعابه، بلا بطاقة دفع.</p></div>
+        <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>
         <a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a>
       </div></div></section>`);
     const ready = await readyYears(subject);
@@ -14160,14 +14195,14 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           </div>`; }).join("") : lessons.map((l, i) => {
           const kinds = new Set((l.lesson_resources || []).map((r) => r.kind));
           const dot = (k) => `<span class="res-dot ${kinds.has(k) ? "on" : ""}" title="${KIND[k]}"></span>`;
-          const visitor = !state.session, free = visitor && l.id === firstFreeId;
+          const visitor = !state.session, free = visitor && l.code === "Y5-N-T1-L01";
           const locked = visitor ? !free : gradeClosed || isLocked(locks, l.id, year, sid);
           return `<a class="lesson-row ${locked ? "locked" : ""}" ${visitor && locked ? "data-paywall" : ""} href="#/lesson/${esc(l.code)}" ${locked ? `title="${gradeClosed ? "يحتاج إذنًا" : "مقفل: يفتحه معلمك"}"` : ""}>
             <span class="idx">${allLessons.indexOf(l) + 1}</span>
             <span><span class="t" ${nn ? 'dir="ltr" style="text-align:start"' : ""}>${esc((nn || LANG === "en") && l.title_en ? l.title_en : l.title_ar)}</span>
               ${nn && LANG !== "en" ? `<span class="muted" style="font-size:.85rem">${esc(l.title_ar)}</span>` : ""}</span>
             <span class="meta"><span class="pill axis d${domainOf(l.axis_code) || 0}">${esc(axisName(l.axis_code))}</span>
-              ${locked ? `<span class="pill lock-pill">${lockIcon} ${!state.session ? CT("للمشتركين", "Subscribers") : "مقفل"}</span>` : `${!state.session && l.id === firstFreeId ? `<span class="pill free-pill">${CT("مجاني", "Free")}</span>` : ""}<span class="res-dots" aria-label="المواد المتاحة">${dot("slides")}${dot("worksheet")}${dot("video")}</span>`}</span>
+              ${locked ? `<span class="pill lock-pill">${lockIcon} ${!state.session ? CT("للمشتركين", "Subscribers") : "مقفل"}</span>` : `${!state.session && l.code === "Y5-N-T1-L01" ? `<span class="pill free-pill">${CT("مجاني", "Free")}</span>` : ""}<span class="res-dots" aria-label="المواد المتاحة">${dot("slides")}${dot("worksheet")}${dot("video")}</span>`}</span>
           </a>`;
         }).join("")}
         ${!domain ? `<a class="lesson-row unit-review" href="#/unit/${u.id}"><span class="idx">📝</span><span><span class="t">${CT("مراجعة الوحدة واختبارها", "Unit review and test")}</span><span class="muted" style="font-size:.85rem"> ${CT("ورقة المراجعة · التدريب · الاختبار", "Review sheet · Practice · Test")}</span></span><span class="meta"><span class="pill">${CT("نهاية الوحدة", "End of unit")}</span></span></a>` : ""}
@@ -17035,7 +17070,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const nnEn = nn && (subject !== "arabic" || (u.year_group || 1) <= 2);
     state.pageSubject = subject; setTheme();
     const res = (l.lesson_resources || []).sort((a, b) => (a.part || 0) - (b.part || 0) || a.sort_order - b.sort_order);
-    const acc = isStaff() ? "ok" : ((await sb.rpc("lesson_access", { p_lesson: l.id })).data || "no_access");
+    const acc = (isSuper() || isEditor()) ? "ok" : ((await sb.rpc("lesson_access", { p_lesson: l.id })).data || "no_access");
     const gameItems = acc === "ok" ? ((await sb.from("game_items").select("game, source, payload, sort_order").eq("lesson_id", l.id).order("sort_order")).data || []) : [];
     const bookTx = (acc === "ok" || isStaff()) ? ((await sb.from("lesson_book_texts").select("*").eq("lesson_id", l.id).maybeSingle()).data || null) : null;
     const reader = (acc === "ok" || isStaff()) ? ((await sb.from("lesson_readers").select("*").eq("lesson_id", l.id).maybeSingle()).data || null) : null; if (reader) thmFonts();
@@ -17066,7 +17101,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (isStudent() && !lockedForMe) sb.rpc("record_lesson_view", { p_lesson: l.id }).then(() => {});
     if (!state.session && acc !== "ok") { h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/year/${u.year_group}?track=${u.track}&term=1">Grade ${u.year_group}</a></div>
         <h1>${esc((LANG === "en" || u.track === "non_native") && l.title_en ? l.title_en : l.title_ar)}</h1></div></section><section class="section"><div class="wrap" style="max-width:760px">${paywallBox()}
-        <p style="text-align:center;margin-top:16px"><a class="btn btn-primary" href="#/year/${u.year_group}?track=${u.track}&term=1">${CT("افتح الدرس المجاني", "Open the free lesson")}</a></p></div></section>`); return; }
+        <p style="text-align:center;margin-top:16px"><a class="btn btn-primary" href="#/lesson/Y5-N-T1-L01">${CT("افتح درس العرض المجاني", "Open the free sample lesson")}</a> <a class="btn btn-ghost" href="#/try">${CT("أنشئ حسابًا واختر صفك", "Sign up and pick your grade")}</a></p></div></section>`); return; }
     setTimeout(() => { const rb = document.getElementById("repBtn"); if (!rb) return; rb.onclick = () => {
       const box = document.createElement("div"); box.className = "form-card"; box.style.cssText = "position:fixed;inset:auto 16px 16px 16px;max-width:560px;margin-inline:auto;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,.25)";
       box.innerHTML = `<h3 style="margin-top:0">🛠️ إبلاغ عن ملاحظة في الدرس</h3><div class="field"><label>النوع</label><select id="rpK"><option value="error">خطأ علمي</option><option value="typo">خطأ لغوي/إملائي</option><option value="unclear">غير واضح</option><option value="suggestion">اقتراح</option></select></div><div class="field"><label>الموضع (مثلًا: الشريحة 5، ورقة ★★، السؤال 3)</label><input id="rpR"></div><div class="field"><label>الملاحظة</label><textarea id="rpB" rows="4" style="width:100%"></textarea></div><button class="btn btn-primary" id="rpS">إرسال</button> <button class="btn btn-ghost" id="rpC">إلغاء</button>`;
@@ -31319,7 +31354,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         ${(P.plans || []).length ? `<div class="sub-list">${P.plans.map((p) => `<div class="sub-card ${p.is_trial ? "trial" : ""}"><strong>${PLAN_AR[p.plan] || p.plan}${p.is_trial ? CT(" · تجربة مجانية", " · free trial") : ""}${p.school ? CT(" · عبر المدرسة", " · via school") : ""}</strong>
             <span>${(p.subjects || []).map((s) => CT(SUBJ_NAMES[s][0], SUBJ_NAMES[s][1])).join("، ")}</span>
             <span class="muted">${p.ends_at ? CT(`حتى ${fmtD(p.ends_at)} (باقي ${planDaysLeft(p)} يومًا)`, `Until ${fmtD(p.ends_at)}`) : CT("مستمر", "Ongoing")}</span></div>`).join("")}</div>`
-          : `<div class="empty"><strong>${CT("لا يوجد اشتراك فعّال", "No active subscription")}</strong>${CT("الدرس الأول من كل صف مجاني. وللمدارس تجربة موجّهة 30 يومًا تُطلب من صفحة الباقات.", "The first lesson of every grade is free. Schools can request a guided 30-day pilot from the Plans page.")}
+          : `<div class="empty"><strong>${CT("لا يوجد اشتراك فعّال", "No active subscription")}</strong>${CT("الدرس الأول من صفك مجاني. وللمدارس تجربة موجّهة 30 يومًا تُطلب من صفحة الباقات.", "The first lesson of your grade is free. Schools can request a guided 30-day pilot from the Plans page.")}
             <div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><a class="btn btn-ghost" href="#/pricing">${CT("الباقات", "Plans")}</a></div></div>`}
         ${(P.pending || []).length ? `<h2>${CT("طلبات بانتظار الدفع", "Waiting for payment")}</h2><div class="sub-list">${P.pending.map((p) => `<div class="sub-card pending"><strong>${PLAN_AR[p.plan]}</strong><span>${(p.subjects || []).map((s) => CT(SUBJ_NAMES[s][0], SUBJ_NAMES[s][1])).join("، ")}</span><span><b>${Number(p.price).toLocaleString("en")}</b> ${CT("درهم", "AED")}</span><span class="muted">${CT("سيصلك رابط الدفع خلال يوم عمل.", "Payment link within one working day.")}</span></div>`).join("")}</div>` : ""}
         <p class="muted" style="margin-top:20px">${CT("للاستفسار عن الاشتراك أو الفواتير:", "Questions about billing:")} <a href="#/contact">${CT("تواصل معنا", "Contact us")}</a></p>
