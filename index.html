@@ -17302,6 +17302,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           (Array.isArray(mc) ? mc : []).slice(0, 2).forEach((c) => cards.push(card("🔁", CT("حصة بديلة", "Cover lesson"), `${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""} · ${esc(c.class_name || "")}${c.room ? " · 🚪 " + esc(c.room) : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.lesson_title ? " · 📖 " + esc(c.lesson_title) : ""}${c.note ? " · " + esc(c.note) : ""}`, c.lesson_code ? "#/lesson/" + c.lesson_code : "#/teacher", c.lesson_code ? CT("افتح الدرس", "Open lesson") : CT("فصولي", "My classes"))));
           const { data: me2 } = await sb.rpc("tt_my_events"); const evs = Array.isArray(me2) ? me2 : [], td = ttToday(), ts = state._ttSet || {};
           try { const { data: LD } = await sb.rpc("lead_list", { p_school: null }); const mine = ((LD && LD.roles) || []).filter((r) => r.teacher === LD.me && r.status === "active");
+            cards.push(card("🗺️", CT("تغطية منهج فصولي", "My curriculum coverage"), CT("سجّل ما درّسته من دروس الكتاب", "Record which textbook lessons you have taught"), "#/my-coverage", CT("افتح", "Open")));
             if (mine.length) { const late = mine.flatMap((r) => r.actions).filter(leadLate).length; cards.push(card("🎖️", CT("أدواري القيادية", "My leadership roles"), `${mine.length} · ${esc(mine[0].title)}${late ? ` · ⚠️ ${late} ${CT("متأخر", "overdue")}` : ""}`, "#/my-lead", CT("افتح", "Open"))); } } catch (e) {}
           const { data: tks } = await sb.rpc("tt_my_tasks"); const ot = (Array.isArray(tks) ? tks : []).filter((t) => !t.done);
           if (ot.length) cards.push(card("🎯", CT("مهام من الاجتماعات", "Tasks from meetings"), `${ot.length} · ${esc(ot[0].title)}${ot[0].due ? ` · ${CT("الموعد", "due")} ${esc(ot[0].due)}` : ""}`, "#/teacher", CT("افتح", "Open")));
@@ -27885,6 +27886,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     } else if (tab === "meta") {
       const thisY = new Date().getFullYear(), nn = c.track === "non_native";
       body = `<p class="muted">هذه البيانات تُستخدم في تحليل النتائج حسب الفئات كما يطلبها التفتيش (ومنها فئة المواطنين). تظهر لكادر المدرسة فقط، ولا يراها الطالب ولا وليّ أمره، ولا تُحفظ الجنسية نفسها بل «إماراتي أو لا» فقط.${nn ? " وسنة بدء تعلّم العربية تحدّد المستوى المتوقع لمتعلم العربية لغةً إضافية، فيُقارن بسنوات دراسته لا بصفّه." : ""}</p>
+        <p class="no-print"><button class="btn btn-ghost btn-small" id="gbMetaT">📄 نزّل قالب Excel بأسماء الفصل</button> <label class="btn btn-ghost btn-small" style="cursor:pointer">📥 ارفع الملف بعد تعبئته<input type="file" id="gbMetaX" accept=".xlsx,.xls,.csv" hidden></label>
+          <span class="muted small">الأعمدة: الاسم، مواطن إماراتي (نعم/لا)${nn ? "، سنة بدء تعلّم العربية" : ""}. يُطابَق الطالب باسمه في الفصل.</span></p>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الجنس</th><th>مواطن إماراتي</th>${nn ? "<th>بدأ تعلّم العربية</th>" : ""}<th>الفئات</th></tr></thead><tbody>
         ${S.map((s) => `<tr data-meta="${s.id}"><td>${esc(s.name)}</td><td><select class="gb-g"><option value="">—</option><option value="M" ${s.gender === "M" ? "selected" : ""}>ذكر</option><option value="F" ${s.gender === "F" ? "selected" : ""}>أنثى</option></select></td>
           <td><select class="gb-e"><option value="">—</option><option value="1" ${EMI.s.has(s.id) ? "selected" : ""}>نعم</option><option value="0" ${EMI.known.has(s.id) && !EMI.s.has(s.id) ? "selected" : ""}>لا</option></select></td>
@@ -27952,6 +27955,25 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const e = tr.querySelector(".gb-e"); if (e) e.onchange = async () => { const { error } = await sb.rpc("student_citizen_set", { p_student: tr.dataset.meta, p_emirati: e.value === "" ? null : e.value === "1" }); toast(error ? "تعذّر الحفظ" : "حُفظ"); };
       const ay = tr.querySelector(".gb-ay"); if (ay) ay.onchange = async () => { const { error } = await sb.from("arabic_levels").upsert({ student_id: tr.dataset.meta, start_year: ay.value ? Number(ay.value) : null, assessed_by: state.session.user.id, updated_at: new Date().toISOString() }, { onConflict: "student_id" }); toast(error ? "تعذّر الحفظ: " + error.message : "حُفظ"); }; });
     const loadXlsx = async () => { if (!window.XLSX) { await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }).catch(() => toast("تعذّر تحميل أداة Excel")); } return !!window.XLSX; };
+    const mT = document.getElementById("gbMetaT"), mX = document.getElementById("gbMetaX");
+    if (mT) mT.onclick = async () => { if (!(await loadXlsx())) return; const nn = c.track === "non_native";
+      const rows = [["الاسم", "مواطن إماراتي", ...(nn ? ["سنة بدء تعلّم العربية"] : [])], ...S.map((s) => [s.name, EMI.s.has(s.id) ? "نعم" : EMI.known.has(s.id) ? "لا" : "", ...(nn ? [""] : [])])];
+      const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(rows); ws["!cols"] = [{ wch: 30 }, { wch: 14 }, { wch: 22 }]; XLSX.utils.book_append_sheet(wb, ws, "الطلاب"); XLSX.writeFile(wb, `بيانات الطلاب ${c.name}.xlsx`); };
+    if (mX) mX.onchange = async () => { const f = mX.files[0]; if (!f || !(await loadXlsx())) return;
+      const wb = XLSX.read(await f.arrayBuffer()), R = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+      const norm = (x) => String(x || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
+      const col = (r, names) => { const k = Object.keys(r).find((h) => names.some((n) => norm(h).includes(norm(n)))); return k ? r[k] : ""; };
+      const yes = (v) => { const t = norm(v); return !t ? null : /^(نعم|yes|y|1|true|اماراتي|uae|emirati|مواطن)$/.test(t) ? true : /^(لا|no|n|0|false|غير)/.test(t) ? false : null; };
+      const byName = new Map(S.map((s) => [norm(s.name), s])); let ok = 0, miss = [];
+      const plan = R.map((r) => ({ s: byName.get(norm(col(r, ["الاسم", "name", "الطالب"]))), nm: col(r, ["الاسم", "name", "الطالب"]), e: yes(col(r, ["إماراتي", "مواطن", "emirati", "uae"])), y: Number(col(r, ["سنة", "year"])) || null }))
+        .filter((x) => { if (!x.nm) return false; if (!x.s) { miss.push(x.nm); return false; } return true; });
+      if (!plan.length) { toast("لم يُطابَق أي اسم في الملف بأسماء الفصل."); return; }
+      if (!confirm(`طلاب سيُحدَّثون: ${plan.length}${miss.length ? `\nأسماء لم تُطابَق (${miss.length}): ${miss.slice(0, 5).join("، ")}${miss.length > 5 ? "…" : ""}` : ""}\nمتابعة؟`)) return;
+      for (const x of plan) { let e1 = null;
+        if (x.e !== null) ({ error: e1 } = await sb.rpc("student_citizen_set", { p_student: x.s.id, p_emirati: x.e }));
+        if (!e1 && x.y && x.y > 1990 && x.y <= new Date().getFullYear()) ({ error: e1 } = await sb.from("arabic_levels").upsert({ student_id: x.s.id, start_year: x.y, assessed_by: state.session.user.id, updated_at: new Date().toISOString() }, { onConflict: "student_id" }));
+        if (!e1) ok++; }
+      toast(`حُدّث: ${ok} من ${plan.length}`); pageGradebook(params); };
     const dxX = document.getElementById("dxXlsx");
     if (dxX) dxX.onclick = async () => { if (!(await loadXlsx())) return; const { R, DXW, dt, S: SS, dxBand } = state._dx;
       const title = [[`الاختبار التشخيصي ${["", "الأول", "الثاني", "الثالث"][dt]} · ${c.name} · Grade ${c.year_group}`]];
@@ -28663,8 +28685,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     if (tab === "roles") { h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`); return leadRender(document.getElementById("leadBox"), school, true); }
     return dlTime(params, school, head, qs);
   }
-  const dlSubjPick = (params) => { const subs = isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 4, 5].includes(x));
-    return { subs, subj: subs.includes(Number(params.get("subject"))) ? Number(params.get("subject")) : (subs[0] || 1) }; };
+  const dlSubjPick = (params) => { const subs = isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 4, 5].includes(x)), want = Number(params.get("subject"));
+    return { subs, subj: subs.includes(want) ? want : (!subs.length && want ? want : (subs[0] || 1)) }; };
   const dlSName = (id) => (SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }).name;
   const dlChips = (subs, subj, qs, extra) => subs.length > 1 ? `<div class="chips no-print" style="margin-bottom:12px">${subs.map((x) => `<a class="chip" href="${qs(Object.assign({ subject: x }, extra || {}))}" aria-current="${x === subj}">${esc(dlSName(x))}</a>`).join("")}</div>` : "";
   // مقارنة درجات المعلم (سجل الدرجات) بنتيجة اختبار حراء المعياري لكل فصل
@@ -29225,9 +29247,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   }
 
   async function dlCurr(params, school, head, qs) {
-    const pr = state.profile || {};
-    const subs = (isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 5].includes(x)));
-    const subj = subs.includes(Number(params.get("subject"))) ? Number(params.get("subject")) : (subs[0] || 1);
+    const mgr = isSchoolAdmin() || isHodAny();
+    const { subs, subj } = dlSubjPick(params);
     const year = Math.min(12, Math.max(1, Number(params.get("year")) || 7)), track = params.get("track") === "non_native" ? "non_native" : "native";
     const { data: D, error } = await sb.rpc("dept_curr", { p_school: school, p_subject: subj, p_year: year, p_track: track });
     if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح خريطة المنهج</strong>${esc(error ? error.message : "")}</div></div>`); return; }
@@ -29267,7 +29288,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           ${C.map((c) => { const s = c.taught[l.id]; return `<td><button class="btn btn-small ${s ? "btn-primary" : "btn-ghost"} dl-tg" data-c="${c.id}" data-l="${l.id}" data-on="${s ? 1 : 0}" title="${esc(srcTxt(s))}${s && !String(s).startsWith("manual:") ? " (اضغط لتسجيله يدويًّا)" : ""}">${s ? "✓" : "·"}</button></td>`; }).join("")}</tr>`).join("")).join("")}
         </tbody></table></div>`).join("") || '<div class="empty"><strong>لا دروس منشورة لهذا الصف والمسار في هذه المادة</strong></div>'}
       <p class="no-print" style="margin:14px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button> <a class="btn btn-dawn btn-small" href="#/planner?subject=${subj}&year=${year}&track=${track}&tab=ss">🧭 افتح في مُخطِّط حراء (HPL، الهوية، الربط بالمواد، المواقف الحياتية)</a></p>
-      <details class="no-print" ${starts.length ? "" : "open"}><summary><b>📅 بدايات الفصول الدراسية</b></summary>
+      ${!mgr ? (starts.length ? "" : '<p class="muted small">حين يحدّد رئيس القسم بدايات الفصول الدراسية يظهر «المتوقع حتى اليوم».</p>') : ""}<details class="no-print" ${starts.length ? "" : "open"} ${mgr ? "" : "hidden"}><summary><b>📅 بدايات الفصول الدراسية</b></summary>
         <p class="muted">لحساب «المتوقع حتى اليوم». الحساب بالأسابيع المنقضية ولا يطرح الإجازات، فراجعه بعين المعلم.</p>
         ${[1, 2, 3].map((t) => `<label style="margin-inline-end:12px">الفصل ${t} <input type="date" class="dl-ts" value="${esc(starts[t - 1] || "")}"></label>`).join("")}
         <button class="btn btn-primary btn-small" id="dlTs">احفظ</button></details>
@@ -29466,6 +29487,24 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     await leadRender(document.getElementById("leadBox"), state.profile.school_id, false);
     await myLeadExtras(document.getElementById("leadBox"));
     return myLeadSupport(document.getElementById("leadBox"));
+  }
+  async function pageMyCoverage(params) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h('<div class="wrap loading">هذه الصفحة للمعلمين.</div>'); return; }
+    loading();
+    const { data } = await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, school_id, archived)").eq("teacher_id", state.session.user.id);
+    const cl = (data || []).map((x) => x.classes).filter((c) => c && !c.archived && ["native", "non_native"].includes(c.track)).sort((a, b) => a.subject_id - b.subject_id || a.year_group - b.year_group || a.name.localeCompare(b.name));
+    if (!cl.length) { h('<div class="wrap" style="padding:40px 0"><div class="empty"><strong>لا فصول مسندة إليك</strong></div></div>'); return; }
+    const c = cl.find((x) => x.id === params.get("class")) || cl[0];
+    const p2 = new URLSearchParams({ subject: c.subject_id, year: c.year_group, track: c.track });
+    const head = () => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> ← تغطية المنهج</div><h1>🗺️ تغطية منهج فصولي</h1>
+      <p class="muted" style="margin:0">خريطة دروس صفّك بترتيب الكتاب، وما درّسته منها. اضغط الخانة تحت فصلك لتسجيل الدرس «دُرِّس»، ويراه رئيس القسم في خريطة المنهج.</p>
+      <p style="margin:10px 0 0"><select id="mcC">${cl.map((x) => `<option value="${x.id}" ${x.id === c.id ? "selected" : ""}>${esc(x.name)} · ${esc(dlSName(x.subject_id))}${x.track === "non_native" ? " · NN" : ""}</option>`).join("")}</select></p></div></section>`;
+    const qs = () => "#/my-coverage?class=" + c.id;
+    await dlCurr(p2, c.school_id, head, qs);
+    document.querySelectorAll("select[data-q]").forEach((x) => { x.closest("label").hidden = true; });
+    const mc = document.getElementById("mcC"); if (mc) mc.onchange = () => { location.hash = "#/my-coverage?class=" + mc.value; };
   }
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
@@ -30219,6 +30258,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "overview") return pageOverview(params);
       if (p0 === "dept-lead") return pageDeptLead(params);
       if (p0 === "my-lead") return pageMyLead();
+      if (p0 === "my-coverage") return pageMyCoverage(params);
       if (p0 === "survey" && parts[1]) return pageSurvey(parts[1]);
       if (p0 === "archive") return pageArchive(params);
       if (p0 === "benchmarks") return pageBenchmarks(params);
