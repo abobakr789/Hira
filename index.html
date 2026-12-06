@@ -29227,10 +29227,10 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         if (!root._mfKeys) {
           root._mfKeys = 1;
           d.addEventListener("keydown", (e) => { if (!root.isConnected || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || "")) return;
-            if (e.key === "ArrowLeft") mfGo(root, root._mf.p + 1); else if (e.key === "ArrowRight") mfGo(root, root._mf.p - 1); });
+            if (e.key === "Escape") return tfClose(root); if (e.key === "ArrowLeft") mfGo(root, root._mf.p + 1); else if (e.key === "ArrowRight") mfGo(root, root._mf.p - 1); });
           let x0 = null, y0 = 0;
           root.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
-          root.addEventListener("touchend", (e) => { if (x0 == null || e.target.closest(".til-bar,.mf-bar")) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+          root.addEventListener("touchend", (e) => { if (x0 == null || e.target.closest(".til-bar,.mf-bar,.mf-tf")) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
             if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) mfGo(root, root._mf.p + (dx > 0 ? 1 : -1)); }, { passive: true });
         }
       }).catch((e) => { root.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
@@ -29280,13 +29280,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية", "Next page")}" ${p >= 604 ? "disabled" : ""}>‹</button>
           <div class="mf-sheet" dir="rtl"><div class="mf-page">${html}</div></div>
           <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>
-          <p class="mf-tip">${T("اضغط على أي آية لتسمعها · اسحب الصفحة للتقليب", "Tap an ayah to hear it · swipe to turn the page")}</p>`;
+          <p class="mf-tip">${T("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب", "Tap an ayah for its meaning & audio · swipe to turn")}</p>`;
         const page = root.querySelector(".mf-page");
         /* الكلمات: كل كلمة في خط المجمع لها رقمها في توقيت التلاوة (ترقيم quran.com نفسه) */
         const at = {}; list.forEach((k, i) => (at[k[0] + ":" + k[1]] = i));
         const words = [];
         page.querySelectorAll(".mf-ay[data-w]").forEach((e) => { const r = d.createRange(); r.selectNodeContents(e); words.push({ li: at[e.dataset.k], w: +e.dataset.w, r }); });
-        const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now")); if (!k) return;
+        const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now")); if (!k) { st.tfOnly = null; return; }
+          if (st.tfOnly != null) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i !== st.tfOnly) { st.tfOnly = null; return stop(); } }   // «استمع للآية» وحدها
+          if (st.tfOpen && st.tfFollow) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i >= 0 && i !== st.tfI) tfOpen(root, i, true); }
           const els = [...page.querySelectorAll(`[data-k="${k[0]}:${k[1]}"]`)]; els.forEach((e) => e.classList.add("mf-now"));
           /* الآية التي تُتلى تبقى ظاهرة: إن كانت تحت شريط التلاوة أو فوق الشاشة تُمرَّر إلى الوسط */
           const e0 = els[0]; if (!e0) return; const v = d.defaultView, r = e0.getBoundingClientRect(), bh = st.b && st.b.isConnected ? st.b.getBoundingClientRect().height + 24 : 80;
@@ -29303,8 +29305,10 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         b._onEnd = () => { if (st.auto && st.p < 604 && root.isConnected && root._mf === st) mfGo(root, st.p + 1, true); };
         page.addEventListener("click", (e) => {
           const t = e.target.closest("[data-k]"); if (!t || b._wordMode || b._hide) return;
-          const k = list.findIndex((x) => x[0] + ":" + x[1] === t.dataset.k); if (k >= 0) start(b, k);
+          const k = list.findIndex((x) => x[0] + ":" + x[1] === t.dataset.k); if (k >= 0) tfOpen(root, k);
         });
+        st.list = list; st.page = page;
+        if (st.tfOpen) tfOpen(root, 0, true);
         const nav = root.querySelector(".mf-nav");
         nav.querySelector(".mf-s").onchange = (e) => mfGo(root, L.sp[+e.target.value - 1]);
         nav.querySelector(".mf-j").onchange = (e) => mfGo(root, L.juz.indexOf(+e.target.value) + 1);
@@ -29320,6 +29324,59 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         /* تجهيز الصفحة التالية: أسطرها وخطها */
         if (p < 604) { qLines(p + 1).catch(() => {}); qFont(d, p + 1).catch(() => {}); }
       }).catch((e) => { if (tk !== st.tk) return; root.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل صفحة المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load this page of the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
+    }
+    /* ===== تفسير الآية في المصحف: الضغط على آية يفتح لوحة فيها الميسّر والمختصر وترجمتان إنجليزيتان (من QuranEnc.com، بنصها دون تعديل)،
+       مع «استمع للآية» و«تابع للآية التالية» (اللوحة تتبع التلاوة). البيانات art/tafsir/<my|mx|sh|rw>/N.json: [النص] أو [النص، الحواشي] ===== */
+    const TB = new URL("art/tafsir/", document.baseURI).href, TD = {};
+    const getT = (c, s) => TD[c + s] || (TD[c + s] = getJ(TB + c + "/" + s + ".json").catch((e) => { delete TD[c + s]; throw e; }));
+    const TFS = [["my", "الميسّر", "Al-Muyassar", "التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف", "rtl"],
+      ["mx", "المختصر", "Al-Mukhtasar", "المختصر في تفسير القرآن الكريم — مركز تفسير للدراسات القرآنية", "rtl"],
+      ["sh", "English", "English", "Saheeh International — translation of the meanings, not the Qur'an itself", "ltr"],
+      ["rw", "Rowwad", "Rowwad", "Rowwad Translation Center — translation of the meanings, not the Qur'an itself", "ltr"]];
+    function tfClose(root) {
+      const st = root && root._mf; if (!st) return; st.tfOpen = false;
+      const el = root.querySelector(".mf-tf"); if (el) el.remove();
+      if (st.page) st.page.querySelectorAll(".mf-sel").forEach((e) => e.classList.remove("mf-sel"));
+    }
+    function tfOpen(root, i, keep) {
+      const st = root._mf, list = st.list, d = root.ownerDocument; if (!list || !list[i]) return;
+      const T = (ar, en) => (st.en ? en : ar), [s, a] = list[i];
+      st.tfOpen = true; st.tfI = i; if (st.tfFollow == null) st.tfFollow = MS.tff !== false;
+      const c = MS.tf && TFS.some((x) => x[0] === MS.tf) ? MS.tf : st.en ? "sh" : "my", tf = TFS.find((x) => x[0] === c);
+      st.page.querySelectorAll(".mf-sel").forEach((e) => e.classList.remove("mf-sel"));
+      st.page.querySelectorAll(`[data-k="${s}:${a}"]`).forEach((e) => e.classList.add("mf-sel"));
+      let el = root.querySelector(".mf-tf");
+      if (!el) { el = d.createElement("div"); el.className = "mf-tf"; el.setAttribute("role", "dialog"); root.appendChild(el); }
+      const nm = TM.names[s - 1][st.en ? 1 : 0];
+      el.dir = st.en ? "ltr" : "rtl";
+      el.innerHTML = `<div class="mf-tf-hd"><b>${hx(T("تفسير ", "Meaning: ") + (st.en ? "Surah " : "") + nm)} — ${T("الآية ", "Ayah ")}${st.en ? a : adig(a)}</b>
+          <span class="mf-tf-nv"><button type="button" class="mus-b" data-t="prev" ${i ? "" : "disabled"} title="${T("الآية السابقة", "Previous ayah")}">${st.en ? "‹" : "›"}</button><button type="button" class="mus-b" data-t="next" ${i < list.length - 1 ? "" : "disabled"} title="${T("الآية التالية", "Next ayah")}">${st.en ? "›" : "‹"}</button><button type="button" class="mf-tf-x" data-t="x" aria-label="${T("إغلاق", "Close")}">×</button></span></div>
+        <div class="mf-tf-tabs" role="tablist">${TFS.map((x) => `<button type="button" role="tab" class="mf-tf-tab${x[0] === c ? " sel" : ""}" data-c="${x[0]}" aria-selected="${x[0] === c}">${st.en ? x[2] : x[1]}</button>`).join("")}</div>
+        <div class="mf-tf-body" dir="${tf[4]}"><div class="mf-tf-t">…</div></div>
+        <div class="mf-tf-play"><button type="button" class="mf-tf-pl" data-t="play">▶ ${T("استمع للآية", "Listen to the ayah")}</button>
+          <label class="mf-tf-fl"><input type="checkbox" data-t="follow" ${st.tfFollow ? "checked" : ""}> ${T("تابع للآية التالية", "Follow to the next ayah")}</label></div>
+        <div class="mf-tf-src" dir="${tf[4]}">${hx(tf[3])} · QuranEnc.com</div>`;
+      el.onclick = (e) => {
+        const tb = e.target.closest("[data-c]"); if (tb) { MS.tf = tb.dataset.c; msave(); return tfOpen(root, st.tfI, true); }
+        const k = e.target.closest("[data-t]"); if (!k) return; const t = k.dataset.t;
+        if (t === "x") tfClose(root);
+        else if (t === "prev" || t === "next") tfOpen(root, st.tfI + (t === "next" ? 1 : -1), true);
+        else if (t === "play") { const b = st.b; if (!b) return; st.tfOnly = st.tfFollow ? null : st.tfI; start(b, st.tfI); }
+        else if (t === "follow") { st.tfFollow = k.checked; MS.tff = k.checked; msave(); }
+      };
+      getT(c, s).then((rows) => {
+        if (!el.isConnected || st.tfI !== i || !root._mf) return;
+        const r = rows[a - 1] || [""]; let a1 = a, a2 = a;
+        /* الميسّر قد يجمع آيات متتالية في تفسير واحد */
+        while (a1 > 1 && rows[a1 - 2] && rows[a1 - 2][0] === r[0]) a1--;
+        while (rows[a2] && rows[a2][0] === r[0]) a2++;
+        const grp = a1 !== a2 ? `<div class="mf-tf-grp">${T("تفسير الآيات ", "Meaning of ayat ")}${st.en ? a1 + "–" + a2 : adig(a1) + "–" + adig(a2)}</div>` : "";
+        el.querySelector(".mf-tf-body").innerHTML = grp + `<div class="mf-tf-t">${hx(r[0])}</div>` + (r[1] ? `<div class="mf-tf-fn">${hx(r[1])}</div>` : "");
+      }).catch(() => { if (el.isConnected) el.querySelector(".mf-tf-body").textContent = T("تعذّر تحميل التفسير. تحقّق من الاتصال.", "Could not load. Check your connection."); });
+      if (!keep) { try { el.querySelector(".mf-tf-tab.sel").focus({ preventScroll: true }); } catch (e) {} }
+      /* الآية المختارة تبقى ظاهرة فوق اللوحة */
+      const se = st.page.querySelector(".mf-sel"); if (se) requestAnimationFrame(() => { const v = d.defaultView, r = se.getBoundingClientRect(), h = el.getBoundingClientRect().height;
+        if (r.bottom > v.innerHeight - h - 12 || r.top < 70) v.scrollBy({ top: r.top - Math.max(80, (v.innerHeight - h) / 2 - r.height), behavior: "smooth" }); });
     }
     /* حجم الخط: أطول سطر يملأ عرض الصفحة، وكل سطر يُضبط على العرض كاملًا كما في المصحف المطبوع */
     function mfFit(root) {
@@ -29354,8 +29411,22 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mf-ay:hover{background:rgba(143,194,156,.16)}
 .mf-n{color:inherit}
 .mf-ay.mf-now,.mf-n.mf-now{background:rgba(242,201,76,.32);box-shadow:0 0 0 .08em rgba(242,201,76,.32)}
+.mf-ay.mf-sel,.mf-n.mf-sel{background:rgba(143,194,156,.28)}
+.mf-tf{position:fixed;z-index:60;inset-inline:0;bottom:0;margin:0 auto;max-width:640px;max-height:58vh;display:flex;flex-direction:column;background:#FFFDF4;border:1px solid #A9CDB2;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(31,74,51,.22);font-family:"ThmanyahSans","Readex Pro",system-ui,sans-serif;color:#1B2B22;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.mf-tf-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15.5px;color:#1F5A38}.mf-tf-nv{display:flex;gap:6px;align-items:center}
+.mf-tf-nv .mus-b{padding:.15em .7em;font-size:18px;line-height:1.2}.mf-tf-nv .mus-b:disabled{opacity:.35;cursor:default}
+.mf-tf-x{appearance:none;border:0;background:#EEF7F0;color:#1F5A38;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.mf-tf-tabs{display:flex;gap:6px;margin:8px 0;overflow-x:auto;scrollbar-width:none;background:#EEF5EF;border-radius:999px;padding:4px}
+.mf-tf-tab{appearance:none;flex:1 0 auto;border:0;background:transparent;color:#2E5A40;font:inherit;font-size:14px;padding:.35em .9em;border-radius:999px;cursor:pointer;white-space:nowrap}
+.mf-tf-tab.sel{background:#fff;color:#1F5A38;font-weight:700;box-shadow:0 1px 4px rgba(31,74,51,.15),inset 0 0 0 1.5px #E7C55A}
+.mf-tf-body{overflow-y:auto;font-size:17px;line-height:1.95;padding:2px 2px 6px;min-height:3em}.mf-tf-body[dir=ltr]{text-align:left;line-height:1.7}
+.mf-tf-grp{font-size:12.5px;color:#6B8A75;margin-bottom:2px}.mf-tf-fn{font-size:13px;color:#5B6F63;border-top:1px dashed #D6E6DA;margin-top:8px;padding-top:6px;line-height:1.6}
+.mf-tf-play{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#F3F8F4;border:1px solid #D6E6DA;border-radius:14px;padding:8px 10px;margin-top:6px}
+.mf-tf-pl{appearance:none;border:0;background:#0F7A55;color:#fff;font:inherit;font-weight:700;padding:.45em 1.1em;border-radius:999px;cursor:pointer}
+.mf-tf *{font-family:"ThmanyahSans",system-ui,sans-serif}.mf-tf-fl{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:#1F5A38;cursor:pointer}.mf-tf-fl input{accent-color:#0F7A55;width:17px;height:17px}
+.mf-tf-src{font-size:12.5px;font-weight:500;color:#5B7A66;text-align:center;margin-top:7px}
 .mf-pn{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#2E6B45;margin-top:6px}
-.mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#5B7A66;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13.5px;font-weight:500;color:#5B7A66;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .til-bar.mf-bar::-webkit-scrollbar{display:none}
 .til-bar.mf-bar .til-prev,.til-bar.mf-bar .til-next{padding-inline:.65em;font-weight:700}
