@@ -4214,6 +4214,13 @@ p.err { color: #a0221b; }
 .brr-aud small { display: block; color: #556; margin-top: 4px; }
 .brr-aud audio { max-width: 220px; }
 .kpi-100 b { font-size: 2rem; } .kpi-100 b small { font-size: .55em; color: #667; }
+/* v274 visit day */
+.vd-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 14px; }
+.vd-sec { margin-top: 18px; }
+.vd-sec h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.vd-plan-note { border: 1px dashed var(--line, #ccc); border-radius: 12px; padding: 12px 14px; margin-top: 18px; }
+@media screen { .vd-plan .lp { display: none; } }
+@media print { .vd-print .vd-plan { break-before: page; margin: -8mm; } .vd-print .vd-plan-note { display: none; } .vd-print .vd-sec { break-inside: avoid-page; } }
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -9360,7 +9367,9 @@ window.HiraArcade = (function () {
     "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)": "The subject's section of the SEF and department targets in the SDP",
     "الاستبيان": "Survey",
     "المجيبون": "Respondents",
-    "معايرة تصحيح الاختبارات والأعمال الصفية": "Moderation of tests and classwork marking"
+    "معايرة تصحيح الاختبارات والأعمال الصفية": "Moderation of tests and classwork marking",
+    "سجل البيانات الحساسة": "Sensitive data log",
+    "اتجاهات النتائج": "Results trends"
   };
   const ORD_EN = { "الأول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4, "الخامس": 5, "السادس": 6, "السابع": 7, "الثامن": 8, "التاسع": 9, "العاشر": 10, "الحادي عشر": 11, "الثاني عشر": 12 };
   const EN_RX = [
@@ -15812,9 +15821,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const bar = (t) => `<div class="lp-bar">${t}</div>`;
     const box = (items, ordered) => `<div class="lp-box"><${ordered ? "ol" : "ul"}>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</${ordered ? "ol" : "ul"}></div>`;
     const head = `<div class="lp-title">${en ? "LESSON PLAN" : "خطة درس"}</div>`;
-    let area = document.getElementById("printArea");
-    if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
-    area.innerHTML = `<div class="lp" dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "ar"}">
+    const lpHtml = `<div class="lp" dir="${en ? "ltr" : "rtl"}" lang="${en ? "en" : "ar"}">
       <section class="lp-page">${head}
         <div class="lp-meta">
           <span class="lp-k">${L("SUBJECT", "المادة")}</span><span class="lp-v">${L("Islamic Education", "التربية الإسلامية")}</span>
@@ -15845,6 +15852,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div>${bar(L("CHECKED BY:", "مراجعة:"))}<div class="lp-box lp-sign">${esc(f.chk) || "&nbsp;"}<br>${esc(f.chkRole)}</div></div>
         </div>
       </section></div>`;
+    if (f.html) return lpHtml;
+    let area = document.getElementById("printArea");
+    if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
+    area.innerHTML = lpHtml;
     setTimeout(() => window.print(), 300);
   }
 
@@ -18872,7 +18883,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a> <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a> <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -28928,7 +28939,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   // المواطنون (الإماراتيون): من جدول student_citizen الذي يقرؤه كادر المدرسة وحده؛ تظهر فئتاهم في التقارير متى سُجّل طالب واحد على الأقل
   const EMI = { s: new Set(), known: new Set() };
   async function loadEmi(ids) { EMI.s = new Set(); EMI.known = new Set(); ids = (ids || []).filter(Boolean);
-    for (let k = 0; k < ids.length; k += 200) { try { const { data } = await sb.from("student_citizen").select("student_id, emirati").in("student_id", ids.slice(k, k + 200));
+    for (let k = 0; k < ids.length; k += 500) { try { const { data } = await sb.rpc("student_citizen_get", { p_ids: ids.slice(k, k + 500) });
       (data || []).forEach((r) => { EMI.known.add(r.student_id); if (r.emirati) EMI.s.add(r.student_id); }); } catch (e) {} } }
   const emiSegs = (idOf) => EMI.known.size ? [["المواطنون (الإماراتيون)", (x) => EMI.s.has(idOf(x))], ["غير المواطنين", (x) => EMI.known.has(idOf(x)) && !EMI.s.has(idOf(x))]] : [];
   const gbChip = (m) => { const b = gbBand(m); return b ? `<span class="gb-band" style="--bc:${b[3]}" title="${b[1]}">${b[2]}</span>` : ""; };
@@ -29811,19 +29822,20 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     3: { native: { 2: 60, 3: 60, 4: 60, 5: 60, 6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 60 } }
   };
   const DL_TABS = [["home", "🏠", "هذا الأسبوع", ""], ["time", "⏱️", "الزمن الأسبوعي", "المنهج والزمن"], ["curr", "🗺️", "خريطة المنهج والتغطية", "المنهج والزمن"],
-    ["walks", "🚶", "الجولات وفحص الأعمال", "التدريس والتقييم"], ["moder", "⚖️", "معايرة التصحيح", "التدريس والتقييم"], ["data", "📈", "الدرجات مقابل المعيار", "التدريس والتقييم"], ["support", "🤝", "خطط الدعم", "التدريس والتقييم"],
+    ["walks", "🚶", "الجولات وفحص الأعمال", "التدريس والتقييم"], ["moder", "⚖️", "معايرة التصحيح", "التدريس والتقييم"], ["data", "📈", "الدرجات مقابل المعيار", "التدريس والتقييم"], ["trends", "📊", "اتجاهات النتائج", "التدريس والتقييم"], ["support", "🤝", "خطط الدعم", "التدريس والتقييم"],
     ["roles", "🎖️", "الأدوار القيادية", "القيادة والفريق"], ["staff", "🎓", "التطوير المهني والموافقات", "القيادة والفريق"], ["survey", "🗳️", "الاستبيانات", "القيادة والفريق"],
-    ["sef", "🪞", "التقييم الذاتي وخطة التطوير", "الأدلة والتقارير"], ["nid", "🇦🇪", "الهوية الوطنية", "الأدلة والتقارير"], ["pack", "🧳", "حقيبة التفتيش", "الأدلة والتقارير"]];
+    ["sef", "🪞", "التقييم الذاتي وخطة التطوير", "الأدلة والتقارير"], ["nid", "🇦🇪", "الهوية الوطنية", "الأدلة والتقارير"], ["pack", "🧳", "حقيبة التفتيش", "الأدلة والتقارير"], ["audit", "🔐", "سجل البيانات الحساسة", "الأدلة والتقارير"]];
+  const dlTabsFor = () => DL_TABS.filter((t) => t[0] !== "audit" || isSchoolAdmin() || isSuper());
   async function pageDeptLead(params) {
     setNav("manage");
     if (!state.session) { location.hash = "#/login"; return; }
     if (!(isSchoolAdmin() || isHodAny())) { h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>'); return; }
-    const tab = DL_TABS.some((t) => t[0] === params.get("tab")) ? params.get("tab") : "home";
+    const TABS = dlTabsFor(), tab = TABS.some((t) => t[0] === params.get("tab")) ? params.get("tab") : "home";
     const school = params.get("school") || state.profile.school_id;
     const qs = (o) => "#/dept-lead?" + new URLSearchParams(Object.assign({ tab, ...(params.get("school") ? { school } : {}) }, o)).toString();
     const head = (sub) => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a> ← عُدّة رئيس القسم</div>
         <h1>🧭 عُدّة رئيس القسم</h1><p class="muted" style="margin:0">أدلة التفتيش التي يطلبها المفتشون من القسم، من بيانات المنصة نفسها.${sub || ""}</p>
-        <nav class="dl-groups no-print" aria-label="أقسام العُدّة">${[...new Set(DL_TABS.map((t) => t[3]))].map((g) => `<div class="dl-grp ${DL_TABS.some((t) => t[3] === g && t[0] === tab) ? "on" : ""}">${g ? `<span class="dl-grp-h">${g}</span>` : ""}<div class="dl-grp-t">${DL_TABS.filter((t) => t[3] === g).map((t) => `<a href="${qs({ tab: t[0] })}" aria-current="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div>`).join("")}</nav></div></section>`;
+        <nav class="dl-groups no-print" aria-label="أقسام العُدّة">${[...new Set(TABS.map((t) => t[3]))].map((g) => `<div class="dl-grp ${TABS.some((t) => t[3] === g && t[0] === tab) ? "on" : ""}">${g ? `<span class="dl-grp-h">${g}</span>` : ""}<div class="dl-grp-t">${TABS.filter((t) => t[3] === g).map((t) => `<a href="${qs({ tab: t[0] })}" aria-current="${t[0] === tab}">${t[1]} ${t[2]}</a>`).join("")}</div></div>`).join("")}</nav></div></section>`;
     loading();
     if (tab === "home") return dlHome(params, school, head, qs);
     if (tab === "curr") return dlCurr(params, school, head, qs);
@@ -29836,6 +29848,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     if (tab === "staff") return dlStaff(params, school, head, qs);
     if (tab === "nid") return dlNid(params, school, head, qs);
     if (tab === "support") return dlSupport(params, school, head, qs);
+    if (tab === "audit") return dlAudit(params, school, head, qs);
+    if (tab === "trends") return dlTrends(params, school, head, qs);
     if (tab === "roles") { h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`); return leadRender(document.getElementById("leadBox"), school, true); }
     return dlTime(params, school, head, qs);
   }
@@ -29843,6 +29857,74 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     return { subs, subj: subs.includes(want) ? want : (!subs.length && want ? want : (subs[0] || 1)) }; };
   const dlSName = (id) => { const x = SUBJECTS[SUBJECT_BY_ID[id]] || { name: "" }; return CT(x.name, x.en); };
   const dlChips = (subs, subj, qs, extra) => subs.length > 1 ? `<div class="chips no-print" style="margin-bottom:12px">${subs.map((x) => `<a class="chip" href="${qs(Object.assign({ subject: x }, extra || {}))}" aria-current="${x === subj}">${esc(dlSName(x))}</a>`).join("")}</div>` : "";
+  // سجل الاطلاع والتعديل على البيانات الحساسة (v276): خطط الدعم والمواطنة. لإدارة المدرسة وحدها
+  async function dlAudit(params, school, head, qs) {
+    const kind = ["support", "citizen"].includes(params.get("kind")) ? params.get("kind") : null;
+    const { data: R, error } = await sb.rpc("sensitive_log_list", { p_school: school, p_kind: kind, p_limit: 500 });
+    if (error) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>${CT("تعذّر فتح السجل", "Could not open the log")}</strong>${esc(error.message)}</div></div>`); return; }
+    const L = R || [], ACT = { view: CT("اطّلاع", "Viewed"), edit: CT("تعديل", "Edited"), delete: CT("حذف", "Deleted") }, KND = { support: CT("خطط الدعم", "Support plans"), citizen: CT("المواطنة", "Citizenship") };
+    const days = (d) => L.filter((x) => new Date(x.at) > new Date(Date.now() - d * 864e5));
+    const who = new Set(days(30).map((x) => x.actor_name));
+    const det = (x) => { const d = x.detail || {}; const p = []; if (d.subject) p.push(dlSName(d.subject)); if (d.class) p.push(CT("فصل واحد", "one class")); if (d.status && d.status !== "active") p.push(d.status === "closed" ? CT("أُغلقت", "closed") : d.status); if (d.new) p.push(CT("خطة جديدة", "new plan")); return p.join(" · "); };
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
+      <h2 style="margin:0 0 6px">🔐 ${CT("سجل البيانات الحساسة", "Sensitive data log")}</h2>
+      <p class="muted" style="margin:0 0 12px">${CT("كل اطّلاع على خطط الدعم أو بيانات المواطنة، وكل تعديل أو حذف، يُسجَّل هنا باسم صاحبه ووقته. الاطّلاع المتكرر من الشخص نفسه على البيانات نفسها خلال نصف ساعة يُسجَّل مرة واحدة. لا يرى السجل إلا إدارة المدرسة، ويُحذف ما مضى عليه سنتان. وعند حذف بيانات المدرسة تُحذف هذه البيانات وسجلها وصور أدلة القسم، ومنها نسخها الاحتياطية.", "Every view of support plans or citizenship data, and every edit or deletion, is recorded here with the person and time. Repeated views of the same data by the same person within half an hour are recorded once. Only school leaders can see this log, and entries older than two years are removed. When a school's data is deleted, this data, its log and the department's evidence photos are deleted too, including their backups.")}</p>
+      <div class="kpis"><div><b>${days(30).filter((x) => x.action === "view").length}</b><span>${CT("مرات اطّلاع في 30 يومًا", "Views in 30 days")}</span></div><div><b>${days(30).filter((x) => x.action !== "view").length}</b><span>${CT("تعديلات وحذف في 30 يومًا", "Edits and deletions in 30 days")}</span></div><div><b>${who.size}</b><span>${CT("أشخاص اطّلعوا أو عدّلوا", "People who viewed or edited")}</span></div></div>
+      <div class="chips no-print" style="margin:12px 0">${[[null, CT("الكل", "All")], ["support", KND.support], ["citizen", KND.citizen]].map(([k, t]) => `<a class="chip" href="${qs(k ? { kind: k } : {})}" aria-current="${k === kind}">${t}</a>`).join("")}
+        <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ ${CT("اطبع / PDF", "Print / PDF")}</button></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الوقت", "Time")}</th><th>${CT("الشخص", "Person")}</th><th>${CT("الإجراء", "Action")}</th><th>${CT("البيانات", "Data")}</th><th>${CT("الطالب", "Student")}</th><th>${CT("عدد الطلاب", "Students")}</th><th>${CT("تفاصيل", "Details")}</th></tr></thead><tbody>
+      ${L.map((x) => `<tr><td dir="ltr" class="small">${esc(new Date(x.at).toLocaleString(LANG === "en" ? "en-GB" : "ar-AE", { dateStyle: "short", timeStyle: "short" }))}</td><td>${esc(x.actor_name)}</td><td><span class="pill ${x.action === "view" ? "" : x.action === "delete" ? "bad" : "warn"}">${ACT[x.action] || esc(x.action)}</span></td><td>${KND[x.kind] || esc(x.kind)}</td><td>${esc(x.student_name || "—")}</td><td>${x.n}</td><td class="small muted">${esc(det(x))}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">${CT("لا سجلات بعد.", "No entries yet.")}</td></tr>`}
+      </tbody></table></div></div></section>`);
+    const pb = document.getElementById("dlPrint"); if (pb) pb.onclick = () => window.print();
+  }
+  // اتجاهات النتائج على ثلاث سنوات (v277): المعيار، ودرجات المدرسة، والتشخيصي والبعدي، لكل صف وفئة
+  async function dlTrends(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const { data: D, error } = await sb.rpc("dept_trends", { p_school: school, p_subject: subj });
+    if (error) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>${CT("تعذّر فتح الاتجاهات", "Could not open trends")}</strong>${esc(error.message)}</div></div>`); return; }
+    const Y = ((D && D.years) || []).slice().sort(), R = (D && D.rows) || [];
+    const WIN = { BOY: CT("بداية العام", "start of year"), MOY: CT("منتصف العام", "mid-year"), EOY: CT("نهاية العام", "end of year") };
+    const srcName = (s) => { const [k, v] = s.split(":"); return k === "bench" ? `${CT("المعيار", "Benchmark")}: ${WIN[v] || v}` : k === "gb" ? `${CT("درجات المدرسة", "School marks")}: ${CT("الفصل", "Term")} ${v}` : k === "post" ? `${CT("البعدي", "Post-test")}: ${CT("الفصل", "Term")} ${v}` : `${CT("التشخيصي", "Diagnostic")}: ${CT("الفصل", "Term")} ${v}`; };
+    const ord = (s) => { const [k, v] = s.split(":"); return ({ bench: 0, gb: 1, post: 2, diag: 3 }[k] || 9) * 10 + ({ BOY: 1, MOY: 2, EOY: 3 }[v] || Number(v) || 0); };
+    const SRC = [...new Set(R.map((r) => r.src))].sort((a, b) => ord(a) - ord(b));
+    const src = SRC.includes(params.get("src")) ? params.get("src") : (SRC.find((s) => s.startsWith("bench:")) || SRC[0] || "");
+    const tr = ["native", "non_native"].includes(params.get("tr")) ? params.get("tr") : "";
+    const rows = R.filter((r) => r.src === src && (!tr || r.tr === tr));
+    const merge = (list) => { const n = list.reduce((a, r) => a + r.n, 0); if (!n) return null;
+      return { n, avg: Math.round(list.reduce((a, r) => a + r.avg * r.n, 0) / n), hi: Math.round(list.reduce((a, r) => a + r.hi * r.n, 0) / n), cut: (list[0] || {}).cut }; };
+    const cell = (y, f) => merge(rows.filter((r) => r.y === y && f(r)));
+    const cut = (rows[0] || {}).cut || 70;
+    const YG = [...new Set(rows.map((r) => r.yg))].sort((a, b) => a - b);
+    const SEG = [["all", CT("الجميع", "All")], ["M", CT("الذكور", "Boys")], ["F", CT("الإناث", "Girls")], ["emi", CT("المواطنون", "Emiratis")], ["nonemi", CT("غير المواطنين", "Non-Emiratis")], ["pod", CT("أصحاب الهمم", "POD/SEND")], ["gt", "G&T"], ["ha", CT("مرتفعو التحصيل", "High attainers")], ["eal", "EAL"]];
+    const yg = YG.includes(Number(params.get("yg"))) ? Number(params.get("yg")) : 0;
+    const td = (c) => c ? `<td class="${c.n < 5 ? "muted" : ""}"><b>${c.hi}%</b> <span class="small muted" dir="ltr">≥${c.cut}</span><br><span class="small">${CT("المتوسط", "avg")} ${c.avg}% · n=${c.n}</span></td>` : `<td class="muted">—</td>`;
+    const chg = (a, b) => { if (!a || !b || a.n < 5 || b.n < 5) return `<td class="muted">—</td>`; const d = b.hi - a.hi; return `<td><b class="${d >= 0 ? "ev-up" : "ev-down"}">${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}</b></td>`; };
+    const first = Y[0], last = Y[Y.length - 1];
+    const trendRows = YG.map((g) => { const cs = Y.map((y) => cell(y, (r) => r.yg === g && r.seg === "all")); return { g, cs, a: cs.find((c) => c && c.n >= 5), b: [...cs].reverse().find((c) => c && c.n >= 5) }; });
+    const moves = trendRows.filter((t) => t.a && t.b && t.a !== t.b).map((t) => ({ g: t.g, a: t.a.hi, b: t.b.hi, d: t.b.hi - t.a.hi })).sort((x, z) => Math.abs(z.d) - Math.abs(x.d));
+    const sentence = moves.length ? moves.slice(0, 4).map((m) => CT(`الصف ${m.g}: نسبة الطلاب عند ${cut}% فأعلى ${m.d >= 0 ? "ارتفعت" : "انخفضت"} من ${m.a}% إلى ${m.b}%`, `Grade ${m.g}: students at ${cut}% or above ${m.d >= 0 ? "rose" : "fell"} from ${m.a}% to ${m.b}%`)).join(CT("؛ ", "; ")) + "." : "";
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
+      ${dlChips(subs, subj, qs, { src, tr })}
+      <h2 style="margin:0 0 6px">📊 ${CT("اتجاهات النتائج على ثلاث سنوات", "Three-year results trends")}: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">${CT("يقرأ المفتشون اتجاه التحصيل عبر السنوات لا سنة واحدة. هنا نسبة الطلاب عند الحد المتوقع فأعلى ومتوسطهم لكل صف في آخر ثلاث سنوات، من اختبار حراء المعياري ودرجات المدرسة والاختبارات التشخيصية والبعدية. الفئات بحسب تصنيف الطالب الحالي، والخانات الباهتة أقل من 5 طلاب فلا يُبنى عليها حكم.", "Inspectors read attainment trends over years, not a single year. This shows, for each grade over the last three years, the share of students at the expected level or above and their average, from the Hiraa benchmark, school marks and diagnostic and post-tests. Groups follow each student's current classification; faded cells have fewer than 5 students, so no judgement rests on them.")}</p>
+      ${!SRC.length ? `<div class="empty"><strong>${CT("لا نتائج بعد لهذه المادة.", "No results yet for this subject.")}</strong></div>` : `
+      <div class="chips no-print" style="margin-bottom:8px">${SRC.map((s) => `<a class="chip" href="${qs({ subject: subj, src: s, tr })}" aria-current="${s === src}">${esc(srcName(s))}</a>`).join("")}</div>
+      <div class="chips no-print" style="margin-bottom:12px">${[["", CT("كل المسارات", "All tracks")], ["native", CT("الناطقون", "Arabic speakers")], ["non_native", CT("غير الناطقين", "Non-Arabic speakers")]].map(([k, t]) => `<a class="chip" href="${qs({ subject: subj, src, tr: k })}" aria-current="${k === tr}">${t}</a>`).join("")}
+        <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ ${CT("اطبع / PDF", "Print / PDF")}</button></div>
+      <p class="small muted print-only">${esc(srcName(src))}${tr ? " · " + (tr === "native" ? CT("الناطقون", "Arabic speakers") : CT("غير الناطقين", "Non-Arabic speakers")) : ""}</p>
+      ${sentence ? `<div class="gate-in" style="margin-bottom:14px"><strong>${CT("جملة جاهزة للتقييم الذاتي", "Ready sentence for the SEF")}</strong><span>${esc(sentence)}</span></div>` : ""}
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الصف", "Grade")}</th>${Y.map((y) => `<th dir="ltr">${esc(y)}</th>`).join("")}<th>${CT("التغيّر", "Change")}</th><th class="no-print"></th></tr></thead><tbody>
+        ${trendRows.map((t) => `<tr><td><b>G${t.g}</b></td>${t.cs.map(td).join("")}${chg(t.a, t.b)}<td class="no-print"><a class="btn btn-ghost btn-small" href="${qs({ subject: subj, src, tr, yg: t.g })}">${CT("الفئات", "Groups")}</a></td></tr>`).join("")}
+        ${(() => { const cs = Y.map((y) => cell(y, (r) => r.seg === "all")); return `<tr><td><b>${CT("القسم كله", "Whole department")}</b></td>${cs.map(td).join("")}${chg(cs.find((c) => c), [...cs].reverse().find((c) => c))}<td class="no-print"><a class="btn btn-ghost btn-small" href="${qs({ subject: subj, src, tr })}">${CT("الفئات", "Groups")}</a></td></tr>`; })()}
+      </tbody></table></div>
+      <h3 style="margin:22px 0 8px">${CT("الفئات", "Groups")}: ${yg ? `G${yg}` : CT("كل الصفوف", "all grades")}</h3>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الفئة", "Group")}</th>${Y.map((y) => `<th dir="ltr">${esc(y)}</th>`).join("")}<th>${CT("التغيّر", "Change")}</th></tr></thead><tbody>
+        ${SEG.map(([k, n]) => { const cs = Y.map((y) => cell(y, (r) => r.seg === k && (!yg || r.yg === yg))); if (!cs.some(Boolean)) return ""; return `<tr><td>${n}</td>${cs.map(td).join("")}${chg(cs.find((c) => c && c.n >= 5), [...cs].reverse().find((c) => c && c.n >= 5))}</tr>`; }).join("")}
+      </tbody></table></div>
+      ${Y.length < 2 ? `<p class="muted small" style="margin-top:10px">${CT("بيانات سنة واحدة حتى الآن؛ يظهر الاتجاه من السنة الثانية.", "Only one year of data so far; the trend appears from the second year.")}</p>` : ""}`}
+    </div></section>`);
+    const pb = document.getElementById("dlPrint"); if (pb) pb.onclick = () => window.print();
+  }
   // مقارنة درجات المعلم (سجل الدرجات) بنتيجة اختبار حراء المعياري لكل فصل
   async function dlData(params, school, head, qs) {
     const { subs, subj } = dlSubjPick(params), term = [1, 2, 3].includes(Number(params.get("term"))) ? Number(params.get("term")) : 1;
@@ -29910,7 +29992,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <textarea class="dl-nt" rows="2" maxlength="1000" placeholder="أين يوجد؟ (مثل: ملف القسم، مجلد مشترك، نظام المدرسة)" style="width:100%">${esc(x.note)}</textarea><span class="print-only">${esc(x.note)}</span></td>
         <td class="no-print">${x.link ? `<a class="btn btn-ghost btn-small" href="${x.link}">افتح</a>` : ""}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="dlSave">احفظ</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع فهرس الحقيبة / PDF</button> <a class="btn btn-dawn btn-small" href="#/dept-pack-book?subject=${subj}${params.get("school") ? "&school=" + esc(school) : ""}">📦 الحقيبة كاملة في ملف واحد</a></p>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="dlSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع فهرس الحقيبة / PDF</button> <a class="btn btn-dawn btn-small" href="#/dept-pack-book?subject=${subj}${params.get("school") ? "&school=" + esc(school) : ""}">📦 الحقيبة كاملة في ملف واحد</a></p>
       <p class="muted small">الفهرس المطبوع يذكر كل دليل وحالته ومكانه. ولكل دليل من المنصة صفحته الخاصة التي تُطبع منها تفاصيله (الزمن الأسبوعي، والخريطة، والمقارنة، والأدوار، وتقارير المشاهدة، والمحاضر).</p>
     </div></section>`);
     const rg = document.getElementById("dlReg"); if (rg) rg.onchange = async () => { const { error: e } = await sb.rpc("dept_regulator_set", { p_school: school, p_reg: rg.value || null }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } toast("حُفظت الجهة المنظمة."); route(); };
@@ -29976,7 +30058,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <label class="small">✅ نقاط القوة <textarea id="rvG" rows="3" maxlength="3000">${esc(r.strengths || "")}</textarea></label>
       <label class="small">🎯 الخطوات التالية <textarea id="rvN" rows="3" maxlength="3000">${esc(r.next_steps || "")}</textarea></label>
       <label class="small"><input type="checkbox" id="rvSh" ${r.shared ? "checked" : ""}> شارك التقرير مع المعلمين المحدَّدين (يصلهم إشعار، ويستطيعون الرد)</label></div>
-      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="rvSave">احفظ</button> <button class="btn btn-ghost btn-small" id="rvX">إلغاء</button></p>`;
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="rvSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="rvX">إلغاء</button></p>`;
     const drawS = () => { const L = d.querySelector("#rvSL"); if (!L) return; L.innerHTML = sample.map((s, i) => `<div class="dl-srow"><span>${esc(s.name)}${(s.groups || []).length ? ` <span class="muted">(${s.groups.map((g) => dlGrp[g] || g).join("، ")})</span>` : ""}</span><input type="text" class="rvSN" data-i="${i}" maxlength="200" placeholder="ملاحظة على عمله" value="${esc(s.note || "")}"></div>`).join(""); };
     drawS();
     d.querySelectorAll(".rvC").forEach((x) => x.onchange = () => { const c = C.find((z) => z.id === x.dataset.id); if (x.checked && c) (c.teachers || []).forEach((t) => { const cb = d.querySelector(`.rvT[value="${t}"]`); if (cb) cb.checked = true; }); });
@@ -30043,7 +30125,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>الطالب/الورقة</th><th>المعلم</th><th>الأولى</th><th>الثانية</th><th>ملاحظة</th><th></th></tr></thead><tbody id="mRows">${rows()}</tbody></table></div>
       <p><button type="button" class="btn btn-ghost btn-small" id="mAdd">➕ ورقة</button></p>
       <label class="small">ما اتُّفق عليه بعد المعايرة <textarea id="mN" rows="3" maxlength="3000">${esc(m.notes || "")}</textarea></label></div>
-      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="mSave">احفظ</button> <button class="btn btn-ghost btn-small" id="mX">إلغاء</button></p>`;
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="mSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="mX">إلغاء</button></p>`;
     const read = () => { d.querySelectorAll("#mRows tr").forEach((tr) => { const i = items[tr.dataset.k], n = (s) => tr.querySelector(s).value;
       Object.assign(i, { class_label: n(".mi-c").trim(), student_label: n(".mi-s").trim(), teacher: n(".mi-t") || null, mark1: n(".mi-1") === "" ? null : Number(n(".mi-1")), mark2: n(".mi-2") === "" ? null : Number(n(".mi-2")), note: n(".mi-n").trim() }); }); };
     const wire = () => { d.querySelectorAll(".mi-x").forEach((b) => b.onclick = () => { read(); items.splice(Number(b.closest("tr").dataset.k), 1); d.querySelector("#mRows").innerHTML = rows(); wire(); }); };
@@ -30196,7 +30278,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <label class="small">التقدّم % <input type="number" id="gG" min="0" max="100" step="10" value="${g.progress ?? 0}" style="width:70px"></label></div>
       <label class="small">مؤشر النجاح <input type="text" id="gI" maxlength="1000" value="${esc(g.indicator || "")}"></label>
       <label class="small">المراجعة والمتابعة <textarea id="gR" rows="2" maxlength="3000">${esc(g.review || "")}</textarea></label></div>
-      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="gSave">احفظ</button> <button class="btn btn-ghost btn-small" id="gX">إلغاء</button></p>`;
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="gSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="gX">إلغاء</button></p>`;
     const v = (s) => d.querySelector(s).value.trim();
     d.querySelector("#gX").onclick = () => d.close();
     d.querySelector("#gSave").onclick = async () => { if (v("#gP").length < 2) { toast("اكتب الأولوية."); return; }
@@ -30215,7 +30297,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <p class="small">${g.target ? `<b>الهدف:</b> ${esc(g.target)} · ` : ""}${g.due ? `<b>الموعد:</b> <span dir="ltr">${esc(g.due)}</span> · ` : ""}${g.indicator ? `<b>مؤشر النجاح:</b> ${esc(g.indicator)}` : ""}</p>${g.actions ? `<p class="small" style="white-space:pre-line">${esc(g.actions)}</p>` : ""}
         <div class="lead-form"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><select class="mg-s">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${g.status === k ? "selected" : ""}>${v}</option>`).join("")}</select>
           <input type="range" class="mg-p" min="0" max="100" step="10" value="${g.progress}"> <span>${g.progress}%</span></div>
-          <textarea class="mg-r" rows="2" maxlength="3000" placeholder="ما الذي تمّ؟">${esc(g.review || "")}</textarea><button class="btn btn-primary btn-small mg-save">احفظ</button></div></article>`).join("")}` : ""}
+          <textarea class="mg-r" rows="2" maxlength="3000" placeholder="ما الذي تمّ؟">${esc(g.review || "")}</textarea><button class="btn btn-primary btn-small mg-save">${CT("احفظ", "Save")}</button></div></article>`).join("")}` : ""}
       ${R.length ? `<h2 style="margin:26px 0 8px">📝 تقارير الجولات وفحص الأعمال</h2>${R.map((r) => `<article class="lead-card" data-r="${r.id}"><h3>${DL_KIND[r.kind][0]} ${DL_KIND[r.kind][1]}${r.focus ? `: ${esc(r.focus)}` : ""}</h3>
         <p class="muted small"><span dir="ltr">${esc(r.on_date)}</span> · ${esc(r.author || "")} · ${esc(dlSName(r.subject_id))}${(r.classes || []).length ? " · " + r.classes.map(esc).join("، ") : ""}</p>
         <p class="small">${DL_CRIT[r.kind].filter(([c]) => (r.ratings || {})[c]).map(([c, n]) => `${esc(n)}: <b>${r.ratings[c]}</b>`).join(" · ")}</p>
@@ -30278,7 +30360,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <label class="small">صدرت <input type="date" id="lcI" value="${esc(l.issued || "")}"></label><label class="small">تنتهي <input type="date" id="lcE" value="${esc(l.expires || "")}"></label>
         <label class="small">الحالة <select id="lcS">${Object.entries(DL_LST).map(([k, v]) => `<option value="${k}" ${l.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
       <label class="small">ملاحظة <input type="text" id="lcN" maxlength="500" value="${esc(l.note || "")}"></label></div>
-      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="lcSave">احفظ</button> <button class="btn btn-ghost btn-small" id="lcX">إلغاء</button></p>`;
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="lcSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="lcX">إلغاء</button></p>`;
     const v = (s) => d.querySelector(s).value.trim();
     d.querySelector("#lcX").onclick = () => d.close();
     d.querySelector("#lcSave").onclick = async () => { const { error: e } = await sb.rpc("dept_lic_save", { p_id: l.id || null, p_school: school, p_row: { teacher: v("#lcT"), authority: v("#lcA"), subject_id: String(subj), ref: v("#lcR"), issued: v("#lcI"), expires: v("#lcE"), status: v("#lcS"), note: v("#lcN") } });
@@ -30295,7 +30377,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <div class="small"><b>الحضور</b><div class="dl-pick">${T.map((t) => `<label><input type="checkbox" class="pdA" value="${t.id}" ${at.has(t.id) ? "checked" : ""}> ${esc(t.name)}</label>`).join("")}</div></div>
       <label class="small">ملاحظات <textarea id="pdN" rows="2" maxlength="3000">${esc(p.notes || "")}</textarea></label>
       <label class="small">الأثر في التدريس (ما الذي تغيّر بعده؟) <textarea id="pdI" rows="2" maxlength="3000">${esc(p.impact || "")}</textarea></label></div>
-      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="pdSave">احفظ</button> <button class="btn btn-ghost btn-small" id="pdX">إلغاء</button></p>`;
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="pdSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="pdX">إلغاء</button></p>`;
     const v = (s) => d.querySelector(s).value.trim();
     d.querySelector("#pdX").onclick = () => d.close();
     d.querySelector("#pdSave").onclick = async () => { if (v("#pdT").length < 2) { toast("اكتب العنوان."); return; }
@@ -30339,7 +30421,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <div class="small"><b>الصور</b> <span class="muted">(حتى 4 صور، تُصغَّر تلقائيًّا، ولا يراها إلا كادر المدرسة. تجنّب صور وجوه الطلاب إن لم تأذن سياسة المدرسة.)</span>
           <div id="acPh" class="dl-pick"></div><input type="file" id="acF" accept="image/*" multiple></div>
         <label class="small">أدلة أخرى ومكانها <input type="text" id="acE" maxlength="500" value="${esc(a.evidence || "")}" placeholder="مثل: ملف القسم، مجلد المدرسة المشترك"></label></div>
-        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="acSave">احفظ</button> <button class="btn btn-ghost btn-small" id="acX">إلغاء</button></p>`;
+        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="acSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="acX">إلغاء</button></p>`;
       const v = (s) => d.querySelector(s).value.trim();
       let ph = (a.photos || []).slice(); const removed = [];
       const drawPh = () => { d.querySelector("#acPh").innerHTML = ph.map((x, i) => `<span class="dl-ph">${U[x] ? `<img src="${esc(U[x])}" alt="" class="dl-thumb">` : "📷"}<button type="button" class="btn btn-ghost btn-small" data-rm="${i}">✕</button></span>`).join("");
@@ -30389,7 +30471,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <label class="small">التكييفات والاستراتيجيات في الصف <textarea id="spA" rows="3" maxlength="3000" placeholder="${p.grp === "gt" || (s.groups || [])[0] === "gt" ? "مثل: مهام تحدٍّ مفتوحة، دور قيادي في المجموعة" : "مثل: وقت إضافي، نص مبسّط، بطاقات مفردات، جلوس قريب"}">${esc(p.strategies || "")}</textarea></label>
         <label class="small">الأهداف القابلة للقياس <textarea id="spT" rows="2" maxlength="2000">${esc(p.targets || "")}</textarea></label>
         <label class="small">ملاحظات المراجعة <textarea id="spV" rows="2" maxlength="3000">${esc(p.review_notes || "")}</textarea></label></div>
-        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="spSave">احفظ</button> <button class="btn btn-ghost btn-small" id="spX">إلغاء</button></p>`;
+        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="spSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="spX">إلغاء</button></p>`;
       const v = (q) => d.querySelector(q).value.trim();
       d.querySelector("#spX").onclick = () => d.close();
       d.querySelector("#spSave").onclick = async () => { const { error: e } = await sb.rpc("support_save", { p_id: p.id || null, p_school: school, p_student: s.id, p_subject: subj,
@@ -30527,7 +30609,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       ${!mgr ? (starts.length ? "" : '<p class="muted small">حين يحدّد رئيس القسم بدايات الفصول الدراسية يظهر «المتوقع حتى اليوم».</p>') : ""}<details class="no-print" ${starts.length ? "" : "open"} ${mgr ? "" : "hidden"}><summary><b>📅 بدايات الفصول الدراسية</b></summary>
         <p class="muted">لحساب «المتوقع حتى اليوم». الحساب بالأسابيع المنقضية ولا يطرح الإجازات، فراجعه بعين المعلم.</p>
         ${[1, 2, 3].map((t) => `<label style="margin-inline-end:12px">الفصل ${t} <input type="date" class="dl-ts" value="${esc(starts[t - 1] || "")}"></label>`).join("")}
-        <button class="btn btn-primary btn-small" id="dlTs">احفظ</button></details>
+        <button class="btn btn-primary btn-small" id="dlTs">${CT("احفظ", "Save")}</button></details>
     </div></section>`);
     document.querySelectorAll("select[data-q]").forEach((s) => s.onchange = () => { const o = { subject: subj, year, track }; o[s.dataset.q] = s.value; location.hash = qs(o); });
     document.getElementById("dlPrint").onclick = () => window.print();
@@ -30586,7 +30668,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         ${tracks.map((t) => `<tr><td>${trName(t)}</td>${years.map((y) => `<td><input type="number" min="0" max="1000" step="5" class="dl-min" data-t="${t}" data-y="${y}" value="${minOf(subj, t, y) ?? ""}" style="width:64px"></td>`).join("")}</tr>`).join("")}
         </tbody></table></div>
         <p style="margin:10px 0">مدة الحصة الافتراضية (للحصص التي لا وقت لها في الجدول ولا جرس): <input type="number" id="dlPmin" min="10" max="120" value="${D.period_min ?? ""}" style="width:70px"> دقيقة</p>
-        <button class="btn btn-primary btn-small" id="dlSave">احفظ</button></details>
+        <button class="btn btn-primary btn-small" id="dlSave">${CT("احفظ", "Save")}</button></details>
     </div></section>`);
     const mixBox = document.getElementById("dlMix");
     if (mixBox && [1, 2, 3].includes(subj)) { const { data: MX } = await sb.rpc("dept_mix", { p_school: school });
@@ -30701,7 +30783,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <label class="small">النطاق (صفوف، مسار، فريق…) <input type="text" id="ldC" maxlength="300" value="${esc(x.scope || "")}"></label>
       <label class="small">المسؤوليات والأهداف <textarea id="ldG" rows="4" maxlength="3000">${esc(x.goals || "")}</textarea></label>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">من <input type="date" id="ldA" value="${esc(x.starts || "")}"></label><label class="small">إلى <input type="date" id="ldB" value="${esc(x.ends || "")}"></label></div>
-      </div><p style="margin-top:12px"><button class="btn btn-primary btn-small" id="ldSave">احفظ</button> <button class="btn btn-ghost btn-small" id="ldX">إلغاء</button></p>
+      </div><p style="margin-top:12px"><button class="btn btn-primary btn-small" id="ldSave">${CT("احفظ", "Save")}</button> <button class="btn btn-ghost btn-small" id="ldX">إلغاء</button></p>
       ${r ? "" : '<p class="muted small">يصل المعلمَ إشعار بالدور، ثم أضف للدور إجراءات بمواعيد ومؤشرات نجاح (أنت أو المعلم).</p>'}`;
     const k = d.querySelector("#ldK"), n = d.querySelector("#ldN");
     k.onchange = () => { const prev = LEAD_KINDS.map((z) => z[1]); if (!n.value || prev.includes(n.value)) n.value = k.value === "other" ? "" : (LEAD_KINDS.find((z) => z[0] === k.value) || [0, ""])[1]; };
@@ -30812,6 +30894,125 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       ${sec(++n, "خطط الدعم الفردية", tbl(["الفئة", "طلاب الفئة", "لهم خطة نشطة"], spByG) + `<p class="muted small">أسماء الطلاب وخططهم في تبويب «خطط الدعم»، ولا تُطبع هنا حفاظًا على خصوصيتهم.</p>`)}
       </div></section>`);
   }
+  /* ---------- يوم الزيارة (v274): ملف واحد لكل فصل يطبعه المعلم للمفتش ----------
+     خطة الدرس + ملف الفصل وفئاته + قائمة الطلاب + خطط الدعم المختصرة + آخر النتائج + تغطية المنهج */
+  async function pageVisitDay(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    if (!isStaff()) { h(`<div class="wrap loading">${CT("هذه الصفحة للمعلمين وإدارات المدارس.", "This page is for teachers and school admins.")}</div>`); return; }
+    const clsId = params.get("class"); loading();
+    const { data: c } = await sb.from("classes").select("id, name, year_group, track, subject_id, school_id, schools(name_ar)").eq("id", clsId).maybeSingle();
+    if (!c) { h(`<div class="wrap loading">${CT("الفصل غير موجود.", "Class not found.")}</div>`); return; }
+    const [{ data: cs }, { data: ct }, { data: us }, { data: tg }, sp, { data: asm }] = await Promise.all([
+      sb.from("class_students").select("student_id, profiles(id, full_name_ar, full_name_en, gender, student_groups)").eq("class_id", clsId),
+      sb.from("class_teachers").select("profiles(full_name_ar)").eq("class_id", clsId),
+      sb.from("units").select("term, sort_order, title_ar, lessons(id, code, title_ar, title_en, sort_order)").eq("year_group", c.year_group).eq("track", c.track).eq("subject_id", c.subject_id).order("term").order("sort_order"),
+      sb.from("class_lesson_taught").select("lesson_id, taught_on").eq("class_id", clsId),
+      sb.rpc("support_list", { p_school: c.school_id, p_subject: c.subject_id, p_class: clsId }),
+      sb.from("assessments").select("id, kind, term, title_ar, title_en").in("kind", ["diagnostic", "post"]).eq("year_group", c.year_group).eq("track", c.track).eq("subject_id", c.subject_id)
+    ]);
+    const S = (cs || []).map((x) => x.profiles).filter(Boolean).sort((a, b) => (a.full_name_ar || "").localeCompare(b.full_name_ar || "", "ar"));
+    const ids = S.map((x) => x.id);
+    await loadEmi(ids);
+    let AL = new Map();
+    if (ids.length) { try { const { data } = await sb.from("arabic_levels").select("student_id, start_year").in("student_id", ids); AL = new Map((data || []).map((r) => [r.student_id, r.start_year])); } catch (e) {} }
+    const L = (us || []).flatMap((u) => (u.lessons || []).sort((a, b) => a.sort_order - b.sort_order).map((l) => ({ ...l, term: u.term })));
+    const taught = new Map((tg || []).map((x) => [x.lesson_id, x.taught_on]));
+    const next = L.find((l) => !taught.has(l.id)) || L[L.length - 1];
+    const SP = new Map(((sp && sp.data) || []).map((x) => [x.id, x]));
+    // latest Hiraa test with results for this class
+    const A = asm || [];
+    let latest = null, byStu = new Map();
+    if (ids.length && A.length) {
+      const { data: att } = await sb.from("attempts").select("student_id, assessment_id, score, max_score, submitted_at").in("student_id", ids).in("assessment_id", A.map((a) => a.id)).not("submitted_at", "is", null);
+      const T = att || [];
+      const order = [...A].sort((a, b) => b.term - a.term || (b.kind === "post") - (a.kind === "post"));
+      latest = order.find((a) => T.some((t) => t.assessment_id === a.id)) || null;
+      if (latest) T.filter((t) => t.assessment_id === latest.id && t.max_score).forEach((t) => byStu.set(t.student_id, Math.round((t.score / t.max_score) * 100)));
+    }
+    const teacher = (ct || []).map((x) => x.profiles && x.profiles.full_name_ar).filter(Boolean).join(CT("، ", ", "));
+    const GRP = { gt: "G&T", pod: CT("أصحاب الهمم", "POD/SEND"), ha: CT("مرتفع التحصيل", "HA"), eal: "EAL" };
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem("hira-plan") || "{}"); } catch (e) {}
+    const opt = { lesson: params.get("lesson") || (next && next.id) || "", lang: saved.lang || (LANG === "en" ? "en" : "ar"), names: true, plan: true, prof: true, list: true, support: true, res: true, cov: true };
+    const lessonCache = {};
+    async function planHtml() {
+      if (!opt.plan || !opt.lesson) return "";
+      let pk = lessonCache[opt.lesson];
+      if (!pk) {
+        const { data: l } = await sb.from("lessons").select(`id, code, unit_id, title_ar, title_en, axis_code, book_pages, overview_ar, periods, objective_ar, objective_en,
+          units(term, title_ar, title_en, year_group, track, subject_id),
+          evidences(kind, text_ar, full_ar, full_en, translation_en, surah_no, ayah_from, ayah_to, source, hadith_grade, is_verified, sort_order),
+          lesson_identity_links(connection_ar, connection_en, identity_tags(name_ar, name_en, pillar)),
+          lesson_outcomes(learning_outcomes(id, code, statement_ar, statement_en, sort_order)),
+          success_criteria(part, statement_ar, statement_en, sort_order, solo)`).eq("id", opt.lesson).maybeSingle();
+        if (!l) return "";
+        if (!state.axes.length) { const r = await sb.from("fw_axes").select("code, name_ar, domain_id"); state.axes = r.data || []; }
+        const { data: tk } = await sb.from("assessments").select("id, title_ar, title_en, assessment_questions(question_id)").eq("kind", "lesson_quiz").eq("lesson_id", l.id).limit(1);
+        pk = lessonCache[opt.lesson] = { l, u: l.units || {}, ax: (state.axes.find((a) => a.code === l.axis_code) || {}).name_ar || "", tk: (tk || [])[0] };
+      }
+      const g = (k) => S.filter((x) => (x.student_groups || []).includes(k)).length;
+      const f = { html: true, lang: opt.lang, date: new Date().toISOString().slice(0, 10), sec: c.name, by: saved.by || state.profile.full_name_ar || "", byRole: saved.byRole || "Islamic Education Teacher", chk: saved.chk || "", chkRole: saved.chkRole || "Subject Coordinator",
+        prof: { n: S.length, m: S.filter((x) => ["M", "male"].includes(x.gender)).length, fe: S.filter((x) => ["F", "female"].includes(x.gender)).length, gt: g("gt"), pod: g("pod"), ha: g("ha"), eal: g("eal") } };
+      return renderPlan(pk.l, pk.u, pk.ax, pk.tk, f);
+    }
+    const nm = (x, i) => (opt.names ? esc(LANG === "en" && x.full_name_en ? x.full_name_en : x.full_name_ar || "—") : `${CT("طالب", "Student")} ${i + 1}`);
+    const isNN = c.track !== "native";
+    async function doc() {
+      const cnt = (f) => S.filter(f).length, gk = (k) => (x) => (x.student_groups || []).includes(k);
+      const emiKnown = EMI.known.size > 0;
+      const plans = S.map((x, i) => ({ x, i, s: SP.get(x.id) })).filter((r) => r.s && (r.s.plans || []).some((p) => p.status === "active"));
+      const vals = [...byStu.values()];
+      const sum = (arr) => (arr.length ? { n: arr.length, avg: Math.round(arr.reduce((a, b) => a + b, 0) / arr.length), p50: Math.round(arr.filter((v) => v >= 50).length / arr.length * 100), p70: Math.round(arr.filter((v) => v >= 70).length / arr.length * 100) } : null);
+      const segs = [["all", CT("الجميع", "All"), () => true], ["M", CT("الذكور", "Boys"), (x) => ["M", "male"].includes(x.gender)], ["F", CT("الإناث", "Girls"), (x) => ["F", "female"].includes(x.gender)],
+        ...(emiKnown ? [["emi", CT("المواطنون", "Emiratis"), (x) => EMI.s.has(x.id)]] : []), ["gt", "G&T", gk("gt")], ["pod", CT("أصحاب الهمم", "POD/SEND"), gk("pod")], ["ha", CT("مرتفعو التحصيل", "HA"), gk("ha")], ["eal", "EAL", gk("eal")]]
+        .map(([k, n, f]) => ({ n, g: S.filter(f), r: sum(S.filter(f).map((x) => byStu.get(x.id)).filter((v) => v != null)) })).filter((x) => x.g.length);
+      const termNow = next ? next.term : 1, inTerm = L.filter((l) => l.term === termNow), done = inTerm.filter((l) => taught.has(l.id));
+      const lastT = [...taught.entries()].sort((a, b) => (b[1] || "").localeCompare(a[1] || ""))[0];
+      const lastL = lastT ? L.find((l) => l.id === lastT[0]) : null;
+      let n = 0; const sec = (t, body) => `<section class="vd-sec"><h2>${++n}. ${t}</h2>${body}</section>`;
+      return `<div class="ev-cover"><h1>${CT("ملف يوم الزيارة", "Visit-day file")}</h1>
+          <table class="ev-meta"><tr><th>${CT("المدرسة", "School")}</th><td>${esc(c.schools ? c.schools.name_ar : "")}</td><th>${CT("الفصل", "Class")}</th><td>${esc(c.name)} · Grade ${c.year_group}</td></tr>
+          <tr><th>${CT("المادة", "Subject")}</th><td>${esc(dlSName(c.subject_id))}</td><th>${CT("المسار", "Track")}</th><td>${c.track === "native" ? CT("الناطقون بالعربية", "Arabic speakers") : CT("غير الناطقين بالعربية", "Non-Arabic speakers")}</td></tr>
+          <tr><th>${CT("المعلم", "Teacher")}</th><td>${esc(teacher || "—")}</td><th>${CT("التاريخ", "Date")}</th><td>${new Date().toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE")}</td></tr></table></div>
+        ${opt.prof ? sec(CT("ملف الفصل", "Class profile"), `<div class="kpis"><div><b>${S.length}</b><span>${CT("المسجّلون", "Registered")}</span></div><div><b>____</b><span>${CT("الحاضرون", "Present")}</span></div>
+            <div><b>${cnt((x) => ["M", "male"].includes(x.gender))} / ${cnt((x) => ["F", "female"].includes(x.gender))}</b><span>${CT("ذكور / إناث", "Boys / girls")}</span></div>
+            ${emiKnown ? `<div><b>${EMI.s.size}</b><span>${CT("مواطنون", "Emiratis")}</span></div>` : ""}
+            <div><b>${cnt(gk("pod"))}</b><span>${CT("أصحاب الهمم", "POD/SEND")}</span></div><div><b>${cnt(gk("gt"))}</b><span>G&amp;T</span></div><div><b>${cnt(gk("ha"))}</b><span>${CT("مرتفعو التحصيل", "HA")}</span></div><div><b>${cnt(gk("eal"))}</b><span>EAL</span></div></div>
+            <p class="muted small">${CT("خطط دعم نشطة", "Active support plans")}: ${plans.length}${latest ? ` · ${CT("آخر اختبار", "Latest test")}: ${esc(CT(latest.title_ar, latest.title_en || latest.title_ar))}` : ""}</p>`) : ""}
+        ${opt.list ? sec(CT("قائمة الطلاب والفئات", "Class list and groups"), `<table class="ev-t"><thead><tr><th>#</th><th>${CT("الطالب", "Student")}</th><th>${CT("الجنس", "Gender")}</th><th>${CT("الفئات", "Groups")}</th>${emiKnown ? `<th>${CT("مواطن", "Emirati")}</th>` : ""}${isNN ? `<th>${CT("بدأ العربية", "Arabic from")}</th>` : ""}<th>${CT("خطة دعم", "Support plan")}</th><th>${CT("آخر نتيجة", "Latest result")}</th></tr></thead><tbody>
+            ${S.map((x, i) => `<tr><td>${i + 1}</td><td>${nm(x, i)}</td><td>${["M", "male"].includes(x.gender) ? CT("ذكر", "M") : ["F", "female"].includes(x.gender) ? CT("أنثى", "F") : "—"}</td><td>${(x.student_groups || []).map((g) => GRP[g] || g).join(CT("، ", ", ")) || "—"}</td>
+              ${emiKnown ? `<td>${EMI.s.has(x.id) ? "✓" : ""}</td>` : ""}${isNN ? `<td>${AL.get(x.id) ? "G" + AL.get(x.id) : "—"}</td>` : ""}<td>${plans.some((p) => p.x.id === x.id) ? "✓" : ""}</td><td>${byStu.has(x.id) ? byStu.get(x.id) + "%" : "—"}</td></tr>`).join("") || `<tr><td colspan="8" class="muted">${CT("لا طلاب في الفصل", "No students in the class")}</td></tr>`}
+          </tbody></table>`) : ""}
+        ${opt.support ? sec(CT("خطط الدعم المختصرة", "Support plans in brief"), plans.length ? `<table class="ev-t"><thead><tr><th>${CT("الطالب", "Student")}</th><th>${CT("الفئة", "Group")}</th><th>${CT("الاحتياجات", "Needs")}</th><th>${CT("التكييفات في الصف", "Classroom adaptations")}</th><th>${CT("الأهداف", "Targets")}</th><th>${CT("المراجعة", "Review")}</th></tr></thead><tbody>
+            ${plans.flatMap((r) => r.s.plans.filter((p) => p.status === "active").map((p) => `<tr><td>${nm(r.x, r.i)}</td><td>${esc(CT(DL_PGRP[p.grp] || p.grp, trEN(DL_PGRP[p.grp] || p.grp)))}</td><td class="small">${esc((p.needs || "").slice(0, 160))}</td><td class="small">${esc((p.strategies || "").slice(0, 200))}</td><td class="small">${esc((p.targets || "").slice(0, 160))}</td><td dir="ltr">${esc(p.review_on || "—")}</td></tr>`)).join("")}
+          </tbody></table>` : `<p class="muted">${CT("لا خطط دعم نشطة لطلاب هذا الفصل. تُكتب من «أدواري القيادية» ← خطط دعم طلاب فصولي.", "No active support plans for this class. They are written in \"My leadership roles\" ← Support plans for my students.")}</p>`) : ""}
+        ${opt.res ? sec(CT("آخر النتائج", "Latest results"), latest && vals.length ? `<p class="muted small">${esc(CT(latest.title_ar, latest.title_en || latest.title_ar))} · ${CT("الفصل", "Term")} ${latest.term} · ${CT("أدّاه", "Taken by")} ${vals.length} ${CT("من", "of")} ${S.length}</p>
+            <table class="ev-t"><thead><tr><th>${CT("الفئة", "Group")}</th><th>${CT("العدد", "Count")}</th><th>${CT("أدّوه", "Took it")}</th><th>${CT("المتوسط", "Average")}</th><th>≥50%</th><th>≥70%</th></tr></thead><tbody>
+            ${segs.map((r) => `<tr><td>${r.n}</td><td>${r.g.length}</td>${r.r ? `<td>${r.r.n}</td><td>${r.r.avg}%</td><td>${r.r.p50}%</td><td>${r.r.p70}%</td>` : `<td colspan="4" class="muted">—</td>`}</tr>`).join("")}</tbody></table>
+            <p class="muted small no-print"><a href="#/evidence?class=${c.id}">📑 ${CT("التحليل الكامل في ملف أدلة التفتيش", "Full analysis in the inspection evidence pack")}</a></p>` : `<p class="muted">${CT("لا نتائج اختبارات لهذا الفصل بعد.", "No test results for this class yet.")}</p>`) : ""}
+        ${opt.cov ? sec(CT("تغطية المنهج", "Curriculum coverage"), `<p>${CT("الفصل الدراسي", "Term")} ${termNow}: <b>${done.length}</b> ${CT("من", "of")} ${inTerm.length} ${CT("دروس دُرّست", "lessons taught")}${lastL ? ` · ${CT("آخر درس", "Last lesson")}: ${esc(CT(lastL.title_ar, lastL.title_en || lastL.title_ar))} (<span dir="ltr">${esc(lastT[1] || "")}</span>)` : ""}${next && !taught.has(next.id) ? ` · ${CT("التالي", "Next")}: ${esc(CT(next.title_ar, next.title_en || next.title_ar))}` : ""}</p>`) : ""}
+        <div class="ev-sign"><div>${CT("توقيع المعلم", "Teacher signature")}: ____________</div><div>${CT("توقيع رئيس القسم", "HoD signature")}: ____________</div></div>
+        ${opt.plan ? `<div class="vd-plan-note no-print">📄 ${CT("خطة الدرس (صفحتان بقالب المدرسة) تُطبع بعد هذه الصفحات", "The lesson plan (two pages in the school template) prints after these pages")}: <b>${esc((() => { const l = L.find((x) => x.id === opt.lesson); return l ? CT(l.title_ar, l.title_en || l.title_ar) : "—"; })())}</b></div><div class="vd-plan">${await planHtml()}</div>` : ""}`;
+    }
+    const chk = (k, t) => `<label class="check"><input type="checkbox" data-o="${k}" ${opt[k] ? "checked" : ""}> ${t}</label>`;
+    h(`<section class="page-head no-print"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${c.id}">${CT("لوحة الفصل", "Class dashboard")}</a></div>
+        <h1>🧳 ${CT("يوم الزيارة", "Visit day")}: ${esc(c.name)}</h1>
+        <p class="muted">${CT("ما يطلبه المفتش من المعلم في ملف واحد: خطة الدرس، وملف الفصل وفئاته، وخطط الدعم المختصرة، وآخر النتائج، وتغطية المنهج. اختر الدرس ثم اطبع.", "What the inspector asks the teacher for, in one file: the lesson plan, class profile and groups, short support plans, latest results and curriculum coverage. Choose the lesson, then print.")}</p>
+        <div class="admin-filters"><div class="field"><label for="vdL">${CT("درس الزيارة", "Lesson observed")}</label><select id="vdL">${L.map((l) => `<option value="${l.id}" ${l.id === opt.lesson ? "selected" : ""}>${CT("ف", "T")}${l.term} · ${esc(CT(l.title_ar, l.title_en || l.title_ar))}${taught.has(l.id) ? " ✓" : ""}</option>`).join("")}</select></div>
+          <div class="field"><label>${CT("لغة خطة الدرس", "Lesson plan language")}</label><div class="seg"><button type="button" data-pl="en" aria-pressed="${opt.lang === "en"}">English</button><button type="button" data-pl="ar" aria-pressed="${opt.lang === "ar"}">العربية</button></div></div></div>
+        <div class="vd-opts">${chk("plan", CT("خطة الدرس", "Lesson plan"))}${chk("prof", CT("ملف الفصل", "Class profile"))}${chk("list", CT("قائمة الطلاب والفئات", "Class list and groups"))}${chk("support", CT("خطط الدعم", "Support plans"))}${chk("res", CT("آخر النتائج", "Latest results"))}${chk("cov", CT("تغطية المنهج", "Curriculum coverage"))}${chk("names", CT("أسماء الطلاب (أزلها لتظهر أرقامًا)", "Student names (untick to show numbers)"))}</div>
+        <button class="btn btn-primary" id="vdPrint">🖨️ ${CT("اطبع / احفظ PDF", "Print / save PDF")}</button></div></section>
+      <section class="section ev-doc"><div class="wrap" id="vdDoc"><p class="muted">…</p></div></section>`);
+    const box = document.getElementById("vdDoc");
+    let seq = 0;
+    const draw = async () => { const my = ++seq; const html = await doc(); if (my === seq) { box.innerHTML = html; } };
+    document.getElementById("vdL").onchange = (e) => { opt.lesson = e.target.value; draw(); };
+    document.querySelectorAll("[data-pl]").forEach((b) => b.onclick = () => { opt.lang = b.dataset.pl; document.querySelectorAll("[data-pl]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+    document.querySelectorAll("[data-o]").forEach((b) => b.onchange = () => { opt[b.dataset.o] = b.checked; draw(); });
+    document.getElementById("vdPrint").onclick = async () => { await draw(); main.classList.add("print-area", "ev-print", "vd-print"); window.print(); setTimeout(() => main.classList.remove("print-area", "ev-print", "vd-print"), 500); };
+    await draw();
+  }
+
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
     setNav("teacher");
@@ -31565,6 +31766,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "dept-lead") return pageDeptLead(params);
       if (p0 === "my-lead") return pageMyLead();
       if (p0 === "my-coverage") return pageMyCoverage(params);
+      if (p0 === "visit-day") return pageVisitDay(params);
       if (p0 === "dept-pack-book") return pageDeptPackBook(params);
       if (p0 === "survey" && parts[1]) return pageSurvey(parts[1]);
       if (p0 === "archive") return pageArchive(params);
