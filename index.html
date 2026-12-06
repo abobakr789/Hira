@@ -4410,6 +4410,9 @@ p.err { color: #a0221b; }
 .arw-t>span{font-size:1.4rem}.arw-t small{color:var(--muted)}.arw-t b{font-size:.95rem;display:grid;gap:4px;justify-items:center}.arw-t.ok{border-color:#8FD0AE;background:#F4FBF7}.arw-t.warn{border-color:#E6A09A;background:#FDF3F2}
 .arw-t .rd-week i{width:12px;height:12px;border-radius:3px}.arw-todo{background:#FFF9E8;border-radius:10px;padding:8px 12px;margin:6px 0}
 .arw-ad{display:block;text-align:center;padding:6px;border-radius:10px;background:#F7F3E6;color:#0E5A4A;font-weight:700;text-decoration:none;margin-bottom:6px}
+/* v316 لوحة العربية في البيت */
+.ahc-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.ahc-t td,.ahc-t th{text-align:center;white-space:nowrap}.ahc-t td:first-child,.ahc-t th:first-child{text-align:start}
+.ahc-t tr.idle td{background:#FFF6F5}.ahc-np{color:#A93226;font-size:.75rem}.ahc-att{border-color:#E6A09A}.ahc-leg{font-size:.85rem}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -12285,6 +12288,48 @@ window.HiraArcade = (function () {
       <div class="arw-ts">${tiles}</div><p class="arw-todo">${todo}</p>
       ${D && D.day >= -6 && D.day <= 16 ? `<a class="arw-ad" href="#/arabic-day${q}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")} · ${D.day < 1 ? CT("يبدأ 9 ديسمبر", "starts 9 Dec") : `${D.done}/10`}</a>` : ""}
       <div class="sp-acts">${!A.sub ? hpSubLink("parent") : ""}<a class="btn btn-ghost btn-small" href="#/ar-parent${q}" lang="en">🌍 Parent guide (English)</a></div></div>`;
+  }
+
+  /* ===== v316: لوحة «العربية في البيت» للمعلم (#/ar-home-class?class=) =====
+     لكل طالب هذا الأسبوع: القراءة اليومية، والإملاء، والكتابة، والخط، وإشارات مشاركة الأسرة. تُطبع دليلًا على شراكة الأسرة. لا تُظهر حالة الاشتراك. */
+  async function pageArHomeClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const cid = params.get("class"), wkp = params.get("week");
+    const { data: D, error } = await sb.rpc("ar_home_class", { p_class: cid, p_week: wkp || null });
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه اللوحة.", "Cannot open this board.")}</div></div>`); return; }
+    const R = D.rows || [], H = D.has || {}, shift = (n) => { const x = new Date(D.wk + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 7 * n); return x.toISOString().slice(0, 10); };
+    const fam = (r) => [(r.rd && r.rd.signed) > 0, r.sp && r.sp.fam, r.wr && r.wr.pseen, r.hw && r.hw.pok].filter(Boolean).length;
+    const act = (r) => (r.rd && r.rd.days) || (r.sp && r.sp.n) || (r.wr && r.wr.status !== "draft") || (r.hw && r.hw.n);
+    const nRead3 = R.filter((r) => r.rd && r.rd.days >= 3).length, nSp = R.filter((r) => r.sp && r.sp.n).length, nWr = R.filter((r) => r.wr && r.wr.status && r.wr.status !== "draft").length,
+      nHw = R.filter((r) => r.hw && r.hw.n).length, nFam = R.filter((r) => fam(r) > 0).length, noPar = R.filter((r) => !r.parent), idle = R.filter((r) => !act(r));
+    const pc = (n) => R.length ? Math.round(n / R.length * 100) + "%" : "—";
+    const cell = { rd: (r) => r.rd && r.rd.days ? `${r.rd.days} ${CT("أيام", "d")} · ${r.rd.min}′${r.rd.signed ? " ✍️" : ""}` : "—",
+      sp: (r) => !H.spell ? "·" : r.sp && r.sp.n ? `<bdi dir="ltr">${r.sp.best}/${D.spell_n}</bdi>${r.sp.fam ? " 👨‍👩‍👧" : ""}` : "—",
+      wr: (r) => !H.write ? "·" : r.wr && r.wr.status !== "draft" ? `${CT((WR_ST[r.wr.status] || WR_ST.draft)[0], (WR_ST[r.wr.status] || WR_ST.draft)[1])}${r.wr.pseen ? " 👨‍👩‍👧" : ""}` : r.wr ? CT("مسودة", "Draft") : "—",
+      hw: (r) => !H.hand ? "·" : r.hw && r.hw.n ? `${r.hw.rated ? "✔" : "📷"}${r.hw.pok ? " 👨‍👩‍👧" : ""}` : "—" };
+    const table = `<table class="sp-tbl ahc-t"><thead><tr><th>${CT("الطالب", "Student")}</th><th>📖 ${CT("القراءة", "Reading")}</th><th>✏️ ${CT("الإملاء", "Spelling")}</th><th>📝 ${CT("الكتابة", "Writing")}</th><th>🖋️ ${CT("الخط", "Handwriting")}</th><th>👨‍👩‍👧 ${CT("الأسرة", "Family")}</th></tr></thead>
+      <tbody>${R.map((r) => `<tr class="${act(r) ? "" : "idle"}"><td>${esc(r.name)}${r.parent ? "" : ` <small class="ahc-np">${CT("بلا حساب ولي أمر", "no parent account")}</small>`}</td><td>${cell.rd(r)}</td><td>${cell.sp(r)}</td><td>${cell.wr(r)}</td><td>${cell.hw(r)}</td><td>${"●".repeat(fam(r))}${"○".repeat(4 - fam(r))}</td></tr>`).join("")}</tbody></table>`;
+    const kpis = [[pc(nRead3), CT("قرأ 3 أيام فأكثر", "read 3+ days")], ...(H.spell ? [[pc(nSp), CT("تدرّب على الإملاء", "practised spelling")]] : []), ...(H.write ? [[pc(nWr), CT("سلّم الكتابة", "submitted writing")]] : []),
+      ...(H.hand ? [[pc(nHw), CT("أرسل الخط", "sent handwriting")]] : []), [pc(nFam), CT("أسرة شاركت", "families engaged")]];
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / 🏠 ${CT("العربية في البيت", "Arabic at home")}</div>
+      <h1>🏠 ${CT("العربية في البيت", "Arabic at home")}: ${esc(D.cls.name)}</h1>
+      <p class="muted">${CT("ما يفعله كل طالب في البيت هذا الأسبوع، ومشاركة أسرته. لا تُظهر هذه اللوحة حالة اشتراك أي أسرة.", "What each student does at home this week, and family involvement. Subscription status is never shown.")}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card ahc-nav"><a class="btn btn-ghost btn-small" href="#/ar-home-class?class=${cid}&week=${shift(-1)}">→ ${CT("الأسبوع السابق", "Previous")}</a><b>${esc(spWeekLbl(D.wk))}</b><a class="btn btn-ghost btn-small" href="#/ar-home-class?class=${cid}&week=${shift(1)}">${CT("الأسبوع التالي", "Next")} ←</a><button class="btn btn-dawn btn-small" id="ahcPr">🖨️ ${CT("اطبع لملف الأدلة", "Print for evidence")}</button></div>
+      <div class="wkp-card"><div class="kpis">${kpis.map((k) => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
+        ${!H.spell || !H.write || !H.hand ? `<p class="muted">${CT("لم تُضف هذا الأسبوع:", "Not set this week:")} ${[!H.spell && `<a href="#/spell-class?class=${cid}">✏️ ${CT("الإملاء", "spelling")}</a>`, !H.write && `<a href="#/write-class?class=${cid}">📝 ${CT("الكتابة", "writing")}</a>`, !H.hand && `<a href="#/hand-class?class=${cid}">🖋️ ${CT("الخط", "handwriting")}</a>`].filter(Boolean).join(" · ")}</p>` : ""}</div>
+      ${idle.length || noPar.length ? `<div class="wkp-card ahc-att"><h2>🔔 ${CT("يحتاج متابعة", "Needs follow-up")}</h2>
+        ${idle.length ? `<p><b>${CT(`لا نشاط في البيت هذا الأسبوع (${idle.length})`, `No home activity (${idle.length})`)}:</b> ${idle.map((r) => esc(r.name)).join("، ")}</p>` : ""}
+        ${noPar.length ? `<p><b>${CT(`أسر لم تُنشئ حساب ولي أمر (${noPar.length})`, `No parent account (${noPar.length})`)}:</b> ${noPar.map((r) => esc(r.name)).join("، ")}. <a href="#/class/${cid}">${CT("أرسل رموز الربط من صفحة الفصل", "Send link codes from the class page")}</a></p>` : ""}</div>` : ""}
+      <div class="wkp-card"><div class="ad-tw">${table}</div><p class="muted ahc-leg">✍️ ${CT("وقّع ولي الأمر القراءة", "parent signed reading")} · 👨‍👩‍👧 ${CT("شاركت الأسرة", "family involved")} · ● ${CT("إشارة مشاركة من الأسرة (من 4)", "family signal (of 4)")} · · ${CT("لا مهمة هذا الأسبوع", "no task this week")}</p></div>
+      </div></section>`);
+    document.getElementById("ahcPr").onclick = () => { const w = window.open("", "_blank"); if (!w) return;
+      w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>شراكة الأسرة في تعلّم العربية</title><style>body{font-family:'Noto Naskh Arabic',Tahoma,sans-serif;padding:16px;font-size:13px}h1{font-size:18px;margin:0}p{margin:4px 0}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:center}td:first-child,th:first-child{text-align:right}.ahc-np{color:#a00;font-size:10px}.k{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.k div{border:1px solid #ccc;border-radius:6px;padding:4px 10px}@media print{button{display:none}}</style></head><body>
+        <h1>شراكة الأسرة في تعلّم العربية: ${esc(D.cls.name)}</h1><p>الأسبوع: ${esc(spWeekLbl(D.wk))} · عدد الطلاب: ${R.length} · المصدر: منصة حراء (hiraa.ae)</p>
+        <div class="k">${kpis.map((k) => `<div><b>${k[0]}</b> ${k[1]}</div>`).join("")}</div>${table}
+        <p>✍️ وقّع ولي الأمر القراءة · 👨‍👩‍👧 شاركت الأسرة · ● إشارة مشاركة من الأسرة (من 4)</p><button onclick="print()">طباعة</button></body></html>`); w.document.close(); };
   }
 
   function fcRun(l, cards0, en) {
@@ -20610,7 +20655,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 1 ? ` <a class="btn btn-ghost btn-small" href="#/home-steps-class?class=${cls.id}">🏡 ${CT("خطوات البيت", "Home steps")}</a>` : ""}${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a> <a class="btn btn-ghost btn-small" href="#/hand-class?class=${cls.id}">🖋️ ${CT("كرّاسة الخط", "Handwriting")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 1 ? ` <a class="btn btn-ghost btn-small" href="#/home-steps-class?class=${cls.id}">🏡 ${CT("خطوات البيت", "Home steps")}</a>` : ""}${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a> <a class="btn btn-ghost btn-small" href="#/write-class?class=${cls.id}">📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</a> <a class="btn btn-ghost btn-small" href="#/hand-class?class=${cls.id}">🖋️ ${CT("كرّاسة الخط", "Handwriting")}</a> <a class="btn btn-dawn btn-small" href="#/ar-home-class?class=${cls.id}">🏠 ${CT("العربية في البيت", "Arabic at home")}</a>${adWindow() ? ` <a class="btn btn-dawn btn-small" href="#/arabic-day-class?class=${cls.id}">ض ${CT("أسبوع لغة الضاد", "Arabic Language Week")}</a>` : ""}` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -29095,14 +29140,16 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     /* ===== المصحف الكامل (#/mushaf): مصحف المدينة (طبعة 1421هـ) بخطوط مجمع الملك فهد لكل صفحة (QCF V2)، فتطابق الصفحةُ المطبوعَ
        رسمًا وسطرًا، مع تلاوة الطنيجي وتظليل الآية والكلمة، والانتقال التلقائي إلى الصفحة التالية. البيانات في art/qcf/:
        index.json (الجزء والحزب لكل صفحة، وأول صفحة لكل سورة)، وl/N.json أسطر الصفحة: [سورة، آية، أول كلمة، "رموز|…"]
-       (* قبل رمز نهاية الآية) أو "H<سورة>" ترويسة أو "B" بسملة، وf/pN.woff2 خط الصفحة، وsura_names.woff2 أسماء السور ===== */
+       (* قبل رمز نهاية الآية) أو "H<سورة>" ترويسة أو "B" بسملة. خط كل صفحة pN.woff2 وأسماء السور في مخزن Supabase العام qcf ===== */
     const QC = new URL("art/qcf/", document.baseURI).href;
+    /* الخطوط (نحو 98 MB) خارج الموقع: في المخزن العام qcf في Supabase (p1…p604.woff2 وsura_names.woff2) */
+    const QF = "https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/qcf/";
     let pPG = null; const getPG = () => pPG || (pPG = getJ(QC + "index.json").catch((e) => { pPG = null; throw e; }));
     const QL = {}; const qLines = (p) => QL[p] || (QL[p] = getJ(QC + "l/" + p + ".json").catch((e) => { delete QL[p]; throw e; }));
     /* خط الصفحة (0 = أسماء السور): يُحمَّل مرة واحدة لكل مستند */
     function qFont(d, p) {
       const F = d._qcf || (d._qcf = {}); if (F[p]) return F[p];
-      const nm = p ? "qcf-p" + p : "qcf-sn", u = QC + (p ? "f/p" + p + ".woff2" : "sura_names.woff2");
+      const nm = p ? "qcf-p" + p : "qcf-sn", u = QF + (p ? "p" + p + ".woff2" : "sura_names.woff2");
       const v = d.defaultView; if (!v.FontFace) return (F[p] = Promise.reject(new Error("FontFace")));
       return (F[p] = new v.FontFace(nm, `url("${u}") format("woff2")`, { display: "block" }).load().then((f) => { d.fonts.add(f); return f; }).catch((e) => { delete F[p]; throw e; }));
     }
@@ -33792,6 +33839,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "write-class") return pageWriteClass(params);
       if (p0 === "hand") return pageHand(params);
       if (p0 === "hand-class") return pageHandClass(params);
+      if (p0 === "ar-home-class") return pageArHomeClass(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
