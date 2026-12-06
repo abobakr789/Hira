@@ -29274,7 +29274,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية", "Next page")}" ${p >= 604 ? "disabled" : ""}>‹</button>
           <div class="mf-sheet" dir="rtl"><div class="mf-page">${html}</div></div>
           <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>
-          <p class="mf-tip">${T("اضغط على أي آية لتبدأ التلاوة منها · اسحب الصفحة أو استعمل الأسهم للتنقّل", "Tap any ayah to start reciting from it · swipe or use the arrows to turn the page")}</p>`;
+          <p class="mf-tip">${T("اضغط على أي آية لتسمعها · اسحب الصفحة للتقليب", "Tap an ayah to hear it · swipe to turn the page")}</p>`;
         const page = root.querySelector(".mf-page");
         /* الكلمات: كل كلمة في خط المجمع لها رقمها في توقيت التلاوة (ترقيم quran.com نفسه) */
         const at = {}; list.forEach((k, i) => (at[k[0] + ":" + k[1]] = i));
@@ -29349,7 +29349,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mf-n{color:inherit}
 .mf-ay.mf-now,.mf-n.mf-now{background:rgba(242,201,76,.32);box-shadow:0 0 0 .08em rgba(242,201,76,.32)}
 .mf-pn{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#2E6B45;margin-top:6px}
-.mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#5B7A66;margin:8px 0 0}
+.mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#5B7A66;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .til-bar.mf-bar::-webkit-scrollbar{display:none}
 .til-bar.mf-bar .til-prev,.til-bar.mf-bar .til-next{padding-inline:.65em;font-weight:700}
