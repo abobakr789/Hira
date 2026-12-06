@@ -3949,6 +3949,29 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 @media print{.sf-std textarea,.sf-std select{display:none}}
 .dl-tabs{display:flex;flex-wrap:wrap;gap:2px 6px;position:relative;z-index:1}.dl-tabs .term-tab{white-space:nowrap;padding:8px 10px;font-size:.92rem}
 
+/* v252 — صورة صفحة كتاب حراء، ومحرّر الكتاب */
+.rd-art.rd-img{letter-spacing:0}
+.rd-art.rd-img img{display:block;margin:0 auto;max-width:min(100%,420px);max-height:260px;border-radius:14px;object-fit:contain}
+.rde{display:grid;gap:14px}
+.rde-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rde-head h3{margin:0}
+.rde-note{background:#FFF8EC;border:1px solid #F1D9A6;border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.9}
+.rde-note b{color:var(--hira)}
+.rde-card{background:var(--card,#fff);border:1px solid var(--line,#E3E8EF);border-radius:14px;padding:14px;display:grid;gap:10px}
+.rde-card label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.rde-card input:not([type=radio]):not([type=file]),.rde-card textarea{font:inherit;width:100%;box-sizing:border-box;border:1px solid var(--line,#D5DCE6);border-radius:10px;padding:8px 10px;background:var(--paper,#fff);color:inherit}
+.rde-card textarea{line-height:1.9;resize:vertical}
+.rde-pn{font-weight:800;color:var(--hira)}
+.rde-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rde-art{width:110px}
+.rde-img{display:flex;align-items:center;gap:8px}.rde-img img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line,#E3E8EF)}
+.rde-aud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}.rde-aud audio{height:34px;max-width:260px}
+.rde-al{font-weight:600}.rde-st{font-size:.85rem}
+.rde-w{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.rde-q{display:grid;gap:6px;padding:8px 0;border-top:1px dashed var(--line,#E3E8EF)}.rde-q:first-of-type{border-top:0}
+.rde-o{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;font-weight:400!important}
+.rde-save{position:sticky;bottom:10px;display:flex;justify-content:flex-end;align-items:center;gap:12px;background:var(--bg,#fff);padding:10px;border-radius:12px;box-shadow:0 6px 20px -10px rgba(16,42,76,.35)}
+.rde-msg{font-weight:600}
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -8936,6 +8959,7 @@ window.HiraArcade = (function () {
   // ===== كتاب حراء: a short Hiraa-written book per lesson — the student reads it page by page, then answers 5 questions; the teacher sees who read and how they did =====
   // صوت كتاب حراء: الملفات في مخزن reader-audio، ومفاتيحها title وp1..pN وwords
   const rdSndBase = () => ((window.HIRAA_CONFIG && window.HIRAA_CONFIG.supabaseUrl) || "") + "/storage/v1/object/public/reader-audio/";
+  const rdImgUrl = (f) => ((window.HIRAA_CONFIG && window.HIRAA_CONFIG.supabaseUrl) || "") + "/storage/v1/object/public/reader-images/" + String(f).split("/").map(encodeURIComponent).join("/");
   const rdSndSrc = (R, key) => { const f = R && R.audio && R.audio[key]; if (!f) return null; return /^https?:/i.test(f) ? f : rdSndBase() + String(f).split("/").map(encodeURIComponent).join("/"); };
   const rdSndAuto = () => { try { return localStorage.getItem("rdSndAuto") !== "0"; } catch (e) { return true; } };
   const rdSndSetAuto = (v) => { try { localStorage.setItem("rdSndAuto", v ? "1" : "0"); } catch (e) {} };
@@ -8971,7 +8995,7 @@ window.HiraArcade = (function () {
     const flush = (force) => { if (!opt.save) return; const s = Math.round((Date.now() - t0) / 1000); if (!force && seen <= sent && s < 5) return; t0 = Date.now(); sent = seen; opt.save(seen, all, s); };
     const pageHtml = () => {
       if (i < pages.length) { const p = pages[i] || {};
-        return `<div class="rd-art" aria-hidden="true">${esc(p.art || "")}</div><div class="rd-txt">${String(p.t || "").split(/\n+/).filter(Boolean).map((x) => `<p>${bkHL(esc(x))}</p>`).join("")}</div>`; }
+        return `${p.img ? `<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>` : `<div class="rd-art" aria-hidden="true">${esc(p.art || "")}</div>`}<div class="rd-txt">${String(p.t || "").split(/\n+/).filter(Boolean).map((x) => `<p>${bkHL(esc(x))}</p>`).join("")}</div>`; }
       return `<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ", "Words from the book")}</h3><div class="rd-words">${words.map((w) => `<div><b>${esc(w[0])}</b><span>${esc(w[1] || "")}</span></div>`).join("")}</div>`;
     };
     const draw = () => {
@@ -9021,6 +9045,96 @@ window.HiraArcade = (function () {
     if (pick.length < 1) { box.innerHTML = `<div class="empty"><strong>${T2("لا تُوجَدُ أَسْئِلَةٌ لِهذا الْكِتابِ بَعْدُ", "No questions for this book yet")}</strong></div>`; return; }
     draw();
   }
+  // v252 — تعديل «كتاب حراء» للمشرف ومحرّر المحتوى: النص والعنوان والكلمات والأسئلة، وصورة لكل صفحة، وتسجيل لكل صفحة.
+  // الحفظ عبر reader_edit وreader_audio_set (تتحقّق على الخادم وتسجّل كل تعديل قبله وبعده). لا يتغيّر عدد الصفحات ولا الكلمات ولا الأسئلة.
+  function rdEdit(box, l, R0, back) {
+    const R = JSON.parse(JSON.stringify(R0)); R.audio = R.audio || {};
+    const tagN = (pages) => pages.reduce((n, p) => n + ((String(p.t || "").match(/\[\[[^\]]+\]\]/g)) || []).length, 0);
+    const tags0 = tagN(R.pages || []);
+    const ERR = { not_allowed: "لا تملك صلاحية التعديل، أو انتهت مدتها.", bad_title: "العنوان من حرفين إلى 120 حرفًا.", bad_cover: "رموز الغلاف طويلة.", pages_count: "لا يتغيّر عدد الصفحات.", words_count: "لا يتغيّر عدد الكلمات.", questions_count: "لا يتغيّر عدد الأسئلة.",
+      bad_page: "نص الصفحة فارغ أو طويل جدًّا: الصفحة", bad_art: "رمز الصفحة طويل: الصفحة", bad_img: "اسم الصورة غير صحيح: الصفحة", img_missing: "الصورة لم تُرفع: الصفحة", bad_word: "كلمة فارغة أو معنى طويل: الكلمة", bad_question: "سؤال ناقص (السؤال والخيارات الثلاثة والإجابة): السؤال",
+      tags_count: "عدد الكلمات المعلَّمة بـ [[ ]] في الصفحات يجب أن يبقى كما هو", bad_key: "مفتاح التسجيل غير صحيح.", bad_file: "اسم الملف غير صحيح.", file_missing: "الملف لم يُرفع." };
+    const errText = (m) => { const k = String(m || "").split(" ")[0]; const rest = String(m || "").slice(k.length).trim(); return ERR[k] ? ERR[k] + (rest ? " " + rest : "") : String(m || "خطأ غير معروف"); };
+    const audRow = (key, label) => `<div class="rde-aud" data-key="${key}"><span class="rde-al">🎙️ ${label}</span>
+      <span class="rde-ap">${R.audio[key] ? `<audio controls preload="none" src="${rdSndSrc(R, key)}"></audio>` : `<em class="muted">لا تسجيل</em>`}</span>
+      <label class="btn btn-ghost btn-small">⬆️ ${R.audio[key] ? "استبدال" : "رفع"} التسجيل<input type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" hidden data-aud="${key}"></label><span class="rde-st"></span></div>`;
+    const imgBox = (i) => { const p = R.pages[i]; return p.img ? `<img src="${rdImgUrl(p.img)}" alt=""><button type="button" class="btn btn-ghost btn-small" data-noimg="${i}">✖ إزالة الصورة</button>` : `<span class="muted">لا صورة: يظهر الرمز</span>`; };
+    const draw = () => {
+      box.innerHTML = `<div class="rde">
+        <div class="rde-head"><h3>✏️ تعديل كتاب حراء: ${esc(l.code)}</h3><button class="btn btn-ghost btn-small" id="rdeBack">→ رجوع دون حفظ</button></div>
+        <div class="rde-note">
+          <b>قبل التعديل:</b> النص من تأليف حراء ونثرٌ لا شعر، ولا يُنقل من الكتاب الوزاري، ولا تُكتب سيرة أو رقم بلا مصدر موثّق.
+          <b>الصور:</b> لا صور للأنبياء ولا للصحابة إطلاقًا، ولا صور أشخاص حقيقيين، ولا شعارات منقولة. PNG أو JPG أو WebP حتى 2 ميغا.
+          <b>التسجيلات:</b> MP3 أو M4A حتى 10 ميغا، تُحفظ فور رفعها. لا تُرفع تلاوة قرآن.
+          الكلمات المعلَّمة <code>[[كلمة]]</code> في الصفحات تبقى بالعدد نفسه (${tags0}). كل تعديل مسجّل ويمكن التراجع عنه.</div>
+        <div class="rde-card"><label>العنوان<input id="rdeTitle" maxlength="120" value="${esc(R.title || "")}"></label>
+          <label>رموز الغلاف<input id="rdeCover" maxlength="24" value="${esc(R.cover || "")}"></label>${audRow("title", "تسجيل العنوان")}</div>
+        ${(R.pages || []).map((p, i) => `<div class="rde-card"><div class="rde-pn">الصفحة ${i + 1}</div>
+          <div class="rde-row"><label class="rde-art">الرمز<input data-art="${i}" maxlength="16" value="${esc(p.art || "")}"></label>
+            <div class="rde-img" id="rdeImg${i}">${imgBox(i)}</div>
+            <label class="btn btn-ghost btn-small">🖼️ ${p.img ? "استبدال" : "إضافة"} صورة<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-img="${i}"></label><span class="rde-st" id="rdeImgSt${i}"></span></div>
+          <textarea data-t="${i}" rows="${Math.min(10, Math.max(3, String(p.t || "").split("\n").length + 1))}">${esc(p.t || "")}</textarea>
+          ${audRow("p" + (i + 1), "تسجيل الصفحة " + (i + 1))}</div>`).join("")}
+        <div class="rde-card"><div class="rde-pn">كلمات الكتاب</div>${(R.words || []).map((w, i) => `<div class="rde-w"><input data-w="${i}" maxlength="40" value="${esc(w[0] || "")}"><input data-m="${i}" maxlength="300" value="${esc(w[1] || "")}"></div>`).join("")}${audRow("words", "تسجيل صفحة الكلمات")}</div>
+        <div class="rde-card"><div class="rde-pn">الأسئلة (اختر الإجابة الصحيحة بالدائرة)</div>${(R.questions || []).map((q, i) => `<div class="rde-q"><input data-q="${i}" maxlength="400" value="${esc(q.q || "")}">
+          ${[0, 1, 2].map((k) => `<label class="rde-o"><input type="radio" name="rdeA${i}" value="${k}" ${Number(q.a) === k ? "checked" : ""}><input data-o="${i}-${k}" maxlength="200" value="${esc((q.o || [])[k] || "")}"></label>`).join("")}</div>`).join("")}</div>
+        <div class="rde-save"><span id="rdeMsg" class="rde-msg"></span><button class="btn btn-primary" id="rdeSave">💾 حفظ التعديلات</button></div></div>`;
+      wire();
+    };
+    const collect = () => {
+      const v = (sel) => (box.querySelector(sel) || {}).value || "";
+      (R.pages || []).forEach((p, i) => { p.t = v(`[data-t="${i}"]`); p.art = v(`[data-art="${i}"]`); });
+      R.title = v("#rdeTitle"); R.cover = v("#rdeCover");
+      R.words = (R.words || []).map((w, i) => [v(`[data-w="${i}"]`).trim(), v(`[data-m="${i}"]`).trim()]);
+      R.questions = (R.questions || []).map((q, i) => { const c = box.querySelector(`input[name="rdeA${i}"]:checked`);
+        return { q: v(`[data-q="${i}"]`).trim(), o: [0, 1, 2].map((k) => v(`[data-o="${i}-${k}"]`).trim()), a: c ? Number(c.value) : 0 }; });
+    };
+    const wire = () => {
+      box.querySelector("#rdeBack").onclick = () => back();
+      box.querySelectorAll("[data-noimg]").forEach((b) => b.onclick = () => { const i = +b.dataset.noimg; delete R.pages[i].img; box.querySelector("#rdeImg" + i).innerHTML = imgBox(i); wireImg(); });
+      wireImg();
+      box.querySelectorAll("[data-img]").forEach((inp) => inp.onchange = async () => {
+        const f = inp.files[0], i = +inp.dataset.img, st = box.querySelector("#rdeImgSt" + i); if (!f) return;
+        const ext = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" }[f.type];
+        if (!ext) { st.textContent = "⚠️ الصورة PNG أو JPG أو WebP فقط."; return; }
+        if (f.size > 2 * 1024 * 1024) { st.textContent = "⚠️ الصورة أكبر من 2 ميغا."; return; }
+        st.textContent = "⏳ جارٍ الرفع…";
+        const name = `${l.code}/p${i + 1}-${Date.now()}.${ext}`;
+        const { error } = await sb.storage.from("reader-images").upload(name, f, { contentType: f.type, upsert: false });
+        if (error) { st.textContent = "⚠️ " + error.message; return; }
+        collect(); R.pages[i].img = name; box.querySelector("#rdeImg" + i).innerHTML = imgBox(i); wireImg();
+        st.textContent = "✓ رُفعت. اضغط «حفظ التعديلات» لتظهر في الكتاب.";
+      });
+      box.querySelectorAll("[data-aud]").forEach((inp) => inp.onchange = async () => {
+        const f = inp.files[0], key = inp.dataset.aud, row = inp.closest(".rde-aud"), st = row.querySelector(".rde-st"); if (!f) return;
+        const ext = /\.m4a$/i.test(f.name) || /mp4|m4a/.test(f.type) ? "m4a" : /\.mp3$/i.test(f.name) || f.type === "audio/mpeg" ? "mp3" : "";
+        if (!ext) { st.textContent = "⚠️ التسجيل MP3 أو M4A فقط."; return; }
+        if (f.size > 10 * 1024 * 1024) { st.textContent = "⚠️ التسجيل أكبر من 10 ميغا."; return; }
+        st.textContent = "⏳ جارٍ الرفع…";
+        const name = `${l.code}-${key}-e${Date.now()}.${ext}`;
+        const up = await sb.storage.from("reader-audio").upload(name, f, { contentType: ext === "mp3" ? "audio/mpeg" : "audio/mp4", upsert: false });
+        if (up.error) { st.textContent = "⚠️ " + up.error.message; return; }
+        const { error } = await sb.rpc("reader_audio_set", { p_lesson: l.id, p_key: key, p_file: name });
+        if (error) { st.textContent = "⚠️ " + errText(error.message); return; }
+        R.audio[key] = name; R0.audio = Object.assign({}, R0.audio || {}, { [key]: name });
+        row.querySelector(".rde-ap").innerHTML = `<audio controls preload="none" src="${rdSndSrc(R, key)}"></audio>`;
+        st.textContent = "✓ رُفع وحُفظ.";
+      });
+      box.querySelector("#rdeSave").onclick = async () => {
+        collect(); const msg = box.querySelector("#rdeMsg"), n = tagN(R.pages);
+        if (n !== tags0) { msg.textContent = `⚠️ ${ERR.tags_count}: كان ${tags0} وصار ${n}.`; return; }
+        const b = box.querySelector("#rdeSave"); b.disabled = true; msg.textContent = "⏳ جارٍ الحفظ…";
+        const { error } = await sb.rpc("reader_edit", { p_lesson: l.id, p_title: R.title, p_cover: R.cover, p_pages: R.pages.map((p) => ({ t: p.t, art: p.art || "", img: p.img || null })), p_words: R.words, p_questions: R.questions });
+        b.disabled = false;
+        if (error) { msg.textContent = "⚠️ " + errText(error.message); return; }
+        const { data } = await sb.from("lesson_readers").select("*").eq("lesson_id", l.id).maybeSingle();
+        if (data) Object.keys(data).forEach((k) => { R0[k] = data[k]; });
+        toast("حُفظ الكتاب ✓"); back();
+      };
+    };
+    const wireImg = () => box.querySelectorAll("[data-noimg]").forEach((b) => b.onclick = () => { collect(); const i = +b.dataset.noimg; delete R.pages[i].img; box.querySelector("#rdeImg" + i).innerHTML = imgBox(i); wireImg(); });
+    draw();
+  }
   async function readerRun(box, l, u, R, en) {
     const T2 = (a, b) => (en ? b : a);
     if (!R) { box.innerHTML = `<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد", "No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.", "A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`; return; }
@@ -9050,9 +9164,10 @@ window.HiraArcade = (function () {
     // staff: preview + class report
     const preview = () => rdBook(box, R, en, { back: staff, done: () => rdQuiz(box, R, en, { submit: false, back: staff, reread: preview }) });
     const staff = async () => {
-      box.innerHTML = `<div class="rd-wrap">${cover(`<div class="rd-nav"><button class="btn btn-primary" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة", "Preview the book and questions")}</button></div>`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…", "Loading…")}</div></div></div>`;
+      box.innerHTML = `<div class="rd-wrap">${cover(`<div class="rd-nav"><button class="btn btn-primary" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة", "Preview the book and questions")}</button>${isSuper() || isEditor() ? `<button class="btn btn-ghost" id="rdEd">✏️ تعديل الكتاب والصور والتسجيلات</button>` : ""}</div>`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…", "Loading…")}</div></div></div>`;
       coverSnd();
       box.querySelector("#rdPv").onclick = preview;
+      const ed = box.querySelector("#rdEd"); if (ed) ed.onclick = () => rdEdit(box, l, R, staff);
       const rep = box.querySelector("#rdRep");
       if (!isStaff() || !state.session) { rep.innerHTML = ""; return; }
       const { data: tc } = await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id", state.session.user.id);
@@ -10935,7 +11050,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   }
   document.addEventListener("click", (e) => { const b = e.target.closest(".ie-deck-open"); if (b) openIeDeck(b.dataset.src, b.dataset.vid); });
   // ===== رحلة القنديل: مصادر الطالب في البيت (صفحة مستقلة لكل درس، تُحفظ نتائجها ويراها المعلم) =====
-  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
+  const JOURNEYS = new Set([...Array.from({ length: 16 }, (_, i) => "AR-Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y3-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 16], ["T3", 16]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y4-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 24], ["T2", 17], ["T3", 17]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y5-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...Array.from({ length: 12 }, (_, i) => "Y1-N-T1-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 11 }, (_, i) => "Y1-N-T2-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 9 }, (_, i) => "Y1-N-T3-L" + String(i + 1).padStart(2, "0")), ...Array.from({ length: 10 }, (_, i) => "Y2-N-T1-L" + String(i + 1).padStart(2, "0")), "Y5-N-T1-L02", "Y9-N-T1-L08", "Y5-N-T1-L01", "Y6-N-T1-L10", ...[["T1", 25], ["T2", 28], ["T3", 20]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y6-N-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y7-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ...[["T1", 10], ["T2", 6], ["T3", 6]].flatMap(([t, n]) => Array.from({ length: n }, (_, i) => "AR-Y8-NN-" + t + "-L" + String(i + 1).padStart(2, "0"))), ..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "), ..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")]);
   const JR_TOTAL = 9;
   const journeySrc = (code) => (/^AR-/.test(code) ? "resources/ar/" + code : "resources/ie/IE-" + code) + "/student-journey.html?embed=1&v=20261126";
   const jrSum = (j) => { j = j || {}; const f = j.first || {}, fk = Object.keys(f);
@@ -27678,7 +27793,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     1: { native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 }, non_native: { 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120, 10: 120 } },
     3: { native: { 2: 60, 3: 60, 4: 60, 5: 60, 6: 60, 7: 60, 8: 60, 9: 60, 10: 60, 11: 60, 12: 60 } }
   };
-  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"], ["data", "📈", "الدرجات مقابل المعيار"], ["walks", "🚶", "الجولات وفحص الأعمال"], ["moder", "⚖️", "معايرة التصحيح"], ["survey", "🗳️", "الاستبيانات"], ["sef", "🪞", "التقييم الذاتي وخطة التطوير"], ["pack", "🧳", "حقيبة التفتيش"]];
+  const DL_TABS = [["time", "⏱️", "الزمن الأسبوعي"], ["curr", "🗺️", "خريطة المنهج والتغطية"], ["roles", "🎖️", "الأدوار القيادية"], ["data", "📈", "الدرجات مقابل المعيار"], ["walks", "🚶", "الجولات وفحص الأعمال"], ["moder", "⚖️", "معايرة التصحيح"], ["survey", "🗳️", "الاستبيانات"], ["sef", "🪞", "التقييم الذاتي وخطة التطوير"], ["staff", "🎓", "التطوير المهني والموافقات"], ["nid", "🇦🇪", "الهوية الوطنية"], ["support", "🤝", "خطط الدعم"], ["pack", "🧳", "حقيبة التفتيش"]];
   async function pageDeptLead(params) {
     setNav("manage");
     if (!state.session) { location.hash = "#/login"; return; }
@@ -27697,6 +27812,9 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     if (tab === "moder") return dlModer(params, school, head, qs);
     if (tab === "survey") return dlSurveys(params, school, head, qs);
     if (tab === "sef") return dlSef(params, school, head, qs);
+    if (tab === "staff") return dlStaff(params, school, head, qs);
+    if (tab === "nid") return dlNid(params, school, head, qs);
+    if (tab === "support") return dlSupport(params, school, head, qs);
     if (tab === "roles") { h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`); return leadRender(document.getElementById("leadBox"), school, true); }
     return dlTime(params, school, head, qs);
   }
@@ -27744,11 +27862,11 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     ["roles", "توزيع الأدوار القيادية ومتابعتها", (P) => P.roles > 0, (P) => `الأدوار النشطة: ${P.roles}`, "tab:roles"],
     ["walks", "جولات تعلّم وفحص أعمال الطلاب", (P) => P.walks > 0 && P.scrutiny > 0, (P) => `جولات التعلّم في 120 يومًا: ${P.walks} · فحوص الأعمال: ${P.scrutiny}`, "tab:walks"],
     ["survey", "آراء الطلاب وأولياء الأمور والمعلمين", (P) => P.surveys > 0, (P) => `استبيانات لها 5 إجابات فأكثر: ${P.surveys}`, "tab:survey"],
-    ["incl", "خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية", null, (P) => `طلاب مصنّفون في فئات الدعم على المنصة: ${P.groups}`, ""],
+    ["incl", "خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية", (P) => P.plans > 0, (P) => `طلاب مصنّفون في فئات الدعم: ${P.groups} · خطط نشطة: ${P.plans || 0}`, "tab:support"],
     ["sef", "قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)", (P) => P.sef >= 6 && P.sdp > 0, (P) => `معايير لها حكم: ${P.sef || 0} من 6 · أهداف خطة التطوير: ${P.sdp || 0}`, "tab:sef"],
-    ["pd", "خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد", null, null, ""],
-    ["lic", "موافقات تدريس المعلمين (KHDA أو ADEK أو الوزارة)", null, null, ""],
-    ["nid", "أنشطة الهوية الوطنية واللغة العربية مع الصور والأثر", null, null, ""],
+    ["pd", "خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد", (P) => P.pd > 0, (P) => `أنشطة تطوير مهني في 12 شهرًا: ${P.pd || 0}`, "tab:staff"],
+    ["lic", "موافقات تدريس المعلمين من الجهة المنظمة", (P) => P.teachers > 0 && P.lic_n >= P.teachers, (P) => `معلمون بموافقة سارية: ${P.lic_n || 0} من ${P.teachers}${P.lic_soon ? ` · تنتهي خلال 60 يومًا: ${P.lic_soon}` : ""}`, "tab:staff"],
+    ["nid", "أنشطة الهوية الوطنية واللغة العربية مع الصور والأثر", (P) => P.acts > 0, (P) => `أنشطة مسجّلة في 12 شهرًا: ${P.acts || 0}`, "tab:nid"],
     ["books", "سجل الكتب وأدلة المعلم المعتمدة، ورصد الدرجات في الأنظمة الرسمية", null, null, ""]];
   async function dlPack(params, school, head, qs) {
     const { subs, subj } = dlSubjPick(params);
@@ -27761,7 +27879,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">
       ${dlChips(subs, subj, qs)}
       <h2 style="margin:0 0 6px">🧳 حقيبة التفتيش: ${esc(dlSName(subj))}</h2>
-      <p class="muted" style="margin:0 0 12px">الأدلة التي يطلبها المفتشون من القسم. ما تعرفه المنصة يُحسب تلقائيًّا، وما هو خارجها تؤكده أنت وتكتب مكانه. في دبي قد يأتي الإخطار قبل الزيارة بـ24 ساعة فقط، فاجعل الحقيبة مكتملة طوال العام.</p>
+      <p class="muted" style="margin:0 0 8px">الأدلة التي يطلبها المفتشون من القسم. ما تعرفه المنصة يُحسب تلقائيًّا، وما هو خارجها تؤكده أنت وتكتب مكانه. ${({ khda: "في دبي قد يأتي الإخطار قبل الزيارة بـ24 ساعة فقط، فاجعل الحقيبة مكتملة طوال العام.", adek: "في أبوظبي يقيس «ارتقاء» الإطار الموحّد، وتُطلب أدلة القسم أيضًا في علامة الهوية الوطنية والتقييم الذاتي على SIMS.", spea: "في الشارقة يقيس برنامج «إتقان» الإطار الموحّد، ويطابق المفتشون البيانات الداخلية بما يرونه في الدروس.", moe: "زيارات الامتثال في مدارس الوزارة غير معلنة غالبًا، فاجعل الحقيبة مكتملة طوال العام.", rak: "زيارات الامتثال في رأس الخيمة غير معلنة غالبًا، ويُطلب إنجاز الخطة التصحيحية سريعًا." })[P.regulator] || "اجعل الحقيبة مكتملة طوال العام، فبعض الزيارات بإخطار قصير."}</p>
+      <p style="margin:0 0 12px">الجهة المنظمة للمدرسة: ${isSchoolAdmin() ? `<select id="dlReg" class="no-print"><option value="">— اختر —</option>${["adek", "khda", "spea", "moe", "rak"].map((k) => `<option value="${k}" ${P.regulator === k ? "selected" : ""}>${esc(DL_REG[k])}</option>`).join("")}</select><span class="print-only">${esc(DL_REG[P.regulator] || "—")}</span>` : `<b>${esc(DL_REG[P.regulator] || "لم تحدّدها إدارة المدرسة بعد")}</b>`}</p>
       <div class="kpis"><div><b>${pct}%</b><span>اكتمال الحقيبة</span></div><div><b>${items.filter((x) => x.ok).length} من ${items.length}</b><span>بنود جاهزة</span></div><div><b>${P.classes}</b><span>الفصول</span></div><div><b>${P.teachers}</b><span>المعلمون</span></div></div>
       <div class="table-wrap" style="margin-top:14px"><table class="admin-table dl-pack"><thead><tr><th></th><th>الدليل</th><th>من المنصة</th><th>مكانه وملاحظتك</th><th class="no-print"></th></tr></thead><tbody>
       ${items.map((x, i) => `<tr data-k="${x.k}"><td>${x.ok ? '<span class="pill ok">✓</span>' : '<span class="pill bad">✗</span>'}</td><td><b>${i + 1}. ${esc(x.t)}</b></td>
@@ -27773,6 +27892,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="dlSave">احفظ</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع فهرس الحقيبة / PDF</button></p>
       <p class="muted small">الفهرس المطبوع يذكر كل دليل وحالته ومكانه. ولكل دليل من المنصة صفحته الخاصة التي تُطبع منها تفاصيله (الزمن الأسبوعي، والخريطة، والمقارنة، والأدوار، وتقارير المشاهدة، والمحاضر).</p>
     </div></section>`);
+    const rg = document.getElementById("dlReg"); if (rg) rg.onchange = async () => { const { error: e } = await sb.rpc("dept_regulator_set", { p_school: school, p_reg: rg.value || null }); if (e) { toast("تعذّر الحفظ: " + e.message); return; } toast("حُفظت الجهة المنظمة."); route(); };
     document.getElementById("dlPrint").onclick = () => window.print();
     document.getElementById("dlSave").onclick = async () => {
       const ch = [...document.querySelectorAll(".dl-pack tr[data-k]")].map((tr) => ({ k: tr.dataset.k, done: tr.querySelector(".dl-ck").checked, note: tr.querySelector(".dl-nt").value.trim() }))
@@ -28089,6 +28209,176 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const { error: e } = await sb.rpc("dept_review_reply", { p_id: c.dataset.r, p_reply: t }); toast(e ? "تعذّر الإرسال: " + e.message : "أُرسل الرد."); });
   }
 
+  /* ---------- المرحلة الثالثة: التطوير المهني والموافقات، والهوية الوطنية، وخطط الدعم، والجهة المنظمة ---------- */
+  const DL_REG = { adek: "دائرة التعليم والمعرفة (ADEK)", khda: "هيئة المعرفة والتنمية البشرية (KHDA)", spea: "هيئة الشارقة للتعليم الخاص (SPEA)", moe: "وزارة التربية والتعليم", rak: "دائرة المعرفة في رأس الخيمة", other: "جهة أخرى" };
+  const DL_PDK = { internal: "تدريب داخلي في القسم", external: "تدريب خارجي", adek: "تدريب تُلزم به الجهة المنظمة", induction: "تعريف معلم جديد", sharing: "مشاركة ممارسة جيدة", online: "دورة إلكترونية" };
+  const DL_PIL = { culture: "الثقافة (العربية، التاريخ، التراث)", values: "القيم (الاحترام، التعاطف، التفاهم العالمي)", citizenship: "المواطنة (الانتماء، التطوع، البيئة)", arabic: "تعزيز اللغة العربية" };
+  const DL_LST = { approved: "معتمد", pending: "قيد الطلب", expired: "منتهٍ", none: "غير موجود" };
+  async function dlStaff(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const { data: D, error } = await sb.rpc("dept_reg_get", { p_school: school, p_subject: subj });
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر الفتح</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const T = D.teachers || [], tn = (id) => (T.find((t) => t.id === id) || {}).name || "—", today = leadToday(), soon = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+    const deptT = T.filter((t) => (t.subj || []).includes(subj)), lic = D.lic || [];
+    const licOf = (id) => lic.filter((l) => l.teacher === id);
+    const lst = (l) => l.status === "approved" && l.expires && l.expires < today ? ["bad", "منتهٍ"] : l.status === "approved" && l.expires && l.expires <= soon ? ["warn", "ينتهي قريبًا"] : l.status === "approved" ? ["ok", "معتمد"] : l.status === "pending" ? ["warn", "قيد الطلب"] : ["bad", DL_LST[l.status]];
+    const pdH = (D.pd || []).reduce((a, d) => a + (Number(d.hours) || 0) * Math.max(1, (d.attendees || []).length), 0);
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🪪 موافقات تدريس المعلمين: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">يتحقّق المفتشون من أن كل معلم للعربية أو التربية الإسلامية يحمل موافقة الجهة المنظمة. سجّل لكل معلم الجهة وتاريخ الانتهاء، فتنبّهك الصفحة قبل الانتهاء بستين يومًا. لا تُكتب هنا أرقام الهوية.</p>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المعلم</th><th>الجهة</th><th>المرجع</th><th>تنتهي</th><th>الحالة</th><th class="no-print"></th></tr></thead><tbody>
+      ${deptT.map((t) => { const L = licOf(t.id); return L.length ? L.map((l, i) => `<tr data-l="${l.id}">${i === 0 ? `<td rowspan="${L.length}"><b>${esc(t.name)}</b></td>` : ""}<td>${esc(DL_REG[l.authority] || l.authority)}</td><td dir="ltr">${esc(l.ref || "—")}</td><td dir="ltr">${esc(l.expires || "—")}</td><td><span class="pill ${lst(l)[0]}">${lst(l)[1]}</span>${l.note ? ` <span class="small muted">${esc(l.note)}</span>` : ""}</td>
+          <td class="no-print"><button class="btn btn-ghost btn-small lc-edit">✏️</button> <button class="btn btn-ghost btn-small lc-del">✕</button></td></tr>`).join("")
+          : `<tr><td><b>${esc(t.name)}</b></td><td colspan="3" class="muted">لم تُسجَّل موافقة</td><td><span class="pill bad">ناقصة</span></td><td class="no-print"><button class="btn btn-ghost btn-small lc-add" data-t="${t.id}">➕ سجّل</button></td></tr>`; }).join("") || '<tr><td colspan="6" class="muted">لا معلمين مسندين إلى فصول هذه المادة.</td></tr>'}
+      </tbody></table></div>
+      <p class="no-print" style="margin:10px 0"><button class="btn btn-ghost btn-small lc-add" data-t="">➕ موافقة لمعلم آخر</button></p>
+      <h2 style="margin:26px 0 6px">🎓 التطوير المهني للقسم</h2>
+      <p class="muted" style="margin:0 0 12px">كل تدريب حضره معلمو القسم: نوعه، وتاريخه، وساعاته، ومن حضر، وأثره في التدريس. وتعريف المعلمين الجدد يُسجَّل هنا أيضًا. مجموع الساعات المسجّلة (ساعات × حضور): <b>${Math.round(pdH * 10) / 10}</b>.</p>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النشاط</th><th>النوع</th><th>الساعات</th><th>الحضور</th><th>الأثر</th><th class="no-print"></th></tr></thead><tbody>
+      ${(D.pd || []).map((d) => `<tr data-p="${d.id}"><td dir="ltr">${esc(d.on_date || "—")}</td><td><b>${esc(d.title)}</b>${d.provider ? `<div class="small muted">${esc(d.provider)}</div>` : ""}</td><td class="small">${esc(DL_PDK[d.kind] || d.kind)}</td><td>${d.hours ?? "—"}</td>
+        <td class="small">${(d.attendees || []).map(tn).map(esc).join("، ") || "—"}</td><td class="small" style="white-space:pre-line">${esc(d.impact || "")}</td><td class="no-print"><button class="btn btn-ghost btn-small pd-edit">✏️</button> <button class="btn btn-ghost btn-small pd-del">✕</button></td></tr>`).join("") || '<tr><td colspan="7" class="muted">لا تدريب مسجّل.</td></tr>'}
+      </tbody></table></div>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="pdNew">➕ نشاط تطوير مهني</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p></div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    const del = async (fn, id) => { if (!confirm("حذف؟")) return; const { error: e } = await sb.rpc(fn, { p_id: id }); if (e) { toast(e.message); return; } toast("حُذف."); route(); };
+    document.querySelectorAll(".lc-del").forEach((b) => b.onclick = () => del("dept_lic_del", b.closest("[data-l]").dataset.l));
+    document.querySelectorAll(".pd-del").forEach((b) => b.onclick = () => del("dept_pd_del", b.closest("[data-p]").dataset.p));
+    document.querySelectorAll(".lc-add").forEach((b) => b.onclick = () => dlLicDlg(school, subj, D, { teacher: b.dataset.t, authority: D.regulator || "adek", status: "approved" }));
+    document.querySelectorAll(".lc-edit").forEach((b) => b.onclick = () => dlLicDlg(school, subj, D, lic.find((l) => l.id === b.closest("[data-l]").dataset.l)));
+    document.getElementById("pdNew").onclick = () => dlPdDlg(school, subj, D, { kind: "internal", attendees: [] });
+    document.querySelectorAll(".pd-edit").forEach((b) => b.onclick = () => dlPdDlg(school, subj, D, (D.pd || []).find((d) => d.id === b.closest("[data-p]").dataset.p)));
+  }
+  function dlLicDlg(school, subj, D, l) {
+    const d = dlDlg("dlLicDlg"), T = D.teachers || [];
+    d.innerHTML = `<h2 style="font-size:1.15rem">🪪 موافقة تدريس</h2><div class="lead-form">
+      <label class="small">المعلم <select id="lcT">${T.map((t) => `<option value="${t.id}" ${l.teacher === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></label>
+      <label class="small">الجهة <select id="lcA">${Object.entries(DL_REG).map(([k, v]) => `<option value="${k}" ${l.authority === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">رقم الموافقة أو مرجعها (اختياري) <input type="text" id="lcR" maxlength="60" value="${esc(l.ref || "")}"></label>
+        <label class="small">صدرت <input type="date" id="lcI" value="${esc(l.issued || "")}"></label><label class="small">تنتهي <input type="date" id="lcE" value="${esc(l.expires || "")}"></label>
+        <label class="small">الحالة <select id="lcS">${Object.entries(DL_LST).map(([k, v]) => `<option value="${k}" ${l.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
+      <label class="small">ملاحظة <input type="text" id="lcN" maxlength="500" value="${esc(l.note || "")}"></label></div>
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="lcSave">احفظ</button> <button class="btn btn-ghost btn-small" id="lcX">إلغاء</button></p>`;
+    const v = (s) => d.querySelector(s).value.trim();
+    d.querySelector("#lcX").onclick = () => d.close();
+    d.querySelector("#lcSave").onclick = async () => { const { error: e } = await sb.rpc("dept_lic_save", { p_id: l.id || null, p_school: school, p_row: { teacher: v("#lcT"), authority: v("#lcA"), subject_id: String(subj), ref: v("#lcR"), issued: v("#lcI"), expires: v("#lcE"), status: v("#lcS"), note: v("#lcN") } });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+    d.showModal();
+  }
+  function dlPdDlg(school, subj, D, p) {
+    const d = dlDlg("dlPdDlg"), T = D.teachers || [], at = new Set(p.attendees || []);
+    d.innerHTML = `<h2 style="font-size:1.15rem">🎓 نشاط تطوير مهني</h2><div class="lead-form">
+      <label class="small">العنوان <input type="text" id="pdT" maxlength="200" value="${esc(p.title || "")}" placeholder="مثل: ورشة التمايز في أنشطة الدرس"></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">النوع <select id="pdK">${Object.entries(DL_PDK).map(([k, v]) => `<option value="${k}" ${p.kind === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label class="small">التاريخ <input type="date" id="pdD" value="${esc(p.on_date || "")}"></label><label class="small">الساعات <input type="number" id="pdH" min="0" max="200" step="0.5" value="${p.hours ?? ""}" style="width:70px"></label>
+        <label class="small" style="flex:1">المقدّم أو الجهة <input type="text" id="pdP" maxlength="200" value="${esc(p.provider || "")}"></label></div>
+      <div class="small"><b>الحضور</b><div class="dl-pick">${T.map((t) => `<label><input type="checkbox" class="pdA" value="${t.id}" ${at.has(t.id) ? "checked" : ""}> ${esc(t.name)}</label>`).join("")}</div></div>
+      <label class="small">ملاحظات <textarea id="pdN" rows="2" maxlength="3000">${esc(p.notes || "")}</textarea></label>
+      <label class="small">الأثر في التدريس (ما الذي تغيّر بعده؟) <textarea id="pdI" rows="2" maxlength="3000">${esc(p.impact || "")}</textarea></label></div>
+      <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="pdSave">احفظ</button> <button class="btn btn-ghost btn-small" id="pdX">إلغاء</button></p>`;
+    const v = (s) => d.querySelector(s).value.trim();
+    d.querySelector("#pdX").onclick = () => d.close();
+    d.querySelector("#pdSave").onclick = async () => { if (v("#pdT").length < 2) { toast("اكتب العنوان."); return; }
+      const { error: e } = await sb.rpc("dept_pd_save", { p_id: p.id || null, p_school: school, p_subject: subj, p_row: { title: v("#pdT"), kind: v("#pdK"), on_date: v("#pdD"), hours: v("#pdH"), provider: v("#pdP"),
+        attendees: [...d.querySelectorAll(".pdA:checked")].map((x) => x.value), notes: v("#pdN"), impact: v("#pdI") } });
+      if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+    d.showModal();
+  }
+  async function dlNid(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    const [{ data: D, error }, { data: RL }] = await Promise.all([sb.rpc("dept_reg_get", { p_school: school, p_subject: subj }), sb.rpc("dept_review_list", { p_school: school, p_subject: subj })]);
+    if (error || !D) { h(head() + `<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر الفتح</strong>${esc(error ? error.message : "")}</div></div>`); return; }
+    const A = D.acts || [], C = (RL && RL.classes) || [];
+    const byP = Object.keys(DL_PIL).map((k) => ({ k, n: A.filter((a) => a.pillar === k).length, s: A.filter((a) => a.pillar === k).reduce((x, a) => x + (a.participants || 0), 0) }));
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🇦🇪 أنشطة الهوية الوطنية واللغة العربية: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">سجلّ موثّق بالأثر لأنشطة القسم على محاور علامة الهوية الوطنية: الثقافة، والقيم، والمواطنة، ومعها تعزيز العربية. والمفتش يسأل عن الأثر، لا عن عدد الأنشطة فقط. (أنشطة كل درس على حدة في تبويب «الهوية الوطنية» داخل الدرس).</p>
+      <div class="kpis">${byP.map((x) => `<div><b>${x.n}</b><span>${esc(DL_PIL[x.k].split(" (")[0])}${x.s ? ` · ${x.s} مشاركًا` : ""}</span></div>`).join("")}</div>
+      <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النشاط</th><th>المحور</th><th>الفصول</th><th>المشاركون</th><th>الأثر</th><th>مكان الصور والأدلة</th><th class="no-print"></th></tr></thead><tbody>
+      ${A.map((a) => `<tr data-a="${a.id}"><td dir="ltr">${esc(a.on_date || "—")}</td><td><b>${esc(a.title)}</b>${a.description ? `<div class="small" style="white-space:pre-line">${esc(a.description)}</div>` : ""}</td><td class="small">${esc(DL_PIL[a.pillar].split(" (")[0])}</td>
+        <td class="small">${(a.classes || []).map(esc).join("، ") || "—"}</td><td>${a.participants ?? "—"}</td><td class="small" style="white-space:pre-line">${esc(a.impact || "")}</td><td class="small">${esc(a.evidence || "")}</td>
+        <td class="no-print"><button class="btn btn-ghost btn-small ac-edit">✏️</button> <button class="btn btn-ghost btn-small ac-del">✕</button></td></tr>`).join("") || '<tr><td colspan="8" class="muted">لا أنشطة مسجّلة.</td></tr>'}
+      </tbody></table></div>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="acNew">➕ نشاط</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p></div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    const dlgA = (a) => { const d = dlDlg("dlActDlg"), sc = new Set(a.classes || []);
+      d.innerHTML = `<h2 style="font-size:1.15rem">🇦🇪 نشاط</h2><div class="lead-form">
+        <label class="small">العنوان <input type="text" id="acT" maxlength="200" value="${esc(a.title || "")}"></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">المحور <select id="acP">${Object.entries(DL_PIL).map(([k, v]) => `<option value="${k}" ${a.pillar === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+          <label class="small">التاريخ <input type="date" id="acD" value="${esc(a.on_date || "")}"></label><label class="small">عدد المشاركين <input type="number" id="acN" min="0" max="5000" value="${a.participants ?? ""}" style="width:80px"></label></div>
+        <div class="small"><b>الفصول</b><div class="dl-pick">${C.map((c) => `<label><input type="checkbox" class="acC" value="${esc(c.name)}" ${sc.has(c.name) ? "checked" : ""}> ${esc(c.name)}</label>`).join("")}</div></div>
+        <label class="small">الوصف <textarea id="acS" rows="2" maxlength="3000">${esc(a.description || "")}</textarea></label>
+        <label class="small">الأثر (ماذا تغيّر عند الطلاب؟) <textarea id="acI" rows="2" maxlength="3000">${esc(a.impact || "")}</textarea></label>
+        <label class="small">مكان الصور والأدلة <input type="text" id="acE" maxlength="500" value="${esc(a.evidence || "")}" placeholder="مثل: ملف القسم، مجلد المدرسة المشترك"></label></div>
+        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="acSave">احفظ</button> <button class="btn btn-ghost btn-small" id="acX">إلغاء</button></p>`;
+      const v = (s) => d.querySelector(s).value.trim();
+      d.querySelector("#acX").onclick = () => d.close();
+      d.querySelector("#acSave").onclick = async () => { if (v("#acT").length < 2) { toast("اكتب عنوان النشاط."); return; }
+        const { error: e } = await sb.rpc("dept_act_save", { p_id: a.id || null, p_school: school, p_subject: subj, p_row: { title: v("#acT"), pillar: v("#acP"), on_date: v("#acD"), participants: v("#acN"),
+          classes: [...d.querySelectorAll(".acC:checked")].map((x) => x.value), description: v("#acS"), impact: v("#acI"), evidence: v("#acE") } });
+        if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظ."); route(); };
+      d.showModal(); };
+    document.getElementById("acNew").onclick = () => dlgA({ pillar: "citizenship" });
+    document.querySelectorAll(".ac-edit").forEach((b) => b.onclick = () => dlgA(A.find((a) => a.id === b.closest("[data-a]").dataset.a)));
+    document.querySelectorAll(".ac-del").forEach((b) => b.onclick = async () => { if (!confirm("حذف النشاط؟")) return; const { error: e } = await sb.rpc("dept_act_del", { p_id: b.closest("[data-a]").dataset.a }); if (e) { toast(e.message); return; } toast("حُذف."); route(); });
+  }
+  // خطط الدعم الفردية (رئيس القسم لكل فصول المادة، والمعلم لفصله)
+  const DL_PGRP = { pod: "أصحاب الهمم", gt: "موهوب ومتفوق", eal: "العربية لغةً إضافية", ha: "مرتفع التحصيل", other: "أخرى" };
+  async function dlSupportView(box, school, subj, cls, canDel) {
+    const { data: S, error } = await sb.rpc("support_list", { p_school: school, p_subject: subj, p_class: cls || null });
+    if (error) { box.innerHTML = `<div class="empty"><strong>تعذّر فتح خطط الدعم</strong>${esc(error.message)}</div>`; return; }
+    const today = leadToday(), L = S || [];
+    const due = L.flatMap((s) => s.plans).filter((p) => p.status === "active" && p.review_on && p.review_on <= today).length;
+    const noPlan = L.filter((s) => (s.groups || []).length && !s.plans.some((p) => p.status === "active"));
+    box.innerHTML = `<div class="kpis"><div><b>${L.length}</b><span>طلاب في فئات الدعم</span></div><div><b>${L.filter((s) => s.plans.some((p) => p.status === "active")).length}</b><span>لهم خطة نشطة</span></div><div><b>${noPlan.length}</b><span>بلا خطة</span></div><div><b>${due}</b><span>حان موعد مراجعتها</span></div></div>
+      <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>الطالب</th><th>الفصل</th><th>الفئات</th><th>الخطة</th><th class="no-print"></th></tr></thead><tbody>
+      ${L.map((s) => { const act = s.plans.filter((p) => p.status === "active"); return `<tr data-s="${s.id}"><td><b>${esc(s.name)}</b></td><td>${(s.classes || []).map(esc).join("، ")}</td><td class="small">${(s.groups || []).map((g) => dlGrp[g] || g).join("، ") || "—"}</td>
+        <td class="small">${act.map((p) => `<div data-p="${p.id}"><b>${esc(DL_PGRP[p.grp])}</b>${p.strategies ? `: ${esc(p.strategies.slice(0, 140))}` : ""}${p.review_on ? ` · مراجعة <span dir="ltr">${esc(p.review_on)}</span>${p.review_on <= today ? ' <span class="pill warn">حان</span>' : ""}` : ""} <button class="btn btn-ghost btn-small sp-edit">✏️</button>${canDel ? ' <button class="btn btn-ghost btn-small sp-del">✕</button>' : ""}</div>`).join("") || '<span class="pill bad">بلا خطة</span>'}
+          ${s.plans.length > act.length ? `<div class="muted">خطط مغلقة: ${s.plans.length - act.length}</div>` : ""}</td>
+        <td class="no-print"><button class="btn btn-ghost btn-small sp-new">➕ خطة</button></td></tr>`; }).join("") || '<tr><td colspan="5" class="muted">لا طلاب مصنّفين في فئات الدعم. تُحدَّد الفئات من سجل الدرجات ← بيانات الطلاب.</td></tr>'}
+      </tbody></table></div>`;
+    const stu = (b) => L.find((s) => s.id === b.closest("[data-s]").dataset.s);
+    const dlgP = (s, p) => { const d = dlDlg("dlSpDlg");
+      d.innerHTML = `<h2 style="font-size:1.15rem">🤝 خطة دعم: ${esc(s.name)}</h2><div class="lead-form">
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="small">الفئة <select id="spG">${Object.entries(DL_PGRP).map(([k, v]) => `<option value="${k}" ${(p.grp || (s.groups || [])[0]) === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+          <label class="small">موعد المراجعة <input type="date" id="spR" value="${esc(p.review_on || "")}"></label>
+          <label class="small">الحالة <select id="spS"><option value="active" ${p.status !== "closed" ? "selected" : ""}>نشطة</option><option value="closed" ${p.status === "closed" ? "selected" : ""}>مغلقة</option></select></label></div>
+        <label class="small">نقاط القوة <textarea id="spST" rows="2" maxlength="2000">${esc(p.strengths || "")}</textarea></label>
+        <label class="small">الاحتياجات <textarea id="spN" rows="2" maxlength="2000">${esc(p.needs || "")}</textarea></label>
+        <label class="small">التكييفات والاستراتيجيات في الصف <textarea id="spA" rows="3" maxlength="3000" placeholder="${p.grp === "gt" || (s.groups || [])[0] === "gt" ? "مثل: مهام تحدٍّ مفتوحة، دور قيادي في المجموعة" : "مثل: وقت إضافي، نص مبسّط، بطاقات مفردات، جلوس قريب"}">${esc(p.strategies || "")}</textarea></label>
+        <label class="small">الأهداف القابلة للقياس <textarea id="spT" rows="2" maxlength="2000">${esc(p.targets || "")}</textarea></label>
+        <label class="small">ملاحظات المراجعة <textarea id="spV" rows="2" maxlength="3000">${esc(p.review_notes || "")}</textarea></label></div>
+        <p style="margin-top:12px"><button class="btn btn-primary btn-small" id="spSave">احفظ</button> <button class="btn btn-ghost btn-small" id="spX">إلغاء</button></p>`;
+      const v = (q) => d.querySelector(q).value.trim();
+      d.querySelector("#spX").onclick = () => d.close();
+      d.querySelector("#spSave").onclick = async () => { const { error: e } = await sb.rpc("support_save", { p_id: p.id || null, p_school: school, p_student: s.id, p_subject: subj,
+          p_row: { grp: v("#spG"), review_on: v("#spR"), status: v("#spS"), strengths: v("#spST"), needs: v("#spN"), strategies: v("#spA"), targets: v("#spT"), review_notes: v("#spV") } });
+        if (e) { toast("تعذّر الحفظ: " + e.message); return; } d.close(); toast("حُفظت الخطة."); dlSupportView(box, school, subj, cls, canDel); };
+      d.showModal(); };
+    box.querySelectorAll(".sp-new").forEach((b) => b.onclick = () => dlgP(stu(b), {}));
+    box.querySelectorAll(".sp-edit").forEach((b) => b.onclick = () => { const s = stu(b); dlgP(s, s.plans.find((p) => p.id === b.closest("[data-p]").dataset.p)); });
+    box.querySelectorAll(".sp-del").forEach((b) => b.onclick = async () => { if (!confirm("حذف الخطة؟ (للإبقاء على سجلها أغلقها بدل حذفها)")) return; const { error: e } = await sb.rpc("support_del", { p_id: b.closest("[data-p]").dataset.p }); if (e) { toast(e.message); return; } toast("حُذفت."); dlSupportView(box, school, subj, cls, canDel); });
+  }
+  async function dlSupport(params, school, head, qs) {
+    const { subs, subj } = dlSubjPick(params);
+    h(head() + `<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs, subj, qs)}
+      <h2 style="margin:0 0 6px">🤝 خطط الدعم الفردية: ${esc(dlSName(subj))}</h2>
+      <p class="muted" style="margin:0 0 12px">لكل طالب من فئات الدعم (أصحاب الهمم، والموهوبون، ومتعلمو العربية لغةً إضافية، ومرتفعو التحصيل) خطة تشمل: احتياجاته، وتكييفات تدريسه، وأهدافه، وموعد مراجعتها. المفتشون يطابقون هذه الخطط بما يرونه في الدروس. ومعلمو الطالب يحرّرونها من «أدواري القيادية».</p>
+      <div id="spBox"><div class="loading">…</div></div>
+      <p class="no-print" style="margin:12px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p></div></section>`);
+    document.getElementById("dlPrint").onclick = () => window.print();
+    return dlSupportView(document.getElementById("spBox"), school, subj, null, true);
+  }
+  // في «أدواري القيادية»: خطط دعم طلاب فصولي
+  async function myLeadSupport(box) {
+    let cl = []; try { const { data } = await sb.from("class_teachers").select("classes(id, name, subject_id, school_id, archived)").eq("teacher_id", state.session.user.id); cl = (data || []).map((x) => x.classes).filter((c) => c && !c.archived); } catch (e) {}
+    if (!cl.length) return;
+    const el = document.createElement("div");
+    el.innerHTML = `<h2 style="margin:26px 0 8px">🤝 خطط دعم طلاب فصولي</h2><p class="no-print"><select id="mySpC">${cl.map((c) => `<option value="${c.id}">${esc(c.name)} · ${esc(dlSName(c.subject_id))}</option>`).join("")}</select></p><div id="mySpBox"></div>`;
+    box.appendChild(el);
+    const go = () => { const c = cl.find((x) => x.id === el.querySelector("#mySpC").value); dlSupportView(el.querySelector("#mySpBox"), c.school_id, c.subject_id, c.id, false); };
+    el.querySelector("#mySpC").onchange = go; go();
+  }
+
   async function dlCurr(params, school, head, qs) {
     const pr = state.profile || {};
     const subs = (isSchoolAdmin() ? [1, 2, 3, 5] : hodSubs().filter((x) => [1, 2, 3, 5].includes(x)));
@@ -28319,7 +28609,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <p class="muted" style="margin:0">الأدوار التي أسندها إليك رئيس القسم أو إدارة المدرسة: حدّث تقدّم كل إجراء، وسجّل ما أنجزته وأثره، واقرأ ملاحظات رئيس القسم.</p></div></section>
       <section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`);
     await leadRender(document.getElementById("leadBox"), state.profile.school_id, false);
-    return myLeadExtras(document.getElementById("leadBox"));
+    await myLeadExtras(document.getElementById("leadBox"));
+    return myLeadSupport(document.getElementById("leadBox"));
   }
   /* ---------- archive of previous years' classes ---------- */
   async function pageArchive(params) {
