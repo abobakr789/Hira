@@ -4119,6 +4119,44 @@ p.err { color: #a0221b; }
 .pl-dt ul{margin:0 0 4px;padding-inline-start:16px}.pl-dt p{margin:4px 0}
 .pl-names{display:flex;flex-wrap:wrap;gap:4px}.pl-names span{background:#F3F4F6;border-radius:999px;padding:1px 8px;font-size:.8rem}
 
+/* ---- remediation sheets (ورقة علاجية) ---- */
+.rem-ic { text-decoration: none; font-size: .9em; opacity: .8; }
+.rem-preview { display: grid; gap: 22px; }
+.rem-sheet { background: #fff; border: 1px solid var(--line, #e3e7ee); border-radius: 14px; padding: 22px 26px; max-width: 820px; margin-inline: auto; width: 100%; color: #1b2430; }
+.rem-sheet.ltr { text-align: left; }
+.rem-head { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--hira, #0f5e57); padding-bottom: 10px; margin-bottom: 12px; }
+.rem-head img { height: 40px; }
+.rem-head div { display: flex; flex-direction: column; }
+.rem-head small { color: #667; }
+.rem-head .rem-name { margin-inline-start: auto; color: #445; }
+.rem-sheet h1 { font-size: 1.35rem; margin: 6px 0 10px; }
+.rem-sheet h2 { font-size: 1.05rem; margin: 14px 0 6px; }
+.rem-obj { margin: 0 0 10px; }
+.rem-box { background: #f5f8f7; border-inline-start: 4px solid var(--hira, #0f5e57); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+.rem-box p { margin: 4px 0 0; line-height: 1.8; }
+.rem-qs { padding-inline-start: 22px; margin: 0; }
+.rem-qs li { margin-bottom: 12px; break-inside: avoid; }
+.rem-qs li p { margin: 0 0 4px; }
+.rem-opts { display: flex; flex-wrap: wrap; gap: 6px 22px; color: #334; }
+.rem-mt td { vertical-align: top; padding: 2px 14px 2px 0; line-height: 1.9; }
+.rem-key { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #aab; font-size: .9rem; color: #334; }
+@media print {
+  .print-area:has(.rem-print) { display: block !important; padding: 0 !important; }
+  .rem-print .rem-sheet { border: 0; border-radius: 0; max-width: none; padding: 10mm 12mm; page-break-after: always; break-after: page; font-size: 11.5pt; }
+  .rem-print .rem-sheet { padding: 7mm 11mm; font-size: 10.5pt; }
+  .rem-print .rem-sheet h1 { font-size: 15pt; margin: 2px 0 6px; }
+  .rem-print .rem-sheet h2 { font-size: 11.5pt; margin: 8px 0 4px; }
+  .rem-print .rem-qs li { margin-bottom: 6px; }
+  .rem-print .rem-box { padding: 5px 10px; margin: 6px 0; }
+  .rem-print .rem-learn, .rem-print .rem-box p { line-height: 1.6; }
+  .rem-print .rem-lines { height: 46px; }
+  .rem-print .rem-sheet:last-child { page-break-after: auto; break-after: auto; }
+  .rem-print .rem-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.rem-learn { margin: 6px 0 0; padding-inline-start: 20px; line-height: 1.8; }
+.rem-lines { height: 64px; background: repeating-linear-gradient(to bottom, transparent 0 30px, #c9d0da 30px 31px); margin-bottom: 8px; }
+.rem-do { line-height: 1.9; }
+
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -20713,7 +20751,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       ${ax.map((d, i) => vals[d] != null ? `<circle cx="${pt(i, vals[d])[0]}" cy="${pt(i, vals[d])[1]}" r="3.5" fill="var(--hira)"/>` : "").join("")}${labels}</svg>`;
   }
   const bandChip = (pct) => { const b = bandOf(pct); return `<span class="band-chip" style="--bc:${b.c}">${esc(CT(b.ar, b.en))}</span>`; };
-  const benchN = (g) => (g <= 2 ? 20 : g <= 6 ? 30 : 40);
+  // Islamic Education moves to the 50-point model (44 items) grade by grade; listed grades already use it
+  const BENCH50 = { islamic: [8] };
+  const benchN = (g, subj) => ((BENCH50[subj] || []).includes(Number(g)) ? 44 : g <= 2 ? 20 : g <= 6 ? 30 : 40);
   const BENCH_META = {};
   async function benchMeta(formId) {
     if (!BENCH_META[formId]) BENCH_META[formId] = sb.rpc("bench_form_meta", { p_form: formId }).then(({ data }) => data || []);
@@ -21205,7 +21245,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="bpr-score"><span class="bpr-pct">${r.pct}%</span>${band ? `<span class="band-chip" style="--bc:${band.c}">${esc(T(band.ar, band.en))}</span>` : ""}<small>${T("المستوى المتوقع للصف: «متمكّن» (60% فأكثر)", "Expected level for the grade: Proficient (60%+)")}</small></div>
       ${has("domains") && (r.domains || []).length ? `<h2>${T("المجالات", "Domains")}</h2><div class="bpr-doms">${r.domains.filter((d) => D[d.d]).map((d) => `<div class="bpr-dom"><span>${esc(T(D[d.d][0], D[d.d][1]))}</span><div class="bpr-bar"><i style="width:${d.pct}%;background:${bandOf(d.pct).c}"></i></div><b>${d.pct}%</b></div>`).join("")}</div>` : ""}
       ${has("outcomes") && r.outcomes_total ? `<h2>${T("نواتج التعلّم", "Learning outcomes")}</h2><p>${T(`أتقن ${r.outcomes_ok} من ${r.outcomes_total} ناتجًا قاسها الاختبار.`, `Secured ${r.outcomes_ok} of ${r.outcomes_total} outcomes measured.`)}</p>
-        ${(r.outcomes_weak || []).length ? `<p><b>${T("ما يحتاج دعمًا، ودرس حراء الذي يعالجه:", "To work on, with the Hiraa lesson for each:")}</b></p><ul class="bpr-out">${r.outcomes_weak.slice(0, 6).map((o) => `<li>${esc(en && o.en ? o.en : o.ar)}${o.lesson ? ` — <a href="#/lesson/${esc(o.lesson)}">${esc(en && o.lesson_en ? o.lesson_en : o.lesson_ar || o.lesson)}</a>` : ""}</li>`).join("")}</ul>` : ""}` : ""}
+        ${(r.outcomes_weak || []).length ? `<p><b>${T("ما يحتاج دعمًا، ودرس حراء الذي يعالجه:", "To work on, with the Hiraa lesson for each:")}</b></p><ul class="bpr-out">${r.outcomes_weak.slice(0, 6).map((o) => `<li>${esc(en && o.en ? o.en : o.ar)}${o.lesson ? ` — ${lesA(o.lesson, esc(en && o.lesson_en ? o.lesson_en : o.lesson_ar || o.lesson))}` : ""}</li>`).join("")}</ul>` : ""}` : ""}
       ${has("growth") && (r.growth || []).filter((g) => g.pct != null).length > 1 ? `<h2>${T("النموّ عبر العام", "Growth through the year")}</h2><div class="bpr-growth">${r.growth.map((g) => `<div class="${g.cur ? "cur" : ""}"><small>${esc(T(g.name_ar, g.name_en || g.name_ar))}</small><b>${g.pct != null ? g.pct + "%" : "—"}</b></div>`).join("")}</div>` : ""}
       ${has("manual") && (r.manual || []).length ? `<h2>${T("أجزاء صحّحها المعلم", "Teacher-marked parts")}</h2><p>${r.manual.map((m) => `${esc(T(BENCH_PARTS[m.task] ? BENCH_PARTS[m.task][0] : m.task, BENCH_PARTS[m.task] ? BENCH_PARTS[m.task][1] : m.task))}: <b>${m.total}/${m.max}</b>`).join(" · ")}</p>` : ""}
       ${has("platform") && r.platform_avg != null && r.platform_n >= 20 ? `<p class="muted">${T(`متوسط من أدّوا الاختبار نفسه في حراء: ${r.platform_avg}%`, `Average of everyone who took this test on Hiraa: ${r.platform_avg}%`)}</p>` : ""}`}
@@ -21309,6 +21349,62 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       e.target.disabled = false; if (!pages.length) { toast("لا طلاب أدّوا الاختبار بعد."); return; } printBprPages(pages); };
   }
 
+  /* ---- remediation sheets (ورقة علاجية): work for every school, and are the remedy path for benchmark-only schools ---- */
+  const benchOnlyPlan = () => { const P = state.plan; if (isEditor() || !P || !(P.plans || []).length || (state.profile && state.profile.role === "super_admin")) return false; return P.plans.every((p) => p.plan === "benchmark"); };
+  const lesA = (code, label) => !code ? "—" : benchOnlyPlan() ? `<a href="#/remedy/${esc(code)}">📝 ${label}</a>`
+    : `<a href="#/lesson/${esc(code)}">${label}</a> <a class="rem-ic" href="#/remedy/${esc(code)}" title="${CT("ورقة علاجية للطباعة", "Printable support sheet")}">📝</a>`;
+  async function pageRemedy(codesStr, params) {
+    setNav("bench");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const codes = [...new Set(String(codesStr || "").split(",").map((x) => decodeURIComponent(x).trim()).filter(Boolean))].slice(0, 8);
+    const { data: ls } = await sb.from("lessons").select("id, code, title_ar, title_en, objective_ar, objective_en, overview_ar, overview_en, book_pages").in("code", codes);
+    const L = codes.map((c) => (ls || []).find((l) => l.code === c)).filter(Boolean);
+    if (!L.length) { h(`<div class="wrap empty">${CT("لم أجد الدرس.", "Lesson not found.")}</div>`); return; }
+    const { data: qs } = await sb.from("questions").select("id, lesson_id, qtype, stem_ar, stem_en, options, difficulty").in("lesson_id", L.map((l) => l.id)).eq("is_active", true).in("qtype", ["mcq", "true_false", "matching"]).or("bank.is.null,bank.neq.benchmark");
+    const staff = isStaff();
+    const { data: ks } = staff && (qs || []).length ? await sb.from("question_keys").select("question_id, correct").in("question_id", qs.map((q) => q.id)) : { data: [] };
+    const K = {}; (ks || []).forEach((k) => { K[k.question_id] = k.correct; });
+    const hsh = (s) => { let x = 0; for (const c of String(s)) x = (x * 31 + c.charCodeAt(0)) | 0; return x; };
+    const pick = (l) => { const all = (qs || []).filter((q) => q.lesson_id === l.id && (!staff || K[q.id] != null)).sort((a, b) => (a.difficulty || 2) - (b.difficulty || 2) || hsh(a.id) - hsh(b.id));
+      const mt = all.filter((q) => q.qtype === "matching").slice(0, 1), rest = all.filter((q) => q.qtype !== "matching").slice(0, mt.length ? 4 : 5); return [...rest, ...mt]; };
+    const en = (l) => /-NN-/.test(l.code);
+    const { data: BR } = await sb.rpc("remedy_brief", { p_codes: L.map((l) => l.code) });
+    const brief = {}; (BR || []).forEach((b) => { brief[b.code] = b; });
+    // options print in a stable shuffled order (bank keys often sit on the first option)
+    const ordered = (q) => { const o = (q.options || []).slice(); let x = hsh(q.id); for (let i = o.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) | 0; const j = Math.abs(x) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+    const school = state.profile && state.profile.school_id ? ((await sb.from("schools").select("name_ar, name_en, logo_url").eq("id", state.profile.school_id).maybeSingle()).data || null) : null;
+    const sheet = (l, withKey) => { const E = en(l), T = (a, b) => (E ? b || a : a), Q = pick(l);
+      const LET = E ? "abcdefgh" : "أبجدهوزح";
+      const keyTxt = (q) => { const k = K[q.id]; if (k == null) return "—"; if (q.qtype === "matching") return (k || []).map((r, i) => `${i + 1}→${LET[((q.options || {}).right || []).indexOf(r)] || "?"}`).join(" "); if (q.qtype === "true_false") return k === "t" ? T("صح", "True") : T("خطأ", "False"); const oo = ordered(q), j = oo.findIndex((x) => x.id === k); return j < 0 ? "—" : `${LET[j]}) ${oo[j].text}`; };
+      const qHtml = (q, i) => { const st = esc(E && q.stem_en ? q.stem_en : q.stem_ar);
+        if (q.qtype === "matching") { const o = q.options || {}; return `<li><p>${st}</p><table class="rem-mt"><tr><td>${(o.left || []).map((x, j) => `${j + 1}. ${esc(x)} (&nbsp;&nbsp;&nbsp;)`).join("<br>")}</td><td>${(o.right || []).map((x, j) => `${LET[j]}. ${esc(x)}`).join("<br>")}</td></tr></table></li>`; }
+        if (q.qtype === "true_false") return `<li><p>${st}</p><p class="rem-opts">☐ ${T("صح", "True")} &nbsp;&nbsp;&nbsp; ☐ ${T("خطأ", "False")}</p></li>`;
+        return `<li><p>${st}</p><p class="rem-opts">${ordered(q).map((o, j) => `<span>${LET[j]}) ${esc(o.text)}</span>`).join("")}</p></li>`; };
+      const ov = String(T(l.overview_ar, l.overview_en) || "").trim(), b = brief[l.code] || {}, tx = (v) => (Array.isArray(v) ? v[v.length - 1] : v);
+      return `<div class="rem-sheet ${E ? "ltr" : ""}" ${E ? 'dir="ltr"' : ""}>
+        <div class="rem-head">${school && school.logo_url ? `<img src="${esc(school.logo_url)}" alt="">` : ""}<div><strong>${esc(school ? T(school.name_ar, school.name_en || school.name_ar) : T("حراء", "Hiraa"))}</strong><small>${T("ورقة علاجية · معيار حراء", "Support sheet · Hiraa Benchmark")}</small></div><span class="rem-name">${T("الاسم", "Name")}: ……………………</span></div>
+        <h1>${esc(T(l.title_ar, l.title_en))}</h1>
+        ${l.objective_ar ? `<p class="rem-obj"><b>🎯 ${T("الهدف", "Aim")}:</b> ${esc(T(l.objective_ar, l.objective_en))}</p>` : ""}
+        ${b.idea || (b.learn || []).length || ov ? `<div class="rem-box"><b>💡 ${T("أتذكّر", "Remember")}</b>${b.idea ? `<p><b>${esc(b.idea)}</b></p>` : ""}${(b.learn || []).length ? `<ul class="rem-learn">${b.learn.slice(0, 5).map((x) => `<li>${esc(tx(x))}</li>`).join("")}</ul>` : ov ? `<p>${esc(ov.length > 700 ? ov.slice(0, 700) + "…" : ov)}</p>` : ""}</div>` : ""}
+        <h2>✍️ ${T("أتدرّب", "Practise")}</h2>
+        ${Q.length ? `<ol class="rem-qs">${Q.map(qHtml).join("")}</ol>` : `<p class="muted">${T("لا أسئلة تدريب لهذا الدرس بعد.", "No practice questions for this lesson yet.")}</p>`}
+        ${b.scene ? `<h2>🤔 ${T("أفكّر وأكتب", "Think and write")}</h2><p>${esc(b.scene)}</p><div class="rem-lines"></div>` : ""}
+        ${(b.do || []).length ? `<p class="rem-do"><b>🌱 ${T("أطبّق هذا الأسبوع", "This week I will")}:</b> ${b.do.slice(0, 3).map((x) => `☐ ${esc(tx(x))}`).join(" &nbsp; ")}</p>` : ""}
+        <div class="rem-box rem-self"><b>🪞 ${T("أقيّم نفسي", "Self-check")}</b><p>${T("أستطيع الآن أن أشرح هذا الدرس لزميلي:", "I can now explain this lesson to a classmate:")} ☐ ${T("نعم", "Yes")} ☐ ${T("إلى حدٍّ ما", "Partly")} ☐ ${T("أحتاج مساعدة", "I need help")}</p></div>
+        ${withKey && Q.length ? `<div class="rem-key"><b>🔑 ${T("مفتاح المعلم", "Teacher key")}:</b> ${Q.map((q, i) => `${i + 1}) ${esc(keyTxt(q))}`).join(" · ")}</div>` : ""}
+      </div>`; };
+    h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks">${CT("الاختبارات المعيارية", "Benchmarks")}</a></div>
+        <h1>📝 ${L.length > 1 ? CT(`حزمة علاجية: ${L.length} دروس`, `Support pack: ${L.length} lessons`) : CT("ورقة علاجية", "Support sheet")}</h1>
+        <p>${CT("لكل درس: الهدف، وخلاصة تُذكّر بالفكرة، وأسئلة تدريب من بنك الدرس (لا من أسئلة المعيار)، وتقييم ذاتي. تُطبع ورقة لكل درس.", "Each lesson: the aim, a short reminder, practice questions from the lesson bank (never benchmark items) and a self-check. One page per lesson.")}</p>
+        <div class="row-actions"><button class="btn btn-dawn" id="remPrint">🖨️ ${CT("طباعة نسخة الطالب", "Print student copy")}</button>${staff ? `<button class="btn btn-ghost" id="remPrintK">🔑 ${CT("طباعة مع المفتاح", "Print with key")}</button>` : ""}</div>
+      </div></section>
+      <section class="section"><div class="wrap rem-preview">${L.map((l) => sheet(l, staff)).join("")}</div></section>`);
+    const pr = (k) => { let area = document.getElementById("printArea"); if (!area) { area = document.createElement("div"); area.id = "printArea"; area.className = "print-area"; document.body.appendChild(area); }
+      area.innerHTML = `<div class="rem-print">${L.map((l) => sheet(l, k)).join("")}</div>`; setTimeout(() => { window.print(); setTimeout(() => { area.innerHTML = ""; }, 800); }, 300); };
+    document.getElementById("remPrint").onclick = () => pr(false);
+    const pk = document.getElementById("remPrintK"); if (pk) pk.onclick = () => pr(true);
+  }
   async function pageBenchmarks(params) {
     setNav("bench");
     loading();
@@ -21316,7 +21412,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const { data: wins } = await sb.from("benchmark_windows").select("*").eq("is_active", true).order("opens_at");
     const W = wins || [];
     let roleHtml = "";
-    if (isStudent()) {
+    const benchLocked = state.session && (isStaff() || isStudent()) && !isEditor() && effRole() !== "super_admin"
+      && !((await sb.rpc("my_bench_access", { p_subject: sid, p_year: isStudent() ? myGradeNow() : null })).data);
+    if (benchLocked) {
+      roleHtml = `<div class="empty locked-box access-box">🔒<strong>${CT("باقة مدرستكم لا تشمل معيار حراء في هذه المادة", "Your school's plan does not include the Hiraa Benchmark for this subject")}</strong>
+        ${isSchoolAdmin() ? `${CT("يشمله «معيار حراء وحده» و«الكاملة». تستطيع إضافته من صفحة الباقات.", "It comes with «Benchmark only» and «Complete». You can add it from the plans page.")}<a class="btn btn-dawn btn-small" href="#/pricing">${CT("الباقات", "Plans")}</a>` : CT("يستطيع مدير المدرسة إضافته من صفحة الباقات.", "Your school admin can add it from the plans page.")}</div>`;
+    } else if (isStudent()) {
       const g = myGradeNow(), tr = state.myTrack || "native", me = state.session.user.id;
       const { data: forms } = await sb.from("assessments").select("id, window_id, title_ar, title_en").eq("kind", "benchmark").eq("year_group", g).eq("track", tr).eq("subject_id", sid);
       const ids = (forms || []).map((f) => f.id);
@@ -21332,7 +21433,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         return `<div class="bw-card ${st}"><div class="bw-h"><strong>${esc(CT(w.name_ar, w.name_en))}</strong><span class="bw-st">${CT(WSTATE[st][0], WSTATE[st][1])}</span></div><p class="muted">${fmtD(w.opens_at)} – ${fmtD(w.closes_at)}</p>
           ${subj === "islamic" && f && (st === "open" || (reci[f.id])) ? `<a class="bw-recite ${reci[f.id] ? (reci[f.id].marked_at ? "done" : reci[f.id].submitted_at ? "sent" : "") : ""}" href="#/bench-recite/${f.id}">🎙️ ${CT("التسميع", "Recitation")}${reci[f.id] && reci[f.id].marked_at ? ` · <b>${reci[f.id].total}/20</b>` : reci[f.id] && reci[f.id].submitted_at ? CT(" · أُرسل، بانتظار المعلم", " · sent, awaiting teacher") : CT(" · لم تسجّل بعد", " · not recorded yet")}</a>` : ""}${prodLinks(f, st)}
           ${d ? `<div class="bw-score">${Math.round((d.score / d.max_score) * 100)}% ${bandChip((d.score / d.max_score) * 100)}</div><a class="btn btn-ghost btn-small" href="#/bench-report/${f.id}">${CT("بصمتي وتقريري", "My fingerprint & report")}</a>`
-            : st === "open" && f ? `<a class="btn btn-dawn btn-small" href="#/test/${f.id}">${CT("ابدأ الاختبار", "Start the test")}</a><p class="muted" style="font-size:.82rem">${subj === "arabic" ? CT("القراءة والاستماع: 55 سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل", "Reading & listening: 55 questions · once · your teacher opens it") : CT(`الجزء المكتوب: ${benchN(g)} سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل`, `Written part: ${benchN(g)} questions · once · your teacher opens it`)}</p>` : `<p class="muted">${st === "soon" ? CT("تفتح في موعدها", "Opens on schedule") : CT("لم تؤدِّه", "Not taken")}</p>`}</div>`; }).join("")}</div>`;
+            : st === "open" && f ? `<a class="btn btn-dawn btn-small" href="#/test/${f.id}">${CT("ابدأ الاختبار", "Start the test")}</a><p class="muted" style="font-size:.82rem">${subj === "arabic" ? CT("القراءة والاستماع: 55 سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل", "Reading & listening: 55 questions · once · your teacher opens it") : CT(`الجزء المكتوب: ${benchN(g, subj)} سؤالًا · مرة واحدة · يفتحه معلمك إن كنت في فصل`, `Written part: ${benchN(g, subj)} questions · once · your teacher opens it`)}</p>` : `<p class="muted">${st === "soon" ? CT("تفتح في موعدها", "Opens on schedule") : CT("لم تؤدِّه", "Not taken")}</p>`}</div>`; }).join("")}</div>`;
     } else if (isStaff()) {
       const me = state.session.user.id;
       const { data: all } = await sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)").eq("subject_id", sid).order("year_group").order("name");
@@ -21442,7 +21543,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const outTxt = (o) => (enOut && o.statement_en ? o.statement_en : o.statement_ar);
     const outsHtml = !outRows.length ? "" : `<h2>${CT("المستوى في نواتج التعلّم", "By learning outcome")}</h2>
         ${outWeak.length ? `<p class="muted">${CT("النواتج التي لم يبلغ فيها الطالب 60%، مع الدرس الذي يعالجها:", "Outcomes below 60%, with the lesson that teaches each:")}</p>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الناتج", "Outcome")}</th><th>${CT("الصحيح", "Correct")}</th><th>${CT("الدرس", "Lesson")}</th></tr></thead><tbody>${outWeak.map((e) => `<tr><td${enOut ? ' dir="ltr" style="text-align:left"' : ""}>${esc(outTxt(e.o))}${enOut && LANG !== "en" ? `<br><small class="muted" dir="rtl">${esc(e.o.statement_ar)}</small>` : ""}</td><td>${e.ok}/${e.n}</td><td>${e.les.slice(0, 2).map((l) => `<a href="#/lesson/${esc(l.code)}">${esc(LANG === "en" || enOut ? l.title_en || l.title_ar : l.title_ar)}</a>`).join(" · ") || "—"}</td></tr>`).join("")}</tbody></table></div>`
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الناتج", "Outcome")}</th><th>${CT("الصحيح", "Correct")}</th><th>${CT("الدرس", "Lesson")}</th></tr></thead><tbody>${outWeak.map((e) => `<tr><td${enOut ? ' dir="ltr" style="text-align:left"' : ""}>${esc(outTxt(e.o))}${enOut && LANG !== "en" ? `<br><small class="muted" dir="rtl">${esc(e.o.statement_ar)}</small>` : ""}</td><td>${e.ok}/${e.n}</td><td>${e.les.slice(0, 2).map((l) => lesA(l.code, esc(LANG === "en" || enOut ? l.title_en || l.title_ar : l.title_ar))).join(" · ") || "—"}</td></tr>`).join("")}</tbody></table></div>`
         : `<p class="muted">${CT("بلغ الطالب 60% أو أكثر في كل نواتج التعلّم التي قاسها الاختبار.", "60% or more on every outcome this test measured.")}</p>`}
         <p class="muted">${CT("النواتج المتقنة", "Outcomes secured")}: ${outRows.length - outWeak.length}/${outRows.length}</p>`;
     h(`<section class="bench-hero slim"><div class="wrap">
@@ -21466,7 +21567,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         ${outsHtml}
         <div class="br-cols">
           <div><h2>${CT("نقاط القوة", "Strengths")}</h2>${strong.length ? `<ul>${strong.map((d) => `<li>${esc(domName(d))} (${mine[d]}%)</li>`).join("")}</ul>` : `<p class="muted">${CT("تظهر عند بلوغ 75% في مجال.", "Shown at 75%+ in a domain.")}</p>`}</div>
-          <div><h2>${CT("خطة الدعم المقترحة", "Suggested support plan")}</h2>${weak.length ? weak.map((d) => `<p><b>${esc(domName(d))}</b> (${mine[d]}%): ${(lessons[d] || []).slice(0, 4).map((l) => `<a href="#/lesson/${esc(l.code)}">${esc(LANG === "en" && l.title_en ? l.title_en : l.title_ar)}</a>`).join(" · ") || CT("مراجعة دروس المجال", "Review this domain")}</p>`).join("") : `<p class="muted">${CT("لا مجالات دون المتوقع. أحسنت!", "No domains below expectation. Well done!")}</p>`}</div>
+          <div><h2>${CT("خطة الدعم المقترحة", "Suggested support plan")}</h2>${weak.length ? weak.map((d) => `<p><b>${esc(domName(d))}</b> (${mine[d]}%): ${(lessons[d] || []).slice(0, 4).map((l) => lesA(l.code, esc(LANG === "en" && l.title_en ? l.title_en : l.title_ar))).join(" · ") || CT("مراجعة دروس المجال", "Review this domain")}</p>`).join("") : `<p class="muted">${CT("لا مجالات دون المتوقع. أحسنت!", "No domains below expectation. Well done!")}</p>`}</div>
         </div>
         <button class="btn btn-ghost" onclick="hiraPrintMain()">${CT("طباعة التقرير", "Print report")}</button>
       </div></section>`);
@@ -21524,7 +21625,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const itemRow = (it) => `<tr><td>${it.no}</td><td${enI ? ' dir="ltr" style="text-align:left"' : ""}>${esc(stemI(it.q))}</td><td>${it.p == null ? "—" : Math.round(it.p * 100) + "%"}</td><td>${it.D == null ? "—" : it.D.toFixed(2)}</td><td>${it.flags.map((f) => `<span class="lv ${/معكوس|مشتّت/.test(f) ? "needs_support" : "developing"}">${esc(f)}</span>`).join(" ") || "✓"}</td></tr>`;
     const itemHead = `<thead><tr><th>#</th><th>السؤال</th><th>نسبة الإجابة الصحيحة</th><th>معامل التمييز</th><th>ملاحظة</th></tr></thead>`;
     const itemsHtml = !took.length ? "" : `<h2>نواتج تحتاج إعادة تدريس للفصل</h2>
-        ${ocWeak.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الناتج</th><th>نسبة الإجابة الصحيحة في الفصل</th><th>الدرس</th></tr></thead><tbody>${ocWeak.map((e) => `<tr><td${enI ? ' dir="ltr" style="text-align:left"' : ""}>${esc(enI && e.o.statement_en ? e.o.statement_en : e.o.statement_ar)}${enI ? `<br><small class="muted" dir="rtl">${esc(e.o.statement_ar)}</small>` : ""}</td><td>${e.pc}%</td><td>${e.les ? `<a href="#/lesson/${esc(e.les.code)}">${esc(enI ? e.les.title_en || e.les.title_ar : e.les.title_ar)}</a>` : "—"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">بلغ الفصل 60% أو أكثر في كل النواتج التي قاسها الاختبار.</p>'}
+        ${ocWeak.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الناتج</th><th>نسبة الإجابة الصحيحة في الفصل</th><th>الدرس</th></tr></thead><tbody>${ocWeak.map((e) => `<tr><td${enI ? ' dir="ltr" style="text-align:left"' : ""}>${esc(enI && e.o.statement_en ? e.o.statement_en : e.o.statement_ar)}${enI ? `<br><small class="muted" dir="rtl">${esc(e.o.statement_ar)}</small>` : ""}</td><td>${e.pc}%</td><td>${e.les ? lesA(e.les.code, esc(enI ? e.les.title_en || e.les.title_ar : e.les.title_ar)) : "—"}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">بلغ الفصل 60% أو أكثر في كل النواتج التي قاسها الاختبار.</p>'}
+        ${ocWeak.length ? `<p class="row-actions"><a class="btn btn-dawn btn-small" href="#/remedy/${[...new Set(ocWeak.filter((e) => e.les).map((e) => e.les.code))].slice(0, 8).map(encodeURIComponent).join(",")}">📝 حزمة علاجية للفصل (ورقة لكل درس)</a></p>` : ""}
         <h2>تحليل الأسئلة</h2>
         ${textLocked ? `<p class="br-judge">🔒 أسئلة المعيار مؤمَّنة: تظهر نصوصها ومفاتيحها للمدرسة بعد إغلاق آخر نافذة تُستعمل فيها، حتى لا تتسرّب قبل أن يؤديها طلاب آخرون. يظهر الآن لكل سؤال درسُه ونسبُ الإجابة.</p>` : ""}
         <p class="muted small">نسبة الإجابة الصحيحة تبيّن سهولة السؤال، ومعامل التمييز هو الفرق بين نسبة الصواب في أعلى 27% من الطلاب وأدنى 27% (يُستحسن 0.3 فأكثر). ${ranked.length < 10 ? `<b>عدد الطلاب ${ranked.length} فقط، فالمؤشرات تقديرية؛ تثبت من 10 طلاب فأكثر، وتتضح أكثر على مستوى المنصة.</b>` : ""}</p>
@@ -27818,7 +27920,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           feats: [CT("كل ما في الأساسية", "Everything in Core"), CT("معيار حراء: ثلاث نوافذ في العام", "Hiraa Benchmark: 3 windows a year"), CT("بصمة المتعلم والنمو", "Learner fingerprint and growth"), CT("تقارير جاهزة للتفتيش", "Inspection-ready reports"), CT("مقارنة بمتوسط المنصة", "Platform comparison")],
           cta: trialBtn("full", CT("جرّب مدرستك 30 يومًا مجانًا", "Try free for 30 days")) + buyBtn("full") }),
         card({ name: CT("معيار حراء وحده", "Benchmark only"), desc: CT("لمن لديه منصة محتوى أخرى", "If you use another platform"), price: P.benchmark[i], unit: CT("درهم / طالب / سنة", "AED / student / year"),
-          feats: [CT("ثلاث نوافذ معيارية", "Three benchmark windows"), CT("تقارير الطالب والفصل", "Student and class reports"), CT("الطلاب بالمسارين", "Both tracks")], cta: buyBtn("benchmark") })
+          feats: [CT("ثلاث نوافذ في العام: البداية والمنتصف والنهاية", "Three windows: beginning, middle, end of year"), CT("الصفوف 1–12 بالمسارين: الناطقون وغير الناطقين", "Grades 1–12, Arabic and non-Arabic speakers"), CT("أجزاء شفهية: التسميع، والقراءة والكتابة والمحادثة في العربية", "Oral parts: recitation; reading, writing, speaking in Arabic"), CT("بطاقات دخول ومتابعة حيّة ووقت إضافي", "Login cards, live monitoring, extra time"), CT("النتائج فورًا: بصمة الطالب وتقرير الفصل والنمو", "Instant results: learner fingerprint, class report, growth"), CT("حزم علاجية مطبوعة لكل ناتج ضعيف", "Printable support packs for every weak outcome"), CT("تقارير أولياء الأمور بالعربية والإنجليزية", "Parent reports in Arabic and English")], cta: buyBtn("benchmark") })
       ].join("");
     } else if (aud === "family") {
       const S = PRICES.student, F = PRICES.family;
@@ -30552,6 +30654,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "bench-read" && parts[1]) return pageBenchProd(parts[1], "reading");
       if (p0 === "bench-scripts" && parts[1]) return pageBenchScripts(parts[1]);
       if (p0 === "bench-recite" && parts[1]) return pageBenchRecite(parts[1]);
+      if (p0 === "remedy" && parts[1]) return pageRemedy(parts.slice(1).join("/"), params);
       if (p0 === "bench-school") return pageBenchSchool(params);
       if (p0 === "bench-external") return pageBenchExternal(params);
       if (p0 === "bench-live" && parts[1]) return pageBenchLive(parts[1], params);
