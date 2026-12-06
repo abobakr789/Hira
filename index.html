@@ -4319,6 +4319,12 @@ p.err { color: #a0221b; }
 .sp-study{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.sp-study>div{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;text-align:center}.sp-study b{font-size:1.6rem}
 .sp-good{color:#1F8A55}.sp-bad{color:#A93226}
 @media (max-width:640px){.sp-form{grid-template-columns:1fr}.sp-big{font-size:2.3rem}.sp-tbl{font-size:.9rem}}
+/* v302 رفيق ولي الأمر غير الناطق */
+.arp{text-align:left}.arp .rd-tips{padding-inline-start:22px}
+.arp-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}.arp-words>div{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;text-align:center}.arp-words b{font-size:1.7rem}.arp-words small{font-size:1.05rem;color:var(--muted);letter-spacing:.05em}
+.arp-q{background:#FFF9E8;border-radius:12px;padding:10px 12px}
+.arp-abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}.arp-abc>div{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center;display:grid;gap:2px}.arp-abc>div[role=button]{cursor:pointer}.arp-abc b{font-size:2rem;line-height:1.3}.arp-abc span{font-weight:700}.arp-abc small{color:var(--muted);font-size:.8rem}
+.sp-mk b{display:grid;text-align:start}.sp-mk b small{font-size:.85rem;color:var(--muted);font-weight:400}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -11406,6 +11412,7 @@ window.HiraArcade = (function () {
       ${form}
       <div class="wkp-card">${rdCal(R)}</div>
       <div class="wkp-card"><h2>📒 ${CT("آخر الأيام", "Recent days")}</h2>${L.length ? `<div class="rd-list">${L.slice(0, 14).map(it).join("")}</div>` : `<p class="muted">${CT("لا قراءة مسجّلة بعد. ابدؤوا اليوم بعشر دقائق.", "Nothing logged yet. Start today with ten minutes.")}</p>`}</div>
+      ${par ? `<a class="mdr-rlog-link" href="#/ar-parent?student=${sid}" dir="ltr" lang="en"><span>🌍</span><div><b>Don't read Arabic?</b><small>How to support your child's reading in English, with questions to ask in any language.</small></div><i>→</i></a>` : ""}
       ${par || role === "teacher" ? `<div class="wkp-card"><h2>💡 ${CT("كيف تساعدونه؟", "How to help")}</h2><ul class="rd-tips">${RD_TIPS.map((t) => `<li>${esc(CT(t[0], t[1]))}</li>`).join("")}</ul></div>` : ""}
       ${self ? `<a class="mdr-rlog-link" href="#/readlog"><span>📚</span><div><b>${CT("أنهيت كتابًا؟", "Finished a book?")}</b><small>${CT("لخّصه في سجل القراءة الحرة ليعتمده معلمك ويُحسب في جوازات التحدي.", "Summarise it in the free reading log for your teacher to approve.")}</small></div><i>←</i></a>` : ""}
       </div></section>`);
@@ -11596,6 +11603,7 @@ window.HiraArcade = (function () {
         ${i === 0 || isCur ? `<div class="sp-acts">${can ? `<button class="btn btn-dawn" data-spm="self" data-l="${l.id}">✍️ ${CT("اختبر نفسي", "Test myself")}</button><button class="btn btn-primary" data-spm="family" data-l="${l.id}">👨‍👩‍👧 ${CT("إملاء مع الأسرة", "Family dictation")}</button>` : ""}<button class="btn btn-ghost" data-spm="study" data-l="${l.id}">👀 ${CT("ادرس الكلمات", "Study the words")}</button></div>` : `<div class="sp-acts">${can ? `<button class="btn btn-ghost btn-small" data-spm="self" data-l="${l.id}">✍️ ${CT("أعد الاختبار", "Retest")}</button>` : ""}</div>`}
         ${last ? `<p class="muted sp-last">${CT("آخر محاولة", "Last try")}: <bdi dir="ltr">${last.score}/${last.total}</bdi> · ${last.mode === "family" ? CT("مع الأسرة", "with family") : CT("بنفسه", "alone")}${last.results.some((r) => !r.ok) ? ` · ${CT("للتدرّب", "to practise")}: ${last.results.filter((r) => !r.ok).map((r) => `<span class="sp-chip bad">${esc(r.w)}</span>`).join(" ")} <button class="btn btn-ghost btn-small" data-spm="fix" data-l="${l.id}">🔁 ${CT("تدرّب عليها", "Practise them")}</button>` : ""}</p>` : ""}</div>`; };
     h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>${Ls.map(card).join("")}
+      ${par ? `<a class="mdr-rlog-link" href="#/ar-parent?student=${sid}" dir="ltr" lang="en"><span>🌍</span><div><b>Don't read Arabic?</b><small>A parent guide in English: the rule explained, each word read aloud and split letter by letter.</small></div><i>→</i></a>` : ""}
       ${par ? `<div class="wkp-card"><h2>💡 ${CT("الإملاء مع الأسرة", "Dictating at home")}</h2><ul class="rd-tips"><li>${CT("اقرؤوا الكلمة مرتين بوضوح، ثم الجملة إن وُجدت، ثم الكلمة مرة ثالثة.", "Read the word twice, then the sentence, then the word again.")}</li><li>${CT("لا تُظهروا الكلمة للطفل حتى ينتهي، ثم صحّحوا معه كلمة كلمة.", "Do not show the word until they finish; then check together.")}</li><li>${CT("امدحوا المحاولة، وأعيدوا الكلمات الخاطئة في اليوم التالي.", "Praise the effort and revisit missed words the next day.")}</li></ul></div>` : ""}
       </div></section>`);
     const stage = document.getElementById("spStage");
@@ -11641,13 +11649,14 @@ window.HiraArcade = (function () {
         <p class="muted">${CT("هذه الشاشة لمن يُملي فقط. يكتب الطفل على ورقة ولا يرى الشاشة.", "This screen is for the person dictating. The child writes on paper without looking.")}</p>
         <div class="sp-prog"><i style="width:${Math.round(i / W.length * 100)}%"></i></div>
         <div class="sp-big">${esc(w.w)}</div>${w.s ? `<p class="sp-sent">${esc(w.s)}</p>` : ""}
+        ${spVoice() ? `<div class="sp-say" style="justify-content:center">${spSpk(w.w, CT("اقرأ الكلمة بصوت", "Play the word"))}${w.s ? spSpk(w.s, CT("الجملة", "Sentence")) : ""}</div>` : ""}
         <div class="sp-acts">${i ? `<button class="btn btn-ghost" id="spPv">${CT("→ السابقة", "← Back")}</button>` : ""}<button class="btn btn-dawn" id="spNx">${i + 1 < W.length ? CT("الكلمة التالية ←", "Next word →") : CT("انتهى الإملاء، صحّحوا ✔", "Done, mark it ✔")}</button></div></div>`;
-      document.getElementById("spNx").onclick = () => { i++; step(); };
+      spWireSay(st); document.getElementById("spNx").onclick = () => { i++; step(); };
       const pv = document.getElementById("spPv"); if (pv) pv.onclick = () => { i--; step(); };
     };
     const mark = () => {
       st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>✔ ${CT("صحّحوا مع الطفل", "Mark together")}</h2><p class="muted">${CT("قارنوا ما كتبه على الورقة بالكلمات، واضغطوا على كل كلمة كتبها خطأً.", "Compare the paper with the words and tap each word written wrongly.")}</p>
-        <div class="sp-mark">${W.map((w, k) => `<button class="sp-mk ok" data-k="${k}"><b>${esc(w.w)}</b><span>✔</span></button>`).join("")}</div>
+        <div class="sp-mark">${W.map((w, k) => `<button class="sp-mk ok" data-k="${k}"><b>${esc(w.w)}<small>${esc(spLetters(w.w))}</small></b><span>✔</span></button>`).join("")}</div>
         <div class="sp-acts"><button class="btn btn-dawn" id="spSv">💾 ${CT("احفظ النتيجة", "Save the result")}</button></div></div>`;
       st.querySelectorAll(".sp-mk").forEach((b) => b.onclick = () => { b.classList.toggle("ok"); b.classList.toggle("bad"); b.querySelector("span").textContent = b.classList.contains("ok") ? "✔" : "✘"; });
       document.getElementById("spSv").onclick = async (ev) => { ev.target.disabled = true;
@@ -11696,7 +11705,69 @@ window.HiraArcade = (function () {
     el.innerHTML = `<div class="hp-mini"><h3>✏️ ${CT("إملاء الأسبوع", "Weekly spelling")} ${!R.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : best !== null ? `<small class="hp-tag">${CT("أفضل نتيجة", "Best")} <bdi dir="ltr">${best}/${l.words.length}</bdi></small>` : ""}</h3>
       <p>${isCur ? CT(`وضع المعلم ${l.words.length} ${l.words.length <= 10 ? "كلمات" : "كلمة"} هذا الأسبوع`, `${l.words.length} words this week`) : CT("آخر قائمة", "Latest list")}${l.rule ? `: ${esc(l.rule)}` : ""}.
         ${R.sub ? (best === null ? CT(`لم يتدرّب ${esc(first)} بعد؛ أملوها عليه في خمس دقائق.`, `${esc(first)} has not practised yet; dictate them in five minutes.`) : best === l.words.length ? "🌟 " + CT("أتقنها كلها.", "All correct.") : CT("بقيت كلمات للتدرّب.", "Some words to practise.")) : CT("التدرّب في البيت مع التصحيح الفوري ضمن الاشتراك.", "Home practice with instant marking is for subscribers.")}</p>
-      <a class="btn btn-ghost btn-small" href="#/spell?student=${sid}">${R.sub ? CT("افتح الإملاء", "Open spelling") : CT("تعرّف عليها", "Learn more")}</a></div>`;
+      <a class="btn btn-ghost btn-small" href="#/spell?student=${sid}">${R.sub ? CT("افتح الإملاء", "Open spelling") : CT("تعرّف عليها", "Learn more")}</a> <a class="btn btn-ghost btn-small" href="#/ar-parent?student=${sid}" lang="en">🌍 Parent guide (English)</a></div>`;
+  }
+
+  /* ===== v302: رفيق ولي الأمر غير الناطق بالعربية (#/ar-parent?student=) =====
+     صفحة بالإنجليزية دائمًا: الدليل العام مجاني (الحروف، وكيف تساعد دون أن تقرأ العربية)، والجزء الخاص بالطفل للمشتركين
+     (قاعدة إملاء الأسبوع مشروحة، والكلمات بصوت ومفكّكة حرفًا حرفًا للمقارنة بالورقة، وحال القراءة اليومية وأسئلة تُسأل بأي لغة). */
+  const SP_RULE_EN = {
+    "التاء المربوطة والتاء المفتوحة": ["Round taa (ة) or open taa (ت)", "Many nouns, mostly feminine, end in round taa (ة). Open taa (ت) ends verbs and plurals like ـات (بنات). Quick test: have your child stop on the word. If they hear \"h\" (madrasah), it is ة; if they still hear \"t\" (banaat), it is ت."],
+    "اللام الشمسية واللام القمرية": ["\"Sun\" and \"moon\" letters after ال", "The word \"the\" (ال) is always written, but its L is silent before \"sun\" letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن), where the next letter is doubled: الشَّمس is said ash-shams. Before \"moon\" letters the L is heard: al-qamar. Children often forget to write the silent L."],
+    "همزة القطع وهمزة الوصل": ["The two kinds of starting alif", "Some words start with an alif that is always pronounced; it carries a small hamza (أ or إ), as in أحمد. Others start with an alif that disappears when joined to a previous word; it is written plain (ا), as in ابن, اسم and commands like اكتب."],
+    "الهمزة المتوسطة": ["Hamza in the middle of a word", "The hamza (ء) sits on a \"seat\" chosen by the strongest nearby vowel: i-sound puts it on ئ (بِئر), u-sound on ؤ (سُؤال), a-sound on أ (رَأس)."],
+    "الهمزة المتطرفة": ["Hamza at the end of a word", "The seat depends on the vowel just before it: a gives أ (ملجَأ), u gives ؤ (لؤلُؤ), i gives ئ (شاطِئ). After a silent letter or a long vowel it sits alone on the line: ء (سماء، شيء، هدوء)."],
+    "الألف اللينة في آخر الكلمة": ["Final long \"a\" written ا or ى", "A final long a is written either as ا or as ى (which looks like ي without dots). In three-letter words the root decides: دعا (from يدعو) but مشى (from يمشي). In longer words it is usually ى (مصطفى), unless the letter before it is ي (دنيا)."],
+    "تنوين الفتح": ["The \"-an\" ending", "When a word ends in the sound -an (كتابًا, \"a book\" as an object), an extra alif is written at the end. No extra alif after round taa (شجرةً) or after a hamza that follows alif (سماءً)."],
+    "حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب": ["Silent letters and hidden letters", "Some letters are written but not said: the و in عمرو and أولئك, and the ا after a plural verb (ذهبوا). Some sounds are said but not written: the long a in هذا, ذلك, لكن and الرحمن."]};
+  const AR_LETTERS = [["ا", "ألِف", "alif", "a / long aa"], ["ب", "باء", "baa", "b"], ["ت", "تاء", "taa", "t"], ["ث", "ثاء", "thaa", "th as in think"], ["ج", "جيم", "jeem", "j"], ["ح", "حاء", "Haa", "breathy h from the throat"], ["خ", "خاء", "khaa", "kh as in Scottish loch"], ["د", "دال", "daal", "d"], ["ذ", "ذال", "dhaal", "th as in this"], ["ر", "راء", "raa", "rolled r"], ["ز", "زاي", "zaay", "z"], ["س", "سين", "seen", "s"], ["ش", "شين", "sheen", "sh"], ["ص", "صاد", "Saad", "heavy s"], ["ض", "ضاد", "Daad", "heavy d"], ["ط", "طاء", "Taa", "heavy t"], ["ظ", "ظاء", "DHaa", "heavy th as in this"], ["ع", "عين", "ayn", "deep throat sound, no English match"], ["غ", "غين", "ghayn", "gh, like a French r"], ["ف", "فاء", "faa", "f"], ["ق", "قاف", "qaaf", "deep k from the back of the throat"], ["ك", "كاف", "kaaf", "k"], ["ل", "لام", "laam", "l"], ["م", "ميم", "meem", "m"], ["ن", "نون", "noon", "n"], ["ه", "هاء", "haa", "h"], ["و", "واو", "waaw", "w, or long oo"], ["ي", "ياء", "yaa", "y, or long ee"]];
+  const AR_TALK = ["What happened in the story today? Tell me in any language.", "Who was your favourite character, and why?", "Read me one sentence you liked, then explain it to me.", "Was there a new word? What do you think it means?", "What do you think will happen next?", "Did the story remind you of something in your own life?", "If you could change the ending, what would you change?"];
+  const arBidi = (t) => esc(t).replace(/[\u0600-\u06FF](?:[\u0600-\u06FF\u064B-\u0652\u0670 ،]*[\u0600-\u06FF\u064B-\u0652\u0670])?/g, (m) => `<bdi dir="rtl" lang="ar">${m}</bdi>`);
+  const spLetters = (w) => [...String(w || "").replace(/[ً-ْٰـ]/g, "")].filter((c) => c.trim()).join(" · ");
+
+  async function pageArParent(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    const [S, R] = sid ? await Promise.all([sb.rpc("spell_student", { p_student: sid }).then((x) => x.data), sb.rpc("rday_get", { p_student: sid }).then((x) => x.data)]) : [null, null];
+    const sub = !!((S && S.sub) || (R && R.sub)), first = String((S && S.name) || (R && R.name) || "").split(" ")[0] || "your child";
+    const L = S && (S.lists || []).find((x) => x.week === spMonday()) || (S && S.lists || [])[0], rule = L && L.rule ? SP_RULE_EN[L.rule.trim()] : null;
+    const talk = AR_TALK[(new Date().getUTCDate()) % AR_TALK.length], hasV = !!spVoice();
+    const lock = `<div class="wkp-card hp-gold"><h2>🔒 Personal weekly guide, part of the Hiraa Arabic subscription</h2><ul class="rd-tips">
+      <li>This week's spelling rule explained in plain English, with each word read aloud.</li><li>Every word split letter by letter, so you can check your child's paper without reading Arabic.</li>
+      <li>Your child's daily reading and recordings, with questions you can ask in your own language.</li></ul><div class="hp-acts">${hpSubLink("parent")}</div></div>`;
+    h(`<section class="page-head" dir="ltr" lang="en"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Arabic / 🌍 Parent companion</div>
+      <h1>🌍 Arabic at home: a guide for parents who do not read Arabic</h1>
+      <p class="muted">You do not need to read Arabic to help. Your interest, a fixed routine and ten minutes of listening each day make the biggest difference.</p>
+      ${LANG !== "en" ? `<p class="muted" dir="rtl" lang="ar">هذه الصفحة بالإنجليزية لأولياء الأمور الذين لا يقرؤون العربية.</p>` : ""}</div></section>
+      <section class="section" style="padding-top:16px" dir="ltr" lang="en"><div class="wrap sp-main arp">
+      ${!sid ? "" : !sub ? lock : `
+        <div class="wkp-card"><h2>✏️ This week's spelling for <bdi>${esc(first)}</bdi></h2>
+          ${!L ? `<p class="muted">The Arabic teacher has not set a list yet. You will be notified when they do.</p>` : `
+          <p><b>Rule:</b> <span dir="rtl" lang="ar">${esc(L.rule || L.title || "")}</span>${rule ? ` · <b>${esc(rule[0])}</b>` : ""}</p>
+          ${rule ? `<p>${arBidi(rule[1])}</p>` : `<p class="muted">Ask your child to explain this week's rule to you; teaching it back is one of the best ways to learn it.</p>`}
+          ${!hasV ? `<p class="sp-noav">🔇 This device has no Arabic voice, so the 🔊 buttons will not play. On a phone, add an Arabic voice in the text-to-speech settings.</p>` : ""}
+          <div class="arp-words">${L.words.map((w) => `<div><b dir="rtl" lang="ar">${esc(w.w)}</b><small dir="rtl" lang="ar">${esc(spLetters(w.w))}</small>${hasV ? spSpk(w.w, "") : ""}</div>`).join("")}</div>
+          <p><b>How to dictate without reading Arabic:</b> open <a href="#/spell?student=${sid}">Weekly spelling</a> and choose <b>Family dictation</b>. Press 🔊 to play each word twice, your child writes it on paper, then compare their paper with the word and its letters shown above, letter by letter.</p>`}</div>
+        <div class="wkp-card"><h2>📖 Daily reading</h2>
+          ${R ? `<p>${R.streak ? `🔥 ${esc(first)} has read ${R.streak} day${R.streak === 1 ? "" : "s"} in a row.` : `No reading logged for ${esc(first)} in the last few days.`} ${R.minutes} minutes in total.</p>` : ""}
+          <p>Ask your child to read aloud to you for ten minutes, or listen to their recording, then press <b>Read with me</b> on the <a href="#/read-daily?student=${sid}">Daily reading</a> page.</p>
+          <p class="arp-q">💬 <b>Today's question</b> (in any language): ${esc(talk)}</p></div>`}
+      <div class="wkp-card"><h2>💡 Five ways to help without reading Arabic</h2><ol class="rd-tips">
+        <li><b>Keep a ten-minute routine.</b> Same time each day, no screens, and you sitting nearby.</li>
+        <li><b>Be the audience.</b> Ask your child to read aloud and to tell you, in your language, what it means.</li>
+        <li><b>Let them teach you.</b> Ask for one new word a day; explaining it helps them remember it.</li>
+        <li><b>Talk about books in your home language.</b> Understanding a story builds the same skills in any language.</li>
+        <li><b>Praise effort, not perfection.</b> Celebrate streaks and improvements; let the teacher correct the details.</li></ol></div>
+      <div class="wkp-card"><h2>🔤 The Arabic letters</h2>
+        <p class="muted">Arabic is written right to left, and most letters join to the next one, so their shape changes a little at the start, middle or end of a word. Several letters share a shape and differ only in their dots (<bdi dir="rtl">ب ت ث</bdi>), so check the dots when you compare your child's writing.</p>
+        <div class="arp-abc">${AR_LETTERS.map((x) => `<div ${hasV ? `data-say="${esc(x[1])}" role="button" tabindex="0"` : ""}><b dir="rtl" lang="ar">${x[0]}</b><span>${esc(x[2])}</span><small>${esc(x[3])}</small></div>`).join("")}</div>
+        <p class="muted">Also: <b dir="rtl">ة</b> round taa (an \"a/ah\" ending), <b dir="rtl">ء</b> hamza (a short catch in the voice, like the break in \"uh-oh\"), <b dir="rtl">ى</b> long a at the end of some words.</p></div>
+      </div></section>`);
+    spWireSay(document.getElementById("main") || document);
   }
 
   function fcRun(l, cards0, en) {
@@ -32652,6 +32723,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "read-daily") return pageReadDaily(params);
       if (p0 === "spell") return pageSpell(params);
       if (p0 === "spell-class") return pageSpellClass(params);
+      if (p0 === "ar-parent") return pageArParent(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
