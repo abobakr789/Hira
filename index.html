@@ -11496,7 +11496,8 @@ window.HiraArcade = (function () {
     ["الألف اللينة في آخر الكلمة", "3–5", "دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],
     ["تنوين الفتح", "2–4", "كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],
     ["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب", "4–6", "هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]];
-  const spMonday = (d) => { const x = new Date((d || rdDay(0)) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  // أسبوع الدراسة الحالي: في السبت والأحد يُعدّ الأسبوع القادم هو الحالي (كما في المخطِّط)
+  const spMonday = (d) => { const x = new Date((d || rdDay(0)) + "T12:00:00Z"), w = x.getUTCDay(); x.setUTCDate(x.getUTCDate() + (w === 6 ? 2 : w === 0 ? 1 : 1 - w)); return x.toISOString().slice(0, 10); };
   const spWeekLbl = (wk) => { const a = new Date(wk + "T12:00:00Z"), b = new Date(a); b.setUTCDate(b.getUTCDate() + 4); const f = (x) => x.toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short", timeZone: "UTC" }); return `${f(a)} – ${f(b)}`; };
   let SP_VOICE;
   const spVoice = () => { if (SP_VOICE !== undefined) return SP_VOICE; if (!window.speechSynthesis) return (SP_VOICE = null);
@@ -11533,7 +11534,7 @@ window.HiraArcade = (function () {
             <textarea id="spT" rows="8" dir="rtl" placeholder="سُؤال | سَأَلَ الطّالِبُ سُؤالًا جَميلًا">${esc(txt(editing))}</textarea></label></div>
         <details class="sp-bank"><summary>📚 ${CT("بنك جاهز بحسب القاعدة (عدّله كما تشاء)", "Ready word bank by rule (edit freely)")}</summary><div class="sp-bank-l">
           ${SP_BANK.map((b, i) => `<button class="btn btn-ghost btn-small" data-spb="${i}">${esc(b[0])} <small>${CT("الصفوف", "Gr.")} <bdi dir="ltr">${b[1]}</bdi></small></button>`).join("")}</div></details>
-        <p class="form-error" id="spErr"></p><button class="btn btn-dawn" id="spSave">💾 ${CT("احفظ وأرسل للطلاب", "Save and send to students")}</button> <small class="muted">${CT("يصل إشعار للطلاب وأوليائهم أول مرة فقط. قائمة الأسبوع القادم تظهر لهم يوم الاثنين.", "Students and parents are notified the first time only. Next week's list appears to them on Monday.")}</small></div>
+        <p class="form-error" id="spErr"></p><button class="btn btn-dawn" id="spSave">💾 ${CT("احفظ وأرسل للطلاب", "Save and send to students")}</button> <small class="muted">${CT("يصل إشعار للطلاب وأوليائهم أول مرة فقط. قائمة الأسبوع القادم تظهر لهم من السبت، ويُذكَّرون بها في رسالة الأحد.", "Students and parents are notified the first time only. Next week's list appears from Saturday with a Sunday reminder.")}</small></div>
       ${Ls.length ? Ls.map((l) => `<div class="wkp-card sp-list"><div class="sp-lh"><h3>${l.week === cur ? "📌 " : l.week > cur ? "🗓️ " + CT("مجهّزة", "Scheduled") + " · " : ""}${esc(l.rule || l.title || CT("قائمة", "List"))} <small class="muted">${esc(spWeekLbl(l.week))}</small></h3>
           <div><a class="btn btn-ghost btn-small" href="#/spell-class?class=${cid}&week=${l.week}">✎ ${CT("تعديل", "Edit")}</a> <button class="btn btn-ghost btn-small" data-spp="${l.id}">🖨️ ${CT("ورقة الإملاء", "Print sheet")}</button> <button class="btn btn-ghost btn-small" data-spd="${l.id}">🗑</button></div></div>
           ${l.title && l.rule ? `<p class="muted">${esc(l.title)}</p>` : ""}<div class="sp-words">${l.words.map((w) => `<span class="sp-chip">${esc(w.w)}</span>`).join("")}</div>${tbl(l)}</div>`).join("")
