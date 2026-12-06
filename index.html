@@ -29334,9 +29334,12 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     let pPG = null; const getPG = () => pPG || (pPG = getJ(QC + "index.json").catch((e) => { pPG = null; throw e; }));
     const QL = {}; const qLines = (p) => QL[p] || (QL[p] = getJ(QC + "l/" + p + ".json").catch((e) => { delete QL[p]; throw e; }));
     /* خط الصفحة (0 = أسماء السور): يُحمَّل مرة واحدة لكل مستند */
+    const QT = {}; const qTj = (p) => QT[p] || (QT[p] = getJ(QC + "t/" + p + ".json").catch((e) => { delete QT[p]; throw e; }));
+    /* p رقم الصفحة (0 = أسماء السور)، أو "t"+رقم لخط التجويد الملوّن (QCF V4، الرموز نفسها) */
     function qFont(d, p) {
       const F = d._qcf || (d._qcf = {}); if (F[p]) return F[p];
-      const nm = p ? "qcf-p" + p : "qcf-sn", u = QF + (p ? "p" + p + ".woff2" : "sura_names.woff2");
+      const tj = typeof p === "string", n = tj ? p.slice(1) : p;
+      const nm = tj ? "qcf-t" + n : p ? "qcf-p" + p : "qcf-sn", u = QF + (tj ? "t" + n + ".woff2" : p ? "p" + p + ".woff2" : "sura_names.woff2");
       const v = d.defaultView; if (!v.FontFace) return (F[p] = Promise.reject(new Error("FontFace")));
       return (F[p] = new v.FontFace(nm, `url("${u}") format("woff2")`, { display: "block" }).load().then((f) => { d.fonts.add(f); return f; }).catch((e) => { delete F[p]; throw e; }));
     }
@@ -29348,7 +29351,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         if (!p && o.s >= 1 && o.s <= 114) p = L.sp[o.s - 1];
         if (!p && o.j >= 1 && o.j <= 30) p = L.juz.indexOf(o.j) + 1;
         if (!p) p = MS.pg || 1;
-        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false };
+        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false, tj: !!MS.tj };
         mfDraw(root, false);
         /* لوحة المفاتيح والسحب على الهاتف: التالية إلى اليسار كما في المصحف الورقي */
         if (!root._mfKeys) {
@@ -29372,17 +29375,19 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       MS.pg = p; msave();
       try { const u = new URL(location.href); if (/^#\/mushaf/.test(u.hash)) { u.hash = "#/mushaf?p=" + p; history.replaceState(history.state, "", u.href); } } catch (e) {}
       const tk = st.tk = (st.tk || 0) + 1;
-      Promise.all([qLines(p), qFont(d, p), qLines(1), qFont(d, 1), qFont(d, 0)]).then(([lines, , l1]) => {
+      const fp = st.tj ? "t" + p : p, f1 = st.tj ? "t1" : 1;
+      Promise.all([qLines(p), qFont(d, fp), qLines(1), qFont(d, f1), qFont(d, 0), st.tj ? qTj(p) : null]).then(([lines, , l1, , , tjm]) => {
+        st.tjm = tjm || null;
         if (tk !== st.tk || !root.isConnected) return;
         const nameOf = (s) => TM.names[s - 1][st.en ? 1 : 0];
         const nAy = (s) => TM.st[s - 1].length;
         /* البسملة بخط الصفحة الأولى (كلمات الآية الأولى من الفاتحة) */
         const bsm = (l1.find((x) => Array.isArray(x) && x[0] === 1 && x[1] === 1) || [0, 0, 0, ""])[3].split("|").filter((g) => g[0] !== "*").map(hx).join(" ");
         const ti = lines.findIndex(Array.isArray), firstS = ti >= 0 ? lines[ti][0] : 1, hzb = L.hizb[p - 1];
-        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${st.en ? L.juz[p - 1] : adig(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${st.en ? hzb : adig(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}" style="font-family:'qcf-p${p}'">`;
+        let html = `<div class="mf-top"><span>${hx(T("سورة ", "Surah ") + nameOf(firstS))}</span><span>${T("الجزء ", "Juz ")}${st.en ? L.juz[p - 1] : adig(L.juz[p - 1])} · ${T("الحزب ", "Hizb ")}${st.en ? hzb : adig(hzb)}</span></div><div class="mf-lines${p <= 2 ? " mf-open" : ""}" style="font-family:'qcf-${st.tj ? "t" : "p"}${p}'">`;
         const list = [], seen = {};
         lines.forEach((ln) => {
-          if (ln === "B") { html += `<div class="mf-line mf-bs"><span class="mf-in" style="font-family:'qcf-p1'">${bsm}</span></div>`; return; }
+          if (ln === "B") { html += `<div class="mf-line mf-bs"><span class="mf-in" style="font-family:'qcf-${st.tj ? "t" : "p"}1'">${bsm}</span></div>`; return; }
           if (typeof ln === "string" && ln[0] === "H") { const s = +ln.slice(1);
             html += `<div class="mf-line mf-sh"><div class="mf-shb"><span title="${hx("سورة " + nameOf(s))}">${String(s).padStart(3, "0")}</span></div></div>`; return; }
           if (!Array.isArray(ln)) { html += `<div class="mf-line"></div>`; return; }
@@ -29403,7 +29408,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
             <label>${T("الجزء", "Juz")} <select class="mf-j">${opt(30, L.juz[p - 1], (k) => (st.en ? k : adig(k)))}</select></label>
             <label>${T("الصفحة", "Page")} <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>
             <button type="button" class="mus-b mf-auto${st.auto ? " sel" : ""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية", "When the page ends, the recitation moves on to the next page")}">${st.auto ? "✓ " : ""}${T("تابع للصفحة التالية", "Continue to next page")}</button>
-          </div>
+            <button type="button" class="mus-b mf-tjb${st.tj ? " sel" : ""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها", "Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد", "Tajweed colours")}</button>
+          </div>${st.tj ? `<div class="mf-leg" dir="${st.en ? "ltr" : "rtl"}">${TJL.map((g) => `<span><i style="background:${g[0]}"></i>${st.en ? g[2] : g[1]}</span>`).join("")}</div>` : ""}
           <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية", "Next page")}" ${p >= 604 ? "disabled" : ""}>‹</button>
           <div class="mf-sheet" dir="rtl"><div class="mf-page">${html}</div></div>
           <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة", "Previous page")}" ${p <= 1 ? "disabled" : ""}>›</button></div>
@@ -29415,7 +29421,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         page.querySelectorAll(".mf-ay[data-w]").forEach((e) => { const r = d.createRange(); r.selectNodeContents(e); words.push({ li: at[e.dataset.k], w: +e.dataset.w, r }); });
         const marks = (k) => { page.querySelectorAll(".mf-now").forEach((e) => e.classList.remove("mf-now")); if (!k) { st.tfOnly = null; return; }
           if (st.tfOnly != null) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i !== st.tfOnly) { st.tfOnly = null; return stop(); } }   // «استمع للآية» وحدها
-          if (st.tfOpen && st.tfFollow) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i >= 0 && i !== st.tfI) tfOpen(root, i, true); }
+          if (st.tfOpen && st.tfFollow) { const i = list.findIndex((x) => x[0] === k[0] && x[1] === k[1]); if (i >= 0 && i !== st.tfI) { st.tfW = 0; tfOpen(root, i, true); } }
           const els = [...page.querySelectorAll(`[data-k="${k[0]}:${k[1]}"]`)]; els.forEach((e) => e.classList.add("mf-now"));
           /* الآية التي تُتلى تبقى ظاهرة: إن كانت تحت شريط التلاوة أو فوق الشاشة تُمرَّر إلى الوسط */
           const e0 = els[0]; if (!e0) return; const v = d.defaultView, r = e0.getBoundingClientRect(), bh = st.b && st.b.isConnected ? st.b.getBoundingClientRect().height + 24 : 80;
@@ -29432,7 +29438,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         b._onEnd = () => { if (st.auto && st.p < 604 && root.isConnected && root._mf === st) mfGo(root, st.p + 1, true); };
         page.addEventListener("click", (e) => {
           const t = e.target.closest("[data-k]"); if (!t || b._wordMode || b._hide) return;
-          const k = list.findIndex((x) => x[0] + ":" + x[1] === t.dataset.k); if (k >= 0) tfOpen(root, k);
+          const k = list.findIndex((x) => x[0] + ":" + x[1] === t.dataset.k); if (k < 0) return;
+          st.tfW = t.dataset.w ? +t.dataset.w : 0; st.tfTab = st.tj ? "tj" : null; tfOpen(root, k);
         });
         st.list = list; st.page = page;
         if (st.tfOpen) tfOpen(root, 0, true);
@@ -29440,6 +29447,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         nav.querySelector(".mf-s").onchange = (e) => mfGo(root, L.sp[+e.target.value - 1]);
         nav.querySelector(".mf-j").onchange = (e) => mfGo(root, L.juz.indexOf(+e.target.value) + 1);
         nav.querySelector(".mf-p").onchange = (e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 604) mfGo(root, v); else e.target.value = st.p; };
+        nav.querySelector(".mf-tjb").onclick = () => { st.tj = !st.tj; MS.tj = st.tj; msave(); if (E.bar && E.bar === st.b) stop(); mfDraw(root, false); };
         nav.querySelector(".mf-auto").onclick = () => { st.auto = !st.auto; MS.auto = st.auto; msave(); const x = nav.querySelector(".mf-auto");
           x.classList.toggle("sel", st.auto); x.textContent = (st.auto ? "✓ " : "") + T("تابع للصفحة التالية", "Continue to next page"); };
         root.querySelector(".mf-next").onclick = () => mfGo(root, st.p + 1);
@@ -29451,6 +29459,47 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         /* تجهيز الصفحة التالية: أسطرها وخطها */
         if (p < 604) { qLines(p + 1).catch(() => {}); qFont(d, p + 1).catch(() => {}); }
       }).catch((e) => { if (tk !== st.tk) return; root.innerHTML = `<div class="mf-wait">${tx("تعذّر تحميل صفحة المصحف. تحقّق من الاتصال ثم أعد المحاولة.", "Could not load this page of the Mushaf. Check your connection.")}</div>`; try { console.error("TIL mf", e && e.stack); } catch (x) {} });
+    }
+    /* ===== التجويد في المصحف: خطوط المجمع الملوّنة (QCF V4) وأحكام كل كلمة (api.quran.com، text_uthmani_tajweed) في art/qcf/t/N.json:
+       {"سورة:آية:كلمة": ["رمز:الحروف", …]}. التعريفات مختصرة بتصرف من «غاية المريد في علم التجويد» لعطية قابل نصر (الشاملة 7311)،
+       والألوان من لوحة ألوان الخط نفسه ===== */
+    const TJR = {
+      hw: ["#A5A5A5", "همزة الوصل", "Hamzat al-wasl", "تُكتب ولا تُنطق إذا وُصلت الكلمة بما قبلها، وتُنطق إذا بدأتَ بها.", "Written but not pronounced when joined to the word before; pronounced only when you start from it.", 279],
+      ls: ["#A5A5A5", "اللام الشمسية", "Lām shamsiyyah", "لام «أل» تُدغم في الحرف الذي بعدها فلا تُنطق، ويُشدَّد الحرف بعدها.", "The lām of «al» merges into the next letter: it is not pronounced, and the next letter is doubled.", 84],
+      sl: ["#A5A5A5", "حرف لا يُنطق", "Silent letter", "حرف مكتوب في الرسم العثماني ولا يُنطق في التلاوة.", "A letter written in the Uthmani script but not pronounced in recitation.", 196],
+      mn: ["#CE9E00", "مد طبيعي (حركتان)", "Natural madd (2 counts)", "حرف مد ليس بعده همز ولا سكون، فيُمدّ حركتين فقط.", "A madd letter with no hamzah or sukūn after it: stretch it 2 counts only.", 93],
+      mp: ["#FF7B00", "مد عارض للسكون (٢ أو ٤ أو ٦)", "Madd ʿāriḍ (2, 4 or 6)", "حرف مد بعده حرف يُسكَّن عند الوقف، فيجوز مدّه حركتين أو أربعًا أو ستًّا إذا وقفت.", "A madd letter followed by a letter made silent when you stop: 2, 4 or 6 counts if you stop there.", 103],
+      mt: ["#F40000", "مد متصل (٤ أو ٥)", "Madd muttaṣil (4–5)", "حرف مد بعده همز في الكلمة نفسها، فيجب مدّه أربع حركات أو خمسًا.", "A madd letter followed by a hamzah in the same word: stretch it 4 or 5 counts.", 96],
+      mf: ["#F40000", "مد منفصل (٤ أو ٥)", "Madd munfaṣil (4–5)", "حرف مد في آخر كلمة وبعده همز في أول الكلمة التالية، ويُمدّ لحفص من طريق الشاطبية أربع حركات أو خمسًا.", "A madd letter at the end of a word, with a hamzah starting the next word: 4 or 5 counts for Ḥafṣ (Shāṭibiyyah).", 98],
+      ml: ["#B50000", "مد لازم (٦)", "Madd lāzim (6)", "حرف مد بعده سكون ثابت وصلًا ووقفًا، فيُمدّ ست حركات دائمًا.", "A madd letter followed by a permanent sukūn: always 6 counts.", 106],
+      gh: ["#09B000", "غنة (نون أو ميم مشددة)", "Ghunnah", "النون والميم المشددتان تُظهَر فيهما الغنة، وهي صوت له رنين في الخيشوم (الأنف).", "A doubled nūn or mīm: hold the nasal sound (ghunnah).", 71],
+      ik: ["#09B000", "إخفاء", "Ikhfāʾ", "النون الساكنة أو التنوين قبل أحد حروف الإخفاء الخمسة عشر: تُنطق بين الإظهار والإدغام، بلا تشديد مع الغنة.", "Nūn sākinah or tanwīn before one of the 15 ikhfāʾ letters: hidden, between clear and merged, with ghunnah.", 66],
+      is: ["#09B000", "إخفاء شفوي", "Ikhfāʾ shafawī", "الميم الساكنة قبل الباء: تُخفى الميم مع الغنة.", "Mīm sākinah before bāʾ: the mīm is hidden, with ghunnah.", 74],
+      ig: ["#09B000", "إدغام بغنة", "Idghām with ghunnah", "النون الساكنة أو التنوين قبل حروف «ينمو» من كلمتين: تُدغم في الحرف التالي مع الغنة.", "Nūn sākinah or tanwīn before ي ن م و in the next word: merged into it, with ghunnah.", 57],
+      ds: ["#09B000", "إدغام شفوي (مثلين صغير)", "Idghām shafawī", "الميم الساكنة بعدها ميم متحركة: تُدغم الأولى في الثانية مع الغنة.", "Mīm sākinah followed by a mīm: merged into it, with ghunnah.", 76],
+      iq: ["#09B000", "إقلاب", "Iqlāb", "النون الساكنة أو التنوين قبل الباء: تُقلب ميمًا مخفاة مع الغنة.", "Nūn sākinah or tanwīn before bāʾ: turned into a hidden mīm, with ghunnah.", 63],
+      iw: ["#A5A5A5", "إدغام بغير غنة", "Idghām without ghunnah", "النون الساكنة أو التنوين قبل اللام أو الراء: تُدغم إدغامًا كاملًا بلا غنة، فلا تُنطق النون.", "Nūn sākinah or tanwīn before lām or rāʾ: fully merged, with no ghunnah.", 59],
+      dj: ["#A5A5A5", "إدغام متجانسين", "Idghām mutajānisayn", "حرفان من مخرج واحد مختلفان في الصفة، الأول ساكن، فيُدغم في الثاني (مثل التاء في الدال أو الطاء).", "Two letters from the same point of articulation: the first (silent) merges into the second.", 177],
+      dq: ["#A5A5A5", "إدغام متقاربين", "Idghām mutaqāribayn", "حرفان متقاربان في المخرج أو الصفة أو فيهما، الأول ساكن، فيُدغم في الثاني.", "Two letters close in articulation: the first (silent) merges into the second.", 174],
+      qq: ["#2FADFF", "قلقلة", "Qalqalah", "أحد حروف «قطب جد» ساكنًا: يضطرب الصوت عند نطقه حتى تُسمع له نبرة قوية.", "One of ق ط ب ج د with sukūn: pronounced with a slight bounce.", 145]
+    };
+    /* دليل الألوان أعلى الصفحة (الأزرق للحروف المفخّمة: يلوّنه الخط وليس له رمز في بيانات الكلمات) */
+    const TJL = [["#09B000", "غنة وإخفاء وإدغام بغنة", "Ghunnah"], ["#CE9E00", "مد حركتان", "Madd 2"], ["#FF7B00", "مد جائز ٢ أو ٤ أو ٦", "Madd 2/4/6"],
+      ["#F40000", "مد متصل ومنفصل ٤ أو ٥", "Madd 4/5"], ["#B50000", "مد لازم ٦", "Madd 6"], ["#2FADFF", "قلقلة", "Qalqalah"], ["#3F48E6", "تفخيم", "Heavy letter"], ["#A5A5A5", "لا يُنطق", "Not pronounced"]];
+    const TJT = ["tj", "التجويد", "Tajweed", "التعريفات مختصرة بتصرف من «غاية المريد في علم التجويد» لعطية قابل نصر · الأحكام من quran.com · الألوان من خط مجمع الملك فهد", "rtl"];
+    function tjBody(root, el, s, a) {
+      const st = root._mf, T = (ar, en) => (st.en ? en : ar), m = st.tjm || {}, body = el.querySelector(".mf-tf-body");
+      body.dir = st.en ? "ltr" : "rtl";
+      const fam = `qcf-t${st.p}`, ws = [];
+      st.page.querySelectorAll(`.mf-ay[data-k="${s}:${a}"][data-w]`).forEach((e) => { const w = +e.dataset.w; if (!st.tfW || w === st.tfW) ws.push([w, e.textContent]); });
+      const rows = ws.map(([w, g]) => [w, g, m[s + ":" + a + ":" + w] || []]).filter((x) => st.tfW || x[2].length);
+      if (!rows.length) { body.innerHTML = `<div class="mf-tf-t">${T("لا حكم ملوّن في هذه الآية في هذه الصفحة.", "No colour-coded rule here.")}</div>`; return; }
+      body.innerHTML = rows.map(([w, g, rs]) => `<div class="tj-w"><span class="tj-g" style="font-family:'${fam}'">${hx(g)}</span><div class="tj-rs">${rs.length ? rs.map((x) => {
+        const [k, l] = [x.slice(0, 2), x.slice(3)], R = TJR[k]; if (!R) return "";
+        return `<div class="tj-r"><b><i style="background:${R[0]}"></i>${hx(st.en ? R[2] : R[1])}${l ? ` <span class="tj-l">«${hx(l)}»</span>` : ""}</b><span>${hx(st.en ? R[4] : R[3])}</span><small>${T("غاية المريد، ص ", "Ghāyat al-Murīd, p. ")}${st.en ? R[5] : adig(R[5])}</small></div>`;
+      }).join("") : `<div class="tj-r"><span>${T("لا حكم ملوّن في هذه الكلمة.", "No colour-coded rule in this word.")}</span></div>`}</div></div>`).join("") +
+        (st.tfW ? `<button type="button" class="mus-b tj-all" data-t="tjall">${T("كل أحكام الآية", "All rules in this ayah")}</button>` : "");
+      const b = body.querySelector(".tj-all"); if (b) b.onclick = (e) => { e.stopPropagation(); st.tfW = 0; tjBody(root, el, s, a); };
     }
     /* ===== تفسير الآية في المصحف: الضغط على آية يفتح لوحة فيها الميسّر والمختصر وترجمتان إنجليزيتان (من QuranEnc.com، بنصها دون تعديل)،
        مع «استمع للآية» و«تابع للآية التالية» (اللوحة تتبع التلاوة). البيانات art/tafsir/<my|mx|sh|rw>/N.json: [النص] أو [النص، الحواشي] ===== */
@@ -29469,7 +29518,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const st = root._mf, list = st.list, d = root.ownerDocument; if (!list || !list[i]) return;
       const T = (ar, en) => (st.en ? en : ar), [s, a] = list[i];
       st.tfOpen = true; st.tfI = i; if (st.tfFollow == null) st.tfFollow = MS.tff !== false;
-      const c = MS.tf && TFS.some((x) => x[0] === MS.tf) ? MS.tf : st.en ? "sh" : "my", tf = TFS.find((x) => x[0] === c);
+      const TABS = st.tj ? [TJT].concat(TFS) : TFS;
+      const c = st.tj && st.tfTab === "tj" ? "tj" : MS.tf && TFS.some((x) => x[0] === MS.tf) ? MS.tf : st.en ? "sh" : "my", tf = TABS.find((x) => x[0] === c);
       st.page.querySelectorAll(".mf-sel").forEach((e) => e.classList.remove("mf-sel"));
       st.page.querySelectorAll(`[data-k="${s}:${a}"]`).forEach((e) => e.classList.add("mf-sel"));
       let el = root.querySelector(".mf-tf");
@@ -29478,20 +29528,20 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       el.dir = st.en ? "ltr" : "rtl";
       el.innerHTML = `<div class="mf-tf-hd"><b>${hx(T("تفسير ", "Meaning: ") + (st.en ? "Surah " : "") + nm)} — ${T("الآية ", "Ayah ")}${st.en ? a : adig(a)}</b>
           <span class="mf-tf-nv"><button type="button" class="mus-b" data-t="prev" ${i ? "" : "disabled"} title="${T("الآية السابقة", "Previous ayah")}">${st.en ? "‹" : "›"}</button><button type="button" class="mus-b" data-t="next" ${i < list.length - 1 ? "" : "disabled"} title="${T("الآية التالية", "Next ayah")}">${st.en ? "›" : "‹"}</button><button type="button" class="mf-tf-x" data-t="x" aria-label="${T("إغلاق", "Close")}">×</button></span></div>
-        <div class="mf-tf-tabs" role="tablist">${TFS.map((x) => `<button type="button" role="tab" class="mf-tf-tab${x[0] === c ? " sel" : ""}" data-c="${x[0]}" aria-selected="${x[0] === c}">${st.en ? x[2] : x[1]}</button>`).join("")}</div>
+        <div class="mf-tf-tabs" role="tablist">${TABS.map((x) => `<button type="button" role="tab" class="mf-tf-tab${x[0] === c ? " sel" : ""}" data-c="${x[0]}" aria-selected="${x[0] === c}">${st.en ? x[2] : x[1]}</button>`).join("")}</div>
         <div class="mf-tf-body" dir="${tf[4]}"><div class="mf-tf-t">…</div></div>
         <div class="mf-tf-play"><button type="button" class="mf-tf-pl" data-t="play">▶ ${T("استمع للآية", "Listen to the ayah")}</button>
           <label class="mf-tf-fl"><input type="checkbox" data-t="follow" ${st.tfFollow ? "checked" : ""}> ${T("تابع للآية التالية", "Follow to the next ayah")}</label></div>
-        <div class="mf-tf-src" dir="${tf[4]}">${hx(tf[3])} · QuranEnc.com</div>`;
+        <div class="mf-tf-src" dir="${tf[4]}">${hx(tf[3])}${c === "tj" ? "" : " · QuranEnc.com"}</div>`;
       el.onclick = (e) => {
-        const tb = e.target.closest("[data-c]"); if (tb) { MS.tf = tb.dataset.c; msave(); return tfOpen(root, st.tfI, true); }
+        const tb = e.target.closest("[data-c]"); if (tb) { st.tfTab = tb.dataset.c; if (tb.dataset.c !== "tj") { MS.tf = tb.dataset.c; msave(); } return tfOpen(root, st.tfI, true); }
         const k = e.target.closest("[data-t]"); if (!k) return; const t = k.dataset.t;
         if (t === "x") tfClose(root);
-        else if (t === "prev" || t === "next") tfOpen(root, st.tfI + (t === "next" ? 1 : -1), true);
+        else if (t === "prev" || t === "next") { st.tfW = 0; tfOpen(root, st.tfI + (t === "next" ? 1 : -1), true); }
         else if (t === "play") { const b = st.b; if (!b) return; st.tfOnly = st.tfFollow ? null : st.tfI; start(b, st.tfI); }
         else if (t === "follow") { st.tfFollow = k.checked; MS.tff = k.checked; msave(); }
       };
-      getT(c, s).then((rows) => {
+      if (c === "tj") { tjBody(root, el, s, a); } else getT(c, s).then((rows) => {
         if (!el.isConnected || st.tfI !== i || !root._mf) return;
         const r = rows[a - 1] || [""]; let a1 = a, a2 = a;
         /* الميسّر قد يجمع آيات متتالية في تفسير واحد */
@@ -29552,6 +29602,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .mf-tf-pl{appearance:none;border:0;background:#0F7A55;color:#fff;font:inherit;font-weight:700;padding:.45em 1.1em;border-radius:999px;cursor:pointer}
 .mf-tf *{font-family:"ThmanyahSans",system-ui,sans-serif}.mf-tf-fl{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:#1F5A38;cursor:pointer}.mf-tf-fl input{accent-color:#0F7A55;width:17px;height:17px}
 .mf-tf-src{font-size:12.5px;font-weight:500;color:#5B7A66;text-align:center;margin-top:7px}
+.mf-tjb.sel{background:#FFF6DB;border-color:#E7C55A;color:#7A5A12;font-weight:700}
+.mf-leg{display:flex;gap:6px 12px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px auto 10px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:12.5px;font-weight:500;color:#2E4A38;white-space:nowrap;padding:2px 6px}
+.mf-leg span{display:inline-flex;align-items:center;gap:4px}.mf-leg i,.tj-r i{display:inline-block;width:.8em;height:.8em;border-radius:50%;flex:0 0 auto}
+.tj-w{display:flex;gap:12px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #D6E6DA}.tj-w:last-of-type{border-bottom:0}
+.tj-g{font-size:40px;line-height:1.5;min-width:2.2em;text-align:center;background:#fff;border:1px solid #E3EFE6;border-radius:12px;padding:0 .2em}
+.tj-rs{flex:1;display:flex;flex-direction:column;gap:6px}.tj-r{display:flex;flex-direction:column;gap:1px;font-size:15px;line-height:1.7}
+.tj-r b{display:flex;align-items:center;gap:6px;color:#1F3A2A}.tj-r small{font-size:11.5px;color:#7A8F80}
+.tj-l{font-family:"HiraaMushaf","HiraaQuran",serif;font-weight:400;font-size:1.15em;color:#1B1B1B}
+.tj-all{margin-top:6px}
 .mf-pn{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13px;color:#2E6B45;margin-top:6px}
 .mf-tip{text-align:center;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:13.5px;font-weight:500;color:#5B7A66;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .til-bar.mf-bar{position:sticky;bottom:10px;z-index:5;margin:12px auto 0;width:fit-content;max-width:100%;background:#fff;box-shadow:0 6px 22px rgba(31,74,51,.18);font-size:15px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
