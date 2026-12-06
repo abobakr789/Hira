@@ -3876,21 +3876,7 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .ft-acts{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}.ft-acts label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .ft-note{flex-direction:column;align-items:stretch!important}.ft-note textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:100%;box-sizing:border-box}
 .ft-acts .btn{justify-self:start}
-/* benchmark exam mode: timer, autosave state, section tabs, unanswered list */
-.x-time{font-weight:800;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;background:var(--cream,#f6f1e4)}
-.x-time.warn{background:#fff3cd;color:#8a5a00}
-.x-time.last{background:#fde2e1;color:#a0221b;animation:xpulse 1s infinite}
-@keyframes xpulse{50%{opacity:.6}}
-.x-save{font-size:.82rem;color:#2f6b3a}
-.x-save.busy{color:#8a6d1d}
-.x-save.off{color:#a0221b;font-weight:700}
-.x-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
-.x-tab{border:1px solid #d8cfb8;background:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
-.x-tab small{opacity:.7;margin-inline-start:4px}
-.x-tab.cur{background:#14532d;color:#fff;border-color:#14532d}
-.x-tab.full:not(.cur){border-color:#2f6b3a;box-shadow:inset 0 -3px 0 #2f6b3a}
-.x-miss{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff3cd;border:1px solid #e8c766}
-.q-stem b.neg{text-decoration:underline;text-underline-offset:3px}
+.ft-pref{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px}.ft-rem{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700}.ft-days{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -12969,9 +12955,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h1>🍽️ ${T("حديث المائدة", "Dinner talk")}${role !== "self" && first ? " · " + esc(first) : ""}</h1>
           <p class="muted">${T("سؤال واحد من درس الأسبوع، تتحاورون فيه على المائدة، وتحدٍّ صغير تلتزم به الأسرة معًا.", "One question from this week's lesson to talk about at the table, and a small challenge the whole family takes on.")}</p>
           ${cards.length > 1 ? `<div class="chips" style="margin-top:10px">${cards.map((x, i) => `<button type="button" class="chip" data-i="${i}" aria-current="${i === cur}">${esc(LANG === "en" && x.title_en ? x.title_en : x.title_ar)}${x.saved && x.saved.talked ? " ✓" : ""}</button>`).join("")}</div>` : ""}</div></section>
-        <section class="section"><div class="wrap hp-main">${c ? ftCardHtml(c, role, first, CT2, cen)
+        <section class="section"><div class="wrap hp-main">${role === "parent" ? `<div class="ft-pref" id="ftPref"></div>` : ""}${c ? ftCardHtml(c, role, first, CT2, cen)
           : `<div class="hp-card"><p>${T(`لم يفتح ${role === "self" ? "حسابك" : first} درسًا في التربية الإسلامية في الأسابيع الثلاثة الماضية. حين يدرس درسًا تظهر هنا بطاقته.`, `No Islamic Education lesson was opened in the last three weeks. The card appears here once a lesson is studied.`)}</p></div>`}</div></section>`);
       main.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => { cur = +b.dataset.i; draw(); });
+      if (role === "parent") ftPrefBox(document.getElementById("ftPref"), T);
       main.querySelectorAll("[data-ch]").forEach((b) => b.onclick = () => { c.saved = Object.assign({}, c.saved, { challenge: +b.dataset.ch }); main.querySelectorAll("[data-ch]").forEach((x) => x.classList.toggle("on", x === b)); });
       const sv = main.querySelector("[data-ftsave]"); if (sv) sv.onclick = async () => {
         const talked = main.querySelector('[data-ft="talked"]').checked, done = main.querySelector('[data-ft="done"]').checked, note = main.querySelector('[data-ft="note"]').value;
@@ -12981,6 +12968,18 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         sv.disabled = false; if (error) { toast(T("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
         c.saved = { talked, challenge_done: done, note, challenge: chI }; toast(T("حُفظ ✓ بارك الله في أسرتكم", "Saved ✓")); draw(); };
     };
+    draw();
+  }
+  /* التذكير الأسبوعي باختيار ولي الأمر: يختار تفعيله واليوم (إشعار داخل حراء الساعة 6 مساءً بتوقيت أبوظبي) */
+  async function ftPrefBox(el, T) {
+    if (!el) return;
+    const { data } = await sb.from("family_talk_prefs").select("remind, dow").eq("parent_id", state.session.user.id).maybeSingle();
+    const P = { remind: !!(data && data.remind), dow: data ? data.dow : 4 };
+    const draw = () => { el.innerHTML = `<label class="ft-rem"><input type="checkbox" id="ftRem" ${P.remind ? "checked" : ""}> 🔔 ${T("ذكّرني كل أسبوع بحديث المائدة", "Remind me every week")}</label>
+      ${P.remind ? `<span class="ft-days">${T("يوم", "on")} ${HP_DAYS.map((d, i) => `<button type="button" class="chip" data-dw="${i}" aria-current="${i === P.dow}">${T(d[2], d[1])}</button>`).join("")} <small class="muted">${T("الساعة 6 مساءً", "at 6 pm")}</small></span>` : ""}`;
+      const save = async () => { const { error } = await sb.rpc("family_talk_pref_set", { p_remind: P.remind, p_dow: P.dow }); if (error) toast(error.message); else toast(P.remind ? T("سيصلك التذكير ✓", "Reminder on ✓") : T("أُوقف التذكير", "Reminder off")); };
+      el.querySelector("#ftRem").onchange = (e) => { P.remind = e.target.checked; draw(); save(); };
+      el.querySelectorAll("[data-dw]").forEach((b) => b.onclick = () => { P.dow = +b.dataset.dw; draw(); save(); }); };
     draw();
   }
   function ftPaywall(role, T, first) {
@@ -17776,9 +17775,6 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
 
 
   /* ===== rendering of all question types in tests ===== */
-  // negation words in a question stem are made bold and underlined (not inside Qur'an ﴿﴾, quotations «» or "…")
-  const emphNeg = (html) => String(html).split(/(﴿[^﴾]*﴾|«[^»]*»|&quot;[^&]*&quot;)/).map((seg, k) => (k % 2 ? seg
-    : seg.replace(/(^|[\s(،:؛])(ما عدا|عدا|ليست|ليس|الخطأ|الخاطئة|غير الصحيحة|غير صحيحة|غير صحيح|NOT|EXCEPT)(?=[\s.،؛؟?:)!]|$)/g, '$1<b class="neg">$2</b>'))).join("");
   const QT_AR = { mcq: "اختيار من متعدد", true_false: "صح أو خطأ", matching: "توصيل", ordering: "ترتيب", fill_blank: "أكمل الفراغ", short: "إجابة مكتوبة" };
   const qAnswered = (q, v) => (Array.isArray(v) ? v.some((x) => x) : !!(v && String(v).trim()));
   function qTypeBody(q, answers, nn, spk) {
@@ -17818,7 +17814,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     }
     const [{ data: a }, { data: aq }] = await Promise.all([
       sb.from("assessments").select("title_ar, title_en, year_group, track, kind, subject_id").eq("id", id).single(),
-      sb.from("assessment_questions").select("sort_order, points, questions(id, stem_ar, stem_en, options, audio_url, qtype, stimulus_id, bench_domain)").eq("assessment_id", id).order("sort_order")
+      sb.from("assessment_questions").select("sort_order, points, questions(id, stem_ar, stem_en, options, audio_url, qtype, stimulus_id)").eq("assessment_id", id).order("sort_order")
     ]);
     // reading passages / listening stimuli shared by several benchmark questions
     const stimIds = [...new Set((aq || []).map((x) => x.questions && x.questions.stimulus_id).filter(Boolean))];
@@ -17834,13 +17830,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <div class="bs-body">${paras.map((p, k) => `<p>${esc(p)} <sup>${k + 1}</sup></p>`).join("")}
         ${t && t.rows ? `<table class="bs-tbl"><caption>${esc(t.caption || "")}</caption>${t.head ? `<thead><tr>${t.head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}</div></details>`;
     };
-    // option order is shuffled once per attempt and kept, so a reload does not move the answers under the student's finger
-    const oKey = "hira-opt-" + att; let oSaved = {}; try { oSaved = JSON.parse(localStorage.getItem(oKey) || "{}"); } catch (e) { oSaved = {}; }
-    const keepOrder = (q, list, tag) => { const k = q.id + tag, ids = (list || []).map((o) => (o && o.id != null ? String(o.id) : String(o)));
-      let ord = oSaved[k]; if (!Array.isArray(ord) || ord.length !== ids.length || ord.some((x) => !ids.includes(x))) { ord = shuffle(ids); oSaved[k] = ord; }
-      return ord.map((x) => list[ids.indexOf(x)]); };
-    let qs = (aq || []).map((x) => x.questions ? { ...x.questions, pts: x.points } : null).filter(Boolean).map((q) => ({ ...q, opts: Array.isArray(q.options) ? keepOrder(q, q.options, "") : [], rightSh: q.options && q.options.right ? keepOrder(q, q.options.right, ":r") : null }));
-    try { localStorage.setItem(oKey, JSON.stringify(oSaved)); } catch (e) {};
+    let qs = (aq || []).map((x) => x.questions ? { ...x.questions, pts: x.points } : null).filter(Boolean).map((q) => ({ ...q, opts: Array.isArray(q.options) ? shuffle(q.options) : [], rightSh: q.options && q.options.right ? shuffle(q.options.right) : null }));
     const practice = a && a.kind === "unit_practice", unitTest = a && a.kind === "unit_test";
     if (practice || unitTest) { const pk = "hira-set-" + att; let ids = null; try { ids = JSON.parse(localStorage.getItem(pk) || "null"); } catch (e) {}
       if (!ids) { ids = shuffle(qs.map((q) => q.id)).slice(0, practice ? ((a.year_group || 9) <= 3 ? 10 : 20) : qs.length); try { localStorage.setItem(pk, JSON.stringify(ids)); } catch (e) {} }
@@ -17860,97 +17850,23 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const key = "hira-att-" + att;
     let answers = {}; try { answers = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { answers = {}; }
     let i = 0;
-    /* ---- benchmark exam mode (like the external benchmark tests): sections by strand, server clock, server-side autosave, all questions required ---- */
-    const bench = !!(a && a.kind === "benchmark");
-    const xam = { on: bench, secs: [], secOf: {}, deadline: null, off: 0, pending: new Set(), state: "ok", warned: {}, done: false, timer: null };
-    if (bench) {
-      const msc = a.subject_id === 3 && a.track === "non_native";
-      const SEC = a.subject_id === 2 ? DOMS_AR : a.subject_id === 3 ? DOMS_SS : DOMS;
-      const secId = (q) => { const d = q.bench_domain || 0; return msc ? (MSC_STRAND[d] || 8) : d; };
-      qs.forEach((q) => { xam.secOf[q.id] = secId(q); });
-      const ids = [...new Set(qs.map((q) => xam.secOf[q.id]))].sort((x, y) => x - y);
-      // keep each student's shuffled order inside a section, but group the test by section like the external tests
-      qs = ids.flatMap((sid) => qs.filter((q) => xam.secOf[q.id] === sid));
-      xam.secs = ids.map((sid) => ({ id: sid, name: SEC[sid] ? (LANG === "en" || (a.track === "non_native" && a.subject_id !== 2) ? SEC[sid][1] : SEC[sid][0]) : (LANG === "en" ? "Questions" : "الأسئلة") }));
-      // the server is the source of truth: answers saved from another device and the deadline
-      const { data: st } = await sb.rpc("attempt_state", { p_attempt: att });
-      if (st && st.submitted) { try { localStorage.removeItem(key); } catch (e) {} location.hash = "#/bench-report/" + id; return; }
-      if (st) {
-        if (st.draft && typeof st.draft === "object") answers = { ...answers, ...st.draft };
-        if (st.deadline_at) { xam.deadline = new Date(st.deadline_at).getTime(); xam.off = new Date(st.now).getTime() - Date.now(); }
-      }
-      // anything answered offline before a reload goes to the server
-      Object.keys(answers).forEach((k) => { if (!st || !st.draft || JSON.stringify(st.draft[k]) !== JSON.stringify(answers[k])) xam.pending.add(k); });
-    }
     // non-native Arabic stays Arabic-first (right to left); only other non-native subjects (e.g. MSC) switch to English
     const nn = (a && a.track === "non_native" && a.subject_id !== 2) || LANG === "en";
-    const T = (ar, en) => (nn ? en : ar);
-    let saveTimer = null;
-    const paintSave = () => { const el = document.getElementById("xSave"); if (!el) return;
-      el.className = "x-save " + xam.state; el.textContent = xam.state === "off" ? T("⚠ لا اتصال: إجاباتك محفوظة على الجهاز وستُرسل عند عودته", "⚠ Offline: answers kept on this device, sent when back") : xam.state === "busy" ? T("يحفظ…", "Saving…") : T("✓ محفوظ", "✓ Saved"); };
-    const flush = async () => {
-      if (!xam.on || xam.done || !xam.pending.size) return;
-      const keys = [...xam.pending], part = {}; keys.forEach((k) => { if (answers[k] !== undefined) part[k] = answers[k]; });
-      xam.state = "busy"; paintSave();
-      const { data: r, error: e } = await sb.rpc("attempt_save", { p_attempt: att, p_answers: part });
-      if (e) { xam.state = /time up|already submitted/.test(e.message) ? "ok" : "off"; paintSave(); if (/time up/.test(e.message)) finishNow(true); return; }
-      keys.forEach((k) => { if (JSON.stringify(part[k]) === JSON.stringify(answers[k])) xam.pending.delete(k); });
-      if (r && r.now) xam.off = new Date(r.now).getTime() - Date.now();
-      xam.state = "ok"; paintSave();
-    };
-    const persist = (qid) => { try { localStorage.setItem(key, JSON.stringify(answers)); } catch (e) {}
-      if (!xam.on) return; xam.pending.add(qid); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700); };
-    const left = () => (xam.deadline ? Math.max(0, Math.floor((xam.deadline - (Date.now() + xam.off)) / 1000)) : null);
-    const mmss = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-    let submitting = false;
-    const finishNow = async (auto) => {
-      if (submitting || xam.done) return; submitting = true;
-      const payload = {}; qs.forEach((x) => { if (answers[x.id]) payload[x.id] = answers[x.id]; else if (practice) payload[x.id] = ""; });
-      const { error: e2 } = await sb.rpc("submit_attempt", { p_attempt: att, p_answers: payload });
-      if (e2 && !/already submitted|already taken/.test(e2.message)) {
-        submitting = false;
-        if (auto) { xam.state = "off"; paintSave(); setTimeout(() => finishNow(true), 5000); } else toast(T("تعذّر الإرسال، حاول مرة أخرى", "Could not submit, please try again"));
-        return false;
-      }
-      xam.done = true; clearInterval(xam.timer);
-      try { localStorage.removeItem(key); localStorage.removeItem("hira-set-" + att); localStorage.removeItem("hira-ord-" + att); localStorage.removeItem(oKey); } catch (e) {}
-      if (auto) toast(T("انتهى الوقت، وأُرسلت إجاباتك.", "Time is up; your answers were submitted."));
-      location.hash = (a && a.kind === "benchmark" ? "#/bench-report/" : "#/result/") + id;
-      return true;
-    };
-    if (xam.on) {
-      const tick = () => {
-        if (!/^#\/test\//.test(location.hash)) { clearInterval(xam.timer); return; }
-        const sec = left(); const el = document.getElementById("xTime");
-        if (sec != null && el) { el.textContent = "⏱ " + mmss(sec); el.className = "x-time" + (sec <= 60 ? " last" : sec <= 300 ? " warn" : ""); }
-        if (sec != null && sec <= 300 && !xam.warned[5]) { xam.warned[5] = 1; toast(T("بقيت 5 دقائق", "5 minutes left")); }
-        if (sec != null && sec <= 60 && !xam.warned[1]) { xam.warned[1] = 1; toast(T("بقيت دقيقة واحدة", "1 minute left")); }
-        if (sec === 0) { flush(); finishNow(true); }
-      };
-      xam.timer = setInterval(tick, 1000);
-      const retry = setInterval(() => { if (xam.done || !/^#\/test\//.test(location.hash)) { clearInterval(retry); return; } flush(); }, 15000);
-      window.addEventListener("online", flush);
-      if (xam.pending.size) setTimeout(flush, 300);
-    }
     const draw = () => {
       const q = qs[i];
       const answered = Object.keys(answers).length;
       h(`<section class="test-wrap"><div class="wrap test-inner">
-        <div class="test-top" ${nn ? 'dir="ltr"' : ""}><strong>${esc(tTitle(a))}</strong><span>${nn ? `${answered} of ${qs.length} answered` : `${answered} من ${qs.length} أُجيب`}</span>
-          ${xam.on ? `${xam.deadline ? `<span id="xTime" class="x-time">⏱ ${mmss(left())}</span>` : ""}<span id="xSave" class="x-save ok"></span>` : ""}</div>
-        ${xam.on && xam.secs.length > 1 ? `<div class="x-tabs" role="tablist" ${nn ? 'dir="ltr"' : ""}>${xam.secs.map((sc) => { const mine = qs.filter((x) => xam.secOf[x.id] === sc.id), ok = mine.filter((x) => qAnswered(x, answers[x.id])).length;
-          return `<button role="tab" class="x-tab ${xam.secOf[q.id] === sc.id ? "cur" : ""} ${ok === mine.length ? "full" : ""}" data-sec="${sc.id}">${esc(sc.name)} <small>${ok}/${mine.length}</small></button>`; }).join("")}</div>` : ""}
+        <div class="test-top" ${nn ? 'dir="ltr"' : ""}><strong>${esc(tTitle(a))}</strong><span>${nn ? `${answered} of ${qs.length} answered` : `${answered} من ${qs.length} أُجيب`}</span></div>
         <div class="test-progress"><span style="width:${Math.round(((i + 1) / qs.length) * 100)}%"></span></div>
         <p class="q-num" ${nn ? 'dir="ltr"' : ""}>${nn ? `Question ${i + 1} of ${qs.length}` : `السؤال ${i + 1} من ${qs.length}`}</p>
         ${stimHtml(q)}
         <div class="q-stem-row" ${nn ? 'dir="ltr"' : ""}><button class="speak-btn" data-say="stem" aria-label="${nn ? "Read aloud" : "استمع للسؤال"}">${spk}</button>
-          <h1 class="q-stem">${emphNeg(esc(nn && q.stem_en ? q.stem_en : q.stem_ar))}</h1></div>
+          <h1 class="q-stem">${esc(nn && q.stem_en ? q.stem_en : q.stem_ar)}</h1></div>
         ${qTypeBody(q, answers, nn, spk)}
         <div class="test-nav">
           <button class="btn btn-ghost" id="prevQ" ${i === 0 ? "disabled" : ""}>${nn ? "Previous" : "السابق"}</button>
           ${i < qs.length - 1 ? `<button class="btn btn-primary" id="nextQ">${nn ? "Next" : "التالي"}</button>` : `<button class="btn btn-dawn" id="finish">${nn ? "Finish the test" : "إنهاء الاختبار"}</button>`}
         </div>
-        ${xam.on ? `<div id="xMiss" class="x-miss" hidden></div>` : ""}
         <div class="q-dots">${qs.map((x, k) => `<button class="q-dot ${qAnswered(x, answers[x.id]) ? "ok" : ""} ${k === i ? "cur" : ""}" data-go="${k}" aria-label="السؤال ${k + 1}">${k + 1}</button>`).join("")}</div>
       </div></section>`);
       const sayLang = nn ? "en" : "ar";
@@ -17960,34 +17876,26 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         else speak(q.opts[Number(k)].text, sayLang);
       });
       if (a && a.year_group <= 2 && draw._started) setTimeout(() => speak(nn && q.stem_en ? q.stem_en : q.stem_ar, sayLang, q.audio_url), 250);
-      qTypeWire(q, answers, () => persist(q.id), draw);
+      qTypeWire(q, answers, () => { try { localStorage.setItem(key, JSON.stringify(answers)); } catch (e) {} }, draw);
       main.querySelectorAll("[data-opt]").forEach((b) => b.onclick = () => {
         draw._started = true;
-        answers[q.id] = b.dataset.opt; persist(q.id);
+        answers[q.id] = b.dataset.opt; try { localStorage.setItem(key, JSON.stringify(answers)); } catch (e) {}
         if (i < qs.length - 1) { i++; } draw();
       });
-      main.querySelectorAll("[data-sec]").forEach((b) => b.onclick = () => { const sid = +b.dataset.sec; const firstOpen = qs.findIndex((x) => xam.secOf[x.id] === sid && !qAnswered(x, answers[x.id]));
-        i = firstOpen >= 0 ? firstOpen : qs.findIndex((x) => xam.secOf[x.id] === sid); draw(); });
-      paintSave();
       main.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { i = Number(b.dataset.go); draw(); });
       const pv = document.getElementById("prevQ"); if (pv) pv.onclick = () => { i--; draw(); };
       const nx = document.getElementById("nextQ"); if (nx) nx.onclick = () => { i++; draw(); };
       const fn = document.getElementById("finish");
       if (fn) fn.onclick = async () => {
-        const miss = qs.map((x, k) => (qAnswered(x, answers[x.id]) ? -1 : k)).filter((k) => k >= 0);
-        if (miss.length && xam.on) {
-          // like the external benchmark tests: every question must be answered before submitting
-          const box = document.getElementById("xMiss"); if (box) { box.hidden = false;
-            box.innerHTML = `<strong>${T(`بقي ${miss.length} من الأسئلة بلا إجابة. أجب عنها كلها ثم أرسل الاختبار:`, `${miss.length} question(s) still unanswered. Answer them all, then submit:`)}</strong>
-              <div class="q-dots">${miss.map((k) => `<button class="q-dot" data-go="${k}">${k + 1}</button>`).join("")}</div>`;
-            box.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => { i = Number(b.dataset.go); draw(); }); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
-          return;
-        }
-        if (miss.length && !confirm(nn ? `You have not answered ${miss.length} question(s). Finish anyway?` : `لم تجب عن ${miss.length} من الأسئلة. هل تريد إنهاء الاختبار؟`)) return;
-        if (xam.on && !confirm(T("هل أنت متأكد من إرسال الاختبار؟ لا يمكن تعديل الإجابات بعده.", "Submit the test now? You cannot change your answers afterwards."))) return;
+        const missing = qs.filter((x) => !qAnswered(x, answers[x.id])).length;
+        if (missing && !confirm(nn ? `You have not answered ${missing} question(s). Finish anyway?` : `لم تجب عن ${missing} من الأسئلة. هل تريد إنهاء الاختبار؟`)) return;
         fn.disabled = true;
-        await flush();
-        if (!(await finishNow(false))) fn.disabled = false;
+        const payload = {}; qs.forEach((x) => { if (answers[x.id]) payload[x.id] = answers[x.id]; else if (practice) payload[x.id] = ""; });
+        const { error: e2 } = await sb.rpc("submit_attempt", { p_attempt: att, p_answers: payload });
+        if (e2) { toast("تعذّر الإرسال، حاول مرة أخرى"); fn.disabled = false; return; }
+        try { localStorage.removeItem(key); } catch (e) {}
+        try { localStorage.removeItem("hira-set-" + att); localStorage.removeItem("hira-ord-" + att); } catch (e) {}
+        location.hash = (a && a.kind === "benchmark" ? "#/bench-report/" : "#/result/") + id;
       };
     };
     if (!qs.length) { h('<div class="wrap loading">لا توجد أسئلة في هذا الاختبار بعد.</div>'); return; }
