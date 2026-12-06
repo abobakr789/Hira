@@ -3917,6 +3917,8 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .hxw text{font-family:inherit;font-size:13.5px;font-weight:800;fill:#102A4C}
 .hxw:hover .hxw-ring,.hxw:hover .hxw-l{animation-play-state:paused}
 @keyframes hxwSpin{to{transform:rotate(360deg)}}
+.hxw{transition:transform .3s ease,filter .3s ease}
+@media (hover:hover) and (min-width:861px){.hxw:hover{z-index:3;transform:scale(1.06);filter:drop-shadow(0 20px 30px rgba(16,42,76,.28))}}
 @media(max-width:1100px){.hxw{width:200px;height:200px;bottom:-40px;inset-inline-start:-96px}}
 @media(max-width:860px){.hxw{position:relative;bottom:auto;inset-inline-start:auto;margin:10px auto 0;width:240px;height:240px}.hx-shot{margin-bottom:0}.hx-panel{padding-bottom:26px}}
 @media (prefers-reduced-motion: reduce){.hxw-ring,.hxw-l{animation:none}}
