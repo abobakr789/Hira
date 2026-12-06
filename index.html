@@ -4246,6 +4246,18 @@ p.err { color: #a0221b; }
 .rf-past{background:#FFF8E6;border-inline-start:4px solid #E0B25A;border-radius:10px;padding:8px 12px;margin:8px 0}
 .rf-item{border-bottom:1px solid #EEF0F3;padding:10px 2px;display:grid;gap:3px}.rf-item p{margin:2px 0}.rf-chg{color:#7A3E00}
 .rf-due{margin:6px 0}.rf-due summary{cursor:pointer}
+/* v281: رحلة الفصل الدراسي */
+.jr-subj{border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;margin:0 0 18px;background:var(--paper)}.jr-subj h2{margin:0 0 8px}
+.jr-bar{height:10px;border-radius:99px;background:#EEF0F3;overflow:hidden}.jr-bar i{display:block;height:100%;background:linear-gradient(90deg,#2BB24C,#14524B)}
+.jr-unit h3{margin:14px 0 6px;font-size:1rem}
+.jr-road{list-style:none;margin:0;padding:0;position:relative}
+.jr-road li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:6px 0;position:relative}
+.jr-road li::before{content:"";position:absolute;inset-inline-start:16px;top:30px;bottom:-6px;width:2px;background:#E5E7EB}.jr-road li:last-child::before{display:none}
+.jr-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#F3F4F6;font-size:.9rem;z-index:1}
+.jr-done .jr-dot{background:#DDF3E3;color:#14532D;font-weight:800}.jr-now .jr-dot{background:#FFF1C9;box-shadow:0 0 0 3px #F2C14E55}
+.jr-now b{color:#7A5B00}.jr-next{opacity:.85}.jr-road p{margin:3px 0}
+.jr-home{background:#F6FBF7;border-radius:10px;padding:6px 10px;font-size:.9rem}
+@media print{.jr-subj{break-inside:avoid-page}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13869,7 +13881,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       : M.next ? "📖 " + T("وِرد اليوم: ", "Today: ") + hpLbl(M.next, en) + (M.due.length ? ` · 🔁 ${M.due.length}` : "") : "🎉 " + T("ختمت خطتك", "Plan completed"); if (M.streak) line += ` · 🔥 ${M.streak}`; }
     const sec = document.createElement("section"); sec.className = "section hp-short";
     sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>
-      <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
+      <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
   }
@@ -15145,6 +15158,56 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       ${I.length ? I.map((r) => rfItem(r, en)).join("") : `<div class="empty"><strong>${CT("لا تأمّلات بعد", "No reflections yet")}</strong>${CT("بعد كل حصة، دقيقة واحدة: هل تحقّق الهدف؟ وما الذي ستغيّره؟", "After each lesson, one minute: was the goal met? What will you change?")}</div>`}
       <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع السجل", "Print the log")}</button></p></div></section>`);
     rfWire(document, () => pageReflections(params));
+  }
+
+  /* ===== v281: رحلة الفصل الدراسي لولي الأمر (#/journey?student=) =====
+     لكل مادة يدرسها الطالب على المنصة: خريطة الفصل الدراسي الحالي بوحداته ودروسه. ✓ ما دُرّس (مع نتيجة الطالب في اختبار الدرس)،
+     📍 ما يُدرس الآن، 🗓️ ما هو قادم بموعده إن كانت خطة الفصل تعمل. ولكل درس فكرته بجملة، وسؤال للحوار، وتطبيق في البيت.
+     للمشتركين (hpSubOk) كبقية مزايا الطالب. term_journey. */
+  async function pageJourney(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح «رحلة الفصل الدراسي» من صفحة ولي الأمر.", "Open the term journey from the parent page.")}</div></div>`); return; }
+    const role = sid === me ? "self" : isParent() ? "parent" : "teacher";
+    const [ok, { data: pr }] = await Promise.all([hpSubOk(sid), sb.from("profiles").select("full_name_ar, track").eq("id", sid).maybeSingle()]);
+    const first = ((pr && pr.full_name_ar) || "").split(" ")[0], en = LANG === "en" || (pr && pr.track === "non_native" && role === "self"), T = (a, b) => (en ? b : a);
+    const head = `<section class="page-head"><div class="wrap"><h1>🗺️ ${T("رحلة الفصل الدراسي", "The term journey")}${role !== "self" && first ? " · " + esc(first) : ""}</h1>
+      <p class="muted">${T(role === "self" ? "ما تعلّمته هذا الفصل، وأين أنت الآن، وما الذي ينتظرك." : `ما تعلّمه ${esc(first)} هذا الفصل، وأين هو الآن، وما القادم، وكيف تساعدونه في البيت.`, role === "self" ? "What you have learnt this term, where you are now, and what comes next." : "What your child has learnt this term, where they are now, what comes next, and how you can help at home.")}</p></div></section>`;
+    if (!ok) { h(head + `<section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>🔒 ${T("رحلة الفصل الدراسي ضمن اشتراك حراء", "The term journey is part of the Hiraa subscription")}</h2>
+      <div class="hp-pts">${[["🗺️", T("خريطة الفصل كله", "The whole term on one map"), T("الوحدات والدروس بترتيبها، وما دُرّس وما هو قادم.", "Units and lessons in order: what is done and what is coming.")],
+        ["📍", T("أين ابنكم الآن", "Where your child is now"), T("الدرس الحالي ونتيجته في اختبار كل درس.", "The current lesson and their result in each lesson quiz.")],
+        ["🏡", T("كيف تساعدون في البيت", "How to help at home"), T("فكرة كل درس بجملة، وسؤال للحوار، وتطبيق بسيط.", "Each lesson's idea in a sentence, a question to talk about, and something simple to do.")]].map(([i, a, b]) => `<div><b>${i} ${a}</b><span>${b}</span></div>`).join("")}</div>
+      <div class="hp-acts">${hpSubLink(role)}</div></div></div></section>`); return; }
+    let J = []; try { const { data, error } = await sb.rpc("term_journey", { p_student: sid }); if (error) throw error; J = data || []; } catch (e) { h(head + `<div class="wrap loading">${esc(e.message || "")}</div>`); return; }
+    if (!J.length) { h(head + `<section class="section"><div class="wrap"><div class="empty"><strong>${T("لا فصل على المنصة بعد", "No class on the platform yet")}</strong>${T("تظهر الرحلة حين يضيف المعلم الطالب إلى فصله.", "The journey appears once the teacher adds the student to a class.")}</div></div></section>`); return; }
+    const today = ttToday();
+    const body = J.map((c) => {
+      const L = c.units.flatMap((u) => u.lessons), done = L.filter((l) => l.taught), cur = done.slice().sort((a, b) => (a.taught < b.taught ? -1 : 1)).pop();
+      const scored = done.filter((l) => l.score != null), avg = scored.length ? Math.round(scored.reduce((a, l) => a + l.score, 0) / scored.length) : null;
+      const pct = L.length ? Math.round(done.length * 100 / L.length) : 0;
+      return `<div class="jr-subj"><h2>${esc(plSubjName(c.subject))} <small class="muted">· ${esc(c.cls)} · ${T("الفصل الدراسي", "Term")} ${c.term}</small></h2>
+        <div class="jr-bar"><i style="width:${pct}%"></i></div>
+        <p class="muted small">${T(`دُرّس ${done.length} من ${L.length} دروس`, `${done.length} of ${L.length} lessons done`)}${avg != null ? ` · ${T("متوسط اختبارات الدروس", "average lesson-quiz score")} ${avg}%` : ""}</p>
+        ${c.units.map((u) => `<div class="jr-unit"><h3>${esc(en && u.title_en ? u.title_en : u.title)}</h3><ol class="jr-road">${u.lessons.map((l) => { const st = l === cur ? "now" : l.taught ? "done" : "next";
+          return `<li class="jr-${st}"><span class="jr-dot">${st === "done" ? "✓" : st === "now" ? "📍" : esc(l.emoji || "•")}</span><div>
+            <b>${esc(en && l.title_en ? l.title_en : l.title)}</b>${st === "done" && l.score != null ? ` <span class="pill ${l.score >= 80 ? "ok" : l.score >= 50 ? "" : "bad"}">${l.score}%</span>` : ""}${st === "done" && l.score == null && l.taught < today ? ` <a class="small" href="#/lesson/${esc(l.code)}">${T("لم يحلّ اختبار الدرس بعد", "Lesson quiz not taken yet")}</a>` : ""}
+            ${st === "next" && l.planned ? ` <small class="muted">🗓️ ${plFmt(l.planned)}</small>` : ""}
+            ${l.idea && st !== "next" ? `<p>${esc(l.idea)}</p>` : st === "next" && l.idea ? `<p class="muted">${esc(String(l.idea).slice(0, 110))}${String(l.idea).length > 110 ? "…" : ""}</p>` : ""}
+            ${st !== "next" && role !== "self" && (l.think || l.do) ? `<p class="jr-home">${l.think ? `🗣️ ${esc(l.think)}` : ""}${l.do ? `<br>🤝 ${esc(l.do)}` : ""}</p>` : ""}</div></li>`; }).join("")}</ol></div>`).join("")}</div>`; }).join("");
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap print-main jr-main">${body}
+      <p class="muted small">${T("✓ دُرّس · 📍 الدرس الحالي · 🗓️ موعد الدرس من خطة المعلم إن كانت تعمل. النتيجة: أعلى درجة للطالب في اختبار الدرس.", "✓ done · 📍 current lesson · 🗓️ date from the teacher's plan when it is running. Score: the student's best lesson-quiz result.")}</p>
+      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${T("اطبع الرحلة", "Print the journey")}</button></p></div></section>`);
+  }
+  async function jrKidBox(el, sid, name) {
+    if (!(await hpSubOk(sid))) return;
+    let J = []; try { const { data } = await sb.rpc("term_journey", { p_student: sid }); J = data || []; } catch (e) { return; }
+    if (!J.length) return; const first = String(name || "").split(" ")[0];
+    const rows = J.map((c) => { const L = c.units.flatMap((u) => u.lessons), d = L.filter((l) => l.taught).length; return `<span>${esc(plSubjName(c.subject))}: ${d}/${L.length}</span>`; }).join(" · ");
+    el.innerHTML = `<div class="hp-mini"><h3>🗺️ ${CT("رحلة الفصل الدراسي", "Term journey")}</h3><p>${rows}</p><a class="btn btn-ghost btn-small" href="#/journey?student=${sid}">${CT(`أين ${esc(first)} الآن؟`, `Where is ${esc(first)} now?`)}</a></div>`;
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
@@ -19859,6 +19922,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-jr" data-kid-jr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ib" data-kid-ib="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -19876,6 +19940,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-prep]").forEach((b) => prepKidBox(b, b.dataset.kidPrep, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ib]").forEach((b) => ibKidBox(b, b.dataset.kidIb, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
@@ -31905,6 +31970,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "ashr") return pageAshr(params);
       if (p0 === "planner") return pagePlanner(params);
       if (p0 === "reflections") return pageReflections(params);
+      if (p0 === "journey") return pageJourney(params);
       if (p0 === "cover" && parts[1]) return pageCover(parts[1]);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
