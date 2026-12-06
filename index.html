@@ -30069,6 +30069,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const p2 = new URLSearchParams({ subject: c.subject_id, year: c.year_group, track: c.track });
     const head = () => `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> ← تغطية المنهج</div><h1>🗺️ تغطية منهج فصولي</h1>
       <p class="muted" style="margin:0">خريطة دروس صفّك بترتيب الكتاب، وما درّسته منها. اضغط الخانة تحت فصلك لتسجيل الدرس «دُرِّس»، ويراه رئيس القسم في خريطة المنهج.</p>
+      <p class="muted small" style="margin:6px 0 0">للجدولة الكاملة وخطة اللحاق وما يحتاج إعادة تعليم: <a href="#/planner?class=${c.id}">🧭 مُخطِّط الفصل</a>. وما تسجّله هنا يظهر هناك أيضًا.</p>
       <p style="margin:10px 0 0"><select id="mcC">${cl.map((x) => `<option value="${x.id}" ${x.id === c.id ? "selected" : ""}>${esc(x.name)} · ${esc(dlSName(x.subject_id))}${x.track === "non_native" ? " · NN" : ""}</option>`).join("")}</select></p></div></section>`;
     const qs = () => "#/my-coverage?class=" + c.id;
     await dlCurr(p2, c.school_id, head, qs);
