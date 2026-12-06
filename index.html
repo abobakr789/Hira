@@ -4301,6 +4301,24 @@ p.err { color: #a0221b; }
 .rd-week{display:flex;gap:5px}.rd-week i{width:22px;height:22px;border-radius:6px;background:#E9EEEB}.rd-week i.on{background:#CFE9DB}.rd-week i.ok{background:#8FD0AE}
 @media (max-width:640px){.rd-row{grid-template-columns:1fr}.rd-badges{gap:6px}.rd-badge b{font-size:.8rem}.rd-timer b{font-size:2rem}}
 .rd-row label{font-weight:600}.rd-row input,.rd-sign input{display:block;width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}.rd-row input:focus,.rd-sign input:focus{outline:2px solid var(--hira-deep);outline-offset:1px}
+/* v299 الإملاء الأسبوعي */
+.sp-main{display:grid;gap:14px}.sp-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp-form label{display:grid;gap:4px;font-weight:600}.sp-wide{grid-column:1/-1}
+.sp-form input,.sp-form select,.sp-form textarea,.sp-in{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}.sp-form textarea{font-size:1.1rem;line-height:1.8}
+.sp-bank{margin:10px 0}.sp-bank summary{cursor:pointer;font-weight:600}.sp-bank-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sp-lh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sp-lh h2,.sp-lh h3{margin:0}
+.sp-words{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sp-chip{display:inline-block;padding:3px 10px;border-radius:999px;background:#EEF3F1;font-size:1.05rem}.sp-chip.bad{background:#FDECEA;color:#A93226}.sp-chip small{opacity:.7}
+.sp-tbl{width:100%;border-collapse:collapse;margin-top:8px}.sp-tbl th,.sp-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+.sp-card.cur{border:2px solid #E8C873}.sp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.sp-best{font-weight:700;color:var(--hira-deep)}.sp-best.full{color:#1F8A55}.sp-last{margin-top:10px}
+.sp-stage{position:relative;border:2px solid var(--hira-deep)}.sp-x{position:absolute;top:10px;inset-inline-end:10px}
+.sp-prog{height:8px;border-radius:9px;background:#EEF3F1;overflow:hidden;margin:8px 0 14px}.sp-prog i{display:block;height:100%;background:var(--hira-deep);transition:width .3s}
+.sp-say{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sp-in{font-size:1.8rem;text-align:center;padding:14px}.sp-noav{background:#FFF7E6;border-radius:10px;padding:8px 12px}
+.sp-big{font-size:3rem;text-align:center;padding:18px 8px;font-weight:700;color:var(--hira-deep);line-height:1.6}.sp-sent{text-align:center;font-size:1.3rem;margin:0 0 8px}
+.sp-mark{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.sp-mk{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;border:2px solid #8FD0AE;background:#F4FBF7;font:inherit;font-size:1.3rem;cursor:pointer}.sp-mk.bad{border-color:#E6A09A;background:#FDECEA}.sp-mk span{font-weight:700}
+.sp-score{text-align:center;padding:10px 0}.sp-score b{display:block;font-size:3rem;color:var(--hira-deep)}.sp-score.full b{color:#1F8A55}
+.sp-rl{display:grid;gap:6px;margin:10px 0}.sp-rl>div{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:#F4FBF7;font-size:1.25rem}.sp-rl>div.bad{background:#FDECEA}.sp-rl small{font-size:.9rem;color:#A93226}
+.sp-study{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.sp-study>div{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:4px;text-align:center}.sp-study b{font-size:1.6rem}
+.sp-good{color:#1F8A55}.sp-bad{color:#A93226}
+@media (max-width:640px){.sp-form{grid-template-columns:1fr}.sp-big{font-size:2.3rem}.sp-tbl{font-size:.9rem}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -10214,6 +10232,7 @@ window.HiraArcade = (function () {
         ${mdrLeague(all, mine, year, term)}
         <div id="mdrCB"></div>
         <a class="mdr-rlog-link" href="#/readlog"><span>📚</span><div><b>سِجِلُّ الْقِراءَةِ الْحُرَّةِ</b><small>اقْرَأْ كُتُبًا مِنِ اخْتِيارِكَ وَلَخِّصْها، وَامْلَأْ جَوازاتِ التَّحَدّي الْخَمْسَةَ (50 كِتابًا)</small></div><i>←</i></a>
+        <a class="mdr-rlog-link" href="#/spell"><span>✏️</span><div><b>إِمْلاءُ الْأُسْبوعِ</b><small>كَلِماتٌ يَضَعُها مُعَلِّمُكَ، تَخْتَبِرُ نَفْسَكَ فيها أَوْ تُمْليها عَلَيْكَ أُسْرَتُكَ</small></div><i>←</i></a>
         <a class="mdr-rlog-link" href="#/read-daily"><span>⏱️</span><div><b>عَشْرُ دَقائِقَ كُلَّ يَوْمٍ</b><small>اقْرَأْ في كِتابِكَ كُلَّ يَوْمٍ مَعَ أُسْرَتِكَ، وَسَجِّلْ صَفْحَةً بِصَوْتِكَ، وَاجْمَعِ الْأَوْسِمَةَ</small></div><i>←</i></a>
         <a class="mdr-rlog-link rb-link" href="#/rbench"><span>📏</span><div><b>قِياسُ الْقِراءَةِ (${MDR_RND[mdrRound()][1]})</b><small>اقْرَأْ نَصَّ الْقِياسِ بِصَوْتٍ مَسْموعٍ، وَأَجِبْ عَنْ أَسْئِلَتِهِ؛ لِتَرى نُمُوَّكَ خِلالَ السَّنَةِ</small></div><i>←</i></a></div>` : "";
     const staffBox = isStaff() && state.session ? `<div class="mdr-staff" id="mdrStaff"><div class="loading">جارٍ تحميل خريطة الفصل…</div></div>` : "";
@@ -11446,7 +11465,7 @@ window.HiraArcade = (function () {
   // صندوق مختصر في بطاقة الابن (ولي الأمر) وفي «أسبوع ابنكم»
   async function rdKidBox(el, sid, name) {
     if (!el) return; const first = String(name || "").split(" ")[0];
-    if (!(await hpSubOk(sid))) { el.innerHTML = `<div class="hp-mini"><h3>📖 ${CT("القراءة اليومية", "Daily reading")} <small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small></h3>
+    if (!(await arSubOk(sid))) { el.innerHTML = `<div class="hp-mini"><h3>📖 ${CT("القراءة اليومية", "Daily reading")} <small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small></h3>
       <p class="muted">${CT(`عشر دقائق قراءة كل يوم لـ${esc(first)} بمؤقّت وسلسلة أيام، وتسجيل صفحة بصوته تستمعون إليها، وتوقيعكم «قرأ معي».`, `Ten minutes a day for ${esc(first)} with a timer and streak, a read-aloud recording you can hear, and your «read with me» signature.`)}</p>
       <a class="btn btn-dawn btn-small" href="#/read-daily?student=${sid}">${CT("تعرّف عليها", "Learn more")}</a></div>`; return; }
     const { data: R, error } = await sb.rpc("rday_get", { p_student: sid }); if (error || !R) return;
@@ -11458,6 +11477,225 @@ window.HiraArcade = (function () {
       <p>${by[rdDay(0)] ? "✅ " + CT(`قرأ اليوم ${esc(rdCnt(by[rdDay(0)].m, RD_MIN))}`, `Read today: ${esc(rdCnt(by[rdDay(0)].m, RD_MIN))}`) : CT(`لم تُسجَّل قراءة اليوم بعد. عشر دقائق مع ${esc(first)} تكفي.`, `Nothing logged today yet. Ten minutes with ${esc(first)} is enough.`)}
         ${unsigned ? ` · ✍️ ${CT(`${unsigned} بانتظار توقيعكم`, `${unsigned} to sign`)}` : ""}${recs ? ` · 🎧 ${CT(`${recs} تسجيل`, `${recs} recording(s)`)}` : ""}</p>
       <a class="btn btn-ghost btn-small" href="#/read-daily?student=${sid}">${CT("افتح القراءة اليومية", "Open daily reading")}</a></div>`;
+  }
+
+  /* ===== v299: الإملاء الأسبوعي في البيت (#/spell للطالب وولي الأمر، #/spell-class للمعلم) =====
+     يضع معلم العربية قائمة الأسبوع (حتى 20 كلمة بجملها). في البيت: «اختبر نفسي» يكتب الطالب ما يسمعه فتصحّحه القاعدة،
+     و«إملاء مع الأسرة» يملي أحد أفراد الأسرة والطفل يكتب على الورق ثم يصحّح من أملى. ثم تدرّب على الأخطاء (انظر، غطِّ، اكتب، تحقّق).
+     التصحيح يهمل الحركات ويُبقي صور الهمزة والتاء والألف. للمشتركين في العربية (ar_sub_ok)، ولوحة المعلم مجانية. */
+  const ARS = {};
+  const arSubOk = (sid) => { const k = (state.session ? state.session.user.id : "") + ":" + sid; if (ARS[k]) return ARS[k];
+    return (ARS[k] = sb.rpc("ar_sub_ok", { p_student: sid }).then(({ data, error }) => { if (error) { delete ARS[k]; return false; } return !!data; })); };
+  const spNorm = (s) => String(s || "").replace(/[ً-ْٰـ]/g, "").replace(/\s+/g, " ").trim();
+  const SP_BANK = [
+    ["التاء المربوطة والتاء المفتوحة", "1–2", "مَدْرَسَة شَجَرَة حَديقَة سَيّارَة فاطِمَة بَنات مُعَلِّمات أَصْوات بُيوت بِنْت"],
+    ["اللام الشمسية واللام القمرية", "1–2", "الشَّمْس القَمَر النّور الكِتاب السَّماء البَحْر الدَّرْس الوَلَد الطّالِب الزَّهْرَة"],
+    ["همزة القطع وهمزة الوصل", "2–4", "أَحْمَد إِسْلام أُمّ أُخْت إِبْريق اِسْتَمِعْ اِنْطَلَقَ اُكْتُبْ اِبْن اِمْرَأَة"],
+    ["الهمزة المتوسطة", "3–5", "سُؤال مُؤْمِن بِئْر ذِئْب رَأْس فَأْس سَأَلَ يَسْأَلُ رِئَة مُؤَدَّب"],
+    ["الهمزة المتطرفة", "3–6", "سَماء شاطِئ بُطْء لُؤْلُؤ مَلْجَأ هُدوء شَيْء دِفْء قَرَأَ مُبْتَدَأ"],
+    ["الألف اللينة في آخر الكلمة", "3–5", "دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],
+    ["تنوين الفتح", "2–4", "كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],
+    ["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب", "4–6", "هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]];
+  const spMonday = (d) => { const x = new Date((d || rdDay(0)) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const spWeekLbl = (wk) => { const a = new Date(wk + "T12:00:00Z"), b = new Date(a); b.setUTCDate(b.getUTCDate() + 4); const f = (x) => x.toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short", timeZone: "UTC" }); return `${f(a)} – ${f(b)}`; };
+  let SP_VOICE;
+  const spVoice = () => { if (SP_VOICE !== undefined) return SP_VOICE; if (!window.speechSynthesis) return (SP_VOICE = null);
+    const vs = speechSynthesis.getVoices(); if (!vs.length) return null; return (SP_VOICE = vs.find((v) => /^ar/i.test(v.lang)) || null); };
+  if (window.speechSynthesis) { try { speechSynthesis.onvoiceschanged = () => { SP_VOICE = undefined; spVoice(); }; } catch (e) {} }
+  const spSay = (t) => { const v = spVoice(); if (!v) return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .8; speechSynthesis.speak(u); return true; };
+
+  // ===== صفحة المعلم =====
+  async function pageSpellClass(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const cid = params.get("class");
+    const { data: D, error } = await sb.rpc("spell_class", { p_class: cid });
+    if (error || !D) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح إملاء هذا الفصل.", "Cannot open spelling for this class.")}</div></div>`); return; }
+    const S = D.students || [], Ls = D.lists || [], cur = spMonday(), nxt = (() => { const x = new Date(cur + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 7); return x.toISOString().slice(0, 10); })();
+    const editing = Ls.find((l) => l.week === (params.get("week") || cur));
+    const txt = (l) => (l ? l.words : []).map((w) => w.w + (w.s ? " | " + w.s : "")).join("\n");
+    const tbl = (l) => { const res = l.res || {}, done = S.filter((s) => res[s.id]).length;
+      return `<div class="sp-res"><p><b>${CT(`تدرّب ${done} من ${S.length}`, `${done} of ${S.length} practised`)}</b>${l.miss && l.miss.length ? ` · ${CT("أكثر الكلمات خطأً:", "Most missed:")} ${l.miss.map((m) => `<span class="sp-chip bad">${esc(m.w)} <small>${m.n}</small></span>`).join(" ")}` : ""}</p>
+        <details><summary>${CT("نتائج الطلاب", "Student results")}</summary><table class="sp-tbl"><thead><tr><th>${CT("الطالب", "Student")}</th><th>${CT("أفضل نتيجة", "Best")}</th><th>${CT("المحاولات", "Tries")}</th><th>${CT("مع الأسرة", "With family")}</th></tr></thead><tbody>
+        ${S.map((s) => { const r = res[s.id]; return `<tr><td>${esc(s.name)}</td><td>${r ? `<bdi dir="ltr">${r.best}/${l.words.length}</bdi>` : "—"}</td><td>${r ? r.n : 0}</td><td>${r && r.fam ? "👨‍👩‍👧" : ""}</td></tr>`; }).join("")}</tbody></table></details></div>`; };
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / ✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</div>
+      <h1>✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}: ${esc(D.cls.name)}</h1>
+      <p class="muted">${CT("ضع كلمات الأسبوع مرة واحدة؛ يتدرّب عليها الطلاب في البيت: يكتبونها بأنفسهم، أو يمليها عليهم أحد أفراد الأسرة. وتصلك النتائج وأكثر الكلمات خطأً.", "Set the week's words once; students practise at home, alone or with family dictation. You see results and the most-missed words.")}</p>
+      ${D.cls.subject !== 2 ? `<p class="form-error">${CT("تنبيه: هذا ليس فصل لغة عربية، فلن تظهر القائمة لطلابه في صفحة الإملاء.", "Note: this is not an Arabic class, so students will not see the list.")}</p>` : ""}</div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap sp-main">
+      <div class="wkp-card"><h2>${editing ? "✎ " + CT("تعديل قائمة", "Edit list") : "➕ " + CT("قائمة جديدة", "New list")}</h2>
+        <div class="sp-form"><label>${CT("الأسبوع", "Week")}<select id="spW">
+          ${[...new Set([cur, nxt, ...(editing ? [editing.week] : [])])].map((w) => `<option value="${w}" ${(editing ? editing.week : cur) === w ? "selected" : ""}>${w === cur ? CT("هذا الأسبوع", "This week") : w === nxt ? CT("الأسبوع القادم", "Next week") : ""} · ${esc(spWeekLbl(w))}</option>`).join("")}</select></label>
+          <label>${CT("القاعدة الإملائية", "Spelling rule")}<input id="spR" maxlength="120" list="spRules" value="${esc(editing && editing.rule || "")}"><datalist id="spRules">${SP_BANK.map((b) => `<option value="${esc(b[0])}">`).join("")}</datalist></label>
+          <label class="sp-wide">${CT("عنوان (اختياري)", "Title (optional)")}<input id="spTi" maxlength="120" value="${esc(editing && editing.title || "")}" placeholder="${esc(CT("مثلًا: درس «الصديق الوفي»", "e.g. Unit 3 words"))}"></label>
+          <label class="sp-wide">${CT("الكلمات: كلمة في كل سطر، ويمكن إضافة جملة بعد | (حتى 20 كلمة). اكتبها مشكولة ليُحسن نطقها.", "Words: one per line, optional sentence after | (max 20). Add vowels for better audio.")}
+            <textarea id="spT" rows="8" dir="rtl" placeholder="سُؤال | سَأَلَ الطّالِبُ سُؤالًا جَميلًا">${esc(txt(editing))}</textarea></label></div>
+        <details class="sp-bank"><summary>📚 ${CT("بنك جاهز بحسب القاعدة (عدّله كما تشاء)", "Ready word bank by rule (edit freely)")}</summary><div class="sp-bank-l">
+          ${SP_BANK.map((b, i) => `<button class="btn btn-ghost btn-small" data-spb="${i}">${esc(b[0])} <small>${CT("الصفوف", "Gr.")} <bdi dir="ltr">${b[1]}</bdi></small></button>`).join("")}</div></details>
+        <p class="form-error" id="spErr"></p><button class="btn btn-dawn" id="spSave">💾 ${CT("احفظ وأرسل للطلاب", "Save and send to students")}</button> <small class="muted">${CT("يصل إشعار للطلاب وأوليائهم أول مرة فقط. قائمة الأسبوع القادم تظهر لهم يوم الاثنين.", "Students and parents are notified the first time only. Next week's list appears to them on Monday.")}</small></div>
+      ${Ls.length ? Ls.map((l) => `<div class="wkp-card sp-list"><div class="sp-lh"><h3>${l.week === cur ? "📌 " : l.week > cur ? "🗓️ " + CT("مجهّزة", "Scheduled") + " · " : ""}${esc(l.rule || l.title || CT("قائمة", "List"))} <small class="muted">${esc(spWeekLbl(l.week))}</small></h3>
+          <div><a class="btn btn-ghost btn-small" href="#/spell-class?class=${cid}&week=${l.week}">✎ ${CT("تعديل", "Edit")}</a> <button class="btn btn-ghost btn-small" data-spp="${l.id}">🖨️ ${CT("ورقة الإملاء", "Print sheet")}</button> <button class="btn btn-ghost btn-small" data-spd="${l.id}">🗑</button></div></div>
+          ${l.title && l.rule ? `<p class="muted">${esc(l.title)}</p>` : ""}<div class="sp-words">${l.words.map((w) => `<span class="sp-chip">${esc(w.w)}</span>`).join("")}</div>${tbl(l)}</div>`).join("")
+        : `<div class="wkp-card"><p class="muted">${CT("لا قوائم بعد. ابدأ بقائمة هذا الأسبوع، أو اختر من البنك الجاهز.", "No lists yet.")}</p></div>`}
+      </div></section>`);
+    const main = document.getElementById("main") || document;
+    main.querySelectorAll("[data-spb]").forEach((b) => b.onclick = () => { const B = SP_BANK[+b.dataset.spb], T = document.getElementById("spT");
+      if (T.value.trim() && !confirm(CT("ستُستبدل الكلمات الحالية. متابعة؟", "Replace current words?"))) return;
+      T.value = B[2].split(" ").join("\n"); document.getElementById("spR").value = B[0]; });
+    document.getElementById("spSave").onclick = async (ev) => {
+      const err = document.getElementById("spErr"), words = document.getElementById("spT").value.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => { const [w, ...s] = x.split("|"); return { w: w.trim(), s: s.join("|").trim() }; }).filter((x) => spNorm(x.w));
+      if (!words.length) { err.textContent = CT("اكتب كلمة واحدة على الأقل.", "Add at least one word."); return; }
+      if (words.length > 20) { err.textContent = CT(`القائمة ${words.length} كلمة، والحد 20.`, `Max 20 words (${words.length}).`); return; }
+      ev.target.disabled = true;
+      const { error: e } = await sb.rpc("spell_set", { p_class: cid, p_week: document.getElementById("spW").value, p_title: document.getElementById("spTi").value, p_rule: document.getElementById("spR").value, p_words: words });
+      ev.target.disabled = false; if (e) { err.textContent = CT("تعذّر الحفظ: ", "Save failed: ") + e.message; return; }
+      toast(CT("حُفظت القائمة ✔", "List saved ✔")); location.hash = `#/spell-class?class=${cid}`; if (!params.get("week")) pageSpellClass(params);
+    };
+    main.querySelectorAll("[data-spd]").forEach((b) => b.onclick = async () => { if (!confirm(CT("حذف القائمة ونتائجها؟", "Delete the list and its results?"))) return;
+      const { error: e } = await sb.rpc("spell_del", { p_list: b.dataset.spd }); if (e) { toast(e.message); return; } pageSpellClass(params); });
+    main.querySelectorAll("[data-spp]").forEach((b) => b.onclick = () => { const l = Ls.find((x) => x.id === b.dataset.spp), w = window.open("", "_blank"); if (!w) return;
+      w.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>إملاء</title><style>body{font-family:'Noto Naskh Arabic',serif;padding:30px}h1{font-size:22px}ol{font-size:20px;line-height:2.4}li{border-bottom:1px dotted #999}.k{color:#555;font-size:14px}@media print{.np{display:none}}</style></head><body>
+        <h1>إملاء الأسبوع: ${esc(l.rule || l.title || "")}</h1><p class="k">الفصل: ${esc(D.cls.name)} · ${esc(spWeekLbl(l.week))} · الاسم: ........................</p>
+        <ol>${l.words.map(() => "<li>&nbsp;</li>").join("")}</ol><hr><p class="k">ورقة المعلم (للإملاء): ${l.words.map((x) => esc(x.w)).join(" · ")}</p><button class="np" onclick="print()">طباعة</button></body></html>`); w.document.close(); });
+  }
+
+  // ===== صفحة الطالب وولي الأمر =====
+  async function pageSpell(params) {
+    setNav("");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading(); state.pageSubject = "arabic"; setTheme();
+    const me = state.session.user.id;
+    let sid = params.get("student") || (isStudent() ? me : null);
+    if (!sid && isParent()) { const { data: K } = await sb.from("parent_links").select("student_id").eq("parent_id", me); if ((K || []).length) sid = K[0].student_id; }
+    if (!sid) { h(`<div class="wrap"><div class="form-card empty">${CT("افتح الإملاء من صفحة ولي الأمر أو من حساب الطالب.", "Open spelling from the parent page or a student account.")}</div></div>`); return; }
+    const { data: R, error } = await sb.rpc("spell_student", { p_student: sid });
+    if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
+    const role = R.role, self = role === "self", par = role === "parent", first = String(R.name || "").split(" ")[0], Ls = R.lists || [], cur = spMonday();
+    const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / ✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</div>
+      <h1>✏️ ${self ? CT("إملائي هذا الأسبوع", "My spelling this week") : CT(`إملاء ${esc(first)}`, `${esc(first)}'s spelling`)}</h1>
+      <p class="muted">${CT("كلمات يضعها معلم العربية كل أسبوع. ادرسها، ثم اختبر نفسك أو اطلب من أحد أفراد أسرتك أن يمليها عليك، وتدرّب على ما أخطأت فيه.", "Words your Arabic teacher sets each week. Study them, test yourself or have a family member dictate, then practise your mistakes.")}</p></div></section>`;
+    if (!Ls.length) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card"><p class="muted">${CT("لم يضع معلم العربية قائمة إملاء بعد. حين يضعها تصلك إشعارًا وتظهر هنا.", "No spelling list yet. You will be notified when the teacher sets one.")}</p></div></div></section>`); return; }
+    if (!R.sub) {
+      const L0 = Ls[0];
+      h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock">
+        <h2>📌 ${CT(`وضع المعلم ${rdCnt(L0.words.length, ["كلمة واحدة", "كلمتين", "كلمات", "كلمة", "word", "words"])} لهذا الأسبوع`, `The teacher set ${L0.words.length} words this week`)}${L0.rule ? `: ${esc(L0.rule)}` : ""}</h2>
+        <p>🔒 ${CT("التدرّب في البيت ضمن اشتراك حراء في اللغة العربية:", "Home practice is part of the Hiraa Arabic subscription:")}</p>
+        <ul><li>🔊 ${CT("يسمع الكلمة ويكتبها، ويُصحَّح فورًا مع بيان الخطأ", "Hear the word, type it, instant marking")}</li>
+        <li>👨‍👩‍👧 ${CT("إملاء مع الأسرة: الجهاز يعرض الكلمات لمن يملي، والطفل يكتب على الورق", "Family dictation: the device shows words to whoever dictates; the child writes on paper")}</li>
+        <li>🔁 ${CT("تدريب على الكلمات الخاطئة حتى يتقنها: انظر، غطِّ، اكتب، تحقّق", "Practise the missed words: look, cover, write, check")}</li>
+        <li>📈 ${CT("يرى المعلم من تدرّب ونتيجته قبل إملاء الفصل", "The teacher sees who practised before the class test")}</li></ul>
+        <div class="hp-acts">${hpSubLink(role === "teacher" ? "teacher" : par ? "parent" : "self")}</div></div></div></section>`); return;
+    }
+    const can = self || par;
+    const card = (l, i) => { const best = l.tries.length ? Math.max(...l.tries.map((t) => t.score)) : null, last = l.tries[0], isCur = l.week === cur;
+      return `<div class="wkp-card sp-card ${isCur ? "cur" : ""}"><div class="sp-lh"><h2>${isCur ? "📌 " + CT("هذا الأسبوع", "This week") : esc(spWeekLbl(l.week))}${l.rule ? ` · ${esc(l.rule)}` : ""}</h2>
+        ${best !== null ? `<span class="sp-best ${best === l.words.length ? "full" : ""}">${best === l.words.length ? "🌟 " : ""}${CT("أفضل نتيجة", "Best")} <bdi dir="ltr">${best}/${l.words.length}</bdi></span>` : `<span class="muted">${CT("لم يتدرّب بعد", "Not practised yet")}</span>`}</div>
+        ${l.title ? `<p class="muted">${esc(l.title)}</p>` : ""}
+        ${i === 0 || isCur ? `<div class="sp-acts">${can ? `<button class="btn btn-dawn" data-spm="self" data-l="${l.id}">✍️ ${CT("اختبر نفسي", "Test myself")}</button><button class="btn btn-primary" data-spm="family" data-l="${l.id}">👨‍👩‍👧 ${CT("إملاء مع الأسرة", "Family dictation")}</button>` : ""}<button class="btn btn-ghost" data-spm="study" data-l="${l.id}">👀 ${CT("ادرس الكلمات", "Study the words")}</button></div>` : `<div class="sp-acts">${can ? `<button class="btn btn-ghost btn-small" data-spm="self" data-l="${l.id}">✍️ ${CT("أعد الاختبار", "Retest")}</button>` : ""}</div>`}
+        ${last ? `<p class="muted sp-last">${CT("آخر محاولة", "Last try")}: <bdi dir="ltr">${last.score}/${last.total}</bdi> · ${last.mode === "family" ? CT("مع الأسرة", "with family") : CT("بنفسه", "alone")}${last.results.some((r) => !r.ok) ? ` · ${CT("للتدرّب", "to practise")}: ${last.results.filter((r) => !r.ok).map((r) => `<span class="sp-chip bad">${esc(r.w)}</span>`).join(" ")} <button class="btn btn-ghost btn-small" data-spm="fix" data-l="${l.id}">🔁 ${CT("تدرّب عليها", "Practise them")}</button>` : ""}</p>` : ""}</div>`; };
+    h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>${Ls.map(card).join("")}
+      ${par ? `<div class="wkp-card"><h2>💡 ${CT("الإملاء مع الأسرة", "Dictating at home")}</h2><ul class="rd-tips"><li>${CT("اقرؤوا الكلمة مرتين بوضوح، ثم الجملة إن وُجدت، ثم الكلمة مرة ثالثة.", "Read the word twice, then the sentence, then the word again.")}</li><li>${CT("لا تُظهروا الكلمة للطفل حتى ينتهي، ثم صحّحوا معه كلمة كلمة.", "Do not show the word until they finish; then check together.")}</li><li>${CT("امدحوا المحاولة، وأعيدوا الكلمات الخاطئة في اليوم التالي.", "Praise the effort and revisit missed words the next day.")}</li></ul></div>` : ""}
+      </div></section>`);
+    const stage = document.getElementById("spStage");
+    const run = (mode, l) => { stage.scrollIntoView({ behavior: "smooth", block: "start" }); if (mode === "study") return spStudy(stage, l); if (mode === "family") return spFamily(stage, l, sid, params); if (mode === "fix") return spFix(stage, l.tries[0].results.filter((r) => !r.ok).map((r) => l.words[r.i] || { w: r.w })); return spSelf(stage, l, sid, params); };
+    (document.getElementById("main") || document).querySelectorAll("[data-spm]").forEach((b) => b.onclick = () => run(b.dataset.spm, Ls.find((x) => x.id === b.dataset.l)));
+  }
+  const spClose = `<button class="btn btn-ghost btn-small sp-x" onclick="this.closest('#spStage').innerHTML=''">✕</button>`;
+  const spSpk = (t, lbl) => `<button class="btn btn-ghost btn-small" data-say="${esc(t)}">🔊 ${lbl}</button>`;
+  const spWireSay = (el) => el.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => { if (!spSay(b.dataset.say)) toast(CT("لا يتوفّر صوت عربي في هذا الجهاز؛ اطلب من أحد أفراد أسرتك أن يقرأ.", "No Arabic voice on this device; ask a family member to read.")); });
+  function spStudy(st, l) {
+    st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>👀 ${CT("ادرس الكلمات", "Study the words")}</h2><p class="muted">${CT("اقرأ كل كلمة، ولاحظ طريقة كتابتها، ثم اكتبها مرتين على ورقة.", "Read each word, notice how it is written, then copy it twice.")}</p>
+      <div class="sp-study">${l.words.map((w) => `<div><b>${esc(w.w)}</b>${w.s ? `<small>${esc(w.s)}</small>` : ""}${spVoice() ? spSpk(w.w, "") : ""}</div>`).join("")}</div></div>`; spWireSay(st);
+  }
+  function spSelf(st, l, sid, params) {
+    const W = l.words, ans = []; let i = 0; const hasV = !!spVoice();
+    const step = () => {
+      if (i >= W.length) return finish();
+      const w = W[i];
+      st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>✍️ ${CT("اختبر نفسي", "Test myself")} <small class="muted"><bdi dir="ltr">${i + 1}/${W.length}</bdi></small></h2>
+        <div class="sp-prog"><i style="width:${Math.round(i / W.length * 100)}%"></i></div>
+        ${hasV ? `<div class="sp-say">${spSpk(w.w, CT("استمع للكلمة", "Hear the word"))}${w.s ? spSpk(w.s, CT("الجملة", "Sentence")) : ""}</div>`
+          : `<p class="sp-noav">🔇 ${CT("لا يتوفّر صوت عربي في هذا الجهاز. اطلب من أحد أفراد أسرتك أن يقرأ لك الكلمة رقم", "No Arabic voice. Ask someone to read word number")} <b>${i + 1}</b>${CT("، أو استعمل «إملاء مع الأسرة».", ", or use Family dictation.")}</p>`}
+        <input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${esc(CT("اكتب الكلمة هنا", "Type the word"))}">
+        <div class="sp-acts"><button class="btn btn-dawn" id="spNx">${i + 1 < W.length ? CT("التالي ←", "Next →") : CT("صحّح ✔", "Check ✔")}</button></div></div>`;
+      spWireSay(st); const inp = document.getElementById("spIn"); inp.focus(); if (hasV) setTimeout(() => spSay(w.w), 250);
+      const go = () => { ans[i] = { i, typed: inp.value }; i++; step(); };
+      document.getElementById("spNx").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    };
+    const finish = async () => {
+      st.innerHTML = `<div class="wkp-card sp-stage"><p>${CT("جارٍ التصحيح…", "Checking…")}</p></div>`;
+      const { data: res, error } = await sb.rpc("spell_attempt", { p_student: sid, p_list: l.id, p_mode: "self", p_results: ans });
+      if (error) { st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<p class="form-error">${/too_many/.test(error.message) ? CT("محاولات كثيرة اليوم؛ عُد غدًا.", "Too many tries today.") : CT("تعذّر الحفظ: ", "Could not save: ") + esc(error.message)}</p></div>`; return; }
+      spResult(st, l, res, params);
+    };
+    step();
+  }
+  function spFamily(st, l, sid, params) {
+    const W = l.words; let i = 0;
+    const step = () => {
+      if (i >= W.length) return mark();
+      const w = W[i];
+      st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>👨‍👩‍👧 ${CT("إملاء مع الأسرة", "Family dictation")} <small class="muted"><bdi dir="ltr">${i + 1}/${W.length}</bdi></small></h2>
+        <p class="muted">${CT("هذه الشاشة لمن يُملي فقط. يكتب الطفل على ورقة ولا يرى الشاشة.", "This screen is for the person dictating. The child writes on paper without looking.")}</p>
+        <div class="sp-prog"><i style="width:${Math.round(i / W.length * 100)}%"></i></div>
+        <div class="sp-big">${esc(w.w)}</div>${w.s ? `<p class="sp-sent">${esc(w.s)}</p>` : ""}
+        <div class="sp-acts">${i ? `<button class="btn btn-ghost" id="spPv">${CT("→ السابقة", "← Back")}</button>` : ""}<button class="btn btn-dawn" id="spNx">${i + 1 < W.length ? CT("الكلمة التالية ←", "Next word →") : CT("انتهى الإملاء، صحّحوا ✔", "Done, mark it ✔")}</button></div></div>`;
+      document.getElementById("spNx").onclick = () => { i++; step(); };
+      const pv = document.getElementById("spPv"); if (pv) pv.onclick = () => { i--; step(); };
+    };
+    const mark = () => {
+      st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>✔ ${CT("صحّحوا مع الطفل", "Mark together")}</h2><p class="muted">${CT("قارنوا ما كتبه على الورقة بالكلمات، واضغطوا على كل كلمة كتبها خطأً.", "Compare the paper with the words and tap each word written wrongly.")}</p>
+        <div class="sp-mark">${W.map((w, k) => `<button class="sp-mk ok" data-k="${k}"><b>${esc(w.w)}</b><span>✔</span></button>`).join("")}</div>
+        <div class="sp-acts"><button class="btn btn-dawn" id="spSv">💾 ${CT("احفظ النتيجة", "Save the result")}</button></div></div>`;
+      st.querySelectorAll(".sp-mk").forEach((b) => b.onclick = () => { b.classList.toggle("ok"); b.classList.toggle("bad"); b.querySelector("span").textContent = b.classList.contains("ok") ? "✔" : "✘"; });
+      document.getElementById("spSv").onclick = async (ev) => { ev.target.disabled = true;
+        const p = [...st.querySelectorAll(".sp-mk")].map((b) => ({ i: +b.dataset.k, ok: b.classList.contains("ok") }));
+        const { data: res, error } = await sb.rpc("spell_attempt", { p_student: sid, p_list: l.id, p_mode: "family", p_results: p });
+        if (error) { ev.target.disabled = false; toast(CT("تعذّر الحفظ: ", "Could not save: ") + error.message); return; }
+        spResult(st, l, res, params); };
+    };
+    step();
+  }
+  function spResult(st, l, res, params) {
+    const miss = res.results.filter((r) => !r.ok), full = res.score === res.total;
+    st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<div class="sp-score ${full ? "full" : ""}"><b><bdi dir="ltr">${res.score}/${res.total}</bdi></b><span>${full ? CT("ممتاز! كل الكلمات صحيحة 🌟", "Perfect! 🌟") : res.score >= res.total * .7 ? CT("أحسنت! بقيت كلمات قليلة", "Well done! A few to fix") : CT("بداية طيبة، تدرّب على الكلمات ثم أعد", "Good start; practise and retry")}</span></div>
+      <div class="sp-rl">${res.results.map((r) => `<div class="${r.ok ? "ok" : "bad"}"><span>${r.ok ? "✔" : "✘"}</span><b>${esc(r.w)}</b>${!r.ok && r.typed ? `<small>${CT("كتبت", "You wrote")}: <s>${esc(r.typed)}</s></small>` : ""}</div>`).join("")}</div>
+      <div class="sp-acts">${miss.length ? `<button class="btn btn-dawn" id="spFx">🔁 ${CT("تدرّب على الأخطاء", "Practise the mistakes")}</button>` : ""}<button class="btn btn-ghost" id="spRl">${CT("تم", "Done")}</button></div></div>`;
+    const fx = document.getElementById("spFx"); if (fx) fx.onclick = () => spFix(st, miss.map((r) => l.words[r.i] || { w: r.w }));
+    document.getElementById("spRl").onclick = () => pageSpell(params);
+  }
+  // انظر، غطِّ، اكتب، تحقّق (تدريب محلي لا يُحفظ)
+  function spFix(st, words) {
+    let q = words.slice(), round = 0;
+    const show = () => {
+      if (!q.length) { st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<div class="sp-score full"><b>🌟</b><span>${CT("أتقنت كل الكلمات! أعد الاختبار لتُحسب نتيجتك.", "All mastered! Retest to record your score.")}</span></div></div>`; return; }
+      const w = q[0];
+      st.innerHTML = `<div class="wkp-card sp-stage">${spClose}<h2>🔁 ${CT("انظر، غطِّ، اكتب، تحقّق", "Look, cover, write, check")} <small class="muted">${CT(`بقي ${q.length}`, `${q.length} left`)}</small></h2>
+        <p class="muted">① ${CT("انظر إلى الكلمة جيدًا وتهجَّ حروفها", "Look and spell it out")}</p><div class="sp-big" id="spLk">${esc(w.w)}</div>
+        <div class="sp-acts"><button class="btn btn-dawn" id="spCv">② ${CT("غطِّها واكتبها", "Cover and write")}</button>${spVoice() ? spSpk(w.w, "") : ""}</div></div>`;
+      spWireSay(st);
+      document.getElementById("spCv").onclick = () => {
+        st.querySelector(".sp-stage").innerHTML = `${spClose}<h2>③ ${CT("اكتب الكلمة", "Write the word")}</h2><input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false"><div class="sp-acts"><button class="btn btn-dawn" id="spCk">④ ${CT("تحقّق", "Check")}</button></div><p id="spFb"></p>`;
+        const inp = document.getElementById("spIn"); inp.focus();
+        const ck = () => { const ok = spNorm(inp.value) === spNorm(w.w), fb = document.getElementById("spFb");
+          fb.innerHTML = ok ? `<b class="sp-good">✔ ${CT("صحيح!", "Correct!")}</b>` : `<b class="sp-bad">✘ ${CT("الصواب", "Correct form")}: ${esc(w.w)}</b>`;
+          q.shift(); if (!ok) q.push(w); round++;
+          document.getElementById("spCk").textContent = CT("التالي ←", "Next →"); document.getElementById("spCk").onclick = show; inp.onkeydown = (e) => { if (e.key === "Enter") show(); }; };
+        document.getElementById("spCk").onclick = ck; inp.onkeydown = (e) => { if (e.key === "Enter") ck(); };
+      };
+    };
+    show();
+  }
+  // صندوق بطاقة الابن وصفحة الأسبوع
+  async function spKidBox(el, sid, name) {
+    if (!el) return;
+    const { data: R, error } = await sb.rpc("spell_student", { p_student: sid }); if (error || !R || !(R.lists || []).length) { el.innerHTML = ""; return; }
+    const l = R.lists.find((x) => x.week === spMonday()) || R.lists[0], first = String(name || "").split(" ")[0], best = l.tries.length ? Math.max(...l.tries.map((t) => t.score)) : null, isCur = l.week === spMonday();
+    el.innerHTML = `<div class="hp-mini"><h3>✏️ ${CT("إملاء الأسبوع", "Weekly spelling")} ${!R.sub ? `<small class="hp-tag">🔒 ${CT("للمشتركين", "Subscribers")}</small>` : best !== null ? `<small class="hp-tag">${CT("أفضل نتيجة", "Best")} <bdi dir="ltr">${best}/${l.words.length}</bdi></small>` : ""}</h3>
+      <p>${isCur ? CT(`وضع المعلم ${l.words.length} ${l.words.length <= 10 ? "كلمات" : "كلمة"} هذا الأسبوع`, `${l.words.length} words this week`) : CT("آخر قائمة", "Latest list")}${l.rule ? `: ${esc(l.rule)}` : ""}.
+        ${R.sub ? (best === null ? CT(`لم يتدرّب ${esc(first)} بعد؛ أملوها عليه في خمس دقائق.`, `${esc(first)} has not practised yet; dictate them in five minutes.`) : best === l.words.length ? "🌟 " + CT("أتقنها كلها.", "All correct.") : CT("بقيت كلمات للتدرّب.", "Some words to practise.")) : CT("التدرّب في البيت مع التصحيح الفوري ضمن الاشتراك.", "Home practice with instant marking is for subscribers.")}</p>
+      <a class="btn btn-ghost btn-small" href="#/spell?student=${sid}">${R.sub ? CT("افتح الإملاء", "Open spelling") : CT("تعرّف عليها", "Learn more")}</a></div>`;
   }
 
   function fcRun(l, cards0, en) {
@@ -14085,7 +14323,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     sec.innerHTML = `<div class="wrap"><a href="#/hifz-path" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي", "My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات", "Worship Lab")}</b><br><small class="muted">${ok ? T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.", "Practise wuḍū’ and prayer, then show your parent to earn the medal.") : "🔒 " + T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
       <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي", "My term journey")}</b><br><small class="muted">${ok ? T("ما تعلّمته، وأين أنت الآن، وما القادم.", "What you have learnt, where you are, what comes next.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>
-      <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${ok ? T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.") : "🔒 " + T("ضمن اشتراك حراء.", "Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
+      <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية", "My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.", "Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>
+      <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع", "Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.", "Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`;
     const ph = m.querySelector(".page-head"); if (ph) ph.after(sec); else m.prepend(sec);
     rmKidBox(sec.querySelector(".rm-my"), sid, "").catch(() => {});
   }
@@ -15485,10 +15724,11 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="wkp-card"><h2>🏅 ${CT("الأسبوع الماضي", "Last week")}</h2><div class="kpis">${st(W.lessons, CT("دروس فتحها", "lessons opened"))}${st(W.tests, CT("اختبارات", "tests"))}${W.avg != null ? st(W.avg + "%", CT("متوسط درجاته", "average score")) : ""}${st(W.pts, CT("نقطة", "points"))}</div>
         ${W.rec ? `<p>🎙️ ${CT("آخر تسميع", "Last recitation")}: <b>${esc(W.rec)}</b></p>` : ""}
         ${!W.lessons && !W.tests ? `<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`, "No lessons opened last week. Encourage one lesson a day.")}</p>` : ""}</div>
-      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpJr"></div>
+      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpRd"></div><div class="wkp-card" id="wkpSp"></div><div class="wkp-card" id="wkpJr"></div>
       ${ok ? "" : `<div class="wkp-card hp-gold"><h2>🔒 ${CT("سؤال المائدة ورحلة الفصل الدراسي", "Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.", "Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent() ? "parent" : "self")}</div></div>`}
       </div></section>`);
     rdKidBox(document.getElementById("wkpRd"), sid, W.name).catch(() => {});
+    spKidBox(document.getElementById("wkpSp"), sid, W.name).then(() => { const e = document.getElementById("wkpSp"); if (e && !e.innerHTML.trim()) e.remove(); }).catch(() => {});
     if (ok) { ftKidBox(document.getElementById("wkpFt"), sid, W.name).catch(() => {}); jrKidBox(document.getElementById("wkpJr"), sid, W.name).catch(() => {}); }
   }
 
@@ -19425,7 +19665,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <h3 style="margin-top:14px">حصة اليوم</h3>
           <button class="btn btn-primary btn-small" data-today="${cls.id}">ابدأ حصة اليوم أو جدول الدروس</button>
           <h3 style="margin-top:14px">سجل الدرجات</h3>
-          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a> <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
+          <a class="btn btn-dawn btn-small" href="#/gradebook?class=${cls.id}">سجل الدرجات والتحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${cls.id}">📑 ملف أدلة التفتيش</a> <a class="btn btn-ghost btn-small" href="#/visit-day?class=${cls.id}">🧳 ${CT("يوم الزيارة", "Visit day")}</a> <a class="btn btn-ghost btn-small" href="#/planner?class=${cls.id}">🧭 مُخطِّط الفصل</a>${cls.subject_id === 2 ? ` <a class="btn btn-ghost btn-small" href="#/spell-class?class=${cls.id}">✏️ ${CT("إملاء الأسبوع", "Weekly spelling")}</a>` : ""} <a class="btn btn-ghost btn-small" href="#/inspection?subject=${({ 1: "islamic", 2: "arabic", 3: "social" })[cls.subject_id] || "islamic"}">📊 تقرير المدرسة</a>
           <h3 style="margin-top:14px">الواجبات</h3>
           <a class="btn btn-ghost btn-small" href="#/homework?class=${cls.id}">واجبات الفصل</a>
           <h3 style="margin-top:14px">أذونات المحتوى</h3>
@@ -20241,6 +20481,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-rd" data-kid-rd="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
+          <div class="kid-sp" data-kid-sp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-hw" data-kid-hw="${k.id}"></div>
           <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
           <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>
@@ -20265,6 +20506,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll("[data-kid-ft]").forEach((b) => ftKidBox(b, b.dataset.kidFt, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-jr]").forEach((b) => jrKidBox(b, b.dataset.kidJr, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rd]").forEach((b) => rdKidBox(b, b.dataset.kidRd, b.dataset.kname).catch(() => {}));
+    main.querySelectorAll("[data-kid-sp]").forEach((b) => spKidBox(b, b.dataset.kidSp, b.dataset.kname).catch(() => {}));
     main.querySelectorAll("[data-kid-rm]").forEach((b) => rmKidBox(b, b.dataset.kidRm, b.dataset.kname).catch(() => {}));
     // weekly summary: four numbers, one thing to help with, and a WhatsApp share
     for (const box of [...main.querySelectorAll("[data-kid-week]")]) {
@@ -32407,6 +32649,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "reading" && parts[1]) return pageReading(parts[1]);
       if (p0 === "readlog") return pageReadLog();
       if (p0 === "read-daily") return pageReadDaily(params);
+      if (p0 === "spell") return pageSpell(params);
+      if (p0 === "spell-class") return pageSpellClass(params);
       if (p0 === "rbench") return pageReadBench();
       if (p0 === "readreport" && parts[1]) return pageReadReport(parts[1]);
       if (p0 === "rl" && parts[1]) return mdrMapGet().then((m) => { if (m[parts[1]]) location.replace("#/reading/" + m[parts[1]]); else location.replace("#/lesson/" + parts[1]); });
