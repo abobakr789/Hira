@@ -4086,6 +4086,18 @@ p.err { color: #a0221b; }
 .pl-auto-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .pl-dlg .pp-tab{overflow:auto}.pl-dlg .pp{max-width:100%;box-shadow:none}
 .pl-miss{background:#FDF3F2;border:1px solid #F2C6C2;border-radius:10px;padding:8px 12px;margin:6px 0}
+/* v260: خريطة تغطية النواتج */
+.pl-legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.pl-ax{margin:18px 0 6px;font-size:1rem}.pl-ax small{display:block;font-weight:400;font-size:.8rem}
+.pl-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.pl-tile{display:grid;gap:3px;text-align:start;border-radius:12px;padding:8px 10px;border:1.5px solid transparent;cursor:pointer;font:inherit;line-height:1.35}
+.pl-tile b{font-size:.75rem}.pl-tile span{font-size:.8rem}.pl-tile i{font-style:normal;font-weight:700;font-size:.85rem}
+.pl-tile:hover{filter:brightness(.97);border-color:#0002}
+.pl-tile.hi,.pl-tile-k.hi{background:#DDF3E3;color:#14532D}.pl-tile.mid,.pl-tile-k.mid{background:#FFF1C9;color:#6B4E00}.pl-tile.lo,.pl-tile-k.lo{background:#FBD9D5;color:#7F1D1D}
+.pl-tile.unmeasured,.pl-tile-k.unmeasured{background:#FFE7CC;color:#7A3E00;border-style:dashed;border-color:#E9A35A}.pl-tile.perf,.pl-tile-k.perf{background:#E6EEFB;color:#1F3F7A}
+.pl-tile.late,.pl-tile-k.late{background:#fff;color:#B3261E;border-color:#E58B84}.pl-tile.todo,.pl-tile-k.todo{background:#F3F4F6;color:#4B5563}.pl-tile.none,.pl-tile-k.none{background:#fff;color:#9CA3AF;border:1px dashed #D1D5DB}
+.pl-tile-k{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.76rem}
+@media print{.pl-heat{grid-template-columns:repeat(4,1fr)}.pl-tile{border:1px solid #999}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13649,7 +13661,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     if (!clsId && !params.get("year") && mine.length) clsId = (mine.find((c) => (c.class_teachers || []).some((t) => t.teacher_id === me)) || mine[0]).id;
     const year = Math.min(12, Math.max(1, Number(params.get("year")) || 7)), track = params.get("track") === "non_native" ? "non_native" : "native";
     const subject = [1, 2, 3, 5].includes(Number(params.get("subject"))) ? Number(params.get("subject")) : 1;
-    const tab = ["ss", "term", "real"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
+    const tab = ["ss", "term", "real", "cov"].includes(params.get("tab")) ? params.get("tab") : (clsId ? "term" : "ss");
     const args = clsId ? { p_class: clsId } : { p_class: null, p_subject: subject, p_year: year, p_track: track };
     const { data: D, error } = await sb.rpc("planner_get", args);
     if (error || !D) { h(`<div class="wrap loading">${CT("تعذّر فتح المخطِّط", "Could not open the planner")}: ${esc(error ? error.message : "")}</div>`); return; }
@@ -13664,11 +13676,12 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div>
       <h1>🧭 ${CT("مُخطِّط حراء", "Hiraa Planner")}</h1><p class="muted">${title}</p>
       <div class="controls no-print pl-pick" id="plPick"></div>
-      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"]]
+      <div class="tt-tabs no-print">${[["ss", "🗺️", "المدى والتتابع", "Scope & sequence"], ["term", "📅", "الخطة الفصلية", "Term plan"], ["real", "📈", "الخطة مقابل الواقع", "Plan vs reality"], ["cov", "🎯", "تغطية النواتج", "Outcome coverage"]]
         .map(([k, i, a, e]) => `<a href="${qs({ tab: k })}" class="${k === tab ? "on" : ""}">${i} ${CT(a, e)}</a>`).join("")}</div></div></section>`;
     let body = "";
     if (tab === "ss") body = plSS(M, D);
     else if (tab === "term") body = plTerm(M, D);
+    else if (tab === "cov") body = `<div id="plCov" class="loading">${CT("جارٍ حساب التغطية…", "Calculating coverage…")}</div>`;
     else body = cls ? plReal(M, D) : `<div class="empty"><strong>${CT("اختر فصلًا", "Choose a class")}</strong>${CT("المقارنة بالواقع تحتاج فصلًا على المنصة.", "Comparing with reality needs a class on the platform.")}</div>`;
     h(head + `<section class="section" style="padding-top:18px"><div class="wrap print-main pl-main" id="plMain">${body}
       <p class="no-print pl-exp"><button class="btn btn-ghost btn-small" id="plPrint">🖨️ ${CT("اطبع / PDF", "Print / PDF")}</button> <button class="btn btn-ghost btn-small" id="plWord">📄 ${CT("نزّل ملف Word", "Download Word file")}</button></p></div></section>
@@ -13678,6 +13691,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     document.getElementById("plWord").onclick = () => plWord(title, tab);
     document.querySelectorAll("[data-pl-l]").forEach((b) => b.onclick = () => plLesson(b.dataset.plL));
     plWire(M, D, tab);
+    if (tab === "cov") plCovLoad(M, D);
   }
 
   async function plPicker(D, clsId, qs) {
@@ -13869,7 +13883,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     main.querySelectorAll(".no-print, button.pl-del").forEach((x) => x.remove());
     main.querySelectorAll("button.linklike").forEach((b) => { const s = document.createElement("span"); s.textContent = b.textContent; b.replaceWith(s); });
     main.querySelectorAll("svg").forEach((s) => s.remove());
-    const nm = { ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
+    const nm = { cov: CT("تغطية النواتج", "Outcome coverage"), ss: CT("المدى والتتابع", "Scope and sequence"), term: CT("الخطة الفصلية", "Term plan"), real: CT("الخطة مقابل الواقع", "Plan vs reality") }[tab];
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(nm)}</title>
       <style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1.5cm}body{font-family:'Sakkal Majalla','Arial';direction:${LANG === "en" ? "ltr" : "rtl"};font-size:11pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px;vertical-align:top;font-size:10pt}th{background:#E8F0EC}h1{color:#14524B;font-size:16pt}h2{color:#14524B;font-size:13pt}.pl-chip{display:inline-block;margin:1px 3px;padding:0 4px;border:1px solid #ccc}small{color:#555}</style></head>
       <body dir="${LANG === "en" ? "ltr" : "rtl"}"><h1>${esc(nm)}: ${title}</h1><p>${CT("أُعدّ بمُخطِّط حراء", "Made with the Hiraa Planner")} · ${plFmt(ttToday(), 1)}</p>${main.innerHTML}</body></html>`;
@@ -13973,6 +13987,66 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       if (!document.getElementById("ppCss")) { const st = document.createElement("style"); st.id = "ppCss"; st.textContent = TD_PAPER_CSS; document.head.appendChild(st); }
       const dlg = document.getElementById("plDlg"); dlg.innerHTML = `<form method="dialog" class="pl-d"><button class="pl-x" value="x">✕</button><p class="muted small">${CT("هكذا تصل لولي الأمر", "This is what parents receive")}: ${esc(w.title)}</p><div class="pp-tab">${w.html}</div></form>`; dlg.showModal(); };
     if ($("plWk") && D.auto) $("plWk").onchange = async () => { if (await plApply(false)) plReload(); };
+  }
+
+  /* ===== v260: خريطة تغطية النواتج =====
+     لكل ناتج: دروسه وما دُرّس منها (من الفتح والعرض والتسجيل)، والإجابات عليه من طلاب الفصل (أو فصول الصف في المدرسة
+     لرئيس القسم)، والإتقان (80٪ فأكثر متقن، 50–79 نامٍ، دون 50 يحتاج دعمًا)، والتقدم من الاختبار التشخيصي، والأدلة. */
+  const PL_LV = { remember: ["تذكّر", "Remember"], understand: ["فهم", "Understand"], apply: ["تطبيق", "Apply"], analyse: ["تحليل", "Analyse"], analyze: ["تحليل", "Analyse"], evaluate: ["تقويم", "Evaluate"], create: ["إبداع", "Create"] };
+  const plPerf = (o) => /^(يُسمّع|يسمّع|يسمع|يتلو|يُصمّم|يصمّم|يصمم|يُعدّ|يعد|ينتج|يُنتج|يؤدي|يُؤدّي|يطبّق عمليًّا)/.test(String(o.ar || "").trim());
+  function plCovStatus(o, M, D) {
+    const today = ttToday(), cls = D.cls, nC = cls ? 1 : Math.max(1, state._pl.C.classes || 0);
+    const L = o.lessons || [], taught = L.filter((l) => l.n > 0).length;
+    const due = L.map((l) => (M.all.find((x) => x.l.code === l.code) || {}).from).filter(Boolean).sort()[0] || null;
+    if (!L.length) return { k: "none", ar: "لا درس في هذا المسار", en: "No lesson in this track", taught, due };
+    if (!taught) return due && due < today ? { k: "late", ar: "متأخر: لم يُدرَّس", en: "Behind: not taught", taught, due } : { k: "todo", ar: "لم يحن موعده", en: "Not yet due", taught, due };
+    if (!o.answers) return o.q && !plPerf(o) ? { k: "unmeasured", ar: "دُرّس ولم يُقَس", en: "Taught, not assessed", taught, due } : { k: "perf", ar: "يُقاس بالأداء", en: "Assessed by performance", taught, due };
+    if (o.pct >= 80) return { k: "hi", ar: "متقن", en: "Secure", taught, due };
+    if (o.pct >= 50) return { k: "mid", ar: "نامٍ", en: "Developing", taught, due };
+    return { k: "lo", ar: "يحتاج دعمًا", en: "Needs support", taught, due };
+  }
+  async function plCovLoad(M, D) {
+    const box = document.getElementById("plCov"); if (!box) return;
+    const { clsId } = state._pl;
+    const { data: C, error } = await sb.rpc("planner_coverage", clsId ? { p_class: clsId } : { p_class: null, p_subject: D.subject, p_year: D.year, p_track: D.track });
+    if (error || !C) { box.className = "empty"; box.innerHTML = `<strong>${CT("تعذّر حساب التغطية", "Could not calculate coverage")}</strong>${esc(error ? error.message : "")}`; return; }
+    state._pl.C = C; const en = LANG === "en", O = C.outcomes || [];
+    O.forEach((o) => { o.st = plCovStatus(o, M, D); });
+    const cnt = (k) => O.filter((o) => o.st.k === k).length;
+    const taughtN = O.filter((o) => o.st.taught > 0).length, asN = O.filter((o) => o.answers > 0).length;
+    const mPct = (() => { const v = O.filter((o) => o.pct != null); return v.length ? Math.round(v.reduce((a, o) => a + o.pct, 0) / v.length) : null; })();
+    const prog = O.filter((o) => o.pct != null && o.base != null);
+    const axes = []; O.forEach((o) => { const k = o.axis || "—"; let a = axes.find((x) => x.k === k); if (!a) axes.push(a = { k, sst: o.sst, items: [] }); a.items.push(o); });
+    const scope = D.cls ? esc(D.cls.name) : CT(`فصول الصف في مدرستك (${C.classes})`, `Your school's classes in this grade (${C.classes})`);
+    const act = O.filter((o) => ["late", "lo", "unmeasured"].includes(o.st.k));
+    box.className = ""; box.innerHTML = `
+      <p class="muted">${CT("كل ناتج من نواتج الصف: هل دُرّس؟ هل قيس؟ وما مستوى إتقان الطلاب فيه؟ النطاق:", "Every outcome for the grade: taught? assessed? how secure are students? Scope:")} <b>${scope}</b> · ${C.students} ${CT("طالبًا", "students")}.</p>
+      <div class="kpis"><div><b>${O.length}</b><span>${CT("ناتجًا", "outcomes")}</span></div><div><b>${O.length ? Math.round(taughtN * 100 / O.length) : 0}%</b><span>${CT("دُرّس", "taught")}</span></div>
+        <div><b>${O.length ? Math.round(asN * 100 / O.length) : 0}%</b><span>${CT("قيس", "assessed")}</span></div><div><b>${mPct != null ? mPct + "%" : "—"}</b><span>${CT("متوسط الإتقان", "average mastery")}</span></div>
+        <div class="${cnt("late") ? "bad" : ""}"><b>${cnt("late")}</b><span>${CT("متأخر", "behind")}</span></div>${prog.length ? `<div><b dir="ltr">${Math.round(prog.reduce((a, o) => a + o.pct - o.base, 0) / prog.length) > 0 ? "+" : ""}${Math.round(prog.reduce((a, o) => a + o.pct - o.base, 0) / prog.length)}</b><span>${CT("التقدم عن التشخيصي (نقطة)", "progress since diagnostic (pts)")}</span></div>` : ""}</div>
+      <div class="pl-legend">${[["hi", "متقن ≥80٪", "Secure ≥80%"], ["mid", "نامٍ 50–79٪", "Developing 50–79%"], ["lo", "يحتاج دعمًا <50٪", "Needs support <50%"], ["unmeasured", "دُرّس ولم يُقَس", "Taught, not assessed"], ["perf", "يُقاس بالأداء", "By performance"], ["late", "متأخر", "Behind"], ["todo", "لم يحن موعده", "Not yet due"], ["none", "بلا درس في المسار", "No lesson in track"]].map(([k, a, e]) => `<span class="pl-tile-k ${k}">${en ? e : a}</span>`).join("")}</div>
+      ${axes.map((a) => `<h3 class="pl-ax"><span dir="ltr">${esc(a.k)}</span> ${a.sst ? `<small class="muted">${esc(a.sst)}</small>` : ""}</h3>
+        <div class="pl-heat">${a.items.map((o) => `<button type="button" class="pl-tile ${o.st.k}" data-oc="${o.id}" title="${esc(o.ar)}"><b dir="ltr">${esc(o.code)}</b><span>${esc(String(en ? o.en || o.ar : o.ar).slice(0, 70))}</span><i>${o.pct != null ? o.pct + "%" : esc(en ? o.st.en : o.st.ar)}</i></button>`).join("")}</div>`).join("")}
+      ${act.length ? `<div class="pl-catch"><h3>🎯 ${CT("ما يحتاج إجراءً", "What needs action")}</h3><ul>${act.slice(0, 12).map((o) => `<li><b dir="ltr">${esc(o.code)}</b> ${esc(o.ar)} · <i>${esc(en ? o.st.en : o.st.ar)}</i> — ${
+        o.st.k === "late" ? CT(`درّس «${esc(o.lessons[0].title)}» أو أجّل خطته`, `teach «${esc(o.lessons[0].title)}» or re-plan it`)
+        : o.st.k === "lo" ? CT("خطّط لإعادة تعليم قصيرة واستعمل المتابعة المتمايزة، ثم أعد قياسه", "plan a short reteach with differentiated follow-up, then re-assess")
+        : CT(`أسند اختبار «${esc(o.lessons.find((l) => l.n > 0).title)}» للفصل ليُقاس`, `assign the quiz of «${esc(o.lessons.find((l) => l.n > 0).title)}» to measure it`)}</li>`).join("")}</ul></div>` : ""}
+      <h3 style="margin-top:20px">${CT("الجدول التفصيلي (للطباعة وملف الأدلة)", "Detailed table (for print and the evidence file)")}</h3>
+      <div class="table-wrap"><table class="admin-table pl-cov"><thead><tr><th>${CT("الناتج", "Outcome")}</th><th>${CT("مستوى التفكير", "Thinking level")}</th><th>${CT("الدروس", "Lessons")}</th><th>${CT("دُرّس", "Taught")}</th><th>${CT("قيس", "Assessed")}</th><th>${CT("الإتقان", "Mastery")}</th><th>${CT("التقدم", "Progress")}</th><th>${CT("الأدلة", "Evidence")}</th><th>${CT("الحالة", "Status")}</th></tr></thead><tbody>
+      ${O.map((o) => `<tr><td><b dir="ltr">${esc(o.code)}</b><br>${esc(en ? o.en || o.ar : o.ar)}</td><td>${esc((PL_LV[o.level] || [o.level || "—", o.level || "—"])[en ? 1 : 0])}</td>
+        <td>${(o.lessons || []).map((l) => `<a href="#/lesson/${esc(l.code)}" class="pl-chip ${l.n > 0 ? "sea-ok" : ""}">${esc(l.title)}</a>`).join("") || "—"}</td>
+        <td>${o.lessons.length ? `${o.st.taught}/${o.lessons.length}` : "—"}${!D.cls && C.classes > 1 ? `<small class="muted"> (${CT("في فصل واحد على الأقل", "in ≥1 class")})</small>` : ""}</td>
+        <td>${o.answers ? `${o.assessed} ${CT("طالبًا", "students")} · ${o.answers} ${CT("إجابة", "answers")}` : o.q ? "—" : `<small class="muted">${CT("لا أسئلة", "no questions")}</small>`}</td>
+        <td>${o.pct != null ? `${o.pct}%<br><small>${CT("متقن", "secure")} ${o.m} · ${CT("نامٍ", "dev.")} ${o.d} · ${CT("دعم", "support")} ${o.s}</small>` : "—"}</td><td>${o.base != null && o.pct != null ? `${o.base}% ${en ? "→" : "←"} ${o.pct}%` : "—"}</td>
+        <td class="small">${(o.tests || []).map(esc).join("<br>") || "—"}</td><td><span class="pl-tile-k ${o.st.k}">${esc(en ? o.st.en : o.st.ar)}</span></td></tr>`).join("")}
+      </tbody></table></div>`;
+    box.querySelectorAll("[data-oc]").forEach((b) => b.onclick = () => { const o = O.find((x) => x.id === b.dataset.oc), dlg = document.getElementById("plDlg");
+      dlg.innerHTML = `<form method="dialog" class="pl-d"><button class="pl-x" value="x">✕</button><small class="muted"><span dir="ltr">${esc(o.code)}</span> · ${esc((PL_LV[o.level] || [o.level || ""])[0])}${o.scode ? ` · ${CT("المعيار", "Standard")} <span dir="ltr">${esc(o.scode)}</span>` : ""}</small>
+        <h2>${esc(en ? o.en || o.ar : o.ar)}</h2><p><span class="pl-tile-k ${o.st.k}">${esc(en ? o.st.en : o.st.ar)}</span>${o.st.due ? ` · ${CT("موعده في الخطة", "Planned")}: ${plFmt(o.st.due, 1)}` : ""}</p>
+        ${o.sst ? `<p class="muted small">${esc(o.sst)}</p>` : ""}
+        <h3>${CT("الدروس", "Lessons")}</h3><ul class="pl-crit">${(o.lessons || []).map((l) => `<li>${l.n > 0 ? "✅" : "⏳"} <a href="#/lesson/${esc(l.code)}">${esc(l.title)}</a>${!D.cls && l.n ? ` <small class="muted">(${l.n} ${CT("فصول", "classes")})</small>` : ""}</li>`).join("") || `<li class="muted">—</li>`}</ul>
+        <h3>${CT("القياس", "Assessment")}</h3><p>${o.answers ? `${o.assessed} ${CT("طالبًا", "students")}، ${o.answers} ${CT("إجابة", "answers")} · ${CT("الإتقان", "mastery")} ${o.pct}% (✅ ${o.m} ${CT("متقن", "secure")} · 🟡 ${o.d} ${CT("نامٍ", "developing")} · 🔴 ${o.s} ${CT("يحتاج دعمًا", "need support")})${o.base != null ? ` · ${CT("التشخيصي", "diagnostic")} ${o.base}%` : ""}` : CT(o.q ? `في بنك حراء ${o.q} سؤالًا على هذا الناتج، ولم يُجب عنها طلاب ${D.cls ? "الفصل" : "الصف"} بعد.` : "لا أسئلة على هذا الناتج؛ يُقاس بالأداء (تسميع أو منتج).", o.q ? `Hiraa has ${o.q} questions on this outcome; none answered yet.` : "No questions on this outcome; assess it by performance (recitation or a product).")}</p>
+        ${(o.tests || []).length ? `<p class="small">📎 ${CT("الأدلة", "Evidence")}: ${o.tests.map(esc).join(" · ")}</p>` : ""}</form>`; dlg.showModal(); });
   }
 
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
