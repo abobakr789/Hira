@@ -4074,6 +4074,11 @@ p.err { color: #a0221b; }
   .bpr-print .bpr { border: 0; border-radius: 0; margin: 0; padding: 10mm 12mm; break-after: page; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .bpr-print a { color: inherit; text-decoration: none; }
 }
+/* true/false in tests: two large buttons side by side (v257) */
+.q-tf { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; }
+.q-tf .q-opt { text-align: center; font-weight: 800; }
+.q-tf .q-tf-t.sel { background: #dcfce7; border-color: #2f6b3a; color: #14532d; }
+.q-tf .q-tf-f.sel { background: #fde2e1; border-color: #a0221b; color: #a0221b; }
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -18656,6 +18661,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       return `${hint("رتّب العناصر بالأسهم", "Put the items in order using the arrows")}<ol class="q-order" ${dir}>${cur.map((x, i) => `<li><span>${esc(x)}</span><button type="button" data-up="${i}" ${i === 0 ? "disabled" : ""}>▲</button><button type="button" data-dn="${i}" ${i === cur.length - 1 ? "disabled" : ""}>▼</button></li>`).join("")}</ol>`; }
     if (t === "fill_blank") return `${hint("اكتب الكلمة المناسبة في الفراغ", "Type the missing word")}<input class="q-fill" id="qFill" ${dir} value="${esc(v || "")}" placeholder="${nn ? "Your answer" : "إجابتك"}">`;
     if (t === "short") return `${hint("اكتب إجابتك بأسلوبك، ويصحّحها معلمك", "Write your answer; your teacher will mark it")}<textarea class="q-short" id="qShort" rows="5" ${dir}>${esc(v || "")}</textarea>`;
+    if (t === "true_false") return `${hint("هل العبارة صحيحة أم خاطئة؟", "Is the statement true or false?")}<div class="q-opts q-tf" ${dir}>${q.opts.map((o) => `<button class="q-opt q-tf-${esc(o.id)} ${v === o.id ? "sel" : ""}" data-opt="${o.id}">${o.id === "t" ? "✓" : "✗"} ${esc(o.text)}</button>`).join("")}</div>`;
     return `<div class="q-opts" ${dir}>${q.opts.map((o, k) => `<div class="q-opt-row"><button class="q-opt ${v === o.id ? "sel" : ""}" data-opt="${o.id}">${esc(o.text)}</button>
       <button class="speak-btn small" data-say="${k}" aria-label="${nn ? "Read this answer" : "استمع لهذه الإجابة"}">${spk}</button></div>`).join("")}</div>`;
   }
@@ -18705,7 +18711,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const keepOrder = (q, list, tag) => { const k = q.id + tag, ids = (list || []).map((o) => (o && o.id != null ? String(o.id) : String(o)));
       let ord = oSaved[k]; if (!Array.isArray(ord) || ord.length !== ids.length || ord.some((x) => !ids.includes(x))) { ord = shuffle(ids); oSaved[k] = ord; }
       return ord.map((x) => list[ids.indexOf(x)]); };
-    let qs = (aq || []).map((x) => x.questions ? { ...x.questions, pts: x.points } : null).filter(Boolean).map((q) => ({ ...q, opts: Array.isArray(q.options) ? keepOrder(q, q.options, "") : [], rightSh: q.options && q.options.right ? keepOrder(q, q.options.right, ":r") : null }));
+    let qs = (aq || []).map((x) => x.questions ? { ...x.questions, pts: x.points } : null).filter(Boolean).map((q) => ({ ...q, opts: Array.isArray(q.options) ? (q.qtype === "true_false" ? q.options : keepOrder(q, q.options, "")) : [], rightSh: q.options && q.options.right ? keepOrder(q, q.options.right, ":r") : null }));
     try { localStorage.setItem(oKey, JSON.stringify(oSaved)); } catch (e) {};
     const practice = a && a.kind === "unit_practice", unitTest = a && a.kind === "unit_test";
     if (practice || unitTest) { const pk = "hira-set-" + att; let ids = null; try { ids = JSON.parse(localStorage.getItem(pk) || "null"); } catch (e) {}
