@@ -10602,7 +10602,7 @@ window.HiraArcade = (function () {
     if (!isSuper()) cq = cq.eq("school_id", pr.school_id);
     const { data: cls } = await cq; const C = cls || [];
     const { data: cs } = C.length ? await sb.from("class_students").select("class_id, student_id, profiles(id, gender, student_groups)").in("class_id", C.map((c) => c.id)) : { data: [] };
-    const studs = new Map(); (cs || []).forEach((x) => { if (x.profiles) studs.set(x.student_id, { ...x.profiles, class_id: x.class_id }); });
+    const studs = new Map(); (cs || []).forEach((x) => { if (x.profiles) studs.set(x.student_id, { ...x.profiles, id: x.student_id, class_id: x.class_id }); });
     const ids = [...studs.keys()];
     const { data: asm } = await sb.from("assessments").select("id, kind, term, year_group, track, window_id, benchmark_windows(code)").eq("subject_id", sid).in("kind", ["diagnostic", "post", "benchmark"]);
     const AM = new Map((asm || []).map((a) => [a.id, a]));
@@ -10625,7 +10625,8 @@ window.HiraArcade = (function () {
     const cell = (v, isPct = true) => { const [t, col] = band(v); return v == null ? `<td class="muted">—</td>` : `<td><b style="color:${col}">${v}${isPct ? "%" : ""}</b><br><small style="color:${col}">${t}</small></td>`; };
     const row = (name, st) => st.n ? `<tr><td>${esc(name)}</td><td>${st.n}</td>${cell(st.att)}${cell(st.prog)}<td>${st.avg}%</td><td>${st.BOY ?? "—"} → ${st.MOY ?? "—"} → ${st.EOY ?? "—"}</td></tr>` : `<tr><td>${esc(name)}</td><td>0</td><td colspan="4" class="muted">لا بيانات بعد</td></tr>`;
     const all = stats(ids);
-    const groups = [["الذكور", (s) => s.gender === "male"], ["الإناث", (s) => s.gender === "female"], ["أصحاب الهمم (POD)", (s) => (s.student_groups || []).includes("pod")], ["الموهوبون (G&T)", (s) => (s.student_groups || []).includes("gt")], ["مرتفعو التحصيل (HA)", (s) => (s.student_groups || []).includes("ha")], ["العربية لغة إضافية (EAL)", (s) => (s.student_groups || []).includes("eal")]];
+    await loadEmi(ids);
+    const groups = [["الذكور", (s) => s.gender === "M" || s.gender === "male"], ["الإناث", (s) => s.gender === "F" || s.gender === "female"], ...emiSegs((s) => s.id), ["أصحاب الهمم (POD)", (s) => (s.student_groups || []).includes("pod")], ["الموهوبون (G&T)", (s) => (s.student_groups || []).includes("gt")], ["مرتفعو التحصيل (HA)", (s) => (s.student_groups || []).includes("ha")], ["العربية لغة إضافية (EAL)", (s) => (s.student_groups || []).includes("eal")]];
     const gStats = groups.map(([n, f]) => [n, stats(sOf(f))]);
     const gaps = gStats.filter(([, st]) => st.n && all.n && Math.abs(st.att - all.att) >= 15).map(([n, st]) => `${n}: ${st.att}% مقابل ${all.att}% للجميع (${st.att > all.att ? "أعلى" : "أدنى"} بـ ${Math.abs(st.att - all.att)} نقطة)`);
     const weakCls = C.map((c) => [c, stats(sOf((s) => s.class_id === c.id))]).filter(([, st]) => st.n && st.att < 50).map(([c, st]) => `${c.name}: ${st.att}%`);
@@ -14607,7 +14608,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         byRole: d.querySelector("#lpByRole").value.trim(), chk: d.querySelector("#lpChk").value.trim(), chkRole: d.querySelector("#lpChkRole").value.trim() };
       const cid = d.querySelector("#lpCls").value, cc = lpC.find((c) => c.id === cid);
       if (cc) { const st = cc.class_students || [], g = (k) => st.filter((x) => ((x.profiles || {}).student_groups || []).includes(k)).length;
-        f.prof = { n: st.length, m: st.filter((x) => (x.profiles || {}).gender === "male").length, fe: st.filter((x) => (x.profiles || {}).gender === "female").length, gt: g("gt"), pod: g("pod"), ha: g("ha"), eal: g("eal") };
+        f.prof = { n: st.length, m: st.filter((x) => ["M", "male"].includes((x.profiles || {}).gender)).length, fe: st.filter((x) => ["F", "female"].includes((x.profiles || {}).gender)).length, gt: g("gt"), pod: g("pod"), ha: g("ha"), eal: g("eal") };
         if (!f.sec) f.sec = cc.name; }
       try { localStorage.setItem("hira-plan", JSON.stringify({ lang: f.lang, sec: f.sec && cc && f.sec === cc.name ? "" : f.sec, by: f.by, byRole: f.byRole, chk: f.chk, chkRole: f.chkRole, cls: cid })); } catch (e) {}
       d.close();
@@ -18022,7 +18023,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const add = (rows, name, head) => XLSX.utils.book_append_sheet(wb, rows.length ? XLSX.utils.json_to_sheet(rows) : XLSX.utils.aoa_to_sheet([head]), name);
     add([{ "البند": "المدرسة", "القيمة": school.name_ar }, { "البند": "تاريخ التصدير", "القيمة": d(new Date()) }, { "البند": "الطلاب", "القيمة": studs.length }, { "البند": "المعلمون والإدارة", "القيمة": staff.length }, { "البند": "الفصول", "القيمة": classes.length }, { "البند": "محاولات الاختبارات", "القيمة": atts.length },
       { "البند": "ملاحظة", "القيمة": "التسجيلات الصوتية ملفات لا تدخل في هذا الملف؛ تُطلب من فريق حراء عند الحاجة. وكلمات المرور لا تُصدَّر." }], "عن الملف", ["البند", "القيمة"]);
-    add(studs.map((s) => ({ "الاسم": s.full_name_ar, "الاسم بالإنجليزية": s.full_name_en || "", "اسم المستخدم": s.username, "الصف": s.year_group, "المسار": TRACK_SHORT[s.track] || s.track || "", "الجنس": s.gender === "male" ? "ذكر" : s.gender === "female" ? "أنثى" : (s.gender || ""), "فئات الدعم": (s.student_groups || []).join("، "), "الفصول": (clsOf[s.id] || []).join(" | "), "فعّال": s.is_active ? "نعم" : "لا", "تاريخ الإنشاء": d(s.created_at) })), "الطلاب", ["الاسم"]);
+    add(studs.map((s) => ({ "الاسم": s.full_name_ar, "الاسم بالإنجليزية": s.full_name_en || "", "اسم المستخدم": s.username, "الصف": s.year_group, "المسار": TRACK_SHORT[s.track] || s.track || "", "الجنس": s.gender === "male" || s.gender === "M" ? "ذكر" : s.gender === "female" || s.gender === "F" ? "أنثى" : (s.gender || ""), "فئات الدعم": (s.student_groups || []).join("، "), "الفصول": (clsOf[s.id] || []).join(" | "), "فعّال": s.is_active ? "نعم" : "لا", "تاريخ الإنشاء": d(s.created_at) })), "الطلاب", ["الاسم"]);
     add(staff.map((s) => ({ "الاسم": s.full_name_ar, "اسم المستخدم": s.username || "", "الدور": s.role === "school_admin" ? "مدير مدرسة" : "معلم", "فعّال": s.is_active ? "نعم" : "لا", "تاريخ الإنشاء": d(s.created_at) })), "المعلمون", ["الاسم"]);
     add(classes.map((c) => ({ "الفصل": c.name, "الصف": c.year_group, "المسار": TRACK_SHORT[c.track] || c.track || "", "المادة": subj(c.subject_id), "عدد الطلاب": cs.filter((r) => r.class_id === c.id).length })), "الفصول", ["الفصل"]);
     add(atts.map((a) => ({ "الطالب": who(a.student_id), "اسم المستخدم": usr(a.student_id), "الاختبار": a.assessments ? a.assessments.title_ar : "", "النوع": a.assessments ? (({ benchmark: "معياري", lesson_pre: "تشخيصي", lesson_post: "بعدي", lesson_quiz: "اختبار درس", unit: "اختبار وحدة", homework: "واجب" })[a.assessments.kind] || a.assessments.kind) : "", "المادة": a.assessments ? subj(a.assessments.subject_id) : "", "الصف": a.assessments ? a.assessments.year_group : "", "الدرجة": a.score, "من": a.max_score, "النسبة %": pct(a.score, a.max_score), "البدء": d(a.started_at), "التسليم": d(a.submitted_at) })), "نتائج الاختبارات", ["الطالب"]);
@@ -21243,7 +21244,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const pAbove = Math.round((k[2] / n) * 100), pInline = Math.round(((k[1] + k[2]) / n) * 100); return { n, k, pc, pAbove, pInline, att: attJudge(pAbove, pInline) }; };
     const progOf = (L) => { const P = L.filter((r) => prevBy[r.id] != null && curA[r.id] != null); if (!P.length) return null; const pp = (f) => Math.round((P.filter(f).length / P.length) * 100);
       const pAp = pp((r) => gbProg(prevBy[r.id], curA[r.id]) === "Above"), pOk = pp((r) => gbProg(prevBy[r.id], curA[r.id]) !== "Below"); return { n: P.length, pAp, pOk, j: progJudge(pAp, pOk) }; };
-    const segs = [["كل الطلاب", () => true], ["الذكور", (r) => r.gender === "M"], ["الإناث", (r) => r.gender === "F"], ...Object.entries(GROUPS).map(([k, n]) => [n, (r) => r.groups.includes(k)]), ["بقية الطلاب", (r) => !r.groups.length]];
+    await loadEmi(roster.map((r) => r.id));
+    const segs = [["كل الطلاب", () => true], ["الذكور", (r) => r.gender === "M"], ["الإناث", (r) => r.gender === "F"], ...emiSegs((r) => r.id), ...Object.entries(GROUPS).map(([k, n]) => [n, (r) => r.groups.includes(k)]), ["بقية الطلاب", (r) => !r.groups.length]];
     const segRows = segs.map(([n, f]) => { const L = took.filter(f); const r = insp(L, (x) => stPct[x.id]); return r ? { n, r, pr: progOf(L) } : null; }).filter(Boolean);
     const allI = segRows[0] ? segRows[0].r : null, allP = segRows[0] ? segRows[0].pr : null;
     const domI = DKEYS.filter((d) => classDom[d] != null).map((d) => ({ d, r: insp(took, (x) => dPct(x.id, d)) })).filter((x) => x.r);
@@ -21422,7 +21424,8 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       [...new Set(inC.map((s) => s.yg + "|" + s.tr))].sort((x, y) => parseInt(x) - parseInt(y) || x.localeCompare(y)).forEach((k) => { const [g, t] = k.split("|"); lines.push({ nm: `الصف ${g} · ${trN(t)}`, ...row(inC.filter((s) => String(s.yg) === g && s.tr === t)) }); });
       lines.push({ nm: nm, sub: true, ...row(inC) }); });
     const tot = row(S); lines.push({ nm: "المدرسة كلها", sub: true, tot: true, ...tot });
-    const segs = [["الذكور", (s) => s.gender === "M"], ["الإناث", (s) => s.gender === "F"], ...Object.entries(GROUPS).map(([k, n]) => [n, (s) => s.groups.includes(k)]), ["بقية الطلاب", (s) => !s.groups.length]].map(([n, f]) => ({ nm: n, ...row(S.filter(f)) })).filter((x) => x.r);
+    await loadEmi(S.map((s) => s.id));
+    const segs = [["الذكور", (s) => s.gender === "M"], ["الإناث", (s) => s.gender === "F"], ...emiSegs((s) => s.id), ...Object.entries(GROUPS).map(([k, n]) => [n, (s) => s.groups.includes(k)]), ["بقية الطلاب", (s) => !s.groups.length]].map(([n, f]) => ({ nm: n, ...row(S.filter(f)) })).filter((x) => x.r);
     const domI = DKEYS.map((d) => ({ d, r: benchInsp(took.map((s) => dP(s.id, d))) })).filter((x) => x.r);
     const tr = (x) => `<tr${x.sub ? ` style="font-weight:700;background:${x.tot ? "#E6F2EC" : "#F6FBFA"}"` : ""}><td>${esc(x.nm)}</td><td>${x.r ? x.r.n : 0}/${x.roster}</td>${x.r ? `<td>${x.r.pc[0]}%</td><td>${x.r.pc[1]}%</td><td>${x.r.pc[2]}%</td><td><b>${jd(x.r, "att")}</b></td>` : '<td colspan="4" class="muted">لم يؤدِّه أحد بعد</td>'}<td>${x.p ? x.p.pOk + "%" : "—"}</td><td>${x.p ? x.p.pAp + "%" : "—"}</td><td><b>${jd(x.p, "j")}</b></td></tr>`;
     const head = `<thead><tr><th></th><th>أدّوا</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th><th>تقدّم متوقع+</th><th>تقدّم أعلى</th><th>حكم التقدم</th></tr></thead>`;
@@ -27650,6 +27653,12 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   const GB_RULES = { targetGain: 10, aboveGain: 5, expGain: 0, ceiling: 90, minGroup: 5 };
   const gbBand = (m) => (m == null || m === "" ? null : GB_BANDS.find((b) => Number(m) >= b[0]) || GB_BANDS[GB_BANDS.length - 1]);
   const GROUPS = { gt: "موهوب ومتفوق (G&T)", pod: "أصحاب الهمم (POD)", ha: "مرتفع التحصيل (HA)", eal: "متعلم العربية لغةً إضافية" };
+  // المواطنون (الإماراتيون): من جدول student_citizen الذي يقرؤه كادر المدرسة وحده؛ تظهر فئتاهم في التقارير متى سُجّل طالب واحد على الأقل
+  const EMI = { s: new Set(), known: new Set() };
+  async function loadEmi(ids) { EMI.s = new Set(); EMI.known = new Set(); ids = (ids || []).filter(Boolean);
+    for (let k = 0; k < ids.length; k += 200) { try { const { data } = await sb.from("student_citizen").select("student_id, emirati").in("student_id", ids.slice(k, k + 200));
+      (data || []).forEach((r) => { EMI.known.add(r.student_id); if (r.emirati) EMI.s.add(r.student_id); }); } catch (e) {} } }
+  const emiSegs = (idOf) => EMI.known.size ? [["المواطنون (الإماراتيون)", (x) => EMI.s.has(idOf(x))], ["غير المواطنين", (x) => EMI.known.has(idOf(x)) && !EMI.s.has(idOf(x))]] : [];
   const gbChip = (m) => { const b = gbBand(m); return b ? `<span class="gb-band" style="--bc:${b[3]}" title="${b[1]}">${b[2]}</span>` : ""; };
   // progress = size of the gain, not a change of label; students staying at the top count as expected
   const gbProg = (prev, cur) => { if (prev == null || cur == null) return null; if (prev >= GB_RULES.ceiling && cur >= GB_RULES.ceiling) return "Expected";
@@ -27672,6 +27681,8 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     if (!c) { h('<div class="wrap loading">لم يُعثر على الفصل.</div>'); return; }
     const S = (cs || []).map((r) => ({ id: r.student_id, name: r.profiles ? r.profiles.full_name_ar : "", gender: r.profiles && r.profiles.gender, groups: (r.profiles && r.profiles.student_groups) || [] })).sort((a, b) => a.name.localeCompare(b.name, "ar"));
     const V = {}; (gb || []).forEach((r) => { V[`${r.student_id}|${r.term}|${r.component}`] = r.score == null ? null : Number(r.score); });
+    await loadEmi(S.map((s) => s.id));
+    const AR0 = {}; if (tab === "meta" && S.length) { try { const { data: al } = await sb.from("arabic_levels").select("student_id, start_year").in("student_id", S.map((s) => s.id)); (al || []).forEach((r) => { AR0[r.student_id] = r.start_year; }); } catch (e) {} }
     const val = (s, t, k) => V[`${s}|${t}|${k}`] ?? null;
     // Hiraa diagnostic (term 1) as automatic baseline
     const { data: diag } = await sb.from("assessments").select("id").eq("kind", "diagnostic").eq("year_group", c.year_group).eq("track", c.track).eq("subject_id", c.subject_id).eq("term", 1).limit(1);
@@ -27749,9 +27760,12 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       state._dx = { R, DXW, dt, S, dxBand, aid };
 
     } else if (tab === "meta") {
-      body = `<p class="muted">هذه البيانات تُستخدم في تحليل النتائج حسب الفئات كما يطلبها التفتيش. تظهر للمدرسة فقط.</p>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الجنس</th><th>الفئات</th></tr></thead><tbody>
+      const thisY = new Date().getFullYear(), nn = c.track === "non_native";
+      body = `<p class="muted">هذه البيانات تُستخدم في تحليل النتائج حسب الفئات كما يطلبها التفتيش (ومنها فئة المواطنين). تظهر لكادر المدرسة فقط، ولا يراها الطالب ولا وليّ أمره، ولا تُحفظ الجنسية نفسها بل «إماراتي أو لا» فقط.${nn ? " وسنة بدء تعلّم العربية تحدّد المستوى المتوقع لمتعلم العربية لغةً إضافية، فيُقارن بسنوات دراسته لا بصفّه." : ""}</p>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الجنس</th><th>مواطن إماراتي</th>${nn ? "<th>بدأ تعلّم العربية</th>" : ""}<th>الفئات</th></tr></thead><tbody>
         ${S.map((s) => `<tr data-meta="${s.id}"><td>${esc(s.name)}</td><td><select class="gb-g"><option value="">—</option><option value="M" ${s.gender === "M" ? "selected" : ""}>ذكر</option><option value="F" ${s.gender === "F" ? "selected" : ""}>أنثى</option></select></td>
+          <td><select class="gb-e"><option value="">—</option><option value="1" ${EMI.s.has(s.id) ? "selected" : ""}>نعم</option><option value="0" ${EMI.known.has(s.id) && !EMI.s.has(s.id) ? "selected" : ""}>لا</option></select></td>
+          ${nn ? `<td><select class="gb-ay" title="السنة التي بدأ فيها تعلّم العربية"><option value="">—</option>${Array.from({ length: 14 }, (_, i) => thisY - i).map((y) => `<option value="${y}" ${AR0[s.id] === y ? "selected" : ""}>${y} (${((n) => n === 0 ? "هذا العام" : n === 1 ? "منذ سنة" : n === 2 ? "منذ سنتين" : n <= 10 ? `منذ ${n} سنوات` : `منذ ${n} سنة`)(thisY - y)})</option>`).join("")}</select></td>` : ""}
           <td>${Object.entries(GROUPS).map(([k, n]) => `<label class="check gb-grp"><input type="checkbox" value="${k}" ${s.groups.includes(k) ? "checked" : ""}> ${n}</label>`).join("")}</td></tr>`).join("")}
         </tbody></table></div>`;
     } else {
@@ -27765,7 +27779,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         const pAp = pp((s) => gbProg(prev(s), mark(s)) === "Above"), pOk = pp((s) => gbProg(prev(s), mark(s)) !== "Below");
         return { n, avg: Math.round(L.reduce((a, s) => a + mark(s), 0) / n), pAbove, pInline, att: attJudge(pAbove, pInline), pAp, pOk, prog: pAp == null ? "—" : progJudge(pAp, pOk),
           dist: GB_BANDS.map((b) => L.filter((s) => gbBand(mark(s))[1] === b[1]).length) }; };
-      const rows = [["كل الطلاب", () => true], ["الذكور", (s) => s.gender === "M"], ["الإناث", (s) => s.gender === "F"], ...Object.entries(GROUPS).map(([k, n]) => [n, (s) => s.groups.includes(k)]), ["بقية الطلاب", (s) => !s.groups.length]];
+      const rows = [["كل الطلاب", () => true], ["الذكور", (s) => s.gender === "M"], ["الإناث", (s) => s.gender === "F"], ...emiSegs((s) => s.id), ...Object.entries(GROUPS).map(([k, n]) => [n, (s) => s.groups.includes(k)]), ["بقية الطلاب", (s) => !s.groups.length]];
       const all = seg(() => true);
       body = `<div class="seg" style="margin-bottom:14px">${[["1", "الفصل الأول"], ["2", "الفصل الثاني"], ["3", "الفصل الثالث"], ["y", "السنة"]].map(([k, n]) => `<a role="button" href="#/gradebook?class=${clsId}&tab=an&t=${k}" aria-pressed="${at === k}">${n}</a>`).join("")}</div>
         ${all ? `<div class="kpis"><div><b>${all.avg}</b><span>متوسط الفصل</span></div><div><b>${all.pInline}%</b><span>ضمن المتوقع أو أعلى (50+)</span></div><div><b>${all.pAbove}%</b><span>أعلى من المتوقع (70+)</span></div><div><b>${all.pOk ?? "—"}${all.pOk != null ? "%" : ""}</b><span>تقدّم متوقع أو أعلى</span></div></div>
@@ -27811,7 +27825,9 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     main.querySelectorAll("[data-meta]").forEach((tr) => { const save = async () => {
       const g = tr.querySelector(".gb-g").value || null, groups = [...tr.querySelectorAll(".gb-grp input:checked")].map((x) => x.value);
       const { error } = await sb.rpc("set_student_meta", { p_student: tr.dataset.meta, p_gender: g, p_groups: groups }); toast(error ? "تعذّر الحفظ" : "حُفظ"); };
-      tr.querySelectorAll("select, input").forEach((x) => x.onchange = save); });
+      tr.querySelectorAll(".gb-g, .gb-grp input").forEach((x) => x.onchange = save);
+      const e = tr.querySelector(".gb-e"); if (e) e.onchange = async () => { const { error } = await sb.rpc("student_citizen_set", { p_student: tr.dataset.meta, p_emirati: e.value === "" ? null : e.value === "1" }); toast(error ? "تعذّر الحفظ" : "حُفظ"); };
+      const ay = tr.querySelector(".gb-ay"); if (ay) ay.onchange = async () => { const { error } = await sb.from("arabic_levels").upsert({ student_id: tr.dataset.meta, start_year: ay.value ? Number(ay.value) : null, assessed_by: state.session.user.id, updated_at: new Date().toISOString() }, { onConflict: "student_id" }); toast(error ? "تعذّر الحفظ: " + error.message : "حُفظ"); }; });
     const loadXlsx = async () => { if (!window.XLSX) { await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }).catch(() => toast("تعذّر تحميل أداة Excel")); } return !!window.XLSX; };
     const dxX = document.getElementById("dxXlsx");
     if (dxX) dxX.onclick = async () => { if (!(await loadXlsx())) return; const { R, DXW, dt, S: SS, dxBand } = state._dx;
@@ -29181,6 +29197,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       ${rows.map((r) => `<tr><td><b>${esc(r.c.name)}</b> <span class="muted" dir="ltr">G${r.c.year}</span></td><td>${esc(trName(r.c.track))}</td><td>${esc((r.c.teachers || []).join("، ") || "—")}</td>
         <td>${r.w.periods || 0}</td><td>${r.c.slots.length ? (r.w.unk ? '<span title="حصص بلا وقت في الجدول ولا جرس؛ حدّد مدة الحصة الافتراضية">؟</span>' : "") + (r.w.unk && !r.w.min ? "" : r.w.min) + (r.w.est ? ' <span class="muted" title="بعض الحصص بلا وقت، فحُسبت بمدة الحصة الافتراضية">~</span>' : "") : "—"}</td><td>${r.req != null ? r.req : "—"}</td><td>${pill(r)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">لا فصول لهذه المادة.</td></tr>'}
       </tbody></table></div>
+      <div id="dlMix">${[1, 2, 3].includes(subj) ? '<div class="loading">…</div>' : ""}</div>
       <p class="no-print" style="margin:12px 0"><button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p>
       <details class="no-print" style="margin-top:18px" ${(D.mins || []).some((m) => m.subject_id === subj) ? "" : "open"}><summary><b>⚙️ الحد الأدنى لكل صف (بالدقائق في الأسبوع)</b></summary>
         <p class="muted">اكتب الحد الذي تفرضه جهتك (ADEK أو KHDA أو الوزارة). الخانة الفارغة تعني أن الحد غير محدّد لذلك الصف. «الصف» هنا صف الوزارة (Grade).</p>
@@ -29191,6 +29208,15 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         <p style="margin:10px 0">مدة الحصة الافتراضية (للحصص التي لا وقت لها في الجدول ولا جرس): <input type="number" id="dlPmin" min="10" max="120" value="${D.period_min ?? ""}" style="width:70px"> دقيقة</p>
         <button class="btn btn-primary btn-small" id="dlSave">احفظ</button></details>
     </div></section>`);
+    const mixBox = document.getElementById("dlMix");
+    if (mixBox && [1, 2, 3].includes(subj)) { const { data: MX } = await sb.rpc("dept_mix", { p_school: school });
+      const M = (Array.isArray(MX) ? MX : []).filter((m) => m.subject_id === subj), bad = M.filter((m) => m.other_track > 0 || (m.track === "non_native" && m.emirati > 0)), unk = M.reduce((a, m) => a + m.unknown, 0);
+      mixBox.innerHTML = `<h2 style="margin:22px 0 6px">👥 فصل العرب عن غير العرب</h2>
+        <p class="muted" style="margin:0 0 10px">تشترط الجهات فصولًا منفصلة للناطقين بالعربية وغير الناطقين بها، وألا يوضع الطلاب العرب والإماراتيون في فصول غير الناطقين${subj === 3 ? " (ومنها فصول MSC)" : ""}. تُقارَن هنا لغة كل طالب في ملفه بمسار فصله، ويُعدّ المواطنون من «بيانات الطلاب» في سجل الدرجات.</p>
+        ${bad.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>مسار الفصل</th><th>الطلاب</th><th>مسار ملفّهم مختلف</th><th>مواطنون في فصل غير الناطقين</th></tr></thead><tbody>
+          ${bad.map((m) => `<tr><td><b>${esc(m.name)}</b> <span class="muted" dir="ltr">G${m.year}</span></td><td>${m.track === "native" ? "الناطقون" : "غير الناطقين"}</td><td>${m.n}</td><td>${m.other_track ? `<span class="pill bad">${m.other_track}</span>` : "—"}</td><td>${m.track === "non_native" && m.emirati ? `<span class="pill bad">${m.emirati}</span>` : "—"}</td></tr>`).join("")}</tbody></table></div>`
+          : `<p><span class="pill ok">✓ لا فصول مختلطة</span> ${M.length ? `(الفصول المفحوصة: ${M.length})` : ""}</p>`}
+        ${unk ? `<p class="muted small">طلاب بلا مسار لغوي في ملفهم: ${unk}. يُضبط المسار من «إدارة المدرسة ← الطلاب».</p>` : ""}`; }
     document.getElementById("dlPrint").onclick = () => window.print();
     const sb2 = document.getElementById("dlSug");
     if (sb2) sb2.onclick = () => { document.querySelectorAll(".dl-min").forEach((i) => { const v = ((sug[i.dataset.t] || {})[i.dataset.y]); if (!i.value && v) i.value = v; }); toast("مُلئت الخانات الفارغة. راجعها ثم احفظ."); };
