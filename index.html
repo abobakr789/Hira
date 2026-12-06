@@ -9971,7 +9971,7 @@ window.HiraArcade = (function () {
     const tags0 = tagN(R.pages || []);
     const ERR = { not_allowed: "لا تملك صلاحية التعديل، أو انتهت مدتها.", bad_title: "العنوان من حرفين إلى 120 حرفًا.", bad_cover: "رموز الغلاف طويلة.", pages_count: "لا يتغيّر عدد الصفحات.", words_count: "لا يتغيّر عدد الكلمات.", questions_count: "لا يتغيّر عدد الأسئلة.",
       bad_page: "نص الصفحة فارغ أو طويل جدًّا: الصفحة", bad_art: "رمز الصفحة طويل: الصفحة", bad_img: "اسم الصورة غير صحيح: الصفحة", img_missing: "الصورة لم تُرفع: الصفحة", bad_word: "كلمة فارغة أو معنى طويل: الكلمة", bad_question: "سؤال ناقص (السؤال والخيارات الثلاثة والإجابة): السؤال",
-      tags_count: "عدد الكلمات المعلَّمة بـ [[ ]] في الصفحات يجب أن يبقى كما هو", bad_key: "مفتاح التسجيل غير صحيح.", bad_file: "اسم الملف غير صحيح.", file_missing: "الملف لم يُرفع." };
+      tags_count: "عدد الكلمات المعلَّمة بـ [[ ]] في الصفحات يجب أن يبقى كما هو", bad_key: "مفتاح التسجيل غير صحيح.", bad_file: "اسم الملف غير صحيح.", file_missing: "الملف لم يُرفع.", file_empty: "الملف فارغ أو تالف، فلم يُربط. صدّر التسجيل من جديد ثم ارفعه." };
     const errText = (m) => { const k = String(m || "").split(" ")[0]; const rest = String(m || "").slice(k.length).trim(); return ERR[k] ? ERR[k] + (rest ? " " + rest : "") : String(m || "خطأ غير معروف"); };
     const audRow = (key, label) => `<div class="rde-aud" data-key="${key}"><span class="rde-al">🎙️ ${label}</span>
       <span class="rde-ap">${R.audio[key] ? `<audio controls preload="none" src="${rdSndSrc(R, key)}"></audio>` : `<em class="muted">لا تسجيل</em>`}</span>
