@@ -4221,6 +4221,17 @@ p.err { color: #a0221b; }
 .vd-plan-note { border: 1px dashed var(--line, #ccc); border-radius: 12px; padding: 12px 14px; margin-top: 18px; }
 @media screen { .vd-plan .lp { display: none; } }
 @media print { .vd-print .vd-plan { break-before: page; margin: -8mm; } .vd-print .vd-plan-note { display: none; } .vd-print .vd-sec { break-inside: avoid-page; } }
+/* v272: حقيبة المعلم البديل */
+.cv-lesson{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:6px 0 14px;background:var(--paper)}.cv-lesson h2{margin:4px 0}
+.cv-flow{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.cv-step{display:grid;grid-template-columns:52px 1fr;gap:10px;border:1px solid #E5E7EB;border-radius:14px;padding:10px 12px;background:#fff}
+.cv-min{display:grid;place-items:center;height:44px;border-radius:12px;background:#EEF5F2;font-weight:800;color:#14524B}
+.cv-step p{margin:4px 0}.cv-step ul{margin:4px 0;padding-inline-start:18px}
+.cv-say{background:#FFF8E6;border-inline-start:4px solid #E0B25A;padding:6px 10px;border-radius:8px;font-weight:600}
+.cv-quiz li{margin:3px 0}
+.cv-roster{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.cv-report{border:1.5px dashed #9CC3F0;border-radius:14px;padding:12px 16px;margin:12px 0;display:grid;gap:8px}.cv-report h3{margin:0}
+@media print{.cv-step{break-inside:avoid}}
 
 /* =================== ساحة ألعاب حراء =================== */
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -14991,6 +15002,58 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     box.querySelectorAll("[data-tco]").forEach((b) => b.onclick = () => { box.className = "loading"; box.innerHTML = "…"; plTcalLoad(M, D, Number(b.dataset.tco)); });
   }
 
+  /* ===== v272: حقيبة المعلم البديل (#/cover/<id>) =====
+     لكل حصة بديلة حقيبة يدرّس بها غير المتخصص: الدرس المقرّر (المحدّد في الإسناد، أو المجدول في خطة الفصل لذلك اليوم،
+     أو التالي لآخر ما دُرّس)، وسير حصة بالدقائق من محتوى الدرس نفسه، وأسئلة تحقق بإجاباتها، والموارد، وقائمة الطلاب
+     وفئاتهم، وتقرير يرسله البديل فيصل للمعلم الغائب (وإن دُرّس كاملًا سُجّل «دُرّس» للفصل). cover_pack وcover_report. */
+  async function pageCover(id) {
+    setNav("teacher");
+    if (!state.session) { location.hash = "#/login"; return; }
+    loading();
+    const { data: P, error } = await sb.rpc("cover_pack", { p_cover: id });
+    if (error || !P) { h(`<div class="wrap loading">${error && /not_allowed/.test(error.message) ? CT("هذه الحقيبة للمعلم البديل والمعلم الغائب وإدارة القسم.", "This pack is for the cover teacher, the absent teacher and department leaders.") : CT("تعذّر فتح الحقيبة", "Could not open the pack")}</div>`); return; }
+    const en = LANG === "en", L = P.lesson, cls = P.cls || {}, X = (v) => esc(v == null ? "" : v);
+    const srcTxt = { assigned: CT("حدّده المعلم أو رئيس القسم", "set by the teacher or head of department"), plan: CT("من خطة الفصل لهذا اليوم", "from the class plan for this day"), next: CT("الدرس التالي لآخر ما دُرّس", "the lesson after the last one taught"), current: CT("آخر درس دُرّس (للمراجعة)", "the last lesson taught (for review)") }[P.lesson_src] || "";
+    const res = (L && L.res) || [], pick = (re) => res.filter((r) => re.test(String(r.t || "") + " " + String(r.u || "")));
+    const deck = pick(/teacher-deck|slides|العرض/i).concat(res.filter((r) => r.k === "slides")).filter((r, i, a) => a.indexOf(r) === i).slice(0, 1);
+    const ws = pick(/worksheets-A4|أوراق العمل|Worksheet/i).slice(0, 1), pod = pick(/People of Determination|pod-sheet|أصحاب الهمم/i).slice(0, 1), grp = res.filter((r) => r.k === "group_pack").slice(0, 1), key = pick(/answer-key|مفتاح الإجابة/i).slice(0, 1);
+    const a = (r, ic) => r.map((x) => `<a class="btn btn-ghost btn-small" href="${esc(x.u)}" target="_blank" rel="noopener">${ic} ${X(x.t)}</a>`).join(" ");
+    const crit = L ? (L.crit || []).map((c) => ({ t: en ? c.en || c.ar : c.ar, lv: c.solo || soloOf(c.ar) })).sort((x, y) => x.lv - y.lv) : [];
+    const G = (k) => (P.roster || []).filter((s) => (s.g || []).includes(k));
+    const step = (min, ic, t, body) => `<li class="cv-step"><span class="cv-min">${min}′</span><div><b>${ic} ${t}</b>${body}</div></li>`;
+    const flow = !L ? `<div class="empty"><strong>${CT("لم يُحدَّد درس لهذه الحصة", "No lesson set for this period")}</strong>${CT("استعمل الحصة لمراجعة آخر درس، أو اطلب من رئيس القسم تحديد الدرس.", "Use the period to review the last lesson, or ask the head of department to set one.")}</div>` : `<ol class="cv-flow">
+      ${step(5, "🪝", CT("البداية", "Starter"), `<p>${CT("اكتب على اللوح واسأل الطلاب، واستمع لثلاث إجابات:", "Write on the board and ask; take three answers:")}</p><p class="cv-say">${X(L.hook || L.think || L.title)}</p>`)}
+      ${step(10, "💡", CT("الفكرة الرئيسة", "The main idea"), `${L.idea ? `<p class="cv-say">${X(L.idea)}</p>` : ""}${(L.learn || []).length ? `<ul>${L.learn.slice(0, 4).map((x) => `<li>${X(x[0])} ${X(x[1])}</li>`).join("")}</ul>` : ""}${(L.words || []).length ? `<p>🔤 ${CT("اكتب المفردات على اللوح", "Put the key words on the board")}: ${L.words.slice(0, 6).map((w) => `<b>${X(w[0])}</b> (${X(w[1])})`).join("، ")}</p>` : ""}${deck.length ? `<p>${a(deck, "🖥️")} ${CT("يمكنك عرضه من البداية إلى شريحة «نتعلّم».", "You can present it up to the “We learn” slides.")}</p>` : ""}`)}
+      ${step(20, "✍️", CT("العمل", "Task"), `<p>${CT("وزّع ورقة العمل (لكل طالب مستواه)، أو نفّذ العمل الجماعي.", "Hand out the worksheet (each student at their level), or run the group task.")}</p><p>${a(ws, "📄")} ${a(grp, "👥")} ${a(pod, "♿")} ${a(key, "🔑")}</p>
+        ${crit.length ? `<p>${CT("يكفي أن يحقّق الطلاب:", "Students should be able to:")}</p><ul>${crit.map((c) => `<li>${soloIcon(c.lv, en, 13)} ${X(c.t)}</li>`).join("")}</ul>` : ""}
+        ${G("pod").length ? `<p>♿ ${CT("أصحاب الهمم", "People of Determination")}: ${G("pod").map((s) => X(s.name)).join("، ")}: ${CT("تعليمات مجزأة ووقت إضافي، والنشاط المكيّف أعلاه.", "chunked instructions, extra time, and the adapted activity above.")}</p>` : ""}
+        ${G("eal").length ? `<p>🌐 ${CT("العربية لغة إضافية", "EAL")}: ${G("eal").map((s) => X(s.name)).join("، ")}: ${CT("اسمح بالإجابة الشفهية، وزميل داعم.", "allow oral answers and a buddy.")}</p>` : ""}`)}
+      ${step(5, "✅", CT("تحقّق سريع", "Quick check"), (L.quiz || []).length ? `<p>${CT("اقرأ العبارة، وليرفع الطلاب ✔ أو ✘:", "Read each statement; students show ✔ or ✘:")}</p><ul class="cv-quiz">${L.quiz.map((q) => `<li>${X(q[0])} <span class="pill ${q[1] ? "ok" : "bad"}">${q[1] ? CT("صحيحة", "True") : CT("خاطئة", "False")}</span></li>`).join("")}</ul>` : `<p>${CT("اطلب من ثلاثة طلاب تلخيص الفكرة في جملة.", "Ask three students to sum up the idea in one sentence.")}</p>`)}
+      ${step(5, "🚪", CT("بطاقة الخروج", "Exit ticket"), `<p class="cv-say">${X(L.think || CT("ما أهم شيء تعلّمته اليوم؟", "What is the most important thing you learnt today?"))}</p>${(L.do || []).length ? `<p>🤝 ${CT("تطبيق في البيت", "At home")}: ${X(L.do[0])}</p>` : ""}`)}</ol>`;
+    const rep = P.report || {}, doneTxt = { all: CT("دُرّس كاملًا", "Taught fully"), part: CT("دُرّس جزء منه", "Partly taught"), none: CT("لم يُدرَّس", "Not taught") };
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم", "Teacher")}</a></div>
+      <h1>🧳 ${CT("حقيبة الحصة البديلة", "Cover lesson pack")}</h1>
+      <p class="muted">${X(ttDay(ttDow(P.date)))} ${plFmt(P.date, 1)} · ${CT("ح", "P")}${P.period}${P.starts ? " · " + X(P.starts) : ""} · ${X(cls.name || "")}${P.room ? ` · 🚪 ${X(P.room)}` : ""} · ${CT("عن", "for")} ${X(P.absent || "")}${P.cover ? ` · ${CT("البديل", "cover")}: ${X(P.cover)}` : ""}</p></div></section>
+      <section class="section" style="padding-top:16px"><div class="wrap print-main cv-main">
+      ${P.note || P.absence_note ? `<div class="pl-cap ok"><b>📝 ${CT("ملاحظة", "Note")}</b><span>${X([P.note, P.absence_note].filter(Boolean).join(" · "))}</span></div>` : ""}
+      ${L ? `<div class="cv-lesson"><small class="muted"><span dir="ltr">${X(L.code)}</span> · ${X(srcTxt)}</small><h2>${X(en && L.title_en ? L.title_en : L.title)}</h2>${L.obj ? `<p>🎯 ${X(en ? L.obj_en || L.obj : L.obj)}</p>` : ""}
+        <p class="no-print"><a class="btn btn-primary btn-small" href="#/lesson/${esc(L.code)}">📖 ${CT("صفحة الدرس", "Lesson page")}</a> ${a(deck, "🖥️")}</p></div>` : ""}
+      <h3>⏱️ ${CT("سير الحصة (45 دقيقة)", "Lesson flow (45 minutes)")}</h3>${flow}
+      <details class="cv-roster"><summary><b>👥 ${CT("الطلاب", "Students")} (${(P.roster || []).length})</b></summary><div class="pl-names">${(P.roster || []).map((s) => `<span>${X(s.name)}${(s.g || []).map((g) => PL_GN[g] ? ` <small>· ${X(PL_GN[g][en ? 1 : 0])}</small>` : "").join("")}</span>`).join("")}</div></details>
+      <div class="cv-report">${P.me_cover ? `<h3>📮 ${CT("تقرير الحصة للمعلم", "Report to the teacher")}</h3>
+        <div class="seg" id="cvDone">${["all", "part", "none"].map((k) => `<button type="button" data-d="${k}" aria-pressed="${rep.done === k}">${doneTxt[k]}</button>`).join("")}</div>
+        <textarea id="cvNote" rows="3" maxlength="1000" placeholder="${CT("ما أُنجز، ومن تميّز، وأي ملاحظة سلوك…", "What was done, who did well, any behaviour note…")}">${X(rep.note || "")}</textarea>
+        <button class="btn btn-dawn btn-small" id="cvSend">${CT("أرسل التقرير", "Send report")}</button>${rep.at ? ` <span class="muted small">${CT("أُرسل", "Sent")} ✓</span>` : ""}`
+        : `<h3>📮 ${CT("تقرير المعلم البديل", "Cover teacher's report")}</h3>${rep.done ? `<p><span class="pill ${rep.done === "all" ? "ok" : rep.done === "part" ? "" : "bad"}">${doneTxt[rep.done]}</span> ${X(rep.note || "")}</p>${rep.done !== "all" && L ? `<p class="small">${CT("إن كانت الخطة تعمل، علّم الدرس «لم يُدرَّس؟» في مُخطِّط الفصل لتُعاد الجدولة.", "If the plan is running, mark the lesson “Not taught?” in the class planner to re-schedule.")} <a href="#/planner?class=${esc(cls.id || "")}&tab=real">🧭</a></p>` : ""}` : `<p class="muted">${CT("لم يُرسل التقرير بعد.", "No report yet.")}</p>`}`}</div>
+      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع الحقيبة", "Print the pack")}</button></p></div></section>`);
+    let done = rep.done || "";
+    document.querySelectorAll("#cvDone [data-d]").forEach((b) => b.onclick = () => { done = b.dataset.d; document.querySelectorAll("#cvDone [data-d]").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+    const sendB = document.getElementById("cvSend");
+    if (sendB) sendB.onclick = async () => { if (!done) { toast(CT("اختر ما أُنجز.", "Choose what was done.")); return; } sendB.disabled = true;
+      const { error: e } = await sb.rpc("cover_report", { p_cover: id, p_done: done, p_note: document.getElementById("cvNote").value });
+      if (e) { toast(e.message); sendB.disabled = false; return; } toast(CT("وصل التقرير للمعلم", "Report sent to the teacher")); pageCover(id); };
+  }
+
   /* =================== افهم ما تحفظ: بطاقات معاني الآيات (من التفسير الميسر بتصرّف يسير) =================== */
   const TCC = {};
   const tcLoad = (s) => TCC[s] || (TCC[s] = sb.from("tafsir_cards").select("*").eq("surah", s).order("a1").then(({ data }) => data || []));
@@ -17267,7 +17330,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           return `<div class="dtt-item ${t.done ? "task-done" : ""}"><label class="task-chk"><input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""}> <b>${esc(t.title)}</b></label><span class="muted small">${esc(t.event_title)} · <span dir="ltr">${esc(t.date)}</span>${t.due ? ` · ${CT("الموعد", "due")} <span dir="ltr">${esc(t.due)}</span>` : ""}${late ? ` <span class="pill warn">${CT("متأخرة", "overdue")}</span>` : ""}</span></div>`; }).join("")}</div>` : ""}
         ${myReps.length ? `<div class="dtt-abs"><h3>📝 ${CT("تقارير مشاهدة حصصي", "Observation reports on my lessons")}</h3>${myReps.map((r) => `<div class="dtt-item ev-observation"><b>${esc(ttDay(ttDow(r.date)))} <span dir="ltr">${esc(r.date)}</span>${r.class_label ? " · " + esc(r.class_label) : ""}</b><span>${CT("المشاهِد", "Observer")}: ${esc(r.observer_name || "")}${r.overall ? " · " + ttObsChip(r.overall) : ""}${r.reply ? ` · <span class="pill ok">${CT("رددتَ", "replied")}</span>` : ` · <span class="pill warn">${CT("بانتظار ردّك", "awaiting your reply")}</span>`}</span><button class="btn btn-small ${r.reply ? "btn-ghost" : "btn-primary"}" data-obsmine="${r.id}">${CT("اقرأ التقرير", "Read report")}</button></div>`).join("")}</div>` : ""}
         ${myCov.length ? `<div class="dtt-abs"><h3>🔁 ${CT("حصصي البديلة", "My cover lessons")}</h3>${myCov.map((c) => `<div class="dtt-item"><b>${esc(ttDay(ttDow(c.date)))} ${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""}</b>
-          <span>${esc(c.class_name || "")}${c.room ? ` · 🚪 ${esc(c.room)}` : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.note ? ` · <i>${esc(c.note)}</i>` : ""}</span>${c.lesson_code ? `<a class="btn btn-small btn-primary" href="#/lesson/${esc(c.lesson_code)}">📖 ${esc(c.lesson_title || CT("الدرس", "Lesson"))}</a>` : ""}</div>`).join("")}</div>` : ""}
+          <span>${esc(c.class_name || "")}${c.room ? ` · 🚪 ${esc(c.room)}` : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.note ? ` · <i>${esc(c.note)}</i>` : ""}</span><a class="btn btn-small btn-dawn" href="#/cover/${esc(c.id)}">🧳 ${CT("حقيبة الحصة", "Cover pack")}</a></div>`).join("")}</div>` : ""}
         ${Object.keys(absBy).length ? `<div class="dtt-abs"><h3>🙋 ${CT("غيابي المُبلَّغ", "My reported absences")}</h3>${Object.entries(absBy).map(([dt, g]) => `<div class="dtt-item"><b>${esc(ttDay(ttDow(dt)))} ${esc(dt)}</b><span class="dtt-chips">${g.map((a) => `<span class="pill ${a.cover_name ? "ok" : "warn"}">${CT("ح", "P")}${a.period}${a.cover_name ? " ✓ " + esc(a.cover_name) : " · " + CT("بانتظار بديل", "awaiting cover")}</span>`).join(" ")}</span><button class="btn btn-ghost btn-small" data-abscancel="${esc(dt)}">${CT("إلغاء التبليغ", "Cancel")}</button></div>`).join("")}</div>` : ""}
         <p class="muted small">${CT("يُستعمل الجدول لبطاقة «حصتي الآن» وزر «⏰ مع حصته» الذي يفتح الدرس لطلاب الفصل عند بدء حصته (الإثنين–الجمعة، بتوقيت أبوظبي، مع تخطّي الإجازات). يرى جدولك رئيسُ قسمك وإدارةُ المدرسة، ويمكنهم تعديله وتكليفك بحصة بديلة في وقت فراغك.", "Your timetable powers “My lesson now” and “⏰ with its lesson”, which opens the lesson for the class when the lesson starts (Mon–Fri, Abu Dhabi time, skipping holidays). Your head of department and school admin can see and edit it, and assign you cover in your free periods.")}</p>
         <div class="tt-actions"><label class="btn btn-small btn-primary" style="cursor:pointer">📷 ${CT("ارفع جدولي (صورة أو PDF)", "Upload my timetable (image or PDF)")}<input type="file" id="ttFile" accept="image/png,image/jpeg,image/webp,application/pdf" hidden></label>
@@ -18317,7 +18380,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           if (cur) cards.push(card("⏰", CT("حصتك الآن", "Your lesson now"), esc(cur.class_name || cur.label) + (cur.room ? ` · 🚪 ${esc(cur.room)}` : "") + ` · ${esc(cur.starts)}–${esc(cur.ends)}`, cur.class_id ? "#/teacher?class=" + cur.class_id : "#/teacher", CT("افتح الفصل", "Open class")));
           else if (nxt) cards.push(card("⏰", CT("حصتك القادمة اليوم", "Your next lesson today"), esc(nxt.class_name || nxt.label) + (nxt.room ? ` · 🚪 ${esc(nxt.room)}` : "") + ` · ${esc(nxt.starts)}`, nxt.class_id ? "#/teacher?class=" + nxt.class_id : "#/teacher", CT("جهّز الدرس", "Prepare")));
           const { data: mc } = await sb.rpc("tt_my_covers");
-          (Array.isArray(mc) ? mc : []).slice(0, 2).forEach((c) => cards.push(card("🔁", CT("حصة بديلة", "Cover lesson"), `${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""} · ${esc(c.class_name || "")}${c.room ? " · 🚪 " + esc(c.room) : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.lesson_title ? " · 📖 " + esc(c.lesson_title) : ""}${c.note ? " · " + esc(c.note) : ""}`, c.lesson_code ? "#/lesson/" + c.lesson_code : "#/teacher", c.lesson_code ? CT("افتح الدرس", "Open lesson") : CT("فصولي", "My classes"))));
+          (Array.isArray(mc) ? mc : []).slice(0, 2).forEach((c) => cards.push(card("🔁", CT("حصة بديلة", "Cover lesson"), `${esc(c.date)} · ${CT("ح", "P")}${c.period}${c.starts ? " · " + esc(c.starts) : ""} · ${esc(c.class_name || "")}${c.room ? " · 🚪 " + esc(c.room) : ""} ${CT("عن", "for")} ${esc(c.absent_name || "")}${c.lesson_title ? " · 📖 " + esc(c.lesson_title) : ""}${c.note ? " · " + esc(c.note) : ""}`, "#/cover/" + c.id, CT("حقيبة الحصة", "Cover pack"))));
           const { data: me2 } = await sb.rpc("tt_my_events"); const evs = Array.isArray(me2) ? me2 : [], td = ttToday(), ts = state._ttSet || {};
           try { const { data: LD } = await sb.rpc("lead_list", { p_school: null }); const mine = ((LD && LD.roles) || []).filter((r) => r.teacher === LD.me && r.status === "active");
             cards.push(card("🗺️", CT("تغطية منهج فصولي", "My curriculum coverage"), CT("سجّل ما درّسته من دروس الكتاب", "Record which textbook lessons you have taught"), "#/my-coverage", CT("افتح", "Open")));
@@ -31746,6 +31809,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       if (p0 === "ramadan") return pageRamadan(params);
       if (p0 === "ashr") return pageAshr(params);
       if (p0 === "planner") return pagePlanner(params);
+      if (p0 === "cover" && parts[1]) return pageCover(parts[1]);
       if (p0 === "preview" && parts[1]) return pagePreview(parts[1], params);
       if (p0 === "access") return pageAccess(params);
       if (p0 === "schools") return pageSchools();
