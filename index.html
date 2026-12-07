@@ -29426,7 +29426,10 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         let fl = null; const km = String(o.k || "").match(/^(\d{1,3}):(\d{1,3})$/);
         if (km && L.ap[+km[1] - 1] && L.ap[+km[1] - 1][+km[2] - 1]) { p = L.ap[+km[1] - 1][+km[2] - 1]; fl = +km[1] + ":" + +km[2]; }
         if (!p) p = MS.pg || 1;
-        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false, tj: !!MS.tj, flash: fl, rec: o.rec || null, hide: 0 };
+        root._mf = { L, p: Math.max(1, Math.min(604, p)), en: !!o.en, auto: MS.auto !== false, tj: !!MS.tj, flash: fl, rec: o.rec || null, hide: 0, hw: o.hw || null, hwNew: o.hwNew || null };
+        /* واجب المصحف: المقطع جاهز، والصفحة صفحة أوله */
+        const H = o.hw && o.hw.mushaf;
+        if (H && L.ap[H.s1 - 1] && L.ap[H.s2 - 1]) { const lst = rngList(H.s1, H.a1, H.s2, H.a2); if (lst.length) { root._mf.rng = { s1: H.s1, a1: H.a1, s2: H.s2, a2: H.a2, list: lst }; root._mf.p = L.ap[H.s1 - 1][H.a1 - 1]; } }
         root.innerHTML = `<div class="mf-view"></div><div class="mf-bh"></div><p class="mf-tip">${tx("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب", "Tap an ayah for its meaning & audio · swipe to turn")}</p>`;
         mfDraw(root, false);
         /* لوحة المفاتيح والسحب على الهاتف: التالية إلى اليسار كما في المصحف الورقي */
@@ -29487,18 +29490,21 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         const R = st.rng, HD = [T("🙈 تسميع", "🙈 Recite"), T("🙈 تسميع: أوائل الأسطر", "🙈 Recite: line starts"), T("🙈 تسميع: الصفحة مخفية", "🙈 Recite: page hidden")];
         const view = root.querySelector(".mf-view");
         view.innerHTML = `<div class="mf-nav" dir="${st.en ? "ltr" : "rtl"}">
-            <label>${T("السورة", "Surah")} <select class="mf-s">${opt(114, curS, (k) => N(k) + ". " + hx(nameOf(k)))}</select></label>
-            <label>${T("الجزء", "Juz")} <select class="mf-j">${opt(30, L.juz[p - 1], N)}</select></label>
-            <label>${T("الصفحة", "Page")} <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>
+            <label><span class="mf-lt">${T("السورة", "Surah")}</span> <select class="mf-s">${opt(114, curS, (k) => N(k) + ". " + hx(nameOf(k)))}</select></label>
+            <label><span class="mf-lt">${T("الجزء", "Juz")}</span> <select class="mf-j">${opt(30, L.juz[p - 1], N)}</select></label>
+            <label><span class="mf-lt">${T("الصفحة", "Page")}</span> <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>
+            <button type="button" class="mus-b mf-tlb" aria-expanded="false">🧰 ${T("أدوات", "Tools")} ▾</button><span class="mf-tl">
             <button type="button" class="mus-b mf-auto${st.auto ? " sel" : ""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية", "When the page ends, the recitation moves on to the next page")}">${st.auto ? "✓ " : ""}${T("تابع للصفحة التالية", "Continue to next page")}</button>
             <button type="button" class="mus-b mf-rgb${R ? " sel" : ""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله", "Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ", "Passage")}</button>
             <button type="button" class="mus-b mf-hdb${st.hide ? " sel" : ""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه", "Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide || 0]}</button>
             <button type="button" class="mus-b mf-tjb${st.tj ? " sel" : ""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها", "Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد", "Tajweed colours")}</button>
+            ${st.hwNew ? `<button type="button" class="mus-b mf-hwb" title="${T("أرسل المقطع المختار (أو آيات هذه الصفحة) واجبَ حفظ وتسميع لفصولك", "Send the chosen passage (or this page) as memorisation homework")}">📤 ${T("واجب", "Homework")}</button>` : ""}</span>
           </div>
+          ${st.hw ? `<div class="mf-hwc" dir="${st.en ? "ltr" : "rtl"}">📝 ${T("واجب: ", "Homework: ")}<b>${hx(st.hw.title_ar)}</b>${st.hw.due_at ? ` · ${T("آخر موعد ", "due ")}${hx(new Date(st.hw.due_at).toLocaleDateString(st.en ? "en-GB" : "ar-AE", { day: "numeric", month: "short" }))}` : ""}${st.hw.instructions_ar ? `<div class="muted">${hx(st.hw.instructions_ar)}</div>` : ""}<span class="mf-rec mf-rec-hw"></span></div>` : ""}
           ${R ? `<div class="mf-chip" dir="${st.en ? "ltr" : "rtl"}">🔁 ${T("المقطع: ", "Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية", "ayat")}
             <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع", "Clear the passage")}">✕</button></div>` : ""}
           <div class="mf-rgp" dir="${st.en ? "ltr" : "rtl"}" hidden></div>
-          ${st.hide ? `<div class="mf-hdp" dir="${st.en ? "ltr" : "rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي", "Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة", "Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد", "Hide again")}</button>${st.rec ? `<span class="mf-rec"></span>` : ""}</div>` : ""}
+          ${st.hide ? `<div class="mf-hdp" dir="${st.en ? "ltr" : "rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي", "Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة", "Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد", "Hide again")}</button>${st.rec && !st.hw ? `<span class="mf-rec"></span>` : ""}</div>` : ""}
           ${st.tj ? `<div class="mf-leg" dir="${st.en ? "ltr" : "rtl"}">${TJL.map((g) => `<span><i style="background:${g[0]}"></i>${st.en ? g[2] : g[1]}</span>`).join("")}</div>` : ""}
           <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية", "Next page")}" ${p >= 604 ? "disabled" : ""}>‹</button>
           <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide ? " mf-hid" + (st.hide === 1 ? " mf-hint" : "") : ""}">${html}</div></div>
@@ -29558,7 +29564,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         nav.querySelector(".mf-auto").onclick = () => { st.auto = !st.auto; MS.auto = st.auto; msave(); const x = nav.querySelector(".mf-auto");
           x.classList.toggle("sel", st.auto); x.textContent = (st.auto ? "✓ " : "") + T("تابع للصفحة التالية", "Continue to next page"); };
         nav.querySelector(".mf-rgb").onclick = () => rngPanelMf(root, list);
-        const rx = view.querySelector(".mf-rgx"); if (rx) rx.onclick = () => { if (E.bar && E.bar === st.b) stop(); st.rng = null; st.b = null; mfDraw(root, false); };
+        const rx = view.querySelector(".mf-rgx"); if (rx) rx.onclick = () => { if (E.bar && E.bar === st.b) stop(); st.rng = null; st.b = null; st.hw = null; mfDraw(root, false); };
         const hp = view.querySelector(".mf-hdp");
         if (hp) {
           hp.addEventListener("click", (e) => { const k = e.target.closest("[data-h]"); if (!k) return; const h = k.dataset.h, ls = [...page.querySelectorAll(".mf-tx")];
@@ -29567,6 +29573,10 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
             else if (h === "again") { ls.forEach((x) => x.classList.remove("rv")); st.rv = new Set(); } });
           const rh = hp.querySelector(".mf-rec"); if (rh) recUI(root, rh, list);
         }
+        const hwr = view.querySelector(".mf-rec-hw"); if (hwr && st.rec) recUI(root, hwr, list);
+        const tlb = nav.querySelector(".mf-tlb"); tlb.onclick = () => { const o = nav.classList.toggle("open"); tlb.setAttribute("aria-expanded", String(o)); };
+        const hwb = nav.querySelector(".mf-hwb"); if (hwb) hwb.onclick = () => { const RR = st.rng || { s1: list[0][0], a1: list[0][1], s2: list[list.length - 1][0], a2: list[list.length - 1][1], list };
+          st.hwNew({ s1: RR.s1, a1: RR.a1, s2: RR.s2, a2: RR.a2, n1: TM.names[RR.s1 - 1][0], n2: TM.names[RR.s2 - 1][0], count: RR.list.length }); };
         view.querySelector(".mf-next").onclick = () => mfGo(root, st.p + 1);
         view.querySelector(".mf-prev").onclick = () => mfGo(root, st.p - 1);
         mfFit(root);
@@ -29623,7 +29633,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       again.onclick = () => { blob = null; au.hidden = true; send.hidden = true; again.hidden = true; tm.textContent = ""; };
       send.onclick = async () => {
         if (!blob) return; send.disabled = true;
-        const ok = await R.send(blob, dur, T("تسميع من المصحف: ", "Mushaf recitation: ") + ref).catch(() => false);
+        const ok = await R.send(blob, dur, st.hw ? T("واجب: ", "Homework: ") + st.hw.title_ar.replace(/^📗\s*/, "") : T("تسميع من المصحف: ", "Mushaf recitation: ") + ref, st.hw ? st.hw.id : null).catch(() => false);
         send.disabled = false; if (!ok) return;
         blob = null; au.hidden = true; send.hidden = true; again.hidden = true; tm.textContent = "✓ " + T("أُرسل لمعلمك", "Sent to your teacher");
       };
@@ -29781,6 +29791,11 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
 .tj-r b{display:flex;align-items:center;gap:6px;color:#1F3A2A}.tj-r small{font-size:11.5px;color:#7A8F80}
 .tj-l{font-family:"HiraaMushaf","HiraaQuran",serif;font-weight:400;font-size:1.15em;color:#1B1B1B}
 .tj-all{margin-top:6px}
+.mf-tlb{display:none}.mf-tl{display:contents}
+.mf-hwc{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;margin:-4px auto 10px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:14.5px;color:#5A3E0A;background:#FFF6DB;border:1px solid #E7C55A;border-radius:14px;padding:8px 12px;max-width:720px}
+.mf-hwc .muted{flex-basis:100%;text-align:center;font-size:13px;color:#7A6230}
+@media (max-width:640px){.mf-lt{display:none}.mf-nav{gap:6px;font-size:13.5px;flex-wrap:wrap}.mf-nav select{max-width:7em;padding:.3em .3em}.mf-nav input{width:3.6em;padding:.3em .3em}.mf-tlb{padding:.3em .6em}.mf-tlb{display:inline-block}.mf-tl{display:none}
+.mf-nav.open .mf-tl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex-basis:100%}}
 .mf-chip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:-4px auto 10px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:14px;color:#1F5A38;background:#EEF7F0;border:1px solid #BCD9C3;border-radius:999px;padding:4px 6px 4px 14px;width:fit-content;max-width:100%}
 .mf-chip .mus-b{padding:.1em .6em}
 .mf-rgp,.mf-hdp{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:center;margin:-2px auto 12px;font-family:"ThmanyahSans",system-ui,sans-serif;font-size:14px;color:#1F4A33;background:#FFFDF4;border:1px solid #D6E6DA;border-radius:14px;padding:10px 12px;max-width:720px}
@@ -31056,7 +31071,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   }
 
   /* =================== HOMEWORK =================== */
-  const HW_TASKS = { lesson: ["افتح الدرس وراجع مواده", "Open the lesson"], ticket: ["حلّ بطاقة الخروج", "Do the exit ticket"], game: ["العب لعبة الدرس", "Play the lesson game"], reading: ["اقرأ نص «مدارج القراءة» وأجب عن أسئلته", "Read the reading text and answer"], rexpr: ["اكتب التعبير الكتابي لنص القراءة", "Write the reading response"], recite: ["سجّل التسميع", "Record your recitation"], written: ["أجب عن السؤال كتابةً", "Write your answer"] };
+  const HW_TASKS = { lesson: ["افتح الدرس وراجع مواده", "Open the lesson"], ticket: ["حلّ بطاقة الخروج", "Do the exit ticket"], game: ["العب لعبة الدرس", "Play the lesson game"], reading: ["اقرأ نص «مدارج القراءة» وأجب عن أسئلته", "Read the reading text and answer"], rexpr: ["اكتب التعبير الكتابي لنص القراءة", "Write the reading response"], recite: ["سجّل التسميع", "Record your recitation"], written: ["أجب عن السؤال كتابةً", "Write your answer"], mrec: ["سمّع المقطع من المصحف وسجّله", "Recite the passage in the Mushaf"] };
   async function hwProgress(assignments, studentIds) {
     if (!assignments.length || !studentIds.length) return {};
     const lids = [...new Set(assignments.map((a) => a.lesson_id).filter(Boolean))];
@@ -31068,6 +31083,9 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       lids.length ? sb.from("game_plays").select("user_id, lesson_id, played_at").in("lesson_id", lids).in("user_id", studentIds).gte("played_at", since) : { data: [] },
       sb.from("submissions").select("id, assignment_id, student_id, status, content, grade, feedback_ar, submitted_at").in("assignment_id", assignments.map((a) => a.id)).in("student_id", studentIds)
     ]);
+    /* واجبات المصحف: تسميع مسجّل للواجب نفسه */
+    const mIds = assignments.filter((a) => (a.tasks || []).includes("mrec")).map((a) => a.id);
+    const { data: mrecs } = mIds.length ? await sb.from("recitations").select("student_id, assignment_id").in("assignment_id", mIds).in("student_id", studentIds) : { data: [] };
     const { data: rdg } = lids.length && assignments.some((a) => (a.tasks || []).some((k) => k === "reading" || k === "rexpr")) ? await sb.from("lesson_reading").select("student_id, lesson_id, quiz_at, expr_at").in("lesson_id", lids).in("student_id", studentIds) : { data: [] };
     const out = {};
     assignments.forEach((a) => {
@@ -31081,6 +31099,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
           if (k === "written") t[k] = (subs || []).some((x) => x.assignment_id === a.id && x.student_id === s && x.content);
           if (k === "reading") t[k] = (rdg || []).some((x) => x.student_id === s && x.lesson_id === a.lesson_id && after(x.quiz_at));
           if (k === "rexpr") t[k] = (rdg || []).some((x) => x.student_id === s && x.lesson_id === a.lesson_id && after(x.expr_at));
+          if (k === "mrec") t[k] = (mrecs || []).some((x) => x.student_id === s && x.assignment_id === a.id);
         });
         const sub = (subs || []).find((x) => x.assignment_id === a.id && x.student_id === s) || null;
         const n = Object.values(t).filter(Boolean).length, tot = (a.tasks || []).length;
@@ -31152,7 +31171,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
         return `<div class="hw-card ${p.done ? "done" : late ? "late" : ""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en && a.lessons && a.lessons.title_en ? a.lessons.title_en : a.title_ar)}</strong>
           <span class="hw-due">${p.done ? (en ? "✓ Done" : "✓ أنجزته") : esc(dueTxt(a.due_at))}</span></div>
           ${a.instructions_ar ? `<p class="muted">${esc(a.instructions_ar.split("\n").filter((x) => !x.startsWith("السؤال: ")).join(" "))}</p>` : ""}
-          <ul class="hw-tasks-st">${(a.tasks || []).map((k) => `<li class="${p.t[k] ? "ok" : ""}">${p.t[k] ? "✓" : "○"} ${k === "written" || !a.lessons ? esc(CT(HW_TASKS[k][0], HW_TASKS[k][1])) : `<a href="#/${k === "reading" || k === "rexpr" ? "rl" : "lesson"}/${esc(a.lessons.code)}">${esc(CT(HW_TASKS[k][0], HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>
+          <ul class="hw-tasks-st">${(a.tasks || []).map((k) => `<li class="${p.t[k] ? "ok" : ""}">${p.t[k] ? "✓" : "○"} ${k === "mrec" ? `<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0], HW_TASKS[k][1]))}</a>` : k === "written" || !a.lessons ? esc(CT(HW_TASKS[k][0], HW_TASKS[k][1])) : `<a href="#/${k === "reading" || k === "rexpr" ? "rl" : "lesson"}/${esc(a.lessons.code)}">${esc(CT(HW_TASKS[k][0], HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>
           ${(a.tasks || []).includes("written") ? `<div class="hw-write">${q ? `<p><b>${esc(q.replace("السؤال: ", ""))}</b></p>` : ""}<textarea rows="2" data-wa="${a.id}" placeholder="${en ? "Your answer" : "إجابتك"}">${esc((p.sub && p.sub.content) || "")}</textarea>
             <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub && p.sub.grade != null ? "disabled" : ""}>${p.sub && p.sub.content ? (en ? "Update" : "تحديث الإجابة") : (en ? "Send" : "أرسل الإجابة")}</button></div>` : ""}
           ${p.sub && (p.sub.feedback_ar || p.sub.grade != null) ? `<p class="hw-fb">${p.sub.grade != null ? "★".repeat(Number(p.sub.grade)) + " " : ""}${esc(p.sub.feedback_ar || "")}</p>` : ""}</div>`; }).join("")}</div>` : ""}`;
@@ -31174,7 +31193,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const [{ data: c }, { data: cs }, { data: asg }] = await Promise.all([
       sb.from("classes").select("id, name, year_group, track").eq("id", clsId).maybeSingle(),
       sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id", clsId),
-      sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, lessons(code)").eq("class_id", clsId).order("created_at", { ascending: false }).limit(30)
+      sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, mushaf, lessons(code)").eq("class_id", clsId).order("created_at", { ascending: false }).limit(30)
     ]);
     if (!c) { h('<div class="wrap loading">لم يُعثر على الفصل.</div>'); return; }
     const roster = (cs || []).map((r) => ({ id: r.student_id, name: r.profiles ? r.profiles.full_name_ar : "" })).sort((a, b) => a.name.localeCompare(b.name, "ar"));
@@ -31183,11 +31202,11 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const prog = sel ? await hwProgress([sel], roster.map((r) => r.id)) : {};
     const doneN = sel ? roster.filter((r) => (prog[sel.id + "|" + r.id] || {}).done).length : 0;
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${clsId}">لوحة الفصل</a></div>
-        <h1>واجبات ${esc(c.name)}</h1><p class="muted">لإرسال واجب جديد: افتح أي درس واضغط «كلّف بواجب».</p></div></section>
+        <h1>واجبات ${esc(c.name)}</h1><p class="muted">لإرسال واجب جديد: افتح أي درس واضغط «كلّف بواجب»، أو اختر مقطعًا في <a href="#/mushaf">المصحف</a> واضغط «📤 واجب».</p></div></section>
       <section class="section" style="padding-top:24px"><div class="wrap">
         ${A.length ? `<div class="hw-tabs">${A.map((a) => `<a class="chip" href="#/homework?class=${clsId}&a=${a.id}" aria-current="${sel && a.id === sel.id}">${esc(a.title_ar)} <small class="muted">${a.due_at ? new Date(a.due_at).toLocaleDateString(LANG === "en" ? "en-GB" : "ar-AE", { day: "numeric", month: "short" }) : ""}</small></a>`).join("")}</div>
         <div class="hw-head"><h2>${esc(sel.title_ar)}</h2><span class="hw-due">${esc(dueTxt(sel.due_at))}</span><b class="hw-ratio">${doneN}/${roster.length} أنجزوا</b>
-          ${sel.lessons ? `<a class="btn btn-ghost btn-small" href="#/lesson/${esc(sel.lessons.code)}">الدرس</a>` : ""}<button class="btn btn-ghost btn-small" id="hwDel">حذف الواجب</button></div>
+          ${sel.lessons ? `<a class="btn btn-ghost btn-small" href="#/lesson/${esc(sel.lessons.code)}">الدرس</a>` : ""}${sel.mushaf ? `<a class="btn btn-ghost btn-small" href="#/mushaf?k=${sel.mushaf.s1}:${sel.mushaf.a1}">📗 المقطع في المصحف</a><a class="btn btn-ghost btn-small" href="#/recitations?class=${clsId}">🎙️ التسميع</a>` : ""}<button class="btn btn-ghost btn-small" id="hwDel">حذف الواجب</button></div>
         ${sel.instructions_ar ? `<p class="muted">${esc(sel.instructions_ar)}</p>` : ""}
         <div class="table-wrap"><table class="admin-table hw-matrix"><thead><tr><th>الطالب</th>${(sel.tasks || []).map((k) => `<th>${HW_TASKS[k][0]}</th>`).join("")}<th>الحالة</th><th>التقييم</th></tr></thead><tbody>
           ${roster.map((r) => { const p = prog[sel.id + "|" + r.id] || { t: {} }; return `<tr><td>${esc(r.name)}</td>${(sel.tasks || []).map((k) => `<td class="${p.t[k] ? "cell-ok" : ""}">${p.t[k] ? "✓" : "—"}${k === "written" && p.sub && p.sub.content ? `<div class="hw-ans">${esc(p.sub.content)}</div>` : ""}</td>`).join("")}
@@ -32195,8 +32214,39 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   function memoTabs(cur, en) {
     return `<div class="memo-tabs"><a href="#/memorize?t=quran" class="${cur === "quran" ? "on" : ""}">📖 ${en ? "The Holy Qur'an" : "القرآن الكريم"}</a><a href="#/memorize?t=hadith" class="${cur === "hadith" ? "on" : ""}">📜 ${en ? "Forty Hadith" : "الأربعون النووية"}</a><a href="#/hifz-path">🌱 ${en ? "My memorisation path" : "مسار حفظي"}</a><a href="#/mushaf">📗 ${en ? "The Mushaf" : "المصحف"}</a></div>`;
   }
+  /* المعلم: واجب حفظ وتسميع لمقطع من المصحف */
+  async function mushafHwDialog(R, en) {
+    const me = state.session.user.id;
+    const { data: all } = await sb.from("classes").select("id, name, year_group, school_id, subject_id, archived, class_teachers(teacher_id)").eq("archived", false).order("year_group").order("name");
+    const mine = (all || []).filter((c) => (c.subject_id == null || c.subject_id === 1) && (state.profile.role !== "teacher" || (c.class_teachers || []).some((x) => x.teacher_id === me)));
+    let d = document.getElementById("mhwDlg"); if (!d) { d = document.createElement("dialog"); d.id = "mhwDlg"; d.className = "wide-dlg"; document.body.appendChild(d); }
+    const due = new Date(Date.now() + 3 * 864e5), dueStr = `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, "0")}-${String(due.getDate()).padStart(2, "0")}`;
+    const title = `📗 حفظ: ${R.n1} ${R.a1}${R.s1 === R.s2 ? (R.a1 === R.a2 ? "" : "–" + R.a2) : ` – ${R.n2} ${R.a2}`}`;
+    d.innerHTML = `<h2 style="font-size:1.25rem">واجب من المصحف</h2><p><b>${esc(title)}</b> <span class="muted">(${R.count} آية)</span></p>
+      ${mine.length ? `<p class="pref-label">الفصول</p><div class="hw-cls">${mine.map((c, i) => `<button type="button" class="chip tc" data-hc="${c.id}" aria-pressed="${i === 0}">${esc(c.name)} · ${c.year_group}</button>`).join("")}</div>
+      <p class="muted" style="font-size:.9rem">المطلوب: يفتح الطالب المقطع في المصحف، ويستمع ويحفظ، ثم يسجّل تسميعه ويرسله. يُحتسب الواجب منجزًا حين يصل التسجيل، ويظهر لك في «التسميع» لتقيّمه.</p>
+      <div class="admin-filters"><div class="field"><label for="mhwDue">آخر موعد</label><input type="date" id="mhwDue" value="${dueStr}"></div></div>
+      <div class="field"><label for="mhwI">تعليمات (اختياري)</label><input id="mhwI" placeholder="مثال: كرّر كل آية 5 مرات ثم سمّع المقطع كاملًا"></div>
+      <p class="form-error" id="mhwErr"></p>
+      <div class="dialog-actions"><button class="btn btn-primary" id="mhwSave">إرسال الواجب</button><button class="btn btn-ghost" id="mhwX">إلغاء</button></div>`
+      : `<div class="empty"><strong>لا فصول لك</strong>أنشئ فصلًا أو اطلب إسنادك إليه.</div><div class="dialog-actions"><button class="btn btn-ghost" id="mhwX">إغلاق</button></div>`}`;
+    d.querySelector("#mhwX").onclick = () => d.close();
+    d.querySelectorAll("[data-hc]").forEach((b) => b.onclick = () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")));
+    const sv = d.querySelector("#mhwSave");
+    if (sv) sv.onclick = async () => {
+      const cids = [...d.querySelectorAll('[data-hc][aria-pressed="true"]')].map((b) => b.dataset.hc), err = d.querySelector("#mhwErr");
+      if (!cids.length) { err.textContent = "اختر فصلًا واحدًا على الأقل."; return; }
+      sv.disabled = true;
+      const dueV = d.querySelector("#mhwDue").value, instr = (d.querySelector("#mhwI").value || "").trim();
+      const rows = mine.filter((c) => cids.includes(c.id)).map((c) => ({ school_id: c.school_id, teacher_id: me, class_id: c.id, title_ar: title, lesson_id: null, tasks: ["mrec"],
+        mushaf: { s1: R.s1, a1: R.a1, s2: R.s2, a2: R.a2 }, instructions_ar: instr || null, due_at: dueV ? new Date(dueV + "T23:59:00").toISOString() : null }));
+      const r = await sb.from("assignments").insert(rows); if (r.error) { err.textContent = "تعذّر الإرسال: " + r.error.message; sv.disabled = false; return; }
+      d.close(); toast(`أُرسل الواجب إلى ${cids.length} ${cids.length === 1 ? "فصل" : "فصول"}`);
+    };
+    d.showModal();
+  }
   /* ---- المصحف الكامل: مصحف المدينة صفحةً صفحة مع التلاوة (مفتوح للجميع) */
-  function pageMushaf(params) {
+  async function pageMushaf(params) {
     setNav("");
     const en = LANG === "en" || state.myTrack === "non_native";
     h(`<section class="page-head"><div class="wrap" style="padding-bottom:14px">${state.session ? memoTabs("mushaf", en) : ""}
@@ -32204,14 +32254,19 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       <p class="muted">${en ? "Read page by page in the Madinah print, and listen as each ayah lights up with the recitation of Sheikh Khalifa Al-Tunaiji." : "اقرأ صفحةً صفحة برسم مصحف المدينة، واستمع إلى تلاوة الشيخ خليفة الطنيجي والآية تُظلَّل أمامك."}</p></div></section>
       <section class="section" style="padding-top:8px"><div class="wrap"><div class="mf-root" id="mfRoot"></div></div></section>`);
     /* «سجّل تسميعي» في وضع التسميع: يُرفع التسجيل ويصل إلى معلم الطالب في صفحة «التسميع» (بلا درس مرتبط) */
-    const rec = { can: !!(state.session && state.profile && state.profile.school_id && isStudent()), send: async (blob, dur, title) => {
+    const rec = { can: !!(state.session && state.profile && state.profile.school_id && isStudent()), send: async (blob, dur, title, aid) => {
       const ext = (blob.type.includes("mp4") || blob.type.includes("aac")) ? "m4a" : "webm", path = `${state.session.user.id}/${Date.now()}.${ext}`;
       const up = await sb.storage.from("recitations").upload(path, blob, { contentType: blob.type.split(";")[0] });
       if (up.error) { toast((en ? "Upload failed: " : "تعذّر الرفع: ") + up.error.message); return false; }
-      const ins = await sb.from("recitations").insert({ student_id: state.session.user.id, school_id: state.profile.school_id, lesson_id: null, title, audio_path: path, duration_sec: dur });
+      const ins = await sb.from("recitations").insert(Object.assign({ student_id: state.session.user.id, school_id: state.profile.school_id, lesson_id: null, title, audio_path: path, duration_sec: dur }, aid ? { assignment_id: aid } : {}));
       if (ins.error) { toast((en ? "Could not save: " : "تعذّر الحفظ: ") + ins.error.message); sb.storage.from("recitations").remove([path]).catch(() => {}); return false; }
       toast(en ? "Sent to your teacher" : "أُرسل التسميع لمعلمك"); return true; } };
-    TIL.mushaf(document.getElementById("mfRoot"), { p: +(params.get("p") || 0), s: +(params.get("s") || 0), j: +(params.get("j") || 0), k: params.get("k") || "", en, rec });
+    /* واجب من المصحف: للطالب (?hw=) المقطع ورابط التسميع بالواجب؛ وللمعلم «📤 واجب» يرسل المقطع لفصوله */
+    let hw = null; const hid = params.get("hw");
+    if (hid && state.session) { const { data } = await sb.from("assignments").select("id, title_ar, instructions_ar, due_at, mushaf").eq("id", hid).maybeSingle(); if (data && data.mushaf) hw = data; }
+    rec.hwSend = rec.send;
+    const hwNew = state.session && isStaff() ? (R) => mushafHwDialog(R, en) : null;
+    TIL.mushaf(document.getElementById("mfRoot"), { p: +(params.get("p") || 0), s: +(params.get("s") || 0), j: +(params.get("j") || 0), k: params.get("k") || "", en, rec, hw, hwNew });
   }
   /* ---- Memorise the Qur'an: choose surah + ayah range, show translation / transliteration, test yourself, spaced review */
   async function pageMemoQuran(params) {
