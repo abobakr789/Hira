@@ -4706,6 +4706,11 @@ html[data-subj] .hx-cta .btn-dawn{background:#fff;color:#075C58}
 .rd-cover .rd-lib{background:#fff;color:#4A2F17}
 
 
+body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #duelFab,
+body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!important}
+@media (max-width:900px){body:has(#rdBox .rd-cover) #duelFab,body:has(#rdBox .rd-cover) #buddyFab{display:none!important}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
