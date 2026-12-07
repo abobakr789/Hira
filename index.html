@@ -8160,11 +8160,23 @@ if(!obj&&!sc.length)return""
 const LV=[["#9A5B2E",en?"Bronze":"برونزي"],["#5F6C78",en?"Silver":"فضي"],["#B8860B",en?"Gold":"ذهبي"],["#6B46A8",en?"Challenge":"تحدٍّ"]]
 return`<div class="gb ${cls||""}">${obj?`<div class="gb-obj">🎯 <b>${en?"Lesson goal":"هَدَفُ الدَّرْسِ"}:</b> ${esc(obj)}</div>`:""}\n      ${sc.map((c,i)=>{const lv=LV[Math.min((c.solo||i+1)-1,3)]
 return`<div class="gb-sc"><span class="gb-n" style="background:${lv[0]}">${i+1}</span><span class="gb-t">${en?"I can ":"أَسْتَطيعُ أَنْ "}${esc(en&&c.statement_en?c.statement_en:String(c.statement_ar).replace(/^أَسْتَطيعُ أَنْ\s*/,""))}</span><span class="gb-lv" style="color:${lv[0]}">${lv[1]} ${"|".repeat(Math.min(c.solo||i+1,4))}</span></div>`}).join("")}</div>`}const rdSndBase=()=>(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-audio/"
-const rdNorm=x=>String(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0621-\u064A]/g,"")
-const rdWordOf=(words,t)=>{const a=rdNorm(t).replace(/^(وال|بال|فال|كال|لل|ال)/,"")
-if(!a)return null
-return(words||[]).find(w=>{const b=rdNorm(w[0]).replace(/^(وال|بال|فال|كال|لل|ال)/,"")
-return b&&(a===b||a.length>2&&b.length>2&&(a.startsWith(b)||b.startsWith(a)))})||null}
+const rdNorm=x=>String(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[^\u0621-\u064A]/g,"").replace(/^(وال|بال|فال|كال|لل|ال)/,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+const rdVars=t=>{const o=[]
+String(t||"").split(/\s*(?:\/|\.\.\.|…)\s*/).forEach(part=>{let n=rdNorm(part)
+if(!n)n=part.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0621-\u064A]/g,"")
+if(!n)return
+const a=[n]
+if(/^[وف]/.test(n)&&n.length>3)a.push(n.slice(1))
+if(/^[بلك]/.test(n)&&n.length>3)a.push(n.slice(1))
+a.forEach(x=>{o.push(x)
+if(/ه$/.test(x)&&x.length>2)o.push(x.slice(0,-1)+"ت")
+if(/ه$/.test(x)&&x.length>4)o.push(x.slice(0,-1))
+if(/وا$/.test(x)&&x.length>3)o.push(x.slice(0,-1))})})
+return o}
+const rdPron=/^(ي|ك|ه|ها|نا|هم|كم)$/
+const rdMatch=(a,b)=>{const A=rdVars(a),B=rdVars(b)
+return A.some(x=>B.some(y=>x===y||x.length>2&&y.length>2&&(x.startsWith(y)||y.startsWith(x))||y.length===2&&x.startsWith(y)&&rdPron.test(x.slice(2))||x.length===2&&y.startsWith(x)&&rdPron.test(y.slice(2))))}
+const rdWordOf=(words,t)=>(words||[]).find(w=>w&&w[0]&&rdMatch(t,w[0]))||null
 const rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
 const rdImgUrl=f=>/^art\//.test(String(f))?String(f):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
 const rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
@@ -8287,7 +8299,7 @@ const card=b=>{const r=RR[b.id],ci=rdCoverImg(b.R),fin=r&&r.finished_at
 return`<a class="bk-card${fin?" fin":""}${nextB&&nextB.id===b.id?" next":""}" href="#/lesson/${esc(b.code)}?tab=reader">\n        <span class="bk-cv">${rdLevelChip(b.code)}${ci?`<img src="${rdImgUrl(ci)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${fin?`<em class="bk-rb">✅ ${stars(r)||"قرأتُه"}</em>`:nextB&&nextB.id===b.id?`<em class="bk-rb nx">✨ التالي</em>`:""}</span>\n        <b>${esc(b.R.title)}</b></a>`}
 const album=B.map(b=>{const ci=rdCoverImg(b.R),on=me&&RR[b.id]&&RR[b.id].finished_at
 return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" on":""}">${on&&ci?`<img src="${rdImgUrl(ci)}" alt="">`:on?`<i>${esc(b.R.cover||"📘")}</i>`:`<i>؟</i>`}</span><small>${on?esc(b.R.title):"…"}</small></div>`}).join("")
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1>📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}const rdEnOf=(R,w)=>{const t=R&&R._en&&w&&R._en[w[0]]
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1>📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}const rdEnOf=(R,w)=>{const t=R&&R._en&&w&&!/[A-Za-z]/.test(w[1]||"")&&R._en[w[0]]
 return t?`<i class="rd-en" dir="ltr" lang="en">${esc(t)}</i>`:""}
 function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
 const all=pages.length+(words.length?1:0)
