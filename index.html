@@ -297,6 +297,12 @@ main#main:focus, main#main:focus-visible { outline: none; }
   background: var(--paper); color: var(--ink);
 }
 .field input[dir="ltr"] { text-align: left; }
+
+.field input, .field select, .field textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 520px) { .form-card { margin: 28px auto; padding: 24px 18px; } }
+.otp-input { width: 100%; font-size: 1.7rem !important; letter-spacing: .35em; text-indent: .35em; text-align: center !important; font-variant-numeric: tabular-nums; padding: 12px 8px !important; }
+.otp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.otp-actions .btn { flex: 1 1 120px; justify-content: center; }
 .form-error { color: var(--danger); font-size: .9rem; min-height: 1.4em; }
 .check { display: flex; gap: 8px; align-items: center; font-size: .92rem; }
 
@@ -14375,9 +14381,12 @@ go.disabled=false}}}function recoveryOn(){try{return state._recovery||sessionSto
 try{on?sessionStorage.setItem("hira-recovery","1"):sessionStorage.removeItem("hira-recovery")}catch(e){}}async function pageMfa(){setNav("")
 if(!state.session){location.hash="#/login"
 return}if(!state.needMfa){location.hash=homeHash()
-return}h(`<div class="wrap"><div class="form-card" style="max-width:420px">\n      <h1>${CT("رمز التحقق","Verification code")}</h1>\n      ${recoveryOn()?`<p class="pill" style="display:block;white-space:normal;margin-bottom:10px">🔒 ${CT("لتغيير كلمة المرور: أدخل رمز التحقق أولًا، ثم تظهر لك صفحة كلمة المرور الجديدة.","To change your password, enter the verification code first; the new-password page opens next.")}</p>`:""}\n      <p class="muted">${CT("افتح تطبيق المصادقة في هاتفك (Google Authenticator أو Microsoft Authenticator) واكتب الرمز المكوّن من 6 أرقام لحساب حراء.","Open your authenticator app (Google or Microsoft Authenticator) and enter the 6-digit code for Hiraa.")}</p>\n      <form id="mfaForm"><div class="field"><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" style="font-size:1.6rem;letter-spacing:.4em;text-align:center" required></div>\n        <p class="form-error" id="mfaErr"></p>\n        <button class="btn btn-primary" id="mfaGo">${CT("تحقّق","Verify")}</button>\n        <button type="button" class="btn btn-ghost" id="mfaOut">${CT("خروج","Sign out")}</button></form>\n      <p class="muted" style="font-size:.85rem;margin-top:14px">${CT("فقدت هاتفك؟ اطلب من فريق حراء إيقاف التحقق بخطوتين لحسابك عبر «تواصل معنا».","Lost your phone? Ask the Hiraa team to turn off two-step sign-in for your account via Contact us.")}</p></div></div>`)
+return}h(`<div class="wrap"><div class="form-card" style="max-width:420px">\n      <h1>${CT("رمز التحقق","Verification code")}</h1>\n      ${recoveryOn()?`<p class="pill" style="display:block;white-space:normal;margin-bottom:10px">🔒 ${CT("لتغيير كلمة المرور: أدخل رمز التحقق أولًا، ثم تظهر لك صفحة كلمة المرور الجديدة.","To change your password, enter the verification code first; the new-password page opens next.")}</p>`:""}\n      <p class="muted">${CT('افتح تطبيق المصادقة في هاتفك، مثل <bdi dir="ltr">Google Authenticator</bdi> أو <bdi dir="ltr">Microsoft Authenticator</bdi>، واكتب الرمز المكوّن من 6 أرقام لحساب حراء.',"Open your authenticator app (Google or Microsoft Authenticator) and enter the 6-digit code for Hiraa.")}</p>\n      <form id="mfaForm"><div class="field"><input id="mfaCode" class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="12" dir="ltr" placeholder="••••••" aria-label="${CT("رمز التحقق","Verification code")}" required></div>\n        <p class="form-error" id="mfaErr"></p>\n        <div class="otp-actions"><button class="btn btn-primary" id="mfaGo">${CT("تحقّق","Verify")}</button>\n        <button type="button" class="btn btn-ghost" id="mfaOut">${CT("خروج","Sign out")}</button></div></form>\n      <p class="muted" style="font-size:.85rem;margin-top:14px">${CT("فقدت هاتفك؟ اطلب من فريق حراء إيقاف التحقق بخطوتين لحسابك عبر «تواصل معنا».","Lost your phone? Ask the Hiraa team to turn off two-step sign-in for your account via Contact us.")}</p></div></div>`)
 const code=document.getElementById("mfaCode")
 code.focus()
+code.addEventListener("input",()=>{const d=code.value.replace(/\D/g,"").slice(0,6)
+if(code.value!==d)code.value=d
+if(d.length===6&&!document.getElementById("mfaGo").disabled)document.getElementById("mfaForm").requestSubmit()})
 document.getElementById("mfaOut").onclick=async()=>{setRecovery(false)
 await sb.auth.signOut()
 await loadProfile()
@@ -14392,6 +14401,8 @@ try{const f=await verifiedTotp()
 if(!f)throw new Error("no factor")
 const{error}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code:v})
 if(error){err.textContent=CT("الرمز غير صحيح أو انتهت صلاحيته. جرّب الرمز الجديد.","Wrong or expired code. Try the new one.")
+code.value=""
+setTimeout(()=>code.focus(),0)
 return}await loadProfile()
 if(recoveryOn()){location.hash="#/reset"
 return}toast(CT("أهلًا بك","Welcome"))
@@ -14416,7 +14427,7 @@ for(const x of(lf&&lf.all||[]).filter(x=>x.status!=="verified"))await sb.auth.mf
 const{data,error}=await sb.auth.mfa.enroll({factorType:"totp",issuer:"Hiraa حراء",friendlyName:"Hiraa "+(new Date).toISOString().slice(0,10)})
 if(error)throw error
 const qr=data.totp.qr_code,secret=data.totp.secret,fid=data.id
-document.getElementById("secBody").innerHTML=`<ol style="line-height:1.9">\n            <li>${CT("ثبّت تطبيق مصادقة في هاتفك: Google Authenticator أو Microsoft Authenticator.","Install an authenticator app: Google or Microsoft Authenticator.")}</li>\n            <li>${CT("امسح هذا الرمز بالتطبيق:","Scan this code with the app:")}<div style="background:#fff;display:inline-block;padding:8px;border-radius:8px;margin:8px 0"><img src="${qr.startsWith("data:")?qr:"data:image/svg+xml;utf-8,"+encodeURIComponent(qr)}" alt="QR" width="180" height="180"></div>\n              <div class="muted" style="font-size:.85rem">${CT("أو اكتب هذا المفتاح يدويًّا:","Or type this key manually:")} <code dir="ltr">${esc(secret)}</code></div></li>\n            <li>${CT("اكتب الرمز الذي يظهر في التطبيق:","Enter the code shown in the app:")}\n              <div class="field" style="max-width:220px"><input id="mfaNew" inputmode="numeric" maxlength="6" dir="ltr" style="font-size:1.4rem;letter-spacing:.3em;text-align:center"></div></li></ol>\n          <p class="form-error" id="mfaNewErr"></p><button class="btn btn-primary" id="mfaConfirm">${CT("تأكيد التفعيل","Confirm")}</button>`
+document.getElementById("secBody").innerHTML=`<ol style="line-height:1.9">\n            <li>${CT('ثبّت تطبيق مصادقة في هاتفك، مثل <bdi dir="ltr">Google Authenticator</bdi> أو <bdi dir="ltr">Microsoft Authenticator</bdi>.',"Install an authenticator app: Google or Microsoft Authenticator.")}</li>\n            <li>${CT("امسح هذا الرمز بالتطبيق:","Scan this code with the app:")}<div style="background:#fff;display:inline-block;padding:8px;border-radius:8px;margin:8px 0"><img src="${qr.startsWith("data:")?qr:"data:image/svg+xml;utf-8,"+encodeURIComponent(qr)}" alt="QR" width="180" height="180"></div>\n              <div class="muted" style="font-size:.85rem">${CT("أو اكتب هذا المفتاح يدويًّا:","Or type this key manually:")} <code dir="ltr">${esc(secret)}</code></div></li>\n            <li>${CT("اكتب الرمز الذي يظهر في التطبيق:","Enter the code shown in the app:")}\n              <div class="field" style="max-width:240px"><input id="mfaNew" class="otp-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="12" dir="ltr" placeholder="••••••"></div></li></ol>\n          <p class="form-error" id="mfaNewErr"></p><button class="btn btn-primary" id="mfaConfirm">${CT("تأكيد التفعيل","Confirm")}</button>`
 document.getElementById("mfaConfirm").onclick=async()=>{const v=document.getElementById("mfaNew").value.replace(/\D/g,""),er=document.getElementById("mfaNewErr")
 if(v.length!==6){er.textContent=CT("الرمز 6 أرقام.","The code has 6 digits.")
 return}const r=await sb.auth.mfa.challengeAndVerify({factorId:fid,code:v})
