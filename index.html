@@ -4749,6 +4749,9 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 }
 .rd-en-b{display:inline-block;margin-top:.25rem;padding:.05rem .55rem;border-radius:999px;border:1.5px solid #E8C9A0;background:#FFF7EC;color:#8a5a2b;font:700 .75rem/1.6 "Nunito","Segoe UI",system-ui,sans-serif;cursor:pointer}
 .rd-en-b:hover,.rd-en-b:focus-visible{background:#FFE9C7;outline:none}
+.rd-pop .rd-mw{display:inline-block;margin-top:.45rem;padding:.2rem .7rem;border-radius:999px;background:#EAF6EF;color:#2E7D55;font-size:.85rem;font-weight:700;text-decoration:none;animation:rdMwIn .35s ease-out}
+@keyframes rdMwIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rd-pop .rd-mw{animation:none}}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -8383,7 +8386,13 @@ pop.innerHTML=`${w[2]?`<img src="${rdImgUrl(w[2])}" alt="">`:""}<b>${esc(w[0])}<
 box.querySelector(".rd-page").appendChild(pop)
 pop.querySelector(".rd-pop-x").onclick=()=>pop.remove()
 if(opt.lesson&&isStudent()&&!tapped.has(w[0])){tapped.add(w[0])
-sb.rpc("reader_word_tap",{p_lesson:opt.lesson,p_word:w[0]}).then(()=>{},()=>{})}}
+sb.rpc("reader_word_tap",{p_lesson:opt.lesson,p_word:w[0]}).then(({data})=>{if(data!=="added"||!pop.isConnected)return
+const n=document.createElement("a")
+n.className="rd-mw"
+n.href="#/my-words"
+n.dir=en?"ltr":"rtl"
+n.textContent=T2("⭐ أُضيفَتْ إِلى «كَلِماتي» — نُراجِعُها غَدًا","⭐ Added to My Words — review tomorrow")
+pop.insertBefore(n,pop.querySelector(".rd-pop-x"))},()=>{})}}
 m.onclick=show
 m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault()
 show()}}})
