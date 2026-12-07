@@ -2229,7 +2229,7 @@ box.querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){repor
 function loadClasses(){var sel=$("hbCls")
 if(!sel)return
 var fill=function(){var last=LS.get("hb-class-"+DECK,LS.get("hb-class-last",""))
-sel.innerHTML='<option value="">'+T("بلا فصل: يدخل الطلاب بأسماء حرة","No class: students type any name")+"</option>"+CLS.map(function(c){return'<option value="'+c.id+'"'+(c.id===last?" selected":"")+">"+esc(c.name)+" · "+T("الصف ","Year ")+c.year+" ("+c.n+T(c.n>=3&&c.n<=10?" طلاب":" طالبً��"," students")+")</option>"}).join("")
+sel.innerHTML='<option value="">'+T("بلا فصل: يدخل الطلاب بأسماء حرة","No class: students type any name")+"</option>"+CLS.map(function(c){return'<option value="'+c.id+'"'+(c.id===last?" selected":"")+">"+esc(c.name)+" · "+T("الصف ","Year ")+c.year+" ("+c.n+T(c.n>=3&&c.n<=10?" طلاب":" طالبًا"," students")+")</option>"}).join("")
 var upd=function(){var v=sel.value
 $("hbClsProg").hidden=!v
 LS.set("hb-class-"+DECK,v)
