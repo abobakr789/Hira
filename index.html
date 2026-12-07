@@ -4559,6 +4559,25 @@ body, button, input, select, textarea { font-family: var(--font-ui); }
 .tl-dl{text-align:center;color:var(--muted);margin:8px 0 0}
 
 
+.rd-txt .rd-w{border-radius:8px;padding:0 2px;transition:background .12s,color .12s,box-shadow .12s}
+.rd-txt .rd-w.rd-on{background:#CFF1F2;color:#0B5458;box-shadow:0 0 0 3px #CFF1F2}
+.rd-txt .rd-w.rd-on mark{background:#FFD978}
+.rd-turn-fwd{animation:rdTurnF .32s ease-out}
+.rd-turn-back{animation:rdTurnB .32s ease-out}
+@keyframes rdTurnF{from{opacity:0;transform:translateX(-26px) rotateY(6deg)}to{opacity:1;transform:none}}
+@keyframes rdTurnB{from{opacity:0;transform:translateX(26px) rotateY(-6deg)}to{opacity:1;transform:none}}
+@media (min-width:1100px){
+  .rd-book:has(.rd-page.rd-has-img){max-width:1120px}
+  .rd-page.rd-has-img{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"img txt" "img snd";align-items:center;column-gap:30px;min-height:0}
+  .rd-page.rd-has-img .rd-art.rd-img{grid-area:img;margin:0;align-self:center}
+  .rd-page.rd-has-img .rd-txt{grid-area:txt;align-self:end}
+  .rd-page.rd-has-img .rd-snd{grid-area:snd;align-self:start}
+  .rd-page.rd-has-img .rd-pn{grid-area:pn}
+  .rd-page.rd-has-img .rd-art.rd-img img{max-height:62vh}
+}
+@media (prefers-reduced-motion:reduce){.rd-turn-fwd,.rd-turn-back{animation:none}.rd-txt .rd-w{transition:none}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -8001,7 +8020,7 @@ const rdSndAuto=()=>{try{return localStorage.getItem("rdSndAuto")!=="0"}catch(e)
 const rdSndSetAuto=v=>{try{localStorage.setItem("rdSndAuto",v?"1":"0")}catch(e){}}
 let rdSndCur=null
 const rdSndStop=()=>{if(rdSndCur){try{rdSndCur.pause()}catch(e){}rdSndCur=null}}
-function rdSnd(host,src,en,auto){if(!host)return
+function rdSnd(host,src,en,auto,onTime){if(!host)return
 const T2=(a,b)=>en?b:a
 if(!src){host.hidden=true
 return}host.hidden=false
@@ -8018,8 +8037,16 @@ au.onplay=()=>{host.classList.add("on")
 lbl(T2("أَوْقِفْ","Pause"),"⏸")
 b.setAttribute("aria-label",T2("أَوْقِفِ الِاسْتِماعَ","Pause"))
 rb.hidden=false}
-au.onpause=idle
-au.onended=()=>{idle()
+let raf=0
+const tick=()=>{if(onTime)onTime(au.currentTime)
+if(!au.paused)raf=requestAnimationFrame(tick)}
+au.addEventListener("play",()=>{cancelAnimationFrame(raf)
+raf=requestAnimationFrame(tick)})
+au.onpause=()=>{cancelAnimationFrame(raf)
+idle()}
+au.onended=()=>{cancelAnimationFrame(raf)
+if(onTime)onTime(-1)
+idle()
 bar.style.width="100%"}
 au.ontimeupdate=()=>{if(au.duration)bar.style.width=Math.round(au.currentTime*100/au.duration)+"%"}
 au.onerror=()=>{host.classList.add("bad")
@@ -8039,18 +8066,34 @@ if(cb.checked&&au.paused)go()}
 idle()
 if(auto&&rdSndAuto())go()}function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
 const all=pages.length+(words.length?1:0)
-let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen
+let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen,dir=""
+const onKey=e=>{if(!document.body.contains(box.querySelector(".rd-book"))){document.removeEventListener("keydown",onKey)
+return}if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return
+const btn=e.key==="ArrowLeft"?box.querySelector("#rdNext")||box.querySelector("#rdEnd"):e.key==="ArrowRight"?box.querySelector("#rdPrev"):null
+if(btn&&!btn.disabled){e.preventDefault()
+btn.click()}}
+document.addEventListener("keydown",onKey)
 const flush=force=>{if(!opt.save)return
 const s=Math.round((Date.now()-t0)/1e3)
 if(!force&&seen<=sent&&s<5)return
 t0=Date.now()
 sent=seen
 opt.save(seen,all,s)}
+const rdWordsHtml=t=>{let k=0
+return String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).map(ln=>`<p>${ln.split(/[ \t]+/).filter(Boolean).map(w=>`<span class="rd-w" data-k="${k++}">${bkHL(esc(w))}</span>`).join(" ")}</p>`).join("")}
 const pageHtml=()=>{if(i<pages.length){const p=pages[i]||{}
-return`${p.img?`<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${String(p.t||"").split(/\n+/).filter(Boolean).map(x=>`<p>${bkHL(esc(x))}</p>`).join("")}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span></div>`).join("")}</div>`}
+return`${p.img?`<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span></div>`).join("")}</div>`}
 const draw=()=>{seen=Math.max(seen,i+1)
-box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span><span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round((i+1)*100/all)}%"></i></div>\n        <div class="rd-page" dir="rtl">${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div><div class="rd-pn">${i+1}</div></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
-rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,true)
+box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span><span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round((i+1)*100/all)}%"></i></div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":""}${dir?" rd-turn-"+dir:""}" dir="rtl">${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div><div class="rd-pn">${i+1}</div></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
+const tm=i<pages.length&&R.timing&&Array.isArray(R.timing["p"+(i+1)])?R.timing["p"+(i+1)]:null
+const spans=tm?[...box.querySelectorAll(".rd-txt .rd-w")]:[]
+let cur=-1
+const onTime=tm&&spans.length===tm.length?t=>{let k=-1
+if(t>=0)for(let j=0;j<tm.length;j++){if(tm[j]<=t+.06)k=j
+else break}if(k!==cur){if(cur>=0&&spans[cur])spans[cur].classList.remove("rd-on")
+if(k>=0&&spans[k])spans[k].classList.add("rd-on")
+cur=k}}:null
+rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,true,onTime)
 box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
 if(!w)return
 m.classList.add("rd-tap")
@@ -8071,13 +8114,25 @@ flush(true)
 opt.back()}
 box.querySelector("#rdPrev").onclick=()=>{if(i>0){rdSndStop()
 i--
+dir="back"
 draw()}}
 const nx=box.querySelector("#rdNext")
 if(nx)nx.onclick=()=>{rdSndStop()
 i++
+dir="fwd"
 draw()
 flush()
 box.scrollIntoView({block:"start",behavior:"smooth"})}
+const pgEl=box.querySelector(".rd-page")
+let sx=null,sy=0
+pgEl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX
+sy=e.touches[0].clientY},{passive:true})
+pgEl.addEventListener("touchend",e=>{if(sx==null)return
+const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy
+sx=null
+if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return
+const btn=box.querySelector(dx>0?"#rdNext":"#rdPrev")
+if(btn&&!btn.disabled)btn.click()},{passive:true})
 const en2=box.querySelector("#rdEnd")
 if(en2)en2.onclick=()=>{rdSndStop()
 flush(true)
