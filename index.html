@@ -4578,6 +4578,61 @@ body, button, input, select, textarea { font-family: var(--font-ui); }
 @media (prefers-reduced-motion:reduce){.rd-turn-fwd,.rd-turn-back{animation:none}.rd-txt .rd-w{transition:none}}
 
 
+.rd-art.rd-img{overflow:hidden;border-radius:18px}
+.rd-art.rd-img img{border-radius:0;transform-origin:center}
+.rd-kb0 img{animation:rdKb0 16s ease-in-out infinite alternate}
+.rd-kb1 img{animation:rdKb1 16s ease-in-out infinite alternate}
+.rd-kb2 img{animation:rdKb2 16s ease-in-out infinite alternate}
+.rd-kb3 img{animation:rdKb3 16s ease-in-out infinite alternate}
+@keyframes rdKb0{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes rdKb1{from{transform:scale(1.08) translate(1.5%,0)}to{transform:scale(1.02)}}
+@keyframes rdKb2{from{transform:scale(1.03) translate(1.5%,1%)}to{transform:scale(1.09) translate(-1.5%,-1%)}}
+@keyframes rdKb3{from{transform:scale(1.09) translate(0,1.5%)}to{transform:scale(1.03) translate(0,-1%)}}
+.rd-mode{background:#E6F6F7;color:#0B5458;border-radius:99px;padding:3px 12px;font-weight:700;font-size:.92rem}
+.rd-rec{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0 6px}
+.rd-rec-b,.rd-rec-p{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1.05rem;border-radius:99px;padding:10px 20px}
+.rd-rec-b{background:linear-gradient(135deg,#C24E2E,#D9683F);color:#fff;box-shadow:0 4px 0 #8E3420}
+.rd-rec-b.on{background:#102A4C;box-shadow:0 4px 0 #061427}
+.rd-rec-p{background:#FFFDF7;color:#0F6E72;border:2px solid #0FA4AF}
+.rd-rec-dot{width:12px;height:12px;border-radius:50%;background:#E0393E;animation:rdBlink 1s infinite}
+@keyframes rdBlink{50%{opacity:.25}}
+.rd-cover{position:relative}
+.rd-lib{position:absolute;top:30px;inset-inline-end:34px;z-index:2;background:rgba(255,255,255,.92);color:#102A4C;font-weight:700;font-size:.9rem;border-radius:99px;padding:5px 14px;text-decoration:none;box-shadow:0 3px 10px rgba(16,42,76,.18)}
+.rd-lib:hover{background:#fff}
+.rd-lib-l{display:inline-block;margin-top:14px;font-weight:700;color:#0F6E72}
+.rd-new-st{display:flex;align-items:center;gap:14px;justify-content:center;background:#FFF8E6;border:2px dashed #E3B34E;border-radius:18px;padding:10px 16px;margin:4px auto 12px;max-width:460px;text-align:start}
+.rd-new-st b{display:block;color:#8A5A0B}.rd-new-st small{color:#5C5445}
+
+.rd-st{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#E9E4DA;border:4px solid #fff;box-shadow:0 4px 12px rgba(16,42,76,.18);overflow:hidden;flex:none}
+.rd-st img{width:100%;height:100%;object-fit:cover}
+.rd-st i{font-style:normal;font-size:2rem;color:#B5AC9C;font-weight:800}
+.rd-st.on{background:#FFF4DA;border-color:#F2C14E;animation:rdStIn .5s ease-out}
+@keyframes rdStIn{from{transform:scale(.6) rotate(-12deg)}to{transform:none}}
+
+.bk-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bk-stats span{background:#fff;border:1px solid #E3E8EF;border-radius:99px;padding:6px 14px}
+.bk-lib{padding-top:22px;padding-bottom:40px}
+.bk-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;background:linear-gradient(#FBF7EF,#FBF7EF);border-radius:18px;padding:18px 14px 0;box-shadow:inset 0 0 0 1px #EFE6D4}
+.bk-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 26px;text-decoration:none;color:#102A4C;text-align:center}
+.bk-card::after{content:"";position:absolute;inset-inline:0;bottom:6px;height:14px;background:linear-gradient(#C99A62,#A87A45);box-shadow:0 6px 8px -4px rgba(80,50,20,.45)}
+.bk-cv{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;background:#1B3F6B;overflow:hidden;box-shadow:4px 6px 0 #D9CDB4,0 10px 18px rgba(16,42,76,.18);transition:transform .2s;border-inline-start:8px solid #D4AA55}
+.bk-cv img{width:100%;height:100%;object-fit:cover}
+.bk-cv i{font-style:normal;font-size:2.6rem}
+.bk-card:hover .bk-cv{transform:translateY(-6px) rotate(-1deg)}
+.bk-card b{font-size:.95rem;line-height:1.5;min-height:2.9em}
+.bk-rb{position:absolute;bottom:8px;inset-inline:8px;background:rgba(255,255,255,.95);color:#1B6B3A;border-radius:99px;font-style:normal;font-weight:700;font-size:.8rem;padding:3px 6px}
+.bk-rb.nx{color:#8A5A0B;background:#FFF2CC}
+.bk-card.next .bk-cv{box-shadow:4px 6px 0 #D9CDB4,0 0 0 4px #F2C14E,0 0 26px 6px rgba(242,193,78,.55);animation:bkGlow 2.2s ease-in-out infinite}
+@keyframes bkGlow{50%{box-shadow:4px 6px 0 #D9CDB4,0 0 0 4px #F2C14E,0 0 12px 2px rgba(242,193,78,.3)}}
+.bk-card.fin .bk-cv{filter:saturate(1.05)}
+.bk-h{margin:34px 0 4px}
+.rd-album{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px;margin-top:14px}
+.rd-st-w{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rd-st-w small{font-size:.8rem;color:#5C5445;line-height:1.4}
+@media (max-width:600px){.bk-shelf{grid-template-columns:repeat(2,1fr)}.rd-lib{top:22px;inset-inline-end:26px}}
+@media (prefers-reduced-motion:reduce){.rd-kb0 img,.rd-kb1 img,.rd-kb2 img,.rd-kb3 img,.bk-card.next .bk-cv,.rd-rec-dot,.rd-st.on{animation:none}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -8020,7 +8075,7 @@ const rdSndAuto=()=>{try{return localStorage.getItem("rdSndAuto")!=="0"}catch(e)
 const rdSndSetAuto=v=>{try{localStorage.setItem("rdSndAuto",v?"1":"0")}catch(e){}}
 let rdSndCur=null
 const rdSndStop=()=>{if(rdSndCur){try{rdSndCur.pause()}catch(e){}rdSndCur=null}}
-function rdSnd(host,src,en,auto,onTime){if(!host)return
+function rdSnd(host,src,en,auto,onTime,onEnd){if(!host)return
 const T2=(a,b)=>en?b:a
 if(!src){host.hidden=true
 return}host.hidden=false
@@ -8047,7 +8102,8 @@ idle()}
 au.onended=()=>{cancelAnimationFrame(raf)
 if(onTime)onTime(-1)
 idle()
-bar.style.width="100%"}
+bar.style.width="100%"
+if(onEnd)onEnd()}
 au.ontimeupdate=()=>{if(au.duration)bar.style.width=Math.round(au.currentTime*100/au.duration)+"%"}
 au.onerror=()=>{host.classList.add("bad")
 lbl(T2("تَعَذَّرَ تَشْغيلُ الصَّوْتِ","Audio unavailable"),"⚠️")
@@ -8064,9 +8120,56 @@ go()}
 if(cb)cb.onchange=()=>{rdSndSetAuto(cb.checked)
 if(cb.checked&&au.paused)go()}
 idle()
-if(auto&&rdSndAuto())go()}function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
+if(auto==="force"||auto&&rdSndAuto())go()}function rdRec(host,en){if(!host)return
+const T2=(a,b)=>en?b:a
+if(!(navigator.mediaDevices&&window.MediaRecorder)){host.innerHTML=`<small class="muted">${T2("اِقْرَأِ الصَّفْحَةَ بِصَوْتٍ مَسْموعٍ 🗣️","Read the page aloud 🗣️")}</small>`
+return}let rec=null,chunks=[],url=null,stream=null
+const paint=st=>{host.innerHTML=st==="rec"?`<button class="rd-rec-b on" type="button">⏹ ${T2("أَنْهَيْتُ الْقِراءَةَ","Stop")}</button><span class="rd-rec-dot"></span><small>${T2("أَقْرَأُ الْآنَ بِصَوْتٍ مَسْموعٍ…","Reading aloud…")}</small>`:`<button class="rd-rec-b" type="button">🎙️ ${url?T2("أُعيدُ التَّسْجيلَ","Record again"):T2("سَجِّلْ قِراءَتي","Record my reading")}</button>${url?`<button class="rd-rec-p" type="button">▶️ ${T2("أَسْمَعُ قِراءَتي","Hear my reading")}</button>`:""}`
+host.querySelector(".rd-rec-b").onclick=st==="rec"?stop:start
+const pl=host.querySelector(".rd-rec-p")
+if(pl)pl.onclick=()=>{rdSndStop()
+const a=new Audio(url)
+rdSndCur=a
+a.play().catch(()=>{})}}
+const start=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(T2("اسمح باستعمال الميكروفون لتسجّل قراءتك","Allow the microphone to record"))
+return}chunks=[]
+rec=new MediaRecorder(stream)
+rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}
+rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop())
+if(url)URL.revokeObjectURL(url)
+url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||"audio/webm"}))
+paint("idle")}
+rec.start()
+paint("rec")}
+const stop=()=>{if(rec&&rec.state!=="inactive")rec.stop()}
+paint("idle")}const rdLibOf=code=>String(code||"").replace(/-T\d+-L\d+$/,"")
+const rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
+async function pageRdLib(prefix){setNav("grades")
+loading()
+const m=/^(AR-)?Y(\d+)-([A-Z]+)$/.exec(prefix||"")
+if(!m){h(`<div class="wrap loading">لم يُعثر على هذه المكتبة.</div>`)
+return}const yr=+m[2],ar=!!m[1],trk=m[3]
+const TR={N:"الناطقون بالعربية",NN:"غير الناطقين بالعربية",LA:"المسار الإضافي",GC:"GCSE",IG:"IGCSE",AL:"A Level"}
+const{data,error}=await sb.from("lessons").select("id, code, title_ar, lesson_readers!inner(title, cover, pages)").like("code",prefix+"-%")
+if(error){h(`<div class="wrap loading">تعذّر تحميل المكتبة.</div>`)
+return}const key=c=>{const x=/-T(\d+)-L(\d+)$/.exec(c)||[0,0,0]
+return+x[1]*1e3+ +x[2]}
+const B=(data||[]).map(l=>{const R=Array.isArray(l.lesson_readers)?l.lesson_readers[0]:l.lesson_readers
+return{id:l.id,code:l.code,lt:l.title_ar,R}}).filter(b=>b.R).sort((a,b)=>key(a.code)-key(b.code))
+let RR={}
+const me=state.session&&isStudent()?state.session.user.id:null
+if(me&&B.length){const{data:rr}=await sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score").eq("student_id",me).in("lesson_id",B.map(b=>b.id));(rr||[]).forEach(r=>{RR[r.lesson_id]=r})}const done=B.filter(b=>RR[b.id]&&RR[b.id].finished_at),nextB=me?B.find(b=>!(RR[b.id]&&RR[b.id].finished_at)):null
+const stars=r=>{if(!r||!r.quiz_at)return""
+const q=r.score/(r.max_score||5)
+return q>=1?"⭐⭐⭐":q>=.8?"⭐⭐":q>=.6?"⭐":""}
+const card=b=>{const r=RR[b.id],ci=rdCoverImg(b.R),fin=r&&r.finished_at
+return`<a class="bk-card${fin?" fin":""}${nextB&&nextB.id===b.id?" next":""}" href="#/lesson/${esc(b.code)}?tab=reader">\n        <span class="bk-cv">${ci?`<img src="${rdImgUrl(ci)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${fin?`<em class="bk-rb">✅ ${stars(r)||"قرأتُه"}</em>`:nextB&&nextB.id===b.id?`<em class="bk-rb nx">✨ التالي</em>`:""}</span>\n        <b>${esc(b.R.title)}</b></a>`}
+const album=B.map(b=>{const ci=rdCoverImg(b.R),on=me&&RR[b.id]&&RR[b.id].finished_at
+return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" on":""}">${on&&ci?`<img src="${rdImgUrl(ci)}" alt="">`:on?`<i>${esc(b.R.cover||"📘")}</i>`:`<i>؟</i>`}</span><small>${on?esc(b.R.title):"…"}</small></div>`}).join("")
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1>📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
 const all=pages.length+(words.length?1:0)
 let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen,dir=""
+const mode=opt.mode||""
 const onKey=e=>{if(!document.body.contains(box.querySelector(".rd-book"))){document.removeEventListener("keydown",onKey)
 return}if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return
 const btn=e.key==="ArrowLeft"?box.querySelector("#rdNext")||box.querySelector("#rdEnd"):e.key==="ArrowRight"?box.querySelector("#rdPrev"):null
@@ -8082,9 +8185,9 @@ opt.save(seen,all,s)}
 const rdWordsHtml=t=>{let k=0
 return String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).map(ln=>`<p>${ln.split(/[ \t]+/).filter(Boolean).map(w=>`<span class="rd-w" data-k="${k++}">${bkHL(esc(w))}</span>`).join(" ")}</p>`).join("")}
 const pageHtml=()=>{if(i<pages.length){const p=pages[i]||{}
-return`${p.img?`<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span></div>`).join("")}</div>`}
+return`${p.img?`<div class="rd-art rd-img rd-kb${i%4}" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span></div>`).join("")}</div>`}
 const draw=()=>{seen=Math.max(seen,i+1)
-box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span><span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round((i+1)*100/all)}%"></i></div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":""}${dir?" rd-turn-"+dir:""}" dir="rtl">${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div><div class="rd-pn">${i+1}</div></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
+box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span>${mode==="listen"?`<span class="rd-mode">🎧 ${T2("اِقْرَأْ لي","Read to me")}</span>`:mode==="self"?`<span class="rd-mode">📖 ${T2("أَقْرَأُ بِنَفْسي","I read myself")}</span>`:""}<span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round((i+1)*100/all)}%"></i></div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":""}${dir?" rd-turn-"+dir:""}" dir="rtl">${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div>${mode==="self"&&i<pages.length?`<div class="rd-rec" id="rdRec"></div>`:""}<div class="rd-pn">${i+1}</div></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
 const tm=i<pages.length&&R.timing&&Array.isArray(R.timing["p"+(i+1)])?R.timing["p"+(i+1)]:null
 const spans=tm?[...box.querySelectorAll(".rd-txt .rd-w")]:[]
 let cur=-1
@@ -8093,7 +8196,11 @@ if(t>=0)for(let j=0;j<tm.length;j++){if(tm[j]<=t+.06)k=j
 else break}if(k!==cur){if(cur>=0&&spans[cur])spans[cur].classList.remove("rd-on")
 if(k>=0&&spans[k])spans[k].classList.add("rd-on")
 cur=k}}:null
-rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,true,onTime)
+const here=i
+const autoNext=mode==="listen"&&i<all-1?()=>setTimeout(()=>{if(here===i&&document.body.contains(box)){const b=box.querySelector("#rdNext")
+if(b)b.click()}},1100):null
+if(mode!=="self")rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,mode==="listen"?"force":true,onTime,autoNext)
+else rdRec(box.querySelector("#rdRec"),en)
 box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
 if(!w)return
 m.classList.add("rd-tap")
@@ -8139,7 +8246,7 @@ flush(true)
 celebrate()}}
 const tStart=Date.now()
 const celebrate=()=>{const img=(pages.find(p=>p&&p.img)||{}).img,mins=Math.max(1,Math.round((Date.now()-tStart)/6e4))
-box.innerHTML=`<div class="rd-book"><div class="rd-page rd-done" dir="rtl">\n        <div class="rd-conf" aria-hidden="true">${"🎉✨⭐🌟🎈".repeat(3).match(/./gu).map((c,k)=>`<i style="--x:${k*37%100}%;--d:${k%5*.25}s">${c}</i>`).join("")}</div>\n        ${img?`<img class="rd-done-img" src="${rdImgUrl(img)}" alt="">`:`<div class="rd-art">${esc(R.cover||"📘")}</div>`}\n        <h2>${T2("أَحْسَنْتَ! أَنْهَيْتَ الْكِتابَ","Well done! You finished the book")}</h2>\n        <p class="rd-done-t">«${esc(R.title)}»</p>\n        <div class="rd-done-s"><span>📖 <b>${pages.length}</b> ${T2("صَفَحاتٍ","pages")}</span>${words.length?`<span>📝 <b>${words.length}</b> ${T2("كَلِماتٍ جَديدَةٍ","new words")}</span>`:""}<span>⏱️ <b>${mins}</b> ${T2("دَقيقَةً","min")}</span></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdAgain">📖 ${T2("أَقْرَأُ مَرَّةً أُخْرى","Read again")}</button><button class="btn btn-primary" id="rdGoQ">❓ ${T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button></div></div></div>`
+box.innerHTML=`<div class="rd-book"><div class="rd-page rd-done" dir="rtl">\n        <div class="rd-conf" aria-hidden="true">${"🎉✨⭐🌟🎈".repeat(3).match(/./gu).map((c,k)=>`<i style="--x:${k*37%100}%;--d:${k%5*.25}s">${c}</i>`).join("")}</div>\n        ${img?`<img class="rd-done-img" src="${rdImgUrl(img)}" alt="">`:`<div class="rd-art">${esc(R.cover||"📘")}</div>`}\n        <h2>${T2("أَحْسَنْتَ! أَنْهَيْتَ الْكِتابَ","Well done! You finished the book")}</h2>\n        <p class="rd-done-t">«${esc(R.title)}»</p>\n        ${opt.newSticker&&img?`<div class="rd-new-st"><span class="rd-st on"><img src="${rdImgUrl(img)}" alt=""></span><div><b>🎁 ${T2("مُلْصَقٌ جَديدٌ في أَلْبومِكَ!","A new sticker in your album!")}</b><small>${T2("بَطَلُ «","The hero of «")}${esc(R.title)}${T2("» صارَ في أَلْبومِ أَبْطالي.","» joined your heroes album.")}</small></div></div>`:""}\n        <div class="rd-done-s"><span>📖 <b>${pages.length}</b> ${T2("صَفَحاتٍ","pages")}</span>${words.length?`<span>📝 <b>${words.length}</b> ${T2("كَلِماتٍ جَديدَةٍ","new words")}</span>`:""}<span>⏱️ <b>${mins}</b> ${T2("دَقيقَةً","min")}</span></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdAgain">📖 ${T2("أَقْرَأُ مَرَّةً أُخْرى","Read again")}</button><button class="btn btn-primary" id="rdGoQ">❓ ${T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button></div>${opt.lib?`<a class="rd-lib-l" href="#/library/${esc(opt.lib)}">📚 ${T2("مَكْتَبَتي وَأَلْبومُ أَبْطالي","My library and heroes album")}</a>`:""}</div></div>`
 box.querySelector("#rdAgain").onclick=()=>{i=0
 draw()}
 box.querySelector("#rdGoQ").onclick=()=>opt.done()
@@ -8245,25 +8352,30 @@ draw()}async function readerRun(box,l,u,R,en){const T2=(a,b)=>en?b:a
 if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد","No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.","A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
 const cvImg=((R.pages||[]).find(p=>p&&p.img)||{}).img
-const cover=extra=>`<div class="rd-cover">${cvImg?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="${rdImgUrl(cvImg)}" alt=""></div>`:`<div class="rd-cv-art" aria-hidden="true">${esc(R.cover||"📘")}</div>`}<div class="rd-cv-body"><span class="rd-brand">📘 ${T2("كِتابُ حِراءٍ","Hiraa book")}</span><h2>${esc(R.title)}</h2><p class="muted">${T2("صَفَحاتٌ","Pages")}: ${total} · ${T2("ثُمَّ خَمْسَةُ أَسْئِلَةٍ","then five questions")}</p><div class="rd-snd rd-snd-cv" id="rdSndCv" hidden></div>${extra}</div></div>`
+const lib=rdLibOf(l.code),hasAud=!!(R.audio&&R.audio.p1)
+const cover=extra=>`<div class="rd-cover"><a class="rd-lib" href="#/library/${esc(lib)}">📚 ${T2("مَكْتَبَةُ الصَّفِّ","Class library")}</a>${cvImg?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="${rdImgUrl(cvImg)}" alt=""></div>`:`<div class="rd-cv-art" aria-hidden="true">${esc(R.cover||"📘")}</div>`}<div class="rd-cv-body"><span class="rd-brand">📘 ${T2("كِتابُ حِراءٍ","Hiraa book")}</span><h2>${esc(R.title)}</h2><p class="muted">${T2("صَفَحاتٌ","Pages")}: ${total} · ${T2("ثُمَّ خَمْسَةُ أَسْئِلَةٍ","then five questions")}</p><div class="rd-snd rd-snd-cv" id="rdSndCv" hidden></div>${extra}</div></div>`
 const coverSnd=()=>rdSnd(box.querySelector("#rdSndCv"),rdSndSrc(R,"title"),en,null)
 if(isStudent()){const me=state.session.user.id
 const home=async()=>{box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading…")}</div>`
 const{data:rr}=await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq("student_id",me).maybeSingle()
 const done=rr&&rr.finished_at,sc=rr&&rr.quiz_at
-box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav"><button class="btn btn-primary" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَبْدَأُ الْقِراءَةَ","Start reading")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}</div>`)}</div>`
+box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="btn btn-primary" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="btn ${hasAud?"btn-dawn":"btn-primary"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}</div>`)}</div>`
 coverSnd()
-box.querySelector("#rdRead").onclick=()=>read(done?0:rr&&rr.pages_seen||0)
+box.querySelector("#rdRead").onclick=()=>read(done?0:rr&&rr.pages_seen||0,"self",!done)
+const ls=box.querySelector("#rdListen")
+if(ls)ls.onclick=()=>read(0,"listen",!done)
 const qz=box.querySelector("#rdQz")
 if(qz)qz.onclick=quiz}
 const save=(seen,all,s)=>sb.rpc("reader_progress",{p_lesson:l.id,p_seen:seen,p_total:all,p_seconds:s}).then(()=>{})
-const read=seen=>rdBook(box,R,en,{seen,save,back:home,done:quiz})
+const read=(seen,mode,fresh)=>rdBook(box,R,en,{seen,save,back:home,done:quiz,mode,newSticker:!!fresh,lib})
 const quiz=()=>rdQuiz(box,R,en,{submit:true,lesson:l.id,back:home,reread:()=>read(0)})
 home()
-return}const preview=()=>rdBook(box,R,en,{back:staff,done:()=>rdQuiz(box,R,en,{submit:false,back:staff,reread:preview})})
-const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav"><button class="btn btn-primary" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button>${isSuper()||isEditor()?`<button class="btn btn-ghost" id="rdEd">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}</div>`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
+return}const preview=mode=>rdBook(box,R,en,{back:staff,mode:typeof mode==="string"?mode:"",lib,done:()=>rdQuiz(box,R,en,{submit:false,back:staff,reread:preview})})
+const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav"><button class="btn btn-primary" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button>${hasAud?`<button class="btn btn-dawn" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}${isSuper()||isEditor()?`<button class="btn btn-ghost" id="rdEd">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}</div>`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
 coverSnd()
-box.querySelector("#rdPv").onclick=preview
+box.querySelector("#rdPv").onclick=()=>preview("")
+const pl=box.querySelector("#rdPvL")
+if(pl)pl.onclick=()=>preview("listen")
 const ed=box.querySelector("#rdEd")
 if(ed)ed.onclick=()=>rdEdit(box,l,R,staff)
 const rep=box.querySelector("#rdRep")
@@ -13774,7 +13886,9 @@ lsSave(k)
 try{localStorage.setItem(lsKey,JSON.stringify([...lsSeen]))}catch(e){}}lsPaint()}document.querySelectorAll(".ls-step").forEach(b=>b.addEventListener("click",()=>lsGo(b.dataset.g)))
 show("slides")
 lsMark("slides")
-const pb=document.getElementById("planBtn")
+{const qt=new URLSearchParams(location.hash.split("?")[1]||"").get("tab")
+const tb=qt&&document.getElementById("tab-"+qt)
+if(tb)setTimeout(()=>tb.click(),0)}const pb=document.getElementById("planBtn")
 if(pb)pb.onclick=()=>printLessonPlan(l,u,axisName,ticket)
 const hb=document.getElementById("hwBtn")
 if(hb)hb.onclick=()=>hwDialog(l,u,!!(ticket&&(ticket.assessment_questions||[]).length),gameItems.length>0,!!mdrId)
@@ -26385,6 +26499,7 @@ if(p0==="")return pageHome()
 if(p0==="grades")return pageGrades(params)
 if(p0==="year"&&/^\d+$/.test(parts[1]||"")){const y=Number(parts[1])
 if(y>=1&&y<=13)return pageYear(y,params)}if(p0==="lesson"&&parts[1])return pageLesson(decodeURIComponent(parts[1]))
+if(p0==="library"&&parts[1])return pageRdLib(decodeURIComponent(parts[1]))
 if(p0==="login")return pageLogin()
 if(p0==="school"&&parts[1])return pageLogin(decodeURIComponent(parts[1]))
 if(p0==="qr")return pageQr(params)
