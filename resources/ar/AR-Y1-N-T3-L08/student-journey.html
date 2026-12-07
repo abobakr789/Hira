@@ -12,7 +12,7 @@
 @font-face{font-family:"Thmanyah Sans";src:url("../../../art/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
 @font-face{font-family:"Thmanyah Sans";src:url("../../../art/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
 :root{
-  --navy:#102A4C;--gold:#C4943A;--gold2:#E9C77B;--cream:#FBF8F1;--sand:#F4E7CC;--ink:#1d2b3f;
+  --navy:#102A4C;--gold:#C4943A;--gold2:#E9C77B;--cream:#F4F9FD;--sand:#D9EAF6;--ink:#1d2b3f;
   --bronze:#B06A34;--silver:#7A8797;--goldm:#C99A1E;--chal:#7B4FC0;
   --green:#1F9D6B;--red:#D9534F;--sky:#EAF4FB;--rose:#FCEDEA;--mint:#E7F6EF;--lav:#F1ECFA;--peach:#FFF1E2;
   --r:26px;--shadow:0 14px 34px -16px rgba(16,42,76,.35);
@@ -26,9 +26,9 @@ h1,h2,h3,.disp{font-family:"Thmanyah Display",serif;font-weight:700;margin:0}
 
 /* ===== المشهد العام ===== */
 #world{position:fixed;inset:0;background:
- radial-gradient(120% 70% at 85% 0%,#FFF6DF 0%,transparent 60%),
+ radial-gradient(120% 70% at 85% 0%,#FFFFFF 0%,transparent 60%),
  radial-gradient(90% 60% at 0% 10%,#EAF3FB 0%,transparent 55%),
- linear-gradient(#FDFBF6,#F8F0E0 70%,#F2E1BF);}
+ linear-gradient(#FAFCFE,#EAF4FB 70%,#D3E7F5);}
 .dune{position:absolute;left:-10%;right:-10%;bottom:0;pointer-events:none}
 .hanglant{position:absolute;top:0;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}
 @keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
@@ -191,7 +191,7 @@ h1,h2,h3,.disp{font-family:"Thmanyah Display",serif;font-weight:700;margin:0}
 .basket .in span{background:#fff;border-radius:999px;padding:6px 14px;font-size:20px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 
 /* ===== محطة 6: رتب ===== */
-.sky{position:relative;height:340px;border-radius:32px;overflow:hidden;background:linear-gradient(var(--skyc,#FDEBD3),#FFF9EF);transition:background 1.2s;box-shadow:var(--shadow)}
+.sky{position:relative;height:340px;border-radius:32px;overflow:hidden;background:linear-gradient(var(--skyc,#E1EEF8),#FFF9EF);transition:background 1.2s;box-shadow:var(--shadow)}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
 .sun{position:absolute;width:64px;height:64px;border-radius:50%;background:#F7B731;box-shadow:0 0 0 14px rgba(247,183,49,.25),0 0 40px 10px rgba(247,183,49,.45);transform:translate(-50%,-50%);transition:left 1.4s cubic-bezier(.5,0,.3,1),top 1.4s cubic-bezier(.5,0,.3,1)}
 .slot{position:absolute;bottom:18px;width:30%;transform:translateX(50%);text-align:center;font-family:"Thmanyah Display";font-size:20px;color:var(--navy)}
@@ -325,7 +325,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
   <div class="twinkle" style="top:220px;left:8%;font-size:16px;animation-delay:1s">✦</div>
   <div class="twinkle" style="top:420px;right:4%;font-size:14px;animation-delay:2s">✦</div>
   <div class="twinkle" style="top:640px;left:16%;font-size:20px;animation-delay:.5s">✦</div>
-  <svg class="dune" viewBox="0 0 1400 260" preserveAspectRatio="none" height="200"><path d="M0 170 Q220 90 470 150 T950 130 T1400 120 V260 H0Z" fill="#F0DCB4" opacity=".7"/><path d="M0 210 Q300 150 620 200 T1400 180 V260 H0Z" fill="#E9CD98" opacity=".75"/></svg>
+  <svg class="dune" viewBox="0 0 1400 260" preserveAspectRatio="none" height="200"><path d="M0 170 Q220 90 470 150 T950 130 T1400 120 V260 H0Z" fill="#CFE3F2" opacity=".7"/><path d="M0 210 Q300 150 620 200 T1400 180 V260 H0Z" fill="#E9CD98" opacity=".75"/></svg>
 </div>
 
 <header id="top">
@@ -352,7 +352,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
 <svg width="0" height="0" style="position:absolute">
  <defs>
   <symbol id="lockup" viewBox="0 0 653 260"><g transform="translate(503.2 27) scale(1.25)"><g transform="translate(-60 -12)"><circle cx="100" cy="21" r="6" fill="none" stroke="#102A4C" stroke-width="4"/><path d="M 80 52 Q 80 37 100 28 Q 120 37 120 52 Z" fill="#102A4C"/><rect x="72" y="52" width="56" height="7" rx="3.5" fill="#102A4C"/><circle cx="100" cy="104" r="23" fill="#0A7E86" opacity="0.22"/><path d="M 76 64 L 124 64 L 132 136 Q 100 152 68 136 Z" fill="none" stroke="#102A4C" stroke-width="6" stroke-linejoin="round"/><path d="M 100 78 L 115 106 Q 118 115 111 122 L 89 122 Q 82 115 85 106 Z" fill="#0A7E86"/><line x1="100" y1="88" x2="100" y2="105" stroke="#FBF8F1" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="109" r="3" fill="#FBF8F1"/><line x1="84" y1="152" x2="116" y2="152" stroke="#102A4C" stroke-width="6" stroke-linecap="round"/><path d="M 93 158 L 107 158 L 100 170 Z" fill="#102A4C"/></g></g><rect x="460.2" y="30" width="3" height="190" fill="#E4DDCC"/><g transform="translate(50 170)"><path d="M27.6 -9.2V-27.2Q27.6 -38.8 31.5 -47.7Q35.4 -56.6 42.2 -61.7Q49 -66.8 57.8 -66.8Q66.6 -66.8 73.2 -63.4Q79.8 -60 83.8 -53.6Q87.8 -47.2 88.4 -38.2Q83.4 -43.4 77.5 -46Q71.6 -48.6 66.8 -48.6Q61.6 -48.6 58.7 -45.4Q55.8 -42.2 55.8 -38.8Q55.8 -36 57.3 -33.5Q58.8 -31 61.8 -29.5Q64.8 -28 69.6 -28H80.2L80.4 -9.2ZM5 0 21.6 -28H99L82.4 0Z" fill="#102A4C"/><g transform="translate(120.4 -147.36) scale(0.91)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" fill="#0A7E86"/><rect x="11" y="120" width="18" height="6" fill="#FBF8F1"/></g><path d="M208 0V-28H237.2V0ZM156.2 30Q165 32.4 170.7 31.8Q176.4 31.2 179.6 28.4Q182.8 25.6 184 21.3Q185.2 17 185.2 12V-61.8L213.2 -68V12Q213.2 22.6 208.7 29.3Q204.2 36 197 39.1Q189.8 42.2 181.9 42Q174 41.8 167.1 38.7Q160.2 35.6 156.2 30Z M229.2 0V-28H258.8Q256.2 -30.6 253.7 -34.3Q251.2 -38 248.4 -42.8L261.6 -68.4Q269 -57.2 278 -48Q287 -38.8 295.6 -33.4Q304.2 -28 310.4 -28H365.2L353.2 0Z" fill="#102A4C"/><path d="M178.4 -112.8 175 -118.8 220 -144.8 223.4 -138.8Z M260.4 62 257 56 302 30 305.4 36Z" fill="#0A7E86"/></g></symbol>
-  <symbol id="lamp" viewBox="0 0 100 120"><circle cx="50" cy="8" r="5" fill="none" stroke="#102A4C" stroke-width="3.5"/><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5" stroke-linejoin="round"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#D9CDB3"/><line x1="36" y1="112" x2="64" y2="112" stroke="#102A4C" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="lamp" viewBox="0 0 100 120"><circle cx="50" cy="8" r="5" fill="none" stroke="#102A4C" stroke-width="3.5"/><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5" stroke-linejoin="round"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#B9D3E6"/><line x1="36" y1="112" x2="64" y2="112" stroke="#102A4C" stroke-width="5" stroke-linecap="round"/></symbol>
   <symbol id="medal" viewBox="0 0 24 24"><path d="M7 2h4l1 5-3 2zM17 2h-4l-1 5 3 2z" fill="currentColor" opacity=".6"/><circle cx="12" cy="15" r="7" fill="currentColor"/><path d="M12 11l1.2 2.5 2.7.3-2 1.8.6 2.7-2.5-1.4-2.5 1.4.6-2.7-2-1.8 2.7-.3z" fill="#fff"/></symbol>
   <symbol id="palm" viewBox="0 0 200 180"><rect width="200" height="180" fill="#EAF6EE"/><path d="M98 175 Q104 120 100 70" stroke="#9B6B3C" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#3E9D5B"><path d="M100 70 Q60 40 20 60 Q60 50 100 74Z"/><path d="M100 70 Q140 40 182 58 Q140 52 100 74Z"/><path d="M100 70 Q80 20 50 14 Q84 34 100 72Z"/><path d="M100 70 Q122 22 154 16 Q118 36 100 72Z"/><path d="M100 70 Q70 70 40 104 Q74 80 100 74Z"/><path d="M100 70 Q132 72 162 104 Q128 80 100 74Z"/></g><g fill="#C26A1F"><circle cx="88" cy="86" r="7"/><circle cx="96" cy="94" r="7"/><circle cx="84" cy="98" r="7"/><circle cx="112" cy="86" r="7"/><circle cx="118" cy="96" r="7"/><circle cx="106" cy="100" r="7"/></g><path d="M92 76 L88 86 M108 76 L112 86" stroke="#B8862F" stroke-width="3"/></symbol>
   <symbol id="adhan" viewBox="0 0 200 180"><rect width="200" height="180" fill="#EEF0FA"/><circle cx="160" cy="34" r="16" fill="#F3C969"/><circle cx="168" cy="28" r="14" fill="#EEF0FA"/><g fill="#5B6FA8"><rect x="40" y="70" width="24" height="100" rx="4"/><path d="M36 70 L52 40 L68 70Z"/><rect x="34" y="92" width="36" height="8" rx="3"/><path d="M80 170 V120 Q120 84 160 120 V170Z"/></g><g fill="none" stroke="#F0A43A" stroke-width="5" stroke-linecap="round"><path d="M80 64 Q96 52 80 40"/><path d="M96 74 Q122 52 96 30"/><path d="M112 84 Q148 52 112 20"/></g></symbol>
@@ -694,7 +694,7 @@ const RENDER={
   el.appendChild(h(`<div class="inst" style="margin-top:26px"><span class="ic">🏮</span>أُسْبوعُ الْعَطاءِ: كُلَّ يَوْمٍ عَمَلٌ يُسْعِدُ غَيْري، فَيُضيءُ قِنْديلٌ.</div>`));
   const D=["السَّبْتُ","الْأَحَدُ","الْإِثْنَيْنِ","الثُّلاثاءُ","الْأَرْبِعاءُ","الْخَميسُ","الْجُمُعَةُ"];
   const A=[["🍽️","سُفْرَةُ الْإِفْطارِ"],["🎁","هَدِيَّةٌ لِجاري"],["🧹","تَرْتيبُ غُرْفَتي"],["🤝","مُساعَدَةُ أَخي"],["💧","سُقْيا الْعَطْشانِ"],["😊","كَلِمَةٌ طَيِّبَةٌ"]];
-  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#D9CDB3"/></svg>';
+  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#B9D3E6"/></svg>';
   const wk=h(`<div class="week">${D.map((d,i)=>`<button class="day ${S.fam.week[i]!=null?"lit":""}" data-i="${i}">${d}${lampSvg}<div class="act">${S.fam.week[i]!=null?A[S.fam.week[i]][0]:""}</div></button>`).join("")}</div>`);el.appendChild(wk);
   const acts=h(`<div class="acts" style="display:none"></div>`);el.appendChild(acts);let day=null;
   wk.querySelectorAll(".day").forEach(b=>b.onclick=()=>{day=+b.dataset.i;acts.style.display="flex";acts.innerHTML=`<div style="width:100%;text-align:center;font-family:'Thmanyah Display';font-size:22px;color:var(--navy)">ماذا فَعَلْتُ يَوْمَ ${D[day]}؟</div>`+A.map((a,j)=>`<button class="chip" data-j="${j}">${a[0]} ${a[1]}</button>`).join("");
