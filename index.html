@@ -4747,6 +4747,8 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
   .rd-pre-w>div>img,.rd-pre-w>div>.rd-pre-e{grid-row:1 / span 3;width:76px;max-width:76px;font-size:2.4rem}
   .rd-pre-w b{font-size:1.35rem}
 }
+.rd-en-b{display:inline-block;margin-top:.25rem;padding:.05rem .55rem;border-radius:999px;border:1.5px solid #E8C9A0;background:#FFF7EC;color:#8a5a2b;font:700 .75rem/1.6 "Nunito","Segoe UI",system-ui,sans-serif;cursor:pointer}
+.rd-en-b:hover,.rd-en-b:focus-visible{background:#FFE9C7;outline:none}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -8317,7 +8319,8 @@ return`<a class="bk-card${fin?" fin":""}${nextB&&nextB.id===b.id?" next":""}" hr
 const album=B.map(b=>{const ci=rdCoverImg(b.R),on=me&&RR[b.id]&&RR[b.id].finished_at
 return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" on":""}">${on&&ci?`<img src="${rdImgUrl(ci)}" alt="">`:on?`<i>${esc(b.R.cover||"📘")}</i>`:`<i>؟</i>`}</span><small>${on?esc(b.R.title):"…"}</small></div>`}).join("")
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1>📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}const rdEnOf=(R,w)=>{const t=R&&R._en&&w&&!/[A-Za-z]/.test(w[1]||"")&&R._en[w[0]]
-return t?`<i class="rd-en" dir="ltr" lang="en">${esc(t)}</i>`:""}
+if(!t)return""
+return R._enHide?`<button type="button" class="rd-en-b" lang="en" onclick="this.nextElementSibling.hidden=false;this.remove()">EN</button><i class="rd-en" dir="ltr" lang="en" hidden>${esc(t)}</i>`:`<i class="rd-en" dir="ltr" lang="en">${esc(t)}</i>`}
 function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
 const all=pages.length+(words.length?1:0)
 let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen,dir=""
@@ -8521,7 +8524,7 @@ box.querySelector("#rdeImg"+i).innerHTML=imgBox(i)
 wireImg()})
 draw()}async function readerRun(box,l,u,R,en){const T2=(a,b)=>en?b:a
 if(R&&u&&u.track==="non_native"&&!R._en&&(R.words||[]).length){R._en={}
-try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.words.map(w=>w&&w[0]).filter(Boolean));(data||[]).forEach(r=>{R._en[r.word]=r.en})}catch(e){}}if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد","No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.","A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`
+try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.words.map(w=>w&&w[0]).filter(Boolean));(data||[]).forEach(r=>{R._en[r.word]=r.en})}catch(e){}R._enHide=(u.year_group||1)>=3}if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد","No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.","A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
 const cvImg=((R.pages||[]).find(p=>p&&p.img)||{}).img
 const lib=rdLibOf(l.code),hasAud=!!(R.audio&&R.audio.p1)
