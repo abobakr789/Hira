@@ -4674,6 +4674,14 @@ html[data-subj] .hx-cta .btn-dawn{background:#fff;color:#075C58}
 @media (prefers-reduced-motion:reduce){.rd-pd-ic{animation:none}}
 @media (max-width:600px){.rd-mode{display:none}}
 
+.hx-tabs{gap:8px;align-items:flex-end}
+.hx-tab{opacity:1;padding:12px 28px 11px;font-size:1.05rem;color:#4A5668;transform:translateY(3px);transition:transform .2s,color .2s,padding .2s}
+.hx-tab.k1{background:#E6F5FD}.hx-tab.k2{background:#F2ECFA}.hx-tab.k3{background:#FEF3E3}.hx-tab.k4{background:#E6F6F0}
+.hx-tab:hover{transform:translateY(0)}
+.hx-tab[aria-selected="true"]{transform:none;padding-top:15px;box-shadow:none;font-weight:800}
+.hx-tab.k1[aria-selected="true"]{color:#2C6E99}.hx-tab.k2[aria-selected="true"]{color:#6A4FB0}.hx-tab.k3[aria-selected="true"]{color:#9A6420}.hx-tab.k4[aria-selected="true"]{color:#1F7A5E}
+@media(max-width:640px){.hx-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.hx-tab{flex:none;padding:10px 16px;font-size:.92rem}}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
