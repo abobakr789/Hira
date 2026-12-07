@@ -4683,6 +4683,29 @@ html[data-subj] .hx-cta .btn-dawn{background:#fff;color:#075C58}
 @media(max-width:640px){.hx-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.hx-tab{flex:none;padding:10px 16px;font-size:.92rem}}
 
 
+.rd-cover{background:#FBF4E6;color:#3B2A1A;border:1px solid #EADCC2;box-shadow:0 10px 0 #E6D7BC,0 20px 40px rgba(80,50,20,.12)}
+.rd-cover::after{background:var(--lv,#C99A62);width:16px;box-shadow:inset -3px 0 0 rgba(0,0,0,.12)}
+.rd-cv-art{background:#FFFDF7;box-shadow:0 6px 16px rgba(80,50,20,.12)}
+.rd-cv-art.rd-cv-img{border-radius:18px}
+.rd-cv-tags{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rd-cover .rd-brand{background:transparent;color:#7A6650;border:1px solid #E1CFAF;font-weight:700}
+.rd-cover .rd-cv-body h2{color:#4A2F17;font-size:clamp(1.9rem,4.6vw,2.8rem);margin:10px 0 2px;line-height:1.5}
+.rd-cv-say{border:0;background:#fff;border-radius:50%;width:40px;height:40px;font-size:1.15rem;cursor:pointer;vertical-align:middle;box-shadow:0 2px 8px rgba(80,50,20,.18);transition:transform .15s}
+.rd-cv-say:hover{transform:scale(1.08)}.rd-cv-say.on{background:#E6F6F7;animation:rdSndPulse 1s ease-in-out infinite}
+.rd-by{color:#7A6650;font-size:1rem;margin:0 0 6px}
+.rd-cover .muted{color:#7A6650}
+.rd-cover .rd-steps>div{background:#fff;border:1px solid #EADCC2;color:#3B2A1A}
+.rd-cover .rd-steps>div.ok{background:#E8F7EE;border-color:#BFE3CC}
+.rd-cover .rd-steps span{background:var(--lv,#C99A62)!important;color:#fff!important}
+.rd-cta,.rd-cta2{font:inherit;font-weight:800;font-size:1.08rem;border-radius:99px;padding:12px 28px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.rd-cta{border:0;background:#0FA4AF;color:#fff;box-shadow:0 4px 0 #0B7A82}
+.rd-cta:hover{transform:translateY(-1px)}.rd-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #0B7A82}
+.rd-cta2{background:#fff;color:#0F6E72;border:2px solid #0FA4AF}
+.rd-cta2:hover{background:#F2FBFB}
+.rd-edit-l{display:block;margin:14px auto 0;border:0;background:none;color:#7A6650;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer}
+.rd-cover .rd-lib{background:#fff;color:#4A2F17}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -8210,7 +8233,7 @@ const stop=()=>{if(rec&&rec.state!=="inactive")rec.stop()}
 paint("idle")}const rdLevel=code=>{const m=/Y(\d+)-[A-Z]+-T(\d+)-L/.exec(String(code||""))
 if(!m)return null
 const n=(+m[1]-1)*3+ +m[2]
-const C=["#E25C4B","#F08A3C","#E8B931","#7BBF4A","#2FA37A","#2AA7C9","#3E7FD6","#6B63D9","#9B59C9","#C2528B","#8A6A4F","#4B5D73"]
+const C=["#D97757","#E39A45","#C9A23A","#7FA94E","#4FA37B","#3E9BB5","#4C7FC2","#7467C2","#9A62B5","#B95C86","#8C6E52","#5A6B80"]
 return{n,c:C[(+m[1]-1)%12]}}
 const rdLevelChip=code=>{const v=rdLevel(code)
 return v?`<span class="rd-lv" style="--lv:${v.c}">المستوى ${v.n}</span>`:""}
@@ -8432,13 +8455,21 @@ if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كت
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
 const cvImg=((R.pages||[]).find(p=>p&&p.img)||{}).img
 const lib=rdLibOf(l.code),hasAud=!!(R.audio&&R.audio.p1)
-const cover=extra=>`<div class="rd-cover"><a class="rd-lib" href="#/library/${esc(lib)}">📚 ${T2("مَكْتَبَةُ الصَّفِّ","Class library")}</a>${cvImg?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="${rdImgUrl(cvImg)}" alt=""></div>`:`<div class="rd-cv-art" aria-hidden="true">${esc(R.cover||"📘")}</div>`}<div class="rd-cv-body"><span class="rd-brand">📘 ${T2("كِتابُ حِراءٍ","Hiraa book")}</span> ${rdLevelChip(l.code)}<h2>${esc(R.title)}</h2><p class="muted">${T2("صَفَحاتٌ","Pages")}: ${total} · ${T2("ثُمَّ خَمْسَةُ أَسْئِلَةٍ","then five questions")}</p><div class="rd-snd rd-snd-cv" id="rdSndCv" hidden></div>${extra}</div></div>`
-const coverSnd=()=>rdSnd(box.querySelector("#rdSndCv"),rdSndSrc(R,"title"),en,null)
+const lvC=(rdLevel(l.code)||{}).c||"#C99A62"
+const cover=extra=>`<div class="rd-cover" style="--lv:${lvC}"><a class="rd-lib" href="#/library/${esc(lib)}">📚 ${T2("مَكْتَبَةُ الصَّفِّ","Class library")}</a>${cvImg?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="${rdImgUrl(cvImg)}" alt=""></div>`:`<div class="rd-cv-art" aria-hidden="true">${esc(R.cover||"📘")}</div>`}<div class="rd-cv-body"><div class="rd-cv-tags"><span class="rd-brand">📘 ${T2("كِتابُ حِراءٍ","Hiraa book")}</span>${rdLevelChip(l.code)}</div><h2>${esc(R.title)}${rdSndSrc(R,"title")?` <button class="rd-cv-say" id="rdCvSay" type="button" title="${T2("اِسْتَمِعْ إِلى الْعُنْوانِ","Hear the title")}" aria-label="${T2("اِسْتَمِعْ إِلى الْعُنْوانِ","Hear the title")}">🔊</button>`:""}</h2><p class="rd-by">${T2("تَأْليفُ: مِنَصَّةِ حِراءٍ","By Hiraa")} · ${total} ${T2("صَفَحاتٍ، ثُمَّ خَمْسَةُ أَسْئِلَةٍ","pages, then five questions")}</p>${extra}</div></div>`
+const coverSnd=()=>{const b=box.querySelector("#rdCvSay")
+if(!b)return
+b.onclick=()=>{rdSndStop()
+const a=new Audio(rdSndSrc(R,"title"))
+rdSndCur=a
+b.classList.add("on")
+a.onended=a.onpause=()=>b.classList.remove("on")
+a.play().catch(()=>b.classList.remove("on"))}}
 if(isStudent()){const me=state.session.user.id
 const home=async()=>{box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading…")}</div>`
 const{data:rr}=await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq("student_id",me).maybeSingle()
 const done=rr&&rr.finished_at,sc=rr&&rr.quiz_at
-box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="btn btn-primary" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="btn ${hasAud?"btn-dawn":"btn-primary"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}</div>`)}</div>`
+box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}</div>`)}</div>`
 coverSnd()
 box.querySelector("#rdRead").onclick=()=>read(done?0:rr&&rr.pages_seen||0,"self",!done)
 const ls=box.querySelector("#rdListen")
@@ -8450,7 +8481,7 @@ const read=(seen,mode,fresh)=>rdBook(box,R,en,{seen,save,back:home,done:quiz,mod
 const quiz=()=>rdQuiz(box,R,en,{submit:true,lesson:l.id,back:home,reread:()=>read(0)})
 home()
 return}const preview=mode=>rdBook(box,R,en,{back:staff,mode:typeof mode==="string"?mode:"",lib,done:()=>rdQuiz(box,R,en,{submit:false,back:staff,reread:preview})})
-const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav"><button class="btn btn-primary" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button>${hasAud?`<button class="btn btn-dawn" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}${isSuper()||isEditor()?`<button class="btn btn-ghost" id="rdEd">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}</div>`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
+const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button></div>${isSuper()||isEditor()?`<button class="rd-edit-l" id="rdEd" type="button">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
 coverSnd()
 box.querySelector("#rdPv").onclick=()=>preview("")
 const pl=box.querySelector("#rdPvL")
