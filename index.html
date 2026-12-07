@@ -4725,6 +4725,13 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 .rd-words .rd-en{unicode-bidi:isolate}
 
 
+.rd-hard{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .55rem;margin:.6rem 0 .8rem;padding:.65rem .8rem;border-radius:14px;background:#FFF7EC;border:1px solid #F0DCC0}
+.rd-hard>b{width:100%;font-size:.95rem}
+.rd-hw{display:inline-flex;align-items:baseline;gap:.35rem;padding:.25rem .7rem;border-radius:999px;background:#fff;border:1px solid #E8C9A0;font-size:1.15rem;font-weight:700;color:#8a4b1c}
+.rd-hw small{font-size:.75rem;font-weight:500;color:#7a6a58}
+.rd-hard>.muted{width:100%;font-size:.8rem}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -8288,6 +8295,7 @@ let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen,dir=""
 const mode=opt.mode||""
 const pr=R.predict&&R.predict.q&&Array.isArray(R.predict.o)&&R.predict.at>1&&R.predict.at<=pages.length?R.predict:null
 let guess=null
+const tapped=new Set
 const predictScreen=()=>{box.innerHTML=`<div class="rd-book"><div class="rd-page rd-predict rd-turn-fwd" dir="rtl">\n        <div class="rd-pd-ic" aria-hidden="true">🔮</div><h3>${T2("تَوَقَّفْ وَفَكِّرْ!","Stop and think!")}</h3>\n        <p class="rd-pd-q">${esc(pr.q)}</p>\n        <div class="rd-opts">${pr.o.map((o,k)=>`<button class="rd-opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>\n        <small class="muted">${T2("اِخْتَرْ تَوَقُّعَكَ، ثُمَّ اقْلِبِ الصَّفْحَةَ لِتَعْرِفَ.","Pick your guess, then turn the page to find out.")}</small></div></div>`
 box.querySelectorAll(".rd-opt").forEach(b=>b.onclick=()=>{guess=+b.dataset.k
 draw()
@@ -8341,7 +8349,9 @@ const pop=document.createElement("div")
 pop.className="rd-pop"
 pop.innerHTML=`${w[2]?`<img src="${rdImgUrl(w[2])}" alt="">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span>${rdEnOf(R,w)}<button class="rd-pop-x" aria-label="${T2("إِغْلاقٌ","Close")}">✖</button>`
 box.querySelector(".rd-page").appendChild(pop)
-pop.querySelector(".rd-pop-x").onclick=()=>pop.remove()}
+pop.querySelector(".rd-pop-x").onclick=()=>pop.remove()
+if(opt.lesson&&isStudent()&&!tapped.has(w[0])){tapped.add(w[0])
+sb.rpc("reader_word_tap",{p_lesson:opt.lesson,p_word:w[0]}).then(()=>{},()=>{})}}
 m.onclick=show
 m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault()
 show()}}})
@@ -8529,11 +8539,16 @@ const S=(roster||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_n
 const{data:rr}=S.length?await sb.from("reader_reads").select("*").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)):{data:[]}
 const{data:rbr}=S.length?await sb.from("reader_recordings").select("student_id, page, path, created_at").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)).order("page"):{data:[]}
 const REC={};(rbr||[]).forEach(x=>{(REC[x.student_id]=REC[x.student_id]||[]).push(x)})
+const{data:tps}=S.length?await sb.from("reader_word_taps").select("student_id, word, n").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)):{data:[]}
+const HW={};(tps||[]).forEach(x=>{const h=HW[x.word]=HW[x.word]||{w:x.word,k:0,n:0}
+h.k++
+h.n+=x.n||1})
+const hard=Object.values(HW).sort((a,b)=>b.k-a.k||b.n-a.n).slice(0,3)
 const M={};(rr||[]).forEach(r=>{M[r.student_id]=r})
 const fin=S.filter(s=>M[s.id]&&M[s.id].finished_at),qd=S.filter(s=>M[s.id]&&M[s.id].quiz_at)
 const avg=qd.length?Math.round(qd.reduce((a,s)=>a+M[s.id].score/(M[s.id].max_score||5),0)*100/qd.length):null
 const mm=s=>s>=60?Math.floor(s/60)+T2(" د ","m ")+s%60+T2(" ث","s"):s+T2(" ث","s")
-rep.innerHTML=`<div class="lp-t"><h3>📊 ${T2("تقرير القراءة","Reading report")}</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${fin.length}/${S.length}</bdi></b><small>${T2("أنهوا الكتاب","finished the book")}</small></div><div><b><bdi dir="ltr">${qd.length}/${S.length}</bdi></b><small>${T2("أجابوا عن الأسئلة","answered the questions")}</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>${T2("متوسط الفهم","Average understanding")}</small></div></div>\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>${T2("الطالب","Student")}</th><th>${T2("القراءة","Reading")}</th><th>${T2("الوقت","Time")}</th><th>${T2("الأسئلة","Questions")}</th><th>${T2("ملاحظة","Note")}</th><th>🎙️ ${T2("قراءته","Reading aloud")}</th></tr></thead><tbody>\n          ${S.map(s=>{const r=M[s.id]
+rep.innerHTML=`<div class="lp-t"><h3>📊 ${T2("تقرير القراءة","Reading report")}</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${fin.length}/${S.length}</bdi></b><small>${T2("أنهوا الكتاب","finished the book")}</small></div><div><b><bdi dir="ltr">${qd.length}/${S.length}</bdi></b><small>${T2("أجابوا عن الأسئلة","answered the questions")}</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>${T2("متوسط الفهم","Average understanding")}</small></div></div>\n          ${hard.length?`<div class="rd-hard" dir="${en?"ltr":"rtl"}"><b>🔍 ${T2("أكثر الكلمات التي سأل الطلاب عن معناها","Words students tapped most for meaning")}</b>${hard.map(h=>`<span class="rd-hw"><bdi dir="rtl">${esc(h.w)}</bdi> <small><bdi dir="ltr">${h.k}</bdi> ${T2(h.k===1?"طالب":h.k===2?"طالبان":h.k<=10?"طلاب":"طالبًا",h.k===1?"student":"students")}</small></span>`).join("")}<small class="muted">${T2("راجِعْها مع الفصل قبل الأسئلة.","Go over them with the class before the questions.")}</small></div>`:""}\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>${T2("الطالب","Student")}</th><th>${T2("القراءة","Reading")}</th><th>${T2("الوقت","Time")}</th><th>${T2("الأسئلة","Questions")}</th><th>${T2("ملاحظة","Note")}</th><th>🎙️ ${T2("قراءته","Reading aloud")}</th></tr></thead><tbody>\n          ${S.map(s=>{const r=M[s.id]
 const fast=r&&r.finished_at&&r.seconds<(R.min_seconds||60)
 const g=r&&r.quiz_at?r.score/(r.max_score||5)>=.8?"🟢":r.score/(r.max_score||5)>=.6?"🟡":"🔴":""
 return`<tr><td>${esc(s.name)}</td><td>${!r?"—":r.finished_at?"✅ "+T2("أنهاه","Finished"):`📖 <bdi dir="ltr">${r.pages_seen}/${r.total_pages||total}</bdi>`}</td><td>${r&&r.seconds?mm(r.seconds):"—"}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${fast?`⚡ ${T2("قراءة سريعة: اطلب منه إعادتها","Fast read: ask for a re-read")}`:!r?T2("لم يبدأ","Not started"):""}</td><td>${(REC[s.id]||[]).length?(REC[s.id]||[]).map(x=>`<button class="rd-rb-p" data-path="${esc(x.path)}" title="${T2("الصفحة","Page")} ${x.page}">▶️ ${x.page}</button>`).join(""):"—"}</td></tr>`}).join("")||`<tr><td colspan="5">${T2("لا يوجد طلاب في هذا الفصل","No students in this class")}</td></tr>`}\n          </tbody></table></div></div>`
