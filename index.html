@@ -4525,6 +4525,31 @@ body, button, input, select, textarea { font-family: var(--font-ui); }
 .dm-side ol{list-style:arabic-indic}
 
 
+.rd-words.rd-wpic{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.rd-words.rd-wpic>div{padding:0 0 12px;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.rd-words.rd-wpic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px;background:#FBF3E2}
+.rd-txt mark.rd-tap{cursor:pointer;border-bottom:2px dotted #C26A2E;transition:background .15s}
+.rd-txt mark.rd-tap:hover,.rd-txt mark.rd-tap:focus{background:#FFD978;outline:none}
+.rd-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,86%);background:#fff;border:2px solid #0FA4AF;border-radius:20px;box-shadow:0 18px 50px rgba(16,42,76,.28);text-align:center;overflow:hidden;z-index:5;animation:rdPopIn .18s ease-out}
+.rd-pop img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#FBF3E2}
+.rd-pop b{display:block;font-family:var(--rd-head,serif);font-size:1.9rem;color:#0F6E72;margin:8px 0 2px}
+.rd-pop span{display:block;font-family:var(--rd-text,serif);font-size:1.15rem;padding:0 14px 14px}
+.rd-pop-x{position:absolute;top:8px;inset-inline-start:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@keyframes rdPopIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+.rd-done{text-align:center;overflow:hidden}
+.rd-done-img{display:block;width:min(100%,520px);margin:0 auto 14px;border-radius:18px;box-shadow:0 6px 18px rgba(16,42,76,.12)}
+.rd-done h2{font-family:var(--rd-head,serif);font-size:clamp(1.6rem,4vw,2.3rem);color:#0F6E72;margin:6px 0 2px}
+.rd-done-t{font-family:var(--rd-text,serif);font-size:1.25rem;color:#102A4C;margin:0 0 12px}
+.rd-done-s{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
+.rd-done-s span{background:#F3FAFA;border:1px solid #CDEBEC;border-radius:99px;padding:6px 14px;font-size:1rem}
+.rd-conf{position:absolute;inset:0;pointer-events:none}
+.rd-conf i{position:absolute;top:-30px;left:var(--x);font-style:normal;font-size:1.5rem;animation:rdFall 2.6s ease-in var(--d) 1 forwards;opacity:0}
+@keyframes rdFall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(420px) rotate(220deg)}}
+.rd-n,.rd-snd-a{font-size:1.02rem}
+@media (max-width:600px){.rd-book>.rd-nav{position:sticky;bottom:8px;background:rgba(255,253,247,.94);padding:8px;border-radius:16px;box-shadow:0 6px 20px rgba(16,42,76,.15);z-index:4}}
+@media (prefers-reduced-motion:reduce){.rd-conf{display:none}.rd-pop{animation:none}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -7951,6 +7976,12 @@ if(!obj&&!sc.length)return""
 const LV=[["#9A5B2E",en?"Bronze":"برونزي"],["#5F6C78",en?"Silver":"فضي"],["#B8860B",en?"Gold":"ذهبي"],["#6B46A8",en?"Challenge":"تحدٍّ"]]
 return`<div class="gb ${cls||""}">${obj?`<div class="gb-obj">🎯 <b>${en?"Lesson goal":"هَدَفُ الدَّرْسِ"}:</b> ${esc(obj)}</div>`:""}\n      ${sc.map((c,i)=>{const lv=LV[Math.min((c.solo||i+1)-1,3)]
 return`<div class="gb-sc"><span class="gb-n" style="background:${lv[0]}">${i+1}</span><span class="gb-t">${en?"I can ":"أَسْتَطيعُ أَنْ "}${esc(en&&c.statement_en?c.statement_en:String(c.statement_ar).replace(/^أَسْتَطيعُ أَنْ\s*/,""))}</span><span class="gb-lv" style="color:${lv[0]}">${lv[1]} ${"|".repeat(Math.min(c.solo||i+1,4))}</span></div>`}).join("")}</div>`}const rdSndBase=()=>(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-audio/"
+const rdNorm=x=>String(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[^\u0621-\u064A]/g,"")
+const rdWordOf=(words,t)=>{const a=rdNorm(t).replace(/^(وال|بال|فال|كال|لل|ال)/,"")
+if(!a)return null
+return(words||[]).find(w=>{const b=rdNorm(w[0]).replace(/^(وال|بال|فال|كال|لل|ال)/,"")
+return b&&(a===b||a.length>2&&b.length>2&&(a.startsWith(b)||b.startsWith(a)))})||null}
+const rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
 const rdImgUrl=f=>/^art\//.test(String(f))?String(f):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
 const rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
 if(!f)return null
@@ -8005,10 +8036,25 @@ t0=Date.now()
 sent=seen
 opt.save(seen,all,s)}
 const pageHtml=()=>{if(i<pages.length){const p=pages[i]||{}
-return`${p.img?`<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${String(p.t||"").split(/\n+/).filter(Boolean).map(x=>`<p>${bkHL(esc(x))}</p>`).join("")}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words">${words.map(w=>`<div><b>${esc(w[0])}</b><span>${esc(w[1]||"")}</span></div>`).join("")}</div>`}
+return`${p.img?`<div class="rd-art rd-img" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${String(p.t||"").split(/\n+/).filter(Boolean).map(x=>`<p>${bkHL(esc(x))}</p>`).join("")}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span></div>`).join("")}</div>`}
 const draw=()=>{seen=Math.max(seen,i+1)
 box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span><span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round((i+1)*100/all)}%"></i></div>\n        <div class="rd-page" dir="rtl">${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div><div class="rd-pn">${i+1}</div></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
 rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,true)
+box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
+if(!w)return
+m.classList.add("rd-tap")
+m.tabIndex=0
+m.setAttribute("role","button")
+const show=()=>{const old=box.querySelector(".rd-pop")
+if(old)old.remove()
+const pop=document.createElement("div")
+pop.className="rd-pop"
+pop.innerHTML=`${w[2]?`<img src="${rdImgUrl(w[2])}" alt="">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span><button class="rd-pop-x" aria-label="${T2("إِغْلاقٌ","Close")}">✖</button>`
+box.querySelector(".rd-page").appendChild(pop)
+pop.querySelector(".rd-pop-x").onclick=()=>pop.remove()}
+m.onclick=show
+m.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault()
+show()}}})
 box.querySelector("#rdClose").onclick=()=>{rdSndStop()
 flush(true)
 opt.back()}
@@ -8024,7 +8070,14 @@ box.scrollIntoView({block:"start",behavior:"smooth"})}
 const en2=box.querySelector("#rdEnd")
 if(en2)en2.onclick=()=>{rdSndStop()
 flush(true)
-opt.done()}}
+celebrate()}}
+const tStart=Date.now()
+const celebrate=()=>{const img=(pages.find(p=>p&&p.img)||{}).img,mins=Math.max(1,Math.round((Date.now()-tStart)/6e4))
+box.innerHTML=`<div class="rd-book"><div class="rd-page rd-done" dir="rtl">\n        <div class="rd-conf" aria-hidden="true">${"🎉✨⭐🌟🎈".repeat(3).match(/./gu).map((c,k)=>`<i style="--x:${k*37%100}%;--d:${k%5*.25}s">${c}</i>`).join("")}</div>\n        ${img?`<img class="rd-done-img" src="${rdImgUrl(img)}" alt="">`:`<div class="rd-art">${esc(R.cover||"📘")}</div>`}\n        <h2>${T2("أَحْسَنْتَ! أَنْهَيْتَ الْكِتابَ","Well done! You finished the book")}</h2>\n        <p class="rd-done-t">«${esc(R.title)}»</p>\n        <div class="rd-done-s"><span>📖 <b>${pages.length}</b> ${T2("صَفَحاتٍ","pages")}</span>${words.length?`<span>📝 <b>${words.length}</b> ${T2("كَلِماتٍ جَديدَةٍ","new words")}</span>`:""}<span>⏱️ <b>${mins}</b> ${T2("دَقيقَةً","min")}</span></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdAgain">📖 ${T2("أَقْرَأُ مَرَّةً أُخْرى","Read again")}</button><button class="btn btn-primary" id="rdGoQ">❓ ${T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button></div></div></div>`
+box.querySelector("#rdAgain").onclick=()=>{i=0
+draw()}
+box.querySelector("#rdGoQ").onclick=()=>opt.done()
+box.scrollIntoView({block:"start",behavior:"smooth"})}
 draw()}function rdQuiz(box,R,en,opt){const T2=(a,b)=>en?b:a,bank=(R.questions||[]).map((q,n)=>({...q,n})).filter(q=>q.q&&(q.o||[]).length)
 const pick=bank.slice().sort(()=>Math.random()-.5).slice(0,5).map(q=>({...q,ord:q.o.map((x,k)=>k).sort(()=>Math.random()-.5)}))
 const ans=[]
@@ -8064,7 +8117,9 @@ const collect=()=>{const v=sel=>(box.querySelector(sel)||{}).value||"";(R.pages|
 p.art=v(`[data-art="${i}"]`)})
 R.title=v("#rdeTitle")
 R.cover=v("#rdeCover")
-R.words=(R.words||[]).map((w,i)=>[v(`[data-w="${i}"]`).trim(),v(`[data-m="${i}"]`).trim()])
+R.words=(R.words||[]).map((w,i)=>{const x=[v(`[data-w="${i}"]`).trim(),v(`[data-m="${i}"]`).trim()]
+if(w[2])x.push(w[2])
+return x})
 R.questions=(R.questions||[]).map((q,i)=>{const c=box.querySelector(`input[name="rdeA${i}"]:checked`)
 return{q:v(`[data-q="${i}"]`).trim(),o:[0,1,2].map(k=>v(`[data-o="${i}-${k}"]`).trim()),a:c?Number(c.value):0}})}
 const wire=()=>{box.querySelector("#rdeBack").onclick=()=>back()
