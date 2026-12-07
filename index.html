@@ -8423,7 +8423,7 @@ window.HiraArcade = (function () {
     "شاهد نماذج التقارير": "See sample reports",
     "نظرة عامة": "Overview",
     "منصة واحدة للمعلم والطالب ووليّ الأمر وقائد المدرسة": "One platform for teachers, students, parents and school leaders",
-    "يجد المعلم حصته جاهزة، ويتدرّب الطالب حتى يتقن، ويرى وليّ الأمر ما تعلّمه ابنه، ويرى قائد المدرسة مستوى كل صف وفصل بالأرقام، على منهج الإمارات نفسه درسًا بدرس.": "Teachers find their lesson ready, students practise until they master it, parents see what their child learned, and school leaders see every grade and class in numbers, on the UAE curriculum lesson by lesson.",
+    "المعلم يجد حصته جاهزة، والطالب يتدرّب حتى يتقن، ووليّ الأمر يرى ما تعلّمه ابنه، والإدارة ترى مستوى كل فصل.": "Teachers find their lesson ready, students practise until they master it, parents see what their child learned, and leaders see how every class is doing.",
     "الدرس في المركز، وحوله كل ما يخدمه": "The lesson at the centre, with everything that serves it around it",
     "كل درس في حراء يأتي ومعه أدواته، فلا يبدأ المعلم من صفحة بيضاء.": "Every Hiraa lesson comes with its tools, so no teacher starts from a blank page.",
     "درس واحد": "One lesson",
@@ -8432,7 +8432,7 @@ window.HiraArcade = (function () {
     "العمل الجماعي": "Group work",
     "عام دراسي موثّق": "A documented school year",
     "ترى نموّ طلابك من أول العام إلى آخره": "See your students grow from the start of the year to the end",
-    "ثلاثة اختبارات معيارية في العام، معها التسميع، تعطي كل طالب بصمة تبيّن قوته وأين يحتاج دعمًا، وتعطي كل فصل تقريرًا يقارنه بمتوسط المنصة.": "Three benchmarks a year, with recitation, give every student a profile of strengths and support needs, and every class a report compared with the platform average.",
+    "ثلاثة اختبارات معيارية في العام تبيّن لكل طالب أين هو قوي، وأين يحتاج إلى دعم.": "Three benchmarks a year show each student where they are strong and where they need help.",
     "نقطة الانطلاق": "The starting point",
     "أين وصلنا؟": "Where are we?",
     "النمو موثّقًا": "Growth documented",
@@ -8503,7 +8503,7 @@ window.HiraArcade = (function () {
     "في كل مادة مسار للناطقين بالعربية ومسار لغير الناطقين، بكتاب كل منهما. والمساران يقاسان على نواتج التعلم نفسها.": "Each subject has a track for Arabic speakers and one for non-Arabic speakers, each with its own book. Both are measured against the same learning outcomes.",
     "الآيات والأحاديث المقررة تُعرض مع مصدرها. ولا يُوسم الحديث بأنه «موثّق» إلا بعد مراجعة لفظه وتخريجه في مصادره.": "Set verses and hadiths are shown with their source. A hadith is marked «verified» only after its wording and references have been checked.",
     "انسخ عمود الأسماء من Excel والصقه هنا، كل اسم في سطر. تُنشأ لكل طالب اسم مستخدم وكلمة مرور تلقائيًا، ثم تطبع بطاقات الدخول.": "Copy the names column from Excel and paste it here, one name per line. Each student gets a username and password automatically; then print the login cards.",
-    "العناوين مفتوحة للجميع، والمحتوى لا يُفتح إلا بإذن. طلاب الفصول يفتح لهم معلمهم الدروس من «فصولي»، وهنا تُمنح الأذونات لمن هم خارج الفصول: المتعلمون المستقلون، وأولياء الأمور، ومن يحتاج صفًا إضافيًا.": "Titles are open to all; content opens only with permission. Teachers open lessons for their classes from My classes; here you grant access to people outside classes: independent learners, parents and anyone needing an extra grade.",
+    "هنا تفتح الدروس لمن هم خارج الفصول، مثل أولياء الأمور والمتعلمين المستقلين.": "Open lessons here for people outside classes, such as parents and independent learners.",
     "تُحتسب المهام تلقائيًا: فتح الدرس، وبطاقة الخروج، واللعبة، والتسميع، والإجابة المكتوبة بعد تاريخ الواجب. والنجوم والملاحظة تصل للطالب وولي أمره.": "Tasks are tracked automatically: opening the lesson, the exit ticket, the game, the recitation and the written answer after the homework date. Stars and notes reach the student and parent.",
     "التقييم المستمر (100) وزنه 20%، واختبار نهاية الفصل (100) وزنه 10%. الدرجة النهائية للفصل من 100، ويُحسب المستوى والتقدم تلقائيًا. تستطيع لصق عمود كامل من Excel في أي خانة.": "Continuous assessment (100) weighs 20% and the end-of-term test (100) weighs 10%. The term mark is out of 100; level and progress are calculated automatically. You can paste a whole column from Excel into any cell.",
     "لاستفسار، أو اقتراح، أو طلب ضم مدرستك إلى": "For a question, a suggestion, or to bring your school to",
@@ -11112,7 +11112,7 @@ window.HiraArcade = (function () {
   async function pageReadBench() {
     loading(); state.pageSubject = "arabic"; setTheme();
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=arabic">اللغة العربية</a> / 📏 قياس القراءة</div>
-      <h1>📏 قِياسُ الْقِراءَةِ</h1><p class="muted">ثلاث مرات في السنة (البداية والمنتصف والنهاية) يقرأ الطالب النص نفسه بصوت مسموع ويُسجَّل صوته، ثم يجيب عن أسئلته؛ فيقيس المعلم من التسجيل الكلماتِ الصحيحة في الدقيقة، ويظهر نموّ الطالب خلال السنة.</p></div></section>`;
+      <h1>📏 قِياسُ الْقِراءَةِ</h1><p class="muted">ثلاث مرات في السنة يقرأ الطالب النص نفسه بصوته، فنرى كيف تتحسّن قراءته.</p></div></section>`;
     if (!state.session) { h(head + `<section class="wrap panel"><div class="form-card empty"><strong>سجّل الدخول لتبدأ القياس</strong></div></section>`); return; }
     h(head + `<section class="wrap panel" id="rbBox"><div class="loading">جارٍ التحميل…</div></section>`);
     const box = document.getElementById("rbBox");
@@ -11347,7 +11347,7 @@ window.HiraArcade = (function () {
   async function pageReadLog() {
     loading(); state.pageSubject = "arabic"; setTheme();
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=arabic">اللغة العربية</a> / 📚 سجل القراءة الحرة</div>
-      <h1>📚 سِجِلُّ الْقِراءَةِ الْحُرَّةِ</h1><p class="muted">اقرأ كتبًا من اختيارك خارج المنصة، ولخّص كل كتاب هنا، فيعتمده معلمك. على نظام «تحدي القراءة العربي»: خمسة جوازات، في كل جواز عشرة كتب، فالمجموع 50 كتابًا في السنة.</p></div></section>`;
+      <h1>📚 سِجِلُّ الْقِراءَةِ الْحُرَّةِ</h1><p class="muted">اقرأ كتبًا تختارها أنت، ولخّص كل كتاب هنا، ويعتمده معلمك. هدفك 50 كتابًا في السنة، في خمسة جوازات.</p></div></section>`;
     if (!state.session) { h(head + `<section class="wrap panel"><div class="form-card empty"><strong>سجّل الدخول بحساب الطالب لتبدأ سجلّ قراءتك</strong></div></section>`); return; }
     h(head + `<section class="wrap panel" id="rlogBox"><div class="loading">جارٍ التحميل…</div></section>`);
     const box = document.getElementById("rlogBox");
@@ -12052,7 +12052,7 @@ window.HiraArcade = (function () {
         <div class="wr-rev" id="rv-${t.id}"></div></div>`; };
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / <a href="#/class/${cid}">${esc(D.cls.name)}</a> / 📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}</div>
       <h1>📝 ${CT("الكتابة الأسبوعية", "Weekly writing")}: ${esc(D.cls.name)}</h1>
-      <p class="muted">${CT("ضع مهمة الأسبوع بمعايير نجاح واضحة؛ يكتب الطلاب في البيت ويقيّمون أنفسهم، ويقرأ أولياء الأمور ويشجّعون، ثم تقيّم كل معيار بضغطة وتطلب التحسين عند الحاجة.", "Set the week's task with clear success criteria. Students write at home and self-assess, parents read and encourage, and you mark each criterion with one tap.")}</p></div></section>
+      <p class="muted">${CT("ضع موضوع الأسبوع، يكتب الطلاب في البيت، ثم تقيّم كتاباتهم.", "Set the week's topic, students write at home, then you mark their work.")}</p></div></section>
       <section class="section" style="padding-top:16px"><div class="wrap sp-main">
       <div class="wkp-card"><h2>${ed ? "✎ " + CT("تعديل المهمة", "Edit task") : "➕ " + CT("مهمة جديدة", "New task")}</h2>
         <div class="sp-form"><label>${CT("الأسبوع", "Week")}<select id="wW">${[...new Set([cur, nxt, ...(ed ? [ed.week] : [])])].map((w) => `<option value="${w}" ${(ed ? ed.week : cur) === w ? "selected" : ""}>${w === cur ? CT("هذا الأسبوع", "This week") : w === nxt ? CT("الأسبوع القادم", "Next week") : ""} · ${esc(spWeekLbl(w))}</option>`).join("")}</select></label>
@@ -12505,7 +12505,7 @@ window.HiraArcade = (function () {
     if (error || !R) { h(`<div class="wrap"><div class="form-card empty">${CT("لا يمكن فتح هذه الصفحة.", "This page cannot be opened.")}</div></div>`); return; }
     const can = R.role === "self" || R.role === "parent", W = R.words || [], B = R.boxes || {}, due = W.filter((w) => w.box < 6 && w.due <= R.today);
     const head = `<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية", "Home")}</a> / ${CT("اللغة العربية", "Arabic")} / 🧠 ${CT("كلماتي", "My words")}</div>
-      <h1>🧠 ${CT("كلماتي", "My words")}</h1><p class="muted">${CT("كل كلمة أخطأت فيها في الإملاء تأتي إلى هنا، وتضيف أنت كلمات جديدة من قراءتك. تعود كل كلمة في موعدها: بعد يوم، ثم 3 أيام، ثم أسبوع، ثم أسبوعين، ثم شهر، حتى تتقنها.", "Words you misspell come here, and you add new words from your reading. Each comes back on schedule until you master it.")}</p></div></section>`;
+      <h1>🧠 ${CT("كلماتي", "My words")}</h1><p class="muted">${CT("الكلمات التي تخطئ فيها تأتي إلى هنا، وتعود إليك من وقت لآخر حتى تتقنها.", "Words you get wrong come here, and keep coming back until you know them.")}</p></div></section>`;
     if (!R.sub) { h(head + `<section class="section" style="padding-top:16px"><div class="wrap"><div class="wkp-card hp-gold rd-lock"><h2>🔒 ${CT("«كلماتي» ضمن اشتراك حراء في العربية", "Part of the Arabic subscription")}</h2>
       <p>${W.length ? CT(`في معجمك ${rdCnt(W.length, ["كلمة واحدة", "كلمتان", "كلمات", "كلمة", "word", "words"])} تنتظر المراجعة.`, `${W.length} word(s) waiting.`) : ""} ${CT("مراجعة ذكية لكلمات الإملاء الصعبة والمفردات الجديدة، كل كلمة في موعدها حتى تثبت في الذاكرة.", "Smart review of tricky spellings and new vocabulary.")}</p><div class="hp-acts">${arSubLink(sid, R.role === "parent" ? "parent" : "self")}</div></div></div></section>`); return; }
     h(head + `<section class="section" style="padding-top:16px"><div class="wrap sp-main"><div id="spStage"></div>
@@ -12737,7 +12737,7 @@ window.HiraArcade = (function () {
     const weakCls = C.map((c) => [c, stats(sOf((s) => s.class_id === c.id))]).filter(([, st]) => st.n && st.att < 50).map(([c, st]) => `${c.name}: ${st.att}%`);
     const thead = `<thead><tr><th>الفئة</th><th>عدد الطلاب</th><th>التحصيل<br><small>نسبة من بلغوا ${EXP}% فأكثر</small></th><th>التقدّم<br><small>نسبة من تحسّنوا ${GAIN} نقاط فأكثر</small></th><th>متوسط آخر نتيجة</th><th>المعيارية<br><small>بداية → منتصف → نهاية</small></th></tr></thead>`;
     h(`<section class="page-head"><div class="wrap"><h1>📊 تقرير التفتيش · ${esc(hubName(subj))}</h1>${hubTabs("inspection", subj)}
-      <p class="muted">مؤشرات استرشادية مبنية على نتائج الاختبارات التشخيصية والبعدية والمعيارية في حراء، مرتّبة على محاور معيار الأداء الأول (التحصيل والتقدّم). التقديرات تقريبية للتخطيط الداخلي، وليست أحكامًا رسمية لجهة التفتيش.</p>
+      <p class="muted">صورة تقريبية عن تحصيل الطلاب وتقدّمهم من نتائج اختباراتهم في حراء، للتخطيط داخل المدرسة، لا حكمًا رسميًّا.</p>
       <button class="btn btn-small" onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></section>
       <section class="section"><div class="wrap">
       ${!ids.length ? `<div class="empty"><strong>لا فصول أو طلاب بعد في هذه المادة</strong>أنشئ الفصول وأضف الطلاب، ثم يُبنى التقرير تلقائيًّا من نتائجهم.</div>` : `
@@ -12780,7 +12780,7 @@ async function pageArMocks(params) {
     let idx = []; try { idx = await (await fetch(new URL("resources/mocks/index.json", location.href.split("#")[0]).href, { cache: "no-cache" })).json(); } catch (e) {}
     const L = idx.filter((x) => x.qual === q);
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=arabic">اللغة العربية</a></div><h1>📝 امتحانات تجريبية · ${q === "igcse" ? "International GCSE (4AA1)" : q === "alevel" ? "A Level (9AA0)" : "GCSE (1AA0)"}</h1>
-      <p class="muted">امتحانات أصلية من تأليف حراء بشكل امتحانات Pearson نفسه: الأسئلة والدرجات والزمن ومعايير التصحيح. يجيب الطالب ويحصل فورًا على درجة تقديرية وملاحظات، ويراجع المعلم الأسئلة المقالية.</p></div></section>
+      <p class="muted">امتحانات بشكل امتحان Pearson. أجب، وخذ درجتك فورًا، ويراجع معلمك الأسئلة المقالية.</p></div></section>
       <section class="section"><div class="wrap"><div class="card-grid">${L.length ? L.map((x) => `<a class="card" href="#/ar-mock/${x.id}" style="padding:18px;text-decoration:none"><h3 style="margin:0 0 6px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.sub)}</p></a>`).join("") : `<div class="empty">قريبًا.</div>`}</div></div></section>`);
   }
   async function pageArMock(id) {
@@ -12898,7 +12898,7 @@ async function pageArMocks(params) {
         ["الكتابة والترجمة إلى العربية", "غطِّ كل النقاط ← استخدم الأزمنة الثلاثة ← رأي مبرّر ← أدوات ربط ← في الترجمة: لا / لم / لن والمطابقة.", "«أنا أذهب أمس.»", "«ذهبتُ أمس إلى السوق، وسأعود غدًا لأنّ الأسعار مناسبة.»"]] } };
   async function pageArGuide(q) {
     setNav("grades"); const G = MK_GUIDE[q] || MK_GUIDE.igcse;
-    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(() => { try { return localStorage.getItem("hiraa.mockBack") || "#/grades?subject=arabic"; } catch (e) { return "#/grades?subject=arabic"; } })()}">رجوع إلى القسم</a></div><h1>🧭 ${esc(G.title)}</h1><p>${G.facts.map((f) => `<span class="pill" style="margin:3px">${esc(f)}</span>`).join("")}</p></div></section>
+    h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(() => { try { return localStorage.getItem("hiraa.mockBack") || "#/grades?subject=arabic"; } catch (e) { return "#/grades?subject=arabic"; } })()}">رجوع إلى القسم</a></div><h1>🧭 ${esc(G.title)}</h1></div></section>
       <section class="section"><div class="wrap" style="max-width:960px;margin-inline:auto">${G.items.map(([t, f, w, s]) => `<article class="form-card" style="max-width:none;margin:14px 0"><h3 style="margin-top:0">${esc(t)}</h3><p><b>🧩 الطريقة:</b> ${esc(f)}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:#FDECEA;border-radius:12px;padding:10px"><b>✗ إجابة ضعيفة</b><p style="margin:6px 0 0">${esc(w)}</p></div><div style="background:#E7F6EC;border-radius:12px;padding:10px"><b>✓ إجابة قوية</b><p style="margin:6px 0 0">${esc(s)}</p></div></div></article>`).join("")}</div></section>`);
   }
@@ -13577,7 +13577,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
         <h1>لمعلمك <em class="hl hl-a">وقتٌ أكثر</em>، ولك <em class="hl hl-b">درجةٌ أعلى</em>، ولأهلك <em class="hl hl-c">طمأنينة</em>.</h1>
         <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>
         <div class="hero2-actions">
-          <a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a>
+          <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>
           <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>
         </div>
       </div>
@@ -13616,20 +13616,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
           <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>
           <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>
         </ol>
-        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a></p>
+        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="stats4" id="homeStats">
-          <div><b data-st="lessons">756</b><span>درسًا جاهزًا</span></div>
-          <div><b data-st="questions">15,000+</b><span>سؤال تدريب واختبار</span></div>
-          <div><b data-st="grades">12</b><span>صفًّا دراسيًّا</span></div>
-          <div><b>2</b><span>مساران: الناطقون وغير الناطقين</span></div>
-        </div>
-      </div>
-    </section>
 
     <section class="section section-alt">
       <div class="wrap">
@@ -13996,15 +13986,9 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <img src="art/brand/hiraa-lockup-light.svg" alt="" class="sc-logo">
       <div><span class="sc-kick2">نظرة عامة</span>
         <h2>منصة واحدة للمعلم والطالب ووليّ الأمر وقائد المدرسة</h2>
-        <p>يجد المعلم حصته جاهزة، ويتدرّب الطالب حتى يتقن، ويرى وليّ الأمر ما تعلّمه ابنه، ويرى قائد المدرسة مستوى كل صف وفصل بالأرقام، على منهج الإمارات نفسه درسًا بدرس.</p></div>
+        <p>المعلم يجد حصته جاهزة، والطالب يتدرّب حتى يتقن، ووليّ الأمر يرى ما تعلّمه ابنه، والإدارة ترى مستوى كل فصل.</p></div>
     </div></section>
 
-    <section class="section sc-nums-sec"><div class="wrap"><div class="sc-nums" id="scStats">
-      <div><b data-st="lessons">756</b><span>درسًا جاهزًا</span></div>
-      <div><b data-st="questions">15,000+</b><span>سؤال تدريب واختبار</span></div>
-      <div><b>12</b><span>صفًّا دراسيًّا</span></div>
-      <div><b>2</b><span>مساران: الناطقون وغير الناطقين</span></div>
-    </div></div></section>
 
     <section class="sc-wheel-sec"><div class="wrap">
       <h2>الدرس في المركز، وحوله كل ما يخدمه</h2>
@@ -14019,7 +14003,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       <div class="sc-year-txt">
         <span class="sc-kick2">عام دراسي موثّق</span>
         <h2>ترى نموّ طلابك من أول العام إلى آخره</h2>
-        <p>ثلاثة اختبارات معيارية في العام، معها التسميع، تعطي كل طالب بصمة تبيّن قوته وأين يحتاج دعمًا، وتعطي كل فصل تقريرًا يقارنه بمتوسط المنصة.</p>
+        <p>ثلاثة اختبارات معيارية في العام تبيّن لكل طالب أين هو قوي، وأين يحتاج إلى دعم.</p>
         <ol class="sc-steps"><li><b>بداية العام</b><span>نقطة الانطلاق</span></li><li><b>منتصف العام</b><span>أين وصلنا؟</span></li><li><b>نهاية العام</b><span>النمو موثّقًا</span></li></ol>
       </div>
       <figure class="hx-shot"><img src="art/home/school.webp" alt="تقرير الفصل" width="1440" height="630" loading="lazy"><figcaption>تقرير الفصل، نموذج ببيانات افتراضية</figcaption></figure>
@@ -14093,7 +14077,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       </div></section>
       <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta">
         <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>
-        <a class="btn btn-dawn" href="#/try">جرّب مجانًا الآن!</a>
+        <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>
       </div></div></section>`);
     const ready = await readyYears(subject);
     document.getElementById("ladder").innerHTML = gradeLadder(ready, subject);
@@ -14235,7 +14219,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     <section class="page-head"><div class="wrap">
       <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a></div>
       <h1>${track === "launch" ? "أبجد" : `<span dir="ltr">Grade ${year}</span>`} · ${SUBJECTS[subject].name}</h1>
-      <p class="muted">${track === "launch" ? "مسار الانطلاقة للمتعلّمين اليافعين المبتدئين في العربية · لجميع الصفوف" : `الصف ${ORD_GRADE[year] || year}`}${track !== "launch" && outcomes.length && !QUAL_TRACKS.includes(track) ? ` · ${outcomes.length} ناتج تعلم من الإطار الوطني` : track === "igcse" ? ` · <span dir="ltr">Pearson Edexcel International GCSE Arabic (4AA1)</span>` : track === "gcse" ? ` · <span dir="ltr">Pearson Edexcel GCSE Arabic (1AA0)</span>` : track === "alevel" ? ` · <span dir="ltr">Pearson Edexcel A Level Arabic (9AA0)</span>` : ""}</p>
+      <p class="muted">${track === "launch" ? "مسار الانطلاقة للمتعلّمين اليافعين المبتدئين في العربية · لجميع الصفوف" : `الصف ${ORD_GRADE[year] || year}`}${track === "igcse" ? ` · <span dir="ltr">Pearson Edexcel International GCSE Arabic (4AA1)</span>` : track === "gcse" ? ` · <span dir="ltr">Pearson Edexcel GCSE Arabic (1AA0)</span>` : track === "alevel" ? ` · <span dir="ltr">Pearson Edexcel A Level Arabic (9AA0)</span>` : ""}</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="المسار">
           <a href="${testsView ? `#/year/${navYear}?subject=${subject}&track=native&term=tests` : href(term, "native")}" aria-current="${track === "native"}">${TRACKS.native}</a>
@@ -18542,7 +18526,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     };
     const nowTerm = typeof bookTermNow === "function" ? bookTermNow() : 1;
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${CT("صفحتي", "My page")}</a></div><h1>📝 ${CT("اختباراتي", "My tests")}</h1>${hubTabs("my-tests", subj)}
-        <p class="muted">${CT("كل اختباراتك في مكان واحد: التشخيصي في بداية الفصل، وتدريبات واختبارات الوحدات، واختبارات معلمك، والبعدي في نهاية الفصل، والمعيارية، والاختبار التجريبي النهائي.", "All your tests in one place: diagnostic, unit practice and tests, your teacher's tests, post-tests, benchmarks and the final mock exam.")}</p></div></section>
+        <p class="muted">${CT("هنا تجد كل اختباراتك.", "All your tests are here.")}</p></div></section>
       <section class="section" style="padding-top:22px"><div class="wrap">${testsTabs("mine")}
         <div class="mt-stats"><div><b>${doneList.length}</b><span>${CT("اختبارًا أنجزته", "tests done")}</span></div><div><b>${avg == null ? "—" : avg + "%"}</b><span>${CT("متوسط درجاتي", "my average")}</span></div><div><b>Grade ${g}</b><span>${tr === "non_native" ? CT("غير الناطقين", "Non-Arabic speakers") : CT("الناطقون", "Arabic speakers")}</span></div></div>
         <div class="mt-big"><a class="mt-feat prep" href="#/prep"><span>🎯</span><div><strong>${CT("الاختبار التجريبي النهائي", "Final mock exam")}</strong><small>${CT("اختبار شامل يعطيك درجتك المتوقعة وخطة مراجعة", "A full exam with your predicted grade and a revision plan")}</small></div></a>
@@ -18754,7 +18738,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const topics = Object.keys(SET).sort().filter((n) => !tf || n === tf);
     const PL = { a: "(a) Identify / Give", b: "(b) Describe", c: "(c) Explain", d: "(d) Assess" };
     h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>🗂️ Past questions by topic</h1>
-        <p class="muted">Every question from the Pearson 4IS1 papers of June 2021–2025, sorted by specification topic, with what the examiners' reports said where available. Use them for retrieval practice, homework or timed writing.</p>
+        <p class="muted">Real exam questions from past papers, sorted by topic, with tips from the examiners.</p>
         <div class="mt-tabs"><a class="btn btn-ghost btn-small" ${!pf ? 'style="background:var(--hira);color:#fff"' : ""} href="#/igcse-questions${tf ? "?t=" + tf : ""}">All parts</a>${Object.entries(PL).map(([k, t]) => `<a class="btn btn-ghost btn-small" ${pf === k ? 'style="background:var(--hira);color:#fff"' : ""} href="#/igcse-questions?p=${k}${tf ? "&t=" + tf : ""}">${t}</a>`).join("")}</div>
         <div class="field" style="max-width:420px"><select id="igQT"><option value="">All 27 topics</option>${Object.keys(SET).sort().map((n) => `<option value="${n}" ${n === tf ? "selected" : ""}>${n} ${esc(SET[n].t)}</option>`).join("")}</select></div></div></section>
       <section class="section" dir="ltr" style="padding-top:14px"><div class="wrap ig-pqb">${topics.map((n) => { const L = Q.filter((q) => q.t === n && (!pf || q.p === pf)).sort((a, b) => a.p.localeCompare(b.p) || b.y.localeCompare(a.y)); if (!L.length) return "";
@@ -18776,7 +18760,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const tabs = `<div class="mt-tabs">${[["read", "📖 Read the passages"], ["cloze", "🧩 Complete the phrase"], ["topic", "🎯 Which topic?"]].map(([k, t]) => `<a class="btn btn-ghost btn-small" ${k === mode ? 'style="background:var(--hira);color:#fff"' : ""} href="#/igcse-passages?m=${k}${sec ? "&s=" + sec : ""}">${t}</a>`).join("")}</div>
       <div class="mt-tabs">${[["", "All sections"], ["A", "Section A"], ["B", "Section B"], ["C", "Section C"]].map(([k, t]) => `<a class="btn btn-ghost btn-small" ${sec === k ? 'style="background:var(--dawn);color:#fff"' : ""} href="#/igcse-passages?m=${mode}${k ? "&s=" + k : ""}">${t}</a>`).join("")}</div>`;
     const head = `<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>📜 Set-passage trainer</h1>
-      <p class="muted">Every (d) question prints a set passage, and examiners cap answers that do not use it at Level 2. Learn the key phrases of all 27 passages, in the exact English wording of the Pearson specification, so you can quote them.</p>${tabs}</div></section>`;
+      <p class="muted">Learn the key phrases from each set passage so you can quote them in your 12-mark answers.</p>${tabs}</div></section>`;
     if (mode === "read") {
       const hl = (t, ks) => { let s = esc(t); ks.forEach((k) => { s = s.split(esc(k)).join(`<mark>${esc(k)}</mark>`); }); return s; };
       h(head + `<section class="section" dir="ltr" style="padding-top:14px"><div class="wrap ig-sets">${inSec.map((n) => { const x = SET[n];
@@ -18888,7 +18872,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       document.getElementById("igKnow").onclick = () => { known++; i++; draw(); };
       document.getElementById("igAgain").onclick = () => { again.push(t); i++; draw(); };
     };
-    h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>🃏 Key-term flashcards</h1><p class="muted">Recall questions (Identify / What is…) test these terms. Cards you mark 'Again' come back until you know them.</p>
+    h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>🃏 Key-term flashcards</h1><p class="muted">The key words you need for the exam. Cards you get wrong keep coming back until you know them.</p>
       <div class="mt-tabs">${[["", "All"], ["A", "Section A"], ["B", "Section B"], ["C", "Section C"]].map(([k, t]) => `<a class="btn btn-ghost btn-small" ${(sec || "") === k ? 'style="background:var(--hira);color:#fff"' : ""} href="#/igcse-cards${k ? "?s=" + k : ""}">${t}</a>`).join("")}</div></div></section>
       <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap" style="max-width:560px"><div id="igCard"></div></div></section>`);
     draw();
@@ -18917,7 +18901,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
   function pageIgcseGuide() {
     setNav("grades");
     h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>🧭 How to answer each question type</h1>
-        <p class="muted">Every question in the paper follows the same pattern: (a) recall, (b) describe, (c) explain (6), (d) assess (12). Learn the formula for each — with a weak and a strong example.</p></div></section>
+        <p class="muted">Each question type has its own way to answer. See how, with a weak and a strong example.</p></div></section>
       <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap" style="max-width:900px;margin-inline:auto">
         <div class="ig-peel"><b>The 12-mark formula:</b> <span>✅ Agree + reason</span><span>📖 Passage</span><span>❌ However…</span><span>👥 Other views</span><span>⚖️ Conclusion</span></div>
         ${IG_GUIDE.map((g) => `<article class="ig-q"><header><span class="ig-qn">${g.ao}</span><b>${esc(g.k)}</b></header>
@@ -18938,11 +18922,10 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const sec = (t, name, icon) => `<div class="ig-sec s${t}"><h3>${icon} ${name}</h3><div class="ig-topics">${(L || []).filter((l) => l.units && l.units.term === t).map((l) => { const m = String(l.title_en || "").match(/^(\d\.\d)\s+(.*)$/);
       return `<a class="ig-topic" href="#/lesson/${esc(l.code)}"><span class="ig-tn">${esc(m ? m[1] : "")}</span><span class="ig-tt">${esc(m ? m[2] : l.title_en)}</span><span class="ig-ta">›</span></a>`; }).join("")}</div></div>`;
     h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=islamic">التربية الإسلامية</a></div><span class="ig-badge">Pearson Edexcel International GCSE · 4IS1</span><h1>IGCSE Islamic Studies</h1>
-        <p class="muted">The full course in English: every topic with a detailed explanation, set passages with recitation, teacher slides, worksheets, group tasks, exit tickets — and exam-style mock papers marked instantly with feedback.</p>
-        <div class="ig-facts"><span>📝 One paper · 2h 30m</span><span>🎯 90 marks · 4 questions</span><span>⚖️ AO1 33% · AO2 40% · AO3 27%</span></div></div></section>
+        <p class="muted">Every topic of the course, explained simply, with mock papers to practise before the real exam.</p></div></section>
       <section class="section" dir="ltr" style="padding-top:22px"><div class="wrap">
-        <div class="ig-tools"><a href="#/igcse-guide"><span>🧭</span><b>How to answer</b><small>Formula + weak/strong examples for every question type</small></a><a href="#/igcse-cards"><span>🃏</span><b>Flashcards</b><small>${IG_TERMS.length} key terms</small></a><a href="#/igcse-passages"><span>📜</span><b>Set-passage trainer</b><small>The 27 passages in Pearson's wording · key phrases · quizzes</small></a><a href="#/igcse-questions"><span>🗂️</span><b>Past questions by topic</b><small>Real 4IS1 questions 2021–2025 with examiners' notes</small></a>${[1, 2, 3].map((n) => `<a href="#/igcse-unit/${n}"><span>${["🌙", "📖", "🕌"][n - 1]}</span><b>Section ${"ABC"[n - 1]} review</b><small>Summary · review quiz · exam practice</small></a>`).join("")}</div>
-        <h2>🧪 Mock papers</h2><p class="muted">Answer online in exam style: a recall question, a short answer, a 6-mark 'explain' and a 12-mark 'assess' with the set passage, in the same format as the Pearson paper. Parts (a) and (b) are marked instantly; for (c) and (d) you get an indicative mark, mark yourself against the levels, and your teacher confirms the final mark.</p>
+        <div class="ig-tools"><a href="#/igcse-guide"><span>🧭</span><b>How to answer</b><small>Weak and strong answers side by side</small></a><a href="#/igcse-cards"><span>🃏</span><b>Flashcards</b><small>${IG_TERMS.length} key terms</small></a><a href="#/igcse-passages"><span>📜</span><b>Set-passage trainer</b><small>Key phrases and quick quizzes</small></a><a href="#/igcse-questions"><span>🗂️</span><b>Past questions by topic</b><small>Real exam questions with examiners' tips</small></a>${[1, 2, 3].map((n) => `<a href="#/igcse-unit/${n}"><span>${["🌙", "📖", "🕌"][n - 1]}</span><b>Section ${"ABC"[n - 1]} review</b><small>Summary · review quiz · exam practice</small></a>`).join("")}</div>
+        <h2>🧪 Mock papers</h2><p class="muted">Sit a full paper online. Parts (a) and (b) are marked straight away; for (c) and (d) you mark yourself, then your teacher confirms.</p>
         <div class="ig-papers"><a class="ig-paper gen" href="#/igcse-paper/G${Date.now() % 100000}"><b>🎲 New mixed paper</b><small>A fresh full paper built from ${igPool().length} exam-style questions covering all 27 topics</small><span class="btn btn-dawn btn-small">Generate</span></a>${IG_PAPERS.map((p) => `<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${p.title}</b><small>${p.qs.map((q) => q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id) != null ? `<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGrade(best(p.id))}</span>` : `<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>
         ${isStaff() ? `<div class="ig-staff"><a class="btn btn-dawn" href="#/igcse-mark">✅ Mark students' mock papers</a><small class="muted">Confirm the final (c) and (d) marks and give feedback.</small></div>` : ""}
         ${mine.length ? `<h2 style="margin-top:28px">📋 My attempts</h2><div class="rb-wrap"><table class="manage-table"><thead><tr><th>Paper</th><th>Date</th><th>Mark</th><th>Status</th><th></th></tr></thead><tbody>${mine.slice(0, 12).map((x) => `<tr><td>${esc((igGetPaper(x.paper) || {}).title || x.paper)}</td><td>${igDate(x.created_at)}</td><td>${score(x)}/${x.max}</td><td>${igStatus(x)}</td><td><a class="btn btn-ghost btn-small" href="#/igcse-attempt/${x.id}">Open</a></td></tr>`).join("")}</tbody></table></div>` : ""}
@@ -18984,7 +18967,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const { data: rows, error } = await sb.from("igcse_attempts").select("id, paper, answers, marks, total, max, self_marks, teacher, teacher_total, status, created_at, profiles(full_name_ar, year_group)").order("created_at", { ascending: false }).limit(300);
     const L = rows || [], name = (r) => (r.profiles && r.profiles.full_name_ar) || "—";
     h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>✅ Mark students' mock papers</h1>
-        <p class="muted">Parts (a) and (b) are pre-marked against the mark-scheme points. For (c) and (d) you see the indicative mark and the student's own mark: confirm or change them using the levels, add feedback, and save. The student then sees your final mark.</p></div></section>
+        <p class="muted">Parts (a) and (b) are already marked. For (c) and (d), check the student's own mark, change it if needed, add a comment and save.</p></div></section>
       <section class="section" dir="ltr" style="padding-top:12px"><div class="wrap">${error ? `<div class="empty">${esc(error.message)}</div>` : L.length ? `<div class="rb-wrap"><table class="manage-table"><thead><tr><th>Student</th><th>Paper</th><th>Date</th><th>Indicative</th><th>Status</th><th></th></tr></thead><tbody>
         ${L.map((r) => `<tr><td>${esc(name(r))} <small class="muted">${r.profiles && r.profiles.year_group ? "Y" + r.profiles.year_group : ""}</small></td><td>${esc((igGetPaper(r.paper) || {}).title || r.paper)}</td><td>${igDate(r.created_at)}</td><td>${r.total}/${r.max}</td><td>${igStatus(r)}</td><td><button class="btn btn-primary btn-small" data-mk="${r.id}">${r.status === "marked" ? "Review" : "Mark"}</button></td></tr>`).join("")}</tbody></table></div>`
         : `<div class="empty"><strong>No mock papers submitted yet.</strong></div>`}</div></section>`);
@@ -22745,7 +22728,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     let W = {};
     if (state.session && isStudent()) { const { data } = await sb.from("enrich_work").select("unit_key, status, missions, check_score, check_max, teacher").eq("student_id", state.session.user.id); (data || []).forEach((w) => { W[w.unit_key] = w; }); }
     h(`<section class="page-head enr-head"><div class="wrap"><h1>🌟 ${ET("المنهج الإثرائي", "Enrichment curriculum")}</h1>${hubTabs("enrich", subj)}
-        <p class="muted">${ET("وحدة إثرائية لكل فصل دراسي في كل مرحلة، تنطلق من سؤال كبير، وتمرّ بمهام استكشافية، وتنتهي بمنتج حقيقي يُقيَّم بسلّم متدرّج. مفتوح لجميع الطلاب.", "One enrichment unit per term for each stage: a big question, discovery missions and a real product assessed with a rubric. Open to all students.")}</p>
+        <p class="muted">${ET("في كل فصل دراسي وحدة تبدأ بسؤال كبير، وتنتهي بعمل يصنعه الطالب بنفسه.", "Each term, a unit that starts with a big question and ends with something the student makes.")}</p>
         <div class="enr-how"><span>❓ ${ET("سؤال كبير", "Big question")}</span><span>🧭 ${ET("4 مهام", "4 missions")}</span><span>✅ ${ET("فحص معرفي", "Knowledge check")}</span><span>🏆 ${ET("منتج نهائي", "Final product")}</span><span>📊 ${ET("تقييم بسلّم", "Rubric assessment")}</span></div>
         <div class="mt-tabs">${[1, 2, 3].map((n) => `<a class="btn btn-small ${n === st ? "btn-primary" : "btn-ghost"}" href="#/enrich?s=${n}">${enrEN() ? "Stage " + n : ENR_STAGES[n][0]} · ${enrEN() ? "Grades " + ENR_STAGES[n][2] + "–" + ENR_STAGES[n][3] : ENR_STAGES[n][1]}</a>`).join("")}</div></div></section>
       <section class="section" style="padding-top:20px"><div class="wrap"><div class="enr-grid">
@@ -26574,7 +26557,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
       const gF = +(params.get("g") || 0); if (gF) cls = cls.filter((c) => c.year_group === gF);
       const GR = []; cls.forEach((c) => { const k = c.year_group + "|" + c.track; if (!GR.some((g) => g.k === k)) GR.push({ k, g: c.year_group, tr: c.track, cls: cls.filter((x) => x.year_group === c.year_group && x.track === c.track) }); });
       h(`<section class="page-head"><div class="wrap"><h1>📚 ${CT("كتاب الفصل", "Term book")}</h1>
-        <p class="muted">${CT("رشّح لكل صف كتابًا في كل فصل دراسي، يقرؤه طلاب كل فصوله حتى نهاية الفصل الدراسي. يكتب الطالب ما تعلّمه ويجيب عن أسئلة صح وخطأ تُصحَّح تلقائيًّا، ثم تعتمد أنت ✓ أو ✗.", "Recommend a book for each grade every term, read by all its classes by the end of term. Students write what they learned and answer auto-marked true/false questions; then you confirm ✓ or ✗.")}</p>
+        <p class="muted">${CT("اختر كتابًا لكل صف في الفصل الدراسي. يقرؤه الطلاب، ويكتبون ما تعلّموه، وتعتمده أنت.", "Pick a book for each grade this term. Students read it, write what they learned, and you approve it.")}</p>
         <div class="bk-terms">${[1, 2, 3].map((t) => `<span class="${bookTermNow() === t ? "on" : ""}">${CT("الفصل", "Term")} ${t}: ${CT("ينتهي", "ends")} ${termEndLbl(t)}</span>`).join("")}</div></div></section>
         <section class="section"><div class="wrap">${GR.length ? GR.map((G) => { const ids = G.cls.map((c) => c.id), B = (books || []).filter((b) => ids.includes(b.class_id));
           const groups = []; B.forEach((b) => { const k = b.group_id || b.id; let x = groups.find((y) => y.k === k); if (!x) groups.push(x = { k, b, rows: [] }); x.rows.push(b); });
@@ -26784,7 +26767,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const { data: pp } = last ? await sb.from("prep_plans").select("days").eq("run_id", last.id).maybeSingle() : { data: null };
     const plan = (pp && pp.days) || (() => { try { return JSON.parse(localStorage.getItem("hiraa.prep." + (last ? last.id : "")) || "null"); } catch (e) { return null; } })();
     h(`<section class="page-head prep-head"><div class="wrap">${isStudent() ? testsTabs("prep") : ""}<h1>🎯 ${T2("استعد للامتحان واعرف درجتك", "Prepare for your exam and know your grade")}</h1>
-      <p class="muted">${T2("اختبار تجريبي يحاكي امتحان نهاية الفصل، تخرج منه بدرجتك المتوقعة والدروس التي لو راجعتها ترتفع درجتك، وخطة مراجعة لأسبوع مبنية على أخطائك أنت.", "A mock exam like your end-of-term exam: get your predicted grade, the lessons that would raise it, and a one-week revision plan built on your own mistakes.")}</p>
+      <p class="muted">${T2("اختبار يشبه امتحان نهاية الفصل. ستعرف درجتك المتوقعة، وما الذي تراجعه لترفعها.", "A practice exam like the real one. See your likely grade and what to revise to raise it.")}</p>
       <div class="seg prep-terms">${[1, 2, 3].map((t) => `<a href="#/prep?term=${t}" class="${t === term ? "on" : ""}">${T2("الفصل", "Term")} ${t}</a>`).join("")}</div></div></section>
       <section class="section"><div class="wrap" style="max-width:860px">
         <div class="prep-start"><div><b>${N} ${T2("سؤالًا", "questions")}</b><span>${Math.round(N * 1.2)} ${T2("دقيقة", "min")}</span></div><div><b dir="ltr">Grade ${g}</b><span>${T2("الفصل الدراسي", "Term")} ${term}</span></div>
@@ -27839,7 +27822,7 @@ const TRACKS = { native: "الناطقون بالعربية", non_native: "غي�
     const { data: T } = await sb.from("assessments").select("id, title_ar, year_group, track, created_at, due_at, time_limit_min, assessment_questions(count), class_assessments(class_id, classes(name))").eq("kind", "teacher_test").eq("subject_id", sid).eq("created_by", state.session.user.id).order("created_at", { ascending: false });
     const ids = (T || []).map((t) => t.id);
     const { data: att } = ids.length ? await sb.from("attempts").select("assessment_id, score, max_score").in("assessment_id", ids).not("submitted_at", "is", null) : { data: [] };
-    h(`<section class="page-head"><div class="wrap"><h1>📝 ${CT("اختباراتي", "My tests")}</h1>${hubTabs("tests", subj)}<p class="muted">${CT("ابنِ اختبارك من بنك أسئلة حراء أو اكتب أسئلتك، وأسنده لفصولك، ويُصحَّح تلقائيًّا مع تحليل لكل سؤال، ونسخة ورقية بنموذجين للطباعة.", "Build a test from the Hiraa bank or your own questions, assign it to classes, get auto-marking with item analysis, and print A/B paper versions.")}</p>
+    h(`<section class="page-head"><div class="wrap"><h1>📝 ${CT("اختباراتي", "My tests")}</h1>${hubTabs("tests", subj)}<p class="muted">${CT("ابنِ اختبارًا من بنك الأسئلة أو من أسئلتك، وأرسله لفصولك، ويُصحَّح وحده.", "Build a test from the question bank or your own questions, send it to your classes, and it marks itself.")}</p>
       <a class="btn btn-dawn" href="#/tests/new">＋ ${CT("اختبار جديد", "New test")}</a></div></section>
       <section class="section"><div class="wrap">${(T || []).length ? `<div class="bk-grid">${T.map((t) => { const A = (att || []).filter((x) => x.assessment_id === t.id), avg = A.length ? Math.round(A.reduce((s, x) => s + x.score / x.max_score, 0) / A.length * 100) : null;
         return `<a class="bk-card tt-card" href="#/tests/${t.id}"><span class="bk-cover ph">📝</span><div><strong>${esc(t.title_ar)}</strong><small dir="ltr" style="text-align:start">Grade ${t.year_group}${t.track === "non_native" ? " · NN" : ""}</small>
@@ -30728,7 +30711,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
   async function pageSeerahPractice(params) {
     setNav("comps");
     h(`<section class="page-head"><div class="wrap"><h1>🎯 ${CT("ساحة التدريب: السيرة النبوية", "Practice arena: the Prophet's Seerah ﷺ")}</h1>
-      <p class="muted">${CT("تدرّب على بنك أسئلة السيرة النبوية كاملًا، فصلًا فصلًا وبمستواك، مع شرح بعد كل إجابة. استعدّ به لمسابقة السيرة ولنادي السيرة.", "Practise the full Seerah question bank chapter by chapter at your level, with an explanation after every answer.")}</p></div></section>
+      <p class="muted">${CT("تدرّب على أسئلة السيرة النبوية فصلًا فصلًا، مع شرح بعد كل إجابة.", "Practise Seerah questions chapter by chapter, with an explanation after every answer.")}</p></div></section>
       <section class="section" style="padding-top:16px"><div class="wrap"><div class="loading">${CT("جارٍ التحميل…", "Loading…")}</div></div></section>`);
     const all = await seerahBank(); const wrap = document.querySelector("#main .section .wrap");
     if (!all.length) { wrap.innerHTML = `<div class="empty">${CT("تعذّر تحميل الأسئلة", "Could not load questions")}</div>`; return; }
@@ -33659,7 +33642,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
       const meta = await benchMeta(id); const les = {}; meta.forEach((r) => { if (r.lesson_code) { const e = (les[r.lesson_code] = les[r.lesson_code] || { t: r.lesson_title_ar, n: 0 }); e.n++; } });
       const dc = {}; meta.forEach((r) => { if (r.domain) dc[r.domain] = (dc[r.domain] || 0) + 1; });
       h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/benchmarks">الاختبارات المعيارية</a></div><h1>🔒 ${esc(a.title_ar || "اختبار معياري")}</h1>
-        <p class="muted">أسئلة المعيار مؤمَّنة: لا يطّلع عليها أحد قبل أن يؤديها الطلاب، وتظهر للمدرسة بعد إغلاق آخر نافذة تُستعمل فيها. هذا ما يجعل نتيجته مستقلة يُعتمد عليها.</p></div></section>
+        <p class="muted">أسئلة هذا الاختبار لا تظهر لأحد قبل أن يؤديه الطلاب، حتى تكون نتيجته عادلة.</p></div></section>
         <section class="section"><div class="wrap"><div class="kpis"><div><b>${meta.length}</b><span>سؤالًا</span></div><div><b>${meta.filter((r) => r.is_anchor).length}</b><span>منها مشتركة بين النوافذ</span></div><div><b>${Object.keys(les).length}</b><span>درسًا يغطيها</span></div></div>
         <h2>المجالات</h2><ul>${Object.keys(dc).map(Number).sort((x, y) => x - y).map((d) => `<li>${esc(domName(d))}: ${dc[d]}</li>`).join("")}</ul>
         <h2>الدروس التي يقيسها</h2><p>${Object.entries(les).map(([c, e]) => `<a href="#/lesson/${esc(c)}">${esc(e.t || c)}</a> (${e.n})`).join(" · ") || "—"}</p></div></section>`);
@@ -33821,7 +33804,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const { data: grants } = tab === "grants" ? await sb.from("access_grants").select("id, user_id, year_group, granted_at, profiles!access_grants_user_id_fkey(full_name_ar, role, school_id)").order("granted_at", { ascending: false }).limit(300) : { data: [] };
     const roleAr = (r) => ({ student: "طالب", parent: "ولي أمر", teacher: "معلم" }[r] || r);
     h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a></div>
-        <h1>أذونات المحتوى</h1><p class="muted">العناوين مفتوحة للجميع، والمحتوى لا يُفتح إلا بإذن. طلاب الفصول يفتح لهم معلمهم الدروس من «فصولي»، وهنا تُمنح الأذونات لمن هم خارج الفصول: المتعلمون المستقلون، وأولياء الأمور، ومن يحتاج صفًا إضافيًا.</p>
+        <h1>أذونات المحتوى</h1><p class="muted">هنا تفتح الدروس لمن هم خارج الفصول، مثل أولياء الأمور والمتعلمين المستقلين.</p>
         <div class="term-tabs">${[["pending", "طلبات بانتظار الموافقة"], ["grants", "الأذونات الممنوحة"]].map(([k, t]) => `<a class="term-tab" style="text-decoration:none" href="#/access?tab=${k}" aria-selected="${tab === k}">${t}</a>`).join("")}</div></div></section>
       <section class="section" style="padding-top:26px"><div class="wrap">
         ${tab === "pending" ? ((reqs || []).length ? `<div class="req-list">${reqs.map((q) => `<div class="req-card" data-req="${q.id}">
@@ -34055,7 +34038,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const head = `<section class="page-head"><div class="wrap">
         <div class="crumbs"><a href="#/teacher">فصولي</a></div>
         <h1>مستويات العربية لغير الناطقين</h1>
-        <p class="muted">وفق إطار وزارة التربية والتعليم: المستوى المتوقع يُحسب من سنوات دراسة الطالب للعربية لا من صفه، ثم يُحدَّد المستوى الفعلي لكل مهارة باختبار القراءة أو بحكم المعلم.</p>
+        <p class="muted">مستوى الطالب يُحسب من سنوات دراسته للعربية، لا من صفه، ثم يؤكده اختبار القراءة أو المعلم.</p>
       </div></section>`;
     if (!classes.length) { h(head + `<div class="wrap"><div class="empty"><strong>لا توجد فصول لغير الناطقين</strong>تظهر هنا فصولك ذات مسار «غير الناطقين».</div></div>`); return; }
     const cls = classes.find((c) => c.id === params.get("class")) || classes[0];
@@ -34137,7 +34120,7 @@ padding:.25em 1.6em;border:1.5px solid #C9A85C;border-radius:999px;background:li
     const byL = {}; (items || []).forEach((it) => { (byL[it.level] = byL[it.level] || []).push(it); });
     if (!items || !items.length) { h('<div class="wrap loading">الاختبار غير متاح حاليًا.</div>'); return; }
     const intro = `<section class="page-head"><div class="wrap"><h1>اختبار تحديد مستوى القراءة</h1>
-      <p class="muted">اقرأ كل نص وأجب عن السؤال. تتغير صعوبة الأسئلة بحسب إجاباتك، ولا تظهر الإجابة الصحيحة؛ المهم أن نعرف مستواك الحقيقي لنعطيك ما يناسبك.</p></div></section>`;
+      <p class="muted">اقرأ كل نص وأجب عن السؤال. لا تقلق، نريد فقط أن نعرف مستواك لنعطيك ما يناسبك.</p></div></section>`;
     const exp = arExp(state.profile && state.profile.year_group, mine && mine.start_year);
     let lvl = Math.min(9, Math.max(1, exp || 3)), best = 0, n = 0;
     const res = {}, used = {}, passed = new Set(), failed = new Set();
