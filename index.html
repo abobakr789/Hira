@@ -4732,6 +4732,23 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 .rd-hard>.muted{width:100%;font-size:.8rem}
 
 
+.rd-pre{text-align:center}
+.rd-pre h3{margin:.2rem 0 .1rem;font-size:1.35rem}
+.rd-pre-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0 1.2rem}
+.rd-pre-w>div{background:#fff;border:2px solid #F0DCC0;border-radius:18px;padding:.7rem .6rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.25rem;box-shadow:0 4px 0 #EFE2CF}
+.rd-pre-w img{width:100%;max-width:170px;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.rd-pre-e{font-size:3.2rem;line-height:1.2}
+.rd-pre-w b{font-size:1.6rem;color:#8a4b1c}
+.rd-pre-w span:not(.rd-pre-e){font-size:.95rem;color:#5d5045}
+.rd-pre-e{display:flex;align-items:center;justify-content:center;width:100%;max-width:170px;aspect-ratio:1;background:#FFF7EC;border-radius:12px;font-size:4.2rem}
+@media (max-width:520px){
+  .rd-pre-w{grid-template-columns:1fr;gap:.55rem}
+  .rd-pre-w>div{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;column-gap:.75rem;text-align:start;align-items:center;padding:.55rem .7rem}
+  .rd-pre-w>div>img,.rd-pre-w>div>.rd-pre-e{grid-row:1 / span 3;width:76px;max-width:76px;font-size:2.4rem}
+  .rd-pre-w b{font-size:1.35rem}
+}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -8403,7 +8420,9 @@ box.querySelector("#rdAgain").onclick=()=>{i=0
 draw()}
 box.querySelector("#rdGoQ").onclick=()=>opt.done()
 box.scrollIntoView({block:"start",behavior:"smooth"})}
-draw()}function rdQuiz(box,R,en,opt){const T2=(a,b)=>en?b:a,bank=(R.questions||[]).map((q,n)=>({...q,n})).filter(q=>q.q&&(q.o||[]).length)
+const pre=opt.pre&&words.length>=2?words.map((w,k)=>({w,k,s:(w[2]?0:10)+k})).sort((a,b)=>a.s-b.s).slice(0,3).map(x=>x.w):[]
+if(pre.length){box.innerHTML=`<div class="rd-book"><div class="rd-page rd-pre rd-turn-fwd" dir="rtl">\n        <h3 dir="${en?"ltr":"rtl"}">👀 ${T2("قَبْلَ أَنْ نَقْرَأَ: ثَلاثُ كَلِماتٍ","Before we read: three words")}</h3>\n        <p class="muted" dir="${en?"ltr":"rtl"}">${T2("تَعَرَّفْ عَلَيْها، سَتَلْقاها في الْقِصَّةِ.","Meet them first — you'll find them in the story.")}</p>\n        <div class="rd-pre-w">${pre.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:`<span class="rd-pre-e" aria-hidden="true">${esc((String(w[1]||"").match(/^[\p{Extended_Pictographic}\uFE0F\u200D]+/u)||["📝"])[0])}</span>`}<b>${esc(w[0])}</b><span>${esc(rdNoEmo(w[1]))}</span>${rdEnOf(R,w)}</div>`).join("")}</div>\n        <div class="rd-nav"><button class="rd-cta" id="rdPreGo">📖 ${T2("هَيّا نَقْرَأُ","Let's read")}</button></div></div></div>`
+box.querySelector("#rdPreGo").onclick=()=>draw()}else draw()}function rdQuiz(box,R,en,opt){const T2=(a,b)=>en?b:a,bank=(R.questions||[]).map((q,n)=>({...q,n})).filter(q=>q.q&&(q.o||[]).length)
 const pick=bank.slice().sort(()=>Math.random()-.5).slice(0,5).map(q=>({...q,ord:q.o.map((x,k)=>k).sort(()=>Math.random()-.5)}))
 const ans=[]
 let i=0
@@ -8528,10 +8547,10 @@ if(ls)ls.onclick=()=>read(0,"listen",!done)
 const qz=box.querySelector("#rdQz")
 if(qz)qz.onclick=quiz}
 const save=(seen,all,s)=>sb.rpc("reader_progress",{p_lesson:l.id,p_seen:seen,p_total:all,p_seconds:s}).then(()=>{})
-const read=(seen,mode,fresh)=>rdBook(box,R,en,{seen,save,back:home,done:quiz,mode,newSticker:!!fresh,lib,lesson:l.id})
+const read=(seen,mode,fresh)=>rdBook(box,R,en,{seen,save,back:home,done:quiz,mode,newSticker:!!fresh,lib,lesson:l.id,pre:u&&u.track==="non_native"&&!seen})
 const quiz=()=>rdQuiz(box,R,en,{submit:true,lesson:l.id,back:home,reread:()=>read(0)})
 home()
-return}const preview=mode=>rdBook(box,R,en,{back:staff,mode:typeof mode==="string"?mode:"",lib,done:()=>rdQuiz(box,R,en,{submit:false,back:staff,reread:preview})})
+return}const preview=mode=>rdBook(box,R,en,{back:staff,mode:typeof mode==="string"?mode:"",lib,pre:u&&u.track==="non_native",done:()=>rdQuiz(box,R,en,{submit:false,back:staff,reread:preview})})
 const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button></div>${isSuper()||isEditor()?`<button class="rd-edit-l" id="rdEd" type="button">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
 coverSnd()
 box.querySelector("#rdPv").onclick=()=>preview("")
