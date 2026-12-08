@@ -11897,7 +11897,53 @@ draw()}document.addEventListener("click",e=>{const b=e.target.closest(".jr-open"
 if(b){openJourney(b.dataset.lid,b.dataset.code)
 return}const r=e.target.closest(".jr-rep-btn")
 if(r)journeyReport(r.dataset.lid,r.dataset.title,r.dataset.yg,r.dataset.tr,r.dataset.sub)})
-window.addEventListener("message",e=>{if(e.data&&e.data.hiraa==="deck-close"){const o=document.getElementById("ieDeckOv")
+const deckPickClass=(cls,title)=>new Promise(res=>{const host=document.getElementById("ieDeckOv")||document.body,m=document.createElement("div")
+m.style.cssText="position:fixed;inset:0;z-index:2147483600;background:rgba(14,22,33,.55);display:flex;align-items:center;justify-content:center;direction:rtl"
+m.innerHTML=`<div class="form-card" style="max-width:420px;width:92%;margin:0"><h3 style="margin:0 0 10px">${esc(title)}</h3><div style="display:flex;flex-direction:column;gap:8px">${cls.map(c=>`<button class="btn btn-ghost" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join("")}</div><button class="btn btn-small" data-c="" style="margin-top:10px">إلغاء</button></div>`
+m.onclick=ev=>{const b=ev.target.closest("[data-c]")
+if(!b&&ev.target!==m)return
+m.remove()
+res(b?b.dataset.c||null:null)}
+host.appendChild(m)})
+window.addEventListener("message",async e=>{const d=e.data||{}
+if(d.hiraa!=="exit-save"&&d.hiraa!=="recite-open")return
+const fr=document.querySelector("#ieDeckOv iframe")
+if(!fr||e.source!==fr.contentWindow)return
+const reply=m=>{try{fr.contentWindow.postMessage(m,"*")}catch(_){}}
+if(!isStaff()||!state.session){if(d.hiraa==="exit-save")reply({hiraa:"exit-saved",ok:false,err:"سجّل الدخول معلمًا"})
+return}const yg=+((String(d.code||"").match(/(?:^|-)Y(\d+)-/)||[])[1]||0)
+const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group)").eq("teacher_id",state.session.user.id)
+let cls=(tc||[]).map(x=>x.classes).filter(Boolean)
+const same=cls.filter(c=>+c.year_group===yg)
+if(same.length)cls=same
+if(!cls.length){if(d.hiraa==="exit-save")reply({hiraa:"exit-saved",ok:false,err:"لا توجد فصول مرتبطة بك"})
+else toast("لا توجد فصول مرتبطة بك")
+return}const cid=await deckPickClass(cls,d.hiraa==="exit-save"?"احفظ نتائج بطاقة الخروج لأي فصل؟":"افتح كشف التسميع لأي فصل؟")
+if(!cid){if(d.hiraa==="exit-save")reply({hiraa:"exit-saved",ok:false,err:"أُلغي الحفظ"})
+return}if(d.hiraa==="recite-open"){const o=document.getElementById("ieDeckOv")
+if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+if(o)o.remove()
+document.body.style.overflow=""
+location.hash="#/recite-sheet?class="+cid
+return}const N=Math.max(1,Math.min(99,+d.N||0)),R=Math.max(0,Math.min(N,+d.R||0))
+const items=(Array.isArray(d.items)?d.items:[]).slice(0,12).map(x=>({q:String(x.q||"").slice(0,300),c:Math.max(0,Math.min(R,+x.c||0))}))
+const r=await sb.from("exit_results").insert({class_id:cid,lesson_code:String(d.code||"").replace(/^IE-/,"").slice(0,40),lesson_title:String(d.title||"").slice(0,200),enrolled:N,responded:R,items})
+reply({hiraa:"exit-saved",ok:!r.error,err:r.error?"تعذّر الحفظ":""})})
+async function pageExitResults(params){setNav("teacher")
+if(!isStaff()){h('<div class="wrap loading">للمعلمين.</div>')
+return}loading()
+const code=params.get("code")||""
+let q=sb.from("exit_results").select("id, class_id, lesson_code, lesson_title, enrolled, responded, items, created_at, classes(name)").order("created_at",{ascending:false}).limit(60)
+if(code)q=q.eq("lesson_code",code)
+const{data,error}=await q
+const R=data||[]
+const pc=(c,r)=>Math.round(c/Math.max(1,r)*100)
+const cell=v=>`<td><b style="color:${v>=70?"#15803D":v>=50?"#D97706":"#DC2626"}">${v}%</b></td>`
+const row=x=>{const it=x.items||[]
+const avg=it.length&&x.responded?pc(it.reduce((a,b)=>a+(b.c||0),0),x.responded*it.length):0
+const weak=it.filter(y=>pc(y.c,x.responded)<70)
+return`<tr><td>${new Date(x.created_at).toLocaleDateString("ar-AE",{numberingSystem:"latn"})}</td><td>${esc(x.classes?x.classes.name:"—")}</td>${code?"":`<td><a href="#/exit-results?code=${esc(x.lesson_code)}">${esc(x.lesson_title||x.lesson_code)}</a></td>`}<td>${x.responded} من ${x.enrolled}</td>${cell(avg)}<td>${weak.length?weak.map(y=>`<div>${esc(y.q)} · <b style="color:#DC2626">${pc(y.c,x.responded)}%</b></div>`).join(""):'<span style="color:#15803D">كل الأسئلة 70% فأكثر</span>'}</td></tr>`}
+h(`<section class="page-head"><div class="wrap"><h1>📋 نتائج بطاقة الخروج</h1><p class="muted">${code?esc(R[0]&&R[0].lesson_title||code)+" · ":""}محفوظة من عرض المعلم (شريحة رصد نتائج الخروج). النسبة = الصواب ÷ من أجابوا. أقل من 70% = يُعاد شرح الهدف في بداية الحصة التالية.</p></div></section>\n      <section class="section"><div class="wrap">${error?'<div class="empty">تعذّر التحميل.</div>':R.length?`<div style="overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th>التاريخ</th><th>الفصل</th>${code?"":"<th>الدرس</th>"}<th>المشاركة</th><th>متوسط الصواب</th><th>أسئلة تحتاج إعادة شرح</th></tr></thead><tbody>${R.map(row).join("")}</tbody></table></div>`:'<div class="empty"><strong>لا نتائج محفوظة بعد.</strong><p class="muted">في عرض المعلم، أدخل الأعداد في شريحة «رصد نتائج الخروج» ثم اضغط «حفظ النتائج في سجل حراء».</p></div>'}</div></section>`)}window.addEventListener("message",e=>{if(e.data&&e.data.hiraa==="deck-close"){const o=document.getElementById("ieDeckOv")
 if(o){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
 o.remove()
 document.body.style.overflow=""}}})
@@ -14923,7 +14969,7 @@ const T=sl.filter(r=>r.audience==="teacher"&&r!==ieDeck),Sd=sl.filter(r=>r.audie
 const tdBtn=ieDeck?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary ie-deck-open" data-src="${esc(slideEmbed(ieDeck.url))}" data-vid="${esc((()=>{const r0=res.find(r=>r.kind==="video"&&r.storage_path&&(!r.url||r._signed))
 if(!r0)return""
 VALID_SP.add(r0.storage_path)
-return r0.storage_path})())}">📽️ ${CT("عرض المعلم","Teacher presentation")}</button>${rubLink(l)}</div><small class="muted">${CT("تعرضه على شاشة الصف، وفيه مؤقت وقياس للتقدّم ومكان لملاحظاتك.","Show it on the classroom screen. It has a timer, a progress check and room for your notes.")}${rubFor(l.code)?CT(" وفيه أيضًا قائمة تقييم تملؤها في أثناء العرض أو بعده، فتُحفظ في سجل الطالب."," It also has a rubric you fill in during or after the lesson, saved to the student's record."):""}</small></div>`:summary&&NEWAR?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary td-open" data-part="0">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button></div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small></div>`:summary?`<div class="td-cta"><div class="td-cta-b">${(l.periods||1)>1?`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("الحصة الأولى","Lesson 1")}</button><button class="btn btn-primary td-open" data-part="2">📽️ ${CT("الحصة الثانية","Lesson 2")}</button>`:`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>`}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small>\n        <div class="td-papers"><b class="ico-lead">📄 ${CT("أوراق الحصة للطباعة والتعديل","Lesson papers to print and edit")}</b><div class="td-cta-b">\n          <button class="btn btn-ghost btn-small pp-open" data-kind="ws">📝 ${CT("ورقة العمل","Worksheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات · الحصة الأولى","Group tasks · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="2">👥 ${CT("مهام المجموعات · الحصة الثانية","Group tasks · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات","Group tasks")}</button>`}\n          <button class="btn btn-ghost btn-small pp-open" data-kind="src">📚 ${CT("ورقة المصادر","Source sheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("قياس التقدّم · الحصة الأولى","Progress measure · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="2">📈 ${CT("قياس التقدّم · الحصة الثانية","Progress measure · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("ورقة قياس التقدّم","Progress measure sheet")}</button>`}\n          <a class="btn btn-ghost btn-small" href="#/progress-report?lesson=${l.id}">📊 ${CT("تقارير قياس التقدّم المباشر","Live progress measure reports")}</a></div></div></div>`:""
+return r0.storage_path})())}">📽️ ${CT("عرض المعلم","Teacher presentation")}</button>${rubLink(l)}</div><small class="muted">${CT("تعرضه على شاشة الصف، وفيه مؤقت وقياس للتقدّم ومكان لملاحظاتك.","Show it on the classroom screen. It has a timer, a progress check and room for your notes.")}${rubFor(l.code)?CT(" وفيه أيضًا قائمة تقييم تملؤها في أثناء العرض أو بعده، فتُحفظ في سجل الطالب."," It also has a rubric you fill in during or after the lesson, saved to the student's record."):""}</small></div>`:summary&&NEWAR?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary td-open" data-part="0">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button></div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small></div>`:summary?`<div class="td-cta"><div class="td-cta-b">${(l.periods||1)>1?`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("الحصة الأولى","Lesson 1")}</button><button class="btn btn-primary td-open" data-part="2">📽️ ${CT("الحصة الثانية","Lesson 2")}</button>`:`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>`}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small>\n        <div class="td-papers"><b class="ico-lead">📄 ${CT("أوراق الحصة للطباعة والتعديل","Lesson papers to print and edit")}</b><div class="td-cta-b">\n          <button class="btn btn-ghost btn-small pp-open" data-kind="ws">📝 ${CT("ورقة العمل","Worksheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات · الحصة الأولى","Group tasks · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="2">👥 ${CT("مهام المجموعات · الحصة الثانية","Group tasks · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات","Group tasks")}</button>`}\n          <button class="btn btn-ghost btn-small pp-open" data-kind="src">📚 ${CT("ورقة المصادر","Source sheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("قياس التقدّم · الحصة الأولى","Progress measure · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="2">📈 ${CT("قياس التقدّم · الحصة الثانية","Progress measure · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("ورقة قياس التقدّم","Progress measure sheet")}</button>`}\n          <a class="btn btn-ghost btn-small" href="#/progress-report?lesson=${l.id}">📊 ${CT("تقارير قياس التقدّم المباشر","Live progress measure reports")}</a><a class="btn btn-ghost btn-small" href="#/exit-results?code=${esc(l.code||"")}">📋 ${CT("نتائج بطاقة الخروج","Exit ticket results")}</a></div></div></div>`:""
 const box=(cls,ic,title,sub,items,empty)=>`<div class="sl-box ${cls}"><div class="sl-h"><span class="sl-ic">${ic}</span><div><strong>${title}</strong><small>${sub}</small></div></div>\n        ${cls==="tch"?tdBtn:""}${items.length?(cls==="tch"&&tdBtn?`<h4 class="td-up">${CT("ملفات مرفوعة","Uploaded files")}</h4>`:"")+resItems(items):empty?`<p class="muted sl-empty">${empty}</p>`:""}</div>`
 if(summary){const sm=summaryCard(summary.content,l),extra=Sd.length?`<details class="sm-more"><summary>${CT("شرائح الطالب للتحميل","Student slides to download")}</summary>${resItems(Sd)}</details>`:""
 if(!isStaff())return sm+extra
@@ -28056,6 +28102,7 @@ if(p0==="evidence")return pageEvidence(params)
 if(p0==="import")return pageImport()
 if(p0==="progress")return pageProgress(params)
 if(p0==="progress-report")return pageProgressReport(params)
+if(p0==="exit-results")return pageExitResults(params)
 if(p0==="rubric")return pageRubric(params)
 if(p0==="overview")return pageOverview(params)
 if(p0==="dept-lead")return pageDeptLead(params)
