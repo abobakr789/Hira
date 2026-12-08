@@ -4827,6 +4827,21 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 .ls-step[aria-pressed="true"]{background:var(--hira-soft)!important;box-shadow:none!important}
 .sm-hookart{border-radius:22px;line-height:0}@media(max-width:560px){.sm-hookart{border-radius:18px}}
 
+.ls-rev{margin:18px auto 6px;text-align:end;font-size:.86rem;color:#6b6457;font-style:italic;opacity:.85}
+.ls-rev::before{content:"";display:inline-block;width:34px;height:1px;background:currentColor;vertical-align:middle;margin-inline-end:8px;opacity:.5}
+
+.dt-strip{margin:10px 0 16px;display:flex;flex-direction:column;gap:8px}
+.dt-d{font-size:.9rem;color:#5d5648}.dt-d i{font-style:normal;margin:0 8px;opacity:.5}
+.dt-wk{max-width:560px;background:#FFF8E6;border:1px solid #EBDDB4;border-inline-start:4px solid #C9A85C;border-radius:4px 10px 10px 4px;padding:9px 14px;transform:rotate(-.4deg);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.dt-wk b{display:block;color:#0F5E44;margin-bottom:2px}.dt-wk span{font-size:.92rem;color:#3f3a31}
+
+
+.empty:not(.locked-box):not(.rel-lock){border-style:dashed;background:#FFFDF7}
+.empty:not(.locked-box):not(.rel-lock)::before{content:"";display:block;width:96px;height:64px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%20fill%3D%22none%22%20stroke%3D%22%238A7F6A%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2020c14-4%2031-5%2047%203%2016-8%2033-7%2049-2l-1%2045c-16-5-32-5-48%203-16-8-32-7-47-3z%22/%3E%3Cpath%20d%3D%22M59%2023l1%2046%22/%3E%3Cpath%20d%3D%22M20%2031c9-2%2019-2%2030%201M20%2039c9-2%2018-2%2029%201M20%2047c8-1%2015-1%2022%201M68%2032c10-3%2021-3%2031-1M68%2040c9-2%2017-2%2025%200%22/%3E%3Cpath%20d%3D%22M88%2052l17-25%205%203-17%2025-6%203z%22%20stroke%3D%22%231E7A46%22/%3E%3Cpath%20d%3D%22M103%2030l5%203%22%20stroke%3D%22%231E7A46%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+.empty.err::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%20fill%3D%22none%22%20stroke%3D%22%238A7F6A%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M33%2056c-11%201-17-6-15-13%202-8%2010-10%2015-8%202-11%2014-17%2025-12%206-9%2022-8%2026%204%2011-1%2018%207%2016%2016-2%208-9%2012-17%2012z%22/%3E%3Cpath%20d%3D%22M46%2060l5%208-6%203%204%207%22%20stroke%3D%22%23B5523B%22/%3E%3Cpath%20d%3D%22M75%2060l-4%207%206%203-4%207%22%20stroke%3D%22%23B5523B%22/%3E%3C/svg%3E")!important}
+p.empty::before{width:72px;height:48px}
+.loading{font-style:italic;color:#6b6457}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -7953,6 +7968,10 @@ let p=pre.replace(/[.،,:\s]+$/,"")
 if(en&&/[\u0600-\u06FF]/.test(p))p="That didn’t work"
 if(/^(تعذّر|تعذر|خطأ|فشل)$/.test(p))return tail
 return p+". "+tail}
+const errLine=e=>{const t=String(e&&e.message||e||"")
+try{if(t)console.warn("[Hiraa]",t)}catch(x){}const hit=t&&ERR_HUMAN.find(([re])=>re.test(t))
+const en=typeof LANG!=="undefined"&&LANG==="en"
+return hit?en?hit[2]:hit[1]:en?"Please try again in a moment. If it keeps happening, tell us and we'll fix it.":"حاول مرة أخرى بعد قليل، وإن تكرّر الأمر فأخبرنا لنصلحه."}
 const toast=msg=>{const hm=humanErr(msg)
 msg=hm||(typeof trEN==="function"?trEN(msg):msg)
 const t=document.getElementById("toast")
@@ -7960,7 +7979,7 @@ t.textContent=msg
 t.classList.add("show")
 clearTimeout(toast._t)
 toast._t=setTimeout(()=>t.classList.remove("show"),hm?4200:2600)}
-const loading=()=>h('<div class="wrap loading">جارٍ التحميل…</div>')
+const loading=()=>h(`<div class="wrap loading">${typeof LANG!=="undefined"&&LANG==="en"?"One moment…":"لحظة من فضلك…"}</div>`)
 const isRealSuper=()=>!!state.profile&&state.profile.role==="super_admin"
 const isEditor=()=>!!state.editorUntil&&state.editorUntil>new Date&&!(state.profile&&state.profile.role==="super_admin")
 const effRole=()=>isRealSuper()&&state.viewAs||state.profile&&state.profile.role
@@ -11042,7 +11061,7 @@ try{idx=await(await fetch(new URL("resources/mocks/index.json",location.href.spl
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=arabic">اللغة العربية</a></div><h1>امتحانات تجريبية · ${q==="igcse"?"International GCSE (4AA1)":q==="alevel"?"A Level (9AA0)":"GCSE (1AA0)"}</h1>\n      <p class="muted">امتحانات بشكل امتحان Pearson. أجب، وخذ درجتك فورًا، ويراجع معلمك الأسئلة المقالية.</p></div></section>\n      <section class="section"><div class="wrap"><div class="card-grid">${L.length?L.map(x=>`<a class="card" href="#/ar-mock/${x.id}" style="padding:18px;text-decoration:none"><h3 style="margin:0 0 6px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.sub)}</p></a>`).join(""):`<div class="empty">قريبًا.</div>`}</div></div></section>`)}async function pageArMock(id){setNav("grades")
 loading()
 let P
-try{P=await(await fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){h(`<section class="section"><div class="wrap"><div class="empty">تعذّر تحميل الامتحان.</div></div></section>`)
+try{P=await(await fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل الامتحان</strong>${errLine("")}</div></div></section>`)
 return}const key="hiraa.armock."+id
 let ans={}
 try{ans=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}P.sections.forEach((sc,k)=>{if(P.choose&&!sc.choose&&k===0)sc.choose=P.choose})
@@ -11555,7 +11574,7 @@ const plain=t=>String(t||"").replace(/[ً-ْ]/g,"")
 const draw=async()=>{const{data:roster}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
 const S=(roster||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
 const{data:rows,error}=S.length?await sb.from("journey_progress").select("*").eq("lesson_id",lid).in("student_id",S.map(s=>s.id)):{data:[]}
-if(error){B.innerHTML=`<div class="empty"><strong>تعذّر تحميل التقرير الآن.</strong></div>`
+if(error){B.innerHTML=`<div class="empty err"><strong>تعذّر تحميل التقرير الآن.</strong>${errLine("")}</div>`
 return}const M={};(rows||[]).forEach(r=>{M[r.student_id]=r})
 const meta=(rows||[]).map(r=>r.state&&r.state.meta).find(m=>m&&Array.isArray(m.crit)&&m.crit.length===4)
 if(meta)CR=CR.map((c,i)=>[c[0],String(meta.crit[i]).replace(/^أستطيع أن\s*/,""),c[2]])
@@ -13891,7 +13910,7 @@ const bookTxHtml=()=>{const view=bookTx?`<div class="form-card" style="backgroun
 const ed=isSuper()?`<div class="form-card" style="margin-top:14px"><h3 style="margin-top:0">✏️ إضافة نص الكتاب أو تعديله</h3>\n        <div class="field"><label for="btxKind">النوع</label><select id="btxKind"><option value="prose" ${!bookTx||bookTx.kind==="prose"?"selected":""}>نص نثري</option><option value="poem" ${bookTx&&bookTx.kind==="poem"?"selected":""}>شعر / نشيد</option></select></div>\n        <div class="field"><label for="btxTitle">عنوان النص</label><input id="btxTitle" value="${esc(bookTx&&bookTx.title||"")}"></div>\n        <div class="field"><label for="btxPages">الصفحات</label><input id="btxPages" value="${esc(bookTx&&bookTx.pages||l.book_pages||"")}"></div>\n        <div class="field"><label for="btxBody">النص (كل سطر أو بيت في سطر مستقل)</label><textarea id="btxBody" dir="rtl" rows="10" style="width:100%;font-size:1.1rem;line-height:1.9">${esc(bookTx&&bookTx.body||"")}</textarea></div>\n        <div class="field" style="background:#F3F8FF;border:1px dashed #8DB3E2;border-radius:12px;padding:10px 12px"><label>📷 استيراد النص من صفحة الكتاب (صورة أو PDF من نسختك)</label>\n          <input type="file" id="btxOcrF" accept="image/*,application/pdf" multiple> <span id="btxOcrPgW" style="display:none">الصفحات: <input id="btxOcrPg" placeholder="مثال: 33-36" style="width:110px"></span>\n          <button type="button" class="btn btn-ghost btn-small" id="btxOcrGo">استخراج النص</button> <span class="muted" id="btxOcrSt"></span>\n          <p class="muted" style="margin:6px 0 0">يُستخرج النص داخل متصفحك ويُضاف إلى خانة النص؛ راجِعه وصحّح التشكيل قبل الحفظ.</p></div>\n        <button class="btn btn-primary" id="btxSave">حفظ النص</button> ${bookTx?'<button class="btn btn-ghost" id="btxDel">حذف النص</button>':""}\n        <p class="muted" style="margin-top:8px">يظهر النص بعد الحفظ في الشرائح (شريحة «نص الكتاب») وفي هذا التبويب للطلاب، مع زر طباعته.</p></div>`:""
 return view+ed}
 const lockedForMe=acc!=="ok"
-const summary=acc==="ok"?(await sb.from("lesson_summaries").select("content").eq("lesson_id",l.id).maybeSingle()).data||null:null
+const summary=acc==="ok"?(await sb.from("lesson_summaries").select("content, updated_at").eq("lesson_id",l.id).maybeSingle()).data||null:null
 if(isStudent()&&!lockedForMe)sb.rpc("record_lesson_view",{p_lesson:l.id}).then(()=>{})
 if(!state.session&&acc!=="ok"){h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a> / <a href="#/year/${u.year_group}?track=${u.track}&term=1">Grade ${u.year_group}</a></div>\n        <h1>${esc((LANG==="en"||u.track==="non_native")&&l.title_en?l.title_en:l.title_ar)}</h1></div></section><section class="section"><div class="wrap" style="max-width:760px">${paywallBox()}\n        <p style="text-align:center;margin-top:16px"><a class="btn btn-primary" href="#/lesson/Y5-N-T1-L01">${CT("افتح درس العرض المجاني","Open the free sample lesson")}</a> <a class="btn btn-ghost" href="#/try">${CT("أنشئ حسابًا واختر صفك","Sign up and pick your grade")}</a></p></div></section>`)
 return}setTimeout(()=>{const rb=document.getElementById("repBtn")
@@ -14037,7 +14056,9 @@ return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse
 h(`\n    <section class="page-head"><div class="wrap">\n      <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(axisName)}</span>`}\n        <span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>\n        ${l.book_pages?`<span class="pill">${esc(bookRef(l.book_pages,nn))}</span>`:""}\n        <span class="pill">${TRACK_SHORT[u.track]}</span>\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
-return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n">${st[0]==="staff"?"🧑‍🏫":i+1}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).slice(0,3).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>`)
+return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n">${st[0]==="staff"?"🧑‍🏫":i+1}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).slice(0,3).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
+const m=d&&!isNaN(d)?d.toLocaleDateString(nnEn?"en-GB":"ar-AE-u-nu-latn",{month:"long",year:"numeric"}):""
+return nnEn?`Reviewed by the Hiraa team${m?" · "+m:""}`:`راجعه فريق حراء${m?" · "+m:""}`})()}</p>`)
 const panel=document.getElementById("panel")
 const show=k=>{const tab=TABS.find(t=>t[0]===k)||TABS[0]
 panel.innerHTML=tab[2]
@@ -16802,7 +16823,7 @@ const nUnl=studs.filter(x=>unl.has(x.id)).length
 state._famStuds=studs
 state._famUnl=studs.filter(x=>unl.has(x.id))
 list=`<div class="fam-cards-bar"><h3 style="margin:30px 0 0">طلاب الفصل (${studs.length})${RD?` <span class="muted small">· دخل ${studs.length-studs.filter(x=>nev.has(x.id)).length} · أولياء أمور مرتبطون ${studs.length-nUnl}</span>`:""}</h3>${studs.length?`<span>${RD&&nUnl&&nUnl<studs.length?`<button class="btn btn-dawn btn-small" id="famUnl">👨‍👩‍👧 بطاقات لغير المرتبطين (${nUnl})</button> `:""}<button class="btn ${RD&&nUnl&&nUnl<studs.length?"btn-ghost":"btn-dawn"} btn-small" id="famCards">👨‍👩‍👧 بطاقات ربط أولياء الأمور (QR)${RD&&nUnl&&nUnl<studs.length?" للجميع":""}</button></span>`:""}</div>\n            ${studs.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الاسم</th><th>اسم المستخدم</th>${RD?"<th>دخل المنصة</th><th>ولي الأمر</th>":""}<th></th></tr></thead><tbody>\n            ${studs.map(x=>`<tr><td>${esc(x.full_name_ar)}</td><td dir="ltr" style="text-align:start">${esc(x.username)}</td>${RD?`<td>${nev.has(x.id)?'<span class="muted">لم يدخل بعد</span>':"✅"}</td><td>${unl.has(x.id)?'<span class="muted">غير مرتبط</span>':"✅ مرتبط"}</td>`:""}\n              <td><button class="btn btn-ghost btn-small" data-reset="${x.id}" data-name="${esc(x.full_name_ar)}" data-user="${esc(x.username)}">كلمة مرور جديدة وبطاقة</button>\n              <button class="btn btn-ghost btn-small" data-parent="${x.id}" data-name="${esc(x.full_name_ar)}">حساب ولي الأمر</button></td></tr>`).join("")}\n            </tbody></table></div>`:'<p class="muted">لا يوجد طلاب في هذا الفصل بعد.</p>'}`}body=(classes||[]).length?`\n          <div class="field" style="max-width:420px"><label for="selClass">الفصل</label><select id="selClass">${classes.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${clsLabel(c)}</option>`).join("")}</select></div>\n          <div class="form-card" style="max-width:none;margin:16px 0">\n            <h3>إضافة طلاب</h3>\n            <p class="muted">انسخ عمود الأسماء من Excel والصقه هنا، كل اسم في سطر. تُنشأ لكل طالب اسم مستخدم وكلمة مرور تلقائيًا، ثم تطبع بطاقات الدخول.</p>\n            <div class="field"><textarea id="names" rows="8" placeholder="محمد أحمد&#10;فاطمة علي&#10;..."></textarea></div>\n            <button class="btn btn-primary" id="addStudents">إنشاء الحسابات</button>\n            <div id="created"></div>\n          </div>${list}`:`<div class="empty"><strong>أنشئ فصلًا أولًا</strong><a href="#/teacher?setup=1">من «إضافة الفصول وتعديلها»</a></div>`}else if(tab==="ready"){const{data:R,error:rErr}=await sb.rpc("school_readiness",{p_school:sid})
-if(rErr||!R)body=`<div class="empty"><strong>تعذّر تحميل الجاهزية</strong>${esc(rErr?rErr.message:"")}</div>`
+if(rErr||!R)body=`<div class="empty err"><strong>تعذّر تحميل الجاهزية</strong>${errLine(rErr)}</div>`
 else{const C=R.classes||[],adm=R.admin
 const cName=c=>`${esc(c.name)}${c.subject_id!==1?` (${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name.replace("التربية ","").replace("الدراسات ","")})`:""}`
 const list=(a,n=8)=>a.slice(0,n).join("، ")+(a.length>n?` و${a.length-n} غيرها`:"")
@@ -25654,7 +25675,7 @@ return`<tr><td>${n}</td>${cs.map(td).join("")}${chg(cs.find(c=>c&&c.n>=5),[...cs
 const pb=document.getElementById("dlPrint")
 if(pb)pb.onclick=()=>window.print()}async function dlData(params,school,head,qs){const{subs,subj}=dlSubjPick(params),term=[1,2,3].includes(Number(params.get("term")))?Number(params.get("term")):1
 const{data:D,error}=await sb.rpc("dept_triang",{p_school:school,p_subject:subj,p_term:term})
-if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح المقارنة</strong>${esc(error.message)}</div></div>`)
+if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح المقارنة</strong>${errLine(error)}</div></div>`)
 return}const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null
 const rows=(D||[]).map(c=>{const S=c.students||[],inn=s=>s.term??s.ca,both=S.filter(s=>inn(s)!=null&&s.bench!=null)
 const ia=avg(both.map(inn)),ba=avg(both.map(s=>Number(s.bench))),gap=ia!=null&&ba!=null?ia-ba:null
@@ -25666,7 +25687,7 @@ h(head()+`<section class="section" style="padding-top:22px"><div class="wrap pri
 document.getElementById("dlPrint").onclick=()=>window.print()}const DL_PACK=[["time","جدول الحصص الأسبوعية لكل صف ومجموعة مقابل الحد الأدنى",P=>P.mins_set>0&&P.tt_classes>0,P=>`فصول لها حصص في الجداول: ${P.tt_classes} من ${P.classes} · ${P.mins_set?"الحد الأدنى محدّد":"الحد الأدنى غير محدّد"}`,"tab:time"],["curr","خرائط المنهج وخطة التسلسل لكل صف، وتتبّع التغطية",P=>(P.term_starts||0)>0,P=>`الخرائط جاهزة من الدروس · ${P.term_starts?"بدايات الفصول محدّدة":"حدّد بدايات الفصول"} · دروس مسجّلة يدويًّا: ${P.taught}`,"tab:curr"],["obs","زيارات صفية وتغذية راجعة موثّقة",P=>P.obs>0,P=>`تقارير المشاهدة في 120 يومًا: ${P.obs} (المعلمون المشاهَدون: ${P.obs_teachers} من ${P.teachers}) · المشاهدات التبادلية: ${P.peer}`,"#/dept-timetable"],["data","تحليل النتائج حسب المجموعة والصف، ومقارنة الداخلي بالخارجي",P=>P.bench>0,P=>`محاولات الاختبار المعياري في 12 شهرًا: ${P.bench} · فصول لها سجل درجات: ${P.gradebook}`,"tab:data"],["minutes","محاضر اجتماعات القسم وقراراتها",P=>P.minutes>0,P=>`المحاضر في 120 يومًا: ${P.minutes}`,"#/dept-timetable"],["moder","عيّنات معايرة التصحيح بين المعلمين",P=>P.moder>0||P.cmoder>0,P=>`أوراق صفية بدرجتين: ${P.cmoder||0} · أعمال المعيار بتقييم ثانٍ: ${P.moder}`,"tab:moder"],["roles","توزيع الأدوار القيادية ومتابعتها",P=>P.roles>0,P=>`الأدوار النشطة: ${P.roles}`,"tab:roles"],["walks","جولات تعلّم وفحص أعمال الطلاب",P=>P.walks>0&&P.scrutiny>0,P=>`جولات التعلّم في 120 يومًا: ${P.walks||0} · فحوص الأعمال: ${P.scrutiny||0}`,"tab:walks"],["survey","آراء الطلاب وأولياء الأمور والمعلمين",P=>P.surveys>0,P=>`استبيانات لها 5 إجابات فأكثر: ${P.surveys||0}`,"tab:survey"],["incl","خطط دعم أصحاب الهمم والموهوبين ومتعلمي العربية لغةً إضافية",P=>P.plans>0,P=>`طلاب مصنّفون في فئات الدعم: ${P.groups} · خطط نشطة: ${P.plans||0}`,"tab:support"],["sef","قسم المادة في التقييم الذاتي (SEF) وأهداف القسم في خطة التطوير (SDP)",P=>P.sef>=6&&P.sdp>0,P=>`معايير لها حكم: ${P.sef||0} من 6 · أهداف خطة التطوير: ${P.sdp||0}`,"tab:sef"],["pd","خطة التطوير المهني للقسم وسجل الحضور وتعريف المعلمين الجدد",P=>P.pd>0,P=>`أنشطة تطوير مهني في 12 شهرًا: ${P.pd||0}`,"tab:staff"],["lic","موافقات تدريس المعلمين من الجهة المنظمة",P=>P.teachers>0&&P.lic_n>=P.teachers,P=>`معلمون بموافقة سارية: ${P.lic_n||0} من ${P.teachers}${P.lic_soon?` · تنتهي خلال 60 يومًا: ${P.lic_soon}`:""}`,"tab:staff"],["nid","أنشطة الهوية الوطنية واللغة العربية مع الصور والأثر",P=>P.acts>0,P=>`أنشطة مسجّلة في 12 شهرًا: ${P.acts||0}`,"tab:nid"],["books","سجل الكتب وأدلة المعلم المعتمدة، ورصد الدرجات في الأنظمة الرسمية",null,null,""]]
 async function dlPack(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const{data:P,error}=await sb.rpc("dept_pack",{p_school:school,p_subject:subj})
-if(error||!P){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الحقيبة</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!P){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح الحقيبة</strong>${errLine(error)}</div></div>`)
 return}const ck=P.checks||{}
 const items=DL_PACK.map(([k,t,auto,info,link])=>{const c=ck[k]||{},a=auto?!!auto(P):null
 return{k,t,a,ok:a===true||!!c.done,manual:!!c.done,note:c.note||"",at:c.at,info:info?info(P):"",link:link.startsWith("tab:")?qs({tab:link.slice(4),subject:subj}):link}})
@@ -25697,7 +25718,7 @@ d.id=id
 d.className="tt-dlg dl-dlg"
 document.body.appendChild(d)}return d}async function dlWalks(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const{data:D,error}=await sb.rpc("dept_review_list",{p_school:school,p_subject:subj})
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الجولات</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح الجولات</strong>${errLine(error)}</div></div>`)
 return}const T=D.teachers||[],tn=id=>(T.find(t=>t.id===id)||{}).name||""
 const R=D.reviews||[],since=new Date(Date.now()-120*864e5).toISOString().slice(0,10)
 const crSum=k=>DL_CRIT[k].map(([c,n])=>({c,n,a:dlAvg(R.filter(r=>r.kind===k&&r.on_date>=since).map(r=>(r.ratings||{})[c]??null))})).filter(x=>x.a!=null)
@@ -25751,7 +25772,7 @@ const bias=diffs.reduce((a,b)=>a+b,0)/P.length,mad=diffs.reduce((a,b)=>a+Math.ab
 return{n:P.length,within:Math.round(within),bias:Math.round(bias*10)/10,mad:Math.round(mad*10)/10,tol:Math.round(tol*10)/10,out:P.filter((i,j)=>Math.abs(diffs[j])>tol+1e-9),j:within>=90?["ok","اتفاق عالٍ"]:within>=75?["warn","اتفاق مقبول"]:["bad","اتفاق منخفض: راجعوا سلّم التصحيح معًا"]}}
 async function dlModer(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const[{data:M,error},{data:RL}]=await Promise.all([sb.rpc("dept_moder_list",{p_school:school,p_subject:subj}),sb.rpc("dept_review_list",{p_school:school,p_subject:subj})])
-if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح المعايرة</strong>${esc(error.message)}</div></div>`)
+if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح المعايرة</strong>${errLine(error)}</div></div>`)
 return}const T=RL&&RL.teachers||[]
 const card=m=>{const s=dlModStats(m)
 const byT={};(m.items||[]).filter(i=>i.mark1!=null&&i.mark2!=null&&i.teacher).forEach(i=>{(byT[i.teacher]=byT[i.teacher]||{n:i.teacher_name,d:[]}).d.push(Number(i.mark1)-Number(i.mark2))})
@@ -25800,7 +25821,7 @@ const DL_AUD={student:"الطلاب",parent:"أولياء الأمور",teacher:
 const DL_SVQ={student:["أفهم ما أتعلّمه في كل درس وما المطلوب مني","يشرح المعلم بطريقة تساعدني على الفهم","أعرف مستواي وكيف أتحسّن","يعطيني المعلم مهامّ تجعلني أفكّر","أشعر بالأمان وأستطيع أن أسأل","تربط الدروس ما أتعلّمه بحياتي وبالإمارات","أستمتع بتعلّم هذه المادة","?ما الذي يساعدك أكثر على التعلّم في هذه المادة؟"],parent:["أعرف ما يتعلّمه ابني أو ابنتي في هذه المادة","تصلني معلومات واضحة عن تقدّمه","يحبّ هذه المادة","أرى أثر المادة في قيمه وسلوكه","أستطيع التواصل مع المعلم عند الحاجة","أنا راضٍ عن تعليم المادة في المدرسة","?ما اقتراحك لتحسين تعليم المادة؟"],teacher:["أعرف أولويات القسم وخطته للتطوير","أتلقّى تغذية راجعة مفيدة عن تدريسي","يتيح لي القسم فرصًا للتطوير المهني","أشارك في القرارات وأتحمّل أدوارًا قيادية","تساعدني بيانات الطلاب على تخطيط دروسي","الموارد المتاحة كافية لتدريس المادة","?ما الذي يحتاجه القسم أكثر هذا العام؟"]}
 async function dlSurveys(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const{data:S,error}=await sb.rpc("dept_survey_list",{p_school:school,p_subject:subj})
-if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الاستبيانات</strong>${esc(error.message)}</div></div>`)
+if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح الاستبيانات</strong>${errLine(error)}</div></div>`)
 return}const res=s=>{if(s.n<5)return`<p class="muted small">تظهر النتائج بعد 5 إجابات على الأقل، حفاظًا على سرّية المجيبين (الآن ${s.n}).</p>`
 return`<div class="table-wrap"><table class="admin-table"><thead><tr><th>السؤال</th><th>المتوسط من 4</th><th>يوافقون</th></tr></thead><tbody>${(s.questions||[]).map((q,i)=>{const A=(s.answers||[]).map(a=>a[i])
 if(q.k==="text"){const tx=A.filter(x=>x&&String(x).trim())
@@ -25852,7 +25873,7 @@ const DL_JUD=[[6,"متميّز"],[5,"جيد جدًا"],[4,"جيد"],[3,"مقبو
 const dlAuto=(P,n,subjCode)=>({1:[P.bench?`محاولات الاختبار المعياري في 12 شهرًا: ${P.bench} (فقرة التقييم الذاتي جاهزة في «ملخّص المعيار للمدرسة»).`:"",P.gradebook?`فصول لها سجل درجات: ${P.gradebook}، ومقارنتها بالمعيار في «الدرجات مقابل المعيار».`:""],2:[P.walks?`جولات تعلّم في 120 يومًا: ${P.walks} (تشمل معيار ربط الدرس بالقيم والهوية الوطنية).`:""],3:[P.obs?`تقارير مشاهدة صفية في 120 يومًا: ${P.obs} لـ${P.obs_teachers} من ${P.teachers} معلمين.`:"",P.scrutiny?`فحوص أعمال الطلاب في 120 يومًا: ${P.scrutiny}.`:"",P.cmoder||P.moder?`أوراق خضعت لمعايرة التصحيح: ${(P.cmoder||0)+(P.moder||0)}.`:""],4:[P.mins_set?"الزمن الأسبوعي لكل صف ومجموعة محسوب مقابل الحد الأدنى في «الزمن الأسبوعي».":"","خرائط المنهج وخطة التسلسل لكل صف بعناوين كتب الوزارة في «خريطة المنهج والتغطية»."],5:[P.groups?`طلاب مصنّفون في فئات الدعم (أصحاب الهمم، الموهوبون، مرتفعو التحصيل، EAL): ${P.groups}.`:""],6:[P.roles?`أدوار قيادية نشطة للمعلمين: ${P.roles}.`:"",P.minutes?`محاضر اجتماعات القسم في 120 يومًا: ${P.minutes}.`:"",P.surveys?`استبيانات لها 5 إجابات فأكثر: ${P.surveys}.`:"",P.sdp?`أهداف خطة التطوير: ${P.sdp}.`:""]}[n].filter(Boolean))
 async function dlSef(params,school,head,qs){const{subs,subj}=dlSubjPick(params),year=/^\d{4}-\d{4}$/.test(params.get("year")||"")?params.get("year"):dlYear()
 const{data:D,error}=await sb.rpc("dept_sef_get",{p_school:school,p_subject:subj,p_year:year})
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح التقييم الذاتي</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح التقييم الذاتي</strong>${errLine(error)}</div></div>`)
 return}const P=D.pack||{},sef=n=>(D.sef||[]).find(x=>x.standard===n)||{},T=D.teachers||[]
 const years=[...new Set([dlYear(),year,...D.years||[]])].sort().reverse()
 const late=g=>g.status!=="done"&&g.due&&g.due<leadToday()
@@ -25903,7 +25924,7 @@ const DL_PIL={culture:"الثقافة (العربية، التاريخ، الت�
 const DL_LST={approved:"معتمد",pending:"قيد الطلب",expired:"منتهٍ",none:"غير موجود"}
 async function dlStaff(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const{data:D,error}=await sb.rpc("dept_reg_get",{p_school:school,p_subject:subj})
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر الفتح</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر الفتح</strong>${errLine(error)}</div></div>`)
 return}const T=D.teachers||[],tn=id=>(T.find(t=>t.id===id)||{}).name||"—",today=leadToday(),soon=new Date(Date.now()+60*864e5).toISOString().slice(0,10)
 const deptT=T.filter(t=>(t.subj||[]).includes(subj)),lic=D.lic||[]
 const licOf=id=>lic.filter(l=>l.teacher===id)
@@ -25958,7 +25979,7 @@ const m={};(data||[]).forEach(x=>{if(x.signedUrl)m[x.path]=x.signedUrl})
 return m}catch(e){return{}}}
 async function dlNid(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const[{data:D,error},{data:RL}]=await Promise.all([sb.rpc("dept_reg_get",{p_school:school,p_subject:subj}),sb.rpc("dept_review_list",{p_school:school,p_subject:subj})])
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر الفتح</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر الفتح</strong>${errLine(error)}</div></div>`)
 return}const A=D.acts||[],C=RL&&RL.classes||[],U=await dlSigned(A.flatMap(a=>a.photos||[]))
 const byP=Object.keys(DL_PIL).map(k=>({k,n:A.filter(a=>a.pillar===k).length,s:A.filter(a=>a.pillar===k).reduce((x,a)=>x+(a.participants||0),0)}))
 h(head()+`<section class="section" style="padding-top:22px"><div class="wrap print-main">${dlChips(subs,subj,qs)}\n      <h2 style="margin:0 0 6px">أنشطة الهوية الوطنية واللغة العربية: ${esc(dlSName(subj))}</h2>\n      <p class="muted" style="margin:0 0 12px">سجلّ موثّق بالأثر لأنشطة القسم على محاور علامة الهوية الوطنية: الثقافة، والقيم، والمواطنة، ومعها تعزيز العربية. والمفتش يسأل عن أثرها في الطلاب. (أنشطة كل درس على حدة في تبويب «الهوية الوطنية» داخل الدرس).</p>\n      <div class="kpis">${byP.map(x=>`<div><b>${x.n}</b><span>${esc(DL_PIL[x.k].split(" (")[0])}${x.s?` · ${x.s} مشاركًا`:""}</span></div>`).join("")}</div>\n      <div class="table-wrap" style="margin-top:14px"><table class="admin-table"><thead><tr><th>التاريخ</th><th>النشاط</th><th>المحور</th><th>الفصول</th><th>المشاركون</th><th>الأثر</th><th>مكان الصور والأدلة</th><th class="no-print"></th></tr></thead><tbody>\n      ${A.map(a=>`<tr data-a="${a.id}"><td dir="ltr">${esc(a.on_date||"—")}</td><td><b>${esc(a.title)}</b>${a.description?`<div class="small" style="white-space:pre-line">${esc(a.description)}</div>`:""}</td><td class="small">${esc(DL_PIL[a.pillar].split(" (")[0])}</td>\n        <td class="small">${(a.classes||[]).map(esc).join("، ")||"—"}</td><td>${a.participants??"—"}</td><td class="small" style="white-space:pre-line">${esc(a.impact||"")}</td><td class="small">${(a.photos||[]).filter(x=>U[x]).map(x=>`<a href="${esc(U[x])}" target="_blank" rel="noopener"><img src="${esc(U[x])}" alt="" class="dl-thumb"></a>`).join("")}${esc(a.evidence||"")}</td>\n        <td class="no-print"><button class="btn btn-ghost btn-small ac-edit">✏️</button> <button class="btn btn-ghost btn-small ac-del">✕</button></td></tr>`).join("")||'<tr><td colspan="8" class="muted">لا أنشطة مسجّلة.</td></tr>'}\n      </tbody></table></div>\n      <p class="no-print" style="margin:12px 0"><button class="btn btn-primary btn-small" id="acNew">➕ نشاط</button> <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ اطبع / PDF</button></p></div></section>`)
@@ -25998,7 +26019,7 @@ if(e){toast(e.message)
 return}if((a.photos||[]).length){try{await sb.storage.from("dept-evidence").remove(a.photos)}catch(er){}}toast("حُذف.")
 route()})}const DL_PGRP={pod:"أصحاب الهمم",gt:"موهوب ومتفوق",eal:"العربية لغةً إضافية",ha:"مرتفع التحصيل",other:"أخرى"}
 async function dlSupportView(box,school,subj,cls,canDel){const{data:S,error}=await sb.rpc("support_list",{p_school:school,p_subject:subj,p_class:cls||null})
-if(error){box.innerHTML=`<div class="empty"><strong>تعذّر فتح خطط الدعم</strong>${esc(error.message)}</div>`
+if(error){box.innerHTML=`<div class="empty err"><strong>تعذّر فتح خطط الدعم</strong>${errLine(error)}</div>`
 return}const today=leadToday(),L=S||[]
 const due=L.flatMap(s=>s.plans).filter(p=>p.status==="active"&&p.review_on&&p.review_on<=today).length
 const noPlan=L.filter(s=>(s.groups||[]).length&&!s.plans.some(p=>p.status==="active"))
@@ -26038,7 +26059,7 @@ go()}async function dlHome(params,school,head,qs){const{subs,subj}=dlSubjPick(pa
 const R=async(fn,a)=>{try{const{data,error}=await sb.rpc(fn,a)
 return error?null:data}catch(e){return null}}
 const[P,T,MX,L,SF,RG,SP,SV]=await Promise.all([R("dept_pack",{p_school:school,p_subject:subj}),R("dept_time",{p_school:school}),R("dept_mix",{p_school:school}),R("lead_list",{p_school:school}),R("dept_sef_get",{p_school:school,p_subject:subj,p_year:year}),R("dept_reg_get",{p_school:school,p_subject:subj}),R("support_list",{p_school:school,p_subject:subj,p_class:null}),R("dept_survey_list",{p_school:school,p_subject:subj})])
-if(!P){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الصفحة</strong></div></div>`)
+if(!P){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>${errLine("")}</div></div>`)
 return}const cur=[3,2,1].find(t=>(P.term_starts||0)>=t)||1
 const TRI=await R("dept_triang",{p_school:school,p_subject:subj,p_term:cur})
 const A=[]
@@ -26085,7 +26106,7 @@ h(head()+`<section class="section" style="padding-top:22px"><div class="wrap">${
 const{subs,subj}=dlSubjPick(params)
 const year=Math.min(12,Math.max(1,Number(params.get("year"))||7)),track=params.get("track")==="non_native"?"non_native":"native"
 const{data:D,error}=await sb.rpc("dept_curr",{p_school:school,p_subject:subj,p_year:year,p_track:track})
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح خريطة المنهج</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح خريطة المنهج</strong>${errLine(error)}</div></div>`)
 return}const sName=id=>(SUBJECTS[SUBJECT_BY_ID[id]]||{name:""}).name
 const U=D.units||[],C=D.classes||[],starts=D.term_starts||[]
 const today=new Date(Date.now()+4*36e5).toISOString().slice(0,10)
@@ -26130,7 +26151,7 @@ if(s.min>0)sure+=s.min*f
 else if(pmin)est+=pmin*f
 else unk+=f})
 return{min:Math.round(sure+est),est:est>0,unk,periods:n}}async function dlTime(params,school,head,qs){const{data:D,error}=await sb.rpc("dept_time",{p_school:school})
-if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>تعذّر فتح الصفحة</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>${errLine(error)}</div></div>`)
 return}const sName=id=>(SUBJECTS[SUBJECT_BY_ID[id]]||{name:""}).name
 const C=D.classes||[]
 const subs=[...new Set([...C.map(c=>c.subject_id),...D.mode==="hod"?D.subjects:[]])].filter(x=>[1,2,3,5].includes(x)).sort()
@@ -26168,7 +26189,7 @@ const leadPct=r=>r.actions.length?Math.round(r.actions.reduce((a,x)=>a+(x.status
 const leadLate=x=>x.status!=="done"&&x.due&&x.due<leadToday()
 const leadLast=r=>r.logs[0]&&r.logs[0].on_date||null
 async function leadRender(box,school,asManager){const{data:D,error}=await sb.rpc("lead_list",{p_school:school})
-if(error||!D){box.innerHTML=`<div class="empty"><strong>تعذّر فتح الأدوار القيادية</strong>${esc(error?error.message:"")}</div>`
+if(error||!D){box.innerHTML=`<div class="empty err"><strong>تعذّر فتح الأدوار القيادية</strong>${errLine(error)}</div>`
 return}const me=D.me,sName=id=>(SUBJECTS[SUBJECT_BY_ID[id]]||{name:""}).name
 const R=(D.roles||[]).filter(r=>asManager?r.manage:r.teacher===me)
 const act=R.filter(r=>r.status==="active"),A=act.flatMap(r=>r.actions)
@@ -26257,7 +26278,7 @@ h('<div class="wrap loading">يُجمع ملف الحقيبة… قد يستغر
 const R=async(fn,a)=>{try{const{data,error}=await sb.rpc(fn,a)
 return error?null:data}catch(e){return null}}
 const[P,T,L,RV,M,SV,SF,RG,SP,MX]=await Promise.all([R("dept_pack",{p_school:school,p_subject:subj}),R("dept_time",{p_school:school}),R("lead_list",{p_school:school}),R("dept_review_list",{p_school:school,p_subject:subj}),R("dept_moder_list",{p_school:school,p_subject:subj}),R("dept_survey_list",{p_school:school,p_subject:subj}),R("dept_sef_get",{p_school:school,p_subject:subj,p_year:year}),R("dept_reg_get",{p_school:school,p_subject:subj}),R("support_list",{p_school:school,p_subject:subj,p_class:null}),R("dept_mix",{p_school:school})])
-if(!P){h('<div class="wrap" style="padding:40px 0"><div class="empty"><strong>تعذّر جمع الحقيبة</strong></div></div>')
+if(!P){h('<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>تعذّر جمع الحقيبة</strong>${errLine("")}</div></div>')
 return}const TR=(await Promise.all([1,2,3].map(t=>R("dept_triang",{p_school:school,p_subject:subj,p_term:t})))).map((x,i)=>({t:i+1,rows:x||[]}))
 const C=(T&&T.classes||[]).filter(c=>c.subject_id===subj)
 const combos=[...new Set(C.filter(c=>["native","non_native"].includes(c.track)).map(c=>c.year+"|"+c.track))].sort((a,b)=>parseInt(a)-parseInt(b))
@@ -26376,7 +26397,7 @@ const sid=params.get("school")||state.profile.school_id
 const sName=id=>(SUBJECTS[SUBJECT_BY_ID[id]]||{name:""}).name
 const cid=params.get("class")
 if(cid){const{data:A,error}=await sb.rpc("archive_class",{p_class:cid})
-if(error||!A){h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>تعذّر فتح الفصل</strong>${esc(error?error.message:"")}</div></div>`)
+if(error||!A){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>تعذّر فتح الفصل</strong>${errLine(error)}</div></div>`)
 return}const S=A.students||[],pc=v=>v==null?"—":v+"%"
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/archive${params.get("school")?"?school="+esc(sid):""}">الأرشيف</a></div>\n          <h1>${esc(A.name)} <span class="muted" dir="ltr">G${A.year_group}</span></h1>\n          <p class="muted">${esc(sName(A.subject_id))} · <span dir="ltr">${esc(A.academic_year||"")}</span>${(A.teachers||[]).length?" · "+esc(A.teachers.join("، ")):""} · ${S.length} طالبًا</p>\n          <p><button class="btn btn-ghost btn-small" id="arPrint">🖨️ اطبع / PDF</button></p></div></section>\n        <section class="section" style="padding-top:22px"><div class="wrap print-main">\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>متوسط التشخيصي</th><th>متوسط المعيار</th><th>اختبارات منجزة</th></tr></thead><tbody>\n          ${S.map(s=>`<tr><td>${esc(s.name)}</td><td>${pc(s.dx)}</td><td>${pc(s.bench)}</td><td>${s.tests}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">لا طلاب.</td></tr>'}\n          </tbody></table></div>\n          <p class="muted small">النتائج من اختبارات مادة الفصل لصفّه (Grade ${A.year_group}). الطلاب الآن في فصول العام الجديد، ونتائجهم كاملة في ملفاتهم.</p></div></section>`)
 document.getElementById("arPrint").onclick=()=>{let area=document.getElementById("printArea")
@@ -26386,7 +26407,7 @@ area.className="print-area"
 document.body.appendChild(area)}area.innerHTML=`<div class="rep"><h1>${esc(A.name)} · Grade ${A.year_group} · ${esc(A.academic_year||"")}</h1><p>${esc(sName(A.subject_id))}${(A.teachers||[]).length?" · "+esc(A.teachers.join("، ")):""}</p>${main.querySelector(".print-main").innerHTML}</div>`
 setTimeout(()=>window.print(),100)}
 return}const{data:L,error}=await sb.rpc("archive_list",{p_school:sid})
-if(error){h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>تعذّر تحميل الأرشيف</strong>${esc(error.message)}</div></div>`)
+if(error){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>تعذّر تحميل الأرشيف</strong>${errLine(error)}</div></div>`)
 return}const by={};(L||[]).forEach(c=>(by[c.academic_year||"—"]=by[c.academic_year||"—"]||[]).push(c))
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a></div><h1>أرشيف الأعوام السابقة</h1>\n        <p class="muted">فصول الأعوام الماضية بعد ترحيل نهاية العام، للاطلاع فقط. يرى المعلم فصوله، ورئيس القسم فصول قسمه، والإدارة كل الفصول.</p></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n      ${Object.keys(by).length?Object.keys(by).map(y=>`<h3 style="margin:18px 0 8px" dir="ltr">${esc(y)}</h3>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>المادة</th><th>المعلم</th><th>الطلاب</th><th></th></tr></thead><tbody>\n        ${by[y].map(c=>`<tr><td><b>${esc(c.name)}</b> <span class="muted" dir="ltr">G${c.year_group}</span></td><td>${esc(sName(c.subject_id))}</td><td>${esc((c.teachers||[]).join("، ")||"—")}</td><td>${c.n}</td>\n          <td><a class="btn btn-ghost btn-small" href="#/archive?class=${c.id}${params.get("school")?"&school="+esc(sid):""}">النتائج</a></td></tr>`).join("")}</tbody></table></div>`).join(""):`<div class="empty"><strong>الأرشيف فارغ</strong>تظهر هنا فصول العام بعد «ترحيل نهاية العام» من إدارة المدرسة.</div>`}\n      </div></section>`)}async function pagePreview(id,params){setNav("teacher")
 if(!state.session){location.hash="#/login"
@@ -27207,7 +27228,38 @@ requestAnimationFrame(flush)}}).observe(document.documentElement,{childList:true
 walk(document.body)
 window.__hicClean=d=>{try{if(!d||d===document)return
 if(d.body)walk(d.body,true)
-if(d.title&&TEST.test(d.title))d.title=d.title.replace(RE,"").trim()}catch(e){}}})()})()
+if(d.title&&TEST.test(d.title))d.title=d.title.replace(RE,"").trim()}catch(e){}}})()})();(function(){const ROUTES=/^#\/(my|teacher|admin)(\b|\/?$|\?)/
+const en=()=>document.documentElement.lang==="en"
+function hj(d){try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d)
+const g=t=>+((f.find(x=>x.type===t)||{}).value||0)
+return{d:g("day"),m:g("month"),y:g("year")}}catch(e){return null}}function season(d){const h=hj(d),E=en(),out=[]
+const M=d.getMonth()+1,D=d.getDate()
+if(h){if(h.m===8&&h.d>=15)out.push(E?["Ramadan is near","About "+(30-h.d)+" days to Ramadan. A good week to talk with the class about how they will spend it.","About "+(30-h.d)+" days to Ramadan. What will you do differently this year?"]:["رمضان على الأبواب","بقي نحو "+(30-h.d)+" يومًا على رمضان. أسبوع مناسب لتسأل طلابك كيف سيستقبلونه.","بقي نحو "+(30-h.d)+" يومًا على رمضان. فكّر من الآن: ماذا ستغيّر فيه؟"])
+if(h.m===9)out.push(E?["Ramadan, day "+h.d,h.d>=21?"The last ten nights: encourage extra worship and reading of the Qur'an.":"Keep lessons light and short; students are fasting.",h.d>=21?"The last ten nights: make the most of them in worship and Qur'an.":"May Allah accept your fast. A short daily portion of Qur'an is enough to keep going."]:["رمضان، اليوم "+h.d,h.d>=21?"العشر الأواخر: شجّع طلابك على الاجتهاد في العبادة وتلاوة القرآن.":"خفّف الواجبات واختصر الحصة؛ طلابك صائمون.",h.d>=21?"العشر الأواخر: اجتهد فيها بالعبادة وتلاوة القرآن.":"تقبّل الله صيامك. ورد قصير من القرآن كل يوم يكفي ليبقى معك."])
+if(h.m===10&&h.d<=3)out.push(E?["Eid al-Fitr","Eid Mubarak to you and your family."]:["عيد الفطر","تقبّل الله منا ومنكم، وكل عام وأنتم بخير."])
+if(h.m===12&&h.d<=8)out.push(E?["The first ten days of Dhul Hijjah","The best days of the year for good deeds: remembrance of Allah, charity and kindness."]:["العشر من ذي الحجة","أفضل أيام العام للعمل الصالح: أكثروا فيها من الذكر والصدقة وبرّ الوالدين."])
+if(h.m===12&&h.d===9)out.push(E?["The Day of Arafah","Fasting it is recommended for those not on Hajj."]:["يوم عرفة","يُستحب صيامه لغير الحاج، وهو يوم دعاء."])
+if(h.m===12&&h.d>=10&&h.d<=13)out.push(E?["Eid al-Adha","Eid Mubarak to you and your family."]:["عيد الأضحى","تقبّل الله منا ومنكم، وكل عام وأنتم بخير."])
+if(h.m===1&&h.d<=2)out.push(E?["A new Hijri year","Year "+h.y+" AH begins. A chance to retell the story of the Hijrah.","Year "+h.y+" AH begins. Do you remember the story of the Hijrah?"]:["عام هجري جديد","بدأ عام "+h.y+" هـ. فرصة لتذكير الطلاب بقصة الهجرة.","بدأ عام "+h.y+" هـ. هل تتذكّر قصة الهجرة؟"])
+if(h.m===1&&h.d>=8&&h.d<=10)out.push(E?["Ashura","Fasting the 10th of Muharram, with a day before it, is recommended."]:["عاشوراء","يُستحب صيام العاشر من المحرم، ويومٍ قبله."])}if(M===10&&D>=28||M===11&&D<=3)out.push(E?["UAE Flag Day · 3 November","Raise the flag with the class and talk about what it means to them.","What does the UAE flag mean to you? Raise it with pride."]:["يوم العلم · 3 نوفمبر","ارفعوا العلم مع الفصل، واسأل طلابك ماذا يعني لهم.","ماذا يعني لك علم الإمارات؟ ارفعه بفخر."])
+if(M===11&&D>=26&&D<=30)out.push(E?["Commemoration Day · 30 November","A day to remember the UAE's martyrs."]:["يوم الشهيد · 30 نوفمبر","يوم نستذكر فيه شهداء الوطن ونعرّف الطلاب بتضحياتهم.","يوم نستذكر فيه شهداء الوطن وتضحياتهم."])
+if(M===11&&D>=27||M===12&&D<=3)out.push(E?["Eid Al Etihad · 2 December","Happy National Day. A good week for lessons on belonging and gratitude.","Happy National Day."]:["عيد الاتحاد · 2 ديسمبر","كل عام والإمارات بخير. أسبوع مناسب لدروس الانتماء والشكر.","كل عام والإمارات بخير."])
+return out}function stamp(){if(!ROUTES.test(location.hash||""))return
+const head=document.querySelector("#main .page-head .wrap")
+if(!head||head.querySelector(".dt-strip"))return
+const d=new Date,E=en()
+let g="",h=""
+try{g=d.toLocaleDateString(E?"en-GB":"ar-AE-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}try{h=d.toLocaleDateString(E?"en-u-ca-islamic-umalqura-nu-latn":"ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"}).replace(/\s?(AH|هـ)$/,"")+(E?" AH":" هـ")}catch(e){}const s=season(d)
+const el=document.createElement("div")
+el.className="dt-strip no-brand"
+el.innerHTML=`<span class="dt-d">${g}${h?`<i>·</i>${h}`:""}</span>`+s.map(([t,b,st])=>/^#\/my/.test(location.hash)&&st?[t,st]:[t,b]).map(([t,b])=>`<div class="dt-wk"><b>${E?"This week":"هذا الأسبوع"}: ${t}</b><span>${b}</span></div>`).join("")
+head.appendChild(el)}let q=false
+new MutationObserver(()=>{if(q)return
+q=true
+requestAnimationFrame(()=>{q=false
+stamp()})}).observe(document.documentElement,{childList:true,subtree:true})
+addEventListener("hashchange",()=>setTimeout(stamp,50))
+window.__hiraaSeason=season})()
 
 </script>
 </body>
