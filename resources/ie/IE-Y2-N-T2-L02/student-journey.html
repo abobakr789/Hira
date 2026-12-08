@@ -395,6 +395,15 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
 @media (max-width:760px){.od-grid:has(.odi){grid-template-columns:1fr 1fr}.od.odi img{height:110px}.od.odi span{font-size:18px}}
 .qr{font-family:"Uthmanic Hafs","Thmanyah Display";font-size:1.12em;line-height:1.9;color:#0F6B4F}
 
+/* أضع بصمتي: بطاقة واحدة بلا صور ولا رموز */
+.pl-card{margin-top:24px}
+.pl-card h3{margin:0 0 16px}
+.pl-i{margin:0 auto 14px;max-width:520px}
+.pl-i b{display:block;font-family:"Thmanyah Sans";font-weight:700;font-size:17px;color:#B07D22;margin-bottom:2px}
+.pl-i span{display:block;font-size:27px;line-height:1.85;color:var(--navy)}
+.pl-card .pl-b{margin-top:8px}
+.pl-done{margin-top:10px;font-family:"Thmanyah Sans";font-size:17px;color:#2E7D5B;border-top:2px dashed #E4CF9C;padding-top:12px}
+
 </style>
 </head>
 <body>
@@ -764,7 +773,7 @@ const RENDER={
   if(H.task)el.appendChild(h(`<div class="card" style="margin-top:18px;background:#FFF9EC"><h4 style="margin:0 0 4px;font-family:'Thmanyah Display';font-size:22px;color:#9A6F1E">✏️ مُهِمَّتي</h4><p style="font-size:23px;line-height:1.9;margin:0">${H.task}</p></div>`));
   el.appendChild(h(`<div class="inst" style="margin-top:26px"><span class="ic">🏮</span>أُسْبوعُ الْقِراءَةِ: أَقْرَأُ النَّصَّ لِأُسْرَتي كُلَّ يَوْمٍ، فَيُضيءُ قِنْديلٌ.</div>`));
   const Dd=["السَّبْتُ","الْأَحَدُ","الْإِثْنَيْنِ","الثُّلاثاءُ","الْأَرْبِعاءُ","الْخَميسُ","الْجُمُعَةُ"];
-  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#B9D3E6"/></svg>';
+  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#D9CDB3"/></svg>';
   const wk=h(`<div class="week">${Dd.map((d,i)=>`<button class="day ${S.fam.week[i]!=null?"lit":""}" data-i="${i}">${d}${lampSvg}<div class="act">${S.fam.week[i]!=null?"📖":""}</div></button>`).join("")}</div>`);el.appendChild(wk);
   wk.querySelectorAll(".day").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.fam.week[i]!=null)return;S.fam.week[i]=1;save();b.classList.add("lit");b.querySelector(".act").textContent="📖";tone(true);const n=Object.keys(S.fam.week).length;say(n>=7?"أَضاءَ أُسْبوعُكَ كُلُّهُ! أَنْتَ بَطَلُ الْقِراءَةِ.":`أَضاءَ ${n} مِنْ 7 قَناديلَ. عُدْ غَدًا لِتُضيءَ قِنْديلًا جَديدًا!`,"great",4000);if(n>=7)burst()});
   const fin=h(`<div class="center" style="margin-top:24px"><button class="btn gold" id="famDone">أَنْهَيْتُ مُهِمَّةَ الْبَيْتِ ✓</button></div>`);el.appendChild(fin);
@@ -866,10 +875,11 @@ const PART={
   const cw=h(`<div class="card center"><div class="pal">${cols.map((c,i)=>`<button class="dot2${i===0?" sel":""}" data-c="${c}" style="background:${c}"></button>`).join("")}</div><div class="clr">${x.words.map((w,i)=>`<button class="cw" data-i="${i}">${w}</button>`).join("")}</div></div>`);el.appendChild(cw);
   let cur=cols[0],n=0,sent=false;cw.querySelectorAll(".dot2").forEach(d=>d.onclick=()=>{cw.querySelectorAll(".dot2").forEach(y=>y.classList.remove("sel"));d.classList.add("sel");cur=d.dataset.c});
   cw.querySelectorAll(".cw").forEach(b=>b.onclick=()=>{if(!b.dataset.done){n++;b.dataset.done=1}b.style.color=cur;b.style.webkitTextStroke="0";tone(true);if(n===x.words.length&&!sent){sent=true;setTimeout(go,500)}})},
- pledge(el,x,go){const p=h(`<div class="card reveal" style="margin-top:24px;text-align:center"><div class="inst" style="justify-content:center;margin-top:0"><span class="ic">🖐️</span>${x.head||"أَضَعُ بَصْمَتي"}</div><div class="pl-row">${x.pledges.map(y=>`<div class="pl">${y.img?pimg(y.img):""}<p>${y.t}</p></div>`).join("")}</div><button class="btn gold pl-b">أَعِدُ أَنْ أَفْعَلَ ذلِكَ ✓</button><div class="pl-out"></div></div>`);
+ pledge(el,x,go){const H=x.head||"أَضَعُ بَصْمَتي",sp=t=>{const k=t.indexOf(":");return k>0&&k<30?`<div class="pl-i"><b>${t.slice(0,k)}</b><span>${t.slice(k+1).trim()}</span></div>`:`<div class="pl-i"><span>${t}</span></div>`};
+  const p=h(`<div class="mycard pl-card reveal"><h3>${H}</h3>${x.pledges.map(y=>sp(y.t)).join("")}<button class="btn gold pl-b">أَعِدُ أَنْ أَفْعَلَ ذلِكَ ✓</button><div class="pl-out"></div></div>`);
   el.appendChild(p);p.scrollIntoView({behavior:"smooth",block:"center"});
-  p.querySelector(".pl-b").onclick=()=>{S.card={pledge:x.pledges.map(y=>y.t).join(" "),head:x.head||"أَضَعُ بَصْمَتي"};save();p.querySelector(".pl-b").remove();
-   p.querySelector(".pl-out").innerHTML=`<div class="mycard reveal"><div class="top">بَصْمَتي · حِراءٌ</div><h3>${x.head||"أَضَعُ بَصْمَتي"}</h3><div class="big">🖐️</div>${x.pledges.map(y=>`<p>${y.t}</p>`).join("")}<div class="sig">تَظْهَرُ بَصْمَتُكَ لِأَهْلِكَ في تَقْريرِ وَلِيِّ الْأَمْرِ</div></div>`;go()}},
+  p.querySelector(".pl-b").onclick=()=>{S.card={pledge:x.pledges.map(y=>y.t).join(" "),head:H};save();p.querySelector(".pl-b").remove();
+   p.classList.add("done");p.querySelector(".pl-out").innerHTML=`<div class="pl-done">وَعَدْتُ، وَأَنا أَفي بِوَعْدي</div>`;go()}},
  /* موقف للتفكير (للصفوف الأعلى): أكتب جوابي، ثم أكشف الإجابة النموذجية وأقيّم نفسي */
  think(el,x,go,ctx){const c=h(`<div class="card reveal" style="margin-top:18px;background:var(--peach)"><h3 style="font-size:24px;color:#B76A12;line-height:1.7">🤔 ${x.q}</h3><textarea class="th-in" rows="3" placeholder="أَكْتُبُ جَوابي هُنا…"></textarea><div class="center"><button class="btn ghost th-rv">👁️ الْإِجابَةُ النَّموذَجِيَّةُ</button></div><div class="th-m" hidden><p class="say">${x.model}</p><div class="th-self">قارَنْتُ جَوابي: <button class="btn ghost" data-v="2">😄 مِثْلُها</button><button class="btn ghost" data-v="1">🙂 قَريبٌ</button><button class="btn ghost" data-v="0">😟 أَحْتاجُ مُراجَعَةً</button></div></div></div>`);
   el.appendChild(c);c.scrollIntoView({behavior:"smooth",block:"center"});
@@ -895,7 +905,7 @@ const IE={
   el.appendChild(h(`<div class="inst" style="margin-top:26px"><span class="ic">🏮</span>${H.weekHead}</div>`));
   el.appendChild(h(`<div class="card" style="background:#FFF9EC"><ol class="bq">${H.behaviors.map(b=>`<li>${b}</li>`).join("")}</ol></div>`));
   const Dd=["السَّبْتُ","الْأَحَدُ","الْإِثْنَيْنِ","الثُّلاثاءُ","الْأَرْبِعاءُ","الْخَميسُ","الْجُمُعَةُ"];
-  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#B9D3E6"/></svg>';
+  const lampSvg='<svg viewBox="0 0 100 120"><path d="M32 34 Q32 20 50 14 Q68 20 68 34Z" fill="#102A4C"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#102A4C"/><path d="M29 44 L71 44 L78 100 Q50 114 22 100Z" fill="#FFF8E6" stroke="#102A4C" stroke-width="5"/><path class="fl" d="M50 56 L62 80 Q65 88 58 94 L42 94 Q35 88 38 80Z" fill="#D9CDB3"/></svg>';
   const wk=h(`<div class="week">${Dd.map((d,i)=>`<button class="day ${S.fam.week[i]!=null?"lit":""}" data-i="${i}">${d}${lampSvg}<div class="act">${S.fam.week[i]!=null?"⭐":""}</div></button>`).join("")}</div>`);el.appendChild(wk);
   wk.querySelectorAll(".day").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.fam.week[i]!=null)return;S.fam.week[i]=1;save();b.classList.add("lit");b.querySelector(".act").textContent="⭐";tone(true);const n=Object.keys(S.fam.week).length;say(n>=7?"أَضاءَ أُسْبوعُكَ كُلُّهُ! سُلوكُكَ جَميلٌ.":`أَضاءَ ${n} مِنْ 7 قَناديلَ. عُدْ غَدًا لِتُضيءَ قِنْديلًا جَديدًا!`,"great",4000);if(n>=7)burst()});
   const fin=h(`<div class="center" style="margin-top:24px"><button class="btn gold" id="famDone">أَنْهَيْتُ مُهِمَّةَ الْبَيْتِ ✓</button></div>`);el.appendChild(fin);

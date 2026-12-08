@@ -4959,6 +4959,23 @@ small .t-sig{display:inline;margin:0 4px}
 .isd-ex { font-size: .9rem; margin-bottom: 4px; }
 .isd-end { text-align: center; }
 
+.isd-opt { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.isd-opt:active:not(.ok):not(.no) { transform: scale(.99); }
+.isd-n { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--hira-soft, #e9f3ee); color: var(--hira-deep, #0b5f49); font-family: var(--font-ui); }
+.isd-b { flex: 1; min-width: 0; }
+.isd-opt.ok .isd-n { background: #14A37F; color: #fff; }
+.isd-opt.no .isd-n { background: #D64545; color: #fff; }
+.isd-opt.no { cursor: not-allowed; }
+.isd-opt.off { opacity: .45; cursor: default; }
+.isd-msg { margin: 10px 0 0; color: #B42318; font-weight: 700; }
+.isd-sum { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 10px; }
+.isd-sum b { font-size: 1.2rem; }
+tr.isd-none td:first-child { color: #B42318; }
+tr.isd-fin td:nth-child(2) { color: #0B7A5B; font-weight: 700; }
+.isd-items { margin-top: 10px; }
+.isd-items summary { cursor: pointer; }
+@media (max-width: 600px) { .isd-q { font-size: 1.3rem; } .isd-claim { font-size: 1.1rem; } }
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -14095,7 +14112,7 @@ Q.push({stem:(en?"Which ayah means: ":"أيّ آية معناها: ")+`«${esc(e
 const B=withAy.filter(c=>c.benefit_ar)
 if(B.length>=3)B.forEach(c=>{const b=en&&c.benefit_en?c.benefit_en:c.benefit_ar,others=rtShuf(uniq(B.filter(z=>z!==c).map(z=>en&&z.benefit_en?z.benefit_en:z.benefit_ar).filter(x=>x!==b))).slice(0,2)
 Q.push({stem:(en?"What do we learn from: ":"ماذا نتعلّم من قوله تعالى: ")+`<span class="rt-qt tc-inl">﴿${esc(tcAyText(ay,c))}﴾</span>`,ans:b,opts:rtShuf([b,...others]),sq:false,oq:false})})
-return rtShuf(Q).slice(0,10)}async function isdRun(box,l,items,pool){const me=state.session&&state.session.user.id,stu=!!me&&isStudent()&&!state.viewAs,school=state.profile&&state.profile.school_id
+return rtShuf(Q).slice(0,10)}async function isdRun(box,l,items,pool,u){const me=state.session&&state.session.user.id,stu=!!me&&isStudent()&&!state.viewAs,school=state.profile&&state.profile.school_id
 const qHtml=x=>x.kind==="quran"?`<span class="td-quran isd-q">﴿${esc(x.quote_ar)}﴾</span>`:`<span class="isd-h">«${esc(x.quote_ar)}»</span>`
 const seeded=seed=>{let h=0
 for(const ch of seed)h=h*31+ch.charCodeAt(0)|0
@@ -14106,47 +14123,85 @@ const ds=[]
 for(const x of others){if(ds.length>=3)break
 if(!seen.has(x.quote_ar)){seen.add(x.quote_ar)
 ds.push(x)}}return[it,...ds].map(x=>[rnd(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+const nSt=n=>n===1?"طالب واحد":n===2?"طالبان":n<=10?n+" طلاب":n+" طالبًا"
 let done={}
-if(stu){const{data}=await sb.from("istidlal_attempts").select("item_id, first_ok, explain_ar").eq("student_id",me).eq("lesson_id",l.id);(data||[]).forEach(r=>{done[r.item_id]=r})}const staffBox=isStaff()?`<details class="isd-staff" open><summary>🧑‍🏫 نتائج طلابك في هذا النشاط</summary><div id="isdRes"><p class="muted">⏳</p></div></details>`:""
+const markDone=()=>{if(stu&&items.every(x=>done[x.id])&&state._lsDone)state._lsDone("istidlal")}
+if(stu){const{data}=await sb.from("istidlal_attempts").select("item_id, first_ok, explain_ar").eq("student_id",me).eq("lesson_id",l.id);(data||[]).forEach(r=>{done[r.item_id]=r})
+markDone()}let cls=[],clsId=null
+if(isStaff()&&me&&u){const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",me)
+cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+cls=data||[]}clsId=cls[0]?cls[0].id:null}const staffBox=()=>isStaff()?`<details class="isd-staff" ${box.dataset.open==="0"?"":"open"}><summary>🧑‍🏫 من أتمّ النشاط؟</summary>\n      ${cls.length>1?`<select id="isdCls" class="input">${cls.map(c=>`<option value="${c.id}" ${c.id===clsId?"selected":""}>${esc(c.name)}</option>`).join("")}</select>`:""}<div id="isdRes"><p class="muted">⏳</p></div></details>`:""
 let i=0,firstOk=true,answered=false
-const intro=`<p class="muted isd-intro">لكل فكرة من الدرس دليل من القرآن الكريم أو السنة النبوية. اختر الدليل الذي تقوم عليه الفكرة، ثم اكتب بجملة واحدة كيف يدلّ عليها، وقارن بالإجابة النموذجية. الأدلة من نص الكتاب.</p>`
+const intro=`<p class="muted isd-intro">لكل فكرة من الدرس دليل من القرآن الكريم أو السنة النبوية. اضغط الدليل الذي تقوم عليه الفكرة (أو اضغط رقمه 1–4 على لوحة المفاتيح)، ثم اكتب بجملة واحدة كيف يدلّ عليها، وقارن بالإجابة النموذجية.</p>`
+const wireStaff=()=>{const d=box.querySelector(".isd-staff")
+if(d)d.ontoggle=()=>{box.dataset.open=d.open?"1":"0"}
+const s=box.querySelector("#isdCls")
+if(s)s.onchange=()=>{clsId=s.value
+staffRes()}
+staffRes()}
 const end=()=>{const n=items.length,ok=items.filter(x=>done[x.id]&&done[x.id].first_ok).length
-box.innerHTML=staffBox+`<div class="isd-card isd-end"><h3>أحسنت! 🌟</h3>${stu?`<p>أصبت الدليل من أول محاولة في <b>${ok}</b> من <b>${n}</b>.</p>`:""}<button class="btn btn-primary btn-small" id="isdAgain">أعد التدريب</button></div>`
+box.innerHTML=staffBox()+`<div class="isd-card isd-end"><h3>أحسنت! 🌟 أتممت النشاط</h3>${stu?`<p>أصبت الدليل من أول محاولة في <b>${ok}</b> من <b>${n}</b>.</p>`:""}<button class="btn btn-primary btn-small" id="isdAgain">أعد التدريب</button></div>`
 box.querySelector("#isdAgain").onclick=()=>{i=0
 draw()}
-staffRes()}
+markDone()
+wireStaff()}
+const pick=async(b,it)=>{if(answered||!b||b.classList.contains("no"))return
+const msg=box.querySelector(".isd-msg")
+if(b.dataset.id!==it.id){firstOk=false
+b.classList.add("no")
+b.setAttribute("aria-disabled","true")
+msg.textContent="ليس هذا دليلها، جرّب دليلًا آخر."
+msg.hidden=false
+return}answered=true
+b.classList.add("ok")
+msg.hidden=true
+box.querySelectorAll(".isd-opt").forEach(x=>{if(x!==b)x.classList.add("off")})
+const af=box.querySelector(".isd-after")
+af.hidden=false
+af.scrollIntoView({behavior:"smooth",block:"center"})
+box.querySelector("#isdWhy").focus({preventScroll:true})
+if(stu&&school&&!done[it.id]){const r=await sb.from("istidlal_attempts").insert({school_id:school,lesson_id:l.id,item_id:it.id,first_ok:firstOk})
+if(!r.error){done[it.id]={item_id:it.id,first_ok:firstOk,explain_ar:null}
+markDone()}}}
 const draw=()=>{if(i>=items.length){end()
 return}const it=items[i],opts=optsFor(it)
 firstOk=true
 answered=false
-box.innerHTML=staffBox+intro+`<div class="isd-card">\n        <div class="isd-top"><span class="pill">${i+1} من ${items.length}</span>${done[it.id]?`<span class="pill">${done[it.id].first_ok?"أجبتها سابقًا ✓":"أجبتها سابقًا"}</span>`:""}</div>\n        <p class="isd-claim"><small>الفكرة</small>${esc(it.claim_ar)}</p>\n        <p class="isd-ask">ما الدليل الذي تقوم عليه هذه الفكرة؟</p>\n        <div class="isd-opts">${opts.map(o=>`<button type="button" class="isd-opt" data-id="${o.id}">${qHtml(o)}<small>${esc(o.ref_ar)}</small></button>`).join("")}</div>\n        <div class="isd-after" hidden><label class="isd-lbl" for="isdWhy">وجه الدلالة: كيف يدلّ هذا الدليل على الفكرة؟</label>\n          <textarea id="isdWhy" rows="2" maxlength="600" placeholder="يدلّ الدليل على الفكرة لأن …"></textarea>\n          <div class="isd-acts"><button class="btn btn-primary btn-small" id="isdCmp">قارن بالإجابة النموذجية</button></div>\n          <div class="isd-model" hidden><small>الإجابة النموذجية</small><p>${esc(it.why_ar)}</p><button class="btn btn-dawn btn-small" id="isdNext">${i+1<items.length?"الفكرة التالية ←":"إنهاء"}</button></div></div></div>`
-box.querySelectorAll(".isd-opt").forEach(b=>b.onclick=async()=>{if(answered)return
-if(b.dataset.id!==it.id){firstOk=false
-b.classList.add("no")
-b.disabled=true
-toast("ليس هذا دليلها، حاول مرة أخرى")
-return}answered=true
-b.classList.add("ok")
-box.querySelectorAll(".isd-opt").forEach(x=>{x.disabled=true})
-box.querySelector(".isd-after").hidden=false
-box.querySelector("#isdWhy").focus()
-if(stu&&school&&!done[it.id]){const r=await sb.from("istidlal_attempts").insert({school_id:school,lesson_id:l.id,item_id:it.id,first_ok:firstOk})
-if(!r.error)done[it.id]={item_id:it.id,first_ok:firstOk,explain_ar:null}}})
-box.querySelector("#isdCmp").onclick=async()=>{const why=box.querySelector("#isdWhy").value.trim()
-box.querySelector(".isd-model").hidden=false
+box.innerHTML=staffBox()+intro+`<div class="isd-card">\n        <div class="isd-top"><span class="pill">${i+1} من ${items.length}</span>${done[it.id]?`<span class="pill">${done[it.id].first_ok?"أجبتها سابقًا ✓":"أجبتها سابقًا"}</span>`:""}</div>\n        <p class="isd-claim"><small>الفكرة</small>${esc(it.claim_ar)}</p>\n        <p class="isd-ask">ما الدليل الذي تقوم عليه هذه الفكرة؟</p>\n        <div class="isd-opts" role="group" aria-label="الأدلة">${opts.map((o,k)=>`<button type="button" class="isd-opt" data-id="${o.id}"><span class="isd-n">${k+1}</span><span class="isd-b">${qHtml(o)}<small>${esc(o.ref_ar)}</small></span></button>`).join("")}</div>\n        <p class="isd-msg" role="status" hidden></p>\n        <div class="isd-after" hidden><label class="isd-lbl" for="isdWhy">✓ أحسنت. وجه الدلالة: كيف يدلّ هذا الدليل على الفكرة؟</label>\n          <textarea id="isdWhy" rows="2" maxlength="600" placeholder="يدلّ الدليل على الفكرة لأن …"></textarea>\n          <div class="isd-acts"><button class="btn btn-primary" id="isdCmp">قارن بالإجابة النموذجية</button></div>\n          <div class="isd-model" hidden><small>الإجابة النموذجية</small><p>${esc(it.why_ar)}</p><button class="btn btn-dawn" id="isdNext">${i+1<items.length?"الفكرة التالية ←":"إنهاء"}</button></div></div></div>`
+box.querySelectorAll(".isd-opt").forEach(b=>b.onclick=()=>pick(b,it))
+box.onkeydown=e=>{if(answered||/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName))return
+const n=+e.key
+if(n>=1&&n<=opts.length){e.preventDefault()
+pick(box.querySelectorAll(".isd-opt")[n-1],it)}}
+box.querySelector("#isdCmp").onclick=async()=>{const why=box.querySelector("#isdWhy").value.trim(),md=box.querySelector(".isd-model")
+md.hidden=false
+md.scrollIntoView({behavior:"smooth",block:"nearest"})
 if(stu&&why&&done[it.id]&&!done[it.id].explain_ar){const r=await sb.from("istidlal_attempts").update({explain_ar:why}).eq("student_id",me).eq("item_id",it.id)
 if(!r.error)done[it.id].explain_ar=why}box.querySelector("#isdNext").onclick=()=>{i++
-draw()}}
-staffRes()}
+draw()
+box.scrollIntoView({behavior:"smooth",block:"start"})}}
+wireStaff()}
 const staffRes=async()=>{const rb=box.querySelector("#isdRes")
 if(!rb)return
-const{data,error}=await sb.from("istidlal_attempts").select("student_id, item_id, first_ok, explain_ar, created_at").eq("lesson_id",l.id).order("created_at",{ascending:false}).limit(2e3)
+let roster=[]
+if(clsId){const{data:cs}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",clsId)
+roster=(cs||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))}let q=sb.from("istidlal_attempts").select("student_id, item_id, first_ok, explain_ar, created_at").eq("lesson_id",l.id).order("created_at",{ascending:false}).limit(2e3)
+if(roster.length)q=q.in("student_id",roster.map(s=>s.id))
+const{data,error}=await q
 if(error){rb.innerHTML=`<p class="muted">${esc(error.message)}</p>`
-return}const A=data||[]
-if(!A.length){rb.innerHTML=`<p class="muted">لم يُجب أحد من طلابك بعد. تظهر هنا لكل فكرة نسبة من أصابوا الدليل من أول محاولة، وآخر ما كتبوه في وجه الدلالة.</p>`
-return}const ids=[...new Set(A.map(x=>x.student_id))],nm={}
-for(let k=0;k<ids.length;k+=200){const{data:P}=await sb.from("profiles").select("id, full_name_ar").in("id",ids.slice(k,k+200));(P||[]).forEach(p=>{nm[p.id]=p.full_name_ar})}rb.innerHTML=`<p class="muted small">أجاب ${ids.length===1?"طالب واحد":ids.length===2?"طالبان":ids.length<=10?ids.length+" طلاب":ids.length+" طالبًا"}. «من أول محاولة» مؤشر على مهارة الاستدلال، وما كتبوه في «وجه الدلالة» دليل كتابي على فهمهم يصلح لملف أدلة التفتيش.</p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الفكرة</th><th>أجابوا</th><th>من أول محاولة</th><th>آخر ما كتبه الطلاب في وجه الدلالة</th></tr></thead><tbody>\n        ${items.map((it,k)=>{const R=A.filter(x=>x.item_id===it.id),ok=R.filter(x=>x.first_ok).length,ex=R.filter(x=>x.explain_ar).slice(0,3)
-return`<tr><td>${k+1}</td><td>${esc(it.claim_ar)}</td><td>${R.length}</td><td>${R.length?Math.round(ok/R.length*100)+"%":"—"}</td><td>${ex.length?ex.map(x=>`<div class="isd-ex"><b>${esc(nm[x.student_id]||"طالب")}:</b> ${esc(x.explain_ar)}</div>`).join(""):"—"}</td></tr>`}).join("")}\n        </tbody></table></div>`}
+return}const A=data||[],N=items.length,by={}
+A.forEach(x=>{(by[x.student_id]=by[x.student_id]||[]).push(x)})
+if(!roster.length){const ids=Object.keys(by),nm={}
+for(let k=0;k<ids.length;k+=200){const{data:P}=await sb.from("profiles").select("id, full_name_ar").in("id",ids.slice(k,k+200));(P||[]).forEach(p=>{nm[p.id]=p.full_name_ar})}roster=ids.map(id=>({id,name:nm[id]||"طالب"}))}const st=roster.map(s=>{const R=(by[s.id]||[]).filter(x=>items.some(it=>it.id===x.item_id))
+return{...s,n:R.length,ok:R.filter(x=>x.first_ok).length,ex:R.filter(x=>x.explain_ar).length,last:R[0]?R[0].created_at:null}})
+const fin=st.filter(s=>s.n>=N),part=st.filter(s=>s.n&&s.n<N),none=st.filter(s=>!s.n)
+const left=part.concat(none)
+const row=s=>`<tr class="${s.n>=N?"isd-fin":s.n?"":"isd-none"}"><td>${esc(s.name)}</td><td>${s.n>=N?"✅ أتمّه":s.n?`⏳ ${s.n} من ${N}`:"— لم يبدأ"}</td><td>${s.n?`${s.ok} من ${s.n}`:"—"}</td><td>${s.n?`${s.ex} من ${s.n}`:"—"}</td><td class="muted">${s.last?new Date(s.last).toLocaleDateString("ar-AE"):""}</td></tr>`
+rb.innerHTML=!st.length?`<p class="muted">لا طلاب في فصلك بعد، ولم يُجب أحد.</p>`:`\n        <div class="isd-sum"><span><b>${fin.length}</b> أتمّوا</span><span><b>${part.length}</b> بدؤوا ولم يُتمّوا</span><span><b>${none.length}</b> لم يبدؤوا</span><span class="muted">من ${nSt(st.length)}${cls.length&&clsId?" في "+esc((cls.find(c=>c.id===clsId)||{}).name||""):""}</span></div>\n        ${left.length?`<p><button class="btn btn-ghost btn-small" id="isdCopyLeft">📋 نسخ أسماء من لم يُتمّ (${left.length})</button></p>`:""}\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th><th>الحالة</th><th>أصاب من أول محاولة</th><th>كتب وجه الدلالة</th><th>آخر نشاط</th></tr></thead><tbody>${[...none,...part,...fin].map(row).join("")}</tbody></table></div>\n        <details class="isd-items"><summary>نتائج كل فكرة وما كتبه الطلاب</summary><div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الفكرة</th><th>أجابوا</th><th>من أول محاولة</th><th>آخر ما كتبه الطلاب في وجه الدلالة</th></tr></thead><tbody>\n        ${items.map((it,k)=>{const R=A.filter(x=>x.item_id===it.id),ok=R.filter(x=>x.first_ok).length,ex=R.filter(x=>x.explain_ar).slice(0,3)
+return`<tr><td>${k+1}</td><td>${esc(it.claim_ar)}</td><td>${R.length}</td><td>${R.length?Math.round(ok/R.length*100)+"%":"—"}</td><td>${ex.length?ex.map(x=>`<div class="isd-ex"><b>${esc((roster.find(s=>s.id===x.student_id)||{}).name||"طالب")}:</b> ${esc(x.explain_ar)}</div>`).join(""):"—"}</td></tr>`}).join("")}\n        </tbody></table></div></details>\n        <p class="muted small">«أتمّه» = اختار الدليل الصحيح لكل أفكار الدرس (${N}). «من أول محاولة» مؤشر على مهارة الاستدلال، وما كتبوه في «وجه الدلالة» دليل كتابي على فهمهم يصلح لملف أدلة التفتيش. ويظهر ✓ على تبويب «استدلّ» عند الطالب حين يُتمّه.</p>`
+const cp=rb.querySelector("#isdCopyLeft")
+if(cp)cp.onclick=()=>{const t=left.map(s=>`${s.name} (${s.n?s.n+" من "+N:"لم يبدأ"})`).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("نُسخت الأسماء ✓"),()=>toast("تعذّر النسخ"))}}
 draw()}async function pageLesson(code){setNav("grades")
 loading()
 const{data:l,error}=await sb.from("lessons").select(`id, code, unit_id, title_ar, title_en, axis_code, book_pages, overview_ar, periods, objective_ar, objective_en,\n        units(term, title_ar, title_en, year_group, track, subject_id),\n        lesson_resources(id, kind, part, title_ar, url, storage_path, sort_order, audience, meta),\n        evidences(kind, text_ar, full_ar, full_en, translation_en, surah_no, ayah_from, ayah_to, source, hadith_grade, is_verified, sort_order),\n        lesson_identity_links(connection_ar, connection_en, identity_tags(name_ar, name_en, pillar)),\n        lesson_outcomes(learning_outcomes(id, code, statement_ar, statement_en, sort_order)),\n        success_criteria(part, statement_ar, statement_en, sort_order, solo)`).eq("code",code).maybeSingle()
@@ -14352,7 +14407,7 @@ if(cb)classStepsBoard(cb,l,u,LS_GROUP,TABS.map(t=>t[0]))}if(k==="recite"&&isStud
 if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
 if(k==="cards"&&!lockedForMe)fcRun(l,fcCards,nnEn)
 if(k==="istidlal"){const ib=document.getElementById("isdBox")
-if(ib)isdRun(ib,l,isdItems,isdPool)}if(k==="reader"){const rb=document.getElementById("rdBox")
+if(ib)isdRun(ib,l,isdItems,isdPool,u)}if(k==="reader"){const rb=document.getElementById("rdBox")
 if(rb)readerRun(rb,l,u,reader,nnEn)}if(k==="madarij"){const mb=document.getElementById("mdrBox")
 if(mb)mdrCard(mb,l,u,mdrId)}if(k==="exam"){const eb=document.getElementById("ewsBox")
 if(eb)ewsRun(eb,l,u)}if(k==="prog"){const pb=document.getElementById("pgBox")
@@ -14431,11 +14486,12 @@ return}const had=lsSeen.size
 data.tabs.forEach(k=>{if(document.getElementById("tab-"+k))lsSeen.add(k)})
 if(lsSeen.size!==had){try{localStorage.setItem(lsKey,JSON.stringify([...lsSeen]))}catch(e){}}lsSeen.forEach(k=>{if(!data.tabs.includes(k))lsPend.add(k)})
 lsFlush()
-lsPaint()},()=>{})}const lsAct=new Set(["quiz","recite"]),lsDoneSet=new Set
+lsPaint()},()=>{})}const lsAct=new Set(["quiz","recite","istidlal"]),lsDoneSet=new Set
 if(myTicket)lsDoneSet.add("quiz")
 const lsIsDone=k=>lsAct.has(k)?lsDoneSet.has(k):lsSeen.has(k)
 state._lsDone=k=>{lsDoneSet.add(k)
 lsPaint()}
+if(state.session&&isStudent()&&!lockedForMe&&isdItems.length&&document.getElementById("tab-istidlal"))sb.from("istidlal_attempts").select("item_id",{count:"exact",head:true}).eq("student_id",state.session.user.id).eq("lesson_id",l.id).then(({count})=>{if(count>=isdItems.length)state._lsDone("istidlal")},()=>{})
 if(state.session&&isStudent()&&!lockedForMe&&document.getElementById("tab-recite"))sb.from("recitations").select("id",{count:"exact",head:true}).eq("student_id",state.session.user.id).eq("lesson_id",l.id).then(({count})=>{if(count)state._lsDone("recite")},()=>{})
 const lsPaint=()=>{document.querySelectorAll(".lesson-tab").forEach(b=>b.classList.toggle("ls-done",lsIsDone(b.dataset.k)))
 document.querySelectorAll(".ls-c").forEach(c=>{const all=[...document.querySelectorAll(`.lesson-tab[data-g="${c.dataset.g}"]`)],n=all.filter(b=>lsIsDone(b.dataset.k)).length
