@@ -4920,6 +4920,18 @@ small .t-sig{display:inline;margin:0 4px}
 .page-head + .section:not([style*="padding-top"]){padding-top:36px}
 .page-head + .section > .wrap > .form-card:first-child{margin-top:0}
 
+.uav-btn{border:0;background:none;padding:0;cursor:pointer;line-height:0;border-radius:50%;margin-inline-end:4px}
+.uav-btn:focus-visible{outline:3px solid #0F8A7E;outline-offset:2px}
+.uav{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;background:#EAF4F0;border:2px solid #fff;box-shadow:0 0 0 1.5px #CFE3DA;vertical-align:middle}
+.uav-ini{display:inline-grid;place-items:center;font-weight:800;color:#0F5E44;font-size:1rem;line-height:1}
+.uav-dlg{border:0;border-radius:20px;padding:22px;max-width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.uav-dlg h3{margin:0 0 10px}.uav-now{text-align:center;margin:4px 0 10px}.uav-now .uav{width:96px;height:96px;font-size:2.4rem}
+.uav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin:14px 0}
+.uav-grid button{border:2px solid #E3ECE8;background:#F7FBF9;border-radius:50%;padding:0;aspect-ratio:1;overflow:hidden;cursor:pointer}
+.uav-grid button img{width:100%;height:100%;object-fit:cover;display:block}
+.uav-grid button[aria-pressed=true]{border-color:#0F8A7E;box-shadow:0 0 0 3px rgba(15,138,126,.2)}
+.uav-up{cursor:pointer}
+
 
 .isd-intro { margin: 0 0 12px; }
 .isd-card { background: var(--stone, #f7f4ec); border: 1px solid var(--line, #e5dfcf); border-radius: 16px; padding: 18px; max-width: 820px; }
@@ -11788,7 +11800,7 @@ state.editorUntil=null
 try{const{data:st,error:stE}=await sb.rpc("site_status")
 if(!stE&&st)state.maint=!!st.maintenance}catch(e){}if(state.session){try{const{data:al}=await sb.auth.mfa.getAuthenticatorAssuranceLevel()
 state.hasMfa=!!(al&&al.nextLevel==="aal2")
-state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")}catch(e){}const{data:p}=await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at").eq("id",state.session.user.id).maybeSingle()
+state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")}catch(e){}const{data:p}=await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at, gender, avatar").eq("id",state.session.user.id).maybeSingle()
 state.profile=p||null
 try{const{data:eu}=await sb.rpc("my_editor_until")
 state.editorUntil=eu?new Date(eu):null}catch(e){}if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
@@ -11897,7 +11909,7 @@ setTimeout(navLayout,0)
 const gl=document.querySelector('[data-nav="grades"]')
 if(gl)gl.setAttribute("href",isStudent()&&state.myGrades&&state.myGrades.length===1?`#/year/${state.myGrades[0]}?track=${state.myTrack||"native"}`:"#/grades")
 if(state.session){const name=state.profile?state.profile.full_name_ar:state.session.user.email
-slot.innerHTML=`${state.profile&&state.profile.role!=="student"?`<a class="user-chip" href="#/security" title="${CT("أمان الحساب","Account security")}" style="text-decoration:none">🔒 ${esc(name)}</a>`:`<span class="user-chip">${esc(name)}</span>`}<button class="btn btn-ghost btn-small" id="logoutBtn">خروج</button>`
+slot.innerHTML=`${state.profile?`<button type="button" class="uav-btn" id="uavBtn" title="${CT("صورتي","My picture")}" aria-label="${CT("صورتي","My picture")}">${avatarHtml(state.profile)}</button>`:""}${state.profile&&state.profile.role!=="student"?`<a class="user-chip" href="#/security" title="${CT("أمان الحساب","Account security")}" style="text-decoration:none">🔒 ${esc(name)}</a>`:`<span class="user-chip">${esc(name)}</span>`}<button class="btn btn-ghost btn-small" id="logoutBtn">خروج</button>`
 document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut()
 await loadProfile()
 location.hash="#/"
@@ -27322,6 +27334,55 @@ installEvt.prompt()
 await installEvt.userChoice
 installEvt=null
 ib.hidden=true}
+const AV_POSES=["head","cheer","great","idea","listen","think","wink"]
+function avatarHtml(pr){pr=pr||{}
+const a=String(pr.avatar||"")
+const avSigned=window.__avS||(window.__avS={})
+if(/^g:(salem|salama)\/\w+$/.test(a))return`<img class="uav" src="art/${a.slice(2)}.webp" alt="">`
+if(/^u:/.test(a)){const path=a.slice(2)
+const c=avSigned[path]
+if(c&&c.t>Date.now())return`<img class="uav" src="${c.u}" alt="">`
+sb.storage.from("avatars").createSignedUrl(path,3600).then(({data})=>{if(!data)return
+avSigned[path]={u:data.signedUrl,t:Date.now()+33e5}
+document.querySelectorAll(`[data-uav-path="${CSS.escape(path)}"]`).forEach(x=>{x.outerHTML=`<img class="uav" src="${data.signedUrl}" alt="">`})},()=>{})
+return`<span class="uav uav-ini" data-uav-path="${esc(path)}"></span>`}if(pr.gender==="M")return`<img class="uav" src="art/salem/head.webp" alt="">`
+if(pr.gender==="F")return`<img class="uav" src="art/salama/head.webp" alt="">`
+const n=String(pr.full_name_ar||pr.full_name_en||"").replace(/^(أ\.|د\.|الأستاذ[ةه]?|المعلم[ةه]?)\s*/,"").trim()
+return`<span class="uav uav-ini">${esc((n.match(/[\u0621-\u064Aa-zA-Z]/)||["ح"])[0])}</span>`}async function openAvatarPicker(){const pr=state.profile
+if(!pr)return
+const en=LANG==="en",kid=pr.role==="student"
+const sets=kid?pr.gender==="F"?["salama"]:pr.gender==="M"?["salem"]:["salem","salama"]:["salem","salama"]
+let d=document.getElementById("uavDlg")
+if(!d){d=document.createElement("dialog")
+d.id="uavDlg"
+d.className="uav-dlg"
+document.body.appendChild(d)}d.innerHTML=`<h3>${en?"My picture":"صورتي"}</h3><div class="uav-now">${avatarHtml(pr)}</div>\n      <p class="muted">${kid?en?"Choose a picture for your account:":"اختر صورة لحسابك:":en?"Upload your photo, or choose a character:":"ارفع صورتك، أو اختر شخصية:"}</p>\n      ${kid?"":`<label class="btn btn-primary btn-small uav-up">${en?"Upload a photo":"ارفع صورة"}<input type="file" accept="image/*" id="uavFile" hidden></label> <small class="muted">${en?"Only people in your school can see it.":"لا يراها إلا أهل مدرستك."}</small>`}\n      <div class="uav-grid">${sets.flatMap(st=>AV_POSES.map(p=>`<button type="button" data-av="g:${st}/${p}" aria-pressed="${pr.avatar===`g:${st}/${p}`}"><img src="art/${st}/${p}.webp" alt=""></button>`)).join("")}</div>\n      <div class="dialog-actions"><button class="btn btn-ghost btn-small" id="uavReset">${en?"Back to default":"الصورة الافتراضية"}</button><button class="btn btn-ghost btn-small" id="uavClose" autofocus>${en?"Close":"إغلاق"}</button></div>`
+const save=async v=>{const{error}=await sb.rpc("set_my_avatar",{p:v})
+if(error){toast(CT("تعذّر حفظ الصورة: ","Could not save the picture: ")+error.message)
+return false}const old=String(pr.avatar||"")
+pr.avatar=v
+if(/^u:/.test(old)&&old!=="u:"+(v||"").slice(2))sb.storage.from("avatars").remove([old.slice(2)]).catch(()=>{})
+renderAuthSlot()
+d.close()
+toast(CT("حُفظت صورتك","Picture saved"))
+return true}
+d.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>save(b.dataset.av))
+d.querySelector("#uavReset").onclick=()=>save(null)
+d.querySelector("#uavClose").onclick=()=>d.close()
+const f=d.querySelector("#uavFile")
+if(f)f.onchange=async()=>{const file=f.files&&f.files[0]
+if(!file)return
+try{const img=await createImageBitmap(file)
+const S=320,c=document.createElement("canvas")
+c.width=c.height=S
+const k=Math.max(S/img.width,S/img.height),w=img.width*k,hh=img.height*k
+c.getContext("2d").drawImage(img,(S-w)/2,(S-hh)/2,w,hh)
+const blob=await new Promise(r=>c.toBlob(r,"image/webp",.85))
+const path=`${state.session.user.id}/a-${Date.now()}.webp`
+const{error}=await sb.storage.from("avatars").upload(path,blob,{contentType:"image/webp",upsert:false})
+if(error){toast(CT("تعذّر رفع الصورة: ","Upload failed: ")+error.message)
+return}await save("u:"+path)}catch(e){toast(CT("هذا الملف ليس صورة نستطيع قراءتها","We couldn't read that image"))}}
+d.showModal()}document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#uavBtn"))openAvatarPicker()})
 const arNorm=t=>String(t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase().trim()
 document.getElementById("searchBtn").onclick=()=>{let d=document.getElementById("searchDlg")
 const en=LANG==="en"
