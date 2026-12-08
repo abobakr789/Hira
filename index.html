@@ -12376,6 +12376,7 @@ b.disabled=false
 return}toast(on?"قُفل الاختبار":"فُتح الاختبار للطلاب")
 renderTestsPane(year,sid,track)}))}const RT_SK={tilawa:["تلاوة","Recitation"],hifz:["حفظ وتسميع","Memorisation"],tafsir:["تفسير وفهم","Meaning"]}
 const RT_RUB={tilawa:["مخارج الحروف","أحكام التجويد","الطلاقة","الوقف والابتداء","ضبط الحركات"],hifz:["حفظ متقن","تردد يسير","أخطاء في الكلمات","يحتاج إلى مراجعة","ترتيب الآيات"],tafsir:["معاني المفردات","المعنى الإجمالي","الدروس المستفادة","الربط بالواقع"]}
+const RT_PLAN={"مخارج الحروف":"تدريب قصير على مخارج الحروف التي أخطأ فيها: الاستماع لقارئ متقن، ثم النطق الفردي حرفًا في كلمات من المقطع.","أحكام التجويد":"مراجعة الحكم الذي تكرّر الخطأ فيه بأمثلة من المقطع نفسه، ثم قراءة فردية يتابعها المعلم أو زميل متقن.",الطلاقة:"قراءة متكررة للمقطع نفسه (3 مرات) مع زميل، والاستماع لتسجيل متقن قبل كل قراءة.","الوقف والابتداء":"تمرين على علامات الوقف في المصحف: يقف الطالب ويبتدئ في المواضع الصحيحة من المقطع.","ضبط الحركات":"قراءة بطيئة مع تتبّع الحركات بالإصبع، ثم تصحيح الكلمات التي تكرّر فيها الخطأ.","تردد يسير":"مراجعة يومية قصيرة للمقطع، وتسميعه لزميل قبل إعادة التقييم.","أخطاء في الكلمات":"كتابة الكلمات التي أخطأ فيها ومراجعة معانيها، ثم تسميع المقطع مرتين.","يحتاج إلى مراجعة":"جدول مراجعة لثلاثة أيام متتالية، ثم إعادة التسميع.","ترتيب الآيات":"ربط أوائل الآيات بأواخرها، وتسميع المقطع آيةً آية ثم متصلًا.","معاني المفردات":"مراجعة بطاقات المفردات في الدرس، واستعمال كل كلمة في جملة.","المعنى الإجمالي":"تلخيص المقطع بجملة واحدة بلغة الطالب، ثم مقارنتها بالمعنى في الكتاب.","الدروس المستفادة":"استخراج درس واحد من كل آية في جدول قصير.","الربط بالواقع":"نشاط «موقف وقرار» في الدرس، ثم ذكر موقف من حياة الطالب يطبّق فيه المعنى."}
 const rtTermNow=()=>{const m=(new Date).getMonth()
 return m>=7?1:m<=2?2:3}
 const rtPlain=t=>String(t||"").replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿـ]/g,"").replace(/[^ء-ي\s]/g,"").trim()
@@ -12653,7 +12654,74 @@ if(r.n<S.length*.75)t+=` والحكم مبني على ${Math.round(r.n/S.length*
 if(r.pr&&r.pr.n>=minG)t+=` ومقارنة بالفصل ${TN[term-2]}، حافظ ${r.pr.pOk}% على مستواهم أو تقدّموا، و${r.pr.pAp}% تقدّموا أعلى من المتوقع، فحكم التقدم «${r.pr.j}».`
 if(r.tags.length)t+=` أكثر ما سجّله المعلم من ملاحظات: ${r.tags.map(([x,n])=>`${x} (${n})`).join("، ")}.`
 return t}).join("\n\n")
-return`<h2>بلغة الرقابة: الفصل ${TN[term-1]}</h2>\n      <p class="muted small">الدرجة متوسط تقييمات المعلم للطالب من 10. دون المتوقع أقل من 6، وضمن المتوقع 6–7.4، وأعلى من المتوقع 7.5 فأكثر، وهي حدود المعيار نفسها (60% و75%). الأحكام بقواعد تقارير المعيار، ولا يصدر حكم لأقل من ${minG} طلاب. التقدم يقارن متوسط الطالب بمتوسطه في الفصل السابق: أعلى من المتوقع بزيادة نصف درجة فأكثر.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المهارة</th><th>قُيّموا</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th><th>حكم التقدم</th></tr></thead><tbody>${rows}</tbody></table></div>\n      <h3>فقرة جاهزة للتقييم الذاتي (SEF)</h3>\n      <div class="form-card" style="max-width:none"><p id="rsSef" style="margin:0;line-height:1.9;white-space:pre-line">${esc(sef)}</p><div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="rsSefCopy">📋 نسخ الفقرة</button></div></div>`}async function pageReciteSheet(params){setNav("teacher")
+const planRows=[]
+SK.forEach(k=>{const by={}
+T.filter(r=>r.term===term&&r.skill===k).forEach(r=>tagsOf(r.note,k).forEach(t=>{if(!RT_PLAN[t])return;(by[t]=by[t]||new Set).add(r.student_id)}))
+Object.entries(by).sort((x,y)=>y[1].size-x[1].size).forEach(([t,set])=>planRows.push({k,t,names:S.filter(x=>set.has(x.id)).map(x=>x.name)}))})
+const planTxt=planRows.map(p=>`${sk(p.k)} · ${p.t} (${p.names.length}): ${p.names.join("، ")}\nالإجراء: ${RT_PLAN[p.t]}`).join("\n\n")
+const planHtml=!planRows.length?"":`<h3>خطة إعادة التدريس من ملاحظات التقييم</h3>\n      <p class="muted small">تُجمع من «الملاحظات السريعة» التي سجّلتها في تقييمات الفصل ${TN[term-1]}. كل مجموعة تحتاج حصة قصيرة أو نشاطًا موجّهًا، ثم إعادة تقييم بعد أسبوعين لقياس الأثر.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المهارة</th><th>الملاحظة</th><th>الطلاب</th><th>الإجراء المقترح</th></tr></thead><tbody>\n        ${planRows.map(p=>`<tr><td>${sk(p.k)}</td><td><b>${esc(p.t)}</b></td><td>${p.names.length}<br><small class="muted">${esc(p.names.join("، "))}</small></td><td>${esc(RT_PLAN[p.t])}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p><button class="btn btn-ghost btn-small" id="rsPlanCopy" data-t="${esc(planTxt)}">📋 نسخ الخطة</button></p>`
+return`<h2>بلغة الرقابة: الفصل ${TN[term-1]}</h2>\n      <p class="muted small">الدرجة متوسط تقييمات المعلم للطالب من 10. دون المتوقع أقل من 6، وضمن المتوقع 6–7.4، وأعلى من المتوقع 7.5 فأكثر، وهي حدود المعيار نفسها (60% و75%). الأحكام بقواعد تقارير المعيار، ولا يصدر حكم لأقل من ${minG} طلاب. التقدم يقارن متوسط الطالب بمتوسطه في الفصل السابق: أعلى من المتوقع بزيادة نصف درجة فأكثر.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المهارة</th><th>قُيّموا</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th><th>حكم التقدم</th></tr></thead><tbody>${rows}</tbody></table></div>\n      <h3>فقرة جاهزة للتقييم الذاتي (SEF)</h3>\n      <div class="form-card" style="max-width:none"><p id="rsSef" style="margin:0;line-height:1.9;white-space:pre-line">${esc(sef)}</p><div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="rsSefCopy">📋 نسخ الفقرة</button></div></div>${planHtml}`}async function pageReciteSchool(params){setNav("teacher")
+if(!isStaff()){h('<div class="wrap loading">تقرير التلاوة للمعلمين وإدارات المدارس.</div>')
+return}loading()
+const term=+(params.get("t")||rtTermNow()),me=state.session.user.id,sch=state.profile&&state.profile.school_id
+const admin=isSchoolAdmin()||hodSubs().includes(1)
+let C=[]
+if(admin&&sch){const r=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("school_id",sch).eq("subject_id",1).order("year_group")
+C=r.data||[]}if(!C.length){const r=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",me)
+C=(r.data||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===1)}C.sort((a,b)=>(a.year_group||0)-(b.year_group||0)||String(a.name).localeCompare(String(b.name),"ar"))
+const ids=C.map(c=>c.id)
+let CS=[],T=[]
+for(let k=0;k<ids.length;k+=100){const part=ids.slice(k,k+100)
+const[{data:cs},{data:tr}]=await Promise.all([sb.from("class_students").select("class_id, student_id").in("class_id",part).limit(1e4),sb.from("recitation_tests").select("class_id, student_id, term, skill, score, max_score, note").in("class_id",part).eq("is_self",false).in("term",[term,term-1]).limit(2e4)])
+CS=CS.concat(cs||[])
+T=T.concat(tr||[])}const SK=["tilawa","hifz","tafsir"],TN=["الأول","الثاني","الثالث"],minG=GB_RULES.minGroup
+const avg=L=>rtAvg(L)
+const nSt=n=>n===1?"طالب واحد":n===2?"طالبان":n<=10?n+" طلاب":n+" طالبًا",nCl=n=>n===1?"فصل واحد":n===2?"فصلين":n<=10?n+" فصول":n+" فصلًا"
+const stat=(pairs,k)=>{const v=[]
+const pr=[]
+pairs.forEach(([cid,sid])=>{const cur=avg(T.filter(r=>r.class_id===cid&&r.student_id===sid&&r.term===term&&r.skill===k))
+if(cur!=null){v.push(cur)
+if(term>1){const pv=avg(T.filter(r=>r.class_id===cid&&r.student_id===sid&&r.term===term-1&&r.skill===k))
+if(pv!=null)pr.push([pv,cur])}}})
+const n=v.length
+if(!n)return{n:0,of:pairs.length}
+const kk=[0,0,0]
+v.forEach(x=>kk[x>=7.5?2:x>=6?1:0]++)
+const pAbove=Math.round(kk[2]/n*100),pInline=Math.round((kk[1]+kk[2])/n*100)
+let p=null
+if(pr.length){const g=pr.map(([a,b])=>gbProg(a*10,b*10))
+const pp=f=>Math.round(g.filter(f).length/pr.length*100)
+const pAp=pp(x=>x==="Above"),pOk=pp(x=>x!=="Below")
+p={n:pr.length,pAp,pOk,j:progJudge(pAp,pOk)}}return{n,of:pairs.length,pc:kk.map(x=>Math.round(x/n*100)),pAbove,pInline,att:attJudge(pAbove,pInline),p}}
+const pairsOf=cls=>CS.filter(x=>cls.some(c=>c.id===x.class_id)).map(x=>[x.class_id,x.student_id])
+const groups=[]
+C.forEach(c=>groups.push({nm:`${c.name} · الصف ${c.year_group} · ${c.track==="native"?"ناطقون":"غير ناطقين"}`,cls:[c]}));[[1,4,"الحلقة الأولى (1–4)"],[5,8,"الحلقة الثانية (5–8)"],[9,12,"الحلقة الثالثة (9–12)"]].forEach(([a,b,nm])=>{const cl=C.filter(c=>c.year_group>=a&&c.year_group<=b)
+if(cl.length&&cl.length<C.length)groups.push({nm,cls:cl,sub:true})})
+groups.push({nm:admin?"المدرسة كلها":"فصولي كلها",cls:C,sub:true,tot:true})
+const R=groups.map(g=>({...g,s:SK.map(k=>stat(pairsOf(g.cls),k))}))
+const jd=x=>!x||!x.n?"—":x.n<minG?`عدد قليل (${x.n})`:x.att
+const cellH=x=>!x.n?`<td colspan="2" class="muted">لم يُقيَّم أحد</td>`:`<td>${x.n}/${x.of}<br><small class="muted">${x.pc[0]}% · ${x.pc[1]}% · ${x.pc[2]}%</small></td><td><b>${jd(x)}</b>${x.p&&x.p.n>=minG?`<br><small>تقدم: ${x.p.j}</small>`:""}</td>`
+const tc={}
+T.filter(r=>r.term===term).forEach(r=>{const k=r.skill
+if(!RT_RUB[k])return
+String(r.note||"").split(" — ")[0].split("، ").map(x=>x.trim()).filter(x=>RT_RUB[k].includes(x)&&RT_PLAN[x]).forEach(t=>{const key=k+"|"+t
+tc[key]=tc[key]||new Set
+tc[key].add(r.student_id)})})
+const tops=Object.entries(tc).map(([key,set])=>{const[k,t]=key.split("|")
+return{k,t,n:set.size}}).sort((a,b)=>b.n-a.n).slice(0,5)
+const tot=R[R.length-1],skAl={tilawa:"التلاوة",hifz:"الحفظ والتسميع",tafsir:"التفسير والفهم"}
+const sef=SK.map((k,i)=>{const x=tot.s[i]
+if(!x.n)return""
+let t=`في ${skAl[k]} (الفصل ${TN[term-1]})، قُيّم ${x.n} من ${nSt(x.of)} في ${nCl(C.length)}. بلغ ${x.pInline}% منهم المستوى المتوقع أو أعلى، و${x.pAbove}% أعلى من المتوقع، فحكم التحصيل «${x.n<minG?"لا يصدر لقلة العدد":x.att}».`
+if(x.n>=minG)t+=fwLine(x.pAbove,x.pInline)
+if(x.n<x.of*.75)t+=` والحكم مبني على ${Math.round(x.n/x.of*100)}% من الطلاب، فيُستكمل التقييم.`
+if(x.p&&x.p.n>=minG)t+=` ومقارنة بالفصل ${TN[term-2]}، حافظ ${x.p.pOk}% على مستواهم أو تقدّموا، و${x.p.pAp}% تقدّموا أعلى من المتوقع، فحكم التقدم «${x.p.j}».`
+const cyc=R.filter(g=>g.sub&&!g.tot&&g.s[i].n>=minG)
+if(cyc.length>1)t+=" وحسب الحلقات: "+cyc.map(g=>`${g.nm.split(" (")[0]} ${g.s[i].pInline}% («${g.s[i].att}»)`).join("، ")+"."
+return t}).filter(Boolean).join("\n\n")+(tops.length?`\n\nأكثر ما سجّله المعلمون من ملاحظات: ${tops.map(x=>`${x.t} في ${skAl[x.k]} (${nSt(x.n)})`).join("، ")}. وتُعالج بخطط إعادة تدريس في كشوف الفصول، ثم إعادة التقييم لقياس الأثر.`:"")
+h(`<section class="section"><div class="wrap">\n      <div class="page-head"><h1>🏫 تقرير التلاوة والحفظ ${admin?"للمدرسة":"لفصولي"}</h1>\n        <p class="muted">التربية الإسلامية · ${nCl(C.length)} · من تقييمات المعلمين في «كشف التسميع». الدرجة متوسط الطالب من 10: دون المتوقع أقل من 6، وضمن المتوقع 6–7.4، وأعلى من المتوقع 7.5 فأكثر.</p></div>\n      <div class="seg" style="margin-bottom:12px">${[1,2,3].map(t=>`<a role="button" href="#/recite-school?t=${t}" aria-pressed="${t===term}">الفصل ${TN[t-1]}</a>`).join("")}</div>\n      ${!C.length?`<div class="form-card empty">لا فصول تربية إسلامية مرتبطة بحسابك بعد.</div>`:`\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th></th>${SK.map(k=>`<th colspan="2">${RT_SK[k][0]}<br><small class="muted">قُيّموا · دون · ضمن · أعلى</small></th>`).join("")}</tr></thead><tbody>\n        ${R.map(g=>`<tr${g.sub?` style="font-weight:700;background:${g.tot?"#E6F2EC":"#F6FBFA"}"`:""}><td>${g.sub?esc(g.nm):`<a href="#/recite-sheet?class=${g.cls[0].id}&t=${term}">${esc(g.nm)}</a>`}</td>${g.s.map(cellH).join("")}</tr>`).join("")}\n      </tbody></table></div>\n      ${tops.length?`<h3>أكثر الملاحظات تكرارًا على مستوى ${admin?"المدرسة":"فصولي"}</h3><ul>${tops.map(x=>`<li><b>${esc(x.t)}</b> في ${skAl[x.k]}: ${nSt(x.n)}. <span class="muted">${esc(RT_PLAN[x.t])}</span></li>`).join("")}</ul>`:""}\n      <h3>فقرة جاهزة للتقييم الذاتي (SEF)</h3>\n      <div class="form-card" style="max-width:none"><p id="rscSef" style="margin:0;line-height:1.9;white-space:pre-line">${esc(sef||"تظهر الفقرة بعد أول تقييمات لهذا الفصل الدراسي.")}</p>\n        <div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="rscCopy">📋 نسخ الفقرة</button> <button class="btn btn-ghost btn-small" onclick="hiraPrintMain()">طباعة</button></div></div>`}\n    </div></section>`)
+const cp=document.getElementById("rscCopy")
+if(cp)cp.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(document.getElementById("rscSef").innerText):Promise.reject()).then(()=>toast("نُسخت الفقرة ✓"),()=>toast("انسخها يدويًّا"))}async function pageReciteSheet(params){setNav("teacher")
 if(!isStaff()){h('<div class="wrap loading">كشف التسميع للمعلمين.</div>')
 return}loading()
 const clsId=params.get("class")
@@ -12667,9 +12735,11 @@ const rows=S.map((s,i)=>{const tds=SK.map(k=>{const L=cell(s.id,term,k),v=rtAvg(
 return`<td class="rs-c ${L.length?"rs-"+rtTone(v):"rs-none"}" data-s="${s.id}" data-k="${k}" title="${L.length?esc(L.map(x=>`${x.ref||""} ${+x.score}/${+x.max_score}`).join("\n")):"لم يُختبر: اضغط لتقييمه"}">\n            ${L.length?`<b>${v}</b><small>${L.length>1?L.length+" تقييمات":"تقييم"}</small>`:`<span>لم يُختبر</span>`}</td>`}).join("")
 const self=SF.filter(x=>x.student_id===s.id&&x.term===term),last=T.find(r=>r.student_id===s.id&&r.term===term)
 return`<tr><td class="muted">${i+1}</td><td class="rs-n"><a href="#/hifz?student=${s.id}&class=${clsId}" title="سجل الحفظ">${esc(s.name)}</a></td>${tds}\n          <td class="rs-self">${self.length?`${self.length} · ${rtAvg(self)}`:"—"}</td><td class="muted rs-last">${last?esc(last.ref||"")+"<br>"+new Date(last.created_at).toLocaleDateString("ar-AE"):""}</td></tr>`}).join("")
-h(`<section class="section"><div class="wrap">\n        <div class="page-head"><a class="muted" href="#/teacher?class=${c.id}">← ${esc(c.name)}</a><h1>كشف التسميع</h1>\n          <p class="muted">${esc(c.name)}${c.year_group?" · Year "+c.year_group:""} · ${S.length} طالبًا. الدرجات متوسطات من 10. اضغط أي خانة لتقييم الطالب فيها.</p></div>\n        <div class="rs-bar"><div class="seg">${[1,2,3].map(t=>`<a role="button" href="#/recite-sheet?class=${clsId}&t=${t}" aria-pressed="${t===term}">الفصل ${["الأول","الثاني","الثالث"][t-1]}</a>`).join("")}</div>\n          <span class="rs-acts"><a class="btn btn-primary btn-small" href="#/recite-turn?class=${clsId}&t=${term}">🎯 دور التسميع في الحصة</a><button class="btn btn-ghost btn-small" id="rsAdd">➕ تقييم جديد</button><button class="btn btn-ghost btn-small" id="rsX">⬇️ Excel</button></span></div>\n        <div class="rs-sum">${SK.map((k,i)=>`<div><b>${RT_SK[k][0]}</b><span>${tested[i]} / ${S.length}</span><i style="--p:${S.length?Math.round(tested[i]/S.length*100):0}%"></i><small>${S.length-tested[i]?`بقي ${S.length-tested[i]}`:"اكتمل ✓"}</small></div>`).join("")}</div>\n        ${S.length?`<div class="table-wrap"><table class="admin-table rs-t"><thead><tr><th>#</th><th>الطالب</th>${SK.map(k=>`<th>${RT_SK[k][0]}</th>`).join("")}<th>اختبار ذاتي<br><small>عدد · متوسط</small></th><th>آخر تقييم</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="form-card empty">لا طلاب في هذا الفصل بعد.</div>`}\n        <p class="muted rs-key"><span class="rs-ta">9–10</span> <span class="rs-tb">7–8.9</span> <span class="rs-tc">5–6.9</span> <span class="rs-td">أقل من 5</span> <span class="rs-none">لم يُختبر</span></p>\n        ${rsInspHtml(c,S,T,term)}\n      </div></section>`)
+h(`<section class="section"><div class="wrap">\n        <div class="page-head"><a class="muted" href="#/teacher?class=${c.id}">← ${esc(c.name)}</a><h1>كشف التسميع</h1>\n          <p class="muted">${esc(c.name)}${c.year_group?" · Year "+c.year_group:""} · ${S.length} طالبًا. الدرجات متوسطات من 10. اضغط أي خانة لتقييم الطالب فيها.</p></div>\n        <div class="rs-bar"><div class="seg">${[1,2,3].map(t=>`<a role="button" href="#/recite-sheet?class=${clsId}&t=${t}" aria-pressed="${t===term}">الفصل ${["الأول","الثاني","الثالث"][t-1]}</a>`).join("")}</div>\n          <span class="rs-acts"><a class="btn btn-primary btn-small" href="#/recite-turn?class=${clsId}&t=${term}">🎯 دور التسميع في الحصة</a><a class="btn btn-ghost btn-small" href="#/recite-school?t=${term}">🏫 تقرير التلاوة للمدرسة</a><button class="btn btn-ghost btn-small" id="rsAdd">➕ تقييم جديد</button><button class="btn btn-ghost btn-small" id="rsX">⬇️ Excel</button></span></div>\n        <div class="rs-sum">${SK.map((k,i)=>`<div><b>${RT_SK[k][0]}</b><span>${tested[i]} / ${S.length}</span><i style="--p:${S.length?Math.round(tested[i]/S.length*100):0}%"></i><small>${S.length-tested[i]?`بقي ${S.length-tested[i]}`:"اكتمل ✓"}</small></div>`).join("")}</div>\n        ${S.length?`<div class="table-wrap"><table class="admin-table rs-t"><thead><tr><th>#</th><th>الطالب</th>${SK.map(k=>`<th>${RT_SK[k][0]}</th>`).join("")}<th>اختبار ذاتي<br><small>عدد · متوسط</small></th><th>آخر تقييم</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="form-card empty">لا طلاب في هذا الفصل بعد.</div>`}\n        <p class="muted rs-key"><span class="rs-ta">9–10</span> <span class="rs-tb">7–8.9</span> <span class="rs-tc">5–6.9</span> <span class="rs-td">أقل من 5</span> <span class="rs-none">لم يُختبر</span></p>\n        ${rsInspHtml(c,S,T,term)}\n      </div></section>`)
 const sefB=document.getElementById("rsSefCopy")
 if(sefB)sefB.onclick=()=>{const t=document.getElementById("rsSef").innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("نُسخت الفقرة ✓"),()=>toast("انسخها يدويًّا"))}
+const plB=document.getElementById("rsPlanCopy")
+if(plB)plB.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(plB.dataset.t):Promise.reject()).then(()=>toast("نُسخت الخطة ✓"),()=>toast("انسخها يدويًّا"))
 const reopen=async()=>{const d=await rtClassData(clsId)
 T.length=0
 T.push(...d.T)
@@ -19384,7 +19454,7 @@ const{data:all}=await clsBySubj(sb.from("classes").select("id, name, year_group,
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
 const{data:forms}=mine.length?await sb.from("assessments").select("id, window_id, year_group, track").eq("kind","benchmark").eq("subject_id",sid).in("year_group",[...new Set(mine.map(c=>c.year_group))]):{data:[]}
 const formFor=(c,w)=>(forms||[]).find(f=>f.year_group===c.year_group&&f.track===c.track&&f.window_id===w.id)
-roleHtml=`<h2>إدارة الاختبار في فصولي</h2><p class="muted">يبقى الاختبار مقفلًا حتى تفتحه لفصلك خلال نافذته، في الحصة التي تحددها للاختبار.</p>\n        ${mine.length?`<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role==="teacher"?"ملخّص فصولي":"ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a> <a class="btn btn-ghost btn-small" href="#/bench-parents?subject=${subj}">👪 تقارير أولياء الأمور</a>${subj==="islamic"||subj==="arabic"?` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj==="islamic"?"التسميع":"الكتابة والتحدث"})</a>`:""}</p>`:""}\n        ${mine.length?`<div class="table-wrap"><table class="admin-table bench-tbl"><thead><tr><th>الفصل</th>${W.map(w=>{const st=winState(w)
+roleHtml=`<h2>إدارة الاختبار في فصولي</h2><p class="muted">يبقى الاختبار مقفلًا حتى تفتحه لفصلك خلال نافذته، في الحصة التي تحددها للاختبار.</p>\n        ${mine.length?`<p><a class="btn btn-dawn btn-small" href="#/bench-school?subject=${subj}">📊 ${state.profile.role==="teacher"?"ملخّص فصولي":"ملخّص المدرسة"} بلغة الرقابة</a> <a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 المقارنة بالاختبار الخارجي (ABT · CAT4)</a> <a class="btn btn-ghost btn-small" href="#/bench-parents?subject=${subj}">👪 تقارير أولياء الأمور</a>${subj==="islamic"||subj==="arabic"?` <a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ التقييم الثاني المستقل (${subj==="islamic"?"التسميع":"الكتابة والتحدث"})</a>`:""}${subj==="islamic"?` <a class="btn btn-ghost btn-small" href="#/recite-school">🏫 تقرير التلاوة والحفظ</a>`:""}</p>`:""}\n        ${mine.length?`<div class="table-wrap"><table class="admin-table bench-tbl"><thead><tr><th>الفصل</th>${W.map(w=>{const st=winState(w)
 const forms=mine.map(c=>formFor(c,w)).filter(Boolean)
 const openN=mine.filter(c=>{const f=formFor(c,w)
 return f&&(c.class_assessments||[]).some(x=>x.assessment_id===f.id)}).length
@@ -27329,6 +27399,7 @@ if(p0==="result"&&parts[1])return pageResult(parts[1],params)
 if(p0==="results")return pageResults(params)
 if(p0==="recitations")return pageRecitations(params)
 if(p0==="recite-sheet")return pageReciteSheet(params)
+if(p0==="recite-school")return pageReciteSchool(params)
 if(p0==="recite-turn")return pageReciteTurn(params)
 if(p0==="hifz")return pageHifz(params)
 if(p0==="hifz-path")return pageHifzPath(params)
