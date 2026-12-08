@@ -4819,6 +4819,15 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 @media (prefers-reduced-motion:reduce){.sm-q button.ok::after,.sm-mopts button.ok::after,.q-opt.right::after,.g-answer.ok::after,.g-opt.ok::after,.prep-opts button.right::after,.mdr-opt.ok::after,.rt-opt.ok::after,.ig-pq-opts .ok::after,.bd-opt.ok::after{animation:none}}
 
 
+.sm-hookart,.ky-pic.ky-img{position:relative;overflow:hidden}
+.sm-hookart::after,.ky-pic.ky-img::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.45%20%200%200%200%200%20.38%20%200%200%200%200%20.28%20%200%200%200%20.55%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply;pointer-events:none;border-radius:inherit}
+.sm-hookart img,.ky-pic.ky-img img{filter:saturate(.92) contrast(.98)}
+
+.sm-card{background:var(--paper)!important}
+.ls-step[aria-pressed="true"]{background:var(--hira-soft)!important;box-shadow:none!important}
+.sm-hookart{border-radius:22px;line-height:0}@media(max-width:560px){.sm-hookart{border-radius:18px}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6953,10 +6962,7 @@ f.Q.value=.9
 g.gain.value=.18
 s.connect(f).connect(g).connect(c.destination)
 s.start(c.currentTime+t0)}
-const play={tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>{tone(784,0,.12,"sine",.09)
-tone(1046,.09,.18,"sine",.09)},coin:()=>{tone(988,0,.08,"square",.035)
-tone(1319,.07,.22,"square",.035)},combo:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.16,"sine",.08)),no:()=>tone(220,0,.22,"triangle",.07,170),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,i*.11,.3,"sine",.08))
-for(let k=0;k<34;k++)clap(.35+Math.random()*1.5)},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
+const play={tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>tone(660,0,.07,"sine",.05,600),coin:()=>tone(660,0,.07,"sine",.05,600),combo:()=>{},no:()=>tone(240,0,.09,"sine",.05,200),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
 return{get on(){return on},toggle(){on=!on
 try{localStorage.setItem("hiraArcSnd",on?"1":"0")}catch(e){}return on},p(k){if(on&&play[k])try{play[k]()}catch(e){}}}})()
 function buildPool(lessons,opt){const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
@@ -11215,16 +11221,16 @@ return null}return data.signedUrl}const officeView=u=>"https://view.officeapps.l
 const VCH_CSS=`\n.vchal{margin-top:20px;border-radius:24px;background:linear-gradient(160deg,#FFF8E8,#F3F8FD);border:3px solid #E7C98A;padding:22px;position:relative;overflow:hidden}\n.vchal h4{margin:0 0 6px;font-size:1.35rem;color:#102A4C;display:flex;align-items:center;gap:10px}\n.vchal .vc-sub{color:#5b6b80;margin:0 0 14px}\n.vchal .vc-lock{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;font-weight:700;color:#102A4C}\n.vchal .vc-bar{height:10px;background:#E9EEF5;border-radius:6px;overflow:hidden;margin:6px 0 16px}\n.vchal .vc-bar i{display:block;height:100%;background:#C4943A;border-radius:6px;transition:width .4s}\n.vchal .vc-stem{font-size:1.7rem;font-weight:700;line-height:1.9;color:#102A4C;text-align:center;margin:6px 0 16px}\n.vchal .vc-opts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}\n.vchal .vc-opt{min-width:130px;min-height:130px;padding:10px 20px;border-radius:24px;border:4px solid #102A4C;background:#fff;cursor:pointer;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;color:#102A4C;transition:transform .15s}\n.vchal .vc-opt:hover{transform:translateY(-3px)}\n.vchal .vc-opt b{font-size:4rem;line-height:1.25;font-family:'Amiri','Noto Naskh Arabic',serif}\n.vchal .vc-opt span{font-size:1.05rem;font-weight:700;margin-top:2px}\n.vchal .vc-opt.ok{border-color:#21915F;background:#E8F7EF}\n.vchal .vc-opt.no{border-color:#D2453B;background:#FDECEA;animation:vcShake .4s}\n.vchal .vc-opt[disabled]{cursor:default}\n.vchal .vc-msg{text-align:center;font-weight:700;font-size:1.2rem;margin:16px 0 4px;min-height:1.6em}\n.vchal .vc-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}\n.vchal .vc-stars{font-size:2.6rem;text-align:center;letter-spacing:6px}\n.vchal canvas{display:block;margin:0 auto;background:#fff;border-radius:20px;border:3px dashed #C4943A;touch-action:none;max-width:100%}\n.vchal .vc-stat{margin-top:14px;padding-top:12px;border-top:1px dashed #E7C98A;color:#5b6b80;font-size:.95rem}\n@keyframes vcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}\n@keyframes vcPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}\n.vchal .vc-pop{animation:vcPop .5s both}`
 const vcSound=good=>{try{const A=window.AudioContext||window.webkitAudioContext
 if(!A)return
-const ctx=vcSound.ctx||(vcSound.ctx=new A);(good?[523,659,784]:[300,220]).forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain()
+const ctx=vcSound.ctx||(vcSound.ctx=new A);(good?[640]:[230]).forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain()
 o.type=good?"triangle":"sine"
 o.frequency.value=f
 const t=ctx.currentTime+i*.11
 g.gain.setValueAtTime(1e-4,t)
-g.gain.exponentialRampToValueAtTime(.25,t+.02)
-g.gain.exponentialRampToValueAtTime(1e-4,t+.3)
+g.gain.exponentialRampToValueAtTime(.09,t+.01)
+g.gain.exponentialRampToValueAtTime(1e-4,t+.08)
 o.connect(g).connect(ctx.destination)
 o.start(t)
-o.stop(t+.32)})}catch(e){}}
+o.stop(t+.1)})}catch(e){}}
 async function vcInit(box){if(box.dataset.ready)return
 box.dataset.ready="1"
 if(!document.getElementById("vchal-css")){const st=document.createElement("style")
@@ -22484,10 +22490,8 @@ o.connect(g)
 g.connect(ac.destination)
 o.start(t0+t)
 o.stop(t0+t+d+.05)}
-const S={correct:()=>{note(660,0,.12,"triangle")
-note(880,.1,.18,"triangle")},streak:()=>{[660,880,1046].forEach((f,i)=>note(f,i*.08,.16,"triangle"))},bonus:()=>{[784,988,1175,1568].forEach((f,i)=>note(f,i*.07,.2,"sine",.22))},wrong:()=>{note(220,0,.18,"sawtooth",.12)
-note(165,.14,.25,"sawtooth",.1)},join:()=>note(988,0,.12,"sine",.15),tick:()=>note(1200,0,.05,"square",.08),start:()=>{[523,659,784].forEach((f,i)=>note(f,i*.12,.2,"triangle"))
-note(1046,.36,.4,"triangle")},fanfare:()=>{[523,659,784,1046,784,1046].forEach((f,i)=>note(f,i*.14,i===5?.6:.18,"triangle",.25))}};(S[kind]||S.correct)()}catch(e){}}const TIL=(()=>{const BASE=new URL("art/tilawa/",document.baseURI).href
+const tap=()=>note(640,0,.07,"sine",.09),low=()=>note(230,0,.09,"sine",.08),none=()=>{}
+const S={correct:tap,streak:tap,bonus:tap,wrong:low,join:tap,tick:()=>note(1e3,0,.03,"sine",.04),start:none,fanfare:none};(S[kind]||S.correct)()}catch(e){}}const TIL=(()=>{const BASE=new URL("art/tilawa/",document.baseURI).href
 let DOCEN=false
 const EN=()=>{if(DOCEN)return true
 try{return LANG==="en"}catch(e){return false}}
