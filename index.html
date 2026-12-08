@@ -4907,6 +4907,15 @@ small .t-sig{display:inline;margin:0 4px}
 .aq-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#0F5E44;background:#E9F4EF}
 .aq-ls a span:nth-child(2){flex:1}.aq-go{color:#0F8A7E;font-weight:800}
 
+.ls-rev,.t-sig,.prose .ab-story .ab-sign,.hz-note,.mq-tl,.loading{font-style:normal}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:180px;color:#0F6E5E;font-weight:700;font-size:1.06rem;letter-spacing:0}
+.loading::after{content:"";width:34px;height:8px;flex:none;
+  background:radial-gradient(circle closest-side,#C9A85C 90%,transparent) 0 50%/8px 8px no-repeat,radial-gradient(circle closest-side,#1E8A6E 90%,transparent) 50% 50%/8px 8px no-repeat,radial-gradient(circle closest-side,#0F6E5E 90%,transparent) 100% 50%/8px 8px no-repeat;
+  animation:hiLoad 1s ease-in-out infinite}
+@keyframes hiLoad{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.loading::after{animation:none}}
+.ls-rev{color:#5f6b66}.t-sig{font-weight:600}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -8058,7 +8067,7 @@ t.textContent=msg
 t.classList.add("show")
 clearTimeout(toast._t)
 toast._t=setTimeout(()=>t.classList.remove("show"),hm?4200:2600)}
-const loading=()=>h(`<div class="wrap loading">${typeof LANG!=="undefined"&&LANG==="en"?"One moment…":"لحظة من فضلك…"}</div>`)
+const loading=()=>h(`<div class="wrap loading">${typeof LANG!=="undefined"&&LANG==="en"?"One moment":"لحظة من فضلك"}</div>`)
 const isRealSuper=()=>!!state.profile&&state.profile.role==="super_admin"
 const isEditor=()=>!!state.editorUntil&&state.editorUntil>new Date&&!(state.profile&&state.profile.role==="super_admin")
 const effRole=()=>isRealSuper()&&state.viewAs||state.profile&&state.profile.role
