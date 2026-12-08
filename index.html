@@ -4851,6 +4851,10 @@ p.empty::before{width:72px;height:48px}
 .empty.nf::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%20fill%3D%22none%22%20stroke%3D%22%238A7F6A%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M60%2076V14%22/%3E%3Cpath%20d%3D%22M60%2018h30l8%207-8%207H60%22%20stroke%3D%22%231E7A46%22/%3E%3Cpath%20d%3D%22M60%2038H32l-8%207%208%207h28%22%20stroke%3D%22%23B5823B%22/%3E%3Cpath%20d%3D%22M42%2076c10-3%2026-3%2036%200%22/%3E%3Cpath%20d%3D%22M14%2070c6-1%2010-1%2014%201M92%2071c5-1%2010-1%2014%200%22%20opacity%3D%22.6%22/%3E%3C/svg%3E")!important;width:120px;height:80px}
 .empty.nf strong{font-size:1.25rem}.nf-go{margin:14px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
+.t-sig{display:block;margin-top:6px;text-align:end;font-family:"HiraaSerif","ThmanyahSans",serif;font-style:italic;font-size:.92em;color:#1E7A46;opacity:.9}
+small .t-sig{display:inline;margin:0 4px}
+.t-sig:empty{display:none}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -7977,6 +7981,20 @@ let p=pre.replace(/[.،,:\s]+$/,"")
 if(en&&/[\u0600-\u06FF]/.test(p))p="That didn’t work"
 if(/^(تعذّر|تعذر|خطأ|فشل)$/.test(p))return tail
 return p+". "+tail}
+const TNAMES={}
+let tnP=null,tnUid=null
+const fillSig=()=>document.querySelectorAll(".t-sig[data-tid]:empty").forEach(x=>{const t=TNAMES[x.dataset.tid]
+if(!t)return
+const en=typeof LANG!=="undefined"&&LANG==="en"
+const n=en&&t.name_en||t.name_ar||t.name_en
+if(n)x.textContent=(en?"— ":"— أ. ")+n})
+const tSig=id=>{if(!id||typeof sb==="undefined"||!state.session)return""
+const u=state.session.user.id
+if(tnUid!==u){tnUid=u
+tnP=null}if(!tnP)tnP=sb.rpc("my_teacher_names").then(({data})=>{(data||[]).forEach(r=>TNAMES[r.teacher_id]=r)
+fillSig()},()=>{})
+else setTimeout(fillSig,0)
+return`<span class="t-sig no-brand" data-tid="${esc(id)}"></span>`}
 const errLine=e=>{const t=String(e&&e.message||e||"")
 try{if(t)console.warn("[Hiraa]",t)}catch(x){}const hit=t&&ERR_HUMAN.find(([re])=>re.test(t))
 const en=typeof LANG!=="undefined"&&LANG==="en"
@@ -12595,10 +12613,10 @@ h(`<section class="section"><div class="wrap hz">\n      <div class="page-head">
 return L.length?`<h3 class="hz-term">الفصل ${["الأول","الثاني","الثالث"][t-1]}</h3><div class="hz-grid">${L.map(x=>`\n        <a class="hz-card" style="--c:${HZ_ST[x.st][1]};--b:${HZ_ST[x.st][2]}" href="#/lesson/${esc(x.code)}">\n          <b>${esc(hzLabel(x))}</b><span class="hz-st">${HZ_ST[x.st][0]}</span>\n          <small>${x.last?`آخر تقييم: ${+x.last.score}/${+x.last.max_score} · ${new Date(x.last.created_at).toLocaleDateString("ar-AE")}${x.tries>1?` · ${x.tries} محاولات`:""}`:x.selfBest!=null?`أفضل اختبار ذاتي: ${Math.round(x.selfBest*10)}/10`:own?"افتح الدرس واختبر نفسك":"لم يُختبر بعد"}</small>\n          ${x.last&&x.last.note?`<small class="hz-note">${esc(x.last.note)}</small>`:""}\n          <small class="hz-fm hz-fm-${x.fm}">📘 الفهم: ${{done:"متقن ✓",rev:"يحتاج مراجعة",prac:"فهم في الاختبار الذاتي",try:"يتدرّب",none:"لم يُختبر"}[x.fm]}</small></a>`).join("")}</div>`:""}).join("")||`<div class="form-card empty">لا يوجد مقرر حفظ مسجّل لهذا الصف بعد.</div>`}\n      <div id="hzRecs"></div>\n      <p class="muted hz-hint">«أتقن الحفظ» عند آخر تقييم للمعلم بنسبة 80% فأكثر في «حفظ وتسميع». الاختبار الذاتي يُظهر «يتدرّب» ولا يكفي وحده للإتقان.</p>\n    </div></section>`)
 document.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>hifzCert(D,b.dataset.cert==="all"?null:+b.dataset.cert))
 hzRecordings(document.getElementById("hzRecs"),sid,own)}async function hzRecordings(box,sid,own){if(!box)return
-const{data,error}=await sb.from("recitations").select("id, title, status, teacher_note, teacher_audio_path, audio_path, created_at, lessons(code)").eq("student_id",sid).order("created_at",{ascending:false}).limit(20)
+const{data,error}=await sb.from("recitations").select("id, title, status, teacher_note, teacher_audio_path, audio_path, created_at, reviewed_by, lessons(code)").eq("student_id",sid).order("created_at",{ascending:false}).limit(20)
 if(error||!(data||[]).length)return
 const ST={submitted:["بانتظار تقييم المعلم","developing"],mastered:["أتقن ✓","mastered"],redo:["يحتاج إلى إعادة التسميع","needs_support"]}
-box.innerHTML=`<h3 class="hz-term">🎙️ ${own?"تسجيلات حفظي":"تسجيلات الحفظ"}</h3><div class="hz-recs">${data.map(r=>`<div class="m-item ${ST[r.status][1]}">\n        <div class="m-head"><strong>${esc(String(r.title||"").replace(/^(تسميع|Recitation):\s*/,""))}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleDateString("ar-AE")}</span></span></div>\n        ${r.teacher_note?`<p class="t-note">${esc(r.teacher_note)}</p>`:""}\n        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" class="btn btn-ghost btn-small" data-hzp="${esc(r.audio_path)}">▶ ${own?"تسجيلي":"تسجيل الطالب"}</button>\n          ${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-hzp="${esc(r.teacher_audio_path)}">🎧 ملاحظة المعلم الصوتية</button>`:""}\n          ${r.lessons&&r.lessons.code?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(r.lessons.code)}">الدرس ←</a>`:""}</div></div>`).join("")}</div>`
+box.innerHTML=`<h3 class="hz-term">🎙️ ${own?"تسجيلات حفظي":"تسجيلات الحفظ"}</h3><div class="hz-recs">${data.map(r=>`<div class="m-item ${ST[r.status][1]}">\n        <div class="m-head"><strong>${esc(String(r.title||"").replace(/^(تسميع|Recitation):\s*/,""))}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleDateString("ar-AE")}</span></span></div>\n        ${r.teacher_note?`<p class="t-note">${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}\n        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" class="btn btn-ghost btn-small" data-hzp="${esc(r.audio_path)}">▶ ${own?"تسجيلي":"تسجيل الطالب"}</button>\n          ${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-hzp="${esc(r.teacher_audio_path)}">🎧 ملاحظة المعلم الصوتية</button>`:""}\n          ${r.lessons&&r.lessons.code?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(r.lessons.code)}">الدرس ←</a>`:""}</div></div>`).join("")}</div>`
 box.querySelectorAll("[data-hzp]").forEach(b=>b.onclick=async()=>{b.disabled=true
 const au=await recAudioEl(b.dataset.hzp)
 if(au)b.replaceWith(au)
@@ -14336,12 +14354,12 @@ acts.hidden=true
 time.textContent="0:00"
 e.target.disabled=false
 listMine()}
-const listMine=async()=>{const{data}=await sb.from("recitations").select("id, status, teacher_note, teacher_audio_path, created_at").eq("student_id",state.session.user.id).eq("lesson_id",l.id).order("created_at",{ascending:false})
+const listMine=async()=>{const{data}=await sb.from("recitations").select("id, status, teacher_note, teacher_audio_path, created_at, reviewed_by").eq("student_id",state.session.user.id).eq("lesson_id",l.id).order("created_at",{ascending:false})
 const ST={submitted:nn?"Waiting for review":"بانتظار التقييم",mastered:nn?"Mastered":"أتقن",redo:nn?"Please record again":"أعد التسميع"}
 const LV={submitted:"developing",mastered:"mastered",redo:"needs_support"}
 const box=document.getElementById("recList")
 if(!box)return
-box.innerHTML=(data||[]).length?`<h3 class="res-group">${nn?"My recordings":"تسجيلات حفظي"}</h3>${data.map(r=>`<div class="m-item ${LV[r.status]}"><div class="m-head"><span class="lv ${LV[r.status]}">${ST[r.status]}</span><span class="muted">${new Date(r.created_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")}</span></div>${r.teacher_note?`<p>${esc(r.teacher_note)}</p>`:""}${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-fb="${esc(r.teacher_audio_path)}">🎧 ${nn?"Listen to your teacher's note":"استمع لملاحظة معلمك"}</button>`:""}</div>`).join("")}`:""
+box.innerHTML=(data||[]).length?`<h3 class="res-group">${nn?"My recordings":"تسجيلات حفظي"}</h3>${data.map(r=>`<div class="m-item ${LV[r.status]}"><div class="m-head"><span class="lv ${LV[r.status]}">${ST[r.status]}</span><span class="muted">${new Date(r.created_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")}</span></div>${r.teacher_note?`<p>${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-fb="${esc(r.teacher_audio_path)}">🎧 ${nn?"Listen to your teacher's note":"استمع لملاحظة معلمك"}</button>`:""}</div>`).join("")}`:""
 box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{const au=await recAudioEl(b.dataset.fb)
 if(au)b.replaceWith(au)
 else toast(nn?"Could not play the note":"تعذّر تشغيل الملاحظة")})}
@@ -17159,12 +17177,12 @@ box.querySelector("[data-wcopy]").onclick=()=>{navigator.clipboard&&navigator.cl
 toast(en?"Copied":"نُسخ الملخص")}}for(const box of[...main.querySelectorAll("[data-kid-hw]")]){const kid=box.dataset.kidHw
 const{data:kc}=await sb.from("class_students").select("class_id").eq("student_id",kid)
 if(!(kc||[]).length)continue
-const{data:A}=await sb.from("assignments").select("id, title_ar, lesson_id, tasks, due_at, created_at").in("class_id",kc.map(x=>x.class_id)).order("created_at",{ascending:false}).limit(5)
+const{data:A}=await sb.from("assignments").select("id, title_ar, lesson_id, tasks, due_at, created_at, teacher_id").in("class_id",kc.map(x=>x.class_id)).order("created_at",{ascending:false}).limit(5)
 if(!(A||[]).length)continue
 const pr=await hwProgress(A,[kid])
 box.innerHTML=`<h3>${en?"Homework":"الواجبات"}</h3><ul class="kid-hw-list">${A.map(a=>{const p=pr[a.id+"|"+kid]||{}
 const late=a.due_at&&new Date(a.due_at)<new Date&&!p.done
-return`<li class="${p.done?"ok":late?"late":""}">${p.done?"✓":late?"!":"○"} ${esc(a.title_ar)} <small class="muted">${p.done?en?"done":"أنجزه":esc(dueTxt(a.due_at))} · ${p.n||0}/${p.tot||0}</small>${p.sub&&p.sub.grade!=null?` <span class="hw-fb">${"★".repeat(Number(p.sub.grade))}</span>`:""}${p.sub&&p.sub.feedback_ar?` <small>«${esc(p.sub.feedback_ar)}»</small>`:""}</li>`}).join("")}</ul>`}for(const box of[...main.querySelectorAll("[data-kid-acc]")]){const kid=box.dataset.kidAcc,g=Number(box.dataset.kg)
+return`<li class="${p.done?"ok":late?"late":""}">${p.done?"✓":late?"!":"○"} ${esc(a.title_ar)} <small class="muted">${p.done?en?"done":"أنجزه":esc(dueTxt(a.due_at))} · ${p.n||0}/${p.tot||0}</small>${p.sub&&p.sub.grade!=null?` <span class="hw-fb">${"★".repeat(Number(p.sub.grade))}</span>`:""}${p.sub&&p.sub.feedback_ar?` <small>«${esc(p.sub.feedback_ar)}» ${tSig(a.teacher_id)}</small>`:""}</li>`}).join("")}</ul>`}for(const box of[...main.querySelectorAll("[data-kid-acc]")]){const kid=box.dataset.kidAcc,g=Number(box.dataset.kg)
 const[{data:gr},{data:rq}]=await Promise.all([sb.from("access_grants").select("year_group").eq("user_id",kid),sb.from("access_requests").select("id").eq("user_id",kid).eq("status","pending")])
 const has=(gr||[]).some(x=>x.year_group==null||x.year_group===g)
 box.innerHTML=has?`<span class="lv mastered">✓ ${en?"Grade content open":"محتوى الصف مفتوح"}</span>`:(rq||[]).length?`<span class="lv developing">⏳ ${en?"Awaiting approval":"بانتظار موافقة الإدارة"}</span>`:`<button class="btn btn-dawn btn-small" data-req-access="${g}" data-for="${kid}">${en?"Request access":"طلب فتح محتوى الصف"}</button>`}let kg=null,ktr=en?"non_native":"native"
@@ -18551,7 +18569,7 @@ let audio=""
 if(!W&&p&&p.audio_path){const{data:su}=await sb.storage.from("bench-audio").createSignedUrl(p.audio_path,3600)
 audio=su?su.signedUrl:""}const dKey="hiraa:bp:"+formId
 let draft=p&&p.text_ar?p.text_ar:""
-if(W&&!draft){try{draft=localStorage.getItem(dKey)||""}catch(e){}}const scoreHtml=marked?`<div class="brr-score"><div class="score-big">${p.total}<small>/${p.max_score}</small></div>${t.rubric.map((r,i)=>`<div title="${esc(lvDesc(r,p.scores[i]))}"><span>${esc(r.c)}</span><b>${p.scores[i]}/4 · ${PLV[p.scores[i]]}</b></div>`).join("")}</div>${p.note?`<p class="bp-note">💬 ${esc(p.note)}</p>`:""}`:""
+if(W&&!draft){try{draft=localStorage.getItem(dKey)||""}catch(e){}}const scoreHtml=marked?`<div class="brr-score"><div class="score-big">${p.total}<small>/${p.max_score}</small></div>${t.rubric.map((r,i)=>`<div title="${esc(lvDesc(r,p.scores[i]))}"><span>${esc(r.c)}</span><b>${p.scores[i]}/4 · ${PLV[p.scores[i]]}</b></div>`).join("")}</div>${p.note?`<p class="bp-note">💬 ${esc(p.note)}${tSig(p.marked_by)}</p>`:""}`:""
 const sentPill=p&&p.submitted_at&&!marked?`<p class="pill warn">⏳ ${W?"أرسلت نصك، وهو بانتظار تقييم معلمك. يمكنك تعديله وإعادة إرساله حتى يقيّمه.":"أرسلت عرضك، وهو بانتظار تقييم معلمك. يمكنك إعادة التسجيل حتى يقيّمه."}</p>`:""
 const body=marked?scoreHtml+(W?`<div class="bp-text">${esc(p.text_ar||"")}</div>`:audio?`<audio controls src="${audio}"></audio>`:""):W?`${sentPill}<div class="bp-plan">${(t.plan||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>\n          <textarea id="bpText" class="bp-area" dir="rtl" rows="14" placeholder="اكتب هنا…">${esc(draft)}</textarea>\n          <div class="bp-meta"><span id="bpWc"></span><button class="btn btn-primary" id="bpSend">${p&&p.submitted_at?"أعد الإرسال":"أرسل الكتابة"}</button></div>`:`${sentPill}${audio?`<audio controls src="${audio}"></audio>`:""}\n          ${RD?`<div class="bp-readcard">${(t.plan||[]).map(x=>{const i=String(x).indexOf(":")
 return`<p><small>${esc(i>0?x.slice(0,i):"")}</small><span>${esc(i>0?x.slice(i+1).trim():x)}</span></p>`}).join("")}</div>`:""}\n          <div class="rec-ctrl"><button class="rec-btn" id="recBtn" aria-label="ابدأ التسجيل"><span></span></button><span class="rec-time" id="recTime">0:00</span></div>\n          <p class="muted small">${RD?"اضغط الدائرة، ثم اقرأ ما في البطاقة بصوت واضح، واضغطها حين تنتهي. يكفيك دقيقة واحدة.":`حضّر نقاطك على ورقة أولًا، ثم اضغط الدائرة لتبدأ واضغطها حين تنتهي. المدة: ${t.mins} دقائق تقريبًا.`}</p>\n          <audio id="recPlay" controls hidden></audio><div class="rec-actions" id="recActions" hidden><button class="btn btn-primary" id="recSend">أرسل العرض</button><button class="btn btn-ghost" id="recAgain">سجّل من جديد</button></div>`
@@ -24640,7 +24658,7 @@ const box=document.createElement("div")
 box.id="myExtras"
 host.prepend(box)
 const me=state.session.user.id,en=LANG==="en"
-const[{data:stats},{data:asg}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),cls.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}])
+const[{data:stats},{data:asg}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),cls.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}])
 const A=asg||[]
 const prog=await hwProgress(A,[me])
 const open=A.filter(a=>!(prog[a.id+"|"+me]||{}).done)
@@ -24648,7 +24666,7 @@ const st=stats||{total:0,streak:0,lessons:0}
 box.innerHTML=`<div class="my-stats"><div><b>${st.total}</b><span>${en?"points":"نقطة"}</span></div><div><b>🔥 ${st.streak}</b><span>${en?"day streak":"أيام متتالية"}</span></div><div><b>${st.lessons}</b><span>${en?"lessons played":"دروس لعبتها"}</span></div>\n        <div><b>${A.length-open.length}/${A.length}</b><span>${en?"homework done":"واجبات أنجزتها"}</span></div></div>\n      ${A.length?`<h2>${en?"My homework":"واجباتي"}${open.length?` <span class="badge-n">${open.length}</span>`:""}</h2><div class="hw-list">${A.map(a=>{const p=prog[a.id+"|"+me]||{t:{},done:false}
 const late=a.due_at&&new Date(a.due_at)<new Date&&!p.done
 const q=(a.instructions_ar||"").split("\n").find(x=>x.startsWith("السؤال: "))
-return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${a.instructions_ar?`<p class="muted">${esc(a.instructions_ar.split("\n").filter(x=>!x.startsWith("السؤال: ")).join(" "))}</p>`:""}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}</p>`:""}</div>`}).join("")}</div>`:""}`
+return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${a.instructions_ar?`<p class="muted">${esc(a.instructions_ar.split("\n").filter(x=>!x.startsWith("السؤال: ")).join(" "))}</p>`:""}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}${p.sub.feedback_ar?tSig(a.teacher_id):""}</p>`:""}</div>`}).join("")}</div>`:""}`
 box.querySelectorAll("[data-ws]").forEach(b=>b.onclick=async()=>{const aid=b.dataset.ws,txt=box.querySelector(`[data-wa="${aid}"]`).value.trim()
 if(txt.length<2){toast(en?"Write your answer":"اكتب إجابتك")
 return}const ex=(await sb.from("submissions").select("id").eq("assignment_id",aid).eq("student_id",me).maybeSingle()).data
