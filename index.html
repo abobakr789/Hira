@@ -4842,6 +4842,11 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 p.empty::before{width:72px;height:48px}
 .loading{font-style:italic;color:#6b6457}
 
+.kid-pic:has(img.kid-dr){padding:0;overflow:hidden;line-height:0;background:#FFFDF6}
+.kid-pic img.kid-dr{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.kid-ic img.kid-dr{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
+.kid-steps li>span img.kid-dr{width:1.2em;height:1.2em;object-fit:contain;vertical-align:middle}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -8106,6 +8111,12 @@ bd.hidden=false
 if(ok===qs.length&&typeof confetti==="function")confetti()}}))},0)
 return html}let kidStoryP=null
 const kidStoryIndex=()=>kidStoryP||(kidStoryP=fetch("art/kidstory/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})))
+const KS_IX={}
+kidStoryIndex().then(j=>Object.assign(KS_IX,j||{}))
+const KIDPIC={}
+fetch("art/kidpic/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>Object.assign(KIDPIC,j||{})).catch(()=>{})
+const artUrl=p=>new URL(p,location.href.split("#")[0]).href
+const kidPic=e=>KIDPIC[e]?`<img class="kid-dr" src="${artUrl("art/kidpic/"+KIDPIC[e])}" alt="">`:e
 function summaryYoung(c,l,en,t,id,ev,speak){const sc=(l.success_criteria||[]).slice().sort((x,y)=>x.sort_order-y.sort_order).slice(0,3).map(x=>en?x.statement_en||x.statement_ar:x.statement_ar)
 const key="hira-stars-"+l.id
 let got=[]
@@ -19671,8 +19682,8 @@ const v=x.t.charAt(0).toLowerCase()+x.t.slice(1)
 x.can=en?`I can ${v}.`:`أستطيع أن ${x.t}.`})
 return{obj,list,book:list.some(x=>x.book)}}const KID_EMOJI=[[/كعبة|Ka'?bah/i,"🕋"],[/مسجد|مساجد|mosque/i,"🕌"],[/فيل|elephant/i,"🐘"],[/طير|طيور|bird/i,"🐦"],[/حجار|stone/i,"🪨"],[/ماء|مياه|water/i,"💧"],[/نبات|زرع|زراع|plant|crop/i,"🌱"],[/شجر|tree/i,"🌳"],[/صلا|يصلّي|pray/i,"🧎"],[/وضوء|wudu/i,"🚰"],[/قرآن|سورة|آية|Qur'?an|surah/i,"📖"],[/أم|أمي|mother/i,"👩"],[/أب|أبي|father/i,"👨"],[/أسر|عائل|family/i,"👨‍👩‍👧"],[/طعام|أكل|يأكل|food|eat/i,"🍽️"],[/نوم|ينام|sleep/i,"😴"],[/حيوان|animal/i,"🐾"],[/قط|cat/i,"🐱"],[/شمس|sun/i,"☀️"],[/قمر|ليل|night|moon/i,"🌙"],[/صدق|truth/i,"🤝"],[/رحم|رحيم|merc/i,"💗"],[/حب|يحب|love/i,"❤️"],[/بيت|منزل|home|house/i,"🏠"],[/جار|neighbo/i,"🏡"],[/مدرس|school/i,"🏫"],[/علم|يتعلّم|learn|knowledge/i,"📚"],[/نظاف|نظيف|clean/i,"🧼"],[/جنة|paradise/i,"🌴"],[/شكر|thank/i,"🙏"],[/صبر|patien/i,"⏳"],[/ساعد|عون|help/i,"🤲"],[/صدقة|charity/i,"💝"],[/صوم|صيام|fast/i,"🌙"],[/وطن|إمارات|UAE/i,"🇦🇪"],[/رسول|النبي|Prophet/i,"🌟"],[/الله|Allah/i,"✨"]]
 const kidIc=(t,i)=>{const s=String(t||"")
-for(const[re,e]of KID_EMOJI)if(re.test(s))return e
-return["⭐","🌟","💡","🎯"][(i||0)%4]}
+for(const[re,e]of KID_EMOJI)if(re.test(s))return kidPic(e)
+return kidPic(["⭐","🌟","💡","🎯"][(i||0)%4])}
 const kidShort=(t,n)=>{const w=String(t||"").replace(/\s+/g," ").trim().split(" ")
 return w.length>n?w.slice(0,n).join(" ")+"…":w.join(" ")}
 function tdBuildYoung(ctx,part){const{l,sm,prev,ev,en}=ctx,T=(a,b)=>tdT(en,a,b)
@@ -19692,7 +19703,8 @@ S.push({t:"journey",d:{title:T("رحلة تعلّمي اليوم","Our learning 
 S.push({t:"title",d:{title,sub:en?l.title_ar:l.title_en||"",part:partLbl},n:""})
 if(c.scene&&P!==2)S.push({t:"scene",d:{title:T("لنفكّر معًا","Let's think together"),step:"",ic:"💭",head:"",text:c.scene},n:T("اقرأ الموقف بصوت معبّر، واطلب من الطلاب رفع أيديهم للإجابة، واستمع لثلاث إجابات قبل بدء الدرس.","Read the situation expressively, ask pupils to raise hands, and hear three answers before starting.")})
 learn.slice(0,4).forEach((x,i,arr)=>{const raw=String(x[1]||""),hasLbl=/^[^:]{2,40}:/.test(raw),head=hasLbl?tdLabel(raw):"",body=kidShort(hasLbl?tdRest(raw):raw,24)
-const ic=/\p{Extended_Pictographic}/u.test(String(x[0]||""))?x[0]:kidIc(raw,i)
+const k0=(c.learn||[]).indexOf(x),tp=KS_IX[l.code]
+const ic=tp&&k0>=0?`<img class="kid-dr kid-story" src="${artUrl("art/kidstory/"+tp+"-"+(k0+1)+".webp")}" alt="">`:/\p{Extended_Pictographic}/u.test(String(x[0]||""))?x[0]:kidIc(raw,i)
 S.push({t:"scene",d:{title:T("أتعلّم بالصور","Learning in pictures"),step:`${i+1} / ${arr.length}`,ic,head,text:body},n:T("اعرض الصورة أولًا واسأل: ماذا ترون؟ ثم اقرأ الجملة.","Show the picture first and ask: what can you see? Then read the sentence.")})})
 const su=tdSurahOf(l)
 if(v1||su){const vtxt=v1?v1.text:"",lines=String(vtxt).split(/(?<=﴾)\s+|(?<=[،.])\s+/).filter(s=>s.trim()).slice(0,8)
@@ -19964,23 +19976,23 @@ case"critique":b=head("🧐")+`<div class="td-cards c2">${(d.cards||[]).map((k,j
 break
 case"apply":b=head("🌱")+`<ul class="td-sc apply">${(d.items||[]).map((x,j)=>`<li class="rv"><span class="td-scn">✓</span><p ${tdE(0,`items.${j}`)}>${X(x)}</p></li>`).join("")}</ul>${d.badge?`<div class="td-badge" ${tdE(0,"badge")}>${X(d.badge)}</div>`:""}`
 break
-case"journey":b=head("🧭")+`${d.sub?`<span class="td-time sc">${X(d.sub)}</span>`:""}<div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card rv"><span class="kid-ic">${x.ic}</span><p ${tdE(0,`items.${j}.t`)}>${X(x.t)}</p></div>`).join("")}</div>\n        ${d.prior?`<div class="kid-prior">💡 <span ${tdE(0,"prior")}>${X(d.prior)}</span></div>`:""}`
+case"journey":b=head("🧭")+`${d.sub?`<span class="td-time sc">${X(d.sub)}</span>`:""}<div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card rv"><span class="kid-ic">${kidPic(x.ic)}</span><p ${tdE(0,`items.${j}.t`)}>${X(x.t)}</p></div>`).join("")}</div>\n        ${d.prior?`<div class="kid-prior">💡 <span ${tdE(0,"prior")}>${X(d.prior)}</span></div>`:""}`
 break
 case"scene":b=head("🖼️")+`<div class="kid-scene"><div class="kid-pic">${d.ic}</div><div class="kid-txt"><span class="kid-step">${X(d.step)}</span>${d.head?`<h3 ${tdE(0,"head")}>${X(d.head)}</h3>`:""}<p class="rv" ${tdE(0,"text")}>${X(d.text)}</p></div></div>`
 break
 case"listen":b=head("👂")+`<div class="kid-listen"><div class="td-quran-box"><div class="kid-lines" dir="rtl">${(d.lines||[]).map((x,j)=>`<p class="td-quran rv" ${tdE(0,`lines.${j}`)}>${X(x)}</p>`).join("")}</div><small ${tdE(0,"ref")}>${X(d.ref)}</small></div><div class="kid-boy">🧒📖</div></div>`
 break
-case"wcards":b=head("🔤")+`<p class="td-sub" ${tdE(0,"sub")}>${X(d.sub)}</p><div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card word"><span class="kid-ic">${x.ic}</span><b class="kid-w" ${tdE(0,`items.${j}.w`)}>${X(x.w)}</b><p class="rv" ${tdE(0,`items.${j}.m`)}>${X(x.m)}</p></div>`).join("")}</div>`
+case"wcards":b=head("🔤")+`<p class="td-sub" ${tdE(0,"sub")}>${X(d.sub)}</p><div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card word"><span class="kid-ic">${kidPic(x.ic)}</span><b class="kid-w" ${tdE(0,`items.${j}.w`)}>${X(x.w)}</b><p class="rv" ${tdE(0,`items.${j}.m`)}>${X(x.m)}</p></div>`).join("")}</div>`
 break
 case"bank":b=head(d.key?"✔️":lvDots(1))+`<div class="kid-bank"><ol>${(d.items||[]).map((x,j)=>`<li><span ${tdE(0,`items.${j}.q`)}>${X(x.q)}</span> <span class="kid-blank ${d.key?"on":""}">${d.key?X(x.a):"&nbsp;"}</span></li>`).join("")}</ol>\n        <div class="kid-wb"><b>${tdT(en,"بنك الكلمات","Word bank")}</b>${(d.bank||[]).map(w=>`<span>${X(w)}</span>`).join("")}</div></div>`
 break
 case"claim":b=head(lvDots(3))+`<div class="kid-claim"><div class="kid-bubble" ${tdE(0,"claim")}>«${X(d.claim)}»</div><div class="kid-boy big">🧒💭</div></div><p class="td-sub" ${tdE(0,"ask")}>${X(d.ask)}</p><div class="kid-answer rv" ${tdE(0,"answer")}>${X(d.answer)}</div>`
 break
-case"life":b=head("🌱")+`<div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card life rv"><span class="kid-ic">${x.ic}</span><p ${tdE(0,`items.${j}.t`)}>${X(x.t)}</p></div>`).join("")}</div>`
+case"life":b=head("🌱")+`<div class="kid-cards c${(d.items||[]).length}">${(d.items||[]).map((x,j)=>`<div class="kid-card life rv"><span class="kid-ic">${kidPic(x.ic)}</span><p ${tdE(0,`items.${j}.t`)}>${X(x.t)}</p></div>`).join("")}</div>`
 break
-case"steps":b=head("🧠")+`<ol class="kid-steps">${(d.items||[]).map((x,j)=>`<li class="rv"><span>${x[0]}</span><p ${tdE(0,`items.${j}.1`)}>${X(x[1])}</p></li>`).join("")}</ol>`
+case"steps":b=head("🧠")+`<ol class="kid-steps">${(d.items||[]).map((x,j)=>`<li class="rv"><span>${kidPic(x[0])}</span><p ${tdE(0,`items.${j}.1`)}>${X(x[1])}</p></li>`).join("")}</ol>`
 break
-case"show":b=head("🙋")+`<ol class="kid-steps show">${(d.items||[]).map((x,j)=>`<li class="rv"><span>${x[0]}</span><p ${tdE(0,`items.${j}.1`)}>${X(x[1])}</p></li>`).join("")}</ol>${d.home?`<div class="kid-home">🏠 <span ${tdE(0,"home")}>${X(d.home)}</span></div>`:""}`
+case"show":b=head("🙋")+`<ol class="kid-steps show">${(d.items||[]).map((x,j)=>`<li class="rv"><span>${kidPic(x[0])}</span><p ${tdE(0,`items.${j}.1`)}>${X(x[1])}</p></li>`).join("")}</ol>${d.home?`<div class="kid-home">🏠 <span ${tdE(0,"home")}>${X(d.home)}</span></div>`:""}`
 break
 case"exit":{const hw=`<img class="td-hw" src="art/brand/hiraa-lockup-light.svg" alt="حراء">`
 b=head("🚪")+`<div class="td-exit"><div class="td-qr" id="tdqr${i}" data-url="${X(d.url)}"></div><div class="td-exit-t"><span ${tdE(0,"sub")}>${X(String(d.sub||"").replace(/\s*(حراء|Hiraa|Hira)\s*$/,""))}</span>${hw}</div></div>`
