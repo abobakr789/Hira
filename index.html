@@ -19540,7 +19540,9 @@ const p=Math.round(t.score/t.max_score*100)
 const g=prevBy[r.id]!=null&&curA[r.id]!=null?curA[r.id]-prevBy[r.id]:null
 return`<tr><td>${esc(r.name)}</td><td><b>${p}%</b></td><td>${bandChip(p)}</td>${prev?`<td>${g==null?"—":`${g>0?`<span class="lv mastered">+${g}</span>`:g<0?`<span class="lv needs_support">${g}</span>`:"0"} <small class="muted">${prevBy[r.id]}% ← ${curA[r.id]}%</small>`}</td>`:""}<td><a class="btn btn-ghost btn-small" href="#/bench-report/${id}?s=${r.id}">البصمة</a></td></tr>`}).join("")}\n        </tbody></table></div>\n        <button class="btn btn-ghost" onclick="hiraPrintMain()">طباعة تقرير الفصل</button>\n      </div></section>`)
 const sc=document.getElementById("sefCopy")
-if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(sefText)
+if(sc&&(a.subject_id||1)===1)isdSkill(roster.map(r=>r.id)).then(x=>{const el=document.getElementById("sefTxt")
+if(x&&el)el.textContent+=x.sef})
+if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById("sefTxt").textContent)
 toast("نُسخت الفقرة")}catch(e){const r=document.createRange()
 r.selectNodeContents(document.getElementById("sefTxt"))
 const s=getSelection()
@@ -19683,7 +19685,9 @@ t+=low.length?` الأولوية التالية: خطة لإعادة تدريس 
 return t})()
 h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks?subject=${subj}">الاختبارات المعيارية</a></div>\n        <div class="bh-badge">${fpIcon}<span>${esc(w.name_ar)} · ${esc(w.academic_year||"")}</span></div>\n        <h1>ملخّص ${state.profile.role==="teacher"?"فصولي":"المدرسة"} بلغة الرقابة</h1><p>${hubName(subj)} · ${mine.length} فصلًا · ${S.length} طالبًا</p>\n        <div class="seg" style="margin-top:10px">${W.map(x=>`<a role="button" href="#/bench-school?subject=${subj}&w=${x.id}" aria-pressed="${x.id===w.id}">${esc(x.name_ar)}</a>`).join("")}</div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        ${!mine.length?`<div class="empty"><strong>لا فصول ${hubName(subj)} بعد</strong></div>`:`\n        ${missHtml}\n        <div class="gb-judge"><div><span>حكم التحصيل</span><b>${jd(tot.r,"att")}</b></div><div><span>حكم التقدم${pw?" عن "+esc(pw.name_ar):""}</span><b>${jd(tot.p,"j")}</b></div>${combR?`<div><span>التحصيل بالدرجة الكلية (عدد الطلاب: ${combR.n})</span><b>${jd(combR,"att")}</b></div>`:""}</div>\n        ${combR?`<p class="muted small">الدرجة الكلية تضيف إلى الجزء المكتوب ${combParts}، وتُحسب لمن قُيّمت كل أجزائه فقط: ${combR.n} من ${took.length}. ضمن المتوقع أو أعلى: ${combR.pInline}%، وأعلى من المتوقع: ${combR.pAbove}%.</p>`:""}\n        <h2>حسب الصف والحلقة</h2>\n        <div class="table-wrap"><table class="admin-table">${head}<tbody>${lines.map(tr).join("")}</tbody></table></div>\n        <h2>حسب الفئات</h2>\n        ${segs.length?`<div class="table-wrap"><table class="admin-table">${head}<tbody>${segs.map(tr).join("")}</tbody></table></div>`:'<p class="muted">لا نتائج بعد.</p>'}\n        ${S.some(s=>s.gender||s.groups.length)?"":'<p class="muted small">لتظهر الفئات أدخل بيانات الطلاب في سجل الدرجات ← بيانات الطلاب لكل فصل.</p>'}\n        <h2>حسب المجالات</h2>\n        ${domI.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>المجال</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th></tr></thead><tbody>${domI.map(({d,r})=>`<tr><td>${esc(domName(d))}</td><td>${r.pc[0]}%</td><td>${r.pc[1]}%</td><td>${r.pc[2]}%</td><td><b>${jd(r,"att")}</b></td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">لا نتائج بعد.</p>'}\n        ${sef?`<h2>فقرة جاهزة للتقييم الذاتي (SEF)</h2><div class="form-card" style="max-width:none"><p id="sefTxt" style="margin:0;line-height:1.9">${esc(sef)}</p><div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="sefCopy">📋 نسخ الفقرة</button></div></div>`:""}\n        <p class="muted small">دون المتوقع أقل من 60%، وضمن المتوقع 60–74%، وأعلى من المتوقع 75% فأكثر. الأحكام بقواعد سجل الدرجات: «متميز» إذا كان 75% أعلى من المتوقع، و«جيد جدًا» 61%، و«جيد» 50%، و«مقبول» إذا كان 75% ضمن المتوقع أو أعلى، و«ضعيف جدًا» إذا لم يبلغ المتوقع إلا 15% أو أقل، وإلا «ضعيف». والتقدّم يُقاس على الأسئلة المشتركة التي تتكرر في نوافذ العام الثلاث: أعلى من المتوقع بزيادة ${GB_RULES.aboveGain} درجات فأكثر عن النافذة السابقة.${subj==="arabic"?"":" وهذه الأسئلة تشمل محتوى العام كله، فلا تدخل في الدرجة ولا في حكم التحصيل."} لا يصدر حكم لمجموعة أقل من ${GB_RULES.minGroup} طلاب. ويُحسب الطالب في فصله الأول إن تكرّر في أكثر من فصل.${subj==="arabic"?" الأحكام هنا على الجزء الموضوعي (القراءة والاستماع)؛ والكتابة والتحدث يصحّحهما المعلم وتظهر درجاتهما في تقرير كل فصل.":subj==="islamic"?" الأحكام هنا على الجزء المكتوب؛ والتسميع يصحّحه المعلم وتظهر درجته في تقرير كل فصل.":" والسنع الإماراتي مجال مستقل في جدول المجالات."}</p>\n        <p><a class="btn btn-ghost" href="#/bench-external?subject=${subj}&w=${w.id}">🔗 المقارنة بالاختبار الخارجي</a> <button class="btn btn-ghost" onclick="hiraPrintMain()">طباعة الملخّص</button></p>`}\n      </div></section>`)
 const sc=document.getElementById("sefCopy")
-if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(sef)
+if(sc&&sid===1)isdSkill(S.map(x=>x.id)).then(x=>{const el=document.getElementById("sefTxt")
+if(x&&el)el.textContent+=x.sef})
+if(sc)sc.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById("sefTxt").textContent)
 toast("نُسخت الفقرة")}catch(e){const r=document.createRange()
 r.selectNodeContents(document.getElementById("sefTxt"))
 const s=getSelection()
@@ -25192,6 +25196,17 @@ return g>=GB_RULES.aboveGain?"Above":g>=GB_RULES.expGain?"Expected":"Below"}
 const PROG_AR={Expected:["متوقع","#E0A800"],Above:["أعلى من المتوقع","#14A37F"],Below:["دون المتوقع","#D64545"]}
 const progChip=p=>p?`<span class="gb-band" style="--bc:${PROG_AR[p][1]}">${PROG_AR[p][0]}</span>`:""
 const ISD_MIN=3,ISD_ABOVE=80,ISD_INLINE=60
+const isdSkill=async ids=>{let A=[]
+for(let k=0;k<ids.length;k+=150){const{data}=await sb.from("istidlal_attempts").select("student_id, first_ok, explain_ar").in("student_id",ids.slice(k,k+150)).limit(1e4)
+A=A.concat(data||[])}if(!A.length)return null
+const by={}
+A.forEach(x=>{(by[x.student_id]=by[x.student_id]||[]).push(x)})
+const st=Object.values(by).map(R=>({n:R.length,ok:R.filter(x=>x.first_ok).length}))
+const elig=st.filter(x=>x.n>=ISD_MIN),acc=x=>x.ok/x.n*100
+const pA=elig.length?Math.round(elig.filter(x=>acc(x)>=ISD_ABOVE).length/elig.length*100):null,pI=elig.length?Math.round(elig.filter(x=>acc(x)>=ISD_INLINE).length/elig.length*100):null
+const r={students:st.length,of:ids.length,tot:A.length,okPct:Math.round(A.filter(x=>x.first_ok).length/A.length*100),exPct:Math.round(A.filter(x=>x.explain_ar).length/A.length*100),elig:elig.length,pA,pI,j:pA!=null?attJudge(pA,pI):null}
+r.sef=` وفي مهارة الاستدلال بالقرآن الكريم والسنة النبوية (نشاط «استدلّ» في الدروس)، أجاب ${r.students} من ${r.of} طالبًا عن ${r.tot} فكرة، واختاروا الدليل الصحيح من أول محاولة في ${r.okPct}% منها، وكتبوا وجه الدلالة في ${r.exPct}%.`+(r.elig>=GB_RULES.minGroup?` ومن أجاب ${ISD_MIN} أفكار فأكثر (عددهم ${r.elig}): ${r.pA}% أصابوا من أول محاولة في ${ISD_ABOVE}% من أفكارهم فأكثر، و${r.pI}% في ${ISD_INLINE}% فأكثر، فحكم المهارة «${r.j}».`+fwLine(r.pA,r.pI):"")
+return r}
 const attJudge=(pAbove,pInline)=>pAbove>=75?"متميز":pAbove>=61?"جيد جدًا":pAbove>=50?"جيد":pInline>=75?"مقبول":pInline>15?"ضعيف":"ضعيف جدًا"
 const fwQ=p=>p==null?"":p>90?"تقريبًا كل الطلاب":p>=75?"معظم الطلاب":p>=61?"أغلبية كبيرة من الطلاب":p>=50?"أغلبية الطلاب":p>=31?"أقلية كبيرة من الطلاب":p>=16?"أقلية من الطلاب":p>0?"قلة من الطلاب":"لا أحد من الطلاب"
 const fwLine=(pAbove,pInline)=>` وبعبارة إطار التفتيش: ${fwQ(pAbove)} أعلى من مستوى المنهج المتوقع، و${fwQ(pInline)} في المستوى المتوقع أو أعلى.`
