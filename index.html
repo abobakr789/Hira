@@ -5004,6 +5004,9 @@ h1, h2, h3, h4 { font-family: "ThmanyahDisplay", var(--font-ui); }
 .hc-ctx{background:#F6FBFA;border-radius:10px;padding:6px 10px}
 .tc-revbar.hc-note{background:#FFF1E6;border-color:#E8B27D}
 
+.dive-home{background:linear-gradient(160deg,#0b3a5c,#1a6d96);}
+.dive-home .today-tag{color:#ff9d86}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -15398,6 +15401,7 @@ const isOpen=new Set((opened||[]).map(x=>x.class_id+"|"+x.assessment_id))
 const done={};(mine||[]).forEach(a=>{if(a.submitted_at)done[a.assessment_id]=a})
 cls.forEach(c=>{testsBy[c.id]=(tests||[]).filter(t=>t.year_group===c.year_group&&t.subject_id===c.subject_id&&t.track===c.track).map(t=>({...t,done:done[t.id]})).filter(t=>t.done||isOpen.has(c.id+"|"+t.id))})}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p></div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">Grade ${c.year_group} · ${esc(c.name)}</span></a>\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 reviewHome().catch(()=>{})
+diveHome()
 myExtras(cls).then(()=>todayStrip(cls)).then(()=>appendBooks()).then(()=>{const m=document.getElementById("main")
 if(!m||!isStudent())return
 const s=document.createElement("section")
@@ -25029,7 +25033,20 @@ a.id="rvHome"
 a.className="today-card rv-home"
 a.href="#/review"
 a.innerHTML=`<span class="today-tag">📦 ${en?"Daily review":"وِرد المراجعة"}</span>\n      <strong>${c.due?en?`${c.due} ${c.due===1?"card is":"cards are"} due today`:`${c.due===1?"بطاقة واحدة مستحقّة":c.due===2?"بطاقتان مستحقّتان":c.due+(c.due<=10?" بطاقات مستحقّة":" بطاقةً مستحقّة")} اليوم`:en?"Five minutes on your recent lessons":"خمس دقائق على دروسك الأخيرة"}</strong>\n      <span class="muted" style="font-size:.9rem">${c.all?en?`${c.all} cards · ${c.done} mastered`:`${c.all} بطاقة في صناديقك · أتقنت ${c.done}`:en?"What you miss in the games comes back here at the right time.":"ما تخطئ فيه في الألعاب يعود إليك هنا في الوقت المناسب."}</span>\n      <span class="btn btn-dawn btn-small">${en?"Start":"ابدأ الوِرد"}</span>`
-row.prepend(a)}async function pageReview(){setNav("my")
+row.prepend(a)}function diveHome(){if(!state.session||!isStudent())return
+const row=document.querySelector("#main .grade-row")
+if(!row||document.getElementById("diveHome"))return
+const en=state.myTrack==="non_native"||LANG==="en"
+const a=document.createElement("a")
+a.id="diveHome"
+a.className="today-card dive-home"
+a.target="_blank"
+a.rel="noopener"
+a.href=en?"resources/dive/en.html":"resources/dive/ar.html"
+a.innerHTML=`<span class="today-tag">🐠 ${en?"Daily Dive":"الغوص اليومي"}</span>\n      <strong>${en?"Seven questions, one dive a day":"سبعة أسئلة في غوصة كل يوم"}</strong>\n      <span class="muted" style="font-size:.9rem">${en?"Name what you remember from your lessons. The more you remember, the deeper you dive.":"اذكر ما تتذكّره من دروسك؛ كلما تذكّرت أكثر غصت أعمق."}</span>\n      <span class="btn btn-dawn btn-small">${en?"Start diving":"ابدأ الغوص"}</span>`
+const rv=document.getElementById("rvHome")
+if(rv)rv.after(a)
+else row.prepend(a)}async function pageReview(){setNav("my")
 if(!state.session){try{sessionStorage.setItem("hiraa.after","#/review")}catch(e){}location.hash="#/login"
 return}const en=state.myTrack==="non_native"||LANG==="en",T2=(a,b)=>en?b:a
 if(!isStudent()){h(`<div class="wrap"><div class="form-card empty"><strong>${T2("وِرد المراجعة للطلاب","The daily review is for students")}</strong>${T2("يجمع للطالب ما أخطأ فيه في ألعاب الدروس، ويعيده إليه بعد يوم ثم 3 أيام ثم أسبوع ثم أسبوعين ثم شهر.","It collects what a student missed in lesson games and brings it back after 1, 3, 7, 14 and 30 days.")}</div></div>`)
