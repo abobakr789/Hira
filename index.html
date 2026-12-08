@@ -5051,6 +5051,26 @@ h1, h2, h3, h4 { font-family: "ThmanyahDisplay", var(--font-ui); }
 @media (max-width:600px){.unit-head{align-items:center;gap:10px}.unit-head h2{font-size:1.12rem;line-height:1.7}.unit-head .unit-lk{padding:6px 12px;font-size:.85rem}}
 
 
+.ph h4 { margin: 16px 0 8px; }
+.ph-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.ph-big { font-size: 4.5rem; line-height: 1.2; text-align: center; color: #0B7F87; font-weight: 700; }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.ph-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 16px; border: 2px solid #CFEDEF; background: #fff; cursor: pointer; font: inherit; }
+.ph-card b { font-size: 2.2rem; line-height: 1.5; }
+.ph-card small { color: var(--muted); }
+.ph-card.on { background: #E6F7F8; border-color: #0FA4AF; transform: scale(1.04); }
+.ph-card.mute { opacity: .75; border-style: dashed; }
+.ph-up { position: absolute; top: 4px; inset-inline-end: 6px; cursor: pointer; font-size: .9rem; }
+.ph-opts { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.ph-opt { min-width: 76px; padding: 8px 14px; font-size: 2rem; border-radius: 14px; border: 2px solid #e3e3e3; background: #fff; cursor: pointer; font-family: inherit; }
+.ph-opt.ok { border-color: #2E9E5B; background: #EAF7EF; }
+.ph-opt.no { border-color: #D9534F; background: #FDEEEE; }
+.ph-target { font-size: 2.4rem; color: #0B7F87; }
+.ph-build { font-size: 2.2rem; display: flex; gap: 12px; align-items: center; }
+.ph-slot { min-width: 70px; text-align: center; border-bottom: 3px dashed #0FA4AF; }
+.ph-msg { font-weight: 700; }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -14514,7 +14534,80 @@ const u=l.units||{},trk=u.track==="non_native"?"NN":"N",en=u.track==="non_native
 if(!R){h(`<section class="wrap"><div class="empty"><strong>هذا الكتاب غير متاح لك.</strong> <a href="#/maktaba?t=${trk}">عد إلى مكتبة حراء</a></div></section>`)
 return}thmFonts()
 h(`<section class="wrap"><div class="crumbs" style="margin:14px 0"><a href="#/maktaba?t=${trk}">📚 مكتبة حراء</a> / ${rdLevelChip(l.code)}</div><div id="rdBox"></div></section>`)
-readerRun(document.getElementById("rdBox"),l,u,R,en,{href:`#/maktaba?t=${trk}`})}const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
+readerRun(document.getElementById("rdBox"),l,u,R,en,{href:`#/maktaba?t=${trk}`})}const PH_L=[["أ","a"],["ب","b"],["ت","t"],["ث","th"],["ج","j"],["ح","h"],["خ","kh"],["د","d"],["ذ","dh"],["ر","r"],["ز","z"],["س","s"],["ش","sh"],["ص","sd"],["ض","dd"],["ط","tt"],["ظ","zz"],["ع","ain"],["غ","gh"],["ف","f"],["ق","q"],["ك","k"],["ل","l"],["م","m"],["ن","n"],["ه","hh"],["و","w"],["ي","y"]]
+const PH_F=[["fa","فتحة"],["da","ضمة"],["ka","كسرة"],["aa","مدّ بالألف"],["uu","مدّ بالواو"],["ii","مدّ بالياء"],["su","سكون"]]
+const phSyl=(L,f)=>{if(L==="أ")return{fa:"أَ",da:"أُ",ka:"إِ",aa:"آ",uu:"أُو",ii:"إِي",su:""}[f]
+return{fa:L+"َ",da:L+"ُ",ka:L+"ِ",aa:L+"َا",uu:L+"ُو",ii:L+"ِي",su:"أَ"+L+"ْ"}[f]}
+const phLetters=title=>{const m=/\(([^)]+)\)\s*$/.exec(String(title||""))
+if(!m)return[]
+return m[1].split(/[\/–-]/).map(x=>x.trim().replace("هـ","ه")).map(x=>PH_L.find(p=>p[0]===x)).filter(Boolean)}
+let PH_AUD=null
+const phAud=async force=>{if(PH_AUD&&!force)return PH_AUD
+PH_AUD={}
+try{const{data}=await sb.from("phonics_audio").select("key, path");(data||[]).forEach(r=>{PH_AUD[r.key]=r.path})}catch(e){}return PH_AUD}
+async function phRun(box,l,en){const T=(a,e)=>en?e:a,LS=phLetters(l.title_ar)
+if(!LS.length){box.innerHTML=""
+return}const A=await phAud(true),sup=isSuper()||isEditor()
+let cur=0,aud=null
+const play=(key,el)=>{const p=A[key]
+if(!p)return false
+if(aud)aud.pause()
+aud=new Audio(rdSndBase()+p.split("/").map(encodeURIComponent).join("/"))
+if(el){el.classList.add("on")
+aud.onended=aud.onpause=()=>el.classList.remove("on")}aud.play().catch(()=>{})
+return true}
+const forms=L=>PH_F.filter(([f])=>phSyl(L,f))
+const draw=()=>{const[L,k]=LS[cur],F=forms(L),have=F.filter(([f])=>A[k+"-"+f]).length
+const hasAll=have===F.length,quizF=F.filter(([f])=>A[k+"-"+f])
+box.innerHTML=`<div class="ph">${LS.length>1?`<div class="ph-tabs">${LS.map(([x],i)=>`<button class="btn btn-small ${i===cur?"btn-primary":"btn-ghost"}" data-li="${i}">${x}</button>`).join("")}</div>`:""}\n        <div class="ph-big">${L}</div>\n        <h4>🔊 ${T("أسمع وأردّد","Listen and repeat")}</h4>\n        <div class="ph-grid">${F.map(([f,nm])=>{const key=k+"-"+f
+return`<button type="button" class="ph-card${A[key]?"":" mute"}" data-k="${key}"><b>${phSyl(L,f)}</b><small>${nm}</small>${sup?`<label class="ph-up" title="ارفع تسجيل ${phSyl(L,f)}">${A[key]?"✓":"🎙️"}<input type="file" accept="audio/mpeg,audio/mp4,.mp3,.m4a" data-up="${key}" hidden></label>`:""}</button>`}).join("")}</div>\n        ${!hasAll?`<p class="muted small">${sup?`سُجّل ${have} من ${F.length} لهذا الحرف. اضغط 🎙️ على البطاقة لترفع تسجيلها (mp3 أو m4a).`:T("ستُضاف أصوات بقية البطاقات قريبًا بإذن الله.","More sounds are coming soon.")}</p>`:""}\n        ${quizF.length>=2?`<h4>👂 ${T("أسمع وأختار","Listen and choose")}</h4><div class="ph-q" id="phQ"></div>`:""}\n        <h4>🧩 ${T("أركّب المقطع","Build the syllable")}</h4><div class="ph-b" id="phB"></div></div>`
+box.querySelectorAll("[data-li]").forEach(b=>b.onclick=()=>{cur=+b.dataset.li
+draw()})
+box.querySelectorAll(".ph-card").forEach(b=>b.onclick=e=>{if(e.target.closest(".ph-up"))return
+play(b.dataset.k,b)})
+box.querySelectorAll("[data-up]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0]
+if(!f)return
+const ext=/\.m4a$/i.test(f.name)?"m4a":"mp3",key=inp.dataset.up,name=`phonics/${key}-e${Date.now()}.${ext}`
+const up=await sb.storage.from("reader-audio").upload(name,f,{contentType:ext==="mp3"?"audio/mpeg":"audio/mp4",upsert:false})
+if(up.error){toast("تعذّر الرفع: "+up.error.message)
+return}const r=await sb.from("phonics_audio").upsert({key,path:name,updated_at:(new Date).toISOString()})
+if(r.error){toast("تعذّر الحفظ: "+r.error.message)
+return}A[key]=name
+toast("حُفظ التسجيل.")
+draw()})
+const qb=box.querySelector("#phQ")
+if(qb){let score=0,n=0
+const ask=()=>{const pool=quizF.slice().sort(()=>Math.random()-.5),ans=pool[0],opts=pool.slice(0,3).sort(()=>Math.random()-.5)
+qb.innerHTML=`<button class="btn btn-primary btn-small" id="phPlay">▶️ ${T("اسمع","Listen")}</button> <span class="muted small">${n?`${score}/${n}`:""}</span><div class="ph-opts">${opts.map(([f])=>`<button class="ph-opt" data-f="${f}">${phSyl(L,f)}</button>`).join("")}</div><p class="ph-msg" hidden></p>`
+const pl=()=>play(k+"-"+ans[0])
+qb.querySelector("#phPlay").onclick=pl
+pl()
+qb.querySelectorAll(".ph-opt").forEach(o=>o.onclick=()=>{n++
+const ok=o.dataset.f===ans[0]
+if(ok)score++
+o.classList.add(ok?"ok":"no")
+const m=qb.querySelector(".ph-msg")
+m.hidden=false
+m.textContent=ok?T("أحسنت! 🌟","Well done! 🌟"):T(`الصواب: ${phSyl(L,ans[0])}`,`Answer: ${phSyl(L,ans[0])}`)
+setTimeout(ask,1200)})}
+ask()}const bb=box.querySelector("#phB")
+if(bb){const G=F.filter(([f])=>["fa","da","ka","aa","uu","ii"].includes(f))
+const TILES=[["fa","◌َ"],["da","◌ُ"],["ka","◌ِ"],["aa","◌َا"],["uu","◌ُو"],["ii","◌ِي"]].filter(([f])=>G.some(g=>g[0]===f))
+let ok=0,n=0
+const ask=()=>{const t=G[Math.floor(Math.random()*G.length)]
+bb.innerHTML=`<p>${T("ركّب هذا المقطع:","Build this syllable:")} <b class="ph-target">${phSyl(L,t[0])}</b> <span class="muted small">${n?`${ok}/${n}`:""}</span></p><div class="ph-build"><span class="ph-l">${L}</span> + <span class="ph-slot">؟</span></div><div class="ph-opts">${TILES.map(([f,s2])=>`<button class="ph-opt" data-f="${f}">${s2}</button>`).join("")}</div><p class="ph-msg" hidden></p>`
+bb.querySelectorAll(".ph-opt").forEach(o=>o.onclick=()=>{n++
+const good=o.dataset.f===t[0]
+if(good)ok++
+bb.querySelector(".ph-slot").textContent=phSyl(L,o.dataset.f)
+o.classList.add(good?"ok":"no")
+play(k+"-"+o.dataset.f)
+const m=bb.querySelector(".ph-msg")
+m.hidden=false
+m.textContent=good?T("أحسنت! 🌟","Well done! 🌟"):T("حاول مرة أخرى في المقطع التالي.","Try again with the next one.")
+setTimeout(ask,1400)})}
+ask()}}
+draw()}const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
 const WRX_LV=["","بداية","نامٍ","متمكّن","متميّز"]
 const wxWords=t=>(String(t||"").trim().match(/[^\s]+/g)||[]).length
 const wxSum=sc=>WX_TRAITS.reduce((a,[k])=>a+(+(sc||{})[k]||0),0)
@@ -14823,13 +14916,14 @@ isdPool=q.data||[]}}catch(e){}}let mwqItems=[]
 let siraItems=[]
 if(subject==="islamic"&&!lockedForMe){try{const r=await sb.from("sira_items").select("id, sort_order, scene_ar, ask_ar, options, why_ar, today_ar").eq("lesson_id",l.id).order("sort_order")
 siraItems=r.data||[]}catch(e){}}if(subject==="islamic"&&!lockedForMe){try{const r=await sb.from("mawqif_items").select("id, sort_order, situation_ar, options, value_ar, isd_item_id").eq("lesson_id",l.id).order("sort_order")
-mwqItems=r.data||[]}catch(e){}}const wrOn=subject==="arabic"&&!lockedForMe&&(u.track==="native"||u.track==="non_native")&&/^الكتابة/.test(String(l.title_ar||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[إأآ]/g,"ا"))
+mwqItems=r.data||[]}catch(e){}}const phOn=subject==="arabic"&&!lockedForMe&&u.year_group===1&&(u.track==="native"||u.track==="non_native")&&phLetters(l.title_ar).length>0
+const wrOn=subject==="arabic"&&!lockedForMe&&(u.track==="native"||u.track==="non_native")&&/^الكتابة/.test(String(l.title_ar||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[إأآ]/g,"ا"))
 const LS_STEPS=[["learn","أتعلّم","Learn"],["practice","أتدرّب","Practise"],["check","أتحقّق","Check"],["staff","للمعلم وولي الأمر","Teacher & parent"]]
-const LS_GROUP={exam:"learn",slides:"learn",booktext:"learn",madarij:"learn",video:"learn",evidence:"learn",res:"learn",identity:"learn",outcomes:"learn",cards:"practice",istidlal:"practice",mawqif:"practice",sira:"practice",write:"practice",reader:"practice",games:"practice",work:"practice",group:"practice",prog:"check",quiz:"check",recite:"check",weekly:"staff",parent:"staff",clsprog:"staff"}
+const LS_GROUP={exam:"learn",slides:"learn",booktext:"learn",madarij:"learn",video:"learn",evidence:"learn",res:"learn",identity:"learn",outcomes:"learn",cards:"practice",istidlal:"practice",mawqif:"practice",sira:"practice",write:"practice",phonics:"practice",reader:"practice",games:"practice",work:"practice",group:"practice",prog:"check",quiz:"check",recite:"check",weekly:"staff",parent:"staff",clsprog:"staff"}
 const TABS=[...ewsOn?[["exam","🎯 ورشة الامتحان",lockedForMe&&!isStaff()?lockedMsg:`<div id="ewsBox"></div>`]]:[],["slides",nnEn?"Slides":"الشرائح",relBox+slidesPanel()],...state.session&&(isStaff()||isStudent())&&!lockedForMe&&(ticket&&nq>=3)?[["prog",nnEn?"📈 Progress check":"📈 قياس التقدّم",`<div id="pgBox"></div>`]]:[],...fcCards.length>=3?[["cards",nnEn?"Flashcards":"البطاقات التعليمية",lockedForMe?lockedMsg:`<div class="fc" id="fcBox"></div>`]]:[],...reader||isStaff()?[["reader",nnEn?"Hiraa book":"كتاب حراء",lockedForMe&&!isStaff()?lockedMsg:`<div id="rdBox"></div>`]]:[],...mdrId?[["madarij","📗 نص القراءة",lockedForMe&&!isStaff()?lockedMsg:`<div id="mdrBox"></div>`]]:[],...isStaff()&&summary&&!lockedForMe?[["weekly",CT("الخطة الأسبوعية","Weekly plan"),`<div class="papers-box"><h3>📅 ${CT("الخطة الأسبوعية","Weekly plan")}</h3>\n        <p class="muted">${CT("تُبنى تلقائيًّا من الدرس: ما تمّ الانتهاء منه، ودرس الأسبوع، والهدف، ومعايير النجاح، والهوية الوطنية، وHPL، والحصة القادمة، والمطلوب من الطالب. عدّلها بالكتابة عليها، واحفظ نسختك، ثم اطبعها أو أرسلها لأولياء الأمور.","Built from the lesson: what was completed, this week's lesson, objective, success criteria, national identity, HPL, next lesson and student tasks. Edit it, save your copy, then print or send it to parents.")}</p>\n        <button class="btn btn-primary pp-open" data-kind="wp">📅 ${CT("فتح الخطة الأسبوعية وتعديلها","Open and edit the weekly plan")}</button></div>`]]:[],...isStaff()&&!lockedForMe?[["clsprog",CT("تقدّم الصف","Class progress"),`<div id="clsProgBox"></div>`]]:[],...NEWAR?[["work",nnEn?"Worksheets":"أوراق العمل",resList(["worksheet"],"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()],["res",nnEn?"Resources":"المصادر",arSourcesHtml()+(lockedForMe?"":(()=>{const fs=res.filter(r=>["file","interactive","link"].includes(r.kind))
 const tf=fs.filter(r=>r.audience==="teacher"),sf=fs.filter(r=>r.audience!=="teacher")
 return(isStaff()&&tf.length?`<h3 class="res-group">مواد المعلم <span class="pill warn">لا تظهر للطلاب</span></h3>${resItems(tf)}`:"")+(sf.length?`<h3 class="res-group">مواد الطالب</h3>${resItems(sf)}`:"")})())]]:IEPACK?[["work",nnEn?"Worksheets":"أوراق العمل",resList(["worksheet","file"],"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],...subject==="igcse"&&/^IG-NN-T(\d)-L0(\d)$/.test(code)?(()=>{const m=code.match(/^IG-NN-T(\d)-L0(\d)$/),tn=m[1]+"."+m[2]
-return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse-questions?t=${tn}"><span>🗂️</span><b>Past questions on ${tn}</b><small>Real Pearson questions 2021–2025 with examiners' notes</small></a><a href="#/igcse-passages?m=cloze&s=${"ABC"[+m[1]-1]}"><span>📜</span><b>Set-passage trainer</b><small>Learn the key phrases in Pearson's wording</small></a><a href="#/igcse"><span>🧪</span><b>Mock papers</b><small>Full papers in the 4IS1 format</small></a></div>`]]})():[],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]]:[["work",nnEn?"Worksheets":"أوراق العمل",(isStaff()&&summary&&!lockedForMe?papersHtml:"")+resList(["worksheet","file","interactive","link"],isStaff()&&summary?CT("لا توجد ملفات مرفوعة إضافية","No extra uploaded files"):"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]],...bookTx||isSuper()?[["booktext",nnEn?"Book text":"نص الكتاب",bookTxHtml()]]:[],["video",nnEn?"Video":"الفيديو",videoHtml],...subject==="islamic"||subject==="igcse"||ev.length?[["evidence",subject==="islamic"||subject==="igcse"?CT("المصادر","Sources"):"الشواهد",subject==="islamic"||subject==="igcse"?IEPACK?lockedForMe?lockedMsg:(JOURNEYS.has(l.code)?`<div class="ars">${jrHeroHtml()}</div>`:"")+resItems(res.filter(r=>/sources-concept-card/.test(r.url||""))):srcHtml:evHtml]]:[],...QUAL_TRACKS.includes(u.track)?[]:[["identity",nnEn?"National identity":"الهوية الوطنية",idHtml]],["outcomes",nnEn?"Learning outcomes":"نواتج التعلم",outHtml],...gameItems.length||arcHas(summary,reader)||mapJourneyHref(subject,+u.year_group,l.code)?[["games",nnEn?"Games":"ألعاب الدرس",lockedForMe?lockedMsg:mapJourneyCard(mapJourneyHref(subject,+u.year_group,l.code),nnEn)+`<div id="arcBox"></div>`]]:[],...isdItems.length?[["istidlal",nnEn?"🔎 Find the evidence":"🔎 استدلّ",`<div id="isdBox"></div>`]]:[],...wrOn?[["write",nnEn?"✍️ Writing workshop":"✍️ مَشْغَلُ الكِتابَةِ",`<div id="wrBox"></div>`]]:[],...siraItems.length?[["sira",nnEn?"📜 From the Seerah to me":"📜 من السيرة إلى سلوكي",`<div id="siraBox"></div>`]]:[],...mwqItems.length?[["mawqif",nnEn?"🧭 What would you do?":"🧭 موقف وقرار",`<div id="mwqBox"></div>`]]:[],["quiz",nnEn?"Exit card":"بطاقة الخروج",quizHtml],...RECITE_ON?[["recite",nnEn?"Recite":"سمّع حفظك",recHtml]]:[]]
+return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse-questions?t=${tn}"><span>🗂️</span><b>Past questions on ${tn}</b><small>Real Pearson questions 2021–2025 with examiners' notes</small></a><a href="#/igcse-passages?m=cloze&s=${"ABC"[+m[1]-1]}"><span>📜</span><b>Set-passage trainer</b><small>Learn the key phrases in Pearson's wording</small></a><a href="#/igcse"><span>🧪</span><b>Mock papers</b><small>Full papers in the 4IS1 format</small></a></div>`]]})():[],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]]:[["work",nnEn?"Worksheets":"أوراق العمل",(isStaff()&&summary&&!lockedForMe?papersHtml:"")+resList(["worksheet","file","interactive","link"],isStaff()&&summary?CT("لا توجد ملفات مرفوعة إضافية","No extra uploaded files"):"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]],...bookTx||isSuper()?[["booktext",nnEn?"Book text":"نص الكتاب",bookTxHtml()]]:[],["video",nnEn?"Video":"الفيديو",videoHtml],...subject==="islamic"||subject==="igcse"||ev.length?[["evidence",subject==="islamic"||subject==="igcse"?CT("المصادر","Sources"):"الشواهد",subject==="islamic"||subject==="igcse"?IEPACK?lockedForMe?lockedMsg:(JOURNEYS.has(l.code)?`<div class="ars">${jrHeroHtml()}</div>`:"")+resItems(res.filter(r=>/sources-concept-card/.test(r.url||""))):srcHtml:evHtml]]:[],...QUAL_TRACKS.includes(u.track)?[]:[["identity",nnEn?"National identity":"الهوية الوطنية",idHtml]],["outcomes",nnEn?"Learning outcomes":"نواتج التعلم",outHtml],...gameItems.length||arcHas(summary,reader)||mapJourneyHref(subject,+u.year_group,l.code)?[["games",nnEn?"Games":"ألعاب الدرس",lockedForMe?lockedMsg:mapJourneyCard(mapJourneyHref(subject,+u.year_group,l.code),nnEn)+`<div id="arcBox"></div>`]]:[],...isdItems.length?[["istidlal",nnEn?"🔎 Find the evidence":"🔎 استدلّ",`<div id="isdBox"></div>`]]:[],...phOn?[["phonics",nnEn?"🔤 Sound lab":"🔤 مُخْتَبَرُ الأَصْواتِ",`<div id="phBox"></div>`]]:[],...wrOn?[["write",nnEn?"✍️ Writing workshop":"✍️ مَشْغَلُ الكِتابَةِ",`<div id="wrBox"></div>`]]:[],...siraItems.length?[["sira",nnEn?"📜 From the Seerah to me":"📜 من السيرة إلى سلوكي",`<div id="siraBox"></div>`]]:[],...mwqItems.length?[["mawqif",nnEn?"🧭 What would you do?":"🧭 موقف وقرار",`<div id="mwqBox"></div>`]]:[],["quiz",nnEn?"Exit card":"بطاقة الخروج",quizHtml],...RECITE_ON?[["recite",nnEn?"Recite":"سمّع حفظك",recHtml]]:[]]
 h(`\n    <section class="page-head"><div class="wrap">\n      <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(axisName)}</span>`}\n        <span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>\n        ${l.book_pages?`<span class="pill">${esc(bookRef(l.book_pages,nn))}</span>`:""}\n        <span class="pill">${TRACK_SHORT[u.track]}</span>\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
@@ -14863,7 +14957,9 @@ if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
 if(k==="cards"&&!lockedForMe)fcRun(l,fcCards,nnEn)
 if(k==="istidlal"){const ib=document.getElementById("isdBox")
 if(ib)isdRun(ib,l,isdItems,isdPool,u,nnEn)}if(k==="mawqif"){const mb=document.getElementById("mwqBox")
-if(mb)mwqRun(mb,l,mwqItems,u,nnEn)}if(k==="write"){const wb=document.getElementById("wrBox")
+if(mb)mwqRun(mb,l,mwqItems,u,nnEn)}if(k==="phonics"){const pb=document.getElementById("phBox")
+if(pb&&!pb.dataset.on){pb.dataset.on=1
+phRun(pb,l,nnEn)}}if(k==="write"){const wb=document.getElementById("wrBox")
 if(wb&&!wb.dataset.on){wb.dataset.on=1
 wxRun(wb,l,u,nnEn)}}if(k==="sira"){const sb2=document.getElementById("siraBox")
 if(sb2)siraRun(sb2,l,siraItems,u,nnEn)}if(k==="reader"){const rb=document.getElementById("rdBox")
