@@ -4869,6 +4869,12 @@ small .t-sig{display:inline;margin:0 4px}
 .ky-fic img.kid-dr{width:72px;height:72px;object-fit:contain;border-radius:12px}
 .ky-fic .kid-letter{width:72px;height:72px;font-size:40px}
 
+.ls-rev{margin:10px auto 0;text-align:center;font-size:.82rem}
+.ls-rev::before,.ls-rev::after{width:22px}
+.ls-rev::after{content:"";display:inline-block;height:1px;background:currentColor;vertical-align:middle;margin-inline-start:8px;opacity:.5}
+@media (max-width:700px){body.has-salem #main{padding-bottom:84px}}
+#panel:has(+ .ls-rev){padding-bottom:14px}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
