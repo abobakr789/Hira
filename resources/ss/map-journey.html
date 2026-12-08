@@ -205,6 +205,6 @@ function goUnit(k){U=UNITS[k];$('pick').classList.remove('on');start()}
 
 document.fonts.ready.then(()=>{const q=QP.get('u');if(q&&UNITS[q]){PG=UNITS[q].grade;goUnit(q)}else{U=UNITS[Object.keys(UNITS).find(k=>UNITS[k].grade==PG)||'g5civ'];setup();openPick()}});
 
-</script></body></html>
+</script><script src="../../hic.js" defer></script></body></html>
 
   
