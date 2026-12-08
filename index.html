@@ -4794,6 +4794,19 @@ body:has(#rdBox .rd-book, #rdBox .rd-q, #rdBox .rd-res) #buddyFab{display:none!i
 
 .hs-say,.sm-say{display:none!important}
 
+.ink-stamp{position:fixed;left:50%;top:42%;z-index:999;width:210px;height:210px;margin:-105px 0 0 -105px;pointer-events:none;color:#B8322A;display:grid;place-items:center;
+  transform:rotate(var(--rot,-8deg)) scale(1);animation:inkIn .32s cubic-bezier(.2,1.6,.4,1) both;mix-blend-mode:multiply;opacity:.88}
+.ink-stamp svg{position:absolute;inset:0;width:100%;height:100%}
+.ink-stamp b{font-family:var(--font-brand,inherit);font-size:2.1rem;line-height:1;letter-spacing:0;text-align:center;max-width:150px;text-shadow:0 0 .5px currentColor}
+.ink-stamp small{position:absolute;bottom:46px;font-size:.8rem;font-weight:700;letter-spacing:.05em;opacity:.85}
+.ink-stamp.out{transition:opacity .55s ease;opacity:0}
+@keyframes inkIn{0%{transform:rotate(var(--rot,-8deg)) scale(1.9);opacity:0}70%{opacity:.95}100%{transform:rotate(var(--rot,-8deg)) scale(1);opacity:.88}}
+@media (prefers-reduced-motion:reduce){.ink-stamp{animation:none}}
+
+.sm-badge{display:inline-flex!important;align-items:center;gap:8px;border:3px double #B8322A!important;color:#B8322A!important;background:transparent!important;border-radius:12px;padding:6px 14px!important;transform:rotate(-3deg);font-weight:800}
+.sm-badge[hidden]{display:none!important}
+.sm-badge .sm-ic{background:none!important;color:#B8322A}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -24501,11 +24514,18 @@ res=[]
 if(!ch.length){stage.innerHTML=""
 return}draw()}
 startBtn.onclick=()=>{startBtn.closest(".game-intro").classList.add("playing")
-start()}}function confetti(){const box=document.createElement("div")
-box.className="confetti"
-box.innerHTML=Array.from({length:40},(_,k)=>`<i style="left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;background:${["#102A4C","#0FA4AF","#14A37F","#E8833A"][k%4]}"></i>`).join("")
+start()}}function confetti(){const old=document.querySelector(".ink-stamp")
+if(old)old.remove()
+const en=typeof LANG!=="undefined"&&LANG==="en",words=en?["Well done","Excellent","Great work"]:["أحسنت","ممتاز","بارك الله فيك"]
+const w=words[Math.floor(Math.random()*words.length)],rot=(Math.random()*10-14).toFixed(1),id="ink"+Math.random().toString(36).slice(2,7)
+const box=document.createElement("div")
+box.className="ink-stamp"
+box.setAttribute("role","status")
+box.style.setProperty("--rot",rot+"deg")
+box.innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${Math.floor(Math.random()*50)}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>\n      <g filter="url(#${id})" fill="none" stroke="currentColor"><circle cx="120" cy="120" r="104" stroke-width="7"/><circle cx="120" cy="120" r="88" stroke-width="2.5"/></g>\n      <g filter="url(#${id})" fill="currentColor"><circle cx="40" cy="120" r="4"/><circle cx="200" cy="120" r="4"/></g></svg><b>${w}</b><small>${en?"Hiraa":"حراء"}</small>`
 document.body.appendChild(box)
-setTimeout(()=>box.remove(),2600)}const HW_TASKS={lesson:["افتح الدرس وراجع مواده","Open the lesson"],ticket:["حلّ بطاقة الخروج","Do the exit ticket"],game:["العب لعبة الدرس","Play the lesson game"],reading:["اقرأ نص «مدارج القراءة» وأجب عن أسئلته","Read the reading text and answer"],rexpr:["اكتب التعبير الكتابي لنص القراءة","Write the reading response"],recite:["سجّل التسميع","Record your recitation"],written:["أجب عن السؤال كتابةً","Write your answer"],mrec:["سمّع المقطع من المصحف وسجّله","Recite the passage in the Mushaf"]}
+setTimeout(()=>box.classList.add("out"),1900)
+setTimeout(()=>box.remove(),2500)}const HW_TASKS={lesson:["افتح الدرس وراجع مواده","Open the lesson"],ticket:["حلّ بطاقة الخروج","Do the exit ticket"],game:["العب لعبة الدرس","Play the lesson game"],reading:["اقرأ نص «مدارج القراءة» وأجب عن أسئلته","Read the reading text and answer"],rexpr:["اكتب التعبير الكتابي لنص القراءة","Write the reading response"],recite:["سجّل التسميع","Record your recitation"],written:["أجب عن السؤال كتابةً","Write your answer"],mrec:["سمّع المقطع من المصحف وسجّله","Recite the passage in the Mushaf"]}
 async function hwProgress(assignments,studentIds){if(!assignments.length||!studentIds.length)return{}
 const lids=[...new Set(assignments.map(a=>a.lesson_id).filter(Boolean))]
 const since=assignments.reduce((m,a)=>a.created_at<m?a.created_at:m,assignments[0].created_at)
