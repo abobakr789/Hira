@@ -4921,6 +4921,33 @@ small .t-sig{display:inline;margin:0 4px}
 .page-head + .section > .wrap > .form-card:first-child{margin-top:0}
 
 
+.isd-intro { margin: 0 0 12px; }
+.isd-card { background: var(--stone, #f7f4ec); border: 1px solid var(--line, #e5dfcf); border-radius: 16px; padding: 18px; max-width: 820px; }
+.isd-top { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.isd-claim { font-size: 1.25rem; font-weight: 700; line-height: 1.8; margin: 6px 0 10px; }
+.isd-claim small, .isd-model small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.isd-ask { margin: 0 0 8px; color: var(--muted); }
+.isd-opts { display: grid; gap: 10px; }
+.isd-opt { text-align: start; background: var(--paper, #fff); border: 2px solid var(--line, #e5dfcf); border-radius: 14px; padding: 10px 14px; cursor: pointer; color: var(--ink); font: inherit; transition: border-color .15s, background .15s; }
+.isd-opt:hover:not(:disabled) { border-color: #C99A00; }
+.isd-opt small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.isd-opt.ok { border-color: #14A37F; background: rgba(20, 163, 127, .10); }
+.isd-opt.no { border-color: #D64545; background: rgba(214, 69, 69, .08); opacity: .75; }
+.isd-opt:disabled { cursor: default; }
+.isd-q { font-size: 1.45rem; line-height: 2.2; }
+.isd-h { font-size: 1.1rem; line-height: 2; }
+.isd-after { margin-top: 14px; }
+.isd-lbl { display: block; font-weight: 700; margin-bottom: 6px; }
+.isd-after textarea { width: 100%; box-sizing: border-box; border-radius: 12px; padding: 10px; font: inherit; }
+.isd-acts { margin-top: 8px; }
+.isd-model { margin-top: 12px; background: rgba(20, 163, 127, .08); border-inline-start: 4px solid #14A37F; border-radius: 10px; padding: 10px 14px; }
+.isd-model p { margin: 4px 0 10px; line-height: 1.9; }
+.isd-staff { margin: 0 0 14px; }
+.isd-staff summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+.isd-ex { font-size: .9rem; margin-bottom: 4px; }
+.isd-end { text-align: center; }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -14056,7 +14083,59 @@ Q.push({stem:(en?"Which ayah means: ":"أيّ آية معناها: ")+`«${esc(e
 const B=withAy.filter(c=>c.benefit_ar)
 if(B.length>=3)B.forEach(c=>{const b=en&&c.benefit_en?c.benefit_en:c.benefit_ar,others=rtShuf(uniq(B.filter(z=>z!==c).map(z=>en&&z.benefit_en?z.benefit_en:z.benefit_ar).filter(x=>x!==b))).slice(0,2)
 Q.push({stem:(en?"What do we learn from: ":"ماذا نتعلّم من قوله تعالى: ")+`<span class="rt-qt tc-inl">﴿${esc(tcAyText(ay,c))}﴾</span>`,ans:b,opts:rtShuf([b,...others]),sq:false,oq:false})})
-return rtShuf(Q).slice(0,10)}async function pageLesson(code){setNav("grades")
+return rtShuf(Q).slice(0,10)}async function isdRun(box,l,items,pool){const me=state.session&&state.session.user.id,stu=!!me&&isStudent()&&!state.viewAs,school=state.profile&&state.profile.school_id
+const qHtml=x=>x.kind==="quran"?`<span class="td-quran isd-q">﴿${esc(x.quote_ar)}﴾</span>`:`<span class="isd-h">«${esc(x.quote_ar)}»</span>`
+const seeded=seed=>{let h=0
+for(const ch of seed)h=h*31+ch.charCodeAt(0)|0
+return()=>((h=h*1103515245+12345|0)>>>0)/4294967296}
+const optsFor=it=>{const rnd=seeded(it.id),seen=new Set([it.quote_ar])
+const others=items.filter(x=>x.id!==it.id).concat(pool.filter(x=>!items.some(y=>y.id===x.id)).sort(()=>rnd()-.5))
+const ds=[]
+for(const x of others){if(ds.length>=3)break
+if(!seen.has(x.quote_ar)){seen.add(x.quote_ar)
+ds.push(x)}}return[it,...ds].map(x=>[rnd(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+let done={}
+if(stu){const{data}=await sb.from("istidlal_attempts").select("item_id, first_ok, explain_ar").eq("student_id",me).eq("lesson_id",l.id);(data||[]).forEach(r=>{done[r.item_id]=r})}const staffBox=isStaff()?`<details class="isd-staff" open><summary>🧑‍🏫 نتائج طلابك في هذا النشاط</summary><div id="isdRes"><p class="muted">⏳</p></div></details>`:""
+let i=0,firstOk=true,answered=false
+const intro=`<p class="muted isd-intro">لكل فكرة من الدرس دليل من القرآن الكريم أو السنة النبوية. اختر الدليل الذي تقوم عليه الفكرة، ثم اكتب بجملة واحدة كيف يدلّ عليها، وقارن بالإجابة النموذجية. الأدلة من نص الكتاب.</p>`
+const end=()=>{const n=items.length,ok=items.filter(x=>done[x.id]&&done[x.id].first_ok).length
+box.innerHTML=staffBox+`<div class="isd-card isd-end"><h3>أحسنت! 🌟</h3>${stu?`<p>أصبت الدليل من أول محاولة في <b>${ok}</b> من <b>${n}</b>.</p>`:""}<button class="btn btn-primary btn-small" id="isdAgain">أعد التدريب</button></div>`
+box.querySelector("#isdAgain").onclick=()=>{i=0
+draw()}
+staffRes()}
+const draw=()=>{if(i>=items.length){end()
+return}const it=items[i],opts=optsFor(it)
+firstOk=true
+answered=false
+box.innerHTML=staffBox+intro+`<div class="isd-card">\n        <div class="isd-top"><span class="pill">${i+1} من ${items.length}</span>${done[it.id]?`<span class="pill">${done[it.id].first_ok?"أجبتها سابقًا ✓":"أجبتها سابقًا"}</span>`:""}</div>\n        <p class="isd-claim"><small>الفكرة</small>${esc(it.claim_ar)}</p>\n        <p class="isd-ask">ما الدليل الذي تقوم عليه هذه الفكرة؟</p>\n        <div class="isd-opts">${opts.map(o=>`<button type="button" class="isd-opt" data-id="${o.id}">${qHtml(o)}<small>${esc(o.ref_ar)}</small></button>`).join("")}</div>\n        <div class="isd-after" hidden><label class="isd-lbl" for="isdWhy">وجه الدلالة: كيف يدلّ هذا الدليل على الفكرة؟</label>\n          <textarea id="isdWhy" rows="2" maxlength="600" placeholder="يدلّ الدليل على الفكرة لأن …"></textarea>\n          <div class="isd-acts"><button class="btn btn-primary btn-small" id="isdCmp">قارن بالإجابة النموذجية</button></div>\n          <div class="isd-model" hidden><small>الإجابة النموذجية</small><p>${esc(it.why_ar)}</p><button class="btn btn-dawn btn-small" id="isdNext">${i+1<items.length?"الفكرة التالية ←":"إنهاء"}</button></div></div></div>`
+box.querySelectorAll(".isd-opt").forEach(b=>b.onclick=async()=>{if(answered)return
+if(b.dataset.id!==it.id){firstOk=false
+b.classList.add("no")
+b.disabled=true
+toast("ليس هذا دليلها، حاول مرة أخرى")
+return}answered=true
+b.classList.add("ok")
+box.querySelectorAll(".isd-opt").forEach(x=>{x.disabled=true})
+box.querySelector(".isd-after").hidden=false
+box.querySelector("#isdWhy").focus()
+if(stu&&school&&!done[it.id]){const r=await sb.from("istidlal_attempts").insert({school_id:school,lesson_id:l.id,item_id:it.id,first_ok:firstOk})
+if(!r.error)done[it.id]={item_id:it.id,first_ok:firstOk,explain_ar:null}}})
+box.querySelector("#isdCmp").onclick=async()=>{const why=box.querySelector("#isdWhy").value.trim()
+box.querySelector(".isd-model").hidden=false
+if(stu&&why&&done[it.id]&&!done[it.id].explain_ar){const r=await sb.from("istidlal_attempts").update({explain_ar:why}).eq("student_id",me).eq("item_id",it.id)
+if(!r.error)done[it.id].explain_ar=why}box.querySelector("#isdNext").onclick=()=>{i++
+draw()}}
+staffRes()}
+const staffRes=async()=>{const rb=box.querySelector("#isdRes")
+if(!rb)return
+const{data,error}=await sb.from("istidlal_attempts").select("student_id, item_id, first_ok, explain_ar, created_at").eq("lesson_id",l.id).order("created_at",{ascending:false}).limit(2e3)
+if(error){rb.innerHTML=`<p class="muted">${esc(error.message)}</p>`
+return}const A=data||[]
+if(!A.length){rb.innerHTML=`<p class="muted">لم يُجب أحد من طلابك بعد. تظهر هنا لكل فكرة نسبة من أصابوا الدليل من أول محاولة، وآخر ما كتبوه في وجه الدلالة.</p>`
+return}const ids=[...new Set(A.map(x=>x.student_id))],nm={}
+for(let k=0;k<ids.length;k+=200){const{data:P}=await sb.from("profiles").select("id, full_name_ar").in("id",ids.slice(k,k+200));(P||[]).forEach(p=>{nm[p.id]=p.full_name_ar})}rb.innerHTML=`<p class="muted small">أجاب ${ids.length===1?"طالب واحد":ids.length===2?"طالبان":ids.length<=10?ids.length+" طلاب":ids.length+" طالبًا"}. «من أول محاولة» مؤشر على مهارة الاستدلال، وما كتبوه في «وجه الدلالة» دليل كتابي على فهمهم يصلح لملف أدلة التفتيش.</p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الفكرة</th><th>أجابوا</th><th>من أول محاولة</th><th>آخر ما كتبه الطلاب في وجه الدلالة</th></tr></thead><tbody>\n        ${items.map((it,k)=>{const R=A.filter(x=>x.item_id===it.id),ok=R.filter(x=>x.first_ok).length,ex=R.filter(x=>x.explain_ar).slice(0,3)
+return`<tr><td>${k+1}</td><td>${esc(it.claim_ar)}</td><td>${R.length}</td><td>${R.length?Math.round(ok/R.length*100)+"%":"—"}</td><td>${ex.length?ex.map(x=>`<div class="isd-ex"><b>${esc(nm[x.student_id]||"طالب")}:</b> ${esc(x.explain_ar)}</div>`).join(""):"—"}</td></tr>`}).join("")}\n        </tbody></table></div>`}
+draw()}async function pageLesson(code){setNav("grades")
 loading()
 const{data:l,error}=await sb.from("lessons").select(`id, code, unit_id, title_ar, title_en, axis_code, book_pages, overview_ar, periods, objective_ar, objective_en,\n        units(term, title_ar, title_en, year_group, track, subject_id),\n        lesson_resources(id, kind, part, title_ar, url, storage_path, sort_order, audience, meta),\n        evidences(kind, text_ar, full_ar, full_en, translation_en, surah_no, ayah_from, ayah_to, source, hadith_grade, is_verified, sort_order),\n        lesson_identity_links(connection_ar, connection_en, identity_tags(name_ar, name_en, pillar)),\n        lesson_outcomes(learning_outcomes(id, code, statement_ar, statement_en, sort_order)),\n        success_criteria(part, statement_ar, statement_en, sort_order, solo)`).eq("code",code).maybeSingle()
 if(error||!l){h(`<div class="wrap loading">لم يُعثر على هذا الدرس.</div>`)
@@ -14218,12 +14297,17 @@ if(m&&!w)out.push({id:"k:"+i,f:"«"+m[1]+"»",b:bkPlain(t),k:nnEn?"In the text":
 return out.slice(0,24)})()
 const relBox=isStaff()&&summary?`<div id="relBox" class="rel-box"></div>`:""
 const ewsOn=subject==="arabic"&&QUAL_TRACKS.includes(u.track)&&(await ewsIdx()).includes(l.code)
-const LS_STEPS=[["learn","أتعلّم","Learn"],["practice","أتدرّب","Practise"],["check","أتحقّق","Check"],["staff","للمعلم وولي الأمر","Teacher & parent"]]
-const LS_GROUP={exam:"learn",slides:"learn",booktext:"learn",madarij:"learn",video:"learn",evidence:"learn",res:"learn",identity:"learn",outcomes:"learn",cards:"practice",reader:"practice",games:"practice",work:"practice",group:"practice",prog:"check",quiz:"check",recite:"check",weekly:"staff",parent:"staff",clsprog:"staff"}
+let isdItems=[],isdPool=[]
+if(subject==="islamic"&&!lockedForMe){try{const r=await sb.from("istidlal_items").select("id, sort_order, kind, ref_ar, claim_ar, quote_ar, why_ar").eq("lesson_id",l.id).order("sort_order")
+isdItems=r.data||[]
+if(isdItems.length){const pre=l.code.replace(/L\d+$/,"")
+const q=await sb.from("istidlal_items").select("id, kind, ref_ar, quote_ar, lessons!inner(code)").like("lessons.code",pre+"%").limit(200)
+isdPool=q.data||[]}}catch(e){}}const LS_STEPS=[["learn","أتعلّم","Learn"],["practice","أتدرّب","Practise"],["check","أتحقّق","Check"],["staff","للمعلم وولي الأمر","Teacher & parent"]]
+const LS_GROUP={exam:"learn",slides:"learn",booktext:"learn",madarij:"learn",video:"learn",evidence:"learn",res:"learn",identity:"learn",outcomes:"learn",cards:"practice",istidlal:"practice",reader:"practice",games:"practice",work:"practice",group:"practice",prog:"check",quiz:"check",recite:"check",weekly:"staff",parent:"staff",clsprog:"staff"}
 const TABS=[...ewsOn?[["exam","🎯 ورشة الامتحان",lockedForMe&&!isStaff()?lockedMsg:`<div id="ewsBox"></div>`]]:[],["slides",nnEn?"Slides":"الشرائح",relBox+slidesPanel()],...state.session&&(isStaff()||isStudent())&&!lockedForMe&&(ticket&&nq>=3)?[["prog",nnEn?"📈 Progress check":"📈 قياس التقدّم",`<div id="pgBox"></div>`]]:[],...fcCards.length>=3?[["cards",nnEn?"Flashcards":"البطاقات التعليمية",lockedForMe?lockedMsg:`<div class="fc" id="fcBox"></div>`]]:[],...reader||isStaff()?[["reader",nnEn?"Hiraa book":"كتاب حراء",lockedForMe&&!isStaff()?lockedMsg:`<div id="rdBox"></div>`]]:[],...mdrId?[["madarij","📗 نص القراءة",lockedForMe&&!isStaff()?lockedMsg:`<div id="mdrBox"></div>`]]:[],...isStaff()&&summary&&!lockedForMe?[["weekly",CT("الخطة الأسبوعية","Weekly plan"),`<div class="papers-box"><h3>📅 ${CT("الخطة الأسبوعية","Weekly plan")}</h3>\n        <p class="muted">${CT("تُبنى تلقائيًّا من الدرس: ما تمّ الانتهاء منه، ودرس الأسبوع، والهدف، ومعايير النجاح، والهوية الوطنية، وHPL، والحصة القادمة، والمطلوب من الطالب. عدّلها بالكتابة عليها، واحفظ نسختك، ثم اطبعها أو أرسلها لأولياء الأمور.","Built from the lesson: what was completed, this week's lesson, objective, success criteria, national identity, HPL, next lesson and student tasks. Edit it, save your copy, then print or send it to parents.")}</p>\n        <button class="btn btn-primary pp-open" data-kind="wp">📅 ${CT("فتح الخطة الأسبوعية وتعديلها","Open and edit the weekly plan")}</button></div>`]]:[],...isStaff()&&!lockedForMe?[["clsprog",CT("تقدّم الصف","Class progress"),`<div id="clsProgBox"></div>`]]:[],...NEWAR?[["work",nnEn?"Worksheets":"أوراق العمل",resList(["worksheet"],"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()],["res",nnEn?"Resources":"المصادر",arSourcesHtml()+(lockedForMe?"":(()=>{const fs=res.filter(r=>["file","interactive","link"].includes(r.kind))
 const tf=fs.filter(r=>r.audience==="teacher"),sf=fs.filter(r=>r.audience!=="teacher")
 return(isStaff()&&tf.length?`<h3 class="res-group">مواد المعلم <span class="pill warn">لا تظهر للطلاب</span></h3>${resItems(tf)}`:"")+(sf.length?`<h3 class="res-group">مواد الطالب</h3>${resItems(sf)}`:"")})())]]:IEPACK?[["work",nnEn?"Worksheets":"أوراق العمل",resList(["worksheet","file"],"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],...subject==="igcse"&&/^IG-NN-T(\d)-L0(\d)$/.test(code)?(()=>{const m=code.match(/^IG-NN-T(\d)-L0(\d)$/),tn=m[1]+"."+m[2]
-return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse-questions?t=${tn}"><span>🗂️</span><b>Past questions on ${tn}</b><small>Real Pearson questions 2021–2025 with examiners' notes</small></a><a href="#/igcse-passages?m=cloze&s=${"ABC"[+m[1]-1]}"><span>📜</span><b>Set-passage trainer</b><small>Learn the key phrases in Pearson's wording</small></a><a href="#/igcse"><span>🧪</span><b>Mock papers</b><small>Full papers in the 4IS1 format</small></a></div>`]]})():[],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]]:[["work",nnEn?"Worksheets":"أوراق العمل",(isStaff()&&summary&&!lockedForMe?papersHtml:"")+resList(["worksheet","file","interactive","link"],isStaff()&&summary?CT("لا توجد ملفات مرفوعة إضافية","No extra uploaded files"):"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]],...bookTx||isSuper()?[["booktext",nnEn?"Book text":"نص الكتاب",bookTxHtml()]]:[],["video",nnEn?"Video":"الفيديو",videoHtml],...subject==="islamic"||subject==="igcse"||ev.length?[["evidence",subject==="islamic"||subject==="igcse"?CT("المصادر","Sources"):"الشواهد",subject==="islamic"||subject==="igcse"?IEPACK?lockedForMe?lockedMsg:(JOURNEYS.has(l.code)?`<div class="ars">${jrHeroHtml()}</div>`:"")+resItems(res.filter(r=>/sources-concept-card/.test(r.url||""))):srcHtml:evHtml]]:[],...QUAL_TRACKS.includes(u.track)?[]:[["identity",nnEn?"National identity":"الهوية الوطنية",idHtml]],["outcomes",nnEn?"Learning outcomes":"نواتج التعلم",outHtml],...gameItems.length||arcHas(summary,reader)||mapJourneyHref(subject,+u.year_group,l.code)?[["games",nnEn?"Games":"ألعاب الدرس",lockedForMe?lockedMsg:mapJourneyCard(mapJourneyHref(subject,+u.year_group,l.code),nnEn)+`<div id="arcBox"></div>`]]:[],["quiz",nnEn?"Exit card":"بطاقة الخروج",quizHtml],...RECITE_ON?[["recite",nnEn?"Recite":"سمّع حفظك",recHtml]]:[]]
+return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse-questions?t=${tn}"><span>🗂️</span><b>Past questions on ${tn}</b><small>Real Pearson questions 2021–2025 with examiners' notes</small></a><a href="#/igcse-passages?m=cloze&s=${"ABC"[+m[1]-1]}"><span>📜</span><b>Set-passage trainer</b><small>Learn the key phrases in Pearson's wording</small></a><a href="#/igcse"><span>🧪</span><b>Mock papers</b><small>Full papers in the 4IS1 format</small></a></div>`]]})():[],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]]:[["work",nnEn?"Worksheets":"أوراق العمل",(isStaff()&&summary&&!lockedForMe?papersHtml:"")+resList(["worksheet","file","interactive","link"],isStaff()&&summary?CT("لا توجد ملفات مرفوعة إضافية","No extra uploaded files"):"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]],...bookTx||isSuper()?[["booktext",nnEn?"Book text":"نص الكتاب",bookTxHtml()]]:[],["video",nnEn?"Video":"الفيديو",videoHtml],...subject==="islamic"||subject==="igcse"||ev.length?[["evidence",subject==="islamic"||subject==="igcse"?CT("المصادر","Sources"):"الشواهد",subject==="islamic"||subject==="igcse"?IEPACK?lockedForMe?lockedMsg:(JOURNEYS.has(l.code)?`<div class="ars">${jrHeroHtml()}</div>`:"")+resItems(res.filter(r=>/sources-concept-card/.test(r.url||""))):srcHtml:evHtml]]:[],...QUAL_TRACKS.includes(u.track)?[]:[["identity",nnEn?"National identity":"الهوية الوطنية",idHtml]],["outcomes",nnEn?"Learning outcomes":"نواتج التعلم",outHtml],...gameItems.length||arcHas(summary,reader)||mapJourneyHref(subject,+u.year_group,l.code)?[["games",nnEn?"Games":"ألعاب الدرس",lockedForMe?lockedMsg:mapJourneyCard(mapJourneyHref(subject,+u.year_group,l.code),nnEn)+`<div id="arcBox"></div>`]]:[],...isdItems.length?[["istidlal","🔎 استدلّ",`<div id="isdBox"></div>`]]:[],["quiz",nnEn?"Exit card":"بطاقة الخروج",quizHtml],...RECITE_ON?[["recite",nnEn?"Recite":"سمّع حفظك",recHtml]]:[]]
 h(`\n    <section class="page-head"><div class="wrap">\n      <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(axisName)}</span>`}\n        <span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>\n        ${l.book_pages?`<span class="pill">${esc(bookRef(l.book_pages,nn))}</span>`:""}\n        <span class="pill">${TRACK_SHORT[u.track]}</span>\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
@@ -14255,7 +14339,8 @@ if(eb)eb.onclick=()=>ticketEditor(l,u,ticket)}if(k==="clsprog"){const cb=documen
 if(cb)classStepsBoard(cb,l,u,LS_GROUP,TABS.map(t=>t[0]))}if(k==="recite"&&isStudent()&&!lockedForMe)recorder(l,nn)
 if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
 if(k==="cards"&&!lockedForMe)fcRun(l,fcCards,nnEn)
-if(k==="reader"){const rb=document.getElementById("rdBox")
+if(k==="istidlal"){const ib=document.getElementById("isdBox")
+if(ib)isdRun(ib,l,isdItems,isdPool)}if(k==="reader"){const rb=document.getElementById("rdBox")
 if(rb)readerRun(rb,l,u,reader,nnEn)}if(k==="madarij"){const mb=document.getElementById("mdrBox")
 if(mb)mdrCard(mb,l,u,mdrId)}if(k==="exam"){const eb=document.getElementById("ewsBox")
 if(eb)ewsRun(eb,l,u)}if(k==="prog"){const pb=document.getElementById("pgBox")
