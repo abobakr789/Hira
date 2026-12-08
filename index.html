@@ -5034,6 +5034,19 @@ h1, h2, h3, h4 { font-family: "ThmanyahDisplay", var(--font-ui); }
 .wr-r { margin-inline-end: 10px; white-space: nowrap; }
 
 
+.lv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.lv-tabs .chip.on { background: #0FA4AF; color: #fff; }
+.lv-mine { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: #fff; border-inline-start: 6px solid var(--lv, #0FA4AF); box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.lv-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lv-acts select { margin-inline-start: 6px; }
+.lv-shelf { margin: 0 0 22px; padding: 12px 14px; border-radius: 16px; background: #FBFBF8; border: 1px solid #eee; }
+.lv-shelf.me { background: #F3FBFB; border: 2px solid var(--lv, #0FA4AF); }
+.lv-shelf header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.lv-me { font-style: normal; font-weight: 700; color: #0B7F87; }
+.lv-cnt { margin-inline-start: auto; color: var(--muted); }
+.lv-staff { margin-bottom: 20px; }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6038,7 +6051,7 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
   <script>
 window.HIRAA_CONFIG={supabaseUrl:"https://vsbktjbwjykgtkkqfblj.supabase.co",supabaseKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzYmt0amJ3anlrZ3Rra3FmYmxqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1NDc2MTYsImV4cCI6MjEwOTEyMzYxNn0.ZR43uZNPdpnw8vhEf5Qr2ThHjRTZC2seCICDjiMfeW8"}
 window.addEventListener("error",function(e){var m=document.getElementById("main")
-if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.innerHTML='<div class="wrap loading">تعذّر فتح الصفحة. أعد تحميلها، وإن تكرّر ذلك فاكتب لنا على info@hiraa.ae</div>'}})
+if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.innerHTML='<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>حدّثها وحاول مرة أخرى، وإن تكرّر ذلك فاكتب لنا على <a href="mailto:info@hiraa.ae">info@hiraa.ae</a><p class="nf-go"><button class="btn btn-primary btn-small" onclick="location.reload()">حدّث الصفحة</button></p></div></div></section>'}})
 
 </script>
   <script>
@@ -8633,7 +8646,7 @@ const card=b=>{const r=RR[b.id],ci=rdCoverImg(b.R),fin=r&&r.finished_at
 return`<a class="bk-card${fin?" fin":""}${nextB&&nextB.id===b.id?" next":""}" href="#/lesson/${esc(b.code)}?tab=reader">\n        <span class="bk-cv">${rdLevelChip(b.code)}${ci?`<img src="${rdImgUrl(ci)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${fin?`<em class="bk-rb">✅ ${stars(r)||"قرأتُه"}</em>`:nextB&&nextB.id===b.id?`<em class="bk-rb nx">✨ التالي</em>`:""}</span>\n        <b>${esc(b.R.title)}</b></a>`}
 const album=B.map(b=>{const ci=rdCoverImg(b.R),on=me&&RR[b.id]&&RR[b.id].finished_at
 return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" on":""}">${on&&ci?`<img src="${rdImgUrl(ci)}" alt="">`:on?`<i>${esc(b.R.cover||"📘")}</i>`:`<i>؟</i>`}</span><small>${on?esc(b.R.title):"…"}</small></div>`}).join("")
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1 class="lib-h1">📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}const rdEnOf=(R,w)=>{const t=R&&R._en&&w&&!/[A-Za-z]/.test(w[1]||"")&&R._en[w[0]]
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">الصف ${yr}</a></div>\n        <h1 class="lib-h1">📚 مكتبتي: كتب حراء</h1><p class="muted">${ar?"اللغة العربية":"التربية الإسلامية"} · الصف ${yr} · ${TR[trk]||trk}</p>\n        ${ar&&(trk==="N"||trk==="NN")?`<p><a class="chip rd-lib-chip" href="#/levels?t=${trk}">📶 مكتبة حراء المتدرّجة: اقرأ من مستواك</a></p>`:""}\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib">${B.length?`<div class="bk-shelf">${B.map(card).join("")}</div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)}const rdEnOf=(R,w)=>{const t=R&&R._en&&w&&!/[A-Za-z]/.test(w[1]||"")&&R._en[w[0]]
 if(!t)return""
 return R._enHide?`<button type="button" class="rd-en-b" lang="en" onclick="this.nextElementSibling.hidden=false;this.remove()">EN</button><i class="rd-en" dir="ltr" lang="en" hidden>${esc(t)}</i>`:`<i class="rd-en" dir="ltr" lang="en">${esc(t)}</i>`}
 function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.words||[]).filter(w=>w&&w[0])
@@ -12324,7 +12337,7 @@ if(d)dCounts[d]=(dCounts[d]||0)+1})
 const subjDomains=state.domains.filter(d=>d.subject_id===sid&&dCounts[d.id])
 const mdrHas=mdrOn(subject,track,year),mdrMode=mdrHas&&params.get("mdr")==="1"
 const mdrN=mdrHas?((await mdrIdxGet())[String(year)]||[]).filter(x=>x.term===term).length:0
-const chipsHtml=subjDomains.length?`<nav class="chips" aria-label="تصفية حسب المجال">\n      <span class="chips-label">المجال:</span>\n      <a class="chip" href="${href(term,track,0)}" aria-current="${!domain&&!mdrMode}">الكل <span>${termLessons.length}</span></a>\n      ${subjDomains.map(d=>`<a class="chip d${d.id}" href="${href(term,track,d.id)}" aria-current="${domain===d.id&&!mdrMode}">${esc(d.name_ar)} <span>${dCounts[d.id]}</span></a>`).join("")}\n      ${mdrN?`<a class="chip mdr-chip-nav" href="${href(term,track,0)}&mdr=1" aria-current="${mdrMode}">📗 كتاب مدارج القراءة <span>${mdrN}</span></a>`:""}\n      ${subject==="arabic"||subject==="islamic"?`<a class="chip rd-lib-chip" href="#/library/${subject==="arabic"?"AR-":""}Y${year}-${{native:"N",non_native:"NN",launch:"LA",gcse:"GC",igcse:"IG",alevel:"AL"}[track]||"N"}">📚 مكتبة كتب حراء</a>`:""}\n    </nav>`:""
+const chipsHtml=subjDomains.length?`<nav class="chips" aria-label="تصفية حسب المجال">\n      <span class="chips-label">المجال:</span>\n      <a class="chip" href="${href(term,track,0)}" aria-current="${!domain&&!mdrMode}">الكل <span>${termLessons.length}</span></a>\n      ${subjDomains.map(d=>`<a class="chip d${d.id}" href="${href(term,track,d.id)}" aria-current="${domain===d.id&&!mdrMode}">${esc(d.name_ar)} <span>${dCounts[d.id]}</span></a>`).join("")}\n      ${mdrN?`<a class="chip mdr-chip-nav" href="${href(term,track,0)}&mdr=1" aria-current="${mdrMode}">📗 كتاب مدارج القراءة <span>${mdrN}</span></a>`:""}\n      ${subject==="arabic"||subject==="islamic"?`<a class="chip rd-lib-chip" href="#/library/${subject==="arabic"?"AR-":""}Y${year}-${{native:"N",non_native:"NN",launch:"LA",gcse:"GC",igcse:"IG",alevel:"AL"}[track]||"N"}">📚 مكتبة كتب حراء</a>`:""}${subject==="arabic"&&(track==="native"||track==="non_native")?`<a class="chip rd-lib-chip" href="#/levels?t=${track==="native"?"N":"NN"}">📶 مكتبة حراء المتدرّجة</a>`:""}\n    </nav>`:""
 let unitNo=units.filter(u=>u.term<term).length
 const unitsHtml=termUnits.length?termUnits.map(u=>{unitNo+=1
 const allLessons=(u.lessons||[]).sort((a,b)=>a.sort_order-b.sort_order)
@@ -14427,7 +14440,79 @@ if(stu&&v&&done[it.id]&&done[it.id].pledge_ar!==v){const r=await sb.from("mawqif
 if(!r.error)done[it.id].pledge_ar=v}i++
 draw()
 box.scrollIntoView({behavior:"smooth",block:"start"})}}
-draw()}const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
+draw()}const LV_UP_N=3,LV_UP_PCT=.8
+const lvName=n=>{const g=Math.ceil(n/3),t=n-(g-1)*3
+return`الصف ${g} · الفصل ${t}`}
+async function pageLevels(params){setNav("grades")
+loading()
+const prof=state.profile||{},stu=!!state.session&&isStudent()&&!state.viewAs,me=stu?state.session.user.id:null
+let trk=params.get("t")||(prof.track==="non_native"?"NN":"N")
+if(!["N","NN"].includes(trk))trk="N"
+const{data,error}=state.session?await sb.rpc("library_levels",{p_track:trk}):{data:[]}
+if(error){h(`<div class="wrap loading">تعذّر تحميل المكتبة.</div>`)
+return}const B=(data||[]).map(l=>{const v=rdLevel(l.code)
+return v?{id:l.id,code:l.code,R:{title:l.title,cover:l.cover,pages:l.img?[{img:l.img}]:[]},lv:v.n,c:v.c}:null}).filter(Boolean).sort((a,b)=>a.lv-b.lv||a.code.localeCompare(b.code,"en",{numeric:true}))
+if(!B.length){h(`<section class="page-head"><div class="wrap"><h1 class="lib-h1">📚 مكتبة حراء المتدرّجة</h1></div></section><section class="wrap"><div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong>${state.session?"":" سجّل دخولك لتقرأ كتب حراء."}</div></section>`)
+return}const levels=[...new Set(B.map(b=>b.lv))].sort((a,b)=>a-b),maxLv=levels[levels.length-1]
+let RR={},myLv=null
+if(me){const[{data:rr},{data:rl}]=await Promise.all([sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score").eq("student_id",me).in("lesson_id",B.map(b=>b.id)),sb.from("reading_levels").select("level, track").eq("student_id",me).maybeSingle()]);(rr||[]).forEach(r=>{RR[r.lesson_id]=r})
+myLv=rl&&rl.track===trk?rl.level:null}const defLv=prof.year_group?Math.min(maxLv,(prof.year_group-1)*3+1):levels[0]
+if(me&&myLv==null)myLv=defLv
+const fin=b=>RR[b.id]&&RR[b.id].finished_at,good=b=>RR[b.id]&&RR[b.id].quiz_at&&RR[b.id].score/(RR[b.id].max_score||5)>=LV_UP_PCT
+const atLv=myLv?B.filter(b=>b.lv===myLv):[],goodAt=atLv.filter(good).length,canUp=me&&myLv<maxLv&&goodAt>=LV_UP_N
+const showAll=params.get("all")==="1"||!me,from=showAll?1:Math.max(1,myLv-2),to=showAll?maxLv:myLv+3
+const card=b=>{const r=RR[b.id],ci=rdCoverImg(b.R),f=fin(b),q=r&&r.quiz_at?r.score/(r.max_score||5):null
+return`<a class="bk-card${f?" fin":""}" href="#/read/${esc(b.code)}"><span class="bk-cv">${ci?`<img src="${rdImgUrl(ci)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${f?`<em class="bk-rb">✅ ${q==null?"قرأتُه":q>=1?"⭐⭐⭐":q>=.8?"⭐⭐":q>=.6?"⭐":"قرأتُه"}</em>`:""}</span><b>${esc(b.R.title)}</b></a>`}
+const shelf=n=>{const L=B.filter(b=>b.lv===n)
+if(!L.length)return""
+const c=L[0].c,done=L.filter(fin).length
+return`<section class="lv-shelf${n===myLv?" me":""}" style="--lv:${c}" id="lv${n}"><header><span class="rd-lv" style="--lv:${c}">المستوى ${n}</span><small>${lvName(n)}</small>${n===myLv?`<em class="lv-me">📍 مستواي</em>`:""}${me?`<small class="lv-cnt">قرأتُ ${done} من ${L.length}</small>`:`<small class="lv-cnt">${L.length} كتابًا</small>`}</header><div class="bk-shelf">${L.map(card).join("")}</div></section>`}
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a>${prof.year_group?` / <a href="#/year/${prof.year_group}?subject=arabic">الصف ${prof.year_group}</a>`:""}</div>\n        <h1 class="lib-h1">📚 مكتبة حراء المتدرّجة</h1><p class="muted">اللغة العربية · ${trk==="NN"?"غير الناطقين بالعربية":"الناطقون بالعربية"} · ${levels.length} مستوى · ${B.length} كتابًا. اقرأ من مستواك، وإذا أتقنت ${LV_UP_N} كتب فيه ارتقِ إلى المستوى التالي.</p>\n        <div class="lv-tabs">${["N","NN"].map(t=>`<a class="chip${t===trk?" on":""}" href="#/levels?t=${t}">${t==="N"?"الناطقون بالعربية":"غير الناطقين"}</a>`).join("")}${isStaff()?`<a class="chip" href="#/levels?t=${trk}&all=1">كل المستويات</a>`:""}</div>\n        ${me?`<div class="lv-mine" style="--lv:${(B.find(b=>b.lv===myLv)||B[0]).c}"><div><b>📍 مستواي: ${myLv}</b> <small>(${lvName(myLv)})</small><br><small>أتقنتُ ${goodAt} من ${LV_UP_N} كتب في هذا المستوى (80% فأكثر في الأسئلة).</small></div>\n          <div class="lv-acts">${canUp?`<button class="btn btn-primary btn-small" id="lvUp">🚀 ارتقِ إلى المستوى ${myLv+1}</button>`:""}<label class="small">أو اختر مستواك <select id="lvPick">${levels.map(n=>`<option value="${n}"${n===myLv?" selected":""}>${n}</option>`).join("")}</select></label></div></div>`:""}\n      </div></section>\n      <section class="wrap bk-lib">${isStaff()?`<div id="lvStaff"></div>`:""}\n        ${levels.filter(n=>n>=from&&n<=to).map(shelf).join("")}\n        ${!showAll?`<p style="text-align:center"><a class="btn btn-ghost" href="#/levels?t=${trk}&all=1">📚 عرض كل المستويات</a></p>`:""}</section>`)
+const setLv=async n=>{const r=await sb.from("reading_levels").upsert({student_id:me,track:trk,level:n,set_by:me,updated_at:(new Date).toISOString()})
+if(r.error){toast("تعذّر الحفظ: "+r.error.message)
+return}toast(`مستواك الآن ${n}`)
+route()}
+const up=document.getElementById("lvUp")
+if(up)up.onclick=()=>setLv(myLv+1)
+const pk=document.getElementById("lvPick")
+if(pk)pk.onchange=()=>setLv(+pk.value)
+const mine=document.getElementById("lv"+myLv)
+if(mine&&!showAll)mine.scrollIntoView({block:"start"})
+if(isStaff())lvStaff(document.getElementById("lvStaff"),trk,B,levels)}async function lvStaff(box,trk,B,levels){if(!box||!state.session)return
+const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===2&&c.track==="non_native"===(trk==="NN"))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("subject_id",2).eq("track",trk==="NN"?"non_native":"native").limit(40)
+cls=data||[]}if(!cls.length){box.innerHTML=""
+return}let cur=cls[0].id
+const byId=new Map(B.map(b=>[b.id,b]))
+const draw=async()=>{const c=cls.find(x=>x.id===cur)
+const{data:roster}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
+const S=(roster||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar")),ids=S.map(x=>x.id)
+const[{data:rr},{data:rl}]=ids.length?await Promise.all([sb.from("reader_reads").select("student_id, lesson_id, finished_at, quiz_at, score, max_score").in("student_id",ids).in("lesson_id",B.map(b=>b.id)).not("finished_at","is",null).limit(1e4),sb.from("reading_levels").select("student_id, level, track").in("student_id",ids)]):[{data:[]},{data:[]}]
+const LV={};(rl||[]).forEach(x=>{if(x.track===trk)LV[x.student_id]=x.level})
+const def=Math.min(levels[levels.length-1],((c.year_group||1)-1)*3+1),P={};(rr||[]).forEach(r=>{const b=byId.get(r.lesson_id)
+if(!b)return
+const x=P[r.student_id]=P[r.student_id]||{n:0,q:0,qn:0,below:0,top:0}
+x.n++
+if(r.quiz_at){x.qn++
+x.q+=r.score/(r.max_score||5)}x.top=Math.max(x.top,b.lv)})
+box.innerHTML=`<div class="lp-t lv-staff"><h3>🧑‍🏫 مستويات القراءة في فصلي</h3>\n        ${cls.length>1?`<div class="rd-cls">${cls.map(k=>`<button class="btn btn-small ${k.id===cur?"btn-primary":"btn-ghost"}" data-cls="${k.id}">${esc(k.name)}</button>`).join("")}</div>`:""}\n        <p class="muted small">حدّد لكل طالب مستوى يبدأ منه (المستوى المقترح لصفه ${def})، ويرتقي الطالب بنفسه إذا أتقن ${LV_UP_N} كتب في مستواه بنسبة 80% فأكثر.</p>\n        <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>الطالب</th><th>مستواه</th><th>كتب أنهاها</th><th>متوسط الفهم</th><th>أعلى مستوى قرأ فيه</th></tr></thead><tbody>\n        ${S.map(s=>{const x=P[s.id],lv=LV[s.id]
+return`<tr><td>${esc(s.name)}</td><td><select data-lv="${s.id}">${levels.map(n=>`<option value="${n}"${n===(lv||def)?" selected":""}>${n}${lv?"":n===def?" (مقترح)":""}</option>`).join("")}</select>${lv?"":' <small class="muted">لم يُحدَّد</small>'}</td><td>${x?x.n:0}</td><td>${x&&x.qn?Math.round(x.q/x.qn*100)+"%":"—"}</td><td>${x?x.top:"—"}</td></tr>`}).join("")||`<tr><td colspan="5" class="muted">لا طلاب في هذا الفصل.</td></tr>`}\n        </tbody></table></div></div>`
+box.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{cur=b.dataset.cls
+draw()})
+box.querySelectorAll("[data-lv]").forEach(sl=>sl.onchange=async()=>{const r=await sb.from("reading_levels").upsert({student_id:sl.dataset.lv,track:trk,level:+sl.value,set_by:state.session.user.id,updated_at:(new Date).toISOString()})
+toast(r.error?"تعذّر الحفظ: "+r.error.message:"حُفظ المستوى.")
+if(!r.error)draw()})}
+draw()}async function pageRead(code){setNav("grades")
+loading()
+const{data:l}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
+if(!l){h(`<div class="wrap loading">لم يُعثر على هذا الكتاب.</div>`)
+return}const{data:R}=await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle()
+const u=l.units||{},trk=u.track==="non_native"?"NN":"N",en=u.track==="non_native"&&(u.year_group||1)<=2
+if(!R){h(`<section class="wrap"><div class="empty"><strong>هذا الكتاب غير متاح لك.</strong> <a href="#/levels?t=${trk}">عد إلى المكتبة</a></div></section>`)
+return}thmFonts()
+h(`<section class="wrap"><div class="crumbs" style="margin:14px 0"><a href="#/levels?t=${trk}">📚 مكتبة حراء المتدرّجة</a> / ${rdLevelChip(l.code)}</div><div id="rdBox"></div></section>`)
+readerRun(document.getElementById("rdBox"),l,u,R,en)}const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
 const WRX_LV=["","بداية","نامٍ","متمكّن","متميّز"]
 const wxWords=t=>(String(t||"").trim().match(/[^\s]+/g)||[]).length
 const wxSum=sc=>WX_TRAITS.reduce((a,[k])=>a+(+(sc||{})[k]||0),0)
@@ -27653,6 +27738,8 @@ if(p0==="grades")return pageGrades(params)
 if(p0==="year"&&/^\d+$/.test(parts[1]||"")){const y=Number(parts[1])
 if(y>=1&&y<=13)return pageYear(y,params)}if(p0==="lesson"&&parts[1])return pageLesson(decodeURIComponent(parts[1]))
 if(p0==="library"&&parts[1])return pageRdLib(decodeURIComponent(parts[1]))
+if(p0==="levels")return pageLevels(params)
+if(p0==="read"&&parts[1])return pageRead(decodeURIComponent(parts[1]))
 if(p0==="login")return pageLogin()
 if(p0==="school"&&parts[1])return pageLogin(decodeURIComponent(parts[1]))
 if(p0==="qr")return pageQr(params)
