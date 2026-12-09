@@ -1,4 +1,4 @@
-const VERSION="hira-v508"
+const VERSION="hira-v509"
 const DECKS="hira-decks"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 const CURRICULUM=/\/rest\/v1\/(units|lessons|learning_outcomes|lesson_outcomes|fw_domains|fw_axes|fw_standards|evidences|identity_tags|lesson_identity_links|success_criteria)\b/
