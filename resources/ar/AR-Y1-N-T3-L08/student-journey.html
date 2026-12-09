@@ -298,7 +298,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
   .fam{grid-template-columns:repeat(3,1fr)}
   .week{grid-template-columns:repeat(4,1fr)}
   #stage .bar h2{font-size:22px}#stage .bar .crit{display:none}.sky{height:300px}.slot{font-size:15px}.slot .s{height:70px}
-  #salem img.body{width:86px}#bubble{margin-bottom:90px;font-size:18px}
+  #salem img.body{width:68px}#stage::after{content:"";display:block;height:120px}#bubble{margin-bottom:90px;font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* أُرَكِّبُ الْكَلِمَةَ */
@@ -599,7 +599,7 @@ function buildWords(el,words,done){
 }
 const RENDER={
  ready(el){
-  el.appendChild(h(`<div class="card reveal" style="display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#fff,#F3F8FD)"><img src="${IMG.replace(/-$/,"")}.webp" alt="" style="width:220px;border-radius:22px"><div><h3 style="font-size:32px;color:var(--navy)">هَدَفُ رِحْلَتي</h3><p style="font-size:26px;line-height:1.9;margin:8px 0 0">أَنْ أَقْرَأَ قِصَّةَ «الْمَحَبَّةُ في رَمَضانَ»، وَأَفْهَمَ عَناصِرَها وَأَحْداثَها، وَأَسْتَنْتِجَ رِسالَتَها.</p></div></div>`));
+  el.appendChild(h(`<div class="card reveal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;align-items:center;background:linear-gradient(135deg,#fff,#F3F8FD)"><img src="${IMG.replace(/-$/,"")}.webp" alt="" style="flex:0 0 auto;width:220px;max-width:100%;border-radius:22px"><div style="flex:1 1 260px;min-width:0"><h3 style="font-size:32px;color:var(--navy)">هَدَفُ رِحْلَتي</h3><p style="font-size:26px;line-height:1.9;margin:8px 0 0">أَنْ أَقْرَأَ قِصَّةَ «الْمَحَبَّةُ في رَمَضانَ»، وَأَفْهَمَ عَناصِرَها وَأَحْداثَها، وَأَسْتَنْتِجَ رِسالَتَها.</p></div></div>`));
   el.appendChild(h(`<div class="inst" style="margin-top:26px">كَيْفَ أَشْعُرُ الْآنَ؟ أَخْتارُ قِنْديلًا لِكُلِّ جُمْلَةٍ.</div>`));
   rating(el,S.pre,()=>{if(!S.done.ready){say("شُكْرًا! سَنَعودُ إِلى هذِهِ الْقَناديلِ في آخِرِ الرِّحْلَةِ لِنَرى كَمْ تَقَدَّمْتَ.","wink",5000);complete("ready","الْآنَ نَبْدَأُ رِحْلَتَنا مَعَ الْقِصَّةِ.")}});
   say("أَهْلًا يا بَطَلَ حِراءٍ! أَنا سالِمٌ، سَأُرافِقُكَ في رِحْلَةِ الْقَناديلِ.","cheer",5000);
