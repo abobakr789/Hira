@@ -5529,6 +5529,12 @@ body.has-va{padding-bottom:calc(var(--maint-h,0px) + 72px)}
   body.has-va{padding-bottom:calc(var(--maint-h,0px) + 64px)}
 }
 
+.term-prod .tp-list{display:grid;gap:10px}
+.term-prod .tp-item{border:1px solid var(--line,#e5e2da);border-radius:12px;padding:12px 14px;background:var(--card,#fff)}
+.term-prod .tp-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.term-prod .tp-h .btn{margin-inline-start:auto}
+.term-prod ul{margin:8px 0 0;padding-inline-start:20px}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -19028,7 +19034,26 @@ const pb=pre&&pre.byOut[x.o.id]
 const plv=pb?levelOf(pb.ok/pb.n):null
 return`<div class="m-item ${lv}"><div class="m-head"><span>${lv==="mastered"?'<span class="badge-star" aria-hidden="true">⭐</span>':""}${plv&&plv!==lv?`<span class="lv ${plv}">${LEVEL_AR[plv]}</span> ← `:""}<span class="lv ${lv}">${LEVEL_AR[lv]}</span></span><code>${esc(x.o.code)}</code></div>\n            <p>${esc(nnR&&x.o.statement_en?x.o.statement_en:OT(x.o))}</p>\n            ${lv!=="mastered"&&ls.length?`<div class="m-fix">راجع: ${ls.map(l=>`<a href="#/lesson/${esc(l.code)}">${esc(l.title_ar)}</a>`).join(" · ")}</div>`:""}</div>`}).join("")}</div>\n      </div></section>`)
 const rc=document.getElementById("resCert")
-if(rc)rc.onclick=()=>printAppreciation({title:tTitle(a),score:att.score,max:att.max_score,en:nnR,kind:"test"})}async function pageRecitations(params){setNav("teacher")
+if(rc)rc.onclick=()=>printAppreciation({title:tTitle(a),score:att.score,max:att.max_score,en:nnR,kind:"test"})
+if(a&&a.subject_id===2&&["diagnostic","post"].includes(a.kind))termProdAppend(id,me,!!viewing)}async function termProdAppend(formId,sid,viewing){const main=document.getElementById("main")
+if(!main)return
+const[{data:tasks},{data:ps}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, rubric").eq("assessment_id",formId),sb.from("bench_productions").select("*").eq("assessment_id",formId).eq("student_id",sid)])
+const L=["reading","writing"].map(k=>(tasks||[]).find(t=>t.task===k)).filter(Boolean)
+if(!L.length)return
+const P={};(ps||[]).forEach(p=>{P[p.task]=p})
+const NM={writing:"✍️ الكتابة",reading:"📖 القراءة الجهرية"},RT={writing:"#/bench-write/",reading:"#/bench-read/"}
+const sec=document.createElement("section")
+sec.className="section term-prod"
+sec.style.paddingTop="0"
+sec.innerHTML=`<div class="wrap"><h2>${L.length>1?"القراءة الجهرية والكتابة":NM[L[0].task].slice(2)}</h2>\n      <p class="muted small">${viewing?"يقيّمها المعلم بسلّم التقدير، ولا تدخل في درجة الاختبار.":"مهمة يقيّمها معلمك بسلّم التقدير، ولا تدخل في درجة الاختبار."}</p>\n      <div class="tp-list">${L.map(t=>{const p=P[t.task]
+const st=p&&p.marked_at?`<span class="pill ok">قُيّم · ${p.total}/${p.max_score}</span>`:p&&p.submitted_at?'<span class="pill warn">بانتظار التقييم</span>':'<span class="pill">لم تُرسَل بعد</span>'
+const det=p&&p.marked_at?`<ul>${t.rubric.map((r,i)=>`<li><b>${esc(r.c)}: ${p.scores[i]}/4 (${PLV[p.scores[i]]})</b> · ${esc(lvDesc(r,p.scores[i]))}</li>`).join("")}</ul>${p.note?`<p>💬 ${esc(p.note)}</p>`:""}`:""
+const go=!viewing&&!(p&&p.marked_at)?`<a class="btn ${p&&p.submitted_at?"btn-ghost":"btn-primary"} btn-small" href="${RT[t.task]}${formId}">${p&&p.submitted_at?"افتح وعدّل":t.task==="reading"?"ابدأ القراءة":"ابدأ الكتابة"}</a>`:""
+return`<div class="tp-item"><div class="tp-h"><b>${NM[t.task]}</b> <small class="muted">${esc(t.kind_ar)}</small> ${st} ${go}</div>${det}</div>`}).join("")}</div></div>`
+const secs=main.querySelectorAll("section.section")
+const last=secs[secs.length-1]
+if(last)last.after(sec)
+else main.appendChild(sec)}async function pageRecitations(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>')
 return}loading()
@@ -20113,8 +20138,10 @@ async function pageBenchProd(formId,task){setNav("bench")
 if(!state.session){location.hash="#/login"
 return}loading()
 const me=state.session.user.id,W=task==="writing",RD=task==="reading"
-const[{data:t},{data:p}]=await Promise.all([sb.from("bench_tasks").select("*").eq("assessment_id",formId).eq("task",task).maybeSingle(),sb.from("bench_productions").select("*").eq("assessment_id",formId).eq("student_id",me).eq("task",task).maybeSingle()])
-if(!t){h(`<div class="wrap loading">لا توجد مهمة ${W?"كتابة":RD?"قراءة جهرية":"تحدث"} في هذا الاختبار. <a href="#/benchmarks?subject=arabic">رجوع</a></div>`)
+const[{data:t},{data:p},{data:fa}]=await Promise.all([sb.from("bench_tasks").select("*").eq("assessment_id",formId).eq("task",task).maybeSingle(),sb.from("bench_productions").select("*").eq("assessment_id",formId).eq("student_id",me).eq("task",task).maybeSingle(),sb.from("assessments").select("kind, title_ar").eq("id",formId).maybeSingle()])
+const termT=!!(fa&&["diagnostic","post"].includes(fa.kind))
+const back=termT?`<a href="#/result/${formId}">${esc(fa.kind==="post"?"نتيجة الاختبار البعدي":"نتيجة الاختبار التشخيصي")}</a>`:'<a href="#/benchmarks?subject=arabic">الاختبارات المرحلية</a>'
+if(!t){h(`<div class="wrap loading">لا توجد مهمة ${W?"كتابة":RD?"قراءة جهرية":"تحدث"} في هذا الاختبار. ${back.replace(/>[^<]*</,">رجوع<")}</div>`)
 return}const marked=!!(p&&p.marked_at)
 let audio=""
 if(!W&&p&&p.audio_path){const{data:su}=await sb.storage.from("bench-audio").createSignedUrl(p.audio_path,3600)
@@ -20124,7 +20151,7 @@ if(W&&!draft){try{draft=localStorage.getItem(dKey)||""}catch(e){}}const scoreHtm
 const sentPill=p&&p.submitted_at&&!marked?`<p class="pill warn">⏳ ${W?"أرسلت نصك، وهو بانتظار تقييم معلمك. يمكنك تعديله وإعادة إرساله حتى يقيّمه.":"أرسلت عرضك، وهو بانتظار تقييم معلمك. يمكنك إعادة التسجيل حتى يقيّمه."}</p>`:""
 const body=marked?scoreHtml+(W?`<div class="bp-text">${esc(p.text_ar||"")}</div>`:audio?`<audio controls src="${audio}"></audio>`:""):W?`${sentPill}<div class="bp-plan">${(t.plan||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>\n          <textarea id="bpText" class="bp-area" dir="rtl" rows="14" placeholder="اكتب هنا…">${esc(draft)}</textarea>\n          <div class="bp-meta"><span id="bpWc"></span><button class="btn btn-primary" id="bpSend">${p&&p.submitted_at?"أعد الإرسال":"أرسل الكتابة"}</button></div>`:`${sentPill}${audio?`<audio controls src="${audio}"></audio>`:""}\n          ${RD?`<div class="bp-readcard">${(t.plan||[]).map(x=>{const i=String(x).indexOf(":")
 return`<p><small>${esc(i>0?x.slice(0,i):"")}</small><span>${esc(i>0?x.slice(i+1).trim():x)}</span></p>`}).join("")}</div>`:""}\n          <div class="rec-ctrl"><button class="rec-btn" id="recBtn" aria-label="ابدأ التسجيل"><span></span></button><span class="rec-time" id="recTime">0:00</span></div>\n          <p class="muted small">${RD?"اضغط الدائرة، ثم اقرأ ما في البطاقة بصوت واضح، واضغطها حين تنتهي. يكفيك دقيقة واحدة.":`حضّر نقاطك على ورقة أولًا، ثم اضغط الدائرة لتبدأ واضغطها حين تنتهي. المدة: ${t.mins} دقائق تقريبًا.`}</p>\n          <audio id="recPlay" controls hidden></audio><div class="rec-actions" id="recActions" hidden><button class="btn btn-primary" id="recSend">أرسل العرض</button><button class="btn btn-ghost" id="recAgain">سجّل من جديد</button></div>`
-h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/benchmarks?subject=arabic">الاختبارات المرحلية</a></div><h1>${W?"✍️ الكتابة":RD?"📖 القراءة الجهرية":"🎤 التحدث"}</h1><p>${esc(t.kind_ar)}</p></div></section>\n      <section class="section"><div class="wrap" style="max-width:780px"><div class="bp-task">\n        <div class="bp-prompt">${esc(t.prompt_ar)}</div>\n        <ul class="bp-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>\n        ${body}\n        <details class="brr-rubric"><summary>📋 ${W?"كيف تُقيَّم كتابتك؟":RD?"كيف تُقيَّم قراءتك؟":"كيف يُقيَّم عرضك؟"}</summary>${rubricHtml(t)}</details>\n      </div></div></section>`)
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs">${back}</div><h1>${W?"✍️ الكتابة":RD?"📖 القراءة الجهرية":"🎤 التحدث"}</h1><p>${esc(t.kind_ar)}</p></div></section>\n      <section class="section"><div class="wrap" style="max-width:780px"><div class="bp-task">\n        <div class="bp-prompt">${esc(t.prompt_ar)}</div>\n        <ul class="bp-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>\n        ${body}\n        <details class="brr-rubric"><summary>📋 ${W?"كيف تُقيَّم كتابتك؟":RD?"كيف تُقيَّم قراءتك؟":"كيف يُقيَّم عرضك؟"}</summary>${rubricHtml(t)}</details>\n      </div></div></section>`)
 if(marked)return
 if(W){const ta=document.getElementById("bpText"),wc=document.getElementById("bpWc")
 const upd=()=>{const n=wordsOf(ta.value)
@@ -20134,7 +20161,7 @@ try{localStorage.setItem(dKey,ta.value)}catch(e){}}
 ta.oninput=upd
 upd()
 document.getElementById("bpSend").onclick=async e=>{const n=wordsOf(ta.value)
-if(n<15){toast("اكتب نصك أولًا")
+if(n<Math.min(15,t.min_words||15)){toast("اكتب نصك أولًا")
 return}if(n<t.min_words&&!confirmInline(e.target,`نصك ${n} كلمة، والمطلوب ${t.min_words} على الأقل. اضغط مرة أخرى للإرسال كما هو.`))return
 e.target.disabled=true
 const{error}=await sb.rpc("bench_prod_submit",{p_form:formId,p_task:"writing",p_text:ta.value})
@@ -28521,7 +28548,21 @@ main.querySelectorAll("[data-revoke]").forEach(b=>b.onclick=async()=>{if(!confir
 const r=await sb.from("access_grants").delete().eq("id",b.dataset.revoke)
 if(r.error)toast("تعذّر: "+r.error.message)
 else{toast("سُحب الإذن")
-b.closest("tr").remove()}})}async function pageResults(params){setNav("teacher")
+b.closest("tr").remove()}})}async function miscRender(M){const box=document.getElementById("miscSec")
+if(!box)return
+const ids=M.map(m=>m.qid)
+const[{data:qs},{data:ks}]=await Promise.all([sb.from("questions").select("id, stem_ar, options, outcome_id, learning_outcomes(code, statement_ar, statement_en), lessons(code, title_ar)").in("id",ids),sb.from("question_keys").select("question_id, correct").in("question_id",ids)])
+const QM={};(qs||[]).forEach(q=>{QM[q.id]=q})
+const KM={};(ks||[]).forEach(k=>{KM[k.question_id]=k.correct})
+const opt=(q,id)=>{const L=Array.isArray(q.options)?q.options:[]
+const f=L.find(x=>x&&String(x.id)===String(id))
+if(f)return String(f.text||f.label||id)
+return id==="true"?"صح":id==="false"?"خطأ":id}
+const keyOf=k=>Array.isArray(k)?k[0]:k&&typeof k==="object"?k.id||k.value:k
+const rows=M.filter(m=>QM[m.qid]&&QM[m.qid].stem_ar).map(m=>{const q=QM[m.qid],o=q.learning_outcomes,k=keyOf(KM[m.qid])
+return`<tr><td>${esc(q.stem_ar.length>120?q.stem_ar.slice(0,120)+"…":q.stem_ar)}${o?`<br><code>${esc(o.code)}</code>`:""}</td><td><b class="bad-t">«${esc(opt(q,m.opt))}»</b><br><small class="muted">${m.c} من ${m.n} (${Math.round(m.c/m.n*100)}%)</small></td><td>${k!=null?esc(opt(q,String(k))):"—"}</td><td>${q.lessons?`<a href="#/lesson/${esc(q.lessons.code)}">${esc(q.lessons.title_ar)}</a>`:"—"}</td></tr>`})
+if(!rows.length)return
+box.innerHTML=`<h2 style="margin-top:36px">أخطاء شائعة في الفصل</h2>\n      <p class="muted">إجابات خاطئة اختارها كثير من الطلاب معًا (30% فأكثر). هذا يدل على فكرة خاطئة يحملها الفصل، لا على سهو فردي. اعرض السؤال في أول الحصة، واسأل: لماذا تبدو هذه الإجابة صحيحة؟ ثم صحّح الفكرة من الدرس.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>السؤال</th><th>الإجابة الخاطئة الشائعة</th><th>الصحيح</th><th>الدرس</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`}async function pageResults(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>')
 return}loading()
@@ -28548,9 +28589,17 @@ const outs=Object.values(outsMap).sort((x,y)=>x.sort_order-y.sort_order)
 const attBy={};(atts||[]).forEach(t=>{if(!attBy[t.student_id]||attBy[t.student_id].submitted_at<t.submitted_at)attBy[t.student_id]=t})
 const attIds=Object.values(attBy).map(t=>t.id)
 const cell={}
-if(attIds.length){const{data:ans}=await sb.from("attempt_answers").select("attempt_id, question_id, is_correct").in("attempt_id",attIds)
+let miscon=[]
+if(attIds.length){const{data:ans}=await sb.from("attempt_answers").select("attempt_id, question_id, is_correct, response").in("attempt_id",attIds)
 const stuOf={}
-Object.values(attBy).forEach(t=>{stuOf[t.id]=t.student_id});(ans||[]).forEach(x=>{const sid=stuOf[x.attempt_id],oid=qOut[x.question_id]
+Object.values(attBy).forEach(t=>{stuOf[t.id]=t.student_id})
+if(["diagnostic","post"].includes(test.kind)){const inCls=new Set(roster.map(r=>r.id)),Q={};(ans||[]).forEach(x=>{if(!inCls.has(stuOf[x.attempt_id]))return
+const e=Q[x.question_id]=Q[x.question_id]||{n:0,w:{}}
+e.n++
+if(!x.is_correct&&x.response!=null){const k=String(typeof x.response==="string"?x.response:JSON.stringify(x.response)).replace(/^"|"$/g,"")
+if(k)e.w[k]=(e.w[k]||0)+1}})
+miscon=Object.entries(Q).map(([qid,e])=>{const top=Object.entries(e.w).sort((a,b)=>b[1]-a[1])[0]
+return top?{qid,n:e.n,opt:top[0],c:top[1]}:null}).filter(m=>m&&m.n>=5&&m.c>=3&&m.c/m.n>=.3).sort((a,b)=>b.c/b.n-a.c/a.n).slice(0,8)}(ans||[]).forEach(x=>{const sid=stuOf[x.attempt_id],oid=qOut[x.question_id]
 if(!sid||!oid)return
 const k=sid+"|"+oid
 cell[k]=cell[k]||{n:0,ok:0}
@@ -28599,8 +28648,11 @@ if(preCell){let pm=0,pn=0
 took.forEach(r=>{const c=preCell[r.id+"|"+st.o.id]
 if(c){pn++
 if(levelOf(c.ok/c.n)==="mastered")pm++}})
-if(pn)preTxt=Math.round(pm/pn*100)+"% ← "}return`<td>${preTxt}${st.n?Math.round(st.m/st.n*100)+"%":"–"}</td>`}).join("")}</tr></tbody>\n        </table></div>\n        ${preCell?'<p class="muted" style="margin-top:10px">▲ تحسّن في الناتج مقارنة بالتشخيصي · ▼ تراجع. وفي صف «نسبة الإتقان»: نسبة التشخيصي ← نسبة البعدي.</p>':""}\n        <h2 style="margin-top:36px">مجموعات علاجية مقترحة</h2>\n        <p class="muted">كل مجموعة تضم الطلاب الذين يحتاجون دعمًا في ناتج واحد، مرتبة من الأكثر عددًا.</p>\n        ${groups.length?`<p class="row-actions" id="remPack" hidden></p>`:""}\n        <div class="groups">${groups.length?groups.map(g=>`<div class="m-item needs_support" data-gout="${esc(g.o.id)}"><div class="m-head"><strong>${g.students.length} طلاب</strong><code>${esc(g.o.code)}</code></div>\n          <p>${esc(OT(g.o))}</p><p class="muted">${g.students.map(r=>esc(r.name)).join("، ")}</p><p class="g-rem"></p></div>`).join(""):'<p class="muted">لا توجد مجموعات: كل من أدّى الاختبار أتقن النواتج أو اقترب منها.</p>'}</div>\n        ${tgHtml}`}h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher">فصولي</a></div>\n        <h1>نتائج الاختبارات التشخيصية والبعدية</h1>\n        ${test?`<p style="margin:0 0 6px"><a class="btn btn-ghost btn-small" href="#/preview/${test.id}?class=${cls.id}">معاينة أسئلة هذا الاختبار</a> <a class="btn btn-dawn btn-small" href="#/term-progress?subject=${{1:"islamic",2:"arabic",3:"social"}[cls.subject_id]||"islamic"}&term=${test.term||1}">📄 تقرير تقدّم الفصل الدراسي للتفتيش</a></p>`:""}\n        <div class="controls">\n          <div class="chips" style="margin:0">${classes.map(c=>`<a class="chip" href="#/results?class=${c.id}" aria-current="${c.id===cls.id}">${esc(c.name)} · Grade ${c.year_group}</a>`).join("")}</div>\n          <div class="term-tabs">${(tests||[]).map(t=>`<a class="term-tab" style="text-decoration:none" href="#/results?class=${cls.id}&test=${t.id}" aria-selected="${test&&t.id===test.id}">${esc(t.title_ar.replace("الاختبار التشخيصي: ","تشخيصي ").replace("الاختبار البعدي: ","بعدي ").replace("بطاقة الخروج: ","بطاقة الخروج: "))}</a>`).join("")}</div>\n        </div></div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap">${body}</div></section>`)
+if(pn)preTxt=Math.round(pm/pn*100)+"% ← "}return`<td>${preTxt}${st.n?Math.round(st.m/st.n*100)+"%":"–"}</td>`}).join("")}</tr></tbody>\n        </table></div>\n        ${preCell?'<p class="muted" style="margin-top:10px">▲ تحسّن في الناتج مقارنة بالتشخيصي · ▼ تراجع. وفي صف «نسبة الإتقان»: نسبة التشخيصي ← نسبة البعدي.</p>':""}\n        <h2 style="margin-top:36px">مجموعات علاجية مقترحة</h2>\n        <p class="muted">كل مجموعة تضم الطلاب الذين يحتاجون دعمًا في ناتج واحد، مرتبة من الأكثر عددًا.</p>\n        ${groups.length?`<p class="row-actions" id="remPack" hidden></p>`:""}\n        <div class="groups">${groups.length?groups.map(g=>`<div class="m-item needs_support" data-gout="${esc(g.o.id)}"><div class="m-head"><strong>${g.students.length} طلاب</strong><code>${esc(g.o.code)}</code></div>\n          <p>${esc(OT(g.o))}</p><p class="muted">${g.students.map(r=>esc(r.name)).join("، ")}</p><p class="g-rem"></p></div>`).join(""):'<p class="muted">لا توجد مجموعات: كل من أدّى الاختبار أتقن النواتج أو اقترب منها.</p>'}</div>\n        ${tgHtml}${miscon.length?'<div id="miscSec"></div>':""}`
+state._miscon=miscon}h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher">فصولي</a></div>\n        <h1>نتائج الاختبارات التشخيصية والبعدية</h1>\n        ${test?`<p style="margin:0 0 6px"><a class="btn btn-ghost btn-small" href="#/preview/${test.id}?class=${cls.id}">معاينة أسئلة هذا الاختبار</a> <a class="btn btn-dawn btn-small" href="#/term-progress?subject=${{1:"islamic",2:"arabic",3:"social"}[cls.subject_id]||"islamic"}&term=${test.term||1}">📄 تقرير تقدّم الفصل الدراسي للتفتيش</a></p>`:""}\n        <div class="controls">\n          <div class="chips" style="margin:0">${classes.map(c=>`<a class="chip" href="#/results?class=${c.id}" aria-current="${c.id===cls.id}">${esc(c.name)} · Grade ${c.year_group}</a>`).join("")}</div>\n          <div class="term-tabs">${(tests||[]).map(t=>`<a class="term-tab" style="text-decoration:none" href="#/results?class=${cls.id}&test=${t.id}" aria-selected="${test&&t.id===test.id}">${esc(t.title_ar.replace("الاختبار التشخيصي: ","تشخيصي ").replace("الاختبار البعدي: ","بعدي ").replace("بطاقة الخروج: ","بطاقة الخروج: "))}</a>`).join("")}</div>\n        </div></div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap">${body}</div></section>`)
 if(test&&cls&&cls.subject_id===1&&["diagnostic","post"].includes(test.kind))benchReciteAppend(test.id,new URLSearchParams("class="+cls.id),true)
+if(document.getElementById("miscSec")&&state._miscon&&state._miscon.length)miscRender(state._miscon)
+if(test&&cls&&cls.subject_id===2&&["diagnostic","post"].includes(test.kind))benchProdAppend(test.id,new URLSearchParams("class="+cls.id),true)
 const gEls=[...main.querySelectorAll("[data-gout]")],tEls=[...main.querySelectorAll("[data-tgout]")]
 if((gEls.length||tEls.length)&&cls){sb.from("lesson_outcomes").select("outcome_id, lessons(code, title_ar, units(track))").in("outcome_id",[...new Set([...gEls.map(x=>x.dataset.gout),...tEls.map(x=>x.dataset.tgout)])]).then(({data:lo})=>{const L={};(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!L[x.outcome_id])L[x.outcome_id]=x.lessons})
 const codes=[]
