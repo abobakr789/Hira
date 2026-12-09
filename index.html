@@ -5123,6 +5123,124 @@ h1, h2, h3, h4 { font-family: "ThmanyahDisplay", var(--font-ui); }
 .mr-big{font-size:2.4rem;font-weight:800;color:#1f9d55}
 
 
+:root{--r-ctl:8px;--r-card:12px;--r-panel:16px;--hair:1px solid var(--line)}
+
+
+.btn{border-radius:10px;letter-spacing:0;transition:background-color .15s,border-color .15s,color .15s}
+.btn-small{border-radius:var(--r-ctl);padding:7px 14px}
+.btn:active{transform:translateY(1px)}
+.btn-dawn:hover{background:color-mix(in srgb,var(--dawn) 88%,#000)}
+.btn-ghost{border-width:1px}
+.btn:focus-visible,.icon-btn:focus-visible,a:focus-visible{outline:2.5px solid var(--hira);outline-offset:2px}
+
+
+.pill{border-radius:6px;padding:3px 10px}
+.seg{border-radius:12px}.seg>*{border-radius:9px}
+
+
+.comp-card:hover,.eca-card:hover,.bk-card:hover,.enr-card:hover,.now-card:hover,.ig-topic:hover,.sr-ch:hover,.cc-axis:hover,.vp-card:hover,
+.steps3 li:hover,.why4>div:hover,.stage[class*="st"] .grade-tile.ready:hover,.ls-step:hover,.ttv-lg:hover,.ttv-card:hover,.sc-card:hover,
+.stage .grade-tile:hover,.mapj-card:hover,.smp:hover,.dl-it:hover,.rd-cta:hover{transform:none!important}
+
+
+.comp-card:hover,.eca-card,.vp-card,.vp-card:hover,.bk-card:hover,.ig-topic:hover,.cc-axis:hover,.stage .grade-tile,.stage .grade-tile:hover,
+.stage[class*="st"] .grade-tile.ready:hover,.hz-card:hover,.dp-card,.ttv-card:hover,.sc-card:hover,.smp:hover,.dl-it:hover,.ls-step[aria-pressed="true"],
+html[data-subj] .unit-head .n,.sj-steps span,.steps3 li span,.enr-card,.now-card,.test-card,.bw-card{box-shadow:none!important}
+.eca-card:hover,.vp-card:hover,.enr-card:hover,.now-card:hover,.comp-card:hover,.smp:hover,.dl-it:hover{border-color:color-mix(in srgb,var(--hira) 45%,var(--line))}
+
+
+.hero2.hero3{background:var(--paper)}
+.hero2.hero3::before,.hx-q,.hx-cta::before{display:none!important}
+.hero2 h1 .hl{--hlc:color-mix(in srgb,var(--dawn) 26%,transparent);border-radius:2px}
+.hero3 h1{letter-spacing:-.005em}
+.hero2::after{height:3px}
+
+
+.hx-facts{padding-block:30px 10px}
+.fx-grid{gap:0;border-block:var(--hair)}
+.fx,.fx.k1,.fx.k2,.fx.k3,.fx.k4{background:none!important;border:0;border-radius:0;padding:22px 22px 20px}
+.fx+.fx{border-inline-start:var(--hair)}
+.fx b{display:block;font-family:var(--font-brand);font-size:1.12rem;color:var(--hira);margin-bottom:6px}
+.fx p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.75}
+@media (max-width:900px){.fx:nth-child(3){border-inline-start:0}.fx:nth-child(n+3){border-top:var(--hair)}}
+@media (max-width:520px){.fx+.fx{border-inline-start:0;border-top:var(--hair)}.fx{padding:16px 4px}}
+
+
+.section-head{text-align:start;margin-inline:0;max-width:760px}
+.section-head p{max-width:60ch}
+#main .section-head:has(+ .steps3),#main .hx-tabs{margin-inline:0}
+
+
+.steps3 li{border-radius:var(--r-card);padding:22px 22px 20px;border-color:var(--line)}
+.steps3 li::after{display:none}
+.steps3 li span{width:auto!important;height:auto!important;background:none!important;color:var(--hira)!important;border-radius:0!important;
+  font-family:var(--font-brand);font-size:2.4rem;line-height:1;display:block!important;margin-bottom:10px;opacity:.85}
+.steps-cta{text-align:start}
+
+
+.hx-cta{border-radius:var(--r-panel);padding:36px 40px}
+@media (max-width:640px){.hx-cta{padding:26px 22px}}
+
+
+.stage.st1,.stage.st2,.stage.st3,.stage[class*="st"]{background:none!important;border-radius:0;padding:22px 0 0;border-top:var(--hair);margin-bottom:22px}
+.stage[class*="st"] .stage-title h3::before{width:10px;height:10px;border-radius:2px}
+.stage[class*="st"] .grade-tile.ready,.stage .grade-tile{border:1px solid var(--line)!important;border-top-width:1px!important;border-radius:var(--r-card);background:var(--paper)}
+.stage[class*="st"] .grade-tile.ready:hover,.stage .grade-tile:hover{border-color:var(--cc,var(--hira))!important;background:color-mix(in srgb,var(--cc,var(--hira)) 6%,var(--paper))}
+.stage[class*="st"] .grade-tile.ready{box-shadow:inset 0 3px 0 var(--cc)!important}
+
+
+.footer-links{gap:6px}
+.footer-links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.93rem;padding:2px 0;border-bottom:1px solid transparent}
+.footer-links a:hover{border-bottom-color:currentColor;color:var(--hira)}
+.footer-links a:first-child{color:var(--hira);font-weight:700}
+.site-footer::before{height:3px}
+
+
+.page-head:has(.term-tabs) .ph-art{display:none}
+
+
+.tour-v{box-shadow:none!important;border:var(--hair)}
+
+
+.form-card,.side-card,.identity-card,.empty{border-radius:var(--r-panel)}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.section-head{display:block}
+.section-head h2{margin-bottom:6px}
+
+.sj-steps li,.sj-steps li.k1,.sj-steps li.k2,.sj-steps li.k3{background:none!important;border:0;border-top:2px solid var(--hira);border-radius:0;padding:16px 2px 4px}
+.sj-steps li.k2{border-top-color:var(--dawn)}.sj-steps li.k3{border-top-color:#C9A85C}
+.sj-steps span{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;font-family:var(--font-brand);font-size:2rem;line-height:1;color:var(--ink);opacity:.25;display:block!important;margin-bottom:6px}
+
+.pg-back{border-radius:8px;box-shadow:0 1px 2px rgba(20,32,51,.08);padding:7px 13px;font-size:.88rem}
+
+.gs-box,.gs-out{margin-inline:0}
+.gs-box input{border-radius:12px;border-width:1.5px;box-shadow:none}
+
+@media (max-width:640px){
+  .seg{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg::-webkit-scrollbar{display:none}
+  .seg>*{white-space:nowrap;flex:none}
+}
+
+.hx-cta.hx-cta-duo{overflow:visible;padding-inline-start:268px;margin-top:70px}
+.hx-duo{position:absolute;inset-inline-start:22px;bottom:0;display:flex;align-items:flex-end;gap:0;pointer-events:none}
+.hx-duo img{height:232px;width:auto;display:block}
+.hx-duo img+img{height:214px;margin-inline-start:-30px}
+@media (max-width:760px){.hx-cta.hx-cta-duo{padding-inline-start:22px;margin-top:0}.hx-duo{display:none}}
+
+html[data-band="k"] #panel{font-size:1.07rem}
+html[data-band="k"] #panel .sm-card,html[data-band="k"] #panel .sm-q,html[data-band="k"] .ls-step{border-radius:18px}
+html[data-band="k"] .page-head h1{font-size:clamp(2rem,4.4vw,2.8rem)}
+html[data-band="s"] .salem{display:none!important}
+html[data-band="s"] body.has-salem #main{padding-bottom:40px}
+html[data-band="s"] .page-head .ph-art{display:none}
+html[data-band="s"] #panel .sm-card,html[data-band="s"] .ls-step,html[data-band="s"] #panel .sm-q button{border-radius:10px}
+html[data-band="s"] .section-head h2,html[data-band="s"] #panel h2{background-image:none!important;padding-bottom:0}
+.gate-in.free-gate::after{display:none}
+.gate-in.free-gate{border-radius:var(--r-panel);border-inline-start:3px solid var(--v-sun-b,#E9A23B)}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6107,13 +6225,13 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
         <p class="footer-tagline">حراء: دروس منهج الإمارات، من كتاب الوزارة إلى البيت.</p>
         <p class="muted">التربية الإسلامية واللغة العربية والدراسات الاجتماعية، من الصف الأول إلى الصف الثاني عشر.</p>
       </div>
-      <div class="footer-side">
-        <a class="btn btn-dawn btn-small" href="#/pricing">الباقات والأسعار</a>
-        <a class="btn btn-ghost btn-small" href="#/schools">للمدارس</a>
-        <a class="btn btn-ghost btn-small" href="#/method">كيف نبني الدرس</a>
-        <a class="btn btn-ghost btn-small" href="#/tools">أدوات حراء</a>
-        <a class="btn btn-ghost btn-small" href="#/contact">تواصل معنا</a>
-      </div>
+      <nav class="footer-side footer-links no-brand" aria-label="روابط">
+        <a href="#/pricing">الباقات والأسعار</a>
+        <a href="#/schools">للمدارس</a>
+        <a href="#/method">كيف نبني الدرس</a>
+        <a href="#/tools">أدوات حراء</a>
+        <a href="#/contact">تواصل معنا</a>
+      </nav>
     </div>
     <div class="wrap footer-legal"><a href="#/privacy">سياسة الخصوصية</a> · <a href="#/terms">شروط الاستخدام</a> · <span>أبوظبي، الإمارات العربية المتحدة</span> · <a href="mailto:info@hiraa.ae" dir="ltr">info@hiraa.ae</a> · <span>© 2026 حراء</span>
     </div>
@@ -12133,7 +12251,7 @@ const ok=!!tr
 const g=`الصف ${ORD_GRADE[y]||y}`
 const status=ok?"المحتوى متاح":"قيد الإعداد"
 return`<a class="grade-tile ${ok?"ready":"soon"}" href="#/year/${y}?subject=${subject}">\n              <span class="y" dir="ltr">Grade ${y}</span>\n              <span class="g">${g}</span>\n              ${ok?"":`<span class="status">${status}</span>`}</a>`}).join("")}\n        </div>\n      </div>`).join("")}async function pageHome(){setNav("")
-h(`\n    <section class="hero2 hero3">\n      <svg class="h2-art h2-left" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n            <path d="M0 200 C40 200 46 198 52 196"/>\n            <path d="M52 196 L58 70 Q60 52 70 56 L72 70 L66 198"/><path d="M58 70 L72 70"/><path d="M60 88 L70 88"/>\n            <path d="M66 198 C90 204 96 150 110 150"/>\n            <path d="M110 150 L150 92 L232 122 L196 196 Z"/><path d="M150 92 L156 82 L238 112 L232 122"/><path d="M166 112 L214 130 M160 126 L206 144 M156 140 L196 156"/><path d="M118 152 L120 160 M126 140 L130 146 M134 128 L138 134"/>\n            <path d="M196 196 C214 210 232 206 244 190"/>\n            <path d="M244 190 L282 108 L294 112 L258 196 L244 200 Z"/><path d="M282 108 L292 92 L294 112"/><path d="M262 150 L276 120"/>\n            <path d="M258 196 C280 214 300 196 320 186"/>\n            <path d="M320 186 C320 150 338 136 352 136 C368 136 384 150 384 172 C384 194 366 204 352 204 C336 204 320 196 320 186 Z"/><path d="M332 152 C342 160 350 150 360 158 C366 164 374 160 380 166"/><path d="M326 178 C338 174 346 186 360 180"/><path d="M352 136 L352 120 M344 120 L360 120"/><path d="M352 204 L352 216 M336 218 L368 218"/>\n            <path d="M368 218 C392 226 402 214 418 208"/>\n            <path d="M418 208 L418 156 Q418 136 444 136 Q470 136 470 156 L470 208 Z"/><path d="M432 136 Q432 120 444 120 Q456 120 456 136"/><path d="M424 172 L464 172 L464 196 L424 196 Z"/><path d="M444 172 L444 182"/>\n            <path d="M470 208 C490 220 500 206 520 204"/>\n            <path d="M520 204 C540 196 580 196 610 206 L610 220 C580 210 540 210 520 218 Z"/><path d="M520 204 L522 192 C546 184 584 186 612 194 L610 206"/><path d="M524 190 L526 180 C550 172 586 174 612 182 L612 194"/><path d="M540 214 L600 214"/>\n            <path d="M612 206 C640 200 660 214 700 230"/>\n          </svg>\n      <div class="wrap hero3-in">\n        <div class="hero2-in hero3-txt">\n          <h1>لمعلمك <em class="hl hl-a">وقتٌ أكثر</em>، ولك <em class="hl hl-b">درجةٌ أعلى</em>، ولأهلك <em class="hl hl-c">طمأنينة</em>.</h1>\n          <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>\n          <div class="hero2-actions">\n            <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n            <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>\n          </div>\n        </div>\n        <div class="hx-devices" aria-hidden="true">\n          <span class="hx-q"></span>\n          <div class="hx-laptop"><i></i><img src="art/home/lesson.webp" alt="" width="1440" height="900"></div>\n          <div class="hx-phone"><img src="art/home/lesson-m.webp" alt="" width="560" height="1149"></div>\n        </div>\n      </div>\n    </section>\n\n\n    <section class="section hx-facts"><div class="wrap"><div class="fx-grid">\n      <div class="fx k1"><b>مواد الوزارة</b><p>التربية الإسلامية واللغة العربية والدراسات الاجتماعية والسنع، بكتب وزارة التربية والتعليم.</p></div>\n      <div class="fx k2"><b>من الصف الأول إلى الثاني عشر</b><p>الدروس بترتيب الكتاب، فصلًا بعد فصل.</p></div>\n      <div class="fx k3"><b>مساران لكل مادة</b><p>للناطقين بالعربية، ولغير الناطقين بها، بكتاب كل مسار.</p></div>\n      <div class="fx k4"><b>ثلاثة اختبارات معيارية</b><p>في بداية العام ومنتصفه وآخره، تبيّن أين يحتاج كل طالب إلى دعم.</p></div>\n    </div></div></section>\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>نصف دقيقة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour.mp4" poster="art/home/hiraa-tour.webp" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      <div class="hx-tabs" role="tablist" aria-label="لمن حراء">\n        <button type="button" role="tab" class="hx-tab k1" data-aud="student" aria-selected="true">الطلاب</button>\n        <button type="button" role="tab" class="hx-tab k2" data-aud="teacher" aria-selected="false">المعلمون</button>\n        <button type="button" role="tab" class="hx-tab k3" data-aud="parent" aria-selected="false">أولياء الأمور</button>\n        <button type="button" role="tab" class="hx-tab k4" data-aud="school" aria-selected="false">المدارس</button>\n      </div>\n      <div class="hx-panel k1" id="audPanel" role="tabpanel"></div>\n    </div></section>\n\n    <section class="section hx-samples"><div class="wrap">\n      <div class="section-head"><h2>اطبع واحكم بنفسك</h2></div>\n      <div class="smp-grid">\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/worksheets-A4.html" target="_blank" rel="noopener"><img src="art/home/sample-worksheet.webp" alt="" loading="lazy" width="600" height="468"><b>ورقة العمل</b><small>أربعة مستويات، من التذكّر إلى التطبيق، يختار المعلم منها ما يناسب كل طالب.</small></a>\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/sources-concept-card.html" target="_blank" rel="noopener"><img src="art/home/sample-sources.webp" alt="" loading="lazy" width="600" height="468"><b>ورقة المصادر والمفاهيم</b><small>نص الآيات من الكتاب، وهدف الدرس، ومفاهيمه في صفحة واحدة.</small></a>\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/group-work.html" target="_blank" rel="noopener"><img src="art/home/sample-group.webp" alt="" loading="lazy" width="600" height="468"><b>مهام المجموعات</b><small>لكل مجموعة مهمة ووقت، ولكل طالب دور: القائد والباحث والكاتب والمقدّم.</small></a>\n      </div>\n    </div></section>\n    <section class="section dl-sec"><div class="wrap">\n      <div class="section-head"><h2>ملفات للتحميل</h2></div>\n      <div class="dl-grid">\n        <a class="dl-it" href="guides/hiraa-parent-guide.pdf" target="_blank" rel="noopener"><img src="art/home/guide-parent.webp" alt="" loading="lazy" width="720" height="540"><span><b>دليل ولي الأمر</b><small>كيف تتابع ابنك في حراء، وأدوات تجمع الأسرة على التعلّم. صفحتان، PDF.</small></span></a>\n        <a class="dl-it" href="guides/hiraa-for-schools.pdf" target="_blank" rel="noopener"><img src="art/home/guide-schools.webp" alt="" loading="lazy" width="720" height="540"><span><b>حراء للمدارس</b><small>المنهج والأدوات والاختبارات المعيارية، وكيف نبدأ معكم. صفحتان، PDF.</small></span></a>\n      </div></div></section>\n\n    <section class="section section-alt">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الصف الأول إلى الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>\n      </div>\n    </section>\n\n\n    <section class="vx" id="mkVoices" hidden><div class="wrap"><h2 class="vx-h no-brand">قالوا عن حراء</h2><div class="vx-box" id="vxBox"></div></div></section>\n\n    <section class="mk-partners" id="mkPartners" hidden>\n      <div class="mk-rub">شركاء التميّز</div>\n      <h2>مدارس اختارت الإتقان.</h2>\n      <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>\n      <a class="mk-join" href="#/demo">كن شريك تميّز</a>\n    </section>\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
+h(`\n    <section class="hero2 hero3">\n      <svg class="h2-art h2-left" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n            <path d="M0 200 C40 200 46 198 52 196"/>\n            <path d="M52 196 L58 70 Q60 52 70 56 L72 70 L66 198"/><path d="M58 70 L72 70"/><path d="M60 88 L70 88"/>\n            <path d="M66 198 C90 204 96 150 110 150"/>\n            <path d="M110 150 L150 92 L232 122 L196 196 Z"/><path d="M150 92 L156 82 L238 112 L232 122"/><path d="M166 112 L214 130 M160 126 L206 144 M156 140 L196 156"/><path d="M118 152 L120 160 M126 140 L130 146 M134 128 L138 134"/>\n            <path d="M196 196 C214 210 232 206 244 190"/>\n            <path d="M244 190 L282 108 L294 112 L258 196 L244 200 Z"/><path d="M282 108 L292 92 L294 112"/><path d="M262 150 L276 120"/>\n            <path d="M258 196 C280 214 300 196 320 186"/>\n            <path d="M320 186 C320 150 338 136 352 136 C368 136 384 150 384 172 C384 194 366 204 352 204 C336 204 320 196 320 186 Z"/><path d="M332 152 C342 160 350 150 360 158 C366 164 374 160 380 166"/><path d="M326 178 C338 174 346 186 360 180"/><path d="M352 136 L352 120 M344 120 L360 120"/><path d="M352 204 L352 216 M336 218 L368 218"/>\n            <path d="M368 218 C392 226 402 214 418 208"/>\n            <path d="M418 208 L418 156 Q418 136 444 136 Q470 136 470 156 L470 208 Z"/><path d="M432 136 Q432 120 444 120 Q456 120 456 136"/><path d="M424 172 L464 172 L464 196 L424 196 Z"/><path d="M444 172 L444 182"/>\n            <path d="M470 208 C490 220 500 206 520 204"/>\n            <path d="M520 204 C540 196 580 196 610 206 L610 220 C580 210 540 210 520 218 Z"/><path d="M520 204 L522 192 C546 184 584 186 612 194 L610 206"/><path d="M524 190 L526 180 C550 172 586 174 612 182 L612 194"/><path d="M540 214 L600 214"/>\n            <path d="M612 206 C640 200 660 214 700 230"/>\n          </svg>\n      <div class="wrap hero3-in">\n        <div class="hero2-in hero3-txt">\n          <h1>لمعلمك <em class="hl">وقتٌ أكثر</em>، ولك <em class="hl">درجةٌ أعلى</em>، ولأهلك <em class="hl">طمأنينة</em>.</h1>\n          <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>\n          <div class="hero2-actions">\n            <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n            <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>\n          </div>\n        </div>\n        <div class="hx-devices" aria-hidden="true">\n          <span class="hx-q"></span>\n          <div class="hx-laptop"><i></i><img src="art/home/lesson.webp" alt="" width="1440" height="900"></div>\n          <div class="hx-phone"><img src="art/home/lesson-m.webp" alt="" width="560" height="1149"></div>\n        </div>\n      </div>\n    </section>\n\n\n    <section class="section hx-facts"><div class="wrap"><div class="fx-grid">\n      <div class="fx k1"><b>مواد الوزارة</b><p>التربية الإسلامية واللغة العربية والدراسات الاجتماعية والسنع، بكتب وزارة التربية والتعليم.</p></div>\n      <div class="fx k2"><b>من الصف الأول إلى الثاني عشر</b><p>الدروس بترتيب الكتاب، فصلًا بعد فصل.</p></div>\n      <div class="fx k3"><b>مساران لكل مادة</b><p>للناطقين بالعربية، ولغير الناطقين بها، بكتاب كل مسار.</p></div>\n      <div class="fx k4"><b>ثلاثة اختبارات معيارية</b><p>في بداية العام ومنتصفه وآخره، تبيّن أين يحتاج كل طالب إلى دعم.</p></div>\n    </div></div></section>\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>نصف دقيقة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour.mp4" poster="art/home/hiraa-tour.webp" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      <div class="hx-tabs" role="tablist" aria-label="لمن حراء">\n        <button type="button" role="tab" class="hx-tab k1" data-aud="student" aria-selected="true">الطلاب</button>\n        <button type="button" role="tab" class="hx-tab k2" data-aud="teacher" aria-selected="false">المعلمون</button>\n        <button type="button" role="tab" class="hx-tab k3" data-aud="parent" aria-selected="false">أولياء الأمور</button>\n        <button type="button" role="tab" class="hx-tab k4" data-aud="school" aria-selected="false">المدارس</button>\n      </div>\n      <div class="hx-panel k1" id="audPanel" role="tabpanel"></div>\n    </div></section>\n\n    <section class="section hx-samples"><div class="wrap">\n      <div class="section-head"><h2>اطبع واحكم بنفسك</h2></div>\n      <div class="smp-grid">\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/worksheets-A4.html" target="_blank" rel="noopener"><img src="art/home/sample-worksheet.webp" alt="" loading="lazy" width="600" height="468"><b>ورقة العمل</b><small>أربعة مستويات، من التذكّر إلى التطبيق، يختار المعلم منها ما يناسب كل طالب.</small></a>\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/sources-concept-card.html" target="_blank" rel="noopener"><img src="art/home/sample-sources.webp" alt="" loading="lazy" width="600" height="468"><b>ورقة المصادر والمفاهيم</b><small>نص الآيات من الكتاب، وهدف الدرس، ومفاهيمه في صفحة واحدة.</small></a>\n        <a class="smp" href="resources/ie/IE-Y5-N-T1-L01/group-work.html" target="_blank" rel="noopener"><img src="art/home/sample-group.webp" alt="" loading="lazy" width="600" height="468"><b>مهام المجموعات</b><small>لكل مجموعة مهمة ووقت، ولكل طالب دور: القائد والباحث والكاتب والمقدّم.</small></a>\n      </div>\n    </div></section>\n    <section class="section dl-sec"><div class="wrap">\n      <div class="section-head"><h2>ملفات للتحميل</h2></div>\n      <div class="dl-grid">\n        <a class="dl-it" href="guides/hiraa-parent-guide.pdf" target="_blank" rel="noopener"><img src="art/home/guide-parent.webp" alt="" loading="lazy" width="720" height="540"><span><b>دليل ولي الأمر</b><small>كيف تتابع ابنك في حراء، وأدوات تجمع الأسرة على التعلّم. صفحتان، PDF.</small></span></a>\n        <a class="dl-it" href="guides/hiraa-for-schools.pdf" target="_blank" rel="noopener"><img src="art/home/guide-schools.webp" alt="" loading="lazy" width="720" height="540"><span><b>حراء للمدارس</b><small>المنهج والأدوات والاختبارات المعيارية، وكيف نبدأ معكم. صفحتان، PDF.</small></span></a>\n      </div></div></section>\n\n    <section class="section section-alt">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الصف الأول إلى الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>\n      </div>\n    </section>\n\n\n    <section class="vx" id="mkVoices" hidden><div class="wrap"><h2 class="vx-h no-brand">قالوا عن حراء</h2><div class="vx-box" id="vxBox"></div></div></section>\n\n    <section class="mk-partners" id="mkPartners" hidden>\n      <div class="mk-rub">شركاء التميّز</div>\n      <h2>مدارس اختارت الإتقان.</h2>\n      <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>\n      <a class="mk-join" href="#/demo">كن شريك تميّز</a>\n    </section>\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
 const AUD={student:{k:1,h:"تفهم، ثم تتدرّب، ثم تعرف أين أنت",p:"كل درس بشرح واضح يغنيك عن الكتاب، ثم ألعاب وتدريب، واختبار تجريبي يعطيك درجتك المتوقعة قبل الامتحان.",pts:["رحلة القنديل: تذاكر في البيت، ويرى معلمك أين وصلت","ملخّص وبطاقات وألعاب لكل درس","دفتر أخطاء تراجع منه ما أخطأت فيه","اختبار تجريبي بدرجة متوقعة"],cta:["جرّب الدرس الأول مجانًا","#/try","btn-dawn"],img:"journey",cap:"رحلة القنديل في درس سورة الانفطار"},teacher:{k:2,h:"حصّتك جاهزة قبل أن تدخل الصف",p:"عرض الدرس وورقة العمل جاهزان. والاختبار تبنيه في دقائق، ويُصحَّح وحده.",pts:["ورقة عمل بالمستويات الأربعة، جاهزة للطباعة","اختبار لأي درس من بنك الأسئلة","تحليل لكل سؤال يقول أيّ فكرة تعيد شرحها","ربط بالهوية الوطنية ونواتج الإطار الوطني"],cta:["ابدأ كمعلم",state.session?"#/tests/new":"#/signup?as=teacher","btn-primary"],img:"work",cap:"ورقة عمل درس سورة الانفطار"},parent:{k:3,h:"تعرف أين وصل ابنك، دون أن تكون خبيرًا",p:"ترى ما تعلّمه ابنك ونتائجه وحفظه، وبعد كل اختبار معياري تعرف المجال الذي يحتاج مساعدتك.",pts:["الدرس والواجب ونتيجته أولًا بأول","أين يتميّز ابنك، وأين يحتاج مساعدتك","ماذا حفظ من القرآن هذا الأسبوع","اشتراك لصف ابنك أو لأكثر من صف"],cta:["سجّل وتابع أبناءك",state.session?"#/my":"#/signup?as=parent","btn-ghost"],img:"parent",cap:"تقرير الطالب، نموذج ببيانات افتراضية"},school:{k:4,h:"منهج كامل، ودليل جاهز للرقابة",p:"منهج الإمارات للصفوف 1–12 بمسارَيه. وثلاث مرات في العام يخبرك الاختبار المعياري أين يقف كل طالب.",pts:["حساب واحد للمواد الثلاث: الإسلامية والعربية والاجتماعيات","مساران: الناطقون بالعربية وغير الناطقين","اختبارات معيارية موحّدة مع التسميع","تقرير لكل فصل يقارنه بمتوسط المنصة"],cta:["اطلب عرضًا لمدرستك","#/demo","btn-primary"],img:"school",cap:"تقرير الفصل، نموذج ببيانات افتراضية",more:["تعرّف على حراء للمدارس","#/schools"]}}
 const HXC=[["#8EC8F2","#4F9BD8"],["#F7D37A","#E3A72F"],["#C9B8F2","#9A82DD"],["#F8B7A2","#E9826A"],["#93DCCB","#4DB59F"],["#F9D3B2","#EBA472"]]
 const HXI={doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',quiz:'<path d="M9 5H6v16h12V5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/>',game:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',finger:'<path d="M12 11v4M8 8a5 5 0 0 1 8 1v5a8 8 0 0 1-1 4M5 12a7 7 0 0 1 1-5M9 21a9 9 0 0 0 1-5v-4a2 2 0 0 1 4 0"/>',meal:'<path d="M3 13h18a9 9 0 0 1-18 0zM12 4v4M8 6v2M16 6v2"/>',kids:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/>',route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',badge:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',grow:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6"/>'}
@@ -12182,9 +12300,7 @@ document.querySelectorAll("#homeSubj button").forEach(b=>b.addEventListener("cli
 loadLadder("islamic")
 try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("rv-in")
 io.unobserve(e.target)}}),{threshold:.12})
-document.querySelectorAll("#main .vp-card, #main .steps3 li, #main .stats4 > div, #main .why4 > div").forEach((el,i)=>{el.classList.add("rv")
-el.style.transitionDelay=i%4*70+"ms"
-io.observe(el)})}}catch(e){}}const VOICE_PHOTO="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/voices/"
+void io}}catch(e){}}const VOICE_PHOTO="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/voices/"
 const okVoicePhoto=u=>!!u&&u.startsWith(VOICE_PHOTO)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(VOICE_PHOTO.length))
 const VX_MARK='<svg class="vx-mark" viewBox="0 0 64 58" aria-hidden="true"><path d="M0 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H0z"/><path d="M36 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H36z"/></svg>'
 function loadVoices(secId){sb.from("site_voices").select("body,name,role,featured,photo_url").eq("visible",true).order("featured",{ascending:false}).order("sort").limit(8).then(({data})=>{data=(data||[]).filter(v=>!/^(أ\.\s*)?أبو\s?بكر/.test((v.name||"").trim()))
@@ -12388,7 +12504,7 @@ const subject=subjOf(params)
 state.pageSubject=subject
 setTheme()
 if(subject==="igcse")return pageIgcse()
-h(`<section class="page-head"><div class="wrap" style="padding-bottom:34px">\n        <div class="crumbs"><a href="#/">الرئيسية</a></div>\n        <h1>${SUBJECTS[subject].name}</h1>\n        <p class="muted">اختر المادة، ثم الصف، ثم المسار: الناطقون بالعربية أو غير الناطقين.</p>\n        ${subjectSeg(subject,k=>"#/grades?subject="+k)}\n      </div></section>\n      <section class="section gs-sec"><div class="wrap"><div class="gs-box" role="search">\n        <svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>\n        <input id="gsIn" type="search" autocomplete="off" placeholder="${LANG==="en"?"Find any lesson: wudu, Surat Al-Fil, honesty…":"ابحث عن أي درس: الوضوء، سورة الفيل، الصدق…"}" aria-label="${LANG==="en"?"Search lessons":"ابحث عن درس"}">\n      </div><div id="gsOut" class="gs-out" aria-live="polite"></div></div></section>\n      ${subject!=="arabic"?"":`<section class="section"><div class="wrap ar-quals">${[["","#/arq/igcse","International GCSE Arabic","4AA1",'للطلاب الناطقين بالعربية في الصفين 9 و10. قراءة وتلخيص وقواعد وكتابة، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">9–1</bdi>.'],["","#/arq/gcse","GCSE Arabic","1AA0","لمن يتعلّم العربية لغةً أجنبية في الصفين 9 و10: استماع وقراءة وكتابة ومحادثة، مع امتحانات تجريبية كاملة."],["","#/arq/alevel","A Level Arabic","9AA0",'للصفين 11 و12: ترجمة وقراءة ومقال أدبي وبحث، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">A*–E</bdi>.']].map(q=>`<a class="ig-promo" href="${q[1]}"><div><b dir="ltr">${q[2]} <small class="ar-q-code">Pearson Edexcel ${q[3]}</small></b><small>${q[4]}</small></div><span class="btn btn-dawn btn-small">افتح</span></a>`).join("")}</div></section>`}\n      ${subject!=="islamic"?"":`<section class="section"><div class="wrap"><a class="ig-promo" href="#/igcse" dir="ltr"><div><b>IGCSE Islamic Studies, in English</b><small>Every topic of Pearson Edexcel 4IS1 with its slides, worksheets and set passages. Mock papers are marked the moment your students finish.</small></div><span class="btn btn-dawn btn-small">Open</span></a></div></section>`}\n      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>\n      <section class="section sj-how"><div class="wrap">\n        <div class="section-head"><h2>كل درس في ثلاث خطوات</h2><p>هكذا يسير الطالب في كل درس من دروس ${SUBJECTS[subject].name}.</p></div>\n        <ol class="sj-steps">\n          <li class="k1"><span>1</span><b>أتعلّم</b><p>الشرائح، ونص الكتاب، والفيديو.</p></li>\n          <li class="k2"><span>2</span><b>أتدرّب</b><p>البطاقات التعليمية، وأوراق العمل، والألعاب.</p></li>\n          <li class="k3"><span>3</span><b>أتحقّق</b><p>بطاقة الخروج، وأسئلة تقول له أين وصل.</p></li>\n        </ol>\n      </div></section>\n      <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta">\n        <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>\n        <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n      </div></div></section>`)
+h(`<section class="page-head"><div class="wrap" style="padding-bottom:34px">\n        <div class="crumbs"><a href="#/">الرئيسية</a></div>\n        <h1>${SUBJECTS[subject].name}</h1>\n        <p class="muted">اختر المادة، ثم الصف، ثم المسار: الناطقون بالعربية أو غير الناطقين.</p>\n        ${subjectSeg(subject,k=>"#/grades?subject="+k)}\n      </div></section>\n      <section class="section gs-sec"><div class="wrap"><div class="gs-box" role="search">\n        <svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>\n        <input id="gsIn" type="search" autocomplete="off" placeholder="${LANG==="en"?"Find any lesson: wudu, Surat Al-Fil, honesty…":"ابحث عن أي درس: الوضوء، سورة الفيل، الصدق…"}" aria-label="${LANG==="en"?"Search lessons":"ابحث عن درس"}">\n      </div><div id="gsOut" class="gs-out" aria-live="polite"></div></div></section>\n      ${subject!=="arabic"?"":`<section class="section"><div class="wrap ar-quals">${[["","#/arq/igcse","International GCSE Arabic","4AA1",'للطلاب الناطقين بالعربية في الصفين 9 و10. قراءة وتلخيص وقواعد وكتابة، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">9–1</bdi>.'],["","#/arq/gcse","GCSE Arabic","1AA0","لمن يتعلّم العربية لغةً أجنبية في الصفين 9 و10: استماع وقراءة وكتابة ومحادثة، مع امتحانات تجريبية كاملة."],["","#/arq/alevel","A Level Arabic","9AA0",'للصفين 11 و12: ترجمة وقراءة ومقال أدبي وبحث، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">A*–E</bdi>.']].map(q=>`<a class="ig-promo" href="${q[1]}"><div><b dir="ltr">${q[2]} <small class="ar-q-code">Pearson Edexcel ${q[3]}</small></b><small>${q[4]}</small></div><span class="btn btn-dawn btn-small">افتح</span></a>`).join("")}</div></section>`}\n      ${subject!=="islamic"?"":`<section class="section"><div class="wrap"><a class="ig-promo" href="#/igcse" dir="ltr"><div><b>IGCSE Islamic Studies, in English</b><small>Every topic of Pearson Edexcel 4IS1 with its slides, worksheets and set passages. Mock papers are marked the moment your students finish.</small></div><span class="btn btn-dawn btn-small">Open</span></a></div></section>`}\n      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>\n      <section class="section sj-how"><div class="wrap">\n        <div class="section-head"><h2>كل درس في ثلاث خطوات</h2><p>هكذا يسير الطالب في كل درس من دروس ${SUBJECTS[subject].name}.</p></div>\n        <ol class="sj-steps">\n          <li class="k1"><span>1</span><b>أتعلّم</b><p>الشرائح، ونص الكتاب، والفيديو.</p></li>\n          <li class="k2"><span>2</span><b>أتدرّب</b><p>البطاقات التعليمية، وأوراق العمل، والألعاب.</p></li>\n          <li class="k3"><span>3</span><b>أتحقّق</b><p>بطاقة الخروج، وأسئلة تقول له أين وصل.</p></li>\n        </ol>\n      </div></section>\n      <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta hx-cta-duo">\n        <div class="hx-duo" aria-hidden="true"><img src="art/salem/pose-welcome.webp" alt="" width="370" height="595" loading="lazy"><img src="art/salama/pose-welcome.webp" alt="" width="363" height="556" loading="lazy"></div>\n        <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>\n        <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n      </div></div></section>`)
 gradeSearch(SUBJECTS[subject].id)
 const ready=await readyYears(subject)
 document.getElementById("ladder").innerHTML=gradeLadder(ready,subject)}function gradeSearch(curSubj){const inp=document.getElementById("gsIn"),out=document.getElementById("gsOut")
@@ -12412,6 +12528,7 @@ tmr=setTimeout(run,250)}
 inp.onkeydown=e=>{if(e.key==="Enter"){const a=out.querySelector("a")
 if(a){e.preventDefault()
 location.hash=a.getAttribute("href")}}}}async function pageYear(year,params){setNav("grades")
+state.pageBand=ageBand(year)
 if(false){const g=state.myGrades[0]
 h(`<div class="wrap"><div class="form-card empty"><strong>${LANG==="en"?"This content is for another grade":"هذا المحتوى لصفٍّ آخر"}</strong>\n        ${LANG==="en"?"You can open the lessons of your own grade.":"تستطيع فتح دروس صفّك."}\n        <a class="btn btn-primary" style="margin-top:12px" href="#/year/${g}?track=${state.myTrack||"native"}">${LANG==="en"?"Go to my grade":"اذهب إلى دروس صفّي"} · Grade ${g}</a></div></div>`)
 return}const track=params.get("track")==="gcse"?"gcse":params.get("track")==="igcse"?"igcse":params.get("track")==="launch"?"launch":params.get("track")==="alevel"?"alevel":params.get("track")==="non_native"?"non_native":params.get("track")==="native"?"native":isStudent()&&state.myTrack||(LANG==="en"?"non_native":"native")
@@ -15002,6 +15119,7 @@ const subject=SUBJECT_BY_ID[u.subject_id]||"islamic"
 const NEWAR=subject==="arabic"||subject==="social"
 const nnEn=nn&&(subject!=="arabic"||(u.year_group||1)<=2)
 state.pageSubject=subject
+state.pageBand=ageBand(u.year_group)
 setTheme()
 const res=(l.lesson_resources||[]).sort((a,b)=>(a.part||0)-(b.part||0)||a.sort_order-b.sort_order)
 const acc=isSuper()||isEditor()?"ok":(await sb.rpc("lesson_access",{p_lesson:l.id})).data||"no_access"
@@ -23549,7 +23667,10 @@ THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
 for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
 new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}function setTheme(){const r=document.documentElement,k=state.pageSubject
 if(k&&SUBJECTS[k])r.dataset.subj=k
-else delete r.dataset.subj}function decoratePageHead(){setTheme()
+else delete r.dataset.subj
+if(state.pageBand)r.dataset.band=state.pageBand
+else delete r.dataset.band}function ageBand(g){g=+g||0
+return!g?"":g<=3?"k":g<=8?"m":"s"}function decoratePageHead(){setTheme()
 const ph=document.querySelector("#main .page-head")
 if(!ph)return
 const k=PH_ARTS[state.pageSubject]?state.pageSubject:"general"
@@ -28123,6 +28244,7 @@ const o=document.getElementById("mtOut")
 if(o)o.onclick=async()=>{await sb.auth.signOut()
 await loadProfile()
 route()}}async function route(){state.pageSubject=null
+state.pageBand=""
 setTheme()
 setTimeout(famBadge,400)
 setTimeout(()=>{sndControl()
