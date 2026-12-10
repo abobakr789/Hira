@@ -8991,6 +8991,8 @@ const BOOT_AUTH_ERROR=(/error_description=([^&]+)/.exec(BOOT_HASH)||/error_descr
 const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}})
 const main=document.getElementById("main")
 const state={session:null,profile:null,axes:[]}
+const fileBytes=async(f,type)=>new Blob([await f.arrayBuffer()],{type:type||f.type||""})
+const upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|could not be read/i.test(String(e&&e.name||"")+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز. احفظه من جديد ثم اختره.":String(e&&e.message||e)
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 const safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -9831,7 +9833,8 @@ if(!ext){st.textContent="⚠️ الصورة PNG أو JPG أو WebP فقط."
 return}if(f.size>2*1024*1024){st.textContent="⚠️ الصورة أكبر من 2 ميغا."
 return}st.textContent="⏳ جارٍ الرفع…"
 const name=`${l.code}/p${i+1}-${Date.now()}.${ext}`
-const{error}=await sb.storage.from("reader-images").upload(name,f,{contentType:f.type,upsert:false})
+let error
+try{({error}=await sb.storage.from("reader-images").upload(name,await fileBytes(f),{contentType:f.type,upsert:false}))}catch(e){error={message:upErr(e)}}inp.value=""
 if(error){st.textContent="⚠️ "+error.message
 return}collect()
 R.pages[i].img=name
@@ -9845,7 +9848,8 @@ if(!ext){st.textContent="⚠️ التسجيل MP3 أو M4A فقط."
 return}if(f.size>10*1024*1024){st.textContent="⚠️ التسجيل أكبر من 10 ميغا."
 return}st.textContent="⏳ جارٍ الرفع…"
 const name=`${l.code}-${key}-e${Date.now()}.${ext}`
-const up=await sb.storage.from("reader-audio").upload(name,f,{contentType:ext==="mp3"?"audio/mpeg":"audio/mp4",upsert:false})
+let up
+try{up=await sb.storage.from("reader-audio").upload(name,await fileBytes(f,ext==="mp3"?"audio/mpeg":"audio/mp4"),{contentType:ext==="mp3"?"audio/mpeg":"audio/mp4",upsert:false})}catch(e){up={error:{message:upErr(e)}}}inp.value=""
 if(up.error){st.textContent="⚠️ "+up.error.message
 return}const{error}=await sb.rpc("reader_audio_set",{p_lesson:l.id,p_key:key,p_file:name})
 if(error){st.textContent="⚠️ "+errText(error.message)
@@ -15802,8 +15806,8 @@ play(b.dataset.k,b)})
 box.querySelectorAll("[data-up]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0]
 if(!f)return
 const ext=/\.m4a$/i.test(f.name)?"m4a":"mp3",key=inp.dataset.up,name=`phonics/${key}-e${Date.now()}.${ext}`
-const up=await sb.storage.from("reader-audio").upload(name,f,{contentType:ext==="mp3"?"audio/mpeg":"audio/mp4",upsert:false})
-if(up.error){toast("تعذّر الرفع: "+up.error.message)
+let up
+try{up=await sb.storage.from("reader-audio").upload(name,await fileBytes(f,ext==="mp3"?"audio/mpeg":"audio/mp4"),{contentType:ext==="mp3"?"audio/mpeg":"audio/mp4",upsert:false})}catch(e){up={error:{message:upErr(e)}}}if(up.error){toast("تعذّر الرفع: "+up.error.message)
 return}const r=await sb.from("phonics_audio").upsert({key,path:name,updated_at:(new Date).toISOString()})
 if(r.error){toast("تعذّر الحفظ: "+r.error.message)
 return}A[key]=name
@@ -18716,7 +18720,7 @@ if(document.getElementById("rk").dataset.touched){m.kind=document.getElementById
 if(m.kind!=="slides")m.aud=null}const aud=audSel==="auto"?m.aud||(m.kind==="slides"?"teacher":"student"):audSel
 const safe=f.name.toLowerCase().replace(/[^a-z0-9.\-_]/g,"-").replace(/-+/g,"-")
 const path=`${current}/${Date.now()}-${k}-${safe}`
-const up=await sb.storage.from(FILE_BUCKET).upload(path,f,{contentType:f.type||undefined,upsert:false})
+const up=await sb.storage.from(FILE_BUCKET).upload(path,await fileBytes(f),{contentType:f.type||undefined,upsert:false})
 if(up.error){rerr.textContent=`تعذّر رفع ${f.name}: ${up.error.message}`
 continue}const ins=await sb.from("lesson_resources").insert({lesson_id:current,kind:m.kind,part:part?Number(part):null,title_ar:m.title,url:null,storage_path:path,audience:aud,is_public:aud!=="teacher"&&document.getElementById("rpub").checked,sort_order:k})
 if(ins.error){rerr.textContent=`تعذّر حفظ ${f.name}: ${ins.error.message}`
@@ -18739,7 +18743,7 @@ btn.disabled=true
 btn.textContent="جارٍ الرفع…"
 const safe=file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g,"-").replace(/-+/g,"-")
 storage_path=`${current}/${Date.now()}-${safe}`
-const up=await sb.storage.from(FILE_BUCKET).upload(storage_path,file,{contentType:file.type||undefined,upsert:false})
+const up=await sb.storage.from(FILE_BUCKET).upload(storage_path,await fileBytes(file),{contentType:file.type||undefined,upsert:false})
 btn.disabled=false
 btn.textContent="حفظ المادة"
 if(up.error){rerr.textContent="تعذّر رفع الملف: "+up.error.message
@@ -20628,7 +20632,7 @@ return}if(file&&file.size>52428800){toast("الحد الأعلى 50 ميغابا
 return}efAdd.disabled=true
 let storage_path=null
 if(file){storage_path=`${c.id}/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g,"-")}`
-const up=await sb.storage.from("competition-files").upload(storage_path,file,{contentType:file.type||undefined})
+const up=await sb.storage.from("competition-files").upload(storage_path,await fileBytes(file),{contentType:file.type||undefined})
 if(up.error){toast("تعذّر الرفع: "+up.error.message)
 efAdd.disabled=false
 return}}const tr=document.getElementById("efTrack")
