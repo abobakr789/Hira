@@ -4575,7 +4575,7 @@ body, button, input, select, textarea { font-family: var(--font-ui); }
 .rd-done h2{font-family:var(--rd-head,serif);font-size:clamp(1.6rem,4vw,2.3rem);color:#0F6E72;margin:6px 0 2px}
 .rd-done-t{font-family:var(--rd-text,serif);font-size:1.25rem;color:#102A4C;margin:0 0 12px}
 .rd-done-s{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
-.rd-done-s span{background:#F3FAFA;border:1px solid #CDEBEC;border-radius:99px;padding:6px 14px;font-size:1rem}
+.rd-done-s>span{background:#F3FAFA;border:1px solid #CDEBEC;border-radius:99px;padding:6px 14px;font-size:1rem}
 .rd-conf{position:absolute;inset:0;pointer-events:none}
 .rd-conf i{position:absolute;top:-30px;left:var(--x);font-style:normal;font-size:1.5rem;animation:rdFall 2.6s ease-in var(--d) 1 forwards;opacity:0}
 @keyframes rdFall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(420px) rotate(220deg)}}
@@ -29252,7 +29252,7 @@ const RE=new RegExp("("+keys.map(esc).join("|")+")\\uFE0F?|"+EMO,"gu")
 const TEST=new RegExp("[\\u{1F1E6}-\\u{1F1FF}\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{231A}\\u{231B}\\u{23E9}-\\u{23FA}\\u{25B6}\\u{2605}]","u")
 const DOTS={"🔴":"#D64545","🟠":"#E8892B","🟡":"#E8B923","🟢":"#2E9E5B","🔵":"#2F6FD6","🟣":"#7A4FC2","⚪":"#D9DEE3","⚫":"#333","🟥":"#D64545","🟧":"#E8892B","🟨":"#E8B923","🟩":"#2E9E5B","🟦":"#2F6FD6"}
 const KEEP=new Set(["✓","✗","✕","☐","☑","✔","☆","✦","★"])
-const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .fc-card, .g-opt, .g-chip, .g-sentence, .em-keep, .rd-page, .rd-cv-art, .emoji-pick, .lv-podium, .race-list, .lv-board"
+const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .fc-card, .g-opt, .g-chip, .g-sentence, .em-keep, .rd-page .rd-art, .rd-page .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .emoji-pick, .lv-podium, .race-list, .lv-board"
 const svg=k=>`<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`
 const fixText=(t,pr)=>{const v=t.nodeValue
 if(!v||!TEST.test(v))return
