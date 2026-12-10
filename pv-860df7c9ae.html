@@ -6860,7 +6860,7 @@ html.v2 .v2-sh { text-align: center; margin: 0 0 18px; }
 html.v2 .v2-sh h2 { margin: 6px 0 0; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 html.v2 .v2-sgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 html.v2 .v2-sc { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); padding: 14px 10px 16px; border-radius: var(--v2-r-panel); transition: background .15s; }
-html.v2 .v2-sc:hover { background: var(--stone); }
+@media (hover: hover) { html.v2 .v2-sc:hover { background: var(--stone); } }
 html.v2 .v2-sc:focus-visible { outline: 3px solid var(--v2-turq); outline-offset: 2px; }
 html.v2 .v2-sc .v2-sd { width: min(210px, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--v2-sc, var(--line)); margin-bottom: 8px; }
 html.v2 .v2-sc .v2-sd img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -29183,23 +29183,14 @@ const a=ART[key]||ART.islamic,en=LANG==="en"
 const cr=w.querySelector(".crumbs"),seg=w.querySelector(".seg"),p=w.querySelector("p.muted")
 const txt=document.createElement("div")
 txt.className="v2-hero-txt"
-txt.innerHTML=`<span class="v2-eyebrow">${T2("مادة من مواد حراء","A Hiraa subject")}</span>`
 txt.appendChild(h1)
-const lead=document.createElement("p")
-lead.className="v2-lead"
-lead.textContent=(LEAD[key]||LEAD.islamic)[en?1:0]
-txt.appendChild(lead)
-const facts=document.createElement("ul")
-facts.className="v2-facts"
-facts.setAttribute("aria-label",T2("حقائق المادة","Subject facts"))
-txt.appendChild(facts)
 if(seg)txt.appendChild(seg)
 if(p)p.remove()
 const art=document.createElement("div")
 art.className="v2-art"
 art.setAttribute("aria-hidden","true")
 art.classList.add("v2-round")
-art.innerHTML=`<div class="v2-disc"><img src="art/subjects/${key}.webp" alt="" loading="eager"></div><span class="v2-tag">${a.tag[en?1:0]}</span>`
+art.innerHTML=`<div class="v2-disc"><img src="art/subjects/${key}.webp" alt="" loading="eager"></div>`
 const im=art.querySelector("img")
 im.onerror=()=>{im.onerror=null
 im.src=a.scene
@@ -29222,17 +29213,7 @@ box.innerHTML=`<div class="wrap"><h2>${T2("الشهادات الدولية","Int
 quals.forEach(s=>{const inner=s.querySelector(".wrap")
 if(inner)[...inner.childNodes].forEach(n=>box.firstChild.appendChild(n))
 s.remove()})
-ladderSec.after(box)}try{const f=await subjectFacts(key)
-if(!f)return
-const li=[]
-const all=[...new Set([...f.native,...f.nn])].sort((x,y)=>x-y)
-if(all.length)li.push(T2(`<b>${all.length}</b> صفًّا (${range(all)})`,`<b>${all.length}</b> grades (${range(all)})`))
-if(f.native.length&&f.nn.length)li.push(T2(`الناطقون بالعربية <b>${range(f.native)}</b> · غير الناطقين <b>${range(f.nn)}</b>`,`Arabic speakers <b>${range(f.native)}</b> · non-Arabic speakers <b>${range(f.nn)}</b>`))
-else if(f.native.length)li.push(T2("للناطقين بالعربية","For Arabic speakers"))
-else if(f.nn.length)li.push(T2("لغير الناطقين بالعربية","For non-Arabic speakers"))
-li.push(T2("ثلاثة فصول دراسية","Three terms"))
-if(f.lessons)li.push(T2(`<b>${f.lessons.toLocaleString("ar-AE")}</b> درسًا`,`<b>${f.lessons.toLocaleString("en-GB")}</b> lessons`))
-facts.innerHTML=li.map(x=>`<li>${x}</li>`).join("")}catch(e){}resumeCard(txt,key)}async function resumeCard(where,key){if(!state.session||!isStudent()||state.viewAs)return
+ladderSec.after(box)}resumeCard(txt,key)}async function resumeCard(where,key){if(!state.session||!isStudent()||state.viewAs)return
 const prefix={islamic:/^Y\d/,arabic:/^AR-/,social:/^SS-/,sanaa:/^SN-/,igcse:/^IG-/}[key]
 const{data}=await sb.from("lesson_views").select("last_seen, lessons(code, title_ar, title_en)").eq("student_id",state.session.user.id).order("last_seen",{ascending:false}).limit(20)
 const v=(data||[]).find(r=>r.lessons&&(!prefix||prefix.test(r.lessons.code)))
@@ -29460,13 +29441,8 @@ if(!facts||main.querySelector(".v2-subjects"))return
 const keys=["islamic","arabic","social","sanaa"],en=LANG==="en"
 const sec=document.createElement("section")
 sec.className="section v2-subjects"
-sec.innerHTML=`<div class="wrap"><div class="v2-sh"><span class="v2-eyebrow">${T2("مواد حراء","Hiraa subjects")}</span><h2>${T2("اختر مادتك","Choose your subject")}</h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/grades?subject=${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SUBJECTS[k].en:SUBJECTS[k].name)}</b><small data-f="${k}"></small></a>`).join("")}</div></div>`
-facts.after(sec)
-for(const k of keys){try{const f=await subjectFacts(k)
-const el=sec.querySelector(`[data-f="${k}"]`)
-if(!f||!el)continue
-const all=[...new Set([...f.native,...f.nn])].sort((x,y)=>x-y)
-el.innerHTML=T2(`الصفوف ${range(all)}${f.lessons?` · ${f.lessons.toLocaleString("ar-AE")} درسًا`:""}`,`Grades ${range(all)}${f.lessons?` · ${f.lessons.toLocaleString("en-GB")} lessons`:""}`)}catch(e){}}}function run(){const hsh=location.hash||"#/"
+sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2>${T2("اختر مادتك","Choose your subject")}</h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/grades?subject=${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SUBJECTS[k].en:SUBJECTS[k].name)}</b></a>`).join("")}</div></div>`
+facts.after(sec)}function run(){const hsh=location.hash||"#/"
 try{if(/^#\/grades/.test(hsh)){mark(["v2-subj"])
 subjectPage()}else if(/^#\/year\//.test(hsh)){mark(["v2-year"])
 yearPage()}else if(/^#\/lesson\//.test(hsh)){mark(["v2-lesson"])
