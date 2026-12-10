@@ -3489,7 +3489,38 @@ var dlg=function(){D.querySelectorAll(".hb-pop,#hbClassOv,#hbResP").forEach(func
 var h=p.querySelector(".hb-h,.ct-h")
 p.setAttribute("aria-label",h?h.textContent.trim().slice(0,60):T("لوحة","Panel"))}})}
 dlg()
-setTimeout(dlg,1500)})()
+setTimeout(dlg,1500)})();(function(){if(!W.matchMedia)return
+var mq=W.matchMedia("(max-width: 760px) and (orientation: portrait)"),on=false
+var css=D.createElement("style")
+css.id="hb-port-css"
+css.textContent=["html.hb-port #wrap{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}","html.hb-port #stage{position:static!important;transform:none!important;width:auto!important;height:auto!important;padding:12px 0 24px}","html.hb-port #stage>.sl{position:relative!important;inset:auto!important;opacity:1!important;pointer-events:auto!important;transform:none!important;transition:none!important;zoom:var(--hb-portk,.2);margin:0 auto 70px;border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.35)}","html.hb-port [data-build-in].hid{opacity:1!important;transform:none!important}","html.hb-port .nav,html.hb-port #tb.hb .hb-r2,html.hb-port #hbInk,html.hb-port #hbLaser,html.hb-port #hbLSpot{display:none!important}","html.hb-port #tb.hb .hb-r1{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none}","html.hb-port #tb.hb .hb-r1::-webkit-scrollbar{display:none}"].join("")
+D.head.appendChild(css)
+var k=function(){D.documentElement.style.setProperty("--hb-portk",String(Math.max(.1,(innerWidth-16)/1920)))}
+var near=function(){var top=wrap.getBoundingClientRect().top,best=0,bd=1e9
+SL.forEach(function(sl,i){var d=Math.abs(sl.getBoundingClientRect().top-top-12)
+if(d<bd){bd=d
+best=i}})
+return best}
+var enter=function(){var at=readCur()
+on=true
+k()
+D.documentElement.classList.add("hb-port")
+requestAnimationFrame(function(){fit()
+var sl=SL[at]
+if(sl)wrap.scrollTop=sl.offsetTop-12})}
+var leave=function(){var at=near()
+on=false
+D.documentElement.classList.remove("hb-port")
+wrap.scrollTop=0
+go(at)
+requestAnimationFrame(fit)}
+var sync=function(){if(mq.matches&&!on)enter()
+else if(!mq.matches&&on)leave()
+else if(on)k()}
+if(mq.addEventListener)mq.addEventListener("change",sync)
+else if(mq.addListener)mq.addListener(sync)
+W.addEventListener("resize",sync)
+setTimeout(sync,60)})()
 W.addEventListener("resize",function(){requestAnimationFrame(fit)})
 setTimeout(fit,30)
 onSlide()
