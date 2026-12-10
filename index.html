@@ -8992,7 +8992,7 @@ const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{per
 const main=document.getElementById("main")
 const state={session:null,profile:null,axes:[]}
 const fileBytes=async(f,type)=>new Blob([await f.arrayBuffer()],{type:type||f.type||""})
-const upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|could not be read/i.test(String(e&&e.name||"")+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز. احفظه من جديد ثم اختره.":String(e&&e.message||e)
+const upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 const safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
