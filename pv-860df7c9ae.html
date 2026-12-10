@@ -5638,6 +5638,12 @@ a .hi-kitab{vertical-align:middle}
 }
 
 
+@media (max-width:760px){
+  .va-bar:not(.open) .va-tog{width:38px;height:38px;min-height:38px}
+  .va-bar:not(.open){opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6896,6 +6902,21 @@ html.v2.v2-subj #ladder .grade-tile.v2-off, html.v2.v2-subj #ladder .stage.v2-of
 
 
 html.v2.v2-trk-set .page-head .seg[aria-label="المسار"]{display:none!important}
+
+
+html.v2 .v2-trk-h span { font-size: .8em; color: var(--muted); font-weight: 600; }
+html.v2 .v2-trk-c i { font-style: normal; font-family: var(--v2-func); font-size: .85rem; font-weight: 700; color: var(--hira, #0A7E86); }
+@media (max-width: 640px) {
+  html.v2 .v2-trk-g { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html.v2 .v2-trk-c { padding: 16px 8px; border-radius: 16px; gap: 4px; }
+  html.v2 .v2-trk-c b { font-size: 1.05rem; line-height: 1.35; }
+  html.v2 .v2-trk-c span { font-size: .8rem; line-height: 1.4; }
+  html.v2 .v2-trk-h { font-size: 1.2rem; }
+  
+  html.v2.v2-subj .page-head .seg > a, html.v2.v2-subj .page-head .seg > button { padding: 6px 6px !important; font-size: .92rem; }
+  html.v2.v2-subj .page-head .seg { gap: 2px; }
+}
+html.v2 .v2-trk-h span { display: block; margin-top: 2px; }
 
 </style>
 </head>
@@ -13324,7 +13345,7 @@ const subject=subjOf(params)
 state.pageSubject=subject
 setTheme()
 if(subject==="igcse")return pageIgcse()
-h(`<section class="page-head"><div class="wrap" style="padding-bottom:34px">\n        <div class="crumbs"><a href="#/">الرئيسية</a></div>\n        <h1>${SUBJECTS[subject].name}</h1>\n        <p class="muted">اختر المادة، ثم الصف، ثم المسار: الناطقون بالعربية أو غير الناطقين.</p>\n        ${subjectSeg(subject,k=>"#/grades?subject="+k)}\n      </div></section>\n      <section class="section gs-sec"><div class="wrap"><div class="gs-box" role="search">\n        <svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>\n        <input id="gsIn" type="search" autocomplete="off" placeholder="${LANG==="en"?"Find any lesson: wudu, Surat Al-Fil, honesty…":"ابحث عن أي درس: الوضوء، سورة الفيل، الصدق…"}" aria-label="${LANG==="en"?"Search lessons":"ابحث عن درس"}">\n      </div><div id="gsOut" class="gs-out" aria-live="polite"></div></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>\n      ${subject!=="arabic"?"":`<section class="section"><div class="wrap ar-quals">${[["","#/arq/igcse","International GCSE Arabic","4AA1",'للطلاب الناطقين بالعربية في الصفين 9 و10. قراءة وتلخيص وقواعد وكتابة، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">9–1</bdi>.'],["","#/arq/gcse","GCSE Arabic","1AA0","لمن يتعلّم العربية لغةً أجنبية في الصفين 9 و10: استماع وقراءة وكتابة ومحادثة، مع امتحانات تجريبية كاملة."],["","#/arq/alevel","A Level Arabic","9AA0",'للصفين 11 و12: ترجمة وقراءة ومقال أدبي وبحث، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">A*–E</bdi>.']].map(q=>`<a class="ig-promo" href="${q[1]}"><div><b dir="ltr">${q[2]} <small class="ar-q-code">Pearson Edexcel ${q[3]}</small></b><small>${q[4]}</small></div><span class="btn btn-dawn btn-small">افتح</span></a>`).join("")}<a class="ig-promo" href="#/abjad"><div><b>أبجد <small class="ar-q-code">برنامج الانطلاقة</small></b><small>برنامج مستقلّ للمبتدئين في العربية من 11 إلى 15 سنة: 24 درسًا في 8 وحدات، يبدأ باختبار تحديد المستوى، ثم ينتقل الطالب إلى مسار غير الناطقين في صفّه.</small></div><span class="btn btn-dawn btn-small">افتح</span></a></div></section>`}\n      ${subject!=="islamic"?"":`<section class="section"><div class="wrap"><a class="ig-promo" href="#/igcse" dir="ltr"><div><b>IGCSE Islamic Studies, in English</b><small>Every topic of Pearson Edexcel 4IS1 with its slides, worksheets and set passages. Mock papers are marked the moment your students finish.</small></div><span class="btn btn-dawn btn-small">Open</span></a></div></section>`}\n      <section class="section sj-how"><div class="wrap">\n        <div class="section-head"><h2>كل درس في ثلاث خطوات</h2><p>هكذا يسير الطالب في كل درس من دروس ${SUBJECTS[subject].name}.</p></div>\n        <ol class="sj-steps">\n          <li class="k1"><span>1</span><b>أتعلّم</b><p>الشرائح، ونص الكتاب، والفيديو.</p></li>\n          <li class="k2"><span>2</span><b>أتدرّب</b><p>البطاقات التعليمية، وأوراق العمل، والألعاب.</p></li>\n          <li class="k3"><span>3</span><b>أتحقّق</b><p>بطاقة الخروج، وأسئلة تقول له أين وصل.</p></li>\n        </ol>\n      </div></section>\n      <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta hx-cta-duo">\n        <div class="hx-duo" aria-hidden="true"><img src="art/salem/pose-welcome.webp" alt="" width="370" height="595" loading="lazy"><img src="art/salama/pose-welcome.webp" alt="" width="363" height="556" loading="lazy"></div>\n        <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>\n        <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n      </div></div></section>`)
+h(`<section class="page-head"><div class="wrap" style="padding-bottom:34px">\n        <div class="crumbs"><a href="#/">الرئيسية</a></div>\n        <h1>${SUBJECTS[subject].name}</h1>\n        <p class="muted">اختر المادة، ثم الصف، ثم المسار: الناطقون بالعربية أو غير الناطقين.</p>\n        ${subjectSeg(subject,k=>"#/grades?subject="+k)}\n      </div></section>\n      <section class="section gs-sec"><div class="wrap"><div class="gs-box" role="search">\n        <svg class="gs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>\n        <input id="gsIn" type="search" autocomplete="off" placeholder="${LANG==="en"?"Find a lesson: wudu, Al-Fil…":"ابحث عن درس: الوضوء، سورة الفيل"}" aria-label="${LANG==="en"?"Search lessons":"ابحث عن درس"}">\n      </div><div id="gsOut" class="gs-out" aria-live="polite"></div></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap" id="ladder"><div class="loading">جارٍ التحميل…</div></div></section>\n      ${subject!=="arabic"?"":`<section class="section"><div class="wrap ar-quals">${[["","#/arq/igcse","International GCSE Arabic","4AA1",'للطلاب الناطقين بالعربية في الصفين 9 و10. قراءة وتلخيص وقواعد وكتابة، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">9–1</bdi>.'],["","#/arq/gcse","GCSE Arabic","1AA0","لمن يتعلّم العربية لغةً أجنبية في الصفين 9 و10: استماع وقراءة وكتابة ومحادثة، مع امتحانات تجريبية كاملة."],["","#/arq/alevel","A Level Arabic","9AA0",'للصفين 11 و12: ترجمة وقراءة ومقال أدبي وبحث، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">A*–E</bdi>.']].map(q=>`<a class="ig-promo" href="${q[1]}"><div><b dir="ltr">${q[2]} <small class="ar-q-code">Pearson Edexcel ${q[3]}</small></b><small>${q[4]}</small></div><span class="btn btn-dawn btn-small">افتح</span></a>`).join("")}<a class="ig-promo" href="#/abjad"><div><b>أبجد <small class="ar-q-code">برنامج الانطلاقة</small></b><small>برنامج مستقلّ للمبتدئين في العربية من 11 إلى 15 سنة: 24 درسًا في 8 وحدات، يبدأ باختبار تحديد المستوى، ثم ينتقل الطالب إلى مسار غير الناطقين في صفّه.</small></div><span class="btn btn-dawn btn-small">افتح</span></a></div></section>`}\n      ${subject!=="islamic"?"":`<section class="section"><div class="wrap"><a class="ig-promo" href="#/igcse" dir="ltr"><div><b>IGCSE Islamic Studies, in English</b><small>Every topic of Pearson Edexcel 4IS1 with its slides, worksheets and set passages. Mock papers are marked the moment your students finish.</small></div><span class="btn btn-dawn btn-small">Open</span></a></div></section>`}\n      <section class="section sj-how"><div class="wrap">\n        <div class="section-head"><h2>كل درس في ثلاث خطوات</h2><p>هكذا يسير الطالب في كل درس من دروس ${SUBJECTS[subject].name}.</p></div>\n        <ol class="sj-steps">\n          <li class="k1"><span>1</span><b>أتعلّم</b><p>الشرائح، ونص الكتاب، والفيديو.</p></li>\n          <li class="k2"><span>2</span><b>أتدرّب</b><p>البطاقات التعليمية، وأوراق العمل، والألعاب.</p></li>\n          <li class="k3"><span>3</span><b>أتحقّق</b><p>بطاقة الخروج، وأسئلة تقول له أين وصل.</p></li>\n        </ol>\n      </div></section>\n      <section class="section hx-cta-sec" style="padding-top:0"><div class="wrap"><div class="hx-cta hx-cta-duo">\n        <div class="hx-duo" aria-hidden="true"><img src="art/salem/pose-welcome.webp" alt="" width="370" height="595" loading="lazy"><img src="art/salama/pose-welcome.webp" alt="" width="363" height="556" loading="lazy"></div>\n        <div><h2>جرّب حراء مجانًا</h2><p>أنشئ حسابًا واختر صفك: يُفتح لك أول درس فيه كاملًا بشرائحه وأوراقه وألعابه، ولأدوات العربية في البيت تجربة 14 يومًا، بلا بطاقة دفع.</p></div>\n        <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n      </div></div></section>`)
 gradeSearch(SUBJECTS[subject].id)
 const ready=await readyYears(subject)
 document.getElementById("ladder").innerHTML=gradeLadder(ready,subject)}function gradeSearch(curSubj){const inp=document.getElementById("gsIn"),out=document.getElementById("gsOut")
@@ -29241,7 +29262,9 @@ quals.forEach(s=>{const inner=s.querySelector(".wrap")
 if(inner)[...inner.childNodes].forEach(n=>box.firstChild.appendChild(n))
 s.remove()})
 ladderSec.after(box)}resumeCard(txt,key)
-trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
+{const gs=main.querySelector(".gs-sec"),q2=main.querySelector(".v2-quals")
+const after=q2||ladderSec
+if(gs&&after&&after.parentNode)after.after(gs)}trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
 let f=null
 try{f=await subjectFacts(key)}catch(e){}if(!f||!f.native.length||!f.nn.length)return
 const LS="hira-track-"+key,NAME={native:T2("الناطقون بالعربية","Arabic speakers"),non_native:T2("غير الناطقين بالعربية","Non-Arabic speakers")}
@@ -29252,8 +29275,8 @@ const go=t=>{try{localStorage.setItem(LS,t)}catch(e){}location.hash="#/grades?su
 const quals=main.querySelector(".v2-quals")
 if(!tr){const ch=document.createElement("section")
 ch.className="section v2-trk"
-ch.innerHTML=`<div class="wrap"><h2 class="v2-trk-h">${T2("اختر مسارك","Choose your track")}</h2><div class="v2-trk-g">${["native","non_native"].map(t=>{const g=t==="native"?f.native:f.nn
-return`<button type="button" class="v2-trk-c" data-t="${t}"><b>${NAME[t]}</b><span>${g.length>1?T2(`من الصف ${g[0]} إلى الصف ${g[g.length-1]}`,`Grades ${g[0]} to ${g[g.length-1]}`):T2(`الصف ${g[0]}`,`Grade ${g[0]}`)}</span></button>`}).join("")}</div></div>`
+const WHO={native:[T2("لمن لغته الأولى العربية","First language Arabic"),"Arabic speakers"],non_native:[T2("لمن لغته الأولى غير العربية","First language not Arabic"),"Non-Arabic speakers"]}
+ch.innerHTML=`<div class="wrap"><h2 class="v2-trk-h">${T2("اختر مسارك","Choose your track")} ${LANG==="en"?"":`<span dir="ltr" lang="en">Choose your track</span>`}</h2><div class="v2-trk-g">${["native","non_native"].map(t=>`<button type="button" class="v2-trk-c" data-t="${t}"><b>${NAME[t]}</b>${LANG==="en"?"":`<i dir="ltr" lang="en">${WHO[t][1]}</i>`}<span>${WHO[t][0]}</span></button>`).join("")}</div></div>`
 ch.querySelectorAll(".v2-trk-c").forEach(b=>b.onclick=()=>go(b.dataset.t))
 ladderSec.classList.add("v2-off")
 if(quals)quals.classList.add("v2-off")
