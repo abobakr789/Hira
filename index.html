@@ -27,7 +27,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="art/brand/hiraa-favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap"></noscript>
   <style>
 :root {
   --paper: #FFFFFF;
@@ -106,6 +107,8 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .muted { color: var(--muted); }
 .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
 main#main:focus, main#main:focus-visible { outline: none; }
+
+main#main { min-height: 100vh; min-height: 100svh; }
 .skip { position: absolute; inset-inline-start: -999px; }
 .skip:focus { inset-inline-start: 12px; top: 12px; z-index: 50; background: var(--paper); padding: 8px 14px; }
 
