@@ -6574,6 +6574,350 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
 .wsq-read .rd-b.go{flex:2;background:#C4943A;color:#fff}.wsq-read .rd-b:disabled{opacity:.35}
 .wsq-read .rd-sl{font-size:1.1rem;font-family:var(--font-text)}
 
+
+
+
+html.v2 {
+  --v2-navy: #102A4C; --v2-turq: #0FA4AF; --v2-turq-ink: #03262B; --v2-petrol: #0B7A75;
+  --v2-c1: #D9822B; --v2-c2: #2F7FD0; --v2-c3: #6A55C8;           
+  --v2-learn-bg: #E3F5F6; --v2-learn: #0B6F78;                     
+  --v2-prac-bg: #FFF3D6; --v2-prac: #8A5A00;
+  --v2-chk-bg: #E4F4EA; --v2-chk: #1E7A46;
+  --v2-func: "ThmanyahSans", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --v2-r-card: 12px; --v2-r-panel: 16px; --v2-line: var(--line);
+}
+
+
+html.v2 .v2-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--v2-r-card); }
+html.v2 .v2-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--v2-func); font-size: .85rem; font-weight: 600; color: var(--hira); }
+html.v2 .v2-eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--hira); }
+html.v2 .v2-kpi small { display: block; color: var(--muted); font-size: .85rem; font-family: var(--v2-func); }
+html.v2 .v2-kpi b { display: block; font-family: var(--font-brand); font-size: 2rem; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+html.v2 .v2-kpi .v2-none { font-size: 1rem; color: var(--muted); font-family: var(--v2-func); font-weight: 500; }
+html.v2 .v2-info { margin-top: 6px; font-size: .78rem; color: var(--muted); font-family: var(--v2-func); }
+html.v2 .v2-info summary { cursor: pointer; list-style: none; display: inline-flex; gap: 4px; align-items: center; color: var(--hira); }
+html.v2 .v2-info summary::-webkit-details-marker { display: none; }
+html.v2 .v2-info p { margin: 4px 0 0; line-height: 1.6; }
+html.v2 .v2-hide { display: none !important; }
+
+
+@media (min-width: 1280px) {
+  html.v2 .site-header .header-row { flex-wrap: nowrap !important; min-height: 66px; padding: 6px 0 !important; gap: 16px; }
+  html.v2 .site-header .brand-logo { height: 44px !important; }
+  html.v2 .site-header .main-nav { order: 0 !important; flex: 1 1 auto !important; flex-basis: auto !important; justify-content: center; gap: 2px; min-width: 0; }
+  html.v2 .site-header .main-nav a { font-family: var(--v2-func); font-size: .95rem; padding: 7px 12px; }
+  html.v2 .site-header #navMore .nav-more-btn { font-family: var(--v2-func); font-size: .95rem; }
+  html.v2 .site-header .header-row > .icon-btn:first-of-type { margin-inline-start: 0 !important; }
+  html.v2 .site-header .icon-btn { width: 36px; height: 36px; border-color: transparent; background: transparent; }
+  html.v2 .site-header .icon-btn:hover { background: var(--stone); }
+  html.v2 .site-header #searchBtn { position: relative; margin-inline-start: 8px; }
+  html.v2 .site-header #searchBtn::before { content: ""; position: absolute; inset-inline-start: -10px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  html.v2 .site-header .btn, html.v2 .site-header .auth-slot { font-family: var(--v2-func); }
+}
+
+
+@media (max-width: 640px) {
+  html.v2 .page-head .seg { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px; overflow: visible !important; width: 100%; border-radius: 14px; }
+  html.v2 .page-head .seg > a, html.v2 .page-head .seg > button { white-space: normal; text-align: center; justify-content: center; line-height: 1.35; padding: 9px 6px !important; font-size: .9rem; }
+}
+
+
+html.v2.v2-subj .page-head.ph-deco { background: none; border-bottom: 0; padding: 0; }
+html.v2.v2-subj .page-head.ph-deco .ph-art, html.v2.v2-subj .page-head::before { display: none !important; }
+html.v2.v2-subj .page-head::after { height: 3px !important; }
+html.v2.v2-subj .page-head.ph-deco > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: 40px; align-items: center; padding: 26px 0 30px !important; }
+html.v2 .v2-hero-txt { min-width: 0; }
+html.v2 .v2-hero-txt h1 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin: 6px 0 8px; color: var(--hira-deep); }
+html.v2 .v2-lead { font-size: 1.1rem; line-height: 1.8; color: var(--ink); max-width: 48ch; margin: 0 0 14px; }
+html.v2 .v2-facts { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 18px; padding: 0; list-style: none; font-family: var(--v2-func); font-size: .88rem; color: var(--ink); }
+html.v2 .v2-facts li { background: var(--hira-soft); border-radius: 6px; padding: 3px 10px; }
+html.v2 .v2-facts b { font-weight: 600; font-variant-numeric: lining-nums; }
+html.v2 .v2-crumbs { grid-column: 1 / -1; margin: 0 0 -24px; }
+html.v2 .v2-art { position: relative; height: 290px; }
+html.v2 .v2-art .v2-scene { position: absolute; inset: 0 0 0 16%; border-radius: var(--v2-r-panel); overflow: hidden; background: var(--hira-soft); border: 1px solid var(--line); }
+html.v2 .v2-art .v2-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.v2 .v2-art .v2-cut { position: absolute; left: 0; bottom: -6px; height: 84%; width: auto; filter: drop-shadow(0 6px 10px rgba(20, 32, 51, .12)); }
+html.v2 .v2-art .v2-tag { position: absolute; right: 12px; top: 12px; background: rgba(255, 255, 255, .95); border-radius: 6px; padding: 4px 10px; font-family: var(--v2-func); font-size: .8rem; color: var(--hira-deep); font-weight: 600; }
+html.v2 .v2-resume { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 16px; padding: 12px 16px; border-radius: var(--v2-r-card); background: var(--hira); color: var(--on-hira); }
+html.v2 .v2-resume small { opacity: .85; display: block; font-family: var(--v2-func); }
+html.v2 .v2-resume b { font-family: var(--font-brand); font-size: 1.1rem; }
+html.v2 .v2-resume .btn { background: var(--v2-turq) !important; color: var(--v2-turq-ink) !important; border: 0 !important; margin-inline-start: auto; }
+html.v2.v2-subj main > .section { padding-top: 18px !important; padding-bottom: 18px !important; }
+html.v2.v2-subj .gs-box { max-width: none !important; width: 100%; }
+html.v2 .v2-quals h2 { font-size: 1.2rem; margin: 0 0 10px; }
+html.v2.v2-subj .sj-how { padding-top: 34px !important; }
+@media (max-width: 860px) {
+  html.v2.v2-subj .page-head.ph-deco > .wrap { grid-template-columns: 1fr; gap: 14px; padding: 14px 0 20px !important; }
+  html.v2 .v2-crumbs { order: -2; margin: 0; }
+  html.v2 .v2-art { order: -1; height: 190px; }
+  html.v2 .v2-art .v2-scene { inset: 0 0 0 24%; }
+  html.v2 .v2-hero-txt h1 { font-size: 2.1rem; }
+  html.v2 .v2-lead { font-size: 1.02rem; }
+}
+
+
+html.v2 .v2-art.v2-round { height: auto; display: grid; place-items: center; }
+html.v2 .v2-art.v2-round .v2-disc { width: min(320px, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--hira-soft); box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--line); }
+html.v2 .v2-art.v2-round .v2-disc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.v2 .v2-art.v2-round .v2-tag { position: static; margin-top: 12px; }
+@media (max-width: 860px) { html.v2 .v2-art.v2-round { height: auto; } html.v2 .v2-art.v2-round .v2-disc { width: 200px; } }
+
+
+html.v2.v2-subj #ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+html.v2.v2-subj #ladder .stage { border: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; }
+html.v2.v2-subj #ladder .stage-title { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid var(--v2-cc); padding: 0 2px 8px; margin: 0 0 10px; }
+html.v2.v2-subj #ladder .stage-title h3 { font-size: 1.08rem; color: var(--v2-cc) !important; margin: 0; }
+html.v2.v2-subj #ladder .stage-title h3::before { display: none !important; }
+html.v2.v2-subj #ladder .stage-title span { font-family: var(--v2-func); font-size: .8rem; color: var(--muted); }
+html.v2.v2-subj #ladder .st1 { --v2-cc: var(--v2-c1); } html.v2.v2-subj #ladder .st2 { --v2-cc: var(--v2-c2); } html.v2.v2-subj #ladder .st3 { --v2-cc: var(--v2-c3); }
+html.v2.v2-subj #ladder .grade-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+html.v2.v2-subj #ladder .grade-tile { position: relative; display: grid !important; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; min-height: 76px !important; padding: 10px 14px !important; border: 1px solid var(--line) !important; border-radius: var(--v2-r-card) !important; background: var(--paper) !important; box-shadow: none !important; transition: border-color .15s, background .15s; }
+html.v2.v2-subj #ladder .grade-tile::before, html.v2.v2-subj #ladder .grade-tile::after { display: none !important; }
+html.v2.v2-subj #ladder .grade-tile:hover { border-color: var(--v2-cc) !important; background: color-mix(in srgb, var(--v2-cc) 7%, #fff) !important; transform: none !important; }
+html.v2.v2-subj #ladder .grade-tile:focus-visible { outline: 3px solid var(--v2-cc); outline-offset: 2px; }
+html.v2.v2-subj #ladder .grade-tile .v2-num { grid-row: 1 / 4; font-family: var(--font-brand); font-weight: 800; font-size: 2.9rem; line-height: 1; color: var(--v2-cc); min-width: 1.25em; text-align: center; font-variant-numeric: lining-nums; }
+html.v2.v2-subj #ladder .grade-tile .g { white-space: nowrap; font-size: .95rem !important; font-weight: 700; color: var(--ink); margin: 0 !important; order: 1; }
+html.v2.v2-subj #ladder .grade-tile .y { font-family: var(--v2-func); font-size: .78rem !important; color: var(--muted) !important; order: 2; margin: 0 !important; }
+html.v2.v2-subj #ladder .grade-tile > :not(.v2-num):not(.g):not(.y) { order: 3; font-family: var(--v2-func); font-size: .75rem; }
+@media (max-width: 860px) {
+  html.v2.v2-subj #ladder { grid-template-columns: 1fr; gap: 16px; }
+  html.v2.v2-subj #ladder .grade-row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html.v2.v2-subj #ladder .grade-tile { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 10px 4px !important; row-gap: 2px; min-height: 0 !important; }
+  html.v2.v2-subj #ladder .grade-tile .v2-num { grid-row: auto; font-size: 2.4rem; }
+  html.v2.v2-subj #ladder .grade-tile .g { font-size: .74rem !important; font-weight: 600; color: var(--muted); }
+  html.v2.v2-subj #ladder .grade-tile .y { display: none; }
+}
+
+html.v2[lang="en"].v2-subj #ladder .grade-tile .y, html.v2.v2-subj [dir="ltr"] #ladder .grade-tile .y { display: none; }
+
+
+html.v2.v2-year .page-head::before { opacity: .12 !important; }
+html.v2.v2-year .page-head h1 { font-size: clamp(2rem, 3.4vw, 2.7rem); }
+html.v2.v2-year .v2-h1-sub { display: block; font-family: var(--v2-func); font-size: .92rem; color: var(--hira); font-weight: 600; margin-bottom: 2px; }
+html.v2.v2-year .unit { border: 1px solid var(--line); border-radius: var(--v2-r-card); overflow: hidden; margin-bottom: 20px; background: var(--paper); scroll-margin-top: 90px; }
+html.v2.v2-year .unit-head { display: flex; align-items: center; gap: 14px; background: var(--hira-soft) !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 14px 18px !important; margin: 0 !important; }
+html.v2.v2-year .unit-head .n { font-family: var(--font-brand) !important; font-size: 2rem !important; line-height: 1; color: var(--hira) !important; background: none !important; border: 0 !important; width: auto !important; height: auto !important; padding-inline-end: 14px; border-inline-end: 3px solid var(--hira) !important; border-radius: 0 !important; }
+html.v2.v2-year .lesson-row { padding: 11px 18px !important; border-radius: 0 !important; border: 0 !important; border-bottom: 1px solid var(--stone-2) !important; margin: 0 !important; background: transparent !important; }
+html.v2.v2-year .lesson-row:last-child { border-bottom: 0 !important; }
+html.v2.v2-year .lesson-row:hover { background: var(--stone) !important; }
+html.v2.v2-year .lesson-row .idx { font-family: var(--v2-func); color: var(--muted); font-weight: 600; }
+html.v2.v2-year .lesson-row.unit-review { background: var(--hira-soft) !important; border-inline-start: 3px solid var(--hira) !important; }
+html.v2.v2-year .pill { font-family: var(--v2-func); }
+html.v2 .v2-unav { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; }
+html.v2 .v2-unav button { cursor: pointer; font-family: var(--v2-func); font-size: .85rem; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: var(--paper); }
+html.v2 .v2-unav button:hover, html.v2 .v2-unav button:focus-visible { border-color: var(--hira); color: var(--hira-deep); }
+html.v2 .v2-unav button b { color: var(--hira); margin-inline-end: 4px; }
+@media (min-width: 1024px) {
+  html.v2.v2-year .layout-2 { grid-template-columns: minmax(0, 1fr) 320px !important; gap: 28px !important; align-items: start; }
+  html.v2.v2-year .side-card { position: sticky; top: 84px; max-height: calc(100vh - 110px); overflow: auto; overscroll-behavior: contain; }
+}
+html.v2.v2-year .side-card { background: var(--paper) !important; border: 1px solid var(--line) !important; border-top: 3px solid var(--hira) !important; border-radius: var(--v2-r-card) !important; }
+html.v2.v2-year .side-card:focus-visible { outline: 3px solid var(--hira); outline-offset: 2px; }
+
+
+html.v2.v2-lesson .page-head.ph-deco .ph-art, html.v2.v2-lesson .page-head::before { display: none !important; }
+html.v2.v2-lesson .ls-steps .ls-step { border-width: 1px !important; box-shadow: none !important; }
+html.v2.v2-lesson .ls-step.ls-learn { background: var(--v2-learn-bg) !important; border-color: color-mix(in srgb, var(--v2-learn) 30%, #fff) !important; }
+html.v2.v2-lesson .ls-step.ls-practice { background: var(--v2-prac-bg) !important; border-color: color-mix(in srgb, var(--v2-prac) 25%, #fff) !important; }
+html.v2.v2-lesson .ls-step.ls-check { background: var(--v2-chk-bg) !important; border-color: color-mix(in srgb, var(--v2-chk) 25%, #fff) !important; }
+html.v2.v2-lesson .ls-step[aria-current="true"], html.v2.v2-lesson .ls-step.on, html.v2.v2-lesson .ls-step[aria-selected="true"] { outline: 2px solid var(--hira); outline-offset: 0; }
+html.v2.v2-lesson #panel.panel { max-width: 980px; }
+html.v2.v2-lesson .sm-card { background: var(--paper) !important; border: 1px solid var(--line) !important; border-inline-start: 4px solid var(--hira) !important; border-radius: 6px !important; box-shadow: 0 8px 28px rgba(20, 32, 51, .06) !important; padding: 32px 40px !important; }
+html.v2.v2-lesson .sm-top { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 24px !important; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+html.v2.v2-lesson .sm-hookart { width: 220px !important; height: 220px !important; border-radius: 14px !important; overflow: hidden; }
+html.v2.v2-lesson .sm-hookart img { width: 100% !important; height: 100% !important; object-fit: cover; }
+html.v2.v2-lesson .v2-q small { display: block; font-family: var(--v2-func); font-size: .85rem; color: var(--hira); font-weight: 600; margin-bottom: 4px; }
+html.v2.v2-lesson .sm-hook { font-family: var(--font-brand); font-size: 1.75rem !important; line-height: 1.45 !important; color: var(--hira-deep); margin: 0; }
+html.v2.v2-lesson .sm-scene, html.v2.v2-lesson .sm-idea { background: #fff !important; border: 1px solid var(--line) !important; border-radius: 10px !important; }
+html.v2.v2-lesson .sm-learn .sm-pt { background: #fff !important; border: 1px solid var(--line) !important; }
+html.v2.v2-lesson .sm-h { font-size: 1.25rem !important; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+html.v2 .v2-wtn { display: flex; align-items: center; gap: 14px; margin: 18px 0 4px; padding: 14px 16px; border-radius: 10px; border: 1px solid #CFE8DA; background: linear-gradient(to left, #F2FAF6, #fff); width: 100%; text-align: start; cursor: pointer; font: inherit; color: inherit; }
+html.v2 .v2-wtn:hover, html.v2 .v2-wtn:focus-visible { border-color: var(--v2-chk); outline: none; }
+html.v2 .v2-wtn .v2-flag { flex: none; width: 34px; height: 22px; border-radius: 3px; overflow: hidden; display: grid; grid-template-columns: 9px 1fr; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+html.v2 .v2-wtn .v2-flag i:first-child { background: #EF3340; }
+html.v2 .v2-wtn .v2-flag i:last-child { background: linear-gradient(#009639 0 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
+html.v2 .v2-wtn b { display: block; color: var(--v2-chk); font-size: 1rem; }
+html.v2 .v2-wtn span { font-size: .92rem; color: var(--muted); }
+
+html.v2[data-band="k"] .v2-lesson .sm-card, html.v2.v2-lesson[data-band="k"] .sm-card { font-size: 1.12rem; }
+html.v2[data-band="k"] .sm-hook { font-size: 2rem !important; }
+html.v2[data-band="k"] .sm-top { grid-template-columns: 260px minmax(0, 1fr) !important; }
+html.v2[data-band="k"] .sm-hookart { width: 260px !important; height: 260px !important; border-radius: 22px !important; }
+html.v2[data-band="s"] .sm-top { grid-template-columns: 160px minmax(0, 1fr) !important; }
+html.v2[data-band="s"] .sm-hookart { width: 160px !important; height: 160px !important; }
+html.v2[data-band="s"] .sm-hook { font-size: 1.5rem !important; }
+@media (max-width: 760px) {
+  html.v2.v2-lesson .sm-card { padding: 18px 16px !important; }
+  html.v2.v2-lesson .sm-top, html.v2[data-band] .sm-top { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+  html.v2.v2-lesson .sm-hookart, html.v2[data-band] .sm-hookart { width: 100% !important; max-width: 340px; height: auto !important; aspect-ratio: 1; }
+  html.v2.v2-lesson .sm-hook, html.v2[data-band] .sm-hook { font-size: 1.35rem !important; }
+}
+
+
+html.v2.v2-staff main, html.v2.v2-staff main .btn, html.v2.v2-staff main table, html.v2.v2-staff main input, html.v2.v2-staff main select,
+html.v2.v2-parent main .btn, html.v2.v2-parent main small { font-family: var(--v2-func); }
+html.v2.v2-staff main h1, html.v2.v2-staff main h2 { font-family: var(--font-brand); }
+html.v2.v2-staff main td { font-variant-numeric: tabular-nums lining-nums; }
+
+
+html.v2.v2-teacher .page-head.ph-deco { background: none; border: 0; padding: 0; }
+html.v2.v2-teacher .page-head .ph-art, html.v2.v2-teacher .page-head::before { display: none !important; }
+html.v2.v2-teacher .page-head > .wrap { padding: 22px 0 8px !important; }
+html.v2 .v2-th { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+html.v2 .v2-th h1 { font-size: 2.1rem; margin: 0; }
+html.v2 .v2-th .muted { margin: 2px 0 0; }
+html.v2 .v2-th-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+html.v2 .v2-th-act p { display: contents; }
+html.v2 .v2-th-act .dt-strip { margin: 0; font-size: .85rem; }
+html.v2 .v2-cls { display: flex; gap: 4px; margin: 16px 0 0; padding: 5px; background: var(--stone); border-radius: var(--v2-r-card); width: fit-content; max-width: 100%; overflow-x: auto; }
+html.v2 .v2-cls .chip { border: 0 !important; background: transparent !important; border-radius: 8px !important; padding: 7px 14px !important; font-size: .92rem; color: var(--muted); white-space: nowrap; }
+html.v2 .v2-cls .chip[aria-current="true"] { background: var(--paper) !important; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(20, 32, 51, .08); }
+html.v2 .v2-today { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 18px 0 22px; background: var(--paper); }
+html.v2 .v2-today > div { padding: 16px 20px; border-inline-start: 1px solid var(--line); }
+html.v2 .v2-today > .v2-now { border: 0; background: var(--hira); color: var(--on-hira); display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+html.v2 .v2-today > .v2-now small { opacity: .85; font-family: var(--v2-func); }
+html.v2 .v2-today > .v2-now b { font-family: var(--font-brand); font-size: 1.3rem; display: block; }
+html.v2 .v2-today > .v2-now .btn { background: var(--v2-turq) !important; color: var(--v2-turq-ink) !important; border: 0 !important; align-self: flex-start; }
+html.v2 .v2-today .v2-kpi a { font-size: .85rem; }
+html.v2 .v2-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+html.v2 .v2-flow > section { border: 1px solid var(--line); border-radius: var(--v2-r-card); background: var(--paper); padding: 12px 12px 10px; min-width: 0; }
+html.v2 .v2-flow h3 { display: flex; align-items: center; gap: 8px; font-size: .95rem; margin: 0 0 6px; }
+html.v2 .v2-flow h3 i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--hira-soft); color: var(--hira-deep); font-size: .75rem; font-family: var(--v2-func); }
+html.v2 .v2-flow a.v2-l, html.v2 .v2-flow button.v2-l { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 6px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 500; border: 0; background: transparent; box-shadow: none; min-height: 0; height: auto; white-space: normal; text-align: start; line-height: 1.4; justify-content: flex-start; }
+html.v2 .v2-flow a.v2-l:hover, html.v2 .v2-flow button.v2-l:hover { background: var(--stone); }
+html.v2 .v2-flow .v2-l .bi-w { color: var(--hira); flex: none; }
+html.v2 .v2-flow .v2-l.v2-primary { background: var(--hira-soft); color: var(--hira-deep); font-weight: 600; }
+html.v2 .v2-flow .v2-badge { margin-inline-start: auto; background: #B3261E; color: #fff; border-radius: 999px; font-size: .72rem; padding: 0 7px; font-family: var(--v2-func); }
+html.v2 .v2-attn { border: 1px solid var(--line); border-inline-start: 4px solid #B3261E; border-radius: var(--v2-r-card); padding: 12px 16px; margin: 0 0 16px; background: #FFF8F7; }
+html.v2 .v2-attn.v2-calm { border-inline-start-color: var(--v2-chk); background: #F4FBF7; }
+html.v2 .v2-attn h2 { font-size: 1.05rem; margin: 0 0 4px; }
+html.v2 .v2-attn ul { margin: 0; padding-inline-start: 18px; }
+html.v2 .v2-tt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 1px dashed var(--line); background: var(--stone); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: .92rem; }
+html.v2 .v2-tt b { font-weight: 600; }
+html.v2 .v2-tt .muted { flex: 1; min-width: 200px; }
+html.v2.v2-teacher .dash { display: none !important; }
+html.v2.v2-teacher .now-sec[data-v2] { display: none !important; }
+@media (max-width: 1180px) { html.v2 .v2-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  html.v2 .v2-today { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.v2 .v2-today > .v2-now { grid-column: 1 / -1; }
+  html.v2 .v2-today > div { padding: 12px 14px; }
+  html.v2 .v2-flow { grid-template-columns: 1fr 1fr; }
+  html.v2 .v2-cls { width: auto; }
+  html.v2 .v2-th h1 { font-size: 1.8rem; }
+}
+@media (max-width: 520px) { html.v2 .v2-flow { grid-template-columns: 1fr; } }
+
+
+html.v2.v2-admin .page-head .ph-art, html.v2.v2-admin .page-head::before { display: none !important; }
+html.v2.v2-admin .page-head > .wrap { padding-bottom: 10px !important; }
+html.v2 .v2-adm { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 26px; align-items: start; }
+html.v2 .v2-adm .term-tabs { display: flex !important; flex-direction: column !important; gap: 2px !important; border: 1px solid var(--line) !important; border-radius: var(--v2-r-card); padding: 8px !important; position: sticky; top: 84px; background: var(--paper); overflow: visible !important; }
+html.v2 .v2-adm .term-tab { white-space: nowrap; text-align: start !important; padding: 8px 12px !important; border: 0 !important; border-radius: 8px !important; font-size: .93rem !important; color: var(--ink) !important; background: transparent !important; }
+html.v2 .v2-adm .term-tab[aria-selected="true"], html.v2 .v2-adm .term-tab.active, html.v2 .v2-adm .term-tab[aria-current="page"] { background: var(--hira-soft) !important; color: var(--hira-deep) !important; font-weight: 600; }
+html.v2 .v2-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--v2-r-card); overflow: hidden; margin: 0 0 18px; background: var(--paper); }
+html.v2 .v2-kpis > div { padding: 14px 18px; border-inline-start: 1px solid var(--line); }
+html.v2 .v2-kpis > div:first-child { border: 0; }
+html.v2 .v2-kpis .v2-bar { display: block; height: 4px; border-radius: 2px; background: var(--stone-2); margin-top: 6px; overflow: hidden; }
+html.v2 .v2-kpis .v2-bar span { display: block; height: 100%; background: var(--hira); }
+html.v2.v2-admin .rd-guide { border: 1px solid var(--line) !important; background: var(--paper) !important; border-radius: var(--v2-r-card) !important; }
+html.v2.v2-admin .rd-guide .guide-steps li.ok { opacity: .6; }
+html.v2.v2-admin .admin-table .btn-dawn { background: transparent !important; color: var(--hira-deep) !important; border: 1px solid var(--line) !important; }
+html.v2.v2-admin .admin-table th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 900px) {
+  html.v2 .v2-adm { grid-template-columns: 1fr; }
+  html.v2 .v2-adm .term-tabs { flex-direction: row !important; flex-wrap: wrap !important; position: static; }
+  html.v2 .v2-kpis { grid-template-columns: 1fr 1fr; }
+  html.v2 .v2-kpis > div:nth-child(3) { border: 0; border-top: 1px solid var(--line); }
+  html.v2 .v2-kpis > div:nth-child(4) { border-top: 1px solid var(--line); }
+}
+
+
+html.v2.v2-parent .kids { display: grid; gap: 22px; }
+html.v2.v2-parent .kid-card { padding: 0 !important; overflow: hidden; border: 1px solid var(--line) !important; border-radius: var(--v2-r-panel) !important; background: var(--paper) !important; box-shadow: none !important; }
+html.v2 .v2-kid-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 20px; background: var(--hira-soft); border-bottom: 1px solid var(--line); }
+html.v2 .v2-kid-head .v2-av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--hira); color: var(--on-hira); font-family: var(--font-brand); font-size: 1.3rem; }
+html.v2 .v2-kid-head h2 { margin: 0; font-size: 1.35rem; }
+html.v2 .v2-kid-head small { display: block; color: var(--muted); font-family: var(--v2-func); }
+html.v2 .v2-kid-head .kid-go { margin-inline-start: auto; }
+html.v2 .v2-kid-status { padding: 12px 20px; font-size: 1rem; border-bottom: 1px solid var(--line); }
+html.v2 .v2-kid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+html.v2 .v2-kid-grid > section { padding: 16px 20px; border-bottom: 1px solid var(--line); min-width: 0; }
+html.v2 .v2-kid-grid > section:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+html.v2 .v2-kid-grid h3 { display: flex; align-items: center; gap: 8px; font-size: 1rem; margin: 0 0 8px; }
+html.v2 .v2-kid-grid h3 .v2-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--hira); }
+html.v2 .v2-kid-grid ul { margin: 0; padding-inline-start: 18px; }
+html.v2 .v2-kid-grid li { margin: 3px 0; }
+html.v2 .v2-kid-grid .v2-empty { color: var(--muted); font-size: .93rem; margin: 0; }
+html.v2 .v2-subj-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+html.v2 .v2-subj-row:last-child { border: 0; }
+html.v2 .v2-strong h3 .v2-dot { background: var(--v2-chk); }
+html.v2 .v2-support h3 .v2-dot { background: #D9822B; }
+html.v2 .v2-kid-more { padding: 6px 20px 16px; }
+html.v2 .v2-kid-more > summary { cursor: pointer; font-weight: 600; color: var(--hira-deep); padding: 8px 0; }
+html.v2.v2-parent .kid-card > h3, html.v2.v2-parent .kid-card > .kid-list, html.v2.v2-parent .kid-card > .test-card { display: none; }
+@media (max-width: 760px) {
+  html.v2 .v2-kid-grid { grid-template-columns: 1fr; }
+  html.v2 .v2-kid-grid > section:nth-child(odd) { border-inline-end: 0; }
+  html.v2 .v2-kid-head .kid-go { margin-inline-start: 0; width: 100%; }
+}
+
+
+html.v2.v2-sans-read.v2-lesson .sm-card p, html.v2.v2-sans-read.v2-lesson .sm-card li { font-family: var(--v2-func); }
+
+
+html.v2 .v2-subjects { padding: 34px 0 18px !important; }
+html.v2 .v2-sh { text-align: center; margin: 0 0 18px; }
+html.v2 .v2-sh h2 { margin: 6px 0 0; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+html.v2 .v2-sgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+html.v2 .v2-sc { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); padding: 14px 10px 16px; border-radius: var(--v2-r-panel); transition: background .15s; }
+@media (hover: hover) { html.v2 .v2-sc:hover { background: var(--stone); } }
+html.v2 .v2-sc:focus-visible { outline: 3px solid var(--v2-turq); outline-offset: 2px; }
+html.v2 .v2-sc .v2-sd { width: min(210px, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--v2-sc, var(--line)); margin-bottom: 8px; }
+html.v2 .v2-sc .v2-sd img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html.v2 .v2-sc b { font-family: var(--font-brand); font-size: 1.2rem; color: var(--v2-sc); }
+html.v2 .v2-sc small { font-family: var(--v2-func); color: var(--muted); font-size: .85rem; min-height: 1.4em; }
+html.v2 .v2-sc[data-subj="islamic"] { --v2-sc: #0B7A75; } html.v2 .v2-sc[data-subj="arabic"] { --v2-sc: #C2452A; }
+html.v2 .v2-sc[data-subj="social"] { --v2-sc: #1E6BC2; } html.v2 .v2-sc[data-subj="sanaa"] { --v2-sc: #A8731F; }
+@media (max-width: 860px) { html.v2 .v2-sgrid { grid-template-columns: 1fr 1fr; gap: 10px; } html.v2 .v2-sc .v2-sd { width: 140px; } html.v2 .v2-sc b { font-size: 1.05rem; text-align: center; } }
+
+html.v2 .v2-ink { position: relative; display: inline-block; padding-bottom: 10px; }
+html.v2 .v2-ink-u { position: absolute; inset-inline: -6%; bottom: -4px; width: 112%; height: 14px; color: #0A7E86; }
+html.v2 .v2-trk-h { text-align: center; margin: 0 0 14px; font-size: 1.4rem; }
+html.v2 .v2-trk-g { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 0 auto; }
+html.v2 .v2-trk-c { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 14px; border: 1.5px solid var(--hira, #0A7E86); border-radius: 20px; background: var(--paper, #fff); font: inherit; color: var(--ink); cursor: pointer; }
+html.v2 .v2-trk-c b { font-size: 1.25rem; color: var(--hira-deep, #06343A); }
+html.v2 .v2-trk-c span { font-family: var(--v2-func); font-size: .9rem; color: var(--muted); }
+@media (hover: hover) { html.v2 .v2-trk-c:hover { background: var(--hira-soft, #E3F5F6); } }
+html.v2 .v2-trk-c:focus-visible { outline: 3px solid var(--hira, #0A7E86); outline-offset: 3px; }
+html.v2 .v2-trk-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: var(--hira-soft, #E3F5F6); font-family: var(--v2-func); }
+html.v2 .v2-trk-x { border: 0; background: none; color: var(--hira, #0A7E86); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px; }
+@media (max-width: 640px) {
+  html.v2 .v2-trk-g { grid-template-columns: 1fr; }
+  html.v2 .v2-art.v2-round .v2-disc { width: 150px; }
+  html.v2.v2-year .page-head h1 { font-size: 1.75rem; line-height: 1.3; }
+}
+html.v2 .v2-off { display: none !important; }
+html.v2.v2-subj #ladder .grade-tile.v2-off, html.v2.v2-subj #ladder .stage.v2-off { display: none !important; }
+
+
+html.v2.v2-trk-set .page-head .seg[aria-label="المسار"]{display:none!important}
+
+
+html.v2 .v2-trk-h span { font-size: .8em; color: var(--muted); font-weight: 600; }
+html.v2 .v2-trk-c i { font-style: normal; font-family: var(--v2-func); font-size: .85rem; font-weight: 700; color: var(--hira, #0A7E86); }
+@media (max-width: 640px) {
+  html.v2 .v2-trk-g { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html.v2 .v2-trk-c { padding: 16px 8px; border-radius: 16px; gap: 4px; }
+  html.v2 .v2-trk-c b { font-size: 1.05rem; line-height: 1.35; }
+  html.v2 .v2-trk-c span { font-size: .8rem; line-height: 1.4; }
+  html.v2 .v2-trk-h { font-size: 1.2rem; }
+  
+  html.v2.v2-subj .page-head .seg > a, html.v2.v2-subj .page-head .seg > button { padding: 6px 6px !important; font-size: .92rem; }
+  html.v2.v2-subj .page-head .seg { gap: 2px; }
+}
+html.v2 .v2-trk-h span { display: block; margin-top: 2px; }
+
 </style>
 </head>
 <body>
@@ -28859,7 +29203,348 @@ return}h(`<section class="section" style="min-height:62vh;display:flex;align-ite
 const o=document.getElementById("mtOut")
 if(o)o.onclick=async()=>{await sb.auth.signOut()
 await loadProfile()
-route()}}async function route(){state.pageSubject=null
+route()}}const V2=(()=>{document.documentElement.classList.add("v2")
+const T2=(ar,en)=>LANG==="en"?en:ar
+const ROLES=["v2-subj","v2-year","v2-lesson","v2-teacher","v2-admin","v2-parent","v2-staff"]
+const mark=on=>ROLES.forEach(c=>document.documentElement.classList.toggle(c,on.includes(c)))
+const ORD=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"]
+const ART={islamic:{scene:"art/hook/y1-quran.webp",cut:"art/salem/pose-book.webp",tag:["مع المصحف","With the mushaf"]},arabic:{scene:"art/reader/AR-Y1-N-T1-L01-p2.webp",cut:"art/salama/pose-book.webp",tag:["قصص بمستواك","Stories at your level"]},social:{scene:"art/hook/y6-bayti.webp",cut:"art/flagboy.webp",tag:["وطني والعالم","My country and the world"]},sanaa:{scene:"art/hook/y9-souq.webp",cut:null,tag:["قهوة المجلس","Coffee in the majlis"]}}
+const LEAD={islamic:["نتعلّم ديننا من القرآن الكريم والسنة النبوية: نفهم العقيدة والعبادات والآداب، ونعيش قيمها في البيت والمدرسة والوطن.","We learn our faith from the Quran and the Sunnah: belief, worship and manners, lived at home, at school and in our country."],arabic:["لغتنا هويتنا: نقرأ ونكتب ونستمع ونتحدّث، ونتذوّق جمال العربية بقصص تناسب مستوى كل طالب.","Our language is our identity: reading, writing, listening and speaking, with stories matched to every learner."],social:["نتعرّف إلى وطننا وعالمنا: التاريخ والجغرافيا والاقتصاد والمجتمع، ونقرأ الخرائط والمصادر لنفهم ما حولنا.","We get to know our country and our world: history, geography, economy and society, reading maps and sources."],sanaa:["السنع أخلاق أهل الإمارات وعاداتهم في المجلس والضيافة والسلام والتعامل، نتعلّمه لنعيشه كل يوم.","Sanaa is the Emirati way of courtesy, hospitality and greeting, learned to be lived every day."]}
+const range=a=>a.length?`<bdi dir="ltr">${a[0]===a[a.length-1]?a[0]:a[0]+"–"+a[a.length-1]}</bdi>`:""
+const factsCache={}
+async function subjectFacts(key){if(factsCache[key])return factsCache[key]
+const id=SUBJECTS[key]&&SUBJECTS[key].id
+if(!id)return null
+const[{data:units},{count}]=await Promise.all([sb.from("units").select("year_group, track").eq("subject_id",id).in("track",["native","non_native"]),sb.from("lessons").select("id, units!inner(subject_id, track)",{count:"exact",head:true}).eq("units.subject_id",id).in("units.track",["native","non_native"])])
+if(!units||!units.length)return null
+const by={native:new Set,non_native:new Set}
+units.forEach(u=>by[u.track]&&by[u.track].add(u.year_group))
+const g=t=>[...by[t]].sort((a,b)=>a-b)
+return factsCache[key]={native:g("native"),nn:g("non_native"),lessons:count||0}}async function subjectPage(){const ph=main.querySelector(".page-head.ph-deco")
+if(!ph||ph.dataset.v2)return
+const w=ph.querySelector(".wrap")
+const h1=w&&w.querySelector("h1")
+if(!h1)return
+ph.dataset.v2=1
+const key=(/[?&]subject=([a-z]+)/.exec(location.hash)||[,"islamic"])[1]
+const a=ART[key]||ART.islamic,en=LANG==="en"
+const cr=w.querySelector(".crumbs"),seg=w.querySelector(".seg"),p=w.querySelector("p.muted")
+const txt=document.createElement("div")
+txt.className="v2-hero-txt"
+txt.appendChild(h1)
+if(seg)txt.appendChild(seg)
+if(p)p.remove()
+const art=document.createElement("div")
+art.className="v2-art"
+art.setAttribute("aria-hidden","true")
+art.classList.add("v2-round")
+art.innerHTML=`<div class="v2-disc"><img src="art/subjects/${key}.webp" alt="" loading="eager"></div>`
+const im=art.querySelector("img")
+im.onerror=()=>{im.onerror=null
+im.src=a.scene
+art.classList.add("v2-fallback")}
+w.innerHTML=""
+if(cr){cr.classList.add("v2-crumbs")
+w.appendChild(cr)}w.append(txt,art)
+main.querySelectorAll("#ladder .grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
+if(!m||t.querySelector(".v2-num"))return
+const n=document.createElement("span")
+n.className="v2-num"
+n.setAttribute("aria-hidden","true")
+n.textContent=m[1]
+t.prepend(n)})
+const ladderSec=main.querySelector("#ladder")&&main.querySelector("#ladder").closest("section")
+const quals=[...main.querySelectorAll("section.section")].filter(s=>s.querySelector(".ig-promo, .qual-cards, [href^='#/igcse'], [href*='gcse'], [href*='alevel']")&&!s.contains(main.querySelector("#ladder"))&&!s.querySelector(".gs-box"))
+if(ladderSec&&quals.length){const box=document.createElement("section")
+box.className="section v2-quals"
+box.innerHTML=`<div class="wrap"><h2>${T2("الشهادات الدولية","International qualifications")}</h2></div>`
+quals.forEach(s=>{const inner=s.querySelector(".wrap")
+if(inner)[...inner.childNodes].forEach(n=>box.firstChild.appendChild(n))
+s.remove()})
+ladderSec.after(box)}resumeCard(txt,key)
+{const gs=main.querySelector(".gs-sec"),q2=main.querySelector(".v2-quals")
+const after=q2||ladderSec
+if(gs&&after&&after.parentNode)after.after(gs)}trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
+let f=null
+try{f=await subjectFacts(key)}catch(e){}if(!f||!f.native.length||!f.nn.length)return
+const LS="hira-track-"+key,NAME={native:T2("الناطقون بالعربية","Arabic speakers"),non_native:T2("غير الناطقين بالعربية","Non-Arabic speakers")}
+const q=(/[?&]track=(native|non_native)\b/.exec(location.hash)||[])[1]
+let saved=null
+try{saved=localStorage.getItem(LS)}catch(e){}const tr=q||(saved==="native"||saved==="non_native"?saved:null)
+const go=t=>{try{localStorage.setItem(LS,t)}catch(e){}location.hash="#/grades?subject="+key+"&track="+t}
+const quals=main.querySelector(".v2-quals")
+if(!tr){const ch=document.createElement("section")
+ch.className="section v2-trk"
+const WHO={native:[T2("لمن لغته الأولى العربية","First language Arabic"),"Arabic speakers"],non_native:[T2("لمن لغته الأولى غير العربية","First language not Arabic"),"Non-Arabic speakers"]}
+ch.innerHTML=`<div class="wrap"><h2 class="v2-trk-h">${T2("اختر مسارك","Choose your track")} ${LANG==="en"?"":`<span dir="ltr" lang="en">Choose your track</span>`}</h2><div class="v2-trk-g">${["native","non_native"].map(t=>`<button type="button" class="v2-trk-c" data-t="${t}"><b>${NAME[t]}</b>${LANG==="en"?"":`<i dir="ltr" lang="en">${WHO[t][1]}</i>`}<span>${WHO[t][0]}</span></button>`).join("")}</div></div>`
+ch.querySelectorAll(".v2-trk-c").forEach(b=>b.onclick=()=>go(b.dataset.t))
+ladderSec.classList.add("v2-off")
+if(quals)quals.classList.add("v2-off")
+ladderSec.before(ch)
+return}if(!q){try{history.replaceState(null,"","#/grades?subject="+key+"&track="+tr)}catch(e){}}const have=new Set(tr==="native"?f.native:f.nn)
+ladderSec.querySelectorAll(".grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
+if(!m)return
+if(!have.has(+m[1])){t.classList.add("v2-off")
+return}t.setAttribute("href",`#/year/${m[1]}?subject=${key}&track=${tr}`)})
+ladderSec.querySelectorAll(".stage").forEach(st=>{if(![...st.querySelectorAll(".grade-tile")].some(t=>!t.classList.contains("v2-off")))st.classList.add("v2-off")})
+const bar=document.createElement("div")
+bar.className="v2-trk-bar"
+bar.innerHTML=`<span>${T2("المسار","Track")}: <b>${NAME[tr]}</b></span><button type="button" class="v2-trk-x">${T2("تغيير المسار","Change track")}</button>`
+bar.querySelector("button").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}location.hash="#/grades?subject="+key}
+const host=ladderSec.querySelector(".wrap")||ladderSec
+host.prepend(bar)}async function resumeCard(where,key){if(!state.session||!isStudent()||state.viewAs)return
+const prefix={islamic:/^Y\d/,arabic:/^AR-/,social:/^SS-/,sanaa:/^SN-/,igcse:/^IG-/}[key]
+const{data}=await sb.from("lesson_views").select("last_seen, lessons(code, title_ar, title_en)").eq("student_id",state.session.user.id).order("last_seen",{ascending:false}).limit(20)
+const v=(data||[]).find(r=>r.lessons&&(!prefix||prefix.test(r.lessons.code)))
+if(!v)return
+const d=document.createElement("div")
+d.className="v2-resume"
+d.innerHTML=`<div><small>${T2("آخر درس فتحته","Last lesson you opened")}</small><b>${esc(LANG==="en"&&v.lessons.title_en?v.lessons.title_en:v.lessons.title_ar)}</b></div><a class="btn" href="#/lesson/${esc(v.lessons.code)}">${T2("تابع تعلّمك","Continue learning")}</a>`
+where.insertBefore(d,where.querySelector(".v2-facts"))}function yearPage(){const h1=main.querySelector(".page-head h1")
+if(!h1||h1.dataset.v2)return
+const m=/year\/(\d+)/.exec(location.hash)
+if(!m)return
+const y=+m[1]
+h1.dataset.v2=1
+if(LANG!=="en"&&ORD[y]&&/Grade/.test(h1.textContent)){const sub=(h1.textContent.split("·")[1]||"").trim()
+h1.innerHTML=`<span class="v2-h1-sub">${esc(sub)} · <span dir="ltr">Grade ${y}</span></span>الصف ${ORD[y]}`
+const p=h1.nextElementSibling
+if(p&&p.tagName==="P"&&/^الصف/.test(p.textContent.trim()))p.remove()}const side=main.querySelector(".side-card")
+if(side){side.setAttribute("tabindex","0")
+side.setAttribute("role","region")
+side.setAttribute("aria-label",T2("نواتج التعلم للصف","Grade learning outcomes"))}unitNav()}function trkCrumb(hsh){const tq=(/^#\/year\/.*[?&]track=(native|non_native)\b/.exec(hsh)||[])[1],sq=(/[?&]subject=([a-z]+)/.exec(hsh)||[])[1]
+const cr=main.querySelector(".page-head .crumbs")
+if(!tq||!sq||!cr||cr.querySelector(".v2-trk-crumb"))return
+const a=document.createElement("a")
+a.className="v2-trk-crumb"
+a.href=`#/grades?subject=${sq}&track=${tq}`
+a.textContent=tq==="native"?T2("الناطقون بالعربية","Arabic speakers"):T2("غير الناطقين بالعربية","Non-Arabic speakers")
+cr.append(" / ",a)}function unitNav(){const units=[...main.querySelectorAll(".unit")]
+if(units.length<2||main.querySelector(".v2-unav"))return
+const nav=document.createElement("nav")
+nav.className="v2-unav"
+nav.setAttribute("aria-label",T2("الوحدات","Units"))
+units.forEach((u,i)=>{if(!u.id)u.id="v2u"+(i+1)
+const n=(u.querySelector(".unit-head .n")||{}).textContent||i+1
+const t=(u.querySelector(".unit-head h2, .unit-head h3")||{}).textContent||""
+const a=document.createElement("button")
+a.type="button"
+a.innerHTML=`<b>${esc(String(n).trim())}</b>${esc(t.replace(String(n).trim(),"").trim().slice(0,42))}`
+a.onclick=e=>{e.preventDefault()
+u.scrollIntoView({behavior:"smooth",block:"start"})
+const f=u.querySelector("a")
+if(f)f.focus({preventScroll:true})}
+nav.appendChild(a)})
+units[0].parentElement.insertBefore(nav,units[0].parentElement.querySelector(".unit")===units[0]?units[0]:units[0].parentElement.firstChild)}function lessonPage(){const card=main.querySelector(".sm-card")
+if(!card)return
+const top=card.querySelector(".sm-top"),hook=card.querySelector(".sm-hook")
+if(top&&hook&&!top.querySelector(".v2-q")){const q=document.createElement("div")
+q.className="v2-q"
+q.innerHTML=`<small>${T2("السؤال المحوري","Big question")}</small>`
+hook.parentNode.insertBefore(q,hook)
+q.appendChild(hook)}const code=decodeURIComponent((/#\/lesson\/([^?]+)/.exec(location.hash)||[])[1]||"")
+if(!code||card.querySelector(".v2-wtn")||card.dataset.v2id===code)return
+card.dataset.v2id=code
+sb.from("lessons").select("lesson_identity_links(connection_ar, connection_en, identity_tags(pillar, name_ar, name_en))").eq("code",code).maybeSingle().then(({data})=>{const L=data&&(data.lesson_identity_links||[]).find(x=>x.connection_ar||x.connection_en)
+if(!L||card.querySelector(".v2-wtn"))return
+const en=LANG==="en",tg=L.identity_tags||{},idTab=main.querySelector("#tab-identity")
+const pill=en?{culture:"Culture",values:"Values",citizenship:"Citizenship"}[tg.pillar]||"":PILLAR[tg.pillar]||""
+const b=document.createElement(idTab?"button":"div")
+if(idTab)b.type="button"
+b.className="v2-wtn"
+b.innerHTML=`<span class="v2-flag" aria-hidden="true"><i></i><i></i></span><span><b>${T2("قيمنا ووطننا","Our values, our nation")}${pill?" · "+esc(pill):""}${tg.name_ar?" · "+esc(en&&tg.name_en?tg.name_en:tg.name_ar):""}</b><span>${esc(en&&L.connection_en?L.connection_en:L.connection_ar)}</span></span>`
+if(idTab)b.onclick=()=>{idTab.click()
+idTab.scrollIntoView({behavior:"smooth",block:"center"})}
+const after=card.querySelector(".sm-idea")||card.querySelector(".sm-top")
+if(after)after.after(b)},()=>{})}const linkify=(el,primary)=>{if(!el)return null
+if(el.classList.contains("now-card")){const a=document.createElement("a")
+a.href=el.getAttribute("href")
+const sm=el.querySelector("small"),b=el.querySelector("b")
+a.textContent=sm?sm.textContent:el.textContent.trim()
+if(b)a.title=b.textContent
+el=a}el.classList.remove("btn","btn-ghost","btn-small","btn-primary","btn-dawn")
+el.classList.add("v2-l")
+if(primary)el.classList.add("v2-primary")
+return el}
+function placeNow(){const flow=main.querySelector(".v2-flow")
+if(!flow)return
+main.querySelectorAll(".now-sec:not([data-v2])").forEach(now=>{now.dataset.v2=1
+now.querySelectorAll(".now-card").forEach(c=>{const href=c.getAttribute("href")||"",txt=c.textContent
+if(/ينتظر تقييمك|awaiting/i.test(txt)){const n=(((c.querySelector("b")||{}).textContent||"").match(/\d+/)||[""])[0]
+const k=main.querySelector('.v2-today [data-k="wait"]')
+if(k&&n!=="")k.innerHTML=`<b>${esc(n)}</b>`
+const a=linkify(c)
+if(n&&+n>0){a.insertAdjacentHTML("beforeend",`<span class="v2-badge">${esc(n)}</span>`)
+const at=main.querySelector(".v2-attn")
+if(at){at.classList.remove("v2-calm")
+at.innerHTML=`<h2>${T2("يحتاج تدخّلك","Needs you")}</h2><ul><li><a href="${esc(href)}">${T2(`${n} منتجات إثرائية تنتظر تقييمك`,`${n} enrichment products to mark`)}</a></li></ul>`}}flow.querySelector('[data-g="assess"]').appendChild(a)}else if(/planner|my-coverage/.test(href))flow.querySelector('[data-g="plan"]').appendChild(linkify(c))
+else if(/reflections/.test(href))flow.querySelector('[data-g="follow"]').appendChild(linkify(c))
+else flow.querySelector('[data-g="more"]').appendChild(linkify(c))})})
+flow.querySelectorAll("section").forEach(s=>s.classList.toggle("v2-hide",s.querySelectorAll(".v2-l").length===0))}function teacherPage(){if(main.querySelector(".v2-today")){placeNow()
+return}const dash=main.querySelector(".dash"),chips=main.querySelector(".chips")
+if(!dash||!chips)return
+const ph=main.querySelector(".page-head .wrap"),tt=main.querySelector("#ttBox"),wsq=main.querySelector(".wsq-short")
+const h1=ph.querySelector("h1"),lead=ph.querySelector("p.muted"),act=ph.querySelector("p:not(.muted)"),dt=ph.querySelector(".dt-strip")
+const top=document.createElement("div")
+top.className="v2-th"
+const l=document.createElement("div");[h1,lead].forEach(n=>n&&l.appendChild(n))
+const r=document.createElement("div")
+r.className="v2-th-act";[dt,act].forEach(n=>n&&r.appendChild(n))
+top.append(l,r)
+const crumbs=ph.querySelector(".crumbs")
+if(crumbs)crumbs.remove()
+ph.prepend(top)
+const bar=document.createElement("div")
+bar.className="v2-cls"
+bar.setAttribute("role","navigation")
+bar.setAttribute("aria-label",T2("فصولي","My classes"))
+chips.querySelectorAll(".chip").forEach(c=>bar.appendChild(c))
+ph.appendChild(bar)
+const cards=[...dash.querySelectorAll(".dash-card")]
+const todayTxt=cards[0]&&cards[0].querySelector("p")?cards[0].querySelector("p").textContent.trim():""
+const testsTxt=cards[1]&&cards[1].querySelector("p")?cards[1].querySelector("p").textContent.trim():""
+const big=dash.querySelector(".dash-big")
+const nStu=big?big.textContent.trim():""
+const cur=bar.querySelector('[aria-current="true"]')
+const curName=cur?cur.textContent.split("·")[0].trim():""
+const start=dash.querySelector("[data-today]")
+const none=`<b class="v2-none">${T2("لا بيانات بعد","No data yet")}</b>`
+const kpi=(label,val,key)=>`<div class="v2-kpi"><small>${label}</small><span data-k="${key}">${val===""||val==null?none:`<b>${esc(val)}</b>`}</span></div>`
+const nTests=/لا توجد|No /.test(testsTxt)?"0":(testsTxt.match(/\d+/)||[""])[0]
+const strip=document.createElement("div")
+strip.className="v2-today"
+strip.innerHTML=`<div class="v2-now"><div><small>${T2("درس اليوم","Today's lesson")}${curName?" · "+esc(curName):""}</small><b>${esc(todayTxt||T2("لم يُحدَّد بعد","Not set yet"))}</b></div></div>`+kpi(T2("طلاب الفصل","Students in class"),nStu,"stu")+kpi(T2("الاختبارات المفتوحة","Open tests"),nTests,"tests")+kpi(T2("ينتظر تقييمك","Awaiting your marking"),"","wait")
+if(start){start.classList.remove("btn-small")
+strip.querySelector(".v2-now").appendChild(start)}let ttRow=null
+if(tt&&/لم يُضف|not added/i.test(tt.textContent)){ttRow=document.createElement("div")
+ttRow.className="v2-tt"
+const up=tt.querySelector("label.btn"),man=tt.querySelector("#ttManual")
+ttRow.innerHTML=`<b>${T2("الحصة القادمة تظهر هنا","Your next lesson appears here")}</b><span class="muted">${T2("أضف جدولك الأسبوعي لتظهر حصتك القادمة، ويُفتح الدرس لطلابك مع بدء الحصة.","Add your weekly timetable to see your next lesson and open it for your class when it starts.")}</span>`
+if(up)ttRow.appendChild(up)
+if(man)ttRow.appendChild(man)
+tt.classList.add("v2-hide")}const attn=document.createElement("div")
+const items=[]
+const recit=dash.querySelector('a[href^="#/recitations"]')
+if(recit&&/\d/.test(recit.textContent)&&!/لا /.test(recit.textContent))items.push(`<li><a href="${esc(recit.getAttribute("href"))}">${esc(recit.textContent.trim())}</a></li>`)
+attn.className="v2-attn"+(items.length?"":" v2-calm")
+attn.innerHTML=`<h2>${T2("يحتاج تدخّلك","Needs you")}</h2>${items.length?`<ul>${items.join("")}</ul>`:`<p class="muted" style="margin:0">${T2("لا شيء ينتظرك الآن.","Nothing is waiting for you right now.")}</p>`}`
+const pick=sel=>dash.querySelector(sel)
+const groups=[["plan",T2("التخطيط","Plan"),[pick('a[href^="#/planner?"]'),pick('a[href^="#/homework"]')]],["teach",T2("التدريس","Teach"),[pick('a[href^="#/recite-sheet"]'),pick('a[href^="#/recite-turn"]')]],["assess",T2("التقييم","Assess"),[pick('a[href^="#/recitations"]')]],["analyse",T2("التحليل","Analyse"),[pick('a[href^="#/gradebook"]'),pick('a[href^="#/evidence"]'),pick('a[href^="#/visit-day"]'),pick('a[href^="#/inspection?"]')]],["follow",T2("المتابعة","Follow up"),[pick('a[href^="#/home-steps-class"]'),wsq?wsq.querySelector("a"):null,pick('a[href^="#/access"]')]],["more",T2("أخرى","More"),[]]]
+const flow=document.createElement("div")
+flow.className="v2-flow"
+flow.setAttribute("aria-label",T2("أدوات الفصل حسب العمل اليومي","Class tools by daily flow"))
+groups.forEach(([key,g,els],i)=>{const s=document.createElement("section")
+s.dataset.g=key
+s.innerHTML=`<h3><i>${key==="more"?"+":i+1}</i>${g}</h3>`
+els.filter(Boolean).forEach((el,j)=>s.appendChild(linkify(el,key==="analyse"&&j===0)))
+flow.appendChild(s)})
+if(wsq)wsq.classList.add("v2-hide")
+const sec=chips.closest("section")||dash.parentElement
+const wrap=sec.querySelector(".wrap")||sec
+wrap.prepend(strip,attn,...ttRow?[ttRow]:[],flow)
+chips.remove();[...dash.querySelectorAll("a, button")].forEach(x=>flow.querySelector('[data-g="more"]').appendChild(linkify(x)))
+placeNow()}function adminPage(){if(main.querySelector(".v2-adm"))return
+const tabs=main.querySelector(".page-head .term-tabs"),sec=main.querySelector("section.section .wrap")
+if(!tabs||!sec)return
+tabs.setAttribute("aria-label",T2("أقسام إدارة المدرسة","School management sections"))
+const grid=document.createElement("div")
+grid.className="v2-adm"
+const body=document.createElement("div")
+while(sec.firstChild)body.appendChild(sec.firstChild)
+const ctr=tabs.closest(".controls")
+grid.append(tabs,body)
+sec.appendChild(grid)
+if(ctr)ctr.remove()
+const rows=[...body.querySelectorAll(".admin-table tbody tr")].filter(r=>r.querySelectorAll("td").length>=5)
+if(!rows.length||!/ready|^$/.test((/[?&]tab=([a-z]+)/.exec(location.hash)||[,""])[1]))return
+let n=0,s=0,l=0,noT=0
+rows.forEach(r=>{const td=r.querySelectorAll("td")
+n+=parseInt(td[2].textContent)||0
+const a=td[3].textContent.match(/(\d+)\s*\/\s*(\d+)/),b=td[4].textContent.match(/(\d+)\s*\/\s*(\d+)/)
+s+=a?+a[1]:0
+l+=b?+b[1]:0
+if(/بلا معلم/.test(td[1].textContent))noT++})
+const pct=x=>n?Math.round(x/n*100):null
+const info=(def,calc,period)=>`<details class="v2-info"><summary>ⓘ ${T2("ما هذا المؤشر؟","About this indicator")}</summary><p><b>${T2("التعريف","Definition")}:</b> ${def}</p><p><b>${T2("الحساب","How it is calculated")}:</b> ${calc}</p><p><b>${T2("الفترة","Period")}:</b> ${period}</p></details>`
+const now=T2("الآن، لفصول العام الدراسي الحالي","Now, for this school year's classes")
+const val=(v,suffix="")=>v==null?`<b class="v2-none">${T2("لا بيانات بعد","No data yet")}</b>`:`<b>${v}${suffix}</b>`
+const bar=v=>v==null?"":`<span class="v2-bar"><span style="width:${v}%"></span></span>`
+const k=document.createElement("div")
+k.className="v2-kpis"
+k.innerHTML=`<div class="v2-kpi"><small>${T2("الفصول","Classes")}</small>${val(rows.length)}<small>${noT?T2(`${noT} بلا معلم`,`${noT} without a teacher`):T2("لكلٍّ منها معلم","All have a teacher")}</small>${info(T2("فصول المدرسة المسجّلة في حراء.","The school's classes on Hiraa."),T2("عدد صفوف جدول الفصول أدناه.","Rows in the classes table below."),now)}</div>\n        <div class="v2-kpi"><small>${T2("الطلاب","Students")}</small>${val(n||null)}${info(T2("الطلاب المسجّلون في فصول المدرسة.","Students enrolled in the school's classes."),T2("مجموع عمود «الطلاب» في جدول الفصول.","Sum of the Students column."),now)}</div>\n        <div class="v2-kpi"><small>${T2("دخلوا المنصة","Have signed in")}</small>${val(pct(s),"%")}${bar(pct(s))}${info(T2("نسبة الطلاب الذين دخلوا حراء مرة واحدة على الأقل.","Share of students who have signed in at least once."),T2("من دخلوا ÷ كل طلاب الفصول × 100.","Signed in ÷ all students × 100."),T2("منذ إنشاء الحسابات حتى الآن","Since accounts were created"))}</div>\n        <div class="v2-kpi"><small>${T2("أولياء أمور مرتبطون","Parents linked")}</small>${val(pct(l),"%")}${bar(pct(l))}${info(T2("نسبة الطلاب الذين ربط وليّ أمرهم حسابه بحسابهم.","Share of students with a linked parent account."),T2("الطلاب المرتبطون ÷ كل طلاب الفصول × 100.","Linked students ÷ all students × 100."),T2("حتى الآن","To date"))}</div>`
+body.prepend(k)}async function parentPage(){const cards=[...main.querySelectorAll(".kid-card")]
+if(!cards.length||main.querySelector(".v2-kid-head")||main.dataset.v2busy)return
+main.dataset.v2busy=1
+const ids=cards.map(c=>(c.querySelector("[data-kid-week]")||{}).dataset?c.querySelector("[data-kid-week]").dataset.kidWeek:null).filter(Boolean)
+const since=new Date(Date.now()-14*864e5).toISOString()
+const[{data:kids},{data:atts},{data:views}]=await Promise.all([sb.from("profiles").select("id, full_name_ar, year_group, track, gender").in("id",ids),sb.from("attempts").select("student_id, score, max_score, submitted_at, assessments(title_ar, title_en, kind)").in("student_id",ids).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(200),sb.from("lesson_views").select("student_id, last_seen, lessons(code, title_ar, title_en)").in("student_id",ids).gte("last_seen",since).order("last_seen",{ascending:false})])
+const _=0
+const SUBJ=[[/^AR-/,T2("اللغة العربية","Arabic")],[/^SS-/,T2("الدراسات الاجتماعية","Social Studies")],[/^SN-/,T2("السنع الإماراتي","Emirati Sanaa")],[/^IG-/,"IGCSE"],[/^Y\d/,T2("التربية الإسلامية","Islamic Education")]]
+const subjOf=code=>(SUBJ.find(([re])=>re.test(code))||[,T2("أخرى","Other")])[1]
+const tt=a=>(a.assessments?LANG==="en"&&a.assessments.title_en?a.assessments.title_en:a.assessments.title_ar:"")||T2("اختبار","Test")
+cards.forEach(card=>{const kidId=card.querySelector("[data-kid-week]").dataset.kidWeek
+const k=(kids||[]).find(x=>x.id===kidId)||{}
+const name=k.full_name_ar||(card.querySelector(".kid-top h2")||{}).textContent||""
+const first=String(name).split(" ")[0]
+const f=k.gender==="f",V=(m,fe)=>f?fe:m
+const nL=n=>n===1?"درسًا واحدًا":n===2?"درسين":n<=10?`${n} دروس`:`${n} درسًا`
+const kv=(views||[]).filter(v=>v.student_id===kidId&&v.lessons),ka=(atts||[]).filter(a=>a.student_id===kidId&&a.max_score)
+const head=document.createElement("div")
+head.className="v2-kid-head"
+head.innerHTML=`<span class="v2-av" aria-hidden="true">${esc(first.slice(0,1))}</span><div><h2>${esc(name)}</h2><small>${k.year_group?T2(`الصف ${ORD[k.year_group]||k.year_group}`,`Grade ${k.year_group}`):""}${k.track?" · "+(k.track==="native"?T2("الناطقون بالعربية","Arabic speakers"):T2("غير الناطقين بالعربية","Non-Arabic speakers")):""}</small></div>`
+const go=card.querySelector(".kid-go")
+if(go)head.appendChild(go)
+const status=document.createElement("p")
+status.className="v2-kid-status"
+status.textContent=kv.length?T2(`${V("فتح","فتحت")} ${first} ${nL(kv.length)} في آخر أسبوعين.`,`${first} opened ${kv.length} lessons in the last two weeks.`):T2(`لم ${V("يفتح","تفتح")} ${first} دروسًا في آخر أسبوعين. درس قصير معًا هذا الأسبوع بداية جيدة.`,`${first} hasn't opened lessons in the last two weeks. A short lesson together is a good start.`)
+const bySubj={}
+kv.forEach(v=>{const s=subjOf(v.lessons.code)
+bySubj[s]=(bySubj[s]||0)+1})
+const strong=ka.filter(a=>a.score/a.max_score>=.8).slice(0,3),weak=ka.filter(a=>a.score/a.max_score<.6).slice(0,3)
+const grid=document.createElement("div")
+grid.className="v2-kid-grid"
+const sect=(cls,title,html)=>`<section class="${cls}"><h3><span class="v2-dot"></span>${title}</h3>${html}</section>`
+grid.innerHTML=sect("v2-prog",T2("التقدّم في المواد","Progress by subject"),Object.keys(bySubj).length?Object.entries(bySubj).map(([s,n])=>`<div class="v2-subj-row"><span>${s}</span><span>${T2(nL(n),`${n} lessons`)}</span></div>`).join(""):`<p class="v2-empty">${T2("يظهر هنا ما يفتحه من دروس في كل مادة.","Lessons opened in each subject will show here.")}</p>`)+sect("v2-strong",T2("نقاط القوة","Strengths"),strong.length?`<ul>${strong.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty">${T2(`تظهر بعد أول اختبار ${V("يتقنه","تتقنه")}.`,"Shows after the first test they do well in.")}</p>`)+sect("v2-support",T2("يحتاج دعمًا في","Could use support with"),weak.length?`<ul>${weak.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty">${ka.length?T2("لا شيء يقلق في نتائجه الأخيرة.","Nothing worrying in recent results."):T2("يظهر بعد أول اختبار.","Shows after the first test.")}</p>`)+sect("v2-next",T2("الواجبات والتقييمات القادمة","Homework and upcoming assessments"),"")+sect("v2-home",T2("كيف تساعد في البيت","How to help at home"),"")
+const nextBox=grid.querySelector(".v2-next"),homeBox=grid.querySelector(".v2-home")
+const mv=(sel,to)=>{const el=card.querySelector(sel)
+if(el)to.appendChild(el)
+return el}
+mv(".kid-hw",nextBox)
+mv(".kid-week",nextBox)
+if(!nextBox.querySelector(".kid-hw, .kid-week")||!nextBox.textContent.trim().replace(/الواجبات والتقييمات القادمة|Homework and upcoming assessments/,""))nextBox.insertAdjacentHTML("beforeend",`<p class="v2-empty">${T2("لا واجبات أو تقييمات مسجّلة الآن.","No homework or assessments scheduled now.")}</p>`)
+mv(".kid-hs",homeBox)
+mv(".kid-ft",homeBox)
+homeBox.insertAdjacentHTML("beforeend",`<p class="v2-empty" style="margin-top:6px">${T2(`اسأل ${first}: «ماذا ${V("تعلّمتَ","تعلّمتِ")} اليوم؟»، واطلب ${V("منه","منها")} أن ${V("يشرح","تشرح")} لك فكرة واحدة ${V("بكلماته","بكلماتها")}.`,`Ask ${first}: "What did you learn today?" and let them explain one idea in their own words.`)}</p>`)
+const more=document.createElement("details")
+more.className="v2-kid-more"
+more.innerHTML=`<summary>${T2("متابعة أوسع","More detail")}</summary>`;[...card.children].forEach(c=>{if(c.classList.contains("kid-top"))return
+more.appendChild(c)})
+const ktop=card.querySelector(".kid-top")
+if(ktop)ktop.remove()
+card.append(head,status,grid,more)})
+delete main.dataset.v2busy}async function homePage(){const facts=main.querySelector(".hx-facts")
+if(!facts||main.querySelector(".v2-subjects"))return
+const keys=["islamic","arabic","social","sanaa"],en=LANG==="en"
+const sec=document.createElement("section")
+sec.className="section v2-subjects"
+sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر مادتك","Choose your subject")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/grades?subject=${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SUBJECTS[k].en:SUBJECTS[k].name)}</b></a>`).join("")}</div></div>`
+facts.after(sec)}function run(){const hsh=location.hash||"#/"
+try{document.documentElement.classList.toggle("v2-trk-set",/^#\/year\//.test(hsh)&&/[?&]track=(native|non_native)\b/.test(hsh))
+trkCrumb(hsh)
+if(/^#\/grades/.test(hsh)){mark(["v2-subj"])
+subjectPage()}else if(/^#\/year\//.test(hsh)){mark(["v2-year"])
+yearPage()}else if(/^#\/lesson\//.test(hsh)){mark(["v2-lesson"])
+lessonPage()}else if(/^#\/teacher/.test(hsh)){mark(["v2-teacher","v2-staff"])
+teacherPage()}else if(/^#\/manage/.test(hsh)){mark(["v2-admin","v2-staff"])
+adminPage()}else if(/^#\/my/.test(hsh)&&state.profile&&isParent()){mark(["v2-parent"])
+parentPage()}else if(hsh==="#/"||hsh==="#"||hsh===""){mark([])
+homePage()}else mark([])}catch(e){console.warn("v2",e)}}let tmr=null
+const kick=()=>{clearTimeout(tmr)
+tmr=setTimeout(run,150)}
+new MutationObserver(kick).observe(main,{childList:true,subtree:true})
+window.addEventListener("hashchange",kick)
+try{if(new URLSearchParams(location.search).get("v2read")==="sans")document.documentElement.classList.add("v2-sans-read")}catch(e){}return{run}})()
+async function route(){state.pageSubject=null
 state.pageBand=""
 setTheme()
 setTimeout(famBadge,400)
