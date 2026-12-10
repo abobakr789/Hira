@@ -3997,6 +3997,7 @@ a.ib-st:hover{border-color:#0F7A55}.ib-st.done{background:#F0F8F4;border-color:#
 .rde-art{width:110px}
 .rde-img{display:flex;align-items:center;gap:8px}.rde-img img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line,#E3E8EF)}
 .rde-aud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}.rde-aud audio{height:34px;max-width:260px}
+.rde-tm{margin-top:6px;font-size:.88rem}.rde-tm .ok{color:#2E7D4F;font-weight:700}.rde-tm .warn{color:#B0452A;font-weight:700}.rde-tmc code{font-size:.8rem}.rde-tmc textarea{width:100%;font-family:monospace;font-size:.8rem}
 .rde-al{font-weight:600}.rde-st{font-size:.85rem}
 .rde-w{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 .rde-q{display:grid;gap:6px;padding:8px 0;border-top:1px dashed var(--line,#E3E8EF)}.rde-q:first-of-type{border-top:0}
@@ -9491,6 +9492,9 @@ const rdPron=/^(ي|ك|ه|ها|نا|هم|كم)$/
 const rdMatch=(a,b)=>{const A=rdVars(a),B=rdVars(b)
 return A.some(x=>B.some(y=>x===y||x.length>2&&y.length>2&&(x.startsWith(y)||y.startsWith(x))||y.length===2&&x.startsWith(y)&&rdPron.test(x.slice(2))||x.length===2&&y.startsWith(x)&&rdPron.test(y.slice(2))))}
 const rdWordOf=(words,t)=>(words||[]).find(w=>w&&w[0]&&rdMatch(t,w[0]))||null
+const rdTokN=t=>{let k=0
+String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).forEach(ln=>ln.split(/[ \t]+/).filter(Boolean).forEach(w=>{if(w.split("**").join(""))k++}))
+return k}
 const rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
 const rdImgUrl=f=>/^art\//.test(String(f))?String(f):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
 const rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
@@ -9760,15 +9764,51 @@ return}draw()}function rdEdit(box,l,R0,back){const R=JSON.parse(JSON.stringify(R
 R.audio=R.audio||{}
 const tagN=pages=>pages.reduce((n,p)=>n+(String(p.t||"").match(/\[\[[^\]]+\]\]/g)||[]).length,0)
 const tags0=tagN(R.pages||[])
-const ERR={not_allowed:"لا تملك صلاحية التعديل، أو انتهت مدتها.",bad_title:"العنوان من حرفين إلى 120 حرفًا.",bad_cover:"رموز الغلاف طويلة.",pages_count:"لا يتغيّر عدد الصفحات.",words_count:"لا يتغيّر عدد الكلمات.",questions_count:"لا يتغيّر عدد الأسئلة.",bad_page:"نص الصفحة فارغ أو طويل جدًّا: الصفحة",bad_art:"رمز الصفحة طويل: الصفحة",bad_img:"اسم الصورة غير صحيح: الصفحة",img_missing:"الصورة لم تُرفع: الصفحة",bad_word:"كلمة فارغة أو معنى طويل: الكلمة",bad_question:"سؤال ناقص (السؤال والخيارات الثلاثة والإجابة): السؤال",tags_count:"عدد الكلمات المعلَّمة بـ [[ ]] في الصفحات يجب أن يبقى كما هو",bad_key:"مفتاح التسجيل غير صحيح.",bad_file:"اسم الملف غير صحيح.",file_missing:"الملف لم يُرفع.",file_empty:"الملف فارغ أو تالف، فلم يُربط. صدّر التسجيل من جديد ثم ارفعه."}
+const ERR={not_allowed:"لا تملك صلاحية التعديل، أو انتهت مدتها.",bad_title:"العنوان من حرفين إلى 120 حرفًا.",bad_cover:"رموز الغلاف طويلة.",pages_count:"لا يتغيّر عدد الصفحات.",words_count:"لا يتغيّر عدد الكلمات.",questions_count:"لا يتغيّر عدد الأسئلة.",bad_page:"نص الصفحة فارغ أو طويل جدًّا: الصفحة",bad_art:"رمز الصفحة طويل: الصفحة",bad_img:"اسم الصورة غير صحيح: الصفحة",img_missing:"الصورة لم تُرفع: الصفحة",bad_word:"كلمة فارغة أو معنى طويل: الكلمة",bad_question:"سؤال ناقص (السؤال والخيارات الثلاثة والإجابة): السؤال",tags_count:"عدد الكلمات المعلَّمة بـ [[ ]] في الصفحات يجب أن يبقى كما هو",bad_key:"مفتاح التسجيل غير صحيح.",bad_file:"اسم الملف غير صحيح.",file_missing:"الملف لم يُرفع.",file_empty:"الملف فارغ أو تالف، فلم يُربط. صدّر التسجيل من جديد ثم ارفعه.",no_audio:"ارفع تسجيل الصفحة أولًا، ثم توقيتها.",bad_timing:"التوقيت قائمة أرقام فقط (بالثواني).",timing_order:"الأرقام بين 0 و900 ثانية، ولا يقلّ رقم عمّا قبله.",timing_count:"عدد الأرقام لا يساوي عدد كلمات الصفحة (المطلوب ثم المرسل):"}
 const errText=m=>{const k=String(m||"").split(" ")[0]
 const rest=String(m||"").slice(k.length).trim()
 return ERR[k]?ERR[k]+(rest?" "+rest:""):String(m||"خطأ غير معروف")}
 const audRow=(key,label)=>`<div class="rde-aud" data-key="${key}"><span class="rde-al">🎙️ ${label}</span>\n      <span class="rde-ap">${R.audio[key]?`<audio controls preload="none" src="${rdSndSrc(R,key)}"></audio>`:`<em class="muted">لا تسجيل</em>`}</span>\n      <label class="btn btn-ghost btn-small">⬆️ ${R.audio[key]?"استبدال":"رفع"} التسجيل<input type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" hidden data-aud="${key}"></label><span class="rde-st"></span></div>`
 const imgBox=i=>{const p=R.pages[i]
 return p.img?`<img src="${rdImgUrl(p.img)}" alt=""><button type="button" class="btn btn-ghost btn-small" data-noimg="${i}">✖ إزالة الصورة</button>`:`<span class="muted">لا صورة: يظهر الرمز</span>`}
-const draw=()=>{box.innerHTML=`<div class="rde">\n        <div class="rde-head"><h3>✏️ تعديل كتاب حراء: ${esc(l.code)}</h3><button class="btn btn-ghost btn-small" id="rdeBack">→ رجوع دون حفظ</button></div>\n        <div class="rde-note">\n          <b>قبل التعديل:</b> النص من تأليف حراء ونثرٌ لا شعر، ولا يُنقل من الكتاب الوزاري، ولا تُكتب سيرة أو رقم بلا مصدر موثّق.\n          <b>الصور:</b> لا صور للأنبياء ولا للصحابة إطلاقًا، ولا صور أشخاص حقيقيين، ولا شعارات منقولة. PNG أو JPG أو WebP حتى 2 ميغا.\n          <b>التسجيلات:</b> MP3 أو M4A حتى 10 ميغا، تُحفظ فور رفعها. لا تُرفع تلاوة قرآن.\n          الكلمات المعلَّمة <code>[[كلمة]]</code> في الصفحات تبقى بالعدد نفسه (${tags0}). كل تعديل مسجّل ويمكن التراجع عنه.</div>\n        <div class="rde-card"><label>العنوان<input id="rdeTitle" maxlength="120" value="${esc(R.title||"")}"></label>\n          <label>رموز الغلاف<input id="rdeCover" maxlength="24" value="${esc(R.cover||"")}"></label>${audRow("title","تسجيل العنوان")}</div>\n        ${(R.pages||[]).map((p,i)=>`<div class="rde-card"><div class="rde-pn">الصفحة ${i+1}</div>\n          <div class="rde-row"><label class="rde-art">الرمز<input data-art="${i}" maxlength="16" value="${esc(p.art||"")}"></label>\n            <div class="rde-img" id="rdeImg${i}">${imgBox(i)}</div>\n            <label class="btn btn-ghost btn-small">🖼️ ${p.img?"استبدال":"إضافة"} صورة<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-img="${i}"></label><span class="rde-st" id="rdeImgSt${i}"></span></div>\n          <textarea data-t="${i}" rows="${Math.min(10,Math.max(3,String(p.t||"").split("\n").length+1))}">${esc(p.t||"")}</textarea>\n          ${audRow("p"+(i+1),"تسجيل الصفحة "+(i+1))}</div>`).join("")}\n        <div class="rde-card"><div class="rde-pn">كلمات الكتاب</div>${(R.words||[]).map((w,i)=>`<div class="rde-w"><input data-w="${i}" maxlength="60" value="${esc(w[0]||"")}"><input data-m="${i}" maxlength="300" value="${esc(w[1]||"")}"></div>`).join("")}${audRow("words","تسجيل صفحة الكلمات")}</div>\n        <div class="rde-card"><div class="rde-pn">الأسئلة (اختر الإجابة الصحيحة بالدائرة)</div>${(R.questions||[]).map((q,i)=>`<div class="rde-q"><input data-q="${i}" maxlength="400" value="${esc(q.q||"")}">\n          ${[0,1,2].map(k=>`<label class="rde-o"><input type="radio" name="rdeA${i}" value="${k}" ${Number(q.a)===k?"checked":""}><input data-o="${i}-${k}" maxlength="200" value="${esc((q.o||[])[k]||"")}"></label>`).join("")}</div>`).join("")}</div>\n        <div class="rde-save"><span id="rdeMsg" class="rde-msg"></span><button class="btn btn-primary" id="rdeSave">💾 حفظ التعديلات</button></div></div>`
-wire()}
+const tmLine=i=>{const k="p"+(i+1),need=rdTokN((R.pages[i]||{}).t),tm=R.timing&&R.timing[k]
+if(!R.audio[k])return`<span class="muted">⏱️ التظليل: يحتاج تسجيل الصفحة أولًا (كلمات الصفحة: ${need})</span>`
+if(Array.isArray(tm)&&tm.length===need)return`<span class="ok">⏱️ ✓ التظليل جاهز (كلمات الصفحة: ${need})</span> <button type="button" class="btn btn-ghost btn-small" data-tmdel="${k}">✖ حذف التوقيت</button>`
+if(Array.isArray(tm))return`<span class="warn">⏱️ ⚠️ التوقيت لا يطابق النص: المطلوب ${need} من الأرقام، والمحفوظ ${tm.length}. لن يُظلَّل حتى يُصحَّح.</span> <button type="button" class="btn btn-ghost btn-small" data-tmdel="${k}">✖ حذف التوقيت</button>`
+return`<span class="muted">⏱️ لا توقيت للتظليل: المطلوب ${need} من الأرقام بعدد كلمات الصفحة</span>`}
+const tmPaint=()=>{box.querySelectorAll("[data-tk]").forEach(d=>{const i=+d.dataset.tk.slice(1)-1
+d.innerHTML=tmLine(i)})
+box.querySelectorAll("[data-tmdel]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف توقيت التظليل لهذه الصفحة؟"))return
+const k=b.dataset.tmdel
+const{error}=await sb.rpc("reader_timing_set",{p_lesson:l.id,p_key:k,p_times:null})
+if(error){toast("⚠️ "+errText(error.message))
+return}if(R.timing)delete R.timing[k]
+if(R0.timing)delete R0.timing[k]
+tmPaint()
+toast("حُذف التوقيت")})}
+const tmWire=()=>{const msg=box.querySelector("#rdeTmMsg"),ta=box.querySelector("#rdeTmIn")
+box.querySelector("#rdeTmFile").onchange=async e=>{const f=e.target.files[0]
+if(f)ta.value=await f.text()}
+box.querySelector("#rdeTmSave").onclick=async()=>{let o
+try{o=JSON.parse(ta.value)}catch(e){msg.textContent="⚠️ النص ليس JSON صحيحًا."
+return}if(!o||typeof o!=="object"||Array.isArray(o)){msg.textContent='⚠️ الصيغة: {"p1":[…], "p2":[…]}'
+return}const keys=Object.keys(o).filter(k=>/^p\d{1,2}$/.test(k)).sort((a,b)=>+a.slice(1)-+b.slice(1))
+if(!keys.length){msg.textContent="⚠️ لا مفاتيح صفحات (p1، p2، …)."
+return}const b=box.querySelector("#rdeTmSave")
+b.disabled=true
+const out=[]
+for(const k of keys){const v=o[k]
+const{error}=await sb.rpc("reader_timing_set",{p_lesson:l.id,p_key:k,p_times:v})
+if(error)out.push(`الصفحة ${k.slice(1)}: ${errText(error.message)}`)
+else{R.timing=Object.assign({},R.timing||{},{[k]:v})
+R0.timing=Object.assign({},R0.timing||{},{[k]:v})
+out.push(`الصفحة ${k.slice(1)}: ✓`)}}b.disabled=false
+msg.innerHTML=out.map(esc).join("<br>")
+tmPaint()}
+tmPaint()}
+const draw=()=>{box.innerHTML=`<div class="rde">\n        <div class="rde-head"><h3>✏️ تعديل كتاب حراء: ${esc(l.code)}</h3><button class="btn btn-ghost btn-small" id="rdeBack">→ رجوع دون حفظ</button></div>\n        <div class="rde-note">\n          <b>قبل التعديل:</b> النص من تأليف حراء ونثرٌ لا شعر، ولا يُنقل من الكتاب الوزاري، ولا تُكتب سيرة أو رقم بلا مصدر موثّق.\n          <b>الصور:</b> لا صور للأنبياء ولا للصحابة إطلاقًا، ولا صور أشخاص حقيقيين، ولا شعارات منقولة. PNG أو JPG أو WebP حتى 2 ميغا.\n          <b>التسجيلات:</b> MP3 أو M4A حتى 10 ميغا، تُحفظ فور رفعها. لا تُرفع تلاوة قرآن.\n          الكلمات المعلَّمة <code>[[كلمة]]</code> في الصفحات تبقى بالعدد نفسه (${tags0}). كل تعديل مسجّل ويمكن التراجع عنه.</div>\n        <div class="rde-card rde-tmc"><div class="rde-pn">⏱️ توقيت تظليل الكلمات</div>\n          <p class="muted">تُظلَّل كل كلمة وقت نطقها إذا كان للصفحة تسجيل وتوقيت. التوقيت: بداية كل كلمة بالثواني، بترتيب كلمات الصفحة، وعدد الأرقام = عدد كلمات الصفحة (المكتوب تحت كل صفحة). الكلمة المعلَّمة بـ [[ ]] تُحسب كلمة واحدة ولو كانت كلمتين.\n          الصيغة: <code dir="ltr">{"p1":[0,0.42,1.1], "p2":[...]}</code>. رفع تسجيل جديد لصفحة يمحو توقيتها القديم.</p>\n          <textarea id="rdeTmIn" rows="3" dir="ltr" placeholder='{"p1":[0,0.42,1.1]}'></textarea>\n          <label class="btn btn-ghost btn-small">📄 من ملف JSON<input type="file" accept=".json,application/json" hidden id="rdeTmFile"></label>\n          <button class="btn btn-primary btn-small" id="rdeTmSave" type="button">💾 حفظ التوقيت</button><div id="rdeTmMsg" class="rde-msg"></div></div>\n        <div class="rde-card"><label>العنوان<input id="rdeTitle" maxlength="120" value="${esc(R.title||"")}"></label>\n          <label>رموز الغلاف<input id="rdeCover" maxlength="24" value="${esc(R.cover||"")}"></label>${audRow("title","تسجيل العنوان")}</div>\n        ${(R.pages||[]).map((p,i)=>`<div class="rde-card"><div class="rde-pn">الصفحة ${i+1}</div>\n          <div class="rde-row"><label class="rde-art">الرمز<input data-art="${i}" maxlength="16" value="${esc(p.art||"")}"></label>\n            <div class="rde-img" id="rdeImg${i}">${imgBox(i)}</div>\n            <label class="btn btn-ghost btn-small">🖼️ ${p.img?"استبدال":"إضافة"} صورة<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-img="${i}"></label><span class="rde-st" id="rdeImgSt${i}"></span></div>\n          <textarea data-t="${i}" rows="${Math.min(10,Math.max(3,String(p.t||"").split("\n").length+1))}">${esc(p.t||"")}</textarea>\n          ${audRow("p"+(i+1),"تسجيل الصفحة "+(i+1))}<div class="rde-tm" data-tk="p${i+1}">${tmLine(i)}</div></div>`).join("")}\n        <div class="rde-card"><div class="rde-pn">كلمات الكتاب</div>${(R.words||[]).map((w,i)=>`<div class="rde-w"><input data-w="${i}" maxlength="60" value="${esc(w[0]||"")}"><input data-m="${i}" maxlength="300" value="${esc(w[1]||"")}"></div>`).join("")}${audRow("words","تسجيل صفحة الكلمات")}</div>\n        <div class="rde-card"><div class="rde-pn">الأسئلة (اختر الإجابة الصحيحة بالدائرة)</div>${(R.questions||[]).map((q,i)=>`<div class="rde-q"><input data-q="${i}" maxlength="400" value="${esc(q.q||"")}">\n          ${[0,1,2].map(k=>`<label class="rde-o"><input type="radio" name="rdeA${i}" value="${k}" ${Number(q.a)===k?"checked":""}><input data-o="${i}-${k}" maxlength="200" value="${esc((q.o||[])[k]||"")}"></label>`).join("")}</div>`).join("")}</div>\n        <div class="rde-save"><span id="rdeMsg" class="rde-msg"></span><button class="btn btn-primary" id="rdeSave">💾 حفظ التعديلات</button></div></div>`
+wire()
+tmWire()}
 const collect=()=>{const v=sel=>(box.querySelector(sel)||{}).value||"";(R.pages||[]).forEach((p,i)=>{p.t=v(`[data-t="${i}"]`)
 p.art=v(`[data-art="${i}"]`)})
 R.title=v("#rdeTitle")
@@ -9811,6 +9851,8 @@ return}const{error}=await sb.rpc("reader_audio_set",{p_lesson:l.id,p_key:key,p_f
 if(error){st.textContent="⚠️ "+errText(error.message)
 return}R.audio[key]=name
 R0.audio=Object.assign({},R0.audio||{},{[key]:name})
+if(R.timing&&R.timing[key]){delete R.timing[key]
+if(R0.timing)delete R0.timing[key]}tmPaint()
 row.querySelector(".rde-ap").innerHTML=`<audio controls preload="none" src="${rdSndSrc(R,key)}"></audio>`
 st.textContent="✓ رُفع وحُفظ."})
 box.querySelector("#rdeSave").onclick=async()=>{collect()
