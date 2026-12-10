@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta name="robots" content="noindex,nofollow,noarchive">
+<head><meta name="robots" content="noindex,nofollow">
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <link rel="manifest" href="manifest.webmanifest">
@@ -6893,6 +6893,9 @@ html.v2 .v2-trk-x { border: 0; background: none; color: var(--hira, #0A7E86); fo
 }
 html.v2 .v2-off { display: none !important; }
 html.v2.v2-subj #ladder .grade-tile.v2-off, html.v2.v2-subj #ladder .stage.v2-off { display: none !important; }
+
+
+html.v2.v2-trk-set .page-head .seg[aria-label="المسار"]{display:none!important}
 
 </style>
 </head>
@@ -29286,7 +29289,14 @@ const p=h1.nextElementSibling
 if(p&&p.tagName==="P"&&/^الصف/.test(p.textContent.trim()))p.remove()}const side=main.querySelector(".side-card")
 if(side){side.setAttribute("tabindex","0")
 side.setAttribute("role","region")
-side.setAttribute("aria-label",T2("نواتج التعلم للصف","Grade learning outcomes"))}unitNav()}function unitNav(){const units=[...main.querySelectorAll(".unit")]
+side.setAttribute("aria-label",T2("نواتج التعلم للصف","Grade learning outcomes"))}unitNav()}function trkCrumb(hsh){const tq=(/^#\/year\/.*[?&]track=(native|non_native)\b/.exec(hsh)||[])[1],sq=(/[?&]subject=([a-z]+)/.exec(hsh)||[])[1]
+const cr=main.querySelector(".page-head .crumbs")
+if(!tq||!sq||!cr||cr.querySelector(".v2-trk-crumb"))return
+const a=document.createElement("a")
+a.className="v2-trk-crumb"
+a.href=`#/grades?subject=${sq}&track=${tq}`
+a.textContent=tq==="native"?T2("الناطقون بالعربية","Arabic speakers"):T2("غير الناطقين بالعربية","Non-Arabic speakers")
+cr.append(" / ",a)}function unitNav(){const units=[...main.querySelectorAll(".unit")]
 if(units.length<2||main.querySelector(".v2-unav"))return
 const nav=document.createElement("nav")
 nav.className="v2-unav"
@@ -29496,7 +29506,9 @@ const sec=document.createElement("section")
 sec.className="section v2-subjects"
 sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر مادتك","Choose your subject")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/grades?subject=${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SUBJECTS[k].en:SUBJECTS[k].name)}</b></a>`).join("")}</div></div>`
 facts.after(sec)}function run(){const hsh=location.hash||"#/"
-try{if(/^#\/grades/.test(hsh)){mark(["v2-subj"])
+try{document.documentElement.classList.toggle("v2-trk-set",/^#\/year\//.test(hsh)&&/[?&]track=(native|non_native)\b/.test(hsh))
+trkCrumb(hsh)
+if(/^#\/grades/.test(hsh)){mark(["v2-subj"])
 subjectPage()}else if(/^#\/year\//.test(hsh)){mark(["v2-year"])
 yearPage()}else if(/^#\/lesson\//.test(hsh)){mark(["v2-lesson"])
 lessonPage()}else if(/^#\/teacher/.test(hsh)){mark(["v2-teacher","v2-staff"])
