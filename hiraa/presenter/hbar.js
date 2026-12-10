@@ -3520,7 +3520,33 @@ else if(on)k()}
 if(mq.addEventListener)mq.addEventListener("change",sync)
 else if(mq.addListener)mq.addListener(sync)
 W.addEventListener("resize",sync)
-setTimeout(sync,60)})()
+setTimeout(sync,60)})();(function(){var back=D.createElement("button")
+back.type="button"
+back.id="hbBack"
+back.className="hb-back"
+back.setAttribute("aria-label",T("رجوع إلى الصفحة السابقة","Back to the previous page"))
+back.title=T("رجوع","Back")
+back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(RTL?"M9 6l6 6-6 6":"M15 6l-6 6 6 6")+'"/></svg><span>'+T("رجوع","Back")+"</span>"
+back.addEventListener("click",function(){var x=$("bX")
+if(x)x.click()
+else history.back()})
+r1.insertBefore(back,r1.firstChild)
+var st=D.createElement("style")
+st.id="hb-back-css"
+st.textContent=".hb-back{display:none;align-items:center;gap:4px;flex:none;height:40px;padding:0 12px 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:600 15px 'Thmanyah Text',Tahoma,sans-serif;cursor:pointer;margin-inline-end:6px}.hb-back:focus-visible{outline:3px solid #0FA4AF;outline-offset:2px}@media (max-width:1180px),(max-height:620px),(pointer:coarse){.hb-back{display:inline-flex}}"
+D.head.appendChild(st)
+var t0=null
+wrap.addEventListener("touchstart",function(e){if(e.touches.length!==1||tool||Z>1||D.documentElement.classList.contains("hb-port")){t0=null
+return}if(e.target.closest&&e.target.closest("button,a,input,select,textarea,[contenteditable],.pop,.hb-pop")){t0=null
+return}t0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true})
+wrap.addEventListener("touchend",function(e){if(!t0)return
+var c=e.changedTouches[0],dx=c.clientX-t0.x,dy=c.clientY-t0.y,dt=Date.now()-t0.t
+t0=null
+if(dt>900||Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.4)return
+var fwd=RTL?dx>0:dx<0
+var b=$(fwd?"nN":"nP")
+if(b)b.click()
+else go(readCur()+(fwd?1:-1))},{passive:true})})()
 W.addEventListener("resize",function(){requestAnimationFrame(fit)})
 setTimeout(fit,30)
 onSlide()
