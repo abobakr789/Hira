@@ -29269,9 +29269,8 @@ let f=null
 try{f=await subjectFacts(key)}catch(e){}if(!f||!f.native.length||!f.nn.length)return
 const LS="hira-track-"+key,NAME={native:T2("الناطقون بالعربية","Arabic speakers"),non_native:T2("غير الناطقين بالعربية","Non-Arabic speakers")}
 const q=(/[?&]track=(native|non_native)\b/.exec(location.hash)||[])[1]
-let saved=null
-try{saved=localStorage.getItem(LS)}catch(e){}const tr=q||(saved==="native"||saved==="non_native"?saved:null)
-const go=t=>{try{localStorage.setItem(LS,t)}catch(e){}location.hash="#/grades?subject="+key+"&track="+t}
+try{localStorage.removeItem(LS)}catch(e){}const tr=q
+const go=t=>{location.hash="#/grades?subject="+key+"&track="+t}
 const quals=main.querySelector(".v2-quals")
 if(!tr){const ch=document.createElement("section")
 ch.className="section v2-trk"
@@ -29281,18 +29280,12 @@ ch.querySelectorAll(".v2-trk-c").forEach(b=>b.onclick=()=>go(b.dataset.t))
 ladderSec.classList.add("v2-off")
 if(quals)quals.classList.add("v2-off")
 ladderSec.before(ch)
-return}if(!q){try{history.replaceState(null,"","#/grades?subject="+key+"&track="+tr)}catch(e){}}const have=new Set(tr==="native"?f.native:f.nn)
+return}const have=new Set(tr==="native"?f.native:f.nn)
 ladderSec.querySelectorAll(".grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
 if(!m)return
 if(!have.has(+m[1])){t.classList.add("v2-off")
 return}t.setAttribute("href",`#/year/${m[1]}?subject=${key}&track=${tr}`)})
-ladderSec.querySelectorAll(".stage").forEach(st=>{if(![...st.querySelectorAll(".grade-tile")].some(t=>!t.classList.contains("v2-off")))st.classList.add("v2-off")})
-const bar=document.createElement("div")
-bar.className="v2-trk-bar"
-bar.innerHTML=`<span>${T2("المسار","Track")}: <b>${NAME[tr]}</b></span><button type="button" class="v2-trk-x">${T2("تغيير المسار","Change track")}</button>`
-bar.querySelector("button").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}location.hash="#/grades?subject="+key}
-const host=ladderSec.querySelector(".wrap")||ladderSec
-host.prepend(bar)}async function resumeCard(where,key){if(!state.session||!isStudent()||state.viewAs)return
+ladderSec.querySelectorAll(".stage").forEach(st=>{if(![...st.querySelectorAll(".grade-tile")].some(t=>!t.classList.contains("v2-off")))st.classList.add("v2-off")})}async function resumeCard(where,key){if(!state.session||!isStudent()||state.viewAs)return
 const prefix={islamic:/^Y\d/,arabic:/^AR-/,social:/^SS-/,sanaa:/^SN-/,igcse:/^IG-/}[key]
 const{data}=await sb.from("lesson_views").select("last_seen, lessons(code, title_ar, title_en)").eq("student_id",state.session.user.id).order("last_seen",{ascending:false}).limit(20)
 const v=(data||[]).find(r=>r.lessons&&(!prefix||prefix.test(r.lessons.code)))
