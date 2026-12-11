@@ -9628,7 +9628,7 @@ function rdBook(box,R,en,opt){const T2=(a,b)=>en?b:a,pages=R.pages||[],words=(R.
 const all=pages.length+(words.length?1:0)
 let i=0,t0=Date.now(),seen=Math.max(0,opt.seen||0),sent=seen,dir=""
 const mode=opt.mode||""
-const pr=R.predict&&R.predict.q&&Array.isArray(R.predict.o)&&R.predict.at>1&&R.predict.at<=pages.length?R.predict:null
+const pr=R.predict&&R.predict.q&&Array.isArray(R.predict.o)&&R.predict.at>=1&&R.predict.at<=pages.length?R.predict:null
 let guess=null
 const tapped=new Set
 const predictScreen=()=>{box.innerHTML=`<div class="rd-book"><div class="rd-page rd-predict rd-turn-fwd" dir="rtl">\n        <div class="rd-pd-ic" aria-hidden="true">🔮</div><h3>${T2("تَوَقَّفْ وَفَكِّرْ!","Stop and think!")}</h3>\n        <p class="rd-pd-q">${esc(pr.q)}</p>\n        <div class="rd-opts">${pr.o.map((o,k)=>`<button class="rd-opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>\n        <small class="muted">${T2("اِخْتَرْ تَوَقُّعَكَ، ثُمَّ اقْلِبِ الصَّفْحَةَ لِتَعْرِفَ.","Pick your guess, then turn the page to find out.")}</small></div></div>`
@@ -9739,9 +9739,10 @@ box.querySelector("#rdAgain").onclick=()=>{i=0
 draw()}
 box.querySelector("#rdGoQ").onclick=()=>opt.done()
 box.scrollIntoView({block:"start",behavior:"smooth"})}
+const begin=()=>pr&&pr.at===1&&guess==null?predictScreen():draw()
 const pre=opt.pre&&words.length>=2?words.map((w,k)=>({w,k,s:(w[2]?0:10)+k})).sort((a,b)=>a.s-b.s).slice(0,3).map(x=>x.w):[]
 if(pre.length){box.innerHTML=`<div class="rd-book"><div class="rd-page rd-pre rd-turn-fwd" dir="rtl">\n        <h3 dir="${en?"ltr":"rtl"}">👀 ${T2("قَبْلَ أَنْ نَقْرَأَ: ثَلاثُ كَلِماتٍ","Before we read: three words")}</h3>\n        <p class="muted" dir="${en?"ltr":"rtl"}">${T2("تَعَرَّفْ عَلَيْها، سَتَلْقاها في الْقِصَّةِ.","Meet them first — you'll find them in the story.")}</p>\n        <div class="rd-pre-w">${pre.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:`<span class="rd-pre-e" aria-hidden="true">${esc((String(w[1]||"").match(/^[\p{Extended_Pictographic}\uFE0F\u200D]+/u)||["📝"])[0])}</span>`}<b>${esc(w[0])}</b><span>${esc(rdNoEmo(w[1]))}</span>${rdEnOf(R,w)}</div>`).join("")}</div>\n        <div class="rd-nav"><button class="rd-cta" id="rdPreGo">📖 ${T2("هَيّا نَقْرَأُ","Let's read")}</button></div></div></div>`
-box.querySelector("#rdPreGo").onclick=()=>draw()}else draw()}function rdQuiz(box,R,en,opt){const T2=(a,b)=>en?b:a,bank=(R.questions||[]).map((q,n)=>({...q,n})).filter(q=>q.q&&(q.o||[]).length)
+box.querySelector("#rdPreGo").onclick=()=>begin()}else begin()}function rdQuiz(box,R,en,opt){const T2=(a,b)=>en?b:a,bank=(R.questions||[]).map((q,n)=>({...q,n})).filter(q=>q.q&&(q.o||[]).length)
 const pick=bank.slice().sort(()=>Math.random()-.5).slice(0,5).map(q=>({...q,ord:q.o.map((x,k)=>k).sort(()=>Math.random()-.5)}))
 const ans=[]
 let i=0
