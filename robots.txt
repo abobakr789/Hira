@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /resources/
+Disallow: /cdn-cgi/l/
 
 Sitemap: https://hiraa.ae/sitemap.xml
