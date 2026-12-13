@@ -6047,108 +6047,141 @@ html.rd.st-home #main>.inst-card{order:1}
 .ig-diff{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;margin-inline-start:6px;white-space:nowrap}.ig-diff.d1{background:#e6f4ea;color:#1e6b34}.ig-diff.d2{background:#fff4d6;color:#7a5a00}.ig-diff.d3{background:#fde7e4;color:#9b2b1e}.ig-trap{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;margin-inline-start:6px;background:#fff;border:1px solid #e0b4ae;color:#9b2b1e;white-space:nowrap}
 .guide-mini{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:10px 14px;border:1px dashed var(--line,#e3e6e4);border-radius:8px;font-size:.92rem}
 
-.print-area:has(.plan3) { display: block !important; padding: 0 !important; }
+.print-area:has(.plan4) { display: block !important; padding: 0 !important; }
 @media print {
-  .plan3 { --nv: #16325C; --tl: #0E7C7B; --gd: #C98A1F; --ink: #1B2533; --mu: #5E6B7B; --ln: #DCE2E9; --bg: #F4F7FA;
-    display: block !important; width: auto !important; height: auto !important; font-family: "Qomra", "Readex Pro", "Segoe UI", sans-serif; color: var(--ink);
-    font-size: 10.2pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .plan3 * { box-sizing: border-box; }
-  .pl-page { width: 210mm; height: 297mm; padding: 0 14mm 12mm; position: relative; background: #fff; break-after: page; overflow: hidden; display: flex; flex-direction: column; }
-  .pl-page:last-child { break-after: auto; }
+  .plan4 { --nv: #102A4C; --tl: #0A7E86; --gd: #B88A2E; --ink: #1E2430; --mu: #687280; --ln: #D9D3C4; --sand: #F3EEE2;
+    display: block !important; width: auto !important; height: auto !important; font-family: "Qomra", "Segoe UI", sans-serif; color: var(--ink);
+    font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plan4 * { box-sizing: border-box; }
+  .plan4 em { font-style: normal; font-family: "HiraRuqaa", "Qomra", serif; color: var(--tl); }
+  .plan4[lang=en] em { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-weight: 600; }
+  .plan4 h1, .plan4 h3, .plan4 h4, .plan4 p, .plan4 ul, .plan4 ol, .plan4 dl, .plan4 dd, .plan4 blockquote { margin: 0; padding: 0; }
+  .kp-page { width: 210mm; height: 297mm; padding: 9mm 15mm 10mm; background: #fff; break-after: page; overflow: hidden; display: flex; flex-direction: column; }
+  .kp-page:last-child { break-after: auto; }
+  .kp-word svg, .kp-word .hira-logo-word { height: 1.05em; width: auto; vertical-align: -.22em; color: var(--nv); --logo-acc: var(--tl); }
   
-  .pl-top { margin: 0 -14mm 4.5mm; }
-  .pl-strip { display: flex; height: 2.2mm; } .pl-strip i { flex: 1; } .pl-strip i:nth-child(1) { background: var(--nv); flex: 3; } .pl-strip i:nth-child(2) { background: var(--tl); flex: 2; } .pl-strip i:nth-child(3) { background: var(--gd); }
-  .pl-tr { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding: 6mm 14mm 4mm; border-bottom: .35mm solid var(--ln); }
-  .pl-kick { display: block; font-size: 8pt; font-weight: 700; letter-spacing: .6px; color: var(--tl); margin-bottom: 1mm; }
-  .pl-title { font-size: 21pt; font-weight: 800; color: var(--nv); line-height: 1.2; }
-  .pl-brand { text-align: end; display: grid; gap: .3mm; font-size: 8.4pt; color: var(--mu); flex: none; }
-  .pl-brand b { font-size: 15pt; color: var(--nv); font-weight: 800; letter-spacing: .3px; }
-  .pl-pg { color: var(--tl); font-weight: 700; }
+  .kp-head { display: flex; align-items: flex-end; gap: 6mm; }
+  .kp-logo { flex: none; order: 0; } .plan4[dir=ltr] .kp-logo { order: 3; }
+  .kp-lock { height: 12.5mm; width: auto; display: block; }
+  .kp-hmeta { flex: 1; display: grid; gap: .4mm; font-size: 8.4pt; color: var(--mu); padding-bottom: 1mm; }
+  .kp-hmeta b { font-size: 9pt; color: var(--nv); font-weight: 700; }
+  .kp-pg { font-family: "HiraRuqaa", "Qomra", serif; font-size: 10pt; color: var(--gd); padding-bottom: 1mm; white-space: nowrap; }
+  .plan4[lang=en] .kp-pg { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-size: 9pt; }
+  .kp-ridge { display: block; width: 100%; height: 6.5mm; margin: .6mm 0 3.6mm; }
   
-  .pl-meta { display: grid; grid-template-columns: repeat(5, auto); gap: 0; border: .35mm solid var(--ln); border-radius: 3mm; overflow: hidden; margin-bottom: 3mm; }
-  .pl-meta > div { padding: 1.8mm 3mm; border-inline-end: .35mm solid var(--ln); background: var(--bg); min-width: 0; }
-  .pl-meta > div:last-child { border-inline-end: 0; }
-  .pl-meta small { display: block; font-size: 7.4pt; color: var(--mu); font-weight: 600; }
-  .pl-meta b { display: block; font-size: 9.6pt; font-weight: 700; color: var(--nv); overflow-wrap: anywhere; }
-  .pl-prof { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 3mm; font-size: 8.6pt; color: var(--mu); margin: -1mm 0 3mm; }
-  .pl-prof b { color: var(--nv); } .pl-prof i { font-style: normal; font-weight: 700; color: var(--ink); }
+  .kp-titlebox { margin-bottom: 3mm; }
+  .kp-title { display: inline-block; position: relative; font-size: 22pt; font-weight: 800; color: var(--nv); line-height: 1.25; padding-bottom: 2.2mm; }
+  .kp-under { position: absolute; inset-inline: -1mm; bottom: 0; width: calc(100% + 2mm); height: 3mm; }
+  .kp-title2 { font-size: 11pt; font-weight: 700; color: var(--nv); margin: -1.4mm 0 1mm; }
+  .kp-meta { display: flex; flex-wrap: wrap; gap: 1.2mm 0; margin-bottom: 1.8mm; }
+  .kp-meta span { display: inline-flex; align-items: baseline; gap: 1.6mm; padding-inline-end: 4mm; margin-inline-end: 4mm; border-inline-end: .3mm solid var(--ln); }
+  .kp-meta span:last-child { border: 0; margin: 0; padding: 0; }
+  .kp-meta small { font-size: 8pt; color: var(--mu); }
+  .kp-meta b { font-size: 9.6pt; color: var(--ink); font-weight: 700; border-bottom: .3mm dotted #9AA3AD; }
+  .kp-prof { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1mm 3.4mm; font-size: 8.6pt; color: var(--mu); margin-bottom: .6mm; }
+  .kp-prof em { font-size: 10pt; } .kp-prof b { color: var(--ink); }
+  .kp-blank { display: inline-block; width: 8mm; border-bottom: .3mm solid var(--ink); }
   
-  .pl-h { display: flex; align-items: center; gap: 2mm; margin: 3.4mm 0 2mm; font-size: 11pt; font-weight: 800; color: var(--nv); }
-  .pl-h::after { content: ""; flex: 1; height: .35mm; background: var(--ln); }
-  .pl-hn { width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--nv); color: #fff; font-size: 8pt; display: grid; place-items: center; flex: none; }
+  .kp-h { display: flex; align-items: baseline; gap: 2mm; margin: 3.4mm 0 1.8mm; font-size: 11.6pt; font-weight: 800; color: var(--nv); }
+  .kp-h i { font-style: normal; font-family: "HiraRuqaa", "Qomra", serif; font-size: 15pt; line-height: 1; color: var(--gd); }
+  .plan4[lang=en] .kp-h i { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-size: 13pt; }
+  .kp-h::after { content: ""; flex: 1; height: 0; border-top: .25mm solid var(--ln); transform: translateY(-1mm); }
   
-  .pl-obj { display: flex; gap: 3mm; align-items: center; background: #E8F4F3; border-inline-start: 1.4mm solid var(--tl); border-radius: 2mm; padding: 2.4mm 3.4mm; margin-bottom: 2.4mm; }
-  .pl-obj-k { font-size: 7.6pt; font-weight: 700; color: var(--tl); white-space: nowrap; }
-  .pl-obj p { margin: 0; font-weight: 700; font-size: 10.6pt; color: var(--nv); }
-  .pl-sc { width: 100%; border-collapse: separate; border-spacing: 0; border: .35mm solid var(--ln); border-radius: 2.4mm; overflow: hidden; }
-  .pl-sc th { background: var(--nv); color: #fff; font-size: 8pt; font-weight: 700; padding: 1.4mm 2.4mm; text-align: start; }
-  .pl-sc td { padding: 1.3mm 2.4mm; border-top: .3mm solid var(--ln); font-size: 9.8pt; vertical-align: middle; }
-  .pl-sc tbody tr:nth-child(even) td { background: var(--bg); }
-  .pl-sc .pl-solo, .pl-sc th:first-child { width: 12mm; text-align: center; }
-  .pl-sc .pl-ck { width: 13mm; text-align: center; }
-  .pl-box { display: inline-block; width: 3.6mm; height: 3.6mm; border: .35mm solid var(--mu); border-radius: .8mm; }
-  .plan3 .solo-ic svg { display: inline-block; vertical-align: middle; }
+  .kp-lo { display: grid; grid-template-columns: 54mm 1fr; gap: 6mm; align-items: start; }
+  .kp-note { position: relative; background: #FFF3C4; padding: 5mm 4mm 4mm; transform: rotate(-1.3deg); box-shadow: 0 1.2mm 1.6mm -1mm rgba(60, 45, 10, .28); margin-top: 1.4mm; }
+  .kp-tape { position: absolute; top: -2.4mm; inset-inline-start: 50%; width: 17mm; height: 5mm; margin-inline-start: -8.5mm; background: rgba(10, 126, 134, .2); transform: rotate(3deg); }
+  .kp-note em { display: block; font-size: 12pt; color: #7A5A12; margin-bottom: 1mm; }
+  .kp-note p { font-size: 10.4pt; line-height: 1.55; font-weight: 600; color: #2B2412; }
+  .kp-sc-h, .kp-sc-r { display: grid; grid-template-columns: 9mm 1fr 10mm; gap: 2.4mm; align-items: center; }
+  .kp-sc-h { font-size: 7.8pt; color: var(--mu); padding-bottom: 1mm; border-bottom: .35mm solid var(--nv); }
+  .kp-sc-h span:last-child { text-align: center; }
+  .kp-sc-r { padding: 1.5mm 0; border-bottom: .25mm dashed var(--ln); font-size: 10pt; line-height: 1.45; }
+  .kp-solo { display: flex; justify-content: center; }
+  .kp-box { width: 5.2mm; height: 5.2mm; display: block; margin: auto; }
   
-  .pl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-  .pl-voc { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm; }
-  .pl-voc > div { border: .3mm solid var(--ln); border-radius: 1.6mm; padding: 1.2mm 2.2mm; background: #fff; }
-  .pl-voc b { display: block; font-size: 11pt; color: var(--nv); }
-  .pl-voc span { display: block; font-size: 8.4pt; color: var(--mu); }
-  .pl-ev { margin: 0 0 1.8mm; padding: 2mm 3mm; background: #FBF6EC; border-inline-start: 1.2mm solid var(--gd); border-radius: 1.6mm; }
-  .pl-ev p { margin: 0 0 1mm; font-size: 9.6pt; } .pl-ev-ar { font-family: "Amiri", "Qomra", serif !important; font-size: 11.6pt !important; line-height: 1.7; color: var(--nv); }
-  .pl-ev cite { font-style: normal; font-size: 8.2pt; color: var(--mu); font-weight: 600; }
-  .pl-grade { background: var(--gd); color: #fff; border-radius: 999px; padding: 0 2mm; font-size: 7.6pt; margin-inline-start: 1mm; }
-  .pl-muted { color: var(--mu); font-size: 8.8pt; margin: 0; }
+  .kp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .kp-voc > div { display: flex; align-items: baseline; gap: 1.6mm; padding: .9mm 0; font-size: 9.6pt; }
+  .kp-voc dt { font-weight: 800; color: var(--nv); white-space: nowrap; }
+  .kp-voc i { flex: 1 1 4mm; min-width: 4mm; border-bottom: .35mm dotted #A8AFB8; }
+  .kp-voc dd { color: var(--ink); max-width: 62%; }
   
-  .pl-uae { display: flex; margin-top: 3.4mm; border: .35mm solid var(--ln); border-radius: 2.6mm; overflow: hidden; }
-  .pl-uae-flag { display: flex; flex-direction: column; width: 5mm; flex: none; }
-  .pl-uae-flag i { flex: 1; } .pl-uae-flag i:nth-child(1) { background: #E21D2C; } .pl-uae-flag i:nth-child(2) { background: #00843D; } .pl-uae-flag i:nth-child(3) { background: #fff; } .pl-uae-flag i:nth-child(4) { background: #1E1E1E; }
-  .pl-uae-b { flex: 1; padding: 2.6mm 4mm; background: linear-gradient(90deg, #F2F8F4, #fff); }
-  .pl-uae-h { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6mm; margin-bottom: 1.2mm; }
-  .pl-uae-h > span { font-weight: 800; font-size: 11pt; color: var(--nv); margin-inline-end: 1mm; }
-  .pl-uae-h b { font-size: 7.8pt; font-weight: 700; padding: .4mm 2.4mm; border-radius: 999px; background: #E3F1E8; color: #0B5E35; }
-  .pl-uae-t { margin: 0 0 1mm; font-size: 10.8pt; font-weight: 600; }
-  .pl-uae-q { margin: 1.2mm 0 0; font-size: 8.4pt; color: var(--mu); }
+  .kp-refl { flex: 1; min-height: 22mm; margin-top: 4mm; padding: 1mm 3mm 0; border: .3mm dashed #C9C1AE; border-radius: 1.4mm;
+    background: repeating-linear-gradient(to bottom, transparent 0 8.4mm, #E4E0D4 8.4mm 8.7mm) 0 7.6mm / 100% calc(100% - 9mm) no-repeat; }
+  .kp-refl em { font-size: 12pt; margin-inline-end: 3mm; } .kp-refl span { font-size: 8.4pt; color: var(--mu); }
+  .kp-ev { padding: .4mm 0 1.6mm; margin-bottom: 1.6mm; border-bottom: .25mm solid var(--ln); }
+  .kp-ev:last-child { border-bottom: 0; }
+  .kp-ev-ar, .kp-ev-t { font-family: "HiraNaskh", "Amiri", serif; font-size: 11.4pt; line-height: 1.75; color: var(--ink); }
+  .kp-q .kp-ev-ar, .plan4[lang=ar] .kp-q .kp-ev-t { font-family: "HiraaQuran", "HiraNaskh", serif; color: var(--nv); }
+  .plan4[lang=en] .kp-ev-t { font-family: "HiraaSerif", Georgia, serif; font-size: 9.8pt; line-height: 1.5; font-style: italic; }
+  .kp-ev cite { display: block; font-style: normal; font-size: 8.2pt; color: var(--mu); margin-top: .4mm; }
+  .kp-ev cite b { color: var(--tl); font-weight: 700; }
   
-  .pl-focus { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; }
-  .pl-focus > div { display: flex; gap: 2mm; align-items: baseline; padding: 1.2mm 0; border-bottom: .3mm dashed var(--ln); }
-  .pl-focus b { font-size: 9.4pt; color: var(--tl); white-space: nowrap; } .pl-focus span { font-size: 9pt; color: var(--ink); }
+  .kp-id { position: relative; display: grid; grid-template-columns: 1fr 22mm; gap: 4mm; margin-top: 3.4mm; padding: 3.4mm 4.4mm; border: .3mm solid var(--ln); background: var(--sand); }
+  .kp-id > div:last-child { order: -1; }
+  .kp-id em { font-size: 13pt; margin-inline-end: 2.4mm; }
+  .kp-id-tags { font-size: 8.4pt; color: var(--gd); font-weight: 700; }
+  .kp-id p { font-size: 10.6pt; line-height: 1.6; margin-top: 1mm; }
+  .kp-id .kp-id-q { font-size: 9pt; color: var(--mu); }
+  .kp-stamp { align-self: start; justify-self: center; display: grid; justify-items: center; gap: 1mm; padding: 2mm 2mm 1.4mm; background: #fff; transform: rotate(4deg);
+    outline: .5mm dashed #C9C1AE; outline-offset: -.9mm; box-shadow: 0 .6mm 1mm rgba(0, 0, 0, .12); }
+  .kp-flag { width: 15mm; height: 9mm; display: block; }
+  .kp-stamp span { font-family: "HiraRuqaa", serif; font-size: 8pt; color: var(--nv); }
+  .plan4[lang=en] .kp-stamp span { font-family: "HiraaSerif", Georgia, serif; font-style: italic; }
   
-  .pl-time { display: flex; height: 6mm; border-radius: 1.6mm; overflow: hidden; margin-bottom: 2.4mm; }
-  .pl-time span { color: #fff; font-size: 7.6pt; font-weight: 700; display: grid; place-items: center; white-space: nowrap; overflow: hidden; padding: 0 1mm; }
-  .pl-stages { display: grid; gap: 1.6mm; }
-  .pl-st { display: grid; grid-template-columns: 27mm 1fr 1fr 34mm; gap: 3mm; padding: 2mm 3mm; border: .3mm solid var(--ln); border-inline-start: 1.6mm solid var(--c); border-radius: 2mm; break-inside: avoid; }
-  .pl-st-n b { display: block; color: var(--c); font-size: 10.4pt; font-weight: 800; line-height: 1.2; }
-  .pl-st-n span { display: inline-block; margin-top: 1mm; background: var(--c); color: #fff; border-radius: 999px; padding: .2mm 2.4mm; font-size: 8pt; font-weight: 700; }
-  .pl-st small { display: block; font-size: 7.2pt; color: var(--mu); font-weight: 700; }
-  .pl-st p { margin: 0; font-size: 9.4pt; }
-  .pl-tag { display: inline-block; margin: .6mm .8mm 0 0; padding: .2mm 1.8mm; border-radius: 1mm; background: var(--bg); border: .25mm solid var(--ln); font-size: 7.8pt; }
+  .kp-focus { list-style: none; columns: 2; column-gap: 7mm; font-size: 9pt; }
+  .kp-focus li { break-inside: avoid; padding: .5mm 0; }
+  .kp-tick { width: 3.2mm; height: 3.2mm; display: inline-block; vertical-align: -.4mm; margin-inline-end: 1.2mm; }
+  .kp-focus b { color: var(--nv); } .kp-focus span { color: var(--mu); }
   
-  .pl-diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-  .pl-diff > div { border: .3mm solid var(--ln); border-top: 1.4mm solid; border-radius: 2mm; padding: 2mm 3mm; }
-  .pl-d0 { border-top-color: #2E8B57 !important; } .pl-d1 { border-top-color: #1F3A68 !important; } .pl-d2 { border-top-color: #5B4FCF !important; }
-  .pl-diff b { font-size: 10pt; color: var(--nv); } .pl-diff ul { margin: 1mm 0 0; padding-inline-start: 4mm; } .pl-diff li { font-size: 9pt; margin: .5mm 0; }
-  .pl-incl { margin: 2mm 0 0; font-size: 8.8pt; color: var(--ink); background: var(--bg); border-radius: 1.6mm; padding: 1.6mm 3mm; }
-  .pl-list { margin: 0; padding-inline-start: 5mm; } .pl-list li { font-size: 9.6pt; margin: .8mm 0; }
+  .kp-ruler { display: flex; margin: 0 0 2.4mm; border-bottom: .4mm solid var(--nv); }
+  .kp-ruler span { position: relative; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 1.4mm 1mm; border-inline-start: .4mm solid var(--nv); min-width: 0;
+    background: repeating-linear-gradient(to right, transparent 0 calc(20% - .25mm), #9AA3AD calc(20% - .25mm) 20%) bottom / 100% 1.6mm no-repeat; }
+  .kp-ruler span:last-child { border-inline-end: .4mm solid var(--nv); }
+  .kp-ruler b { font-size: 7.8pt; color: var(--nv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 1.6mm; }
+  .kp-ruler i { font-style: normal; font-family: "HiraRuqaa", serif; font-size: 9pt; color: var(--gd); padding-bottom: 1.4mm; }
+  .plan4[lang=en] .kp-ruler i { font-family: "HiraaSerif", Georgia, serif; font-style: italic; }
+  .kp-path { list-style: none; position: relative; }
+  .kp-path li { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; position: relative; padding: 1.4mm 0; }
+  .kp-path li::before { content: ""; position: absolute; inset-inline-start: 15.5mm; top: 3.4mm; bottom: -1.4mm; border-inline-start: .35mm dashed #A8AFB8; }
+  .kp-path li:last-child::before { display: none; }
+  .kp-path li::after { content: ""; position: absolute; inset-inline-start: 14.3mm; top: 2.6mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #fff; border: .45mm solid var(--tl); }
+  .kp-min { text-align: center; font-size: 7.4pt; color: var(--mu); line-height: 1.1; padding-top: .4mm; }
+  .kp-min b { display: block; font-family: "HiraRuqaa", "Qomra", serif; font-weight: 400; font-size: 17pt; line-height: 1; color: var(--gd); }
+  .plan4[lang=en] .kp-min b { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-size: 15pt; }
+  .kp-st { padding-inline-start: 1.6mm; }
+  .kp-st h4 { font-size: 10.6pt; font-weight: 800; color: var(--nv); margin-bottom: .4mm; }
+  .kp-st-c { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .kp-st-c p { font-size: 9pt; line-height: 1.45; }
+  .kp-st small { display: block; font-size: 7.4pt; color: var(--mu); font-weight: 700; }
+  .kp-res { font-size: 8.4pt; color: var(--tl); margin-top: .6mm; }
+  .kp-res small { display: inline; color: var(--mu); }
   
-  .pl-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: auto; padding-top: 4mm; }
-  .pl-sign > div { display: grid; gap: .4mm; }
-  .pl-sign small { font-size: 7.6pt; color: var(--mu); font-weight: 700; } .pl-sign b { font-size: 10.4pt; color: var(--nv); } .pl-sign span { font-size: 8.6pt; color: var(--mu); }
-  .pl-sign i { display: block; height: 7mm; border-bottom: .35mm solid var(--ink); margin-top: 1mm; }
-  .pl-foot { display: flex; justify-content: space-between; margin-top: 3mm; padding-top: 2mm; border-top: .3mm solid var(--ln); font-size: 7.4pt; color: var(--mu); }
-  .pl-page > .pl-foot { margin-top: auto; }
-  .pl-sign + .pl-foot { margin-top: 3mm; }
+  .kp-diff { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .kp-diff > div { padding: 0 3.4mm; border-inline-start: .3mm dashed var(--ln); }
+  .kp-diff > div:first-child { padding-inline-start: 0; border: 0; }
+  .kp-diff h4 { font-size: 10pt; font-weight: 800; color: var(--nv); margin-bottom: .6mm; }
+  .kp-stars { display: block; font-size: 8pt; color: var(--gd); letter-spacing: .4mm; }
+  .kp-diff ul, .kp-list { list-style: none; }
+  .kp-diff li, .kp-list li { position: relative; padding-inline-start: 3.4mm; font-size: 8.9pt; line-height: 1.45; margin: .5mm 0; }
+  .kp-diff li::before, .kp-list li::before { content: "–"; position: absolute; inset-inline-start: 0; color: var(--tl); font-weight: 700; }
+  .kp-ol { counter-reset: q; } .kp-ol li { counter-increment: q; padding-inline-start: 4.4mm; }
+  .kp-ol li::before { content: counter(q) "."; font-size: 8.4pt; }
+  .plan4[lang=ar] .kp-ol li::before { content: counter(q, arabic-indic) "."; }
+  .kp-page > .kp-refl + .kp-foot { margin-top: 3mm; }
+  .kp-incl { font-size: 8.6pt; color: var(--mu); margin-top: 1.6mm; } .kp-incl em { font-size: 10pt; margin-inline-end: 1.4mm; }
+  
+  .kp-hw { position: relative; padding: 0 6mm 0 3mm; background: repeating-linear-gradient(to bottom, transparent 0 6.4mm, #BFD3E0 6.4mm 6.7mm); line-height: 6.7mm; }
+  .kp-hw::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 1.4mm; border-inline-start: .35mm solid #E3A0A0; }
+  .kp-hw p { font-size: 9.4pt; padding-inline-start: 3mm; }
+  
+  .kp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 4mm; }
+  .kp-sign > div { display: grid; grid-template-columns: auto 1fr; column-gap: 2.4mm; align-items: baseline; }
+  .kp-sign em { font-size: 11pt; grid-row: span 2; }
+  .kp-sign b { font-size: 10pt; color: var(--nv); } .kp-sign span { font-size: 8.4pt; color: var(--mu); }
+  .kp-sign i { grid-column: 1 / -1; font-style: normal; font-size: 7.6pt; color: var(--mu); border-top: .3mm solid var(--ink); margin-top: 7mm; padding-top: .6mm; }
+  .kp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 2mm; border-top: .25mm solid var(--ln); font-size: 7.6pt; color: var(--mu); }
 }
-@media print {
-  .plan3 .pl-h { margin: 2.8mm 0 1.6mm; }
-  .plan3 .pl-st { padding: 1.5mm 2.6mm; gap: 2.6mm; }
-  .plan3 .pl-st p { font-size: 9pt; line-height: 1.42; }
-  .plan3 .pl-tag { font-size: 7.4pt; margin-top: .4mm; }
-  .plan3 .pl-diff li { font-size: 8.8pt; margin: .3mm 0; }
-  .plan3 .pl-tr { padding-top: 5mm; padding-bottom: 3.4mm; }
-  .plan3 .pl-top { margin-bottom: 3.6mm; }
-  .plan3 .pl-sign { padding-top: 2.6mm; } .plan3 .pl-sign i { height: 5.5mm; }
-}
+.ig-vid{margin:8px 0}.ig-vid-d summary{cursor:pointer;font-weight:700;color:var(--hira)}.ig-vid-d video{width:100%;max-width:720px;border-radius:12px;margin-top:8px;background:#000;aspect-ratio:16/9}.ig-vid-up{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -13216,10 +13249,50 @@ tutOpen(b.closest("[data-tut]"))
 b.remove()}})
 function studyInit(){if(window._studyObs)return
 window._studyObs=new MutationObserver(()=>{const m=document.getElementById("main")
-if(m&&/^#\/(igcse|ar-mock)/.test(location.hash))hwDecorate(m)})
-window._studyObs.observe(document.getElementById("main")||document.body,{childList:true,subtree:true})}async function hideModels(pid,marked){if(marked||!(state.session&&isStudent()))return
+if(m&&/^#\/(igcse|ar-mock)/.test(location.hash)){hwDecorate(m)
+vidDecorate(m)}})
+window._studyObs.observe(document.getElementById("main")||document.body,{childList:true,subtree:true})}let IG_VIDS_P=null
+const igVids=()=>IG_VIDS_P||(IG_VIDS_P=sb.from("ig_videos").select("item, path").then(({data})=>{const V={};(data||[]).forEach(r=>{V[r.item]=r.path})
+return V},()=>({})))
+const igVidSlot=item=>`<div class="ig-vid no-print" data-vid="${esc(item)}"></div>`
+const igVidUrl=path=>sb.storage.from("ig-videos").getPublicUrl(path).data.publicUrl
+async function vidDecorate(root){const slots=[...root.querySelectorAll("[data-vid]:not([data-vdone])")]
+if(!slots.length)return
+slots.forEach(x=>{x.dataset.vdone="1"})
+const V=await igVids(),sup=isSuper()
+slots.forEach(x=>{const it=x.dataset.vid,path=V[it]
+let h0=""
+if(path)h0+=`<details class="ig-vid-d"><summary>🎬 Watch the solution</summary><video controls preload="metadata" playsinline src="${esc(igVidUrl(path))}"></video></details>`
+if(sup)h0+=`<div class="ig-vid-up"><label class="btn btn-ghost btn-small">⬆ ${path?"Replace the":"Upload a"} solution video<input type="file" accept="video/mp4,video/webm,video/quicktime" hidden></label>${path?`<button type="button" class="btn btn-ghost btn-small" data-vdel>Remove video</button>`:""}<small class="muted">${esc(it)} · MP4, up to 50 MB (720p is enough)</small></div>`
+x.innerHTML=h0
+x.hidden=!h0||x.hidden
+if(!sup)return
+const msg=x.querySelector(".ig-vid-up small"),redo=()=>{delete x.dataset.vdone
+vidDecorate(x.parentElement)}
+x.querySelector("input").onchange=async e=>{const f=e.target.files[0]
+e.target.value=""
+if(!f)return
+if(f.size>52428800){msg.textContent=`This file is ${Math.round(f.size/1048576)} MB. Export it at 720p so it is under 50 MB.`
+return}msg.textContent="Uploading… keep this page open."
+const ext=(f.name.match(/\.(mp4|webm|mov)$/i)||[".mp4"])[0].toLowerCase(),np=it.replace(/:/g,"_")+"-"+Date.now()+ext
+const{error:e1}=await sb.storage.from("ig-videos").upload(np,f,{contentType:f.type||"video/mp4",cacheControl:"31536000"})
+if(e1){msg.textContent="Upload failed: "+e1.message
+return}const{error:e2}=await sb.from("ig_videos").upsert({item:it,path:np,bytes:f.size,updated_at:(new Date).toISOString()})
+if(e2){await sb.storage.from("ig-videos").remove([np])
+msg.textContent="Could not save: "+e2.message
+return}if(path)sb.storage.from("ig-videos").remove([path]);(await igVids())[it]=np
+toast("Video saved ✓")
+redo()}
+const del=x.querySelector("[data-vdel]")
+if(del)del.onclick=async()=>{if(!confirm("Remove this solution video?"))return
+const{error}=await sb.from("ig_videos").delete().eq("item",it)
+if(error){msg.textContent=error.message
+return}sb.storage.from("ig-videos").remove([path])
+delete(await igVids())[it]
+toast("Video removed")
+redo()}})}async function hideModels(pid,marked){if(marked||!(state.session&&isStudent()))return
 try{const{data}=await sb.from("assignments").select("id").ilike("instructions_ar",`%: ${pid}%`).ilike("instructions_ar","%HIDE: model%").limit(1)
-if(!data||!data.length)return}catch(e){return}const els=[...document.querySelectorAll(".ig-model, .ar-model")].filter(el=>!el.closest(".ig-ai-res"))
+if(!data||!data.length)return}catch(e){return}const els=[...document.querySelectorAll(".ig-model, .ar-model, .ig-vid")].filter(el=>!el.closest(".ig-ai-res"))
 if(!els.length)return
 els.forEach(el=>{el.hidden=true
 const dt=el.closest("details")
@@ -17620,14 +17693,20 @@ if(!g)return""
 const nm=en?g.name_en||g.name_ar:g.name_ar
 return[...new Set([PIL[g.pillar],nm].filter(Boolean))].join(" · ")}).filter(Boolean))].slice(0,3)
 const focus=en?[["Active Oracy","Think–Pair–Share, group roles, presenting decisions"],["Visible Learning","Success criteria by SOLO level, self-assessment"],["High-Performance Learning","Justifying decisions in real UAE situations"],["EAL Inclusive Practice","Key-word card, visuals, sentence frames, read-aloud"],["Assessment for Learning","Hinge questions, circulation, exit ticket"]]:[["التحدث النشط","فكّر-زاوج-شارك، أدوار المجموعة، عرض القرارات"],["التعلم المرئي","معايير النجاح بمستويات SOLO والتقييم الذاتي"],["التعلم عالي الأداء","تعليل القرارات في مواقف من واقع الإمارات"],["الممارسات الدامجة","بطاقة الكلمات، الصور، أُطر الجمل، القراءة الصوتية"],["التقويم من أجل التعلم","أسئلة مفصلية، التجول، بطاقة الخروج"]]
-const STC=["#0E7C7B","#1F3A68","#5B4FCF","#C98A1F","#2E8B57"]
-const sec=(t,n)=>`<h3 class="pl-h"><span class="pl-hn">${n}</span>${t}</h3>`
-const tagL=arr=>arr.filter(Boolean).map(x=>`<span class="pl-tag">${esc(x)}</span>`).join("")
-const trackL=u.track==="non_native"?L("Non-Arabic speakers","غير الناطقين"):L("Arabic speakers","الناطقون")
-const meta=[[L("Grade · Section","الصف · الشعبة"),f.sec||L(`Grade ${u.year_group}`,`الصف ${u.year_group}`)],[L("Track","المسار"),trackL],[L("Unit","الوحدة"),unitT||"—"],[L("Duration","الزمن"),`${total} ${L("min","دقيقة")}${l.periods>1?` · ${L(`${l.periods} periods`,`${l.periods} حصص`)}`:""}`],[L("Framework","نواتج الإطار"),outs.map(o=>o.code).join(" · ")||"—"]]
-const pageHead=n=>`<header class="pl-top"><div class="pl-strip"><i></i><i></i><i></i></div>\n      <div class="pl-tr"><div class="pl-tt"><span class="pl-kick">${L("LESSON PLAN · ISLAMIC EDUCATION","خطة درس · التربية الإسلامية")}</span>\n        <div class="pl-title">${esc(T)}</div></div>\n        <div class="pl-brand"><b>${L("Hiraa","حِراء")}</b><span>${esc(greg)}</span>${hijri?`<span>${esc(hijri)}</span>`:""}<span class="pl-pg">${n} / 2</span></div></div></header>`
-const foot=`<footer class="pl-foot"><span>${L("Prepared on Hiraa · hiraa.ae","أُعدّت على منصة حراء · hiraa.ae")}</span><span>${esc(l.code||"")}</span></footer>`
-const lpHtml=`<div class="plan3" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}">\n      <section class="pl-page">${pageHead(1)}\n        <div class="pl-meta">${meta.map(([k,v])=>`<div><small>${esc(k)}</small><b${k===L("Framework","نواتج الإطار")?' dir="ltr"':""}>${esc(v)}</b></div>`).join("")}</div>\n        ${P?`<div class="pl-prof"><b>${L("Class profile","ملف الفصل")}</b>${[[L("Registered","المسجّلون"),P.n],[L("Present","الحاضرون"),"___"],[L("Boys","ذكور"),P.m],[L("Girls","إناث"),P.fe],["G&T",P.gt],[L("POD","أصحاب الهمم"),P.pod],[L("High attainers","مرتفعو التحصيل"),P.ha],["EAL",P.eal]].map(([k,v])=>`<span>${esc(k)} <i>${v}</i></span>`).join("")}</div>`:""}\n        ${sec(L("Learning outcomes","نواتج التعلم"),1)}\n        <div class="pl-obj"><span class="pl-obj-k">${L("Lesson objective","هدف الدرس")}</span><p>${esc(objective)}</p></div>\n        <table class="pl-sc"><thead><tr><th>SOLO</th><th>${L("Success criteria — I can…","معايير النجاح — أستطيع أن…")}</th><th class="pl-ck">${L("Met","تحقّق")}</th></tr></thead>\n          <tbody>${scRows.map(r=>`<tr><td class="pl-solo">${soloIcon(r.k,en,15)}</td><td>${esc(r.t)}</td><td class="pl-ck"><span class="pl-box"></span></td></tr>`).join("")}</tbody></table>\n        <div class="pl-two">\n          <div>${sec(L("Key vocabulary","المفردات المفتاحية"),2)}\n            ${vocab.length?`<div class="pl-voc">${vocab.map(([w,m])=>`<div><b dir="rtl" lang="ar">${esc(w)}</b><span>${esc(m)}</span></div>`).join("")}</div>`:`<p class="pl-muted">${L("See the Sources & concepts card.","انظر ورقة المصادر والمفاهيم.")}</p>`}</div>\n          <div>${sec(L("Evidence","الأدلة"),3)}\n            ${evRows.length?evRows.map(e=>`<blockquote class="pl-ev">${e.ar?`<p class="pl-ev-ar" dir="rtl" lang="ar">${esc(e.ar)}</p>`:""}<p>${esc(e.txt)}</p><cite>${esc(e.ref)}${e.grade?` <span class="pl-grade">${esc(e.grade)}</span>`:""}</cite></blockquote>`).join(""):`<p class="pl-muted">${L("From the lesson text.","من نص الدرس.")}</p>`}</div>\n        </div>\n        <div class="pl-uae"><div class="pl-uae-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n          <div class="pl-uae-b"><div class="pl-uae-h"><span>${L("National identity","الهوية الوطنية")}</span>${idTags.map(t=>`<b>${esc(t)}</b>`).join("")}</div>\n            ${identity.slice(0,2).map(x=>`<p class="pl-uae-t">${esc(x)}</p>`).join("")}\n            <p class="pl-uae-q">${L("In class: students give one example of this from their own life in the UAE.","في الحصة: يذكر الطلاب مثالًا على ذلك من حياتهم في الإمارات.")}</p></div></div>\n        ${sec(L("Teaching & learning focus","محاور التعليم والتعلم"),4)}\n        <div class="pl-focus">${focus.map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>\n        ${foot}\n      </section>\n      <section class="pl-page">${pageHead(2)}\n        ${sec(L("Lesson stages","مراحل الدرس"),5)}\n        <div class="pl-time" aria-hidden="true">${stages.map(([n,m],i)=>`<span style="flex:${m};background:${STC[i]}">${esc(n)} · ${m}</span>`).join("")}</div>\n        <div class="pl-stages">${stages.map(([n,m,t,s,r],i)=>`<div class="pl-st" style="--c:${STC[i]}">\n          <div class="pl-st-n"><b>${esc(n)}</b><span>${m} ${L("min","د")}</span></div>\n          <div><small>${L("Teacher","المعلم")}</small><p>${esc(t)}</p></div>\n          <div><small>${L("Students","الطلاب")}</small><p>${esc(s)}</p></div>\n          <div class="pl-st-r"><small>${L("Hiraa","من حراء")}</small>${tagL(r)||"—"}</div></div>`).join("")}</div>\n        ${sec(L("Differentiation & inclusion","التمايز والدمج"),6)}\n        <div class="pl-diff">${diff.map(([k,it],i)=>`<div class="pl-d${i}"><b>${esc(k)}</b><ul>${it.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>\n        ${incl.length?`<p class="pl-incl"><b>${L("In this class","في هذا الفصل")}:</b> ${incl.map(esc).join(" · ")}</p>`:""}\n        <div class="pl-two">\n          <div>${sec(L("Assessment for learning","التقويم من أجل التعلم"),7)}<ul class="pl-list">${afl.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>\n          <div>${sec(L("Summative assessment","التقويم الختامي"),8)}<ol class="pl-list">${summative.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>\n        </div>\n        ${sec(L("Homework","الواجب المنزلي"),9)}<ul class="pl-list pl-hw">${homework.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>\n        <div class="pl-sign"><div><small>${L("Prepared by","إعداد")}</small><b>${esc(f.by)||"&nbsp;"}</b><span>${esc(f.byRole)}</span><i></i></div>\n          <div><small>${L("Checked by","مراجعة")}</small><b>${esc(f.chk)||"&nbsp;"}</b><span>${esc(f.chkRole)}</span><i></i></div></div>\n        ${foot}\n      </section></div>`
+const N=n=>en?String(n):Number(n).toLocaleString("ar-EG")
+const RIDGE=`<svg class="kp-ridge" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23.5 C60 23 110 22.6 150 21.8 C182 21 196 17 210 14.2 C224 11.4 231 5.6 243 3.6 C251 2.4 256 5.8 263 8.6 C272 12.2 279 11 288 13.6 C305 18.2 330 20.6 380 21.8 C450 23.2 530 23.4 600 23.6" fill="none" stroke="#102A4C" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="252" cy="9.6" r="1.7" fill="#B88A2E"/></svg>`
+const UNDER=`<svg class="kp-under" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5 C55 4.2 110 9.8 165 6.4 C210 3.8 255 6.2 297 5" fill="none" stroke="#0A7E86" stroke-width="3" stroke-linecap="round"/></svg>`
+const BOX=`<svg class="kp-box" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 3.8 L16.6 3.1 L17.1 16.4 L3.1 16.9 Z" fill="none" stroke="#102A4C" stroke-width="1.3" stroke-linejoin="round"/></svg>`
+const TICK=`<svg class="kp-tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 6.6 L4.6 9.4 L10.6 2.4" fill="none" stroke="#0A7E86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+const FLAG=`<svg class="kp-flag" viewBox="0 0 30 18" aria-hidden="true"><rect x="8" y="0" width="22" height="6" fill="#00843D"/><rect x="8" y="6" width="22" height="6" fill="#fff"/><rect x="8" y="12" width="22" height="6" fill="#111"/><rect x="0" y="0" width="8" height="18" fill="#D21034"/><rect x=".3" y=".3" width="29.4" height="17.4" fill="none" stroke="#9aa3ad" stroke-width=".5"/></svg>`
+const LOCK=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 653 260" class="kp-lock" role="img" aria-label="حراء"><g transform="translate(503.2 27) scale(1.25)"><g transform="translate(-60 -12)"><circle cx="100" cy="21" r="6" fill="none" stroke="#102A4C" stroke-width="4"/><path d="M 80 52 Q 80 37 100 28 Q 120 37 120 52 Z" fill="#102A4C"/><rect x="72" y="52" width="56" height="7" rx="3.5" fill="#102A4C"/><circle cx="100" cy="104" r="23" fill="#0A7E86" opacity="0.22"/><path d="M 76 64 L 124 64 L 132 136 Q 100 152 68 136 Z" fill="none" stroke="#102A4C" stroke-width="6" stroke-linejoin="round"/><path d="M 100 78 L 115 106 Q 118 115 111 122 L 89 122 Q 82 115 85 106 Z" fill="#0A7E86"/><line x1="100" y1="88" x2="100" y2="105" stroke="#FBF8F1" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="109" r="3" fill="#FBF8F1"/><line x1="84" y1="152" x2="116" y2="152" stroke="#102A4C" stroke-width="6" stroke-linecap="round"/><path d="M 93 158 L 107 158 L 100 170 Z" fill="#102A4C"/></g></g><rect x="460.2" y="30" width="3" height="190" fill="#E4DDCC"/><g transform="translate(50 170)"><path d="M27.6 -9.200000000000001V-27.200000000000003Q27.6 -38.800000000000004 31.5 -47.7Q35.4 -56.6 42.2 -61.7Q49.0 -66.8 57.800000000000004 -66.8Q66.60000000000001 -66.8 73.20000000000002 -63.4Q79.80000000000001 -60.0 83.80000000000001 -53.6Q87.80000000000001 -47.2 88.4 -38.2Q83.4 -43.400000000000006 77.5 -46.0Q71.60000000000001 -48.6 66.8 -48.6Q61.6 -48.6 58.7 -45.400000000000006Q55.800000000000004 -42.2 55.800000000000004 -38.800000000000004Q55.800000000000004 -36.0 57.300000000000004 -33.5Q58.800000000000004 -31.0 61.8 -29.5Q64.8 -28.0 69.60000000000001 -28.0H80.2L80.4 -9.200000000000001ZM5.0 0.0 21.6 -28.0H99.0L82.4 0.0Z" fill="#102A4C"/><g transform="translate(120.40 -147.36) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" fill="#0A7E86"/><rect x="11" y="120" width="18" height="6" fill="#FBF8F1"/></g><path d="M208.0 0.0V-28.0H237.2V0.0ZM156.2 30.0Q165.0 32.4 170.7 31.8Q176.39999999999998 31.200000000000003 179.59999999999997 28.400000000000002Q182.79999999999998 25.6 184.0 21.3Q185.2 17.0 185.2 12.0V-61.800000000000004L213.2 -68.0V12.0Q213.2 22.6 208.7 29.3Q204.2 36.0 197.0 39.1Q189.79999999999998 42.2 181.89999999999998 42.0Q174.0 41.800000000000004 167.1 38.7Q160.2 35.6 156.2 30.0Z M229.2 0.0V-28.0H258.8Q256.2 -30.6 253.7 -34.3Q251.2 -38.0 248.39999999999998 -42.800000000000004L261.59999999999997 -68.4Q269.0 -57.2 278.0 -48.0Q287.0 -38.800000000000004 295.6 -33.400000000000006Q304.2 -28.0 310.4 -28.0H365.2L353.2 0.0Z" fill="#102A4C"/><path d="M178.4 -112.8 175.0 -118.8 220.0 -144.8 223.4 -138.8Z M260.4 62.0 257.0 56.0 302.0 29.999999999999993 305.4 35.99999999999999Z" fill="#0A7E86"/></g></svg>`
+const H=(t,n)=>`<h3 class="kp-h"><i>${N(n)}</i><span>${t}</span></h3>`
+const trackL=u.track==="non_native"?L("Non-Arabic speakers","غير الناطقين بالعربية"):L("Arabic speakers","الناطقون بالعربية")
+const meta=[[L("Grade","الصف"),f.sec||(en?`Grade ${u.year_group}`:`الصف ${N(u.year_group)}`)],[L("Track","المسار"),trackL],[L("Unit","الوحدة"),unitT||"—"],[L("Time","الزمن"),`${N(total)} ${L("min","دقيقة")}${l.periods>1?` · ${en?`${l.periods} periods`:`${N(l.periods)} حصص`}`:""}`],[L("Framework","نواتج الإطار"),outs.map(o=>o.code).join(" · ")||"—",1]]
+const pageHead=n=>`<header class="kp-head"><div class="kp-logo">${LOCK}</div>\n        <div class="kp-hmeta"><b>${L("Lesson plan · Islamic Education","خطة درس · التربية الإسلامية")}</b><span>${esc(greg)}${hijri?` · ${esc(hijri)}`:""}</span></div>\n        <div class="kp-pg">${en?`page ${n} of 2`:`صفحة ${N(n)} من ${N(2)}`}</div></header>${RIDGE}`
+const foot=`<footer class="kp-foot"><span>${L("Prepared on","أُعدّت على منصة")} <span class="kp-word">${HIRA_LOGO}</span> · hiraa.ae</span><span dir="ltr">${esc(l.code||"")}</span></footer>`
+let lpHtml=`<div class="plan4" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}">\n      <section class="kp-page">${pageHead(1)}\n        <div class="kp-titlebox"><h1 class="kp-title">${esc(T)}${UNDER}</h1></div>\n        <div class="kp-meta">${meta.map(([k,v,ltr])=>`<span><small>${esc(k)}</small><b${ltr?' dir="ltr"':""}>${esc(v)}</b></span>`).join("")}</div>\n        ${P?`<div class="kp-prof"><em>${L("Class profile","ملف الفصل")}</em>${[[L("Registered","المسجّلون"),P.n],[L("Present","الحاضرون"),null],[L("Boys","ذكور"),P.m],[L("Girls","إناث"),P.fe],["G&T",P.gt],[L("POD","أصحاب الهمم"),P.pod],[L("High attainers","مرتفعو التحصيل"),P.ha],["EAL",P.eal]].map(([k,v])=>`<span>${esc(k)} ${v==null?'<i class="kp-blank"></i>':`<b>${N(v)}</b>`}</span>`).join("")}</div>`:""}\n        ${H(L("Learning outcomes","نواتج التعلم"),1)}\n        <div class="kp-lo">\n          <div class="kp-note"><span class="kp-tape" aria-hidden="true"></span><em>${L("Lesson objective","هدف الدرس")}</em><p>${esc(objective)}</p></div>\n          <div class="kp-sc"><div class="kp-sc-h"><span>SOLO</span><span>${L("Success criteria — I can…","معايير النجاح — أستطيع أن…")}</span><span>${L("Met","تحقّق")}</span></div>\n            ${scRows.map(r=>`<div class="kp-sc-r"><span class="kp-solo">${soloIcon(r.k,en,15)}</span><span>${esc(r.t)}</span><span>${BOX}</span></div>`).join("")}</div>\n        </div>\n        <div class="kp-two">\n          <div>${H(L("Key vocabulary","المفردات المفتاحية"),2)}\n            ${vocab.length?`<dl class="kp-voc">${vocab.map(([w,m])=>`<div><dt dir="rtl" lang="ar">${esc(w)}</dt><i aria-hidden="true"></i><dd>${esc(m)}</dd></div>`).join("")}</dl>`:`<p class="kp-mu">${L("See the Sources & concepts card.","انظر ورقة المصادر والمفاهيم.")}</p>`}</div>\n          <div>${H(L("Evidence","الأدلة"),3)}\n            ${evRows.length?evRows.map((e,i)=>{const q=(ev[i]||{}).kind==="quran"
+return`<blockquote class="kp-ev${q?" kp-q":""}">${e.ar?`<p class="kp-ev-ar" dir="rtl" lang="ar">${q?`﴿${esc(e.ar)}﴾`:esc(e.ar)}</p>`:""}<p class="kp-ev-t">${q&&!en?`﴿${esc(e.txt)}﴾`:esc(e.txt)}</p><cite>${esc(e.ref)}${e.grade?` · <b>${esc(e.grade)}</b>`:""}</cite></blockquote>`}).join(""):`<p class="kp-mu">${L("From the lesson text.","من نص الدرس.")}</p>`}</div>\n        </div>\n        <div class="kp-id"><div class="kp-stamp">${FLAG}<span>${L("UAE","الإمارات")}</span></div>\n          <div><em>${L("National identity","الهوية الوطنية")}</em>${idTags.length?`<span class="kp-id-tags">${idTags.map(esc).join(" ، ")}</span>`:""}\n            ${identity.slice(0,2).map(x=>`<p>${esc(x)}</p>`).join("")}\n            <p class="kp-id-q">${L("In class: students give one example of this from their own life in the UAE.","في الحصة: يذكر الطلاب مثالًا على ذلك من حياتهم في الإمارات.")}</p></div></div>\n        ${H(L("Teaching & learning focus","محاور التعليم والتعلم"),4)}\n        <ul class="kp-focus">${focus.map(([k,v])=>`<li>${TICK}<b>${esc(k)}</b> <span>${esc(v)}</span></li>`).join("")}</ul>\n        <div class="kp-refl"><em>${L("Reflection after the lesson","تأمّل بعد الحصة")}</em><span>${L("What worked? · What will I change? · Who needs follow-up?","ما الذي نجح؟ · ما الذي سأغيّره؟ · من يحتاج متابعة؟")}</span></div>\n        ${foot}\n      </section>\n      <section class="kp-page">${pageHead(2)}\n        <div class="kp-title2">${esc(T)}</div>\n        ${H(L("Lesson stages","مراحل الدرس"),5)}\n        <div class="kp-ruler" aria-hidden="true">${stages.map(([n,m])=>`<span style="flex:${m}"><b>${esc(n)}</b><i>${N(m)}</i></span>`).join("")}</div>\n        <ol class="kp-path">${stages.map(([n,m,t,s,r])=>`<li><div class="kp-min"><b>${N(m)}</b>${L("min","دقيقة")}</div>\n          <div class="kp-st"><h4>${esc(n)}</h4><div class="kp-st-c"><p><small>${L("Teacher","المعلم")}</small>${esc(t)}</p><p><small>${L("Students","الطلاب")}</small>${esc(s)}</p></div>\n          ${r.filter(Boolean).length?`<p class="kp-res"><small>${L("From","من")} <span class="kp-word">${HIRA_LOGO}</span></small> ${r.filter(Boolean).map(esc).join(" · ")}</p>`:""}</div></li>`).join("")}</ol>\n        ${H(L("Differentiation & inclusion","التمايز والدمج"),6)}\n        <div class="kp-diff">${diff.map(([k,it],i)=>`<div><h4><span class="kp-stars">${["★","★★ – ★★★","★★★★"][i]}</span>${esc(k)}</h4><ul>${it.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>\n        ${incl.length?`<p class="kp-incl"><em>${L("In this class","في هذا الفصل")}</em> ${incl.map(esc).join(" · ")}</p>`:""}\n        <div class="kp-two">\n          <div>${H(L("Assessment for learning","التقويم من أجل التعلم"),7)}<ul class="kp-list">${afl.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>\n          <div>${H(L("Summative assessment","التقويم الختامي"),8)}<ol class="kp-list kp-ol">${summative.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div>\n        </div>\n        ${H(L("Homework","الواجب المنزلي"),9)}\n        <div class="kp-hw">${homework.map(x=>`<p>${esc(x)}</p>`).join("")}</div>\n        <div class="kp-sign"><div><em>${L("Prepared by","إعداد")}</em><b>${esc(f.by)||"&nbsp;"}</b><span>${esc(f.byRole)||"&nbsp;"}</span><i>${L("signature","التوقيع")}</i></div>\n          <div><em>${L("Checked by","مراجعة")}</em><b>${esc(f.chk)||"&nbsp;"}</b><span>${esc(f.chkRole)||"&nbsp;"}</span><i>${L("signature","التوقيع")}</i></div></div>\n        ${foot}\n      </section></div>`.replace(/>([^<]+)</g,(m,t)=>">"+t.replace(en?/(?<!(?:Cave|Mount|cave|mount) of )\bHiraa\b/g:/(?<![\u0621-\u065F\u0670-\u06D3])(?<!(?:غار|جبل|كهف)\s)حراء(?![\u0621-\u065F\u0670-\u06D3])/g,`<span class="kp-word">${HIRA_LOGO}</span>`)+"<")
 if(f.html)return lpHtml
 let area=document.getElementById("printArea")
 if(!area){area=document.createElement("div")
@@ -18417,7 +18496,7 @@ return`<article class="ig-q ig-item" data-k="${k}"><header><span class="ig-qn">$
 const A={[it.p]:pt.o?ch?+ch.value:-1:ta?ta.value:""}
 const m=igMark(it.q,A)[it.p],max=m.max
 const lvl=it.p==="c"?IG_LV_C[m.lvl]:it.p==="d"?IG_LV_D[m.lvl]:null
-el.querySelector(".ig-item-res").innerHTML=`<div class="ig-res-mini ${m.got/max>=.67?"ok":"no"}"><b>${m.got} / ${max}</b> ${m.got/max>=.67?"✓ Well done":"Keep going"}${lvl?`<p class="ig-lv"><b>${esc(lvl[0])}</b> ➜ ${esc(lvl[1])}</p>`:""}</div>\n      ${it.p==="a"?pt.o?`<p class="ig-model"><b>Answer:</b> ${esc(pt.o[pt.c])}</p>`:`<p class="ig-model"><b>Accept:</b> ${pt.pts.map(p=>esc(p[0])).join(" · ")}</p>`:`<p class="ig-model"><b>${it.p==="b"?"Model":"Model answer (a full-mark example)"}:</b> ${esc(pt.model)}</p>`}\n      ${igRev(pt,m.got,max)}${igAiBox({item:it.id,part:it.p,pt,q:it.q,answer:A[it.p]})}<p class="muted small">${it.p==="c"||it.p==="d"?"Levels-based answers are marked here only as a guide: compare your answer with the model and the level descriptor.":""}</p>`
+el.querySelector(".ig-item-res").innerHTML=`<div class="ig-res-mini ${m.got/max>=.67?"ok":"no"}"><b>${m.got} / ${max}</b> ${m.got/max>=.67?"✓ Well done":"Keep going"}${lvl?`<p class="ig-lv"><b>${esc(lvl[0])}</b> ➜ ${esc(lvl[1])}</p>`:""}</div>\n      ${it.p==="a"?pt.o?`<p class="ig-model"><b>Answer:</b> ${esc(pt.o[pt.c])}</p>`:`<p class="ig-model"><b>Accept:</b> ${pt.pts.map(p=>esc(p[0])).join(" · ")}</p>`:`<p class="ig-model"><b>${it.p==="b"?"Model":"Model answer (a full-mark example)"}:</b> ${esc(pt.model)}</p>`}\n      ${igRev(pt,m.got,max)}${igVidSlot(it.id)}${igAiBox({item:it.id,part:it.p,pt,q:it.q,answer:A[it.p]})}<p class="muted small">${it.p==="c"||it.p==="d"?"Levels-based answers are marked here only as a guide: compare your answer with the model and the level descriptor.":""}</p>`
 el.querySelector("[data-mark]").disabled=true
 return{got:m.got,max}}function igWireItem(el){el.querySelectorAll("textarea").forEach(t=>{const wc=t.nextElementSibling
 t.oninput=()=>{if(wc)wc.textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words"}})}function igRunList(box,items,mode,title){let i=0
@@ -18526,7 +18605,7 @@ const c=L&&L.lesson_summaries&&(L.lesson_summaries.content||L.lesson_summaries[0
 const qs=(PQ||[]).filter(q=>q.t===t).sort((a,b)=>b.y-a.y||a.p.localeCompare(b.p))
 const ex=igItems().filter(x=>x.topic===t&&(x.p==="c"||x.p==="d")&&/^PP/.test(x.P.id))
 const mc=ex.find(x=>x.p==="c"),md=ex.find(x=>x.p==="d"),all=igTopics(),i=all.indexOf(t)
-h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><span class="ig-badge">Topic sheet · ${t}</span><h1>${esc(S.t)}</h1>\n        <div class="ig-unit-acts no-print"><button class="btn btn-primary" onclick="print()">🖨️ Print this sheet</button><a class="btn btn-ghost" href="#/lesson/${esc(S.c)}">Open the lesson</a><a class="btn btn-ghost" href="#/igcse-practice?t=${t}">Practise this topic</a>\n        <select class="ig-topic-sel" onchange="location.hash='#/igcse-topic/'+this.value">${all.map(x=>`<option value="${x}" ${x===t?"selected":""}>${x} ${esc(igTopicName(x))}</option>`).join("")}</select></div></div></section>\n      <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap ig-sheet">\n        ${c.idea||(c.learn||[]).length?`<h2>Key ideas</h2>${c.idea?`<p class="ig-rev-idea">${esc(c.idea)}</p>`:""}<ul>${(c.learn||[]).map(x=>`<li>${esc(x[0])} ${esc(x[1])}</li>`).join("")}</ul>`:""}\n        <h2>Set passage · ${esc(S.ref||"")}</h2><div class="ig-pass" data-igp="${esc(S.ref||"")}" data-top="${t}"><b>📖 ${esc(S.ref||"")}</b></div>\n        ${(S.k||[]).length?`<p><b>Phrases to quote in a 12-mark answer:</b></p><ul>${S.k.map(k=>`<li>“${esc(k)}”</li>`).join("")}</ul>`:""}\n        <h2>Past questions on this topic (${qs.length})</h2>${qs.length?`<table class="manage-table ig-sheet-q"><tbody>${qs.map(q=>`<tr><td>${q.s==="Nov"?"Nov":"June"} ${q.y}</td><td>(${q.p}) · ${q.m}</td><td>${esc(q.x)}${q.n?`<br><small class="muted">Examiners: ${esc(q.n)}</small>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">This topic has not come up as its own question since 2019.</p>`}\n        ${mc?`<h2>Model answer · 6 marks</h2><p><b>${esc(mc.q.c.q)}</b> <small class="muted">(${esc(mc.P.title)})</small></p><p class="ig-model">${esc(mc.q.c.model)}</p>`:""}\n        ${md?`<h2>Model answer · 12 marks</h2><p><b>${esc(md.q.d.q)}</b> <small class="muted">(${esc(md.P.title)})</small></p><p class="ig-model">${esc(md.q.d.model)}</p>`:""}\n        <div class="ig-sheet-nav no-print">${i>0?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i-1]}">← ${all[i-1]}</a>`:"<span></span>"}${i<all.length-1?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i+1]}">${all[i+1]} →</a>`:""}</div>\n      </div></section>`)
+h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><span class="ig-badge">Topic sheet · ${t}</span><h1>${esc(S.t)}</h1>\n        <div class="ig-unit-acts no-print"><button class="btn btn-primary" onclick="print()">🖨️ Print this sheet</button><a class="btn btn-ghost" href="#/lesson/${esc(S.c)}">Open the lesson</a><a class="btn btn-ghost" href="#/igcse-practice?t=${t}">Practise this topic</a>\n        <select class="ig-topic-sel" onchange="location.hash='#/igcse-topic/'+this.value">${all.map(x=>`<option value="${x}" ${x===t?"selected":""}>${x} ${esc(igTopicName(x))}</option>`).join("")}</select></div></div></section>\n      <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap ig-sheet">\n        ${c.idea||(c.learn||[]).length?`<h2>Key ideas</h2>${c.idea?`<p class="ig-rev-idea">${esc(c.idea)}</p>`:""}<ul>${(c.learn||[]).map(x=>`<li>${esc(x[0])} ${esc(x[1])}</li>`).join("")}</ul>`:""}\n        <h2>Set passage · ${esc(S.ref||"")}</h2><div class="ig-pass" data-igp="${esc(S.ref||"")}" data-top="${t}"><b>📖 ${esc(S.ref||"")}</b></div>\n        ${(S.k||[]).length?`<p><b>Phrases to quote in a 12-mark answer:</b></p><ul>${S.k.map(k=>`<li>“${esc(k)}”</li>`).join("")}</ul>`:""}\n        <h2>Past questions on this topic (${qs.length})</h2>${qs.length?`<table class="manage-table ig-sheet-q"><tbody>${qs.map(q=>`<tr><td>${q.s==="Nov"?"Nov":"June"} ${q.y}</td><td>(${q.p}) · ${q.m}</td><td>${esc(q.x)}${q.n?`<br><small class="muted">Examiners: ${esc(q.n)}</small>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">This topic has not come up as its own question since 2019.</p>`}\n        ${mc?`<h2>Model answer · 6 marks</h2><p><b>${esc(mc.q.c.q)}</b> <small class="muted">(${esc(mc.P.title)})</small></p><p class="ig-model">${esc(mc.q.c.model)}</p>${igVidSlot(mc.id)}`:""}\n        ${md?`<h2>Model answer · 12 marks</h2><p><b>${esc(md.q.d.q)}</b> <small class="muted">(${esc(md.P.title)})</small></p><p class="ig-model">${esc(md.q.d.model)}</p>${igVidSlot(md.id)}`:""}\n        <div class="ig-sheet-nav no-print">${i>0?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i-1]}">← ${all[i-1]}</a>`:"<span></span>"}${i<all.length-1?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i+1]}">${all[i+1]} →</a>`:""}</div>\n      </div></section>`)
 igFillPassages(document.getElementById("main"))}const IG_AI={}
 let igAiN=0
 function igAiBox(o){if(!o.pt||!["c","d"].includes(o.part))return""
@@ -18867,7 +18946,7 @@ const weakest=Object.entries(ao).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0]
 const tipAO={AO1:"Learn key facts, names and dates for each topic, use the exit tickets and flashcards.",AO2:"In 6-mark answers make three points and develop each with 'because… this means…'.",AO3:"In 12-mark answers argue both sides, quote the set passage and finish with a justified conclusion."}
 const chk=(ok,t)=>`<li class="${ok?"ok":"no"}">${ok?"✓":"✗"} ${t}</li>`
 h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>${P.title} · Results</h1></div></section>\n        <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap">\n          <div class="ig-res-top"><div class="ig-ring" style="--p:${pct}"><b>${pct}%</b><small>${tot}/${mx}</small></div><div>${P.custom?`<h2>Test score: ${tot}/${mx}</h2><p class="muted small">A grade needs a full paper of 90 marks.</p>`:P.single?`<h2>Practice question: ${tot}/${mx}</h2><p class="muted small">A grade needs the full paper. <a href="#/igcse-paper/${esc(P.parent)}">Sit the whole paper →</a></p>`:`<h2>Estimated grade: ${gr}</h2><p class="muted small">${esc(igGBText(P.id))}</p>${igWorld(P.id,gr)?`<p class="ig-world">${esc(igWorld(P.id,gr))}</p>`:""}`}<p class="muted">Parts (a) and (b) are marked against the mark-scheme points. The marks for (c) and (d) are only an indication: read the level descriptors, give yourself a mark under each answer, then send it to your teacher, who confirms the final mark.</p>\n            <div class="ig-ao">${Object.entries(ao).map(([k,v])=>`<div><span>${k}</span><i style="--w:${Math.round(v[0]/v[1]*100)}%"></i><b>${v[0]}/${v[1]}</b></div>`).join("")}</div>\n            <p class="ig-next">🎯 <b>Focus next on ${weakest}:</b> ${tipAO[weakest]}</p></div></div>\n          ${Q.map(q=>{const m=marks[q.n],a=ans[q.n]||{}
-return`<article class="ig-q ig-fb"><header><span class="ig-qn">Question ${q.n}</span><b>${esc(q.topic)}</b><span class="ig-qt">${m.total}/${m.max}</span>${full?`<a class="ig-one" href="#/igcse-paper/${esc(P.id)}-Q${q.n}">Practise this question again →</a>`:""}</header>\n              <div class="ig-part"><p><b>(a)</b> ${esc(q.a.q)} <em>${m.a.got}/${m.a.max}</em></p>${q.a.o?`<p>${m.a.got?"✓ Correct":`✗ Answer: <b>${esc(q.a.o[q.a.c])}</b>`}</p>`:`<blockquote>${esc(a.a||"—")}</blockquote><p class="ig-model"><b>Accept:</b> ${q.a.pts.map(p=>esc(p[0])).join(" · ")}</p>`}${igRev(q.a,m.a.got,m.a.max)}</div>\n              ${q.b.skip?`<div class="ig-part"><p class="muted"><b>(b)</b> ${esc(q.b.q)}</p></div>`:`<div class="ig-part"><p><b>(b)</b> ${esc(q.b.q)} <em>${m.b.got}/${m.b.max}</em></p><blockquote>${esc(a.b||"—")}</blockquote><p class="ig-model"><b>Model:</b> ${esc(q.b.model)}</p>${igRev(q.b,m.b.got,m.b.max)}</div>`}\n              <div class="ig-part"><p><b>(c)</b> ${esc(q.c.q)} <em>${m.c.got}/6 · Level ${m.c.lvl}</em></p><p class="ig-lv"><b>${esc(IG_LV_C[m.c.lvl][0])}</b> ➜ ${esc(IG_LV_C[m.c.lvl][1])}</p><blockquote>${esc(a.c||"—")}</blockquote>\n                <ul class="ig-chk">${q.c.pts.map((p,i)=>chk(m.c.hits[i],"Point about: "+esc(p.slice(0,3).join(" / ")))).join("")}</ul><p class="ig-model"><b>Model answer:</b> ${esc(q.c.model)}</p>${igRev(q.c,m.c.got,6)}${igAiBox({item:`${q.orig||P.id+":"+q.n}:c`,part:"c",pt:q.c,q,answer:a.c})}${attId?igSelfBox(q.n,"c",6,m.c.got):""}</div>\n              <div class="ig-part"><p><b>(d)</b> ${esc(q.d.q)} <em>${m.d.got}/12 · Level ${m.d.lvl} of 3</em></p><p class="ig-lv"><b>${esc(IG_LV_D[m.d.lvl][0])}</b> ➜ ${esc(IG_LV_D[m.d.lvl][1])}</p><blockquote>${esc(a.d||"—")}</blockquote>\n                <ul class="ig-chk">${chk(m.d.f.some(Boolean),"Arguments supporting the statement")}${chk(m.d.g.some(Boolean),"Arguments against / different views")}${chk(m.d.ref,"Reference to the set passage ("+esc(q.passage)+")")}${chk(m.d.other,"Other Muslim or non-religious views signposted (e.g. 'However, some Muslims…')")}${chk(m.d.concl,"A justified conclusion")}${chk(m.d.words>=150,"Developed length ("+m.d.words+" words; aim for 200+ in the exam)")}</ul>\n                <p class="ig-model"><b>Model answer (a full-mark example):</b> ${esc(q.d.model)}</p>${igRev(q.d,m.d.got,12)}${igAiBox({item:`${q.orig||P.id+":"+q.n}:d`,part:"d",pt:q.d,q,answer:a.d})}${attId?igSelfBox(q.n,"d",12,m.d.got):""}</div></article>`}).join("")}\n          ${attId?`<div class="ig-self-send"><p>🙋 <b>Self-assessment:</b> check each (c) and (d) mark against the level descriptors, then send it. Your teacher sees your answers, the indicative mark and your own mark, and confirms the final mark.</p><button class="btn btn-dawn" id="igSelf">Send my self-assessment to my teacher</button></div>`:`<p class="muted" style="text-align:center">Sign in as a student to save this attempt and send it to your teacher for marking.</p>`}\n          <div class="ig-submit"><button class="btn btn-ghost" id="igAgain">Try this paper again</button> <a class="btn btn-primary" href="#/igcse">Back to IGCSE</a></div></div></section>`)
+return`<article class="ig-q ig-fb"><header><span class="ig-qn">Question ${q.n}</span><b>${esc(q.topic)}</b><span class="ig-qt">${m.total}/${m.max}</span>${full?`<a class="ig-one" href="#/igcse-paper/${esc(P.id)}-Q${q.n}">Practise this question again →</a>`:""}</header>\n              <div class="ig-part"><p><b>(a)</b> ${esc(q.a.q)} <em>${m.a.got}/${m.a.max}</em></p>${q.a.o?`<p>${m.a.got?"✓ Correct":`✗ Answer: <b>${esc(q.a.o[q.a.c])}</b>`}</p>`:`<blockquote>${esc(a.a||"—")}</blockquote><p class="ig-model"><b>Accept:</b> ${q.a.pts.map(p=>esc(p[0])).join(" · ")}</p>`}${igRev(q.a,m.a.got,m.a.max)}${igVidSlot(`${q.orig||P.id+":"+q.n}:a`)}</div>\n              ${q.b.skip?`<div class="ig-part"><p class="muted"><b>(b)</b> ${esc(q.b.q)}</p></div>`:`<div class="ig-part"><p><b>(b)</b> ${esc(q.b.q)} <em>${m.b.got}/${m.b.max}</em></p><blockquote>${esc(a.b||"—")}</blockquote><p class="ig-model"><b>Model:</b> ${esc(q.b.model)}</p>${igRev(q.b,m.b.got,m.b.max)}${igVidSlot(`${q.orig||P.id+":"+q.n}:b`)}</div>`}\n              <div class="ig-part"><p><b>(c)</b> ${esc(q.c.q)} <em>${m.c.got}/6 · Level ${m.c.lvl}</em></p><p class="ig-lv"><b>${esc(IG_LV_C[m.c.lvl][0])}</b> ➜ ${esc(IG_LV_C[m.c.lvl][1])}</p><blockquote>${esc(a.c||"—")}</blockquote>\n                <ul class="ig-chk">${q.c.pts.map((p,i)=>chk(m.c.hits[i],"Point about: "+esc(p.slice(0,3).join(" / ")))).join("")}</ul><p class="ig-model"><b>Model answer:</b> ${esc(q.c.model)}</p>${igRev(q.c,m.c.got,6)}${igVidSlot(`${q.orig||P.id+":"+q.n}:c`)}${igAiBox({item:`${q.orig||P.id+":"+q.n}:c`,part:"c",pt:q.c,q,answer:a.c})}${attId?igSelfBox(q.n,"c",6,m.c.got):""}</div>\n              <div class="ig-part"><p><b>(d)</b> ${esc(q.d.q)} <em>${m.d.got}/12 · Level ${m.d.lvl} of 3</em></p><p class="ig-lv"><b>${esc(IG_LV_D[m.d.lvl][0])}</b> ➜ ${esc(IG_LV_D[m.d.lvl][1])}</p><blockquote>${esc(a.d||"—")}</blockquote>\n                <ul class="ig-chk">${chk(m.d.f.some(Boolean),"Arguments supporting the statement")}${chk(m.d.g.some(Boolean),"Arguments against / different views")}${chk(m.d.ref,"Reference to the set passage ("+esc(q.passage)+")")}${chk(m.d.other,"Other Muslim or non-religious views signposted (e.g. 'However, some Muslims…')")}${chk(m.d.concl,"A justified conclusion")}${chk(m.d.words>=150,"Developed length ("+m.d.words+" words; aim for 200+ in the exam)")}</ul>\n                <p class="ig-model"><b>Model answer (a full-mark example):</b> ${esc(q.d.model)}</p>${igRev(q.d,m.d.got,12)}${igVidSlot(`${q.orig||P.id+":"+q.n}:d`)}${igAiBox({item:`${q.orig||P.id+":"+q.n}:d`,part:"d",pt:q.d,q,answer:a.d})}${attId?igSelfBox(q.n,"d",12,m.d.got):""}</div></article>`}).join("")}\n          ${attId?`<div class="ig-self-send"><p>🙋 <b>Self-assessment:</b> check each (c) and (d) mark against the level descriptors, then send it. Your teacher sees your answers, the indicative mark and your own mark, and confirms the final mark.</p><button class="btn btn-dawn" id="igSelf">Send my self-assessment to my teacher</button></div>`:`<p class="muted" style="text-align:center">Sign in as a student to save this attempt and send it to your teacher for marking.</p>`}\n          <div class="ig-submit"><button class="btn btn-ghost" id="igAgain">Try this paper again</button> <a class="btn btn-primary" href="#/igcse">Back to IGCSE</a></div></div></section>`)
 hideModels(P.id,false)
 document.getElementById("igAgain").onclick=()=>{try{localStorage.removeItem(key)}catch(e){}ans={}
 pageIgcsePaper(id)}
