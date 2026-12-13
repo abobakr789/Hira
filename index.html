@@ -5873,6 +5873,27 @@ html.auth-wait .main-nav, html.auth-wait .contact-btn, html.auth-wait #authSlot 
 .pn-sw input{width:20px;height:20px;margin-top:3px;accent-color:var(--hira);flex:none}
 .pn-sw b{display:block}.pn-sw small{display:block;color:var(--muted)}
 
+.lt-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 16px}
+.lt-sum>div{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fff)}
+.lt-sum b{display:block;font-family:var(--font-brand);font-size:1.4rem}.lt-sum span{color:var(--muted);font-size:.9rem}
+.lt-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fff)}
+.lt-t{border-collapse:collapse;width:100%;font-size:.92rem}
+.lt-t th,.lt-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.lt-t th:first-child,.lt-t td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--paper,#fff)}
+.lt-t th a{color:var(--ink);text-decoration:none}
+.lt-t tr.lt-flag td:first-child{font-weight:700}
+.lt-n{color:#B3261E;font-weight:700}
+.lt-c{display:inline-flex;gap:2px;align-items:flex-end}
+.lt-c i{width:6px;height:12px;border-radius:3px 3px 2px 2px;background:#E3E0D8}
+.lt-c.lt-3 i.on{background:#0A7E86}.lt-c.lt-2 i.on{background:#D99A2B}.lt-c.lt-1 i.on{background:#B3261E}
+.lt-c.lt-0{color:var(--muted)}
+.lt-key{margin:14px 0 0;padding:0;list-style:none;columns:2;font-size:.9rem;color:var(--muted)}
+.lt-key b{color:var(--ink)}
+@media (max-width:600px){.lt-key{columns:1}}
+
+.kh-s{border-top:1px solid var(--line)!important}
+.kh-s img{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--sc,#0B7A75)}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -7193,6 +7214,11 @@ html.rd .rd-dk > b { white-space: nowrap; }
 html.rd .rd-dk .v2-info p { position: absolute; inset-inline: 12px; margin-top: 6px; z-index: 3; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--hs); font-size: .82rem; color: var(--ink); }
 
 html.v2.v2-trk-pick #ladder, html.v2.v2-trk-pick .ig-promo, html.v2.v2-trk-pick .v2-quals { display: none !important; }
+
+html.v2 .v2-today > .v2-now { background: var(--hira-soft, #E8F6F6); color: var(--ink); }
+html.v2 .v2-today > .v2-now small, html.v2 .v2-today > .v2-now .rd-tnow small { color: var(--muted); opacity: 1; }
+html.v2 .v2-today > .v2-now .rd-tnow a, html.v2 .v2-today > .v2-now b { color: var(--ink); }
+html.v2 .v2-today > .v2-now .btn { background: var(--hira) !important; color: #fff !important; }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -27641,7 +27667,28 @@ const attJudge=(pAbove,pInline)=>pAbove>=75?"متميز":pAbove>=61?"جيد جد
 const fwQ=p=>p==null?"":p>90?"تقريبًا كل الطلاب":p>=75?"معظم الطلاب":p>=61?"أغلبية كبيرة من الطلاب":p>=50?"أغلبية الطلاب":p>=31?"أقلية كبيرة من الطلاب":p>=16?"أقلية من الطلاب":p>0?"قلة من الطلاب":"لا أحد من الطلاب"
 const fwLine=(pAbove,pInline)=>` وبعبارة إطار التفتيش: ${fwQ(pAbove)} أعلى من مستوى المنهج المتوقع، و${fwQ(pInline)} في المستوى المتوقع أو أعلى.`
 const progJudge=(pAboveProg,pOk)=>pAboveProg>=75?"متميز":pAboveProg>=60?"جيد جدًا":pAboveProg>=50?"جيد":pOk>=75?"مقبول":pOk>15?"ضعيف":"ضعيف جدًا"
-async function pageGradebook(params){setNav("teacher")
+async function pageLanterns(params){setNav("teacher")
+if(!isStaff()){h(`<div class="wrap loading">${CT("هذه الصفحة للمعلمين.","This page is for teachers.")}</div>`)
+return}loading()
+const clsId=params.get("class"),term=+(params.get("t")||rtTermNow())
+const[{data:c},{data:cs}]=await Promise.all([sb.from("classes").select("id, name, year_group, track, subject_id").eq("id",clsId).maybeSingle(),sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",clsId)])
+if(!c){h(`<div class="wrap loading">${CT("لم يُعثر على الفصل.","Class not found.")}</div>`)
+return}const{data:units}=await sb.from("units").select("sort_order, title_ar, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",c.year_group).eq("track",c.track).eq("subject_id",c.subject_id).eq("term",term).order("sort_order")
+const L=(units||[]).flatMap(u=>(u.lessons||[]).sort((a,b)=>a.sort_order-b.sort_order))
+const S=(cs||[]).map(r=>({id:r.student_id,name:r.profiles?r.profiles.full_name_ar:""}))
+const{data:sc}=S.length&&L.length?await sb.from("lesson_self_checks").select("student_id, lesson_id, level").in("student_id",S.map(x=>x.id)).in("lesson_id",L.map(x=>x.id)):{data:[]}
+const V={};(sc||[]).forEach(r=>{V[r.student_id+"|"+r.lesson_id]=r.level})
+S.forEach(x=>{const v=L.map(l=>V[x.id+"|"+l.id]).filter(Boolean)
+x.n=v.length
+x.help=v.filter(q=>q===1).length
+x.part=v.filter(q=>q===2).length})
+S.sort((a,b)=>b.help-a.help||b.part-a.part||a.name.localeCompare(b.name,"ar"))
+const usedL=L.filter(l=>S.some(x=>V[x.id+"|"+l.id]))
+const lessonHelp=usedL.map(l=>({l,n:S.filter(x=>V[x.id+"|"+l.id]===1).length,all:S.filter(x=>V[x.id+"|"+l.id]).length})).filter(o=>o.n).sort((a,b)=>b.n-a.n)
+const lamp=q=>q?`<span class="lt-c lt-${q}" title="${q===3?CT("نعم، أستطيع","Yes, I can"):q===2?CT("إلى حدٍّ ما","Partly"):CT("أحتاج مساعدة","I need help")}">${[1,2,3].map(i=>`<i class="${i<=q?"on":""}"></i>`).join("")}</span>`:`<span class="lt-c lt-0" title="${CT("لم يختر","No choice")}">·</span>`
+const tTabs=[1,2,3].map(t=>`<a class="chip" href="#/lanterns?class=${c.id}&t=${t}" aria-current="${t===term}">${CT("الفصل "+["","الأول","الثاني","الثالث"][t],"Term "+t)}</a>`).join("")
+const struggling=S.filter(x=>x.help>=2)
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${c.id}">${CT("فصولي","My classes")}</a> ← ${CT("القناديل","Lanterns")}</div>\n        <h1>${CT("قناديل","Lanterns ·")} ${esc(c.name)}</h1>\n        <p class="muted" style="margin:0">${CT("بعد كل درس يختار الطالب: هل يستطيع أن يشرحه لزميله؟ ثلاثة قناديل «نعم»، واثنان «إلى حدٍّ ما»، وواحد «أحتاج مساعدة».","After each lesson the student chooses whether they could explain it to a classmate: three lanterns yes, two partly, one I need help.")}</p>\n        <div class="chips" style="margin-top:12px">${tTabs}</div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        ${!usedL.length?`<div class="empty"><strong>${CT("لا قناديل بعد في هذا الفصل الدراسي","No lanterns yet this term")}</strong>${CT("تظهر هنا حين يختار الطلاب قناديلهم في خطوة «أتحقّق» من الدرس.","They appear here when students choose their lantern in the lesson's «Check» step.")}</div>`:`\n        <div class="lt-sum">\n          <div><b>${struggling.length}</b><span>${CT("طلاب اختاروا «أحتاج مساعدة» في درسين أو أكثر","students chose «I need help» in two or more lessons")}</span></div>\n          <div><b>${lessonHelp.length?esc(lessonHelp[0].l.title_ar):"—"}</b><span>${lessonHelp.length?CT(`الدرس الذي طلب فيه أكثر الطلاب المساعدة (${lessonHelp[0].n} من ${lessonHelp[0].all})`,`the lesson where most asked for help (${lessonHelp[0].n} of ${lessonHelp[0].all})`):CT("لم يطلب أحد المساعدة","No one asked for help")}</span></div>\n        </div>\n        <div class="lt-wrap"><table class="lt-t"><thead><tr><th>${CT("الطالب","Student")}</th>${usedL.map((l,i)=>`<th title="${esc(l.title_ar)}"><a href="#/lesson/${esc(l.code)}">${i+1}</a></th>`).join("")}<th>${CT("أحتاج مساعدة","Need help")}</th></tr></thead>\n          <tbody>${S.map(x=>`<tr class="${x.help>=2?"lt-flag":""}"><td>${esc(x.name)}</td>${usedL.map(l=>`<td>${lamp(V[x.id+"|"+l.id])}</td>`).join("")}<td class="lt-n">${x.help||""}</td></tr>`).join("")}</tbody></table></div>\n        <ol class="lt-key">${usedL.map((l,i)=>`<li><b>${i+1}</b> ${esc(l.title_ar)}</li>`).join("")}</ol>`}\n      </div></section>`)}async function pageGradebook(params){setNav("teacher")
 if(!isStaff()){h('<div class="wrap loading">سجل الدرجات للمعلمين وإدارات المدارس.</div>')
 return}loading()
 const clsId=params.get("class"),tab=params.get("tab")||"1"
@@ -30194,6 +30241,10 @@ ul=document.createElement("ul")
 at.appendChild(ul)}ul.insertAdjacentHTML("beforeend",M.map(m=>{const lbl=m.label||String(m.key).split("|").slice(1).join("|").replace(/#/g,"…")
 return`<li>📌 ${esc(lbl)} <span class="muted">· ${T2("أسنده إليك","Assigned by")} ${esc(m.by||"")}${m.due?" · "+T2("الموعد","due")+" "+esc(new Date(m.due).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})):""}</span></li>`}).join(""))
 at.classList.remove("v2-calm")},()=>{})
+const curChip=bar.querySelector('[aria-current="true"]')
+const clsId=curChip?((curChip.getAttribute("href")||"").match(/class=([\w-]+)/)||[])[1]||"":""
+const fol=flow.querySelector('[data-g="follow"]')
+if(fol&&clsId&&!fol.querySelector('[href^="#/lanterns"]'))fol.insertAdjacentHTML("beforeend",`<a class="v2-l" href="#/lanterns?class=${esc(clsId)}">${T2("القناديل عبر الدروس","Lanterns across lessons")}</a>`)
 const roster=typeof state==="object"&&state._roster||[]
 if(code&&roster.length)(async()=>{const{data:ls}=await sb.from("lessons").select("id").eq("code",code).maybeSingle()
 if(!ls)return
@@ -30201,7 +30252,7 @@ const{data:sc}=await sb.from("lesson_self_checks").select("student_id, level").e
 const help=(sc||[]).filter(x=>x.level===1).map(x=>(roster.find(r=>r.id===x.student_id)||{}).name).filter(Boolean)
 const n=(sc||[]).length,at=wrap.querySelector(".v2-attn")
 if(!at||!n)return
-const line=`<li>🏮 ${T2(`قناديل درس اليوم: اختارها ${n} من ${roster.length}`,`Today's lanterns: ${n} of ${roster.length} chose`)}${help.length?` · <b>${T2("يحتاجون مساعدة","Need help")}:</b> ${help.map(esc).join("، ")}`:""}</li>`
+const line=`<li>🏮 <a href="#/lanterns?class=${esc(clsId)}">${T2(`قناديل درس اليوم: اختارها ${n} من ${roster.length}`,`Today's lanterns: ${n} of ${roster.length} chose`)}</a>${help.length?` · <b>${T2("يحتاجون مساعدة","Need help")}:</b> ${help.map(esc).join("، ")}`:""}</li>`
 let ul=at.querySelector("ul")
 if(!ul){at.querySelector("p")&&at.querySelector("p").remove()
 ul=document.createElement("ul")
@@ -30424,6 +30475,7 @@ if(p0==="subscription")return pageSubscription()
 if(p0==="billing")return pageBilling(params)
 if(p0==="homework")return pageHomework(params)
 if(p0==="gradebook")return pageGradebook(params)
+if(p0==="lanterns")return pageLanterns(params)
 if(p0==="privacy"||p0==="terms")return pageLegal(p0)
 if(p0==="unsubscribe")return pageUnsub()
 if(p0==="contacts")return pageContacts()
