@@ -1,0 +1,13 @@
+{"note": "Which marking grid the AI examiner (edge function ar-ai-mark) and the page use for each open Arabic mock question. First match wins. Fields: qual, type, max, form, paper (regex on the paper id), code (art/exam/<code>.json).",
+ "rules": [
+  {"qual": "4AA1", "type": "analysis", "code": "AR-Y9-IG-T1-L07"},
+  {"qual": "4AA1", "type": "compare", "code": "AR-Y10-IG-T1-L04"},
+  {"qual": "4AA1", "type": "essay", "code": "AR-Y9-IG-T3-L01"},
+  {"qual": "1AA0", "type": "essay", "max": 12, "code": "grids/1AA0-4F-Q1"},
+  {"qual": "1AA0", "type": "essay", "max": 16, "code": "grids/1AA0-4F-Q2"},
+  {"qual": "1AA0", "type": "essay", "max": 20, "code": "AR-Y9-GC-T1-L08"},
+  {"qual": "1AA0", "type": "essay", "max": 28, "code": "AR-Y10-GC-T1-L04"},
+  {"qual": "9AA0", "type": "essay", "form": "research", "code": "AR-Y11-AL-T3-L04"},
+  {"qual": "9AA0", "type": "essay", "form": "literary", "code": "AR-Y12-AL-T2-L06"},
+  {"qual": "9AA0", "type": "essay", "paper": "-P3$", "code": "AR-Y11-AL-T2-L08"}
+ ]}

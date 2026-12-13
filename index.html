@@ -12924,7 +12924,7 @@ const R=arIgRows(arIgMastery(mine)),cb=arIgCombined(mine),nx=cb?qbNext("4AA1",cb
 if(R.length){const wk=R.filter(r=>r.max>=4).sort((x,y)=>x.got/x.max-y.got/y.max)[0]
 mz.innerHTML=`<h3 style="margin:18px 0 6px">📊 مستواي حسب نوع السؤال</h3><p class="muted" style="margin:0 0 10px">من كل امتحاناتك التجريبية، وبدرجة المعلم حيث صحّح. اضغط نوع السؤال لتفتح ورشة الامتحان الخاصة به.</p>${mBars(R,{weakTag:"◀ ركّز هنا"})}\n          ${wk?`<p style="margin:10px 0 0">🎯 <b>خطوتك التالية:</b> تدرّب على <a href="${wk.href}">${esc(wk.label)}</a> في ورشة الامتحان، ثم أعد امتحانًا تجريبيًّا.</p>`:""}\n          ${nx?`<p style="margin:6px 0 0">📈 آخر امتحان كامل: <b>${cb.t} / 125</b> · الدرجة التقديرية <b>${nx.cur}</b>${nx.next?` · ينقصك نحو <b>${nx.need}</b> ${arMarksW(nx.need)} للدرجة <b>${nx.next}</b>`:""} <small class="muted">(حدود يونيو 2026)</small></p>${qbWorld(QB_GS["4AA1"],nx.cur,"يونيو 2026",true)?`<p class="muted" style="margin:4px 0 0">${qbWorld(QB_GS["4AA1"],nx.cur,"يونيو 2026",true)}</p>`:""}`:""}`}}}const AR_AI={}
 let arAiN=0
-const arAiOk=(P,q)=>!!(P&&q)&&(P.qual==="4AA1"?["analysis","compare","essay"].includes(q.type):P.qual==="1AA0"?q.type==="essay"&&[20,28].includes(+q.max):P.qual==="9AA0"?q.type==="essay"&&(q.form==="research"||q.form==="literary"||/-P3$/.test(P.id)):false)
+const arAiOk=(P,q)=>!!(P&&q)&&(P.qual==="4AA1"?["analysis","compare","essay"].includes(q.type):P.qual==="1AA0"?q.type==="essay"&&[12,16,20,28].includes(+q.max):P.qual==="9AA0"?q.type==="essay"&&(q.form==="research"||q.form==="literary"||/-P3$/.test(P.id)):false)
 function arAiBox(item,answer,q,P){if(!arAiOk(P,q))return""
 const minW=P.qual==="1AA0"?15:25
 const w=String(answer||"").trim().split(/\s+/).filter(Boolean).length,k="r"+ ++arAiN
