@@ -11873,14 +11873,7 @@ const arSubLink=(sid,role)=>hpSubLink(role)+(sid&&role!=="teacher"?` <span class
 const arTrialObs=new MutationObserver(()=>document.querySelectorAll("[data-artrial]:not([data-done])").forEach(async el=>{el.dataset.done=1
 const sid=el.dataset.artrial,{data:T}=await sb.rpc("ar_trial_status",{p_student:sid})
 if(!T)return
-if(T.active)el.innerHTML=`<span class="ar-trial-on">🎁 ${CT(`تجربة مجانية: بقي ${T.days_left===1?"يوم واحد":T.days_left===2?"يومان":T.days_left+(T.days_left<=10?" أيام":" يومًا")}`,`Free trial: ${T.days_left} day(s) left`)}</span>`
-else if(T.eligible){el.innerHTML=`<button class="btn btn-primary">🎁 ${CT("جرّب أدوات العربية في البيت مجانًا 14 يومًا","Try the Arabic home tools free for 14 days")}</button>`
-el.querySelector("button").onclick=async ev=>{ev.target.disabled=true
-const{error}=await sb.rpc("ar_trial_start",{p_student:sid})
-if(error){ev.target.disabled=false
-toast(/used/.test(error.message)?CT("استُعملت التجربة من قبل.","The trial was already used."):error.message)
-return}toast(CT("بدأت التجربة 🎁 أمامكم 14 يومًا","Your 14-day trial has started 🎁"))
-route()}}}))
+if(T.active)el.innerHTML=`<span class="ar-trial-on">🎁 ${CT(`تجربة مجانية: بقي ${T.days_left===1?"يوم واحد":T.days_left===2?"يومان":T.days_left+(T.days_left<=10?" أيام":" يومًا")}`,`Free trial: ${T.days_left} day(s) left`)}</span>`}))
 arTrialObs.observe(document.body,{childList:true,subtree:true})
 const rdDay=off=>{const d=new Date(Date.now()-(off||0)*864e5)
 return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dubai"}).format(d)}
