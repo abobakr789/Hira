@@ -6272,6 +6272,47 @@ html.v2.v2-year .layout-2.one-col { grid-template-columns: minmax(0, 1fr) !impor
 @media (prefers-reduced-motion: reduce) { .see-it, .see-paper img { transition: none; } }
 
 
+.dn .wrap{max-width:760px}
+.dn-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dn-head>b{font-size:1.15rem;color:var(--hira-deep,#0b5b57)}
+.dn-prog{flex:1 1 160px;height:8px;border-radius:999px;background:var(--stone,#eef1f0);overflow:hidden}
+.dn-prog span{display:block;height:100%;background:var(--hira,#14a19a);transition:width .3s}
+.dn-count{font-variant-numeric:tabular-nums;color:var(--muted,#5b6676);font-size:.9rem}
+.dn-scene{background:var(--hira-soft,#e6f6f4);border-radius:14px;padding:12px 16px;margin-bottom:14px;line-height:1.9}
+.dn-scene.new{border-inline-start:5px solid var(--hira,#14a19a)}
+.dn-scene p{margin:4px 0 0}
+.dn-sk{display:inline-block;font-size:.8rem;font-weight:800;color:var(--hira-deep,#0b5b57);letter-spacing:.02em}
+.dn-card{background:var(--paper,#fff);border:1px solid var(--line,#dde2e0);border-radius:18px;padding:20px 22px;box-shadow:0 2px 10px rgba(16,40,38,.05)}
+.dn-card h1{margin-top:0}
+.dn-say{float:inline-end;margin:-4px 0 6px 0}
+.dn-item{border:0;padding:0;margin:0 0 18px;min-width:0}
+.dn-item.wait{opacity:.45}
+.dn-stem{font-size:1.08rem;line-height:1.9;font-weight:600;padding:0;margin-bottom:10px;width:100%}
+.dn-stem p{margin:0 0 6px}
+.dn-tbl{border-collapse:collapse;margin:6px 0 10px;font-weight:400;font-size:.95rem}
+.dn-tbl th,.dn-tbl td{border:1px solid var(--line,#dde2e0);padding:6px 10px;text-align:start}
+.dn-tbl th{background:var(--stone,#eef1f0)}
+.dn-opts{display:grid;gap:10px}
+.dn-opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:start;background:var(--paper,#fff);border:2px solid var(--line,#dde2e0);border-radius:14px;padding:12px 14px;font:inherit;line-height:1.7;cursor:pointer;color:inherit;min-height:48px}
+.dn-opt:hover{border-color:var(--hira,#102a4c)}
+.dn-opt:focus-visible{outline:3px solid var(--hira,#14a19a);outline-offset:2px}
+.dn-opt.on{border-color:var(--hira,#14a19a);background:var(--hira-soft,#e6f6f4)}
+.dn-l{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--stone,#eef1f0);font-weight:800}
+.dn-opt.on .dn-l{background:var(--hira,#14a19a);color:#fff}
+.dn-sure{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line,#dde2e0);padding-top:14px;margin-top:4px}
+.dn-sure p{margin:0;font-weight:700;flex:1 1 100%}
+.dn-sure.wait{opacity:.45;pointer-events:none}
+.dn-s{font:inherit;border:2px solid var(--line,#dde2e0);background:var(--paper,#fff);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:44px}
+.dn-s.on{border-color:var(--hira,#14a19a);background:var(--hira-soft,#e6f6f4);font-weight:700}
+.dn-rules{line-height:2}
+.dn-write .dn-src{background:var(--stone,#eef1f0);border-radius:12px;padding:10px 14px;line-height:1.9}
+.dn-write textarea{width:100%;background:var(--paper,#fff);color:var(--ink,#142033);font:inherit;line-height:1.9;border:2px solid var(--line,#dde2e0);border-radius:14px;padding:12px}
+.dn-crit{line-height:1.9}
+.dn-done{text-align:center}
+body.dn-on #pgBack{display:none}
+@media (max-width:560px){.dn-card{padding:16px}.dn-stem{font-size:1rem}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -16527,7 +16568,174 @@ c.idle=c.last?days(c.last,today):null})
 const subs=[...new Set(all.map(c=>c.subject))].sort()
 const run=L.filter(c=>c.auto).length,beh=L.filter(c=>c.behind).length,noTT=L.filter(c=>!c.slots).length
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("لوحة المعلم","Teacher")}</a> / <a href="#/planner">🧭 ${CT("المخطِّط","Planner")}</a></div>\n      <h1>${CT("متابعة المخطِّط في القسم","Planner follow-up for the department")}</h1>\n      <p class="muted">${CT("كل فصول قسمك في جدول واحد: من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا. التأمّلات تُعدّ ولا تُعرض، فهي خاصة بالمعلم.","All your department's classes in one table: who runs their plan, who is on pace, who needs support. Reflections are counted, never shown: they are private to the teacher.")}</p>\n      <div class="seg no-print">${[[0,CT("كل المواد","All subjects")],...subs.map(s=>[s,plSubjName(s)])].map(([k,n])=>`<a role="button" href="#/planner-dept${k?"?subject="+k:""}" aria-pressed="${subj===k}">${esc(n)}</a>`).join("")}</div></div></section>\n      <section class="section" style="padding-top:16px"><div class="wrap print-main">\n      <div class="kpis"><div><b>${L.length}</b><span>${CT("فصلًا","classes")}</span></div><div><b>${L.length?Math.round(run*100/L.length):0}%</b><span>${CT("خطتها تعمل","plan running")}</span></div>\n        <div class="${beh?"bad":""}"><b>${beh}</b><span>${CT("متأخر عن الوقت","behind pace")}</span></div><div class="${noTT?"bad":""}"><b>${noTT}</b><span>${CT("بلا جدول مرفوع","no timetable")}</span></div></div>\n      <div class="table-wrap"><table class="admin-table pl-dept"><thead><tr><th>${CT("الفصل","Class")}</th><th>${CT("المعلم","Teacher")}</th><th>${CT("الخطة","Plan")}</th><th>${CT("دُرّس هذا الفصل الدراسي","Taught this term")}</th><th>${CT("آخر نشاط","Last activity")}</th><th>${CT("مؤجّل","Postponed")}</th><th>${CT("تأمّلات (30 يومًا)","Reflections (30 days)")}</th><th>${CT("حصص بديلة","Covers")}</th></tr></thead><tbody>\n      ${L.map(c=>{const pct=c.total?Math.round(c.taught*100/c.total):0
-return`<tr class="${c.behind?"pl-late":""}"><td><a href="#/planner?class=${esc(c.id)}"><b>${esc(c.name)}</b></a><br><small class="muted">${esc(plSubjName(c.subject))} · G${c.year} · ${c.track==="native"?CT("ناطقون","Native"):CT("غير ناطقين","Non-native")}</small></td>\n          <td class="small">${(c.teachers||[]).map(esc).join("، ")||"—"}</td>\n          <td>${c.auto?`<span class="pill ok">🟢 ${CT("تعمل","Running")}</span>${c.weekly?`<br><small class="muted">📬 ${CT("ترسل الخطة الأسبوعية","sends weekly plan")}</small>`:""}`:!c.slots?`<span class="pill bad">⚠️ ${CT("بلا جدول","No timetable")}</span>`:`<span class="pill">⚪ ${CT("لم تُشغَّل","Not running")}</span>`}</td>\n          <td><span class="pl-bar ${c.behind?"lo":pct>=50?"hi":"mid"}"><i style="width:${Math.max(3,pct)}%"></i></span> ${c.taught}/${c.total}${c.exp!=null?`<br><small class="${c.behind?"":"muted"}">${CT("المتوقع حتى اليوم","expected by today")} ${c.exp}${c.behind?" ⚠️":""}</small>`:`<br><small class="muted">${CT("لا تواريخ للفصل الدراسي","no term dates")}</small>`}</td>\n          <td>${c.idle==null?"—":c.idle===0?CT("اليوم","today"):`${plN(c.idle,"يوم","يومان","أيام","day","days")}${c.idle>10?" ⚠️":""}`}</td>\n          <td>${c.held||"—"}</td><td>${c.refl||"—"}</td><td>${c.covers?`${c.cover_done}/${c.covers} ${CT("دُرّست كاملة","fully taught")}`:"—"}</td></tr>`}).join("")||`<tr><td colspan="8" class="muted">${CT("لا فصول","No classes")}</td></tr>`}\n      </tbody></table></div>\n      <p class="muted small">${CT("«المتوقع حتى اليوم» = دروس الفصل الدراسي × ما مضى من وقته، و«متأخر» إن نقص المدرَّس عنه بأكثر من 10٪ من الدروس. «آخر نشاط» من تسجيل «دُرّس» أو حصة مباشرة.","“Expected by today” = term lessons × the share of the term elapsed; “behind” when taught is short by more than 10% of the lessons. “Last activity” comes from “taught” marks or live lessons.")}</p>\n      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع","Print")}</button></p></div></section>`)}const TCC={}
+return`<tr class="${c.behind?"pl-late":""}"><td><a href="#/planner?class=${esc(c.id)}"><b>${esc(c.name)}</b></a><br><small class="muted">${esc(plSubjName(c.subject))} · G${c.year} · ${c.track==="native"?CT("ناطقون","Native"):CT("غير ناطقين","Non-native")}</small></td>\n          <td class="small">${(c.teachers||[]).map(esc).join("، ")||"—"}</td>\n          <td>${c.auto?`<span class="pill ok">🟢 ${CT("تعمل","Running")}</span>${c.weekly?`<br><small class="muted">📬 ${CT("ترسل الخطة الأسبوعية","sends weekly plan")}</small>`:""}`:!c.slots?`<span class="pill bad">⚠️ ${CT("بلا جدول","No timetable")}</span>`:`<span class="pill">⚪ ${CT("لم تُشغَّل","Not running")}</span>`}</td>\n          <td><span class="pl-bar ${c.behind?"lo":pct>=50?"hi":"mid"}"><i style="width:${Math.max(3,pct)}%"></i></span> ${c.taught}/${c.total}${c.exp!=null?`<br><small class="${c.behind?"":"muted"}">${CT("المتوقع حتى اليوم","expected by today")} ${c.exp}${c.behind?" ⚠️":""}</small>`:`<br><small class="muted">${CT("لا تواريخ للفصل الدراسي","no term dates")}</small>`}</td>\n          <td>${c.idle==null?"—":c.idle===0?CT("اليوم","today"):`${plN(c.idle,"يوم","يومان","أيام","day","days")}${c.idle>10?" ⚠️":""}`}</td>\n          <td>${c.held||"—"}</td><td>${c.refl||"—"}</td><td>${c.covers?`${c.cover_done}/${c.covers} ${CT("دُرّست كاملة","fully taught")}`:"—"}</td></tr>`}).join("")||`<tr><td colspan="8" class="muted">${CT("لا فصول","No classes")}</td></tr>`}\n      </tbody></table></div>\n      <p class="muted small">${CT("«المتوقع حتى اليوم» = دروس الفصل الدراسي × ما مضى من وقته، و«متأخر» إن نقص المدرَّس عنه بأكثر من 10٪ من الدروس. «آخر نشاط» من تسجيل «دُرّس» أو حصة مباشرة.","“Expected by today” = term lessons × the share of the term elapsed; “behind” when taught is short by more than 10% of the lessons. “Last activity” comes from “taught” marks or live lessons.")}</p>\n      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ ${CT("اطبع","Print")}</button></p></div></section>`)}const DARNA_LET=["أ","ب","ج","د","هـ"]
+function darnaParse(aq){const units=[];(aq||[]).filter(x=>x.questions).sort((x,y)=>x.sort_order-y.sort_order).forEach(x=>{const q=x.questions,pos=Math.floor(x.sort_order/10),tier=x.sort_order%10||1
+let s=String(q.stem_ar||""),scene=null
+if(s.startsWith("⟦ط2⟧"))s=s.slice(4).trim()
+else{const m=s.match(/^⟦([\s\S]*?)⟧\n?/)
+if(m){scene=m[1].trim()
+s=s.slice(m[0].length)}}const item={id:q.id,pos,tier,stem:s,opts:Array.isArray(q.options)?q.options:[]}
+const last=units[units.length-1]
+if(tier>1&&last&&last.pos===pos)last.items.push(item)
+else units.push({pos,scene,items:[item]})})
+let prev=null
+units.forEach(u=>{u.newScene=!!u.scene&&u.scene!==prev
+if(u.scene)prev=u.scene})
+return units}function darnaStem(s){const out=[]
+let rows=[]
+const flush=()=>{if(!rows.length)return
+const[hd,...rs]=rows
+out.push(`<div class="table-wrap"><table class="dn-tbl"><thead><tr>${hd.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`)
+rows=[]}
+String(s).split("\n").forEach(ln=>{const t=ln.trim()
+if(!t)return
+if(/^\|.*\|$/.test(t)){rows.push(t.slice(1,-1).split("|").map(c=>c.trim()))
+return}flush()
+out.push(`<p>${esc(t)}</p>`)})
+flush()
+return out.join("")}function darnaSay(text){if(!("speechSynthesis"in window)){toast("اطلب من معلمك أن يقرأ لك")
+return}const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang))
+if(!v){toast("اطلب من معلمك أن يقرأ لك")
+return}speechSynthesis.cancel()
+const u=new SpeechSynthesisUtterance(text)
+u.voice=v
+u.lang=v.lang
+u.rate=.9
+speechSynthesis.speak(u)}function darnaFocus(){document.body.classList.add("dn-on")
+window.addEventListener("hashchange",function off(){if(/^#\/(test|darna-done)\//.test(location.hash))return
+document.body.classList.remove("dn-on")
+window.removeEventListener("hashchange",off)})}async function darnaTake(id,att,a,aq){darnaFocus()
+const units=darnaParse(aq)
+if(!units.length){h('<div class="wrap loading">لا تظهر بنود هذا الاختبار الآن. اطلب من معلمك أن يتأكد أن الجلسة مفتوحة.</div>')
+return}const young=(a.year_group||9)<=5
+const LK="hira-darna-"+att
+let L={}
+try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){L={}}const ans=L.ans||{},sure=L.sure||{}
+let queue=L.queue||[]
+const st0=(await sb.rpc("attempt_state",{p_attempt:att})).data
+if(st0&&st0.submitted){try{localStorage.removeItem(LK)}catch(e){}location.hash="#/darna-done/"+id
+return}let off=0,deadline=null,cur=1
+if(st0){const d=st0.draft||{}
+Object.keys(d).forEach(k=>{if(k!=="pos"&&k!=="sure"&&typeof d[k]==="string")ans[k]=d[k]})
+Object.assign(sure,d.sure||{})
+cur=Math.max(cur,+d.pos||1)
+if(st0.deadline_at){deadline=new Date(st0.deadline_at).getTime()
+off=new Date(st0.now).getTime()-Date.now()}}queue.forEach(s=>{cur=Math.max(cur,s.pos)})
+let ui=units.findIndex(u=>u.pos>=cur)
+if(ui<0)ui=units.length
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify({ans,sure,queue}))}catch(e){}}
+let netState="ok",busy=false,done=false,timer=null
+const paintNet=()=>{const el=document.getElementById("dnSave")
+if(el){el.className="x-save "+netState
+el.textContent=netState==="off"?"⚠ لا اتصال: إجاباتك محفوظة على الجهاز وستُرسل عند عودته":netState==="busy"?"يحفظ…":"✓ محفوظ"}}
+const flush=async()=>{if(busy||done)return
+busy=true
+while(queue.length){const s=queue[0]
+netState="busy"
+paintNet()
+const{data:r,error:e}=await sb.rpc("darna_step",{p_attempt:att,p_answers:s.a,p_sure:s.s,p_pos:s.pos})
+if(e){if(/time up|already submitted/.test(e.message)){queue=[]
+keep()
+busy=false
+finish(true)
+return}netState="off"
+paintNet()
+busy=false
+return}if(r&&r.now)off=new Date(r.now).getTime()-Date.now()
+queue.shift()
+keep()}netState="ok"
+paintNet()
+busy=false}
+const left=()=>deadline?Math.max(0,Math.floor((deadline-(Date.now()+off))/1e3)):null
+const mmss=sec=>`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`
+let submitting=false
+const finish=async auto=>{if(submitting||done)return
+submitting=true
+await flush()
+if(queue.length&&!auto){submitting=false
+toast("لا اتصال الآن. انتظر قليلًا ثم سلّم مرة أخرى")
+return}const{error}=await sb.rpc("submit_attempt",{p_attempt:att,p_answers:{}})
+if(error&&!/already submitted|already taken/.test(error.message)){submitting=false
+if(auto)setTimeout(()=>finish(true),5e3)
+else toast("تعذّر التسليم، حاول مرة أخرى")
+return}done=true
+clearInterval(timer)
+try{localStorage.removeItem(LK)}catch(e){}if(auto)toast("انتهى الوقت، وسُلّمت إجاباتك.")
+location.hash="#/darna-done/"+id}
+const head=()=>`<div class="dn-head"><b>دارنا</b><div class="dn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${units.length}" aria-valuenow="${Math.min(ui,units.length)}"><span style="width:${Math.round(Math.min(ui,units.length)/units.length*100)}%"></span></div>\n      <span class="dn-count">${Math.min(ui+1,units.length)} / ${units.length}</span>${deadline?`<span id="dnTime" class="x-time">⏱ ${mmss(left())}</span>`:""}<span id="dnSave" class="x-save ok"></span></div>`
+const intro=()=>{h(`<section class="section dn"><div class="wrap dn-card">\n        <h1>دارنا</h1>\n        <p>ستقرأ مواقف ومصادر قصيرة يعيشها سالم وسلامة. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على حبك لوطنك، بل نقيس فهمك.</p>\n        <ul class="dn-rules"><li>تمضي في البنود إلى الأمام، <b>ولا ترجع إلى بند بعد أن تنتقل منه</b>. فكّر جيدًا قبل «التالي».</li>\n          <li>بعض البنود فيها سؤالان عن موقف واحد: أجب عن الاثنين.</li>\n          ${young?"<li>اضغط 🔊 إن أردت أن تسمع السؤال.</li>":""}\n          ${deadline?`<li>الوقت المتبقي ظاهر في أعلى الصفحة.</li>`:""}</ul>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">ابدأ</button></div></div></section>`)
+document.getElementById("dnGo").onclick=()=>{L.started=1
+try{localStorage.setItem(LK+"-s","1")}catch(e){}show()}}
+const show=()=>{if(ui>=units.length){endScreen()
+return}const u=units[ui],first=u.items[0]
+const allAns=()=>u.items.every(it=>ans[it.id])
+const readText=()=>[u.scene||"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>DARNA_LET[j]+". "+(o.text||""))])].join(". ")
+h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${u.newScene?"مشهد جديد":"المشهد"}</span><p>${esc(u.scene)}</p></div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            <div class="dn-opts">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"><span class="dn-l">${DARNA_LET[j]}</span><span>${esc(o.text||"")}</span></button>`).join("")}</div></fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>هل أنت متأكد من إجابتك؟</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 متأكد</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 غير متأكد</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?"أنهيت البنود":"التالي ←"}</button></div>\n          <p class="muted small">لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.</p>\n        </div></div></section>`)
+paintNet()
+const sayB=document.getElementById("dnSay")
+if(sayB)sayB.onclick=()=>darnaSay(readText())
+main.querySelectorAll(".dn-item").forEach(fs=>fs.querySelectorAll(".dn-opt").forEach(b=>b.onclick=()=>{if(fs.classList.contains("wait"))return
+ans[fs.dataset.q]=b.dataset.o
+keep()
+show()}))
+main.querySelectorAll(".dn-s").forEach(b=>b.onclick=()=>{if(!allAns())return
+sure[first.id]=b.dataset.s==="1"
+keep()
+show()})
+document.getElementById("dnNext").onclick=()=>{if(!allAns()||sure[first.id]==null)return
+const nx=units[ui+1],a1={},s1={}
+u.items.forEach(it=>{a1[it.id]=ans[it.id]})
+s1[first.id]=sure[first.id]
+queue.push({a:a1,s:s1,pos:nx?nx.pos:u.pos+1})
+keep()
+ui++
+flush()
+show()}}
+const endScreen=()=>{h(`<section class="section dn"><div class="wrap">${head()}<div class="dn-card">\n        <h2>أنهيت البنود</h2><p>أجبت عن ${units.length} بندًا. حين تضغط «سلّم» تُرسل إجاباتك ولا يمكن تغييرها.</p>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnSubmit">سلّم</button></div></div></div></section>`)
+paintNet()
+document.getElementById("dnSubmit").onclick=e=>{e.target.disabled=true
+finish(false).then(()=>{e.target.disabled=false})}}
+const tick=()=>{if(!/^#\/test\//.test(location.hash)){clearInterval(timer)
+return}const sec=left(),el=document.getElementById("dnTime")
+if(sec!=null&&el){el.textContent="⏱ "+mmss(sec)
+el.className="x-time"+(sec<=60?" last":sec<=300?" warn":"")}if(sec===0)finish(true)}
+timer=setInterval(tick,1e3)
+const retry=setInterval(()=>{if(done||!/^#\/test\//.test(location.hash)){clearInterval(retry)
+return}if(queue.length)flush()},15e3)
+window.addEventListener("online",()=>{if(queue.length)flush()})
+if(queue.length)setTimeout(flush,300)
+let seen=false
+try{seen=!!localStorage.getItem(LK+"-s")}catch(e){}if(ui===0&&!Object.keys(ans).length&&!seen)intro()
+else show()}async function pageDarnaDone(id){setNav("")
+if(!state.session){location.hash="#/login"
+return}darnaFocus()
+loading()
+const[{data:t},{data:p}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.from("bench_productions").select("submitted_at").eq("assessment_id",id).eq("student_id",state.session.user.id).eq("task","writing").maybeSingle()])
+const thanks=()=>h(`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك في «دارنا». تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
+if(!t||p&&p.submitted_at||!isStudent()){thanks()
+return}const DK="hira-darna-w-"+id
+let txt=""
+try{txt=localStorage.getItem(DK)||""}catch(e){}const TK=DK+"-t"
+let t0=0
+try{t0=+localStorage.getItem(TK)||0}catch(e){}if(!t0){t0=Date.now()
+try{localStorage.setItem(TK,String(t0))}catch(e){}}const words=s=>(String(s).trim().match(/\S+/g)||[]).length
+const paras=String(t.prompt_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
+h(`<section class="section dn"><div class="wrap dn-card dn-write">\n      <span class="dn-sk">السؤال المكتوب</span><h1>${esc(t.kind_ar||"فقرة")}</h1>\n      ${paras.map((x,k)=>`<p class="${k?"dn-src":""}">${esc(x)}</p>`).join("")}\n      <p><b>في فقرتك بيّن:</b></p><ol class="dn-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ol>\n      ${t.mins?`<p class="muted small" id="dnWt">الوقت المقترح ${t.mins} دقيقة.</p>`:""}\n      <textarea id="dnW" rows="9" dir="auto" aria-label="إجابتك">${esc(txt)}</textarea>\n      <p class="muted small"><span id="dnWc">${words(txt)}</span> كلمة${t.min_words?` (المطلوب ${t.min_words}–${t.max_words})`:""}</p>\n      <div class="row-actions"><button class="btn btn-dawn" id="dnWs">سلّم الفقرة</button></div></div></section>`)
+const ta=document.getElementById("dnW"),wc=document.getElementById("dnWc")
+ta.oninput=()=>{wc.textContent=words(ta.value)
+try{localStorage.setItem(DK,ta.value)}catch(e){}}
+if(t.mins){const iv=setInterval(()=>{const el=document.getElementById("dnWt")
+if(!el){clearInterval(iv)
+return}const rem=t.mins*60-Math.floor((Date.now()-t0)/1e3)
+el.textContent=rem>0?`الوقت المقترح ${t.mins} دقيقة · بقي ${Math.ceil(rem/60)} د`:"انتهى الوقت المقترح. اختم فقرتك وسلّمها."},1e3)}document.getElementById("dnWs").onclick=async e=>{const v=ta.value.trim(),n=words(v)
+if(n<10){toast("اكتب فقرتك أولًا")
+return}if(t.min_words&&n<t.min_words&&!confirm(`فقرتك ${n} كلمة، والمطلوب ${t.min_words} على الأقل. هل تسلّمها كما هي؟`))return
+e.target.disabled=true
+const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:"writing",p_text:v})
+if(error){e.target.disabled=false
+toast(/window closed/.test(error.message)?"انتهت فترة الاختبار، ولم تعد الفقرة تُستقبل.":"تعذّر التسليم، حاول مرة أخرى")
+return}try{localStorage.removeItem(DK)
+localStorage.removeItem(TK)}catch(e2){}thanks()}}const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -21198,12 +21406,14 @@ await new Promise(go=>{h(`<section class="section"><div class="wrap form-card mi
 mkRecorder(document.getElementById("micBox"),TM,null,{test:true,onOk:()=>{document.getElementById("micSt").textContent="✓ "+TM("الميكروفون يعمل.","The microphone works.")},onFail:()=>{document.getElementById("micSt").textContent="⚠ "+TM("لم يعمل الميكروفون. أخبر معلمك.","The microphone did not work. Tell your teacher.")}})
 document.getElementById("micGo").onclick=()=>{try{localStorage.setItem("hira-mic-"+id,"1")}catch(e){}loading()
 go()}})}}}const{data:att,error}=await sb.rpc("start_attempt",{p_assessment:id})
-if(error){if(/already taken/.test(error.message)){location.hash="#/result/"+id
+if(error){if(/already taken/.test(error.message)){const{data:a1}=await sb.from("assessments").select("subject_id").eq("id",id).maybeSingle()
+location.hash=(a1&&a1.subject_id===7?"#/darna-done/":"#/result/")+id
 return}if(/unit_not_ready/.test(error.message)){const{data:ua}=await sb.from("assessments").select("unit_id").eq("id",id).maybeSingle()
 h(`<div class="wrap"><div class="form-card empty"><strong>✋ ${CT("أكمل واجبات الوحدة أولًا","Finish this unit's tasks first")}</strong>${CT("يُفتح تدريب الوحدة بعد أن تحلّ تذاكر الخروج لكل دروسها وتسلّم واجباتها.","Unit practice opens after you complete every lesson's exit ticket and hand in the unit's homework.")}\n          ${ua&&ua.unit_id?`<p><a class="btn btn-primary btn-small" href="#/unit/${ua.unit_id}">${CT("اعرض المهام الناقصة","See what is missing")}</a></p>`:""}</div></div>`)
 return}if(/window closed/.test(error.message)){h(`<div class="wrap loading">${LANG==="en"?"This interim window is closed.":"نافذة هذا الاختبار المرحلي مغلقة الآن."}</div>`)
 return}h(`<div class="wrap loading">${state.viewAs?CT("أنت في وضع المعاينة كطالب، ولا يمكن أداء الاختبارات في هذا الوضع. سجّل الدخول بحساب طالب لتجربته.","You are previewing as a student; tests cannot be taken in preview. Sign in with a student account to try it."):CT("لا يمكن بدء الاختبار الآن.","The test cannot start now.")}</div>`)
 return}const[{data:a},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, year_group, track, kind, subject_id").eq("id",id).single(),sb.from("assessment_questions").select("sort_order, points, questions(id, stem_ar, stem_en, options, audio_url, qtype, stimulus_id, bench_domain)").eq("assessment_id",id).order("sort_order")])
+if(a&&a.subject_id===7)return darnaTake(id,att,a,aq)
 const stimIds=[...new Set((aq||[]).map(x=>x.questions&&x.questions.stimulus_id).filter(Boolean))]
 const STIM={}
 if(stimIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, is_audio, audio_url").in("id",stimIds);(st||[]).forEach(s=>{STIM[s.id]=s})}const stimHtml=q=>{const s=q.stimulus_id&&STIM[q.stimulus_id]
@@ -21398,7 +21608,9 @@ if(!state.session){location.hash="#/login"
 return}loading()
 const viewing=params&&params.get("s")
 const me=viewing||state.session.user.id
-const[{data:a},{data:atts},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, kind, term, year_group, subject_id, track").eq("id",id).single(),sb.from("attempts").select("id, score, max_score, submitted_at").eq("assessment_id",id).eq("student_id",me).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1),sb.from("assessment_questions").select("questions(id, outcome_id, bench_domain, learning_outcomes(id, code, statement_ar, statement_en, sort_order, assess_mode))").eq("assessment_id",id)])
+{const{data:a7}=await sb.from("assessments").select("subject_id").eq("id",id).maybeSingle()
+if(a7&&a7.subject_id===7&&!isStaff()){location.hash="#/darna-done/"+id
+return}}const[{data:a},{data:atts},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, kind, term, year_group, subject_id, track").eq("id",id).single(),sb.from("attempts").select("id, score, max_score, submitted_at").eq("assessment_id",id).eq("student_id",me).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1),sb.from("assessment_questions").select("questions(id, outcome_id, bench_domain, learning_outcomes(id, code, statement_ar, statement_en, sort_order, assess_mode))").eq("assessment_id",id)])
 const att=(atts||[])[0]
 if(!att){if(viewing){h('<div class="wrap loading">لم يؤدِّ الطالب هذا الاختبار بعد.</div>')
 return}location.hash="#/test/"+id
@@ -31731,6 +31943,7 @@ if(p0==="manage")return pageManage(params)
 if(p0==="buddy-log")return pageBuddyLog(params)
 if(p0==="test"&&parts[1])return pageTest(parts[1])
 if(p0==="result"&&parts[1])return pageResult(parts[1],params)
+if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
 if(p0==="recitations")return pageRecitations(params)
