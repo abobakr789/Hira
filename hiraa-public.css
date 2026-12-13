@@ -78,3 +78,7 @@ html body h2 + :is(p, .lead) { color: var(--hp-muted); }
 html body > footer, html body .institution-footer { background: #fff !important; color: var(--hp-muted) !important; border-top: 1px solid var(--hp-line) !important; position: relative; }
 html body > footer::before, html body .institution-footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(to left, #14A39B 0 25%, #E8664A 25% 50%, #3B8EE6 50% 75%, #7C5CD6 75%); }
 html body :is(body > footer, .institution-footer) a { color: var(--hp-ink) !important; }
+
+/* Dark blocks keep light text (the global h2/p colours above made them unreadable) */
+html body :is(.cta, .school-call) :is(h2, h3) { color: #fff !important; }
+html body :is(.cta, .school-call) :is(p, .lead) { color: #D6E0EE !important; }
