@@ -25,6 +25,8 @@
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "حراء", "alternateName": "Hiraa", "url": "https://hiraa.ae/", "logo": "https://hiraa.ae/icon-512.png", "email": "info@hiraa.ae", "areaServed": "AE", "description": "حراء: مناهج التربية الإسلامية واللغة العربية والدراسات الاجتماعية من الصف الأول إلى الصف الثاني عشر، بدروس وشرائح وأوراق عمل واختبارات تشخيصية تتابع تقدّم كل طالب."}, {"@context": "https://schema.org", "@type": "WebSite", "name": "حراء", "alternateName": "Hiraa", "url": "https://hiraa.ae/", "inLanguage": "ar"}]</script>
   <link rel="icon" type="image/svg+xml" href="art/brand/hiraa-favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="art/brand/hiraa-favicon-32.png">
+  <link rel="preload" as="font" type="font/woff2" href="art/fonts/qomra-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="art/fonts/qomra-Bold.woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -54,6 +56,12 @@
   --font-deck-text: "ThmanyahText", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
   color-scheme: light;
 }
+
+@font-face { font-family: "Qomra"; font-weight: 100 349; src: url("art/fonts/qomra-Light.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 350 449; src: url("art/fonts/qomra-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 450 599; src: url("art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 600 799; src: url("art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
 @font-face { font-family: "ThmanyahDisplay"; font-weight: 800; src: url("art/fonts/thmanyahserifdisplay-Black.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "ThmanyahDisplay"; font-weight: 700; src: url("art/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "ThmanyahText"; font-weight: 400; src: url("art/fonts/thmanyahseriftext-Regular.woff2") format("woff2"); font-display: swap; }
@@ -373,7 +381,7 @@ dialog::backdrop { background: rgba(10, 15, 22, .55); }
 .pill.axis[class*=" d"] { box-shadow: inset -3px 0 0 var(--dc, transparent); }
 
 
-.hira-word { font-family: var(--font-brand); font-weight: 600; color: var(--hira); letter-spacing: 0; }
+.hira-word { font-family: "ThmanyahDisplay", "Reem Kufi", var(--font-brand); font-weight: 600; color: var(--hira); letter-spacing: 0; }
 .hero .hira-word { color: var(--dawn); }
 .hero h1 { max-width: 26ch; line-height: 1.5; }
 .hero-copy p { max-width: 60ch; }
@@ -5787,6 +5795,12 @@ html.rd.st-home[lang="en"] .grade-row::before{content:"Today's lessons"}
 html.rd.st-home[lang="en"] .hp-short .wrap::before{content:"Hiraa tools"}
 
 
+
+:root, html[data-subj] { --font-ui: "Qomra", "ThmanyahSans", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; --font-brand: "Qomra", "ThmanyahDisplay", "Reem Kufi", "Readex Pro", Tahoma, sans-serif; }
+body, button, input, select, textarea { font-family: var(--font-ui); }
+h1, h2, h3, h4 { font-family: var(--font-brand); }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6741,7 +6755,7 @@ html.v2 {
   --v2-learn-bg: #E3F5F6; --v2-learn: #0B6F78;                     
   --v2-prac-bg: #FFF3D6; --v2-prac: #8A5A00;
   --v2-chk-bg: #E4F4EA; --v2-chk: #1E7A46;
-  --v2-func: "ThmanyahSans", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --v2-func: "Qomra", "ThmanyahSans", "Readex Pro", "Segoe UI", Tahoma, sans-serif;
   --v2-r-card: 12px; --v2-r-panel: 16px; --v2-line: var(--line);
 }
 
