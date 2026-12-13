@@ -1033,6 +1033,17 @@
 40,
 34,
 29
+],
+"gs": [
+7.3,
+19.7,
+32.4,
+48.3,
+62.2,
+72.3,
+81.5,
+87.8,
+91.6
 ]
 },
 {
@@ -3170,7 +3181,7 @@
 ]
 }
 ],
-"gbNote": "Pearson set no grade boundaries in 2021 (grades were assessed by teachers), so the June 2025 boundaries are used."
+"gbNote": "Pearson set no grade boundaries in 2021 (grades were assessed by teachers), so the June 2026 boundaries are used."
 },
 {
 "id": "PP2022",
@@ -4221,6 +4232,17 @@
 30,
 25,
 20
+],
+"gs": [
+14.3,
+31.6,
+48.9,
+62.3,
+73.9,
+81.9,
+87.5,
+92.1,
+95.0
 ]
 },
 {
@@ -5229,6 +5251,17 @@
 40,
 33,
 27
+],
+"gs": [
+8.8,
+20.8,
+35.0,
+52.9,
+65.4,
+74.6,
+83.1,
+88.8,
+92.0
 ]
 },
 {
@@ -6280,6 +6313,17 @@
 53,
 48,
 43
+],
+"gs": [
+9.5,
+21.8,
+34.2,
+51.3,
+65.2,
+75.1,
+82.4,
+87.5,
+92.3
 ]
 },
 {
@@ -6327,7 +6371,8 @@
 ]
 ],
 "tn": "1.1",
-"lc": "IG-NN-T1-L01"
+"lc": "IG-NN-T1-L01",
+"note": "Most candidates scored 2 by naming concrete actions: respecting his wives, encouraging them and helping with housework."
 },
 "b": {
 "q": "Describe the conversation between Muhammad (pbuh) and Jibrail in the cave of Hira.",
@@ -6362,7 +6407,8 @@
 ],
 "model": "Jibrail commanded, 'Read!' (Iqra). The Prophet replied that he could not read, and Jibrail squeezed him tightly three times, then recited the first verses of Surah al-'Alaq: 'Read in the name of your Lord who created…'",
 "tn": "1.2",
-"lc": "IG-NN-T1-L02"
+"lc": "IG-NN-T1-L02",
+"note": "Full marks went to answers that gave the exchange accurately (the command to read, the reply, the squeeze) and developed it; simple lists or a wrong account lost marks."
 },
 "c": {
 "q": "Explain the importance of mosques to the early Islamic community in Madinah.",
@@ -6400,7 +6446,8 @@
 ],
 "model": "The mosque was where the Muslims prayed together, which united the Muhajirun and the Ansar. It was also a school where the Companions learned the Qur'an, so knowledge spread. The Prophet made decisions and received delegations there, which means it was the centre of the new state, and the poor of the Suffa lived in it, so it cared for the needy. The mosque also gave the community a place to meet visitors and settle disputes, so it helped build trust between Muslims and others in Madinah.",
 "tn": "1.4",
-"lc": "IG-NN-T1-L04"
+"lc": "IG-NN-T1-L04",
+"note": "Keep the answer in Madinah: a safe place to gather and worship for the first time and the centre of the new community. Answers about mosques today lost marks."
 },
 "d": {
 "q": "'The most important role of the Prophet was in the establishment of the Shari'ah (deen).' Assess this statement. In your answer, you should refer to Hadith on obeying rulers.",
@@ -6451,7 +6498,8 @@
 ],
 "model": "The hadith on obeying rulers shows the Prophet set rules for an ordered society, and in Madinah he established a state governed by Shari'ah. Supporters add that the Shari'ah gave Muslims laws on worship, family, trade and justice, so establishing it turned a small group of believers into a community with order and rights. The hadith on obeying rulers shows that Muslims must obey leaders unless they command sin, which keeps society stable. However, others argue that the Prophet's most important role was conveying the Qur'an and calling people to worship Allah alone, because Shari'ah itself comes from that message. Many Muslims would add that his example of mercy and good character was what won people's hearts. The argument that conveying the message came first is stronger, because the Shari'ah itself comes from the Qur'an and the Prophet's example. On balance, establishing Shari'ah was important, but conveying the message came first.",
 "tn": "1.7",
-"lc": "IG-NN-T1-L07"
+"lc": "IG-NN-T1-L07",
+"note": "Strong answers linked establishing the Shari'ah to the passage on obeying rulers, then weighed other roles such as bringing the Qur'an to all people. No passage or no other view: Level 2 at most (8 marks)."
 },
 "topics": [
 "1.1",
@@ -6494,7 +6542,8 @@
 ]
 ],
 "tn": "1.2",
-"lc": "IG-NN-T1-L02"
+"lc": "IG-NN-T1-L02",
+"note": "Well answered: the Word of Allah, and guidance for how to live and reach Jannah."
 },
 "b": {
 "q": "Describe the events of the Mi'raj.",
@@ -6528,7 +6577,8 @@
 ],
 "model": "After the Night Journey to Jerusalem on al-Buraq, where he led the prophets in prayer, the Prophet ascended through the heavens, meeting prophets on the way. There Allah made the prayers obligatory, reduced from fifty to five.",
 "tn": "1.4",
-"lc": "IG-NN-T1-L04"
+"lc": "IG-NN-T1-L04",
+"note": "The best answers developed the sequence: Buraq from Makkah to Jerusalem, rising through the heavens with Jibrail, meeting the prophets, and the five daily prayers. Some confused the Mi'raj with the Hijrah and scored 0."
 },
 "c": {
 "q": "Explain the role of the Sunnah in the establishment of Muslim belief and practice.",
@@ -6563,7 +6613,8 @@
 ],
 "model": "The Sunnah is the second source of Islam after the Qur'an, so it shaped both belief and practice. It explains the Qur'an, for example how to pray and how much zakah to give, which means Muslims practise in the same way. The Prophet taught the articles of faith in the hadith of Jibrail, which shaped belief. His example (33:21) gave a model to follow. Without the Sunnah, Muslims would not agree on many practices, so it keeps Islam united. Scholars also use it as a source of Shari'ah, which helps them answer new questions.",
 "tn": "1.5",
-"lc": "IG-NN-T1-L05"
+"lc": "IG-NN-T1-L05",
+"note": "Good answers showed how the Sunnah explains the Qur'an in practice (the Qur'an commands Salah; the Sunnah shows how to pray) and that it is the second source of authority."
 },
 "d": {
 "q": "'The Prophethood of Muhammad (pbuh) was the only reason that Islam was successfully established.' Assess this statement. In your answer, you should refer to Qur'an 33:38-40.",
@@ -6613,7 +6664,8 @@
 ],
 "model": "33:40 calls Muhammad the Messenger of Allah and Seal of the Prophets, and without his prophethood there would be no Qur'an or Sunnah. Supporters add that only a prophet could bring revelation, so without the prophethood of Muhammad there would be no Qur'an, Sunnah or Shari'ah. His leadership in Makkah and Madinah built the first Muslim community. However, others argue that the success of Islam also depended on the support of his family and Companions, the welcome of the Ansar in Madinah and the work of the caliphs who spread Islam after his death. Muslims believe above all that success comes from Allah, as 33:38 calls the prophets' mission a decree of Allah. The supporting argument is stronger because without prophethood there would be no revelation, so the other factors depended on it. On balance, prophethood was the main reason but not the only one.",
 "tn": "1.3",
-"lc": "IG-NN-T1-L03"
+"lc": "IG-NN-T1-L03",
+"note": "Stronger answers added another view: the Prophet's mission was vital, but Islam succeeded by the will of Allah. Answers without the passage or another view stayed at Level 2."
 },
 "topics": [
 "1.2",
@@ -6658,7 +6710,8 @@
 ]
 ],
 "tn": "2.4",
-"lc": "IG-NN-T2-L04"
+"lc": "IG-NN-T2-L04",
+"note": "Marked positively: Allah's decree, and human freedom to choose within it, were both accepted."
 },
 "b": {
 "q": "Describe what Muslims believe about Allah as creator.",
@@ -6692,7 +6745,8 @@
 ],
 "model": "Muslims believe Allah created everything from nothing simply by saying 'Be'. He alone sustains and provides for all creation, and the natural world is full of signs pointing to Him.",
 "tn": "2.1",
-"lc": "IG-NN-T2-L01"
+"lc": "IG-NN-T2-L01",
+"note": "Stay on Allah as Creator (He created everything, and His goodness is seen in creation). Answers that drifted to other attributes lost marks."
 },
 "c": {
 "q": "Explain the importance of Dawud as a prophet in Islam.",
@@ -6730,7 +6784,8 @@
 ],
 "model": "Dawud was given the Zabur, so he is one of the prophets who received a book. He defeated Jalut (Goliath), which showed that Allah helps the faithful, and became a just king and judge, which shows prophets can lead nations. Mountains and birds praised Allah with him, and he was taught to make armour, so he is an example of worship combined with hard work. His story also teaches the importance of repentance and judging fairly, because the Qur'an describes him turning back to Allah, so he is a model for Muslim leaders.",
 "tn": "2.2",
-"lc": "IG-NN-T2-L02"
+"lc": "IG-NN-T2-L02",
+"note": "Good answers explained Dawud's role in calling people to Tawhid and the Day of Judgement; some confused him with other prophets."
 },
 "d": {
 "q": "'Living by correct etiquette, attitudes and manners will certainly lead Muslims to attain Jannah.' Assess this statement. In your answer, you should refer to Qur'an 49:11-13.",
@@ -6827,7 +6882,8 @@
 ]
 ],
 "tn": "2.2",
-"lc": "IG-NN-T2-L02"
+"lc": "IG-NN-T2-L02",
+"note": "Most scored 2: messengers sent with Allah's message, and guidance on how to live in a way that pleases Allah."
 },
 "b": {
 "q": "Describe what the holy book of Zabur teaches.",
@@ -6862,7 +6918,8 @@
 ],
 "model": "The Zabur was given to Dawud (4:163). It contained praises of Allah and wisdom, and the Qur'an quotes it as saying that the righteous will inherit the earth (21:105).",
 "tn": "2.3",
-"lc": "IG-NN-T2-L03"
+"lc": "IG-NN-T2-L03",
+"note": "Link the Zabur to Dawud and say what it teaches (Tawhid and praise of Allah). Writing only that it was changed is not what it teaches, and mixing it with the Tawrat lost marks."
 },
 "c": {
 "q": "Explain the importance of Malaikah in Islam.",
@@ -6895,7 +6952,8 @@
 ],
 "model": "Belief in angels is one of the six articles of faith, so it is part of iman. Jibrail brought the revelation, which means the Qur'an came through an angel. Angels record every deed, so Muslims are aware that they will be accountable. They take souls at death and protect people, and their constant obedience is an example. Angels also remind Muslims that Allah's power reaches every part of creation, because different angels carry out His commands in rain, death and revelation.",
 "tn": "2.6",
-"lc": "IG-NN-T2-L06"
+"lc": "IG-NN-T2-L06",
+"note": "Strong answers explained why angels matter (Jibrail bringing revelation, angels recording deeds and accountability) rather than only listing each angel's job."
 },
 "d": {
 "q": "'Believing in the oneness of Allah is what makes a proper Muslim.' Assess this statement. In your answer, you should refer to Qur'an 112:1-4.",
@@ -6945,7 +7003,8 @@
 ],
 "model": "Surah 112 declares that Allah is One, and the Shahadah begins with Tawhid; shirk cancels faith, so belief in Allah's oneness is the foundation. Supporters add that a person becomes Muslim by declaring Tawhid in the Shahadah, which shows that belief in Allah's oneness is the basic condition. Shirk cancels all good deeds (39:65), so without Tawhid nothing else counts. However, a Muslim must also accept Muhammad as messenger, believe in the six articles and practise the pillars and good character. Also, others argue that a proper Muslim must also believe in the Prophet, the angels, the books and the Day of Judgement, and act on their faith through Salah, zakah, fasting and Hajj. The Qur'an often links faith with good deeds, which means belief needs to be shown in action. On balance, Tawhid is the necessary foundation, but not the whole of being a Muslim.",
 "tn": "2.1",
-"lc": "IG-NN-T2-L01"
+"lc": "IG-NN-T2-L01",
+"note": "Good answers called Tawhid the cornerstone of a Muslim's identity, quoted 112 ('He is Allah, One'), then argued that the pillars are also part of being a proper Muslim."
 },
 "topics": [
 "2.2",
@@ -6989,7 +7048,8 @@
 ]
 ],
 "tn": "3.2",
-"lc": "IG-NN-T3-L02"
+"lc": "IG-NN-T3-L02",
+"note": "Almost everyone scored; the only lost marks were blank answers."
 },
 "b": {
 "q": "Describe the features of Eid-ul-Adha.",
@@ -7155,7 +7215,8 @@
 ]
 ],
 "tn": "3.8",
-"lc": "IG-NN-T3-L08"
+"lc": "IG-NN-T3-L08",
+"note": "Almost everyone scored, mostly with having children."
 },
 "b": {
 "q": "Describe Muslim beliefs about good leadership in the community.",
@@ -7189,7 +7250,8 @@
 ],
 "model": "Muslims believe good leaders are just and honest, consult others (shura), and serve their people humbly, knowing they are guardians who will be asked about those in their care.",
 "tn": "3.9",
-"lc": "IG-NN-T3-L09"
+"lc": "IG-NN-T3-L09",
+"note": "Develop the point: a good leader supports the whole community, guides it by Islamic teaching and follows the Prophet's example. Isolated points lost marks."
 },
 "c": {
 "q": "Explain the importance of Hajj for Muslims.",
@@ -7292,6 +7354,17 @@
 52,
 46,
 40
+],
+"gs": [
+11.1,
+24.5,
+39.1,
+59.3,
+70.9,
+78.1,
+85.6,
+90.4,
+94.1
 ]
 }
 ]
