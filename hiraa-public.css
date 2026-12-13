@@ -1,0 +1,80 @@
+/* حراء: هوية موحّدة للصفحات العامة (14 ديسمبر 2026)
+   تُحمَّل آخر شيء في كل صفحة عامة (/islamic/ /arabic/ /social/ /igcse/ /schools/ /maeyar/ وصفحات الصفوف والدروس)
+   فتأخذ هذه الصفحات شكل المنصة نفسها: خط قمرة، ورأس الصفحة الأبيض بالشعار، وشريط عنوان بلون المادة،
+   وأزرار المنصة وبطاقاتها، بدل الخلفيات الكريمية والتدرّجات الداكنة والأزرار الذهبية المستديرة.
+   لا تغيّر المحتوى ولا الروابط. المرجع: hiraa/assets/style.css (--hira و--dawn و.page-head و.btn). */
+@font-face { font-family: "Qomra"; font-weight: 100 349; src: url("/art/fonts/qomra-Light.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 350 449; src: url("/art/fonts/qomra-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 450 599; src: url("/art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 600 799; src: url("/art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("/art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "HpDigits"; font-weight: 100 549; src: url("/art/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "HpDigits"; font-weight: 550 1000; src: url("/art/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #DDE2E0; --hp-stone: #F1F3F2;
+  --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #0FA4AF; --hp-dawn-ink: #03262B;
+  --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #14A39B 0 25%, #E8664A 25% 50%, #3B8EE6 50% 75%, #7C5CD6 75%);
+  --hp-font: "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+}
+body.hp-islamic { --hp-c: #0B7A75; --hp-cd: #075C58; --hp-soft: #DDF4F1; --hp-bar: linear-gradient(to left, #14A39B, rgba(20, 163, 155, .35)); }
+body.hp-arabic  { --hp-c: #C2452A; --hp-cd: #93311B; --hp-soft: #FDEBE5; --hp-bar: linear-gradient(to left, #E8664A, rgba(232, 102, 74, .35)); }
+body.hp-social  { --hp-c: #1E6BC2; --hp-cd: #154F91; --hp-soft: #E5F0FC; --hp-bar: linear-gradient(to left, #3B8EE6, rgba(59, 142, 230, .35)); }
+
+/* type and page */
+html body { font-family: var(--hp-font) !important; background: #fff !important; color: var(--hp-ink) !important; }
+html body *:not(svg):not(svg *) { font-family: inherit !important; }
+html body :is(h1, h2, h3, h4) { font-weight: 700 !important; letter-spacing: 0 !important; }
+html body :is(h2, h3) { color: var(--hp-ink) !important; }
+html body a:focus-visible, html body button:focus-visible { outline: 3px solid var(--hp-dawn); outline-offset: 2px; }
+
+/* the one header, as in the platform */
+.hp-head { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--hp-line); }
+.hp-head .hp-w { max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: 67px; display: flex; align-items: center; gap: 22px; }
+.hp-logo img { height: 42px; width: auto; display: block; }
+.hp-nav { display: flex; gap: 4px; flex: 1; }
+.hp-nav a { padding: 8px 12px; border-radius: 8px; font-size: 15.2px; font-weight: 500; color: var(--hp-ink); text-decoration: none; }
+.hp-nav a:hover, .hp-nav a[aria-current] { background: var(--hp-soft); color: var(--hp-cd); }
+.hp-acts { display: flex; gap: 8px; margin-inline-start: auto; }
+.hp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 15.2px; font-weight: 600; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.hp-dawn { background: var(--hp-dawn); color: var(--hp-dawn-ink) !important; }
+.hp-dawn:hover { filter: brightness(.95); }
+.hp-ghost { border-color: var(--hp-line); color: var(--hp-ink) !important; background: #fff; }
+.hp-ghost:hover { border-color: var(--hp-navy); color: var(--hp-navy) !important; }
+@media (max-width: 860px) { .hp-nav { display: none; } .hp-head .hp-w { padding: 0 16px; gap: 10px; } .hp-logo img { height: 36px; } .hp-ghost { display: none; } }
+
+/* buttons inside the pages: the platform's .btn instead of gold pills */
+html body :is(.pill, .ibtn) { border-radius: 8px !important; font-weight: 600 !important; font-size: 15.2px !important; padding: 10px 20px !important; box-shadow: none !important; transform: none !important;
+  background: var(--hp-navy) !important; color: #fff !important; border: 1px solid transparent !important; text-decoration: none !important; }
+html body :is(.pill, .ibtn):hover { background: var(--hp-navy-d) !important; }
+html body :is(.pill.gold, .ibtn.primary) { background: var(--hp-dawn) !important; color: var(--hp-dawn-ink) !important; }
+html body :is(.pill.line, .ibtn.secondary) { background: #fff !important; color: var(--hp-ink) !important; border-color: var(--hp-line) !important; }
+html body :is(.pill.line, .ibtn.secondary):hover { border-color: var(--hp-navy) !important; color: var(--hp-navy) !important; }
+
+/* page title band: subject colour, like .page-head in the platform (no dark gradient, no glow) */
+html body :is(.hero, .institution-hero) { position: relative; background: var(--hp-soft) !important; color: var(--hp-ink) !important; padding: 44px 0 40px !important; border: 0 !important; }
+html body :is(.hero, .institution-hero)::before { content: none !important; }
+html body :is(.hero, .institution-hero)::after { content: "" !important; position: absolute !important; inset: auto 0 0 0 !important; top: auto !important; left: 0 !important; width: auto !important; height: 5px !important; border-radius: 0 !important; background: var(--hp-bar) !important; }
+html body :is(.hero, .institution-hero) h1, html body .intro-copy h1 { color: var(--hp-c) !important; }
+html body .hero :is(.lead, p), html body .intro-lead { color: var(--hp-muted) !important; opacity: 1 !important; }
+html body :is(.hero .crumbs, .breadcrumb) { color: var(--hp-muted) !important; opacity: 1 !important; }
+html body :is(.hero .crumbs, .breadcrumb) a { color: var(--hp-cd) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body .hero a:not(.pill) { color: var(--hp-cd) !important; }
+html body .hero :is(.stat, .facts > div) { background: #fff !important; border: 1px solid var(--hp-line) !important; border-radius: 16px !important; color: var(--hp-ink) !important; box-shadow: none !important; }
+html body .hero :is(.stat, .facts > div) b { color: var(--hp-cd) !important; }
+html body .hero :is(.stat, .facts > div) span { color: var(--hp-muted) !important; opacity: 1 !important; }
+html body .overline, html body .overline > span:first-child { color: var(--hp-cd) !important; }
+
+/* sections and cards: white, one border, 16px corners, platform stone for alternate bands */
+html body :is(section.alt, .principles, .process-section, .benchmark-feature, .closing-section) { background: var(--hp-stone) !important; }
+html body :is(.isection, section.s) { background-color: transparent; }
+html body :is(.topics a, .grades a, .chips li, .steps li, .gnav a, .editorial-features article, .process-list article, .closing-grid aside, .report-sheet, .card) { border-radius: 16px !important; box-shadow: none !important; }
+html body :is(.topics a, .grades a, .steps li, .editorial-features article, .process-list article, .closing-grid aside, .card) { border: 1px solid var(--hp-line) !important; background: #fff !important; }
+html body :is(.topics a, .grades a):hover { border-color: var(--hp-c) !important; }
+html body table th { background: var(--hp-soft) !important; color: var(--hp-ink) !important; }
+html body h2 + :is(p, .lead) { color: var(--hp-muted); }
+
+/* footer as in the platform */
+html body > footer, html body .institution-footer { background: #fff !important; color: var(--hp-muted) !important; border-top: 1px solid var(--hp-line) !important; position: relative; }
+html body > footer::before, html body .institution-footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(to left, #14A39B 0 25%, #E8664A 25% 50%, #3B8EE6 50% 75%, #7C5CD6 75%); }
+html body :is(body > footer, .institution-footer) a { color: var(--hp-ink) !important; }
