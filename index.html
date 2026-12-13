@@ -5864,6 +5864,15 @@ html.rd .rv-home .muted,html.rd .dive-home .muted{color:var(--muted)!important;o
 html.auth-wait .main-nav, html.auth-wait .contact-btn, html.auth-wait #authSlot { visibility: hidden; }
 .ig-orig{margin:8px 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.ig-orig summary{cursor:pointer}.ig-orig table td{white-space:nowrap}
 
+.kh-say{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-start:6px;border:1.5px solid var(--line);border-radius:50%;background:#fff;color:var(--hira);cursor:pointer;vertical-align:middle;flex:none;padding:0}
+.kh-say:hover{border-color:var(--hira);background:#E8F6F6}
+.kh-nav a .kh-say{margin-inline-start:auto}
+.kh-steps .kh-say{list-style:none}
+.pn-box{max-width:1180px;margin:0 auto 14px;padding:0 var(--gutter,20px)}
+.pn-sw{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper,#fff);cursor:pointer}
+.pn-sw input{width:20px;height:20px;margin-top:3px;accent-color:var(--hira);flex:none}
+.pn-sw b{display:block}.pn-sw small{display:block;color:var(--muted)}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -13446,7 +13455,7 @@ async function refreshBell(){const wrap=document.getElementById("bellWrap")
 if(!wrap)return
 if(!state.session){wrap.hidden=true
 return}wrap.hidden=false
-const{count}=await sb.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",state.session.user.id).is("read_at",null)
+const{count}=await sb.from("notifications").select("id",{count:"exact",head:true}).eq("user_id",state.session.user.id).is("read_at",null).lte("deliver_at",(new Date).toISOString())
 const n=document.getElementById("bellN")
 n.hidden=!count
 n.textContent=count>9?"9+":String(count||"")}async function openBell(){const panel=document.getElementById("bellPanel"),btn=document.getElementById("bellBtn")
@@ -13455,7 +13464,7 @@ btn.setAttribute("aria-expanded","false")
 return}panel.hidden=false
 btn.setAttribute("aria-expanded","true")
 panel.innerHTML='<p class="muted" style="padding:12px">…</p>'
-const{data}=await sb.from("notifications").select("*").eq("user_id",state.session.user.id).order("created_at",{ascending:false}).limit(25)
+const{data}=await sb.from("notifications").select("*").eq("user_id",state.session.user.id).lte("deliver_at",(new Date).toISOString()).order("deliver_at",{ascending:false}).limit(25)
 const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4)
 return m<1?"الآن":m<60?`قبل ${m} د`:m<1440?`قبل ${Math.round(m/60)} س`:new Date(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short"})}
 const IC={signup:"👤",payment:"💳",trial:"🎁",activated:"✅",lead:"🏫",access:"🔓",support:"🤝",notes:"📒"}
@@ -13463,7 +13472,7 @@ panel.innerHTML=`<div class="bell-h"><strong>${LANG==="en"?"Notifications":"ال
 panel.querySelectorAll("[data-nid]").forEach(a=>a.onclick=()=>{sb.from("notifications").update({read_at:(new Date).toISOString()}).eq("id",a.dataset.nid).then(refreshBell)
 panel.hidden=true})
 const all=document.getElementById("bellAll")
-if(all)all.onclick=async()=>{await sb.from("notifications").update({read_at:(new Date).toISOString()}).eq("user_id",state.session.user.id).is("read_at",null)
+if(all)all.onclick=async()=>{await sb.from("notifications").update({read_at:(new Date).toISOString()}).eq("user_id",state.session.user.id).is("read_at",null).lte("deliver_at",(new Date).toISOString())
 refreshBell()
 panel.hidden=true}}document.addEventListener("click",e=>{if(e.target.closest("#bellBtn")){openBell()
 return}const p=document.getElementById("bellPanel")
@@ -17457,6 +17466,13 @@ route()}function kidsOn(cls){try{if(/[?&]kids=1/.test(location.hash))localStorag
 if(/[?&]kids=0/.test(location.hash))localStorage.removeItem("hira-kids")}catch(e){}let on=rdOn()
 try{on=on||localStorage.getItem("hira-kids")==="1"}catch(e){}const g=cls.length?Math.min(...cls.map(c=>+c.year_group||99)):99
 return on&&g<=3&&cls.every(c=>c.track!=="non_native")&&LANG!=="en"}const KH_LAMP=lit=>`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${lit?"#0A7E86":"#A9B2B8"}" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="3.5" r="1.2"/><path d="M8.5 7.5h7M9 7.5l-1 11h8l-1-11"/>${lit?'<path d="M12 9.5c2.4 2.2 2.4 4.6 0 7-2.4-2.4-2.4-4.8 0-7z" fill="#0FA4AF"/>':""}</svg>`
+const KH_VOICE=new Set([1,2,3,4,5,6,7,8,9,11,12,13,14,15])
+let khAudio=null
+const khPlay=n=>{if(!KH_VOICE.has(n))return
+try{if(khAudio)khAudio.pause()
+khAudio=new Audio(`art/voice/kh-${String(n).padStart(2,"0")}.mp3`)
+khAudio.play().catch(()=>{})}catch(e){}}
+const khSay=(n,label)=>KH_VOICE.has(n)?`<button type="button" class="kh-say" data-say="${n}" aria-label="${esc(label||"استمع")}">${window.HI?HI.fn("sound",{size:18}):"🔈"}</button>`:""
 async function kidsHome(p,cls,todayBy,testsBy){const root=document.documentElement
 root.classList.add("kh-mode")
 const off=()=>{if(!/^#\/my(\?|$)/.test(location.hash)){root.classList.remove("kh-mode")
@@ -17480,11 +17496,18 @@ const lamps=Array.from({length:5},(_,i)=>`<li>${KH_LAMP(i<lit)}</li>`).join("")
 const task=(href,title,sub,cls2)=>`<a class="kh-task ${cls2||""}" href="${href}"><b>${title}</b><small>${sub}</small><span aria-hidden="true">←</span></a>`
 const tasks=[...hw.map(a=>task("#/homework",esc(a.title_ar||"واجب"),"واجب · "+esc(dueTxt(a.due_at)))),...tests.map(t=>task("#/test/"+t.id,esc(tTitle(t)),"اختبار مفتوح الآن","hot"))]
 const isl=C.find(c=>SUBJECT_BY_ID[c.subject_id]==="islamic")||C[0]
-const nav=`<nav class="kh-nav" aria-label="قائمة الصغار">\n        <a href="#/my" aria-current="page"><img src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" loading="lazy" style="object-fit:contain;background:#E8F6F6"><b>صفحتي</b></a>\n        ${isl?`<a href="#/year/${isl.year_group}?subject=${SUBJECT_BY_ID[isl.subject_id]}&track=${isl.track}"><img src="art/subjects/${SUBJECT_BY_ID[isl.subject_id]}.webp" alt="" loading="lazy"><b>دروسي</b></a>`:""}\n        <a href="#/maktaba"><span aria-hidden="true">📚</span><b>المكتبة</b></a>\n        <a href="#/achievements"><span aria-hidden="true">${KH_LAMP(true)}</span><b>إنجازاتي</b></a></nav>`
-h(`<section class="kh"><div class="wrap">${nav}\n      <div class="kh-hi"><h1>أهلًا يا ${first}</h1>\n        <a class="kh-pts" href="#/achievements" title="نقاطك في «إنجازاتي»">${KH_LAMP(true)}<b>${+st.total||0}</b> نقطة</a>\n        <ol class="kh-week" aria-label="أيامي المتتالية: ${+st.streak||0}">${lamps}</ol></div>\n      <div class="kh-top">\n        ${today?`<a class="kh-lesson" href="#/lesson/${esc(today.code)}">\n          <img src="${hook}" alt="" loading="lazy">\n          <div><span class="kh-tag">درس اليوم · ${subjName(today.c)}</span>\n            <h2>${esc(today.title_ar)}</h2>\n            <ol class="kh-steps" aria-label="خطوات الدرس"><li>أتعلّم</li><li>أتدرّب</li><li>أتحقّق</li></ol>\n            <span class="kh-go">${today.seen?"أكمل درسي":"ابدأ الدرس"} <span aria-hidden="true">←</span></span></div></a>`:`<div class="kh-lesson kh-wait"><div><span class="kh-tag">درس اليوم</span><h2>لم يفتحه معلمك بعد</h2>\n            <p>يفتحه معلمك في الحصة. إلى ذلك الحين:</p><a class="kh-go" href="#/review">وِرد المراجعة ←</a></div></div>`}\n        <section class="kh-tasks" aria-label="مهامي"><h2>مهامي</h2>\n          ${tasks.length?tasks.join(""):`<p class="kh-none">لا مهام اليوم. أحسنت!</p>`}\n          <img class="kh-buddy" src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" aria-hidden="true"></section>\n      </div>\n      <div id="khLamp"></div>\n      <h2 class="kh-h">موادي</h2>\n      <div class="kh-subj">${C.map(c=>{const k=SUBJECT_BY_ID[c.subject_id]
+const nav=`<nav class="kh-nav" aria-label="قائمة الصغار">\n        <a href="#/my" aria-current="page"><img src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" loading="lazy" style="object-fit:contain;background:#E8F6F6"><b>صفحتي</b>${khSay(1,"استمع: صفحتي")}</a>\n        ${isl?`<a href="#/year/${isl.year_group}?subject=${SUBJECT_BY_ID[isl.subject_id]}&track=${isl.track}"><img src="art/subjects/${SUBJECT_BY_ID[isl.subject_id]}.webp" alt="" loading="lazy"><b>دروسي</b>${khSay(2,"استمع: دروسي")}</a>`:""}\n        <a href="#/maktaba"><span aria-hidden="true">📚</span><b>المكتبة</b>${khSay(3,"استمع: المكتبة")}</a>\n        <a href="#/achievements"><span aria-hidden="true">${KH_LAMP(true)}</span><b>إنجازاتي</b>${khSay(4,"استمع: إنجازاتي")}</a></nav>`
+h(`<section class="kh"><div class="wrap">${nav}\n      <div class="kh-hi"><h1>أهلًا يا ${first}</h1>\n        <a class="kh-pts" href="#/achievements" title="نقاطك في «إنجازاتي»">${KH_LAMP(true)}<b>${+st.total||0}</b> نقطة</a>\n        <ol class="kh-week" aria-label="أيامي المتتالية: ${+st.streak||0}">${lamps}</ol></div>\n      <div class="kh-top">\n        ${today?`<a class="kh-lesson" href="#/lesson/${esc(today.code)}">\n          <img src="${hook}" alt="" loading="lazy">\n          <div><span class="kh-tag">درس اليوم · ${subjName(today.c)}${khSay(5,"استمع: درس اليوم")}</span>\n            <h2>${esc(today.title_ar)}</h2>\n            <ol class="kh-steps" aria-label="خطوات الدرس"><li>أتعلّم</li><li>أتدرّب</li><li>أتحقّق</li>${khSay(7,"استمع: خطوات الدرس")}</ol>\n            <span class="kh-go">${today.seen?"أكمل درسي":"ابدأ الدرس"} <span aria-hidden="true">←</span></span></div></a>`:`<div class="kh-lesson kh-wait"><div><span class="kh-tag">درس اليوم</span><h2>لم يفتحه معلمك بعد ${khSay(6,"استمع")}</h2>\n            <p>يفتحه معلمك في الحصة. إلى ذلك الحين:</p><a class="kh-go" href="#/review">وِرد المراجعة ←</a></div></div>`}\n        <section class="kh-tasks" aria-label="مهامي"><h2>مهامي ${khSay(8,"استمع: مهامي")}</h2>\n          ${tasks.length?tasks.join(""):`<p class="kh-none">لا مهام اليوم. ما شاء الله! ${khSay(9,"استمع")}</p>`}\n          <img class="kh-buddy" src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" aria-hidden="true"></section>\n      </div>\n      <div id="khLamp"></div>\n      <h2 class="kh-h">موادي</h2>\n      <div class="kh-subj">${C.map(c=>{const k=SUBJECT_BY_ID[c.subject_id]
 const t=todayBy[c.id]
-return`<a class="kh-s s-${k}" href="#/year/${c.year_group}?subject=${k}&track=${c.track}"><img src="art/subjects/${k}.webp" alt="" loading="lazy"><b>${SUBJECTS[k].name}</b>${t?`<small>${esc(t.title_ar)}</small>`:""}</a>`}).join("")}</div>\n      <div class="kh-more">\n        <a href="#/maktaba" class="m-lib"><b>مكتبة حراء</b><small>قصص بمستواك</small></a>\n        <a href="#/review" class="m-rev"><b>وِرد المراجعة</b><small>${rv&&rv.due?`${rv.due} من دروس سابقة`:"أسئلة من دروسك السابقة"}</small></a>\n        ${today?`<a href="#/lesson/${esc(today.code)}" class="m-game"><b>ألعاب الدرس</b><small>${esc(today.title_ar)}</small></a>`:`<a href="#/achievements" class="m-game"><b>إنجازاتي</b><small>نقاطي وأوسمتي</small></a>`}\n      </div>\n    </div></section>`)
-khLampCard(me,today)}async function khLampCard(me,today){const box=document.getElementById("khLamp")
+return`<a class="kh-s s-${k}" href="#/year/${c.year_group}?subject=${k}&track=${c.track}"><img src="art/subjects/${k}.webp" alt="" loading="lazy"><b>${SUBJECTS[k].name}</b>${t?`<small>${esc(t.title_ar)}</small>`:""}</a>`}).join("")}</div>\n      <div class="kh-more">\n        <a href="#/maktaba" class="m-lib"><b>مكتبة حراء</b><small>قصص بمستواك</small></a>\n        <a href="#/review" class="m-rev"><b>وِرد المراجعة ${khSay(11,"استمع: وِرد المراجعة")}</b><small>${rv&&rv.due?`${rv.due} من دروس سابقة`:"أسئلة من دروسك السابقة"}</small></a>\n        ${today?`<a href="#/lesson/${esc(today.code)}" class="m-game"><b>ألعاب الدرس</b><small>${esc(today.title_ar)}</small></a>`:`<a href="#/achievements" class="m-game"><b>إنجازاتي</b><small>نقاطي وأوسمتي</small></a>`}\n      </div>\n    </div></section>`)
+khLampCard(me,today)
+const kh=main.querySelector(".kh")
+if(kh&&!kh.dataset.say){kh.dataset.say=1
+kh.addEventListener("click",e=>{const b=e.target.closest(".kh-say")
+if(!b)return
+e.preventDefault()
+e.stopPropagation()
+khPlay(+b.dataset.say)},true)}}async function khLampCard(me,today){const box=document.getElementById("khLamp")
 if(!box)return
 const since=new Date(Date.now()-3*864e5).toISOString()
 const{data:vw}=await sb.from("lesson_views").select("lesson_id, last_seen, lessons(code, title_ar)").eq("student_id",me).gte("last_seen",since).order("last_seen",{ascending:false}).limit(6)
@@ -17495,11 +17518,12 @@ const has=new Set((done||[]).map(d=>d.lesson_id)),v=V.find(x=>!has.has(x.lesson_
 if(!v)return
 const opts=[[3,"نعم، أستطيع"],[2,"إلى حدٍّ ما"],[1,"أحتاج مساعدة"]]
 box.className="kh-lamp"
-box.innerHTML=`<h2>درس «${esc(v.lessons.title_ar)}»: هل أستطيع أن أشرحه لزميلي؟</h2><div class="ls-lamp-o" role="radiogroup">${opts.map(([n,t])=>`<button type="button" role="radio" aria-checked="false" data-lv="${n}"><span>${[1,2,3].map(i=>KH_LAMP(i<=n)).join("")}</span>${t}</button>`).join("")}</div><small>يصل اختيارك إلى معلمك.</small>`
+box.innerHTML=`<h2>درس «${esc(v.lessons.title_ar)}»: هل أستطيع أن أشرحه لزميلي؟ ${khSay(12,"استمع إلى السؤال")}</h2><div class="ls-lamp-o" role="radiogroup">${opts.map(([n,t])=>`<button type="button" role="radio" aria-checked="false" data-lv="${n}"><span>${[1,2,3].map(i=>KH_LAMP(i<=n)).join("")}</span>${t}</button>`).join("")}</div><small>يصل اختيارك إلى معلمك.</small>`
 box.addEventListener("click",async e=>{const b=e.target.closest("[data-lv]")
 if(!b)return
 const n=+b.dataset.lv
 box.querySelectorAll("[data-lv]").forEach(x=>x.setAttribute("aria-checked",String(x===b)))
+khPlay({3:13,2:14,1:15}[n])
 const{error}=await sb.rpc("set_self_check",{p_lesson:v.lesson_id,p_level:n})
 if(error){toast("تعذّر الحفظ. حاول مرة أخرى.")
 return}box.innerHTML=`<h2>${n===1?"شكرًا لأنك أخبرتنا. سيساعدك معلمك.":"أحسنت! حُفظ قنديلك."}</h2>`})}async function pageMy(){setNav("")
@@ -19924,7 +19948,22 @@ if(v)u.voice=v
 u.rate=.85
 speechSynthesis.speak(u)}try{speechSynthesis.getVoices()
 speechSynthesis.onvoiceschanged=()=>{}}catch(e){}const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
-function rdStart(title,lead,steps,action){return`<div class="rd-start"><h2>${title}</h2><p class="muted">${lead}</p><ol>${steps.map(([t,d],i)=>`<li><span class="rd-sn">${i+1}</span><div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ol>${action?`<div class="rd-sa">${action}</div>`:""}</div>`}async function pageParent(){setTimeout(maybeTour,900)
+function rdStart(title,lead,steps,action){return`<div class="rd-start"><h2>${title}</h2><p class="muted">${lead}</p><ol>${steps.map(([t,d],i)=>`<li><span class="rd-sn">${i+1}</span><div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ol>${action?`<div class="rd-sa">${action}</div>`:""}</div>`}async function parentNotifyBox(en){const wrap=main.querySelector(".kids")
+if(!wrap||document.getElementById("pnBox"))return
+const{data}=await sb.from("notify_prefs").select("parent_updates").eq("user_id",state.session.user.id).maybeSingle()
+let on=!!(data&&data.parent_updates)
+const box=document.createElement("div")
+box.id="pnBox"
+box.className="pn-box"
+const paint=()=>{box.innerHTML=`<label class="pn-sw"><input type="checkbox" ${on?"checked":""}><span><b>${en?"Notifications about my child":"إشعارات عن ابني"}</b><small>${on?en?"On: results, recitation feedback, the weekly summary and teacher notes reach your bell.":"مفعّلة: النتائج، وملاحظات التسميع، والملخص الأسبوعي، وما يرسله المعلم، تصل إلى الجرس.":en?"Off: nothing is sent to you. Everything stays on this page whenever you open it.":"متوقفة: لا يصلك شيء. كل شيء يبقى في هذه الصفحة متى فتحتها."}</small></span></label>`}
+paint()
+wrap.before(box)
+box.addEventListener("change",async e=>{const v=e.target.checked
+const{error}=await sb.rpc("set_parent_updates",{p_on:v})
+if(error){e.target.checked=on
+toast(en?"Could not save.":"تعذّر الحفظ.")
+return}on=v
+paint()})}async function pageParent(){setTimeout(maybeTour,900)
 loading()
 const en=LANG==="en"
 const{data:links}=await sb.from("parent_links").select("student_id").eq("parent_id",state.session.user.id)
@@ -19937,6 +19976,7 @@ const[{data:kids},{data:atts},{data:views}]=await Promise.all([sb.from("profiles
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>${en?"Welcome":"أهلًا"} ${esc(state.profile.full_name_ar||"")}</h1>\n        <p class="muted">${en?"Follow your children's learning: lessons this week, test results, and what to review together.":"تابع تعلّم أبنائك: دروس هذا الأسبوع، ونتائج الاختبارات، وما يحتاجون مراجعته معك."}</p></div></section>\n      ${state.independent?`<section class="section" style="padding:24px 0 0"><div class="wrap"><details class="msgs add-child" ${ids.length?"":"open"}><summary><strong>+ ${en?"Add a child":"إضافة ابن أو ابنة"}</strong></summary>\n        <div class="qs-body">\n          <div class="field"><label for="kN">${en?"Child's name":"اسم الابن"}</label><input id="kN"></div>\n          <p class="pref-label">${en?"Grade":"الصف"}</p><div class="qs-grades">${Array.from({length:12},(_,i)=>`<button type="button" class="qs-g" data-kg="${i+1}" aria-pressed="false">${i+1}</button>`).join("")}</div>\n          <div class="qs-row"><div><p class="pref-label">${en?"Track":"المسار"}</p><div class="seg"><button type="button" data-ktr="native" aria-pressed="${!en}">${en?"Arabic speakers":"الناطقون بالعربية"}</button><button type="button" data-ktr="non_native" aria-pressed="${en}">${en?"Non-Arabic speakers":"غير الناطقين"}</button></div></div>\n            </div>\n          <button class="btn btn-primary" id="kGo">${en?"Create the account":"إنشاء حساب الطفل"}</button>\n          <p class="muted" style="font-size:.85rem">${en?"No password to remember: on this device your child opens Hiraa from your account with one tap. On another device they can use the printed card.":"لا كلمة مرور يتذكّرها الطفل: على هذا الجهاز يدخل ابنك من حسابك بضغطة واحدة، وعلى جهاز آخر يستخدم البطاقة المطبوعة."}</p>\n        </div></details></div></section>`:""}\n      <section class="section" style="padding-top:30px"><div class="wrap kids">\n      ${(kids||[]).map(k=>{const kAtts=(atts||[]).filter(a=>a.student_id===k.id)
 const kViews=(views||[]).filter(v=>v.student_id===k.id&&v.lessons)
 return`<div class="kid-card"><div class="kid-top"><h2>${esc(k.full_name_ar)}</h2><button class="btn btn-dawn kid-go" data-famgo="${k.id}" data-kname="${esc(k.full_name_ar)}">▶ ${en?"Start learning as ":"ادخل كـ"}${esc(String(k.full_name_ar||"").split(" ")[0])}</button></div><p class="muted">${GR(k.year_group)}${state.independent?` · <a href="#/year/${k.year_group}?track=${k.track}">${en?"Lessons":"الدروس"}</a> · <button class="linklike" data-kreset="${k.id}" data-kname="${esc(k.full_name_ar)}">${en?"New login card":"بطاقة دخول جديدة"}</button>`:""}</p>\n          ${state.independent?`<div class="kid-acc" data-kid-acc="${k.id}" data-kg="${k.year_group}"></div>`:""}\n          <div class="kid-week" data-kid-week="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-read" data-kid-read="${k.id}" data-kg="${k.year_group}" data-ktr="${k.track}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-ar" data-kid-ar="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-hw" data-kid-hw="${k.id}"></div>\n          <div class="kid-rm" data-kid-rm="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-ft" data-kid-ft="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-hs" data-kid-hs="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <p class="kid-wk"><a class="btn btn-dawn btn-small" href="#/week?student=${k.id}">📬 ${CT("أسبوع","The week of")} ${esc(String(k.full_name_ar||"").split(" ")[0])}</a></p>\n          <div class="kid-jr" data-kid-jr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-ib" data-kid-ib="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-rec" data-kid-rec="${k.id}"></div>\n          <h3>${en?"Lessons opened this week":"دروس فتحها هذا الأسبوع"} (${kViews.length})</h3>\n          ${kViews.length?`<ul class="kid-list">${kViews.slice(0,8).map(v=>`<li><a href="#/lesson/${esc(v.lessons.code)}">${esc(en&&v.lessons.title_en?v.lessons.title_en:v.lessons.title_ar)}</a></li>`).join("")}</ul>`:`<p class="muted">${en?"No lessons opened this week.":"لم يفتح دروسًا هذا الأسبوع."}</p>`}\n          <h3>${en?"Test results":"نتائج الاختبارات"}</h3>\n          ${kAtts.length?kAtts.map(a=>`<a class="test-card done" href="${a.assessments&&a.assessments.kind==="benchmark"?`#/parent-report/${a.assessment_id}?s=${k.id}`:`#/result/${a.assessment_id}?s=${k.id}`}"><strong>${esc(tTitle(a.assessments))}</strong>\n            <span>${a.score}/${a.max_score} · ${new Date(a.submitted_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")} · ${en?"View mastery map":"اعرض خريطة الإتقان"}</span></a>`).join(""):`<p class="muted">${en?"No tests taken yet.":"لم يؤدِّ اختبارات بعد."}</p>`}\n        </div>`}).join("")}\n      </div></section>`)
+parentNotifyBox(en).catch(()=>{})
 main.querySelectorAll("[data-kid-read]").forEach(b=>mdrKidRead(b,b.dataset.kidRead,b.dataset.kname,+b.dataset.kg,b.dataset.ktr))
 main.querySelectorAll("[data-kid-rec]").forEach(b=>rtKidBox(b,b.dataset.kidRec))
 main.querySelectorAll("[data-kid-hp]").forEach(b=>hpKidBox(b,b.dataset.kidHp,b.dataset.kname).catch(()=>{}))
