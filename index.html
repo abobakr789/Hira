@@ -5801,6 +5801,44 @@ body, button, input, select, textarea { font-family: var(--font-ui); }
 h1, h2, h3, h4 { font-family: var(--font-brand); }
 
 
+.hw-card{border-inline-start:1.5px solid var(--line)!important}
+.sub-card{border-inline-start:1.5px solid var(--line)!important}
+.td-evi{border-inline-start:0!important}
+.tt-item{border-inline-start:1px solid var(--line,#e5e2d8)!important}
+.sm-card.sm-sec .sm-idea{border-inline-start:1px solid var(--line)!important}
+.sm-scene{border-inline-start:1px solid var(--line)!important}
+.mt-card{border-inline-start:1px solid var(--line)!important}
+.ig-paper{border-inline-start:1px solid var(--line)!important}
+.ig-pass{border-inline-start:1px solid var(--line)!important}
+.enr-hifz{border-inline-start:1px solid var(--line)!important}
+.now-card{border-inline-start:1px solid var(--line)!important}
+.lp-hard{border-inline-start:0!important}
+.rlog-it{border-inline-start:1.5px solid #EEE!important}
+.ews-instr{border-inline-start:0!important}
+.td-slide .tdx-instr{border-inline-start:0!important}
+.hz-card{border-inline-start:1px solid color-mix(in srgb,var(--c) 35%,transparent)!important}
+.ttv-card{border-inline-start:1px solid hsl(var(--h) 50% 86%)!important}
+.rem-box{border-inline-start:0!important}
+.rf-past{border-inline-start:0!important}
+.ad-note{border-inline-start:0!important}
+.dt-wk{border-inline-start:1px solid #EBDDB4!important}
+.sira-today{border-inline-start:0!important}
+.wr-task{border-inline-start:0!important}
+.lv-mine{border-inline-start:0!important}
+.trend-txt{border-inline-start:0!important}
+.sp-task{border-inline-start:0!important}
+.gate-in.free-gate{border-inline-start:2px solid var(--dawn)!important}
+.tp-now{border-inline-start:1px solid var(--line,#e5e2da)!important}
+.kh-lesson{border-inline-start:1px solid var(--line)!important}
+.isd-model{border-inline-start:0!important}
+.tp-card.post{border-inline-start:1.5px solid var(--line)!important}
+.tp-card.diagnostic{border-inline-start:1.5px solid var(--line)!important}
+.unit-review{border-inline-start:0!important}
+html.v2.v2-lesson .sm-card{border-inline-start:1px solid var(--line)!important}
+html.v2 .v2-attn{border-inline-start:1px solid var(--line)!important}
+html.v2.v2-year .lesson-row.unit-review{border-inline-start:0!important}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12672,7 +12710,7 @@ if(!m.length)return null
 const b=m.map(x=>Math.round((x.teacher_marks?x.teacher_marks.total:x.total)/x.max*100))
 return Math.max(...b)}
 const facts=(MK_GUIDE[q]||{}).facts||[]
-el.innerHTML=`<div class="form-card" style="border-inline-start:5px solid #0F6E72;max-width:none;width:100%;margin:0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0 0 4px">الامتحانات التجريبية</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-small" href="#/ar-guide/${q}">🧭 كيف أجيب؟</a>${isStaff()?`<a class="btn btn-small btn-primary" href="#/ar-mock-review">📋 نتائج طلابي</a>`:""}</div></div>\n      <p style="margin:6px 0">${facts.map(f=>`<span class="pill" style="margin:3px">${esc(f)}</span>`).join("")}</p><p class="muted" style="margin:0 0 12px">بشكل امتحانات Pearson نفسه (الأسئلة والدرجات والزمن)، بنصوص من تأليف حراء، مع تصحيح فوري ودرجة تقديرية.</p>\n      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${L.length?L.map(x=>`<a href="#/ar-mock/${x.id}" style="display:block;padding:16px;border:1px solid rgba(15,110,114,.25);border-radius:14px;background:#F6FBFA;text-decoration:none;color:inherit"><b style="display:block;margin-bottom:4px;color:#0F6E72">📄 ${esc(x.title)}</b><span class="muted">${esc(x.sub)}</span>${best(x.id)!=null?`<span class="pill" style="display:inline-block;margin-top:8px;background:#E7F6EC">أفضل نتيجة: ${best(x.id)}% · ${mkGradeQ(q,best(x.id))}</span>`:""}</a>`).join(""):`<div class="empty">قريبًا.</div>`}</div>\n      ${mine.filter(x=>L.some(p=>p.id===x.paper)).length?`<h3 style="margin:18px 0 6px">📋 محاولاتي</h3><div style="overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th>الامتحان</th><th>التاريخ</th><th>الدرجة الآلية</th><th>درجة المعلم</th><th></th></tr></thead><tbody>${mine.filter(x=>L.some(p=>p.id===x.paper)).slice(0,10).map(x=>`<tr><td>${esc((L.find(p=>p.id===x.paper)||{}).title||x.paper)}</td><td>${new Date(x.created_at).toLocaleDateString("ar-AE",{numberingSystem:"latn"})}</td><td>${x.total} / ${x.max}</td><td>${x.teacher_marks?`<b>${x.teacher_marks.total} / ${x.max}</b>`:`<span class="muted">بانتظار المعلم</span>`}</td><td><a class="btn btn-small" href="#/ar-mock-attempt/${x.id}">عرض</a></td></tr>`).join("")}</tbody></table></div>`:""}</div>`}async function pageArMockAttempt(id){setNav("grades")
+el.innerHTML=`<div class="form-card" style="max-width:none;width:100%;margin:0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0 0 4px">الامتحانات التجريبية</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-small" href="#/ar-guide/${q}">🧭 كيف أجيب؟</a>${isStaff()?`<a class="btn btn-small btn-primary" href="#/ar-mock-review">📋 نتائج طلابي</a>`:""}</div></div>\n      <p style="margin:6px 0">${facts.map(f=>`<span class="pill" style="margin:3px">${esc(f)}</span>`).join("")}</p><p class="muted" style="margin:0 0 12px">بشكل امتحانات Pearson نفسه (الأسئلة والدرجات والزمن)، بنصوص من تأليف حراء، مع تصحيح فوري ودرجة تقديرية.</p>\n      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${L.length?L.map(x=>`<a href="#/ar-mock/${x.id}" style="display:block;padding:16px;border:1px solid rgba(15,110,114,.25);border-radius:14px;background:#F6FBFA;text-decoration:none;color:inherit"><b style="display:block;margin-bottom:4px;color:#0F6E72">📄 ${esc(x.title)}</b><span class="muted">${esc(x.sub)}</span>${best(x.id)!=null?`<span class="pill" style="display:inline-block;margin-top:8px;background:#E7F6EC">أفضل نتيجة: ${best(x.id)}% · ${mkGradeQ(q,best(x.id))}</span>`:""}</a>`).join(""):`<div class="empty">قريبًا.</div>`}</div>\n      ${mine.filter(x=>L.some(p=>p.id===x.paper)).length?`<h3 style="margin:18px 0 6px">📋 محاولاتي</h3><div style="overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th>الامتحان</th><th>التاريخ</th><th>الدرجة الآلية</th><th>درجة المعلم</th><th></th></tr></thead><tbody>${mine.filter(x=>L.some(p=>p.id===x.paper)).slice(0,10).map(x=>`<tr><td>${esc((L.find(p=>p.id===x.paper)||{}).title||x.paper)}</td><td>${new Date(x.created_at).toLocaleDateString("ar-AE",{numberingSystem:"latn"})}</td><td>${x.total} / ${x.max}</td><td>${x.teacher_marks?`<b>${x.teacher_marks.total} / ${x.max}</b>`:`<span class="muted">بانتظار المعلم</span>`}</td><td><a class="btn btn-small" href="#/ar-mock-attempt/${x.id}">عرض</a></td></tr>`).join("")}</tbody></table></div>`:""}</div>`}async function pageArMockAttempt(id){setNav("grades")
 loading()
 const{data:a}=await sb.from("ar_mock_attempts").select("*").eq("id",id).maybeSingle()
 if(!a){location.hash="#/grades?subject=arabic"
