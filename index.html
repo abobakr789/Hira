@@ -5905,6 +5905,13 @@ html.v2.v2-admin .rd-guide .guide-steps li.ok { opacity: 1; }
 
 .lesson-row.t-row.locked { opacity: 1 !important; }
 .lesson-row.t-row.locked a.t { color: #4F5B66; }
+.ig-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}.ig-filter label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}.ig-filter select{max-width:320px}
+.ig-item-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ig-res-mini{margin:10px 0;padding:10px 12px;border-radius:12px;background:#F0FDF4;border:1px solid #BBF7D0}.ig-res-mini.no{background:#FFF7ED;border-color:#FED7AA}
+.ig-sum ul{margin:8px 0 12px;padding-inline-start:18px}.ig-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}.ig-wk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.ig-wk small{display:block;color:var(--muted)}.ig-wk ul{margin:6px 0 0;padding:0;list-style:none}.ig-wk li{margin:4px 0;font-size:.92rem}.ig-wk-f{border-left:5px solid var(--gold)}
+.ig-pred td,.ig-pred th{text-align:center;padding:4px 6px}.ig-pred td:first-child{text-align:left}.ig-pred tr.ig-due{background:#FEF9C3}
+.ig-sheet h2{margin:22px 0 8px;font-size:1.2rem}.ig-sheet-q td{vertical-align:top;padding:6px}.ig-sheet-q td:first-child{white-space:nowrap}.ig-sheet-nav{display:flex;justify-content:space-between;margin-top:20px}.ig-topic-sel{max-width:260px}
+@media print{.ig-sheet .ig-pass{break-inside:avoid}.ig-sheet-q tr{break-inside:avoid}}
+@media(max-width:520px){.ig-pred{font-size:.8rem}.ig-pred td,.ig-pred th{padding:3px 3px}.ig-pred td:first-child{min-width:120px}}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -7231,6 +7238,7 @@ html.v2 .v2-today > .v2-now { background: var(--hira-soft, #E8F6F6); color: var(
 html.v2 .v2-today > .v2-now small, html.v2 .v2-today > .v2-now .rd-tnow small { color: var(--muted); opacity: 1; }
 html.v2 .v2-today > .v2-now .rd-tnow a, html.v2 .v2-today > .v2-now b { color: var(--ink); }
 html.v2 .v2-today > .v2-now .btn { background: var(--hira) !important; color: #fff !important; }
+html.v2 .v2-kid-new { margin: -4px 0 12px; padding: 8px 12px; border-radius: 8px; background: #FFF8E6; font-size: .95rem; }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -17791,6 +17799,7 @@ return(p&&p.gbNote?p.gbNote+" ":"")+"Based on Pearson's June 2026 grade boundari
 const igRev=(part,got,max)=>part&&part.lc?`${max&&got<max*.67?`<p class="ig-rev">📘 Revise <a href="#/lesson/${esc(part.lc)}">${esc(part.tn)} ${esc(igSetCache&&igSetCache[part.tn]&&igSetCache[part.tn].t||"")} →</a></p>`:""}${part.note?`<details class="ig-exn"><summary>What the examiners said about this question</summary><p>${esc(part.note)}</p></details>`:""}`:""
 function igGetPaper(id){const p=IG_PAPERS.find(x=>x.id===id)||IG_PAST.find(x=>x.id===id)
 if(p)return p
+if(id==="PRED27"&&IG_PAST.length)return igPredPaper()
 const seed=parseInt(id.replace(/\D/g,""),10)||1
 if(/^G\d+/.test(id)){const pick=s=>igRand(igPool().filter(q=>q.sec===s),2,seed+s.charCodeAt(0))
 const qs=["A","B","C"].flatMap(pick).map((q,i)=>({...q,n:i+1}))
@@ -17843,11 +17852,152 @@ const best=id=>{const m=mine.filter(x=>x.paper===id)
 return m.length?Math.max(...m.map(x=>Math.round(score(x)/x.max*100))):null}
 const sec=(t,name,icon)=>`<div class="ig-sec s${t}"><h3>${icon} ${name}</h3><div class="ig-topics">${(L||[]).filter(l=>l.units&&l.units.term===t).map(l=>{const m=String(l.title_en||"").match(/^(\d\.\d)\s+(.*)$/)
 return`<a class="ig-topic" href="#/lesson/${esc(l.code)}"><span class="ig-tn">${esc(m?m[1]:"")}</span><span class="ig-tt">${esc(m?m[2]:l.title_en)}</span><span class="ig-ta">›</span></a>`}).join("")}</div></div>`
-h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=islamic">التربية الإسلامية</a></div><span class="ig-badge">Pearson Edexcel International GCSE · 4IS1</span><h1>IGCSE Islamic Studies</h1>\n        <p class="muted">Every topic of the course, explained simply, with mock papers to practise before the real exam.</p></div></section>\n      <section class="section" dir="ltr" style="padding-top:22px"><div class="wrap">\n        <div class="ig-tools"><a href="#/igcse-guide"><span class="ico-lead">🧭</span><b>How to answer</b><small>Weak and strong answers side by side</small></a><a href="#/igcse-cards"><span class="ico-lead">🃏</span><b>Flashcards</b><small>${IG_TERMS.length} key terms</small></a><a href="#/igcse-passages"><span class="ico-lead">📜</span><b>Set-passage trainer</b><small>Key phrases and quick quizzes</small></a><a href="#/igcse-questions"><span class="ico-lead">🗂️</span><b>Past questions by topic</b><small>Real exam questions with examiners' tips</small></a>${[1,2,3].map(n=>`<a href="#/igcse-unit/${n}"><span class="ico-lead">${["🌙","📖","🕌"][n-1]}</span><b>Section ${"ABC"[n-1]} review</b><small>A summary, a review quiz and exam-style practice</small></a>`).join("")}</div>\n        <h2>Mock papers</h2><p class="muted">Sit a full paper online. Parts (a) and (b) are marked straight away; for (c) and (d) you mark yourself, then your teacher confirms.</p>\n        <div class="ig-papers"><a class="ig-paper gen" href="#/igcse-paper/G${Date.now()%1e5}"><b class="ico-lead">🎲 New mixed paper</b><small>A fresh full paper built from ${igPool().length} exam-style questions covering all 27 topics</small><span class="btn btn-dawn btn-small">Generate</span></a>${IG_PAPERS.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${p.title}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGrade(best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>\n        ${IG_PAST.length?`<h2 style="margin-top:28px">Past papers</h2><p class="muted">The real Pearson papers from 2019 to 2025, to sit online in the same way. The questions are Pearson's; the model answers and mark points are written by Hiraa.</p>\n        <div class="ig-papers">${IG_PAST.slice().reverse().map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${esc(p.title)}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGradeP(p.id,best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}<small class="muted">${p.gb?"Graded with "+esc(p.gbLabel)+" boundaries":"No 2021 boundaries: June 2026 used"}</small></a>`).join("")}</div>\n        <details class="ig-one-q"><summary><b>🎯 Practise one question</b> <small class="muted">any question from a past paper, about 37 minutes each</small></summary>${IG_PAST.slice().reverse().map(p=>`<p><b>${esc(p.title.replace(" past paper",""))}:</b> ${p.qs.map(q=>`<a class="ig-qchip" href="#/igcse-paper/${p.id}-Q${q.n}" title="${esc(q.topic)}">Q${q.n} · ${esc(q.topic.split(" ")[0])}</a>`).join(" ")}</p>`).join("")}</details>`:""}\n        ${isStaff()?`<div class="ig-staff"><a class="btn btn-dawn" href="#/igcse-mark">✅ Mark students' mock papers</a><button class="btn btn-ghost" id="igAssign">📌 Set a paper as homework</button><small class="muted">Confirm the final (c) and (d) marks and give feedback.</small></div>`:""}\n        ${isStaff()&&IG_PAST.length?`<details class="ig-orig" id="igOrig"><summary><b>📁 Original Pearson papers (teachers only)</b> <small class="muted">question papers, mark schemes and examiners' reports</small></summary><p class="muted">These are Pearson's own files, kept private for teachers at your school to use in class. Please do not share them with students or post them online.</p><div class="rb-wrap"><table class="manage-table"><thead><tr><th>Session</th><th>Paper</th><th>Mark scheme</th><th>Examiners' report</th></tr></thead><tbody>${IG_PAST.slice().reverse().map(p=>`<tr><td>${esc(p.title.replace(" past paper",""))}</td>${["QP","MS","ER"].map(k=>`<td>${k==="ER"&&p.year==="2021"?'<span class="muted">—</span>':`<a class="btn btn-ghost btn-small" data-igorig="resources/igcse-past/4IS1-${p.year}-${k}.pdf" target="_blank" rel="noopener">PDF</a>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:""}\n        ${mine.some(x=>x.marks)?`<h2 style="margin-top:28px">My progress</h2><p class="muted">From all your mock papers. Your teacher's marks are used where they have marked your paper.</p>${(()=>{const last=mine.find(x=>x.status==="marked"&&x.teacher_total!=null)||mine[0],nx=last?qbNext("4IS1",last.status==="marked"&&last.teacher_total!=null?last.teacher_total:last.total,last.max):null
+h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=islamic">التربية الإسلامية</a></div><span class="ig-badge">Pearson Edexcel International GCSE · 4IS1</span><h1>IGCSE Islamic Studies</h1>\n        <p class="muted">Every topic of the course, explained simply, with mock papers to practise before the real exam.</p></div></section>\n      <section class="section" dir="ltr" style="padding-top:22px"><div class="wrap">\n        <div class="ig-tools"><a href="#/igcse-practice"><span class="ico-lead">🎯</span><b>Smart practice</b><small>By topic and level · My mistakes · Target test</small></a><a href="#/igcse-practice?tab=plan"><span class="ico-lead">🗓️</span><b>My revision plan</b><small>Week by week to 26 May 2027</small></a><a href="#/igcse-practice?tab=predict"><span class="ico-lead">🔮</span><b>Prediction 2027</b><small>Topics due, and a prediction paper</small></a><a href="#/igcse-topic/1.1"><span class="ico-lead">📄</span><b>Topic sheets</b><small>One printable page per topic</small></a><a href="#/igcse-guide"><span class="ico-lead">🧭</span><b>How to answer</b><small>Weak and strong answers side by side</small></a><a href="#/igcse-cards"><span class="ico-lead">🃏</span><b>Flashcards</b><small>${IG_TERMS.length} key terms</small></a><a href="#/igcse-passages"><span class="ico-lead">📜</span><b>Set-passage trainer</b><small>Key phrases and quick quizzes</small></a><a href="#/igcse-questions"><span class="ico-lead">🗂️</span><b>Past questions by topic</b><small>Real exam questions with examiners' tips</small></a>${[1,2,3].map(n=>`<a href="#/igcse-unit/${n}"><span class="ico-lead">${["🌙","📖","🕌"][n-1]}</span><b>Section ${"ABC"[n-1]} review</b><small>A summary, a review quiz and exam-style practice</small></a>`).join("")}</div>\n        <h2>Mock papers</h2><p class="muted">Sit a full paper online. Parts (a) and (b) are marked straight away; for (c) and (d) you mark yourself, then your teacher confirms.</p>\n        <div class="ig-papers"><a class="ig-paper gen" href="#/igcse-paper/G${Date.now()%1e5}"><b class="ico-lead">🎲 New mixed paper</b><small>A fresh full paper built from ${igPool().length} exam-style questions covering all 27 topics</small><span class="btn btn-dawn btn-small">Generate</span></a>${IG_PAPERS.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${p.title}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGrade(best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>\n        ${IG_PAST.length?`<h2 style="margin-top:28px">Past papers</h2><p class="muted">The real Pearson papers from 2019 to 2025, to sit online in the same way. The questions are Pearson's; the model answers and mark points are written by Hiraa.</p>\n        <div class="ig-papers">${IG_PAST.slice().reverse().map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${esc(p.title)}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGradeP(p.id,best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}<small class="muted">${p.gb?"Graded with "+esc(p.gbLabel)+" boundaries":"No 2021 boundaries: June 2026 used"}</small></a>`).join("")}</div>\n        <details class="ig-one-q"><summary><b>🎯 Practise one question</b> <small class="muted">any question from a past paper, about 37 minutes each</small></summary>${IG_PAST.slice().reverse().map(p=>`<p><b>${esc(p.title.replace(" past paper",""))}:</b> ${p.qs.map(q=>`<a class="ig-qchip" href="#/igcse-paper/${p.id}-Q${q.n}" title="${esc(q.topic)}">Q${q.n} · ${esc(q.topic.split(" ")[0])}</a>`).join(" ")}</p>`).join("")}</details>`:""}\n        ${isStaff()?`<div class="ig-staff"><a class="btn btn-dawn" href="#/igcse-mark">✅ Mark students' mock papers</a><button class="btn btn-ghost" id="igAssign">📌 Set a paper as homework</button><small class="muted">Confirm the final (c) and (d) marks and give feedback.</small></div>`:""}\n        ${isStaff()&&IG_PAST.length?`<details class="ig-orig" id="igOrig"><summary><b>📁 Original Pearson papers (teachers only)</b> <small class="muted">question papers, mark schemes and examiners' reports</small></summary><p class="muted">These are Pearson's own files, kept private for teachers at your school to use in class. Please do not share them with students or post them online.</p><div class="rb-wrap"><table class="manage-table"><thead><tr><th>Session</th><th>Paper</th><th>Mark scheme</th><th>Examiners' report</th></tr></thead><tbody>${IG_PAST.slice().reverse().map(p=>`<tr><td>${esc(p.title.replace(" past paper",""))}</td>${["QP","MS","ER"].map(k=>`<td>${k==="ER"&&p.year==="2021"?'<span class="muted">—</span>':`<a class="btn btn-ghost btn-small" data-igorig="resources/igcse-past/4IS1-${p.year}-${k}.pdf" target="_blank" rel="noopener">PDF</a>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`:""}\n        ${mine.some(x=>x.marks)?`<h2 style="margin-top:28px">My progress</h2><p class="muted">From all your mock papers. Your teacher's marks are used where they have marked your paper.</p>${(()=>{const last=mine.find(x=>x.status==="marked"&&x.teacher_total!=null)||mine[0],nx=last?qbNext("4IS1",last.status==="marked"&&last.teacher_total!=null?last.teacher_total:last.total,last.max):null
 return nx?`<p class="ig-next">📈 Latest paper: estimated grade <b>${nx.cur}</b>${nx.next?` · about <b>${nx.need}</b> more mark${nx.need===1?"":"s"} out of 90 for grade <b>${nx.next}</b>`:" · top grade"} <small class="muted">(June 2026 boundaries)</small></p>`:""})()}<div id="igMastery">${igMasteryHtml(mine,L)}</div>`:""}\n        ${mine.length?`<h2 style="margin-top:28px">My attempts</h2><div class="rb-wrap"><table class="manage-table"><thead><tr><th>Paper</th><th>Date</th><th>Mark</th><th>Status</th><th></th></tr></thead><tbody>${mine.slice(0,12).map(x=>`<tr><td>${esc((igGetPaper(x.paper)||{}).title||x.paper)}</td><td>${igDate(x.created_at)}</td><td>${score(x)}/${x.max}</td><td>${igStatus(x)}</td><td><a class="btn btn-ghost btn-small" href="#/igcse-attempt/${x.id}">Open</a></td></tr>`).join("")}</tbody></table></div>`:""}\n        <h2 style="margin-top:28px">Command words</h2><div class="ig-cmd">${CMD.map(c=>`<div><b>${c[0]}</b><span class="pill">${c[2]}</span><p>${c[1]}</p></div>`).join("")}</div>\n        <h2 style="margin-top:28px">The course</h2><div class="ig-secs">${sec(1,"Section A: The Prophet's life, teachings and achievements","🌙")}${sec(2,"Section B: Beliefs, practices and the early community","📖")}${sec(3,"Section C: Living the Muslim life today","🕌")}</div>\n      </div></section>`)
 igOrigLinks()
 const ab=document.getElementById("igAssign")
-if(ab)ab.onclick=igAssignDlg}const igAssignDlg=()=>paperHwDlg({sid:4,papers:[...IG_PAST.slice().reverse(),...IG_PAPERS].map(p=>({id:p.id,title:p.title})),task:"igpaper",tag:"IGCSE",pre:"📝 IGCSE: "})
+if(ab)ab.onclick=igAssignDlg}const IG_LV={a:["Recall","Identify / Give · 1–2 marks"],b:["Describe","3 marks"],c:["Explain","6 marks"],d:["Assess","12 marks"]}
+const IG_EXAM={date:"2027-05-26",label:"Wednesday 26 May 2027"}
+const IG_BOX=[1,3,7,14]
+const igOk=r=>r.got/r.max>=.67
+function igItems(){const out=[];[...IG_PAST,...IG_PAPERS].forEach(P=>P.qs.forEach(q=>["a","b","c","d"].forEach(p=>{const pt=q[p]
+if(!pt||pt.skip)return
+out.push({id:`${P.id}:${q.n}:${p}`,P,q,p,topic:pt.tn||q.topic.split(" ")[0],src:`${P.title} · Q${q.n}(${p})`})})))
+return out}const igTopics=()=>Object.keys(igSetCache||{}).sort()
+const igTopicName=t=>igSetCache&&igSetCache[t]&&igSetCache[t].t||""
+async function igPracticeLog(){if(!(state.session&&isStudent()))return[]
+const{data}=await sb.from("ig_practice").select("item, topic, part, mode, got, max, created_at").order("created_at",{ascending:true}).limit(3e3)
+return data||[]}async function igTopicStats(log){const T={}
+const add=(t,g,m)=>{if(!t)return
+T[t]=T[t]||[0,0]
+T[t][0]+=g
+T[t][1]+=m}
+log.forEach(r=>add(r.topic,r.got,r.max))
+if(state.session&&isStudent()){const{data}=await sb.from("igcse_attempts").select("paper, marks, teacher, self_marks, status").limit(200);(data||[]).forEach(r=>igRowsOf(r).forEach(x=>add(x.topic,x.got,x.max)))}return T}function igReviewQueue(log,now=Date.now()){const by={}
+log.forEach(r=>(by[r.item]=by[r.item]||[]).push(r))
+const due=[],later=[]
+Object.entries(by).forEach(([item,rs])=>{if(!rs.some(r=>!igOk(r)))return
+let box=0
+rs.forEach(r=>{box=igOk(r)?box+1:0})
+if(box>=IG_BOX.length)return
+const last=rs[rs.length-1],at=new Date(last.created_at).getTime()+IG_BOX[box]*864e5;(at<=now?due:later).push({item,box,at,last})})
+return{due:due.sort((x,y)=>x.at-y.at),later:later.sort((x,y)=>x.at-y.at)}}const igSaveTry=async(it,got,max,mode)=>{if(!(state.session&&isStudent()))return
+try{await sb.from("ig_practice").insert({item:it.id,topic:it.topic,part:it.p,mode,got,max})}catch(e){}}
+function igItemHtml(it,k){const pt=it.q[it.p],max=it.p==="c"?6:it.p==="d"?12:it.p==="a"?pt.o?1:pt.max:pt.max
+return`<article class="ig-q ig-item" data-k="${k}"><header><span class="ig-qn">${esc(IG_LV[it.p][0])}</span><b>${esc(it.topic)} ${esc(igTopicName(it.topic))}</b><small>${esc(it.src)}</small></header>\n      ${it.p==="d"?`<div class="ig-pass" data-igp="${esc(it.q.passage)}" data-top="${esc(it.q.topic.split(" ")[0])}"><b>📖 ${esc(it.q.passage)}</b></div>`:""}\n      <div class="ig-part"><p><b>(${it.p})</b> ${esc(pt.q)} <em>(${max})</em></p>${pt.o?`<div class="ig-opts">${pt.o.map((o,i)=>`<label><input type="radio" name="o${k}" value="${i}"> ${esc(o)}</label>`).join("")}</div>`:`<textarea rows="${{a:2,b:3,c:7,d:12}[it.p]}" data-ans></textarea><small class="ig-wc"></small>`}\n      ${it.p==="d"?`<p class="ig-tip">Refer to the set passage · consider different points of view · reach a justified conclusion.</p>`:""}</div>\n      <div class="ig-item-acts"><button class="btn btn-primary btn-small" data-mark>Mark my answer</button></div><div class="ig-item-res"></div></article>`}function igMarkItem(it,el){const pt=it.q[it.p],ta=el.querySelector("[data-ans]"),ch=el.querySelector("input[type=radio]:checked")
+const A={[it.p]:pt.o?ch?+ch.value:-1:ta?ta.value:""}
+const m=igMark(it.q,A)[it.p],max=m.max
+const lvl=it.p==="c"?IG_LV_C[m.lvl]:it.p==="d"?IG_LV_D[m.lvl]:null
+el.querySelector(".ig-item-res").innerHTML=`<div class="ig-res-mini ${m.got/max>=.67?"ok":"no"}"><b>${m.got} / ${max}</b> ${m.got/max>=.67?"✓ Well done":"Keep going"}${lvl?`<p class="ig-lv"><b>${esc(lvl[0])}</b> ➜ ${esc(lvl[1])}</p>`:""}</div>\n      ${it.p==="a"?pt.o?`<p class="ig-model"><b>Answer:</b> ${esc(pt.o[pt.c])}</p>`:`<p class="ig-model"><b>Accept:</b> ${pt.pts.map(p=>esc(p[0])).join(" · ")}</p>`:`<p class="ig-model"><b>${it.p==="b"?"Model":"Model answer (a full-mark example)"}:</b> ${esc(pt.model)}</p>`}\n      ${igRev(pt,m.got,max)}<p class="muted small">${it.p==="c"||it.p==="d"?"Levels-based answers are marked here only as a guide: compare your answer with the model and the level descriptor.":""}</p>`
+el.querySelector("[data-mark]").disabled=true
+return{got:m.got,max}}function igWireItem(el){el.querySelectorAll("textarea").forEach(t=>{const wc=t.nextElementSibling
+t.oninput=()=>{if(wc)wc.textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words"}})}function igRunList(box,items,mode,title){let i=0
+const res=[]
+const next=()=>{if(i>=items.length){const g=res.reduce((s,r)=>s+r.got,0),mx=res.reduce((s,r)=>s+r.max,0)
+box.innerHTML=`<div class="card ig-sum"><h3>${esc(title)}: ${g} / ${mx}</h3><ul>${res.map(r=>`<li>${r.ok?"✓":"↺"} ${esc(r.it.topic)} ${esc(igTopicName(r.it.topic))} · ${esc(IG_LV[r.it.p][0])}: ${r.got}/${r.max}</li>`).join("")}</ul>\n          <p class="muted">${res.some(r=>!r.ok)?"Questions you did not get right will come back in “My mistakes” after one day, then 3, 7 and 14 days, until you get them right four times in a row.":"Excellent. Try a full past paper next."}</p><a class="btn btn-ghost" href="#/igcse-practice">Back to practice</a></div>`
+return}const it=items[i]
+box.innerHTML=`<p class="muted">${esc(title)} · question ${i+1} of ${items.length}</p>`+igItemHtml(it,i)
+const el=box.querySelector(".ig-item")
+igWireItem(el)
+igFillPassages(box)
+el.querySelector("[data-mark]").onclick=async()=>{const r=igMarkItem(it,el)
+res.push({it,...r,ok:r.got/r.max>=.67})
+await igSaveTry(it,r.got,r.max,mode)
+const b=document.createElement("button")
+b.className="btn btn-dawn btn-small"
+b.textContent=i+1<items.length?"Next question →":"See my summary"
+b.onclick=()=>{i++
+next()}
+el.querySelector(".ig-item-acts").appendChild(b)}}
+next()}function igPredict(){const yrs=IG_PAST.map(p=>({id:p.id,y:+p.year,l:p.session==="Nov"?"Nov 20":p.year.slice(2)}))
+const M={}
+IG_PAST.forEach(P=>P.qs.forEach(q=>["a","b","c","d"].forEach(p=>{const pt=q[p]
+if(!pt||!pt.tn)return
+const t=pt.tn
+M[t]=M[t]||{any:{},d:{}}
+M[t].any[P.id]=(M[t].any[P.id]||0)+1
+if(p==="d")M[t].d[P.id]=1})))
+const rows=igTopics().map(t=>{const m=M[t]||{any:{},d:{}},seen=yrs.filter(y=>m.any[y.id]),lastY=seen.length?Math.max(...seen.map(y=>y.y)):2018,lastD=yrs.filter(y=>m.d[y.id]).map(y=>y.y)
+const n=seen.length,gap=2027-lastY,gapD=2027-(lastD.length?Math.max(...lastD):2018)
+return{t,m,n,gap,gapD,score:gap*2+gapD+(n<=3?1:0)}})
+return{yrs,rows}}function igPredPaper(){const{rows}=igPredict(),pool=[...IG_PAPERS.flatMap(p=>p.qs),...IG_PAST.slice().sort((a,b)=>a.year-b.year).flatMap(p=>p.qs)],used=new Set,qs=[];["1","2","3"].forEach((s,si)=>{rows.filter(r=>r.t.startsWith(s+".")).sort((x,y)=>y.score-x.score).forEach(r=>{if(qs.filter(q=>q.sec==="ABC"[si]).length>=2)return
+const q=pool.find(x=>x.topic.startsWith(r.t+" ")&&!used.has(x))
+if(!q)return
+used.add(q)
+qs.push({...q,sec:"ABC"[si]})})})
+return{id:"PRED27",title:"Hiraa prediction paper 2027",qs:qs.map((q,i)=>({...q,n:i+1}))}}async function pageIgcsePractice(params){setNav("grades")
+state.pageSubject="igcse"
+setTheme()
+loading()
+await igPP()
+try{igSetCache=igSetCache||await igSet()}catch(e){}const tab=params.get("tab")||"practise",items=igItems(),log=await igPracticeLog(),stats=await igTopicStats(log),RQ=igReviewQueue(log)
+const me=state.session&&isStudent()
+const tabs=[["practise","🎯 Practise"],["mistakes",`↺ My mistakes${RQ.due.length?` <span class="badge-n">${RQ.due.length}</span>`:""}`],["target","🎯 Target test"],["plan","🗓️ My revision plan"],["predict","🔮 Prediction 2027"]]
+const days=Math.max(0,Math.ceil((new Date(IG_EXAM.date+"T08:00:00")-new Date)/864e5))
+h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>Smart practice</h1>\n        <p class="muted">Real past-paper and Hiraa questions, one part at a time, by topic and level. <b>${days}</b> days to the exam (${esc(IG_EXAM.label)}).</p>\n        <div class="mt-tabs">${tabs.map(([k,t])=>`<a class="btn btn-ghost btn-small" ${tab===k?'style="background:var(--hira);color:#fff"':""} href="#/igcse-practice?tab=${k}">${t}</a>`).join("")}</div></div></section>\n      <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap ig-paper-wrap" id="igPx">${me?"":`<p class="ig-next">Sign in as a student to save your answers, build “My mistakes” and get a plan based on your results.</p>`}</div></section>`)
+const box=document.getElementById("igPx"),add=html=>box.insertAdjacentHTML("beforeend",html)
+const pct=t=>stats[t]&&stats[t][1]>=3?stats[t][0]/stats[t][1]:null
+if(tab==="practise"){const tf=params.get("t")||"",lf=params.get("l")||""
+add(`<div class="ig-filter"><label>Topic <select id="pxT"><option value="">All topics</option>${igTopics().map(t=>`<option value="${t}" ${t===tf?"selected":""}>${t} ${esc(igTopicName(t))}${pct(t)!=null?` · ${Math.round(pct(t)*100)}%`:""}</option>`).join("")}</select></label>\n        <label>Level <select id="pxL"><option value="">All levels</option>${Object.entries(IG_LV).map(([k,v])=>`<option value="${k}" ${k===lf?"selected":""}>(${k}) ${v[0]} · ${v[1]}</option>`).join("")}</select></label><button class="btn btn-primary" id="pxGo">New question</button></div><div id="pxQ"></div>`)
+const go=()=>{const t=box.querySelector("#pxT").value,l=box.querySelector("#pxL").value,done=new Set(log.map(r=>r.item))
+let C=items.filter(x=>(!t||x.topic===t)&&(!l||x.p===l))
+const fresh=C.filter(x=>!done.has(x.id))
+if(fresh.length)C=fresh
+const q=box.querySelector("#pxQ")
+if(!C.length){q.innerHTML='<p class="muted">No question for this choice yet.</p>'
+return}const it=C[Math.floor(Math.random()*C.length)]
+q.innerHTML=igItemHtml(it,0)
+const el=q.querySelector(".ig-item")
+igWireItem(el)
+igFillPassages(q)
+el.querySelector("[data-mark]").onclick=async()=>{const r=igMarkItem(it,el)
+log.push({item:it.id,topic:it.topic,part:it.p,got:r.got,max:r.max,created_at:(new Date).toISOString()})
+await igSaveTry(it,r.got,r.max,"practice")
+const b=document.createElement("button")
+b.className="btn btn-dawn btn-small"
+b.textContent="Next question →"
+b.onclick=go
+el.querySelector(".ig-item-acts").appendChild(b)}}
+box.querySelector("#pxGo").onclick=go
+if(tf||lf)go()
+add(`<p class="muted small" style="margin-top:14px">${items.length} question parts: ${IG_PAST.length} real past papers and ${IG_PAPERS.length} Hiraa mock papers. Levels follow the paper: (a) recall, (b) describe, (c) explain, (d) assess.</p>`)}else if(tab==="mistakes"){if(!me)return
+if(!RQ.due.length){add(`<div class="card"><h3>Nothing to review today ✓</h3><p class="muted">${RQ.later.length?`${RQ.later.length} question${RQ.later.length===1?"":"s"} will come back for review on ${new Date(RQ.later[0].at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.`:"Questions you get wrong in practice come back here after 1, 3, 7 and 14 days until you master them."}</p><a class="btn btn-primary" href="#/igcse-practice">Practise</a></div>`)
+return}const L=RQ.due.slice(0,8).map(d=>items.find(x=>x.id===d.item)).filter(Boolean)
+const host=document.createElement("div")
+box.appendChild(host)
+igRunList(host,L,"review","My mistakes")}else if(tab==="target"){const known=igTopics().filter(t=>pct(t)!=null).sort((x,y)=>pct(x)-pct(y)),unknown=igTopics().filter(t=>pct(t)==null)
+const tp=[...known.filter(t=>pct(t)<.67),...unknown.sort(()=>Math.random()-.5),...known].slice(0,2),done=new Set(log.filter(igOk).map(r=>r.item))
+const pick=(t,p)=>{const C=items.filter(x=>x.topic===t&&x.p===p&&!done.has(x.id))
+return C[Math.floor(Math.random()*C.length)]||items.find(x=>x.topic===t&&x.p===p)}
+const L=[pick(tp[0],"b"),pick(tp[0],"c"),pick(tp[0],"d"),pick(tp[1],"c")].filter(Boolean)
+add(`<div class="card"><h3>Your target test</h3><p>Four questions on ${tp.map(t=>`<b>${t} ${esc(igTopicName(t))}</b>${pct(t)!=null?` (${Math.round(pct(t)*100)}% so far)`:" (not practised yet)"}`).join(" and ")}: describe, explain and assess. About 40 minutes.</p><button class="btn btn-primary" id="tgGo">Start</button></div>`)
+box.querySelector("#tgGo").onclick=()=>{box.innerHTML=""
+igRunList(box,L,"target","Target test")}}else if(tab==="plan"){const wk=Math.max(1,Math.floor(days/7)),revW=Math.max(1,wk-4),order=igTopics().slice().sort((x,y)=>(pct(x)??.6)-(pct(y)??.6))
+const per=Math.ceil(order.length/revW),key="hiraa.igplan."+(state.session?state.session.user.id:"guest")
+let done={}
+try{done=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}const start=new Date
+start.setHours(0,0,0,0)
+const wd=i=>new Date(start.getTime()+i*7*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short"})
+const finals=[["PP2025","June 2025 past paper"],["PP2024","June 2024 past paper"],["PRED27","Hiraa prediction paper 2027"],["PP2023","June 2023 past paper"]]
+const weeks=[]
+for(let i=0;i<revW;i++){const ts=order.slice(i*per,i*per+per)
+if(ts.length)weeks.push({i,ts})}add(`<div class="card"><h3>${days} days to go · ${esc(IG_EXAM.label)}</h3><p class="muted">Weakest topics come first${Object.keys(stats).length?" (from your practice and papers)":""}. Each week: read the topic sheet, practise its questions, then fix your mistakes. The last four weeks are full papers under exam conditions.</p></div>\n        <div class="ig-plan">${weeks.map(w=>`<div class="ig-wk"><b>Week ${w.i+1}</b><small>from ${wd(w.i)}</small><ul>${w.ts.map(t=>`<li><label><input type="checkbox" data-pl="${t}" ${done[t]?"checked":""}> ${t} ${esc(igTopicName(t))}${pct(t)!=null?` <span class="muted">${Math.round(pct(t)*100)}%</span>`:""}</label> <a href="#/igcse-topic/${t}">sheet</a> · <a href="#/igcse-practice?t=${t}">practise</a></li>`).join("")}</ul></div>`).join("")}\n        ${finals.slice(0,Math.min(4,wk-weeks.length>0?wk-weeks.length:1)).map((f,j)=>`<div class="ig-wk ig-wk-f"><b>Week ${weeks.length+j+1}</b><small>from ${wd(weeks.length+j)}</small><ul><li><label><input type="checkbox" data-pl="${f[0]}" ${done[f[0]]?"checked":""}> ${esc(f[1])} under exam conditions (2 h 30 min)</label> <a href="#/igcse-paper/${f[0]}">open</a></li></ul></div>`).join("")}</div>`)
+box.querySelectorAll("[data-pl]").forEach(c=>c.onchange=()=>{done[c.dataset.pl]=c.checked
+try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}})}else if(tab==="predict"){const{yrs,rows}=igPredict(),P=igPredPaper(),top=new Set(P.qs.map(q=>q.topic.split(" ")[0]))
+add(`<div class="card"><h3>🔮 Which topics are “due” in June 2027?</h3><p>We looked at the seven real papers on Hiraa (June 2019 to June 2025, and November 2020): which topics came up in each session, and which were the 12-mark (d) question. Topics that have not come up for a while score higher.</p>\n        <p class="muted small">This is a pattern, not a promise. Pearson can set any topic, so revise all 27.</p><a class="btn btn-primary" href="#/igcse-paper/PRED27">Sit the Hiraa prediction paper 2027</a> <small class="muted">${P.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small></div>\n        <div class="rb-wrap"><table class="manage-table ig-pred"><thead><tr><th>Topic</th>${yrs.map(y=>`<th>${y.l}</th>`).join("")}<th>Last</th></tr></thead><tbody>${rows.map(r=>`<tr class="${top.has(r.t)?"ig-due":""}"><td><a href="#/igcse-topic/${r.t}">${r.t}</a> ${esc(igTopicName(r.t))}</td>${yrs.map(y=>`<td>${r.m.d[y.id]?"●":r.m.any[y.id]?"○":""}</td>`).join("")}<td>${r.gap>=9?"never":2027-r.gap}</td></tr>`).join("")}</tbody></table></div>\n        <p class="muted small">● the 12-mark (d) question · ○ another part · highlighted: topics in the prediction paper.</p>`)}}async function pageIgcseTopic(t){setNav("grades")
+state.pageSubject="igcse"
+setTheme()
+loading()
+await igPP()
+try{igSetCache=igSetCache||await igSet()}catch(e){}const S=(igSetCache||{})[t]
+if(!S){location.hash="#/igcse"
+return}const[PQ,{data:L}]=await Promise.all([igPQ(),sb.from("lessons").select("code, title_en, lesson_summaries(content)").eq("code",S.c).maybeSingle()])
+const c=L&&L.lesson_summaries&&(L.lesson_summaries.content||L.lesson_summaries[0]&&L.lesson_summaries[0].content)||{}
+const qs=(PQ||[]).filter(q=>q.t===t).sort((a,b)=>b.y-a.y||a.p.localeCompare(b.p))
+const ex=igItems().filter(x=>x.topic===t&&(x.p==="c"||x.p==="d")&&/^PP/.test(x.P.id))
+const mc=ex.find(x=>x.p==="c"),md=ex.find(x=>x.p==="d"),all=igTopics(),i=all.indexOf(t)
+h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><span class="ig-badge">Topic sheet · ${t}</span><h1>${esc(S.t)}</h1>\n        <div class="ig-unit-acts no-print"><button class="btn btn-primary" onclick="print()">🖨️ Print this sheet</button><a class="btn btn-ghost" href="#/lesson/${esc(S.c)}">Open the lesson</a><a class="btn btn-ghost" href="#/igcse-practice?t=${t}">Practise this topic</a>\n        <select class="ig-topic-sel" onchange="location.hash='#/igcse-topic/'+this.value">${all.map(x=>`<option value="${x}" ${x===t?"selected":""}>${x} ${esc(igTopicName(x))}</option>`).join("")}</select></div></div></section>\n      <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap ig-sheet">\n        ${c.idea||(c.learn||[]).length?`<h2>Key ideas</h2>${c.idea?`<p class="ig-rev-idea">${esc(c.idea)}</p>`:""}<ul>${(c.learn||[]).map(x=>`<li>${esc(x[0])} ${esc(x[1])}</li>`).join("")}</ul>`:""}\n        <h2>Set passage · ${esc(S.ref||"")}</h2><div class="ig-pass" data-igp="${esc(S.ref||"")}" data-top="${t}"><b>📖 ${esc(S.ref||"")}</b></div>\n        ${(S.k||[]).length?`<p><b>Phrases to quote in a 12-mark answer:</b></p><ul>${S.k.map(k=>`<li>“${esc(k)}”</li>`).join("")}</ul>`:""}\n        <h2>Past questions on this topic (${qs.length})</h2>${qs.length?`<table class="manage-table ig-sheet-q"><tbody>${qs.map(q=>`<tr><td>${q.s==="Nov"?"Nov":"June"} ${q.y}</td><td>(${q.p}) · ${q.m}</td><td>${esc(q.x)}${q.n?`<br><small class="muted">Examiners: ${esc(q.n)}</small>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="muted">This topic has not come up as its own question since 2019.</p>`}\n        ${mc?`<h2>Model answer · 6 marks</h2><p><b>${esc(mc.q.c.q)}</b> <small class="muted">(${esc(mc.P.title)})</small></p><p class="ig-model">${esc(mc.q.c.model)}</p>`:""}\n        ${md?`<h2>Model answer · 12 marks</h2><p><b>${esc(md.q.d.q)}</b> <small class="muted">(${esc(md.P.title)})</small></p><p class="ig-model">${esc(md.q.d.model)}</p>`:""}\n        <div class="ig-sheet-nav no-print">${i>0?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i-1]}">← ${all[i-1]}</a>`:"<span></span>"}${i<all.length-1?`<a class="btn btn-ghost" href="#/igcse-topic/${all[i+1]}">${all[i+1]} →</a>`:""}</div>\n      </div></section>`)
+igFillPassages(document.getElementById("main"))}const igAssignDlg=()=>paperHwDlg({sid:4,papers:[...IG_PAST.slice().reverse(),...IG_PAPERS].map(p=>({id:p.id,title:p.title})),task:"igpaper",tag:"IGCSE",pre:"📝 IGCSE: "})
 async function paperHwDlg(o){const me=state.session.user.id,ar=!!o.ar,tx=(a,e)=>ar?a:e
 const{data:all}=await sb.from("classes").select("id, name, year_group, track, school_id, archived, class_teachers(teacher_id)").eq("subject_id",o.sid).order("year_group").order("name")
 const cls=(all||[]).filter(c=>!c.archived&&(!o.tracks||o.tracks.includes(c.track))&&(state.profile.role!=="teacher"||(c.class_teachers||[]).some(x=>x.teacher_id===me)))
@@ -18001,7 +18151,7 @@ toast("Final mark saved ✓")
 pageIgcseMark()}})}async function pageIgcsePaper(id){setNav("grades")
 state.pageSubject="igcse"
 setTheme()
-if(/^PP/.test(id)){await igPP()
+if(/^(PP|PRED)/.test(id)){await igPP()
 try{igSetCache=await igSet()}catch(e){}}const P=igGetPaper(id)
 if(!P){location.hash="#/igcse"
 return}const pick={A:(P.qs.find(q=>q.sec==="A")||{}).n,B:(P.qs.find(q=>q.sec==="B")||{}).n}
@@ -30430,7 +30580,20 @@ if(go)head.appendChild(go)
 const status=document.createElement("p")
 status.className="v2-kid-status"
 status.textContent=kv.length?T2(`${V("فتح","فتحت")} ${first} ${nL(kv.length)} في آخر أسبوعين.`,`${first} opened ${kv.length} lessons in the last two weeks.`):T2(`لم ${V("يفتح","تفتح")} ${first} دروسًا في آخر أسبوعين. درس قصير معًا هذا الأسبوع بداية جيدة.`,`${first} hasn't opened lessons in the last two weeks. A short lesson together is a good start.`)
-const bySubj={}
+const pvKey="hira-pv-"+kidId,nowIso=(new Date).toISOString()
+let pv=null,nb=null
+try{pv=sessionStorage.getItem(pvKey)||localStorage.getItem(pvKey)
+if(pv)sessionStorage.setItem(pvKey,pv)
+localStorage.setItem(pvKey,nowIso)}catch(e){}if(pv){nb=document.createElement("p")
+nb.className="v2-kid-new"
+const na=ka.filter(a=>a.submitted_at>pv).length,nv=kv.filter(v=>v.last_seen>pv).length
+Promise.all([sb.from("recitations").select("id",{count:"exact",head:true}).eq("student_id",kidId).gt("reviewed_at",pv),sb.from("lesson_self_checks").select("lesson_id",{count:"exact",head:true}).eq("student_id",kidId).eq("level",1).gt("updated_at",pv)]).then(([r1,r2])=>{const nr=r1.count||0,nh=r2.count||0,bits=[]
+if(na)bits.push(T2(na===1?"اختبار واحد":na===2?"اختباران":`${na} اختبارات`,`${na} test${na>1?"s":""}`))
+if(nr)bits.push(T2(nr===1?"ملاحظة على التسميع":nr===2?"ملاحظتان على التسميع":`${nr} ${nr<=10?"ملاحظات":"ملاحظة"} على التسميع`,`${nr} recitation note${nr>1?"s":""}`))
+if(nh)bits.push(T2(nh===1?`درس ${V("طلب","طلبت")} فيه المساعدة`:nh===2?`درسان ${V("طلب","طلبت")} فيهما المساعدة`:`${nh} ${nh<=10?"دروس":"درسًا"} ${V("طلب","طلبت")} فيها المساعدة`,`asked for help in ${nh} lesson${nh>1?"s":""}`))
+if(nv)bits.push(T2(nL(nv)+" "+V("فتحها","فتحتها"),`${nv} lesson${nv>1?"s":""} opened`))
+const when=new Date(pv).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})
+nb.innerHTML=bits.length?`<b>${T2("جديد منذ زيارتك الأخيرة","New since your last visit")}</b> <span class="muted">(${esc(when)})</span>: ${bits.map(esc).join("، ")}`:`<span class="muted">${T2(`لا جديد منذ زيارتك الأخيرة (${esc(when)}).`,`Nothing new since your last visit (${esc(when)}).`)}</span>`},()=>nb.remove())}const bySubj={}
 kv.forEach(v=>{const s=subjOf(v.lessons.code)
 bySubj[s]=(bySubj[s]||0)+1})
 const strong=ka.filter(a=>a.score/a.max_score>=.8).slice(0,3),weak=ka.filter(a=>a.score/a.max_score<.6).slice(0,3)
@@ -30463,7 +30626,7 @@ more.innerHTML=`<summary>${T2("متابعة أوسع","More detail")}</summary>`
 more.appendChild(c)})
 const ktop=card.querySelector(".kid-top")
 if(ktop)ktop.remove()
-card.append(head,status,grid,more)})
+card.append(head,status,...nb?[nb]:[],grid,more)})
 delete main.dataset.v2busy}async function homePage(){const facts=main.querySelector(".hx-facts")
 if(!facts||main.querySelector(".v2-subjects"))return
 const keys=["islamic","arabic","social","sanaa"],en=LANG==="en"
@@ -30690,6 +30853,8 @@ if(p0==="igcse-mark")return pageIgcseMark()
 if(p0==="igcse-passages")return pageIgcsePassages(params)
 if(p0==="igcse-questions")return pageIgcseQuestions(params)
 if(p0==="igcse-attempt"&&parts[1])return pageIgcseAttempt(parts[1])
+if(p0==="igcse-practice")return pageIgcsePractice(params)
+if(p0==="igcse-topic"&&parts[1])return pageIgcseTopic(parts[1])
 if(p0==="eca-session"&&parts[2])return pageEcaSession(parts[1],parts[2])
 if(p0==="competitions")return pageCompetitions(params)
 if(p0==="competition"&&parts[1])return pageCompetition(parts[1],params)
