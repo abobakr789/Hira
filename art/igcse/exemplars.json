@@ -1,0 +1,193 @@
+{
+"source": "Pearson Edexcel International GCSE Islamic Studies Paper 1 exemplars with examiner commentaries (June 2019 series, Issue 1, November 2019). Summarised in Hiraa's own words; the candidate scripts are not reproduced.",
+"rules": [
+[
+"(b) Describe · 3 marks",
+"1 mark for a correct point, then up to 2 more for development that shows understanding. Two points with one developed can reach 3; a general answer about the topic that misses the question's focus stays at 1–2."
+],
+[
+"(c) Explain · 6 marks",
+"Levels, AO1 knowledge + AO2 understanding. Simple reasons with no development sit at the bottom of Level 2 (3). Level 3 needs several reasons that are developed ('this means…', 'so…') and that answer the exact demand of the question, not the topic in general."
+],
+[
+"(d) Assess · 12 marks",
+"Levels, AO2 + AO3. Use of the set passage and another perspective normally decide Level 3. No reference to the passage usually caps the answer in Level 2. The other view does not have to contradict the statement: it can widen it (e.g. the Sunnah explains the Qur'an; Salah and Zakah are also part of a good life)."
+],
+[
+"Best fit",
+"Levels are applied by best fit. An answer can reach Level 3 without a clear alternative view if its understanding, development and use of the passage are excellent, but it is then kept out of the top two marks."
+]
+],
+"items": [
+{
+"q": "1(b)",
+"t": "1.4",
+"m": 3,
+"x": "Describe how the conversion of Umar helped the early Islamic community.",
+"ms": "A point about the effect of Umar's conversion, developed: his courage and standing raised the morale of a small community, and Muslims could worship openly at the Ka'bah.",
+"r": [
+[
+3,
+"Described the effect (his standing meant no one opposed him) and developed it twice: morale for the believers, and no longer hiding their faith."
+],
+[
+2,
+"Spoke about Umar in general; parts did not answer how his conversion helped the community."
+]
+]
+},
+{
+"q": "1(c)",
+"t": "1.2",
+"m": 6,
+"x": "Explain the significance of the 'Night of Power' for the beginning of Islam.",
+"ms": "Revelation of the Qur'an (AO1) and why that matters: Allah's will open to all humanity and the start of the faith (AO2); better than a thousand months; Jibrail's role.",
+"r": [
+[
+4,
+"Very good description of the night (strong AO1) but thin on its significance; two AO2 points at the end were credited. Developing them, e.g. the Prophet understood his mission began here, and the Qur'an is the uncorrupted word of Allah, would reach Level 3."
+],
+[
+6,
+"Kept to the question's demand: revelation gave insight into Allah and lasting guidance, and the night marks the beginning of Islam, which then grew into a great religion."
+]
+]
+},
+{
+"q": "1(d)",
+"t": "1.2",
+"m": 12,
+"x": "'The Qur'an contains all the teachings Muslims need to live good lives.' Assess this statement.",
+"ms": "Qur'an as the word of Allah revealed on the Night of Power (97:1-5); guidance for life; other view: the Sunnah explains what the Qur'an does not detail.",
+"r": [
+[
+4,
+"Showed why the Qur'an guides many parts of life (AO2) but weighed nothing against the statement and used the passage very little. Missing: the Sunnah explains the Qur'an; scholars interpret it for new issues."
+],
+[
+10,
+"Used the passage, argued for the statement, then gave another view in the last paragraph: the Sunnah details prayer and Zakah, with the Prophet's saying about leaving the Qur'an and his example."
+]
+]
+},
+{
+"q": "2(d)",
+"t": "1.5",
+"m": 12,
+"x": "Assess the view that Muslims must follow the Sunnah to gain the approval of Allah.",
+"ms": "The Sunnah as the second authority; 33:36 binds believers to what Allah and His Messenger decide; another view: applying some of the Sunnah in modern life needs scholars' interpretation.",
+"r": [
+[
+8,
+"Good, developed understanding of the Prophet as role model (best fit Level 2) but no explicit use of 33:36 and no other perspective."
+],
+[
+10,
+"Linked the passage to the Prophet's example and quoted it; developed the ideas; gave a brief other view (the Sunnah lives out the Qur'an rather than adding a new revelation). Developing that view would have scored higher."
+]
+]
+},
+{
+"q": "3(b)",
+"t": "2.4",
+"m": 3,
+"x": "Describe what the Qur'an teaches about al-Qadr (predestination).",
+"ms": "Allah's plan for all creation and His control, developed; and human free will and choices.",
+"r": [
+[
+2,
+"A correct teaching (what Allah orders happens) plus one development (good and bad events). One more developed sentence, e.g. submission to Allah's will, was needed."
+],
+[
+3,
+"Teaching plus two developments: be patient in difficulty, and everything is in Allah's hands."
+]
+]
+},
+{
+"q": "4(c)",
+"t": "2.2",
+"m": 6,
+"x": "Explain why prophets are central to Islamic belief.",
+"ms": "One message from Adam to Muhammad; prophets are human, not divine; Muhammad as the final example.",
+"r": [
+[
+3,
+"A series of valid reasons, mostly undeveloped (Level 2). E.g. 'without prophets our knowledge would be wrong' needed developing with the Qur'an as the final revelation."
+],
+[
+5,
+"All reasons valid and developed (Tawhid taught to different peoples and times). Full marks needed one reason developed further, e.g. Musa and the law."
+]
+]
+},
+{
+"q": "5(c)",
+"t": "3.5",
+"m": 6,
+"x": "Explain why performing Hajj is important for many Muslims.",
+"ms": "Fifth pillar and the Prophet's example; devotion and closeness to Allah; sins forgiven and the title Hajji.",
+"r": [
+[
+3,
+"Several simple reasons (pillar, du'a accepted, sins forgiven) with no development: bottom of Level 2."
+],
+[
+5,
+"Several developed reasons (like a newborn baby; thankful and aware of those with less), but some reasons only stated and one repeated."
+]
+]
+},
+{
+"q": "5(d)",
+"t": "3.2",
+"m": 12,
+"x": "'All Muslims must attend the mosque for Friday (Jummah) prayer.' Assess this statement.",
+"ms": "Importance of Jumu'ah and 62:9-11 (leave trade, then seek Allah's bounty); other view: work or family duties can prevent attendance.",
+"r": [
+[
+8,
+"Good insight and good use of the passage, but no other perspective (illness, a working Friday), so kept in Level 2."
+],
+[
+10,
+"No clear other view, but excellent understanding and use of the passage's balance put it in Level 3 by best fit; the missing view kept it out of the top two marks."
+]
+]
+},
+{
+"q": "6(c)",
+"t": "3.4",
+"m": 6,
+"x": "Explain why giving Zakah is important for Muslims.",
+"ms": "Third pillar and submission to Allah; care for the poor and a just society; purification and blessing of wealth.",
+"r": [
+[
+3,
+"Developed reasons (bond between Muslims, removing envy) but some only simply developed: Level 2."
+],
+[
+6,
+"Went beyond 'helps the needy' to purification of the heart from greed, with a Qur'anic reference that wealth is multiplied, all fully developed."
+]
+]
+},
+{
+"q": "6(d)",
+"t": "3.3",
+"m": 12,
+"x": "'To live a good life every Muslim should fast.' Assess this statement.",
+"ms": "Sawm as commanded (2:183-185) and its spiritual value; other view: exemptions, fidyah, other duties also make a good life.",
+"r": [
+[
+5,
+"Good reasons (avoiding wrong, commanded by Allah, good for health) but little development, no use of the passage and no other view: low Level 2."
+],
+[
+9,
+"Placed fasting alongside Salah and Zakah as parts of a good life: an alternative view that widens the statement rather than denying it."
+]
+]
+}
+]
+}
