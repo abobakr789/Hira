@@ -5654,6 +5654,74 @@ a .hi-kitab{vertical-align:middle}
 }
 
 
+.kh{position:relative;padding:26px 0 56px;font-size:1.06rem}
+.kh h1,.kh h2{font-family:var(--font-brand);color:var(--hira);margin:0}
+.kh-hi{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.kh-hi h1{font-size:clamp(1.9rem,3.4vw,2.4rem)}
+.kh-pts{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:6px;background:var(--dawn-soft);color:#03262B;text-decoration:none;font-weight:600}
+.kh-pts svg{width:24px;height:24px}
+.kh-week{display:flex;gap:6px;list-style:none;margin:0;margin-inline-start:auto;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#FFFEFA}
+.kh-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.kh-lesson{display:flex;gap:22px;align-items:center;padding:24px 26px;background:#FFFEFA;border:1px solid var(--line);border-inline-start:4px solid #E3C98E;border-radius:4px;color:var(--ink);text-decoration:none}
+.kh-lesson img{width:168px;height:168px;flex:none;border-radius:12px;object-fit:cover}
+.kh-lesson h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--ink);margin:4px 0 12px;line-height:1.2}
+.kh-tag{font-size:1rem;font-weight:600;color:#0B7A75}
+.kh-steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0 0 14px;padding:0}
+.kh-steps li{padding:8px 14px;border-radius:12px;border:1px solid var(--line);font-weight:600}
+.kh-steps li:nth-child(1){color:var(--hira)} .kh-steps li:nth-child(2){color:#0B6F78} .kh-steps li:nth-child(3){color:#7E5E16}
+.kh-go{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 28px;border-radius:10px;background:var(--hira);color:#fff;font-size:1.3rem;font-weight:700;text-decoration:none}
+.kh-lesson:hover .kh-go{background:var(--hira-deep)}
+.kh-wait{background:var(--stone)}
+.kh-wait p{margin:0 0 12px}
+.kh-tasks{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.kh-tasks h2{font-size:1.4rem}
+.kh-task{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;min-height:64px;padding:10px 14px;border-radius:12px;background:var(--stone);color:var(--ink);text-decoration:none}
+.kh-task b{font-size:1.1rem} .kh-task small{grid-row:2;color:var(--muted);font-size:1rem} .kh-task span{grid-row:1/3;grid-column:2;font-size:1.2rem}
+.kh-task.hot{background:#FEF1DE}
+.kh-none{margin:0;color:#1E7A46;font-weight:600}
+.kh-h{font-size:1.5rem;margin:30px 0 14px!important}
+.kh-subj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kh-s{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border:1px solid var(--line);border-top:4px solid var(--sc,#0B7A75);border-radius:12px;color:var(--ink);text-decoration:none;text-align:center}
+.kh-s img{width:100px;height:100px;border-radius:50%;object-fit:cover}
+.kh-s b{font-size:1.15rem} .kh-s small{color:var(--muted);font-size:1rem}
+.kh-s.s-islamic{--sc:#0B7A75} .kh-s.s-arabic{--sc:#C2452A} .kh-s.s-social{--sc:#1E6BC2} .kh-s.s-sanaa{--sc:#A8731F}
+.kh-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.kh-more a{display:flex;flex-direction:column;gap:2px;padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.kh-more b{font-size:1.2rem} .kh-more small{font-size:1rem;color:#3C4757}
+.kh-more .m-lib{background:#FDEBE5} .kh-more .m-rev{background:#E5F0FC} .kh-more .m-game{background:#EFE9FC}
+.kh-buddy{margin-top:auto;align-self:flex-end;height:150px;width:auto;pointer-events:none}
+@media (max-width:860px){.kh-buddy{display:none}}
+@media (max-width:860px){.kh-top{grid-template-columns:1fr}.kh-lesson{flex-direction:column;align-items:flex-start}.kh-lesson img{width:120px;height:120px}.kh-subj{grid-template-columns:1fr 1fr}.kh-more{grid-template-columns:1fr}.kh-week{margin-inline-start:0}}
+[data-theme="dark"] .kh-lesson,[data-theme="dark"] .kh-week{background:var(--paper)}
+@media (prefers-color-scheme:dark){.kh-lesson,.kh-week{background:var(--paper)}.kh-more .m-lib,.kh-more .m-rev,.kh-more .m-game,.kh-task.hot{background:var(--stone)}}
+html.kh-mode #main > :not(.kh){display:none!important}
+html.kh-mode #pgBack{display:none!important}
+
+.nav-more-menu .nm-h{padding:10px 12px 4px;font-size:.78rem;font-weight:600;color:var(--muted);border-top:1px solid var(--line);margin-top:4px}
+.nav-more-menu .nm-h:first-child{border-top:0;margin-top:0}
+.nav-more-menu .rd-hide{display:none!important}
+
+.ls-all{display:none}
+html.rd .ls-all{display:block;margin:18px 0 0;font-size:.95rem;color:var(--muted)}
+html.rd .ls-steps .ls-c{display:none!important}
+html.rd .ls-step{flex-wrap:wrap;padding-bottom:12px}
+html.rd .ls-step .ls-t small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block;-webkit-line-clamp:unset!important;line-height:1.55}
+html.rd .ls-step::after{content:attr(data-lsw);flex:1 1 100%;font-size:.82rem;color:var(--muted);padding-top:22px;
+  background:linear-gradient(to left,currentColor 0 var(--lsp,0%),var(--stone-2) var(--lsp,0%) 100%) top/100% 5px no-repeat;background-clip:padding-box}
+html.rd .ls-step.ls-learn::after{color:var(--hira)} html.rd .ls-step.ls-practice::after{color:#0B6F78} html.rd .ls-step.ls-check::after{color:#7E5E16} html.rd .ls-step.ls-staff::after{color:#5B6676}
+html.rd .ls-step:not([data-lsw])::after{display:none}
+html.rd .ls-step .ls-t{flex:1 1 0;min-width:0}
+html.rd .ls-step .ls-n{flex:none}
+
+.ls-lamp{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.ls-lamp>b{display:block;margin-bottom:10px}
+.ls-lamp-o{display:flex;gap:10px;flex-wrap:wrap}
+.ls-lamp-o button{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.ls-lamp-o button[aria-checked="true"]{border-color:#0A7E86;background:#E8F6F6;font-weight:700}
+.ls-lamp-o button span{display:flex;gap:2px}
+.ls-lamp small{display:block;margin-top:8px;color:var(--muted)}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -6942,6 +7010,21 @@ html.v2 .v2-trk-c i { font-style: normal; font-family: var(--v2-func); font-size
   html.v2.v2-subj .page-head .seg { gap: 2px; }
 }
 html.v2 .v2-trk-h span { display: block; margin-top: 2px; }
+
+html.rd .rd-tlay { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+html.rd .rd-tside { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 8px; }
+html.rd .rd-tsh { font-size: .8rem; color: var(--muted); margin: 6px 4px 0; font-weight: 600; }
+html.rd .rd-tside .v2-cls { flex-direction: column; width: auto; margin: 0; }
+html.rd .rd-tside .v2-cls .chip { text-align: start; white-space: normal; }
+html.rd .rd-tside .v2-flow { grid-template-columns: 1fr; gap: 8px; margin: 0; }
+html.rd .rd-tside .v2-flow > section { padding: 8px 10px; }
+html.rd .rd-tbody > .v2-today { margin-top: 0; }
+html.rd .rd-tnow { display: flex; gap: 14px; align-items: center; margin-top: 6px; }
+html.rd .rd-tnow a { color: inherit; font-family: var(--font-brand); font-size: 1.3rem; display: block; text-decoration: none; }
+html.rd .rd-tnow small { display: block; opacity: .85; margin-top: 4px; }
+html.rd .rd-thook { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; flex: none; background: rgba(255,255,255,.1); }
+@media (max-width: 900px) { html.rd .rd-tlay { grid-template-columns: 1fr; } html.rd .rd-tside { position: static; } html.rd .rd-tside .v2-cls { flex-direction: row; overflow-x: auto; } html.rd .rd-tside .v2-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { html.rd .rd-tlay { display: flex; flex-direction: column; gap: 10px; } html.rd .rd-tside { display: contents; } html.rd .rd-tside > :nth-child(-n+2) { order: -1; } html.rd .rd-tside > :nth-child(n+3) { order: 1; } }
 
 </style>
 </head>
@@ -12867,7 +12950,7 @@ d.head.appendChild(s)}catch(e){}}
 waitDeep()})
 setTimeout(()=>{try{fr.focus()}catch(e){}},300)}document.addEventListener("click",e=>{const b=e.target.closest(".ie-deck-open")
 if(b)openIeDeck(b.dataset.src,b.dataset.vid)})
-const JOURNEYS=new Set([...Array.from({length:16},(_,i)=>"AR-Y1-N-T3-L"+String(i+1).padStart(2,"0")),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y3-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",17],["T3",17]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...Array.from({length:12},(_,i)=>"Y1-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y1-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y1-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y2-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y3-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y4-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y5-N-T1-L"+String(i+3).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 08 09 11 12".split(" ").map(n=>"Y6-N-T1-L"+n),...Array.from({length:10},(_,i)=>"Y6-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y6-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y7-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y7-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y7-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y8-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 09 10".split(" ").map(n=>"Y9-N-T1-L"+n),...Array.from({length:11},(_,i)=>"Y9-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y9-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y10-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y11-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-NN-T2-L"+String(i+1).padStart(2,"0")),"Y5-N-T1-L02","Y9-N-T1-L08","Y5-N-T1-L01","Y6-N-T1-L10",...[["T1",25],["T2",28],["T3",20]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y7-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y8-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "),..."AR-Y9-N-T1-L01 AR-Y9-N-T1-L02 AR-Y9-N-T1-L03 AR-Y9-N-T1-L04 AR-Y9-N-T1-L05 AR-Y9-N-T1-L06 AR-Y9-N-T1-L07 AR-Y9-N-T1-L08 AR-Y9-N-T1-L09 AR-Y9-N-T1-L13 AR-Y9-N-T1-L14 AR-Y9-N-T1-L15 AR-Y9-N-T1-L16 AR-Y9-N-T1-L17 AR-Y9-N-T1-L18 AR-Y9-N-T1-L19 AR-Y9-N-T1-L20 AR-Y9-N-T1-L21 AR-Y9-N-T2-L01 AR-Y9-N-T2-L02 AR-Y9-N-T2-L03 AR-Y9-N-T2-L04 AR-Y9-N-T2-L05 AR-Y9-N-T2-L06 AR-Y9-N-T2-L07 AR-Y9-N-T2-L08 AR-Y9-N-T2-L09 AR-Y9-N-T2-L13 AR-Y9-N-T2-L14 AR-Y9-N-T2-L15 AR-Y9-N-T2-L16 AR-Y9-N-T2-L17 AR-Y9-N-T2-L18 AR-Y9-N-T2-L19 AR-Y9-N-T2-L20 AR-Y9-N-T2-L21 AR-Y9-N-T2-L22 AR-Y9-N-T2-L23 AR-Y9-N-T3-L01 AR-Y9-N-T3-L02 AR-Y9-N-T3-L04 AR-Y9-N-T3-L05 AR-Y9-N-T3-L06 AR-Y9-N-T3-L07 AR-Y9-N-T3-L08 AR-Y9-N-T3-L09 AR-Y9-N-T3-L10 AR-Y9-N-T3-L11 AR-Y9-N-T3-L12 AR-Y9-N-T3-L13 AR-Y9-N-T3-L14 AR-Y9-N-T3-L15 AR-Y9-N-T3-L16 AR-Y9-N-T3-L17".split(" "),..."AR-Y10-N-T1-L01 AR-Y10-N-T1-L02 AR-Y10-N-T1-L03 AR-Y10-N-T1-L04 AR-Y10-N-T1-L05 AR-Y10-N-T1-L06 AR-Y10-N-T1-L07 AR-Y10-N-T1-L08 AR-Y10-N-T1-L09 AR-Y10-N-T1-L10 AR-Y10-N-T1-L13 AR-Y10-N-T1-L14 AR-Y10-N-T1-L15 AR-Y10-N-T1-L16 AR-Y10-N-T1-L17 AR-Y10-N-T1-L18 AR-Y10-N-T1-L19".split(" "),..."AR-Y10-N-T2-L01 AR-Y10-N-T2-L02 AR-Y10-N-T2-L03 AR-Y10-N-T2-L04 AR-Y10-N-T2-L05 AR-Y10-N-T2-L06 AR-Y10-N-T2-L07 AR-Y10-N-T2-L08 AR-Y10-N-T2-L09 AR-Y10-N-T2-L10 AR-Y10-N-T2-L13 AR-Y10-N-T2-L14 AR-Y10-N-T2-L15 AR-Y10-N-T2-L16 AR-Y10-N-T2-L17 AR-Y10-N-T2-L18 AR-Y10-N-T2-L19 AR-Y10-N-T2-L20 AR-Y10-N-T2-L21".split(" "),..."AR-Y10-N-T3-L01 AR-Y10-N-T3-L02 AR-Y10-N-T3-L03 AR-Y10-N-T3-L04 AR-Y10-N-T3-L05 AR-Y10-N-T3-L06 AR-Y10-N-T3-L07 AR-Y10-N-T3-L08 AR-Y10-N-T3-L09 AR-Y10-N-T3-L11 AR-Y10-N-T3-L12 AR-Y10-N-T3-L13 AR-Y10-N-T3-L14 AR-Y10-N-T3-L15".split(" "),..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")])
+const JOURNEYS=new Set([...Array.from({length:16},(_,i)=>"AR-Y1-N-T3-L"+String(i+1).padStart(2,"0")),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y3-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",17],["T3",17]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...Array.from({length:12},(_,i)=>"Y1-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y1-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y1-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y2-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y3-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y4-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y5-N-T1-L"+String(i+3).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 08 09 11 12".split(" ").map(n=>"Y6-N-T1-L"+n),...Array.from({length:10},(_,i)=>"Y6-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y6-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y7-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y7-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y7-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y8-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 09 10".split(" ").map(n=>"Y9-N-T1-L"+n),...Array.from({length:11},(_,i)=>"Y9-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y9-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y10-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y11-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-NN-T3-L"+String(i+1).padStart(2,"0")),"Y5-N-T1-L02","Y9-N-T1-L08","Y5-N-T1-L01","Y6-N-T1-L10",...[["T1",25],["T2",28],["T3",20]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y7-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y8-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "),..."AR-Y9-N-T1-L01 AR-Y9-N-T1-L02 AR-Y9-N-T1-L03 AR-Y9-N-T1-L04 AR-Y9-N-T1-L05 AR-Y9-N-T1-L06 AR-Y9-N-T1-L07 AR-Y9-N-T1-L08 AR-Y9-N-T1-L09 AR-Y9-N-T1-L13 AR-Y9-N-T1-L14 AR-Y9-N-T1-L15 AR-Y9-N-T1-L16 AR-Y9-N-T1-L17 AR-Y9-N-T1-L18 AR-Y9-N-T1-L19 AR-Y9-N-T1-L20 AR-Y9-N-T1-L21 AR-Y9-N-T2-L01 AR-Y9-N-T2-L02 AR-Y9-N-T2-L03 AR-Y9-N-T2-L04 AR-Y9-N-T2-L05 AR-Y9-N-T2-L06 AR-Y9-N-T2-L07 AR-Y9-N-T2-L08 AR-Y9-N-T2-L09 AR-Y9-N-T2-L13 AR-Y9-N-T2-L14 AR-Y9-N-T2-L15 AR-Y9-N-T2-L16 AR-Y9-N-T2-L17 AR-Y9-N-T2-L18 AR-Y9-N-T2-L19 AR-Y9-N-T2-L20 AR-Y9-N-T2-L21 AR-Y9-N-T2-L22 AR-Y9-N-T2-L23 AR-Y9-N-T3-L01 AR-Y9-N-T3-L02 AR-Y9-N-T3-L04 AR-Y9-N-T3-L05 AR-Y9-N-T3-L06 AR-Y9-N-T3-L07 AR-Y9-N-T3-L08 AR-Y9-N-T3-L09 AR-Y9-N-T3-L10 AR-Y9-N-T3-L11 AR-Y9-N-T3-L12 AR-Y9-N-T3-L13 AR-Y9-N-T3-L14 AR-Y9-N-T3-L15 AR-Y9-N-T3-L16 AR-Y9-N-T3-L17".split(" "),..."AR-Y10-N-T1-L01 AR-Y10-N-T1-L02 AR-Y10-N-T1-L03 AR-Y10-N-T1-L04 AR-Y10-N-T1-L05 AR-Y10-N-T1-L06 AR-Y10-N-T1-L07 AR-Y10-N-T1-L08 AR-Y10-N-T1-L09 AR-Y10-N-T1-L10 AR-Y10-N-T1-L13 AR-Y10-N-T1-L14 AR-Y10-N-T1-L15 AR-Y10-N-T1-L16 AR-Y10-N-T1-L17 AR-Y10-N-T1-L18 AR-Y10-N-T1-L19".split(" "),..."AR-Y10-N-T2-L01 AR-Y10-N-T2-L02 AR-Y10-N-T2-L03 AR-Y10-N-T2-L04 AR-Y10-N-T2-L05 AR-Y10-N-T2-L06 AR-Y10-N-T2-L07 AR-Y10-N-T2-L08 AR-Y10-N-T2-L09 AR-Y10-N-T2-L10 AR-Y10-N-T2-L13 AR-Y10-N-T2-L14 AR-Y10-N-T2-L15 AR-Y10-N-T2-L16 AR-Y10-N-T2-L17 AR-Y10-N-T2-L18 AR-Y10-N-T2-L19 AR-Y10-N-T2-L20 AR-Y10-N-T2-L21".split(" "),..."AR-Y10-N-T3-L01 AR-Y10-N-T3-L02 AR-Y10-N-T3-L03 AR-Y10-N-T3-L04 AR-Y10-N-T3-L05 AR-Y10-N-T3-L06 AR-Y10-N-T3-L07 AR-Y10-N-T3-L08 AR-Y10-N-T3-L09 AR-Y10-N-T3-L11 AR-Y10-N-T3-L12 AR-Y10-N-T3-L13 AR-Y10-N-T3-L14 AR-Y10-N-T3-L15".split(" "),..."AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24","AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")])
 const MAPJ_UNIT={"SS-Y4-T1-L01":"g4ll","SS-Y4-T1-L04":"g4loc","SS-Y4-T1-L07":"g4mtn","SS-Y4-T1-L08":"g4plain","SS-Y4-T1-L10":"g4isl","SS-Y4-T1-L13":"g4clim","SS-Y4-T3-L07":"g4proj","SS-Y5-T1-L04":"dm5","SS-Y5-T2-L01":"gcc5","SS-Y5-T2-L04":"g5zayed","SS-Y5-T2-L05":"g5res","SS-Y5-T2-L06":"g5energy","SS-Y5-T3-L02":"g5astro","SS-Y5-T3-L03":"g5plant","SS-Y5-T3-L04":"g5ships","SS-Y5-T3-L06":"g5cities","SS-Y6-T1-L02":"g6rev","SS-Y6-T1-L03":"g6fig","SS-Y6-T1-L04":"g6citiz","SS-Y6-T1-L06":"g6shuhada","SS-Y6-T1-L09":"g6field","SS-Y6-T2-L01":"g6asia","SS-Y6-T2-L02":"g6india","SS-Y6-T2-L03":"g6china","SS-Y6-T2-L04":"g6korea","SS-Y6-T2-L05":"g6zayed2","SS-Y6-T2-L07":"g6school","SS-Y6-T3-L01":"g6plants","SS-Y6-T3-L02":"g6japan","SS-Y6-T3-L03":"g6africa","SS-Y6-T3-L04":"g6horn","SS-Y6-T3-L05":"g6desert","SS-Y6-T3-L06":"g6greece","SS-Y6-T3-L07":"g6orient","SS-Y7-T1-L01":"g7loc","SS-Y7-T1-L02":"g7terrain","SS-Y7-T1-L04":"g7pop","SS-Y7-T1-L05":"g7econ","SS-Y7-T1-L06":"g7money","AR-Y3-N-T3-L04":"g3bread","AR-Y5-N-T1-L02":"g5arsp"}
 const mapJourneyHref=(subject,grade,code)=>{if(MAPJ_UNIT[code])return"resources/ss/map-journey.html?u="+MAPJ_UNIT[code]
 if(subject==="social"&&grade>=1&&grade<=7&&/^SS-Y\d+-T\d-L\d+$/.test(code||""))return"resources/ss/map-journey.html?g="+grade
@@ -16349,7 +16432,7 @@ if(trialOnly){const TL={group:["العمل الجماعي","Group work"],prog:["
 TABS.forEach(t=>{if(TL[t[0]])t[2]=trialBox(TL[t[0]])})}h(`\n    <section class="page-head"><div class="wrap">\n      <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(axisName)}</span>`}\n        <span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>\n        ${l.book_pages?`<span class="pill">${esc(bookRef(l.book_pages,nn))}</span>`:""}\n        <span class="pill">${TRACK_SHORT[u.track]}</span>\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
-return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify",staff:"guide"}[st[0]],{size:36}):""}${st[0]==="staff"?"":`<i class="ls-k">${i+1}</i>`}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).slice(0,3).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
+return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify",staff:"guide"}[st[0]],{size:36}):""}${st[0]==="staff"?"":`<i class="ls-k">${i+1}</i>`}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
 const m=d&&!isNaN(d)?d.toLocaleDateString(nnEn?"en-GB":"ar-AE-u-nu-latn",{month:"long",year:"numeric"}):""
 return nnEn?`Reviewed by the Hiraa team${m?" · "+m:""}`:`راجعه فريق حراء${m?" · "+m:""}`})()}</p>`)
 const panel=document.getElementById("panel")
@@ -16484,11 +16567,44 @@ if(state.session&&isStudent()&&!lockedForMe&&document.getElementById("tab-recite
 const lsPaint=()=>{document.querySelectorAll(".lesson-tab").forEach(b=>b.classList.toggle("ls-done",lsIsDone(b.dataset.k)))
 document.querySelectorAll(".ls-c").forEach(c=>{const all=[...document.querySelectorAll(`.lesson-tab[data-g="${c.dataset.g}"]`)],n=all.filter(b=>lsIsDone(b.dataset.k)).length
 c.textContent=n&&n===all.length?"✓":n?`${n}/${all.length}`:""
-c.classList.toggle("full",n>0&&n===all.length)})}
+c.classList.toggle("full",n>0&&n===all.length)
+const st=c.closest(".ls-step")
+if(st){st.style.setProperty("--lsp",all.length?Math.round(n/all.length*100)+"%":"0%")
+st.dataset.lsw=nnEn?`${n} of ${all.length}`:`${n} من ${all.length}`}})
+const tabs=[...document.querySelectorAll(".lesson-tab")].filter(b=>b.dataset.g!=="staff"),dn=tabs.filter(b=>lsIsDone(b.dataset.k)).length
+let ln=document.getElementById("lsAll")
+const nav=document.querySelector(".ls-steps")
+if(!ln&&nav){ln=document.createElement("p")
+ln.id="lsAll"
+ln.className="ls-all"
+nav.before(ln)}if(ln)ln.textContent=nnEn?`You have done ${dn} of ${tabs.length} in this lesson`:`أنجزت ${dn} من ${tabs.length} في هذا الدرس`}
+let lampLv=null,lampAsked=false
+const lsLamp=g=>{const box0=document.getElementById("lsLamp")
+if(box0)box0.remove()
+if(g!=="check"||!rdOn()||!state.session||!isStudent()||lockedForMe)return
+const opts=[[3,nnEn?"Yes, I can":"نعم، أستطيع"],[2,nnEn?"Partly":"إلى حدٍّ ما"],[1,nnEn?"I need help":"أحتاج مساعدة"]]
+const box=document.createElement("div")
+box.id="lsLamp"
+box.className="ls-lamp"
+const paint=()=>{box.innerHTML=`<b>${nnEn?"After this lesson: can I explain it to a classmate?":"بعد هذا الدرس: هل أستطيع أن أشرحه لزميلي؟"}</b><div class="ls-lamp-o" role="radiogroup">${opts.map(([v,t])=>`<button type="button" role="radio" aria-checked="${lampLv===v}" data-lv="${v}"><span>${[1,2,3].map(i=>KH_LAMP(i<=v)).join("")}</span>${t}</button>`).join("")}</div>${lampLv?`<small>${lampLv===1?nnEn?"Your teacher will see this and help you.":"سيرى معلمك اختيارك ويساعدك.":nnEn?"Saved. You can change it any time.":"حُفظ اختيارك، ويمكنك تغييره متى شئت."}</small>`:""}`}
+paint();(document.querySelector(".lesson-tabs")||document.querySelector(".ls-steps")).after(box)
+box.addEventListener("click",async e=>{const b=e.target.closest("[data-lv]")
+if(!b)return
+const v=+b.dataset.lv,was=lampLv
+lampLv=v
+paint()
+const{error}=await sb.rpc("set_self_check",{p_lesson:l.id,p_level:v})
+if(error){lampLv=was
+paint()
+toast(nnEn?"Couldn't save. Try again.":"تعذّر الحفظ. حاول مرة أخرى.")}})
+if(!lampAsked){lampAsked=true
+sb.from("lesson_self_checks").select("level").eq("student_id",state.session.user.id).eq("lesson_id",l.id).maybeSingle().then(({data})=>{if(data&&data.level){lampLv=data.level
+if(document.getElementById("lsLamp"))paint()}},()=>{})}}
 const lsStep=g=>{document.querySelectorAll(".ls-step").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===g)))
 document.querySelectorAll(".lesson-tab").forEach(b=>{b.hidden=b.dataset.g!==g})
 const old=document.getElementById("lsHint")
 if(old)old.remove()
+lsLamp(g)
 if(g==="check"&&!isStaff()&&document.querySelector('.lesson-tab[data-g="practice"]')&&![...lsSeen].some(k=>lsGroupOf(k)==="practice")){const hn=document.createElement("div")
 hn.id="lsHint"
 hn.className="ls-hint"
@@ -17096,7 +17212,35 @@ const r=await sb.auth.signInWithPassword({email:studentEmail(u,c),password:pw,op
 if(r.error){h('<div class="wrap loading">بطاقة الدخول غير صالحة. اطلب من معلمك بطاقة جديدة.</div>')
 return}history.replaceState(null,"","#/my")
 await loadProfile()
-route()}async function pageMy(){setNav("")
+route()}function kidsOn(cls){try{if(/[?&]kids=1/.test(location.hash))localStorage.setItem("hira-kids","1")
+if(/[?&]kids=0/.test(location.hash))localStorage.removeItem("hira-kids")}catch(e){}let on=rdOn()
+try{on=on||localStorage.getItem("hira-kids")==="1"}catch(e){}const g=cls.length?Math.min(...cls.map(c=>+c.year_group||99)):99
+return on&&g<=3&&cls.every(c=>c.track!=="non_native")&&LANG!=="en"}const KH_LAMP=lit=>`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${lit?"#0A7E86":"#A9B2B8"}" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="3.5" r="1.2"/><path d="M8.5 7.5h7M9 7.5l-1 11h8l-1-11"/>${lit?'<path d="M12 9.5c2.4 2.2 2.4 4.6 0 7-2.4-2.4-2.4-4.8 0-7z" fill="#0FA4AF"/>':""}</svg>`
+async function kidsHome(p,cls,todayBy,testsBy){const root=document.documentElement
+root.classList.add("kh-mode")
+const off=()=>{if(!/^#\/my(\?|$)/.test(location.hash)){root.classList.remove("kh-mode")
+window.removeEventListener("hashchange",off)}}
+window.addEventListener("hashchange",off)
+const me=state.session.user.id
+const first=esc((p.full_name_ar||"").trim().split(/\s+/)[0]||"")
+const girl=p.gender==="F"||p.gender==="f"
+const ORDER=["islamic","arabic","social","sanaa"]
+const C=cls.slice().sort((a,b)=>ORDER.indexOf(SUBJECT_BY_ID[a.subject_id])-ORDER.indexOf(SUBJECT_BY_ID[b.subject_id]))
+const today=C.map(c=>todayBy[c.id]&&Object.assign({},todayBy[c.id],{c})).filter(Boolean).sort((a,b)=>(a.seen?1:0)-(b.seen?1:0))[0]
+const[st0,asg0,rv]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}).then(r=>r.data).catch(()=>null),C.length?sb.from("assignments").select("id, title_ar, due_at, class_id, teacher_id").in("class_id",C.map(c=>c.id)).order("due_at",{ascending:true}).then(r=>r.data||[]).catch(()=>[]):Promise.resolve([]),rvCounts().catch(()=>null),hookIxP])
+const st=st0||{total:0,streak:0}
+const prog=asg0.length?await hwProgress(asg0,[me]).catch(()=>({})):{}
+const hw=asg0.filter(a=>!(prog[a.id+"|"+me]||{}).done).slice(0,3)
+const tests=C.flatMap(c=>(testsBy[c.id]||[]).filter(t=>!t.done).map(t=>Object.assign({},t,{c}))).slice(0,1)
+const subjName=c=>SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name
+const hook=today&&HOOK_IX[today.code]?"art/hook/"+HOOK_IX[today.code]:today?`art/subjects/${SUBJECT_BY_ID[today.c.subject_id]}.webp`:""
+const lit=Math.min(+st.streak||0,5)
+const lamps=Array.from({length:5},(_,i)=>`<li>${KH_LAMP(i<lit)}</li>`).join("")
+const task=(href,title,sub,cls2)=>`<a class="kh-task ${cls2||""}" href="${href}"><b>${title}</b><small>${sub}</small><span aria-hidden="true">←</span></a>`
+const tasks=[...hw.map(a=>task("#/homework",esc(a.title_ar||"واجب"),"واجب · "+esc(dueTxt(a.due_at)))),...tests.map(t=>task("#/test/"+t.id,esc(tTitle(t)),"اختبار مفتوح الآن","hot"))]
+h(`<section class="kh"><div class="wrap">\n      <div class="kh-hi"><h1>أهلًا يا ${first}</h1>\n        <a class="kh-pts" href="#/achievements" title="نقاطك في «إنجازاتي»">${KH_LAMP(true)}<b>${+st.total||0}</b> نقطة</a>\n        <ol class="kh-week" aria-label="أيامي المتتالية: ${+st.streak||0}">${lamps}</ol></div>\n      <div class="kh-top">\n        ${today?`<a class="kh-lesson" href="#/lesson/${esc(today.code)}">\n          <img src="${hook}" alt="" loading="lazy">\n          <div><span class="kh-tag">درس اليوم · ${subjName(today.c)}</span>\n            <h2>${esc(today.title_ar)}</h2>\n            <ol class="kh-steps" aria-label="خطوات الدرس"><li>أتعلّم</li><li>أتدرّب</li><li>أتحقّق</li></ol>\n            <span class="kh-go">${today.seen?"أكمل درسي":"ابدأ الدرس"} <span aria-hidden="true">←</span></span></div></a>`:`<div class="kh-lesson kh-wait"><div><span class="kh-tag">درس اليوم</span><h2>لم يفتحه معلمك بعد</h2>\n            <p>يفتحه معلمك في الحصة. إلى ذلك الحين:</p><a class="kh-go" href="#/review">وِرد المراجعة ←</a></div></div>`}\n        <section class="kh-tasks" aria-label="مهامي"><h2>مهامي</h2>\n          ${tasks.length?tasks.join(""):`<p class="kh-none">لا مهام اليوم. أحسنت!</p>`}\n          <img class="kh-buddy" src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" aria-hidden="true"></section>\n      </div>\n      <h2 class="kh-h">موادي</h2>\n      <div class="kh-subj">${C.map(c=>{const k=SUBJECT_BY_ID[c.subject_id]
+const t=todayBy[c.id]
+return`<a class="kh-s s-${k}" href="#/year/${c.year_group}?subject=${k}&track=${c.track}"><img src="art/subjects/${k}.webp" alt="" loading="lazy"><b>${SUBJECTS[k].name}</b>${t?`<small>${esc(t.title_ar)}</small>`:""}</a>`}).join("")}</div>\n      <div class="kh-more">\n        <a href="#/maktaba" class="m-lib"><b>مكتبة حراء</b><small>قصص بمستواك</small></a>\n        <a href="#/review" class="m-rev"><b>وِرد المراجعة</b><small>${rv&&rv.due?`${rv.due} من دروس سابقة`:"أسئلة من دروسك السابقة"}</small></a>\n        ${today?`<a href="#/lesson/${esc(today.code)}" class="m-game"><b>ألعاب الدرس</b><small>${esc(today.title_ar)}</small></a>`:`<a href="#/achievements" class="m-game"><b>إنجازاتي</b><small>نقاطي وأوسمتي</small></a>`}\n      </div>\n    </div></section>`)}async function pageMy(){setNav("")
 if(!state.session){location.hash="#/login"
 return}try{const af=sessionStorage.getItem("hiraa.after")
 if(af){sessionStorage.removeItem("hiraa.after")
@@ -17126,7 +17270,8 @@ cls.forEach(c=>{const l=(li||[]).find(x=>x.id===pick[c.id])
 if(l)todayBy[c.id]={...l,seen:seen.has(l.id)}})}}if(cls.length){const[{data:tests},{data:mine},{data:opened}]=await Promise.all([sb.from("assessments").select("id, kind, term, year_group, subject_id, track, title_ar, title_en").in("kind",["diagnostic","post","teacher_test"]).eq("is_published",true).in("year_group",[...new Set(cls.map(c=>c.year_group))]).order("term"),sb.from("attempts").select("assessment_id, score, max_score, submitted_at").eq("student_id",state.session.user.id),sb.from("class_assessments").select("class_id, assessment_id").in("class_id",cls.map(c=>c.id))])
 const isOpen=new Set((opened||[]).map(x=>x.class_id+"|"+x.assessment_id))
 const done={};(mine||[]).forEach(a=>{if(a.submitted_at)done[a.assessment_id]=a})
-cls.forEach(c=>{testsBy[c.id]=(tests||[]).filter(t=>t.year_group===c.year_group&&t.subject_id===c.subject_id&&t.track===c.track).map(t=>({...t,done:done[t.id]})).filter(t=>t.done||isOpen.has(c.id+"|"+t.id))})}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p></div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
+cls.forEach(c=>{testsBy[c.id]=(tests||[]).filter(t=>t.year_group===c.year_group&&t.subject_id===c.subject_id&&t.track===c.track).map(t=>({...t,done:done[t.id]})).filter(t=>t.done||isOpen.has(c.id+"|"+t.id))})}if(cls.length&&kidsOn(cls)){await kidsHome(p,cls,todayBy,testsBy)
+return}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p></div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 reviewHome().catch(()=>{})
 diveHome().catch(()=>{})
 myExtras(cls).then(()=>todayStrip(cls)).then(()=>{const m=document.getElementById("main")
@@ -23959,7 +24104,7 @@ const[{data:S,error},{data:who}]=await Promise.all([sb.rpc("xp_summary",{p_stude
 if(error){h(`<div class="wrap loading">${esc(error.message)}</div>`)
 return}const en=state.myTrack==="non_native"||LANG==="en",T2=(ar,e)=>en?e:ar,L=xpLevel(S.total)
 const got=BADGES.filter(b=>b[4](S))
-h(`<section class="ach-hero"><div class="wrap"><div class="ach-top"><div class="ach-lv"><span>${T2("المستوى","Level")}</span><b>${L.lv}</b><i style="--p:${L.pct}%"></i></div>\n        <div><h1>${esc(who?who.full_name_ar:"")}</h1><p>${S.total} ${T2("نقطة","points")} · ${T2("هذا الأسبوع","this week")} +${S.week}</p><p class="muted small">${T2("المستوى التالي عند","Next level at")} ${L.nxt}</p></div>\n        <div class="ach-streak ${S.streak?"on":""}"><span>🔥</span><b>${S.streak}</b><small>${T2("أيام متتالية","day streak")}</small><em>${T2("أفضل سلسلة","Best")}: ${S.best}</em></div></div></div></section>\n      <section class="section"><div class="wrap">\n        ${!S.streak?`<p class="ach-nudge">💡 ${T2("ابدأ سلسلتك اليوم: درس واحد أو مراجعة حفظ تكفي!","Start your streak today: one lesson or one memorisation review is enough!")}</p>`:""}\n        <h2>${T2("أوسمتي","My badges")} <small class="muted">${got.length}/${BADGES.length}</small></h2>\n        <div class="ach-badges">${BADGES.map(b=>`<div class="${b[4](S)?"on":""}" title="${esc(T2(b[2],b[3]))}"><span>${b[1]}</span><small>${esc(T2(b[2],b[3]))}</small></div>`).join("")}</div>\n        ${(S.rewards||[]).length?`<h2>${T2("تكريم من معلمي","Awards from my teacher")}</h2><div class="ach-rewards">${S.rewards.map(r=>`<div><span>${esc(r.icon||"🏅")}</span><b>${esc(r.title)}</b>${r.note?`<small>${esc(r.note)}</small>`:""}<em>${fmtD(r.at)}</em></div>`).join("")}</div>`:""}\n        <h2>${T2("نشاطي","My activity")}</h2>\n        <div class="kpis">${[["lesson","📖","دروس","lessons"],["test","📝","اختبارات","tests"],["memo","🧠","مراجعات حفظ","reviews"],["review","📦","مراجعات الدروس","lesson reviews"],["live","⚡","إجابات في التحدّي","challenge answers"],["prep","🎯","اختبارات تجريبية","mock exams"]].map(([k,ic,ar,e])=>`<div><b>${ic} ${S.by_kind[k]||0}</b><span>${T2(ar,e)}</span></div>`).join("")}</div>\n        <div class="ach-links"><a href="#/duel">⚔️ ${T2("تحدَّ أصدقاءك","Challenge your friends")}</a><a href="#/league">🏆 ${T2("دوري الفصول","Class league")}</a><a href="#/prep">🎯 ${T2("استعد للامتحان","Exam prep")}</a></div>\n        <div class="bk-tools"><button class="btn btn-dawn" id="achCert">🖨️ ${T2("اطبع شهادة إنجازاتي","Print my achievement certificate")}</button>\n          ${isStaff()&&sid!==state.session.user.id?`<button class="btn btn-primary" id="achGive">🎁 ${T2("امنح وسامًا","Give an award")}</button>`:""}</div>\n        <details class="ach-how"><summary>${T2("كيف أجمع النقاط؟","How do I earn points?")}</summary><ul>\n          <li>📖 ${T2("فتح درس جديد: 5","Opening a new lesson: 5")}</li><li>📝 ${T2("إنهاء اختبار: 10 + حتى 10 حسب درجتك","Finishing a test: 10 + up to 10 for your score")}</li><li>🧠 ${T2("مراجعة حفظ: 3","A memorisation review: 3")}</li>\n          <li>⚡ ${T2("إجابة صحيحة في التحدّي: 3","Correct answer in a challenge: 3")}</li><li>🎯 ${T2("اختبار تجريبي: 10","Mock exam: 10")}</li><li>🎙️ ${T2("تسميع الاختبار المرحلي: حتى 20","Interim recitation: up to 20")}</li><li>🎁 ${T2("وسام من المعلم: 20","Teacher award: 20")}</li></ul></details>\n      </div></section>`)
+h(`<section class="ach-hero"><div class="wrap"><div class="ach-top"><div class="ach-lv"><span>${T2("المستوى","Level")}</span><b>${L.lv}</b><i style="--p:${L.pct}%"></i></div>\n        <div><h1>${esc(who?who.full_name_ar:"")}</h1><p>${S.total} ${T2("نقطة","points")} · ${T2("هذا الأسبوع","this week")} +${S.week}</p><p class="muted small">${T2("المستوى التالي عند","Next level at")} ${L.nxt}</p></div>\n        <div class="ach-streak ${S.streak?"on":""}"><span>🔥</span><b>${S.streak}</b><small>${T2("أيام متتالية","day streak")}</small><em>${T2("أفضل سلسلة","Best")}: ${S.best}</em></div></div></div></section>\n      <section class="section"><div class="wrap">\n        ${!S.streak?`<p class="ach-nudge">💡 ${T2("ابدأ سلسلتك اليوم: درس واحد أو مراجعة حفظ تكفي!","Start your streak today: one lesson or one memorisation review is enough!")}</p>`:""}\n        <h2>${T2("أوسمتي","My badges")} <small class="muted">${got.length}/${BADGES.length}</small></h2>\n        <div class="ach-badges">${BADGES.map(b=>`<div class="${b[4](S)?"on":""}" title="${esc(T2(b[2],b[3]))}"><span>${b[1]}</span><small>${esc(T2(b[2],b[3]))}</small></div>`).join("")}</div>\n        ${(S.rewards||[]).length?`<h2>${T2("تكريم من معلمي","Awards from my teacher")}</h2><div class="ach-rewards">${S.rewards.map(r=>`<div><span>${esc(r.icon||"🏅")}</span><b>${esc(r.title)}</b>${r.note?`<small>${esc(r.note)}</small>`:""}<em>${fmtD(r.at)}</em></div>`).join("")}</div>`:""}\n        <h2>${T2("نشاطي","My activity")}</h2>\n        <div class="kpis">${[["lesson","📖","دروس","lessons"],["test","📝","اختبارات","tests"],["memo","🧠","مراجعات حفظ","reviews"],["review","📦","مراجعات الدروس","lesson reviews"],["live","⚡","إجابات في التحدّي","challenge answers"],["prep","🎯","اختبارات تجريبية","mock exams"]].map(([k,ic,ar,e])=>`<div><b>${ic} ${S.by_kind[k]||0}</b><span>${T2(ar,e)}</span></div>`).join("")}</div>\n        <div class="ach-links"><a href="#/duel">⚔️ ${T2("تحدَّ أصدقاءك","Challenge your friends")}</a><a href="#/league">🏆 ${T2("دوري الفصول","Class league")}</a><a href="#/prep">🎯 ${T2("استعد للامتحان","Exam prep")}</a></div>\n        <div class="bk-tools"><button class="btn btn-dawn" id="achCert">🖨️ ${T2("اطبع شهادة إنجازاتي","Print my achievement certificate")}</button>\n          ${isStaff()&&sid!==state.session.user.id?`<button class="btn btn-primary" id="achGive">🎁 ${T2("امنح وسامًا","Give an award")}</button>`:""}</div>\n        <details class="ach-how"><summary>${T2("كيف أجمع النقاط؟","How do I earn points?")}</summary><ul>\n          <li>📖 ${T2("فتح درس جديد: 3","Opening a new lesson: 3")}</li><li>📝 ${T2("إنهاء اختبار: 5 + حتى 20 حسب درجتك","Finishing a test: 5 + up to 20 for your score")}</li><li>🧠 ${T2("مراجعة حفظ: 3","A memorisation review: 3")}</li>\n          ${rdOn()?`<li>🏮 ${T2("اختيار قنديلك بعد الدرس: 2","Choosing your lantern after a lesson: 2")}</li>`:""}<li>⚡ ${T2("إجابة صحيحة في التحدّي: 3","Correct answer in a challenge: 3")}</li><li>🎯 ${T2("اختبار تجريبي: 10","Mock exam: 10")}</li><li>🎙️ ${T2("تسميع الاختبار المرحلي: حتى 20","Interim recitation: up to 20")}</li><li>🎁 ${T2("وسام من المعلم: 20","Teacher award: 20")}</li></ul></details>\n      </div></section>`)
 document.getElementById("achCert").onclick=()=>achCertificate(who,S,got,en)
 const gv=document.getElementById("achGive")
 if(gv)gv.onclick=()=>achGive(sid,()=>pageAchievements(params))}function achGive(sid,done){const t=prompt("اسم الوسام:\n"+REWARD_PRESETS.map((r,i)=>`${i+1}. ${r[0]} ${r[1]}`).join("\n")+"\nاكتب رقمًا أو اسمًا جديدًا","1")
@@ -24537,7 +24682,7 @@ const by=k=>all.find(x=>x.dataset.nav===k)
 const role=!state.session?"visitor":isSuper()?"super":isEditor()?"editor":isSchoolAdmin()&&!state.teacherSchool?"admin":isStaff()?"teacher":isParent()?"parent":"student"
 const P0={visitor:["grades","about","pricing","live"],student:["my","prep","enrich","live"],parent:["my","ach","grades","pricing"],teacher:["teacher","grades","tests","live"],admin:["manage","teacher","tests","grades"],super:["admin","manage","teacher","grades"],editor:["admin"]}[role]
 const P=role==="teacher"&&isHodAny()?["manage"].concat(P0.filter(x=>x!=="manage")):P0
-const L={my:role==="parent"?CT("أبنائي","My children"):CT("صفحتي","My page"),grades:role==="teacher"||role==="admin"||role==="super"?CT("الدروس","Lessons"):CT("الصفوف","Grades"),about:CT("كيف نعمل","How it works"),bench:CT("المعيارية","Benchmarks"),pricing:CT("الاشتراكات","Plans")}
+const L={my:role==="parent"?CT("أبنائي","My children"):CT("صفحتي","My page"),grades:role==="teacher"||role==="admin"||role==="super"?CT("الدروس","Lessons"):CT("الصفوف","Grades"),about:CT("كيف نعمل","How it works"),bench:CT("الاختبارات التشخيصية والبعدية","Diagnostic & post-tests"),pricing:CT("الاشتراكات","Plans"),tests:CT("اختبارات فصولي","My class tests")}
 Object.keys(L).forEach(k=>{const el=by(k)
 if(el)el.textContent=L[k]})
 const pe=by("prep")
@@ -24550,7 +24695,8 @@ all.filter(x=>!P.includes(x.dataset.nav)).forEach(x=>{menu.appendChild(x)
 const ic=NIC[x.dataset.nav]
 if(ic&&!x.dataset.ic){x.dataset.ic=1
 x.textContent=ic+"  "+x.textContent}})
-more.hidden=![...menu.children].some(x=>!x.hidden)
+rdGroupMore(role,menu)
+more.hidden=![...menu.children].some(x=>!x.hidden&&!x.classList.contains("rd-hide")&&!x.classList.contains("nm-h"))
 const cb=document.querySelector(".contact-btn")
 if(cb)cb.hidden=!!state.session
 let tb=document.getElementById("tryBtn")
@@ -24569,7 +24715,27 @@ db.href="#/demo"
 db.textContent=CT("اطلب عرضًا","Request a demo")
 tb.before(db)}if(db)db.hidden=!!state.session
 if(cb&&!state.session)cb.hidden=true
-mobileMenu()}function mobileMenu(){const row=document.querySelector(".site-header .header-row")
+mobileMenu()}function rdOn(){try{const h=location.hash
+if(/[?&]rd=1/.test(h))localStorage.setItem("hira-rd","1")
+if(/[?&]rd=0/.test(h))localStorage.removeItem("hira-rd")
+return localStorage.getItem("hira-rd")==="1"}catch(e){return false}}const RD_MORE={student:[["تعلّم أكثر","Learn more",["grades","enrich","maarij"]],["أتحدّى وأشارك","Challenge",["live","comps","ach"]],["أحفظ وأتعبّد","Memorise & worship",["memo","wasabiqu"]],["الأنشطة","Activities",["eca"]]],parent:[["مع ابني","With my child",["ach","memo","wasabiqu"]],["الأنشطة","Activities",["live","enrich","comps","eca","maarij"]]],teacher:[["التدريس والتقييم","Teach & assess",["live","tests","bench","maeyar"]],["المتابعة","Follow up",["arl","ach"]],["الإثراء والأنشطة","Enrichment & activities",["enrich","comps","eca","maarij","wasabiqu"]]],visitor:[["في حراء","Inside Hiraa",["enrich","maarij"]],["المدارس والتقييم","Schools & assessment",["schools","maeyar","tools"]],["عن حراء","About Hiraa",["about","pricing"]]]}
+function rdGroupMore(role,menu){document.documentElement.classList.toggle("rd",rdOn())
+menu.querySelectorAll(".nm-h").forEach(x=>x.remove())
+menu.querySelectorAll(".rd-hide").forEach(x=>x.classList.remove("rd-hide"))
+const G=RD_MORE[role]
+if(!G||!rdOn())return
+const items=[...menu.querySelectorAll("[data-nav]")]
+const used=new Set
+G.forEach(([ar,en,keys])=>{const its=keys.map(k=>items.find(x=>x.dataset.nav===k)).filter(x=>x&&!x.hidden)
+if(!its.length)return
+const hd=document.createElement("div")
+hd.className="nm-h"
+hd.setAttribute("role","presentation")
+hd.textContent=LANG==="en"?en:ar
+menu.appendChild(hd)
+its.forEach(x=>{menu.appendChild(x)
+used.add(x)})})
+items.forEach(x=>{if(!used.has(x))x.classList.add("rd-hide")})}function mobileMenu(){const row=document.querySelector(".site-header .header-row")
 if(!row)return
 let btn=document.getElementById("mMenuBtn")
 if(!btn){btn=document.createElement("button")
@@ -24595,7 +24761,7 @@ c.querySelectorAll(".hira-word").forEach(w=>w.replaceWith(en?"Hiraa":"حراء")
 c.querySelectorAll("svg,.bi-w").forEach(x=>x.remove())
 return clean(c.textContent)}
 const cur=location.hash||"#/"
-const links=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")].filter(a=>!a.hidden&&a.getAttribute("href")).map(a=>`<a class="md-link" href="${esc(a.getAttribute("href"))}" ${cur.startsWith(a.getAttribute("href"))&&a.getAttribute("href")!=="#/"?'aria-current="page"':""}>${esc(label(a))}</a>`).join("")
+const links=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")].filter(a=>!a.hidden&&!a.classList.contains("rd-hide")&&a.getAttribute("href")).map(a=>`<a class="md-link" href="${esc(a.getAttribute("href"))}" ${cur.startsWith(a.getAttribute("href"))&&a.getAttribute("href")!=="#/"?'aria-current="page"':""}>${esc(label(a))}</a>`).join("")
 const has=id=>{const x=document.getElementById(id)
 return x&&!x.hidden&&x.offsetParent!==undefined?x:null}
 const inst=has("installBtn"),lang=has("langBtn")
@@ -29531,17 +29697,20 @@ ph.appendChild(bar)
 const cards=[...dash.querySelectorAll(".dash-card")]
 const todayTxt=cards[0]&&cards[0].querySelector("p")?cards[0].querySelector("p").textContent.trim():""
 const testsTxt=cards[1]&&cards[1].querySelector("p")?cards[1].querySelector("p").textContent.trim():""
-const big=dash.querySelector(".dash-big")
+const big=dash.querySelector("p.dash-big")
 const nStu=big?big.textContent.trim():""
 const cur=bar.querySelector('[aria-current="true"]')
 const curName=cur?cur.textContent.split("·")[0].trim():""
+const todayA=cards[0]?cards[0].querySelector("a.dash-big"):null
+const todayCode=todayA?(todayA.getAttribute("href")||"").replace("#/lesson/",""):""
+const todayTitle=todayA?todayA.textContent.trim():""
 const start=dash.querySelector("[data-today]")
 const none=`<b class="v2-none">${T2("لا بيانات بعد","No data yet")}</b>`
 const kpi=(label,val,key)=>`<div class="v2-kpi"><small>${label}</small><span data-k="${key}">${val===""||val==null?none:`<b>${esc(val)}</b>`}</span></div>`
 const nTests=/لا توجد|No /.test(testsTxt)?"0":(testsTxt.match(/\d+/)||[""])[0]
 const strip=document.createElement("div")
 strip.className="v2-today"
-strip.innerHTML=`<div class="v2-now"><div><small>${T2("درس اليوم","Today's lesson")}${curName?" · "+esc(curName):""}</small><b>${esc(todayTxt||T2("لم يُحدَّد بعد","Not set yet"))}</b></div></div>`+kpi(T2("طلاب الفصل","Students in class"),nStu,"stu")+kpi(T2("الاختبارات المفتوحة","Open tests"),nTests,"tests")+kpi(T2("ينتظر تقييمك","Awaiting your marking"),"","wait")
+strip.innerHTML=`<div class="v2-now"><div><small>${T2("درس اليوم","Today's lesson")}${curName?" · "+esc(curName):""}</small><b>${esc(todayTitle||todayTxt||T2("لم يُحدَّد بعد","Not set yet"))}</b>${todayTitle&&todayTxt?`<small>${esc(todayTxt)}</small>`:""}</div></div>`+kpi(T2("طلاب الفصل","Students in class"),nStu,"stu")+kpi(T2("الاختبارات المفتوحة","Open tests"),nTests,"tests")+kpi(T2("ينتظر تقييمك","Awaiting your marking"),"","wait")
 if(start){start.classList.remove("btn-small")
 strip.querySelector(".v2-now").appendChild(start)}let ttRow=null
 if(tt&&/لم يُضف|not added/i.test(tt.textContent)){ttRow=document.createElement("div")
@@ -29571,7 +29740,42 @@ const sec=chips.closest("section")||dash.parentElement
 const wrap=sec.querySelector(".wrap")||sec
 wrap.prepend(strip,attn,...ttRow?[ttRow]:[],flow)
 chips.remove();[...dash.querySelectorAll("a, button")].forEach(x=>flow.querySelector('[data-g="more"]').appendChild(linkify(x)))
-placeNow()}function adminPage(){if(main.querySelector(".v2-adm"))return
+placeNow()
+if(document.documentElement.classList.contains("rd"))rdTeacher(wrap,bar,strip,flow,todayA,todayCode,todayTxt)}function rdTeacher(wrap,bar,strip,flow,todayA,code,seen){if(wrap.querySelector(".rd-tlay"))return
+const lay=document.createElement("div")
+lay.className="rd-tlay"
+const side=document.createElement("aside")
+side.className="rd-tside"
+side.setAttribute("aria-label",T2("فصولي وأدواتي","My classes and tools"))
+const body=document.createElement("div")
+body.className="rd-tbody"
+side.innerHTML=`<h2 class="rd-tsh">${T2("فصولي","My classes")}</h2>`
+side.appendChild(bar)
+const th=document.createElement("h2")
+th.className="rd-tsh"
+th.textContent=T2("أدواتي","My tools")
+side.append(th,flow)
+while(wrap.firstChild)body.appendChild(wrap.firstChild)
+lay.append(side,body)
+wrap.appendChild(lay)
+const roster=typeof state==="object"&&state._roster||[]
+if(code&&roster.length)(async()=>{const{data:ls}=await sb.from("lessons").select("id").eq("code",code).maybeSingle()
+if(!ls)return
+const{data:sc}=await sb.from("lesson_self_checks").select("student_id, level").eq("lesson_id",ls.id).in("student_id",roster.map(r=>r.id))
+const help=(sc||[]).filter(x=>x.level===1).map(x=>(roster.find(r=>r.id===x.student_id)||{}).name).filter(Boolean)
+const n=(sc||[]).length,at=wrap.querySelector(".v2-attn")
+if(!at||!n)return
+const line=`<li>🏮 ${T2(`قناديل درس اليوم: اختارها ${n} من ${roster.length}`,`Today's lanterns: ${n} of ${roster.length} chose`)}${help.length?` · <b>${T2("يحتاجون مساعدة","Need help")}:</b> ${help.map(esc).join("، ")}`:""}</li>`
+let ul=at.querySelector("ul")
+if(!ul){at.querySelector("p")&&at.querySelector("p").remove()
+ul=document.createElement("ul")
+at.appendChild(ul)}ul.insertAdjacentHTML("beforeend",line)
+if(help.length)at.classList.remove("v2-calm")})().catch(()=>{})
+const now=strip.querySelector(".v2-now")
+if(now&&todayA){const head=now.firstElementChild
+const img=code&&typeof HOOK_IX==="object"&&HOOK_IX[code]?`<img class="rd-thook" src="art/hook/${esc(HOOK_IX[code])}" alt="" width="88" height="88">`:""
+head.innerHTML=`<small>${T2("درس اليوم","Today's lesson")}</small><div class="rd-tnow">${img}<div><a href="${esc(todayA.getAttribute("href"))}">${esc(todayA.textContent.trim())}</a><small>${esc(seen)}</small></div></div>`
+if(!img&&typeof hookIxP==="object"&&hookIxP.then)hookIxP.then(()=>{if(HOOK_IX[code]&&!head.querySelector(".rd-thook"))head.querySelector(".rd-tnow").insertAdjacentHTML("afterbegin",`<img class="rd-thook" src="art/hook/${esc(HOOK_IX[code])}" alt="" width="88" height="88">`)})}}function adminPage(){if(main.querySelector(".v2-adm"))return
 const tabs=main.querySelector(".page-head .term-tabs"),sec=main.querySelector("section.section .wrap")
 if(!tabs||!sec)return
 tabs.setAttribute("aria-label",T2("أقسام إدارة المدرسة","School management sections"))
