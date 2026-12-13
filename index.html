@@ -5919,6 +5919,25 @@ html.v2.v2-admin .rd-guide .guide-steps li.ok { opacity: 1; }
 .ig-ai-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ig-ai-top b{font-size:1.25rem;color:var(--hira)}.ig-ai-top small{margin-inline-start:auto;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
 
 
+.guide-done { margin: 0 0 10px; font-size: .86rem; color: var(--muted); }
+
+
+.loading.is-msg { flex-direction: column; gap: 14px; color: var(--ink); font-weight: 600; }
+.loading.is-msg::after { display: none !important; content: none !important; }
+
+
+.coord-box { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper, #fff); display: grid; gap: 8px; font-size: .92rem; }
+.coord-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.coord-p { display: flex; flex-wrap: wrap; gap: 4px; }
+.coord-p i { font-style: normal; font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--hira-soft, #e6f4f1); }
+.coord-l a { font-weight: 600; }
+.dg-form { display: grid; gap: 12px; max-width: 760px; }
+.dg-form fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.dg-form legend { font-weight: 700; padding: 0 6px; }
+.dg-form label { display: inline-flex; gap: 6px; align-items: center; }
+.dg-perm small { display: block; color: var(--muted); }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -7257,6 +7276,8 @@ html.rd .rd-tside .v2-cls { max-height: min(46vh, 460px); overflow-y: auto; over
 html.rd .rd-tside .v2-cls .chip { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.45; padding: 6px 10px !important; flex: none; }
 html.v2 .v2-cls .cls-sch { font-size: .74rem; color: var(--muted); font-weight: 700; padding: 8px 10px 2px; flex: none; }
 @media (max-width: 900px) { html.rd .rd-tside .v2-cls { max-height: none; overflow-x: auto; } html.v2 .v2-cls .cls-sch { display: none; } html.rd .rd-tside .v2-cls .chip { white-space: nowrap !important; } }
+
+@media (min-width: 1500px) { html.rd main:has(.rd-tlay) .wrap { width: min(1560px, 100% - 260px); } html.rd .rd-tlay { grid-template-columns: 280px minmax(0, 1fr); gap: 28px; } }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -9478,8 +9499,15 @@ root.querySelectorAll("p, li, td, th, h1, h2, h3, h4, label, small, span, a, but
 if([...el.children].some(c=>!INLINE.has(c.tagName)))return
 const m=(el.textContent||"").match(/[A-Za-z\u0600-\u06FF]/)
 if(m&&/[\u0600-\u06FF]/.test(m[0]))el.setAttribute("dir","rtl")})}
+const msgify=()=>{const m=main.firstElementChild
+if(!m||main.children.length!==1||!m.matches(".wrap.loading")||m.classList.contains("is-wait"))return
+if(/^(لحظة|جار|جارٍ|يُحمَّل|One moment|Loading)/i.test(m.textContent.trim())){m.classList.add("is-wait")
+return}m.classList.add("is-msg")
+m.setAttribute("role","status")
+m.insertAdjacentHTML("beforeend",`<a class="btn btn-ghost btn-small" href="#/">${typeof LANG!=="undefined"&&LANG==="en"?"Home":"الرئيسية"}</a>`)}
 const h=html=>{watchLang()
 main.innerHTML=html
+msgify()
 brandify(main)
 translateTree(main)
 flipArrows(main)
@@ -9524,10 +9552,18 @@ toast._t=setTimeout(()=>t.classList.remove("show"),hm?4200:2600)}
 const loading=()=>h(`<div class="wrap loading">${typeof LANG!=="undefined"&&LANG==="en"?"One moment":"لحظة من فضلك"}</div>`)
 const isRealSuper=()=>!!state.profile&&state.profile.role==="super_admin"
 const isEditor=()=>!!state.editorUntil&&state.editorUntil>new Date&&!(state.profile&&state.profile.role==="super_admin")
-const effRole=()=>isRealSuper()&&state.viewAs||state.profile&&state.profile.role
+const effRole=()=>{const va=isRealSuper()&&state.viewAs
+return va?va==="hod"||va==="coord"?"teacher":va:state.profile&&state.profile.role}
 const isSuper=()=>!!state.profile&&effRole()==="super_admin"
 const isSchoolAdmin=()=>!!state.profile&&["super_admin","school_admin"].includes(effRole())
-const hodSubs=()=>state.profile&&effRole()==="teacher"&&state.profile.hod_subjects||[]
+const myDeleg=()=>{const va=isRealSuper()&&state.viewAs
+if(va)return va==="coord"&&state.vaDeleg?[state.vaDeleg]:[]
+return state.myDeleg||[]}
+const delegHas=(perm,subj,grade)=>myDeleg().some(d=>(subj==null||d.subject_id===subj)&&(grade==null||(d.grades||[]).includes(grade))&&((d.perms||[]).includes("kit")||(d.perms||[]).includes(perm)))
+const realHodSubs=()=>{const va=isRealSuper()&&state.viewAs
+if(va)return va==="hod"?state.vaSubs||[1]:[]
+return state.profile&&effRole()==="teacher"&&state.profile.hod_subjects||[]}
+const hodSubs=()=>[...new Set([...realHodSubs(),...myDeleg().filter(d=>(d.perms||[]).includes("kit")).map(d=>d.subject_id)])]
 const isHodAny=()=>hodSubs().length>0
 const DEPTS=[[1,"التربية الإسلامية","Islamic Education"],[2,"اللغة العربية","Arabic Language"],[3,"الدراسات الاجتماعية","Social Studies"]]
 const deptNames=arr=>DEPTS.filter(d=>(arr||[]).includes(d[0])).map(d=>d[1]).join("، ")
@@ -13460,7 +13496,9 @@ state.hasMfa=!!(al&&al.nextLevel==="aal2")
 state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")}catch(e){}const{data:p}=await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at, gender, avatar").eq("id",state.session.user.id).maybeSingle()
 state.profile=p||null
 try{const{data:eu}=await sb.rpc("my_editor_until")
-state.editorUntil=eu?new Date(eu):null}catch(e){}if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
+state.editorUntil=eu?new Date(eu):null}catch(e){}state.myDeleg=[]
+if(p&&p.role==="teacher"){try{const{data:dg,error:de}=await sb.rpc("dept_deleg_mine")
+if(!de&&Array.isArray(dg))state.myDeleg=dg}catch(e){}}if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
 else if(p.role==="school_admin"){state.mfaDue=new Date(Math.max(+new Date(p.created_at||MFA_START),+MFA_START)+14*864e5)
 state.mfaRequired=Date.now()>=+state.mfaDue}}state.myGrades=[]
 state.myTrack=p?p.track:null
@@ -13492,7 +13530,10 @@ try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"null")}catch(e){}if(!is
 renderViewAs()
 return}state.viewAs=v.role
 if(v.role==="student"||v.role==="parent"){state.myGrades=[v.grade||7]
-state.myTrack=v.track||"native"}renderViewAs()}function setViewAs(v){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
+state.myTrack=v.track||"native"}state.vaSubs=v.role==="hod"?[v.subj||1]:null
+state.vaDeleg=v.role==="coord"?{subject_id:v.subj||1,grades:VA_STAGES[v.stage||"p1"][2],perms:v.kit?["classes","curr","tt","kit"]:["classes","curr","tt"],by:"معاينة"}:null
+renderViewAs()}const VA_STAGES={p1:["الحلقة الأولى (1–4)","Cycle 1 (1–4)",[1,2,3,4]],p2:["الحلقة الثانية (5–8)","Cycle 2 (5–8)",[5,6,7,8]],p3:["الحلقة الثالثة (9–12)","Cycle 3 (9–12)",[9,10,11,12]]}
+function setViewAs(v){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
 else sessionStorage.removeItem("hira-viewas")}catch(e){}if(!v||v.role==="super_admin"){state.viewAs=null
 state.myGrades=[]
 state.myTrack=state.profile?state.profile.track:null}applyViewAs()
@@ -13505,24 +13546,28 @@ bar.id="viewAsBar"
 document.body.appendChild(bar)}document.body.classList.add("has-va")
 let v={}
 try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"{}")||{}}catch(e){}const role=state.viewAs||"super_admin",en=LANG==="en"
-const R=[["super_admin","🛡️","الإدارة","Admin"],["teacher","🧑‍🏫","معلم","Teacher"],["student","🎒","طالب","Student"],["parent","👪","ولي أمر","Parent"]]
+const R=[["super_admin","🛡️","الإدارة","Admin"],["hod","🧭","رئيس قسم","Head of dept"],["coord","🧩","منسق","Coordinator"],["teacher","🧑‍🏫","معلم","Teacher"],["student","🎒","طالب","Student"],["parent","👪","ولي أمر","Parent"]]
 bar.className=role==="super_admin"?"va-bar":"va-bar on"
 bar.setAttribute("role","toolbar")
 bar.setAttribute("aria-label",en?"View as":"عرض الموقع كـ")
 let open=false
 try{open=sessionStorage.getItem("hira-va-open")==="1"}catch(e){}bar.classList.toggle("open",open)
 const cur=R.find(x=>x[0]===role)||R[0]
-bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
+bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
 bar.querySelector(".va-tog").onclick=()=>{const o=!bar.classList.contains("open")
 bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade||7,track:v.track||"native"})
-if(r==="teacher")location.hash="#/teacher"
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade||7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit})
+if(r==="hod")location.hash="#/dept-lead"
+else if(r==="coord")location.hash="#/teacher"
+else if(r==="teacher")location.hash="#/teacher"
 else if(r==="student")location.hash="#/my"
 else if(r==="parent")location.hash="#/my"
 else location.hash="#/admin"})
+const vs=bar.querySelector("#vaSubj"),vst=bar.querySelector("#vaStage"),vk=bar.querySelector("#vaKit")
+const upd2=()=>setViewAs({role,subj:+vs.value,stage:vst?vst.value:"p1",kit:vk?!!vk.value:false});[vs,vst,vk].forEach(x=>{if(x)x.onchange=upd2})
 const g=bar.querySelector("#vaGrade"),t=bar.querySelector("#vaTrack")
 const upd=()=>setViewAs({role,grade:+g.value,track:t.value})
 if(g)g.onchange=upd
@@ -16600,21 +16645,29 @@ const trialBox=what=>`<div class="empty locked-box access-box">${lockIcon}<stron
 const summary=acc==="ok"?(await sb.from("lesson_summaries").select("content, updated_at").eq("lesson_id",l.id).maybeSingle()).data||null:null
 if(isStudent()&&!lockedForMe)sb.rpc("record_lesson_view",{p_lesson:l.id}).then(()=>{})
 if(!state.session&&acc!=="ok"){h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a> / <a href="#/year/${u.year_group}?track=${u.track}&term=1">Grade ${u.year_group}</a></div>\n        <h1>${esc((LANG==="en"||u.track==="non_native")&&l.title_en?l.title_en:l.title_ar)}</h1></div></section><section class="section"><div class="wrap" style="max-width:760px">${paywallBox()}\n        <p style="text-align:center;margin-top:16px"><a class="btn btn-primary" href="#/signup">${CT("أنشئ حسابًا مجانيًا واختر صفك ومسارك","Create a free account and pick your grade and track")}</a> <a class="btn btn-ghost" href="#/login">${CT("لديّ حساب","I have an account")}</a></p></div></section>`)
-return}setTimeout(()=>{const rb=document.getElementById("repBtn")
-if(!rb)return
-rb.onclick=()=>{const box=document.createElement("div")
-box.className="form-card"
+return}state._repOpen=()=>{const R=(ar,en)=>nnEn?en:ar
+document.querySelectorAll(".rep-box").forEach(x=>x.remove())
+const box=document.createElement("div")
+box.className="form-card rep-box"
+box.setAttribute("role","dialog")
+box.setAttribute("aria-label",R("إبلاغ عن ملاحظة في الدرس","Report an issue in this lesson"))
+if(nnEn)box.dir="ltr"
 box.style.cssText="position:fixed;inset:auto 16px 16px 16px;max-width:560px;margin-inline:auto;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,.25)"
-box.innerHTML=`<h3 style="margin-top:0">🛠️ إبلاغ عن ملاحظة في الدرس</h3><div class="field"><label>النوع</label><select id="rpK"><option value="error">خطأ علمي</option><option value="typo">خطأ لغوي/إملائي</option><option value="unclear">غير واضح</option><option value="suggestion">اقتراح</option></select></div><div class="field"><label>الموضع (مثلًا: الشريحة 5، ورقة ★★، السؤال 3)</label><input id="rpR"></div><div class="field"><label>الملاحظة</label><textarea id="rpB" rows="4" style="width:100%"></textarea></div><button class="btn btn-primary" id="rpS">إرسال</button> <button class="btn btn-ghost" id="rpC">إلغاء</button>`
+box.innerHTML=`<h3 style="margin-top:0">🛠️ ${R("إبلاغ عن ملاحظة في الدرس","Report an issue in this lesson")}</h3><div class="field"><label for="rpK">${R("النوع","Type")}</label><select id="rpK"><option value="error">${R("خطأ علمي","Content error")}</option><option value="typo">${R("خطأ لغوي/إملائي","Spelling or language")}</option><option value="unclear">${R("غير واضح","Unclear")}</option><option value="suggestion">${R("اقتراح","Suggestion")}</option></select></div><div class="field"><label for="rpR">${R("الموضع (مثلًا: الشريحة 5، ورقة ★★، السؤال 3)","Where (e.g. slide 5, worksheet ★★, question 3)")}</label><input id="rpR"></div><div class="field"><label for="rpB">${R("الملاحظة","Your note")}</label><textarea id="rpB" rows="4" style="width:100%"></textarea></div><button class="btn btn-primary" id="rpS">${R("إرسال","Send")}</button> <button class="btn btn-ghost" id="rpC">${R("إلغاء","Cancel")}</button>`
 document.body.appendChild(box)
+box.querySelector("#rpB").focus()
 box.querySelector("#rpC").onclick=()=>box.remove()
 box.querySelector("#rpS").onclick=async()=>{const body=box.querySelector("#rpB").value.trim()
-if(!body){toast("اكتب الملاحظة")
-return}const r=await sb.from("content_reports").insert({lesson_id:l.id,kind:box.querySelector("#rpK").value,ref:box.querySelector("#rpR").value.trim()||null,body})
-if(r.error)toast("تعذّر الإرسال: "+r.error.message)
-else{toast("شكرًا، وصل البلاغ وسنراجعه.")
-box.remove()}}}},0)
-const lockedMsg=accessBox(acc==="no_access"?"none":acc,u.year_group,u.track)
+if(!body){toast(R("اكتب الملاحظة","Write your note"))
+return}const b=box.querySelector("#rpS")
+b.disabled=true
+const r=await sb.from("content_reports").insert({lesson_id:l.id,kind:box.querySelector("#rpK").value,ref:box.querySelector("#rpR").value.trim()||null,body})
+b.disabled=false
+if(r.error)toast(R("تعذّر الإرسال: ","Could not send: ")+r.error.message)
+else{toast(R("شكرًا، وصل البلاغ وسنراجعه.","Thank you, we will review it."))
+box.remove()}}}
+if(!window.__repDeleg){window.__repDeleg=1
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#repBtn")&&state._repOpen)state._repOpen()})}const lockedMsg=accessBox(acc==="no_access"?"none":acc,u.year_group,u.track)
 const isSampleLesson=acc==="ok"&&!isStaff()&&state.plan&&!(state.plan.subjects||[]).includes(u.subject_id)
 const resItems=items=>`<div class="res-list">${items.map(r=>{const ic=r.kind==="slides"?icon.slides:r.kind==="video"?icon.video:r.kind==="link"?icon.link:icon.doc
 const stored=!r.url&&r.storage_path
@@ -16755,7 +16808,7 @@ const tf=fs.filter(r=>r.audience==="teacher"),sf=fs.filter(r=>r.audience!=="teac
 return(isStaff()&&tf.length?`<h3 class="res-group">مواد المعلم <span class="pill warn">لا تظهر للطلاب</span></h3>${resItems(tf)}`:"")+(sf.length?`<h3 class="res-group">مواد الطالب</h3>${resItems(sf)}`:"")})())]]:IEPACK?[["work",nnEn?"Worksheets":"أوراق العمل",resList(["worksheet","file"],"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],...subject==="igcse"&&/^IG-NN-T(\d)-L0(\d)$/.test(code)?(()=>{const m=code.match(/^IG-NN-T(\d)-L0(\d)$/),tn=m[1]+"."+m[2]
 return[["exam","Exam practice",`<div class="ig-tools" dir="ltr"><a href="#/igcse-questions?t=${tn}"><span>🗂️</span><b>Past questions on ${tn}</b><small>Real Pearson questions 2019–2025 with examiners' notes</small></a><a href="#/igcse-passages?m=cloze&s=${"ABC"[+m[1]-1]}"><span>📜</span><b>Set-passage trainer</b><small>Learn the key phrases in Pearson's wording</small></a><a href="#/igcse"><span>🧪</span><b>Mock papers</b><small>Full papers in the 4IS1 format</small></a></div>`]]})():[],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]]:[["work",nnEn?"Worksheets":"أوراق العمل",(isStaff()&&summary&&!lockedForMe?papersHtml:"")+resList(["worksheet","file","interactive","link"],isStaff()&&summary?CT("لا توجد ملفات مرفوعة إضافية","No extra uploaded files"):"لم تُضف أوراق عمل لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["group",nnEn?"Group work":"العمل الجماعي",resList(["group_pack"],"لم تُضف مهام المجموعات لهذا الدرس بعد","مواد المعلم","مواد الطالب")],["parent",nnEn?"For parents":"ولي الأمر",parentNoteHtml()]],...(bookTx||isSuper()&&!(subject==="arabic"&&QUAL_TRACKS.includes(u.track)))&&!(moe&&hiraaTx)?[["booktext",hiraaTx?nnEn?"Lesson text":"نص الدرس":nnEn?"Iqra":"اقرأ",bookTxHtml()]]:[],["video",nnEn?"Video":"الفيديو",videoHtml],...subject==="islamic"||subject==="igcse"||ev.length?[["evidence",subject==="islamic"||subject==="igcse"?nnEn?"Sources":CT("المصادر","Sources"):"الشواهد",subject==="islamic"||subject==="igcse"?IEPACK?lockedForMe?lockedMsg:(JOURNEYS.has(l.code)?`<div class="ars">${jrHeroHtml()}</div>`:"")+resItems(res.filter(r=>/sources-concept-card/.test(r.url||""))):srcHtml:evHtml]]:[],...QUAL_TRACKS.includes(u.track)?[]:[["identity",nnEn?"National identity":"الهوية الوطنية",idHtml]],["outcomes",nnEn?"Learning outcomes":"نواتج التعلم",outHtml],...gameItems.length||arcHas(summary,reader)||mapJourneyHref(subject,+u.year_group,l.code)?[["games",nnEn?"Games":"ألعاب الدرس",lockedForMe?lockedMsg:mapJourneyCard(mapJourneyHref(subject,+u.year_group,l.code),nnEn)+`<div id="arcBox"></div>`]]:[],...isdItems.length?[["istidlal",nnEn?"Find the evidence":"استدلّ",`<div id="isdBox"></div>`]]:[],...phOn?[["phonics",nnEn?"Sound lab":"مُخْتَبَرُ الأَصْواتِ",`<div id="phBox"></div>`]]:[],...subject==="social"&&mrFor(l.code)&&!lockedForMe?[["maprd",nnEn?"Read the map":"أَقْرَأُ الخَريطَةَ",`<div id="mrBox"></div>`]]:[],...spOn?[["speak",nnEn?"I speak Arabic":"أَتَحَدَّثُ بِالفُصْحى",`<div id="spBox"></div>`]]:[],...wrOn?[["write",nnEn?"Writing workshop":"مَشْغَلُ الكِتابَةِ",`<div id="wrBox"></div>`]]:[],...siraItems.length?[["sira",nnEn?"From the Seerah to me":"من السيرة إلى سلوكي",`<div id="siraBox"></div>`]]:[],...mwqItems.length?[["mawqif",nnEn?"What would you do?":"موقف وقرار",`<div id="mwqBox"></div>`]]:[],["quiz",nnEn?"Exit card":"بطاقة الخروج",quizHtml],...RECITE_ON?[["recite",nnEn?"Recite":"سمّع حفظك",recHtml]]:[]]
 if(trialOnly){const TL={group:["العمل الجماعي","Group work"],prog:["قياس التقدّم","Progress tracking"],exam:["ورشة الامتحان","Exam practice"]}
-TABS.forEach(t=>{if(TL[t[0]])t[2]=trialBox(TL[t[0]])})}h(`\n    <section class="page-head${nnEn?" nn-ltr":""}"${nnEn?' dir="ltr"':""}><div class="wrap">\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(EN[SUBJECTS[subject].name]||SUBJECTS[subject].name)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">Grade ${u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" style="float:inline-end">🛠️ أبلغ عن خطأ</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>\n        ${l.book_pages?`<span class="pill">${esc(bookRef(l.book_pages,nn))}</span>`:""}\n        <span class="pill">${TRACK_SHORT[u.track]}</span>`}\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
+TABS.forEach(t=>{if(TL[t[0]])t[2]=trialBox(TL[t[0]])})}h(`\n    <section class="page-head${nnEn?" nn-ltr":""}"${nnEn?' dir="ltr"':""}><div class="wrap">\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(EN[SUBJECTS[subject].name]||SUBJECTS[subject].name)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">Grade ${u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" type="button" style="float:inline-end">🛠️ ${nnEn?"Report an issue":"أبلغ عن خطأ"}</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>${QUAL_TRACKS.includes(u.track)?`<span class="pill">${TRACK_SHORT[u.track]}</span>`:""}`}\n        ${isStaff()?'<button class="btn btn-dawn btn-small" id="planBtn">خطة الدرس للطباعة</button> <button class="btn btn-primary btn-small" id="hwBtn">كلّف بواجب</button>':""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
 return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify",staff:"guide"}[st[0]],{size:36}):""}${st[0]==="staff"?"":`<i class="ls-k">${i+1}</i>`}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
@@ -18942,7 +18995,7 @@ out.slots.forEach(s=>{(by[s.teacher]=by[s.teacher]||[]).push(s)})
 entries=Object.entries(by).map(([teacherName,slots])=>({teacherName,slots}))}if((out.warnings||[]).length)toast(out.warnings.slice(0,2).join(" · "))
 ttAssignDlg({school,D,entries,mode:"save",done})}catch(x){toast(CT("تعذّرت القراءة. جرّب مرة أخرى.","Could not read it. Try again."))}}
 inp.click()}async function pageDeptTimetable(params){const pr=state.profile||{}
-if(!(isSchoolAdmin()||pr.role==="teacher"&&(pr.hod_subjects||[]).length)){h(`<div class="wrap loading">${CT("هذه الصفحة لرؤساء الأقسام وإدارات المدارس.","This page is for heads of department and school admins.")}</div>`)
+if(!(isSchoolAdmin()||effRole()==="teacher"&&(hodSubs().length||delegHas("tt")))){h(`<div class="wrap loading">${CT("هذه الصفحة لرؤساء الأقسام وإدارات المدارس.","This page is for heads of department and school admins.")}</div>`)
 return}const school=params.get("school")||pr.school_id
 if(!school){loading()
 const{data:scs}=await sb.from("schools").select("id, code, name_ar").order("name_ar")
@@ -19443,8 +19496,8 @@ evs.filter(e=>e.status==="pending"&&e.me_observed).slice(0,1).forEach(e=>cards.p
 evs.filter(e=>e.status==="scheduled"&&(e.recur?e.day===ttDow(td)&&ttWkOk(e.week,ttWeekOf(td,ts))&&!ttHoliday(td,ts):e.date===td)).slice(0,2).forEach(e=>{const k=ttEvK(e.kind)
 cards.push(card(k[0],`${CT("اليوم","Today")} · ${CT(k[1],k[2])}`,`${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room?" · 🚪 "+esc(e.room):""}${e.kind==="observation"&&e.me_observed?" · "+CT("حصتك مُشاهَدة","your lesson is observed"):e.observed_name?" · 👁️ "+esc(e.observed_name):""}`,"#/teacher",CT("التفاصيل","Details")))})
 cards.push(card("🧭",CT("مُخطِّط حراء","Hiraa Planner"),CT("المدى والتتابع، والخطة الفصلية على التقويم، والخطة مقابل الواقع","Scope & sequence, a dated term plan, and plan vs reality"),"#/planner",CT("افتح","Open")))
-if(((state.profile||{}).hod_subjects||[]).length||isSchoolAdmin())cards.push(card("📊",CT("متابعة المخطِّط في القسم","Planner follow-up"),CT("من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا","Who runs their plan, who is on pace, who needs support"),"#/planner-dept",CT("افتح","Open")))
-if(((state.profile||{}).hod_subjects||[]).length||isSchoolAdmin()){cards.push(card("🗓️",CT("جداول القسم","Department timetables"),CT("من يدرّس الآن ومن متفرّغ","Who is teaching and who is free now"),"#/dept-timetable",CT("افتح","Open")))
+if(hodSubs().length||isSchoolAdmin())cards.push(card("📊",CT("متابعة المخطِّط في القسم","Planner follow-up"),CT("من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا","Who runs their plan, who is on pace, who needs support"),"#/planner-dept",CT("افتح","Open")))
+if(hodSubs().length||isSchoolAdmin()){cards.push(card("🗓️",CT("جداول القسم","Department timetables"),CT("من يدرّس الآن ومن متفرّغ","Who is teaching and who is free now"),"#/dept-timetable",CT("افتح","Open")))
 cards.push(card("🧭",CT("عُدّة رئيس القسم","Head of department toolkit"),CT("ما يحتاجه قسمك هذا الأسبوع، وأدلة التفتيش","What your department needs this week, and inspection evidence"),"#/dept-lead",CT("افتح","Open")))}}catch(e){}const{count:pend}=await sb.from("enrich_work").select("id",{count:"exact",head:true}).eq("status","submitted")
 cards.push(card("📊",CT("ينتظر تقييمك","Awaiting your marking"),CT(`${pend||0} منتجًا إثرائيًّا`,`${pend||0} enrichment products`),"#/enrich-mark",CT("قيّم","Assess")))
 if(ls&&ls.id){const{data:r}=await sb.rpc("exit_summary",{p_lesson:ls.id,p_hours:168})
@@ -19766,7 +19819,8 @@ return}loading()
 const me=state.session.user.id,role=state.profile.role
 const{data:allClasses,error}=await sb.from("classes").select("id, name, year_group, track, subject_id, lock_lessons, buddy_enabled, buddy_char, academic_year, school_id, schools(name_ar), class_teachers(teacher_id)").order("year_group").order("name")
 if(error){h(`<div class="wrap loading">${esc(error.message)}</div>`)
-return}const classes=role==="teacher"?(allClasses||[]).filter(c=>(c.class_teachers||[]).some(t=>t.teacher_id===me)):allClasses||[]
+return}const coordCls=c=>delegHas("classes",c.subject_id,c.year_group)
+const classes=role==="teacher"?(allClasses||[]).filter(c=>(c.class_teachers||[]).some(t=>t.teacher_id===me)||c.school_id===state.profile.school_id&&coordCls(c)):isRealSuper()&&state.viewAs==="coord"?(allClasses||[]).filter(coordCls):allClasses||[]
 const canCreate=role==="super_admin"||role==="school_admin"||isHodAny()
 const clsId=params.get("class")||classes[0]&&classes[0].id
 const cls=classes.find(c=>c.id===clsId)
@@ -19820,13 +19874,13 @@ lessonsHtml=dash+`\n        <h2 style="margin:34px 0 14px">الدروس</h2>\n  
 const seen=viewsBy[l.id]?viewsBy[l.id].size:0
 return`<div class="lesson-row t-row ${isOpen?"":"locked"}"><span class="idx">${i+1}</span>\n              <span><a class="t" href="#/lesson/${esc(l.code)}">${esc(l.title_ar)}</a>\n                ${when?`<span class="pill warn sched-pill">يُفتح تلقائيًا ${new Date(when).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})}</span>`:""}</span>\n              <span class="meta t-meta">\n                ${roster.length?`<button class="btn btn-ghost btn-small" data-views="${l.id}" title="من فتح الدرس">${seen}/${roster.length} فتحوه</button>`:""}\n                ${tkBy[l.id]&&tkStat[tkBy[l.id]]?`<a class="btn btn-ghost btn-small" href="#/results?class=${cls.id}&test=${tkBy[l.id]}" title="نتائج بطاقة الخروج">بطاقة الخروج ${tkStat[tkBy[l.id]].n}/${roster.length} · ${Math.round(tkStat[tkBy[l.id]].sum/tkStat[tkBy[l.id]].n*100)}%</a>`:""}\n                ${isOpen?"":`<label class="sched" title="فتح تلقائي في تاريخ"><span class="sr">فتح تلقائي في</span><input type="date" data-sched="${l.id}" value="${when?dateVal(when):""}"></label>${slotNext?`<button class="btn btn-ghost btn-small" data-withslot="${l.id}" title="يُفتح لطلاب الفصل عند بدء حصتك القادمة معهم">⏰ ${esc(slotNext.label)}</button>`:""}`}\n                <button class="btn btn-small ${isOpen?"btn-primary":"btn-ghost"}" data-toggle="${l.id}" data-open="${isOpen}">\n                ${isOpen?unlockIcon+" مفتوح":lockIcon+" مقفل"}</button></span></div>`}).join("")}</div>`).join(""):`<div class="empty"><strong>لا توجد دروس لهذا الصف والمسار في ${TERMS[term]}</strong></div>`}`
 state._termLessonIds=termLessons.map(x=>x.id)
-state._guide={students:roster.length>0,tests:openT.size>0,lesson:!cls.lock_lessons||(unl||[]).length>0,cls}}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <div class="crumbs">فصولي</div>\n        <h1>لوحة الفصل</h1>\n        <p class="muted" style="margin:0">من هنا تدير درس اليوم، واختبارات فصلك وطلابه.</p>\n         <p style="margin:10px 0 0"><a class="btn btn-small btn-primary" href="#/inspection">📊 تقرير التفتيش للمدرسة</a>${isSchoolAdmin()||((state.profile||{}).hod_subjects||[]).length?` <a class="btn btn-small btn-dawn" href="#/dept-lead">🧭 عُدّة رئيس القسم</a>`:""}${isSchoolAdmin()||((state.profile||{}).hod_subjects||[]).length?` <a class="btn btn-small btn-dawn" href="#/dept-timetable">🗓️ ${isSchoolAdmin()?"جداول المدرسة":"جداول القسم"}</a>`:""}${isSuper()?` <a class="btn btn-small btn-ghost" href="#/reports">🛠️ بلاغات المحتوى</a>`:""} <a class="btn btn-small btn-ghost" href="#/archive">🗄️ الأرشيف</a></p>\n\n      </div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap">\n        ${(()=>{if(!canCreate&&!state.independent)return""
+state._guide={students:roster.length>0,tests:openT.size>0,lesson:!cls.lock_lessons||(unl||[]).length>0,cls}}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <div class="crumbs">فصولي</div>\n        <h1>لوحة الفصل</h1>\n        <p class="muted" style="margin:0">من هنا تدير درس اليوم، واختبارات فصلك وطلابه.</p>\n         <p style="margin:10px 0 0"><a class="btn btn-small btn-primary" href="#/inspection">📊 تقرير التفتيش للمدرسة</a>${isSchoolAdmin()||hodSubs().length?` <a class="btn btn-small btn-dawn" href="#/dept-lead">🧭 عُدّة رئيس القسم</a>`:""}${isSchoolAdmin()||hodSubs().length?` <a class="btn btn-small btn-dawn" href="#/dept-timetable">🗓️ ${isSchoolAdmin()?"جداول المدرسة":"جداول القسم"}</a>`:""}${isSuper()?` <a class="btn btn-small btn-ghost" href="#/reports">🛠️ بلاغات المحتوى</a>`:""} <a class="btn btn-small btn-ghost" href="#/archive">🗄️ الأرشيف</a></p>\n         ${coordBox()}\n\n      </div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap">\n        ${(()=>{if(!canCreate&&!state.independent)return""
 let done=false
 try{done=localStorage.getItem("hira-guide-done")==="1"}catch(e){}const g=state._guide&&cls&&state._guide.cls===cls?state._guide:{students:false,tests:false,lesson:false}
 const steps=[[classes.length>0,"أنشئ فصولك",canCreate?"من «الإعداد السريع» بالأسفل: اختر الصفوف وعدد الشعب":"تطلبه من إدارة المدرسة",null],[g.students,"أضف الطلاب واطبع بطاقات دخولهم","من «إدارة المدرسة» ← الطلاب",cls&&isSchoolAdmin()?`#/manage?school=${cls.school_id}&tab=students&class=${cls.id}`:null],[g.tests,"أتح الاختبار التشخيصي للفصل الأول","من بطاقة «الاختبارات» بالأسفل",null],[g.lesson,"افتح درس اليوم","فعّل القفل وافتح الدرس من قائمة «الدروس»",null]]
 const n=steps.filter(x=>x[0]).length
 if(done||n===steps.length)return""
-return`<div class="guide"><div class="guide-head"><strong>ابدأ هنا</strong><span class="muted">${n} من ${steps.length} خطوات</span>\n              <button class="btn btn-ghost btn-small" id="hideGuide">إخفاء</button></div>\n            <div class="guide-bar"><span style="width:${Math.round(n/steps.length*100)}%"></span></div>\n            <ol class="guide-steps">${steps.map(([ok,t,hint,link])=>`<li class="${ok?"ok":""}"><span class="tick">${ok?"✓":""}</span>\n              <span>${link&&!ok?`<a href="${link}">${t}</a>`:t}<small class="muted">${ok?"تمّت":hint}</small></span></li>`).join("")}</ol></div>`})()}\n        ${params.get("setup")||!classes.length?createHtml:canCreate?`<p class="muted small" style="margin:0 0 14px">🏫 ${CT("إضافة الفصول وتعديلها من","Add or edit classes from")} <a href="#/teacher?setup=1">${CT("إدارة الفصول","class management")}</a></p>`:""}\n        ${classes.length?`<div class="chips" style="margin-bottom:22px"><span class="chips-label">الفصل:</span>\n          ${(()=>{const chip=c=>`<a class="chip" href="#/teacher?class=${c.id}" aria-current="${cls&&c.id===cls.id}">${esc(c.name)} · ${GR(c.year_group)} · ${c.track==="non_native"?CT("غير الناطقين","Non-Arabic speakers"):CT("الناطقون","Arabic speakers")}</a>`
+return`<div class="guide"><div class="guide-head"><strong>ابدأ هنا</strong><span class="muted">${n} من ${steps.length} خطوات</span>\n              <button class="btn btn-ghost btn-small" id="hideGuide">إخفاء</button></div>\n            <div class="guide-bar"><span style="width:${Math.round(n/steps.length*100)}%"></span></div>\n            ${n?`<p class="guide-done">✓ ${CT("أنجزت","Done")}: ${steps.filter(x=>x[0]).map(x=>x[1]).join("، ")}</p>`:""}\n            <ol class="guide-steps">${steps.filter(([ok])=>!ok).map(([ok,t,hint,link])=>`<li><span class="tick"></span>\n              <span>${link?`<a href="${link}">${t}</a>`:t}<small class="muted">${hint}</small></span></li>`).join("")}</ol></div>`})()}\n        ${params.get("setup")||!classes.length?createHtml:canCreate?`<p class="muted small" style="margin:0 0 14px">🏫 ${CT("إضافة الفصول وتعديلها من","Add or edit classes from")} <a href="#/teacher?setup=1">${CT("إدارة الفصول","class management")}</a></p>`:""}\n        ${classes.length?`<div class="chips" style="margin-bottom:22px"><span class="chips-label">الفصل:</span>\n          ${(()=>{const chip=c=>`<a class="chip" href="#/teacher?class=${c.id}" aria-current="${cls&&c.id===cls.id}">${esc(c.name)} · ${GR(c.year_group)} · ${c.track==="non_native"?CT("غير الناطقين","Non-Arabic speakers"):CT("الناطقون","Arabic speakers")}</a>`
 const sch=c=>c.schools&&c.schools.name_ar||""
 const names=[...new Set(classes.map(sch))]
 if(role==="teacher"||names.length<2)return classes.map(chip).join("")
@@ -28897,11 +28951,12 @@ return{c,n,act,pct:n?Math.round(act/n*100):0,avg,hw,ul,t}})
 const tot=rows.reduce((a,r)=>a+r.n,0),totAct=rows.reduce((a,r)=>a+r.act,0)
 const quiet=rows.filter(r=>r.n&&r.hw===0&&r.ul===0)
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a></div><h1>${hod?"نظرة على القسم":"نظرة على المدرسة"}</h1><p class="muted">آخر 7 أيام للنشاط، وآخر 30 يومًا للدروس والواجبات.</p>\n        ${subs.length>1?`<div class="chips" style="margin:10px 0 0">${subs.map(x=>`<a class="chip" href="#/overview?subject=${x}" aria-current="${x===subj}">${esc(subName(x))}</a>`).join("")}</div>`:subs.length?`<p class="muted" style="margin:6px 0 0">${esc(subName(subj))}</p>`:""}\n        <div class="kpis" style="margin-top:12px"><div><b>${tot}</b><span>طالبًا</span></div><div><b>${tot?Math.round(totAct/tot*100):0}%</b><span>نشطون هذا الأسبوع</span></div><div><b>${(asg||[]).length}</b><span>واجبًا هذا الشهر</span></div><div><b>${(unl||[]).length}</b><span>درسًا فُتح هذا الشهر</span></div></div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        ${quiet.length?`<div class="gate-in" style="margin-bottom:16px"><strong>فصول بلا دروس أو واجبات هذا الشهر (${quiet.length})</strong><span>${quiet.map(r=>esc(r.c.name)+(r.t?` (${esc(r.t)})`:"")).join("، ")}</span></div>`:""}\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>المعلم</th><th>الطلاب</th><th>نشطون هذا الأسبوع</th><th>دروس فُتحت</th><th>واجبات</th><th>متوسط التشخيصي والبعدي</th><th></th></tr></thead><tbody>\n        ${rows.map(r=>`<tr><td><b>${esc(r.c.name)}</b> <span class="muted" dir="ltr">G${r.c.year_group}</span></td><td>${esc(r.t||"—")}</td><td>${r.n}</td>\n          <td><span class="mini-bar" style="display:inline-block;width:80px;vertical-align:middle"><i style="width:${r.pct}%"></i></span> ${r.pct}%</td><td>${r.ul}</td><td>${r.hw}</td><td>${r.avg!=null?r.avg+"%":"—"}</td>\n          <td><a class="btn btn-ghost btn-small" href="#/teacher?class=${r.c.id}">الفصل</a> <a class="btn btn-ghost btn-small" href="#/gradebook?class=${r.c.id}&tab=an">التحليل</a> <a class="btn btn-ghost btn-small" href="#/evidence?class=${r.c.id}">📑 الأدلة</a></td></tr>`).join("")||'<tr><td colspan="8" class="muted">لا فصول بعد.</td></tr>'}\n        </tbody></table></div></div></section>`)}const DL_SUGGEST={2:{native:{2:240,3:240,4:240,5:240,6:240,7:240,8:180,9:180,10:180},non_native:{1:200,2:160,3:160,4:160,5:160,6:160,7:160,8:160,9:160,10:160}},1:{native:{1:120,2:120,3:120,4:120,5:120,6:120,7:120,8:120,9:120,10:120},non_native:{1:120,2:120,3:120,4:120,5:120,6:120,7:120,8:120,9:120,10:120}},3:{native:{2:60,3:60,4:60,5:60,6:60,7:60,8:60,9:60,10:60,11:60,12:60}}}
-const DL_TABS=[["home","🏠","هذا الأسبوع",""],["time","⏱️","الزمن الأسبوعي","المنهج والزمن"],["curr","🗺️","خريطة المنهج والتغطية","المنهج والزمن"],["walks","🚶","الجولات وفحص الأعمال","التدريس والتقييم"],["moder","⚖️","معايرة التصحيح","التدريس والتقييم"],["data","📈","الدرجات مقابل البعدي","التدريس والتقييم"],["trends","📊","اتجاهات النتائج","التدريس والتقييم"],["support","🤝","خطط الدعم","التدريس والتقييم"],["roles","🎖️","الأدوار القيادية","القيادة والفريق"],["staff","🎓","التطوير المهني والموافقات","القيادة والفريق"],["survey","🗳️","الاستبيانات","القيادة والفريق"],["sef","🪞","التقييم الذاتي وخطة التطوير","الأدلة والتقارير"],["nid","🇦🇪","الهوية الوطنية","الأدلة والتقارير"],["pack","🧳","حقيبة التفتيش","الأدلة والتقارير"],["audit","🔐","سجل البيانات الحساسة","الأدلة والتقارير"]]
-const dlTabsFor=()=>DL_TABS.filter(t=>t[0]!=="audit"||isSchoolAdmin()||isSuper())
+const DL_TABS=[["home","🏠","هذا الأسبوع",""],["time","⏱️","الزمن الأسبوعي","المنهج والزمن"],["curr","🗺️","خريطة المنهج والتغطية","المنهج والزمن"],["walks","🚶","الجولات وفحص الأعمال","التدريس والتقييم"],["moder","⚖️","معايرة التصحيح","التدريس والتقييم"],["data","📈","الدرجات مقابل البعدي","التدريس والتقييم"],["trends","📊","اتجاهات النتائج","التدريس والتقييم"],["support","🤝","خطط الدعم","التدريس والتقييم"],["roles","🎖️","الأدوار القيادية","القيادة والفريق"],["staff","🎓","التطوير المهني والموافقات","القيادة والفريق"],["survey","🗳️","الاستبيانات","القيادة والفريق"],["deleg","🧩","المنسقون وصلاحياتهم","القيادة والفريق"],["sef","🪞","التقييم الذاتي وخطة التطوير","الأدلة والتقارير"],["nid","🇦🇪","الهوية الوطنية","الأدلة والتقارير"],["pack","🧳","حقيبة التفتيش","الأدلة والتقارير"],["audit","🔐","سجل البيانات الحساسة","الأدلة والتقارير"]]
+const dlTabsFor=()=>{if(!isSchoolAdmin()&&!isHodAny())return DL_TABS.filter(t=>t[0]==="curr")
+return DL_TABS.filter(t=>(t[0]!=="audit"||isSchoolAdmin()||isSuper())&&(t[0]!=="staff"||isSchoolAdmin()||realHodSubs().length)&&(t[0]!=="deleg"||isSchoolAdmin()||realHodSubs().length))}
 async function pageDeptLead(params){setNav("manage")
 if(!state.session){location.hash="#/login"
-return}if(!(isSchoolAdmin()||isHodAny())){h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>')
+return}if(!(isSchoolAdmin()||isHodAny()||delegHas("curr"))){h('<div class="wrap loading">هذه الصفحة لرؤساء الأقسام وإدارات المدارس.</div>')
 return}const TABS=dlTabsFor(),tab=TABS.some(t=>t[0]===params.get("tab"))?params.get("tab"):"home"
 const school=params.get("school")||state.profile.school_id
 const qs=o=>"#/dept-lead?"+new URLSearchParams(Object.assign({tab,...params.get("school")?{school}:{}},o)).toString()
@@ -28920,13 +28975,48 @@ if(tab==="nid")return dlNid(params,school,head,qs)
 if(tab==="support")return dlSupport(params,school,head,qs)
 if(tab==="audit")return dlAudit(params,school,head,qs)
 if(tab==="trends")return dlTrends(params,school,head,qs)
+if(tab==="deleg")return dlDeleg(params,school,head,qs)
 if(tab==="roles"){h(head()+`<section class="section" style="padding-top:22px"><div class="wrap print-main" id="leadBox"><div class="loading">…</div></div></section>`)
-return leadRender(document.getElementById("leadBox"),school,true)}return dlTime(params,school,head,qs)}const dlSubjPick=params=>{const subs=isSchoolAdmin()?[1,2,3,5]:hodSubs().filter(x=>[1,2,3,4,5].includes(x)),want=Number(params.get("subject"))
+return leadRender(document.getElementById("leadBox"),school,true)}return dlTime(params,school,head,qs)}const dlSubjPick=params=>{const subs=isSchoolAdmin()?[1,2,3,5]:[...new Set([...hodSubs(),...myDeleg().filter(d=>(d.perms||[]).some(x=>x==="curr"||x==="kit")).map(d=>d.subject_id)])].filter(x=>[1,2,3,4,5].includes(x)),want=Number(params.get("subject"))
 return{subs,subj:subs.includes(want)?want:!subs.length&&want?want:subs[0]||1}}
+const DELEG_P={classes:["متابعة فصول صفوفه","Follow the classes of his grades"],curr:["خريطة المنهج والتغطية","Curriculum map and coverage"],tt:["الجداول والمشاهدات","Timetables and observations"],kit:["عُدّة القسم كاملة لصفوفه","The whole kit for his grades"]}
+const coordBox=()=>{const D=myDeleg()
+if(!D.length)return""
+return`<div class="coord-box" role="note"><b>🧩 ${CT("أنت منسق","You are a coordinator")}</b>${D.map(d=>`<div class="coord-row"><span>${esc(dlSName(d.subject_id))} · ${CT("الصفوف","Grades")} ${(d.grades||[]).join("، ")}${d.by?` · ${CT("منحها","granted by")} ${esc(d.by)}`:""}${d.ends?` · ${CT("حتى","until")} ${esc(d.ends)}`:""}</span>\n      <span class="coord-p">${(d.perms||[]).map(x=>`<i>${esc(CT(...DELEG_P[x]||[x,x]))}</i>`).join("")}</span>\n      <span class="coord-l">${(d.perms||[]).some(x=>x==="kit")?`<a href="#/dept-lead?subject=${d.subject_id}">🧭 ${CT("عُدّة القسم","Department kit")}</a>`:(d.perms||[]).includes("curr")?`<a href="#/dept-lead?tab=curr&subject=${d.subject_id}">🗺️ ${CT("خريطة المنهج","Curriculum map")}</a>`:""}${(d.perms||[]).some(x=>x==="tt"||x==="kit")?` <a href="#/dept-timetable">🗓️ ${CT("الجداول والمشاهدات","Timetables and observations")}</a>`:""}</span></div>`).join("")}</div>`}
 const dlSName=id=>{const x=SUBJECTS[SUBJECT_BY_ID[id]]||{name:""}
 return CT(x.name,x.en)}
 const dlChips=(subs,subj,qs,extra)=>subs.length>1?`<div class="chips no-print" style="margin-bottom:12px">${subs.map(x=>`<a class="chip" href="${qs(Object.assign({subject:x},extra||{}))}" aria-current="${x===subj}">${esc(dlSName(x))}</a>`).join("")}</div>`:""
-async function dlAudit(params,school,head,qs){const kind=["support","citizen"].includes(params.get("kind"))?params.get("kind"):null
+async function dlDeleg(params,school,head,qs){const{data:D,error}=await sb.rpc("dept_deleg_list",{p_school:school})
+if(error||!D){h(head()+`<section class="section" style="padding-top:22px"><div class="wrap"><div class="empty"><strong>${CT("صلاحيات المنسقين غير مفعّلة بعد على الخادم","Coordinator powers are not enabled on the server yet")}</strong>${esc(/function|schema cache|PGRST202/i.test(error.message)?CT("تحتاج خطوة تفعيل في قاعدة البيانات.","A database step is needed."):error.message)}</div></div></section>`)
+return}const subs=D.admin?[1,2,3]:(D.hod_subjects||[]).filter(x=>[1,2,3,4,5].includes(x))
+const T=D.teachers||[],I=D.items||[]
+const pName=x=>CT(...DELEG_P[x]||[x,x])
+const row=d=>`<tr><td>${esc(d.name||"")}</td><td>${esc(dlSName(d.subject_id))}</td><td>${(d.grades||[]).join("، ")}</td><td>${(d.perms||[]).map(x=>`<span class="pill">${esc(pName(x))}</span>`).join(" ")}</td>\n      <td class="muted">${esc(d.by||"")}${d.ends?`<br>${CT("حتى","until")} ${esc(d.ends)}`:""}</td>\n      <td>${d.manage?`<button class="btn btn-ghost btn-small" data-dge="${d.id}">${CT("تعديل","Edit")}</button> <button class="btn btn-ghost btn-small" data-dgd="${d.id}">${CT("سحب","Revoke")}</button>`:""}</td></tr>`
+const form=d=>{d=d||{subject_id:subs[0],grades:[],perms:["classes"]}
+return`<form class="dg-form form-card" id="dgForm" data-id="${d.id||""}" style="max-width:none">\n        <h3 style="margin:0">${d.id?CT("تعديل صلاحيات المنسق","Edit the coordinator's powers"):CT("منح منسق صلاحيات","Give a coordinator powers")}</h3>\n        <label>${CT("المعلم","Teacher")} <select name="coord" required>${d.id?"":`<option value="">${CT("اختر","Choose")}</option>`}${T.map(t=>`<option value="${t.id}" ${t.id===d.coordinator?"selected":""}>${esc(t.name)}</option>`).join("")}</select></label>\n        <label>${CT("المادة","Subject")} <select name="subject">${subs.map(x=>`<option value="${x}" ${x===d.subject_id?"selected":""}>${esc(dlSName(x))}</option>`).join("")}</select></label>\n        <fieldset><legend>${CT("صفوفه","His grades")}</legend>${Array.from({length:12},(_,i)=>i+1).map(g=>`<label><input type="checkbox" name="g" value="${g}" ${(d.grades||[]).includes(g)?"checked":""}>${GR(g)}</label>`).join("")}\n          <span style="flex-basis:100%"></span>${Object.entries(VA_STAGES).map(([k,x])=>`<button type="button" class="btn btn-ghost btn-small" data-dgs="${x[2].join(",")}">${CT(x[0],x[1])}</button>`).join(" ")}</fieldset>\n        <fieldset><legend>${CT("الصلاحيات","Powers")}</legend>${Object.keys(DELEG_P).map(x=>`<label class="dg-perm"><input type="checkbox" name="p" value="${x}" ${(d.perms||[]).includes(x)?"checked":""}><span>${esc(pName(x))}<small>${esc({classes:CT("يرى لوحات فصول صفوفه ونتائجها ودرجاتها","Sees the dashboards, results and grades of those classes"),curr:CT("يتابع التغطية ويسجّل «دُرِّس» في صفوفه","Follows coverage and marks lessons taught"),tt:CT("يعدّل جداول معلمي صفوفه ويجدول المشاهدات والاجتماعات","Edits the timetables of their teachers, schedules observations and meetings"),kit:CT("كل ما في العُدّة، عدا موافقات المعلمين ومنح الصلاحيات","Everything in the kit except licences and delegating")}[x])}</small></span></label>`).join("")}</fieldset>\n        <label>${CT("تنتهي في (اختياري)","Ends on (optional)")} <input type="date" name="ends" value="${esc(d.ends||"")}"></label>\n        <div><button class="btn btn-primary">${CT("احفظ","Save")}</button> ${d.id?`<button type="button" class="btn btn-ghost" id="dgCancel">${CT("إلغاء","Cancel")}</button>`:""}</div></form>`}
+const paint=edit=>{h(head()+`<section class="section" style="padding-top:22px"><div class="wrap print-main">\n        <p class="muted" style="max-width:760px">${CT("امنح منسق الصف أو المرحلة ما يحتاجه لصفوفه فقط. الخادم يفرض هذه الصلاحيات، ويستطيع رئيس القسم أو الإدارة سحبها في أي وقت. موافقات المعلمين ومنح الصلاحيات تبقى لرئيس القسم.","Give a grade or phase coordinator only what they need for their grades. The server enforces these powers, and the HOD or the school can revoke them at any time. Teacher licences and delegating stay with the HOD.")}</p>\n        ${I.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("المنسق","Coordinator")}</th><th>${CT("المادة","Subject")}</th><th>${CT("الصفوف","Grades")}</th><th>${CT("الصلاحيات","Powers")}</th><th>${CT("منحها","Granted by")}</th><th></th></tr></thead><tbody>${I.map(row).join("")}</tbody></table></div>`:`<div class="empty"><strong>${CT("لا منسقين بصلاحيات بعد","No coordinators with powers yet")}</strong></div>`}\n        ${subs.length&&T.length?form(edit):""}</div></section>`)
+document.querySelectorAll("[data-dge]").forEach(b=>b.onclick=()=>paint(I.find(x=>x.id===b.dataset.dge)))
+document.querySelectorAll("[data-dgd]").forEach(b=>b.onclick=async()=>{if(!confirm(CT("سحب صلاحيات هذا المنسق؟","Revoke this coordinator's powers?")))return
+const{error:e}=await sb.rpc("dept_deleg_del",{p_id:b.dataset.dgd})
+if(e){toast(CT("تعذّر السحب: ","Could not revoke: ")+e.message)
+return}toast(CT("سُحبت.","Revoked."))
+dlDeleg(params,school,head,qs)})
+document.querySelectorAll("[data-dgs]").forEach(b=>b.onclick=()=>{const G=b.dataset.dgs.split(",")
+document.querySelectorAll('#dgForm [name="g"]').forEach(c=>{if(G.includes(c.value))c.checked=true})})
+const cc=document.getElementById("dgCancel")
+if(cc)cc.onclick=()=>paint(null)
+const f=document.getElementById("dgForm")
+if(!f)return
+f.onsubmit=async ev=>{ev.preventDefault()
+const grades=[...f.querySelectorAll('[name="g"]:checked')].map(c=>+c.value),perms=[...f.querySelectorAll('[name="p"]:checked')].map(c=>c.value)
+if(!f.coord.value){toast(CT("اختر المعلم.","Choose the teacher."))
+return}if(!grades.length){toast(CT("اختر صفًّا واحدًا على الأقل.","Choose at least one grade."))
+return}if(!perms.length){toast(CT("اختر صلاحية واحدة على الأقل.","Choose at least one power."))
+return}const{error:e}=await sb.rpc("dept_deleg_save",{p_id:f.dataset.id||null,p_school:school,p_subject:+f.subject.value,p_coord:f.coord.value,p_grades:grades,p_perms:perms,p_ends:f.ends.value||null})
+if(e){toast({self:CT("لا تمنح نفسك.","You cannot delegate to yourself."),bad_teacher:CT("اختر معلمًا من المدرسة.","Choose a teacher of this school."),not_allowed:CT("هذا لرئيس قسم المادة أو الإدارة.","Only the subject HOD or the school can do this.")}[e.message]||CT("تعذّر الحفظ: ","Could not save: ")+e.message)
+return}toast(CT("حُفظت الصلاحيات.","Powers saved."))
+dlDeleg(params,school,head,qs)}}
+paint(null)}async function dlAudit(params,school,head,qs){const kind=["support","citizen"].includes(params.get("kind"))?params.get("kind"):null
 const{data:R,error}=await sb.rpc("sensitive_log_list",{p_school:school,p_kind:kind,p_limit:500})
 if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>${CT("تعذّر فتح السجل","Could not open the log")}</strong>${esc(error.message)}</div></div>`)
 return}const L=R||[],ACT={view:CT("اطّلاع","Viewed"),edit:CT("تعديل","Edited"),delete:CT("حذف","Deleted")},KND={support:CT("خطط الدعم","Support plans"),citizen:CT("المواطنة","Citizenship")}
