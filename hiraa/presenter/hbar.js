@@ -1246,7 +1246,7 @@ gchk=false
 ov.classList.remove("on");["hbIce","hbAct","hbFb","hbGm"].forEach(function(id){var b=$(id)
 if(b)b.classList.remove("on")})
 if(W.__hbPush)W.__hbPush()}W.__hbCloseIce=closeIce
-var ACT=[["scr","🔤",T("الكلمة المبعثرة","Scrambled word"),T("حروف كلمة من الدرس مخلوطة، وأسرع فريق يرتّبها","Letters of a lesson word are mixed; the fastest team unscrambles it")],["mys","🕵️",T("الكلمة الغامضة","Mystery word"),T("تُكشف الحروف تدريجيًّا، وكلما خمّنتَ مبكرًا زادت الجائزة","Letters are revealed one by one; the earlier the guess, the bigger the prize")],["twq","❓",T("كم سؤالًا تحتاج؟","How many questions?"),T("كلمة سرّية، والفرق تسأل أسئلة (نعم/لا). أقل أسئلة = جائزة أكبر","A secret word; teams ask yes/no questions. Fewer questions = bigger prize")],["brn","⚡",T("سباق العصف الذهني","Brainstorm race"),T("كل فريق يكتب أكثر ما يعرفه عن موضوع الدرس قبل انتهاء الوقت","Each team writes as much as it knows about the topic before time runs out")],["mem","🧠",T("ذاكرة الكلمات","Word memory"),T("تُعرض كلمات الدرس لثوانٍ ثم تختفي، والفرق تكتب ما تذكّرته","Lesson words flash for a few seconds, then teams write what they remember")]]
+var ACT=[["scr","🔤",T("الكلمة المبعثرة","Scrambled word"),T("حروف كلمة من الدرس مخلوطة، وأسرع فريق يرتّبها","Letters of a lesson word are mixed; the fastest team unscrambles it")],["mys","🕵️",T("الكلمة الغامضة","Mystery word"),T("تُكشف الحروف تدريجيًّا، وكلما خمّنتَ مبكرًا زادت الجائزة","Letters are revealed one by one; the earlier the guess, the bigger the prize")],["twq","❓",T("كم سؤالًا تحتاج؟","How many questions?"),T("كلمة سرّية، والفرق تسأل أسئلة (نعم/لا). أقل أسئلة = جائزة أكبر","A secret word; teams ask yes/no questions. Fewer questions = bigger prize")],["brn","⚡",T("سباق العصف الذهني","Brainstorm race"),T("كل فريق يكتب أكثر ما يعرفه عن موضوع الدرس قبل انتهاء الوقت","Each team writes as much as it knows about the topic before time runs out")],["mem","🧠",T("ذاكرة الكلمات","Word memory"),T("تُعرض كلمات الدرس لثوانٍ ثم تختفي، والفرق تكتب ما تذكّرته","Lesson words flash for a few seconds, then teams write what they remember")],["bin","🎯",T("بنغو الكلمات","Word bingo"),T("بطاقات بنغو مختلفة لكل طالب من كلمات الدرس تُطبع، وتسحب أنت الكلمات على الشاشة","A different bingo card per student from the lesson words (printable); you draw words on screen")],["wsr","🔎",T("البحث عن الكلمات","Word search"),T("شبكة حروف تخفي كلمات الدرس، تُعرض على الشاشة أو تُطبع، مع كشف الحلول","A letter grid hiding the lesson words; show on screen or print, with a solution reveal")]]
 var UNI=[["let","🔠",T("حرف وفئة","Letter & category"),T("حرف وفئة عشوائيان، وكل فريق يذكر أكبر عدد من الكلمات قبل انتهاء الوقت","A random letter and category; each team lists as many words as it can")],["lin","🧍",T("اصطفّوا بصمت","Silent line-up"),T("الفرق تصطفّ دون كلام حسب معيار مفاجئ، والأسرع يفوز","Teams line up without speaking by a surprise rule; the fastest wins")],["num","🔢",T("خمّن الرقم","Guess the number"),T("تخمين رقم سرّي بتلميح أكبر/أصغر، وأقل محاولات تنال جائزة أكبر","Guess a secret number with higher/lower hints; fewer tries, bigger prize")],["tf","✅",T("صواب أم خطأ","True or false"),T("عبارات تكتبها من الدرس، والفرق تقف يمينًا أو يسارًا","Statements you write from the lesson; teams stand left or right")],["buz","🔔",T("الجرس الأسرع","Fastest buzzer"),T("أول فريق يضغط جرسه يجيب، وتسجّل الضغط من الشاشة أو من جوالك","The first team to buzz answers; register it on screen or from your phone")],["prd","🤔",T("توقّع قبل أن نبدأ","Predict first"),T("كل فريق يقدّر رقمًا عن الدرس، ويُكشف الجواب لاحقًا والأقرب يفوز","Each team estimates a number; the closest wins when revealed")],["hot","🎭",T("مَن أنا؟","Who am I?"),T("كلمة سرّية تصل جوالك فقط، والصف يسألك نعم/لا ليكتشفها","A secret word reaches only your phone; the class asks yes/no to find it")],["cor","🧭",T("الأركان الأربعة","Four corners"),T("سؤال بأربعة اختيارات، يتحرّك الطلاب إلى ركنهم ويحكون لماذا","A question with four options; students move to a corner and share why")]]
 function paintMenu(){mode="menu"
 if(hub!=="ice")return paintHub()
@@ -1260,7 +1260,11 @@ $("iceKw").value=suggest().join("\n")}}function start(a){stopT()
 if(HBTN[hub]&&hub!=="gm")W.__hbMark(hub)
 mode=a
 st={used:[]}
-if(/^(scr|mys|twq|mem|hot|cmp)$/.test(a)&&!kws().length){say(T("أضف كلمة واحدة على الأقل","Add at least one word"))
+if(a==="bin"&&kws().length<9){say(T("البنغو يحتاج 9 كلمات على الأقل (عدّل كلمات الدرس)","Bingo needs at least 9 words (edit the lesson words)"))
+mode="menu"
+return}if(a==="wsr"&&kws().length<3){say(T("أضف 3 كلمات على الأقل","Add at least 3 words"))
+mode="menu"
+return}if(/^(scr|mys|twq|mem|hot|cmp)$/.test(a)&&!kws().length){say(T("أضف كلمة واحدة على الأقل","Add at least one word"))
 mode="menu"
 return}paint()}function paintScr(){var w=st.w||(st.w=pickWord()),arr=letters(w),sc=st.sc
 if(!sc){var t=0
@@ -1356,7 +1360,65 @@ if(rv)rv.onclick=function(){st.ph="rev"
 paintMem()}
 var nx=$("iceNx")
 if(nx)nx.onclick=function(){st={used:[]}
-paintMem()}}var LETS=EN?"A B C D E F G H I K L M N O P R S T W".split(" "):"ا ب ت ج ح د ر س ش ص ع ف ق ك ل م ن ه و ي".split(" ")
+paintMem()}}var bsty=D.createElement("style")
+bsty.textContent="#hbIceOv .bn-draw{font:900 76px/1.2 'Thmanyah Display',Tahoma,sans-serif;color:#0F2340;background:#FFF3D6;border:4px solid #D4AA55;border-radius:28px;padding:22px 30px;margin:10px auto;min-width:min(520px,86%);display:inline-block}"+"#hbIceOv .bn-hist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}#hbIceOv .bn-hist span{background:#EEF2F8;border-radius:999px;padding:6px 14px;font:700 18px inherit}#hbIceOv .bn-hist span.last{background:#D4AA55;color:#1B1405}"+"#hbIceOv .ws-g{display:inline-grid;direction:ltr;gap:3px;margin:8px auto;background:#CBD5E1;padding:3px;border-radius:12px}#hbIceOv .ws-c{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#fff;font:800 23px/1 'Thmanyah Display',Tahoma,sans-serif;color:#102A4C;border-radius:6px}#hbIceOv .ws-c.hit{background:#FFD25C}"+"#hbIceOv .ws-l{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}#hbIceOv .ws-l span{background:#EEF2F8;border-radius:12px;padding:6px 14px;font:700 20px inherit}"
+D.head.appendChild(bsty)
+function printHtml(body,css){var f=D.createElement("iframe")
+f.style.cssText="position:fixed;width:0;height:0;border:0;left:-99px;top:0"
+D.body.appendChild(f)
+var d=f.contentWindow.document
+d.open()
+d.write('<!doctype html><html dir="'+(RTL?"rtl":"ltr")+'"><head><meta charset="utf-8"><style>@page{size:A4;margin:10mm}body{font-family:Tahoma,Arial,sans-serif;margin:0}'+css+"</style></head><body>"+body+"</body></html>")
+d.close()
+setTimeout(function(){try{f.contentWindow.focus()
+f.contentWindow.print()}catch(e){}setTimeout(function(){f.remove()},6e4)},500)}function binCards(L,n,cards){var out=[],cells=n*n
+for(var c=0;c<cards;c++)out.push(shuffle(L).slice(0,cells))
+return out}function paintBin(){var L=kws(),n=st.n||(L.length>=16?4:3)
+st.n=n
+var drawn=st.drawn=st.drawn||[],rest=L.filter(function(x){return drawn.indexOf(x)<0})
+shell(T("بنغو الكلمات","Word bingo"),'<p class="ice-lead">'+T("اطبع لكل طالب بطاقة مختلفة، ثم اسحب الكلمات؛ من يكمل صفًّا أو عمودًا أو قطرًا يقول «بنغو!»","Print a different card per student, then draw words; a full row, column or diagonal wins — “Bingo!”")+"</p>"+'<div class="ice-row"><span class="ice-bl">'+T("حجم البطاقة","Card size")+"</span>"+[3,4].map(function(k){return'<button class="ice-sm'+(n===k?" on":"")+'" data-n="'+k+'"'+(k*k>L.length?" disabled":"")+">"+k+"×"+k+"</button>"}).join("")+'<span class="ice-bl">'+T("عدد البطاقات","Cards")+'</span><input type="number" id="binC" min="1" max="60" value="'+(st.cards||24)+'" style="width:70px;font:700 16px inherit;text-align:center"><button class="ice-sm go" id="binP">🖨 '+T("اطبع البطاقات","Print cards")+"</button></div>"+(drawn.length?'<div class="bn-draw">'+esc(drawn[drawn.length-1])+"</div>":'<div class="bn-draw" style="opacity:.45">?</div>')+'<div class="ice-row"><button class="ice-sm go" id="binD"'+(rest.length?"":" disabled")+">🎲 "+T("اسحب كلمة","Draw a word")+'</button><button class="ice-sm" id="binR">↺ '+T("ابدأ من جديد","Restart")+'</button><span class="ice-bl">'+drawn.length+" / "+L.length+"</span></div>"+'<div class="bn-hist">'+drawn.map(function(w,i){return'<span class="'+(i===drawn.length-1?"last":"")+'">'+esc(w)+"</span>"}).join("")+"</div>",5)
+ov.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){st.n=+b.dataset.n
+paintBin()}})
+$("binC").onchange=function(){st.cards=Math.max(1,Math.min(60,+this.value||24))}
+$("binD").onclick=function(){if(!rest.length)return
+drawn.push(rest[Math.floor(Math.random()*rest.length)])
+snd("correct")
+paintBin()}
+$("binR").onclick=function(){st.drawn=[]
+paintBin()}
+$("binP").onclick=function(){var cards=Math.max(1,Math.min(60,+$("binC").value||24)),CS=binCards(L,n,cards),fs=n===3?22:17
+var css=".c{border:2px solid #102A4C;border-radius:10px;padding:6px;margin:0 0 5mm;break-inside:avoid}.t{text-align:center;font-weight:800;margin:0 0 4px;color:#102A4C;font-size:14px}.g{display:grid;grid-template-columns:repeat("+n+",1fr);gap:3px}.g div{border:1px solid #94A3B8;border-radius:6px;height:"+(n===3?58:46)+"px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:"+fs+"px;padding:2px}.w{display:grid;grid-template-columns:1fr 1fr;gap:6mm}"
+printHtml('<div class="w">'+CS.map(function(cd,i){return'<div class="c"><div class="t">🎯 '+T("بنغو · ","Bingo · ")+esc(title).slice(0,36)+" · "+(i+1)+'</div><div class="g">'+cd.map(function(w){return"<div>"+esc(w)+"</div>"}).join("")+"</div></div>"}).join("")+"</div>",css)}}function wsBuild(L,size){var W2=shuffle(L.map(function(w){return letters(w)}).filter(function(a){return a.length>=2&&a.length<=size})).sort(function(a,b){return b.length-a.length}),grid=[],hit=[],placed=[],r,c
+for(r=0;r<size;r++){grid.push(new Array(size).fill(""))
+hit.push(new Array(size).fill(false))}var DIRS=[[0,1],[1,0],[1,1],[-1,1]]
+W2.forEach(function(arr){var ar=/[ء-ي]/.test(arr.join("")),ok=false,tries=0
+while(!ok&&tries++<300){var d=DIRS[Math.floor(Math.random()*DIRS.length)],dx=d[1]*(ar?-1:1),dy=d[0]*(d[0]===-1?1:1),dr=d[0],dc=dx
+if(d[0]===-1){dr=-1
+dc=ar?-1:1}var r0=Math.floor(Math.random()*size),c0=Math.floor(Math.random()*size),er=r0+dr*(arr.length-1),ec=c0+dc*(arr.length-1)
+if(er<0||er>=size||ec<0||ec>=size)continue
+var fit=true
+for(var k=0;k<arr.length;k++){var v=grid[r0+dr*k][c0+dc*k]
+if(v&&v!==arr[k]){fit=false
+break}}if(!fit)continue
+var cellsP=[]
+for(var k2=0;k2<arr.length;k2++){grid[r0+dr*k2][c0+dc*k2]=arr[k2]
+cellsP.push([r0+dr*k2,c0+dc*k2])}placed.push({w:arr.join(""),cells:cellsP})
+ok=true}})
+var pool=[]
+W2.forEach(function(a){a.forEach(function(x){pool.push(x)})})
+var arAll=pool.some(function(x){return/[ء-ي]/.test(x)}),alpha=arAll?LETS.concat(pool):(EN?LETS:"A B C D E F G H I L M N O P R S T U".split(" ")).concat(pool)
+for(r=0;r<size;r++)for(c=0;c<size;c++)if(!grid[r][c])grid[r][c]=alpha[Math.floor(Math.random()*alpha.length)]
+placed.forEach(function(p){p.cells.forEach(function(x){hit[x[0]][x[1]]=true})})
+return{grid,hit,placed}}function paintWsr(){var L=kws(),size=12,S=st.ws||(st.ws=wsBuild(L.slice(0,10),size))
+var gridHtml=function(show){return'<div class="ws-g" style="grid-template-columns:repeat('+size+',40px)">'+S.grid.map(function(row,r){return row.map(function(ch,c){return'<div class="ws-c'+(show&&S.hit[r][c]?" hit":"")+'">'+esc(ch)+"</div>"}).join("")}).join("")+"</div>"}
+shell(T("البحث عن الكلمات","Word search"),'<p class="ice-lead">'+T("ابحثوا عن كلمات الدرس المخبأة: أفقيًّا وعموديًّا وقطريًّا","Find the hidden lesson words: across, down and diagonally")+"</p>"+gridHtml(st.sol)+'<div class="ws-l">'+S.placed.map(function(p){return"<span>"+esc(p.w)+"</span>"}).join("")+"</div>"+'<div class="ice-row"><button class="ice-sm" id="wsS">'+(st.sol?"🙈 "+T("أخفِ الحل","Hide solution"):"👁 "+T("اكشف الحل","Show solution"))+'</button><button class="ice-sm" id="wsN">🔄 '+T("شبكة جديدة","New grid")+'</button><button class="ice-sm go" id="wsP">🖨 '+T("اطبع","Print")+"</button></div>",3)
+$("wsS").onclick=function(){st.sol=!st.sol
+paintWsr()}
+$("wsN").onclick=function(){st.ws=null
+st.sol=false
+paintWsr()}
+$("wsP").onclick=function(){var css="h2{text-align:center;color:#102A4C}.g{display:grid;direction:ltr;grid-template-columns:repeat("+size+",1fr);gap:2px;width:170mm;margin:8mm auto}.g div{border:1px solid #94A3B8;height:13mm;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}.l{text-align:center;font-size:18px;line-height:2}.l span{display:inline-block;margin:0 8px}"
+printHtml("<h2>🔎 "+esc(title)+'</h2><div class="g">'+S.grid.map(function(row){return row.map(function(ch){return"<div>"+esc(ch)+"</div>"}).join("")}).join("")+'</div><div class="l">'+S.placed.map(function(p){return"<span>□ "+esc(p.w)+"</span>"}).join("")+"</div>",css)}}var LETS=EN?"A B C D E F G H I K L M N O P R S T W".split(" "):"ا ب ت ج ح د ر س ش ص ع ف ق ك ل م ن ه و ي".split(" ")
 var CATS=EN?["An animal","A fruit or vegetable","A country or city","A job","Something in school","A boy's or girl's name","Something in the kitchen","Something that moves"]:["حيوان","فاكهة أو خضار","دولة أو مدينة","مهنة","شيء في المدرسة","اسم ولد أو بنت","شيء في المطبخ","شيء يتحرّك"]
 var LINES=[T("تاريخ ميلادكم (من الأصغر إلى الأكبر)","Birthday (earliest in the year first)"),T("الطول (من الأقصر إلى الأطول)","Height (shortest to tallest)"),T("الحرف الأول من أسمائكم (أبجديًّا)","First letter of your names (alphabetical)"),T("عدد الإخوة والأخوات","Number of brothers and sisters"),T("أول رقم في رقم هاتفكم","First digit of your phone number"),T("عدد حروف أسمائكم","Number of letters in your name")]
 var CORN=[[T("أيّ مكان تفضّل لرحلة؟","Which trip would you pick?"),[["🏖",T("البحر","Beach")],["⛰",T("الجبل","Mountain")],["🏜",T("الصحراء","Desert")],["🌳",T("الغابة","Forest")]]],[T("أيّ مهارة تتمنّى أن تتقنها؟","Which skill would you master?"),[["🏊",T("السباحة","Swimming")],["🎨",T("الرسم","Drawing")],["💻",T("البرمجة","Coding")],["🍳",T("الطبخ","Cooking")]]],[T("أيّ فصل من السنة تحبّ؟","Your favourite season?"),[["🌸",T("الربيع","Spring")],["☀️",T("الصيف","Summer")],["🍂",T("الخريف","Autumn")],["❄️",T("الشتاء","Winter")]]],[T("أيّ وسيلة تنقّل تفضّل؟","Which ride would you pick?"),[["🚀",T("صاروخ","Rocket")],["🚁",T("مروحية","Helicopter")],["🚢",T("سفينة","Ship")],["🚲",T("دراجة","Bike")]]],[T("أيّ رياضة تحبّ؟","Which sport do you like?"),[["⚽",T("كرة القدم","Football")],["🏀",T("كرة السلة","Basketball")],["🏐",T("الكرة الطائرة","Volleyball")],["🎾",T("التنس","Tennis")]]],[T("أيّ وقت من اليوم تفضّل؟","Which time of day?"),[["🌅",T("الفجر","Dawn")],["☀️",T("الضحى","Morning")],["🌇",T("العصر","Afternoon")],["🌙",T("الليل","Night")]]],[T("أيّ حيوان أليف تتمنّى؟","Which pet would you want?"),[["🐱",T("قطة","Cat")],["🐦",T("طائر","Bird")],["🐢",T("سلحفاة","Turtle")],["🐠",T("سمكة","Fish")]]],[T("أيّ قدرة خارقة تختار؟","Which superpower?"),[["⚡",T("السرعة","Speed")],["🧠",T("الذكاء","Genius")],["🦅",T("الطيران","Flying")],["🔍",T("قراءة الأفكار","Mind-reading")]]]]
@@ -1890,6 +1952,8 @@ else if(mode==="mys")paintMys()
 else if(mode==="twq")paintTwq()
 else if(mode==="brn")paintBrn()
 else if(mode==="mem")paintMem()
+else if(mode==="bin")paintBin()
+else if(mode==="wsr")paintWsr()
 else if(mode==="let")paintBrn()
 else if(mode==="lin")paintLine()
 else if(mode==="num")paintNum()
