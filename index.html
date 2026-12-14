@@ -6331,6 +6331,14 @@ body.dn-on #pgBack{display:none}
 .nav-more-menu .nm-ic svg { width: 100%; height: 100%; }
 .nav-more-menu { min-width: 272px; } .nav-more-menu a { white-space: nowrap; }
 
+.dn-opts.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dn-opts.pics.n4{grid-template-columns:repeat(2,1fr);max-width:620px}
+@media (max-width:560px){.dn-opts.pics{grid-template-columns:repeat(2,1fr)}}
+.dn-opt.dn-pic{flex-direction:column;align-items:stretch;padding:8px;gap:6px}
+.dn-opt.dn-pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.dn-opt.dn-pic .dn-l{align-self:center}
+.dn-stim{display:block;width:100%;max-width:560px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:6px 0 12px}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -16620,13 +16628,28 @@ const u=new SpeechSynthesisUtterance(text)
 u.voice=v
 u.lang=v.lang
 u.rate=.9
-speechSynthesis.speak(u)}function darnaFocus(){document.body.classList.add("dn-on")
+speechSynthesis.speak(u)}let darnaAudio=null
+function darnaStop(){if(darnaAudio){darnaAudio.pause()
+darnaAudio=null}if("speechSynthesis"in window)speechSynthesis.cancel()}function darnaPlay(list,fallback){darnaStop()
+const L=list.filter(Boolean)
+if(!L.length){fallback()
+return}let i=0
+const next=()=>{if(i>=L.length){darnaAudio=null
+return}const a=new Audio(L[i++])
+darnaAudio=a
+a.onended=next
+a.onerror=()=>{darnaAudio=null
+fallback()}
+a.play().catch(()=>fallback())}
+next()}async function darnaMedia(att){try{const{data,error}=await sb.functions.invoke("darna-media",{body:{attempt:att}})
+return!error&&data&&data.q||{}}catch(e){return{}}}function darnaFocus(){document.body.classList.add("dn-on")
 window.addEventListener("hashchange",function off(){if(/^#\/(test|darna-done)\//.test(location.hash))return
 document.body.classList.remove("dn-on")
 window.removeEventListener("hashchange",off)})}async function darnaTake(id,att,a,aq){darnaFocus()
 const units=darnaParse(aq)
 if(!units.length){h('<div class="wrap loading">لا تظهر بنود هذا الاختبار الآن. اطلب من معلمك أن يتأكد أن الجلسة مفتوحة.</div>')
 return}const young=(a.year_group||9)<=5
+const M=young?await darnaMedia(att):{}
 const LK="hira-darna-"+att
 let L={}
 try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){L={}}const ans=L.ans||{},sure=L.sure||{}
@@ -16688,11 +16711,14 @@ try{localStorage.setItem(LK+"-s","1")}catch(e){}show()}}
 const show=()=>{if(ui>=units.length){endScreen()
 return}const u=units[ui],first=u.items[0]
 const allAns=()=>u.items.every(it=>ans[it.id])
+const clips=()=>{const c=[u.newScene&&u.items[0]&&M[u.items[0].id]?M[u.items[0].id].scene:null,...u.items.map(it=>(M[it.id]||{}).audio)]
+return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
 const readText=()=>[u.scene||"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>DARNA_LET[j]+". "+(o.text||""))])].join(". ")
-h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${u.newScene?"مشهد جديد":"المشهد"}</span><p>${esc(u.scene)}</p></div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            <div class="dn-opts">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"><span class="dn-l">${DARNA_LET[j]}</span><span>${esc(o.text||"")}</span></button>`).join("")}</div></fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>هل أنت متأكد من إجابتك؟</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 متأكد</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 غير متأكد</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?"أنهيت البنود":"التالي ←"}</button></div>\n          <p class="muted small">لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.</p>\n        </div></div></section>`)
+h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${u.newScene?"مشهد جديد":"المشهد"}</span><p>${esc(u.scene)}</p></div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
+return`<div class="dn-opts${pics?" pics"+(it.opts.length===4?" n4":""):""}">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${pics?" dn-pic":""}${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"${pics?` aria-label="${DARNA_LET[j]}: ${esc(o.text||"")}"`:""}>${pics?`<img src="${esc(P[o.id])}" alt="">`:""}<span class="dn-l">${DARNA_LET[j]}</span>${pics?"":`<span>${esc(o.text||"")}</span>`}</button>`).join("")}</div>`})()}</fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>هل أنت متأكد من إجابتك؟</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 متأكد</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 غير متأكد</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?"أنهيت البنود":"التالي ←"}</button></div>\n          <p class="muted small">لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.</p>\n        </div></div></section>`)
 paintNet()
 const sayB=document.getElementById("dnSay")
-if(sayB)sayB.onclick=()=>darnaSay(readText())
+if(sayB)sayB.onclick=()=>darnaPlay(clips(),()=>darnaSay(readText()))
 main.querySelectorAll(".dn-item").forEach(fs=>fs.querySelectorAll(".dn-opt").forEach(b=>b.onclick=()=>{if(fs.classList.contains("wait"))return
 ans[fs.dataset.q]=b.dataset.o
 keep()
@@ -16708,6 +16734,7 @@ s1[first.id]=sure[first.id]
 queue.push({a:a1,s:s1,pos:nx?nx.pos:u.pos+1})
 keep()
 ui++
+darnaStop()
 flush()
 show()}}
 const endScreen=()=>{h(`<section class="section dn"><div class="wrap">${head()}<div class="dn-card">\n        <h2>أنهيت البنود</h2><p>أجبت عن ${units.length} بندًا. حين تضغط «سلّم» تُرسل إجاباتك ولا يمكن تغييرها.</p>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnSubmit">سلّم</button></div></div></div></section>`)
