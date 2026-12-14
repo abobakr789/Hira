@@ -4121,8 +4121,13 @@ if(o)new MutationObserver(function(){var m={bNo:"hbNo",bE:"hbE"}[id]
 if($(m))$(m).classList.toggle("on",o.classList.contains("on"))}).observe(o,{attributes:true,attributeFilter:["class"]})})})();(function(){try{if(window.__hbHic)return
 window.__hbHic=1
 var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/hbar\.js(\?.*)?$/,"hbar-hic.js"):"/hiraa/presenter/hbar-hic.js"
-if(!/\?v=/.test(src))src+="?v=20261214h"
+if(!/\?v=/.test(src))src+="?v=20261214i"
 var s=document.createElement("script")
 s.src=src
 s.defer=true
-document.head.appendChild(s)}catch(e){}})()
+document.head.appendChild(s)
+if(!window.__slHic){window.__slHic=1
+var s2=document.createElement("script")
+s2.src=src.replace(/hbar-hic\.js/,"slide-hic.js")
+s2.defer=true
+document.head.appendChild(s2)}}catch(e){}})()

@@ -13926,7 +13926,7 @@ if(!d||d.getElementById("hb-css")||!d.getElementById("tb"))return
 const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||null
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261214h",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261214i",location.href.split("#")[0]).href
 d.head.appendChild(s)}catch(e){}}
 waitDeep()})
 setTimeout(()=>{try{fr.focus()}catch(e){}},300)}document.addEventListener("click",e=>{const b=e.target.closest(".ie-deck-open")
@@ -25469,7 +25469,7 @@ if(!(r.ok||r.type==="opaque"))return 0
 const b=await r.clone().blob()
 await c.put(same?u.split("?")[0]:u,r)
 return b.size}catch(e){return 0}}
-const extra=[new URL("hiraa/presenter/hbar.js",base).href,new URL("hiraa/presenter/follow.js",base).href]
+const extra=[new URL("hiraa/presenter/hbar.js",base).href,new URL("hiraa/presenter/follow.js",base).href,new URL("hiraa/presenter/hbar-hic.js",base).href,new URL("hiraa/presenter/slide-hic.js",base).href]
 for(const x of extra)size+=await put(x)
 for(let i=0;i<list.length;i++){onStep&&onStep(i+1,list.length)
 const deckUrl=new URL(list[i].url.split("?")[0],base).href
