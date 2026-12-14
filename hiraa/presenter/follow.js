@@ -53,4 +53,11 @@ else ev("show("+k+")")}var bl=builds(SL[k]),b=Math.max(0,Math.min(bl.length,+p.b
 bl.forEach(function(e,j){e.classList.toggle("hid",j>=b)})
 ev("b="+b)
 fit2()}
-if(W.__followPending)W.__follow(W.__followPending)})()
+if(W.__followPending)W.__follow(W.__followPending)})();(function(){try{if(window.__hbHic)return
+window.__hbHic=1
+var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/follow\.js(\?.*)?$/,"hbar-hic.js"):"/hiraa/presenter/hbar-hic.js"
+if(!/\?v=/.test(src))src+="?v=20261214h"
+var s=document.createElement("script")
+s.src=src
+s.defer=true
+document.head.appendChild(s)}catch(e){}})()
