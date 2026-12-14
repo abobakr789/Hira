@@ -282,7 +282,7 @@ function tick(){cancelAnimationFrame(raf);const f=()=>{if(S.locked)return;const 
  if(left<=0){submit();return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 async function submit(ci){if(S.locked)return;ci=(typeof ci==='number')?ci:null;S.locked=true;cancelAnimationFrame(raf);sfx.pop();
  const p=S.set[S.i],mc=MODE==='mc',txt=mc?'':$('ans').value.trim(),ai=mc?((ci!==null&&typeof S.opts[ci]==='number')?S.opts[ci]:null):(txt?match(p,txt):null),wrongPick=mc&&ci!==null&&ai===null;S.lastTxt=txt;S.lastP=p;
- let pts=0;if(ai!==null)pts=pointsFor(p,ai,S.counts);S.score+=pts;S.log.push({id:p.id,a:ai!==null?p.a[ai].id:null,pts});rvMark(p,ai!==null);
+ let pts=0;if(ai!==null)pts=pointsFor(p,ai,S.counts);S.score+=pts;S.log.push({id:p.id,a:ai!==null?p.a[ai].id:null,pts});rvMark(p,ai!==null);dsSend(p,ai!==null);
  if(S.daily)Store.submit({prompt:p.id,answer:ai!==null?p.a[ai].id:null,day:today(),text:norm(txt)});
  $('ans').disabled=true;$('opts').style.display='none';$('inrow').style.display='none';$('hint').style.display='none';$('qrow').style.display='none';
  const tg=$('tag'),T=ai!==null?tier(pts):null;
@@ -430,4 +430,13 @@ function mistBtns(){const n=Object.keys(rvLoad()).length;document.querySelectorA
 ['bPractice','bAgain'].forEach(id=>{const ref=$(id);if(!ref)return;const b=document.createElement('button');b.className='btn sec bMist';b.title="سبعة أسئلة من الأسئلة التي أخطأت فيها";
  b.onclick=()=>{$('end').style.display='none';MIST_ON=true;begin(false)};ref.parentNode.appendChild(b)});
 mistBtns();setInterval(mistBtns,1500);
+</script><script>/* HIRA_SEND: إجابات الطالب إلى حراء لتقرير المعلم */
+const DS_URL='https://vsbktjbwjykgtkkqfblj.supabase.co',DS_KEY='sb_publishable_MQzKol3KQ5mQ0W0BeQc_Eg_dCyWhxV6',DS_LANG="ar",DSQK=Store.key.replace(/counts$/,'outbox');
+function dsTok(){try{const v=JSON.parse(localStorage.getItem('sb-vsbktjbwjykgtkkqfblj-auth-token')||'null');const s=v&&(v.access_token?v:v.currentSession);if(s&&s.access_token&&(!s.expires_at||s.expires_at*1000>Date.now()+10000))return s}catch(e){}return null}
+function dsLoad(){try{return JSON.parse(localStorage.getItem(DSQK)||'[]')}catch(e){return[]}}
+function dsSave(q){try{localStorage.setItem(DSQK,JSON.stringify(q.slice(-200)))}catch(e){}}
+function dsSend(p,ok){if(!dsTok())return;const q=dsLoad();q.push({prompt_id:String(p.id).slice(0,40),q:String(p.q||'').slice(0,390),correct:!!ok,lesson_code:(p.ls&&p.ls.find(c=>c.indexOf(DS_LANG==='en'?'-NN-':'-N-')>0))||(p.ls&&p.ls[0])||null,grade:(p.gr&&p.gr[0])||null,lang:DS_LANG});dsSave(q);dsFlush()}
+let dsBusy=false;async function dsFlush(){const s=dsTok(),q=dsLoad();if(dsBusy||!s||!q.length)return;dsBusy=true;
+ try{const r=await fetch(DS_URL+'/rest/v1/dive_answers',{method:'POST',headers:{apikey:DS_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(q)});if(r.ok||r.status===400||r.status===403)dsSave([])}catch(e){}dsBusy=false}
+dsFlush();
 </script></body></html>
