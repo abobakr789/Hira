@@ -3,11 +3,11 @@
    فتأخذ هذه الصفحات شكل المنصة نفسها: خط قمرة، ورأس الصفحة الأبيض بالشعار، وشريط عنوان بلون المادة،
    وأزرار المنصة وبطاقاتها، بدل الخلفيات الكريمية والتدرّجات الداكنة والأزرار الذهبية المستديرة.
    لا تغيّر المحتوى ولا الروابط. المرجع: hiraa/assets/style.css (--hira و--dawn و.page-head و.btn). */
-@font-face { font-family: "Qomra"; font-weight: 100 349; src: url("/art/fonts/qomra-Light.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 350 449; src: url("/art/fonts/qomra-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 450 599; src: url("/art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 600 799; src: url("/art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("/art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 100 349; src: url("/art/fonts/qomra-Light.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 350 449; src: url("/art/fonts/qomra-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 450 599; src: url("/art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 600 799; src: url("/art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
+@font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("/art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
 @font-face { font-family: "HpDigits"; font-weight: 100 549; src: url("/art/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "HpDigits"; font-weight: 550 1000; src: url("/art/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-display: swap; }
 

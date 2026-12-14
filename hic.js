@@ -71,7 +71,7 @@ walk(document.body)
 window.__hicClean=d=>{try{if(!d||d===document)return
 if(d.body)walk(d.body,true)
 if(d.title&&TEST.test(d.title))d.title=d.title.replace(RE,"").trim()}catch(e){}}})();(function(){if(!/student-journey\.html$/.test(location.pathname))return
-var faces=[[400,"Regular"],[500,"Medium"],[600,"Bold"],[700,"Bold"],[800,"Black"],[900,"Black"]],css="";["Thmanyah Display","Thmanyah Text","Thmanyah Sans"].forEach(function(n){faces.forEach(function(x){css+='@font-face{font-family:"'+n+'";font-weight:'+x[0]+';src:url("/art/fonts/qomra-'+x[1]+'.woff2") format("woff2");font-display:swap;unicode-range:U+0000-002F,U+003A-10FFFF}'})})
+var faces=[[400,"Regular"],[500,"Medium"],[600,"Bold"],[700,"Bold"],[800,"Black"],[900,"Black"]],css="";["Thmanyah Display","Thmanyah Text","Thmanyah Sans"].forEach(function(n){faces.forEach(function(x){css+='@font-face{font-family:"'+n+'";font-weight:'+x[0]+';src:url("/art/fonts/qomra-'+x[1]+'.woff2") format("woff2");font-display:swap;unicode-range:U+0000-002F,U+003A-0040,U+005B-0060,U+007B-00BF,U+0250-10FFFF}'})})
 css+='.scene.verse .txt{font-family:"Uthmanic Hafs","Amiri Quran",serif!important}'+"#top .ttl b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}"
 var st=document.createElement("style")
 st.id="hjFont"
