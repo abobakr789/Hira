@@ -381,7 +381,7 @@ function lsnShow(p,ai){const a=$('lsn');if(!a)return;const cs=p.ls||[],c=cs.find
 </script><script>/* HIRA_SOUND: زر الصوت أيقونة، والاختيار محفوظ */
 (function(){const b=$('sound');if(!b)return;const ON="<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 5 6 9H3v6h3l5 4z\" fill=\"#fff\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7\"/><path d=\"M18.5 5.5a9 9 0 0 1 0 13\"/></svg>",OFF="<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#cfe6ff\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 5 6 9H3v6h3l5 4z\" fill=\"#cfe6ff\"/><path d=\"m16 9 6 6M22 9l-6 6\"/></svg>",K=Store.key.replace(/counts$/,'sound');
  try{if(localStorage.getItem(K)==='0')SND.on=false}catch(e){}
- b.style.cssText='display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;opacity:1';b.parentNode.style.padding='6px 10px';
+ b.style.cssText='display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;opacity:1';b.parentNode.style.padding='6px 10px';/*HIRA_SOUND_TOP*/const tp=$('top');if(tp)tp.style.zIndex=31;
  const draw=()=>{b.innerHTML=SND.on?ON:OFF;const l=SND.on?"إيقاف الصوت":"تشغيل الصوت";b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',SND.on?'true':'false')};draw();
  b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem(K,SND.on?'1':'0')}catch(e){}draw()}})();
 </script></body></html>
