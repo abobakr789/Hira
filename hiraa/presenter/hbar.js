@@ -827,12 +827,13 @@ var tab="groups",G2=SS.get("hb-groups-"+DECK)||null
 var teams=SS.get("hb-teams-"+DECK)||GN.slice(0,4).map(function(n,i){return{n,s:0,c:GC[i]}})
 var saveT=function(){SS.set("hb-teams-"+DECK,teams)}
 var studentList=function(){return LS.get("hb-names","").split(/\n|،|,/).map(function(x){return x.trim()}).filter(Boolean)}
-function shell(body){ov.innerHTML='<div class="ct-h"><button class="ct-tab'+(tab==="groups"?" on":"")+'" data-t="groups">👥 '+T("المجموعات","Groups")+'</button><button class="ct-tab'+(tab==="points"?" on":"")+'" data-t="points">🏆 '+T("نقاط المجموعات","Team points")+'</button><button class="ct-tab'+(tab==="noise"?" on":"")+'" data-t="noise">🔊 '+T("مقياس الهدوء","Noise meter")+'</button><button class="ct-x" aria-label="'+T("إغلاق","Close")+'">✕</button></div><div class="ct-b">'+body+"</div>"
+function shell(body){ov.innerHTML='<div class="ct-h"><button class="ct-tab'+(tab==="groups"?" on":"")+'" data-t="groups">👥 '+T("المجموعات","Groups")+'</button><button class="ct-tab'+(tab==="points"?" on":"")+'" data-t="points">🏆 '+T("نقاط المجموعات","Team points")+'</button><button class="ct-tab'+(tab==="noise"?" on":"")+'" data-t="noise">🔊 '+T("مقياس الهدوء","Noise meter")+'</button><button class="ct-tab'+(tab==="room"?" on":"")+'" data-t="room">🧰 '+T("أدوات الصف","Room tools")+'</button><button class="ct-x" aria-label="'+T("إغلاق","Close")+'">✕</button></div><div class="ct-b">'+body+"</div>"
 ov.querySelectorAll(".ct-tab").forEach(function(b){b.onclick=function(){tab=b.dataset.t
 paint()}})
 ov.querySelector(".ct-x").onclick=closeOv}function closeOv(){ov.classList.remove("on")
 $("hbClass").classList.remove("on")}function paint(){if(tab==="groups")paintGroups()
 else if(tab==="points")paintPoints()
+else if(tab==="room")paintRoom()
 else paintNoise()}function paintGroups(){var L=studentList()
 shell('<div class="ct-row"><label>'+T("عدد المجموعات","Number of groups")+' <input type="number" id="ctN" min="2" max="8" value="'+(G2?G2.length:4)+'"></label>'+'<span class="hb-muted">'+(L.length?T("من أسماء القرعة: ","From the pick list: ")+L.length+T(" طالبًا"," students"):T("لا أسماء في القرعة بعد، فاكتب عدد الطلاب:","No names in the pick list yet, so enter the class size:")+' <input type="number" id="ctC" min="4" max="60" value="'+LS.get("hb-count","24")+'">')+"</span>"+'<button class="ct-btn pri" id="ctGo">🎲 '+(G2?T("وزّع من جديد","Shuffle again"):T("وزّع الطلاب","Make groups"))+"</button>"+(G2?'<button class="ct-btn gold" id="ctUse">🏆 '+T("اجعلها فرق النقاط","Use for team points")+"</button>":"")+"</div>"+'<div class="ct-groups">'+(G2||[]).map(function(g,i){return'<div class="ct-g" style="background:'+GC[i%8]+";animation-delay:"+i*.08+'s"><h4>'+esc(GN[i%8])+' <small style="opacity:.75;font-size:14px">('+g.length+")</small></h4><ul>"+g.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("")+"</div>"+(L.length?"":'<p class="hb-muted" style="margin-top:12px">'+T("💡 لتوزيع الأسماء: اكتبها مرة واحدة في «القرعة» فتُحفظ على جهازك.","💡 To use names, type them once in “Pick”; they stay on your device.")+"</p>"))
 $("ctGo").onclick=function(){var n=Math.max(2,Math.min(8,parseInt($("ctN").value,10)||4)),P=studentList()
@@ -912,6 +913,112 @@ W.__hbTeams={get:function(){return teams.map(function(t){return{n:t.n,s:t.s,c:t.
 paintMini()
 mini.classList.add("on")
 add(i,d)}}
+var MODES=[["solo","🧍",T("فردي","On your own"),"#1E6BC2"],["pair","👫",T("ثنائي","In pairs"),"#7C3AED"],["group","👥",T("مجموعات","In groups"),"#0B7A75"],["silent","🤫",T("صمت تام","Silent work"),"#B91C1C"],["class","💬",T("نقاش الصف","Class talk"),"#B8860B"]]
+var SNDL=[["🔴",T("صمت","Silence"),"#D64545"],["🟠",T("همس","Whisper"),"#E8833A"],["🟡",T("حوار هادئ","Quiet talk"),"#E6B325"],["🟢",T("صوت الصف","Class voice"),"#2E9E5B"]]
+var RW=SS.get("hb-rw-"+DECK)||{m:"",s:-1},SW={run:false,t0:0,acc:0,on:false},DICE=null
+var rwCss=D.createElement("style")
+rwCss.textContent="#hbRW{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-start:18px;z-index:12;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:60vw;font-family:'Thmanyah Text',Tahoma,sans-serif}#hbRW.on{display:flex}"+"#hbRW .rw{display:flex;align-items:center;gap:8px;color:#fff;border-radius:18px;padding:8px 16px;font:800 22px/1.2 'Thmanyah Display','Thmanyah Text',Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;border:2px solid rgba(255,255,255,.35)}"+"#hbRW .rw i{font-style:normal;font-size:30px}#hbRW .rw.sw{background:#0F2340;font-variant-numeric:tabular-nums;direction:ltr}#hbRW .rw.dc{background:#475569}"+"#hbStk{position:fixed;inset:0;z-index:11;pointer-events:none}#hbStk span{position:absolute;font-size:96px;line-height:1;cursor:grab;pointer-events:auto;user-select:none;touch-action:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:hbStkIn .35s cubic-bezier(.2,1.6,.4,1)}@keyframes hbStkIn{from{transform:scale(.2) rotate(-25deg);opacity:0}}"+"#hbAgenda{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-end:18px;z-index:13;width:min(380px,90vw);background:rgba(11,22,40,.94);color:#fff;border-radius:18px;padding:14px 18px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:'Thmanyah Text',Tahoma,sans-serif}#hbAgenda.on{display:block}"+"#hbAgenda h4{margin:0 0 8px;font:800 20px 'Thmanyah Display',Tahoma,sans-serif;color:#D4AA55;display:flex;align-items:center}#hbAgenda h4 button{margin-inline-start:auto;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}"+"#hbAgenda li{list-style:none;padding:7px 10px;border-radius:10px;font:700 18px/1.4 inherit;opacity:.65}#hbAgenda li.now{background:#D4AA55;color:#1B1405;opacity:1}#hbAgenda li.done{text-decoration:line-through;opacity:.4}#hbAgenda ul{margin:0;padding:0}"+"#hbClassOv .rm-sec{margin:0 0 18px}#hbClassOv .rm-sec h5{margin:0 0 8px;font:800 16px inherit;color:#102A4C}#hbClassOv .rm-opts{display:flex;flex-wrap:wrap;gap:10px}"+"#hbClassOv .rm-o{border:2px solid #CBD5E1;background:#fff;border-radius:16px;padding:10px 16px;font:800 17px inherit;cursor:pointer;color:#102A4C;display:flex;align-items:center;gap:8px}#hbClassOv .rm-o i{font-style:normal;font-size:28px}#hbClassOv .rm-o.on{color:#fff;border-color:transparent}"+"#hbClassOv .rm-big{font:900 54px/1 ui-rounded,Tahoma,sans-serif;direction:ltr;color:#102A4C;min-width:190px}#hbClassOv .rm-die{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border-radius:16px;background:#fff;border:3px solid #102A4C;font:900 44px/1 ui-rounded,Tahoma,sans-serif;color:#102A4C;margin-inline-end:8px}"+"#hbClassOv textarea.rm-ag{width:100%;min-height:120px;border:1px solid #CBD5E1;border-radius:12px;padding:10px;font:600 16px/1.6 inherit;direction:"+(RTL?"rtl":"ltr")+"}"
+D.head.appendChild(rwCss)
+var rwBar=mk("div","hbRW")
+rwBar.dir=RTL?"rtl":"ltr"
+stop(rwBar)
+var stk=mk("div","hbStk"),agP=mk("div","hbAgenda")
+agP.dir=RTL?"rtl":"ltr"
+stop(agP)
+var rwSave=function(){SS.set("hb-rw-"+DECK,RW)}
+var rwKick=function(){if(W.__hbPosKick)W.__hbPosKick()}
+var swMs=function(){return SW.acc+(SW.run?Date.now()-SW.t0:0)}
+var swFmt=function(ms){var s=Math.floor(ms/1e3),m=Math.floor(s/60)
+return String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function rwPaint(){var md=MODES.filter(function(x){return x[0]===RW.m})[0],sd=SNDL[RW.s],html=""
+if(md)html+='<div class="rw" data-r="m" style="background:'+md[3]+'"><i>'+md[1]+"</i>"+md[2]+"</div>"
+if(sd)html+='<div class="rw" data-r="s" style="background:'+sd[2]+(RW.s===2?";color:#1B1405":"")+'"><i>'+sd[0]+"</i>"+sd[1]+"</div>"
+if(SW.on)html+='<div class="rw sw" data-r="w"><i>⏱</i><span id="hbRWt">'+swFmt(swMs())+"</span></div>"
+if(DICE)html+='<div class="rw dc" data-r="d"><i>🎲</i>'+DICE.join(" + ")+(DICE.length>1?" = "+DICE.reduce(function(a,b){return a+b},0):"")+"</div>"
+rwBar.innerHTML=html
+rwBar.classList.toggle("on",!!html)
+rwBar.querySelectorAll(".rw").forEach(function(e){e.onclick=function(){tab="room"
+ov.classList.add("on")
+$("hbClass").classList.add("on")
+paint()}})}setInterval(function(){var t=$("hbRWt")
+if(t&&SW.run)t.textContent=swFmt(swMs())
+var c=ov.querySelector("#rmSwT")
+if(c)c.textContent=swFmt(swMs())},250)
+W.__hbRWx=function(){return RW.m||RW.s>=0?{m:RW.m,s:RW.s}:0}
+var STK=[]
+var stkPaint=function(){stk.innerHTML=""
+STK.forEach(function(s,i){if(s.k!==cur)return
+var e=D.createElement("span")
+e.textContent=s.e
+e.style.left=s.x+"px"
+e.style.top=s.y+"px"
+var d0=null
+e.addEventListener("pointerdown",function(ev3){d0={x:ev3.clientX-s.x,y:ev3.clientY-s.y}
+e.setPointerCapture(ev3.pointerId)
+ev3.stopPropagation()})
+e.addEventListener("pointermove",function(ev3){if(!d0)return
+s.x=ev3.clientX-d0.x
+s.y=ev3.clientY-d0.y
+e.style.left=s.x+"px"
+e.style.top=s.y+"px"})
+e.addEventListener("pointerup",function(){d0=null})
+e.addEventListener("dblclick",function(){STK.splice(i,1)
+stkPaint()})
+stk.appendChild(e)})}
+var lastStkK=-1
+setInterval(function(){if(cur!==lastStkK){lastStkK=cur
+stkPaint()}},300)
+var agPaint=function(){var L=LS.get("hb-agenda","").split("\n").map(function(x){return x.trim()}).filter(Boolean),now=new Date,nm=now.getHours()*60+now.getMinutes()
+var T0=L.map(function(x){var m=x.match(/^(\d{1,2})[:.](\d{2})/)
+return m?+m[1]*60+ +m[2]:-1})
+agP.innerHTML="<h4>📅 "+T("جدول اليوم","Today")+'<button type="button" aria-label="x">✕</button></h4><ul>'+L.map(function(x,i){var st=T0[i],nx=-1
+for(var j=i+1;j<L.length;j++)if(T0[j]>=0){nx=T0[j]
+break}var c=st>=0?nm>=st&&(nx<0||nm<nx)?"now":nm>=st?"done":"":""
+return'<li class="'+c+'">'+esc(x)+"</li>"}).join("")+"</ul>"
+agP.querySelector("button").onclick=function(){agP.classList.remove("on")}}
+setInterval(function(){if(agP.classList.contains("on"))agPaint()},3e4)
+function paintRoom(){var dice1=DICE?DICE.map(function(d){return'<span class="rm-die">'+d+"</span>"}).join(""):""
+shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
+ov.querySelectorAll("[data-m]").forEach(function(b){if(!b.classList.contains("rm-o")&&!b.classList.contains("ct-btn"))return
+b.onclick=function(){RW.m=b.dataset.m
+rwSave()
+rwPaint()
+rwKick()
+paintRoom()}})
+ov.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){RW.s=+b.dataset.s
+rwSave()
+rwPaint()
+rwKick()
+paintRoom()}})
+$("rmSw").onclick=function(){if(SW.run){SW.acc=swMs()
+SW.run=false}else{SW.t0=Date.now()
+SW.run=true
+SW.on=true}rwPaint()
+paintRoom()}
+$("rmSw0").onclick=function(){SW={run:false,t0:0,acc:0,on:false}
+rwPaint()
+paintRoom()}
+ov.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var n=+b.dataset.d,k=0,iv=setInterval(function(){DICE=[]
+for(var i=0;i<n;i++)DICE.push(1+Math.floor(Math.random()*6))
+k++
+var e=$("rmDice")
+if(e)e.innerHTML=DICE.map(function(d){return'<span class="rm-die">'+d+"</span>"}).join("")
+if(k>=8){clearInterval(iv)
+rwPaint()
+ev("snd&&snd('correct')")}},70)}})
+$("rmDx").onclick=function(){DICE=null
+rwPaint()
+paintRoom()}
+ov.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){STK.push({e:b.dataset.k,k:cur,x:140+Math.random()*(innerWidth-400),y:160+Math.random()*(innerHeight-420)})
+stkPaint()
+say(T("اسحب الملصق إلى مكانه","Drag the sticker into place"))}})
+$("rmKx").onclick=function(){STK=STK.filter(function(s){return s.k!==cur})
+stkPaint()}
+$("rmAg").oninput=function(){LS.set("hb-agenda",this.value)}
+$("rmAgShow").onclick=function(){agPaint()
+agP.classList.add("on")
+closeOv()}
+$("rmAgHide").onclick=function(){agP.classList.remove("on")}}rwPaint()
 var au=null,lvl=0,thr=+LS.get("hb-noise-thr","60"),over=0,hits=0,nraf=0
 function micOn(){if(au)return Promise.resolve()
 return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s2){var A=new(W.AudioContext||W.webkitAudioContext),src=A.createMediaStreamSource(s2),an=A.createAnalyser()
@@ -2172,7 +2279,8 @@ var ak0=$("hbAns")
 if(ak0)ak0.checked=false}var x=W.__hbPosX&&W.__hbPosX()
 if(x){p.tm=x.tm
 p.bl=x.bl
-p.ak=x.ak}var j=JSON.stringify(p)
+p.ak=x.ak
+if(x.rw)p.rw=x.rw}var j=JSON.stringify(p)
 if(j===lastPos&&!force)return
 lastPos=j
 sb.rpc("dl_step",{p_live:S.id,p_action:"pos",p_q:p}).then(function(r){if(r&&r.error)lastPos=""})},250)}W.__hbPosKick=function(){sendPos(true)}
@@ -3177,7 +3285,7 @@ clearTimeout(bellT)
 bellT=setTimeout(function(){bellBox.classList.remove("on")},praise?3200:2600)
 tmHook()}
 var bell=function(){alertDo(0)}
-W.__hbPosX=function(){return{ak:lastAk,tm:tmActive()?TM.run?{e:TM.end,t:Math.round(TM.t),q:TM.q?1:0}:TM.done?{d:1,t:Math.round(TM.t),q:TM.q?1:0}:{r:Math.round(TM.rem),t:Math.round(TM.t),q:TM.q?1:0}:0,bl:bellN}}
+W.__hbPosX=function(){return{ak:lastAk,tm:tmActive()?TM.run?{e:TM.end,t:Math.round(TM.t),q:TM.q?1:0}:TM.done?{d:1,t:Math.round(TM.t),q:TM.q?1:0}:{r:Math.round(TM.rem),t:Math.round(TM.t),q:TM.q?1:0}:0,bl:bellN,rw:W.__hbRWx?W.__hbRWx():0}}
 W.__hbTimer={do:tmDo,bell,alert:alertDo}
 if(!LIVE){var rb=$("hbRemote")
 if(rb)rb.remove()
