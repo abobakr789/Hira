@@ -270,14 +270,14 @@ function loop(){cx.clearRect(0,0,1280,720);
  PT=PT.filter(p=>p.life>0).slice(-420);requestAnimationFrame(loop)}
 /* ----- الحالة ----- */
 let S=null,raf=0,lastSec=-1,sayT=0;
-function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.setProperty('--k',k);$('stage').style.transform='scale('+k+')'}addEventListener('resize',fit);fit();
+function fit(){/*HIRA_MOBILE*/const st=$('stage'),P=innerHeight>innerWidth*1.1;document.body.classList.toggle('portrait',P);let W=1280,H=720;if(P){W=600;H=Math.max(900,Math.round(600*innerHeight/innerWidth))}st.style.width=W+'px';st.style.height=H+'px';const k=Math.min(innerWidth/W,innerHeight/H);st.style.setProperty('--k',k);st.style.transform='scale('+k+')'}addEventListener('resize',fit);fit();
 const MAS=document.querySelector('#mascot svg');
 function mood(m){MAS.classList.remove('happy','sad','cheer');if(m)MAS.classList.add(m);if(m==='happy'){MAS.classList.add('cheer');setTimeout(()=>MAS.classList.remove('cheer'),1300)}}
 function say(t,ms){const s=$('say');s.textContent=t;s.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>s.classList.remove('on'),ms||3200)}
 function setDepth(score,anim){const m=score*10,from=+$('depth').textContent||0;
  $('score').textContent=score;
  if(anim){const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-k,3);$('depth').textContent=Math.round(from+(m-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else $('depth').textContent=m;
- const fr=Math.min(1,m/7000);$('water').style.transform='translateY('+(-fr*(5040-720))+'px)';$('rays').style.opacity=Math.max(0,1-m/2500);
+ const fr=Math.min(1,m/7000);$('water').style.transform='translateY('+(-fr*(5040-$('stage').offsetHeight))+'px)';$('rays').style.opacity=Math.max(0,1-m/2500);
  const g=$('gauge'),h=g.clientHeight||594;$('mini').style.top=(fr*(h-34))+'px';$('gfill').style.height=(fr*(h-8))+'px';
  if(anim){flow=.5;setTimeout(()=>flow=0,1500)}}
 function zoneName(m){let n=ZONES[0][1];ZONES.forEach(([x,t])=>{if(m>=x)n=t});return n}
@@ -401,4 +401,50 @@ function lsnShow(p,ai){const a=$('lsn');if(!a)return;const cs=p.ls||[],c=cs.find
  b.style.cssText='display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;opacity:1';b.parentNode.style.padding='6px 10px';/*HIRA_SOUND_TOP*/const tp=$('top');if(tp)tp.style.zIndex=31;
  const draw=()=>{b.innerHTML=SND.on?ON:OFF;const l=SND.on?"Mute sound":"Turn sound on";b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',SND.on?'true':'false')};draw();
  b.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem(K,SND.on?'1':'0')}catch(e){}draw()}})();
+</script><style>/* HIRA_MOBILE: الوضع الطولي */
+body.portrait #gauge{display:none}
+body.portrait #top{inset:12px 12px auto 12px;height:auto;flex-wrap:wrap;gap:8px;justify-content:center}
+body.portrait #top>.chipbox:first-child{display:none}
+body.portrait .chipbox{height:54px;padding:4px 14px;gap:8px}
+body.portrait .chipbox b{font-size:30px}
+body.portrait #top>#pearls,body.portrait #pearls{gap:7px}
+body.portrait .pearl{width:18px;height:18px}
+body.portrait #panel{left:14px;right:14px;top:96px;padding:20px 18px 22px;border-radius:28px}
+body.portrait #qrow{gap:14px;min-height:0}
+body.portrait #q{font-size:34px!important;line-height:1.45}
+body.portrait #ring,body.portrait #ring svg{width:80px;height:80px}
+body.portrait #opts{flex-direction:column;flex-wrap:nowrap;padding:12px 0 4px;gap:12px}
+body.portrait .opt{min-width:0;width:100%;font-size:27px;padding:16px 18px;line-height:1.35}
+body.portrait #hint{font-size:20px}
+body.portrait #pill{font-size:20px}
+body.portrait #rpts{font-size:56px}
+body.portrait #rmsg{font-size:26px}
+body.portrait #chips{max-width:100%}
+body.portrait .chip{font-size:22px}
+body.portrait #card,body.portrait #vcard,body.portrait #hcard{max-width:none;font-size:21px}
+body.portrait #res .btn{margin-top:10px}
+body.portrait #lsn{max-width:100%!important;width:100%;margin:10px 0 0!important;white-space:normal!important;height:auto!important;min-height:56px;padding:10px 18px!important;line-height:1.35}
+body.portrait #mascot{width:140px;right:8px;bottom:12px}
+body.portrait #say{right:10px;bottom:132px;width:210px}
+body.portrait #fx{inset:auto;left:50%;top:120px;width:1280px;height:720px;transform:translateX(-50%)}
+body.portrait .floaty{left:240px!important}
+body.portrait #start,body.portrait #end{padding:0 22px}
+body.portrait #start h1{font-size:78px}
+body.portrait #start .sub{font-size:26px}
+body.portrait #start .rules{flex-wrap:wrap;justify-content:center;gap:12px}
+body.portrait .rule{width:258px}
+body.portrait #start .row,body.portrait #end .row{flex-direction:column;width:100%;max-width:440px}
+body.portrait #start .row .btn,body.portrait #end .row .btn{width:100%}
+body.portrait #end .num{font-size:120px}
+</style><script>/* HIRA_MIST: غوصة من الأسئلة التي أخطأ فيها الطالب (مخزن المراجعة) */
+let MIST_ON=false;const _pickSet=pickSet;
+function mistSet(){const R=rvLoad(),seen=new Set(),out=[];
+ for(const p of shuf(PROMPTS)){if(out.length>=7)break;if(R[p.id]&&!seen.has(p.id)){seen.add(p.id);out.push(Object.assign({},p,{_rv:true}))}}
+ if(out.length<7){const ids=new Set(out.map(p=>p.id));_pickSet(false).filter(p=>!ids.has(p.id)).slice(0,7-out.length).forEach(p=>out.push(p))}
+ return shuf(out)}
+pickSet=function(d){if(MIST_ON){MIST_ON=false;return mistSet()}return _pickSet(d)};
+function mistBtns(){const n=Object.keys(rvLoad()).length;document.querySelectorAll('.bMist').forEach(b=>{b.style.display=n?'':'none';b.textContent="My mistakes dive (%d)".replace('%d',n)})}
+['bPractice','bAgain'].forEach(id=>{const ref=$(id);if(!ref)return;const b=document.createElement('button');b.className='btn sec bMist';b.title="Seven questions you got wrong before";
+ b.onclick=()=>{$('end').style.display='none';MIST_ON=true;begin(false)};ref.parentNode.appendChild(b)});
+mistBtns();setInterval(mistBtns,1500);
 </script></body></html>
