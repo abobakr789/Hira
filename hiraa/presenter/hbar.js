@@ -1064,7 +1064,7 @@ camEl.style.height=w+"px"},{passive:false})
 camEl.addEventListener("dblclick",function(){camEl.style.borderRadius=camEl.style.borderRadius==="16px"?"50%":"16px"})
 if(tab==="room"&&ov.classList.contains("on"))paintRoom()}).catch(function(){say(T("لم يُسمح بالكاميرا","Camera not allowed"))})}W.addEventListener("pagehide",camOff)
 function paintRoom(){var dice1=DICE?DICE.map(function(d){return'<span class="rm-die">'+d+"</span>"}).join(""):""
-shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>🎬 '+T("أدرج فيديو من جهازك على الشريحة","Insert a video from your device")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🎬 '+T("اختر فيديو","Choose video")+'<input type="file" id="rmVid" accept="video/*" style="display:none"></label><span class="hb-muted">'+T("يُشغَّل من ملفك مباشرة ولا يُرفع إلى أي مكان، ويتوقف عند الانتقال لشريحة أخرى. راجع محتواه قبل عرضه.","Plays straight from your file; nothing is uploaded; it pauses when you leave the slide. Review it before showing.")+"</span></div></div>"+'<div class="rm-sec"><h5>📷 '+T("كاميرا الحاسوب على الشريحة (للشرح بوجهك أو لعرض ورقة أو كتاب)","Webcam on the slide (show your face, a sheet or a book)")+'</h5><div class="ct-row"><button class="ct-btn pri" id="rmCam">'+(camEl?"⏹ "+T("أغلق الكاميرا","Close camera"):"📷 "+T("شغّل الكاميرا","Start camera"))+'</button><button class="ct-btn" id="rmCamR"'+(camEl?"":" hidden")+">↔ "+T("اقلب الصورة","Mirror")+'</button><span class="hb-muted">'+T("تُعرض على شاشتك فقط ولا تُسجَّل ولا تُرسل.","Shown on your screen only; not recorded or sent.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
+shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>🎬 '+T("أدرج فيديو من جهازك على الشريحة","Insert a video from your device")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🎬 '+T("اختر فيديو","Choose video")+'<input type="file" id="rmVid" accept="video/*" style="display:none"></label><span class="hb-muted">'+T("يُشغَّل من ملفك مباشرة ولا يُرفع إلى أي مكان، ويتوقف عند الانتقال لشريحة أخرى. راجع محتواه قبل عرضه.","Plays straight from your file; nothing is uploaded; it pauses when you leave the slide. Review it before showing.")+"</span></div></div>"+'<div class="rm-sec"><h5>📷 '+T("كاميرا الحاسوب على الشريحة (للشرح بوجهك أو لعرض ورقة أو كتاب)","Webcam on the slide (show your face, a sheet or a book)")+'</h5><div class="ct-row"><button class="ct-btn pri" id="rmCam">'+(camEl?"⏹ "+T("أغلق الكاميرا","Close camera"):"📷 "+T("شغّل الكاميرا","Start camera"))+'</button><button class="ct-btn" id="rmCamR"'+(camEl?"":" hidden")+">↔ "+T("اقلب الصورة","Mirror")+'</button><span class="hb-muted">'+T("تُعرض على شاشتك فقط ولا تُسجَّل ولا تُرسل.","Shown on your screen only; not recorded or sent.")+"</span></div></div>"+'<div class="rm-sec"><h5>🙈 '+T("كشف صورة تدريجيًّا (اختر صورة من جهازك ويُغطّيها مربعات تكشفها قطعة قطعة وتسأل: ما الذي ترون؟)","Reveal a picture bit by bit (choose a picture; tiles cover it and you uncover them while asking: what do you see?)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🙈 '+T("اختر صورة للكشف","Choose picture")+'<input type="file" id="rmRev" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تُعرض بملء الشاشة ولا تُرفع إلى أي مكان.","Shown full screen; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
 ov.querySelectorAll("[data-m]").forEach(function(b){if(!b.classList.contains("rm-o")&&!b.classList.contains("ct-btn"))return
 b.onclick=function(){RW.m=b.dataset.m
 rwSave()
@@ -1117,6 +1117,10 @@ else camOn()}
 var cr=$("rmCamR")
 if(cr)cr.onclick=function(){camMir=!camMir
 if(camEl)camEl.querySelector("video").style.transform=camMir?"scaleX(-1)":"none"}
+$("rmRev").onchange=function(){var f=this.files&&this.files[0]
+if(!f||!/^image\//.test(f.type))return
+revOpen(URL.createObjectURL(f))
+closeOv()}
 $("rmKx").onclick=function(){STK=STK.filter(function(s){return s.k!==cur})
 stkPaint()}
 $("rmAg").oninput=function(){LS.set("hb-agenda",this.value)}
@@ -1304,7 +1308,63 @@ paintOrg()}
 $("thZ").onclick=function(){th.v=0
 orgSave()
 thmPaint()
-paintOrg()}}thmPaint()
+paintOrg()}}var revOv=mk("div","hbRevOv"),REV={cols:6,rows:4,url:"",gone:{},auto:0}
+revOv.dir=RTL?"rtl":"ltr"
+stop(revOv)
+function revCount(){var n=0
+for(var k in REV.gone)if(REV.gone[k])n++
+return n}function revLeft(){var L=[],n=REV.cols*REV.rows
+for(var i=0;i<n;i++)if(!REV.gone[i])L.push(i)
+return L}function revStop(){if(REV.auto){clearInterval(REV.auto)
+REV.auto=0}}function revClose(){revStop()
+revOv.classList.remove("on")
+revOv.innerHTML=""
+if(REV.url){try{URL.revokeObjectURL(REV.url)}catch(e){}REV.url=""}}function revOne(){var L=revLeft()
+if(!L.length){revStop()
+return}REV.gone[L[Math.floor(Math.random()*L.length)]]=1
+revDraw()
+if(!revLeft().length)revStop()}function revDraw(){var n=REV.cols*REV.rows,left=revLeft().length,tiles=""
+for(var i=0;i<n;i++)tiles+='<button type="button" class="rv-t'+(REV.gone[i]?" off":"")+'" data-i="'+i+'" aria-label="'+T("اكشف","Reveal")+'"><span>?</span></button>'
+var box=revOv.querySelector(".rv-box")
+if(!box){revOv.innerHTML='<div class="rv-h"><b>🙈 '+T("ما الذي تراه؟","What do you see?")+'</b><span id="rvC" class="rv-c"></span></div><div class="rv-w"><div class="rv-box"><img alt="" src="'+REV.url+'"><div class="rv-g" id="rvG"></div></div></div><div class="rv-bar"><button type="button" id="rvOne">🎲 '+T("اكشف قطعة","Reveal one")+'</button><button type="button" id="rvAuto"></button><button type="button" id="rvAll">👁 '+T("اكشف الكل","Reveal all")+'</button><button type="button" id="rvRe">↺ '+T("غطِّ من جديد","Cover again")+"</button><label>"+T("أعمدة","Cols")+' <input type="number" id="rvCols" min="2" max="12"></label><label>'+T("صفوف","Rows")+' <input type="number" id="rvRows" min="2" max="12"></label><button type="button" id="rvX">✕ '+T("إغلاق","Close")+"</button></div>"
+$("rvOne").onclick=revOne
+$("rvAuto").onclick=function(){if(REV.auto)revStop()
+else if(revLeft().length)REV.auto=setInterval(revOne,2500)
+revDraw()}
+$("rvAll").onclick=function(){revStop()
+for(var i=0;i<REV.cols*REV.rows;i++)REV.gone[i]=1
+revDraw()}
+$("rvRe").onclick=function(){revStop()
+REV.gone={}
+revDraw()}
+$("rvX").onclick=revClose
+var grid=function(){var c=clampN($("rvCols").value,2,12),r=clampN($("rvRows").value,2,12)
+if(c===REV.cols&&r===REV.rows)return
+REV.cols=c
+REV.rows=r
+REV.gone={}
+revStop()
+revDraw()}
+$("rvCols").onchange=grid
+$("rvRows").onchange=grid
+box=revOv.querySelector(".rv-box")}var g=$("rvG")
+g.style.gridTemplateColumns="repeat("+REV.cols+",1fr)"
+g.style.gridTemplateRows="repeat("+REV.rows+",1fr)"
+g.innerHTML=tiles
+g.querySelectorAll(".rv-t").forEach(function(b){b.onclick=function(){REV.gone[+b.dataset.i]=1
+revDraw()}})
+$("rvC").textContent=n-left+" / "+n
+$("rvAuto").textContent=REV.auto?"⏸ "+T("أوقف التلقائي","Stop auto"):"▶ "+T("كشف تلقائي","Auto reveal")
+var cv=$("rvCols"),rw=$("rvRows")
+if(cv&&D.activeElement!==cv)cv.value=REV.cols
+if(rw&&D.activeElement!==rw)rw.value=REV.rows}function revOpen(url){revClose()
+REV.url=url
+REV.gone={}
+revOv.classList.add("on")
+revDraw()}var revCss=D.createElement("style")
+revCss.textContent="#hbRevOv{position:fixed;inset:0;z-index:33;background:rgba(8,16,30,.98);color:#fff;display:none;flex-direction:column;font-family:'Thmanyah Text',Tahoma,sans-serif}#hbRevOv.on{display:flex}"+"#hbRevOv .rv-h{display:flex;align-items:center;gap:12px;padding:12px 22px;font-size:24px}#hbRevOv .rv-h b{font-family:'Thmanyah Display','Thmanyah Text',Tahoma,sans-serif;margin-inline-end:auto}#hbRevOv .rv-c{font:800 20px ui-rounded,Tahoma,sans-serif;direction:ltr;color:#D4AA55}"+"#hbRevOv .rv-w{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 22px}#hbRevOv .rv-box{position:relative;line-height:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}#hbRevOv .rv-box img{display:block;max-width:92vw;max-height:calc(100vh - 190px);user-select:none;-webkit-user-drag:none}"+"#hbRevOv .rv-g{position:absolute;inset:0;display:grid}#hbRevOv .rv-t{border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#1E3A5F,#102A4C);color:rgba(255,255,255,.35);font:900 clamp(18px,3vw,40px) ui-rounded,Tahoma,sans-serif;cursor:pointer;padding:0;transition:opacity .45s}#hbRevOv .rv-t.off{opacity:0;pointer-events:none}#hbRevOv .rv-t:hover{background:linear-gradient(135deg,#2B4F7E,#1E3A5F)}"+"#hbRevOv .rv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:14px 22px}#hbRevOv .rv-bar button{border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:#1E3A5F;color:#fff}#hbRevOv .rv-bar #rvOne{background:#D4AA55;color:#1B1405}#hbRevOv .rv-bar label{font-size:15px}#hbRevOv .rv-bar input{width:58px;font-family:inherit;font-weight:700;font-size:16px;padding:6px;border-radius:8px;border:0;text-align:center}"
+D.head.appendChild(revCss)
+thmPaint()
 rwPaint()
 var au=null,lvl=0,thr=+LS.get("hb-noise-thr","60"),over=0,hits=0,nraf=0
 function micOn(){if(au)return Promise.resolve()
