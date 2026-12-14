@@ -6281,6 +6281,8 @@ html.v2.v2-year .layout-2.one-col { grid-template-columns: minmax(0, 1fr) !impor
 .dn-scene{background:var(--hira-soft,#e6f6f4);border-radius:14px;padding:12px 16px;margin-bottom:14px;line-height:1.9}
 .dn-scene.new{border-inline-start:5px solid var(--hira,#14a19a)}
 .dn-scene p{margin:4px 0 0}
+.dn-scpic{display:block;width:100%;max-width:520px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:8px 0 4px}
+.dn-scene:not(.new) .dn-scpic{max-width:300px}
 .dn-sk{display:inline-block;font-size:.8rem;font-weight:800;color:var(--hira-deep,#0b5b57);letter-spacing:.02em}
 .dn-card{background:var(--paper,#fff);border:1px solid var(--line,#dde2e0);border-radius:18px;padding:20px 22px;box-shadow:0 2px 10px rgba(16,40,38,.05)}
 .dn-card h1{margin-top:0}
@@ -6339,7 +6341,7 @@ body.dn-on #pgBack{display:none}
 .dn-opt.dn-pic{flex-direction:column;align-items:stretch;padding:8px;gap:6px}
 .dn-opt.dn-pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
 .dn-opt.dn-pic .dn-l{align-self:center}
-.dn-stim{display:block;width:100%;max-width:560px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin:6px 0 12px}
+.dn-stim{display:block;width:100%;max-width:640px;height:auto;border-radius:10px;margin:6px 0 12px}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -16716,7 +16718,7 @@ const allAns=()=>u.items.every(it=>ans[it.id])
 const clips=()=>{const c=[u.newScene&&u.items[0]&&M[u.items[0].id]?M[u.items[0].id].scene:null,...u.items.map(it=>(M[it.id]||{}).audio)]
 return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
 const readText=()=>[u.scene||"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>DARNA_LET[j]+". "+(o.text||""))])].join(". ")
-h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${u.newScene?"مشهد جديد":"المشهد"}</span><p>${esc(u.scene)}</p></div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
+h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}<p>${esc(u.scene)}</p></div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
 return`<div class="dn-opts${pics?" pics"+(it.opts.length===4?" n4":""):""}">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${pics?" dn-pic":""}${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"${pics?` aria-label="${DARNA_LET[j]}: ${esc(o.text||"")}"`:""}>${pics?`<img src="${esc(P[o.id])}" alt="">`:""}<span class="dn-l">${DARNA_LET[j]}</span>${pics?"":`<span>${esc(o.text||"")}</span>`}</button>`).join("")}</div>`})()}</fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>هل أنت متأكد من إجابتك؟</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 متأكد</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 غير متأكد</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?"أنهيت البنود":"التالي ←"}</button></div>\n          <p class="muted small">لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.</p>\n        </div></div></section>`)
 paintNet()
 const sayB=document.getElementById("dnSay")
