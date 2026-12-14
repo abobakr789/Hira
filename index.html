@@ -6365,6 +6365,13 @@ body.dn-on #pgBack{display:none}
 @media (max-width:640px){.mx-pts{columns:1}.mx-ayat{font-size:1.6rem}}
 
 
+.dr-rep h3{margin:26px 0 8px}
+.dr-cover{border-bottom:2px solid var(--line,#dde2e0);padding-bottom:10px;margin-bottom:8px}
+.dr-note{background:var(--stone,#eef1f0);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.dr-low{background:#fbe9e7;font-weight:700}
+.dr-sef{border-inline-start:4px solid var(--teal,#0f6e64);padding:8px 14px;line-height:1.9;background:var(--paper,#fff)}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -16895,7 +16902,7 @@ const{data:D,error}=await sb.rpc("darna_forms")
 const TST=params.get("test")==="maeyar_ie"?"maeyar_ie":"darna",MYA=TST==="maeyar_ie"
 const NM=MYA?"معيار حراء · التربية الإسلامية":"دارنا",SN=MYA?"الاختبار":"دارنا",QT=MYA?"&test=maeyar_ie":""
 const tabs=D&&(D.forms||[]).some(f=>f.test==="maeyar_ie")?`<div class="seg" style="margin-top:10px"><a role="button" href="#/darna" aria-pressed="${!MYA}">دارنا</a><a role="button" href="#/darna?test=maeyar_ie" aria-pressed="${MYA}">معيار حراء · التربية الإسلامية</a></div>`:""
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${MYA?"?test=maeyar_ie":""}">تحليل البنود</a>${MYA?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""}</div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${MYA?"?test=maeyar_ie":""}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${MYA?"?test=maeyar_ie":""}">تحليل البنود</a>${MYA?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""}</div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «دارنا» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -16982,7 +16989,49 @@ pageDarnaReview(params)})}const DARNA_AREA=["","اللغة العربية","ال
 const DARNA_DOM=["","الثقافة","القيم","المواطنة"]
 const MX_DOM=["","الوحي الإلهي","العقيدة","الأحكام","القيم والآداب","السيرة والشخصيات","الهوية والقضايا المعاصرة"]
 const MX_PROC={k:"يعرف",u:"يفهم النص",r:"يستدل",a:"يحكم ويطبّق"}
-async function darnaValuesSummary(){const box=document.getElementById("dnVals")
+async function pageDarnaReport(params){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة لإدارات المدارس.</div>')
+return}loading()
+const MYA=params.get("test")==="maeyar_ie",TST=MYA?"maeyar_ie":"darna",NM=MYA?"معيار حراء · التربية الإسلامية":"دارنا · الهوية الوطنية"
+let sch=state.profile&&state.profile.school_id,SCH=[]
+if(isSuper()){const{data:L}=await sb.rpc("darna_schools_list")
+SCH=L||[]
+sch=(SCH.find(x=>x.id===params.get("school"))||SCH[0]||{}).id||null}const head=`<section class="bench-hero slim no-print"><div class="wrap"><div class="crumbs"><a href="#/darna${MYA?"?test=maeyar_ie":""}">${MYA?"معيار حراء":"دارنا"} · إدارة الجلسات</a></div>\n      <h1>${NM} · تقرير المدرسة</h1><p>نتائج التجربة الميدانية. وصفية فقط حتى تُعاير الحدود.</p>\n      ${SCH.length?`<label>المدرسة <select id="drSch">${SCH.map(x=>`<option value="${x.id}" ${x.id===sch?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select></label>`:""}</div></section>`
+if(!sch){h(head+'<section class="section"><div class="wrap"><div class="empty">لا مدرسة مسجلة في الاختبار بعد.</div></div></section>')
+return}const{data:R,error}=await sb.rpc("darna_school_report",{p_school:sch,p_test:TST})
+const wire=()=>{const s2=document.getElementById("drSch")
+if(s2)s2.onchange=()=>{location.hash=`#/darna-report?${MYA?"test=maeyar_ie&":""}school=${s2.value}`}}
+if(error||!R){h(head+`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح التقرير</strong>${/not_allowed/.test((error||{}).message||"")?"التقرير لإدارة المدرسة ورؤساء الأقسام في المدارس المشاركة.":errLine(error)}</div></div></section>`)
+wire()
+return}const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
+if(!R.released){h(head+`<section class="section"><div class="wrap"><div class="empty"><strong>يصدر التقرير بعد إغلاق النافذة</strong>تُغلق «${esc((R.window||{}).name_ar||"النافذة")}» في ${fd((R.window||{}).closes_at)}. تابع المشاركة الآن من صفحة إدارة الجلسات.</div></div></section>`)
+wire()
+return}const EL=MYA?MX_DOM:DARNA_AREA,ELN=MYA?"المجال":"العنصر"
+const DOMS=MYA?null:DARNA_DOM,COG=MYA?MX_PROC:{k:"معرفة",r:"استدلال"}
+const GN={male:"الذكور",female:"الإناث",emirati:"المواطنون",non_emirati:"غير المواطنين",pod:"أصحاب الهمم",gt:"الموهوبون",ha:"مرتفعو التحصيل",eal:"العربية لغة إضافية"}
+const TR=t=>t==="non_native"?"غير الناطقين":"الناطقون"
+const p0=x=>x==null?"—":Math.round(x)+"%"
+const rows=R.rows||[],shown=rows.filter(r=>r.pct!=null)
+const tot=rows.reduce((a,r)=>({o:a.o+(r.opened||0),s:a.s+(r.submitted||0)}),{o:0,s:0})
+const part=tot.o?Math.round(tot.s/tot.o*100):null
+const wavg=key=>{const m={}
+shown.forEach(r=>Object.entries(r[key]||{}).forEach(([k,v])=>{m[k]=m[k]||[0,0]
+m[k][0]+=v*r.n
+m[k][1]+=r.n}))
+return Object.entries(m).map(([k,[a,b]])=>[k,a/b]).sort((x,y)=>y[1]-x[1])}
+const els=wavg("element"),best=els[0],worst=els[els.length-1]
+const sefTxt=!shown.length?"":`شارك ${tot.s} طالبًا من ${tot.o} (${part}%) في ${MYA?"معيار حراء للتربية الإسلامية":"اختبار «دارنا» للهوية الوطنية"}، وهو اختبار خارجي مستقل عن المدرسة طُبّق في ${esc((R.window||{}).name_ar||"")}. `+(best&&worst&&best[0]!==worst[0]?`أعلى أداء في ${ELN} «${EL[best[0]]}» (${Math.round(best[1])}%) وأدناه في «${EL[worst[0]]}» (${Math.round(worst[1])}%)، فيكون «${EL[worst[0]]}» أولوية في خطة القسم. `:"")+"النتائج وصفية من التجربة الميدانية، ولا تُحوَّل إلى أحكام «ضمن المتوقع» قبل معايرة الحدود."
+const V=R.values||[],DIMV={belong:"الانتماء والاعتزاز",heritage:"التراث والسنع",arabic:"اللغة العربية",diversity:"احترام التنوّع",civic:"المسؤولية والمشاركة"}
+h(head+`<section class="section" style="padding-top:22px"><div class="wrap print-main idoc dr-rep">\n      <header class="dr-cover"><h2>${NM}: تقرير المدرسة</h2><p><b>${esc((R.school||{}).name_ar||"")}</b> · ${esc((R.window||{}).name_ar||"")} · أُغلقت ${fd((R.window||{}).closes_at)}</p>\n        <p class="dr-note">نتائج تجربة ميدانية: نسب الإجابات الصحيحة وصفية. المنازل والأحكام تصدر بعد معايرة الحدود. لا يتضمّن التقرير أسماء طلاب ولا بنود الاختبار، وتُحجب كل فئة فيها أقل من 5 طلاب.</p></header>\n      <h3>1. المشاركة</h3>\n      <div class="kpis"><div><b>${tot.s}</b><span>سلّموا</span></div><div><b>${tot.o}</b><span>فُتح لهم</span></div><div><b style="color:${part!=null&&part>=97?"#2f6b3a":"#a0221b"}">${part==null?"—":part+"%"}</b><span>نسبة المشاركة (المستهدف 97%)</span></div></div>\n      <h3>2. النتائج لكل صف</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>سلّم / فُتح</th><th>نسبة الإجابات الصحيحة</th>${DOMS?DOMS.slice(1).map(d=>`<th>${d}</th>`).join(""):""}${Object.values(COG).map(c=>`<th>${c}</th>`).join("")}<th>الخطأ الواثق</th></tr></thead><tbody>\n      ${rows.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.submitted} / ${r.opened}</td><td><b>${r.pct==null?'<small class="muted">أقل من 5</small>':p0(r.pct)}</b></td>\n        ${DOMS?[1,2,3].map(d=>`<td>${p0((r.domain||{})[d])}</td>`).join(""):""}${Object.keys(COG).map(c=>`<td>${p0((r.cog||{})[c])}</td>`).join("")}<td>${p0(r.sure_wrong)}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p class="muted small">الخطأ الواثق: نسبة الإجابات الخاطئة التي قال الطالب إنه متأكد منها. ارتفاعه يدل على مفهوم خاطئ راسخ يحتاج إعادة تدريس، لا على نقص معلومة.</p>\n      <h3>3. ${MYA?"المجالات":"العناصر التسعة"}</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th>${EL.slice(1).map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>\n      ${shown.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td>${EL.slice(1).map((e,i)=>{const v=(r.element||{})[i+1]
+return`<td${v!=null&&v<50?' class="dr-low"':""}>${p0(v)}</td>`}).join("")}</tr>`).join("")||`<tr><td colspan="${EL.length+1}" class="muted">لا صف فيه 5 طلاب فأكثر.</td></tr>`}\n      </tbody></table></div>\n      <h3>4. فئات الطلاب</h3>\n      ${shown.some(r=>(r.groups||[]).length)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>الكل</th>${Object.values(GN).map(g=>`<th>${g}</th>`).join("")}</tr></thead><tbody>\n      ${shown.map(r=>{const G=Object.fromEntries((r.groups||[]).map(g=>[g.g,g]))
+return`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${p0(r.pct)}</td>${Object.keys(GN).map(k=>{const g=G[k]
+if(!g)return"<td>—</td>"
+const d=g.pct-r.pct
+return`<td>${p0(g.pct)} <small class="muted">(${g.n})</small>${Math.abs(d)>=10?` <b style="color:${d<0?"#a0221b":"#2f6b3a"}">${d>0?"▲":"▼"}</b>`:""}</td>`}).join("")}</tr>`}).join("")}\n      </tbody></table></div><p class="muted small">▲▼ فرق 10 نقاط فأكثر عن الصف كله. الفئات من بيانات الطلاب في سجل الدرجات (المواطنة، أصحاب الهمم، الموهوبون…).</p>`:'<p class="muted">لا فئة فيها 5 طلاب فأكثر، أو لم تُدخل بيانات الفئات في سجل الدرجات.</p>'}\n      ${MYA?`<h3>5. التلاوة (خارج الدرجة)</h3>${shown.some(r=>r.recite)||rows.some(r=>r.recite)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th><th>الحركات والكلمات</th><th>نطق الحروف</th><th>الطلاقة</th><th>المجموع من 9</th></tr></thead><tbody>\n        ${rows.filter(r=>r.recite).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.recite.n}</td><td>${r.recite.c1} / 3</td><td>${r.recite.c2} / 3</td><td>${r.recite.c3} / 3</td><td>${r.recite.total}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">لم تُقدَّر تلاوات 5 طلاب فأكثر في أي صف بعد.</p>'}`:`<h3>5. استبانة القيم (لا تدخل في الدرجة)</h3>\n        ${V.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المستجيبون</th>${Object.values(DIMV).map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>\n        ${V.map(g=>`<tr><td>${g.year_group}</td><td>${TR(g.track)}</td><td>${g.n}</td>${Object.keys(DIMV).map(k=>`<td>${(g.dims||{})[k]==null?"—":Math.round(g.dims[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n        <p class="muted small">متوسط الموافقة من 0 إلى 100. أدلة لمحاور علامة الهوية الوطنية (الثقافة، القيم، المواطنة) وللمعيار 2 في الإطار.</p>`:'<p class="muted">لا صف فيه 5 مستجيبين فأكثر.</p>'}`}\n      <h3>6. فقرة للتقييم الذاتي (SEF)</h3>\n      ${sefTxt?`<p class="dr-sef" id="drSef">${sefTxt}</p><p class="no-print"><button class="btn btn-ghost btn-small" id="drCopy">📋 نسخ الفقرة</button></p>`:'<p class="muted">تظهر الفقرة حين يكون في صف واحد 5 طلاب فأكثر.</p>'}\n      <p class="no-print" style="margin-top:18px"><button class="btn btn-primary btn-small" onclick="hiraPrintMain()">🖨️ اطبع / احفظ PDF</button></p>\n    </div></section>`)
+wire()
+const cp=document.getElementById("drCopy")
+if(cp)cp.onclick=()=>{navigator.clipboard.writeText(document.getElementById("drSef").textContent).then(()=>toast("نُسخت الفقرة"))}}async function darnaValuesSummary(){const box=document.getElementById("dnVals")
 if(!box)return
 const{data:V,error}=await sb.rpc("darna_values_summary",{})
 const DIM={belong:"الانتماء والاعتزاز",heritage:"التراث والسنع",arabic:"اللغة العربية",diversity:"احترام التنوّع",civic:"المسؤولية والمشاركة"}
@@ -30553,7 +30602,7 @@ return}const{error:e}=await sb.rpc("survey_submit",{p_id:id,p_answers:ans})
 if(e){toast(/closed/.test(e.message)?"أُغلق الاستبيان.":"تعذّر الإرسال: "+e.message)
 return}h(`<div class="wrap" style="padding:60px 0;text-align:center"><div class="empty"><strong>شكرًا لك 🌿</strong>وصلت إجاباتك.</div></div>`)}}const DL_STD=[[1,"تحصيل الطلاب (التحصيل، التقدّم، مهارات التعلّم)"],[2,"التطور الشخصي والاجتماعي وفهم القيم الإسلامية والهوية الوطنية"],[3,"التدريس والتقييم"],[4,"المنهج"],[5,"حماية الطلاب ورعايتهم وتوجيههم ودعمهم"],[6,"القيادة والإدارة"]]
 const DL_JUD=[[6,"متميّز"],[5,"جيد جدًا"],[4,"جيد"],[3,"مقبول"],[2,"ضعيف"],[1,"ضعيف جدًا"]]
-const dlAuto=(P,n,subjCode)=>({1:[P.bench?`محاولات الاختبار التشخيصي والبعدي في 12 شهرًا: ${P.bench} (فقرة التقييم الذاتي جاهزة في «تقرير تقدّم الفصل الدراسي للتفتيش»).`:"",P.gradebook?`فصول لها سجل درجات: ${P.gradebook}، ومقارنتها بالبعدي في «الدرجات مقابل البعدي».`:""],2:[P.walks?`جولات تعلّم في 120 يومًا: ${P.walks} (تشمل معيار ربط الدرس بالقيم والهوية الوطنية).`:""],3:[P.obs?`تقارير مشاهدة صفية في 120 يومًا: ${P.obs} لـ${P.obs_teachers} من ${P.teachers} معلمين.`:"",P.scrutiny?`فحوص أعمال الطلاب في 120 يومًا: ${P.scrutiny}.`:"",P.cmoder||P.moder?`أوراق خضعت لمعايرة التصحيح: ${(P.cmoder||0)+(P.moder||0)}.`:""],4:[P.mins_set?"الزمن الأسبوعي لكل صف ومجموعة محسوب مقابل الحد الأدنى في «الزمن الأسبوعي».":"","خرائط المنهج وخطة التسلسل لكل صف بعناوين كتب الوزارة في «خريطة المنهج والتغطية»."],5:[P.groups?`طلاب مصنّفون في فئات الدعم (أصحاب الهمم، الموهوبون، مرتفعو التحصيل، EAL): ${P.groups}.`:""],6:[P.roles?`أدوار قيادية نشطة للمعلمين: ${P.roles}.`:"",P.minutes?`محاضر اجتماعات القسم في 120 يومًا: ${P.minutes}.`:"",P.surveys?`استبيانات لها 5 إجابات فأكثر: ${P.surveys}.`:"",P.sdp?`أهداف خطة التطوير: ${P.sdp}.`:""]}[n].filter(Boolean))
+const dlAuto=(P,n,subjCode)=>({1:[P.bench?`محاولات الاختبار التشخيصي والبعدي في 12 شهرًا: ${P.bench} (فقرة التقييم الذاتي جاهزة في «تقرير تقدّم الفصل الدراسي للتفتيش»).`:"",P.gradebook?`فصول لها سجل درجات: ${P.gradebook}، ومقارنتها بالبعدي في «الدرجات مقابل البعدي».`:"",P.maeyar_n?`اختبار خارجي مستقل عن المدرسة (معيار حراء للتربية الإسلامية): ${P.maeyar_n} طالبًا سلّموا في 12 شهرًا، والنتائج لكل صف ومجال وفئة في «تقرير المدرسة».`:""],2:[P.walks?`جولات تعلّم في 120 يومًا: ${P.walks} (تشمل معيار ربط الدرس بالقيم والهوية الوطنية).`:"",P.acts?`أنشطة هوية وطنية ولغة عربية موثّقة بالأثر والصور في 12 شهرًا: ${P.acts} (تبويب «الهوية الوطنية»).`:"",P.darna_n?`اختبار «دارنا» الخارجي للهوية الوطنية: ${P.darna_n} طالبًا سلّموا في 12 شهرًا، ومعه استبانة القيم المجمّعة (محاور علامة الهوية الوطنية) في «تقرير المدرسة».`:""],3:[P.obs?`تقارير مشاهدة صفية في 120 يومًا: ${P.obs} لـ${P.obs_teachers} من ${P.teachers} معلمين.`:"",P.scrutiny?`فحوص أعمال الطلاب في 120 يومًا: ${P.scrutiny}.`:"",P.cmoder||P.moder?`أوراق خضعت لمعايرة التصحيح: ${(P.cmoder||0)+(P.moder||0)}.`:""],4:[P.mins_set?"الزمن الأسبوعي لكل صف ومجموعة محسوب مقابل الحد الأدنى في «الزمن الأسبوعي».":"","خرائط المنهج وخطة التسلسل لكل صف بعناوين كتب الوزارة في «خريطة المنهج والتغطية»."],5:[P.groups?`طلاب مصنّفون في فئات الدعم (أصحاب الهمم، الموهوبون، مرتفعو التحصيل، EAL): ${P.groups}.`:""],6:[P.roles?`أدوار قيادية نشطة للمعلمين: ${P.roles}.`:"",P.minutes?`محاضر اجتماعات القسم في 120 يومًا: ${P.minutes}.`:"",P.surveys?`استبيانات لها 5 إجابات فأكثر: ${P.surveys}.`:"",P.sdp?`أهداف خطة التطوير: ${P.sdp}.`:""]}[n].filter(Boolean))
 async function dlSef(params,school,head,qs){const{subs,subj}=dlSubjPick(params),year=/^\d{4}-\d{4}$/.test(params.get("year")||"")?params.get("year"):dlYear()
 const{data:D,error}=await sb.rpc("dept_sef_get",{p_school:school,p_subject:subj,p_year:year})
 if(error||!D){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty err"><strong>تعذّر فتح التقييم الذاتي</strong>${errLine(error)}</div></div>`)
@@ -32254,6 +32303,7 @@ if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
 if(p0==="darna-review"||p0==="darna-mark"||p0==="darna-moderation")return pageDarnaReview(params)
 if(p0==="darna-analysis")return pageDarnaAnalysis(params)
+if(p0==="darna-report")return pageDarnaReport(params)
 if(p0==="maeyar-recite")return pageMaeyarRecite()
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
