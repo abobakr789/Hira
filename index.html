@@ -6345,6 +6345,11 @@ body.dn-on #pgBack{display:none}
 .dn-opt.dn-pic .dn-l{align-self:center}
 .dn-stim{display:block;width:100%;max-width:640px;height:auto;border-radius:10px;margin:6px 0 12px}
 
+.mx-ayat{font-family:var(--font-quran);font-size:2rem;line-height:2.3;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:14px 0}.mx-ayat p{margin:0}.mx-ayat .mx-n{font-size:.8em;color:var(--muted)}.mx-ayat.sm{font-size:1.35rem;line-height:2}
+.mx-rec{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0}.mx-rec .btn.on{background:#9B1C1C;border-color:#9B1C1C}
+.mx-mark{margin:14px 0}.mx-mark.done{opacity:.85}.mx-pts{columns:2;font-size:.92rem}.mx-rub{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}.mx-rub td,.mx-rub th{border:1px solid var(--line);padding:4px 6px;vertical-align:top}.mx-note{width:100%}
+@media (max-width:640px){.mx-pts{columns:1}.mx-ayat{font-size:1.6rem}}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -16655,7 +16660,7 @@ window.removeEventListener("hashchange",off)})}async function darnaTake(id,att,a
 const units=darnaParse(aq)
 if(!units.length){h('<div class="wrap loading">لا تظهر بنود هذا الاختبار الآن. اطلب من معلمك أن يتأكد أن الجلسة مفتوحة.</div>')
 return}const MY=a.subject_id===8,NAME=MY?"معيار حراء":"دارنا"
-const young=!MY&&(a.year_group||9)<=5
+const young=MY?(a.year_group||9)<=2:(a.year_group||9)<=5
 const M=young?await darnaMedia(att):{}
 const LK="hira-darna-"+att
 let L={}
@@ -16712,7 +16717,7 @@ clearInterval(timer)
 try{localStorage.removeItem(LK)}catch(e){}if(auto)toast("انتهى الوقت، وسُلّمت إجاباتك.")
 location.hash="#/darna-done/"+id}
 const head=()=>`<div class="dn-head"><b>${NAME}</b><div class="dn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${units.length}" aria-valuenow="${Math.min(ui,units.length)}"><span style="width:${Math.round(Math.min(ui,units.length)/units.length*100)}%"></span></div>\n      <span class="dn-count">${Math.min(ui+1,units.length)} / ${units.length}</span>${deadline?`<span id="dnTime" class="x-time">⏱ ${mmss(left())}</span>`:""}<span id="dnSave" class="x-save ok"></span></div>`
-const intro=()=>{h(`<section class="section dn"><div class="wrap dn-card">\n        <h1>${NAME}</h1>\n        ${MY?`<p>ستقرأ آيات وأحاديث وقصصًا ومواقف قصيرة، وتجيب عن أسئلة عنها. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على تديّنك، بل نقيس فهمك.</p>`:`<p>ستقرأ مواقف ومصادر قصيرة يعيشها سالم وسلامة. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على حبك لوطنك، بل نقيس فهمك.</p>`}\n        <ul class="dn-rules"><li>تمضي في البنود إلى الأمام، <b>ولا ترجع إلى بند بعد أن تنتقل منه</b>. فكّر جيدًا قبل «التالي».</li>\n          ${MY?"<li>كل نص تتبعه أربعة أسئلة، ويبقى النص ظاهرًا معها.</li>":"<li>بعض البنود فيها سؤالان عن موقف واحد: أجب عن الاثنين.</li>"}\n          ${young?"<li>اضغط 🔊 إن أردت أن تسمع السؤال.</li>":""}\n          ${deadline?`<li>الوقت المتبقي ظاهر في أعلى الصفحة.</li>`:""}</ul>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">ابدأ</button></div></div></section>`)
+const intro=()=>{h(`<section class="section dn"><div class="wrap dn-card">\n        <h1>${NAME}</h1>\n        ${MY&&young?`<p>ستسمع أسئلة وقصة قصيرة، وتختار الإجابة الصحيحة. ثم تقول: هل أنت متأكد منها؟</p>\n        <p>في آخر الاختبار تقرأ آيات قصيرة بصوتك.</p>`:MY?`<p>ستقرأ آيات وأحاديث وقصصًا ومواقف قصيرة، وتجيب عن أسئلة عنها. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على تديّنك، بل نقيس فهمك.</p>`:`<p>ستقرأ مواقف ومصادر قصيرة يعيشها سالم وسلامة. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على حبك لوطنك، بل نقيس فهمك.</p>`}\n        <ul class="dn-rules"><li>تمضي في البنود إلى الأمام، <b>ولا ترجع إلى بند بعد أن تنتقل منه</b>. فكّر جيدًا قبل «التالي».</li>\n          ${MY&&young?"<li>القصة تتبعها أربعة أسئلة.</li>":MY?"<li>كل نص تتبعه أربعة أسئلة، ويبقى النص ظاهرًا معها.</li>":"<li>بعض البنود فيها سؤالان عن موقف واحد: أجب عن الاثنين.</li>"}\n          ${young?"<li>اضغط 🔊 إن أردت أن تسمع السؤال.</li>":""}\n          ${deadline?`<li>الوقت المتبقي ظاهر في أعلى الصفحة.</li>`:""}</ul>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">ابدأ</button></div></div></section>`)
 document.getElementById("dnGo").onclick=()=>{L.started=1
 try{localStorage.setItem(LK+"-s","1")}catch(e){}show()}}
 const show=()=>{if(ui>=units.length){endScreen()
@@ -16720,8 +16725,11 @@ return}const u=units[ui],first=u.items[0]
 const allAns=()=>u.items.every(it=>ans[it.id])
 const clips=()=>{const c=[u.newScene&&u.items[0]&&M[u.items[0].id]?M[u.items[0].id].scene:null,...u.items.map(it=>(M[it.id]||{}).audio)]
 return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
-const readText=()=>[u.scene||"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>DARNA_LET[j]+". "+(o.text||""))])].join(". ")
-h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${MY?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${String(u.scene).split("\n").filter(t=>t.trim()).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
+const ORD=["الصورة الأولى","الصورة الثانية","الصورة الثالثة","الصورة الرابعة"]
+const hasPics=it=>{const P=(M[it.id]||{}).opts||{}
+return it.opts.length&&it.opts.every(o=>P[o.id])}
+const readText=()=>[u.newScene?u.scene||"":"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>hasPics(it)?ORD[j]:DARNA_LET[j]+". "+(o.text||""))])].join(". ")
+h(`<section class="section dn"><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${MY&&young?u.newScene?"🔊 قصة جديدة":"القصة":MY?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${String(u.scene).split("\n").filter(t=>t.trim()).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`:""}\n        <div class="dn-card">\n          ${young?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="استمع إلى السؤال">🔊 استمع</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
 return`<div class="dn-opts${pics?" pics"+(it.opts.length===4?" n4":""):""}">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${pics?" dn-pic":""}${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"${pics?` aria-label="${DARNA_LET[j]}: ${esc(o.text||"")}"`:""}>${pics?`<img src="${esc(P[o.id])}" alt="">`:""}<span class="dn-l">${DARNA_LET[j]}</span>${pics?"":`<span>${esc(o.text||"")}</span>`}</button>`).join("")}</div>`})()}</fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>هل أنت متأكد من إجابتك؟</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 متأكد</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 غير متأكد</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?"أنهيت البنود":"التالي ←"}</button></div>\n          <p class="muted small">لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.</p>\n        </div></div></section>`)
 paintNet()
 const sayB=document.getElementById("dnSay")
@@ -16759,12 +16767,66 @@ window.addEventListener("online",()=>{if(queue.length)flush()})
 if(queue.length)setTimeout(flush,300)
 let seen=false
 try{seen=!!localStorage.getItem(LK+"-s")}catch(e){}if(ui===0&&!Object.keys(ans).length&&!seen)intro()
-else show()}async function pageDarnaDone(id){setNav("")
+else show()}function darnaRecite(id,rt,next){const P=rt.plan||{},AY=P.ayat||[],MAX=(rt.mins||2)*60
+const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])
+const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||""
+let rec=null,stream=null,chunks=[],blob=null,t0=0,tmr=null,takes=0
+h(`<section class="section dn"><div class="wrap dn-card dn-recite">\n      <span class="dn-sk">التلاوة</span><h1>اقرأ الآيات</h1>\n      <p>${esc(rt.prompt_ar||"")} <button class="btn btn-ghost btn-small" id="mxSay" type="button" aria-label="استمع إلى التعليمات">🔊</button></p>\n      <div class="mx-ayat" lang="ar">${AY.map((a,i)=>`<p>${esc(a)} <span class="mx-n">﴿${num(i+1)}﴾</span></p>`).join("")}</div>\n      <div class="mx-rec"><button class="btn btn-dawn" id="mxGo" type="button">🎙️ ابدأ التسجيل</button> <span id="mxT" class="muted">0:00</span></div>\n      <div id="mxPrev" hidden><audio id="mxAu" controls class="rec-audio"></audio>\n        <div class="row-actions"><button class="btn btn-dawn" id="mxSend" type="button">سلّم التلاوة</button> <button class="btn btn-ghost" id="mxAgain" type="button">أعد التسجيل</button></div></div>\n      <p class="muted small" id="mxMsg">تستطيع أن تعيد التسجيل مرة واحدة.</p></div></section>`)
+const go=document.getElementById("mxGo"),tt=document.getElementById("mxT"),prev=document.getElementById("mxPrev"),au=document.getElementById("mxAu"),msg=document.getElementById("mxMsg")
+document.getElementById("mxSay").onclick=()=>darnaSay(rt.prompt_ar||"")
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`
+const stop=()=>{if(rec&&rec.state==="recording")rec.stop()
+clearInterval(tmr)
+if(stream)stream.getTracks().forEach(x=>x.stop())
+go.textContent="🎙️ ابدأ التسجيل"
+go.classList.remove("on")}
+const noMic=()=>{msg.innerHTML=`لا يعمل الميكروفون في هذا الجهاز. اطلب المساعدة من معلمك. <button class="btn btn-ghost btn-small" id="mxSkip" type="button">تخطَّ التلاوة</button>`
+document.getElementById("mxSkip").onclick=()=>{try{sessionStorage.setItem("hira-mx-skip-"+id,"1")}catch(e){}next()}}
+go.onclick=async()=>{if(rec&&rec.state==="recording"){stop()
+return}if(takes>=2)return
+if(!window.MediaRecorder||!navigator.mediaDevices){noMic()
+return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){noMic()
+return}chunks=[]
+blob=null
+prev.hidden=true
+rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)
+rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)}
+rec.onstop=()=>{blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"})
+au.src=URL.createObjectURL(blob)
+prev.hidden=false
+document.getElementById("mxAgain").hidden=takes>=2
+go.hidden=true}
+rec.start()
+takes++
+t0=Date.now()
+go.textContent="⏹ أنهيت القراءة"
+go.classList.add("on")
+tt.textContent="0:00"
+tmr=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3)
+tt.textContent=fmt(s)
+if(s>=MAX)stop()},250)}
+document.getElementById("mxAgain").onclick=()=>{blob=null
+prev.hidden=true
+go.hidden=false
+tt.textContent="0:00"
+msg.textContent="هذه آخر مرة تسجّل فيها."}
+document.getElementById("mxSend").onclick=async e=>{if(!blob)return
+e.target.disabled=true
+const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm"
+const path=`${state.session.user.id}/mx-${id}-${Date.now()}.${ext}`
+const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
+if(up.error){e.target.disabled=false
+toast("تعذّر رفع التسجيل، حاول مرة أخرى")
+return}const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:"recite",p_path:path})
+if(error){e.target.disabled=false
+toast(/window closed/.test(error.message)?"انتهت فترة الاختبار.":"تعذّر التسليم، حاول مرة أخرى")
+return}next()}}async function pageDarnaDone(id){setNav("")
 if(!state.session){location.hash="#/login"
 return}darnaFocus()
 loading()
-const[{data:t},{data:p}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.rpc("darna_my_writing",{p_form:id})])
-const thanks=()=>h(`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
+const[{data:t},{data:p},{data:rt},{data:rd}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.rpc("darna_my_writing",{p_form:id}),sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","recite").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"recite"})])
+if(rt&&rt.task==="recite"&&rd!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-"+id)){darnaRecite(id,rt,()=>pageDarnaDone(id))
+return}const thanks=()=>h(`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
 if(!t||p===true||!isStudent()){thanks()
 return}const DK="hira-darna-w-"+id
 let txt=""
@@ -16796,7 +16858,7 @@ const{data:D,error}=await sb.rpc("darna_forms")
 const TST=params.get("test")==="maeyar_ie"?"maeyar_ie":"darna",MYA=TST==="maeyar_ie"
 const NM=MYA?"معيار حراء · التربية الإسلامية":"دارنا",SN=MYA?"الاختبار":"دارنا",QT=MYA?"&test=maeyar_ie":""
 const tabs=D&&(D.forms||[]).some(f=>f.test==="maeyar_ie")?`<div class="seg" style="margin-top:10px"><a role="button" href="#/darna" aria-pressed="${!MYA}">دارنا</a><a role="button" href="#/darna?test=maeyar_ie" aria-pressed="${MYA}">معيار حراء · التربية الإسلامية</a></div>`:""
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${MYA?"?test=maeyar_ie":""}">تحليل البنود</a></div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${MYA?"?test=maeyar_ie":""}">تحليل البنود</a>${MYA?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""}</div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «دارنا» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -16888,7 +16950,7 @@ if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">تحليل البنود لفريق حراء.</div>')
 return}loading()
 const MYA=params.get("test")==="maeyar_ie",QT=MYA?"&test=maeyar_ie":""
-const SF=MYA?[["3-5",1],["3-5",2],["6-8",1],["6-8",2],["9-12",1],["9-12",2]]:[["1-2",1],["1-2",2],["3-5",1],["3-5",2],["6-8",1],["6-8",2],["9-12",1],["9-12",2]]
+const SF=MYA?[["1-2",1],["1-2",2],["3-5",1],["3-5",2],["6-8",1],["6-8",2],["9-12",1],["9-12",2]]:[["1-2",1],["1-2",2],["3-5",1],["3-5",2],["6-8",1],["6-8",2],["9-12",1],["9-12",2]]
 const st=params.get("stage")||"3-5",fm=+params.get("form")||1
 const{data:A,error}=await sb.rpc("darna_item_analysis",{p_stage:st,p_form:fm,p_test:MYA?"maeyar_ie":"darna"})
 const f2=x=>x==null?"—":Number(x).toFixed(2)
@@ -16901,7 +16963,35 @@ const{data:P0}=await sb.rpc("darna_participation"),P=(P0||[]).filter(r=>(r.test|
 if(!P||!P.length){box.innerHTML=""
 return}const pc=(a,b)=>b?Math.round(a/b*100):0
 box.innerHTML=`<h2 style="margin:22px 0 8px">المشاركة</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>طلاب الشعب المفتوحة</th><th>بدؤوا</th><th>سلّموا</th><th>الفقرات (9–12)</th></tr></thead><tbody>\n      ${P.map(r=>{const s=pc(r.submitted,r.opened)
-return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9&&tst!=="maeyar_ie"?`سُلّمت ${r.wrote} · صُحّحت آليًّا ${r.marked1}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}const TCC={}
+return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9&&tst!=="maeyar_ie"?`سُلّمت ${r.wrote} · صُحّحت آليًّا ${r.marked1}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}async function pageMaeyarRecite(){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
+return}loading()
+const{data:Q,error}=await sb.rpc("maeyar_recite_queue",{p_form:null})
+const forms=[...new Set((Q||[]).map(r=>r.assessment_id))]
+const{data:T}=forms.length?await sb.from("bench_tasks").select("assessment_id, plan, rubric").eq("task","recite").in("assessment_id",forms):{data:[]}
+const TK={};(T||[]).forEach(t=>{TK[t.assessment_id]=t})
+const left=(Q||[]).filter(r=>!r.marked_at).length
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=maeyar_ie">معيار حراء · التربية الإسلامية</a></div>\n      <h1>تقدير التلاوات</h1><p>${error?errLine(error):`${(Q||[]).length} تسجيلًا · ينتظر التقدير ${left}`}</p></div></section>\n      <section class="section"><div class="wrap" id="mxQ">${(Q||[]).length?"":'<div class="empty">لا تسجيلات بعد.</div>'}</div></section>`)
+const box=document.getElementById("mxQ");(Q||[]).forEach((r,i)=>{const t=TK[r.assessment_id]||{},R=t.rubric||{},C=R.criteria||[],PT=R.points||[],sc=r.scores||{}
+const el=document.createElement("div")
+el.className="bp-card mx-mark"+(r.marked_at?" done":"")
+el.innerHTML=`<div class="bp-h"><b>تسجيل ${i+1} · الصف ${r.year_group} · ${esc(r.title||"")}</b> <small class="muted">${new Date(r.submitted_at).toLocaleString("ar-AE")}</small>\n          ${r.marked_at?`<span class="pill ok">${sc.unscorable?"غير قابل للتقدير":`قُدّر ${r.total}/9`}</span>`:'<span class="pill warn">ينتظر</span>'}</div>\n        <button class="btn btn-ghost btn-small mx-play" type="button">▶ استمع</button><span class="mx-au"></span>\n        <details class="mx-ref"><summary>المقطع (${esc((t.plan||{}).ref||"")})</summary><div class="mx-ayat sm">${((t.plan||{}).ayat||[]).map(a=>`<p>${esc(a)}</p>`).join("")}</div></details>\n        <ol class="mx-pts">${PT.map((p,k)=>`<li><label><input type="checkbox" data-k="${k}" ${(sc.pts||[])[k]?"checked":""}> صحيح: ${esc(p)}</label></li>`).join("")}</ol>\n        <table class="mx-rub"><tr><th>المعيار</th>${[3,2,1,0].map(v=>`<th>${v}</th>`).join("")}</tr>\n          ${C.map((c,k)=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${esc(c.what||"")}</small></td>${[3,2,1,0].map(v=>`<td><label><input type="radio" name="c${i}-${k}" value="${v}" ${(sc.c||[])[k]===v?"checked":""}> ${esc((c.levels||{})[v]||"")}</label></td>`).join("")}</tr>`).join("")}</table>\n        <textarea class="mx-note" rows="2" placeholder="ملاحظة (اختيارية)">${esc(r.note||"")}</textarea>\n        <div class="row-actions"><button class="btn btn-dawn btn-small mx-save" type="button">احفظ التقدير</button> <button class="btn btn-ghost btn-small mx-uns" type="button">غير قابل للتقدير</button></div>\n        <p class="muted small">${esc(R.not_scored||"")}</p>`
+box.appendChild(el)
+el.querySelector(".mx-play").onclick=async e=>{const{data:s}=await sb.storage.from("bench-audio").createSignedUrl(r.audio_path,3600)
+if(!s){toast("تعذّر فتح التسجيل")
+return}el.querySelector(".mx-au").innerHTML=`<audio controls autoplay class="rec-audio" src="${esc(s.signedUrl)}"></audio>`
+e.target.hidden=true}
+const save=async uns=>{const c=C.map((_,k)=>{const x=el.querySelector(`input[name="c${i}-${k}"]:checked`)
+return x?+x.value:null})
+if(!uns&&c.some(v=>v==null)){toast("اختر مستوى لكل معيار")
+return}const pts=PT.map((_,k)=>!!el.querySelector(`.mx-pts input[data-k="${k}"]`).checked)
+const{error:e2}=await sb.rpc("maeyar_recite_mark",{p_form:r.assessment_id,p_student:r.student_id,p_c:uns?null:c,p_pts:uns?null:pts,p_note:el.querySelector(".mx-note").value,p_unscorable:!!uns})
+if(e2){toast("تعذّر الحفظ: "+e2.message)
+return}toast("حُفظ التقدير")
+pageMaeyarRecite()}
+el.querySelector(".mx-save").onclick=()=>save(false)
+el.querySelector(".mx-uns").onclick=()=>{if(confirm("تسجيل هذا الطالب غير قابل للتقدير؟"))save(true)}})}const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -32122,6 +32212,7 @@ if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
 if(p0==="darna-review"||p0==="darna-mark"||p0==="darna-moderation")return pageDarnaReview(params)
 if(p0==="darna-analysis")return pageDarnaAnalysis(params)
+if(p0==="maeyar-recite")return pageMaeyarRecite()
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
 if(p0==="recitations")return pageRecitations(params)
