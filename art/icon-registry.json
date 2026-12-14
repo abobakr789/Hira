@@ -1,6 +1,6 @@
 {
  "_about": "سجل الرموز المركزي لشرائح العروض. لتحديث المكتبة: ضع الرسمة في art/icons-vXX/ ثم عدّل هنا ثم شغّل python3 _tools/hic/make_slide_hic.py. لا يُعدَّل أي عرض.",
- "version": "1.4+v15+faces",
+ "version": "1.4+v15+faces+v16",
  "pictures": {
   "❤": "icons-v13/heart",
   "🕌": "icons-v13/mosque",
@@ -441,7 +441,9 @@
   "☹": "faces/worried.svg",
   "😦": "faces/worried.svg",
   "😱": "faces/scream.svg",
-  "🤥": "faces/lying.svg"
+  "🤥": "faces/lying.svg",
+  "📚": "icons-v16/books-stack",
+  "💡": "icons-v16/light-bulb"
  },
  "pictureOnlyWhenAlone": [
   "⏩",
