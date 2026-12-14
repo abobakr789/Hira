@@ -10502,7 +10502,7 @@ if(!m)return null
 const n=(+m[1]-1)*3+ +m[2]
 const C=["#D97757","#E39A45","#C9A23A","#7FA94E","#4FA37B","#3E9BB5","#4C7FC2","#7467C2","#9A62B5","#B95C86","#8C6E52","#5A6B80"]
 return{n,c:C[(+m[1]-1)%12]}}
-const rdLevelChip=code=>{const v=rdLevel(code)
+const rdLevelChip=code=>{const v=/^AR-/.test(String(code||""))?rdLevel(code):null
 return v?`<span class="rd-lv" style="--lv:${v.c}">المستوى ${v.n}</span>`:""}
 const rdLibOf=code=>String(code||"").replace(/-T\d+-L\d+$/,"")
 const rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
@@ -18168,7 +18168,8 @@ const hasRes=kinds=>res.some(r=>kinds.includes(r.kind))
 const grpOk=TB("group")&&hasRes(["group_pack"])&&(isStaff()||isParent()||!state.session||!(isStudent()&&!state.viewAs)||!!REL.cls&&!REL.grpHidden)
 const workOk=TB("work")&&(hasRes(["worksheet","file","interactive","link"])||isStaff()&&!!summary&&!NEWAR&&!IEPACK)
 add("exam","learn",["exam"],"core")
-add("slides","learn",["slides"],"alt")
+const stuSlides=!!summary||res.some(r=>r.kind==="slides"&&r.audience!=="teacher")
+if(stuSlides||isStaff()||lockedForMe)add("slides","learn",["slides"],"alt")
 const srcK=TB("evidence")?"evidence":"res"
 if(TB("booktext"))add("read","learn",["booktext",srcK],"alt",TB("booktext")[1])
 else add("read","learn",[srcK],"enrich",TB(srcK)?TB(srcK)[1]:"")
