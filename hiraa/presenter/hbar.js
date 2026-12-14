@@ -915,10 +915,9 @@ mini.classList.add("on")
 add(i,d)}}
 var MODES=[["solo","🧍",T("فردي","On your own"),"#1E6BC2"],["pair","👫",T("ثنائي","In pairs"),"#7C3AED"],["group","👥",T("مجموعات","In groups"),"#0B7A75"],["silent","🤫",T("صمت تام","Silent work"),"#B91C1C"],["class","💬",T("نقاش الصف","Class talk"),"#B8860B"]]
 var SNDL=[["🔴",T("صمت","Silence"),"#D64545"],["🟠",T("همس","Whisper"),"#E8833A"],["🟡",T("حوار هادئ","Quiet talk"),"#E6B325"],["🟢",T("صوت الصف","Class voice"),"#2E9E5B"]]
-var RWK="hb-roomset-"+(LS.get("hb-class-"+DECK,"")||LS.get("hb-class-last","")||"all"),RWS0=null
-try{RWS0=JSON.parse(LS.get(RWK,"")||"null")}catch(e){}var RW=RWS0&&typeof RWS0==="object"?{m:RWS0.m||"",s:typeof RWS0.s==="number"?RWS0.s:-1}:{m:"",s:-1},SW={run:false,t0:0,acc:0,on:false},DICE=null
+var RW=SS.get("hb-rw-"+DECK)||{m:"",s:-1},SW={run:false,t0:0,acc:0,on:false},DICE=null
 var rwCss=D.createElement("style")
-rwCss.textContent="#hbRW{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-start:18px;z-index:12;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:60vw;font-family:'Thmanyah Text',Tahoma,sans-serif}#hbRW.on{display:flex}"+"#hbRW .rw{display:flex;align-items:center;gap:8px;color:#fff;border-radius:18px;padding:8px 16px;font:800 22px/1.2 'Thmanyah Display','Thmanyah Text',Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;border:2px solid rgba(255,255,255,.35)}"+"#hbRW .rw i{font-style:normal;font-size:30px}#hbRW .rw.sw{background:#0F2340;font-variant-numeric:tabular-nums;direction:ltr}#hbRW .rw.dc{background:#475569}"+"#hbStk{position:fixed;inset:0;z-index:13;pointer-events:none}#hbStk span{position:absolute;font-size:96px;line-height:1;cursor:grab;pointer-events:auto;user-select:none;touch-action:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:hbStkIn .35s cubic-bezier(.2,1.6,.4,1)}@keyframes hbStkIn{from{transform:scale(.2) rotate(-25deg);opacity:0}}"+"#hbAgenda{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-end:18px;z-index:13;width:min(380px,90vw);background:rgba(11,22,40,.94);color:#fff;border-radius:18px;padding:14px 18px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:'Thmanyah Text',Tahoma,sans-serif}#hbAgenda.on{display:block}"+"#hbAgenda h4{margin:0 0 8px;font:800 20px 'Thmanyah Display',Tahoma,sans-serif;color:#D4AA55;display:flex;align-items:center}#hbAgenda h4 button{margin-inline-start:auto;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}"+"#hbAgenda li{list-style:none;padding:7px 10px;border-radius:10px;font:700 18px/1.4 inherit;opacity:.65}#hbAgenda li.now{background:#D4AA55;color:#1B1405;opacity:1}#hbAgenda li.done{text-decoration:line-through;opacity:.4}#hbAgenda ul{margin:0;padding:0}"+"#hbClassOv .rm-sec{margin:0 0 18px}#hbClassOv .rm-sec h5{margin:0 0 8px;font:800 16px inherit;color:#102A4C}#hbClassOv .rm-opts{display:flex;flex-wrap:wrap;gap:10px}"+"#hbClassOv .rm-o{border:2px solid #CBD5E1;background:#fff;border-radius:16px;padding:10px 16px;font:800 17px inherit;cursor:pointer;color:#102A4C;display:flex;align-items:center;gap:8px}#hbClassOv .rm-o i{font-style:normal;font-size:28px}#hbClassOv .rm-o.on{color:#fff;border-color:transparent}"+"#hbClassOv .rm-big{font:900 54px/1 ui-rounded,Tahoma,sans-serif;direction:ltr;color:#102A4C;min-width:190px}#hbClassOv .rm-die{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border-radius:16px;background:#fff;border:3px solid #102A4C;font:900 44px/1 ui-rounded,Tahoma,sans-serif;color:#102A4C;margin-inline-end:8px}"+"#hbClassOv textarea.rm-ag{width:100%;min-height:120px;border:1px solid #CBD5E1;border-radius:12px;padding:10px;font:600 16px/1.6 inherit;direction:"+(RTL?"rtl":"ltr")+"}"
+rwCss.textContent="#hbRW{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-start:18px;z-index:12;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:60vw;font-family:'Thmanyah Text',Tahoma,sans-serif}#hbRW.on{display:flex}"+"#hbRW .rw{display:flex;align-items:center;gap:8px;color:#fff;border-radius:18px;padding:8px 16px;font:800 22px/1.2 'Thmanyah Display','Thmanyah Text',Tahoma,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;border:2px solid rgba(255,255,255,.35)}"+"#hbRW .rw i{font-style:normal;font-size:30px}#hbRW .rw.sw{background:#0F2340;font-variant-numeric:tabular-nums;direction:ltr}#hbRW .rw.dc{background:#475569}"+"#hbStk{position:fixed;inset:0;z-index:11;pointer-events:none}#hbStk span{position:absolute;font-size:96px;line-height:1;cursor:grab;pointer-events:auto;user-select:none;touch-action:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:hbStkIn .35s cubic-bezier(.2,1.6,.4,1)}@keyframes hbStkIn{from{transform:scale(.2) rotate(-25deg);opacity:0}}"+"#hbAgenda{position:fixed;top:calc(var(--hb-lay) + 12px);inset-inline-end:18px;z-index:13;width:min(380px,90vw);background:rgba(11,22,40,.94);color:#fff;border-radius:18px;padding:14px 18px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:'Thmanyah Text',Tahoma,sans-serif}#hbAgenda.on{display:block}"+"#hbAgenda h4{margin:0 0 8px;font:800 20px 'Thmanyah Display',Tahoma,sans-serif;color:#D4AA55;display:flex;align-items:center}#hbAgenda h4 button{margin-inline-start:auto;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}"+"#hbAgenda li{list-style:none;padding:7px 10px;border-radius:10px;font:700 18px/1.4 inherit;opacity:.65}#hbAgenda li.now{background:#D4AA55;color:#1B1405;opacity:1}#hbAgenda li.done{text-decoration:line-through;opacity:.4}#hbAgenda ul{margin:0;padding:0}"+"#hbClassOv .rm-sec{margin:0 0 18px}#hbClassOv .rm-sec h5{margin:0 0 8px;font:800 16px inherit;color:#102A4C}#hbClassOv .rm-opts{display:flex;flex-wrap:wrap;gap:10px}"+"#hbClassOv .rm-o{border:2px solid #CBD5E1;background:#fff;border-radius:16px;padding:10px 16px;font:800 17px inherit;cursor:pointer;color:#102A4C;display:flex;align-items:center;gap:8px}#hbClassOv .rm-o i{font-style:normal;font-size:28px}#hbClassOv .rm-o.on{color:#fff;border-color:transparent}"+"#hbClassOv .rm-big{font:900 54px/1 ui-rounded,Tahoma,sans-serif;direction:ltr;color:#102A4C;min-width:190px}#hbClassOv .rm-die{display:inline-flex;align-items:center;justify-content:center;width:74px;height:74px;border-radius:16px;background:#fff;border:3px solid #102A4C;font:900 44px/1 ui-rounded,Tahoma,sans-serif;color:#102A4C;margin-inline-end:8px}"+"#hbClassOv textarea.rm-ag{width:100%;min-height:120px;border:1px solid #CBD5E1;border-radius:12px;padding:10px;font:600 16px/1.6 inherit;direction:"+(RTL?"rtl":"ltr")+"}"
 D.head.appendChild(rwCss)
 var rwBar=mk("div","hbRW")
 rwBar.dir=RTL?"rtl":"ltr"
@@ -926,7 +925,7 @@ stop(rwBar)
 var stk=mk("div","hbStk"),agP=mk("div","hbAgenda")
 agP.dir=RTL?"rtl":"ltr"
 stop(agP)
-var rwSave=function(){LS.set(RWK,JSON.stringify(RW))}
+var rwSave=function(){SS.set("hb-rw-"+DECK,RW)}
 var rwKick=function(){if(W.__hbPosKick)W.__hbPosKick()}
 var swMs=function(){return SW.acc+(SW.run?Date.now()-SW.t0:0)}
 var swFmt=function(ms){var s=Math.floor(ms/1e3),m=Math.floor(s/60)
@@ -947,42 +946,9 @@ var c=ov.querySelector("#rmSwT")
 if(c)c.textContent=swFmt(swMs())},250)
 W.__hbRWx=function(){return RW.m||RW.s>=0?{m:RW.m,s:RW.s}:0}
 var STK=[]
-var stkPaint=function(){STK.forEach(function(s){if(s.el&&s.k!==cur){var v0=s.el.querySelector("video")
-if(v0)v0.pause()}})
-while(stk.firstChild)stk.removeChild(stk.firstChild)
+var stkPaint=function(){stk.innerHTML=""
 STK.forEach(function(s,i){if(s.k!==cur)return
-if(s.vid){if(!s.el){var w0=D.createElement("span"),gp=D.createElement("div"),vd=D.createElement("video")
-gp.className="grip"
-gp.textContent="⠿ "+T("اسحب من هنا · عجلة الفأرة للحجم · نقرتان هنا للحذف","Drag here · wheel resizes · double-click here removes")
-gp.style.cssText="background:#0F2340;color:#D4AA55;font:700 14px 'Thmanyah Text',Tahoma,sans-serif;padding:6px 12px;border-radius:12px 12px 0 0;cursor:grab;text-align:center;white-space:nowrap;overflow:hidden"
-vd.src=s.vid
-vd.controls=true
-vd.playsInline=true
-vd.style.cssText="display:block;width:"+s.w+"px;background:#000;border-radius:0 0 12px 12px;box-shadow:0 8px 24px rgba(0,0,0,.4)"
-w0.style.fontSize="0"
-w0.appendChild(gp)
-w0.appendChild(vd)
-w0.addEventListener("wheel",function(w2){w2.preventDefault()
-s.w=Math.max(200,Math.min(1500,s.w*(w2.deltaY<0?1.08:.92)))
-vd.style.width=s.w+"px"},{passive:false})
-var dv=null
-gp.addEventListener("pointerdown",function(ev4){dv={x:ev4.clientX-s.x,y:ev4.clientY-s.y}
-gp.setPointerCapture(ev4.pointerId)
-ev4.stopPropagation()})
-gp.addEventListener("pointermove",function(ev4){if(!dv)return
-s.x=ev4.clientX-dv.x
-s.y=ev4.clientY-dv.y
-w0.style.left=s.x+"px"
-w0.style.top=s.y+"px"})
-gp.addEventListener("pointerup",function(){dv=null})
-gp.addEventListener("dblclick",function(){try{vd.pause()
-URL.revokeObjectURL(s.vid)}catch(e5){}var ix=STK.indexOf(s)
-if(ix>=0)STK.splice(ix,1)
-stkPaint()})
-s.el=w0}s.el.style.left=s.x+"px"
-s.el.style.top=s.y+"px"
-stk.appendChild(s.el)
-return}var e=D.createElement("span")
+var e=D.createElement("span")
 if(s.img){var im=D.createElement("img")
 im.src=s.img
 im.draggable=false
@@ -1020,7 +986,7 @@ return'<li class="'+c+'">'+esc(x)+"</li>"}).join("")+"</ul>"
 agP.querySelector("button").onclick=function(){agP.classList.remove("on")}}
 setInterval(function(){if(agP.classList.contains("on"))agPaint()},3e4)
 function paintRoom(){var dice1=DICE?DICE.map(function(d){return'<span class="rm-die">'+d+"</span>"}).join(""):""
-shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>🎬 '+T("أدرج فيديو من جهازك على الشريحة","Insert a video from your device")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🎬 '+T("اختر فيديو","Choose video")+'<input type="file" id="rmVid" accept="video/*" style="display:none"></label><span class="hb-muted">'+T("يُشغَّل من ملفك مباشرة ولا يُرفع إلى أي مكان، ويتوقف عند الانتقال لشريحة أخرى. راجع محتواه قبل عرضه.","Plays straight from your file; nothing is uploaded; it pauses when you leave the slide. Review it before showing.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
+shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
 ov.querySelectorAll("[data-m]").forEach(function(b){if(!b.classList.contains("rm-o")&&!b.classList.contains("ct-btn"))return
 b.onclick=function(){RW.m=b.dataset.m
 rwSave()
@@ -1062,12 +1028,6 @@ stkPaint()
 closeOv()
 say(T("اسحب الصورة إلى مكانها","Drag the picture into place"))}
 rd.readAsDataURL(f)}
-$("rmVid").onchange=function(){var f=this.files&&this.files[0]
-if(!f||!/^video\//.test(f.type))return
-STK.push({vid:URL.createObjectURL(f),w:640,k:cur,x:140,y:150})
-stkPaint()
-closeOv()
-say(T("اسحب الفيديو من شريطه العلوي","Drag the video by its top bar"))}
 $("rmKx").onclick=function(){STK=STK.filter(function(s){return s.k!==cur})
 stkPaint()}
 $("rmAg").oninput=function(){LS.set("hb-agenda",this.value)}
