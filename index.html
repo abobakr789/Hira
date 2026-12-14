@@ -6439,6 +6439,72 @@ body.dn-on #pgBack{display:none}
 .lx-id-p{margin:6px 0 0;line-height:1.8}.lx-id-p .pill{margin-inline-end:6px}
 
 
+.form-card.btx-wide { max-width: 940px; margin: 28px auto; }
+.mg-wrap { container-type: inline-size; }
+.mg-in { display: block; }
+.mg-text { min-width: 0; }
+.mg { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.mg-h { margin: 0 0 10px; font-size: 1.05rem; color: var(--hira); }
+.mg-w { padding: 8px 0; border-bottom: 1px dashed var(--line); transition: background .2s; border-radius: 8px; }
+.mg-w:last-of-type { border-bottom: 0; }
+.mg-w b { display: block; font-family: "Noto Naskh Arabic", "Amiri", serif; font-size: 1.3rem; color: var(--ink); line-height: 1.5; }
+.mg-w span { display: block; color: var(--muted); line-height: 1.7; }
+.mg-w.on { background: #FFF4D6; padding-inline: 10px; }
+.mg-q { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: var(--hira-soft, #EEF4F3); }
+.mg-q small { display: block; color: var(--hira); font-weight: 700; margin-bottom: 4px; }
+.mg-q p { margin: 0; color: var(--ink); font-weight: 600; line-height: 1.8; }
+.mg-text .bk-key { cursor: pointer; text-decoration: underline wavy color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.mg-text .bk-key.on { background: #FFD66B; }
+.mg-pop { display: block; margin: 6px 0 10px; padding: 10px 12px; border-radius: 8px; background: #FFF4D6; border: 1px solid #F1D48A; font-size: .98rem; }
+.mg-pop b { font-family: "Noto Naskh Arabic", "Amiri", serif; margin-inline-end: 8px; }
+@container (min-width: 760px) {
+  .mg-in { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+  .mg { margin-top: 0; padding-top: 0; padding-inline-start: 24px; border-top: 0; border-inline-start: 1px solid var(--line); position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; }
+}
+@media print { .mg-wrap { container-type: normal; } .mg-in { display: block; } .mg { position: static; max-height: none; border: 0; padding: 0; } .mg-q { display: none; } }
+
+
+.tsx-ov { position: fixed; inset: 0; z-index: 80; background: rgba(16, 42, 76, .38); display: grid; place-items: center; padding: 18px; }
+.tsx-in { color: var(--ink); text-align: start; width: min(980px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: var(--paper, #fff); border-radius: 16px; box-shadow: var(--hs); padding: 22px 26px 26px; }
+.tsx-hd { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.tsx-hd > div { flex: 1 1 280px; min-width: 0; }
+.tsx-hd small, .tsx-obj small, .tsx-id small { color: var(--hira); font-weight: 700; }
+.tsx-hd h2 { margin: 2px 0 0; font-size: 1.5rem; }
+.tsx-min { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.tsx-min select { min-height: 40px; border-radius: 8px; border: 1px solid var(--line); padding: 0 8px; font: inherit; }
+.tsx-obj { margin: 16px 0; padding: 14px 16px; background: #FFF8EC; border-radius: 8px; }
+.tsx-obj p { margin: 4px 0 6px; font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.8; }
+.tsx-obj ul { margin: 0; padding-inline-start: 20px; color: var(--ink); line-height: 1.9; }
+.tsx-clock { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.tsx-clock b { font-size: 2.6rem; line-height: 1; color: var(--ink); min-width: 4.2ch; font-variant-numeric: tabular-nums; }
+.tsx-clock b.over { color: #B4361A; }
+.tsx-clock span { font-weight: 700; color: var(--hira); flex: 1 1 auto; }
+.tsx-clock .tsx-open { display: none; }
+.tsx-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.tsx-path li { border: 1px solid var(--line); border-radius: 8px; padding: 12px; cursor: pointer; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.tsx-path li.on { border-color: var(--hira); box-shadow: inset 0 0 0 1px var(--hira); background: #F1F8F7; }
+.tsx-path li.done { opacity: .62; }
+.tsx-st { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+.tsx-m { color: var(--muted); white-space: nowrap; font-size: .92rem; }
+.tsx-path p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; flex: 1; }
+.tsx-path .btn { align-self: flex-start; }
+.tsx-id { margin-top: 14px; padding: 12px 16px; border-radius: 8px; border: 1px dashed var(--line); }
+.tsx-id p { margin: 4px 0 0; line-height: 1.8; }
+.tsx-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.tsx-ov.tsx-ring .tsx-clock b { animation: tsxRing .6s ease-in-out 4; }
+@keyframes tsxRing { 50% { color: #B4361A; transform: scale(1.06); } }
+
+.tsx-ov.tsx-min-on { inset: auto 16px 16px auto; background: none; padding: 0; display: block; }
+.tsx-ov.tsx-min-on .tsx-in { color: var(--ink); text-align: start; width: auto; padding: 10px 14px; overflow: visible; }
+.tsx-ov.tsx-min-on .tsx-in > :not(.tsx-clock) { display: none; }
+.tsx-ov.tsx-min-on .tsx-clock { margin: 0; }
+.tsx-ov.tsx-min-on .tsx-clock b { font-size: 1.7rem; }
+.tsx-ov.tsx-min-on .tsx-clock .tsx-open { display: inline-flex; }
+@media (max-width: 860px) { .tsx-path { grid-template-columns: 1fr; } .tsx-in { padding: 16px; } .tsx-clock b { font-size: 2.1rem; } }
+@media (prefers-reduced-motion: reduce) { .tsx-ov.tsx-ring .tsx-clock b { animation: none; } }
+.lx-req{color:#1E7A46;font-weight:700}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -13104,7 +13170,27 @@ return e.hide?`<button type="button" class="rd-en-b" lang="en" onclick="this.nex
 function bkGlossHtml(g,en,noH,enMap){const rows=bkGlRows(g)
 if(!rows.length)return""
 const ws=rows.filter(r=>!bkGlSrc(r[0])),src=rows.filter(r=>bkGlSrc(r[0]))
-return(ws.length?`${noH?"":`<h3 class="bk-gl-h">🔤 ${en?"Word meanings":"مَعاني الْكَلِماتِ"}</h3>`}<div class="bk-gl">${ws.map(r=>`<div><b>${esc(bkPlain(r[0]))}</b><span>${esc(r[1])}</span>${bkEnOf(enMap,r)}</div>`).join("")}</div>`:"")+(src.length?`<p class="bk-src">${src.map(r=>esc(r[1])).join(" · ")}</p>`:"")}const HUB_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"]]
+return(ws.length?`${noH?"":`<h3 class="bk-gl-h">🔤 ${en?"Word meanings":"مَعاني الْكَلِماتِ"}</h3>`}<div class="bk-gl">${ws.map(r=>`<div><b>${esc(bkPlain(r[0]))}</b><span>${esc(r[1])}</span>${bkEnOf(enMap,r)}</div>`).join("")}</div>`:"")+(src.length?`<p class="bk-src">${src.map(r=>esc(r[1])).join(" · ")}</p>`:"")}function mgQuestion(items,en){const q=(items||[]).find(g=>g.game==="mcq"&&g.payload&&g.payload.q&&(!en||/[؀-ۿ]/.test(g.payload.q)||/[A-Za-z]/.test(g.payload.q)))
+return q?String(q.payload.q):""}function mgWrap(bodyHtml,g,en,enMap,q){const rows=bkGlRows(g),ws=rows.filter(r=>!bkGlSrc(r[0])),src=rows.filter(r=>bkGlSrc(r[0]))
+if(!ws.length&&!q)return bodyHtml+(src.length?`<p class="bk-src">${src.map(r=>esc(r[1])).join(" · ")}</p>`:"")
+return`<div class="mg-wrap"><div class="mg-in"><div class="mg-text">${bodyHtml}${src.length?`<p class="bk-src">${src.map(r=>esc(r[1])).join(" · ")}</p>`:""}</div>\n      <aside class="mg" aria-label="${en?"In the margin":"على هامش النصّ"}"><h4 class="mg-h">${en?"In the margin":"على هامش النصّ"}</h4>\n        ${ws.map(r=>`<div class="mg-w" data-mgw="${esc(mkN(bkPlain(r[0])))}"><b>${esc(bkPlain(r[0]))}</b><span>${esc(r[1])}</span>${bkEnOf(enMap,r)}</div>`).join("")}\n        ${q?`<div class="mg-q"><small>${en?"Think as you read":"سؤالٌ وأنت تقرأ"}</small><p>${esc(q)}</p></div>`:""}</aside></div></div>`}document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.closest(".mg-text .bk-key")
+const old=document.querySelector(".mg-pop")
+if(old&&!(ev.target.closest&&ev.target.closest(".mg-pop")))old.remove()
+if(!m)return
+const wrap=m.closest(".mg-wrap")
+if(!wrap)return
+const k=mkN(m.textContent),items=[...wrap.querySelectorAll(".mg-w")]
+const it=items.find(x=>x.dataset.mgw===k)||items.find(x=>x.dataset.mgw&&(k.includes(x.dataset.mgw)||x.dataset.mgw.includes(k)))
+if(!it)return
+wrap.querySelectorAll(".mg-w.on, .bk-key.on").forEach(x=>x.classList.remove("on"))
+it.classList.add("on")
+m.classList.add("on")
+if(getComputedStyle(wrap.querySelector(".mg-in")).display==="grid"){it.scrollIntoView({block:"nearest",behavior:"smooth"})
+return}const pop=document.createElement("div")
+pop.className="mg-pop"
+pop.setAttribute("role","note")
+pop.innerHTML=`<b>${esc(it.querySelector("b").textContent)}</b><span>${esc(it.querySelector("span").textContent)}</span>`;(m.closest("p")||m).insertAdjacentElement("afterend",pop)})
+const HUB_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"]]
 const HUB_SID={islamic:1,arabic:2,social:3,ittihad:6}
 const HUB_BENCH=[["ittihad","🇦🇪","روح الاتحاد","Spirit of the Union"]]
 const ECA_KIND_SUBJ={prayer:"islamic",tajweed:"islamic",seerah:"islamic",nabati:"arabic",speech:"arabic",reading:"arabic",writing:"arabic",arabic:"arabic",identity:"social"}
@@ -17984,7 +18070,7 @@ if(nn&&bookTx&&bkGlRows(bookTx.glossary).length){bkEn.map={}
 try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",bkGlRows(bookTx.glossary).map(r=>r[0]));(data||[]).forEach(r=>{bkEn.map[r.word]=r.en})}catch(e){}}const mdrId=subject==="arabic"&&u.track==="native"&&u.year_group>=4&&u.year_group<=9&&(acc==="ok"||isStaff())?(await mdrMapGet())[l.code]||null:null
 const bookLines=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean)
 const bookTxHtml=()=>{const tNote=bookTx&&bookTx.teacher_note&&isStaff()?`<div class="form-card tnote" role="note"><h4>🧑‍🏫 ملحوظة للمعلم <span class="pill">من حراء · لا تظهر للطلاب</span></h4>${bookLines(bookTx.teacher_note).map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""
-const view=tNote+(bookTx?`<div class="form-card" style="background:#FFF8EC"><h3 style="margin-top:0">${bookTx.kind==="study"?"📘":"📖"} ${esc(bookTx.title||(bookTx.kind==="study"?"نص الدرس":"اقرأ"))}${bookTx.kind==="study"&&/مِنْ تَأْليفِ مِنَصَّةِ حِراء/.test(String(bookTx.body||""))?' <span class="pill">من إعداد حراء</span>':""}</h3>\n        ${(h=>TIL.musHtml(bookTx.body,h,{tr:nn?"en":"",en:nnEn,compact:!isStaff()})||h)(bkBodyHtml(bookTx.body,{dir:true,poem:bookTx.kind==="poem",en:nnEn}))}\n        ${bkGlossHtml(bookTx.glossary,nnEn,false,bkEn)}\n        <div class="btx-acts"><button class="btn btn-ghost btn-small" id="btxPrint">🖨️ طباعة النص للطالب</button>\n          ${subject==="islamic"&&l.axis_code==="1.1"?`<button class="btn btn-primary btn-small" data-rt="book" data-rt-l="${l.id}" data-rt-en="${nnEn?1:""}" data-rt-ref="${esc(bookTx.title||l.title_ar)}">${isStaff()?"🎙️ اختبار تلاوة وحفظ":"🧠 اختبر نفسك"}</button>`:subject==="arabic"&&bookTx.kind==="poem"&&bookLines(bookTx.body).length>=2?`<button class="btn btn-primary btn-small" data-rt="book" data-rt-l="${l.id}" data-rt-ref="${esc(bookTx.title||l.title_ar)}">${isStaff()?"🎙️ اختبار حفظ الأبيات":"🧠 اختبر حفظك للأبيات"}</button>`:""}\n          ${/^(سورة|Surah)\s/.test(String(bookTx.body||""))?`<button class="btn btn-dawn btn-small" data-rt="tafsir" data-rt-en="${nnEn?1:""}">📘 ${nnEn?"Understand the ayat":"افهم الآيات"}</button>`:""}</div></div>`:`<div class="form-card empty">لم يُضف نص الكتاب لهذا الدرس بعد.</div>`)
+const view=tNote+(bookTx?`<div class="form-card${bkGlRows(bookTx.glossary).some(r=>!bkGlSrc(r[0]))||mgQuestion(gameItems,nnEn)?" btx-wide":""}" style="background:#FFF8EC"><h3 style="margin-top:0">${bookTx.kind==="study"?"📘":"📖"} ${esc(bookTx.title||(bookTx.kind==="study"?"نص الدرس":"اقرأ"))}${bookTx.kind==="study"&&/مِنْ تَأْليفِ مِنَصَّةِ حِراء/.test(String(bookTx.body||""))?' <span class="pill">من إعداد حراء</span>':""}</h3>\n        ${mgWrap((h=>TIL.musHtml(bookTx.body,h,{tr:nn?"en":"",en:nnEn,compact:!isStaff()})||h)(bkBodyHtml(bookTx.body,{dir:true,poem:bookTx.kind==="poem",en:nnEn})),bookTx.glossary,nnEn,bkEn,mgQuestion(gameItems,nnEn))}\n        <div class="btx-acts"><button class="btn btn-ghost btn-small" id="btxPrint">🖨️ طباعة النص للطالب</button>\n          ${subject==="islamic"&&l.axis_code==="1.1"?`<button class="btn btn-primary btn-small" data-rt="book" data-rt-l="${l.id}" data-rt-en="${nnEn?1:""}" data-rt-ref="${esc(bookTx.title||l.title_ar)}">${isStaff()?"🎙️ اختبار تلاوة وحفظ":"🧠 اختبر نفسك"}</button>`:subject==="arabic"&&bookTx.kind==="poem"&&bookLines(bookTx.body).length>=2?`<button class="btn btn-primary btn-small" data-rt="book" data-rt-l="${l.id}" data-rt-ref="${esc(bookTx.title||l.title_ar)}">${isStaff()?"🎙️ اختبار حفظ الأبيات":"🧠 اختبر حفظك للأبيات"}</button>`:""}\n          ${/^(سورة|Surah)\s/.test(String(bookTx.body||""))?`<button class="btn btn-dawn btn-small" data-rt="tafsir" data-rt-en="${nnEn?1:""}">📘 ${nnEn?"Understand the ayat":"افهم الآيات"}</button>`:""}</div></div>`:`<div class="form-card empty">لم يُضف نص الكتاب لهذا الدرس بعد.</div>`)
 const ed=isSuper()?`<div class="form-card" style="margin-top:14px"><h3 style="margin-top:0">✏️ إضافة نص الكتاب أو تعديله</h3>\n        <div class="field"><label for="btxKind">النوع</label><select id="btxKind"><option value="prose" ${!bookTx||bookTx.kind==="prose"?"selected":""}>نص نثري</option><option value="poem" ${bookTx&&bookTx.kind==="poem"?"selected":""}>شعر / نشيد</option></select></div>\n        <div class="field"><label for="btxTitle">عنوان النص</label><input id="btxTitle" value="${esc(bookTx&&bookTx.title||"")}"></div>\n        <div class="field"><label for="btxPages">الصفحات</label><input id="btxPages" value="${esc(bookTx&&bookTx.pages||l.book_pages||"")}"></div>\n        <div class="field"><label for="btxBody">النص (كل سطر أو بيت في سطر مستقل)</label><textarea id="btxBody" dir="rtl" rows="10" style="width:100%;font-size:1.1rem;line-height:1.9">${esc(bookTx&&bookTx.body||"")}</textarea></div>\n        <div class="field"><label for="btxGloss">معاني الكلمات (كل كلمة في سطر: الكلمة = المعنى)</label><textarea id="btxGloss" dir="rtl" rows="6" style="width:100%;font-size:1.05rem;line-height:1.9">${esc(bkGlRows(bookTx&&bookTx.glossary).map(r=>bkPlain(r[0])+" = "+r[1]).join("\n"))}</textarea></div>\n        <div class="field"><label for="btxNote">ملحوظة للمعلم (لا تظهر للطلاب)</label><textarea id="btxNote" dir="rtl" rows="3" style="width:100%">${esc(bookTx&&bookTx.teacher_note||"")}</textarea></div>\n        <div class="field" style="background:#F3F8FF;border:1px dashed #8DB3E2;border-radius:12px;padding:10px 12px"><label>📷 استيراد النص من صفحة الكتاب (صورة أو PDF من نسختك)</label>\n          <input type="file" id="btxOcrF" accept="image/*,application/pdf" multiple> <span id="btxOcrPgW" style="display:none">الصفحات: <input id="btxOcrPg" placeholder="مثال: 33-36" style="width:110px"></span>\n          <button type="button" class="btn btn-ghost btn-small" id="btxOcrGo">استخراج النص</button> <span class="muted" id="btxOcrSt"></span>\n          <p class="muted" style="margin:6px 0 0">يُستخرج النص داخل متصفحك ويُضاف إلى خانة النص؛ راجِعه وصحّح التشكيل قبل الحفظ.</p></div>\n        <button class="btn btn-primary" id="btxSave">حفظ النص</button> ${bookTx?'<button class="btn btn-ghost" id="btxDel">حذف النص</button>':""}\n        <p class="muted" style="margin-top:8px">يظهر النص بعد الحفظ في الشرائح (شريحة «اقرأ») وفي هذا التبويب للطلاب، مع زر طباعته.</p></div>`:""
 return view+ed}
 const lockedForMe=acc!=="ok"
@@ -18131,7 +18217,8 @@ const mine=(mc||[]).find(x=>x.classes&&x.classes.year_group===u.year_group&&x.cl
 if(mine){const{data:rr}=await sb.from("class_releases").select("slides, work, grp").eq("class_id",mine.class_id).eq("lesson_id",l.id).maybeSingle()
 REL={slides:!!(rr&&rr.slides),work:true,grp:true,cls:mine.class_id}
 if(lxOn()){try{const{data:gh,error:ge}=await sb.from("class_releases").select("grp_hidden").eq("class_id",mine.class_id).eq("lesson_id",l.id).maybeSingle()
-if(!ge&&gh)REL.grpHidden=!!gh.grp_hidden}catch(e){}}}}const relMsg=()=>`<div class="empty rel-lock"><strong>🔒 ${CT("سيتيحها معلمك في الوقت المناسب","Your teacher will make this available at the right time")}</strong>${CT("يفتح معلمك الشرائح وأوراق العمل ومهام المجموعات عندما يحين وقتها في الحصة. وحتى ذلك الحين راجع الملخص والمصادر ولعبة الدرس.","Your teacher opens slides, worksheets and group tasks when it's time in class. Meanwhile, use the summary, sources and lesson game.")}</div>`
+if(!ge&&gh)REL.grpHidden=!!gh.grp_hidden}catch(e){}try{const{data:hw}=await sb.from("assignments").select("tasks").eq("class_id",mine.class_id).eq("lesson_id",l.id)
+REL.req=new Set((hw||[]).flatMap(a=>a.tasks||[]).filter(k=>k==="work"||k==="group"))}catch(e){}}}}const relMsg=()=>`<div class="empty rel-lock"><strong>🔒 ${CT("سيتيحها معلمك في الوقت المناسب","Your teacher will make this available at the right time")}</strong>${CT("يفتح معلمك الشرائح وأوراق العمل ومهام المجموعات عندما يحين وقتها في الحصة. وحتى ذلك الحين راجع الملخص والمصادر ولعبة الدرس.","Your teacher opens slides, worksheets and group tasks when it's time in class. Meanwhile, use the summary, sources and lesson game.")}</div>`
 const fcCards=(()=>{const c=summary&&summary.content||{},out=[],strip=t=>String(t||"").replace(/\s*\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*\s*$/u,"").trim();(c.words||[]).forEach(w=>{if(w&&w[0]&&w[1])out.push({id:"w:"+strip(w[0]),f:strip(w[0]),b:strip(w[1]),k:nnEn?"Word":"كَلِمَةٌ"})})
 if(!out.length)gameItems.filter(g=>g.game==="match").forEach(g=>(g.payload&&g.payload.pairs||[]).forEach(pr=>{if(pr&&pr[0]&&pr[1]&&!/\p{Extended_Pictographic}/u.test(pr[1]))out.push({id:"m:"+pr[0],f:pr[0],b:pr[1],k:nnEn?"Match":"كَلِمَةٌ"})}));(c.quiz||[]).forEach(q=>{if(q&&q[0])out.push({id:"q:"+String(q[0]).slice(0,40),f:q[0],b:q[1]?nnEn?"True ✔️":"صَحيحٌ ✔️":nnEn?"False ✖️":"خَطَأٌ ✖️",k:nnEn?"True or false?":"صَحيحٌ أَمْ خَطَأٌ؟"})});(c.key||[]).forEach((t,i)=>{const m=String(t).match(/\[\[([^\]]+)\]\]/)
 const w=(c.words||[]).find(x=>m&&bkPlain(x[0]).replace(/[\u064B-\u0652]/g,"")===m[1].replace(/[\u064B-\u0652]/g,"").replace(/^و/,""))
@@ -18186,10 +18273,11 @@ add("test","check",["prog","quiz"],"core",TB("prog")?LXL("اختبر نفسك","
 add("recite","check",["recite"],"core")
 const known=new Set(["exam","slides","booktext","evidence","res","madarij","video","cards","games","work","istidlal","mawqif","sira","phonics","maprd","speak","write","group","prog","quiz","recite","reader","identity","outcomes","weekly","clsprog","parent"])
 TABS.forEach(([k,t])=>{if(!known.has(k)&&(LS_GROUP[k]||"learn")!=="staff")LXT.push({k,st:LS_GROUP[k]||"learn",parts:[k],kind:"enrich",t})});["weekly","clsprog","parent"].forEach(k=>{if(TB(k)&&(isStaff()||k==="parent"&&isParent()))LXT.push({k,st:"staff",parts:[k],kind:"staff",t:TB(k)[1]})})
-LXT.forEach(x=>{if(!x.t)x.t=TB(x.parts[0])[1]})}const lxDone=x=>x.k==="test"?TB("quiz")?lsIsDone("quiz"):lsSeen.has("prog"):x.k==="read"?lsSeen.has(x.parts[0]):x.parts.some(p=>lsIsDone(p))
+LXT.forEach(x=>{if(!x.t)x.t=TB(x.parts[0])[1]})}const lxReq=t=>!!(REL.req&&(t.k==="work"||t.k==="group")&&REL.req.has(t.k))
+const lxDone=x=>x.k==="test"?TB("quiz")?lsIsDone("quiz"):lsSeen.has("prog"):x.k==="read"?lsSeen.has(x.parts[0]):x.parts.some(p=>lsIsDone(p))
 const lxCore=()=>{const alt=LXT.filter(t=>t.kind==="alt"),out=[]
-if(alt.length)out.push({k:"explain",t:LXL("شرح الدرس","Lesson explanation"),done:()=>alt.some(t=>lsSeen.has(t.parts[0]))})
-LXT.filter(t=>t.kind==="core").forEach(t=>out.push({k:t.k,t:t.t,done:()=>lxDone(t)}))
+if(alt.length)out.push({k:"explain",t:LXL("شرح الدرس","Lesson explanation"),done:()=>lsSeen.has("explained")})
+LXT.filter(t=>t.kind==="core"||lxReq(t)).forEach(t=>out.push({k:t.k,t:t.t,done:()=>lxDone(t)}))
 return out}
 const lxOS=LX?tdObjSC(l,summary&&summary.content,sc,nn||LANG==="en"):null
 let lxOutSeen=false
@@ -18197,9 +18285,9 @@ try{lxOutSeen=!!localStorage.getItem("hira-lx-out-"+l.code)
 localStorage.setItem("hira-lx-out-"+l.code,"1")}catch(e){}const lxIdOn=LX&&!QUAL_TRACKS.includes(u.track)&&(l.lesson_identity_links||[]).length>0&&!lockedForMe
 const lxNav=()=>{const stg=LS_STEPS.filter(s=>s[0]!=="staff"&&LXT.some(t=>t.st===s[0]))
 const tools=LXT.filter(t=>t.st==="staff")
-return`<details class="lx-out"${lxOutSeen||window.innerWidth<=640?"":" open"}><summary><span class="lx-out-i" aria-hidden="true">${window.HI?HI.pic("progress",{size:30}):""}</span><span class="lx-out-t">${lxOS&&lxOS.obj?`<span class="muted">${LXL("هدف الدرس:","Lesson objective:")}</span> <b>${esc(lxOS.obj)}</b>`:`<b>${LXL("نواتج التعلم ومعايير النجاح","Learning outcomes and success criteria")}</b>`}</span><span class="lx-out-c">${LXL("النواتج والمعايير","Outcomes & criteria")}</span></summary><div class="lx-out-b">${outHtml}</div></details>\n        <nav class="ls-steps lx-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${stg.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify"}[st[0]],{size:36}):""}<i class="ls-k">${i+1}</i></span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${LXT.filter(t=>t.st===st[0]).map(t=>t.t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs lx-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${LXT.filter(t=>t.st!=="staff").map((t,i)=>`<button class="lesson-tab" role="tab" id="tab-${t.k}" aria-controls="panel" aria-selected="${i===0}" data-k="${t.k}" data-g="${t.st}">${t.t}${t.kind==="enrich"&&isStudent()?` <small class="lx-opt">${LXL("اختياري","optional")}</small>`:""}</button>`).join("")}\n        </div>\n        ${tools.length?`<div class="lx-tools"><span>${isStaff()?LXL("للمعلم فقط:","Teacher only:"):LXL("لولي الأمر:","For parents:")}</span>${tools.map(t=>`<button type="button" class="lx-tool" data-k="${t.k}" aria-pressed="false">${t.t}</button>`).join("")}</div>`:""}`}
+return`<details class="lx-out"${lxOutSeen||window.innerWidth<=640?"":" open"}><summary><span class="lx-out-i" aria-hidden="true">${window.HI?HI.pic("progress",{size:30}):""}</span><span class="lx-out-t">${lxOS&&lxOS.obj?`<span class="muted">${LXL("هدف الدرس:","Lesson objective:")}</span> <b>${esc(lxOS.obj)}</b>`:`<b>${LXL("نواتج التعلم ومعايير النجاح","Learning outcomes and success criteria")}</b>`}</span><span class="lx-out-c">${LXL("النواتج والمعايير","Outcomes & criteria")}</span></summary><div class="lx-out-b">${outHtml}</div></details>\n        <nav class="ls-steps lx-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${stg.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify"}[st[0]],{size:36}):""}<i class="ls-k">${i+1}</i></span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${LXT.filter(t=>t.st===st[0]).map(t=>t.t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs lx-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${LXT.filter(t=>t.st!=="staff").map((t,i)=>`<button class="lesson-tab" role="tab" id="tab-${t.k}" aria-controls="panel" aria-selected="${i===0}" data-k="${t.k}" data-g="${t.st}">${t.t}${(t.kind==="enrich"||t.kind==="class")&&isStudent()?lxReq(t)?` <small class="lx-opt lx-req">${LXL("مطلوب","assigned")}</small>`:t.kind==="enrich"?` <small class="lx-opt">${LXL("اختياري","optional")}</small>`:"":""}</button>`).join("")}\n        </div>\n        ${tools.length?`<div class="lx-tools"><span>${isStaff()?LXL("للمعلم فقط:","Teacher only:"):LXL("لولي الأمر:","For parents:")}</span>${tools.map(t=>`<button type="button" class="lx-tool" data-k="${t.k}" aria-pressed="false">${t.t}</button>`).join("")}</div>`:""}`}
 const lxExtra=()=>!LX||!lxIdOn&&!lxJr?"":`<section class="wrap lx-extra" id="lxExtra">${lxIdOn?`<div class="lx-id"><span class="lx-id-i" aria-hidden="true">${window.HI?HI.pic("nation",{size:44}):""}</span><div><h3>${LXL("الهوية الوطنية","National identity")}</h3>${(l.lesson_identity_links||[]).map(x=>`<p class="lx-id-p"><span class="pill">${nn?esc({culture:"Culture",values:"Values",citizenship:"Citizenship"}[x.identity_tags.pillar]||x.identity_tags.pillar)+" · "+esc(x.identity_tags.name_en||x.identity_tags.name_ar):esc(PILLAR[x.identity_tags.pillar]||"")+" · "+esc(x.identity_tags.name_ar)}</span> ${esc(nn&&x.connection_en?x.connection_en:x.connection_ar)}</p>`).join("")}</div></div>`:""}${lxJr?`<div class="lx-jr ars">${lxJr}</div>`:""}</section>`
-h(`\n    <section class="page-head${nnEn?" nn-ltr":""}"${nnEn?' dir="ltr"':""}><div class="wrap">\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(subjName(subject,u.track,true))}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">Grade ${u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${subjName(subject,u.track,false)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" type="button" style="float:inline-end">🛠️ ${nnEn?"Report an issue":"أبلغ عن خطأ"}</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>${QUAL_TRACKS.includes(u.track)?`<span class="pill">${TRACK_SHORT[u.track]}</span>`:""}`}\n        ${LX&&reader&&!moe&&!lockedForMe?`<a class="lx-book" href="#/read/${encodeURIComponent(l.code)}?from=lesson">${window.HI?HI.pic("kitab",{size:22}):""}${LXL("اقرأ كتاب الدرس","Read the lesson book")}</a>`:""}\n        ${isStaff()?`<button class="btn btn-dawn btn-small" id="planBtn">${nnEn?"Printable lesson plan":"خطة الدرس للطباعة"}</button> <button class="btn btn-primary btn-small" id="hwBtn">${nnEn?"Set as homework":"كلّف بواجب"}</button>`:""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${LX?lxNav():(()=>{const g=k=>LS_GROUP[k]||"learn"
+h(`\n    <section class="page-head${nnEn?" nn-ltr":""}"${nnEn?' dir="ltr"':""}><div class="wrap">\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(subjName(subject,u.track,true))}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">Grade ${u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${subjName(subject,u.track,false)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">Grade ${u.year_group}</span>`:`الصف ${ORD_GRADE[u.year_group]||u.year_group}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?`<button class="btn btn-small btn-ghost" id="repBtn" type="button" style="float:inline-end">🛠️ ${nnEn?"Report an issue":"أبلغ عن خطأ"}</button>`:""}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>${QUAL_TRACKS.includes(u.track)?`<span class="pill">${TRACK_SHORT[u.track]}</span>`:""}`}\n        ${LX&&reader&&!moe&&!lockedForMe?`<a class="lx-book" href="#/read/${encodeURIComponent(l.code)}?from=lesson">${window.HI?HI.pic("kitab",{size:22}):""}${LXL("اقرأ كتاب الدرس","Read the lesson book")}</a>`:""}\n        ${isStaff()?`<button class="btn btn-primary btn-small" id="todayBtn">${nnEn?"Today's lesson":"حصّة اليوم"}</button> <button class="btn btn-dawn btn-small" id="planBtn">${nnEn?"Printable lesson plan":"خطة الدرس للطباعة"}</button> <button class="btn btn-primary btn-small" id="hwBtn">${nnEn?"Set as homework":"كلّف بواجب"}</button>`:""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${LX?lxNav():(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
 return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify",staff:"guide"}[st[0]],{size:36}):""}${st[0]==="staff"?"":`<i class="ls-k">${i+1}</i>`}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>${lxExtra()}\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
@@ -18324,6 +18412,9 @@ document.querySelectorAll(".lx-tool").forEach(b=>b.setAttribute("aria-pressed",S
 x.parts.forEach(p=>wire(p))
 if(x.k==="group"&&isStaff())grpVisBox(document.getElementById("grpVis"),l,u,nnEn)
 if(!noMark)x.parts.forEach((p,i)=>{if(!(x.k==="read"&&i>0))lxSeen(p)})
+clearTimeout(window.__lxEng)
+if(x.kind==="alt"&&isStudent()&&!lsSeen.has("explained"))window.__lxEng=setTimeout(()=>{if(panel.dataset.lx===x.k&&document.visibilityState==="visible"){lxSeen("explained")
+lsPaint()}},4e4)
 const src=panel.querySelector(".lx-src")
 if(src)src.addEventListener("toggle",()=>{if(src.open){lxSeen(x.parts[1])
 lsPaint()}})
@@ -18444,8 +18535,10 @@ lsMark("slides")
 const tb=qt&&document.getElementById("tab-"+qt)
 if(tb)setTimeout(()=>tb.click(),0)}}const pb=document.getElementById("planBtn")
 if(pb)pb.onclick=()=>printLessonPlan(l,u,axisName,ticket,{res,gameItems,bookTx,mwq:mwqItems,isd:isdItems})
+const tdb=document.getElementById("todayBtn")
+if(tdb)tdb.onclick=()=>todaySession(l,{en:nnEn,os:tdObjSC(l,summary&&summary.content,sc,nnEn),ids:l.lesson_identity_links||[],outs})
 const hb=document.getElementById("hwBtn")
-if(hb)hb.onclick=()=>hwDialog(l,u,!!(ticket&&(ticket.assessment_questions||[]).length),gameItems.length>0,!!mdrId)
+if(hb)hb.onclick=()=>hwDialog(l,u,!!(ticket&&(ticket.assessment_questions||[]).length),gameItems.length>0,!!mdrId,undefined,{work:res.some(r=>["worksheet","file","interactive","link"].includes(r.kind))||!!summary&&!NEWAR&&!IEPACK,group:res.some(r=>r.kind==="group_pack")})
 if(state.session&&isStudent()&&!lockedForMe)duelFab(l,nn)
 if(state.session&&(isStudent()||isSuper())&&!lockedForMe)buddyFab(l,nn)}async function ticketEditor(l,u,ticket){if(!isSuper())return
 const outcomes=(l.lesson_outcomes||[]).map(x=>x.learning_outcomes).filter(Boolean).sort((a,b)=>a.sort_order-b.sort_order)
@@ -18578,7 +18671,65 @@ box.innerHTML=(data||[]).length?`<h3 class="res-group">${nn?"My recordings":"ت�
 box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{const au=await recAudioEl(b.dataset.fb)
 if(au)b.replaceWith(au)
 else toast(nn?"Could not play the note":"تعذّر تشغيل الملاحظة")})}
-listMine()}async function printLessonPlan(l,u,axisName,ticket,ctx){let saved={}
+listMine()}function todaySession(l,o){const en=!!o.en,L=(e,a)=>en?e:a,N=n=>en?String(n):Number(n).toLocaleString("ar-EG")
+let saved={}
+try{saved=JSON.parse(localStorage.getItem("hira-plan")||"{}")||{}}catch(e){}const has=k=>!!document.querySelector(`.lesson-tab[data-k="${k}"]`)
+const tabName=k=>{const b=document.querySelector(`.lesson-tab[data-k="${k}"]`)
+return b?b.textContent.replace(/[✓✔]/g,"").trim():""}
+const ST=[[L("Engagement","التهيئة"),L("Share the objective; a hook question from students' lives.","اعرض الهدف، واطرح سؤالًا افتتاحيًّا من حياة الطلاب."),["slides","games"]],[L("Explanation","العرض والشرح"),L("Present the lesson and read the text or evidence with the class.","اعرض الدرس، واقرأ النص أو الدليل مع الطلاب."),["booktext","evidence","video","slides"]],[L("Guided practice","التطبيق الموجّه"),L("Groups or levelled worksheets; circulate and give feedback.","مجموعات أو أوراق المستويات، وتجوّل بالأسئلة والتغذية الراجعة."),["group","work","worksheet"]],[L("Assimilation","الاستيعاب والتطبيق"),L("A real situation: students decide and justify.","موقف من الواقع: يختار الطلاب ويعلّلون."),["mawqif","istidlal","sira","identity"]],[L("Plenary","الختام"),L("Exit card and a check against the success criteria.","بطاقة الخروج، والتحقق من معايير النجاح."),["quiz","exam"]]]
+const W=[.1,.25,.3,.2,.15]
+const split=t=>{const m=W.map(w=>Math.max(5,Math.round(t*w/5)*5))
+m[2]+=t-m.reduce((a,b)=>a+b,0)
+return m}
+let total=Math.max(20,Math.min(120,+saved.min||50)),mins=split(total),cur=0,left=mins[0]*60,run=false,tick=null
+const id0=(o.ids||[]).map(x=>en?x.connection_en||x.connection_ar:x.connection_ar).find(Boolean)||""
+const old=document.getElementById("tsxOv")
+if(old)old.remove()
+const ov=document.createElement("div")
+ov.id="tsxOv"
+ov.className="tsx-ov"
+ov.setAttribute("dir",en?"ltr":"rtl")
+ov.setAttribute("role","dialog")
+ov.setAttribute("aria-label",L("Today's lesson","حصّة اليوم"))
+const clock=sec=>{const m=Math.floor(Math.abs(sec)/60),x=Math.abs(sec)%60
+return(sec<0?"−":"")+N(m)+":"+(en?String(x).padStart(2,"0"):N(x).padStart(2,"٠"))}
+const paint=()=>{ov.innerHTML=`<div class="tsx-in">\n        <header class="tsx-hd"><div><small>${L("Today's lesson","حصّة اليوم")}</small><h2>${esc(en&&l.title_en?l.title_en:l.title_ar)}</h2></div>\n          <label class="tsx-min">${L("Lesson time","زمن الحصة")} <select id="tdMin">${[30,35,40,45,50,55,60,90].map(v=>`<option value="${v}"${v===total?" selected":""}>${N(v)} ${L("min","دقيقة")}</option>`).join("")}</select></label>\n          <button class="btn btn-ghost btn-small tsx-x" type="button">${L("Close","إغلاق")}</button></header>\n        <div class="tsx-obj"><small>${L("Objective","هدف الدرس")}</small><p>${esc(o.os.obj)}</p>\n          ${(o.os.list||[]).length?`<ul>${o.os.list.slice(0,4).map(x=>`<li>${esc(x.can||x.t)}</li>`).join("")}</ul>`:""}</div>\n        <div class="tsx-clock"><b id="tsxLeft" class="${left<0?"over":""}">${clock(left)}</b><span>${esc(ST[cur][0])}</span>\n          <button class="btn btn-primary" id="tdRun" type="button">${run?L("Pause","إيقاف مؤقت"):L("Start","ابدأ")}</button>\n          <button class="btn btn-ghost" id="tdNext" type="button"${cur>=4?" disabled":""}>${L("Next stage","المرحلة التالية")}</button><button class="btn btn-ghost btn-small tsx-open" type="button">${L("Show the plan","اعرض الخطة")}</button></div>\n        <ol class="tsx-path">${ST.map((x,i)=>{const k=x[2].find(has)
+return`<li class="${i===cur?"on":i<cur?"done":""}" data-i="${i}">\n          <div class="tsx-st"><b>${esc(x[0])}</b><span class="tsx-m">${N(mins[i])} ${L("min","د")}</span></div><p>${esc(x[1])}</p>\n          ${k?`<button class="btn btn-ghost btn-small" type="button" data-tdk="${k}">${L("Open","افتح")}: ${esc(tabName(k))}</button>`:""}</li>`}).join("")}</ol>\n        ${id0?`<div class="tsx-id"><small>${L("National identity","الهوية الوطنية")}</small><p>${esc(id0)}</p></div>`:""}\n        <div class="tsx-acts">${document.getElementById("hwBtn")?`<button class="btn btn-dawn btn-small" type="button" data-tdb="hwBtn">${L("Set as homework","كلّف بواجب")}</button>`:""}\n          ${document.getElementById("planBtn")?`<button class="btn btn-ghost btn-small" type="button" data-tdb="planBtn">${L("Printable lesson plan","خطة الدرس للطباعة")}</button>`:""}</div></div>`}
+const go=i=>{cur=Math.max(0,Math.min(4,i))
+left=mins[cur]*60
+paint()}
+const stop=()=>{if(tick)clearInterval(tick)
+tick=null}
+const close=()=>{stop()
+ov.remove()
+document.removeEventListener("keydown",onKey,true)}
+const onKey=ev=>{if(ev.key==="Escape"){ev.preventDefault()
+close()}}
+ov.addEventListener("change",ev=>{if(ev.target.id==="tdMin"){total=+ev.target.value
+mins=split(total)
+left=mins[cur]*60
+paint()
+try{localStorage.setItem("hira-plan",JSON.stringify({...saved,min:total}))}catch(e){}}})
+ov.addEventListener("click",ev=>{const t=ev.target.closest("button, li[data-i]")
+if(!t)return
+if(t.classList.contains("tsx-x"))return close()
+if(t.classList.contains("tsx-open")){ov.classList.remove("tsx-min-on")
+return}if(t.id==="tdRun"){run=!run
+if(run&&!tick)tick=setInterval(()=>{left--
+const b=ov.querySelector("#tsxLeft")
+if(b){b.textContent=clock(left)
+b.classList.toggle("over",left<0)}if(left===0)ov.classList.add("tsx-ring"),setTimeout(()=>ov.classList.remove("tsx-ring"),2400)},1e3)
+if(!run)stop()
+paint()
+return}if(t.id==="tdNext")return go(cur+1)
+if(t.dataset.tdk){const b=document.querySelector(`.lesson-tab[data-k="${t.dataset.tdk}"]`)
+ov.classList.add("tsx-min-on")
+if(b){b.click()
+b.scrollIntoView({block:"start",behavior:"smooth"})}return}if(t.dataset.tdb){const b=document.getElementById(t.dataset.tdb)
+if(b){close()
+b.click()}return}if(t.dataset.i!=null&&!ev.target.closest("button"))go(+t.dataset.i)})
+document.addEventListener("keydown",onKey,true)
+paint();(document.fullscreenElement||document.body).appendChild(ov)}async function printLessonPlan(l,u,axisName,ticket,ctx){let saved={}
 try{saved=JSON.parse(localStorage.getItem("hira-plan")||"{}")}catch(e){}const today=new Date
 const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`
 const nnT=u.track==="non_native",lang0=(nnT?saved.langNN:saved.langN)||(nnT?"en":"ar")
@@ -28562,7 +28713,7 @@ const rdHref=`#/read/${encodeURIComponent(l.code)}?from=lesson`
 const cell=v=>`<td>${v}</td>`
 out.innerHTML=`<div style="overflow-x:auto"><table class="admin-table lx-board"><thead><tr><th>${T("الطالب","Student")}</th>${alt.length?`<th>${T("الشرح","Explanation")}</th>`:""}${core.map(t=>`<th>${esc(t.t)}</th>`).join("")}${ticket?`<th>${T("بطاقة الخروج","Exit ticket")}</th>`:""}${reader?`<th>${T("القراءة","Reading")}</th>`:""}<th>${T("آخر زيارة","Last visit")}</th></tr></thead><tbody>\n        ${rows.map(s=>{const seen=s.tabs||[],a=TK[s.id],r=RR[s.id]
 const rd=!r?"·":`<a href="${rdHref}" title="${T("تقرير القراءة","Reading report")}">${r.finished_at?T("أكمل القراءة","Finished"):T("بدأ","Started")}${r.quiz_at?` · ${T("الفهم","Comprehension")} ${r.score}/${r.max_score||5}`:""}</a>`
-return`<tr><td>${esc(s.name||"")}</td>${alt.length?cell(alt.some(k=>seen.includes(k))?"✓":"·"):""}${core.map(t=>cell(t.parts.some(p=>seen.includes(p))?T("فتحه","Opened"):"·")).join("")}${ticket?cell(a?`${a.score}/${a.max_score}`:"—"):""}${reader?cell(rd):""}<td>${s.seen_at?new Date(s.seen_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE"):"—"}</td></tr>`}).join("")}</tbody></table></div>\n        <small class="muted">${T("الشرح ✓ = فتح الطالب الشرائح أو اقرأ أو الفيديو. «فتحه» = فتح النشاط، ودرجاته في تقارير النشاط نفسه. القراءة: الإكمال منفصل عن درجة الفهم، واضغط عليها لتقرير القراءة الكامل في صفحة الكتاب.","Explanation ✓ = opened the slides, text or video. «Opened» = opened the activity; its scores are in the activity's own report. Reading: finishing is separate from the comprehension score; click it for the full reading report on the book page.")}</small>`}
+return`<tr><td>${esc(s.name||"")}</td>${alt.length?cell(seen.includes("explained")?"✓":alt.some(k=>seen.includes(k))?T("فتحه","Opened"):"·"):""}${core.map(t=>cell(t.parts.some(p=>seen.includes(p))?T("فتحه","Opened"):"·")).join("")}${ticket?cell(a?`${a.score}/${a.max_score}`:"—"):""}${reader?cell(rd):""}<td>${s.seen_at?new Date(s.seen_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE"):"—"}</td></tr>`}).join("")}</tbody></table></div>\n        <small class="muted">${T("الشرح ✓ = قضى الطالب 40 ثانية على الأقل في الشرائح أو اقرأ أو الفيديو، و«فتحه» = فتحه فقط. «فتحه» = فتح النشاط، ودرجاته في تقارير النشاط نفسه. القراءة: الإكمال منفصل عن درجة الفهم، واضغط عليها لتقرير القراءة الكامل في صفحة الكتاب.","Explanation ✓ = spent at least 40 seconds on the slides, text or video; «Opened» = only opened it. «Opened» = opened the activity; its scores are in the activity's own report. Reading: finishing is separate from the comprehension score; click it for the full reading report on the book page.")}</small>`}
 box.innerHTML=`<div class="papers-box"><h3>${T("تقدّم الصف في هذا الدرس","Class progress in this lesson")}</h3>\n      ${cls.length>1?`<select id="clsSel" class="input">${cls.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>`:`<p class="muted">${esc(cls[0].name)}</p>`}\n      <div id="clsOut"></div></div>`
 const sel=box.querySelector("#clsSel")
 if(sel)sel.onchange=()=>draw(sel.value)
@@ -29438,7 +29589,7 @@ box.style.setProperty("--rot",rot+"deg")
 box.innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${Math.floor(Math.random()*50)}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>\n      <g filter="url(#${id})" fill="none" stroke="currentColor"><circle cx="120" cy="120" r="104" stroke-width="7"/><circle cx="120" cy="120" r="88" stroke-width="2.5"/></g>\n      <g filter="url(#${id})" fill="currentColor"><circle cx="40" cy="120" r="4"/><circle cx="200" cy="120" r="4"/></g></svg><b>${w}</b><small>${en?"Hiraa":"حراء"}</small>`
 document.body.appendChild(box)
 setTimeout(()=>box.classList.add("out"),1900)
-setTimeout(()=>box.remove(),2500)}const HW_TASKS={lesson:["افتح الدرس وراجع مواده","Open the lesson"],ticket:["حلّ بطاقة الخروج","Do the exit ticket"],game:["العب لعبة الدرس","Play the lesson game"],reading:["اقرأ نص «مدارج القراءة» وأجب عن أسئلته","Read the reading text and answer"],rexpr:["اكتب التعبير الكتابي لنص القراءة","Write the reading response"],recite:["سجّل التسميع","Record your recitation"],written:["أجب عن السؤال كتابةً","Write your answer"],mrec:["سمّع المقطع من المصحف وسجّله","Recite the passage in the Mushaf"],igpaper:["حلّ ورقة IGCSE وأرسلها","Sit the IGCSE paper and submit it"],armock:["حلّ الامتحان التجريبي وأرسله","Sit the mock exam and submit it"]}
+setTimeout(()=>box.remove(),2500)}const HW_TASKS={lesson:["افتح الدرس وراجع مواده","Open the lesson"],ticket:["حلّ بطاقة الخروج","Do the exit ticket"],game:["العب لعبة الدرس","Play the lesson game"],reading:["اقرأ نص «مدارج القراءة» وأجب عن أسئلته","Read the reading text and answer"],rexpr:["اكتب التعبير الكتابي لنص القراءة","Write the reading response"],recite:["سجّل التسميع","Record your recitation"],written:["أجب عن السؤال كتابةً","Write your answer"],work:["افتح أوراق العمل وأنجزها","Do the worksheets"],group:["شارك في مهمة العمل الجماعي","Take part in the group task"],mrec:["سمّع المقطع من المصحف وسجّله","Recite the passage in the Mushaf"],igpaper:["حلّ ورقة IGCSE وأرسلها","Sit the IGCSE paper and submit it"],armock:["حلّ الامتحان التجريبي وأرسله","Sit the mock exam and submit it"]}
 const hwIgPaper=a=>{const m=String(a.instructions_ar||"").match(/^(?:IGCSE|MOCK): (\S+)$/m)
 return m?m[1]:null}
 const hwInstr=t=>String(t||"").split("\n").filter(x=>!x.startsWith("السؤال: ")&&!x.startsWith("IGCSE: ")&&!x.startsWith("MOCK: ")&&!x.startsWith("HIDE: ")&&!x.startsWith("LIVE: ")&&!x.startsWith("REMOTE: ")).join(" ")
@@ -29453,9 +29604,11 @@ const{data:mrecs}=mIds.length?await sb.from("recitations").select("student_id, a
 const{data:rdg}=lids.length&&assignments.some(a=>(a.tasks||[]).some(k=>k==="reading"||k==="rexpr"))?await sb.from("lesson_reading").select("student_id, lesson_id, quiz_at, expr_at").in("lesson_id",lids).in("student_id",studentIds):{data:[]}
 const igA=assignments.filter(a=>(a.tasks||[]).includes("igpaper")),amA=assignments.filter(a=>(a.tasks||[]).includes("armock"))
 const[{data:igAtt},{data:amAtt}]=await Promise.all([igA.length?sb.from("igcse_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]},amA.length?sb.from("ar_mock_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]}])
+const wgA=assignments.filter(a=>(a.tasks||[]).some(k=>k==="work"||k==="group"))
+const{data:tsn}=wgA.length?await sb.from("lesson_tabs_seen").select("student_id, lesson_id, tabs, updated_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds):{data:[]}
 const out={}
 assignments.forEach(a=>{studentIds.forEach(s=>{const t={}
-const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
+const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="work"||k==="group")t[k]=(tsn||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&(r.tabs||[]).includes(k)&&after(r.updated_at))});(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
 if(k==="ticket")t[k]=(tickets||[]).some(x=>x.lesson_id===a.lesson_id&&(x.attempts||[]).some(y=>y.student_id===s&&after(y.submitted_at)))
 if(k==="recite")t[k]=(recs||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.created_at))
 if(k==="game")t[k]=(plays||[]).some(p=>p.user_id===s&&p.lesson_id===a.lesson_id&&after(p.played_at))
@@ -29468,7 +29621,8 @@ if(k==="mrec")t[k]=(mrecs||[]).some(x=>x.student_id===s&&x.assignment_id===a.id)
 const sub=(subs||[]).find(x=>x.assignment_id===a.id&&x.student_id===s)||null
 const n=Object.values(t).filter(Boolean).length,tot=(a.tasks||[]).length
 out[a.id+"|"+s]={t,done:tot>0&&n===tot,n,tot,sub}})})
-return out}async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading){const me=state.session.user.id
+return out}async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading,more){more=more||{}
+const me=state.session.user.id
 const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name")
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
 let d=document.getElementById("hwDlg")
@@ -29477,7 +29631,7 @@ d.id="hwDlg"
 d.className="wide-dlg"
 document.body.appendChild(d)}const due=new Date(Date.now()+3*864e5)
 const dueStr=`${due.getFullYear()}-${String(due.getMonth()+1).padStart(2,"0")}-${String(due.getDate()).padStart(2,"0")}`
-const tasks=[["lesson",true,!onlyReading],["ticket",hasTicket,hasTicket&&!onlyReading],["game",hasGame,hasGame&&!onlyReading],...hasReading?[["reading",true,true],["rexpr",true,!!onlyReading]]:[],["recite",true,false],["written",true,false]]
+const tasks=[["lesson",true,!onlyReading],["ticket",hasTicket,hasTicket&&!onlyReading],["game",hasGame,hasGame&&!onlyReading],...hasReading?[["reading",true,true],["rexpr",true,!!onlyReading]]:[],["recite",true,false],["written",true,false],...lxOn()&&!onlyReading?[["work",!!more.work,false],["group",!!more.group,false]]:[]]
 d.innerHTML=`<h2 style="font-size:1.25rem">واجب: ${esc(onlyReading?"📗 "+onlyReading:l.title_ar)}</h2>\n      ${mine.length?`<p class="pref-label">الفصول</p><div class="hw-cls">${mine.map((c,i)=>`<button type="button" class="chip tc" data-hc="${c.id}" aria-pressed="${i===0}">${esc(c.name)}</button>`).join("")}</div>\n      <p class="pref-label">المطلوب من الطالب</p><div class="hw-tasks">${tasks.map(([k,avail,on])=>`<label class="check ${avail?"":"dis"}"><input type="checkbox" data-ht="${k}" ${on?"checked":""} ${avail?"":"disabled"}> ${HW_TASKS[k][0]}${avail?"":' <small class="muted">(غير متاح لهذا الدرس)</small>'}</label>`).join("")}</div>\n      <div class="field" id="hwQwrap" hidden><label for="hwQ">السؤال المكتوب</label><textarea id="hwQ" rows="2" placeholder="مثال: اذكر موقفًا طبّقت فيه قيمة الدرس هذا الأسبوع."></textarea></div>\n      <div class="admin-filters"><div class="field"><label for="hwDue">آخر موعد للتسليم</label><input type="date" id="hwDue" value="${dueStr}"></div></div>\n      <div class="field"><label for="hwI">تعليمات (اختياري)</label><input id="hwI" placeholder="مثال: راجع الشرائح قبل حل بطاقة الخروج"></div>\n      <p class="muted" style="font-size:.85rem">يُفتح الدرس تلقائيًا لطلاب الفصول المختارة، ويظهر الواجب لهم ولأولياء أمورهم.</p>\n      <p class="form-error" id="hwErr"></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="hwSave">إرسال الواجب</button><button class="btn btn-ghost" id="hwX">إلغاء</button></div>`:`<div class="empty"><strong>لا فصول لك في هذا الصف والمسار</strong>أنشئ فصلًا أو اطلب إسنادك إليه.</div><div class="dialog-actions"><button class="btn btn-ghost" id="hwX">إغلاق</button></div>`}`
 d.querySelector("#hwX").onclick=()=>d.close()
 d.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")))
@@ -29518,7 +29672,7 @@ const st=stats||{total:0,streak:0,lessons:0}
 box.innerHTML=`<div class="my-stats"><div><b>${st.total}</b><span>${en?"points":"نقطة"}</span></div><div><b>🔥 ${st.streak}</b><span>${en?"day streak":"أيام متتالية"}</span></div><div><b>${st.lessons}</b><span>${en?"lessons played":"دروس لعبتها"}</span></div>\n        <div><b>${A.length-open.length}/${A.length}</b><span>${en?"homework done":"واجبات أنجزتها"}</span></div></div>\n      ${A.length?`<h2>${en?"My homework":"واجباتي"}${open.length?` <span class="badge-n">${open.length}</span>`:""}</h2><div class="hw-list">${A.map(a=>{const p=prog[a.id+"|"+me]||{t:{},done:false}
 const late=a.due_at&&new Date(a.due_at)<new Date&&!p.done
 const q=(a.instructions_ar||"").split("\n").find(x=>x.startsWith("السؤال: "))
-return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${hwInstr(a.instructions_ar)?`<p class="muted">${esc(hwInstr(a.instructions_ar))}</p>`:""}${p.done?"":hwLive(a.instructions_ar,en)}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="armock"&&hwIgPaper(a)?`<a href="#/ar-mock/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="igpaper"&&hwIgPaper(a)?`<a href="#/igcse-paper/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}${p.sub.feedback_ar?tSig(a.teacher_id):""}</p>`:""}</div>`}).join("")}</div>`:""}`
+return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${hwInstr(a.instructions_ar)?`<p class="muted">${esc(hwInstr(a.instructions_ar))}</p>`:""}${p.done?"":hwLive(a.instructions_ar,en)}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="armock"&&hwIgPaper(a)?`<a href="#/ar-mock/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="igpaper"&&hwIgPaper(a)?`<a href="#/igcse-paper/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}${k==="work"||k==="group"?"?tab="+k:""}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}${p.sub.feedback_ar?tSig(a.teacher_id):""}</p>`:""}</div>`}).join("")}</div>`:""}`
 box.querySelectorAll("[data-ws]").forEach(b=>b.onclick=async()=>{const aid=b.dataset.ws,txt=box.querySelector(`[data-wa="${aid}"]`).value.trim()
 if(txt.length<2){toast(en?"Write your answer":"اكتب إجابتك")
 return}const ex=(await sb.from("submissions").select("id").eq("assignment_id",aid).eq("student_id",me).maybeSingle()).data
