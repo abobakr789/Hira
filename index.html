@@ -16729,9 +16729,9 @@ else show()}async function pageDarnaDone(id){setNav("")
 if(!state.session){location.hash="#/login"
 return}darnaFocus()
 loading()
-const[{data:t},{data:p}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.from("bench_productions").select("submitted_at").eq("assessment_id",id).eq("student_id",state.session.user.id).eq("task","writing").maybeSingle()])
+const[{data:t},{data:p}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.rpc("darna_my_writing",{p_form:id})])
 const thanks=()=>h(`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك في «دارنا». تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
-if(!t||p&&p.submitted_at||!isStudent()){thanks()
+if(!t||p===true||!isStudent()){thanks()
 return}const DK="hira-darna-w-"+id
 let txt=""
 try{txt=localStorage.getItem(DK)||""}catch(e){}const TK=DK+"-t"
@@ -16759,12 +16759,18 @@ if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة لإدارات المدارس والمعلمين.</div>')
 return}loading()
 const{data:D,error}=await sb.rpc("darna_forms")
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>دارنا · إدارة الجلسات</h1><p>${sub||""}</p>${D&&(D.forms||[]).some(f=>f.writing)?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-moderation">⚖️ التصحيح الثاني للفقرات</a></div>`:""}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>دارنا · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis">تحليل البنود</a></div>`:""}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «دارنا» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=D.forms||[],W=D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
-const{data:all}=await sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id)").order("year_group").order("name")
-const mine=admin?all||[]:(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me))
+let SCH=[],sch=null
+if(isSuper()){const{data:L}=await sb.rpc("darna_schools_list")
+SCH=L||[]
+sch=(SCH.find(x=>x.id===params.get("school"))||SCH[0]||{}).id||null}let cq=sb.from("classes").select("id, name, year_group, track, subject_id, school_id, class_teachers(teacher_id)").order("year_group").order("name")
+if(isSuper())cq=cq.eq("school_id",sch||"00000000-0000-0000-0000-000000000000")
+const{data:all}=await cq
+const isAdm=isSuper()||state.profile.role==="school_admin"
+const mine=isAdm?all||[]:(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me))
 const ids=mine.map(c=>c.id)
 const[{data:cs},{data:ca}]=await Promise.all([ids.length?sb.from("class_students").select("class_id, student_id").in("class_id",ids):{data:[]},ids.length&&F.length?sb.from("class_assessments").select("class_id, assessment_id").in("class_id",ids).in("assessment_id",F.map(f=>f.id)):{data:[]}])
 const stuOf={};(cs||[]).forEach(r=>(stuOf[r.class_id]=stuOf[r.class_id]||[]).push(r.student_id))
@@ -16794,103 +16800,49 @@ g.open.forEach(c=>(stuOf[c.id]||[]).forEach(x=>{if(seen[x]&&seen[x]!==c.id)g.dup
 seen[x]=c.id}))})
 const trk=t=>t==="non_native"?"غير الناطقين بالعربية":"الناطقون بالعربية"
 const pub=F.some(f=>f.published)
-h(head(`اختبار الهوية الوطنية · ${esc(W.name_ar||"")}: من ${fd(W.opens_at)} إلى ${fd(W.closes_at)}`)+`<section class="section" style="padding-top:22px"><div class="wrap">\n      ${!pub?`<p class="br-judge">الصيغ لم تُفعَّل بعد، وتُفعَّل قبل بدء الفترة. تستطيع الآن تجهيز الصفوف، ولن يبدأ أي طالب قبل التفعيل.</p>`:""}\n      <div class="form-card" style="max-width:none"><p style="margin:0"><b>كيف تُدار الجلسة:</b> ${admin?"افتح دارنا لكل صف بزر واحد.":"تفتح إدارة المدرسة دارنا لكل صف."} يُفتح الاختبار لكل طالب في الصف مرة واحدة، وتتوزع الصيغتان بين الشُّعب بالتناوب، فالبنود المشتركة تربط بينهما. ثم اطبع بطاقات الدخول لكل شعبة، وتابع الجلسة حيًّا، وأغلق الصف بعد انتهاء جلساته.</p></div>\n      ${!groups.length?`<div class="empty" style="margin-top:16px"><strong>لا صفوف</strong>${admin?"لا توجد شعب فيها طلاب في مدرستك بعد.":"لا شعب لك في صفوف دارنا."}</div>`:`<div class="table-wrap" style="margin-top:16px"><table class="admin-table dn-adm"><thead><tr><th>الصف</th><th>الطلاب</th><th>الحالة</th><th>الشُّعب والصيغ</th><th></th></tr></thead><tbody>\n        ${groups.map((g,gi)=>{const f1=formFor(g.cls[0],1),on=g.open.length>0
+h(head(`اختبار الهوية الوطنية · ${esc(W.name_ar||"")}: من ${fd(W.opens_at)} إلى ${fd(W.closes_at)}`)+`<section class="section" style="padding-top:22px"><div class="wrap">\n      ${!pub?`<p class="br-judge">الصيغ لم تُفعَّل بعد، وتُفعَّل قبل بدء الفترة. تستطيع الآن تجهيز الصفوف، ولن يبدأ أي طالب قبل التفعيل.</p>`:""}\n      ${isSuper()?`<div class="seg" style="margin-bottom:14px">${SCH.map(x=>`<a role="button" href="#/darna?school=${x.id}" aria-pressed="${x.id===sch}">${esc(x.name||"")}</a>`).join("")||'<span class="muted">لا مدارس مسجلة في دارنا بعد.</span>'}</div>`:""}\n      <div class="form-card" style="max-width:none"><p style="margin:0"><b>كيف تُدار الجلسة:</b> ${admin?"افتح دارنا لكل صف بزر واحد، ثم أرسل بطاقات الدخول إلى المدرسة.":"يفتح فريق حراء دارنا لكل صف ويرسل بطاقات الدخول إلى المدرسة. دوركم تنظيم القاعة ومتابعة الطلاب حيًّا."} يُفتح الاختبار لكل طالب في الصف مرة واحدة، وتتوزع الصيغتان بين الشُّعب بالتناوب، فالبنود المشتركة تربط بينهما.${admin?" ثم اطبع بطاقات الدخول لكل شعبة، وتابع الجلسة حيًّا، وأغلق الصف بعد انتهاء جلساته.":""}</p></div>\n      ${!groups.length?`<div class="empty" style="margin-top:16px"><strong>لا صفوف</strong>${admin?"لا توجد شعب فيها طلاب في هذه المدرسة بعد.":"لا شعب لك في صفوف دارنا."}</div>`:`<div class="table-wrap" style="margin-top:16px"><table class="admin-table dn-adm"><thead><tr><th>الصف</th><th>الطلاب</th><th>الحالة</th><th>الشُّعب والصيغ</th><th></th></tr></thead><tbody>\n        ${groups.map((g,gi)=>{const f1=formFor(g.cls[0],1),on=g.open.length>0
 return`<tr data-g="${gi}"><td><b>${esc(GR(g.yg))}</b>${both[g.yg]>1||g.tr==="non_native"?`<br><small class="muted">${trk(g.tr)}</small>`:""}<br><small class="muted">${f1.units} بندًا · ${f1.minutes} دقيقة${f1.writing?" · وسؤال مكتوب":""}</small></td>\n            <td>${g.covered.size}${g.missing?`<br><small style="color:#8a5a00">${g.missing} خارج الشُّعب</small>`:""}${g.dup.size?`<br><small style="color:#a0221b">${g.dup.size} في شعبتين</small>`:""}</td>\n            <td>${on?'<b style="color:#2f6b3a">مفتوح</b>':'<span class="muted">مقفل</span>'}</td>\n            <td class="dn-secs">${g.use.map(c=>{const fm=formFor(c,g.formOf(c))||f1
-return`<div class="dn-sec"><b>${esc(c.name)}</b> <small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links"><a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · <a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a>${fm.writing?` · <a href="#/darna-mark/${fm.id}?class=${c.id}">تصحيح الفقرات</a>`:""}</span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      <div id="dnPart"></div>\n      ${isSuper()?`<p style="margin-top:14px"><a class="btn btn-ghost btn-small" href="#/darna-analysis">📊 تحليل البنود (فريق حراء)</a></p>`:""}\n      <p class="muted small" style="margin-top:18px">دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى المعلمون بنوده ولا مفاتيحه قبل الجلسة ولا بعدها، ولا يرى الطلاب درجاتهم. تصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.</p>\n    </div></section>`)
+return`<div class="dn-sec"><b>${esc(c.name)}</b> <small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links">${admin?`<a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · `:""}<a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a></span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      <div id="dnPart"></div>\n      <p class="muted small" style="margin-top:18px">دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا فقرات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. تُصحَّح الفقرات آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.</p>\n    </div></section>`)
 darnaParticipation()
 main.querySelectorAll("[data-tog]").forEach(b=>b.onclick=async()=>{const g=groups[+b.dataset.tog],on=g.open.length>0
 if(on&&!confirm(`إغلاق دارنا لـ${GR(g.yg)}؟ من بدأ ولم يسلّم يستطيع إكمال وقته.`))return
 b.disabled=true
 for(const c of on?g.open:g.use){const r=on?await sb.from("class_assessments").delete().eq("class_id",c.id).eq("assessment_id",openOf[c.id]):await sb.from("class_assessments").insert({class_id:c.id,assessment_id:formFor(c,g.formOf(c)).id,opened_by:me})
 if(r.error){b.disabled=false
-toast("تعذّر: "+(/row-level security/.test(r.error.message)?"فتح دارنا لإدارة المدرسة فقط":r.error.message))
+toast("تعذّر: "+(/row-level security/.test(r.error.message)?"فتح دارنا لفريق حراء فقط":r.error.message))
 pageDarnaAdmin(params)
 return}}toast(on?"أُغلقت دارنا لهذا الصف":"فُتحت دارنا لهذا الصف")
-pageDarnaAdmin(params)})}async function pageDarnaMark(formId,params){setNav("teacher")
+pageDarnaAdmin(params)})}async function pageDarnaReview(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
-return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمصححين.</div>')
+return}if(!isSuper()){h('<div class="wrap loading">مراجعة فقرات دارنا لفريق حراء.</div>')
 return}loading()
-const{data:G}=await sb.rpc("darna_task_guide",{p_form:formId})
-h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna">دارنا · إدارة الجلسات</a></div>\n        <h1>تصحيح السؤال المكتوب</h1><p>${G?esc(G.title):"يظهر دليل التصحيح بعد بدء فترة الاختبار."}</p>\n        <div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-moderation">⚖️ التصحيح الثاني</a></div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        ${G?`<details class="form-card dn-guide" style="max-width:none" open><summary><b>دليل المصحح</b> (لا يُعرض للطلاب)</summary>\n          <h3>نموذج إجابة بدرجة 4</h3><p class="dn-src">${esc(G.model)}</p>\n          ${G.accepted?`<h3>القيم المقبولة</h3><p>${esc(G.accepted)}</p>`:""}\n          ${G.notes?`<h3>قواعد التصحيح</h3><p>${esc(G.notes)}</p>`:""}\n          <p class="muted small">درجتك هي المعتمدة. يعيد زميل تصحيح عيّنة 10% وكل فقرة خالفتَ فيها اقتراح الذكاء الاصطناعي بدرجتين فأكثر، دون أن يرى درجتك. وإذا اختلفتما بأكثر من درجة حسمها مصحح ثالث.</p></details>`:""}\n      </div></section>`)
-await benchProdAppend(formId,params,true)
-if(G)darnaAiMarking(formId)}async function darnaAiMarking(formId){const cards=[...main.querySelectorAll('.bp-card[data-task="writing"]')]
-if(!cards.length)return
-const{data:prev}=await sb.from("darna_ai_marks").select("student_id, score, feedback, created_at").eq("assessment_id",formId).order("created_at",{ascending:false})
-const AI={};(prev||[]).forEach(m=>{if(!AI[m.student_id])AI[m.student_id]=m})
-const isMarked=cd=>!!cd.querySelector(".bp-h .pill.ok")
-const yes=b=>b?"✓":"✗"
-const show=(cd,m)=>{let box=cd.querySelector(".dn-ai")
-if(!box){box=document.createElement("div")
-box.className="dn-ai"
-cd.querySelector(".bp-grid").before(box)}const f=m.feedback||{}
-box.innerHTML=`<div class="dn-ai-h"><b>اقتراح الذكاء الاصطناعي: ${m.score}/4</b> <span class="pill ${f.confidence==="low"?"warn":"ok"}">${f.confidence==="low"?"ثقة منخفضة: راجعها":"ثقة عالية"}</span></div>\n        <p>${esc(f.why||"")}</p>\n        ${f.why&&"change"in f?`<p class="small">التغيّر (أ) ${yes(f.change)} · الاستمرار (ب) ${yes(f.continuity)} · القيمة: ${f.value?esc(f.value):"✗"} · دليل من المصدرين ${yes(f.evidence_both)}</p>`:""}\n        ${(f.concerns||[]).length?`<p class="small dn-ai-c">⚠ ${f.concerns.map(esc).join(" · ")}</p>`:""}`
-cd.dataset.ai=m.score
-cd.dataset.conf=f.confidence||"high"
-if(!isMarked(cd)&&!cd.querySelector(".bp-row input:checked")){const r=cd.querySelector(`.bp-row input[value="${m.score}"]`)
-if(r){r.checked=true
-r.dispatchEvent(new Event("change",{bubbles:true}))}}}
-cards.forEach(cd=>{if(AI[cd.dataset.st])show(cd,AI[cd.dataset.st])})
-const bar=document.createElement("div")
-bar.className="dn-ai-bar form-card"
-bar.innerHTML=`<p style="margin:0 0 8px"><b>التصحيح بمساعدة الذكاء الاصطناعي.</b> يقترح الدرجة وسببها لكل فقرة، ويملؤها لك. راجعها ثم احفظ، أو غيّرها. درجتك هي المعتمدة، ويراجع زميل عيّنة 10% وكل فقرة خالفتَ فيها الاقتراح بدرجتين فأكثر. تُرسل الفقرة بلا اسم الطالب.</p>\n      <button class="btn btn-dawn btn-small" id="dnAiGo">اقترح الدرجات بالذكاء الاصطناعي</button> <button class="btn btn-ghost btn-small" id="dnAiOk">اعتمد الاقتراحات عالية الثقة</button> <span class="muted small" id="dnAiSt"></span>`
-cards[0].closest(".bp-sec").querySelector(".bp-card").before(bar)
-const st=bar.querySelector("#dnAiSt")
-bar.querySelector("#dnAiGo").onclick=async e=>{const todo=cards.filter(cd=>!isMarked(cd)&&cd.dataset.ai==null)
-if(!todo.length){toast("كل الفقرات غير المصححة لها اقتراح")
-return}e.target.disabled=true
-let done=0,fail=0
-const one=async cd=>{const{data,error}=await sb.functions.invoke("darna-ai-mark",{body:{form:formId,student:cd.dataset.st}})
-if(error||!data||data.error){fail++
-if(data&&data.error==="limit")toast("بلغتَ حدّ الاقتراحات لهذه الساعة")}else show(cd,data)
-done++
-st.textContent=`${done}/${todo.length}${fail?` · تعذّر ${fail}`:""}`}
-for(let i=0;i<todo.length;i+=3)await Promise.all(todo.slice(i,i+3).map(one))
-e.target.disabled=false
-toast(fail?`اكتمل، وتعذّر ${fail}. أعد المحاولة لها.`:"اكتملت الاقتراحات. راجعها ثم احفظ.")}
-bar.querySelector("#dnAiOk").onclick=async e=>{const ok=cards.filter(cd=>!isMarked(cd)&&cd.dataset.ai!=null&&cd.dataset.conf==="high"&&(cd.querySelector(".bp-row input:checked")||{}).value===cd.dataset.ai)
-if(!ok.length){toast("لا اقتراحات عالية الثقة بانتظار الحفظ")
-return}if(!confirm(`حفظ ${ok.length} درجة كما اقترحها الذكاء الاصطناعي؟ الفقرات منخفضة الثقة تبقى لمراجعتك.`))return
-e.target.disabled=true
-for(const cd of ok){cd.querySelector("[data-bpsave]").click()
-await new Promise(r=>setTimeout(r,350))}e.target.disabled=false}}async function pageDarnaModeration(){setNav("teacher")
-if(!state.session){location.hash="#/login"
-return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمصححين.</div>')
-return}loading()
-const{data:D}=await sb.rpc("darna_forms")
-const head=`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna">دارنا · إدارة الجلسات</a></div>\n      <h1>التصحيح الثاني للسؤال المكتوب</h1><p>يعيد زميل تصحيح عيّنة 10%، وكل فقرة خالف فيها المصحح اقتراح الذكاء الاصطناعي بدرجتين فأكثر. وإذا اختلفا بأكثر من درجة حسمها مصحح ثالث.</p></div></section>`
-const F=(D&&D.forms||[]).filter(f=>f.writing)
-if(!D||!F.length){h(head+'<section class="section"><div class="wrap"><div class="empty"><strong>لا فقرات</strong>تظهر هنا فقرات الصفوف 9–12 بعد أن يصححها المصحح الأول.</div></div></section>')
-return}const ids=F.map(f=>f.id)
-const[{data:S},{data:tk},Q]=await Promise.all([sb.rpc("darna_marking_state",{p_forms:ids}),sb.from("bench_tasks").select("assessment_id, rubric").in("assessment_id",ids).eq("task","writing"),Promise.all(ids.map(async f=>{const{data}=await sb.rpc("bench_moderation_queue",{p_form:f,p_task:"writing"})
-return(data||[]).map(x=>({...x,f}))}))])
-const TX={}
-Q.flat().forEach(x=>{TX[x.f+x.student_id]=x.text_ar})
-const RB={};(tk||[]).forEach(t=>{RB[t.assessment_id]=t.rubric&&t.rubric[0]})
-const fOf={}
-F.forEach(f=>{fOf[f.id]=f})
-const R=S||[]
-const both=R.filter(r=>r.first_total!=null&&r.second_total!=null)
-const exact=both.filter(r=>r.first_total===r.second_total).length,near=both.filter(r=>Math.abs(r.first_total-r.second_total)<=1).length
-const pc=(a,b)=>b?Math.round(a/b*100)+"%":"—"
-const lvl=(r,l)=>r&&l>0?r.d[4-l]:"لا استجابة أو استجابة لا تتصل بالمهمة"
-const grade=f=>`${GR(f.year_group)} · الصيغة ${f.form}${f.track==="non_native"?" · غير الناطقين":""}`
-const radios=(key,cur)=>`<span class="bp-lvs">${[4,3,2,1,0].map(l=>`<label><input type="radio" name="${key}" value="${l}" ${cur===l?"checked":""}><span>${l}</span></label>`).join("")}</span>`
-const card=(r,kind)=>{const f=fOf[r.assessment_id],rb=RB[r.assessment_id]
-return`<div class="bp-card" data-f="${r.assessment_id}" data-s="${r.student_id}" data-k="${kind}"><div class="bp-h"><b>${esc(r.student_name)}</b><span class="pill">${esc(grade(f))}</span></div>\n        <div class="bp-text">${esc(TX[r.assessment_id+r.student_id]||"")}</div>\n        ${kind==="third"?`<p class="md-cmp">المصحح الأول: <b>${r.first_total}/4</b> · المصحح الثاني: <b>${r.second_total}/4</b> · الفرق ${Math.abs(r.first_total-r.second_total)} درجات</p>`:""}\n        <div class="bp-grid"><div class="bp-row"><span class="bp-c">${esc(rb?rb.c:"الدرجة")}</span>${radios("dm-"+kind+r.student_id+r.assessment_id,null)}<small class="bp-d"></small></div></div>\n        <div class="bp-meta"><button class="btn btn-primary btn-small" data-save>${kind==="third"?"احسم الدرجة":"احفظ التصحيح الثاني"}</button></div></div>`}
-const mine2=R.filter(r=>r.status==="second"&&!r.i_first),mine3=R.filter(r=>r.status==="third"&&!r.i_first&&!r.i_second)
-const waitFirst=R.filter(r=>r.status==="first").length
-h(head+`<section class="section" style="padding-top:22px"><div class="wrap">\n      <div class="kpis"><div><b>${R.length}</b><span>فقرة سُلّمت</span></div><div><b>${R.length-waitFirst}</b><span>صُحّحت أولًا</span></div><div><b>${R.filter(r=>r.sampled).length}</b><span>في عيّنة المراجعة</span></div><div><b>${both.length}</b><span>صُحّحت مرتين</span></div>\n        <div><b>${pc(exact,both.length)}</b><span>تطابق تام</span></div><div><b>${pc(near,both.length)}</b><span>ضمن درجة واحدة</span></div><div><b>${R.filter(r=>r.status==="third").length}</b><span>بانتظار مصحح ثالث</span></div></div>\n      ${both.length>=5&&near/both.length<.9?`<p class="br-judge">الاتفاق ضمن درجة واحدة أقل من 90% المستهدفة. راجعوا معًا نموذج الإجابة والقيم المقبولة قبل إكمال التصحيح.</p>`:""}\n      <h2>بانتظار تصحيحك الثاني ${mine2.length?`<small class="muted">(${mine2.length})</small>`:""}</h2>\n      ${mine2.map(r=>card(r,"second")).join("")||'<p class="muted">لا فقرات بانتظارك. الفقرات التي صححتَها أولًا يصححها زميل.</p>'}\n      <h2>بانتظار مصحح ثالث ${mine3.length?`<small class="muted">(${mine3.length})</small>`:""}</h2>\n      ${mine3.map(r=>card(r,"third")).join("")||'<p class="muted">لا خلاف يحتاج إلى حسم منك.</p>'}\n      <p class="muted small" style="margin-top:18px">لا تظهر لك درجة المصحح الأول قبل أن تحفظ تصحيحك. ولا يحسم الخلافَ أحدُ المصححَين. الدرجة النهائية: درجة المصحح الأول للفقرة خارج العيّنة، ومتوسط المصححَين داخلها إذا اختلفا بدرجة واحدة أو أقل، وإلا فدرجة المصحح الثالث. ويُبلَّغ السؤال المكتوب مؤشرًا مستقلًّا لا يدخل في درجة دارنا.</p>\n    </div></section>`)
-main.querySelectorAll(".bp-card[data-k]").forEach(cd=>{const rb=RB[cd.dataset.f]
-cd.addEventListener("change",()=>{const x=cd.querySelector("input:checked")
-cd.querySelector(".bp-d").textContent=x?lvl(rb,+x.value):""})
-cd.querySelector("[data-save]").onclick=async e=>{const x=cd.querySelector("input:checked")
-if(!x){toast("اختر الدرجة")
-return}e.target.disabled=true
-const{error}=cd.dataset.k==="third"?await sb.rpc("darna_third_mark",{p_form:cd.dataset.f,p_student:cd.dataset.s,p_score:+x.value}):await sb.rpc("bench_moderation_mark",{p_form:cd.dataset.f,p_student:cd.dataset.s,p_task:"writing",p_scores:[+x.value]})
-e.target.disabled=false
-if(error){toast(/first marker|already marked/.test(error.message)?"صححتَ هذه الفقرة من قبل، فيصححها زميل.":/already/.test(error.message)?"صححها زميل آخر.":"تعذّر: "+error.message)
-return}toast("حُفظ ✓")
-pageDarnaModeration()}})}const DARNA_AREA=["","اللغة العربية","التاريخ","التراث","الاحترام","التعاطف","المواطنة العالمية","الانتماء","التطوع","البيئة"]
+const showAll=params&&params.get&&params.get("all")==="1"
+const{data:Q,error}=await sb.rpc("darna_review_queue",{p_all:showAll})
+if(error){h(`<div class="wrap">${errLine(error)}</div>`)
+return}const R=Q||[],rev=R.filter(r=>r.reviewed&&r.ai!=null)
+const agree=rev.filter(r=>r.total===r.ai).length,within=rev.filter(r=>Math.abs(r.total-r.ai)<=1).length
+const pc=(a,n)=>n?Math.round(a/n*100)+"%":"—"
+const RS={sample:["عيّنة عشوائية","ok"],low:["ثقة منخفضة","warn"],concern:["تنبيه","warn"],unmarked:["لم تُصحَّح بعد","warn"],other:["",""]}
+const TR=t=>t==="non_native"?"غير الناطقين":"الناطقون"
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna">دارنا · إدارة الجلسات</a></div>\n        <h1>مراجعة الفقرات</h1><p>درجة الذكاء الاصطناعي هي الرسمية. تُعرض هنا العيّنة العشوائية (5%) والفقرات منخفضة الثقة أو المنبَّه عليها.</p>\n        <div class="seg" style="margin-top:10px"><a role="button" href="#/darna-review" aria-pressed="${!showAll}">للمراجعة</a><a role="button" href="#/darna-review?all=1" aria-pressed="${showAll}">كل الفقرات</a></div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        <div class="kpis"><div><b>${R.length}</b><span>فقرة هنا</span></div><div><b>${R.filter(r=>r.reviewed).length}</b><span>راجعتَها</span></div>\n          <div><b>${pc(agree,rev.length)}</b><span>اتفاق تام مع الذكاء الاصطناعي</span></div><div><b>${pc(within,rev.length)}</b><span>ضمن درجة واحدة</span></div></div>\n        ${rev.length>=20&&agree/rev.length<.85?`<p class="br-judge">الاتفاق التام دون 85%. راجع تعليمات التصحيح قبل إصدار التقارير.</p>`:""}\n        <div id="dnRv">${R.map((r,i)=>{const x=RS[r.reason]||RS.other
+return`<div class="bp-card dn-rv" data-i="${i}"><div class="bp-h"><b>${esc(r.school||"")} · ${esc(GR(r.year_group))} · ${TR(r.track)} · الصيغة ${r.form||""}</b>\n              ${x[0]?`<span class="pill ${x[1]}">${x[0]}</span>`:""} ${r.reviewed?`<span class="pill ok">روجعت · ${r.total}/4</span>`:""}</div>\n            <div class="bp-text">${esc(r.text_ar||"")}</div><p class="muted small">${r.words} كلمة</p>\n            ${r.ai!=null?`<div class="dn-ai"><b>الذكاء الاصطناعي: ${r.ai}/4</b> ${r.confidence==="low"?'<span class="pill warn">ثقة منخفضة</span>':""}<p>${esc(r.why||"")}</p>\n              ${(r.concerns||[]).length?`<p class="small dn-ai-c">⚠ ${r.concerns.map(esc).join(" · ")}</p>`:""}</div>`:""}\n            <div class="bp-meta"><span class="bp-lvs">${[4,3,2,1,0].map(l=>`<label><input type="radio" name="rv-${i}" value="${l}" ${(r.reviewed?r.total:r.ai)===l?"checked":""}><span>${l}</span></label>`).join("")}</span>\n              <button class="btn btn-primary btn-small" data-ok="${i}">${r.reviewed?"تحديث":"اعتمد"}</button>\n              <button class="btn btn-ghost btn-small" data-re="${i}">أعد التصحيح الآلي</button></div></div>`}).join("")||'<div class="empty"><strong>لا فقرات للمراجعة</strong>تظهر الفقرات هنا بعد أن يسلّمها الطلاب.</div>'}</div>\n      </div></section>`)
+main.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=R[+b.dataset.ok],v=main.querySelector(`input[name="rv-${b.dataset.ok}"]:checked`)
+if(!v){toast("اختر الدرجة")
+return}b.disabled=true
+const{error:e}=await sb.rpc("darna_review_set",{p_form:r.assessment_id,p_student:r.student_id,p_score:+v.value})
+b.disabled=false
+if(e){toast(e.message)
+return}r.reviewed=true
+r.total=+v.value
+toast("اعتُمدت الدرجة ✓")
+b.textContent="تحديث"})
+main.querySelectorAll("[data-re]").forEach(b=>b.onclick=async()=>{const r=R[+b.dataset.re]
+b.disabled=true
+const{data,error:e}=await sb.functions.invoke("darna-ai-mark",{body:{form:r.assessment_id,student:r.student_id,force:true}})
+b.disabled=false
+if(e||!data||data.error){toast("تعذّر التصحيح الآلي")
+return}toast(`الدرجة الجديدة: ${data.score}/4`)
+pageDarnaReview(params)})}const DARNA_AREA=["","اللغة العربية","التاريخ","التراث","الاحترام","التعاطف","المواطنة العالمية","الانتماء","التطوع","البيئة"]
 const DARNA_DOM=["","الثقافة","القيم","المواطنة"]
 async function pageDarnaAnalysis(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
@@ -16909,7 +16861,7 @@ const{data:P}=await sb.rpc("darna_participation")
 if(!P||!P.length){box.innerHTML=""
 return}const pc=(a,b)=>b?Math.round(a/b*100):0
 box.innerHTML=`<h2 style="margin:22px 0 8px">المشاركة</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>طلاب الشعب المفتوحة</th><th>بدؤوا</th><th>سلّموا</th><th>الفقرات (9–12)</th></tr></thead><tbody>\n      ${P.map(r=>{const s=pc(r.submitted,r.opened)
-return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9?`سُلّمت ${r.wrote} · صُحّحت ${r.marked1} · ثانيًا ${r.marked2}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}const TCC={}
+return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9?`سُلّمت ${r.wrote} · صُحّحت آليًّا ${r.marked1}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -20830,7 +20782,7 @@ const row=(k,a,b)=>`<tr><td><b>${k}</b></td><td>${a}</td><td>${b}</td></tr>`
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <div class="crumbs"><a href="#/">${T("الرئيسية","Home")}</a> / <a href="#/schools">${T("للمدارس","For schools")}</a></div>\n        <p class="mx-kicker">${T("معيار حراء","Hiraa Benchmark")}</p>\n        <h1>${T("الاختبارات المعيارية الخارجية","External Benchmark Tests")}</h1>\n        <p class="muted">${T("اختبارات معيارية خارجية للتربية الإسلامية واللغة العربية والدراسات الاجتماعية، ومعها «دارنا» اختبار الهوية الوطنية، مثل الاختبارات المعيارية التي تستعملها المدارس في الإنجليزية والرياضيات والعلوم.","External standardised tests for Islamic Education, Arabic and Social Studies, plus Darna, the national identity test, like the benchmark tests schools already use for English, maths and science.")}</p></div></section>\n      <section class="section"><div class="wrap mx-wrap">\n        <div class="mx-status"><b>${T("الحالة الآن","Status")}</b> ${T("قيد البناء. نستعدّ لتجربة ميدانية مع مدارس شريكة، ومنها تُحسب المعايير والدرجات المعيارية قبل الإطلاق.","In development. We are preparing a field trial with partner schools; norms and standard scores are set from it before launch.")}</div>\n        <h2>${T("الاختبارات","The tests")}</h2>\n        <div class="mx-tests">\n          ${[["🕌",T("التربية الإسلامية","Islamic Education")],["📖",T("اللغة العربية","Arabic")],["🌍",T("الدراسات الاجتماعية","Social Studies")]].map(([ic,nm])=>`<div class="mx-test"><span class="mx-ic">${ic}</span><b>${nm}</b><p>${T("اختبار معياري للمادة على معايير الصف، في نافذتين كل عام.","A benchmark test of the grade standards, in two windows a year.")}</p></div>`).join("")}\n          <div class="mx-test mx-darna"><span class="mx-ic">🇦🇪</span><b>${T("دارنا · الهوية الوطنية","Darna · National Identity")}</b><p>${T("اختبار مستقل للهوية الوطنية من الروضة إلى الصف الثاني عشر، على إطار الهوية الوطنية لدائرة التعليم والمعرفة: الثقافة والقيم والمواطنة.","A separate national identity test from KG to Grade 12, on ADEK's national identity framework: culture, values and citizenship.")}</p><span class="pill warn">${T("التجربة الميدانية: يناير–فبراير 2027","Field trial: Jan–Feb 2027")}</span><div id="mxDarna"></div></div>\n        </div>\n        <h2>${T("ما الذي يجعله معياريًّا","What makes it a benchmark")}</h2>\n        <ul class="mx-list">\n          <li>${T("<b>مواصفات واحدة لمعايير الصف</b> في نافذتي العام، بنماذج متكافئة، فيُقاس النمو على المسطرة نفسها.","<b>One blueprint of grade standards</b> across both windows, with equivalent forms, so growth is measured on the same scale.")}</li>\n          <li>${T("<b>أسئلة على المهارة في مواقف جديدة</b>، لا من نصوص الدروس ولا من بنك أسئلة المنصة.","<b>Items on skills in unseen contexts</b>, never taken from lesson texts or the platform's question bank.")}</li>\n          <li>${T("<b>درجة معيارية ومئينات ومستويات أداء</b>، تُحسب من تجربة ميدانية على مدارس متعددة.","<b>Standard scores, percentiles and performance levels</b>, set from a multi-school field trial.")}</li>\n          <li>${T("<b>تطبيق موحّد ومؤمَّن</b>: وقت على ساعة الخادم، وبطاقات دخول، ومتابعة حيّة، وتصحيح آلي.","<b>Standardised, secure administration</b>: server-timed, login cards, live monitoring, automatic marking.")}</li>\n          <li>${T("<b>دليل فني منشور</b>: الثبات، وجودة كل سؤال، والعدالة بين الفئات، وطريقة تحديد المستويات.","<b>A published technical manual</b>: reliability, item quality, fairness across groups, and how levels are set.")}</li>\n          <li>${T("<b>تقرير جاهز للتفتيش</b> بالعربية والإنجليزية، حسب الصفوف والفئات والمجالات.","<b>An inspection-ready report</b> in Arabic and English, by grade, group and domain.")}</li>\n        </ul>\n        <h2>${T("مكانه بين اختبارات حراء","Where it sits among Hiraa's tests")}</h2>\n        <div class="table-wrap"><table class="admin-table mx-cmp"><thead><tr><th></th><th>${T("التشخيصي والبعدي في المنصة","Diagnostic and post-tests")}</th><th>${T("الاختبارات المعيارية الخارجية","External benchmark")}</th></tr></thead><tbody>\n          ${row(T("الغرض","Purpose"),T("معرفة ما أتقنه الطالب وما يحتاجه لتوجيه التدريس","Find what each student has mastered, to guide teaching"),T("قياس مستوى الطالب مقابل معايير الصف ومقارنته بغيره","Measure attainment against grade standards and compare it with others"))}\n          ${row(T("الموعد","When"),T("بداية كل فصل دراسي ونهايته","Start and end of every term"),T("نافذتان في العام","Two windows a year"))}\n          ${row(T("المحتوى","Content"),T("دروس الفصل الدراسي","The term's lessons"),T("معايير الصف كلها بمواصفات واحدة","All grade standards, one blueprint"))}\n          ${row(T("النتيجة","Result"),T("إتقان كل ناتج، والتقدّم بين البداية والنهاية، وأوراق علاجية","Outcome mastery, progress from start to end, support sheets"),T("درجة معيارية ومئين ومستوى","Standard score, percentile and level"))}\n          ${row(T("لمن","Who gets it"),T("ضمن كل باقات المحتوى","Included in every content plan"),T("تشتريه المدرسة وحده أو مع المنصة","Schools buy it alone or with the platform"))}\n        </tbody></table></div>\n        <p class="muted small">${T("داخل المنصة: الاختبارات التشخيصية والبعدية في كل فصل دراسي، وهي أداة المعلم للتدريس والعلاج.","Inside the platform: the diagnostic and post-tests each term, the teacher's tool for teaching and remediation.")}</p>\n        <div class="mx-cta"><a class="btn btn-primary" href="#/demo">${T("اطلب عرضًا أو انضم إلى التجربة الميدانية","Request a demo or join the field trial")}</a> <a class="btn btn-ghost" href="#/term-tests">${T("الاختبارات المرحلية","Interim tests")}</a></div>\n      </div></section>`)
 if(state.session&&isStaff())sb.rpc("darna_forms").then(({data})=>{const el=document.getElementById("mxDarna")
 if(!el||!data)return
-el.innerHTML=`<div class="dn-entry"><p style="margin:10px 0">مدرستك مشاركة في «دارنا». ${data.admin?"افتح الجلسات للشُّعب، واطبع بطاقات الدخول، وتابع الطلاب حيًّا.":"اطبع بطاقات فصولك، وتابع طلابك حيًّا، وصحّح الفقرات."}</p><a class="btn btn-dawn btn-small" href="#/darna">إدارة الجلسات</a></div>`},()=>{})}function pageDemo(){setNav("schools")
+el.innerHTML=`<div class="dn-entry"><p style="margin:10px 0">${data.admin?"افتح الجلسات للمدارس، وأرسل بطاقات الدخول، وراجع الفقرات.":"مدرستك مشاركة في «دارنا». يفتح فريق حراء الجلسات ويرسل البطاقات، وتتابعون الطلاب حيًّا."}</p><a class="btn btn-dawn btn-small" href="#/darna">إدارة الجلسات</a></div>`},()=>{})}function pageDemo(){setNav("schools")
 const JOBS=["مدير المدرسة","نائب المدير","رئيس القسم","معلم","أخرى"],SUBJ=["التربية الإسلامية","اللغة العربية","الدراسات الاجتماعية","السنع الإماراتي","IGCSE","الاختبارات المعيارية الخارجية"]
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/schools">للمدارس</a></div>\n        <h1>اطلب عرضًا لمدرستك</h1></div></section>\n      <section class="section"><div class="wrap dm-wrap">\n        <form class="form-card dm-form" id="dmForm" novalidate>\n          <div class="field"><label for="dmn">الاسم</label><input id="dmn" autocomplete="name" required maxlength="120"></div>\n          <div class="field"><label for="dms">المدرسة</label><input id="dms" autocomplete="organization" required maxlength="160"></div>\n          <div class="field"><label for="dmj">الوظيفة</label><select id="dmj">${JOBS.map(j=>`<option>${j}</option>`).join("")}</select></div>\n          <div class="field"><label for="dmc">الهاتف أو البريد الإلكتروني</label><input id="dmc" dir="ltr" autocomplete="tel" required maxlength="160"></div>\n          <fieldset class="field dm-subj dm-what"><legend>ماذا نعرض عليكم؟</legend>${["المنصة التعليمية","الاختبارات المعيارية الخارجية"].map(x=>`<label><input type="checkbox" value="${x}" checked> ${x}</label>`).join("")}</fieldset>\n          <fieldset class="field dm-subj dm-sub"><legend>المواد</legend>${SUBJ.map((x,i)=>`<label><input type="checkbox" value="${x}"${i?"":" checked"}> ${x}</label>`).join("")}</fieldset>\n          <div class="field"><label for="dmm">ملاحظة <small class="muted">(اختياري)</small></label><textarea id="dmm" rows="3" maxlength="1500"></textarea></div>\n          <div class="hp" aria-hidden="true"><label for="dmw">لا تملأ هذا الحقل</label><input id="dmw" tabindex="-1" autocomplete="off"></div>\n          <p class="form-error" id="dmerr"></p>\n          <button class="btn btn-primary" type="submit" id="dmsend" style="width:100%">أرسل الطلب</button>\n        </form>\n        <aside class="dm-side">\n          <h2>ماذا يحدث بعد الطلب</h2>\n          <ol><li>نتواصل معك لنحدّد موعدًا يناسب فريقك.</li><li>نعرض حراء على صفوف مدرستك ومساراتها، ومعها الاختبارات المعيارية الخارجية ونماذج تقاريرها.</li><li>نجيب عن أسئلتكم، ونرسل عرض السعر.</li></ol>\n          <p class="muted">أو كلّمنا مباشرة: <a href="https://wa.me/971566460831" target="_blank" rel="noopener" dir="ltr">056 646 0831</a> · <a href="mailto:info@hiraa.ae">info@hiraa.ae</a></p>\n          <p><a href="#/method">كيف نبني الدرس</a> · <a href="#/term-guide">الاختبارات والتقارير</a> · <a href="guides/hiraa-for-schools.pdf" target="_blank" rel="noopener">حراء للمدارس (PDF)</a></p>\n        </aside>\n      </div></section>`)
 const f=document.getElementById("dmForm"),err=document.getElementById("dmerr"),btn=document.getElementById("dmsend"),v=id=>document.getElementById(id).value.trim()
@@ -32126,8 +32078,7 @@ if(p0==="test"&&parts[1])return pageTest(parts[1])
 if(p0==="result"&&parts[1])return pageResult(parts[1],params)
 if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
-if(p0==="darna-mark"&&parts[1])return pageDarnaMark(parts[1],params)
-if(p0==="darna-moderation")return pageDarnaModeration()
+if(p0==="darna-review"||p0==="darna-mark"||p0==="darna-moderation")return pageDarnaReview(params)
 if(p0==="darna-analysis")return pageDarnaAnalysis(params)
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
