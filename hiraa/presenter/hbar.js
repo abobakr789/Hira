@@ -1019,8 +1019,50 @@ break}var c=st>=0?nm>=st&&(nx<0||nm<nx)?"now":nm>=st?"done":"":""
 return'<li class="'+c+'">'+esc(x)+"</li>"}).join("")+"</ul>"
 agP.querySelector("button").onclick=function(){agP.classList.remove("on")}}
 setInterval(function(){if(agP.classList.contains("on"))agPaint()},3e4)
+var camEl=null,camMir=true,camStream=null
+function camOff(){try{if(camStream)camStream.getTracks().forEach(function(t){t.stop()})}catch(e){}camStream=null
+if(camEl){camEl.remove()
+camEl=null}if(tab==="room"&&ov.classList.contains("on"))paintRoom()}function camOn(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(T("المتصفح لا يدعم الكاميرا","Camera not supported"))
+return}navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}},audio:false}).then(function(st){camStream=st
+camEl=D.createElement("div")
+camEl.id="hbCam"
+var v=D.createElement("video")
+v.autoplay=true
+v.muted=true
+v.playsInline=true
+v.srcObject=st
+v.style.cssText="display:block;width:100%;height:100%;object-fit:cover;transform:"+(camMir?"scaleX(-1)":"none")
+var x=D.createElement("button")
+x.textContent="✕"
+x.setAttribute("aria-label","close")
+x.style.cssText="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px;cursor:pointer;opacity:0;transition:opacity .15s"
+x.onclick=function(e){e.stopPropagation()
+camOff()}
+camEl.style.cssText="position:fixed;left:40px;top:calc(var(--hb-lay) + 90px);width:300px;height:300px;z-index:14;border-radius:50%;overflow:hidden;border:4px solid #D4AA55;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:grab;touch-action:none;background:#000"
+camEl.onmouseenter=function(){x.style.opacity=1}
+camEl.onmouseleave=function(){x.style.opacity=0}
+camEl.appendChild(v)
+camEl.appendChild(x)
+D.body.appendChild(camEl)
+stop(camEl)
+var d0=null
+camEl.addEventListener("pointerdown",function(e){if(e.target===x)return
+var r=camEl.getBoundingClientRect()
+d0={x:e.clientX-r.left,y:e.clientY-r.top}
+camEl.setPointerCapture(e.pointerId)})
+camEl.addEventListener("pointermove",function(e){if(!d0)return
+camEl.style.left=e.clientX-d0.x+"px"
+camEl.style.top=e.clientY-d0.y+"px"})
+camEl.addEventListener("pointerup",function(){d0=null})
+camEl.addEventListener("wheel",function(e){e.preventDefault()
+var w=camEl.offsetWidth*(e.deltaY<0?1.08:.92)
+w=Math.max(120,Math.min(900,w))
+camEl.style.width=w+"px"
+camEl.style.height=w+"px"},{passive:false})
+camEl.addEventListener("dblclick",function(){camEl.style.borderRadius=camEl.style.borderRadius==="16px"?"50%":"16px"})
+if(tab==="room"&&ov.classList.contains("on"))paintRoom()}).catch(function(){say(T("لم يُسمح بالكاميرا","Camera not allowed"))})}W.addEventListener("pagehide",camOff)
 function paintRoom(){var dice1=DICE?DICE.map(function(d){return'<span class="rm-die">'+d+"</span>"}).join(""):""
-shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>🎬 '+T("أدرج فيديو من جهازك على الشريحة","Insert a video from your device")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🎬 '+T("اختر فيديو","Choose video")+'<input type="file" id="rmVid" accept="video/*" style="display:none"></label><span class="hb-muted">'+T("يُشغَّل من ملفك مباشرة ولا يُرفع إلى أي مكان، ويتوقف عند الانتقال لشريحة أخرى. راجع محتواه قبل عرضه.","Plays straight from your file; nothing is uploaded; it pauses when you leave the slide. Review it before showing.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
+shell('<div class="rm-sec"><h5>🧭 '+T("نمط العمل الآن","Work mode now")+'</h5><div class="rm-opts">'+MODES.map(function(m){return'<button class="rm-o'+(RW.m===m[0]?" on":"")+'" data-m="'+m[0]+'" style="'+(RW.m===m[0]?"background:"+m[3]:"")+'"><i>'+m[1]+"</i>"+m[2]+"</button>"}).join("")+'<button class="ct-btn" data-m="">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>🚦 '+T("مستوى الصوت المطلوب","Voice level")+'</h5><div class="rm-opts">'+SNDL.map(function(s,i){return'<button class="rm-o'+(RW.s===i?" on":"")+'" data-s="'+i+'" style="'+(RW.s===i?"background:"+s[2]+(i===2?";color:#1B1405":""):"")+'"><i>'+s[0]+"</i>"+s[1]+"</button>"}).join("")+'<button class="ct-btn" data-s="-1">✕ '+T("إخفاء","Hide")+"</button></div></div>"+'<div class="rm-sec"><h5>⏱ '+T("ساعة إيقاف","Stopwatch")+'</h5><div class="ct-row"><span class="rm-big" id="rmSwT">'+swFmt(swMs())+'</span><button class="ct-btn pri" id="rmSw">'+(SW.run?"⏸ "+T("إيقاف","Pause"):"▶ "+T("ابدأ","Start"))+'</button><button class="ct-btn" id="rmSw0">↺ '+T("صفّر","Reset")+"</button></div></div>"+'<div class="rm-sec"><h5>🎲 '+T("حجر نرد","Dice")+'</h5><div class="ct-row"><button class="ct-btn pri" data-d="1">🎲 '+T("حجر واحد","One die")+'</button><button class="ct-btn pri" data-d="2">🎲🎲 '+T("حجران","Two dice")+'</button><span id="rmDice">'+dice1+'</span><button class="ct-btn" id="rmDx">✕</button></div></div>'+'<div class="rm-sec"><h5>🖼 '+T("أدرج صورة من جهازك على الشريحة (اسحبها، وعجلة الفأرة تكبّرها وتصغّرها)","Insert a picture from your device (drag it; mouse wheel resizes)")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🖼 '+T("اختر صورة","Choose picture")+'<input type="file" id="rmImg" accept="image/*" style="display:none"></label><span class="hb-muted">'+T("تبقى على الشريحة في هذه الجلسة فقط ولا تُرفع إلى أي مكان.","Stays on this slide for this session only; nothing is uploaded.")+"</span></div></div>"+'<div class="rm-sec"><h5>🎬 '+T("أدرج فيديو من جهازك على الشريحة","Insert a video from your device")+'</h5><div class="ct-row"><label class="ct-btn pri" style="cursor:pointer">🎬 '+T("اختر فيديو","Choose video")+'<input type="file" id="rmVid" accept="video/*" style="display:none"></label><span class="hb-muted">'+T("يُشغَّل من ملفك مباشرة ولا يُرفع إلى أي مكان، ويتوقف عند الانتقال لشريحة أخرى. راجع محتواه قبل عرضه.","Plays straight from your file; nothing is uploaded; it pauses when you leave the slide. Review it before showing.")+"</span></div></div>"+'<div class="rm-sec"><h5>📷 '+T("كاميرا الحاسوب على الشريحة (للشرح بوجهك أو لعرض ورقة أو كتاب)","Webcam on the slide (show your face, a sheet or a book)")+'</h5><div class="ct-row"><button class="ct-btn pri" id="rmCam">'+(camEl?"⏹ "+T("أغلق الكاميرا","Close camera"):"📷 "+T("شغّل الكاميرا","Start camera"))+'</button><button class="ct-btn" id="rmCamR"'+(camEl?"":" hidden")+">↔ "+T("اقلب الصورة","Mirror")+'</button><span class="hb-muted">'+T("تُعرض على شاشتك فقط ولا تُسجَّل ولا تُرسل.","Shown on your screen only; not recorded or sent.")+"</span></div></div>"+'<div class="rm-sec"><h5>⭐ '+T("ملصقات التشجيع (اسحبها على الشريحة، ونقرتان تحذفان)","Praise stickers (drag on the slide; double-click removes)")+'</h5><div class="rm-opts">'+["⭐","🌟","👏","💡","🎯","❤️","✅","🏅","🤝","🌱"].map(function(e){return'<button class="rm-o" data-k="'+e+'" style="padding:6px 12px"><i>'+e+"</i></button>"}).join("")+'<button class="ct-btn" id="rmKx">🧹 '+T("امسح ملصقات الشريحة","Clear this slide's stickers")+"</button></div></div>"+'<div class="rm-sec"><h5>📅 '+T("جدول اليوم (سطر لكل نشاط، ويُبرَز النشاط الحالي إن بدأ السطر بالوقت مثل 8:30)","Today's schedule (one line each; start with a time like 8:30 to highlight the current one)")+'</h5><textarea class="rm-ag" id="rmAg" placeholder="8:00 '+T("الطابور","Assembly")+"&#10;8:30 "+T("التربية الإسلامية","Islamic Education")+'">'+esc(LS.get("hb-agenda",""))+'</textarea><div class="ct-row" style="margin-top:8px"><button class="ct-btn pri" id="rmAgShow">📅 '+T("اعرضه على الشاشة","Show on screen")+'</button><button class="ct-btn" id="rmAgHide">'+T("أخفِه","Hide")+"</button></div></div>")
 ov.querySelectorAll("[data-m]").forEach(function(b){if(!b.classList.contains("rm-o")&&!b.classList.contains("ct-btn"))return
 b.onclick=function(){RW.m=b.dataset.m
 rwSave()
@@ -1068,6 +1110,11 @@ STK.push({vid:URL.createObjectURL(f),w:640,k:cur,x:140,y:150})
 stkPaint()
 closeOv()
 say(T("اسحب الفيديو من شريطه العلوي","Drag the video by its top bar"))}
+$("rmCam").onclick=function(){if(camEl)camOff()
+else camOn()}
+var cr=$("rmCamR")
+if(cr)cr.onclick=function(){camMir=!camMir
+if(camEl)camEl.querySelector("video").style.transform=camMir?"scaleX(-1)":"none"}
 $("rmKx").onclick=function(){STK=STK.filter(function(s){return s.k!==cur})
 stkPaint()}
 $("rmAg").oninput=function(){LS.set("hb-agenda",this.value)}
