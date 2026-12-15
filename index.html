@@ -18650,7 +18650,7 @@ a.onended=next
 a.onerror=()=>{darnaAudio=null
 fallback()}
 a.play().catch(()=>fallback())}
-next()}async function darnaMedia(att){try{const{data,error}=await sb.functions.invoke("darna-media",{body:{attempt:att}})
+next()}async function darnaMedia(att){try{const{data,error}=await sb.functions.invoke("darna-media",{body:pxLive?{pass:PX.k,attempt:att}:{attempt:att}})
 return!error&&data&&data.q||{}}catch(e){return{}}}function darnaFocus(){document.body.classList.add("dn-on")
 window.addEventListener("hashchange",function off(){if(/^#\/(test|darna-done)\//.test(location.hash))return
 document.body.classList.remove("dn-on")
@@ -18671,7 +18671,7 @@ const LK="hira-darna-"+att
 let L={}
 try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){L={}}const ans=L.ans||{},sure=L.sure||{},plays=L.plays||{}
 let queue=L.queue||[]
-const st0=(await sb.rpc("attempt_state",{p_attempt:att})).data
+const st0=(await RPC("attempt_state",{p_attempt:att})).data
 if(st0&&st0.submitted){try{localStorage.removeItem(LK)}catch(e){}location.hash="#/darna-done/"+id
 return}let off=0,deadline=null,cur=1
 if(st0){const d=st0.draft||{}
@@ -18692,7 +18692,7 @@ busy=true
 while(queue.length){const s=queue[0]
 netState="busy"
 paintNet()
-const{data:r,error:e}=await sb.rpc("darna_step",{p_attempt:att,p_answers:s.a,p_sure:s.s,p_pos:s.pos})
+const{data:r,error:e}=await RPC("darna_step",{p_attempt:att,p_answers:s.a,p_sure:s.s,p_pos:s.pos})
 if(e){if(/time up|already submitted/.test(e.message)){queue=[]
 keep()
 busy=false
@@ -18713,7 +18713,7 @@ submitting=true
 await flush()
 if(queue.length&&!auto){submitting=false
 toast(tx("لا اتصال الآن. انتظر قليلًا ثم سلّم مرة أخرى","No connection right now. Wait a little, then submit again."))
-return}const{error}=await sb.rpc("submit_attempt",{p_attempt:att,p_answers:{}})
+return}const{error}=await RPC("submit_attempt",{p_attempt:att,p_answers:{}})
 if(error&&!/already submitted|already taken/.test(error.message)){submitting=false
 if(auto)setTimeout(()=>finish(true),5e3)
 else toast(tx("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
@@ -18855,11 +18855,13 @@ msg.textContent=tx("هذه آخر مرة تسجّل فيها.","This is your las
 document.getElementById("mxSend").onclick=async e=>{if(!blob)return
 e.target.disabled=true
 const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm"
-const path=`${state.session.user.id}/mx-${RD?"rd-":SP?"sp-":""}${id}-${Date.now()}.${ext}`
-const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
-if(up.error){e.target.disabled=false
+let path,up
+if(pxLive){const{data:u0,error:ue}=await sb.functions.invoke("darna-media",{body:{pass:PX.k,upload:{task:TASK,ext}}})
+up=ue||!u0||!u0.token?{error:ue||"upload"}:await sb.storage.from("bench-audio").uploadToSignedUrl(u0.path,u0.token,blob,{contentType:blob.type||"audio/webm"})
+path=u0&&u0.path}else{path=`${state.session.user.id}/mx-${RD?"rd-":SP?"sp-":""}${id}-${Date.now()}.${ext}`
+up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})}if(up.error){e.target.disabled=false
 toast(tx("تعذّر رفع التسجيل، حاول مرة أخرى","Could not upload the recording. Please try again."))
-return}const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:TASK,p_path:path})
+return}const{error}=await RPC("bench_prod_submit",{p_form:id,p_task:TASK,p_path:path})
 if(error){e.target.disabled=false
 toast(/window closed/.test(error.message)?tx("انتهت فترة الاختبار.","The test window has closed."):tx("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
 return}next()}}function darnaValues(id,vt,bi,next){const P=vt.plan,its=P.items||[],sc=P.scale||[],faces=sc.length===3
@@ -18875,24 +18877,32 @@ sBtn.disabled=n<its.length})
 document.getElementById("dnVqK").onclick=next
 sBtn.onclick=async()=>{if(ans.some(v=>!v))return
 sBtn.disabled=true
-const{error}=await sb.rpc("darna_values_submit",{p_form:id,p_answers:ans})
+const{error}=await RPC("darna_values_submit",{p_form:id,p_answers:ans})
 if(error){sBtn.disabled=false
 toast(/window closed/.test(error.message)?"انتهت فترة الاختبار.":"تعذّر الإرسال، حاول مرة أخرى")
-return}next()}}async function pageDarnaDone(id){setNav("")
-if(!state.session){location.hash="#/login"
+return}next()}}const pxEndBtn=()=>{const b=document.getElementById("pxEnd")
+if(b)b.onclick=()=>{pxClear()
+try{localStorage.removeItem("hiraa.benchKiosk")}catch(e){}location.hash="#/pass"
+setTimeout(()=>location.reload(),200)}}
+async function pageDarnaDone(id){setNav("")
+pxLive=pxOn(id)
+if(!state.session&&!pxLive){location.hash="#/login"
 return}darnaFocus()
 loading()
-const[{data:t},{data:p},{data:rt},{data:rd},{data:am}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.rpc("darna_my_writing",{p_form:id}),sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","recite").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"recite"}),sb.from("assessments").select("subject_id, track").eq("id",id).maybeSingle()])
-const[{data:spT},{data:spD},{data:rdT},{data:rdD}]=am&&am.subject_id===9?await Promise.all([sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","speaking").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"speaking"}),sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","reading").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"reading"})]):[{},{},{},{}]
+const TKS=pxLive?(await RPC("tasks")).data||[]:null
+const task=(k,cols)=>TKS?Promise.resolve({data:TKS.find(x=>x.task===k)||null}):sb.from("bench_tasks").select(cols).eq("assessment_id",id).eq("task",k).maybeSingle()
+const stu=()=>pxLive||isStudent()
+const[{data:t},{data:p},{data:rt},{data:rd},{data:am}]=await Promise.all([task("writing","task, kind_ar, prompt_ar, crit, min_words, max_words, mins"),RPC("darna_my_writing",{p_form:id}),task("recite","task, prompt_ar, plan, mins"),RPC("darna_my_task",{p_form:id,p_task:"recite"}),pxLive?Promise.resolve({data:{subject_id:PX.subject_id,track:PX.track}}):sb.from("assessments").select("subject_id, track").eq("id",id).maybeSingle()])
+const[{data:spT},{data:spD},{data:rdT},{data:rdD}]=am&&am.subject_id===9?await Promise.all([task("speaking","task, prompt_ar, plan, mins"),RPC("darna_my_task",{p_form:id,p_task:"speaking"}),task("reading","task, prompt_ar, plan, mins"),RPC("darna_my_task",{p_form:id,p_task:"reading"})]):[{},{},{},{}]
 const EN=!!(am&&[7,8,9,10].includes(am.subject_id)&&am.track==="non_native")
-if(am&&am.subject_id===7&&isStudent()&&!sessionStorage.getItem("hira-vq-skip-"+id)){const[{data:vt},{data:vd}]=await Promise.all([sb.from("bench_tasks").select("task, prompt_ar, plan").eq("assessment_id",id).eq("task","values").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"values"})])
+if(am&&am.subject_id===7&&stu()&&!sessionStorage.getItem("hira-vq-skip-"+id)){const[{data:vt},{data:vd}]=await Promise.all([task("values","task, prompt_ar, plan"),RPC("darna_my_task",{p_form:id,p_task:"values"})])
 if(vt&&vt.plan&&vd!==true){darnaValues(id,vt,am.track==="non_native",()=>{sessionStorage.setItem("hira-vq-skip-"+id,"1")
 pageDarnaDone(id)})
-return}}if(rt&&rt.task==="recite"&&rd!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-"+id)){darnaRecite(id,rt,()=>pageDarnaDone(id),EN)
-return}const thanks=()=>h(EN?`<section class="section dn" lang="en" dir="ltr"><div class="wrap dn-card dn-done"><h1>Thank you</h1>\n      <p>Your answers have been submitted. The results reach your school in a report after the test window ends.</p>\n      <p><a class="btn btn-ghost" href="#/my">Back to my page</a></p></div></section>`:`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
-if((!t||p===true)&&spT&&spD!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-sp-"+id)){darnaRecite(id,spT,()=>pageDarnaDone(id),EN)
-return}if((!t||p===true)&&rdT&&rdD!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-rd-"+id)){darnaRecite(id,rdT,()=>pageDarnaDone(id),EN)
-return}if(!t||p===true||!isStudent()){thanks()
+return}}if(rt&&rt.task==="recite"&&rd!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-"+id)){darnaRecite(id,rt,()=>pageDarnaDone(id),EN)
+return}const thanks=()=>h(EN?`<section class="section dn" lang="en" dir="ltr"><div class="wrap dn-card dn-done"><h1>Thank you</h1>\n      <p>Your answers have been submitted. The results reach your school in a report after the test window ends.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">Finish</button>':'<a class="btn btn-ghost" href="#/my">Back to my page</a>'}</p></div></section>`:`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">إنهاء</button>':'<a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a>'}</p></div></section>`)||pxEndBtn()
+if((!t||p===true)&&spT&&spD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-sp-"+id)){darnaRecite(id,spT,()=>pageDarnaDone(id),EN)
+return}if((!t||p===true)&&rdT&&rdD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-rd-"+id)){darnaRecite(id,rdT,()=>pageDarnaDone(id),EN)
+return}if(!t||p===true||!stu()){thanks()
 return}const WAR=!!(am&&am.subject_id===9)
 const NW=WAR&&am&&am.track==="non_native",B=(ar,en)=>NW?`${ar} · ⁨${en}⁩`:ar
 const DK="hira-darna-w-"+id
@@ -18913,7 +18923,7 @@ el.textContent=rem>0?B(`الوقت المقترح ${t.mins} دقيقة · بقي
 if(n<10){toast(WAR?B("اكتب نصّك أولًا","Write your text first"):"اكتب فقرتك أولًا")
 return}if(t.min_words&&n<t.min_words&&!confirm(NW?`Your text has ${n} words; at least ${t.min_words} are needed. Submit it as it is?`:`${WAR?"كتابتك":"فقرتك"} ${n} كلمة، والمطلوب ${t.min_words} على الأقل. هل تسلّمها كما هي؟`))return
 e.target.disabled=true
-const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:"writing",p_text:v})
+const{error}=await RPC("bench_prod_submit",{p_form:id,p_task:"writing",p_text:v})
 if(error){e.target.disabled=false
 toast(/window closed/.test(error.message)?"انتهت فترة الاختبار، ولم تعد الفقرة تُستقبل.":"تعذّر التسليم، حاول مرة أخرى")
 return}try{localStorage.removeItem(DK)
@@ -19669,7 +19679,7 @@ const{data:att,error:e}=await sb.rpc("mx_kg_start",{p_class:cls,p_form:formId,p_
 if(e){b.disabled=false
 toast("تعذّر: "+e.message)
 return}kgSession(att,formId,params)})}async function kgSelf(formId,att){return kgSession(att,formId,null,true)}async function kgSession(att,formId,params,self){loading()
-const[{data:X,error},M]=await Promise.all([sb.rpc("mx_kg_items",{p_attempt:att}),darnaMedia(att)])
+const[{data:X,error},M]=await Promise.all([RPC("mx_kg_items",{p_attempt:att}),darnaMedia(att)])
 if(error||!X){h(`<div class="wrap"><div class="empty err">${errLine(error||{})}</div></div>`)
 return}const I=X.items||[],A=Object.assign({},X.draft||{}),EN=X.track==="non_native"
 let i=Math.max(0,I.findIndex(q=>!A[q.id]))
@@ -19699,7 +19709,7 @@ const play=()=>darnaPlay([m.audio],()=>{})
 document.getElementById("kgPlay").onclick=play
 if(m.audio)play()
 main.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{const v=A[q.id]===b.dataset.o?null:b.dataset.o
-const{error:e}=await sb.rpc("mx_kg_answer",{p_attempt:att,p_qid:q.id,p_choice:v})
+const{error:e}=await RPC("mx_kg_answer",{p_attempt:att,p_qid:q.id,p_choice:v})
 if(e){toast("لم تُحفظ الإجابة: "+e.message)
 return}if(v)A[q.id]=v
 else delete A[q.id]
@@ -19724,7 +19734,7 @@ darnaStop()
 draw()
 return}}else if(!confirm(miss?`بقي ${miss} بلا إجابة. إنهاء جلسة ${kid} وتسليمها؟ لا يمكن الرجوع بعد التسليم.`:`إنهاء جلسة ${kid} وتسليمها؟`))return
 en.disabled=true
-const{error:e}=await sb.rpc("mx_kg_submit",{p_attempt:att})
+const{error:e}=await RPC("mx_kg_submit",{p_attempt:att})
 if(e){en.disabled=false
 toast((EN?"Could not submit: ":"تعذّر التسليم: ")+e.message)
 return}if(self){darnaStop()
@@ -24640,6 +24650,8 @@ save()}
 const s=document.getElementById("qShort")
 if(s)s.oninput=()=>{answers[q.id]=s.value
 save()}}async function pageTest(id){setNav("")
+pxLive=pxOn(id)
+if(pxLive)return pxTest(id)
 if(!state.session){location.hash="#/login"
 return}if(!isStudent()){h('<div class="wrap loading">الاختبار للطلاب. يمكن للمعلم معاينة النتائج من صفحة «فصولي».</div>')
 return}loading()
@@ -26256,8 +26268,38 @@ r.passes.forEach((s,i)=>{try{new QR(document.getElementById("bpq"+i),{text:appUr
 document.body.classList.add("printing-bp")
 setTimeout(()=>{window.print()
 setTimeout(()=>{document.body.classList.remove("printing-bp")
-area.innerHTML=""},800)},400)}async function pagePass(params){setNav("")
-const go=async payload=>{const out=document.getElementById("psOut")
+area.innerHTML=""},800)},400)}let PX={}
+try{PX=JSON.parse(localStorage.getItem("hiraa.px")||"null")||{}}catch(e){PX={}}let pxLive=false
+const pxOn=id=>!!(PX.k&&(!id||PX.aid===id))
+const pxSet=o=>{PX=o||{}
+try{localStorage.setItem("hiraa.px",JSON.stringify(PX))}catch(e){}}
+const pxClear=()=>{PX={}
+pxLive=false
+try{localStorage.removeItem("hiraa.px")}catch(e){}}
+const RPC=(fn,args)=>pxLive?sb.rpc("px",{p_k:PX.k,p_fn:fn,p_args:args||{}}):sb.rpc(fn,args)
+async function pagePass(params){setNav("")
+const goPx=async(args,legacy)=>{const sig=JSON.stringify(args)
+if(pagePass.busy===sig)return
+pagePass.busy=sig
+setTimeout(()=>{if(pagePass.busy===sig)pagePass.busy=null},8e3)
+const out=document.getElementById("psOut")
+if(out)out.innerHTML='<p class="muted">جارٍ التحقق…</p>'
+const fail=m=>{if(out)out.innerHTML=`<p class="err">${esc(m)}</p>`
+else h(`<div class="wrap loading">${esc(m)} <a href="#/pass">أدخل الرمز يدويًّا</a></div>`)}
+let o=null,e=null
+for(let k=0;k<3;k++){({data:o,error:e}=await sb.rpc("px_open",args))
+if(!e)break
+await new Promise(r=>setTimeout(r,1500*(k+1)))}if(e){pagePass.busy=null
+fail("تعذّر الاتصال. تأكد من الشبكة ثم حاول مرة أخرى.")
+return}if(!o){pagePass.busy=null
+fail("اسم المستخدم أو كلمة المرور غير صحيحين، أو انتهت صلاحية البطاقة.")
+return}if(o.legacy)return legacy()
+pxSet(o)
+try{await sb.auth.signOut({scope:"local"})}catch(e2){}try{localStorage.setItem("hiraa.benchKiosk","1")}catch(e2){}toast("أهلًا "+String(o.name||"").split(" ")[0]+"، بالتوفيق 🌟")
+location.hash="#/test/"+o.aid
+setTimeout(()=>location.reload(),250)}
+const go=async payload=>{pxClear()
+const out=document.getElementById("psOut")
 if(out)out.innerHTML='<p class="muted">جارٍ التحقق…</p>'
 let r
 try{const res=await fetch(cfg.supabaseUrl+"/functions/v1/manage-users",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+cfg.supabaseKey},body:JSON.stringify({action:"bench_pass",...payload})})
@@ -26273,15 +26315,14 @@ location.hash=dest+r.assessment_id
 setTimeout(()=>location.reload(),250)}
 const t=params&&params.get("t")
 if(t){h('<div class="wrap loading">جارٍ فتح اختبارك…</div>')
-return go({t})}h(`<section class="section"><div class="wrap form-card" style="max-width:460px">\n        <h1>الدخول إلى الاختبار</h1><p class="muted">امسح رمز QR في بطاقتك، أو اكتب اسم المستخدم وكلمة المرور المطبوعين عليها. <span dir="ltr">Scan your card, or type the username and password printed on it.</span></p>\n        <label>اسم المستخدم <small dir="ltr">Username</small><input id="psSchool" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false"></label>\n        <label>كلمة المرور <small dir="ltr">Password</small><input id="psCode" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX" maxlength="9" style="letter-spacing:3px;text-transform:uppercase"></label>\n        <button class="btn btn-dawn" id="psGo">ادخل</button>\n        <div class="ps-scan"><button class="btn btn-ghost" id="psCam" type="button">📷 امسح بطاقتك بالكاميرا <small dir="ltr">Scan your card</small></button>\n          <div id="psCamBox" hidden><video id="psVid" playsinline muted></video><p class="muted small">قرّب رمز QR في بطاقتك من الكاميرا. <span dir="ltr">Hold your card's QR code up to the camera.</span></p>\n          <button class="btn btn-ghost btn-small" id="psCamStop" type="button">إلغاء</button></div></div>\n        <div id="psOut"></div></div></section>`)
+return goPx({p_t:t},()=>go({t}))}h(`<section class="section"><div class="wrap form-card" style="max-width:460px">\n        <h1>الدخول إلى الاختبار</h1><p class="muted">امسح رمز QR في بطاقتك، أو اكتب اسم المستخدم وكلمة المرور المطبوعين عليها. <span dir="ltr">Scan your card, or type the username and password printed on it.</span></p>\n        <label>اسم المستخدم <small dir="ltr">Username</small><input id="psSchool" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false"></label>\n        <label>كلمة المرور <small dir="ltr">Password</small><input id="psCode" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX" maxlength="9" style="letter-spacing:3px;text-transform:uppercase"></label>\n        <button class="btn btn-dawn" id="psGo">ادخل</button>\n        <div class="ps-scan"><button class="btn btn-ghost" id="psCam" type="button">📷 امسح بطاقتك بالكاميرا <small dir="ltr">Scan your card</small></button>\n          <div id="psCamBox" hidden><video id="psVid" playsinline muted></video><p class="muted small">قرّب رمز QR في بطاقتك من الكاميرا. <span dir="ltr">Hold your card's QR code up to the camera.</span></p>\n          <button class="btn btn-ghost btn-small" id="psCamStop" type="button">إلغاء</button></div></div>\n        <div id="psOut"></div></div></section>`)
 const sc=document.getElementById("psSchool"),cd=document.getElementById("psCode")
 sc.focus()
 const submit=async()=>{const u=sc.value.trim(),c=cd.value.toUpperCase().replace(/[^A-Z0-9]/g,""),out=document.getElementById("psOut")
 if(!u||c.length!==8){out.innerHTML='<p class="err">اكتب اسم المستخدم، وكلمة المرور 8 خانات.</p>'
-return}out.innerHTML='<p class="muted">جارٍ التحقق…</p>'
-const{data:school,error:e}=await sb.rpc("bench_pass_school",{p_username:u,p_code:c})
+return}goPx({p_username:u,p_code:c},async()=>{const{data:school,error:e}=await sb.rpc("bench_pass_school",{p_username:u,p_code:c})
 if(e||!school){out.innerHTML='<p class="err">اسم المستخدم أو كلمة المرور غير صحيحين، أو انتهت صلاحية البطاقة.</p>'
-return}go({school,code:c})}
+return}go({school,code:c})})}
 document.getElementById("psGo").onclick=submit
 cd.onkeydown=e=>{if(e.key==="Enter")submit()}
 let stream=null,timer=null
@@ -26319,15 +26360,16 @@ busy=true
 try{const txt=await detect(vid)
 if(txt){const t=fromText(txt)
 if(t){stopCam()
-go({t})}else out.innerHTML='<p class="err">هذا ليس رمز بطاقة دخول حراء.</p>'}}catch(e){}busy=false},350)}
+goPx({p_t:t},()=>go({t}))}else out.innerHTML='<p class="err">هذا ليس رمز بطاقة دخول حراء.</p>'}}catch(e){}busy=false},350)}
 window.addEventListener("hashchange",stopCam,{once:true})}const kioskBtn=()=>{let on=false
 try{on=localStorage.getItem("hiraa.benchKiosk")==="1"}catch(e){}let b=document.getElementById("kioskOut")
-if(!on||!state.session||/^#\/test\//.test(location.hash)){if(b)b.remove()
+if(!on||!(state.session||PX.k)||/^#\/test\//.test(location.hash)){if(b)b.remove()
 return}if(!b){b=document.createElement("button")
 b.id="kioskOut"
 b.className="kiosk-out"
 b.textContent="✓ إنهاء وخروج"
-b.onclick=async()=>{try{localStorage.removeItem("hiraa.benchKiosk")}catch(e){}await sb.auth.signOut()
+b.onclick=async()=>{try{localStorage.removeItem("hiraa.benchKiosk")}catch(e){}pxClear()
+if(state.session)await sb.auth.signOut()
 location.hash="#/pass"
 setTimeout(()=>location.reload(),200)}
 document.body.appendChild(b)}}
@@ -29276,7 +29318,18 @@ h(`<section class="ach-hero"><div class="wrap"><h1>${T2("دوري الفصول",
 return`<div class="league-row ${myIds.includes(r.id)?"me":""}"><span class="lr-rank">${["🥇","🥈","🥉"][i]||i+1}</span>\n          <div class="lr-main"><b>${esc(r.name)}</b><small dir="ltr">Grade ${r.year_group}${r.track==="non_native"?" · NN":""}</small><div class="lr-bar"><i style="width:${Math.round(r.avg_pts/top*100)}%"></i></div></div>\n          <div class="lr-stats"><b>${r.avg_pts}</b><small>${T2("نقطة للطالب","pts/student")}</small><small>${r.active_pct}% ${T2("مشاركون","active")}</small></div></div>`}).join("")}</div>`:`<div class="empty">${T2("لا توجد فصول في مدرستك بعد.","No classes in your school yet.")}</div>`}\n        <div class="ach-how"><b>${T2("كيف يتقدّم فصلي؟","How does my class move up?")}</b> ${T2("كل درس تفتحه، واختبار تنهيه، ومراجعة حفظ، وتحدٍّ تلعبه، يضيف نقاطًا لفصلك. شجّع زملاءك، فمشاركة الجميع ترفع المتوسط!","Every lesson, test, memorisation review and challenge adds points for your class. Encourage classmates, everyone taking part raises the average!")}</div>\n      </div></section>`)}const SOLO_AR={unistructural:"أحادي",multistructural:"متعدد",relational:"علائقي",extended_abstract:"تجريد ممتد"}
 const SOLO_C={unistructural:"#7aa6c2",multistructural:"#2e86ab",relational:"#c8941a",extended_abstract:"#7b3fa0"}
 async function myTeachClasses(){const{data}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
-return(data||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===1)}async function pageTests(params){setNav("tests")
+return(data||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===1)}async function pxTest(id){loading()
+const{data:att,error}=await RPC("start_attempt",{p_assessment:id})
+if(error){if(/already taken/.test(error.message)){location.hash="#/darna-done/"+id
+return}if(/pass required/.test(error.message)){pxClear()
+h(`<div class="wrap"><div class="form-card empty"><strong>🎫 انتهت جلسة البطاقة · <span dir="ltr">Your card session has ended</span></strong>امسح بطاقتك مرة أخرى. <span dir="ltr">Scan your card again.</span><p><a class="btn btn-primary btn-small" href="#/pass">الدخول بالبطاقة · Use my card</a></p></div></div>`)
+return}if(/window closed/.test(error.message)){h('<div class="wrap loading">نافذة هذا الاختبار مغلقة الآن. <span dir="ltr">This test window is closed.</span></div>')
+return}h(`<div class="wrap loading">لا يمكن بدء الاختبار الآن. أخبر المراقب. <span dir="ltr">The test cannot start now. Tell the invigilator.</span> <small class="muted">${esc(error.message)}</small></div>`)
+return}const{data:F,error:e2}=await RPC("form")
+if(e2||!F){h('<div class="wrap loading">تعذّر تحميل الأسئلة. حدّث الصفحة. <span dir="ltr">Could not load the questions. Refresh the page.</span></div>')
+return}const a=F.a,aq=F.aq||[]
+if([8,9,10].includes(a.subject_id)&&+a.year_group===0)return kgSelf(id,att)
+return darnaTake(id,att,a,aq)}async function pageTests(params){setNav("tests")
 if(!state.session||!isStaff()){h('<div class="wrap loading">للمعلمين.</div>')
 return}loading()
 const subj=hubSubj(params),sid=HUB_SID[subj]
