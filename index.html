@@ -6618,6 +6618,11 @@ body.kg-on #pgBack{display:none}
 .kg-glyph{font-size:5.5rem;line-height:1.3;font-weight:700;color:#1b3a2a;font-family:"Amiri","Noto Naskh Arabic",serif}
 @media (max-width:560px){.kg-glyph{font-size:3.6rem}}
 
+.pl-stem{font-size:1.25rem;font-weight:700;margin:18px 0;line-height:1.8}
+.pl-opts{display:grid;gap:10px}.pl-opt{border:2px solid #e3ddd0;border-radius:14px;background:#fff;padding:14px 16px;font:inherit;font-size:1.1rem;text-align:start;cursor:pointer}
+.pl-opt:hover{border-color:#9cc5a4}.pl-opt.on{border-color:#2f6b3a;background:#e3f1e5}
+.pl-tbl td{vertical-align:top}.pl-flag{background:#fdecea;color:#a0221b;border-radius:8px;padding:0 6px;font-size:.8rem}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -17337,7 +17342,7 @@ const TST=mxTest(params),MYA=TST!=="darna",AR=TST==="maeyar_ar"
 const NM=MX_NAME[TST],SN=MYA?"الاختبار":"دارنا",QT=mxQ(TST)
 const have=MX_TESTS.filter(t=>t==="darna"||D&&(D.forms||[]).some(f=>f.test===t))
 const tabs=have.length>1?`<div class="seg" style="margin-top:10px">${have.map(t=>`<a role="button" href="#/darna${mxQ(t,1)}" aria-pressed="${t===TST}">${MX_SHORT[t]}</a>`).join("")}</div>`:""
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':TST==="maeyar_ar"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite?task=speaking">تقدير التحدث</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button> <a class="btn btn-ghost btn-small" href="#/placement">🧭 اختبار تحديد المستوى للطالب الجديد</a></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':TST==="maeyar_ar"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite?task=speaking">تقدير التحدث</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «معيار حراء» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -17965,7 +17970,69 @@ if(e){en.disabled=false
 toast("تعذّر التسليم: "+e.message)
 return}toast(`انتهت جلسة ${kid}. أحسنت!`)
 back()}}
-draw()}const TCC={}
+draw()}const PL_T={maeyar_ar:["اللغة العربية","Arabic"],maeyar_ie:["التربية الإسلامية","Islamic Education"],maeyar_ss:["الدراسات الاجتماعية والهوية الوطنية","Social Studies"]}
+const plRes=(t,r)=>{if(!r)return""
+const rng=r.lo===r.hi?r.kind==="level"?"المستوى "+r.lo:GR(r.lo):r.kind==="level"?`بين المستوى ${r.lo} والمستوى ${r.hi}`:`بين ${GR(r.lo)} و${GR(r.hi)}`
+const el=mxEl(t)||[],wk=r.weak?el[r.weak]:null
+return`<b>${rng}</b>${r.kind==="grade"&&r.year_group&&r.hi<r.year_group?` <span class="pl-flag">دون صفه</span>`:""}\n      <br><small class="muted">${r.correct} من ${r.n} سؤالًا${r.provisional?" · تقدير مبدئي حتى المعايرة":""}</small>\n      ${wk?`<br><small>أضعف مجال: <b>${esc(wk)}</b></small>`:""}\n      ${(r.lessons||[]).length?`<br><small>يبدأ بـ: ${r.lessons.map(l=>`<a href="#/lesson/${esc(l.code)}">${esc(l.ar||l.en||l.code)}</a>`).join(" · ")}</small>`:""}`}
+async function pagePlacement(params){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>')
+return}loading()
+const me=state.session.user.id
+let cq=sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)").gt("year_group",0).order("year_group").order("name")
+const{data:all}=await cq
+const isAdm=isSuper()||state.profile.role==="school_admin"
+const mine=isAdm?all||[]:(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me))
+const cls=mine.find(c=>c.id===params.get("class"))||mine[0]
+const head=`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>اختبار تحديد المستوى للطالب الجديد</h1><p>يحدد من أين يبدأ الطالب الجديد في العربية والتربية الإسلامية والدراسات الاجتماعية. ليس اختبار قبول، ولا يُرفض به طالب.</p></div></section>`
+if(!cls){h(head+'<section class="section"><div class="wrap"><div class="empty">لا شعب لك.</div></div></section>')
+return}const{data:L,error}=await sb.rpc("pl_results",{p_class:cls.id})
+if(error){h(head+`<section class="section"><div class="wrap"><div class="empty err">${errLine(error)}</div></div></section>`)
+return}const S=L||[],TS=["maeyar_ar","maeyar_ie","maeyar_ss"]
+const cell=(s,t)=>{const x=(s.tests||{})[t]
+if(!x)return'<span class="muted">—</span>'
+if(x.status==="done")return plRes(t,x.result)
+return x.status==="started"?'<span style="color:#8a5a00">بدأ ولم ينهِ</span>':'<span style="color:#1f5c99">مكلَّف، لم يبدأ</span>'}
+h(head+`<section class="section" style="padding-top:22px"><div class="wrap">\n      <div class="seg" style="margin-bottom:14px">${mine.map(c=>`<a role="button" href="#/placement?class=${c.id}" aria-pressed="${c.id===cls.id}">${esc(c.name)}</a>`).join("")}</div>\n      <div class="form-card" style="max-width:none"><p style="margin:0"><b>كيف يعمل:</b> حدّد الطلاب الجدد، ثم اختر المادة. يظهر الاختبار للطالب في صفحته، ويجيب وحده نحو 15 دقيقة، والأسئلة تتكيّف مع إجاباته. تظهر لك النتيجة مدًى تقديريًّا، وأضعف مجال، ودروسًا يبدأ بها في حراء. لا يرى الطالب ولا ولي الأمر درجة.</p></div>\n      <div class="table-wrap" style="margin-top:14px"><table class="admin-table pl-tbl"><thead><tr><th><input type="checkbox" id="plAll" aria-label="تحديد الكل"></th><th>الطالب</th>${TS.map(t=>`<th>${PL_T[t][0]}</th>`).join("")}</tr></thead><tbody>\n        ${S.map(s=>`<tr><td><input type="checkbox" data-st="${s.id}" aria-label="${esc(s.name||"")}"></td><td>${esc(s.name||s.name_en||"")}<br><small class="muted">${esc(GR(s.year_group))}${s.track==="non_native"?" · غير الناطقين":""}</small></td>${TS.map(t=>`<td>${cell(s,t)}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="5" class="muted">لا طلاب في هذه الشعبة.</td></tr>'}\n      </tbody></table></div>\n      <p style="margin-top:12px">كلّف المحدَّدين باختبار: ${TS.map(t=>`<button class="btn btn-small btn-dawn" data-pl="${t}">${PL_T[t][0]}</button>`).join(" ")}</p>\n      <p class="muted small">النتيجة مدًى لا رقم: عشرون سؤالًا تكفي لمعرفة المنطقة لا الصف بدقة، ويضيق المدى بعد معايرة الأسئلة على نتائج الطلاب. وإعادة التكليف تفتح للطالب جلسة جديدة.</p>\n    </div></section>`)
+const all2=document.getElementById("plAll")
+if(all2)all2.onchange=()=>main.querySelectorAll("[data-st]").forEach(x=>x.checked=all2.checked)
+main.querySelectorAll("[data-pl]").forEach(b=>b.onclick=async()=>{const ids=[...main.querySelectorAll("[data-st]:checked")].map(x=>x.dataset.st)
+if(!ids.length){toast("حدّد طالبًا واحدًا على الأقل")
+return}b.disabled=true
+const{data:n,error:e}=await sb.rpc("pl_assign",{p_students:ids,p_test:b.dataset.pl})
+b.disabled=false
+if(e){toast(/no_bank/.test(e.message)?`أسئلة ${PL_T[b.dataset.pl][0]} لمسار أحد المحددين لم تكتمل بعد`:"تعذّر: "+e.message)
+return}toast(`كُلّف ${n} طالب باختبار ${PL_T[b.dataset.pl][0]}`)
+pagePlacement(params)})}async function plMyCard(){if(!state.session||!isStudent()||state.viewAs)return
+const m=document.getElementById("main")
+if(!m||m.querySelector(".pl-my"))return
+const{data:L}=await sb.rpc("pl_my")
+if(!L||!L.length)return
+const EN=state.profile&&state.profile.track==="non_native"
+const sec=document.createElement("section")
+sec.className="section pl-my"
+sec.innerHTML=`<div class="wrap"><div class="form-card" style="max-width:none"><h2 style="margin-top:0">${EN?"Where shall we start? · من أين نبدأ؟":"من أين نبدأ؟"}</h2>\n      <p>${EN?"Your teacher wants to know where to start with you. Answer what you can, and do not worry if a question is hard.":"يريد معلمك أن يعرف من أين يبدأ معك. أجب عمّا تعرف، ولا تقلق إن صعب سؤال، فالأسئلة تتغيّر بحسب إجاباتك."}</p>\n      ${L.map(x=>`<a class="btn btn-dawn" href="#/placement-take/${x.test}">${x.started?"أكمل":"ابدأ"}: ${PL_T[x.test][0]}</a>`).join(" ")}</div></div>`
+m.prepend(sec)}async function pagePlacementTake(test){if(!state.session||!isStudent()){location.hash="#/login"
+return}loading()
+const{data:sid,error}=await sb.rpc("pl_start",{p_test:test})
+if(error){h(`<div class="wrap"><div class="empty">${/already taken/.test(error.message)?"أنهيت هذا الاختبار. شكرًا لك!":/not_assigned/.test(error.message)?"لم يكلّفك معلمك بهذا الاختبار.":errLine(error)}</div><p style="text-align:center"><a class="btn" href="#/my">صفحتي</a></p></div>`)
+return}document.body.classList.add("dn-on")
+window.addEventListener("hashchange",function off(){document.body.classList.remove("dn-on")
+window.removeEventListener("hashchange",off)})
+const show=async()=>{const{data:X,error:e}=await sb.rpc("pl_item",{p_s:sid})
+if(e){h(`<div class="wrap"><div class="empty err">${errLine(e)}</div></div>`)
+return}if(X.done){h(`<section class="section"><div class="wrap" style="text-align:center"><div class="form-card" style="margin:auto"><h2>أحسنت! انتهيت</h2><p>وصلت إجاباتك إلى معلمك، وسيعرف من أين يبدأ معك.</p><a class="btn btn-dawn" href="#/my">صفحتي</a></div></div></section>`)
+return}const q=X.item,EN=X.track==="non_native"&&test!=="maeyar_ar"
+h(`<section class="section pl-take" dir="${EN?"ltr":"rtl"}"><div class="wrap" style="max-width:760px">\n        <div class="kg-top"><b>${PL_T[test][EN?1:0]}</b><span>${X.n} / ${X.max}</span></div>\n        <div class="kg-bar"><i style="width:${Math.round(100*(X.n-1)/X.max)}%"></i></div>\n        <p class="pl-stem" dir="auto">${esc(EN&&q.stem_en?q.stem_en:q.stem).replace(/\n/g,"<br>")}</p>\n        <div class="pl-opts">${(q.options||[]).map(o=>`<button class="pl-opt" data-o="${o.id}" dir="auto">${esc(o.text)}</button>`).join("")}</div>\n        <p class="muted small">${EN?"Choose one answer. You cannot go back.":"اختر إجابة واحدة. لا رجوع إلى السؤال السابق."}</p>\n      </div></section>`)
+main.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{main.querySelectorAll("[data-o]").forEach(x=>x.disabled=true)
+b.classList.add("on")
+const{error:e2}=await sb.rpc("pl_answer",{p_s:sid,p_qid:q.id,p_choice:b.dataset.o})
+if(e2){toast("لم تُحفظ الإجابة: "+e2.message)
+main.querySelectorAll("[data-o]").forEach(x=>x.disabled=false)
+b.classList.remove("on")
+return}show()})}
+show()}const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -33507,6 +33574,7 @@ if(p0==="signup")return pageSignup(params)
 if(p0==="try")return pageSignup(new URLSearchParams(""))
 if(p0==="my"){await pageMy()
 await arMyCard()
+plMyCard().catch(()=>{})
 if(isStudent()){wsqShortcut(false)
 hpShortcut().catch(()=>{})}liveJourneyCard().catch(()=>{})
 setTimeout(()=>{try{installCard()}catch(e){}},1800)
@@ -33528,6 +33596,8 @@ if(p0==="maeyar-class")return pageMaeyarClass(params)
 if(p0==="maeyar-scale")return pageMaeyarScale()
 if(p0==="maeyar-makeup"&&parts[1])return pageMaeyarMakeup(parts[1],params)
 if(p0==="maeyar-kg"&&parts[1])return pageMaeyarKg(parts[1],params)
+if(p0==="placement")return pagePlacement(params)
+if(p0==="placement-take"&&parts[1])return pagePlacementTake(parts[1])
 if(p0==="maeyar-student"&&parts[1])return pageMaeyarStudent(parts[1],params)
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
