@@ -17589,8 +17589,9 @@ return j}async function pageMaeyarMedia(){setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}loading()
-const{data,error}=await sb.rpc("maeyar_media_inventory")
-const ALL=data||[]
+const[{data,error},st]=await Promise.all([sb.rpc("maeyar_media_inventory"),sb.rpc("maeyar_media_stale")])
+const STALE=new Set(st&&st.data||[])
+const ALL=(data||[]).map(r=>STALE.has(r.name)?{...r,stale:true,file0:r.file,file:null}:r)
 const opt=(k,v,t)=>`<option value="${v}" ${mmF[k]===v?"selected":""}>${t}</option>`
 const stages=[...new Set(ALL.filter(r=>r.test===mmF.test).map(r=>r.stage))].sort((a,b)=>parseInt(a)-parseInt(b))
 if(!stages.includes(mmF.stage))mmF.stage=stages[0]||""
@@ -17610,6 +17611,7 @@ ALL.forEach(r=>{BY[r.name]=r})
 document.getElementById("mmCopyAll").onclick=()=>{const t=ROWS.filter(r=>!r.file&&r.kind!=="image").map(r=>`[${r.name}]\n${mmScript(r)}`).join("\n\n")
 navigator.clipboard.writeText(t).then(()=>toast("نُسخت النصوص")).catch(()=>toast("تعذّر النسخ"))}
 const up=async(name,blob,ext)=>{const j=await mmCall("PUT","name="+encodeURIComponent(name+"."+ext),blob,blob.type||"application/octet-stream")
+await sb.rpc("maeyar_media_relock",{p_names:[name]})
 return j.ok}
 document.getElementById("mmBulk").onchange=async e=>{const F=[...e.target.files]
 let ok=0
@@ -17626,7 +17628,7 @@ if(!SHOW.length){box.innerHTML='<div class="empty">لا شيء هنا — اكت
 return}SHOW.forEach(r=>{const el=document.createElement("div")
 el.className="bp-card mm-row"+(r.file?" done":"")
 const au=r.kind!=="image",sc=mmScript(r)
-el.innerHTML=`<div class="bp-h"><code dir="ltr">${esc(r.name)}</code> <span class="pill">${MM_KIND[r.kind]||r.kind}${r.opt?" · الخيار "+esc(DARNA_LET["abcd".indexOf(r.opt)]||r.opt):""}</span>\n          ${r.file?`<span class="pill ok">✓ ${esc(r.file.split(".").pop())} · ${Math.round((r.bytes||0)/1024)} ك.ب</span>`:'<span class="pill warn">ناقص</span>'}\n          <small class="muted">النموذج:الموضع ${esc(r.uses||"")}</small></div>\n        ${sc?`<pre class="mm-script" dir="${r.track==="non_native"?"ltr":"rtl"}">${esc(sc)}</pre>`:""}\n        <div class="row-actions">\n          ${sc?'<button class="btn btn-ghost btn-small mm-copy" type="button">انسخ النص</button>':""}\n          <label class="btn btn-ghost btn-small">⬆ ارفع ملفًّا<input type="file" class="mm-file" accept="${au?"audio/*":"image/*"}" hidden></label>\n          ${au?'<button class="btn btn-ghost btn-small mm-rec" type="button">● سجّل</button>':""}\n          ${r.file?'<button class="btn btn-ghost btn-small mm-play" type="button">▶ استمع / اعرض</button> <button class="btn btn-ghost btn-small mm-del" type="button">احذف</button>':""}\n          <span class="mm-out"></span></div>`
+el.innerHTML=`<div class="bp-h"><code dir="ltr">${esc(r.name)}</code> <span class="pill">${MM_KIND[r.kind]||r.kind}${r.opt?" · الخيار "+esc(DARNA_LET["abcd".indexOf(r.opt)]||r.opt):""}</span>\n          ${r.file?`<span class="pill ok">✓ ${esc(r.file.split(".").pop())} · ${Math.round((r.bytes||0)/1024)} ك.ب</span>`:r.stale?'<span class="pill warn">تغيّر النص بعد التسجيل — أعد التسجيل</span>':'<span class="pill warn">ناقص</span>'}\n          <small class="muted">النموذج:الموضع ${esc(r.uses||"")}</small></div>\n        ${sc?`<pre class="mm-script" dir="${r.track==="non_native"?"ltr":"rtl"}">${esc(sc)}</pre>`:""}\n        <div class="row-actions">\n          ${sc?'<button class="btn btn-ghost btn-small mm-copy" type="button">انسخ النص</button>':""}\n          <label class="btn btn-ghost btn-small">⬆ ارفع ملفًّا<input type="file" class="mm-file" accept="${au?"audio/*":"image/*"}" hidden></label>\n          ${au?'<button class="btn btn-ghost btn-small mm-rec" type="button">● سجّل</button>':""}\n          ${r.file||r.file0?'<button class="btn btn-ghost btn-small mm-play" type="button">▶ استمع / اعرض</button> <button class="btn btn-ghost btn-small mm-del" type="button">احذف</button>':""}\n          <span class="mm-out"></span></div>`
 box.appendChild(el)
 const out=el.querySelector(".mm-out")
 const c=el.querySelector(".mm-copy")
@@ -17639,11 +17641,11 @@ try{await up(r.name,f,ext)
 toast("رُفع")
 pageMaeyarMedia()}catch(x){out.textContent="تعذّر الرفع: "+x.message}}
 const p=el.querySelector(".mm-play")
-if(p)p.onclick=async()=>{try{const{url}=await mmCall("GET","sign="+encodeURIComponent(r.file))
+if(p)p.onclick=async()=>{try{const{url}=await mmCall("GET","sign="+encodeURIComponent(r.file||r.file0))
 if(!url)throw new Error("no url")
 out.innerHTML=au?`<audio controls autoplay src="${esc(url)}"></audio>`:`<img class="mm-img" alt="" src="${esc(url)}">`}catch(x){out.textContent="تعذّر الفتح"}}
 const d=el.querySelector(".mm-del")
-if(d)d.onclick=async()=>{if(!confirm("حذف "+r.file+"؟"))return
+if(d)d.onclick=async()=>{if(!confirm("حذف "+(r.file||r.file0)+"؟"))return
 try{await mmCall("DELETE","name="+encodeURIComponent(r.name))
 toast("حُذف")
 pageMaeyarMedia()}catch(x){out.textContent="تعذّر الحذف"}}
