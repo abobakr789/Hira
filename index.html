@@ -6926,27 +6926,9 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 .arc-tip { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
 
 
-.arc-mem { display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); }
-.arc-mem.n6 { grid-template-columns: repeat(3, 1fr); } .arc-mem.n8 { grid-template-columns: repeat(4, 1fr); } .arc-mem.n10 { grid-template-columns: repeat(5, 1fr); }
-.arc-mc { aspect-ratio: 4 / 3.4; border: 0; padding: 0; background: none; cursor: pointer; perspective: 900px; }
-.arc-mc-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
-.arc-mc.up .arc-mc-in, .arc-mc.done .arc-mc-in { transform: rotateY(180deg); }
-.arc-mc-back, .arc-mc-face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; }
-.arc-mc-back { background: radial-gradient(circle at 30% 25%, #1D3E6B, #102A4C 70%); box-shadow: 0 4px 0 #0A1D36; }
-.arc-mc-back svg { width: 38%; }
-.arc-mc:hover .arc-mc-back { filter: brightness(1.12); }
-.arc-mc-face { transform: rotateY(180deg); background: var(--paper); border: 2px solid var(--line); align-content: center; gap: 2px; padding: 8px; box-shadow: 0 4px 0 var(--line); }
-.arc-mc-face small { position: absolute; top: 0; inset-inline: 0; height: 7px; border-radius: 12px 12px 0 0; font-size: 0; }
-.arc-mc-face.a small { background: var(--arc-gold); } .arc-mc-face.b small { background: var(--arc-green); }
-.arc-mc-t { font-size: clamp(.82rem, 2.4vw, 1.12rem); line-height: 1.5; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
-.arc-mc-face.a .arc-mc-t { font-size: clamp(1rem, 3vw, 1.4rem); color: var(--hira); }
-.arc-mc .arc-ic { font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1.2; }
-.arc-mc.done .arc-mc-face { border-color: var(--arc-green); background: #ECF8F3; box-shadow: 0 4px 0 #9ED8C2; animation: arcGlow .7s ease; }
-.arc-mc.shake .arc-mc-in { animation: arcShake .36s ease; }
 
 
 .arc-qbox { min-width: 0; }
-.arc-prog { display: flex; gap: 5px; margin-bottom: 10px; } .arc-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--stone-2); } .arc-prog i.d { background: var(--arc-green); } .arc-prog i.c { background: var(--arc-gold); }
 .arc-q { border: 2px solid var(--line); border-radius: var(--arc-r); background: var(--paper); padding: 18px; display: grid; gap: 12px; animation: arcIn .3s ease; }
 .arc-kind { margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
 .arc-prompt { margin: 0; font-family: var(--font-deck-text, var(--font-ui)); font-size: 1.35rem; line-height: 1.8; font-weight: 600; }
@@ -7004,12 +6986,11 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 @keyframes arcFall { to { transform: translateY(105vh) rotate(540deg); } }
 
 :root[data-theme="dark"] .arc-art { filter: brightness(.9); }
-:root[data-theme="dark"] .arc-opt.ok, :root[data-theme="dark"] .arc-mc.done .arc-mc-face { background: #12351F; }
+:root[data-theme="dark"] .arc-opt.ok { background: #12351F; }
 :root[data-theme="dark"] .arc-opt.no { background: #3D1414; }
 :root[data-theme="dark"] .arc-end { background: var(--paper); }
 
 @media (max-width: 640px) {
-  .arc-mem, .arc-mem.n8, .arc-mem.n10, .arc-mem.n12 { grid-template-columns: repeat(3, 1fr); }
   .arc-prompt { font-size: 1.15rem; } .arc-opt { font-size: 1rem; min-height: 50px; }
   .arc-q { padding: 14px; } .arc-life span { display: none; }
 }
@@ -7043,7 +7024,6 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 .arc-c-seq .arc-art { background: linear-gradient(135deg, #FDF2DC, #EDE7F6); }
 .arc .warn { color: #A0620E; }
 .arc-acts.start { justify-content: flex-start; margin-top: 0; }
-.arc-blitz-intro { text-align: center; justify-items: center; }
 .arc-clock { position: relative; height: 26px; border-radius: 999px; background: var(--stone-2); overflow: hidden; margin-bottom: 12px; }
 .arc-clock i { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--p); background: linear-gradient(90deg, #14A37F, #5BC79F); transition: width .2s linear; }
 .arc-clock.low i { background: linear-gradient(90deg, #E8833A, #F2A863); }
@@ -7306,6 +7286,186 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 .arc .pk-head img{background:white;border-radius:10px;padding:4px 8px}
 .pk-head+.arc-end .arc-stars{justify-content:center}
 .pk-stage .arc-life button.armed{background:#baf2d6}
+.pr{--gold:#ffdf98;--fs:1.18rem;color:#fff7e2;background:#092c35;border-radius:23px;overflow:hidden;box-shadow:0 14px 45px #0005;font:500 var(--fs)/1.45 Qomra,sans-serif}
+.pr *{box-sizing:border-box}
+.pr.pr-large{--fs:1.53rem}
+.pr .pr-h,.pr-stats,.pr-string{display:flex;align-items:center;gap:12px}
+.pr .pr-h{background:#fffaf0;color:#123942;padding:8px 3%}
+.pr-h img{width:98px;height:42px;object-fit:contain}
+.pr-h span{flex:1;border-inline-start:1px solid #d4cbb7;padding-inline-start:15px;font-weight:bold}
+.arc .pr-h button{border:1px solid #d9d2bf;background:white;border-radius:12px;min-width:40px;height:39px;padding:0 9px;color:#103c43;font:700 17px Qomra;cursor:pointer}
+.pr-hero{position:relative;display:flex;align-items:center;min-height:clamp(165px,25vh,270px);background:linear-gradient(90deg,transparent 44%,#05273020 55%,#052730e3 80%),url('/art/heritage/harbor.webp') center 46%/cover;padding:18px 5%;border-block:2px solid #c79953;text-align:start}
+.pr .pr-hero h2{font:700 clamp(32px,4.6vw,64px)/1.25 Qomra;color:#fff2cf;margin:0;text-shadow:0 4px 9px #001c22}
+.pr-hero small{color:var(--gold);font-size:1em}
+.pr-hero i{position:absolute;background:#fff8d1;width:5px;height:5px;border-radius:50%;box-shadow:0 0 8px 3px #ffd672;pointer-events:none}
+.pr-stats{background:#041f29;justify-content:center;padding:9px 2%;font-size:.93em;gap:4%}
+.pr-stats b{color:var(--gold);margin-inline-start:5px}
+.pr-string{gap:clamp(5px,1vw,15px);background:linear-gradient(#ab8757,#ab8757) center/100% 2px no-repeat}
+.pr-string i{width:21px;aspect-ratio:1;border-radius:50%;border:1px solid #ba985c;background:#103540;box-shadow:inset 1px 2px 4px #0008;z-index:2}
+.pr-string .won{background:radial-gradient(circle at 32% 28%,white 10%,#fff2d3 29%,#ccb4ac 55%,#f5e7c2 75%);box-shadow:0 0 13px #ffc76f}
+.pr-msg{padding:10px 8px;text-align:center;color:#ffead0;overflow-wrap:anywhere}
+.pr-board,.pr-set,.pr-list{display:grid;gap:13px}
+.pr-board{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 2.5% 2.5%;gap:4%;background:linear-gradient(#bd935e44,#bd935e44) center top/1px 92% no-repeat}
+.pr-set{grid-template-columns:repeat(var(--cols),minmax(0,1fr));--shade:#106963;--dark:#04383c}
+.pr-set.s1{--shade:#894152;--dark:#461d33}
+.arc .pr-card{position:relative;display:grid;padding:0;border:0;border-radius:15px;min-height:clamp(108px,17vh,179px);perspective:800px;cursor:pointer;background:none;color:var(--gold);box-shadow:0 5px 0 #021b22,0 8px 14px #00182170;transition:translate .18s}
+.pr-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pr-card:hover:enabled{translate:0 -3px}
+.pr-back,.pr-face{grid-area:1/1;display:grid;place-items:center;border-radius:15px;border:2px solid #d0a15c;backface-visibility:hidden;transition:transform .42s;position:relative;overflow:hidden}
+.pr-back{background:radial-gradient(ellipse at center,var(--shade),transparent 75%),repeating-conic-gradient(from 45deg,#ffffff0a 0 25%,transparent 0 50%) 0 0/14px 14px,linear-gradient(135deg,var(--shade),var(--dark));box-shadow:inset 0 0 14px #0006}
+.pr-back:before{content:"";position:absolute;inset:6px;border:1px solid #e6bd77a6;border-radius:9px;background:radial-gradient(circle,#fce2a5 1.7px,transparent 2px) 0 0/100% 100%}
+.pr-back:after{content:"";position:absolute;width:57px;height:57px;transform:rotate(45deg);border:1px solid #f6cc8244;box-shadow:0 0 0 4px #fff1;border-radius:10px}
+.pr-back svg{width:54%;height:67%;max-height:93px;filter:drop-shadow(0 3px 2px #0007);z-index:1}
+.pr-back b{position:absolute;top:10px;left:11px;font:600 14px Arial}
+.pr-face{transform:rotateY(-180deg);background:linear-gradient(140deg,#fffef8,#ffeabd);color:#342315;font-weight:700;padding:13px 6px;text-align:center;overflow-wrap:anywhere;line-height:1.5}
+.shown .pr-face{transform:rotateY(0)}
+.shown .pr-back{transform:rotateY(180deg)}
+.pr .paired{opacity:1;cursor:default}
+.paired .pr-face{background:#d4f3e4;color:#095342;border-color:#58c4a4}
+.paired .pr-face:after{content:"✓";position:absolute;top:0;right:5px;font:700 15px Arial}
+.pr .arc-end{color:#113642;border-radius:0;background:#fffaf0;padding:16px;font-family:Qomra}
+.pr .arc-stars{justify-content:center}
+.pr-list{grid-template-columns:repeat(3,1fr);margin:10px auto;gap:8px;width:100%}
+.pr-list div{background:#f3e8d2;border-radius:12px;padding:7px;overflow-wrap:anywhere}
+.pr-list b{display:block;color:#11645d}
+@media(prefers-reduced-motion:no-preference){.pr-hero i{animation:prShine 3s infinite ease-in-out}@keyframes prShine{0%,100%{opacity:0;transform:translateY(10px) scale(.4)}50%{opacity:1;transform:translateY(-9px)}}}
+@media(prefers-reduced-motion:reduce){.pr *{transition:none!important}.pr-hero i{display:none}}
+@media(max-width:720px){
+.pr{--fs:1rem;border-radius:14px}.pr.pr-large{--fs:1.22rem}
+.pr-h img{width:68px;height:32px}.pr .pr-h{gap:6px}.pr-h span{padding-inline-start:6px;font-size:14px}
+.pr .pr-hero h2{font-size:clamp(24px,7vw,40px)}.pr-hero{min-height:125px;background-position:30% center;text-shadow:0 2px 5px #000;padding:10px 3%}.pr-hero small{font-size:.82em}
+.pr-board{grid-template-columns:100%;gap:14px;background:none;padding:0 9px 16px}.pr-set{gap:7px}
+.arc .pr-card{min-height:clamp(83px,11.5svh,116px)}.pr-back svg{height:61%}.pr-back:after{width:38px;height:38px}.pr-back b{font-size:11px;top:8px;left:9px}
+.pr-string i{width:14px}.pr-string{gap:4px}.pr-stats{gap:6px;justify-content:space-evenly;font-size:14px}.pr-stats b{margin:0}
+.pr-list{grid-template-columns:1fr 1fr}.pr-msg{font-size:.94em}.pr-face{padding:13px 3px}
+}
+.arc .rc-header,.rc-header~*{font-family:Qomra,sans-serif;--size:1.18rem}
+.arc .rc-header{display:flex;align-items:center;gap:10px;color:#103244;background:#fffdf6;padding:10px 20px;border-radius:21px 21px 0 0;margin:0}
+.rc-header img{width:100px;height:44px;object-fit:contain}
+.arc .rc-header .arc-title{font:700 1.75rem Qomra;color:#103244;flex:1;text-align:center}
+.arc .rc-header button{background:white;border:1px solid #d6d6cc;border-radius:12px;height:40px;min-width:40px;color:#103244;font:700 17px Qomra;cursor:pointer}
+.rc-track{height:clamp(250px,38svh,420px);background:#eaa253 url('/art/race/track.webp') center/100% 100%;position:relative;overflow:hidden;direction:ltr;border-block:2px solid #e4ae58}
+.rc-runner{position:absolute;left:8%;bottom:26%;width:min(17%,27vh);transition:left .52s ease-out;filter:drop-shadow(0 2px 1px #632d1466)}
+.rc-me{left:4%;bottom:4%;width:min(21%,34vh)}
+.rc-runner svg{display:block;width:100%}
+.rc-finish{position:absolute;top:62%;height:38%;left:88%;width:2.6%;transform:skew(-16deg);background:repeating-conic-gradient(#182d39 0 25%,#fff 0 50%) 0 0/16px 16px;opacity:.87}
+.rc-tags{position:absolute;right:2%;top:5%;display:flex;gap:6px;direction:rtl}
+.rc-tags b{font:700 16px Qomra;color:white;padding:4px 14px;border-radius:20px;background:#00654f;box-shadow:0 3px 8px #0003}
+.rc-tags b+b{background:#a52338}
+.rc-panel,.rc-header~.arc-bq,.rc-header+.arc-end{background:#fffdf6;color:#122e40;text-align:center;border-radius:0 0 21px 21px;padding:20px 5%;border:0;font-size:var(--size)}
+.rc-panel h3,.rc-header~.arc-bq .arc-prompt{font:700 1.46em/1.55 Qomra;margin:0;justify-content:center;min-height:0}
+.rc-panel p{margin:4px auto 12px}
+.rc-actions,.rc-header~.arc-bq .tf{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:740px;width:100%;margin:10px auto}
+.arc .rc-actions button,.arc .rc-header~.arc-bq .arc-opt{border:0;border-radius:14px;padding:12px 8px;color:white;background:#006957;box-shadow:0 5px #003e39;cursor:pointer;font:700 1.12em Qomra}
+.arc .rc-actions button+button{color:#482707;background:#ffce73;box-shadow:0 5px #c7892c}
+.arc .rc-header~.arc-bq .arc-opt[data-v="0"]{background:#ac2d43;box-shadow:0 5px #70192d}
+.arc .rc-header~.arc-bq .arc-opt i{color:white}
+.rc-actions button:hover{filter:brightness(1.09)}
+.rc-status{display:flex;justify-content:space-evenly;align-items:center;background:#0c3140;color:#fff;padding:8px 3px;font:700 1.05rem Qomra}
+.rc-status b{color:#ffe09e}
+.rc-header~.arc-clock{margin:0;border-radius:0;background:#f3e6cb}
+.rc-header~.arc-clock b{color:#132637;background:#fff8;margin:auto;width:56px}
+.rc-header~.arc-bq{gap:5px}
+.rc-header~.arc-bq .arc-kind{color:#596371;direction:ltr}
+.rc-header.rc-large~*{--size:1.58rem}
+.rc-header+.arc-end .arc-stars{justify-content:center}
+.rc-header+.arc-end .arc-review{text-align:start}
+@media(max-width:740px){
+.arc .rc-header{gap:5px;padding:8px}.rc-header img{width:66px;height:35px}.arc .rc-header button{min-width:32px;height:34px;padding:2px 5px;font-size:14px}.arc .rc-header .arc-title{font-size:1.18rem}
+.rc-track{height:clamp(200px,50vw,295px);background-size:auto 100%}
+.rc-runner{width:25%}.rc-me{width:30%}
+.rc-tags b{font-size:13px;padding:4px 9px}
+.rc-panel,.rc-header~.arc-bq{padding:15px 4%}
+.rc-actions{grid-template-columns:100%}
+.rc-header~*{--size:1.03rem}
+.rc-status{font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){.rc-runner{transition:none}}
+.rc-track:not(.racing) .rc-other{left:34%}
+.rc-track:not(.racing) .rc-me{left:9%}
+.rc-track.racing .rc-other{bottom:32%}
+.rc-track.racing .rc-me{bottom:1%}
+.rc-track.racing .rc-other:after,.rc-track.racing .rc-me:after{content:"";position:absolute;left:8%;bottom:3%;width:27%;height:19%;border-radius:50%;background:radial-gradient(ellipse,#ffe4aaab,transparent 70%);filter:blur(2px)}
+@media(prefers-reduced-motion:no-preference){.rc-track.racing .rc-runner:after{animation:rcDust .52s infinite ease-out}@keyframes rcDust{to{transform:translate(-95%,-15%) scale(1.6);opacity:0}}}
+.arc .rail-head,.rail-head+*{--rs:1.25rem;font:500 var(--rs)/1.5 Qomra,sans-serif;color:#12384a}
+.arc .rail-head{background:#fffdf5;padding:10px 3%;margin:0;gap:10px;border-radius:22px 22px 0 0}
+.rail-head img{width:100px;height:43px;object-fit:contain}
+.arc .rail-head .arc-title{flex:1;font:700 1.7rem Qomra;text-align:center;color:#103749}
+.arc .rail-head button{background:white;color:#103749;border-radius:12px;border:1px solid #cedbdd;padding:4px 9px;min-width:39px;height:39px;font:700 17px Qomra;cursor:pointer}
+.rail-head.rail-big+*{--rs:1.6rem}
+.rail-scenery{position:relative;overflow:hidden;background:#ddbf99 url('/art/train/coast.webp') center top/100% auto no-repeat;padding-top:24%;isolation:isolate}
+.rail-sign,.rail-progress{position:absolute;top:12px;display:flex;align-items:center;gap:9px;color:white;font-size:.92em;background:#082f43ed;border:1px solid #ffffff88;padding:5px 16px;box-shadow:0 4px 9px #04172733;border-radius:25px}
+.rail-sign{right:2%}.rail-sign bdi{color:#ffdd8a;direction:ltr}
+.rail-progress{left:2%;padding:6px 9px;gap:12px;background:#102f40cc}
+.rail-progress i{background:#295466;color:white;border:1px solid #a4c0bf;width:27px;line-height:27px;border-radius:50%;font:700 15px/27px Arial;text-align:center}
+.rail-progress i.here{background:#ffcf77;color:#132f41;border-color:#ffe6b7}.rail-progress i.past{background:#078269}
+.rail-train{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:16px 7px;padding:0 2% 28px;position:relative;background:linear-gradient(transparent 50px,#d7bd96 110px)}
+.rail-train:after{content:"";position:absolute;bottom:16px;left:0;right:0;border-block:3px solid #344758;height:6px;background:repeating-linear-gradient(90deg,#684430 0 13px,#998775 13px 26px)}
+.rail-engine{width:clamp(100px,15%,170px);filter:drop-shadow(0 3px 2px #42332666)}
+.rail-train[dir=ltr] .rail-engine{transform:scaleX(-1)}
+.arc .rail-car{position:relative;margin-bottom:12px;min-height:60px;min-width:clamp(74px,11%,132px);max-width:100%;overflow-wrap:anywhere;background:#0b5662;color:#d7ebe8;border:3px solid #143747;border-top:7px solid #1e4655;border-bottom:6px solid #163544;border-radius:11px 11px 6px 6px;box-shadow:inset 0 0 0 2px #78b7ae,0 3px 0 #0c2a36;padding:6px 13px;font:700 1em/1.45 Qomra;opacity:1}
+.rail-car:after,.rail-car:before{content:"";position:absolute;bottom:-20px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle,#f8bf54 0 15%,#263742 18% 45%,#85919a 48% 58%,#132432 60%)}
+.rail-car:before{left:9px}.rail-car:after{right:9px}
+.arc .rail-car.loaded{background:#ffebb9;box-shadow:inset 0 0 0 3px #db8a32;color:#172e3c;cursor:pointer}
+.rail-desk{background:#fffdf5;text-align:center;padding:16px 3% 20px;border-radius:0 0 22px 22px}
+.rail-guide{font-weight:700}.rail-guide span{display:inline-block;padding:3px 12px;background:#ffebd3;color:#8e420a;border-radius:18px;font-size:.81em}
+.rail-bank,.rail-actions,.rail-desk .arc-fb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.rail-bank{padding:17px 0 23px}
+.arc .rail-bank button,.arc .rail-actions button{font-weight:700;background:white;color:#14354a;border:2px solid #c6dcdc;border-radius:14px;padding:8px 21px;box-shadow:0 4px #c6dcdc;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.arc .rail-bank button:hover:enabled{border-color:#008471;transform:translateY(-2px)}
+.arc .rail-bank button.used{opacity:.32;box-shadow:none;border-style:dashed}
+.arc .rail-actions button{box-shadow:none;font-size:.91em;background:#ebf3f1;border:0}
+.arc .rail-actions [data-check]{background:#007762;color:white;padding-inline:32px}
+.arc .rail-actions :disabled{opacity:.55;cursor:default}
+.rail-desk .arc-fb:not(:empty){margin-top:14px}.rail-desk .arc-fb:empty{display:none}
+.rail-head+.arc-end .arc-stars{justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+.rail-go{animation:railDepart 1.9s ease-in forwards}.rail-go[dir=ltr]{--way:-110%}
+@keyframes railDepart{0%,16%{transform:translateX(0)}100%{transform:translateX(var(--way,110%))}}
+.rail-go .rail-wheel{transform-box:fill-box;transform-origin:center;animation:railTurn .4s linear infinite}
+@keyframes railTurn{to{transform:rotate(360deg)}}
+}
+@media(max-width:720px){
+.arc .rail-head{padding:7px;gap:5px}.rail-head img{width:65px;height:34px}.arc .rail-head .arc-title{font-size:1.17rem}.arc .rail-head button{font-size:14px;min-width:32px;height:34px;padding:2px 5px}
+.rail-head+*{--rs:1.07rem}.rail-head.rail-big+*{--rs:1.3rem}
+.rail-scenery{padding-top:157px;background-size:auto 219px}
+.rail-progress,.rail-sign{top:8px;font-size:14px;gap:5px;padding:4px 8px}.rail-progress i{width:21px;font:700 12px/21px Arial}
+.rail-engine{width:80px}.rail-train{gap:12px 5px}.arc .rail-car{min-width:49px;min-height:45px;padding:4px 7px;font-size:.96em}
+.rail-car:after,.rail-car:before{width:14px;height:14px;bottom:-18px}.rail-car:before{left:4px}.rail-car:after{right:4px}
+.rail-actions,.rail-bank{gap:9px}.arc .rail-bank button,.arc .rail-actions button{padding:7px 11px}.rail-desk{padding:12px 8px 18px}
+}
+@media(prefers-reduced-motion:no-preference){
+.rail-train.rail-go{animation:none}
+.rail-go>*{animation:railLeave 1.9s ease-in forwards}
+.rail-go[dir=ltr]{--depart:-110vw}
+@keyframes railLeave{0%,16%{translate:0}100%{translate:var(--depart,110vw)}}
+}
+.rail-car{direction:inherit}
+.rail-wrap [hidden]{display:none!important}
+.jr-route{display:flex;align-items:center;direction:ltr;gap:15px;color:#ffefcc;background:#0f3948;padding:10px 4%;font-size:.84em;font-weight:700}
+.jr-route div{flex:1;height:6px;background:#fff4;border-radius:6px}
+.jr-route b{display:block;height:100%;background:#ffbd54;border-radius:6px;position:relative}
+.jr-route b:after{content:"";position:absolute;right:-7px;top:-4px;background:#ffca64;border-radius:50%;width:14px;height:14px;box-shadow:0 0 0 3px #fff}
+.rolling .rail-sign,.rolling .rail-progress{z-index:5}
+.rolling .rail-train{position:absolute;bottom:22px;left:0;flex-wrap:nowrap;width:max-content;padding:0;background:none;z-index:3;will-change:transform}
+.rolling .rail-engine{width:clamp(92px,15vw,163px);flex:none}
+.rolling .rail-car{min-width:clamp(74px,11vw,127px);white-space:nowrap;max-width:none}
+.rolling .rail-train:after{display:none}
+.rolling .rail-car:after,.rolling .rail-car:before{transform:rotate(var(--spin));background:repeating-conic-gradient(#eee9 0deg 12deg,transparent 12deg 60deg),radial-gradient(circle,#f8bf54 0 15%,#263742 18% 45%,#85919a 48% 58%,#132432 60%)}
+.rolling .rail-wheel{transform-box:fill-box;transform-origin:center}
+.jr-world{position:absolute;inset:0;display:flex;direction:ltr}
+.jr-sky{background:url('/art/train/coast.webp') center/cover;flex:none;width:100%;height:100%}
+.jr-sky:nth-child(2){transform:scaleX(-1)}
+.jr-rail{position:absolute;bottom:10px;left:0;right:0;height:6px;border-block:3px solid #233440;background:repeating-linear-gradient(90deg,#75543c 0 13px,#b49c7d 13px 26px)}
+.jr-stop{position:absolute;bottom:50px;left:0;width:clamp(124px,28%,255px);text-align:center;filter:drop-shadow(2px 3px 3px #34160866)}
+.jr-stop strong{display:inline-block;background:#053e42;color:#fff2c3;border:3px solid #efc477;border-radius:8px;padding:3px 9px;font-size:clamp(15px,2vw,23px);white-space:nowrap}
+.jr-roof{background:repeating-linear-gradient(90deg,#a54429 0 7px,#db6e3d 7px 12px);height:24px;clip-path:polygon(11% 0,89% 0,100% 100%,0 100%);border-bottom:6px solid #60352b}
+.jr-house{margin:auto;display:flex;align-items:end;justify-content:space-evenly;background:linear-gradient(#bf8a55,#ffe2a4 23%);height:clamp(60px,8vw,90px);width:89%;border-bottom:6px solid #804329}
+.jr-house i{width:21%;height:77%;background:#174556;border-radius:50px 50px 0 0;border:4px solid #faebbc}
+.jr-pole{position:absolute;bottom:48px;left:0;height:44%;width:6px;background:#334345}
+.jr-pole i{position:absolute;left:-10px;background:#ffcf57;width:26px;height:15px;border-radius:10px;border-top:8px solid #183946}
+.docked .jr-stop strong{background:#08643a}
+@media(max-width:720px){.jr-stop{bottom:67px}.rolling .rail-engine{width:90px}.rolling .rail-car{min-width:50px}.jr-sky{background-size:100% 100%}}
 
 @font-face{font-family:"MaarijHafs";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
 .mj{
@@ -9618,7 +9778,9 @@ g.gain.value=.18
 s.connect(f).connect(g).connect(c.destination)
 s.start(c.currentTime+t0)}
 const play={ascent:()=>{tone(523,0,.19,"sine",.055)
-tone(784,.12,.26,"sine",.04)},summit:()=>[523,659,784,1046].forEach((f,k)=>tone(f,k*.15,.55,"sine",.055)),tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>tone(660,0,.07,"sine",.05,600),coin:()=>tone(660,0,.07,"sine",.05,600),combo:()=>{},no:()=>tone(240,0,.09,"sine",.05,200),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
+tone(784,.12,.26,"sine",.04)},summit:()=>[523,659,784,1046].forEach((f,k)=>tone(f,k*.15,.55,"sine",.055)),prPearl:()=>[784,1046].forEach((f,k)=>tone(f,k*.115,.46,"sine",.05)),prWin:()=>[523,659,784,1046,1318,1568].forEach((f,k)=>tone(f,k*.14,.65,"sine",.045)),railGo:()=>{[0,.27].forEach(t=>{tone(523,t,.36,"sine",.055,587)
+tone(659,t,.33,"sine",.033,739)});[.63,.91,1.15,1.34,1.5].forEach(t=>tone(123,t,.085,"triangle",.066,65))},railBeat:()=>{tone(104,0,.09,"triangle",.053,53)
+tone(142,.062,.05,"triangle",.035,73)},railBell:()=>[784,1046,1318].forEach((f,j)=>tone(f,j*.17,.7,"sine",.055)),tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>tone(660,0,.07,"sine",.05,600),coin:()=>tone(660,0,.07,"sine",.05,600),combo:()=>{},no:()=>tone(240,0,.09,"sine",.05,200),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
 return{get on(){return on},toggle(){on=!on
 try{localStorage.setItem("hiraArcSnd",on?"1":"0")}catch(e){}return on},p(k){if(on&&play[k])try{play[k]()}catch(e){}}}})()
 function buildPool(lessons,opt){const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
@@ -9781,7 +9943,7 @@ SND.p("tick")}}
 function menu(){stopTimer()
 const P=pool(),qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          <span class="arc-art">${ART[k]}</span><span class="arc-ct"><b>${title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`.replace(/^<button([^>]*) disabled>/,(m,a)=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?`<button${a} data-unit="1">`:m).replace(T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson"),m=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?T("تُلعب من دروس الوحدة كلّها","Plays from the whole unit"):m)
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("ذاكرة الكلمات","Word memory"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تضع حجرًا، وثلاث متتالية تمنحك حجرًا ذهبيًّا بنقاط مضاعفة.","Each right answer adds a block; three in a row earns a golden block."),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("أسئلة تصعد درجة درجة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Questions get harder rung by rung, with three lifelines. Can you reach the top?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الستّين ثانية","60-second race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),T("السرعة والدقّة · كلّ الأعمار","Speed and accuracy · all ages"),blitzBank().length>=6,best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("رتّب الجملة","Build the sentence"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تضع حجرًا، وثلاث متتالية تمنحك حجرًا ذهبيًّا بنقاط مضاعفة.","Each right answer adds a block; three in a row earns a golden block."),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("أسئلة تصعد درجة درجة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Questions get harder rung by rung, with three lifelines. Can you reach the top?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),T("السرعة والدقّة · كلّ الأعمار","Speed and accuracy · all ages"),blitzBank().length>=6,best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
@@ -9852,42 +10014,77 @@ out.push(p)}return out}
 let chosen=pick(true)
 if(chosen.length<3)chosen=pick(false)
 const N=chosen.length
-const cards=shuffle(chosen.flatMap((p,i)=>[{i,side:"a",text:p.a,icon:""},{i,side:"b",text:p.b,icon:p.icon}]))
-let open=[],moves=0,found=0,busy=false
+if(!N)return menu()
+const title=T("كنوز تراثية","Heritage Treasures")
+const digits=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
+const labels=[T("كلمة","Word"),kind==="i"?T("صورة","Picture"):kind.includes("s")?T("تركيب","Match"):T("معنى","Meaning")]
+const cards=[0,1].flatMap(side=>shuffle(chosen.map((p,id)=>({id,side,text:side?p.b:p.a,icon:side?p.icon:""}))))
+const mark=s=>`<svg viewBox="0 0 80 80" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${s?'<path d="M34 66L9 39Q4 30 14 27Q12 17 23 18Q26 9 34 13Q40 6 46 13Q55 9 57 18Q68 17 66 27Q76 30 71 39L46 66Z"/><path d="M14 27L34 57M23 18L36 52M34 13L39 48M46 13L41 48M57 18L44 52M66 27L46 57M31 64L26 70H54L49 64"/><circle cx="40" cy="56" r="8" fill="#ffefc4"/>':'<g transform="rotate(38 40 40)"><path d="M36 39V73H51V67H44V61H53V55H44V39M32 42H48M34 47H46"/><path d="M40 5Q48 5 49 13Q67 20 52 32Q47 36 40 39Q33 36 28 32Q13 20 31 13Q32 5 40 5Z"/><path d="M40 15L48 23L40 31L32 23Z"/></g>'}</svg>`
+const header=()=>`<header class="pr-h"><img src="/art/brand/hiraa-lockup-light.svg" alt="حراء"><span>${T("ذاكرة الكلمات","Word memory")}</span><button type="button" data-zoom aria-pressed="false" aria-label="${T("تكبير الخط","Large text")}">${T("ع+","A+")}</button><button type="button" class="arc-snd" aria-label="${T("الصوت","Sound")}">${SND.on?"🔊":"🔇"}</button><button type="button" class="arc-back">${T("الألعاب","Games")}</button></header>`
+const banner=`<div class="pr-hero"><div><small>${T("رحلة البحث عن اللؤلؤ","The pearl hunt")}</small><h2>${title}</h2></div>${Array.from({length:12},(_,k)=>`<i style="left:${5+k*2}%;top:${20+k*17%65}%;animation-delay:-${k*.47}s"></i>`).join("")}</div>`
+let big=false,moves=0,found=0,first=null,locked=false
 const seen=new Set,confused=new Set
-root.innerHTML=`${hud(T("ذاكرة الكلمات","Word memory"),`<span class="arc-pill">${T("المحاولات","Moves")} <b data-moves>0</b></span><span class="arc-pill">${T("الأزواج","Pairs")} <b data-found>0</b>/${N}</span>`)}\n        <p class="arc-tip">${(()=>{const k=kindOf(chosen[0]||{})
-return/s/.test(k)?T("طابق الكلمة المقطّعة بالكلمة كاملة.","Match each split word with the whole word."):k==="i"?T("طابق كلّ كلمة (الشريط الذهبيّ) بصورتها (الشريط الأخضر).","Match each word (gold) with its picture (green)."):T("طابق كلّ كلمة (الشريط الذهبيّ) بمعناها (الشريط الأخضر).","Match each word (gold) with its meaning (green).")})()}</p>\n        <div class="arc-mem n${cards.length}">${cards.map((c,k)=>`<button class="arc-mc" type="button" data-k="${k}" aria-label="${T("بطاقة","Card")} ${k+1}">\n          <span class="arc-mc-in"><span class="arc-mc-back"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.5 9.5 10.5 1.5-7.5 7.3 1.8 10.4L20 27.8l-9.3 4.9 1.8-10.4L5 15l10.5-1.5z" fill="none" stroke="#D4AA55" stroke-width="2"/></svg></span>\n          <span class="arc-mc-face ${c.side}"><small>${c.side==="a"?T("كلمة","Word"):T("معنى","Meaning")}</small>${c.icon?`<span class="arc-ic">${c.icon}</span>`:""}${c.text?`<span class="arc-mc-t" dir="auto">${esc(c.text)}</span>`:""}</span></span></button>`).join("")}</div>`
-bindHud()
-const el=root.querySelectorAll(".arc-mc")
-el.forEach(b=>b.onclick=()=>{const k=Number(b.dataset.k)
-if(busy||b.classList.contains("up")||b.classList.contains("done"))return
-b.classList.add("up")
+const setup=()=>{bindHud()
+const z=root.querySelector("[data-zoom]")
+const sync=()=>{root.querySelector(".pr").classList.toggle("pr-large",big)
+z.textContent=T("ع","A")+(big?"−":"+")
+z.setAttribute("aria-pressed",String(big))}
+z.onclick=()=>{big=!big
+sync()}
+sync()}
+root.innerHTML=`<section class="pr">${header()}${banner}\n      <div class="pr-stats"><span>${T("اللآلئ","Pearls")} <b dir="ltr"><span data-found>0</span> / ${N}</b></span><div class="pr-string">${"<i></i>".repeat(N)}</div><span>${T("المحاولات","Moves")} <b data-moves>0</b></span></div>\n      <div class="pr-msg" role="status"></div>\n      <div class="pr-board" style="--cols:${Math.ceil(N/2)}">${[0,1].map(side=>`<div class="pr-set s${side}">${cards.map((c,k)=>c.side!==side?"":`<button type="button" class="pr-card" data-k="${k}" aria-label="${labels[side]} ${k+1}"><span class="pr-back"><b>${k+1}</b>${mark(side)}</span><span class="pr-face"><span dir="auto">${c.icon||""} ${esc(digits(c.text))}</span></span></button>`).join("")}</div>`).join("")}</div></section>`
+setup()
+const board=root.querySelector(".pr-board"),buttons=[...board.querySelectorAll("button")],msg=root.querySelector(".pr-msg")
+const intro=T("افتح مفتاحًا، ثم ابحث عن الصدفة المطابقة.","Choose a key, then find its matching shell.")
+msg.textContent=intro
+const flip=(k,show)=>{const b=buttons[k],c=cards[k]
+b.classList.toggle("shown",show)
+b.setAttribute("aria-label",labels[c.side]+" "+(k+1)+(show?" "+digits(c.text||b.innerText):""))}
+const end=()=>{if(!root.contains(board))return
+const extra=moves-N,stars=extra<=1?3:extra<=N?2:1,score=Math.max(1,N-Math.floor(extra/2))
+finish("memory",score,N,{title,stars,big:T(`${N} لآلئ في ${moves} محاولات`,`${N} pearls in ${moves} moves`),sub:T("اكتمل عقد اللؤلؤ!","Your pearl necklace is complete!"),report:[...confused],rq:chosen.filter(p=>confused.has(p.a)).map(p=>snapQ(pairQ(P,p,"ab",3,T))).filter(Boolean)})
+const result=root.querySelector(".arc-end")
+root.innerHTML=`<section class="pr">${header()}${banner}</section>`
+root.querySelector(".pr").append(result)
+result.querySelector(".arc-medal").remove()
+result.querySelector(".arc-acts").insertAdjacentHTML("beforebegin",`<div class="pr-list">${chosen.map(p=>`<div><b>${esc(digits(p.a))}</b> ${p.icon||""} ${esc(digits(p.b))}</div>`).join("")}</div>`)
+const pts=result.querySelector(".arc-pts")
+new MutationObserver(()=>{const w=document.createTreeWalker(pts,NodeFilter.SHOW_TEXT)
+while(w.nextNode()){const t=w.currentNode
+if(digits(t.data)!==t.data)t.data=digits(t.data)}}).observe(pts,{childList:true,subtree:true,characterData:true})
+setup()}
+buttons.forEach((b,k)=>b.onclick=()=>{if(locked||b.disabled||k===first)return
+const c=cards[k]
+if(first!==null&&cards[first].side===c.side){msg.textContent=c.side?T("اختر مفتاحًا من الجهة الأخرى","Pick a key"):T("اختر صدفة من الجهة الأخرى","Pick a shell")
+return}flip(k,true)
 SND.p("flip")
-open.push(k)
-if(open.length<2)return
-moves++
-root.querySelector("[data-moves]").textContent=moves
-const[x,y]=open
-open=[]
-const wasSeen=seen.has(x)&&seen.has(y)
+if(first===null){first=k
+msg.textContent=(c.side?T("ابحث عن الكلمة","Find the word"):T("ابحث عن البطاقة المطابقة","Find its match"))+"  ·  "+digits(c.text||"")
+return}const x=first,y=k
+first=null
+locked=true
+root.querySelector("[data-moves]").textContent=++moves
+const prev=seen.has(x)&&seen.has(y)
 seen.add(x)
 seen.add(y)
-if(cards[x].i!==cards[y].i&&wasSeen)confused.add(chosen[cards[x].side==="a"?cards[x].i:cards[y].i].a)
-if(cards[x].i===cards[y].i&&cards[x].side!==cards[y].side){found++
-root.querySelector("[data-found]").textContent=found
-setTimeout(()=>{el[x].classList.add("done")
-el[y].classList.add("done")
-SND.p(found===N?"combo":"ok")},260)
-if(found===N)setTimeout(()=>{const extra=moves-N,stars=extra<=1?3:extra<=N?2:1,score=Math.max(1,N-Math.floor(extra/2))
-finish("memory",score,N,{title:T("ذاكرة الكلمات","Word memory"),stars,medal:"🧠",big:`${moves} ${T("محاولة","moves")}`,sub:T(`طابقت ${N} أزواج. أقلّ عدد ممكن: ${N} محاولات.`,`You matched ${N} pairs. Fewest possible: ${N} moves.`),report:[...confused],rq:chosen.filter(p=>confused.has(p.a)).map(p=>snapQ(pairQ(P,p,"ab",3,T))).filter(Boolean)})},1100)}else{busy=true
-setTimeout(()=>{el[x].classList.remove("up")
-el[y].classList.remove("up")
-el[x].classList.add("shake")
-el[y].classList.add("shake")
+const hit=cards[x].id===c.id
+if(!hit&&prev)confused.add(chosen[c.side?cards[x].id:c.id].a)
+if(hit){const bead=root.querySelectorAll(".pr-string i")[found]
+root.querySelector("[data-found]").textContent=++found
+msg.textContent=found===N?T("اكتمل عقد اللؤلؤ!","Necklace complete!"):T("أحسنت! أضفت لؤلؤة إلى العقد.","Matched! A pearl for your necklace.")
+for(const j of[x,y]){buttons[j].disabled=true
+buttons[j].classList.add("paired")}const a=b.getBoundingClientRect(),d=bead.getBoundingClientRect()
+bead.classList.add("won")
+if(!reduced()&&bead.animate)bead.animate([{transform:`translate(${a.left+a.width/2-d.left}px,${a.top-d.top}px) scale(1.7)`},{transform:"translate(0,0) scale(1)"}],{duration:630,easing:"ease-out"})
+SND.p(found===N?"prWin":"prPearl")
+locked=false
+if(found===N)setTimeout(end,1500)}else{msg.textContent=T("تذكّر مكان البطاقتين وجرّب مجددًا.","Remember these cards and try again.")
 SND.p("no")
-setTimeout(()=>{el[x].classList.remove("shake")
-el[y].classList.remove("shake")
-busy=false},380)},850)}})}function tower(){const qs=interleave(bank(pool(),T,focus.id).slice(0,10)),n=qs.length
+setTimeout(()=>{if(!root.contains(board))return
+flip(x,false)
+flip(y,false)
+locked=false
+msg.textContent=intro},1450)}})}function tower(){const qs=interleave(bank(pool(),T,focus.id).slice(0,10)),n=qs.length
 const missed=[],step=Math.min(48,210/n)
 let built=0,i=0,right=0,streak=0,pts=0,reviewing=false
 const course=(sourceY,sourceHeight,width,height,offset=0)=>`<svg x="${-width/2}" y="${offset}" width="${width}" height="${height}" viewBox="0 ${sourceY} 1024 ${sourceHeight}" overflow="hidden" preserveAspectRatio="none"><image width="1024" height="1536" href="/art/tower/fort.webp" preserveAspectRatio="none"/></svg>`
@@ -10093,19 +10290,64 @@ const show=x=>x.b?`«${p.a}» ${T("معناها","means")}: ${x.b}`:`«${p.a}» 
 if(truth||!other)out.push({text:show(p),answer:true,lid:p.lid})
 else out.push({text:show(other),answer:false,fix:show(p),lid:p.lid})})
 return shuffle(out)}function blitz(){stopTimer()
-root.innerHTML=`${hud(T("سباق الستّين ثانية","60-second race"))}<div class="arc-q arc-blitz-intro">\n          <div class="arc-bigic">⏱️</div><p class="arc-prompt">${T("ستظهر عبارات من الدرس واحدة بعد أخرى. اضغط «صح» أو «خطأ» بأسرع ما تستطيع.","Statements from the lesson appear one after another. Tap True or False as fast as you can.")}</p>\n          <p class="arc-tip">${T("كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة، فلا تخمّن.","Right +1, wrong −1, so don't guess.")}${best("blitz")?` ${T("رقمك القياسيّ","Your record")}: <b>${best("blitz")}</b>`:""}</p>\n          <div class="arc-acts"><button class="arc-btn gold" type="button" data-go="60">${T("ابدأ السباق · 60 ثانية","Start · 60 seconds")}</button><button class="arc-btn" type="button" data-go="0">${T("وضع هادئ · 20 عبارة بلا وقت","Calm mode · 20 statements, no timer")}</button></div></div>`
+const title=T("سباق الهجن","Camel Race")
+const digits=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
+let large=false
+const camel=player=>{const coat=player?"#c77a37":"#f0be79",shade=player?"#834018":"#ae642b",cloth=player?"#008065":"#c02e38"
+const leg=(front,far)=>`<g class="rc-leg" stroke="${far?"#6b381c":shade}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="8"/><path stroke-width="5"/><path stroke="#482619" stroke-width="5"/></g>`
+return`<div class="rc-runner ${player?"rc-me":"rc-other"}"><svg viewBox="0 0 220 148" aria-hidden="true">\n        <ellipse cx="104" cy="139" rx="79" ry="5" fill="#673518" opacity=".36"/>\n        ${leg(false,true)}${leg(true,true)}\n        <g class="rc-body">\n        <path d="M63 56Q51 49 37 62T14 73" stroke="${shade}" stroke-width="4" fill="none"/><path d="M24 69L3 72Q11 81 24 69" fill="#43261b"/>\n        <path fill="${coat}" stroke="${shade}" stroke-width="2" d="M55 73Q42 50 73 45C91 42 89 17 109 24S117 47 142 50Q158 60 173 25L185 22Q175 69 150 75Q139 89 111 80Q92 74 73 82Q60 86 55 73Z"/>\n        <path d="M60 78Q69 65 98 73T146 69Q168 62 181 30Q168 71 148 75Q140 87 111 79T73 82Z" fill="${shade}" opacity=".66"/>\n        <path fill="${coat}" stroke="${shade}" stroke-width="2" d="M172 29L170 16L163 7Q171 4 176 13Q186 8 194 15L209 20Q216 30 201 31L186 28L178 37"/>\n        <path d="M193 24L210 27M204 21L207 22" stroke="#542e1a" stroke-width="2"/><circle cx="185" cy="17" r="2.5" fill="#28190f"/>\n        <path d="M196 15L192 29L175 15M194 29Q160 72 126 52" stroke="${cloth}" stroke-width="2" fill="none"/>\n        <path d="M79 44Q92 40 96 26Q105 15 116 31L133 49L128 73L79 68Z" fill="${cloth}" stroke="#ffcf70" stroke-width="3"/>\n        <path d="M81 60L129 65M84 54L129 59" stroke="#ffe69e" stroke-width="2"/>\n        <circle cx="105" cy="46" r="13" fill="#fff6db"/><text x="105" y="52" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle" fill="#152c41">${player?1:2}</text>\n        <path d="M97 24L100 12H111L115 27" fill="#1a3544"/><circle cx="106" cy="10" r="6" fill="${cloth}"/>\n        </g>${leg(false,false)}${leg(true,false)}\n        <path d="M71 60L65 81M139 63L140 81" stroke="${coat}" stroke-linecap="round" stroke-width="14"/>\n        </svg></div>`}
+const track=`<div class="rc-track"><div class="rc-finish"></div>${camel(false)}${camel(true)}<div class="rc-tags"><b>${T("أنت","You")} · 1</b><b>${T("المنافس","Rival")} · 2</b></div></div>`
+function setup(){const bar=root.querySelector(".arc-hud")
+bar.classList.add("rc-header")
+bar.insertAdjacentHTML("afterbegin",'<img alt="حراء" src="/art/brand/hiraa-lockup-light.svg">')
+const zoom=document.createElement("button")
+zoom.type="button"
+zoom.title=T("تكبير الخط","Large text")
+const sync=()=>{bar.classList.toggle("rc-large",large)
+zoom.setAttribute("aria-pressed",String(large))
+zoom.textContent=T("ع","A")+(large?"−":"+")}
+zoom.onclick=()=>{large=!large
+sync()}
+bar.append(zoom)
+sync()
+bar.querySelector(".arc-back").addEventListener("click",stopTimer)
+const scene=root.querySelector(".rc-track")
+if(!scene)return
+const runners=[...scene.querySelectorAll(".rc-runner")].map(node=>({body:node.querySelector(".rc-body"),legs:[...node.querySelectorAll(".rc-leg")]}))
+function frame(t){if(!root.contains(scene)||!scene.isConnected)return
+const active=scene.classList.contains("racing")&&!reduced()
+runners.forEach(({body,legs},r)=>{const a=active?t*.0105+r*2:0
+body.setAttribute("transform",`translate(0 ${active?Math.sin(2*a)*2:0})`)
+legs.forEach((g,j)=>{const front=j%2,x=front?140:65,ph=a+(front?2.6:0)+(j<2?1.25:0)
+const stride=active?Math.sin(ph)*34:j<2?-12:9
+const lift=active?Math.max(0,Math.cos(ph))*23:0
+const knee=x+stride*.47+(front?1:-1)*(5+lift*.42)
+const foot=x+stride,ground=137-lift
+g.children[0].setAttribute("d",`M${x} 73L${knee} ${104-lift*.32}`)
+g.children[1].setAttribute("d",`M${knee} ${104-lift*.32}L${foot-3} ${ground-6}L${foot} ${ground}`)
+g.children[2].setAttribute("d",`M${foot} ${ground}h7`)})})
+if(active)requestAnimationFrame(frame)}frame(0)}root.innerHTML=hud(title)+track+`<div class="rc-panel">\n      <h3>${T("هل تسبق منافسك؟","Can you beat your rival?")}</h3>\n      <p>${T("اجمع أكثر من 10 نقاط للفوز. كل إجابة صحيحة تضيف نقطة، والخطأ يخصم نقطة.","Beat 10 points to win. Each right answer adds a point, each mistake costs one.")}</p>\n      ${best("blitz")?`<strong>${T("أفضل نتيجة","Personal best")} · ${best("blitz")}</strong>`:""}\n      <div class="rc-actions"><button type="button" data-go="60">${T("انطلق  ·  60 ثانية","Race  ·  60 seconds")}</button><button type="button" data-go="0">${T("بلا مؤقّت  ·  20 عبارة","Untimed  ·  20 statements")}</button></div></div>`
 bindHud()
-root.querySelector(".arc-back").addEventListener("click",stopTimer)
+setup()
 root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{SND.p("tick")
 play(Number(b.dataset.go))})
 function play(secs){let bankQ=blitzBank(),k=0,right=0,wrong=0,streak=0,left=secs,done=false
 const missed=[]
-root.innerHTML=`${hud(T("سباق الستّين ثانية","60-second race"),`<span class="arc-pill">✓ <b data-r>0</b></span><span class="arc-pill">✗ <b data-w>0</b></span><span class="arc-pill arc-flame" hidden>🔥 <b data-st>0</b></span>`)}\n          <div class="arc-clock" ${secs?"":"hidden"}><i style="--p:100%"></i><b data-t>${secs}</b></div>\n          <div class="arc-q arc-bq"><p class="arc-kind" data-n></p><p class="arc-prompt" dir="auto" data-s></p>\n          <div class="arc-opts tf"><button class="arc-opt" type="button" data-v="1"><i>✓</i> ${T("صح","True")}</button><button class="arc-opt" type="button" data-v="0"><i>✗</i> ${T("خطأ","False")}</button></div></div>`
+root.innerHTML=hud(title)+track+`<div class="rc-status"><span>${T("النقاط","Points")} <b data-net>0</b></span><span>✓ <b data-r>0</b></span><span>✗ <b data-w>0</b></span><span class="arc-flame" hidden>🔥 <b data-st>0</b></span><span data-feedback aria-live="polite"></span></div>\n          <div class="arc-clock" ${secs?"":"hidden"}><i style="--p:100%"></i><b data-t>${secs}</b></div>\n          <div class="arc-q arc-bq"><p class="arc-kind" data-n></p><p class="arc-prompt" dir="auto" data-s></p>\n          <div class="arc-opts tf"><button class="arc-opt" type="button" data-v="1"><i>✓</i> ${T("صح","True")}</button><button class="arc-opt" type="button" data-v="0"><i>✗</i> ${T("خطأ","False")}</button></div></div>`
 bindHud()
-root.querySelector(".arc-back").addEventListener("click",stopTimer)
+const scene=root.querySelector(".rc-track")
+scene.classList.add("racing")
+setup()
+const update=()=>{const net=Math.max(0,right-wrong),progress=secs?1-left/secs:(right+wrong)/20
+const size=scene.querySelector(".rc-me").clientWidth,span=scene.clientWidth*.89-size
+const position=(who,v)=>{scene.querySelector(who).style.left=size-scene.querySelector(who).clientWidth+span*(.02+v)+"px"}
+position(".rc-me",net<=10?.84*net/10:.96+.14*Math.min(1,(net-11)/9))
+position(".rc-other",.19+.65*progress)
+root.querySelector("[data-net]").textContent=net}
+update()
 const card=root.querySelector(".arc-bq"),sEl=root.querySelector("[data-s]"),nEl=root.querySelector("[data-n]")
 const show=()=>{if(k>=bankQ.length){bankQ=blitzBank()
-k=0}sEl.textContent=bankQ[k].text
+k=0}sEl.textContent=digits(bankQ[k].text)
 nEl.textContent=secs?`${T("العبارة","Statement")} ${right+wrong+1}`:`${right+wrong+1} / 20`}
 const end=()=>{if(done)return
 done=true
@@ -10113,7 +10355,15 @@ stopTimer()
 const net=Math.max(0,right-wrong),n=right+wrong,rec=net>best("blitz")
 if(rec)setBest("blitz",net)
 const max=Math.min(30,Math.max(1,n))
-finish("blitz",Math.min(max,net),max,{title:T("سباق الستّين ثانية","60-second race"),medal:rec&&net?"🏁":"⏱️",stars:n?wrong===0&&right>=10?3:right/n>=.75?2:right>0?1:0:0,big:`${net} ${T("نقطة","pts")}`,sub:(rec&&net?T("رقم قياسيّ جديد! ","New record! "):"")+T(`أجبت عن ${n} عبارة: ${right} صوابًا و${wrong} خطأ.`,`You answered ${n}: ${right} right, ${wrong} wrong.`),missed})}
+finish("blitz",Math.min(max,net),max,{title,medal:net>10?"🏆":"🏁",stars:n?wrong===0&&right>=10?3:right/n>=.75?2:right>0?1:0:0,big:`${net} ${T("نقطة","pts")}`,sub:(rec&&net?T("رقم قياسيّ جديد! ","New record! "):"")+T(`أجبت عن ${n} عبارة: ${right} صوابًا و${wrong} خطأ.`,`You answered ${n}: ${right} right, ${wrong} wrong.`),missed})
+setup()
+root.querySelector(".arc-end h3").textContent=net>10?T("فزت بالسباق!","You won!"):net===10?T("تعادل الهجينان!","A tie!"):T("انتهى السباق، حاول من جديد","Race over. Try again!")
+const box=root.querySelector(".arc-end")
+const fix=()=>{const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT)
+while(w.nextNode()){const t=w.currentNode
+if(t.data!==digits(t.data))t.data=digits(t.data)}}
+fix()
+new MutationObserver(fix).observe(box.querySelector(".arc-pts"),{childList:true,subtree:true,characterData:true})}
 root.querySelectorAll(".arc-bq [data-v]").forEach(b=>b.onclick=()=>{if(done)return
 const q=bankQ[k],ok=b.dataset.v==="1"===q.answer
 if(ok){right++
@@ -10130,6 +10380,8 @@ root.querySelector("[data-w]").textContent=wrong
 const fl=root.querySelector(".arc-flame")
 fl.hidden=streak<3
 root.querySelector("[data-st]").textContent=streak
+update()
+root.querySelector("[data-feedback]").textContent=ok?"+1":"−1"
 k++
 if(!secs&&right+wrong>=20)end()
 else show()})
@@ -10139,44 +10391,135 @@ timer=setInterval(()=>{if(!document.body.contains(bar))return stopTimer()
 left=Math.max(0,secs-(Date.now()-t0)/1e3)
 bar.style.setProperty("--p",100*left/secs+"%")
 tEl.textContent=Math.ceil(left)
+update()
 if(left<=10)bar.parentElement.classList.add("low")
 if(left<=0)end()},200)}}}function sentence(){const P=pool(),rounds=byFocus(P.sents).slice(0,5),n=rounds.length,trap=(cfg.year||0)>=3
 let i=0,right=0
 const missed=[]
-root.innerHTML=`${hud(T("رتّب الجملة","Build the sentence"),`<span class="arc-pill">${T("الجملة","Sentence")} <b data-i>1</b> / ${n}</span>`)}<div class="arc-qbox"></div>`
+const title=T("قطار المعرفة","Knowledge Express")
+const digits=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
+let large=false
+function brand(){const h=root.querySelector(".arc-hud")
+h.classList.add("rail-head")
+h.insertAdjacentHTML("afterbegin",'<img src="/art/brand/hiraa-lockup-light.svg" alt="حراء">')
+const z=document.createElement("button")
+z.type="button"
+z.title=T("تكبير الخط","Large text")
+const sync=()=>{h.classList.toggle("rail-big",large)
+z.textContent=T("ع","A")+(large?"−":"+")
+z.setAttribute("aria-pressed",String(large))}
+z.onclick=()=>{large=!large
+sync()}
+h.append(z)
+sync()}root.innerHTML=hud(title)+'<div class="rail-wrap"></div>'
 bindHud()
-const box=root.querySelector(".arc-qbox")
-const draw=()=>{const s=rounds[i],dir=isAr(s.words.join(" "))?"rtl":"ltr"
-let extra=null
-if(trap){const others=shuffle(P.sents.filter(o=>o!==s).flatMap(o=>o.words)).filter(w=>!s.words.includes(w)&&w.length>1)
-extra=others[0]||null}const chips=shuffle(s.words.map((w,k)=>({w,k})).concat(extra?[{w:extra,k:-1}]:[]))
-root.querySelector("[data-i]").textContent=i+1
-box.innerHTML=`<div class="arc-q"><p class="arc-kind">${s.prompt?esc(s.prompt):T("رتّب الكلمات لتكوّن جملة صحيحة من الدرس","Put the words in order to make a sentence from the lesson")}${extra?` · <span class="warn">${T("بينها كلمة زائدة","one word does not belong")}</span>`:""}</p>\n          <div class="arc-line" dir="${dir}" aria-live="polite"></div><div class="arc-bank" dir="${dir}">${chips.map(c=>`<button type="button" class="arc-chip" data-k="${c.k}">${esc(c.w)}</button>`).join("")}</div>\n          <div class="arc-acts start"><button class="arc-btn gold" type="button" data-check disabled>${T("تحقّق","Check")}</button><button class="arc-btn" type="button" data-hint>${T("💡 أوّل كلمة","💡 First word")}</button></div><div class="arc-fb" aria-live="polite"></div></div>`
-const line=box.querySelector(".arc-line"),bank=box.querySelector(".arc-bank"),chk=box.querySelector("[data-check]")
-const upd=()=>{chk.disabled=line.children.length!==s.words.length}
-box.querySelectorAll(".arc-chip").forEach(c=>c.onclick=()=>{if(c.disabled)return;(c.parentElement===bank?line:bank).appendChild(c)
+brand()
+const box=root.querySelector(".rail-wrap")
+const engine=`<svg class="rail-engine" viewBox="0 0 160 92" aria-hidden="true">\n        <path fill="#132836" d="M0 60H130L156 81H10Z"/>\n        <path fill="#b43120" d="M5 7H61V63H5Z"/><path fill="#f56b34" d="M8 11H58V55H8Z"/>\n        <path fill="#152f41" d="M0 10Q0 1 11 1H55Q65 1 66 10Z"/>\n        <rect x="15" y="17" width="35" height="28" rx="5" fill="#143245" stroke="#ffcf69" stroke-width="4"/>\n        <path fill="#89ccda" d="M18 20H46L18 41Z"/>\n        <path fill="#152c3e" d="M101 37L95 11H123L117 37Z"/><path stroke="#ffc14c" stroke-width="5" d="M93 11H125M97 19H121"/>\n        <rect x="69" y="19" width="20" height="24" rx="10" fill="#e3972c"/>\n        <path fill="#086660" stroke="#103d48" stroke-width="3" d="M58 32H117Q135 34 135 53V66H58Z"/>\n        <path stroke="#ffc861" stroke-width="5" d="M69 32V63M114 32V63M3 63H133"/>\n        <path stroke="#37a69a" stroke-width="6" d="M74 40H111"/>\n        <circle fill="#fffacc" stroke="#ffaf26" stroke-width="4" cx="134" cy="48" r="7"/>\n        <path d="M123 66H141L157 83H135Z" fill="#d7482c"/>\n        ${[28,68,108].map(x=>`<g class="rail-wheel"><circle cx="${x}" cy="73" r="16" fill="#203446" stroke="#081d28" stroke-width="3"/><circle cx="${x}" cy="73" r="10" fill="#ba3b28" stroke="#ffbd54" stroke-width="2"/><path d="M${x-9} 73h18m-9 -9v18" stroke="#ffce84" stroke-width="3"/></g>`).join("")}\n        <path stroke="#e1e1cf" stroke-width="4" stroke-linecap="round" d="M28 73H108"/></svg>`
+const stops=T(["الواحة","النخيل","الوادي","القلعة","الساحل","ميناء الفجيرة"],["Oasis","Palms","Valley","Fort","Coast","Fujairah Port"]).slice(0,n).concat(T("ميناء الفجيرة","Fujairah Port"))
+function ride(dir,fb,arrive){const scene=box.querySelector(".rail-scenery"),train=scene.querySelector(".rail-train")
+const sign=scene.querySelector(".rail-sign"),progress=scene.querySelector(".rail-progress")
+const reverse=dir==="ltr",d=reverse?-1:1
+const last=i===n-1
+const duration=reduced()?350:last?6600:4700
+const distance=last?2400:1600
+const height=scene.offsetHeight
+scene.style.height=height+"px"
+scene.style.boxSizing="border-box"
+scene.classList.add("rolling")
+scene.insertAdjacentHTML("afterbegin",`<div class="jr-world" aria-hidden="true"><div class="jr-sky"></div><div class="jr-sky"></div><div class="jr-sky"></div></div>\n        <div class="jr-lines"></div><div class="jr-rail"></div>\n        <div class="jr-stop"><strong>${stops[i+1]}</strong><div class="jr-roof"></div><div class="jr-house"><i></i><i></i><i></i></div></div>\n        <div class="jr-pole"><i></i></div><div class="jr-pole"><i></i></div>`)
+const world=scene.querySelector(".jr-world"),sleeper=scene.querySelector(".jr-rail"),station=scene.querySelector(".jr-stop"),poles=scene.querySelectorAll(".jr-pole"),wheels=train.querySelectorAll(".rail-wheel")
+const cars=[...train.querySelectorAll(".rail-car")]
+const natural=train.scrollWidth
+const width=scene.clientWidth
+const scale=Math.min(1,width*.76/natural)
+train.style.transformOrigin="bottom left"
+const delta=width-natural*scale
+const route=box.querySelector(".jr-route b")
+fb.innerHTML=`<b class="good">${T("الوجهة","Destination")} · ${stops[i+1]}</b><span dir="auto"></span>`
+const output=fb.querySelector("span")
+const t0=performance.now()
+let beat=0
+SND.p("railGo")
+function frame(t){if(!root.contains(scene)||!scene.isConnected)return
+const u=Math.min(1,Math.max(0,(t-t0)/duration)),p=reduced()?1:u*u*(3-2*u)
+const travel=distance*p,ph=travel/100
+const start=reverse?delta*.94:delta*.06
+train.style.transform=`translateX(${start+d*delta*.88*p}px) scale(${scale})`
+world.style.transform=`translateX(${-width*(reverse?1-p:p)}px)`
+sleeper.style.backgroundPositionX=-d*travel+"px"
+wheels.forEach(w=>w.style.transform="rotate("+d*travel/16+"rad)")
+cars.forEach(c=>c.style.setProperty("--spin",d*travel/10+"rad"))
+station.style.transform=`translateX(${width*(reverse?.21:.79)-station.offsetWidth/2+d*(1-p)*width*2.6}px)`
+poles.forEach((el,k)=>el.style.transform=`translateX(${width*(.5+d*(1.15+k*1.13-3.6*p))}px)`)
+route.style.width=100*(i+p)/n+"%"
+const remaining=Math.ceil((distance-travel)/10)*10
+sign.textContent=remaining?T("المتبقّي "+remaining+" م",remaining+" m left"):stops[i+1]
+output.textContent=remaining?T("القطار في الطريق","En route"):""
+if(!reduced()&&Math.floor(ph)>beat){beat=Math.floor(ph)
+SND.p("railBeat")}if(u<1){requestAnimationFrame(frame)
+return}scene.classList.add("docked")
+SND.p("railBell")
+progress.querySelectorAll("i")[i].className="past"
+fb.innerHTML=`<b class="good">${last?T("وصلنا إلى ميناء الفجيرة!","We reached Fujairah Port!"):T("وصلنا إلى محطة ","Welcome to ")+stops[i+1]}</b>`
+nextBtn(box,last?T("عرض النتيجة","Results"):T("الجملة التالية","Next sentence"),arrive,last?0:2400)}requestAnimationFrame(frame)}function draw(){const s=rounds[i],dir=isAr(s.words.join(" "))?"rtl":"ltr",len=s.words.length
+const others=trap?shuffle(P.sents.filter(o=>o!==s).flatMap(o=>o.words)).filter(w=>!s.words.some(a=>digits(a)===digits(w))&&w.length>1):[]
+const extra=others[0],items=extra?[...s.words,extra]:s.words
+const ids=shuffle(items.map((_,j)=>j))
+if(ids.every((k,j)=>k===j))ids.reverse()
+let order=[],hint=false,checked=false
+box.innerHTML=`<div class="rail-scenery"><div class="rail-sign">${T("المحطة","Station")} <bdi>${i+1} / ${n}</bdi></div>\n          <div class="rail-progress" aria-hidden="true">${rounds.map((_,j)=>`<i class="${j===i?"here":j<i?"past":""}">${j+1}</i>`).join("")}</div>\n          <div class="rail-train" dir="${dir}">${engine}${s.words.map((_,j)=>`<button class="rail-car" type="button" disabled>${j+1}</button>`).join("")}</div></div>\n          <div class="jr-route"><span>${stops[0]}</span><div><b style="width:${100*i/n}%"></b></div><span>${stops[n]}</span></div><div class="rail-desk"><div class="rail-guide">${esc(digits(s.prompt||T("اختر الكلمات بالترتيب لتملأ العربات","Choose the words in order to fill the carriages")))} ${extra?`<span>${T("كلمة واحدة زائدة","One extra word")}</span>`:""}</div>\n          <div class="rail-bank" dir="${dir}">${ids.map(k=>`<button type="button" data-word="${k}">${esc(digits(items[k]))}</button>`).join("")}</div>\n          <div class="rail-actions"><button type="button" data-check disabled>${T("تحقّق وانطلق","Check and go")}</button><button type="button" data-hint>${T("أوّل كلمة","First word")}</button><button type="button" data-reset>${T("إعادة الترتيب","Reset")}</button></div>\n          <div class="arc-fb" role="status"></div></div>`
+const cars=[...box.querySelectorAll(".rail-car")],tokens=[...box.querySelectorAll("[data-word]")],check=box.querySelector("[data-check]"),help=box.querySelector("[data-hint]"),reset=box.querySelector("[data-reset]"),fb=box.querySelector(".arc-fb")
+const paint=()=>{cars.forEach((b,j)=>{const filled=j<order.length
+b.textContent=filled?digits(items[order[j]]):String(j+1)
+b.classList.toggle("loaded",filled)
+b.disabled=checked||!filled||hint&&j===0
+b.setAttribute("aria-label",T("عربة","Car")+" "+(j+1)+(filled?" "+b.textContent:""))})
+tokens.forEach(b=>{b.disabled=checked||order.length===len||order.includes(+b.dataset.word)
+b.classList.toggle("used",order.includes(+b.dataset.word))})
+check.disabled=checked||order.length!==len
+help.disabled=checked||hint
+reset.disabled=checked||order.length<=Number(hint)}
+tokens.forEach(b=>b.onclick=()=>{order.push(+b.dataset.word)
+SND.p("flip")
+paint()})
+cars.forEach((b,j)=>b.onclick=()=>{order.splice(j,1)
 SND.p("tick")
-upd()})
-box.querySelector("[data-hint]").onclick=e=>{e.currentTarget.disabled=true;[...line.children].forEach(c=>bank.appendChild(c))
-const first=[...bank.children].find(c=>c.dataset.k==="0")
-if(first){line.appendChild(first)
-first.disabled=true
-first.classList.add("lock")}upd()}
-chk.onclick=()=>{const got=[...line.children].map(c=>c.textContent),ok=got.join(" ")===s.words.join(" ")
-box.querySelectorAll(".arc-chip, [data-hint]").forEach(c=>{c.disabled=true})
-chk.disabled=true
-line.classList.add(ok?"ok":"no")
-if(extra){const x=bank.querySelector('[data-k="-1"]')
-if(x)x.classList.add("trap")}const fb=box.querySelector(".arc-fb")
+paint()})
+help.onclick=()=>{order=[0]
+hint=true
+SND.p("coin")
+paint()}
+reset.onclick=()=>{order=hint?[0]:[]
+SND.p("tick")
+paint()}
+check.onclick=()=>{if(checked||order.length!==len)return
+checked=true
+paint()
+const ok=order.every((k,j)=>digits(items[k])===digits(s.words[j]))
+const arrive=()=>{if(!root.contains(check))return
+if(++i<n)return draw()
+finish("sentence",right,n,{title,medal:"🚂",sub:T(`رتّبت ${right} من ${n} جمل.`,`You built ${right} of ${n} sentences.`),missed})
+brand()
+const result=root.querySelector(".arc-end")
+const normalize=()=>{const w=document.createTreeWalker(result,NodeFilter.SHOW_TEXT)
+while(w.nextNode()){const t=w.currentNode
+if(t.data!==digits(t.data))t.data=digits(t.data)}}
+normalize()
+new MutationObserver(normalize).observe(result.querySelector(".arc-pts"),{childList:true,subtree:true,characterData:true})}
+const go=()=>{if(!root.contains(check))return
+box.querySelector(".rail-actions").hidden=true
+box.querySelector(".rail-bank").hidden=true
+box.querySelector(".rail-guide").textContent=digits(s.words.join(" "))
+ride(dir,fb,arrive)}
 if(ok){right++
-SND.p("ok")
-fb.innerHTML=`<b class="good">${T("أحسنت! جملة صحيحة","Well done!")}</b>`}else{SND.p("no")
+go()}else{SND.p("no")
 missed.push({prompt:s.prompt||T("رتّب الجملة","Build the sentence"),solution:s.words.join(" "),rq:{key:rkey("w",s.words.join(" "),""),lid:s.lid,q:{t:"sent",p:s.prompt||"",w:s.words}}})
-fb.innerHTML=`<b class="bad">${T("الصواب:","Correct:")}</b> <span dir="${dir}">${esc(s.words.join(" "))}</span>`}nextBtn(box,i<n-1?T("التالي ←","Next →"):T("النتيجة ←","Result →"),()=>{i++
-if(i<n)draw()
-else end()},ok?1300:0)}}
-const end=()=>finish("sentence",right,n,{title:T("رتّب الجملة","Build the sentence"),medal:"🧩",sub:T(`رتّبت ${right} من ${n} جمل.`,`You built ${right} of ${n} sentences.`),missed})
-draw()}function sorter(){const P=pool(),set=byFocus(P.sorts)[0]
+fb.innerHTML=`<b class="bad">${T("الترتيب الصحيح","Correct order")}</b> <span dir="${dir}">${esc(digits(s.words.join(" ")))}</span>`
+nextBtn(box,T("انطلق بالترتيب الصحيح","Depart in correct order"),()=>{order=s.words.map((_,j)=>j)
+paint()
+go()},0)}}
+paint()}draw()}function sorter(){const P=pool(),set=byFocus(P.sorts)[0]
 if(!set)return menu()
 const cats=set.cats.slice(0,4),items=shuffle(cats.flatMap((c,ci)=>c.items.map(t=>({t,ci})))).slice(0,12)
 let i=0,right=0
