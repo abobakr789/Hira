@@ -14560,7 +14560,8 @@ if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
 if(q(".dive-link"))q(".dive-link").hidden=!(state.session&&isStudent())
 if(q(".cup-link")){const cl=q(".cup-link"),g=(state.myGrades||[])[0]||state.profile&&state.profile.year_group||""
 cl.hidden=!(state.session&&(isStudent()||isStaff()))
-cl.href="resources/cup/index.html?g="+g+(isStudent()?"":"&tr="+(LANG==="en"?"non_native":"native"))}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
+const nnC=isStudent()?state.myTrack==="non_native"||LANG==="en":LANG==="en"
+cl.href="resources/cup/index.html?g="+g+(isStudent()?"":"&tr="+(nnC?"non_native":"native"))+(nnC?"&lang=en":"")}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
 if(q(".ach-link"))q(".ach-link").hidden=!state.session
 if(q(".tests-link"))q(".tests-link").hidden=!(state.session&&isStaff())
 if(q(".arl-link"))q(".arl-link").hidden=!(state.session&&isStaff())
