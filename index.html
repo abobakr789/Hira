@@ -6590,6 +6590,9 @@ html[data-subj="quran"][data-theme="dark"]{--hira:#6FCFD1;--hira-deep:#AFE6E7;--
 .mx-meter{flex:1;min-width:120px;height:8px;background:#eee;border-radius:6px;overflow:hidden}.mx-meter i{display:block;height:100%;background:#2f6b3a}
 .mx-stu td.mx-low{color:#a0221b;font-weight:700}.mx-big{font-size:1.15rem;margin:12px 0}
 
+.mx-speak{background:#faf7f0;border-radius:12px;padding:14px 18px;margin:10px 0}.mx-speak .mx-sp-q{font-size:1.35rem;font-weight:700;margin:0 0 8px}
+.mx-speak ul{margin:0;padding-inline-start:22px;font-size:1.1rem;line-height:1.9}.mx-prep{font-size:1.05rem}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -17149,11 +17152,12 @@ window.addEventListener("online",()=>{if(queue.length)flush()})
 if(queue.length)setTimeout(flush,300)
 let seen=false
 try{seen=!!localStorage.getItem(LK+"-s")}catch(e){}if(ui===0&&!Object.keys(ans).length&&!seen)intro()
-else show()}function darnaRecite(id,rt,next,EN){const P=rt.plan||{},AY=P.ayat||[],MAX=(rt.mins||2)*60,tx=(ar,en)=>EN?en:ar
+else show()}function darnaRecite(id,rt,next,EN){const SP=rt.task==="speaking",TASK=SP?"speaking":"recite"
+const P=rt.plan||{},AY=P.ayat||[],MAX=(rt.mins||2)*60,tx=(ar,en)=>EN?en:ar
 const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])
 const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||""
 let rec=null,stream=null,chunks=[],blob=null,t0=0,tmr=null,takes=0
-h(`<section class="section dn"${EN?' lang="en" dir="ltr"':""}><div class="wrap dn-card dn-recite">\n      <span class="dn-sk">${tx("التلاوة","Recitation")}</span><h1>${tx("اقرأ الآيات","Read the verses")}</h1>\n      <p>${esc(rt.prompt_ar||"")}</p>\n      <div class="mx-ayat" lang="ar" dir="rtl">${AY.map((a,i)=>`<p>${esc(a)} <span class="mx-n">﴿${num((+P.from||1)+i)}﴾</span></p>`).join("")}</div>\n      <div class="mx-rec"><button class="btn btn-dawn" id="mxGo" type="button">🎙️ ${tx("ابدأ التسجيل","Start recording")}</button> <span id="mxT" class="muted">0:00</span></div>\n      <div id="mxPrev" hidden><audio id="mxAu" controls class="rec-audio"></audio>\n        <div class="row-actions"><button class="btn btn-dawn" id="mxSend" type="button">${tx("سلّم التلاوة","Submit recitation")}</button> <button class="btn btn-ghost" id="mxAgain" type="button">${tx("أعد التسجيل","Record again")}</button></div></div>\n      <p class="muted small" id="mxMsg">${tx("تستطيع أن تعيد التسجيل مرة واحدة.","You can record again one time.")}</p></div></section>`)
+h(`<section class="section dn"${EN?' lang="en" dir="ltr"':""}><div class="wrap dn-card dn-recite">\n      ${SP?`<span class="dn-sk">${tx("التحدث","Speaking")}</span><h1>${tx("تحدَّث","Speak in Arabic")}</h1>\n      ${EN&&P.en?`<p>${esc(P.en)}</p>`:""}<div class="mx-speak" lang="ar" dir="rtl"><p class="mx-sp-q">${esc(rt.prompt_ar||"")}</p>\n        ${(P.hints||[]).length?`<ul>${P.hints.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>\n      <p class="muted small">${tx(`تحدّث بالعربية الفصحى. عندك حتى ${rt.mins||2} ${(rt.mins||2)>2?"دقائق":(rt.mins||2)===2?"دقيقتين":"دقيقة"}.`,`Speak in Arabic. You have up to ${rt.mins||2} minute${(rt.mins||2)>1?"s":""}.`)}</p>\n      ${P.prep?`<p class="mx-prep" id="mxPrep">${tx("فكّر في إجابتك","Think about your answer")}: <b id="mxPrepS">${P.prep}</b> ${tx("ثانية","seconds")} <button class="btn btn-ghost btn-small" id="mxReady" type="button">${tx("أنا جاهز","I am ready")}</button></p>`:""}`:`<span class="dn-sk">${tx("التلاوة","Recitation")}</span><h1>${tx("اقرأ الآيات","Read the verses")}</h1>\n      <p>${esc(rt.prompt_ar||"")}</p>\n      <div class="mx-ayat" lang="ar" dir="rtl">${AY.map((a,i)=>`<p>${esc(a)} <span class="mx-n">﴿${num((+P.from||1)+i)}﴾</span></p>`).join("")}</div>`}\n      <div class="mx-rec"><button class="btn btn-dawn" id="mxGo" type="button">🎙️ ${tx("ابدأ التسجيل","Start recording")}</button> <span id="mxT" class="muted">0:00</span></div>\n      <div id="mxPrev" hidden><audio id="mxAu" controls class="rec-audio"></audio>\n        <div class="row-actions"><button class="btn btn-dawn" id="mxSend" type="button">${SP?tx("سلّم التسجيل","Submit my recording"):tx("سلّم التلاوة","Submit recitation")}</button> <button class="btn btn-ghost" id="mxAgain" type="button">${tx("أعد التسجيل","Record again")}</button></div></div>\n      <p class="muted small" id="mxMsg">${tx("تستطيع أن تعيد التسجيل مرة واحدة.","You can record again one time.")}</p></div></section>`)
 const go=document.getElementById("mxGo"),tt=document.getElementById("mxT"),prev=document.getElementById("mxPrev"),au=document.getElementById("mxAu"),msg=document.getElementById("mxMsg")
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`
 const stop=()=>{if(rec&&rec.state==="recording")rec.stop()
@@ -17161,8 +17165,18 @@ clearInterval(tmr)
 if(stream)stream.getTracks().forEach(x=>x.stop())
 go.textContent="🎙️ "+tx("ابدأ التسجيل","Start recording")
 go.classList.remove("on")}
-const noMic=()=>{msg.innerHTML=`${tx("لا يعمل الميكروفون في هذا الجهاز. اطلب المساعدة من معلمك.","The microphone is not working on this device. Ask your teacher for help.")} <button class="btn btn-ghost btn-small" id="mxSkip" type="button">${tx("تخطَّ التلاوة","Skip the recitation")}</button>`
-document.getElementById("mxSkip").onclick=()=>{try{sessionStorage.setItem("hira-mx-skip-"+id,"1")}catch(e){}next()}}
+if(SP&&P.prep){go.disabled=true
+let left=+P.prep
+const el=document.getElementById("mxPrepS")
+const open=()=>{clearInterval(pt)
+go.disabled=false
+const pp=document.getElementById("mxPrep")
+if(pp)pp.hidden=true}
+const pt=setInterval(()=>{left--
+if(el)el.textContent=Math.max(0,left)
+if(left<=0||!document.body.contains(go))open()},1e3)
+document.getElementById("mxReady").onclick=open}const noMic=()=>{msg.innerHTML=`${tx("لا يعمل الميكروفون في هذا الجهاز. اطلب المساعدة من معلمك.","The microphone is not working on this device. Ask your teacher for help.")} <button class="btn btn-ghost btn-small" id="mxSkip" type="button">${tx("تخطَّ التلاوة","Skip the recitation")}</button>`
+document.getElementById("mxSkip").onclick=()=>{try{sessionStorage.setItem((SP?"hira-mx-skip-sp-":"hira-mx-skip-")+id,"1")}catch(e){}next()}}
 go.onclick=async()=>{if(rec&&rec.state==="recording"){stop()
 return}if(takes>=2)return
 if(!window.MediaRecorder||!navigator.mediaDevices){noMic()
@@ -17180,7 +17194,7 @@ go.hidden=true}
 rec.start()
 takes++
 t0=Date.now()
-go.textContent="⏹ "+tx("أنهيت القراءة","I have finished reading")
+go.textContent="⏹ "+(SP?tx("أنهيت الكلام","I have finished"):tx("أنهيت القراءة","I have finished reading"))
 go.classList.add("on")
 tt.textContent="0:00"
 tmr=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3)
@@ -17194,11 +17208,11 @@ msg.textContent=tx("هذه آخر مرة تسجّل فيها.","This is your las
 document.getElementById("mxSend").onclick=async e=>{if(!blob)return
 e.target.disabled=true
 const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm"
-const path=`${state.session.user.id}/mx-${id}-${Date.now()}.${ext}`
+const path=`${state.session.user.id}/mx-${SP?"sp-":""}${id}-${Date.now()}.${ext}`
 const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
 if(up.error){e.target.disabled=false
 toast(tx("تعذّر رفع التسجيل، حاول مرة أخرى","Could not upload the recording. Please try again."))
-return}const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:"recite",p_path:path})
+return}const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:TASK,p_path:path})
 if(error){e.target.disabled=false
 toast(/window closed/.test(error.message)?tx("انتهت فترة الاختبار.","The test window has closed."):tx("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
 return}next()}}function darnaValues(id,vt,bi,next){const P=vt.plan,its=P.items||[],sc=P.scale||[],faces=sc.length===3
@@ -17222,13 +17236,15 @@ if(!state.session){location.hash="#/login"
 return}darnaFocus()
 loading()
 const[{data:t},{data:p},{data:rt},{data:rd},{data:am}]=await Promise.all([sb.from("bench_tasks").select("task, kind_ar, prompt_ar, crit, min_words, max_words, mins").eq("assessment_id",id).eq("task","writing").maybeSingle(),sb.rpc("darna_my_writing",{p_form:id}),sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","recite").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"recite"}),sb.from("assessments").select("subject_id, track").eq("id",id).maybeSingle()])
+const[{data:spT},{data:spD}]=am&&am.subject_id===9?await Promise.all([sb.from("bench_tasks").select("task, prompt_ar, plan, mins").eq("assessment_id",id).eq("task","speaking").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"speaking"})]):[{},{}]
 const EN=!!(am&&[7,8,9,10].includes(am.subject_id)&&am.track==="non_native")
 if(am&&am.subject_id===7&&isStudent()&&!sessionStorage.getItem("hira-vq-skip-"+id)){const[{data:vt},{data:vd}]=await Promise.all([sb.from("bench_tasks").select("task, prompt_ar, plan").eq("assessment_id",id).eq("task","values").maybeSingle(),sb.rpc("darna_my_task",{p_form:id,p_task:"values"})])
 if(vt&&vt.plan&&vd!==true){darnaValues(id,vt,am.track==="non_native",()=>{sessionStorage.setItem("hira-vq-skip-"+id,"1")
 pageDarnaDone(id)})
 return}}if(rt&&rt.task==="recite"&&rd!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-"+id)){darnaRecite(id,rt,()=>pageDarnaDone(id),EN)
 return}const thanks=()=>h(EN?`<section class="section dn" lang="en" dir="ltr"><div class="wrap dn-card dn-done"><h1>Thank you</h1>\n      <p>Your answers have been submitted. The results reach your school in a report after the test window ends.</p>\n      <p><a class="btn btn-ghost" href="#/my">Back to my page</a></p></div></section>`:`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p><a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a></p></div></section>`)
-if(!t||p===true||!isStudent()){thanks()
+if((!t||p===true)&&spT&&spD!==true&&isStudent()&&!sessionStorage.getItem("hira-mx-skip-sp-"+id)){darnaRecite(id,spT,()=>pageDarnaDone(id),EN)
+return}if(!t||p===true||!isStudent()){thanks()
 return}const WAR=!!(am&&am.subject_id===9)
 const NW=WAR&&am&&am.track==="non_native",B=(ar,en)=>NW?`${ar} · ⁨${en}⁩`:ar
 const DK="hira-darna-w-"+id
@@ -17253,7 +17269,8 @@ const{error}=await sb.rpc("bench_prod_submit",{p_form:id,p_task:"writing",p_text
 if(error){e.target.disabled=false
 toast(/window closed/.test(error.message)?"انتهت فترة الاختبار، ولم تعد الفقرة تُستقبل.":"تعذّر التسليم، حاول مرة أخرى")
 return}try{localStorage.removeItem(DK)
-localStorage.removeItem(TK)}catch(e2){}thanks()}}async function pageDarnaAdmin(params){setNav("teacher")
+localStorage.removeItem(TK)}catch(e2){}if(spT)pageDarnaDone(id)
+else thanks()}}async function pageDarnaAdmin(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة لإدارات المدارس والمعلمين.</div>')
 return}loading()
@@ -17262,7 +17279,7 @@ const TST=mxTest(params),MYA=TST!=="darna",AR=TST==="maeyar_ar"
 const NM=MX_NAME[TST],SN=MYA?"الاختبار":"دارنا",QT=mxQ(TST)
 const have=MX_TESTS.filter(t=>t==="darna"||D&&(D.forms||[]).some(f=>f.test===t))
 const tabs=have.length>1?`<div class="seg" style="margin-top:10px">${have.map(t=>`<a role="button" href="#/darna${mxQ(t,1)}" aria-pressed="${t===TST}">${MX_SHORT[t]}</a>`).join("")}</div>`:""
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':TST==="maeyar_ar"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite?task=speaking">تقدير التحدث</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «معيار حراء» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -17452,7 +17469,7 @@ return`<td${v!=null&&v<50?' class="dr-low"':""}>${p0(v)}</td>`}).join("")}</tr>`
 return`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${p0(r.pct)}</td>${Object.keys(GN).map(k=>{const g=G[k]
 if(!g)return"<td>—</td>"
 const d=g.pct-r.pct
-return`<td>${p0(g.pct)} <small class="muted">(${g.n})</small>${Math.abs(d)>=10?` <b style="color:${d<0?"#a0221b":"#2f6b3a"}">${d>0?"▲":"▼"}</b>`:""}</td>`}).join("")}</tr>`}).join("")}\n      </tbody></table></div><p class="muted small">▲▼ فرق 10 نقاط فأكثر عن الصف كله. الفئات من بيانات الطلاب في سجل الدرجات (المواطنة، أصحاب الهمم، الموهوبون…).</p>`:'<p class="muted">لا فئة فيها 5 طلاب فأكثر، أو لم تُدخل بيانات الفئات في سجل الدرجات.</p>'}\n      ${SST?ssPlan(shown,els,wavg("cog")):AR?`<h3>5. الكتابة</h3>${rows.some(r=>r.writing)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th>${["المحتوى والأفكار","التنظيم والترابط","المفردات والأسلوب","سلامة اللغة"].map(c=>`<th>${c}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>\n        ${rows.filter(r=>r.writing).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.writing.n}</td>${(r.writing.crit||[]).map(v=>`<td>${v==null?"—":v+" / 3"}</td>`).join("")}<td>${r.writing.total} / ${r.writing.max||12}</td></tr>`).join("")}</tbody></table></div>\n        <p class="muted small">تقدير آلي أول، ويراجع فريق حراء عيّنة منه بمقدّر مستقل. تدخل الكتابة في الدرجة الكلية بعد معايرة الحدود.</p>`:'<p class="muted">لم تُقدَّر كتابات 5 طلاب فأكثر في صف واحد بعد.</p>'}`:MYA?`<h3>5. التلاوة (خارج الدرجة)</h3>${shown.some(r=>r.recite)||rows.some(r=>r.recite)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th><th>الحركات والكلمات</th><th>نطق الحروف</th><th>الطلاقة</th><th>المجموع من 9</th></tr></thead><tbody>\n        ${rows.filter(r=>r.recite).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.recite.n}</td><td>${r.recite.c1} / 3</td><td>${r.recite.c2} / 3</td><td>${r.recite.c3} / 3</td><td>${r.recite.total}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">لم تُقدَّر تلاوات 5 طلاب فأكثر في أي صف بعد.</p>'}`:`<h3>5. استبانة القيم (لا تدخل في الدرجة)</h3>\n        ${V.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المستجيبون</th>${Object.values(DIMV).map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>\n        ${V.map(g=>`<tr><td>${g.year_group}</td><td>${TR(g.track)}</td><td>${g.n}</td>${Object.keys(DIMV).map(k=>`<td>${(g.dims||{})[k]==null?"—":Math.round(g.dims[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n        <p class="muted small">متوسط الموافقة من 0 إلى 100. أدلة لمحاور علامة الهوية الوطنية (الثقافة، القيم، المواطنة) وللمعيار 2 في الإطار.</p>`:'<p class="muted">لا صف فيه 5 مستجيبين فأكثر.</p>'}`}\n      ${!MYA?`<h3>6. سجل الأثر: أنشطة الهوية في المدرسة (12 شهرًا)</h3>${IM.n?`<p>${IM.n} نشاطًا مسجّلًا في عُدّة رئيس القسم، ${IM.tagged} منها مربوطة بعناصر دارنا، و${IM.students_led||0} قادها الطلاب.</p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>العنصر</th><th>الأنشطة</th><th>المشاركون</th><th>أعلى أثر</th><th>نتيجة الاختبار</th></tr></thead><tbody>\n        ${EL.slice(1).map((e,i)=>{const x=(IM.elements||{})[i+1],t=elAvg[i+1]
+return`<td>${p0(g.pct)} <small class="muted">(${g.n})</small>${Math.abs(d)>=10?` <b style="color:${d<0?"#a0221b":"#2f6b3a"}">${d>0?"▲":"▼"}</b>`:""}</td>`}).join("")}</tr>`}).join("")}\n      </tbody></table></div><p class="muted small">▲▼ فرق 10 نقاط فأكثر عن الصف كله. الفئات من بيانات الطلاب في سجل الدرجات (المواطنة، أصحاب الهمم، الموهوبون…).</p>`:'<p class="muted">لا فئة فيها 5 طلاب فأكثر، أو لم تُدخل بيانات الفئات في سجل الدرجات.</p>'}\n      ${SST?ssPlan(shown,els,wavg("cog")):AR?`<h3>5. الكتابة</h3>${rows.some(r=>r.writing)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th>${["المحتوى والأفكار","التنظيم والترابط","المفردات والأسلوب","سلامة اللغة"].map(c=>`<th>${c}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>\n        ${rows.filter(r=>r.writing).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.writing.n}</td>${(r.writing.crit||[]).map(v=>`<td>${v==null?"—":v+" / 3"}</td>`).join("")}<td>${r.writing.total} / ${r.writing.max||12}</td></tr>`).join("")}</tbody></table></div>\n        <p class="muted small">تقدير آلي أول، ويراجع فريق حراء عيّنة منه بمقدّر مستقل. تدخل الكتابة في الدرجة الكلية بعد معايرة الحدود.</p>`:'<p class="muted">لم تُقدَّر كتابات 5 طلاب فأكثر في صف واحد بعد.</p>'}\n        <h4>التحدث (خارج الدرجة)</h4>${rows.some(r=>r.recite)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th><th>الطلاقة والنطق</th><th>المحتوى والتنظيم</th><th>المفردات وسلامة اللغة</th><th>المجموع من 9</th></tr></thead><tbody>\n        ${rows.filter(r=>r.recite).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.recite.n}</td><td>${r.recite.c1} / 3</td><td>${r.recite.c2} / 3</td><td>${r.recite.c3} / 3</td><td>${r.recite.total}</td></tr>`).join("")}</tbody></table></div>\n        <p class="muted small">يسجّل الطالب كلامه في المنصة، ويقدّره فريق حراء بسلّم من ثلاثة معايير. لا يدخل التحدث في الدرجة الكلية في التجربة الميدانية.</p>`:'<p class="muted">لم تُقدَّر تسجيلات 5 طلاب فأكثر في صف واحد بعد.</p>'}`:MYA?`<h3>5. التلاوة (خارج الدرجة)</h3>${shown.some(r=>r.recite)||rows.some(r=>r.recite)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المقدَّرون</th><th>الحركات والكلمات</th><th>نطق الحروف</th><th>الطلاقة</th><th>المجموع من 9</th></tr></thead><tbody>\n        ${rows.filter(r=>r.recite).map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.recite.n}</td><td>${r.recite.c1} / 3</td><td>${r.recite.c2} / 3</td><td>${r.recite.c3} / 3</td><td>${r.recite.total}</td></tr>`).join("")}</tbody></table></div>`:'<p class="muted">لم تُقدَّر تلاوات 5 طلاب فأكثر في أي صف بعد.</p>'}`:`<h3>5. استبانة القيم (لا تدخل في الدرجة)</h3>\n        ${V.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>المستجيبون</th>${Object.values(DIMV).map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>\n        ${V.map(g=>`<tr><td>${g.year_group}</td><td>${TR(g.track)}</td><td>${g.n}</td>${Object.keys(DIMV).map(k=>`<td>${(g.dims||{})[k]==null?"—":Math.round(g.dims[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n        <p class="muted small">متوسط الموافقة من 0 إلى 100. أدلة لمحاور علامة الهوية الوطنية (الثقافة، القيم، المواطنة) وللمعيار 2 في الإطار.</p>`:'<p class="muted">لا صف فيه 5 مستجيبين فأكثر.</p>'}`}\n      ${!MYA?`<h3>6. سجل الأثر: أنشطة الهوية في المدرسة (12 شهرًا)</h3>${IM.n?`<p>${IM.n} نشاطًا مسجّلًا في عُدّة رئيس القسم، ${IM.tagged} منها مربوطة بعناصر دارنا، و${IM.students_led||0} قادها الطلاب.</p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>العنصر</th><th>الأنشطة</th><th>المشاركون</th><th>أعلى أثر</th><th>نتيجة الاختبار</th></tr></thead><tbody>\n        ${EL.slice(1).map((e,i)=>{const x=(IM.elements||{})[i+1],t=elAvg[i+1]
 return`<tr${!x?' class="dr-gap"':""}><td>${e}</td><td>${x?x.n:"<b>لا نشاط</b>"}</td><td>${x?x.participants:"—"}</td><td>${x&&x.max_level?LVL[x.max_level]:"—"}</td><td>${t==null?"—":Math.round(t)+"%"}</td></tr>`}).join("")}\n        </tbody></table></div><p class="muted small">عنصر بلا نشاط ونتيجته منخفضة أولى بخطة القسم. الأنشطة وصورها تُسجَّل في «عُدّة رئيس القسم ← الهوية الوطنية».</p>`:'<p class="muted">لا أنشطة مسجّلة في «عُدّة رئيس القسم ← الهوية الوطنية» خلال 12 شهرًا.</p>'}`:""}\n      <h3>${MYA?6:7}. فقرة للتقييم الذاتي (SEF)</h3>\n      ${sefTxt?`<p class="dr-sef" id="drSef">${sefTxt}</p><p class="no-print"><button class="btn btn-ghost btn-small" id="drCopy">📋 نسخ الفقرة</button></p>`:'<p class="muted">تظهر الفقرة حين يكون في صف واحد 5 طلاب فأكثر.</p>'}\n      <p class="no-print" style="margin-top:18px"><button class="btn btn-primary btn-small" onclick="hiraPrintMain()">🖨️ اطبع / احفظ PDF</button></p>\n    </div></section>`)
 wire()
 const pp=document.getElementById("drPlanPrint")
@@ -17654,20 +17671,21 @@ if(e){out.textContent=errLine(e)
 return}out.textContent="✓ حُفظ"
 el.classList.add("done")
 const n=box.querySelectorAll(".af-item.done").length,p=document.querySelector(".bench-hero p")
-if(p)p.textContent=`قيّمت ${n} من ${IT.length} بندًا في هذا النموذج`})})}async function pageMaeyarRecite(){setNav("teacher")
+if(p)p.textContent=`قيّمت ${n} من ${IT.length} بندًا في هذا النموذج`})})}async function pageMaeyarRecite(params){const TASK=params&&params.get("task")==="speaking"?"speaking":"recite",SP=TASK==="speaking"
+setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}loading()
-const{data:Q,error}=await sb.rpc("maeyar_recite_queue",{p_form:null})
+const{data:Q,error}=await sb.rpc("maeyar_oral_queue",{p_task:TASK,p_form:null})
 const forms=[...new Set((Q||[]).map(r=>r.assessment_id))]
-const{data:T}=forms.length?await sb.from("bench_tasks").select("assessment_id, plan, rubric").eq("task","recite").in("assessment_id",forms):{data:[]}
+const{data:T}=forms.length?await sb.from("bench_tasks").select("assessment_id, prompt_ar, plan, rubric").eq("task",TASK).in("assessment_id",forms):{data:[]}
 const TK={};(T||[]).forEach(t=>{TK[t.assessment_id]=t})
 const left=(Q||[]).filter(r=>!r.marked_at).length
-h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=maeyar_ie">${MX_NAME.maeyar_ie}</a></div>\n      <h1>تقدير التلاوات</h1><p>${error?errLine(error):`${(Q||[]).length} تسجيلًا · ينتظر التقدير ${left}`}</p></div></section>\n      <section class="section"><div class="wrap" id="mxQ">${(Q||[]).length?"":'<div class="empty">لا تسجيلات بعد.</div>'}</div></section>`)
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=${SP?"maeyar_ar":"maeyar_ie"}">${SP?MX_NAME.maeyar_ar:MX_NAME.maeyar_ie}</a></div>\n      <h1>${SP?"تقدير التحدث":"تقدير التلاوات"}</h1><p>${error?errLine(error):`${(Q||[]).length} تسجيلًا · ينتظر التقدير ${left}`}</p></div></section>\n      <section class="section"><div class="wrap" id="mxQ">${(Q||[]).length?"":'<div class="empty">لا تسجيلات بعد.</div>'}</div></section>`)
 const box=document.getElementById("mxQ");(Q||[]).forEach((r,i)=>{const t=TK[r.assessment_id]||{},R=t.rubric||{},C=R.criteria||[],PT=R.points||[],sc=r.scores||{}
 const el=document.createElement("div")
 el.className="bp-card mx-mark"+(r.marked_at?" done":"")
-el.innerHTML=`<div class="bp-h"><b>تسجيل ${i+1} · الصف ${r.year_group} · ${esc(r.title||"")}</b> <small class="muted">${new Date(r.submitted_at).toLocaleString("ar-AE")}</small>\n          ${r.marked_at?`<span class="pill ok">${sc.unscorable?"غير قابل للتقدير":`قُدّر ${r.total}/9`}</span>`:'<span class="pill warn">ينتظر</span>'}</div>\n        <button class="btn btn-ghost btn-small mx-play" type="button">▶ استمع</button><span class="mx-au"></span>\n        <details class="mx-ref"><summary>المقطع (${esc((t.plan||{}).ref||"")})</summary><div class="mx-ayat sm">${((t.plan||{}).ayat||[]).map(a=>`<p>${esc(a)}</p>`).join("")}</div></details>\n        <ol class="mx-pts">${PT.map((p,k)=>`<li><label><input type="checkbox" data-k="${k}" ${(sc.pts||[])[k]?"checked":""}> صحيح: ${esc(p)}</label></li>`).join("")}</ol>\n        <table class="mx-rub"><tr><th>المعيار</th>${[3,2,1,0].map(v=>`<th>${v}</th>`).join("")}</tr>\n          ${C.map((c,k)=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${esc(c.what||"")}</small></td>${[3,2,1,0].map(v=>`<td><label><input type="radio" name="c${i}-${k}" value="${v}" ${(sc.c||[])[k]===v?"checked":""}> ${esc((c.levels||{})[v]||"")}</label></td>`).join("")}</tr>`).join("")}</table>\n        <textarea class="mx-note" rows="2" placeholder="ملاحظة (اختيارية)">${esc(r.note||"")}</textarea>\n        <div class="row-actions"><button class="btn btn-dawn btn-small mx-save" type="button">احفظ التقدير</button> <button class="btn btn-ghost btn-small mx-uns" type="button">غير قابل للتقدير</button></div>\n        <p class="muted small">${esc(R.not_scored||"")}</p>`
+el.innerHTML=`<div class="bp-h"><b>تسجيل ${i+1} · الصف ${r.year_group}${SP&&/^non_native/.test(r.track||"")?" · غير الناطقين"+(/:\d/.test(r.track)?" (المستوى "+r.track.split(":")[1]+")":""):""} · ${esc(r.title||"")}</b> <small class="muted">${new Date(r.submitted_at).toLocaleString("ar-AE")}</small>\n          ${r.marked_at?`<span class="pill ok">${sc.unscorable?"غير قابل للتقدير":`قُدّر ${r.total}/9`}</span>`:'<span class="pill warn">ينتظر</span>'}</div>\n        <button class="btn btn-ghost btn-small mx-play" type="button">▶ استمع</button><span class="mx-au"></span>\n        ${SP?`<details class="mx-ref" open><summary>المهمة</summary><p><b>${esc(t.prompt_ar||"")}</b></p><ul>${((t.plan||{}).hints||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:`<details class="mx-ref"><summary>المقطع (${esc((t.plan||{}).ref||"")})</summary><div class="mx-ayat sm">${((t.plan||{}).ayat||[]).map(a=>`<p>${esc(a)}</p>`).join("")}</div></details>`}\n        <ol class="mx-pts">${PT.map((p,k)=>`<li><label><input type="checkbox" data-k="${k}" ${(sc.pts||[])[k]?"checked":""}> صحيح: ${esc(p)}</label></li>`).join("")}</ol>\n        <table class="mx-rub"><tr><th>المعيار</th>${[3,2,1,0].map(v=>`<th>${v}</th>`).join("")}</tr>\n          ${C.map((c,k)=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${esc(c.what||"")}</small></td>${[3,2,1,0].map(v=>`<td><label><input type="radio" name="c${i}-${k}" value="${v}" ${(sc.c||[])[k]===v?"checked":""}> ${esc((c.levels||{})[v]||"")}</label></td>`).join("")}</tr>`).join("")}</table>\n        <textarea class="mx-note" rows="2" placeholder="ملاحظة (اختيارية)">${esc(r.note||"")}</textarea>\n        <div class="row-actions"><button class="btn btn-dawn btn-small mx-save" type="button">احفظ التقدير</button> <button class="btn btn-ghost btn-small mx-uns" type="button">غير قابل للتقدير</button></div>\n        <p class="muted small">${esc(R.not_scored||"")}</p>`
 box.appendChild(el)
 el.querySelector(".mx-play").onclick=async e=>{const{data:s}=await sb.storage.from("bench-audio").createSignedUrl(r.audio_path,3600)
 if(!s){toast("تعذّر فتح التسجيل")
@@ -17677,10 +17695,10 @@ const save=async uns=>{const c=C.map((_,k)=>{const x=el.querySelector(`input[nam
 return x?+x.value:null})
 if(!uns&&c.some(v=>v==null)){toast("اختر مستوى لكل معيار")
 return}const pts=PT.map((_,k)=>!!el.querySelector(`.mx-pts input[data-k="${k}"]`).checked)
-const{error:e2}=await sb.rpc("maeyar_recite_mark",{p_form:r.assessment_id,p_student:r.student_id,p_c:uns?null:c,p_pts:uns?null:pts,p_note:el.querySelector(".mx-note").value,p_unscorable:!!uns})
+const{error:e2}=await sb.rpc("maeyar_oral_mark",{p_task:TASK,p_form:r.assessment_id,p_student:r.student_id,p_c:uns?null:c,p_pts:uns?null:pts,p_note:el.querySelector(".mx-note").value,p_unscorable:!!uns})
 if(e2){toast("تعذّر الحفظ: "+e2.message)
 return}toast("حُفظ التقدير")
-pageMaeyarRecite()}
+pageMaeyarRecite(params)}
 el.querySelector(".mx-save").onclick=()=>save(false)
 el.querySelector(".mx-uns").onclick=()=>{if(confirm("تسجيل هذا الطالب غير قابل للتقدير؟"))save(true)}})}const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global citizenship","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Spelling and punctuation","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
 const MX_NAME_EN={darna:"Hiraa Benchmark · National Identity (Darna)",maeyar_ie:"Hiraa Benchmark · Islamic Education",maeyar_ar:"Hiraa Benchmark · Arabic",maeyar_ss:"Hiraa Benchmark · Social Studies"}
@@ -33334,7 +33352,7 @@ if(p0==="darna")return pageDarnaAdmin(params)
 if(p0==="darna-review"||p0==="darna-mark"||p0==="darna-moderation")return pageDarnaReview(params)
 if(p0==="darna-analysis")return pageDarnaAnalysis(params)
 if(p0==="darna-report")return pageDarnaReport(params)
-if(p0==="maeyar-recite")return pageMaeyarRecite()
+if(p0==="maeyar-recite")return pageMaeyarRecite(params)
 if(p0==="maeyar-media")return pageMaeyarMedia()
 if(p0==="maeyar-angoff")return pageMaeyarAngoff()
 if(p0==="maeyar-class")return pageMaeyarClass(params)
