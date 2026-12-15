@@ -6598,6 +6598,20 @@ html[data-subj="quran"][data-theme="dark"]{--hira:#6FCFD1;--hira-deep:#AFE6E7;--
 .orf-txt{font-size:1.3rem;line-height:2.4}.orf-txt .ow{border:0;background:none;font:inherit;padding:0 2px;border-radius:4px;cursor:pointer}
 .orf-txt .ow.err{background:#fbe0dc;color:#a0221b;text-decoration:line-through}.orf-txt .ow.past{color:#aaa}.orf-txt .ow.last{outline:2px solid #2f6b3a}
 
+body.kg-on #pgBack{display:none}
+.kg-sess{padding:16px 0 40px;user-select:none;-webkit-user-select:none}
+.kg-top{display:flex;align-items:center;gap:14px;justify-content:space-between;font-size:1.1rem}
+.kg-bar{height:8px;background:#eee;border-radius:6px;margin:10px 0 16px;overflow:hidden}.kg-bar i{display:block;height:100%;background:#2f6b3a;transition:width .3s}
+.kg-q{text-align:center}.kg-play{font-size:1.25rem;padding:12px 26px}.kg-stem{font-size:1.15rem;margin:12px auto;max-width:720px}
+.kg-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.kg-opt{border:4px solid #e3ddd0;border-radius:22px;background:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:180px;justify-content:center;font:inherit}
+.kg-opt img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px;pointer-events:none}
+.kg-opt.on{border-color:#2f6b3a;box-shadow:0 0 0 4px #cfe6d3}.kg-cap{font-size:1.2rem;font-weight:700}
+.kg-dot{width:88px;height:88px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800}
+.kg-nav{display:flex;justify-content:space-between;gap:12px}
+@media (max-width:560px){.kg-opts{gap:8px}.kg-opt{min-height:120px;border-radius:16px}.kg-dot{width:60px;height:60px;font-size:1.7rem}}
+@media print{.kg-sess,.kg-roster{display:none!important}}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -13968,7 +13982,7 @@ location.hash="#/ar-mock-review"}}}const TRACKS={native:"الناطقون بال
 const TRACK_SHORT={native:"عربي",non_native:"Non-native",gcse:"GCSE · 1AA0",igcse:"IGCSE · 4AA1",alevel:"A Level · 9AA0",launch:"أبجد"}
 const QUAL_TRACKS=["gcse","igcse","alevel"]
 const ORD_GRADE=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر"]
-const GR=y=>LANG==="en"?"Grade "+y:"الصف "+(ORD_GRADE[y]||y)
+const GR=y=>+y===0?LANG==="en"?"KG2":"الروضة الثانية (KG2)":LANG==="en"?"Grade "+y:"الصف "+(ORD_GRADE[y]||y)
 const LEVEL_AR={mastered:"أتقن",developing:"قريب من الإتقان",needs_support:"يحتاج دعمًا"}
 const levelOf=r=>r>=.8?"mastered":r>=.5?"developing":"needs_support"
 const isPerfO=o=>!!(o&&o.assess_mode==="performance")
@@ -17338,7 +17352,7 @@ const trk=t=>t==="non_native"?"غير الناطقين بالعربية":"الن
 const pub=F.some(f=>f.published)
 h(head(`${AR?"اختبار اللغة العربية المعياري":TST==="maeyar_ss"?"اختبار الدراسات الاجتماعية المعياري":MYA?"اختبار التربية الإسلامية المعياري":"اختبار الهوية الوطنية"} · ${esc(W.name_ar||"")}: من ${fd(W.opens_at)} إلى ${fd(W.closes_at)}`)+`<section class="section" style="padding-top:22px"><div class="wrap">\n      ${!pub?`<p class="br-judge">الصيغ لم تُفعَّل بعد، وتُفعَّل قبل بدء الفترة. تستطيع الآن تجهيز الصفوف، ولن يبدأ أي طالب قبل التفعيل.</p>`:""}\n      ${isSuper()?`<div class="seg" style="margin-bottom:14px">${SCH.map(x=>`<a role="button" href="#/darna?school=${x.id}${QT}" aria-pressed="${x.id===sch}">${esc(x.name||"")}</a>`).join("")||'<span class="muted">لا مدارس مسجلة في دارنا بعد.</span>'}</div>`:""}\n      <div class="form-card" style="max-width:none"><p style="margin:0"><b>كيف تُدار الجلسة:</b> ${admin?`افتح ${SN} لكل صف بزر واحد، ثم أرسل بطاقات الدخول إلى المدرسة.`:`يفتح فريق حراء ${SN} لكل صف ويرسل بطاقات الدخول إلى المدرسة. دوركم تنظيم القاعة ومتابعة الطلاب حيًّا.`} يُفتح الاختبار لكل طالب في الصف مرة واحدة، وتتوزع الصيغتان بين الشُّعب بالتناوب، فالبنود المشتركة تربط بينهما.${admin?" ثم اطبع بطاقات الدخول لكل شعبة، وتابع الجلسة حيًّا، وأغلق الصف بعد انتهاء جلساته.":""}</p></div>\n      ${!groups.length?`<div class="empty" style="margin-top:16px"><strong>لا صفوف</strong>${admin?"لا توجد شعب فيها طلاب في هذه المدرسة بعد.":`لا شعب لك في صفوف ${SN}.`}</div>`:`<div class="table-wrap" style="margin-top:16px"><table class="admin-table dn-adm"><thead><tr><th>الصف</th><th>الطلاب</th><th>الحالة</th><th>الشُّعب والصيغ</th><th></th></tr></thead><tbody>\n        ${groups.map((g,gi)=>{const f1=formFor(g.cls[0],1),on=g.open.length>0
 return`<tr data-g="${gi}"><td><b>${esc(GR(g.yg))}</b>${both[g.yg]>1||g.tr==="non_native"?`<br><small class="muted">${trk(g.tr)}</small>`:""}<br><small class="muted">${f1.units} بندًا · ${f1.minutes} دقيقة${f1.writing?AR?" · ومهمة كتابة":" · وسؤال مكتوب":""}</small></td>\n            <td>${g.covered.size}${g.missing?`<br><small style="color:#8a5a00">${g.missing} خارج الشُّعب</small>`:""}${g.dup.size?`<br><small style="color:#a0221b">${g.dup.size} في شعبتين</small>`:""}</td>\n            <td>${on?'<b style="color:#2f6b3a">مفتوح</b>':'<span class="muted">مقفل</span>'}</td>\n            <td class="dn-secs">${g.use.map(c=>{const fm=formFor(c,g.formOf(c))||f1
-return`<div class="dn-sec"><b>${esc(c.name)}</b> ${nnLv(c)?openOf[c.id]?`<small class="muted">المستوى ${LVN(lvOf(c))}</small> `:`<select class="dn-lv" data-lvc="${c.id}" aria-label="مستوى ${esc(c.name)}">${LVS.filter(st=>F.some(f=>f.year_group===c.year_group&&f.track===c.track&&f.stage===st)).map(st=>`<option value="${st}"${st===lvOf(c)?" selected":""}>المستوى ${LVN(st)}</option>`).join("")}</select> `:""}<small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links">${admin?`<a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · `:""}<a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a> · <a href="#/maeyar-class?class=${c.id}${mxQ(TST)}">تقرير الشعبة</a>${W.closes_at&&new Date(W.closes_at)<new Date?` · <a href="#/maeyar-makeup/${fm.id}?class=${c.id}${mxQ(TST)}">التعويض</a>`:""}</span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${AR&&groups.some(g=>g.tr==="non_native")?`<p class="muted small">غير الناطقين: اختر لكل شعبة مستواها قبل فتح الاختبار، بحسب سنوات دراسة طلابها للعربية: المستوى 1 للمبتدئين (أقل من سنتين تقريبًا)، و2 (سنتان إلى أربع)، و3 (خمس إلى ست)، و4 (سبع فأكثر). لا يتغيّر المستوى بعد الفتح.</p>`:""}\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      <div id="dnPart"></div>\n      <p class="muted small" style="margin-top:18px">${AR?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا كتابات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. في الاختبار جزء استماع: يحتاج كل طالب سمّاعة. تُصحَّح الكتابة آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":MYA?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه، ولا يرى الطلاب ولا أولياء الأمور درجات، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":`دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا فقرات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. تُصحَّح الفقرات آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.`}</p>\n    </div></section>`)
+return`<div class="dn-sec"><b>${esc(c.name)}</b> ${nnLv(c)?openOf[c.id]?`<small class="muted">المستوى ${LVN(lvOf(c))}</small> `:`<select class="dn-lv" data-lvc="${c.id}" aria-label="مستوى ${esc(c.name)}">${LVS.filter(st=>F.some(f=>f.year_group===c.year_group&&f.track===c.track&&f.stage===st)).map(st=>`<option value="${st}"${st===lvOf(c)?" selected":""}>المستوى ${LVN(st)}</option>`).join("")}</select> `:""}<small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links">${+g.yg===0?`<a href="#/maeyar-kg/${fm.id}?class=${c.id}${mxQ(TST)}">جلسات الأطفال</a>`:`${admin?`<a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · `:""}<a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a>`} · <a href="#/maeyar-class?class=${c.id}${mxQ(TST)}">تقرير الشعبة</a>${W.closes_at&&new Date(W.closes_at)<new Date?` · <a href="#/maeyar-makeup/${fm.id}?class=${c.id}${mxQ(TST)}">التعويض</a>`:""}</span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${AR&&groups.some(g=>g.tr==="non_native")?`<p class="muted small">غير الناطقين: اختر لكل شعبة مستواها قبل فتح الاختبار، بحسب سنوات دراسة طلابها للعربية: المستوى 1 للمبتدئين (أقل من سنتين تقريبًا)، و2 (سنتان إلى أربع)، و3 (خمس إلى ست)، و4 (سبع فأكثر). لا يتغيّر المستوى بعد الفتح.</p>`:""}\n      ${groups.some(g=>+g.yg===0)?`<p class="muted small">الروضة الثانية: لا بطاقات دخول. تجلس المعلمة مع كل طفل وحده من «جلسات الأطفال» بعد أن يفتح فريق حراء الاختبار للشعبة، وتشغّل السؤال ويشير الطفل إلى الصورة.</p>`:""}\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      <div id="dnPart"></div>\n      <p class="muted small" style="margin-top:18px">${AR?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا كتابات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. في الاختبار جزء استماع: يحتاج كل طالب سمّاعة. تُصحَّح الكتابة آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":MYA?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه، ولا يرى الطلاب ولا أولياء الأمور درجات، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":`دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا فقرات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. تُصحَّح الفقرات آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.`}</p>\n    </div></section>`)
 darnaParticipation(TST)
 {const xb=document.getElementById("mxXl")
 if(xb)xb.onclick=()=>mxExport(TST)}main.querySelectorAll("[data-lvc]").forEach(sel=>sel.onchange=()=>{try{localStorage.setItem("mxar-lv-"+sel.dataset.lvc,sel.value)}catch(e){}pageDarnaAdmin(params)})
@@ -17849,7 +17863,70 @@ return}const B=Object.entries(X.items_b||{}).sort((a,b)=>a[1]-b[1])
 box.innerHTML=`<p><b>${dry?"تجربة (لم تُحفظ)":"✓ اعتُمدت المعايرة"}</b> · ${X.persons} طالبًا · ${X.items} بندًا${X.fixed?` (${X.fixed} ثابتة من معايرة سابقة)`:""} · ${X.iterations} تكرارًا${X.converged?"":' · <b style="color:#a0221b">لم تتقارب</b>'}\n        · متوسط القدرة ${X.ref_mean} والانحراف ${X.ref_sd}</p>\n        ${(X.misfit||[]).length?`<p><b style="color:#a0221b">بنود سيئة الملاءمة (${X.misfit.length}):</b> ${X.misfit.map(m=>`${esc(m.item)} (infit ${m.infit}، outfit ${m.outfit})`).join("، ")}</p>`:'<p style="color:#2f6b3a">كل البنود ضمن حدود الملاءمة.</p>'}\n        <details><summary>الصعوبات (من الأسهل)</summary><p class="small" dir="ltr">${B.map(([k,v])=>`${esc(k)}: ${v}`).join(" · ")}</p></details>\n        ${dry?`<p><button class="btn btn-dawn btn-small" data-save="${i}">اعتمد المعايرة</button></p>`:""}`
 const sv=box.querySelector("[data-save]")
 if(sv)sv.onclick=()=>{if(confirm(r.ref?"اعتماد المعايرة مع تثبيت البنود المعايَرة سابقًا؟":"اعتماد أول معايرة لهذه المرحلة؟ يُضبط بها مرجع الدرجات (100)."))run(i,false)}}
-main.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>run(+b.dataset.try,true))}const TCC={}
+main.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>run(+b.dataset.try,true))}async function pageMaeyarKg(formId,params){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمعلمين.</div>')
+return}const cls=params.get("class")
+loading()
+const{data:R,error}=await sb.rpc("mx_kg_roster",{p_class:cls,p_form:formId})
+const{data:C}=cls?await sb.from("classes").select("name, track").eq("id",cls).maybeSingle():{data:null}
+const NN=C&&C.track==="non_native"
+const head=`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=${esc(params.get("test")||"maeyar_ie")}">إدارة الجلسات</a></div>\n      <h1>الروضة الثانية · جلسات الأطفال${C?" · "+esc(C.name):""}</h1><p>جلسة فردية لكل طفل نحو 15 دقيقة. اجلسي مع الطفل في مكان هادئ، وشغّلي السؤال، ودعيه يشير إلى الصورة.</p></div></section>`
+if(error){h(head+`<section class="section"><div class="wrap"><div class="empty err">${errLine(error)}</div></div></section>`)
+return}const L=R||[],done=L.filter(k=>k.status==="done").length
+const st=k=>k.status==="done"?'<b style="color:#2f6b3a">✓ انتهى</b>':k.status==="started"?`<span style="color:#8a5a00">بدأ (${k.answered||0} إجابات)</span>`:'<span class="muted">لم يبدأ</span>'
+h(head+`<section class="section" style="padding-top:22px"><div class="wrap">\n      <p><b>${done}</b> من ${L.length} انتهوا.</p>\n      ${!L.length?'<div class="empty">لا أطفال في هذه الشعبة.</div>':`<div class="table-wrap"><table class="admin-table kg-roster"><thead><tr><th>الطفل</th><th>الحالة</th><th></th></tr></thead><tbody>\n        ${L.map(k=>`<tr><td>${esc(k.name||k.name_en||"")}</td><td>${st(k)}</td><td>${k.status==="done"?"":k.open?`<button class="btn btn-small btn-dawn" data-kg="${k.id}">${k.status==="started"?"أكملي الجلسة":"ابدئي الجلسة"}</button>`:'<span class="muted small">غير متاح الآن</span>'}</td></tr>`).join("")}\n      </tbody></table></div>`}\n      <p class="muted small" style="margin-top:16px">البنود تظهر أثناء جلسة الطفل وحدها، بندًا بندًا، ولا تُطبع ولا تُعرض قبلها، ولا تظهر الإجابة الصحيحة. إن انقطعت الجلسة فارجعي إليها من هنا، وتُكمل من حيث توقفت.${NN?" الأسئلة بالإنجليزية لغير الناطقين.":""}</p>\n    </div></section>`)
+main.querySelectorAll("[data-kg]").forEach(b=>b.onclick=async()=>{b.disabled=true
+const{data:att,error:e}=await sb.rpc("mx_kg_start",{p_class:cls,p_form:formId,p_student:b.dataset.kg})
+if(e){b.disabled=false
+toast("تعذّر: "+e.message)
+return}kgSession(att,formId,params)})}async function kgSession(att,formId,params){loading()
+const[{data:X,error},M]=await Promise.all([sb.rpc("mx_kg_items",{p_attempt:att}),darnaMedia(att)])
+if(error||!X){h(`<div class="wrap"><div class="empty err">${errLine(error||{})}</div></div>`)
+return}const I=X.items||[],A=Object.assign({},X.draft||{}),EN=X.track==="non_native"
+let i=Math.max(0,I.findIndex(q=>!A[q.id]))
+if(i<0||!I.some(q=>!A[q.id]))i=0
+const kid=X.student&&(EN?X.student.name_en||X.student.name:X.student.name)||""
+const COL=["#2f6b3a","#1f5c99","#b4541c"]
+document.body.classList.add("kg-on")
+window.addEventListener("hashchange",function off(){darnaStop()
+document.body.classList.remove("kg-on")
+window.removeEventListener("hashchange",off)})
+const back=()=>{darnaStop()
+document.body.classList.remove("kg-on")
+pageMaeyarKg(formId,params)}
+const draw=()=>{const q=I[i],m=M[q.id]||{},op=m.opts||{}
+h(`<section class="kg-sess" dir="${EN?"ltr":"rtl"}"><div class="wrap">\n        <div class="kg-top"><b>${esc(kid)}</b><span>${i+1} / ${I.length}</span><button class="btn btn-ghost btn-small" id="kgPause">إيقاف مؤقت</button></div>\n        <div class="kg-bar"><i style="width:${Math.round(100*Object.keys(A).filter(k=>k!=="sure").length/I.length)}%"></i></div>\n        <div class="kg-q"><button class="btn btn-dawn kg-play" id="kgPlay" ${m.audio?"":"disabled"}>▶ ${m.audio?"شغّلي السؤال":"التسجيل لم يُرفع بعد"}</button>\n          <p class="kg-stem">${m.audio?"":'<small class="muted">اقرئي السؤال للطفل:</small><br>'}${esc(EN?q.stem_en||q.stem:q.stem)}</p></div>\n        <div class="kg-opts">${(q.options||[]).map((o,k)=>`<button class="kg-opt${A[q.id]===o.id?" on":""}" data-o="${o.id}" aria-pressed="${A[q.id]===o.id}">\n          ${op[o.id]?`<img src="${op[o.id]}" alt="">`:`<span class="kg-dot" style="background:${COL[k%3]}">${k+1}</span>`}<span class="kg-cap">${op[o.id]?k+1:esc(o.text)}</span></button>`).join("")}</div>\n        <div class="kg-nav"><button class="btn btn-ghost" id="kgPrev" ${i?"":"disabled"}>السابق</button>\n          ${i<I.length-1?'<button class="btn btn-dawn" id="kgNext">التالي</button>':'<button class="btn btn-dawn" id="kgEnd">إنهاء الجلسة</button>'}</div>\n      </div></section>`)
+const play=()=>darnaPlay([m.audio],()=>{})
+document.getElementById("kgPlay").onclick=play
+if(m.audio)play()
+main.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{const v=A[q.id]===b.dataset.o?null:b.dataset.o
+const{error:e}=await sb.rpc("mx_kg_answer",{p_attempt:att,p_qid:q.id,p_choice:v})
+if(e){toast("لم تُحفظ الإجابة: "+e.message)
+return}if(v)A[q.id]=v
+else delete A[q.id]
+main.querySelectorAll("[data-o]").forEach(x=>{const on=x.dataset.o===v
+x.classList.toggle("on",on)
+x.setAttribute("aria-pressed",on)})
+main.querySelector(".kg-bar i").style.width=Math.round(100*Object.keys(A).filter(k=>k!=="sure").length/I.length)+"%"})
+document.getElementById("kgPause").onclick=back
+document.getElementById("kgPrev").onclick=()=>{i--
+darnaStop()
+draw()}
+const nx=document.getElementById("kgNext")
+if(nx)nx.onclick=()=>{i++
+darnaStop()
+draw()}
+const en=document.getElementById("kgEnd")
+if(en)en.onclick=async()=>{const miss=I.filter(x=>!A[x.id]).length
+if(!confirm(miss?`بقي ${miss} بلا إجابة. إنهاء جلسة ${kid} وتسليمها؟ لا يمكن الرجوع بعد التسليم.`:`إنهاء جلسة ${kid} وتسليمها؟`))return
+en.disabled=true
+const{error:e}=await sb.rpc("mx_kg_submit",{p_attempt:att})
+if(e){en.disabled=false
+toast("تعذّر التسليم: "+e.message)
+return}toast(`انتهت جلسة ${kid}. أحسنت!`)
+back()}}
+draw()}const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -33405,6 +33482,7 @@ if(p0==="maeyar-angoff")return pageMaeyarAngoff()
 if(p0==="maeyar-class")return pageMaeyarClass(params)
 if(p0==="maeyar-scale")return pageMaeyarScale()
 if(p0==="maeyar-makeup"&&parts[1])return pageMaeyarMakeup(parts[1],params)
+if(p0==="maeyar-kg"&&parts[1])return pageMaeyarKg(parts[1],params)
 if(p0==="maeyar-student"&&parts[1])return pageMaeyarStudent(parts[1],params)
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
