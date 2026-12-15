@@ -6612,6 +6612,10 @@ body.kg-on #pgBack{display:none}
 @media (max-width:560px){.kg-opts{gap:8px}.kg-opt{min-height:120px;border-radius:16px}.kg-dot{width:60px;height:60px;font-size:1.7rem}}
 @media print{.kg-sess,.kg-roster{display:none!important}}
 
+.rde-wrow{margin:2px 0 12px;padding-bottom:10px;border-bottom:1px dashed rgba(0,0,0,.12)}
+.rde-go{margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rde-go input{width:12em;margin-inline-start:6px}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -10928,6 +10932,26 @@ return ERR[k]?ERR[k]+(rest?" "+rest:""):String(m||"خطأ غير معروف")}
 const audRow=(key,label)=>`<div class="rde-aud" data-key="${key}"><span class="rde-al">🎙️ ${label}</span>\n      <span class="rde-ap">${R.audio[key]?`<audio controls preload="none" src="${rdSndSrc(R,key)}"></audio>`:`<em class="muted">لا تسجيل</em>`}</span>\n      <span class="rde-up"><label class="rde-upl" for="rdeAud-${key}">⬆️ ${R.audio[key]?"استبدال":"رفع"} ${label}:</label><input type="file" class="rde-file" id="rdeAud-${key}" name="rdeAud-${key}" aria-label="${R.audio[key]?"استبدال":"رفع"} ${label}" accept=".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a" data-aud="${key}"></span><span class="rde-st"></span></div>`
 const imgBox=i=>{const p=R.pages[i]
 return p.img?`<img src="${rdImgUrl(p.img)}" alt=""><button type="button" class="btn btn-ghost btn-small" data-noimg="${i}">✖ إزالة الصورة</button>`:`<span class="muted">لا صورة: يظهر الرمز</span>`}
+const wImgBox=i=>{const w=(R.words||[])[i]||[]
+return w[2]?`<img src="${rdImgUrl(w[2])}" alt=""><button type="button" class="btn btn-ghost btn-small" data-nowimg="${i}">✖ إزالة الصورة</button>`:`<span class="muted">لا صورة للكلمة</span>`}
+const qSig=pages=>(pages||[]).map(p=>(String(p&&p.t||"").match(/﴿[^﴾]*﴾/g)||[]).join("|"))
+const imgUp=async(f,st,name)=>{const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[f.type]
+if(!ext){st.textContent="⚠️ الصورة PNG أو JPG أو WebP فقط."
+return null}if(f.size>2*1024*1024){st.textContent="⚠️ الصورة أكبر من 2 ميغا."
+return null}st.textContent="⏳ جارٍ الرفع…"
+name=name+"."+ext
+let error
+try{({error}=await sb.storage.from("reader-images").upload(name,await fileBytes(f),{contentType:f.type,upsert:false}))}catch(e){error={message:upErr(e)}}if(error){st.textContent="⚠️ "+error.message
+return null}return name}
+const wireWImg=()=>box.querySelectorAll("[data-nowimg]").forEach(b=>b.onclick=async()=>{if(!confirm("إزالة صورة هذه الكلمة من الكتاب؟"))return
+const i=+b.dataset.nowimg,st=box.querySelector("#rdeWImgSt"+i)
+const{error}=await sb.rpc("reader_word_image_set",{p_lesson:l.id,p_word:i+1,p_img:""})
+if(error){st.textContent="⚠️ "+errText(error.message)
+return}R.words[i]=R.words[i].slice(0,2)
+if(R0.words&&R0.words[i])R0.words[i]=R0.words[i].slice(0,2)
+box.querySelector("#rdeWImg"+i).innerHTML=wImgBox(i)
+wireWImg()
+st.textContent="✓ أُزيلت."})
 const tmLine=i=>{const k="p"+(i+1),need=rdTokN((R.pages[i]||{}).t),tm=R.timing&&R.timing[k]
 if(!R.audio[k])return`<span class="muted">⏱️ التظليل: يحتاج تسجيل الصفحة أولًا (كلمات الصفحة: ${need})</span>`
 if(Array.isArray(tm)&&tm.length===need)return`<span class="ok">⏱️ ✓ التظليل جاهز (كلمات الصفحة: ${need})</span> <button type="button" class="btn btn-ghost btn-small" data-tmdel="${k}">✖ حذف التوقيت</button>`
@@ -10963,7 +10987,7 @@ out.push(`الصفحة ${k.slice(1)}: ✓`)}}b.disabled=false
 msg.innerHTML=out.map(esc).join("<br>")
 tmPaint()}
 tmPaint()}
-const draw=()=>{box.innerHTML=`<div class="rde">\n        <div class="rde-head"><h3>✏️ تعديل كتاب حراء: ${esc(l.code)}</h3><button class="btn btn-ghost btn-small" id="rdeBack">→ رجوع دون حفظ</button></div>\n        <div class="rde-note">\n          <b>قبل التعديل:</b> النص من تأليف حراء ونثرٌ لا شعر، ولا يُنقل من الكتاب الوزاري، ولا تُكتب سيرة أو رقم بلا مصدر موثّق.\n          <b>الصور:</b> لا صور للأنبياء ولا للصحابة إطلاقًا، ولا صور أشخاص حقيقيين، ولا شعارات منقولة. PNG أو JPG أو WebP حتى 2 ميغا.\n          <b>التسجيلات:</b> MP3 أو M4A حتى 10 ميغا، تُحفظ فور رفعها. لا تُرفع تلاوة قرآن.\n          الكلمات المعلَّمة <code>[[كلمة]]</code> في الصفحات تبقى بالعدد نفسه (${tags0}). كل تعديل مسجّل ويمكن التراجع عنه.</div>\n        <div class="rde-card rde-tmc"><div class="rde-pn">⏱️ توقيت تظليل الكلمات</div>\n          <p class="muted">تُظلَّل كل كلمة وقت نطقها إذا كان للصفحة تسجيل وتوقيت. التوقيت: بداية كل كلمة بالثواني، بترتيب كلمات الصفحة، وعدد الأرقام = عدد كلمات الصفحة (المكتوب تحت كل صفحة). الكلمة المعلَّمة بـ [[ ]] تُحسب كلمة واحدة ولو كانت كلمتين.\n          الصيغة: <code dir="ltr">{"p1":[0,0.42,1.1], "p2":[...]}</code>. رفع تسجيل جديد لصفحة يمحو توقيتها القديم.</p>\n          <textarea id="rdeTmIn" rows="3" dir="ltr" placeholder='{"p1":[0,0.42,1.1]}'></textarea>\n          <span class="rde-up"><label class="rde-upl" for="rdeTmFile">📄 أو من ملف JSON:</label><input type="file" class="rde-file" accept=".json,application/json" id="rdeTmFile" name="rdeTmFile" aria-label="ملف توقيت التظليل"></span>\n          <button class="btn btn-primary btn-small" id="rdeTmSave" type="button">💾 حفظ التوقيت</button><div id="rdeTmMsg" class="rde-msg"></div></div>\n        <div class="rde-card"><label>العنوان<input id="rdeTitle" maxlength="120" value="${esc(R.title||"")}"></label>\n          <label>رموز الغلاف<input id="rdeCover" maxlength="24" value="${esc(R.cover||"")}"></label>${audRow("title","تسجيل العنوان")}</div>\n        ${(R.pages||[]).map((p,i)=>`<div class="rde-card"><div class="rde-pn">الصفحة ${i+1}</div>\n          <div class="rde-row"><label class="rde-art">الرمز<input data-art="${i}" maxlength="16" value="${esc(p.art||"")}"></label>\n            <div class="rde-img" id="rdeImg${i}">${imgBox(i)}</div>\n            <span class="rde-up"><label class="rde-upl" for="rdeImgIn${i}">🖼️ ${p.img?"استبدال":"إضافة"} صورة الصفحة ${i+1}:</label><input type="file" class="rde-file" id="rdeImgIn${i}" name="rdeImgIn${i}" aria-label="${p.img?"استبدال":"إضافة"} صورة الصفحة ${i+1}" accept="image/png,image/jpeg,image/webp" data-img="${i}"></span><span class="rde-st" id="rdeImgSt${i}"></span></div>\n          <textarea data-t="${i}" rows="${Math.min(10,Math.max(3,String(p.t||"").split("\n").length+1))}">${esc(p.t||"")}</textarea>\n          ${audRow("p"+(i+1),"تسجيل الصفحة "+(i+1))}<div class="rde-tm" data-tk="p${i+1}">${tmLine(i)}</div></div>`).join("")}\n        <div class="rde-card"><div class="rde-pn">كلمات الكتاب</div>${(R.words||[]).map((w,i)=>`<div class="rde-w"><input data-w="${i}" maxlength="60" value="${esc(w[0]||"")}"><input data-m="${i}" maxlength="300" value="${esc(w[1]||"")}"></div>`).join("")}${audRow("words","تسجيل صفحة الكلمات")}</div>\n        <div class="rde-card"><div class="rde-pn">الأسئلة (اختر الإجابة الصحيحة بالدائرة)</div>${(R.questions||[]).map((q,i)=>`<div class="rde-q"><input data-q="${i}" maxlength="400" value="${esc(q.q||"")}">\n          ${[0,1,2].map(k=>`<label class="rde-o"><input type="radio" name="rdeA${i}" value="${k}" ${Number(q.a)===k?"checked":""}><input data-o="${i}-${k}" maxlength="200" value="${esc((q.o||[])[k]||"")}"></label>`).join("")}</div>`).join("")}</div>\n        <div class="rde-save"><span id="rdeMsg" class="rde-msg"></span><button class="btn btn-primary" id="rdeSave">💾 حفظ التعديلات</button></div></div>`
+const draw=()=>{box.innerHTML=`<div class="rde">\n        <div class="rde-head"><h3>✏️ تعديل كتاب حراء: ${esc(l.code)}</h3><button class="btn btn-ghost btn-small" id="rdeBack">→ رجوع دون حفظ</button></div>\n        <div class="rde-note">\n          <b>قبل التعديل:</b> النص من تأليف حراء ونثرٌ لا شعر، ولا يُنقل من الكتاب الوزاري، ولا تُكتب سيرة أو رقم بلا مصدر موثّق.\n          <b>الصور:</b> لا صور للأنبياء ولا للصحابة إطلاقًا، ولا صور أشخاص حقيقيين، ولا شعارات منقولة. PNG أو JPG أو WebP حتى 2 ميغا، وتظهر في الكتاب فور رفعها (لا تحتاج «حفظ التعديلات»).\n          <b>التسجيلات:</b> MP3 أو M4A حتى 10 ميغا، تُحفظ فور رفعها. لا تُرفع تلاوة قرآن.\n          الكلمات المعلَّمة <code>[[كلمة]]</code> في الصفحات تبقى بالعدد نفسه (${tags0}). كل تعديل مسجّل ويمكن التراجع عنه.</div>\n        <div class="rde-card rde-tmc"><div class="rde-pn">⏱️ توقيت تظليل الكلمات</div>\n          <p class="muted">تُظلَّل كل كلمة وقت نطقها إذا كان للصفحة تسجيل وتوقيت. التوقيت: بداية كل كلمة بالثواني، بترتيب كلمات الصفحة، وعدد الأرقام = عدد كلمات الصفحة (المكتوب تحت كل صفحة). الكلمة المعلَّمة بـ [[ ]] تُحسب كلمة واحدة ولو كانت كلمتين.\n          الصيغة: <code dir="ltr">{"p1":[0,0.42,1.1], "p2":[...]}</code>. رفع تسجيل جديد لصفحة يمحو توقيتها القديم.</p>\n          <textarea id="rdeTmIn" rows="3" dir="ltr" placeholder='{"p1":[0,0.42,1.1]}'></textarea>\n          <span class="rde-up"><label class="rde-upl" for="rdeTmFile">📄 أو من ملف JSON:</label><input type="file" class="rde-file" accept=".json,application/json" id="rdeTmFile" name="rdeTmFile" aria-label="ملف توقيت التظليل"></span>\n          <button class="btn btn-primary btn-small" id="rdeTmSave" type="button">💾 حفظ التوقيت</button><div id="rdeTmMsg" class="rde-msg"></div></div>\n        <div class="rde-card"><label>العنوان<input id="rdeTitle" maxlength="120" value="${esc(R.title||"")}"></label>\n          <label>رموز الغلاف<input id="rdeCover" maxlength="24" value="${esc(R.cover||"")}"></label>${audRow("title","تسجيل العنوان")}</div>\n        ${(R.pages||[]).map((p,i)=>`<div class="rde-card"><div class="rde-pn">الصفحة ${i+1}</div>\n          <div class="rde-row"><label class="rde-art">الرمز<input data-art="${i}" maxlength="16" value="${esc(p.art||"")}"></label>\n            <div class="rde-img" id="rdeImg${i}">${imgBox(i)}</div>\n            <span class="rde-up"><label class="rde-upl" for="rdeImgIn${i}">🖼️ ${p.img?"استبدال":"إضافة"} صورة الصفحة ${i+1}:</label><input type="file" class="rde-file" id="rdeImgIn${i}" name="rdeImgIn${i}" aria-label="${p.img?"استبدال":"إضافة"} صورة الصفحة ${i+1}" accept="image/png,image/jpeg,image/webp" data-img="${i}"></span><span class="rde-st" id="rdeImgSt${i}"></span></div>\n          <textarea data-t="${i}" rows="${Math.min(10,Math.max(3,String(p.t||"").split("\n").length+1))}">${esc(p.t||"")}</textarea>\n          ${audRow("p"+(i+1),"تسجيل الصفحة "+(i+1))}<div class="rde-tm" data-tk="p${i+1}">${tmLine(i)}</div></div>`).join("")}\n        <div class="rde-card"><div class="rde-pn">كلمات الكتاب</div>${(R.words||[]).map((w,i)=>`<div class="rde-w"><input data-w="${i}" maxlength="60" value="${esc(w[0]||"")}"><input data-m="${i}" maxlength="300" value="${esc(w[1]||"")}"></div>\n          <div class="rde-row rde-wrow"><div class="rde-img" id="rdeWImg${i}">${wImgBox(i)}</div>\n            <span class="rde-up"><label class="rde-upl" for="rdeWImgIn${i}">🖼️ ${w[2]?"استبدال":"إضافة"} صورة الكلمة ${i+1}:</label><input type="file" class="rde-file" id="rdeWImgIn${i}" name="rdeWImgIn${i}" aria-label="${w[2]?"استبدال":"إضافة"} صورة الكلمة ${i+1}" accept="image/png,image/jpeg,image/webp" data-wimg="${i}"></span><span class="rde-st" id="rdeWImgSt${i}"></span></div>`).join("")}${audRow("words","تسجيل صفحة الكلمات")}</div>\n        <div class="rde-card"><div class="rde-pn">الأسئلة (اختر الإجابة الصحيحة بالدائرة)</div>${(R.questions||[]).map((q,i)=>`<div class="rde-q"><input data-q="${i}" maxlength="400" value="${esc(q.q||"")}">\n          ${[0,1,2].map(k=>`<label class="rde-o"><input type="radio" name="rdeA${i}" value="${k}" ${Number(q.a)===k?"checked":""}><input data-o="${i}-${k}" maxlength="200" value="${esc((q.o||[])[k]||"")}"></label>`).join("")}</div>`).join("")}</div>\n        <div class="rde-save"><span id="rdeMsg" class="rde-msg"></span><button class="btn btn-primary" id="rdeSave">💾 حفظ التعديلات</button></div></div>`
 wire()
 tmWire()}
 const collect=()=>{const v=sel=>(box.querySelector(sel)||{}).value||"";(R.pages||[]).forEach((p,i)=>{p.t=v(`[data-t="${i}"]`)
@@ -10976,26 +11000,32 @@ return x})
 R.questions=(R.questions||[]).map((q,i)=>{const c=box.querySelector(`input[name="rdeA${i}"]:checked`)
 return{q:v(`[data-q="${i}"]`).trim(),o:[0,1,2].map(k=>v(`[data-o="${i}-${k}"]`).trim()),a:c?Number(c.value):0}})}
 const wire=()=>{box.querySelector("#rdeBack").onclick=()=>back()
-box.querySelectorAll("[data-noimg]").forEach(b=>b.onclick=()=>{const i=+b.dataset.noimg
-delete R.pages[i].img
-box.querySelector("#rdeImg"+i).innerHTML=imgBox(i)
-wireImg()})
 wireImg()
 box.querySelectorAll("[data-img]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0],i=+inp.dataset.img,st=box.querySelector("#rdeImgSt"+i)
 if(!f)return
-const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[f.type]
-if(!ext){st.textContent="⚠️ الصورة PNG أو JPG أو WebP فقط."
-return}if(f.size>2*1024*1024){st.textContent="⚠️ الصورة أكبر من 2 ميغا."
-return}st.textContent="⏳ جارٍ الرفع…"
-const name=`${l.code}/p${i+1}-${Date.now()}.${ext}`
-let error
-try{({error}=await sb.storage.from("reader-images").upload(name,await fileBytes(f),{contentType:f.type,upsert:false}))}catch(e){error={message:upErr(e)}}inp.value=""
-if(error){st.textContent="⚠️ "+error.message
-return}collect()
-R.pages[i].img=name
+const name=await imgUp(f,st,`${l.code}/p${i+1}-${Date.now()}`)
+inp.value=""
+if(!name)return
+const{error}=await sb.rpc("reader_image_set",{p_lesson:l.id,p_page:i+1,p_img:name})
+if(error){st.textContent="⚠️ "+errText(error.message)
+return}R.pages[i].img=name
+if(R0.pages&&R0.pages[i])R0.pages[i].img=name
 box.querySelector("#rdeImg"+i).innerHTML=imgBox(i)
 wireImg()
-st.textContent="✓ رُفعت. اضغط «حفظ التعديلات» لتظهر في الكتاب."})
+st.textContent="✓ رُفعت وظهرت في الكتاب."})
+box.querySelectorAll("[data-wimg]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0],i=+inp.dataset.wimg,st=box.querySelector("#rdeWImgSt"+i)
+if(!f)return
+const name=await imgUp(f,st,`${l.code}/w${i+1}-${Date.now()}`)
+inp.value=""
+if(!name)return
+const{error}=await sb.rpc("reader_word_image_set",{p_lesson:l.id,p_word:i+1,p_img:name})
+if(error){st.textContent="⚠️ "+errText(error.message)
+return}R.words[i]=[R.words[i][0],R.words[i][1]||"",name]
+if(R0.words&&R0.words[i])R0.words[i]=[R0.words[i][0],R0.words[i][1]||"",name]
+box.querySelector("#rdeWImg"+i).innerHTML=wImgBox(i)
+wireWImg()
+st.textContent="✓ رُفعت وظهرت في الكتاب."})
+wireWImg()
 box.querySelectorAll("[data-aud]").forEach(inp=>inp.onchange=async()=>{const f=inp.files[0],key=inp.dataset.aud,row=inp.closest(".rde-aud"),st=row.querySelector(".rde-st")
 if(!f)return
 const ext=/\.m4a$/i.test(f.name)||/mp4|m4a/.test(f.type)?"m4a":/\.mp3$/i.test(f.name)||f.type==="audio/mpeg"?"mp3":""
@@ -11017,6 +11047,8 @@ st.textContent="✓ رُفع وحُفظ."})
 box.querySelector("#rdeSave").onclick=async()=>{collect()
 const msg=box.querySelector("#rdeMsg"),n=tagN(R.pages)
 if(n!==tags0){msg.textContent=`⚠️ ${ERR.tags_count}: كان ${tags0} وصار ${n}.`
+return}const q0=qSig(R0.pages),q1=qSig(R.pages),qBad=q0.map((x,i)=>x!==q1[i]?i+1:0).filter(Boolean)
+if(qBad.length){msg.textContent=`⚠️ لم يُحفظ شيء: تغيّرت آية بين ﴿ ﴾ أو حُذفت في الصفحة ${qBad.join("، ")}. الآيات لا تُعدَّل من هنا؛ ارجع دون حفظ.`
 return}const b=box.querySelector("#rdeSave")
 b.disabled=true
 msg.textContent="⏳ جارٍ الحفظ…"
@@ -11027,11 +11059,15 @@ return}const{data}=await sb.from("lesson_readers").select("*").eq("lesson_id",l.
 if(data)Object.keys(data).forEach(k=>{R0[k]=data[k]})
 toast("حُفظ الكتاب ✓")
 back()}}
-const wireImg=()=>box.querySelectorAll("[data-noimg]").forEach(b=>b.onclick=()=>{collect()
-const i=+b.dataset.noimg
-delete R.pages[i].img
+const wireImg=()=>box.querySelectorAll("[data-noimg]").forEach(b=>b.onclick=async()=>{if(!confirm("إزالة صورة هذه الصفحة من الكتاب؟"))return
+const i=+b.dataset.noimg,st=box.querySelector("#rdeImgSt"+i)
+const{error}=await sb.rpc("reader_image_set",{p_lesson:l.id,p_page:i+1,p_img:""})
+if(error){st.textContent="⚠️ "+errText(error.message)
+return}delete R.pages[i].img
+if(R0.pages&&R0.pages[i])delete R0.pages[i].img
 box.querySelector("#rdeImg"+i).innerHTML=imgBox(i)
-wireImg()})
+wireImg()
+st.textContent="✓ أُزيلت."})
 draw()}async function readerRun(box,l,u,R,en,ro){const T2=(a,b)=>en?b:a
 if(R&&u&&u.track==="non_native"&&!R._en&&(R.words||[]).length){R._en={}
 try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.words.map(w=>w&&w[0]).filter(Boolean));(data||[]).forEach(r=>{R._en[r.word]=r.en})}catch(e){}R._enHide=(u.year_group||1)>=3}if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد","No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.","A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`
@@ -21791,7 +21827,7 @@ const{data:msgs}=ED?{data:[]}:await sb.from("contact_messages").select("id, name
 const ROLE_AR={teacher:"معلم",parent:"ولي أمر",school:"إدارة مدرسة",student:"طالب",other:"أخرى"}
 const unread=(msgs||[]).filter(m=>!m.is_read).length
 const msgsHtml=`<details class="msgs" ${unread?"open":""}><summary><strong>رسائل تواصل معنا</strong> <span class="pill ${unread?"warn":""}">${unread} جديدة من ${(msgs||[]).length}</span></summary>\n      ${(msgs||[]).length?(msgs||[]).map(m=>`<div class="msg ${m.is_read?"":"unread"}">\n        <div class="msg-head"><strong>${esc(m.name)}</strong> <span class="muted">· ${ROLE_AR[m.sender_role]||""} · <span dir="ltr">${esc(m.contact)}</span> · ${new Date(m.created_at).toLocaleString(LANG==="en"?"en-GB":"ar-AE")}</span></div>\n        <p>${esc(m.message)}</p>\n        ${m.is_read?"":`<button class="btn btn-ghost btn-small" data-read="${m.id}">قرأتُها</button>`}</div>`).join(""):'<p class="muted">لا توجد رسائل بعد.</p>'}\n    </details>`
-h(`\n    <section class="page-head"><div class="wrap" style="padding-bottom:30px">\n      <div class="crumbs">لوحة التحكم</div>\n      <h1>إدارة المحتوى</h1>\n      ${ED?`<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE",{day:"numeric",month:"long"})}</p>\n      <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>`:`<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>\n      <div id="edBox"></div><div id="bkBox"></div><div id="delBox"></div><p><a class="btn btn-ghost btn-small" href="#/admin-showcase"><span class="no-brand">قالوا عن حراء وشركاء التميّز ←</span></a></p>`}\n      ${ED?"":'<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}\n    </div></section>\n    <section class="section" style="padding-top:34px"><div class="wrap">\n      ${ED?"":msgsHtml}\n      <form class="admin-filters" id="filters">\n        <div class="field"><label for="fs">المادة</label><select id="fs">${Object.keys(SUBJECTS).map(k=>`<option value="${k}" ${k===subject?"selected":""}>${SUBJECTS[k].name}</option>`).join("")}</select></div>\n        <div class="field"><label for="fy">الصف</label><select id="fy">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1===year?"selected":""}>${GR(i+1)}</option>`).join("")}</select></div>\n        <div class="field"><label for="ft">المسار</label><select id="ft"><option value="native" ${track==="native"?"selected":""}>${TRACKS.native}</option><option value="non_native" ${track==="non_native"?"selected":""}>${TRACKS.non_native}</option><option value="alevel" ${track==="alevel"?"selected":""}>A Level</option><option value="launch" ${track==="launch"?"selected":""}>أبجد</option><option value="gcse" ${track==="gcse"?"selected":""}>GCSE</option><option value="igcse" ${track==="igcse"?"selected":""}>IGCSE</option></select></div>\n        <button class="btn btn-ghost" type="submit">عرض</button>\n      </form>\n      ${rows.length?`<div class="table-wrap"><table class="admin-table">\n        <thead><tr><th>الفصل</th><th>الدرس</th><th>المواد</th><th>منشور</th><th></th></tr></thead>\n        <tbody>${rows.map(({u,l})=>`\n          <tr>\n            <td>${u.term}</td>\n            <td><a href="#/lesson/${esc(l.code)}">${esc(l.title_ar)}</a><br><span class="code">${esc(l.code)}</span></td>\n            <td>${(l.lesson_resources||[]).map(r=>`<div>${KIND[r.kind]}${r.part?" ج"+r.part:""}: ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title_ar)}</a>`:`<a href="#" data-file="${esc(r.storage_path)}">${esc(r.title_ar)} (ملف)</a>`}${r.audience==="teacher"?' <span class="pill warn">للمعلم</span>':r.audience==="student"?' <span class="pill">للطالب</span>':""}${r.is_public?"":' <span class="muted">(للمسجلين)</span>'} ${!ED||state.session&&r.created_by===state.session.user.id?`<button class="btn btn-ghost btn-small" data-del="${r.id}">حذف</button>`:""}</div>`).join("")||'<span class="muted">لا شيء بعد</span>'}</td>\n            <td><label class="check"><input type="checkbox" data-pub="${l.id}" ${l.is_published?"checked":""} ${ED?"disabled":""}> منشور</label></td>\n            <td><button class="btn btn-primary btn-small" data-add="${l.id}" data-title="${esc(l.title_ar)}">إضافة مادة</button> ${ED?"":`<button class="btn btn-ghost btn-small" data-vcx="${l.id}">⭐ تحدّي الفيديو</button>`}</td>\n          </tr>`).join("")}</tbody></table></div>`:'<div class="empty"><strong>لا توجد دروس لـ${SUBJECTS[subject].name} في هذا الصف والمسار بعد</strong>أرسل الكتاب ليُوزَّع منهجه.</div>'}\n    </div></section>\n    <dialog id="resDialog">\n      <form id="resForm" method="dialog">\n        <h2 style="font-size:1.3rem" id="resTitle">إضافة مادة</h2>\n        <div class="field"><label for="rk">النوع</label><select id="rk">\n          ${Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join("")}</select></div>\n        <div class="field"><label for="rp">الجزء</label><select id="rp"><option value="">الدرس كله</option><option value="1">الجزء الأول</option><option value="2">الجزء الثاني</option></select></div>\n        <div class="field"><label for="ra">لمن هذه المادة؟</label><select id="ra">\n          <option value="auto">تلقائي من اسم الملف: «Summary/ملخص/Student» شرائح الطالب، وبقية الشرائح للمعلم، وأوراق العمل للطالب</option>\n          <option value="student">🎓 للطالب: شرائح الطالب (ملخص الدرس)، ورقة عمل</option>\n          <option value="teacher">🧑‍🏫 للمعلم فقط: شرائح المعلم (عرض الصف)، دليل، إجابات</option>\n          <option value="all">للجميع</option></select></div>\n        <div class="field"><label for="rt">العنوان</label><input id="rt" required></div>\n        <div class="upload-choice">\n          <div class="field drop" id="dropZone"><label for="rf">ارفع ملفًا أو عدة ملفات معًا (PowerPoint، PDF، Word، صورة، فيديو، حتى 50 ميغابايت لكل ملف)</label>\n            <input id="rf" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xlsx,.png,.jpg,.jpeg,.webp,.mp4,.mp3,.m4a">\n            <span class="muted" id="rfName">أو اسحب الملف وأفلته هنا</span></div>\n          <p class="muted or-sep">أو</p>\n          <div class="field"><label for="ru">ضع رابطًا (Google Drive، OneDrive، YouTube، Canva)</label><input id="ru" type="url" dir="ltr" placeholder="https://"></div>\n        </div>\n        <label class="check" style="margin-bottom:16px"><input type="checkbox" id="rpub"> متاحة للزوار دون تسجيل دخول</label>\n        <p class="form-error" id="rerr"></p>\n        <div class="dialog-actions"><button class="btn btn-primary" id="rsave" value="save">حفظ المادة</button><button class="btn btn-ghost" value="cancel" formnovalidate>إلغاء</button></div>\n      </form>\n    </dialog>`)
+h(`\n    <section class="page-head"><div class="wrap" style="padding-bottom:30px">\n      <div class="crumbs">لوحة التحكم</div>\n      <h1>إدارة المحتوى</h1>\n      ${ED?`<p class="pill warn" style="display:inline-block">حساب محرّر محتوى · ينتهي ${state.editorUntil.toLocaleDateString("ar-AE",{day:"numeric",month:"long"})}</p>\n      <p class="muted">أضف الفيديوهات والتسجيلات والصور والملفات إلى الدروس، وعدّل عناوينها. لا يمكنك نشر الدروس أو إخفاؤها، ولا حذف إلا ما أضفته. لتعديل عرض المعلم أو صفحة مصدر، أضف الصور والملفات الجديدة إلى الدرس واكتب ما تريد تغييره في عنوانها.</p>`:`<p style="margin:6px 0"><a class="btn btn-dawn btn-small" href="#/billing">الاشتراكات والمبيعات</a> <a class="btn btn-ghost btn-small" href="#/access">أذونات المحتوى</a></p>\n      <form class="rde-go" id="rdGo"><label>📘 افتح كتاب حراء برمز الدرس (لإضافة الصور والتسجيلات) <input id="rdGoC" dir="ltr" placeholder="Y8-N-T1-L07" maxlength="24" required></label> <button class="btn btn-primary btn-small">فتح</button></form>\n      <div id="edBox"></div><div id="bkBox"></div><div id="delBox"></div><p><a class="btn btn-ghost btn-small" href="#/admin-showcase"><span class="no-brand">قالوا عن حراء وشركاء التميّز ←</span></a></p>`}\n      ${ED?"":'<p class="muted">أضف شرائح الدروس وأوراق العمل والفيديوهات بروابطها (Google Drive أو OneDrive أو YouTube)، وتحكّم في نشر الدروس.</p>'}\n    </div></section>\n    <section class="section" style="padding-top:34px"><div class="wrap">\n      ${ED?"":msgsHtml}\n      <form class="admin-filters" id="filters">\n        <div class="field"><label for="fs">المادة</label><select id="fs">${Object.keys(SUBJECTS).map(k=>`<option value="${k}" ${k===subject?"selected":""}>${SUBJECTS[k].name}</option>`).join("")}</select></div>\n        <div class="field"><label for="fy">الصف</label><select id="fy">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1===year?"selected":""}>${GR(i+1)}</option>`).join("")}</select></div>\n        <div class="field"><label for="ft">المسار</label><select id="ft"><option value="native" ${track==="native"?"selected":""}>${TRACKS.native}</option><option value="non_native" ${track==="non_native"?"selected":""}>${TRACKS.non_native}</option><option value="alevel" ${track==="alevel"?"selected":""}>A Level</option><option value="launch" ${track==="launch"?"selected":""}>أبجد</option><option value="gcse" ${track==="gcse"?"selected":""}>GCSE</option><option value="igcse" ${track==="igcse"?"selected":""}>IGCSE</option></select></div>\n        <button class="btn btn-ghost" type="submit">عرض</button>\n      </form>\n      ${rows.length?`<div class="table-wrap"><table class="admin-table">\n        <thead><tr><th>الفصل</th><th>الدرس</th><th>المواد</th><th>منشور</th><th></th></tr></thead>\n        <tbody>${rows.map(({u,l})=>`\n          <tr>\n            <td>${u.term}</td>\n            <td><a href="#/lesson/${esc(l.code)}">${esc(l.title_ar)}</a><br><span class="code">${esc(l.code)}</span> · <a href="#/lesson/${esc(l.code)}?tab=reader">📘 كتاب حراء</a></td>\n            <td>${(l.lesson_resources||[]).map(r=>`<div>${KIND[r.kind]}${r.part?" ج"+r.part:""}: ${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title_ar)}</a>`:`<a href="#" data-file="${esc(r.storage_path)}">${esc(r.title_ar)} (ملف)</a>`}${r.audience==="teacher"?' <span class="pill warn">للمعلم</span>':r.audience==="student"?' <span class="pill">للطالب</span>':""}${r.is_public?"":' <span class="muted">(للمسجلين)</span>'} ${!ED||state.session&&r.created_by===state.session.user.id?`<button class="btn btn-ghost btn-small" data-del="${r.id}">حذف</button>`:""}</div>`).join("")||'<span class="muted">لا شيء بعد</span>'}</td>\n            <td><label class="check"><input type="checkbox" data-pub="${l.id}" ${l.is_published?"checked":""} ${ED?"disabled":""}> منشور</label></td>\n            <td><button class="btn btn-primary btn-small" data-add="${l.id}" data-title="${esc(l.title_ar)}">إضافة مادة</button> ${ED?"":`<button class="btn btn-ghost btn-small" data-vcx="${l.id}">⭐ تحدّي الفيديو</button>`}</td>\n          </tr>`).join("")}</tbody></table></div>`:'<div class="empty"><strong>لا توجد دروس لـ${SUBJECTS[subject].name} في هذا الصف والمسار بعد</strong>أرسل الكتاب ليُوزَّع منهجه.</div>'}\n    </div></section>\n    <dialog id="resDialog">\n      <form id="resForm" method="dialog">\n        <h2 style="font-size:1.3rem" id="resTitle">إضافة مادة</h2>\n        <div class="field"><label for="rk">النوع</label><select id="rk">\n          ${Object.keys(KIND).map(k=>`<option value="${k}">${KIND[k]}</option>`).join("")}</select></div>\n        <div class="field"><label for="rp">الجزء</label><select id="rp"><option value="">الدرس كله</option><option value="1">الجزء الأول</option><option value="2">الجزء الثاني</option></select></div>\n        <div class="field"><label for="ra">لمن هذه المادة؟</label><select id="ra">\n          <option value="auto">تلقائي من اسم الملف: «Summary/ملخص/Student» شرائح الطالب، وبقية الشرائح للمعلم، وأوراق العمل للطالب</option>\n          <option value="student">🎓 للطالب: شرائح الطالب (ملخص الدرس)، ورقة عمل</option>\n          <option value="teacher">🧑‍🏫 للمعلم فقط: شرائح المعلم (عرض الصف)، دليل، إجابات</option>\n          <option value="all">للجميع</option></select></div>\n        <div class="field"><label for="rt">العنوان</label><input id="rt" required></div>\n        <div class="upload-choice">\n          <div class="field drop" id="dropZone"><label for="rf">ارفع ملفًا أو عدة ملفات معًا (PowerPoint، PDF، Word، صورة، فيديو، حتى 50 ميغابايت لكل ملف)</label>\n            <input id="rf" type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xlsx,.png,.jpg,.jpeg,.webp,.mp4,.mp3,.m4a">\n            <span class="muted" id="rfName">أو اسحب الملف وأفلته هنا</span></div>\n          <p class="muted or-sep">أو</p>\n          <div class="field"><label for="ru">ضع رابطًا (Google Drive، OneDrive، YouTube، Canva)</label><input id="ru" type="url" dir="ltr" placeholder="https://"></div>\n        </div>\n        <label class="check" style="margin-bottom:16px"><input type="checkbox" id="rpub"> متاحة للزوار دون تسجيل دخول</label>\n        <p class="form-error" id="rerr"></p>\n        <div class="dialog-actions"><button class="btn btn-primary" id="rsave" value="save">حفظ المادة</button><button class="btn btn-ghost" value="cancel" formnovalidate>إلغاء</button></div>\n      </form>\n    </dialog>`)
 document.getElementById("filters").onsubmit=e=>{e.preventDefault()
 location.hash=`#/admin?subject=${document.getElementById("fs").value}&year=${document.getElementById("fy").value}&track=${document.getElementById("ft").value}`}
 const bkBox=document.getElementById("bkBox")
@@ -21812,6 +21848,11 @@ if(error){b.disabled=false
 toast(error.message)
 return}toast("أُلغي الحذف وعادت الحسابات")
 pageAdmin(params)})},()=>{})
+const rdGo=document.getElementById("rdGo")
+if(rdGo)rdGo.onsubmit=e=>{e.preventDefault()
+const c=String(document.getElementById("rdGoC").value||"").trim().toUpperCase().replace(/\s+/g,"")
+if(!/^[A-Z0-9-]{5,24}$/.test(c)){toast("⚠️ اكتب رمز الدرس، مثل Y8-N-T1-L07")
+return}location.hash="#/lesson/"+c+"?tab=reader"}
 const edBox=document.getElementById("edBox")
 if(edBox){const drawEd=async()=>{const{data:eds,error:ee}=await sb.rpc("editor_list")
 if(ee){edBox.innerHTML=""
@@ -28568,7 +28609,7 @@ const K=kk(b._base[k])
 start(b,Math.max(0,b._til.findIndex(x=>kk(x)===K)))}))
 BARS.add(b)
 paint(b)
-return b}function wrap(bl,a,z){const doc=bl.ownerDocument,w=doc.createTreeWalker(bl,4)
+return b}function wrap(bl,a,z){const doc=bl.ownerDocument,w=doc.createTreeWalker(bl,4,{acceptNode:t=>t.parentElement&&/^(TEXTAREA|INPUT)$/.test(t.parentElement.tagName)?3:1})
 let pos=0,n
 while(n=w.nextNode()){const L=n.nodeValue.length
 if(a>=pos&&z<=pos+L){const r=doc.createRange()
@@ -28596,6 +28637,7 @@ const blocks=[]
 let n
 while(n=tw.nextNode()){const el=n.parentElement
 if(!el)continue
+if(excluded(el))continue
 if(isTitle(el))continue
 let bl=blockOf(el)
 if(!bl||bl===body)continue
@@ -33437,7 +33479,7 @@ const{parts,params}=parseHash()
 const p0=parts[0]||""
 try{maintBar()
 if(p0==="maint"||state.maint&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact"].includes(p0))return pageMaint()
-if(isEditor()&&!["admin","lesson","year","login","mfa","security","reset","privacy","terms","contact"].includes(p0)){location.hash="#/admin"
+if(isEditor()&&!["admin","lesson","read","year","login","mfa","security","reset","privacy","terms","contact"].includes(p0)){location.hash="#/admin"
 return}if(state.needMfa&&!["mfa","privacy","terms"].includes(p0)){location.hash="#/mfa"
 return}if(state.mfaRequired&&!["security","privacy","terms"].includes(p0)){location.hash="#/security"
 return}if(state.mfaDue&&!state.hasMfa&&!state.mfaRequired&&!sessionStorage.getItem("hira-mfa-nag")){try{sessionStorage.setItem("hira-mfa-nag","1")}catch(e){}const dl=Math.max(1,Math.ceil((+state.mfaDue-Date.now())/864e5))
