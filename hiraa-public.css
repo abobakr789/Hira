@@ -14,12 +14,12 @@
 :root {
   --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #DDE2E0; --hp-stone: #F1F3F2;
   --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #0FA4AF; --hp-dawn-ink: #03262B;
-  --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #14A39B 0 25%, #E8664A 25% 50%, #3B8EE6 50% 75%, #7C5CD6 75%);
+  --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #147355 0 25%, #70459E 25% 50%, #AC501F 50% 75%, #884F31 75%);
   --hp-font: "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
 }
-body.hp-islamic { --hp-c: #0B7A75; --hp-cd: #075C58; --hp-soft: #DDF4F1; --hp-bar: linear-gradient(to left, #14A39B, rgba(20, 163, 155, .35)); }
-body.hp-arabic  { --hp-c: #C2452A; --hp-cd: #93311B; --hp-soft: #FDEBE5; --hp-bar: linear-gradient(to left, #E8664A, rgba(232, 102, 74, .35)); }
-body.hp-social  { --hp-c: #1E6BC2; --hp-cd: #154F91; --hp-soft: #E5F0FC; --hp-bar: linear-gradient(to left, #3B8EE6, rgba(59, 142, 230, .35)); }
+body.hp-islamic { --hp-c: #147355; --hp-cd: #0E573F; --hp-soft: #E4F5ED; --hp-bar: linear-gradient(to left, #2A9271, rgba(42, 146, 113, .35)); }
+body.hp-arabic  { --hp-c: #70459E; --hp-cd: #55327A; --hp-soft: #F3ECFC; --hp-bar: linear-gradient(to left, #8C62BD, rgba(140, 98, 189, .35)); }
+body.hp-social  { --hp-c: #AC501F; --hp-cd: #853B15; --hp-soft: #FEF0E5; --hp-bar: linear-gradient(to left, #CF7040, rgba(207, 112, 64, .35)); }
 
 /* type and page */
 html body { font-family: var(--hp-font) !important; background: #fff !important; color: var(--hp-ink) !important; }

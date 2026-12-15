@@ -6525,6 +6525,37 @@ body.dn-on #pgBack{display:none}
 .ky-pic .ky-line .sm-pic, .ky-pic .ky-line .sm-pic svg{width:56px;height:56px;display:block}
 
 
+html[data-subj="islamic"]{--hira:#147355;--hira-deep:#0E573F;--hira-soft:#E4F5ED;--sj-b:#2A9271}
+html[data-subj="arabic"]{--hira:#70459E;--hira-deep:#55327A;--hira-soft:#F3ECFC;--sj-b:#8C62BD}
+html[data-subj="social"]{--hira:#AC501F;--hira-deep:#853B15;--hira-soft:#FEF0E5;--sj-b:#CF7040}
+html[data-subj="social"][data-track="nn"]{--hira:#235F95;--hira-deep:#194670;--hira-soft:#E6F2FE;--sj-b:#3F7FBC}
+html[data-subj="sanaa"]{--hira:#884F31;--hira-deep:#683A23;--hira-soft:#F8EEE5;--sj-b:#A86A47}
+html[data-subj="quran"]{--hira:#08787A;--hira-deep:#065A5C;--hira-soft:#E1F6F7;--sj-b:#1F9A9C}
+html[data-subj] .page-head{background:var(--hira-soft)}
+@media (prefers-color-scheme: dark){
+  html[data-subj="islamic"]:not([data-theme="light"]){--hira:#7FD3B2;--hira-deep:#B5E9D5;--hira-soft:#0F2A21}
+  html[data-subj="arabic"]:not([data-theme="light"]){--hira:#C3A6E6;--hira-deep:#DFCFF3;--hira-soft:#251B33}
+  html[data-subj="social"]:not([data-theme="light"]){--hira:#F0A47A;--hira-deep:#F7CDB4;--hira-soft:#35200F}
+  html[data-subj="social"][data-track="nn"]:not([data-theme="light"]){--hira:#8DBDEB;--hira-deep:#C3DCF5;--hira-soft:#12243A}
+  html[data-subj="sanaa"]:not([data-theme="light"]){--hira:#DDB08F;--hira-deep:#EED3BE;--hira-soft:#2E1F16}
+  html[data-subj="quran"]:not([data-theme="light"]){--hira:#6FCFD1;--hira-deep:#AFE6E7;--hira-soft:#0D2A2B}
+}
+html[data-subj="islamic"][data-theme="dark"]{--hira:#7FD3B2;--hira-deep:#B5E9D5;--hira-soft:#0F2A21}
+html[data-subj="arabic"][data-theme="dark"]{--hira:#C3A6E6;--hira-deep:#DFCFF3;--hira-soft:#251B33}
+html[data-subj="social"][data-theme="dark"]{--hira:#F0A47A;--hira-deep:#F7CDB4;--hira-soft:#35200F}
+html[data-subj="social"][data-track="nn"][data-theme="dark"]{--hira:#8DBDEB;--hira-deep:#C3DCF5;--hira-soft:#12243A}
+html[data-subj="sanaa"][data-theme="dark"]{--hira:#DDB08F;--hira-deep:#EED3BE;--hira-soft:#2E1F16}
+html[data-subj="quran"][data-theme="dark"]{--hira:#6FCFD1;--hira-deep:#AFE6E7;--hira-soft:#0D2A2B}
+.seg [data-subj="islamic"]:is([aria-pressed="true"],[aria-current="true"]){background:#147355;color:#fff}
+.seg [data-subj="arabic"]:is([aria-pressed="true"],[aria-current="true"]){background:#70459E;color:#fff}
+.seg [data-subj="social"]:is([aria-pressed="true"],[aria-current="true"]){background:#AC501F;color:#fff}
+.seg [data-subj="sanaa"]:is([aria-pressed="true"],[aria-current="true"]){background:#884F31;color:#fff}
+.grade-tile[data-gs="islamic"]{--gt:#147355}.grade-tile[data-gs="arabic"]{--gt:#70459E}.grade-tile[data-gs="social"]{--gt:#AC501F}.grade-tile[data-gs="sanaa"]{--gt:#884F31}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .grade-tile[data-gs="islamic"]{--gt:#7FD3B2}:root:not([data-theme="light"]) .grade-tile[data-gs="arabic"]{--gt:#C3A6E6}:root:not([data-theme="light"]) .grade-tile[data-gs="social"]{--gt:#F0A47A}:root:not([data-theme="light"]) .grade-tile[data-gs="sanaa"]{--gt:#DDB08F}}
+:root[data-theme="dark"] .grade-tile[data-gs="islamic"]{--gt:#7FD3B2}:root[data-theme="dark"] .grade-tile[data-gs="arabic"]{--gt:#C3A6E6}:root[data-theme="dark"] .grade-tile[data-gs="social"]{--gt:#F0A47A}:root[data-theme="dark"] .grade-tile[data-gs="sanaa"]{--gt:#DDB08F}
+.kh-s.s-islamic{--sc:#147355} .kh-s.s-arabic{--sc:#70459E} .kh-s.s-social{--sc:#AC501F} .kh-s.s-sanaa{--sc:#884F31}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -7870,6 +7901,9 @@ html.rd .rd-tside .v2-cls.rd-clsbar-off { display: none !important; }
 html.rd .rd-clsel { width: 100%; padding: 10px 12px; border: 1px solid var(--line, #e3e6e4); border-radius: 8px; background: var(--paper, #fff); color: var(--ink, #1d2430); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; }
 html.rd .rd-clsel:focus-visible { outline: 2px solid var(--hira, #1f6b55); outline-offset: 2px; }
 html.rd .rd-tsh label { cursor: pointer; }
+
+html.v2 .v2-sc[data-subj="islamic"] { --v2-sc: #147355; } html.v2 .v2-sc[data-subj="arabic"] { --v2-sc: #70459E; }
+html.v2 .v2-sc[data-subj="social"] { --v2-sc: #AC501F; } html.v2 .v2-sc[data-subj="sanaa"] { --v2-sc: #884F31; }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -15382,6 +15416,8 @@ Object.entries(by).sort((x,y)=>y[1].size-x[1].size).forEach(([t,set])=>planRows.
 const planTxt=planRows.map(p=>`${sk(p.k)} · ${p.t} (${p.names.length}): ${p.names.join("، ")}\nالإجراء: ${RT_PLAN[p.t]}`).join("\n\n")
 const planHtml=!planRows.length?"":`<h3>خطة إعادة التدريس من ملاحظات التقييم</h3>\n      <p class="muted small">تُجمع من «الملاحظات السريعة» التي سجّلتها في تقييمات الفصل ${TN[term-1]}. كل مجموعة تحتاج حصة قصيرة أو نشاطًا موجّهًا، ثم إعادة تقييم بعد أسبوعين لقياس الأثر.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المهارة</th><th>الملاحظة</th><th>الطلاب</th><th>الإجراء المقترح</th></tr></thead><tbody>\n        ${planRows.map(p=>`<tr><td>${sk(p.k)}</td><td><b>${esc(p.t)}</b></td><td>${p.names.length}<br><small class="muted">${esc(p.names.join("، "))}</small></td><td>${esc(RT_PLAN[p.t])}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p><button class="btn btn-ghost btn-small" id="rsPlanCopy" data-t="${esc(planTxt)}">📋 نسخ الخطة</button></p>`
 return`<h2>بلغة الرقابة: الفصل ${TN[term-1]}</h2>\n      <p class="muted small">الدرجة متوسط تقييمات المعلم للطالب من 10. دون المتوقع أقل من 6، وضمن المتوقع 6–7.4، وأعلى من المتوقع 7.5 فأكثر، وهي حدود المعيار نفسها (60% و75%). الأحكام بقواعد تقارير المرحلي، ولا يصدر حكم لأقل من ${minG} طلاب. التقدم يقارن متوسط الطالب بمتوسطه في الفصل السابق: أعلى من المتوقع بزيادة نصف درجة فأكثر.</p>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المهارة</th><th>قُيّموا</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th><th>حكم التقدم</th></tr></thead><tbody>${rows}</tbody></table></div>\n      <h3>فقرة جاهزة للتقييم الذاتي (SEF)</h3>\n      <div class="form-card" style="max-width:none"><p id="rsSef" style="margin:0;line-height:1.9;white-space:pre-line">${esc(sef)}</p><div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="rsSefCopy">📋 نسخ الفقرة</button></div></div>${planHtml}`}async function pageReciteSchool(params){setNav("teacher")
+state.pageSubject="quran"
+setTheme()
 if(!isStaff()){h('<div class="wrap loading">تقرير التلاوة للمعلمين وإدارات المدارس.</div>')
 return}loading()
 const term=+(params.get("t")||rtTermNow()),me=state.session.user.id,sch=state.profile&&state.profile.school_id
@@ -15443,6 +15479,8 @@ return t}).filter(Boolean).join("\n\n")+(tops.length?`\n\nأكثر ما سجّل
 h(`<section class="section"><div class="wrap">\n      <div class="page-head"><h1>🏫 تقرير التلاوة والحفظ ${admin?"للمدرسة":"لفصولي"}</h1>\n        <p class="muted">التربية الإسلامية · ${nCl(C.length)} · من تقييمات المعلمين في «كشف التسميع». الدرجة متوسط الطالب من 10: دون المتوقع أقل من 6، وضمن المتوقع 6–7.4، وأعلى من المتوقع 7.5 فأكثر.</p></div>\n      <div class="seg" style="margin-bottom:12px">${[1,2,3].map(t=>`<a role="button" href="#/recite-school?t=${t}" aria-pressed="${t===term}">الفصل ${TN[t-1]}</a>`).join("")}</div>\n      ${!C.length?`<div class="form-card empty">لا فصول تربية إسلامية مرتبطة بحسابك بعد.</div>`:`\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th></th>${SK.map(k=>`<th colspan="2">${RT_SK[k][0]}<br><small class="muted">قُيّموا · دون · ضمن · أعلى</small></th>`).join("")}</tr></thead><tbody>\n        ${R.map(g=>`<tr${g.sub?` style="font-weight:700;background:${g.tot?"#E6F2EC":"#F6FBFA"}"`:""}><td>${g.sub?esc(g.nm):`<a href="#/recite-sheet?class=${g.cls[0].id}&t=${term}">${esc(g.nm)}</a>`}</td>${g.s.map(cellH).join("")}</tr>`).join("")}\n      </tbody></table></div>\n      ${tops.length?`<h3>أكثر الملاحظات تكرارًا على مستوى ${admin?"المدرسة":"فصولي"}</h3><ul>${tops.map(x=>`<li><b>${esc(x.t)}</b> في ${skAl[x.k]}: ${nSt(x.n)}. <span class="muted">${esc(RT_PLAN[x.t])}</span></li>`).join("")}</ul>`:""}\n      <h3>فقرة جاهزة للتقييم الذاتي (SEF)</h3>\n      <div class="form-card" style="max-width:none"><p id="rscSef" style="margin:0;line-height:1.9;white-space:pre-line">${esc(sef||"تظهر الفقرة بعد أول تقييمات لهذا الفصل الدراسي.")}</p>\n        <div class="dialog-actions" style="justify-content:flex-start;margin-top:10px"><button class="btn btn-ghost btn-small" id="rscCopy">📋 نسخ الفقرة</button> <button class="btn btn-ghost btn-small" onclick="hiraPrintMain()">طباعة</button></div></div>`}\n    </div></section>`)
 const cp=document.getElementById("rscCopy")
 if(cp)cp.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(document.getElementById("rscSef").innerText):Promise.reject()).then(()=>toast("نُسخت الفقرة ✓"),()=>toast("انسخها يدويًّا"))}async function pageReciteSheet(params){setNav("teacher")
+state.pageSubject="quran"
+setTheme()
 if(!isStaff()){h('<div class="wrap loading">كشف التسميع للمعلمين.</div>')
 return}loading()
 const clsId=params.get("class")
@@ -15485,6 +15523,8 @@ XLSX.utils.book_append_sheet(wb,ws,"الكشف")
 XLSX.utils.book_append_sheet(wb,wl,"كل التقييمات")
 XLSX.writeFile(wb,`Hira_Recitation_${c.name}.xlsx`)}}
 draw()}async function pageReciteTurn(params){setNav("teacher")
+state.pageSubject="quran"
+setTheme()
 if(!isStaff()||!state.session){h('<div class="wrap loading">دور التسميع للمعلمين.</div>')
 return}loading()
 const clsId=params.get("class"),me=state.session.user.id
@@ -15604,6 +15644,8 @@ const fm=fT?fT.score/fT.max_score>=.8?"done":"rev":fS.some(x=>x.score/x.max_scor
 return Object.assign({},p,{st,fm,last,selfBest:self.filter(x=>x.skill!=="tafsir").length?Math.max(...self.filter(x=>x.skill!=="tafsir").map(x=>x.score/x.max_score)):null,tries:teach.length})})
 return{name:pr&&pr.full_name_ar||"",year,track,items}}const hzLabel=p=>`سورة ${TD_SURAHS[p.surah-1]}${p.a1===1&&p.a2===TD_AYAHS[p.surah-1]?"":` (${p.a1===p.a2?p.a1:p.a1+"–"+p.a2})`}`
 async function pageHifz(params){setNav("")
+state.pageSubject="quran"
+setTheme()
 if(!state.session){location.hash="#/login"
 return}loading()
 const me=state.session.user.id,sid=params.get("student")||me,clsId=params.get("class")
@@ -22525,6 +22567,8 @@ const secs=main.querySelectorAll("section.section")
 const last=secs[secs.length-1]
 if(last)last.after(sec)
 else main.appendChild(sec)}async function pageRecitations(params){setNav("teacher")
+state.pageSubject="quran"
+setTheme()
 if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة للمعلمين وإدارات المدارس.</div>')
 return}loading()
@@ -27225,8 +27269,12 @@ fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(
 THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
 for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
 new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function setTheme(){const r=document.documentElement,k=state.pageSubject
-if(k&&SUBJECTS[k])r.dataset.subj=k
+if(k&&(SUBJECTS[k]||k==="quran"))r.dataset.subj=k
 else delete r.dataset.subj
+const hs=location.hash||""
+const nn=k==="social"&&(/-NN-/i.test(hs)||/[?&](tr=NN|track=non_native)/i.test(hs)||!/[?&]tr=N\b/.test(hs)&&state.profile&&state.profile.role==="student"&&state.profile.track==="non_native")
+if(nn)r.dataset.track="nn"
+else delete r.dataset.track
 if(state.pageBand)r.dataset.band=state.pageBand
 else delete r.dataset.band}function ageBand(g){g=+g||0
 return!g?"":g<=3?"k":g<=8?"m":"s"}function decoratePageHead(){setTheme()
@@ -30699,6 +30747,8 @@ sv.disabled=false
 return}d.close()
 toast(`أُرسل الواجب إلى ${cids.length} ${cids.length===1?"فصل":"فصول"}`)}
 d.showModal()}async function pageMushaf(params){setNav("")
+state.pageSubject="quran"
+setTheme()
 const en=LANG==="en"||state.myTrack==="non_native"
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:14px">${state.session?memoTabs("mushaf",en):""}\n      <h1>${en?"The Holy Qur'an: Madinah Mushaf":"المصحف الشريف: مصحف المدينة"}</h1>\n      <p class="muted">${en?"Read page by page in the Madinah print, and listen as each ayah lights up with the recitation of Sheikh Khalifa Al-Tunaiji.":"اقرأ صفحةً صفحة برسم مصحف المدينة، واستمع إلى تلاوة الشيخ خليفة الطنيجي والآية تُظلَّل أمامك."}</p></div></section>\n      <section class="section" style="padding-top:8px"><div class="wrap"><div class="mf-root" id="mfRoot"></div></div></section>`)
 const rec={can:!!(state.session&&state.profile&&state.profile.school_id&&isStudent()),send:async(blob,dur,title,aid)=>{const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm",path=`${state.session.user.id}/${Date.now()}.${ext}`
