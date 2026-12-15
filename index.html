@@ -6555,6 +6555,35 @@ html[data-subj="quran"][data-theme="dark"]{--hira:#6FCFD1;--hira-deep:#AFE6E7;--
 :root[data-theme="dark"] .grade-tile[data-gs="islamic"]{--gt:#7FD3B2}:root[data-theme="dark"] .grade-tile[data-gs="arabic"]{--gt:#C3A6E6}:root[data-theme="dark"] .grade-tile[data-gs="social"]{--gt:#F0A47A}:root[data-theme="dark"] .grade-tile[data-gs="sanaa"]{--gt:#DDB08F}
 .kh-s.s-islamic{--sc:#147355} .kh-s.s-arabic{--sc:#70459E} .kh-s.s-social{--sc:#AC501F} .kh-s.s-sanaa{--sc:#884F31}
 
+.mm-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.mm-bar select{padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line,#ddd);background:var(--card,#fff);font:inherit}
+.mm-bulk{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.mm-row.done{opacity:.85}
+.mm-script{white-space:pre-wrap;font:inherit;line-height:1.9;background:var(--soft,#f7f5ef);border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;max-height:16rem;overflow:auto}
+.mm-out{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.mm-out audio{height:34px;max-width:100%}
+.mm-img{max-width:240px;max-height:180px;border-radius:8px}
+
+
+.dr-bar{display:flex;width:160px;height:12px;border-radius:6px;overflow:hidden;background:#eee}
+.dr-bar i{display:block;height:100%}.dr-bar .b0{background:#c8553d}.dr-bar .b1{background:#e0b04a}.dr-bar .b2{background:#2f6b3a}
+@media print{.dr-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+.af-how p{margin:.35rem 0}.af-sum h4{margin:.8rem 0 .3rem}
+.af-sum input{padding:.35rem .5rem;border:1px solid var(--line,#ddd);border-radius:8px;min-width:240px}
+.af-rm{border:0;background:none;cursor:pointer;color:#a0221b;font-weight:700}
+.af-item.done{border-style:solid;border-color:#2f6b3a55}
+.af-scene{background:var(--soft,#f7f5ef);border-radius:8px;padding:.5rem .8rem;margin:.5rem 0}.af-scene p{margin:.2rem 0}
+.af-tb{border-collapse:collapse;margin:.3rem 0}.af-tb td,.af-tb th{border:1px solid #d8d3c6;padding:.2rem .6rem}
+.af-stem{font-weight:600;margin:.5rem 0}.af-opts{list-style:none;padding:0;margin:0 0 .5rem}.af-opts li{padding:.15rem 0}.af-opts li.key{color:#2f6b3a;font-weight:700}
+.af-hr{border:0;border-top:1px dashed #ccc;margin:.6rem 0}
+.af-rate{display:grid;gap:.5rem;margin-top:.4rem}.af-rate span{font-size:.92em}
+.af-row{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.25rem}
+.af-c{min-width:2.6rem;padding:.3rem .4rem;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--card,#fff);cursor:pointer;font:inherit}
+.af-c.on{background:#0f5e5a;color:#fff;border-color:#0f5e5a}
+.af-ref{background:#fff7e0;border-radius:8px;padding:.35rem .6rem;font-size:.92em}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -17219,7 +17248,7 @@ const TST=mxTest(params),MYA=TST!=="darna",AR=TST==="maeyar_ar"
 const NM=MX_NAME[TST],SN=MYA?"الاختبار":"دارنا",QT=mxQ(TST)
 const have=MX_TESTS.filter(t=>t==="darna"||D&&(D.forms||[]).some(f=>f.test===t))
 const tabs=have.length>1?`<div class="seg" style="margin-top:10px">${have.map(t=>`<a role="button" href="#/darna${mxQ(t,1)}" aria-pressed="${t===TST}">${MX_SHORT[t]}</a>`).join("")}</div>`:""
-const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""}</div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a></div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «معيار حراء» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -17361,6 +17390,7 @@ const GN={male:"الذكور",female:"الإناث",emirati:"المواطنون"
 const TR=t=>/^non_native/.test(t||"")?"غير الناطقين"+(/:\d/.test(t)?" · المستوى "+t.split(":")[1]:""):"الناطقون"
 const p0=x=>x==null?"—":Math.round(x)+"%"
 const rows=R.rows||[],shown=rows.filter(r=>r.pct!=null)
+const BANDS=rows.filter(r=>r.bands&&r.bands.n)
 const tot=rows.reduce((a,r)=>({o:a.o+(r.opened||0),s:a.s+(r.submitted||0)}),{o:0,s:0})
 const part=tot.o?Math.round(tot.s/tot.o*100):null
 const wavg=key=>{const m={}
@@ -17371,9 +17401,10 @@ return Object.entries(m).map(([k,[a,b]])=>[k,a/b]).sort((x,y)=>y[1]-x[1])}
 const els=wavg("element"),best=els[0],worst=els[els.length-1]
 const IM=R.impact||{},LVL={1:"مشاركة",2:"فهم وتعبير",3:"سلوك ومبادرة"},elAvg=Object.fromEntries(els)
 const gaps=EL.slice(1).map((e,i)=>i+1).filter(k=>!(IM.elements||{})[k])
-const sefTxt=!shown.length?"":`شارك ${tot.s} طالبًا من ${tot.o} (${part}%) في ${AR?"اختبار اللغة العربية في «معيار حراء»":SST?"اختبار الدراسات الاجتماعية في «معيار حراء»":MYA?"اختبار التربية الإسلامية في «معيار حراء»":"اختبار الهوية الوطنية (دارنا) في «معيار حراء»"}، وهو اختبار خارجي مستقل عن المدرسة طُبّق في ${esc((R.window||{}).name_ar||"")}. `+(best&&worst&&best[0]!==worst[0]?`أعلى أداء في ${ELN} «${EL[best[0]]}» (${Math.round(best[1])}%) وأدناه في «${EL[worst[0]]}» (${Math.round(worst[1])}%)، فيكون «${EL[worst[0]]}» أولوية في خطة القسم. `:"")+(!MYA&&IM.n?`وسجّلت المدرسة ${IM.n} نشاطًا للهوية في 12 شهرًا${gaps.length?`، ولا نشاط بعد لعنصر ${gaps.map(k=>`«${EL[k]}»`).join("، ")}`:" تغطي العناصر التسعة"}. `:"")+"النتائج وصفية من التجربة الميدانية، ولا تُحوَّل إلى أحكام «ضمن المتوقع» قبل معايرة الحدود."
+const sefTxt=!shown.length?"":`شارك ${tot.s} طالبًا من ${tot.o} (${part}%) في ${AR?"اختبار اللغة العربية في «معيار حراء»":SST?"اختبار الدراسات الاجتماعية في «معيار حراء»":MYA?"اختبار التربية الإسلامية في «معيار حراء»":"اختبار الهوية الوطنية (دارنا) في «معيار حراء»"}، وهو اختبار خارجي مستقل عن المدرسة طُبّق في ${esc((R.window||{}).name_ar||"")}. `+(best&&worst&&best[0]!==worst[0]?`أعلى أداء في ${ELN} «${EL[best[0]]}» (${Math.round(best[1])}%) وأدناه في «${EL[worst[0]]}» (${Math.round(worst[1])}%)، فيكون «${EL[worst[0]]}» أولوية في خطة القسم. `:"")+(!MYA&&IM.n?`وسجّلت المدرسة ${IM.n} نشاطًا للهوية في 12 شهرًا${gaps.length?`، ولا نشاط بعد لعنصر ${gaps.map(k=>`«${EL[k]}»`).join("، ")}`:" تغطي العناصر التسعة"}. `:"")+(BANDS.length?`وبحسب درجات القطع المعتمدة: ${BANDS.map(r=>`الصف ${r.year_group} (${TR(r.track)}): ${r.bands.meets+r.bands.exceeds}% ضمن المتوقع أو فوقه، منهم ${r.bands.exceeds}% فوقه`).join("؛ ")}.`:"النتائج وصفية من التجربة الميدانية، ولا تُحوَّل إلى أحكام «ضمن المتوقع» قبل معايرة الحدود.")
 const V=R.values||[],DIMV={belong:"الانتماء والاعتزاز",heritage:"التراث والسنع",arabic:"اللغة العربية",diversity:"احترام التنوّع",civic:"المسؤولية والمشاركة"}
-h(head+`<section class="section" style="padding-top:22px"><div class="wrap print-main idoc dr-rep">\n      <header class="dr-cover"><h2>${NM}: تقرير المدرسة</h2><p><b>${esc((R.school||{}).name_ar||"")}</b> · ${esc((R.window||{}).name_ar||"")} · أُغلقت ${fd((R.window||{}).closes_at)}</p>\n        <p class="dr-note">نتائج تجربة ميدانية: نسب الإجابات الصحيحة وصفية. المنازل والأحكام تصدر بعد معايرة الحدود. لا يتضمّن التقرير أسماء طلاب ولا بنود الاختبار، وتُحجب كل فئة فيها أقل من 5 طلاب.</p></header>\n      <h3>1. المشاركة</h3>\n      <div class="kpis"><div><b>${tot.s}</b><span>سلّموا</span></div><div><b>${tot.o}</b><span>فُتح لهم</span></div><div><b style="color:${part!=null&&part>=97?"#2f6b3a":"#a0221b"}">${part==null?"—":part+"%"}</b><span>نسبة المشاركة (المستهدف 97%)</span></div></div>\n      <h3>2. النتائج لكل صف</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>سلّم / فُتح</th><th>نسبة الإجابات الصحيحة</th>${DOMS?DOMS.slice(1).map(d=>`<th>${d}</th>`).join(""):""}${Object.values(COG).map(c=>`<th>${c}</th>`).join("")}<th>الخطأ الواثق</th></tr></thead><tbody>\n      ${rows.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.submitted} / ${r.opened}</td><td><b>${r.pct==null?'<small class="muted">أقل من 5</small>':p0(r.pct)}</b></td>\n        ${DOMS?[1,2,3].map(d=>`<td>${p0((r.domain||{})[d])}</td>`).join(""):""}${Object.keys(COG).map(c=>`<td>${p0((r.cog||{})[c])}</td>`).join("")}<td>${p0(r.sure_wrong)}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p class="muted small">الخطأ الواثق: نسبة الإجابات الخاطئة التي قال الطالب إنه متأكد منها. ارتفاعه يدل على مفهوم خاطئ راسخ يحتاج إعادة تدريس، لا على نقص معلومة.</p>\n      <h3>3. ${MYA?"المجالات":"العناصر التسعة"}</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th>${EL.slice(1).map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>\n      ${shown.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td>${EL.slice(1).map((e,i)=>{const v=(r.element||{})[i+1]
+h(head+`<section class="section" style="padding-top:22px"><div class="wrap print-main idoc dr-rep">\n      <header class="dr-cover"><h2>${NM}: تقرير المدرسة</h2><p><b>${esc((R.school||{}).name_ar||"")}</b> · ${esc((R.window||{}).name_ar||"")} · أُغلقت ${fd((R.window||{}).closes_at)}</p>\n        <p class="dr-note">نتائج تجربة ميدانية: نسب الإجابات الصحيحة وصفية. المنازل والأحكام تصدر بعد معايرة الحدود. لا يتضمّن التقرير أسماء طلاب ولا بنود الاختبار، وتُحجب كل فئة فيها أقل من 5 طلاب.</p></header>\n      <h3>1. المشاركة</h3>\n      <div class="kpis"><div><b>${tot.s}</b><span>سلّموا</span></div><div><b>${tot.o}</b><span>فُتح لهم</span></div><div><b style="color:${part!=null&&part>=97?"#2f6b3a":"#a0221b"}">${part==null?"—":part+"%"}</b><span>نسبة المشاركة (المستهدف 97%)</span></div></div>\n      <h3>2. النتائج لكل صف</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>سلّم / فُتح</th><th>نسبة الإجابات الصحيحة</th>${DOMS?DOMS.slice(1).map(d=>`<th>${d}</th>`).join(""):""}${Object.values(COG).map(c=>`<th>${c}</th>`).join("")}<th>الخطأ الواثق</th></tr></thead><tbody>\n      ${rows.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${r.submitted} / ${r.opened}</td><td><b>${r.pct==null?'<small class="muted">أقل من 5</small>':p0(r.pct)}</b></td>\n        ${DOMS?[1,2,3].map(d=>`<td>${p0((r.domain||{})[d])}</td>`).join(""):""}${Object.keys(COG).map(c=>`<td>${p0((r.cog||{})[c])}</td>`).join("")}<td>${p0(r.sure_wrong)}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p class="muted small">الخطأ الواثق: نسبة الإجابات الخاطئة التي قال الطالب إنه متأكد منها. ارتفاعه يدل على مفهوم خاطئ راسخ يحتاج إعادة تدريس، لا على نقص معلومة.</p>\n      ${BANDS.length?`<h4 class="dr-bands-h">منازل الطلاب</h4><div class="table-wrap"><table class="admin-table dr-bands"><thead><tr><th>الصف</th><th>المسار</th><th>الطلاب</th><th>دون المتوقع</th><th>ضمن المتوقع</th><th>فوق المتوقع</th><th></th></tr></thead><tbody>\n      ${BANDS.map(r=>{const b=r.bands
+return`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${b.n}</td><td>${b.below}%</td><td>${b.meets}%</td><td>${b.exceeds}%</td>\n        <td><span class="dr-bar" role="img" aria-label="دون ${b.below}٪، ضمن ${b.meets}٪، فوق ${b.exceeds}٪"><i class="b0" style="width:${b.below}%"></i><i class="b1" style="width:${b.meets}%"></i><i class="b2" style="width:${b.exceeds}%"></i></span></td></tr>`}).join("")}\n      </tbody></table></div><p class="muted small">المنازل من درجتي قطع اعتمدتهما لجنة محكّمين بطريقة أنغوف المعدّلة لكل نموذج، فيُقارن الطالب بالحدّ المتوقع لمرحلته لا بزملائه.</p>`:""}\n      <h3>3. ${MYA?"المجالات":"العناصر التسعة"}</h3>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th>${EL.slice(1).map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>\n      ${shown.map(r=>`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td>${EL.slice(1).map((e,i)=>{const v=(r.element||{})[i+1]
 return`<td${v!=null&&v<50?' class="dr-low"':""}>${p0(v)}</td>`}).join("")}</tr>`).join("")||`<tr><td colspan="${EL.length+1}" class="muted">لا صف فيه 5 طلاب فأكثر.</td></tr>`}\n      </tbody></table></div>\n      <h3>4. فئات الطلاب</h3>\n      ${shown.some(r=>(r.groups||[]).length)?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>المسار</th><th>الكل</th>${Object.values(GN).map(g=>`<th>${g}</th>`).join("")}</tr></thead><tbody>\n      ${shown.map(r=>{const G=Object.fromEntries((r.groups||[]).map(g=>[g.g,g]))
 return`<tr><td>${r.year_group}</td><td>${TR(r.track)}</td><td>${p0(r.pct)}</td>${Object.keys(GN).map(k=>{const g=G[k]
 if(!g)return"<td>—</td>"
@@ -17418,7 +17449,169 @@ const{data:P0}=await sb.rpc("darna_participation"),P=(P0||[]).filter(r=>(r.test|
 if(!P||!P.length){box.innerHTML=""
 return}const pc=(a,b)=>b?Math.round(a/b*100):0
 box.innerHTML=`<h2 style="margin:22px 0 8px">المشاركة</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>الصف</th><th>طلاب الشعب المفتوحة</th><th>بدؤوا</th><th>سلّموا</th><th>${tst==="maeyar_ar"?"الكتابة":"الفقرات (9–12)"}</th></tr></thead><tbody>\n      ${P.map(r=>{const s=pc(r.submitted,r.opened)
-return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9&&(tst||"darna")==="darna"||tst==="maeyar_ar"?`سُلّمت ${r.wrote} · صُحّحت آليًّا ${r.marked1}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}async function pageMaeyarRecite(){setNav("teacher")
+return`<tr><td><b>${esc(GR(r.year_group))}</b>${r.track==="non_native"?" <small class='muted'>غير الناطقين</small>":""}</td><td>${r.opened}</td><td>${r.started}</td>\n        <td><b style="color:${s>=80?"#2f6b3a":"#8a5a00"}">${r.submitted} (${s}%)</b></td>\n        <td>${r.year_group>=9&&(tst||"darna")==="darna"||tst==="maeyar_ar"?`سُلّمت ${r.wrote} · صُحّحت آليًّا ${r.marked1}`:"—"}</td></tr>`}).join("")}</tbody></table></div>\n      ${P.some(r=>pc(r.submitted,r.opened)<80)?`<p class="muted small">المشاركة دون 80% في صف تُضعف تمثيل نتائجه. نظّموا جلسات تعويض للغائبين قبل إغلاق الفترة.</p>`:""}`}const MM_TEST={darna:"دارنا (الهوية الوطنية)",maeyar_ie:"التربية الإسلامية",maeyar_ar:"اللغة العربية",maeyar_ss:"الدراسات الاجتماعية"}
+const MM_KIND={audio:"تسجيل السؤال",scene:"تسجيل المصدر",image:"صورة"}
+const mmF={test:"maeyar_ss",track:"native",stage:"1-2",kind:"",miss:true}
+function mmScript(r){if(r.script)return r.script
+const en=r.track==="non_native",s=String(r.stem||"")
+const m=s.match(/^⟦([\s\S]*?)⟧\n?([\s\S]*)$/)
+const row=t=>t.split("\n").map(l=>/^\s*\|/.test(l)?l.split("|").map(c=>c.trim()).filter(Boolean).join("، "):l).join("\n")
+if(r.kind==="scene")return m?row(m[1]):""
+const L=en?["A","B","C","D"]:["أَلِف","باء","جيم","دال"]
+const op=(r.options||[]).map((o,i)=>`${L[i]}: ${typeof o==="string"?o:o.text}`).join("\n")
+return(m?m[2]:s)+(op?"\n"+op:"")}async function mmCall(method,qs,body,type){const r=await fetch(cfg.supabaseUrl+"/functions/v1/darna-media-put"+(qs?"?"+qs:""),{method,body,headers:{apikey:cfg.supabaseKey,Authorization:"Bearer "+state.session.access_token,...type?{"Content-Type":type}:{}}})
+const j=await r.json().catch(()=>({}))
+if(!r.ok)throw new Error(j.error||"HTTP "+r.status)
+return j}async function pageMaeyarMedia(){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
+return}loading()
+const{data,error}=await sb.rpc("maeyar_media_inventory")
+const ALL=data||[]
+const opt=(k,v,t)=>`<option value="${v}" ${mmF[k]===v?"selected":""}>${t}</option>`
+const stages=[...new Set(ALL.filter(r=>r.test===mmF.test).map(r=>r.stage))].sort((a,b)=>parseInt(a)-parseInt(b))
+if(!stages.includes(mmF.stage))mmF.stage=stages[0]||""
+const tot=t=>{const X=ALL.filter(r=>r.test===t)
+return`${X.filter(r=>r.file).length}/${X.length}`}
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=maeyar_ie">معيار حراء</a></div>\n      <h1>استوديو الوسائط</h1><p>${error?errLine(error):Object.keys(MM_TEST).map(t=>`${MM_TEST[t]} ${tot(t)}`).join(" · ")}</p></div></section>\n      <section class="section"><div class="wrap">\n        <div class="mm-bar">\n          <select id="mmTest">${Object.keys(MM_TEST).map(t=>opt("test",t,MM_TEST[t])).join("")}</select>\n          <select id="mmTrack">${opt("track","native","الناطقون بالعربية")}${opt("track","non_native","غير الناطقين")}</select>\n          <select id="mmStage">${stages.map(s=>opt("stage",s,"الصفوف "+s.replace("-","–"))).join("")}</select>\n          <select id="mmKind">${opt("kind","","كل الأنواع")}${Object.keys(MM_KIND).map(k=>opt("kind",k,MM_KIND[k])).join("")}</select>\n          <label class="mm-miss"><input type="checkbox" id="mmMiss" ${mmF.miss?"checked":""}> الناقص فقط</label>\n        </div>\n        <div class="mm-bulk"><label class="btn btn-dawn btn-small">⬆ ارفع دفعة ملفات<input type="file" id="mmBulk" multiple accept="audio/*,image/*" hidden></label>\n          <button class="btn btn-ghost btn-small" type="button" id="mmCopyAll">انسخ نصوص الناقص</button>\n          <small class="muted">سمِّ كل ملف باسم مفتاحه (مثل <code>mxss-ss-a-s01-ar.wav</code>)، ثم ارفعها معًا. يُستبدل الموجود.</small></div>\n        <p class="muted" id="mmSum"></p><div id="mmList"></div></div></section>`)
+const ids={mmTest:"test",mmTrack:"track",mmStage:"stage",mmKind:"kind"}
+Object.keys(ids).forEach(id=>{document.getElementById(id).onchange=e=>{mmF[ids[id]]=e.target.value
+pageMaeyarMedia()}})
+document.getElementById("mmMiss").onchange=e=>{mmF.miss=e.target.checked
+pageMaeyarMedia()}
+const ROWS=ALL.filter(r=>r.test===mmF.test&&r.track===mmF.track&&r.stage===mmF.stage&&(!mmF.kind||r.kind===mmF.kind))
+const SHOW=ROWS.filter(r=>!mmF.miss||!r.file)
+document.getElementById("mmSum").textContent=`في هذا الاختيار ${ROWS.length} ملفًّا، رُفع منها ${ROWS.filter(r=>r.file).length}، والمعروض ${SHOW.length}.`
+const BY={}
+ALL.forEach(r=>{BY[r.name]=r})
+document.getElementById("mmCopyAll").onclick=()=>{const t=ROWS.filter(r=>!r.file&&r.kind!=="image").map(r=>`[${r.name}]\n${mmScript(r)}`).join("\n\n")
+navigator.clipboard.writeText(t).then(()=>toast("نُسخت النصوص")).catch(()=>toast("تعذّر النسخ"))}
+const up=async(name,blob,ext)=>{const j=await mmCall("PUT","name="+encodeURIComponent(name+"."+ext),blob,blob.type||"application/octet-stream")
+return j.ok}
+document.getElementById("mmBulk").onchange=async e=>{const F=[...e.target.files]
+let ok=0
+const bad=[]
+for(const f of F){const m=f.name.toLowerCase().match(/^(.+)\.([a-z0-9]+)$/)
+if(!m||!BY[m[1]]){bad.push(f.name)
+continue}try{await up(m[1],f,m[2])
+ok++}catch(x){bad.push(f.name+" ("+x.message+")")}}toast(`رُفع ${ok}`+(bad.length?` · لم يُرفع ${bad.length}`:""))
+await pageMaeyarMedia()
+if(bad.length){const p=document.getElementById("mmSum")
+if(p)p.insertAdjacentHTML("afterend",`<div class="empty err"><strong>لم يُرفع ${bad.length} (الاسم لا يطابق مفتاحًا، أو خطأ)</strong>${bad.map(esc).join("<br>")}</div>`)}}
+const box=document.getElementById("mmList")
+if(!SHOW.length){box.innerHTML='<div class="empty">لا شيء هنا — اكتمل هذا الاختيار.</div>'
+return}SHOW.forEach(r=>{const el=document.createElement("div")
+el.className="bp-card mm-row"+(r.file?" done":"")
+const au=r.kind!=="image",sc=mmScript(r)
+el.innerHTML=`<div class="bp-h"><code dir="ltr">${esc(r.name)}</code> <span class="pill">${MM_KIND[r.kind]||r.kind}${r.opt?" · الخيار "+esc(DARNA_LET["abcd".indexOf(r.opt)]||r.opt):""}</span>\n          ${r.file?`<span class="pill ok">✓ ${esc(r.file.split(".").pop())} · ${Math.round((r.bytes||0)/1024)} ك.ب</span>`:'<span class="pill warn">ناقص</span>'}\n          <small class="muted">النموذج:الموضع ${esc(r.uses||"")}</small></div>\n        ${sc?`<pre class="mm-script" dir="${r.track==="non_native"?"ltr":"rtl"}">${esc(sc)}</pre>`:""}\n        <div class="row-actions">\n          ${sc?'<button class="btn btn-ghost btn-small mm-copy" type="button">انسخ النص</button>':""}\n          <label class="btn btn-ghost btn-small">⬆ ارفع ملفًّا<input type="file" class="mm-file" accept="${au?"audio/*":"image/*"}" hidden></label>\n          ${au?'<button class="btn btn-ghost btn-small mm-rec" type="button">● سجّل</button>':""}\n          ${r.file?'<button class="btn btn-ghost btn-small mm-play" type="button">▶ استمع / اعرض</button> <button class="btn btn-ghost btn-small mm-del" type="button">احذف</button>':""}\n          <span class="mm-out"></span></div>`
+box.appendChild(el)
+const out=el.querySelector(".mm-out")
+const c=el.querySelector(".mm-copy")
+if(c)c.onclick=()=>navigator.clipboard.writeText(sc).then(()=>toast("نُسخ")).catch(()=>toast("تعذّر النسخ"))
+el.querySelector(".mm-file").onchange=async e=>{const f=e.target.files[0]
+if(!f)return
+const ext=(f.name.toLowerCase().match(/\.([a-z0-9]+)$/)||[])[1]||(au?"mp3":"jpg")
+out.textContent="يُرفع…"
+try{await up(r.name,f,ext)
+toast("رُفع")
+pageMaeyarMedia()}catch(x){out.textContent="تعذّر الرفع: "+x.message}}
+const p=el.querySelector(".mm-play")
+if(p)p.onclick=async()=>{try{const{url}=await mmCall("GET","sign="+encodeURIComponent(r.file))
+if(!url)throw new Error("no url")
+out.innerHTML=au?`<audio controls autoplay src="${esc(url)}"></audio>`:`<img class="mm-img" alt="" src="${esc(url)}">`}catch(x){out.textContent="تعذّر الفتح"}}
+const d=el.querySelector(".mm-del")
+if(d)d.onclick=async()=>{if(!confirm("حذف "+r.file+"؟"))return
+try{await mmCall("DELETE","name="+encodeURIComponent(r.name))
+toast("حُذف")
+pageMaeyarMedia()}catch(x){out.textContent="تعذّر الحذف"}}
+const rec=el.querySelector(".mm-rec")
+if(rec){let mr=null,parts=[]
+rec.onclick=async()=>{if(mr&&mr.state==="recording"){mr.stop()
+return}if(!window.MediaRecorder||!navigator.mediaDevices){toast("المتصفح لا يدعم التسجيل")
+return}let st
+try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){toast("لم يُسمح بالميكروفون")
+return}parts=[]
+mr=new MediaRecorder(st)
+mr.ondataavailable=ev=>{if(ev.data.size)parts.push(ev.data)}
+mr.onstop=()=>{st.getTracks().forEach(t=>t.stop())
+rec.textContent="● سجّل"
+const blob=new Blob(parts,{type:mr.mimeType||"audio/webm"}),ext=/mp4/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm"
+const u=URL.createObjectURL(blob)
+out.innerHTML=`<audio controls src="${u}"></audio> <button class="btn btn-dawn btn-small" type="button">احفظ التسجيل</button>`
+out.querySelector("button").onclick=async()=>{out.textContent="يُرفع…"
+try{await up(r.name,blob,ext)
+toast("حُفظ")
+pageMaeyarMedia()}catch(x){out.textContent="تعذّر الرفع: "+x.message}}}
+mr.start()
+rec.textContent="■ أوقف التسجيل"
+out.textContent="يُسجَّل…"}}})}const AF={test:"maeyar_ss",track:"native",stage:"1-2",form:1,round:1}
+const AF_STEPS=[10,20,30,40,50,60,70,80,90,95]
+const AF_DIFF={e:"سهل",m:"متوسط",h:"صعب"}
+function afScene(t){const L=String(t||"").split("\n")
+let out="",tb=[]
+const flush=()=>{if(tb.length){out+=`<table class="af-tb">${tb.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table>`
+tb=[]}}
+L.forEach(l=>{if(/^\s*\|/.test(l))tb.push(l.split("|").slice(1,-1).map(c=>c.trim()))
+else{flush()
+if(l.trim())out+=`<p>${esc(l)}</p>`}})
+flush()
+return out}async function pageMaeyarAngoff(){setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}loading()
+const{data:ok}=await sb.rpc("angoff_am_judge")
+if(!ok){h('<div class="wrap loading">هذه الصفحة للجنة تحديد درجات القطع في «معيار حراء».</div>')
+return}const[{data:P,error},S]=await Promise.all([sb.rpc("angoff_panel",{p_test:AF.test,p_track:AF.track,p_stage:AF.stage,p_form:AF.form,p_round:AF.round}),isSuper()?sb.rpc("angoff_summary",{p_test:AF.test}):Promise.resolve({data:null})])
+const IT=P&&P.items||[],SS=AF.test==="maeyar_ss"
+const done=IT.filter(x=>x.meets!=null&&x.exceeds!=null).length
+const opt=(k,v,t)=>`<option value="${v}" ${String(AF[k])===String(v)?"selected":""}>${t}</option>`
+const elName=e=>SS?SS_DOM[e]||e:(AF.test==="darna"?"العنصر ":"المجال ")+e
+const cogName=c=>SS?SS_PROC[c]||c:c||""
+const SM=S&&S.data||null
+const sumHtml=!SM?"":`<details class="bp-card af-sum" open><summary><b>ملخص اللجنة · ${MM_TEST[AF.test]}</b></summary>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>المسار</th><th>الصفوف</th><th>النموذج</th><th>البنود</th><th>الجولة</th><th>أتمّوا / بدؤوا</th><th>ضمن المتوقع</th><th>فوق المتوقع</th><th>المعتمد</th><th></th></tr></thead><tbody>\n      ${(SM.forms||[]).map(f=>{const R=f.rounds||[],last=R[R.length-1]||{}
+const can=R.some(r=>r.done>=3)
+return`<tr><td>${f.track==="native"?"الناطقون":"غير الناطقين"}</td><td>${f.stage.replace("-","–")}</td><td>${f.form===1?"أ":"ب"}</td><td>${f.k}</td>\n        <td>${last.round||"—"}</td><td>${last.round?`${last.done} / ${last.started}`:"—"}</td>\n        <td>${last.meets!=null?`${last.meets}% <small class="muted">±${last.meets_sd??0}</small>`:"—"}</td><td>${last.exceeds!=null?`${last.exceeds}% <small class="muted">±${last.exceeds_sd??0}</small>`:"—"}</td>\n        <td>${f.cut?`<b>${f.cut.meets_pct}% · ${f.cut.exceeds_pct}%</b><br><small class="muted">${f.cut.judges} محكّمين · ج${f.cut.round}</small>`:"—"}</td>\n        <td>${can?`<button class="btn btn-ghost btn-small af-ap" data-f='${esc(JSON.stringify([f.track,f.stage,f.form]))}'>${f.cut?"أعد الاعتماد":"اعتمد"}</button>`:'<small class="muted">يلزم 3 محكّمين</small>'}</td></tr>`}).join("")}\n      </tbody></table></div>\n      <p class="muted small">النسبة = متوسط المحكّمين الذين أتمّوا كل بنود النموذج، و± انحرافهم المعياري؛ انحراف فوق 10 نقاط يستحق نقاشًا قبل الجولة الثانية. الاعتماد من أحدث جولة أتمّها 3 محكّمين فأكثر.</p>\n      <h4>المحكّمون</h4><p>${(SM.judges||[]).map(j=>`<span class="pill">${esc(j.name||"")} <button class="af-rm" type="button" data-id="${j.id}" aria-label="إزالة">×</button></span>`).join(" ")||'<span class="muted">فريق حراء وحده حتى الآن.</span>'}</p>\n      <div class="row-actions"><input type="email" id="afEmail" placeholder="بريد معلم في المنصة" dir="ltr"> <button class="btn btn-ghost btn-small" id="afAdd" type="button">أضف محكّمًا</button></div></details>`
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=${AF.test}">معيار حراء</a></div>\n      <h1>تحديد درجات القطع</h1><p>${error?errLine(error):`قيّمت ${done} من ${IT.length} بندًا في هذا النموذج${P&&P.cut?` · المعتمد: ${P.cut.meets_pct}% و${P.cut.exceeds_pct}%`:""}`}</p></div></section>\n      <section class="section"><div class="wrap">\n        <div class="mm-bar">\n          <select id="afTest">${Object.keys(MM_TEST).map(t=>opt("test",t,MM_TEST[t])).join("")}</select>\n          <select id="afTrack">${opt("track","native","الناطقون بالعربية")}${AF.test==="darna"?"":opt("track","non_native","غير الناطقين")}</select>\n          <select id="afStage">${["1-2","3-5","6-8","9-12"].map(s=>opt("stage",s,"الصفوف "+s.replace("-","–"))).join("")}</select>\n          <select id="afForm">${opt("form",1,"النموذج (أ)")}${opt("form",2,"النموذج (ب)")}</select>\n          <select id="afRound">${opt("round",1,"الجولة 1")}${opt("round",2,"الجولة 2")}</select>\n        </div>\n        ${sumHtml}\n        <div class="bp-card af-how"><b>كيف تقيّم؟</b>\n          <p>تخيّل طالبًا <b>على حدّ «ضمن المتوقع»</b>: أقلّ طالب في هذه المرحلة يتقن ما يُنتظر منه، لا المتوسط ولا المتفوّق. ثم طالبًا <b>على حدّ «فوق المتوقع»</b>: أقلّ طالب يتجاوز المتوقع بوضوح.</p>\n          <p>لكل بند: من كل 100 طالب من كلٍّ منهما، كم يجيب صحيحًا؟ قدّر من خبرتك بالطلاب، لا من صعوبة البند عليك. الثاني لا يقلّ عن الأول. يُحفظ تقديرك حين تختار الرقمين.</p>\n          ${AF.round===2?`<p>في الجولة الثانية ترى متوسط اللجنة في الجولة الأولى${P&&P.field_n?` ونسبة الصواب عند ${P.field_n} طالبًا في التجربة الميدانية`:"، ونسبة الصواب الميدانية حين يتوافر 30 طالبًا"}. عدّل تقديرك إن رأيت سببًا.</p>`:""}\n          <p class="muted small">البنود ومفاتيحها سرّية: لا تُنسخ ولا تُصوَّر ولا تُناقش خارج اللجنة.</p></div>\n        <div id="afList"></div></div></section>`)
+const ids={afTest:"test",afTrack:"track",afStage:"stage",afForm:"form",afRound:"round"}
+Object.keys(ids).forEach(id=>{document.getElementById(id).onchange=e=>{const k=ids[id]
+AF[k]=k==="form"||k==="round"?+e.target.value:e.target.value
+if(k==="test"&&AF.test==="darna")AF.track="native"
+pageMaeyarAngoff()}})
+document.querySelectorAll(".af-ap").forEach(b=>b.onclick=async()=>{const[tr,st,fm]=JSON.parse(b.dataset.f)
+const{data,error:e}=await sb.rpc("angoff_approve",{p_test:AF.test,p_track:tr,p_stage:st,p_form:fm})
+if(e){toast(/need_3/.test(e.message)?"يلزم 3 محكّمين أتمّوا النموذج":errLine(e))
+return}toast(`اعتُمد: ضمن المتوقع ${data.meets}% · فوق المتوقع ${data.exceeds}%`)
+pageMaeyarAngoff()})
+const add=document.getElementById("afAdd")
+if(add)add.onclick=async()=>{const em=document.getElementById("afEmail").value.trim()
+if(!em)return
+const{data,error:e}=await sb.rpc("angoff_judge_add",{p_email:em})
+if(e){toast(/no_such_staff/.test(e.message)?"لا يوجد معلم نشط بهذا البريد":errLine(e))
+return}toast("أُضيف "+(data.name||""))
+pageMaeyarAngoff()}
+document.querySelectorAll(".af-rm").forEach(b=>b.onclick=async()=>{await sb.rpc("angoff_judge_remove",{p_user:b.dataset.id})
+pageMaeyarAngoff()})
+const box=document.getElementById("afList")
+if(!IT.length){box.innerHTML='<div class="empty">لا بنود لهذا الاختيار.</div>'
+return}const L=AF.track==="non_native"?DARNA_LET_EN:DARNA_LET
+IT.forEach(x=>{const el=document.createElement("div")
+el.className="bp-card af-item"+(x.meets!=null&&x.exceeds!=null?" done":"")
+const cur={m:x.meets,e:x.exceeds}
+const tiers=(x.tiers||[]).map(t=>{const s=String(t.stem||"").replace(/^⟦ط2⟧\s*/,""),m=s.match(/^⟦([\s\S]*?)⟧\n?([\s\S]*)$/)
+return`${m?`<div class="af-scene">${afScene(m[1])}</div>`:""}<p class="af-stem">${esc(m?m[2]:s)}</p>\n          <ol class="af-opts">${(t.options||[]).map((o,i)=>`<li class="${o.id===t.key?"key":""}"><b>${L[i]}</b> ${esc(o.text)}${o.id===t.key?" ✓":""}</li>`).join("")}</ol>`}).join('<hr class="af-hr">')
+const chips=k=>AF_STEPS.map(v=>`<button type="button" class="af-c${cur[k]===v?" on":""}" data-k="${k}" data-v="${v}">${v}</button>`).join("")
+el.innerHTML=`<div class="bp-h"><b>البند ${x.pos}</b> <span class="pill">${esc(elName(x.element))}</span> ${x.cog?`<span class="pill">${esc(cogName(x.cog))}</span>`:""}\n          ${x.diff?`<span class="pill">الصعوبة المخطّطة: ${AF_DIFF[x.diff]||x.diff}</span>`:""} ${x.anchor?'<span class="pill">بند ربط</span>':""}</div>\n        ${tiers}\n        <div class="af-rate"><div><span>على حدّ <b>ضمن المتوقع</b>: كم من 100؟</span><div class="af-row">${chips("m")}</div></div>\n          <div><span>على حدّ <b>فوق المتوقع</b>: كم من 100؟</span><div class="af-row">${chips("e")}</div></div></div>\n        ${AF.round===2?`<p class="af-ref">${x.panel?`متوسط ${x.panel.n} محكّمين في الجولة 1: ضمن ${x.panel.meets} · فوق ${x.panel.exceeds}`:"لا تقديرات للجنة في الجولة 1"}${x.field?` · أجاب صحيحًا ${x.field.p}% من ${x.field.n} طالبًا في التجربة`:""}</p>`:""}\n        <span class="af-out muted small"></span>`
+box.appendChild(el)
+el.querySelectorAll(".af-c").forEach(b=>b.onclick=async()=>{cur[b.dataset.k]=+b.dataset.v
+el.querySelectorAll(`.af-c[data-k="${b.dataset.k}"]`).forEach(y=>y.classList.toggle("on",y===b))
+const out=el.querySelector(".af-out")
+if(cur.m==null||cur.e==null){out.textContent="اختر الرقم الثاني ليُحفظ."
+return}if(cur.m>cur.e){out.textContent="حدّ «فوق المتوقع» لا يقلّ عن حدّ «ضمن المتوقع»."
+return}const{error:e}=await sb.rpc("angoff_rate",{p_test:AF.test,p_track:AF.track,p_stage:AF.stage,p_form:AF.form,p_pos:x.pos,p_round:AF.round,p_meets:cur.m,p_exceeds:cur.e})
+if(e){out.textContent=errLine(e)
+return}out.textContent="✓ حُفظ"
+el.classList.add("done")
+const n=box.querySelectorAll(".af-item.done").length,p=document.querySelector(".bench-hero p")
+if(p)p.textContent=`قيّمت ${n} من ${IT.length} بندًا في هذا النموذج`})})}async function pageMaeyarRecite(){setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}loading()
@@ -32972,6 +33165,8 @@ if(p0==="darna-review"||p0==="darna-mark"||p0==="darna-moderation")return pageDa
 if(p0==="darna-analysis")return pageDarnaAnalysis(params)
 if(p0==="darna-report")return pageDarnaReport(params)
 if(p0==="maeyar-recite")return pageMaeyarRecite()
+if(p0==="maeyar-media")return pageMaeyarMedia()
+if(p0==="maeyar-angoff")return pageMaeyarAngoff()
 if(p0==="results")return pageResults(params)
 if(p0==="term-progress")return pageTermProgress(params)
 if(p0==="recitations")return pageRecitations(params)
