@@ -6748,6 +6748,54 @@ body.rd-imm .rd-book.rd-th-white{background:#F2F2F2}
 .ops-add input{min-width:240px}
 @media (min-width:700px){.mxp-grid,.mxp-steps{grid-template-columns:repeat(2,1fr)}.mxp-grid.mxp-grid3{grid-template-columns:repeat(3,1fr)}}
 
+.rd-book,.rd-wrap{--rk:#0F6E72;--rk-deep:#0B5458;--rk-soft:#E6F4F3;--rk-line:#7FC6C9}
+html[data-subj="islamic"] :is(.rd-book,.rd-wrap){--rk:#147355;--rk-deep:#0E573F;--rk-soft:#E4F5ED;--rk-line:#8FD0B5}
+html[data-subj="arabic"] :is(.rd-book,.rd-wrap){--rk:#70459E;--rk-deep:#55327A;--rk-soft:#F3ECFC;--rk-line:#C3A6E6}
+html[data-subj="social"] :is(.rd-book,.rd-wrap){--rk:#AC501F;--rk-deep:#853B15;--rk-soft:#FEF0E5;--rk-line:#EBB08F}
+html[data-subj="social"][data-track="nn"] :is(.rd-book,.rd-wrap){--rk:#235F95;--rk-deep:#194670;--rk-soft:#E6F2FE;--rk-line:#9CC3EA}
+html[data-subj="sanaa"] :is(.rd-book,.rd-wrap){--rk:#884F31;--rk-deep:#683A23;--rk-soft:#F8EEE5;--rk-line:#D3AB92}
+html[data-subj="quran"] :is(.rd-book,.rd-wrap){--rk:#08787A;--rk-deep:#065A5C;--rk-soft:#E1F6F7;--rk-line:#86D3D4}
+.rd-seg.done{background:var(--rk-line)}
+.rd-seg.now,.rd-seg:not(:disabled):hover{background:var(--rk)}
+.rd-seg:focus-visible{outline-color:var(--rk)}
+.rd-book .rd-n{color:var(--rk-deep)}
+.rd-book>.rd-nav .btn-primary,.rd-resume .btn-primary{background:var(--rk-deep);border-color:var(--rk-deep);color:#fff}
+.rd-book>.rd-nav .btn-primary:hover,.rd-resume .btn-primary:hover{background:var(--rk);border-color:var(--rk)}
+.rd-edge:hover{background:var(--rk)!important;border-color:var(--rk)!important;color:#fff!important}
+.rd-aa[aria-expanded="true"]{background:var(--rk);border-color:var(--rk)}
+.rd-set-g button[aria-pressed="true"]{border-color:var(--rk);box-shadow:0 0 0 2px var(--rk) inset;background:var(--rk-soft)}
+.rd-resume{background:var(--rk-soft);border-color:var(--rk-line);color:var(--rk-deep)}
+.rd-txt .rd-w.rd-on{background:var(--rk-soft);color:var(--rk-deep);box-shadow:0 0 0 3px var(--rk-soft),inset 0 -3px 0 var(--rk-line)}
+.rd-zoomable img:focus-visible{outline-color:var(--rk)}
+
+.rd-book>.rd-page::after{content:"";position:absolute;top:-3px;inset-inline-end:44px;width:20px;height:44px;background:var(--rk);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.9;pointer-events:none}
+.rd-book>.rd-page.rd-predict::after,.rd-book>.rd-page.rd-done::after{display:none}
+body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,color-mix(in srgb,var(--rk-soft) 55%,#EFE4CF) 100%)}
+@media (min-width:1100px){
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;grid-template-areas:"img ." "img txt" "img snd" "img .";column-gap:56px;align-items:start}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-art{grid-area:img;margin:0}
+  .rd-book .rd-page.rd-has-img>.rd-art{align-self:center}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-txt{grid-area:txt;align-self:auto}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-snd{grid-area:snd;align-self:start}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-pd-res{grid-column:2;grid-row:1;align-self:end;margin-bottom:12px}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-rec{grid-column:2;grid-row:4;align-self:start}
+  .rd-book .rd-page:is(.rd-has-img,.rd-has-art)>.rd-pn{grid-area:auto;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}
+  .rd-book .rd-page.rd-has-art>.rd-art{align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:280px;border-radius:18px;background:radial-gradient(circle at 50% 45%,#FFFFFF 0%,var(--rk-soft) 72%);border:1px solid color-mix(in srgb,var(--rk-line) 45%,transparent);font-size:clamp(6rem,9vw,10.5rem);line-height:1.1;letter-spacing:0;text-align:center}
+  .rd-book .rd-page.rd-has-art::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,rgba(120,90,50,0),rgba(120,90,50,.10) 38%,rgba(90,65,35,.24) 50%,rgba(120,90,50,.10) 62%,rgba(120,90,50,0))}
+  .rd-book.rd-th-night .rd-page.rd-has-art>.rd-art{background:radial-gradient(circle at 50% 45%,#2C3447 0%,#1F2636 72%);border-color:#344057}
+  .rd-book.rd-th-night .rd-page.rd-has-art::before{background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.18) 40%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.18) 60%,rgba(0,0,0,0))}
+}
+
+.rd-book .rd-snd-b{background:linear-gradient(135deg,var(--rk-deep),var(--rk));color:#fff}
+.rd-book .rd-snd-r{border-color:var(--rk-line);color:var(--rk-deep)}
+.rd-book .rd-snd-p i{background:linear-gradient(90deg,var(--rk-deep),var(--rk))}
+.rd-book .rd-snd-a input{accent-color:var(--rk)}
+@media (min-width:1100px){
+  .rd-book .rd-page.rd-has-art>.rd-art{font-size:clamp(8rem,12vw,13rem)}
+  .rd-book .rd-page.rd-has-art .rd-txt p{text-align:justify;text-align-last:start}
+}
+.rd-book .rd-snd.on .rd-snd-b{background:linear-gradient(135deg,var(--rk),var(--rk-deep));color:#fff}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -11158,7 +11206,7 @@ return on?`<b>${h}</b>`:h}).filter(Boolean).join(" ")}</p>`}).join("")}
 const pageHtml=()=>{if(i<pages.length){const p=pages[i]||{}
 return`${p.img?`<div class="rd-art rd-img rd-kb${i%4}" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span>${rdEnOf(R,w)}</div>`).join("")}</div>`}
 const draw=()=>{seen=Math.max(seen,i+1)
-box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span>${mode==="listen"?`<span class="rd-mode">🎧 ${T2("اِقْرَأْ لي","Read to me")}</span>`:mode==="self"?`<span class="rd-mode">📖 ${T2("أَقْرَأُ بِنَفْسي","I read myself")}</span>`:""}<span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span><button class="btn btn-ghost btn-small rd-fs" id="rdFs" type="button" aria-pressed="${rdImm.on()}" title="${T2("مِلْءُ الشّاشَةِ (F)","Full screen (F)")}"><span class="rd-fs-on">⛶ ${T2("مِلْءُ الشّاشَةِ","Full screen")}</span><span class="rd-fs-off">✕ ${T2("خُروجٌ مِنْ مِلْءِ الشّاشَةِ","Exit full screen")}</span></button><button class="btn btn-ghost btn-small rd-aa" id="rdAa" type="button" aria-expanded="false" title="${T2("إِعْداداتُ الْقِراءَةِ","Reading settings")}">Aa</button></div>${i===0&&resumeAt>0?`<div class="rd-resume"><span>📖 ${T2("وَصَلْتَ في الْمَرَّةِ الْماضِيَةِ إِلى الصَّفْحَةِ","Last time you reached page")} <b>${resumeAt+1}</b></span><button type="button" class="btn btn-primary btn-small" id="rdResume">${T2("أَكْمِلْ مِنْ هُناكَ","Continue there")} ←</button><button type="button" class="btn btn-ghost btn-small" id="rdResumeNo">${T2("مِنَ الْبِدايَةِ","From the start")}</button></div>`:""}\n        <div class="rd-segs" role="group" aria-label="${T2("صَفَحاتُ الْكِتابِ","Book pages")}">${Array.from({length:all},(_,k)=>`<button type="button" class="rd-seg${k<i?" done":k===i?" now":""}" data-go="${k}" ${k===i||k>=seen?"disabled":""} aria-label="${T2("الصَّفْحَةُ","Page")} ${k+1}"${k===i?' aria-current="page"':""}></button>`).join("")}</div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":""}${dir?" rd-turn-"+dir:""}" dir="rtl">${pr&&guess!=null&&i===pr.at-1?`<div class="rd-pd-res ${guess===pr.a?"ok":""}">${T2("تَوَقَّعْتَ","You guessed")}: «${esc(pr.o[guess])}» — ${guess===pr.a?T2("أَحْسَنْتَ، تَوَقُّعُكَ صَحيحٌ!","well done, you were right!"):T2("اِقْرَأْ لِتَعْرِفَ ماذا حَدَثَ!","read to find out what happened!")}</div>`:""}${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div>${mode==="self"&&i<pages.length?`<div class="rd-rec" id="rdRec"></div>`:""}<div class="rd-pn">${i+1}</div><button type="button" class="rd-edge rd-edge-prev" data-edge="prev" ${i===0?"hidden":""} aria-label="${T2("السّابِقَةُ","Back")}">→</button><button type="button" class="rd-edge rd-edge-next" data-edge="next" aria-label="${i<all-1?T2("التّالِيَةُ","Next"):T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}">←</button></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
+box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span>${mode==="listen"?`<span class="rd-mode">🎧 ${T2("اِقْرَأْ لي","Read to me")}</span>`:mode==="self"?`<span class="rd-mode">📖 ${T2("أَقْرَأُ بِنَفْسي","I read myself")}</span>`:""}<span class="rd-n"><bdi dir="ltr">${i+1} / ${all}</bdi></span><button class="btn btn-ghost btn-small rd-fs" id="rdFs" type="button" aria-pressed="${rdImm.on()}" title="${T2("مِلْءُ الشّاشَةِ (F)","Full screen (F)")}"><span class="rd-fs-on">⛶ ${T2("مِلْءُ الشّاشَةِ","Full screen")}</span><span class="rd-fs-off">✕ ${T2("خُروجٌ مِنْ مِلْءِ الشّاشَةِ","Exit full screen")}</span></button><button class="btn btn-ghost btn-small rd-aa" id="rdAa" type="button" aria-expanded="false" title="${T2("إِعْداداتُ الْقِراءَةِ","Reading settings")}">Aa</button></div>${i===0&&resumeAt>0?`<div class="rd-resume"><span>📖 ${T2("وَصَلْتَ في الْمَرَّةِ الْماضِيَةِ إِلى الصَّفْحَةِ","Last time you reached page")} <b>${resumeAt+1}</b></span><button type="button" class="btn btn-primary btn-small" id="rdResume">${T2("أَكْمِلْ مِنْ هُناكَ","Continue there")} ←</button><button type="button" class="btn btn-ghost btn-small" id="rdResumeNo">${T2("مِنَ الْبِدايَةِ","From the start")}</button></div>`:""}\n        <div class="rd-segs" role="group" aria-label="${T2("صَفَحاتُ الْكِتابِ","Book pages")}">${Array.from({length:all},(_,k)=>`<button type="button" class="rd-seg${k<i?" done":k===i?" now":""}" data-go="${k}" ${k===i||k>=seen?"disabled":""} aria-label="${T2("الصَّفْحَةُ","Page")} ${k+1}"${k===i?' aria-current="page"':""}></button>`).join("")}</div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":i<pages.length&&(pages[i]||{}).art?" rd-has-art":""}${dir?" rd-turn-"+dir:""}" dir="rtl">${pr&&guess!=null&&i===pr.at-1?`<div class="rd-pd-res ${guess===pr.a?"ok":""}">${T2("تَوَقَّعْتَ","You guessed")}: «${esc(pr.o[guess])}» — ${guess===pr.a?T2("أَحْسَنْتَ، تَوَقُّعُكَ صَحيحٌ!","well done, you were right!"):T2("اِقْرَأْ لِتَعْرِفَ ماذا حَدَثَ!","read to find out what happened!")}</div>`:""}${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div>${mode==="self"&&i<pages.length?`<div class="rd-rec" id="rdRec"></div>`:""}<div class="rd-pn">${i+1}</div><button type="button" class="rd-edge rd-edge-prev" data-edge="prev" ${i===0?"hidden":""} aria-label="${T2("السّابِقَةُ","Back")}">→</button><button type="button" class="rd-edge rd-edge-next" data-edge="next" aria-label="${i<all-1?T2("التّالِيَةُ","Next"):T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}">←</button></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>→ ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ←</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
 {const bk=box.querySelector(".rd-book")
 rdPrefsApply(bk)
 rdFit(bk)
@@ -18807,6 +18855,8 @@ if(!R&&await moeOnly()){h(`<section class="wrap"><div class="empty"><strong>${MO
 return}if(!R){h(`<section class="wrap"><div class="empty"><strong>هذا الكتاب غير متاح لك.</strong> <a href="#/maktaba?t=${trk}">عد إلى مكتبة حراء</a></div></section>`)
 return}thmFonts()
 const lx=lxOn()&&from,subjK=SUBJECT_BY_ID[u.subject_id]||"islamic"
+state.pageSubject=subjK
+setTheme()
 const libHref=lx?`#/maktaba?by=curriculum&subject=${subjK}&g=${u.year_group||""}&tr=${trk}`:`#/maktaba?t=${trk}`
 let ret=null
 try{ret=JSON.parse(sessionStorage.getItem("hira-lx-ret")||"null")}catch(e){}const backHref=`#/lesson/${encodeURIComponent(l.code)}${ret&&ret.code===l.code&&ret.k?"?tab="+encodeURIComponent(ret.k):""}`
