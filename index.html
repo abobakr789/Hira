@@ -6868,6 +6868,16 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 .rd-sb-n textarea{flex:1;font:inherit;font-size:.95rem;border-radius:9px;border:0;padding:6px 8px;resize:vertical;min-height:44px;color:#102A4C}
 @media (max-width:600px){.rd-book .rd-top .rd-left{order:6;flex-basis:100%}}
 
+.rd-tn{margin:12px 0;border:1px solid #E6DCC8;border-radius:14px;background:#FFFDF7;padding:10px 14px}
+.rd-tn summary{cursor:pointer;font-weight:800}
+.rd-tn-s{padding:8px 0;border-top:1px dashed #E6DCC8}
+.rd-tn-s:first-of-type{border-top:0}
+.rd-tn-s>b{display:block;margin-bottom:4px}
+.rd-tn-i{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:4px 0;padding:4px 10px;border-radius:10px}
+.rd-tn-i.rd-hl-y{background:#FFF6CC}.rd-tn-i.rd-hl-g{background:#E3F7E8}.rd-tn-i.rd-hl-p{background:#FBE6F2}
+.rd-tn-i q{font-family:var(--rd-text,serif);font-size:1.1rem;quotes:"«" "»"}
+.rd-tn-i small{color:#8A8172;font-weight:700}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -12076,10 +12086,18 @@ h.k++
 h.n+=x.n||1})
 const hard=Object.values(HW).sort((a,b)=>b.k-a.k||b.n-a.n).slice(0,3)
 const M={};(rr||[]).forEach(r=>{M[r.student_id]=r})
+let NT=[]
+if(S.length){try{const{data:nd}=await sb.rpc("reader_class_notes",{p_lesson:l.id,p_students:S.map(s=>s.id)})
+NT=nd||[]}catch(e){}}const ptok=k=>String(((R.pages||[])[k]||{}).t||"").replace(/\\n/g,"\n").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>x.replace(/\s+/g," ")).split(/[ \t\r\n]+/).map(w=>w.replace(/\*\*/g,"")).filter(Boolean)
+const nName={}
+S.forEach(s=>{nName[s.id]=s.name})
+const notesHtml=NT.length?`<details class="rd-tn" open><summary>📝 ${T2("تظليلات الطلاب وملاحظاتهم","Students' highlights and notes")} <small>(<bdi dir="ltr">${NT.length}</bdi> ${T2("طالب","students")})</small></summary>${NT.map(x=>`<div class="rd-tn-s"><b>${esc(nName[x.student_id]||"—")}</b>${(Array.isArray(x.notes)?x.notes:[]).slice().sort((a,b)=>a.p-b.p||a.a-b.a).map(n=>{const tk=ptok(n.p)
+const q=tk.slice(Math.max(0,n.a),Math.min(tk.length,(n.b||n.a)+1)).join(" ").replace(/\u00A0/g," ")
+return`<div class="rd-tn-i rd-hl-${["y","g","p"].includes(n.c)?n.c:"y"}"><small>${T2("ص","p.")} <bdi dir="ltr">${(n.p||0)+1}</bdi></small><q>${esc(q||"…")}</q>${n.n?`<span>📝 ${esc(n.n)}</span>`:""}</div>`}).join("")}</div>`).join("")}</details>`:""
 const fin=S.filter(s=>M[s.id]&&M[s.id].finished_at),qd=S.filter(s=>M[s.id]&&M[s.id].quiz_at)
 const avg=qd.length?Math.round(qd.reduce((a,s)=>a+M[s.id].score/(M[s.id].max_score||5),0)*100/qd.length):null
 const mm=s=>s>=60?Math.floor(s/60)+T2(" د ","m ")+s%60+T2(" ث","s"):s+T2(" ث","s")
-rep.innerHTML=`<div class="lp-t"><h3>📊 ${T2("تقرير القراءة","Reading report")}</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${fin.length}/${S.length}</bdi></b><small>${T2("أنهوا الكتاب","finished the book")}</small></div><div><b><bdi dir="ltr">${qd.length}/${S.length}</bdi></b><small>${T2("أجابوا عن الأسئلة","answered the questions")}</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>${T2("متوسط الفهم","Average understanding")}</small></div></div>\n          ${hard.length?`<div class="rd-hard" dir="${en?"ltr":"rtl"}"><b>🔍 ${T2("أكثر الكلمات التي سأل الطلاب عن معناها","Words students tapped most for meaning")}</b>${hard.map(h=>`<span class="rd-hw"><bdi dir="rtl">${esc(h.w)}</bdi> <small><bdi dir="ltr">${h.k}</bdi> ${T2(h.k===1?"طالب":h.k===2?"طالبان":h.k<=10?"طلاب":"طالبًا",h.k===1?"student":"students")}</small></span>`).join("")}<small class="muted">${T2("راجِعْها مع الفصل قبل الأسئلة.","Go over them with the class before the questions.")}</small></div>`:""}\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>${T2("الطالب","Student")}</th><th>${T2("القراءة","Reading")}</th><th>${T2("الوقت","Time")}</th><th>${T2("الأسئلة","Questions")}</th><th>${T2("ملاحظة","Note")}</th><th>🎙️ ${T2("قراءته","Reading aloud")}</th></tr></thead><tbody>\n          ${S.map(s=>{const r=M[s.id]
+rep.innerHTML=`<div class="lp-t"><h3>📊 ${T2("تقرير القراءة","Reading report")}</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${fin.length}/${S.length}</bdi></b><small>${T2("أنهوا الكتاب","finished the book")}</small></div><div><b><bdi dir="ltr">${qd.length}/${S.length}</bdi></b><small>${T2("أجابوا عن الأسئلة","answered the questions")}</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>${T2("متوسط الفهم","Average understanding")}</small></div></div>\n          ${hard.length?`<div class="rd-hard" dir="${en?"ltr":"rtl"}"><b>🔍 ${T2("أكثر الكلمات التي سأل الطلاب عن معناها","Words students tapped most for meaning")}</b>${hard.map(h=>`<span class="rd-hw"><bdi dir="rtl">${esc(h.w)}</bdi> <small><bdi dir="ltr">${h.k}</bdi> ${T2(h.k===1?"طالب":h.k===2?"طالبان":h.k<=10?"طلاب":"طالبًا",h.k===1?"student":"students")}</small></span>`).join("")}<small class="muted">${T2("راجِعْها مع الفصل قبل الأسئلة.","Go over them with the class before the questions.")}</small></div>`:""}\n          ${notesHtml}\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>${T2("الطالب","Student")}</th><th>${T2("القراءة","Reading")}</th><th>${T2("الوقت","Time")}</th><th>${T2("الأسئلة","Questions")}</th><th>${T2("ملاحظة","Note")}</th><th>🎙️ ${T2("قراءته","Reading aloud")}</th></tr></thead><tbody>\n          ${S.map(s=>{const r=M[s.id]
 const fast=r&&r.finished_at&&r.seconds<(R.min_seconds||60)
 const g=r&&r.quiz_at?r.score/(r.max_score||5)>=.8?"🟢":r.score/(r.max_score||5)>=.6?"🟡":"🔴":""
 return`<tr><td>${esc(s.name)}</td><td>${!r?"—":r.finished_at?"✅ "+T2("أنهاه","Finished"):`📖 <bdi dir="ltr">${r.pages_seen}/${r.total_pages||total}</bdi>`}</td><td>${r&&r.seconds?mm(r.seconds):"—"}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${fast?`⚡ ${T2("قراءة سريعة: اطلب منه إعادتها","Fast read: ask for a re-read")}`:!r?T2("لم يبدأ","Not started"):""}</td><td>${(REC[s.id]||[]).length?(REC[s.id]||[]).map(x=>`<button class="rd-rb-p" data-path="${esc(x.path)}" title="${T2("الصفحة","Page")} ${x.page}">▶️ ${x.page}</button>`).join(""):"—"}</td></tr>`}).join("")||`<tr><td colspan="5">${T2("لا يوجد طلاب في هذا الفصل","No students in this class")}</td></tr>`}\n          </tbody></table></div></div>`
