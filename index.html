@@ -8309,6 +8309,7 @@ html.v2 .v2-sc[data-subj="social"] { --v2-sc: #AC501F; } html.v2 .v2-sc[data-sub
         <a href="#/eca" data-nav="eca" class="eca-link">الأنشطة اللاصفية</a>
         <a href="#/term-tests" data-nav="bench" class="bench-link">الاختبارات التشخيصية والبعدية</a>
         <a href="#/maeyar" data-nav="maeyar" class="maeyar-link">الاختبارات المعيارية الخارجية</a>
+        <a href="#/maeyar-ops" data-nav="maeyar-ops" class="maeyar-ops-link" hidden>تشغيل معيار حراء</a>
         <a href="#/pricing" data-nav="pricing" class="pricing-link">الباقات</a>
         <a href="#/about" data-nav="about" class="about-link">من نحن</a>
         <a href="#/tools" data-nav="tools">أدوات حراء</a>
@@ -15193,6 +15194,7 @@ if(q(".eca-link"))q(".eca-link").hidden=false
 if(q(".about-link"))q(".about-link").hidden=!!state.session
 if(q(".bench-link"))q(".bench-link").hidden=learner
 if(q(".maeyar-link"))q(".maeyar-link").hidden=learner
+if(q(".maeyar-ops-link"))q(".maeyar-ops-link").hidden=!isSuper()
 const pl=document.querySelector(".pricing-link")
 if(pl)pl.hidden=!!(state.session&&(isStaff()&&!state.teacherSchool||isSuper()))
 setTimeout(()=>{navLayout()
@@ -28595,7 +28597,7 @@ function rdOn(){try{const h=location.hash
 if(/[?&]rd=1/.test(h))localStorage.setItem("hira-rd","1")
 if(/[?&]rd=0/.test(h))localStorage.setItem("hira-rd","0")
 const v=localStorage.getItem("hira-rd")
-return v==="1"||RD_DEFAULT&&v!=="0"}catch(e){return RD_DEFAULT}}const RD_MORE={student:[["تعلّم أكثر","Learn more",["grades","enrich","maarij"]],["ألعاب وتحدّيات","Games & challenges",["dive","cup","live","comps","ach"]],["أحفظ وأتعبّد","Memorise & worship",["memo","wasabiqu"]],["الأنشطة","Activities",["eca"]]],parent:[["مع ابني","With my child",["ach","memo","wasabiqu"]],["الأنشطة","Activities",["live","enrich","comps","eca","maarij"]]],teacher:[["التدريس والتقييم","Teach & assess",["live","tests","bench","maeyar"]],["المتابعة","Follow up",["arl","ach","divereport"]],["الإثراء والأنشطة","Enrichment & activities",["enrich","cup","comps","eca","maarij","wasabiqu"]]],visitor:[["في حراء","Inside Hiraa",["enrich","maarij"]],["المدارس والتقييم","Schools & assessment",["schools","maeyar","tools"]],["عن حراء","About Hiraa",["about","pricing"]]],super:[["التعلّم","Learning",["enrich","maarij","arl","memo","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","cup","comps","wasabiqu","ach","eca"]],["الاختبارات","Tests",["bench","maeyar","tests","prep"]]],admin:[["التعلّم","Learning",["enrich","maarij","arl","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","cup","comps","wasabiqu","ach","eca"]],["الاختبارات","Tests",["bench","maeyar","tests"]]]}
+return v==="1"||RD_DEFAULT&&v!=="0"}catch(e){return RD_DEFAULT}}const RD_MORE={student:[["تعلّم أكثر","Learn more",["grades","enrich","maarij"]],["ألعاب وتحدّيات","Games & challenges",["dive","cup","live","comps","ach"]],["أحفظ وأتعبّد","Memorise & worship",["memo","wasabiqu"]],["الأنشطة","Activities",["eca"]]],parent:[["مع ابني","With my child",["ach","memo","wasabiqu"]],["الأنشطة","Activities",["live","enrich","comps","eca","maarij"]]],teacher:[["التدريس والتقييم","Teach & assess",["live","tests","bench","maeyar"]],["المتابعة","Follow up",["arl","ach","divereport"]],["الإثراء والأنشطة","Enrichment & activities",["enrich","cup","comps","eca","maarij","wasabiqu"]]],visitor:[["في حراء","Inside Hiraa",["enrich","maarij"]],["المدارس والتقييم","Schools & assessment",["schools","maeyar","tools"]],["عن حراء","About Hiraa",["about","pricing"]]],super:[["التعلّم","Learning",["enrich","maarij","arl","memo","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","cup","comps","wasabiqu","ach","eca"]],["الاختبارات","Tests",["bench","maeyar","maeyar-ops","tests","prep"]]],admin:[["التعلّم","Learning",["enrich","maarij","arl","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","cup","comps","wasabiqu","ach","eca"]],["الاختبارات","Tests",["bench","maeyar","tests"]]]}
 function rdGroupMore(role,menu){document.documentElement.classList.toggle("rd",rdOn())
 menu.querySelectorAll(".nm-h").forEach(x=>x.remove())
 menu.querySelectorAll(".rd-hide").forEach(x=>x.classList.remove("rd-hide"))
