@@ -6518,6 +6518,12 @@ body.dn-on #pgBack{display:none}
 .rep-link:hover { color: var(--ink); }
 @media print { .rep-foot { display: none; } }
 
+.ky-pic[data-e]{min-height:76px;display:grid;place-items:center}
+.ky-pic img.kid-dr{width:76px;height:76px;object-fit:contain;display:block}
+.ky-pic .ky-line svg{width:52px;height:52px;color:#0E5C5C;stroke-width:1.75}
+.ky-fic img.kid-dr{object-fit:contain}
+.ky-pic .ky-line .sm-pic, .ky-pic .ky-line .sm-pic svg{width:56px;height:56px;display:block}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -7623,7 +7629,7 @@ html.v2.v2-lesson .sm-learn .sm-pt { background: #fff !important; border: 1px so
 html.v2.v2-lesson .sm-h { font-size: 1.25rem !important; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 html.v2 .v2-wtn { display: flex; align-items: center; gap: 14px; margin: 18px 0 4px; padding: 14px 16px; border-radius: 8px; border: 1px solid #CFE8DA; background: #F2FAF6; width: 100%; text-align: start; cursor: pointer; font: inherit; color: inherit; }
 html.v2 .v2-wtn:hover, html.v2 .v2-wtn:focus-visible { border-color: var(--v2-chk); outline: none; }
-html.v2 .v2-wtn .v2-flag { flex: none; width: 34px; height: 22px; border-radius: 3px; overflow: hidden; display: grid; grid-template-columns: 9px 1fr; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+html.v2 .v2-wtn .v2-flag { direction: ltr; flex: none; width: 34px; height: 22px; border-radius: 3px; overflow: hidden; display: grid; grid-template-columns: 9px 1fr; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
 html.v2 .v2-wtn .v2-flag i:first-child { background: #EF3340; }
 html.v2 .v2-wtn .v2-flag i:last-child { background: linear-gradient(#009639 0 33.3%, #fff 33.3% 66.6%, #000 66.6%); }
 html.v2 .v2-wtn b { display: block; color: var(--v2-chk); font-size: 1rem; }
@@ -10287,14 +10293,29 @@ kidStoryIndex().then(j=>Object.assign(KS_IX,j||{}))
 const KIDPIC={}
 const kidPicP=fetch("art/kidpic/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>Object.assign(KIDPIC,j||{})).catch(()=>{})
 const artUrl=p=>new URL(p,location.href.split("#")[0]).href
-const kidPic=e=>KIDPIC[e]?`<img class="kid-dr" src="${artUrl("art/kidpic/"+KIDPIC[e])}" alt="">`:e
+const HICPIC={}
+const hicPicP=fetch("art/icon-registry.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{const pp=j&&j.pictures||{}
+Object.keys(pp).forEach(k=>{HICPIC[k.replace(/\uFE0F/g,"")]=pp[k]})}).catch(()=>{})
+const hicSrc=e=>{const f=HICPIC[String(e||"").replace(/\uFE0F/g,"")]
+return f?artUrl("art/"+f+(/\.\w+$/.test(f)?"":".webp")):""}
+const kidPic=e=>{const h=hicSrc(e)
+if(h)return`<img class="kid-dr" src="${h}" alt="">`
+return KIDPIC[e]?`<img class="kid-dr" src="${artUrl("art/kidpic/"+KIDPIC[e])}" alt="">`:e}
+const kidScenePic=e=>{const k=String(e||"").replace(/\uFE0F/g,"")
+if(hicSrc(k))return kidPic(k)
+const kp=KIDPIC[e]||KIDPIC[k]||KIDPIC[k+"️"]
+if(kp)return`<img class="kid-dr" src="${artUrl("art/kidpic/"+kp)}" alt="">`
+const ln=window.__hicLine&&window.__hicLine(k)
+return`<span class="ky-line">${ln||hiP("learn")}</span>`}
 function summaryYoung(c,l,en,t,id,ev,speak){const sc=(l.success_criteria||[]).slice().sort((x,y)=>x.sort_order-y.sort_order).slice(0,3).map(x=>en?x.statement_en||x.statement_ar:x.statement_ar)
 const key="hira-stars-"+l.id
 let got=[]
 try{got=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}const isSurah=/سورة/.test(l.title_ar||"")
-const html=`<div class="sm-card kid-sm" id="${id}" dir="${en?"ltr":"rtl"}">\n      <div class="sm-top">${smBuddy(l,c,1)}<p class="sm-hook">${esc(c.hook)}</p></div>\n      ${c.scene?`<div class="sm-scene"><b>${smIc("chat")} ${t("لنفكّر معًا","Let's think together")}</b><p>${esc(c.scene)}</p></div>`:""}\n      <div class="sm-idea">${hiP("idea")}<b>${t("فكرة الدرس","The big idea")}</b><p>${esc(c.idea)}</p></div>\n      <h3 class="sm-h">${hiP("learn")}${t("قصتي بالصور","My picture story")}</h3>\n      <div class="ky-story" data-yg="${l.units&&l.units.year_group||""}">${(c.learn||[]).map(([e,x],i)=>`<div class="ky-sc"><span class="ky-n">${i+1}</span><span class="ky-pic">${smIcon(e,x)}</span><p>${esc(x)}</p></div>`).join("")}</div>\n      ${ev&&ev.surah?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(String(ev.text).replace(/\s*كامل[ةً]*\s*$/,""))}</p><a class="btn btn-small sm-ev-go" href="#/mushaf?k=${ev.surah}:1">📖 ${t("اقرأها في المصحف","Read it in the Mushaf")}</a></div>`:ev?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(ev.text)}</p>${en&&ev.en?`<p class="sm-ev-en">${esc(ev.en)}</p>`:""}${ev.src?`<small>${esc(ev.src)}</small>`:""}</div>`:""}\n      ${(c.words||[]).length?`<h3 class="sm-h">${hiP("words")}${t("بطاقات الكلمات: اضغط لترى المعنى","Word cards: tap to see the meaning")}</h3><div class="ky-cards">${c.words.map(([w,m])=>`<button type="button" class="ky-flip"><span class="f"><i class="ky-fic" data-w="${esc(w)}" data-m="${esc(m)}">${kidWordIc(w,m)}</i>${esc(w)}</span><span class="b">${esc(m)}</span></button>`).join("")}</div>`:""}\n      ${sc.length?`<h3 class="sm-h">${hiP("progress")}${t("نجومي: لوّن النجمة عندما تستطيع","My stars: colour a star when you can")}</h3><div class="ky-stars">${sc.map((x,i)=>`<button type="button" class="ky-star ${got.includes(i)?"on":""}" data-i="${i}"><span class="ky-st">${smIc("star")}</span><p>${t("أستطيع أن ","I can ")}${esc(en?x.charAt(0).toLowerCase()+x.slice(1):x)}</p></button>`).join("")}</div>`:""}\n      <h3 class="sm-h">${hiP("apply")}${t("أطبّق","I will")}</h3>\n      <div class="sm-do">${(c.do||[]).map(x=>`<label class="sm-chk"><input type="checkbox"> <span>${esc(x)}</span></label>`).join("")}</div>\n      ${(c.quiz||[]).length?`<h3 class="sm-h">${hiP("verify")}${t("هل فهمت؟","Did you get it?")}</h3><div class="sm-quiz">${c.quiz.map(([q,a2])=>`<div class="sm-q" data-a="${a2?1:0}"><p>${esc(q)}</p>\n        <button type="button" data-v="1">✓ ${t("صح","True")}</button><button type="button" data-v="0">✗ ${t("خطأ","False")}</button><span class="sm-fb"></span></div>`).join("")}</div>`:""}\n      <div class="ky-home">${smIc("home")} <b>${t("مع أسرتي","With my family")}:</b> ${isSurah?t("أسمّع السورة لأحد والديّ، وأحكي له قصتها.","I recite the surah to a parent and tell its story."):t("أحكي لأسرتي ما تعلّمته، ونطبّقه معًا اليوم.","I tell my family what I learned and we do it together today.")}</div>\n      <div class="sm-badge" hidden>${smIc("medal")} ${esc(c.badge||t("أحسنت!","Well done!"))}</div>\n    </div>`
+const html=`<div class="sm-card kid-sm" id="${id}" dir="${en?"ltr":"rtl"}">\n      <div class="sm-top">${smBuddy(l,c,1)}<p class="sm-hook">${esc(c.hook)}</p></div>\n      ${c.scene?`<div class="sm-scene"><b>${smIc("chat")} ${t("لنفكّر معًا","Let's think together")}</b><p>${esc(c.scene)}</p></div>`:""}\n      <div class="sm-idea">${hiP("idea")}<b>${t("فكرة الدرس","The big idea")}</b><p>${esc(c.idea)}</p></div>\n      <h3 class="sm-h">${hiP("learn")}${t("قصتي بالصور","My picture story")}</h3>\n      <div class="ky-story" data-yg="${l.units&&l.units.year_group||""}">${(c.learn||[]).map(([e,x],i)=>`<div class="ky-sc"><span class="ky-n">${i+1}</span><span class="ky-pic" data-e="${esc(smIcon(e,x))}">${kidScenePic(smIcon(e,x))}</span><p>${esc(x)}</p></div>`).join("")}</div>\n      ${ev&&ev.surah?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(String(ev.text).replace(/\s*كامل[ةً]*\s*$/,""))}</p><a class="btn btn-small sm-ev-go" href="#/mushaf?k=${ev.surah}:1">📖 ${t("اقرأها في المصحف","Read it in the Mushaf")}</a></div>`:ev?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(ev.text)}</p>${en&&ev.en?`<p class="sm-ev-en">${esc(ev.en)}</p>`:""}${ev.src?`<small>${esc(ev.src)}</small>`:""}</div>`:""}\n      ${(c.words||[]).length?`<h3 class="sm-h">${hiP("words")}${t("بطاقات الكلمات: اضغط لترى المعنى","Word cards: tap to see the meaning")}</h3><div class="ky-cards">${c.words.map(([w,m])=>`<button type="button" class="ky-flip"><span class="f"><i class="ky-fic" data-w="${esc(w)}" data-m="${esc(m)}">${kidWordIc(w,m)}</i>${esc(w)}</span><span class="b">${esc(m)}</span></button>`).join("")}</div>`:""}\n      ${sc.length?`<h3 class="sm-h">${hiP("progress")}${t("نجومي: لوّن النجمة عندما تستطيع","My stars: colour a star when you can")}</h3><div class="ky-stars">${sc.map((x,i)=>`<button type="button" class="ky-star ${got.includes(i)?"on":""}" data-i="${i}"><span class="ky-st">${smIc("star")}</span><p>${t("أستطيع أن ","I can ")}${esc(en?x.charAt(0).toLowerCase()+x.slice(1):x)}</p></button>`).join("")}</div>`:""}\n      <h3 class="sm-h">${hiP("apply")}${t("أطبّق","I will")}</h3>\n      <div class="sm-do">${(c.do||[]).map(x=>`<label class="sm-chk"><input type="checkbox"> <span>${esc(x)}</span></label>`).join("")}</div>\n      ${(c.quiz||[]).length?`<h3 class="sm-h">${hiP("verify")}${t("هل فهمت؟","Did you get it?")}</h3><div class="sm-quiz">${c.quiz.map(([q,a2])=>`<div class="sm-q" data-a="${a2?1:0}"><p>${esc(q)}</p>\n        <button type="button" data-v="1">✓ ${t("صح","True")}</button><button type="button" data-v="0">✗ ${t("خطأ","False")}</button><span class="sm-fb"></span></div>`).join("")}</div>`:""}\n      <div class="ky-home">${smIc("home")} <b>${t("مع أسرتي","With my family")}:</b> ${isSurah?t("أسمّع السورة لأحد والديّ، وأحكي له قصتها.","I recite the surah to a parent and tell its story."):t("أحكي لأسرتي ما تعلّمته، ونطبّقه معًا اليوم.","I tell my family what I learned and we do it together today.")}</div>\n      <div class="sm-badge" hidden>${smIc("medal")} ${esc(c.badge||t("أحسنت!","Well done!"))}</div>\n    </div>`
 setTimeout(()=>{const root=document.getElementById(id)
 if(!root)return
+const kyFill=()=>(document.getElementById(id)||root).querySelectorAll(".ky-story .ky-pic[data-e]").forEach(p=>{if(!p.classList.contains("ky-img"))p.innerHTML=kidScenePic(p.dataset.e)})
+Promise.all([hicPicP,kidPicP]).then(kyFill)
 if(l&&l.code)kidStoryIndex().then(ix=>{const tp=ix[l.code]
 if(!tp)return
 root.querySelectorAll(".ky-story .ky-pic").forEach((p,i)=>{p.classList.add("ky-img")
@@ -10307,7 +10328,7 @@ u.lang=en?"en-GB":"ar-SA"
 u.rate=.85
 speechSynthesis.speak(u)}
 root.querySelectorAll(".ky-flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"))
-kidPicP.then(()=>root.querySelectorAll(".ky-fic[data-w]").forEach(x=>{x.innerHTML=kidWordIc(x.dataset.w,x.dataset.m)}))
+Promise.all([kidPicP,hicPicP]).then(()=>root.querySelectorAll(".ky-fic[data-w]").forEach(x=>{x.innerHTML=kidWordIc(x.dataset.w,x.dataset.m)}))
 root.querySelectorAll(".ky-star").forEach(b=>b.onclick=()=>{const i=+b.dataset.i
 got=got.includes(i)?got.filter(x=>x!==i):got.concat(i)
 try{localStorage.setItem(key,JSON.stringify(got))}catch(e){}b.classList.toggle("on")
@@ -24515,7 +24536,7 @@ const kidLetter=w=>{const x=String(w||"").replace(/[\u064B-\u0652\u0670\u0640]/g
 const c=(x.match(/[\u0621-\u064Aa-zA-Z]/)||[""])[0]
 return c?`<span class="kid-letter">${/[a-z]/.test(c)?c.toUpperCase():c}</span>`:""}
 const kidWordIc=(w,m)=>{const e=kidFind(w)||kidFind(m)
-return e&&KIDPIC[e]?kidPic(e):kidLetter(w)}
+return e&&(KIDPIC[e]||hicSrc(e))?kidPic(e):kidLetter(w)}
 const kidShort=(t,n)=>{const w=String(t||"").replace(/\s+/g," ").trim().split(" ")
 return w.length>n?w.slice(0,n).join(" ")+"…":w.join(" ")}
 function tdBuildYoung(ctx,part){const{l,sm,prev,ev,en}=ctx,T=(a,b)=>tdT(en,a,b)
@@ -33393,6 +33414,8 @@ else r.addedNodes.forEach(n=>pend.add(n))})
 if(!q&&pend.size){q=true
 requestAnimationFrame(flush)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})
 walk(document.body)
+window.__hicLine=e=>{const k=MAP[String(e||"").replace(/\uFE0F/g,"")]
+return k&&P[k]?svg(k):""}
 window.__hicClean=d=>{try{if(!d||d===document)return
 if(d.body)walk(d.body,true)
 if(d.title&&TEST.test(d.title))d.title=d.title.replace(RE,"").trim()}catch(e){}}})()})();(function(){const ROUTES=/^#\/(my|teacher|admin)(\b|\/?$|\?)/
