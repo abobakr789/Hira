@@ -1,0 +1,6 @@
+# Hiraa (hiraa.ae) security contact. Please report vulnerabilities privately by email; do not test on real student data.
+Contact: mailto:info@hiraa.ae
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: ar, en
+Canonical: https://hiraa.ae/.well-known/security.txt
+Policy: https://hiraa.ae/#/terms
