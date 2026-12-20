@@ -20017,9 +20017,15 @@ return j.ok}
 document.getElementById("mmBulk").onchange=async e=>{const F=[...e.target.files]
 let ok=0
 const bad=[]
-for(const f of F){const m=f.name.toLowerCase().match(/^(.+)\.([a-z0-9]+)$/)
-if(!m||!BY[m[1]]){bad.push(f.name)
-continue}try{await up(m[1],f,m[2])
+const keyOf=n=>{const m=n.toLowerCase().match(/^(.+?)(?:__\d+)?\.([a-z0-9]+)$/)
+return m?[m[1],m[2]]:null}
+const cnt={}
+F.forEach(f=>{const k=keyOf(f.name)
+if(k)cnt[k[0]]=(cnt[k[0]]||0)+1})
+for(const f of F){const m=keyOf(f.name)
+if(!m||!BY[m[0]]){bad.push(f.name)
+continue}if(cnt[m[0]]>1){bad.push(f.name+" ("+cnt[m[0]]+" أجزاء لمفتاح واحد: ادمجها في ملف واحد)")
+continue}try{await up(m[0],f,m[1])
 ok++}catch(x){bad.push(f.name+" ("+x.message+")")}}toast(`رُفع ${ok}`+(bad.length?` · لم يُرفع ${bad.length}`:""))
 await pageMaeyarMedia()
 if(bad.length){const p=document.getElementById("mmSum")
