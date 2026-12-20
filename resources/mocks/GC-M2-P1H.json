@@ -1,0 +1,675 @@
+{
+ "id": "GC-M2-P1H",
+ "qual": "1AA0",
+ "title": "Mock 2 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
+ "minutes": 45,
+ "note": "امتحان استماع تجريبي (2) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). يُقرأ كل مقطع بصوت آلي. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة).",
+ "sections": [
+  {
+   "title": "القسم أ (الأسئلة بالعربية)",
+   "intro": "استمع إلى كل تسجيل مرتين، ثم أجب بالعربية.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "short",
+     "q": "برنامج إذاعي عن الرياضة. أ) ما الرياضة المفضّلة عند الضيف؟ ب) متى يتدرّب؟ ج) لماذا يحبّها؟ د) ماذا يفعل في العطلة؟ هـ) ما نصيحته للشباب؟",
+     "max": 5,
+     "pts": [
+      [
+       "السباحه"
+      ],
+      [
+       "الفجر",
+       "الصباح",
+       "السادسه"
+      ],
+      [
+       "تقوي",
+       "تنشط",
+       "الصحه",
+       "ممتعه"
+      ],
+      [
+       "بطوله",
+       "مسابقه",
+       "يشارك"
+      ],
+      [
+       "الصبر",
+       "التدريب",
+       "كل يوم",
+       "لا تستسلم"
+      ]
+     ],
+     "model": "السباحة؛ في الصباح الباكر؛ لأنها تقوّي الجسم؛ يشارك في بطولة؛ الصبر والتدريب كل يوم.",
+     "audio": [
+      {
+       "s": "m",
+       "t": "ضيفنا اليوم سبّاح شاب يحبّ السباحة أكثر من أي رياضة أخرى."
+      },
+      {
+       "s": "m",
+       "t": "أتدرّب كل يوم في السادسة صباحًا قبل الذهاب إلى المدرسة."
+      },
+      {
+       "s": "m",
+       "t": "أحبّها لأنها تقوّي الجسم وتجعلني نشيطًا طوال اليوم."
+      },
+      {
+       "s": "m",
+       "t": "وفي العطلة الصيفية أشارك في بطولة بين المدارس."
+      },
+      {
+       "s": "m",
+       "t": "ونصيحتي للشباب: تحلّوا بالصبر وتدرّبوا كل يوم ولا تستسلموا."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "type": "short",
+     "q": "إعلان في المدرسة. أ) ما المناسبة؟ ب) أين تقام؟ ج) ماذا سيقدّم الطلاب؟ د) كم سعر التذكرة؟ هـ) أين تُشترى التذاكر؟",
+     "max": 5,
+     "pts": [
+      [
+       "اليوم الوطني",
+       "يوم وطني"
+      ],
+      [
+       "الساحه",
+       "ساحه المدرسه"
+      ],
+      [
+       "اناشيد",
+       "مسرحيه",
+       "عروض",
+       "اغاني"
+      ],
+      [
+       "عشره",
+       "10"
+      ],
+      [
+       "المكتبه",
+       "الاستقبال",
+       "المقصف"
+      ]
+     ],
+     "model": "اليوم الوطني؛ في ساحة المدرسة؛ أناشيد ومسرحية؛ عشرة دراهم؛ من المكتبة.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "تدعوكم المدرسة إلى حفل بمناسبة اليوم الوطني."
+      },
+      {
+       "s": "f",
+       "t": "يقام الحفل في ساحة المدرسة يوم الأربعاء."
+      },
+      {
+       "s": "f",
+       "t": "سيقدّم الطلاب أناشيد وطنية ومسرحية قصيرة."
+      },
+      {
+       "s": "f",
+       "t": "سعر التذكرة عشرة دراهم."
+      },
+      {
+       "s": "f",
+       "t": "وتُشترى التذاكر من المكتبة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Section B (questions in English)",
+   "intro": "Listen to each recording twice, then answer in English.",
+   "qs": [
+    {
+     "n": 3,
+     "type": "short",
+     "q": "A conversation about moving house. (a) Where did the family live before? (b) Why did they move? (c) What does the girl like about the new house? (d) What does she miss? (e) What will she do at the weekend?",
+     "max": 5,
+     "pts": [
+      [
+       "dubai"
+      ],
+      [
+       "father",
+       "work",
+       "job"
+      ],
+      [
+       "garden",
+       "big",
+       "bedroom",
+       "room"
+      ],
+      [
+       "friends",
+       "friend",
+       "school"
+      ],
+      [
+       "visit",
+       "see",
+       "old"
+      ]
+     ],
+     "model": "(a) Dubai (b) Her father's new job (c) The garden / her own room (d) Her old friends (e) Visit her old friends.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أين كنتم تسكنون قبل الانتقال؟"
+      },
+      {
+       "s": "f",
+       "t": "كنا نسكن في دبي، ثم انتقلنا إلى العين بسبب عمل والدي الجديد."
+      },
+      {
+       "s": "f",
+       "t": "أحبّ في البيت الجديد الحديقة الكبيرة وغرفتي الخاصة."
+      },
+      {
+       "s": "f",
+       "t": "لكنّي أفتقد صديقاتي القديمات ومدرستي."
+      },
+      {
+       "s": "f",
+       "t": "في نهاية الأسبوع سأزور صديقاتي في دبي."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Radio report on a school trip. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where did the students go?",
+       "options": [
+        "The desert",
+        "The sea",
+        "A farm",
+        "A factory"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How did they travel?",
+       "options": [
+        "By coach",
+        "By train",
+        "By plane",
+        "On foot"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did they do first?",
+       "options": [
+        "Rode camels",
+        "Played football",
+        "Visited a museum",
+        "Had lunch"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What was the problem?",
+       "options": [
+        "It was very hot",
+        "It rained",
+        "They were late",
+        "They got lost"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "ذهب طلاب الصف الثامن في رحلة إلى الصحراء."
+      },
+      {
+       "s": "m",
+       "t": "سافروا في حافلة كبيرة واستغرقت الرحلة ساعة ونصفًا."
+      },
+      {
+       "s": "m",
+       "t": "وعند الوصول ركبوا الجمال أولًا ثم تناولوا الغداء."
+      },
+      {
+       "s": "m",
+       "t": "لكنّ الجوّ كان حارًّا جدًّا وتعب بعض الطلاب."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "Interview with a doctor about sleep. (a) How many hours should teenagers sleep? (b) Give TWO things that stop teenagers sleeping well. (c) What does the doctor advise? (d) What happens if you do not sleep enough?",
+     "max": 5,
+     "pts": [
+      [
+       "nine",
+       "9",
+       "eight",
+       "8"
+      ],
+      [
+       "phone",
+       "phones",
+       "screen",
+       "screens"
+      ],
+      [
+       "coffee",
+       "caffeine",
+       "drinks",
+       "homework",
+       "late"
+      ],
+      [
+       "early",
+       "routine",
+       "same time",
+       "turn off",
+       "no phone"
+      ],
+      [
+       "tired",
+       "concentrate",
+       "mood",
+       "health",
+       "poor"
+      ]
+     ],
+     "model": "(a) Nine hours (b) Phones and caffeine drinks (c) Go to bed at the same time and switch off screens (d) You feel tired and cannot concentrate.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "كم ساعة ينبغي أن ينام المراهق يا دكتور؟"
+      },
+      {
+       "s": "m",
+       "t": "ينبغي أن ينام تسع ساعات في الليلة."
+      },
+      {
+       "s": "f",
+       "t": "وما الذي يمنع الشباب من النوم الجيد؟"
+      },
+      {
+       "s": "m",
+       "t": "استخدام الهاتف في السرير وشرب المشروبات التي فيها كافيين."
+      },
+      {
+       "s": "m",
+       "t": "أنصحهم بالنوم في وقت ثابت وإغلاق الشاشات قبل النوم بساعة."
+      },
+      {
+       "s": "m",
+       "t": "فمن لا ينام كفاية يشعر بالتعب ولا يستطيع التركيز في الدراسة."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "A phone message from a friend. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Who is calling?",
+       "options": [
+        "Hamad",
+        "Salem",
+        "Majid",
+        "Omar"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why can he not come to the match?",
+       "options": [
+        "He has to study",
+        "He is ill",
+        "He is travelling",
+        "He has no ticket"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "When is the exam?",
+       "options": [
+        "Monday",
+        "Sunday",
+        "Friday",
+        "Tuesday"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "مرحبًا، أنا حمد. أنا آسف لأني لن أستطيع حضور المباراة."
+      },
+      {
+       "s": "m",
+       "t": "عندي امتحان في الرياضيات يوم الاثنين وأريد أن أدرس."
+      },
+      {
+       "s": "m",
+       "t": "سنتحدث لاحقًا."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "q": "Report about a library. (a) When was the library built? (b) How many books does it have? (c) What can children do there on Saturdays?",
+     "max": 4,
+     "pts": [
+      [
+       "2015",
+       "two thousand fifteen",
+       "2015"
+      ],
+      [
+       "50",
+       "fifty",
+       "50,000",
+       "fifty thousand",
+       "000"
+      ],
+      [
+       "story",
+       "stories",
+       "read",
+       "draw",
+       "workshop"
+      ],
+      [
+       "saturday",
+       "saturdays",
+       "weekend"
+      ]
+     ],
+     "model": "(a) In 2015 (b) Fifty thousand (c) Listen to stories / take part in workshops. (on Saturdays)",
+     "audio": [
+      {
+       "s": "f",
+       "t": "بُنيت المكتبة العامة في المدينة عام ألفين وخمسة عشر."
+      },
+      {
+       "s": "f",
+       "t": "وفيها خمسون ألف كتاب بلغات مختلفة."
+      },
+      {
+       "s": "f",
+       "t": "وفي أيام السبت يستمع الأطفال إلى القصص ويشاركون في ورش للرسم."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "type": "mcq",
+     "q": "Teenagers talk about money. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What does Rashid do with his pocket money?",
+       "options": [
+        "Saves it",
+        "Buys games",
+        "Gives it away",
+        "Loses it"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does Aisha want to buy?",
+       "options": [
+        "A laptop",
+        "A bike",
+        "A phone",
+        "A dress"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How does Fahad earn extra money?",
+       "options": [
+        "Washing cars",
+        "Selling books",
+        "Tutoring",
+        "Cooking"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا راشد. أوفّر مصروفي كل أسبوع في حصّالتي."
+      },
+      {
+       "s": "f",
+       "t": "أنا عائشة. أوفّر لأشتري حاسوبًا محمولًا."
+      },
+      {
+       "s": "m",
+       "t": "وأنا فهد. أكسب مالًا إضافيًّا بغسل سيارات الجيران."
+      },
+      {
+       "s": "f",
+       "t": "وأنا نور، أحبّ الادّخار."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "type": "mcq",
+     "q": "A tour guide in the old town. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What is the old market famous for?",
+       "options": [
+        "Spices and gold",
+        "Cars",
+        "Fruit",
+        "Clothes"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How old is the fort?",
+       "options": [
+        "About 200 years",
+        "About 20 years",
+        "About 2,000 years",
+        "Brand new"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What time does the museum close?",
+       "options": [
+        "Six o'clock",
+        "Four o'clock",
+        "Ten o'clock",
+        "Noon"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What should visitors wear?",
+       "options": [
+        "Comfortable shoes",
+        "A coat",
+        "Sandals only",
+        "A hat only"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أهلًا بكم في البلدة القديمة. السوق القديم مشهور بالتوابل والذهب."
+      },
+      {
+       "s": "m",
+       "t": "وهذا الحصن عمره نحو مئتي سنة."
+      },
+      {
+       "s": "m",
+       "t": "ويُغلق المتحف في السادسة مساءً."
+      },
+      {
+       "s": "m",
+       "t": "أنصحكم بلبس أحذية مريحة لأنّ المشي طويل."
+      },
+      {
+       "s": "m",
+       "t": "شكرًا لكم."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "type": "short",
+     "q": "A talk about a village school. (a) Where is the village? (b) How many students are there? (c) How do students get to school? (d) Why is the teacher proud? (e) What is the school's biggest problem? (f) What would the teacher like to have?",
+     "max": 6,
+     "pts": [
+      [
+       "mountain",
+       "mountains",
+       "north",
+       "jabal"
+      ],
+      [
+       "thirty",
+       "30"
+      ],
+      [
+       "walk",
+       "walking",
+       "foot",
+       "bus"
+      ],
+      [
+       "clever",
+       "hard-working",
+       "hardworking",
+       "win",
+       "competition",
+       "prize",
+       "study"
+      ],
+      [
+       "internet",
+       "computers",
+       "computer"
+      ],
+      [
+       "library",
+       "books",
+       "laptops",
+       "computers"
+      ]
+     ],
+     "model": "(a) In the mountains (b) Thirty (c) They walk (d) Students win competitions / work hard (e) No internet (f) A library / computers.",
+     "audio": [
+      {
+       "s": "m",
+       "t": "قريتنا في الجبال الشمالية، ومدرستها صغيرة فيها ثلاثون طالبًا فقط."
+      },
+      {
+       "s": "m",
+       "t": "يمشي معظم الطلاب إلى المدرسة على أقدامهم."
+      },
+      {
+       "s": "m",
+       "t": "أنا فخور بطلابي لأنهم يفوزون في المسابقات رغم الصعوبات."
+      },
+      {
+       "s": "m",
+       "t": "مشكلتنا الكبرى أنّه لا توجد شبكة إنترنت في القرية."
+      },
+      {
+       "s": "m",
+       "t": "وأتمنّى أن يكون لدينا مكتبة وحواسيب حديثة."
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "type": "short",
+     "q": "Debate on school uniform. (a) What does Sara think? Give TWO reasons. (b) What does Hassan think? Give TWO reasons. (c) What is the final decision of the teacher?",
+     "max": 6,
+     "pts": [
+      [
+       "agrees",
+       "in favour",
+       "good",
+       "likes"
+      ],
+      [
+       "equal",
+       "same",
+       "no difference",
+       "rich",
+       "poor"
+      ],
+      [
+       "quick",
+       "easy",
+       "morning",
+       "saves time"
+      ],
+      [
+       "against",
+       "does not like",
+       "dislike",
+       "bad"
+      ],
+      [
+       "freedom",
+       "choose",
+       "own clothes",
+       "personality",
+       "express"
+      ],
+      [
+       "comfortable",
+       "uncomfortable",
+       "hot"
+      ],
+      [
+       "vote",
+       "next week",
+       "discuss",
+       "parents",
+       "meeting"
+      ]
+     ],
+     "model": "(a) She likes it: everyone is equal and it saves time in the morning. (b) He is against it: students want to choose their own clothes and it is hot. (c) They will vote next week.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أنا مع الزيّ المدرسي لأنه يجعل الطلاب متساوين، ويوفّر الوقت في الصباح."
+      },
+      {
+       "s": "m",
+       "t": "وأنا ضدّه، فأنا أريد أن أختار ملابسي لأعبّر عن شخصيتي، كما أنه حارّ في الصيف."
+      },
+      {
+       "s": "f",
+       "t": "وسنصوّت على الموضوع الأسبوع القادم."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

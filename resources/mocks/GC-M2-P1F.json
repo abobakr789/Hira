@@ -1,0 +1,732 @@
+{
+ "id": "GC-M2-P1F",
+ "qual": "1AA0",
+ "title": "Mock 2 — Paper 1: Listening and understanding in Arabic (Foundation) · 50 marks",
+ "minutes": 35,
+ "note": "امتحان استماع تجريبي (2) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأساسي). القسم أ: أسئلة بالإنجليزية (40 درجة)، والقسم ب: أسئلة بالعربية (10 درجات).",
+ "sections": [
+  {
+   "title": "Section A (questions in English)",
+   "intro": "Listen to each recording twice, then answer in English.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "q": "Favourite drinks. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What does Hamad like?",
+       "options": [
+        "Orange juice",
+        "Milk",
+        "Tea",
+        "Water"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What is Mona's favourite drink?",
+       "options": [
+        "Karak tea",
+        "Coffee",
+        "Juice",
+        "Milk"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why does Saeed drink water?",
+       "options": [
+        "It is healthy",
+        "It is cheap",
+        "It is sweet",
+        "It is hot"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does Reem drink in the morning?",
+       "options": [
+        "Milk",
+        "Tea",
+        "Juice",
+        "Cola"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا حمد، أحبّ عصير البرتقال كثيرًا."
+      },
+      {
+       "s": "f",
+       "t": "أنا منى، مشروبي المفضّل شاي الكرك."
+      },
+      {
+       "s": "m",
+       "t": "أنا سعيد، أشرب الماء لأنه مفيد للصحة."
+      },
+      {
+       "s": "f",
+       "t": "أنا ريم، أشرب الحليب كل صباح."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "type": "mcq",
+     "q": "Weather. Choose the weather for each city.",
+     "items": [
+      {
+       "prompt": "Abu Dhabi",
+       "options": [
+        "Sunny",
+        "Rainy",
+        "Cloudy",
+        "Windy"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Al Ain",
+       "options": [
+        "Hot",
+        "Cold",
+        "Foggy",
+        "Snowy"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Sharjah",
+       "options": [
+        "Cloudy",
+        "Sunny",
+        "Rainy",
+        "Windy"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Ras Al Khaimah",
+       "options": [
+        "Rainy",
+        "Sunny",
+        "Hot",
+        "Foggy"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Fujairah",
+       "options": [
+        "Windy",
+        "Rainy",
+        "Cold",
+        "Sunny"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "f",
+       "t": "الطقس اليوم: في أبوظبي مشمس،"
+      },
+      {
+       "s": "f",
+       "t": "وفي العين حارّ جدًّا،"
+      },
+      {
+       "s": "f",
+       "t": "وفي الشارقة غائم،"
+      },
+      {
+       "s": "f",
+       "t": "وفي رأس الخيمة أمطار،"
+      },
+      {
+       "s": "f",
+       "t": "وفي الفجيرة رياح قوية."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "type": "short",
+     "q": "School announcement. (a) Which day is the sports day? (b) What time does it start? (c) Give TWO things to wear. (d) Where do students meet?",
+     "max": 5,
+     "pts": [
+      [
+       "tuesday"
+      ],
+      [
+       "nine",
+       "9"
+      ],
+      [
+       "shirt",
+       "shoes",
+       "trainers",
+       "sports",
+       "hat",
+       "cap"
+      ],
+      [
+       "shoes",
+       "trainers",
+       "hat",
+       "cap",
+       "shirt",
+       "t-shirt"
+      ],
+      [
+       "playground",
+       "field",
+       "stadium",
+       "yard"
+      ]
+     ],
+     "model": "(a) Tuesday (b) 9 a.m. (c) A white T-shirt and trainers (d) On the playground.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "ينظّم الصف يوم الرياضة يوم الثلاثاء."
+      },
+      {
+       "s": "f",
+       "t": "يبدأ في الساعة التاسعة صباحًا."
+      },
+      {
+       "s": "f",
+       "t": "على الطلاب لبس قميص أبيض وحذاء رياضي."
+      },
+      {
+       "s": "f",
+       "t": "ويجتمع الجميع في الملعب."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Faisal's family. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "How many brothers has Faisal?",
+       "options": [
+        "Two",
+        "One",
+        "Three",
+        "None"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does his father do?",
+       "options": [
+        "Engineer",
+        "Teacher",
+        "Doctor",
+        "Driver"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where does his grandmother live?",
+       "options": [
+        "Fujairah",
+        "Dubai",
+        "Ajman",
+        "Al Ain"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does his mother like?",
+       "options": [
+        "Cooking",
+        "Reading",
+        "Swimming",
+        "Shopping"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا فيصل، عندي أخوان وأخت واحدة."
+      },
+      {
+       "s": "m",
+       "t": "أبي مهندس وأمي تحبّ الطبخ."
+      },
+      {
+       "s": "m",
+       "t": "وجدّتي تسكن في الفجيرة ونزورها كل صيف."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "At the café. (a) What does the girl order to eat? (b) What does she drink? (c) How much is the bill? (d) Why does she leave a tip?",
+     "max": 4,
+     "pts": [
+      [
+       "sandwich",
+       "burger",
+       "chicken",
+       "cake",
+       "pizza"
+      ],
+      [
+       "juice",
+       "water",
+       "tea",
+       "coffee",
+       "milk"
+      ],
+      [
+       "thirty",
+       "30",
+       "thirty-five",
+       "35",
+       "25",
+       "twenty-five"
+      ],
+      [
+       "good",
+       "service",
+       "friendly",
+       "nice",
+       "waiter"
+      ]
+     ],
+     "model": "(a) A chicken sandwich (b) Mango juice (c) 35 dirhams (d) The service was good.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أريد سندويش دجاج وعصير مانجو من فضلك."
+      },
+      {
+       "s": "m",
+       "t": "الحساب خمسة وثلاثون درهمًا."
+      },
+      {
+       "s": "f",
+       "t": "تفضّل. وهذا بقشيش لأنّ الخدمة كانت جيّدة."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "Ahmed's weekend. When does he do each activity?",
+     "items": [
+      {
+       "prompt": "Play football",
+       "options": [
+        "Friday morning",
+        "Saturday evening",
+        "Friday night",
+        "Saturday morning"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Visit grandparents",
+       "options": [
+        "Saturday",
+        "Friday",
+        "Sunday",
+        "Thursday"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Do homework",
+       "options": [
+        "Sunday",
+        "Friday",
+        "Saturday",
+        "Monday"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا أحمد. أمارس كرة القدم صباح الجمعة،"
+      },
+      {
+       "s": "m",
+       "t": "وأزور جدّي وجدّتي يوم السبت،"
+      },
+      {
+       "s": "m",
+       "t": "وأؤدّي واجباتي يوم الأحد."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "mcq",
+     "q": "Directions to the post office. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Which way first?",
+       "options": [
+        "Straight on",
+        "Turn left",
+        "Turn right",
+        "Go back"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where is the bank?",
+       "options": [
+        "On the corner",
+        "Opposite the school",
+        "Near the park",
+        "Behind the mosque"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where is the post office?",
+       "options": [
+        "Next to the bank",
+        "Next to the cinema",
+        "In the mall",
+        "At the airport"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "اذهب إلى الأمام مباشرة حتى نهاية الشارع."
+      },
+      {
+       "s": "m",
+       "t": "ستجد البنك عند الزاوية،"
+      },
+      {
+       "s": "m",
+       "t": "والبريد بجانب البنك."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "type": "mcq",
+     "q": "Opinions about school. Is each opinion Positive (P), Negative (N) or Positive and Negative (P+N)?",
+     "items": [
+      {
+       "prompt": "Rashid",
+       "options": [
+        "Positive and Negative (P+N)",
+        "Positive (P)",
+        "Negative (N)"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Dana",
+       "options": [
+        "Positive (P)",
+        "Negative (N)",
+        "Positive and Negative (P+N)"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Zayed",
+       "options": [
+        "Negative (N)",
+        "Positive (P)",
+        "Positive and Negative (P+N)"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا راشد. أحبّ مدرستي، لكنّ الواجبات كثيرة."
+      },
+      {
+       "s": "f",
+       "t": "أنا دانة. مدرستي رائعة والمعلّمون لطفاء."
+      },
+      {
+       "s": "m",
+       "t": "أنا زايد. لا أحبّ المدرسة لأنّ الحصص مملّة."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "type": "mcq",
+     "q": "Summer plans. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where will Mariam go?",
+       "options": [
+        "Turkey",
+        "Egypt",
+        "Oman",
+        "Jordan"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Who will she travel with?",
+       "options": [
+        "Her cousins",
+        "Her friends",
+        "Alone",
+        "Her teacher"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How will they travel?",
+       "options": [
+        "By plane",
+        "By car",
+        "By boat",
+        "By train"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How long will they stay?",
+       "options": [
+        "Two weeks",
+        "One week",
+        "One month",
+        "Three days"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What will she do there?",
+       "options": [
+        "Swim",
+        "Ski",
+        "Climb",
+        "Fish"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "f",
+       "t": "في الصيف سأسافر إلى تركيا مع بنات عمّي."
+      },
+      {
+       "s": "f",
+       "t": "سنسافر بالطائرة ونبقى هناك أسبوعين."
+      },
+      {
+       "s": "f",
+       "t": "وسأسبح في البحر كل يوم."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "type": "short",
+     "q": "Daily routine. Give FOUR things Salma does every day.",
+     "max": 4,
+     "pts": [
+      [
+       "wake",
+       "gets up",
+       "get up",
+       "wakes",
+       "six",
+       "6"
+      ],
+      [
+       "breakfast",
+       "eat",
+       "eats"
+      ],
+      [
+       "school",
+       "bus",
+       "go"
+      ],
+      [
+       "homework",
+       "study",
+       "studies",
+       "read",
+       "reads"
+      ]
+     ],
+     "model": "She gets up at six, eats breakfast, goes to school by bus and does her homework in the evening.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أستيقظ في السادسة، وأتناول الفطور، ثم أذهب إلى المدرسة بالحافلة، وفي المساء أدرس وأؤدّي واجباتي."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "القسم ب (الأسئلة بالعربية)",
+   "intro": "استمع إلى كل تسجيل مرتين، ثم أجب بالعربية.",
+   "qs": [
+    {
+     "n": 11,
+     "type": "short",
+     "q": "إعلان عن مسابقة. أ) أين المسابقة؟ ب) متى؟ ج) ما الجائزة؟ د) كم عمر المشاركين؟",
+     "max": 4,
+     "pts": [
+      [
+       "دبي"
+      ],
+      [
+       "الجمعه",
+       "الجمعة"
+      ],
+      [
+       "حاسوب",
+       "كتاب",
+       "هديه",
+       "جائزه"
+      ],
+      [
+       "عشر",
+       "اثنتي",
+       "12",
+       "10",
+       "خمسه"
+      ]
+     ],
+     "model": "في دبي؛ يوم الجمعة؛ حاسوب؛ من عشر سنوات.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "تقام مسابقة القراءة في مكتبة دبي يوم الجمعة."
+      },
+      {
+       "s": "f",
+       "t": "الجائزة حاسوب محمول."
+      },
+      {
+       "s": "f",
+       "t": "يشارك الأطفال من عمر عشر سنوات."
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "type": "mcq",
+     "q": "سلمان يتحدّث عن البيت. اختر الإجابة الصحيحة.",
+     "items": [
+      {
+       "prompt": "كم غرفة في بيت سلمان؟",
+       "options": [
+        "خمس",
+        "ثلاث",
+        "سبع",
+        "اثنتان"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "ماذا في الحديقة؟",
+       "options": [
+        "أشجار وأزهار",
+        "مسبح",
+        "ملعب",
+        "لا شيء"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "أين يلعب سلمان؟",
+       "options": [
+        "في الحديقة",
+        "في المطبخ",
+        "في السطح",
+        "في الشارع"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "مع من يسكن سلمان؟",
+       "options": [
+        "مع أسرته",
+        "مع جدّه",
+        "وحده",
+        "مع صديقه"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "بيتنا فيه خمس غرف وحديقة جميلة."
+      },
+      {
+       "s": "m",
+       "t": "في الحديقة أشجار وأزهار كثيرة، ألعب فيها كل مساء."
+      },
+      {
+       "s": "m",
+       "t": "أسكن مع أسرتي: أبي وأمّي وأختي."
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "type": "short",
+     "q": "مقابلة. أ) ماذا يحبّ الضيف؟ ب) ماذا سيفعل غدًا؟",
+     "max": 2,
+     "pts": [
+      [
+       "القراءه",
+       "الرسم",
+       "السباحه",
+       "كره"
+      ],
+      [
+       "زياره",
+       "يسافر",
+       "سيزور",
+       "المتحف",
+       "اللعب",
+       "يلعب"
+      ]
+     ],
+     "model": "يحبّ الرسم؛ سيزور المتحف.",
+     "audio": [
+      {
+       "s": "m",
+       "t": "أحبّ الرسم كثيرًا،"
+      },
+      {
+       "s": "m",
+       "t": "وغدًا سأزور المتحف."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

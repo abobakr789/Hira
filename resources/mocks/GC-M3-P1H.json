@@ -1,0 +1,694 @@
+{
+ "id": "GC-M3-P1H",
+ "qual": "1AA0",
+ "title": "Mock 3 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
+ "minutes": 45,
+ "note": "امتحان استماع تجريبي (3) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة).",
+ "sections": [
+  {
+   "title": "القسم أ (الأسئلة بالعربية)",
+   "intro": "استمع إلى كل تسجيل مرتين، ثم أجب بالعربية.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "short",
+     "q": "برنامج إذاعي عن الصحة. أ) ما الرياضة التي ينصح بها الطبيب؟ ب) كم مرة في الأسبوع؟ ج) لماذا؟ د) ماذا يجب أن نتجنّب؟ هـ) ما نصيحته الأخيرة؟",
+     "max": 5,
+     "pts": [
+      [
+       "المشي",
+       "الجري",
+       "السباحه"
+      ],
+      [
+       "ثلاث",
+       "3",
+       "اربع"
+      ],
+      [
+       "القلب",
+       "الصحه",
+       "الوزن",
+       "تقوي"
+      ],
+      [
+       "السكر",
+       "الوجبات السريعه",
+       "الحلويات",
+       "السهر"
+      ],
+      [
+       "الماء",
+       "النوم",
+       "الصبر",
+       "كل يوم"
+      ]
+     ],
+     "model": "المشي؛ ثلاث مرات؛ لأنه يقوّي القلب؛ السكريات والوجبات السريعة؛ النوم الكافي وشرب الماء.",
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنصح الجميع بالمشي لأنه رياضة بسيطة ومفيدة."
+      },
+      {
+       "s": "m",
+       "t": "امشوا ثلاث مرات في الأسبوع على الأقل، ثلاثين دقيقة كل مرة."
+      },
+      {
+       "s": "m",
+       "t": "فالمشي يقوّي القلب ويخفّف التوتر."
+      },
+      {
+       "s": "m",
+       "t": "وتجنّبوا السكريات والوجبات السريعة."
+      },
+      {
+       "s": "m",
+       "t": "ولا تنسوا النوم الكافي وشرب الماء كل يوم."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "type": "short",
+     "q": "إعلان في المركز التجاري. أ) ما المناسبة؟ ب) متى تبدأ التخفيضات؟ ج) كم نسبة التخفيض؟ د) أين تُباع التذاكر؟ هـ) ماذا يحصل المشتري فوق المئتي درهم؟",
+     "max": 5,
+     "pts": [
+      [
+       "رمضان",
+       "العيد",
+       "الشتاء",
+       "المهرجان",
+       "الموسم",
+       "مهرجان"
+      ],
+      [
+       "الخميس",
+       "الجمعه",
+       "السبت",
+       "الاثنين"
+      ],
+      [
+       "خمسين",
+       "50",
+       "ثلاثين",
+       "30",
+       "خمسون"
+      ],
+      [
+       "المدخل",
+       "الاستقبال",
+       "الطابق",
+       "مكتب"
+      ],
+      [
+       "هديه",
+       "قسيمه",
+       "جائزه",
+       "سحب"
+      ]
+     ],
+     "model": "مهرجان التسوّق؛ يوم الخميس؛ خمسون في المئة؛ عند المدخل؛ هدية.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "يدعوكم المركز التجاري إلى مهرجان التسوّق السنوي."
+      },
+      {
+       "s": "f",
+       "t": "تبدأ التخفيضات يوم الخميس وتستمر أسبوعًا."
+      },
+      {
+       "s": "f",
+       "t": "تصل التخفيضات إلى خمسين في المئة."
+      },
+      {
+       "s": "f",
+       "t": "تُباع تذاكر السحب عند المدخل."
+      },
+      {
+       "s": "f",
+       "t": "ومن يشتري بأكثر من مئتي درهم يحصل على هدية."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Section B (questions in English)",
+   "intro": "Listen to each recording twice, then answer in English.",
+   "qs": [
+    {
+     "n": 3,
+     "type": "short",
+     "q": "A conversation about a new school. (a) What is the boy's new school like? (b) What subject does he like best? (c) Why does he like it? (d) What does he not like? (e) What does he do after school?",
+     "max": 5,
+     "pts": [
+      [
+       "big",
+       "large",
+       "modern",
+       "new"
+      ],
+      [
+       "science",
+       "maths",
+       "math",
+       "art",
+       "english"
+      ],
+      [
+       "teacher",
+       "experiment",
+       "experiments",
+       "fun",
+       "interesting"
+      ],
+      [
+       "homework",
+       "bus",
+       "far",
+       "long",
+       "uniform"
+      ],
+      [
+       "football",
+       "club",
+       "sport",
+       "play",
+       "study"
+      ]
+     ],
+     "model": "(a) Big and modern (b) Science (c) The teacher does experiments / it is interesting (d) The long bus ride (e) Plays football at the club.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "كيف مدرستك الجديدة يا سالم؟"
+      },
+      {
+       "s": "m",
+       "t": "إنها كبيرة وحديثة، وفيها مختبرات جميلة."
+      },
+      {
+       "s": "m",
+       "t": "أحبّ العلوم أكثر من غيرها لأنّ المعلّم يقوم بتجارب ممتعة."
+      },
+      {
+       "s": "m",
+       "t": "لكنّي لا أحبّ الحافلة لأنّ الطريق طويل."
+      },
+      {
+       "s": "m",
+       "t": "وبعد المدرسة ألعب كرة القدم في النادي."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Radio report on a flood. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where did the heavy rain fall?",
+       "options": [
+        "In the north of the country",
+        "In the south",
+        "In the desert",
+        "On the island"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What happened to the roads?",
+       "options": [
+        "Some were closed",
+        "All were open",
+        "They were repaired",
+        "They were new"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did schools do?",
+       "options": [
+        "Closed for a day",
+        "Stayed open",
+        "Moved online for a month",
+        "Had a party"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does the report advise?",
+       "options": [
+        "Stay at home",
+        "Go out and play",
+        "Drive fast",
+        "Go to the beach"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "f",
+       "t": "هطلت أمطار غزيرة في شمال البلاد صباح اليوم."
+      },
+      {
+       "s": "f",
+       "t": "وأُغلقت بعض الطرق بسبب السيول."
+      },
+      {
+       "s": "f",
+       "t": "وأعلنت المدارس تعطيل الدراسة ليوم واحد."
+      },
+      {
+       "s": "f",
+       "t": "وتنصح السلطات الناس بالبقاء في بيوتهم."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "Interview with a young chef. (a) How old was she when she started cooking? (b) Who taught her? (c) Give TWO dishes she makes. (d) What is difficult about her job?",
+     "max": 5,
+     "pts": [
+      [
+       "ten",
+       "10",
+       "twelve",
+       "12"
+      ],
+      [
+       "grandmother",
+       "grandma",
+       "mother"
+      ],
+      [
+       "rice",
+       "fish",
+       "bread",
+       "salad",
+       "soup",
+       "cake",
+       "dessert"
+      ],
+      [
+       "rice",
+       "fish",
+       "bread",
+       "salad",
+       "soup",
+       "cake",
+       "dessert"
+      ],
+      [
+       "long",
+       "hours",
+       "tired",
+       "hot",
+       "standing",
+       "stress",
+       "late"
+      ]
+     ],
+     "model": "(a) Ten (b) Her grandmother (c) Fish and rice / a dessert (d) The long working hours.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "بدأت الطبخ وعمري عشر سنوات، وعلّمتني جدّتي."
+      },
+      {
+       "s": "f",
+       "t": "أطبخ السمك والأرز والحلويات الشرقية."
+      },
+      {
+       "s": "f",
+       "t": "أصعب ما في عملي ساعات العمل الطويلة."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "A message from a friend. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Who is calling?",
+       "options": [
+        "Layla",
+        "Maha",
+        "Sara",
+        "Nada"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What is the problem?",
+       "options": [
+        "She lost her bag",
+        "She is ill",
+        "She missed the bus",
+        "She forgot homework"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where does she think she left it?",
+       "options": [
+        "At the library",
+        "At home",
+        "On the bus",
+        "At school"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "f",
+       "t": "أهلًا، أنا ليلى. أنا في ورطة، فقد ضاعت حقيبتي."
+      },
+      {
+       "s": "f",
+       "t": "أظنّني تركتها في المكتبة بعد الدرس."
+      },
+      {
+       "s": "f",
+       "t": "اتصل بي إن رأيتها."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "q": "Report about a museum. (a) When did it open? (b) How many visitors a year? (c) What is special on Fridays?",
+     "max": 4,
+     "pts": [
+      [
+       "2018",
+       "two thousand eighteen",
+       "2018"
+      ],
+      [
+       "hundred thousand",
+       "100,000",
+       "100000",
+       "thousand"
+      ],
+      [
+       "free",
+       "children",
+       "tour",
+       "workshop"
+      ],
+      [
+       "friday",
+       "fridays",
+       "special"
+      ]
+     ],
+     "model": "(a) 2018 (b) A hundred thousand (c) Free entry for children. (on Fridays)",
+     "audio": [
+      {
+       "s": "m",
+       "t": "افتُتح المتحف عام ألفين وثمانية عشر."
+      },
+      {
+       "s": "m",
+       "t": "يزوره مئة ألف زائر في السنة."
+      },
+      {
+       "s": "m",
+       "t": "وفي أيام الجمعة يدخل الأطفال مجّانًا."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "type": "mcq",
+     "q": "Teenagers talk about hobbies. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What does Khalid do?",
+       "options": [
+        "Paints",
+        "Plays chess",
+        "Swims",
+        "Runs"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How often does Mariam practise the piano?",
+       "options": [
+        "Every day",
+        "Once a week",
+        "Never",
+        "On Fridays"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why does Omar like photography?",
+       "options": [
+        "He likes nature",
+        "He is paid",
+        "His friend does it",
+        "It is easy"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا خالد، هوايتي الرسم."
+      },
+      {
+       "s": "f",
+       "t": "أنا مريم، أتدرّب على البيانو كل يوم."
+      },
+      {
+       "s": "m",
+       "t": "وأنا عمر، أحبّ التصوير لأنني أحبّ الطبيعة."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "type": "mcq",
+     "q": "A guide at the desert camp. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What time is dinner?",
+       "options": [
+        "Eight o'clock",
+        "Six o'clock",
+        "Ten o'clock",
+        "Noon"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What will guests ride?",
+       "options": [
+        "Camels",
+        "Horses",
+        "Bikes",
+        "Cars"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What is available for children?",
+       "options": [
+        "Face painting",
+        "A cinema",
+        "A swimming pool",
+        "A shop"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What should visitors bring?",
+       "options": [
+        "A jacket",
+        "A swimsuit",
+        "Skis",
+        "Nothing"
+       ],
+       "c": 0
+      }
+     ],
+     "audio": [
+      {
+       "s": "m",
+       "t": "أهلًا بكم في المخيّم الصحراوي. العشاء في الثامنة مساءً."
+      },
+      {
+       "s": "m",
+       "t": "ويمكنكم ركوب الجمال قبل العشاء."
+      },
+      {
+       "s": "m",
+       "t": "وللأطفال ركن للرسم على الوجوه."
+      },
+      {
+       "s": "m",
+       "t": "أحضروا معكم سترة لأنّ الليل بارد."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "type": "short",
+     "q": "A talk about volunteering. (a) What did the students do last month? (b) How many took part? (c) Where did they go? (d) How did they feel? (e) What did the headteacher say? (f) What will they do next?",
+     "max": 6,
+     "pts": [
+      [
+       "clean",
+       "cleaned",
+       "beach",
+       "collect",
+       "rubbish",
+       "plant"
+      ],
+      [
+       "fifty",
+       "50",
+       "forty",
+       "40",
+       "sixty",
+       "60"
+      ],
+      [
+       "beach",
+       "park",
+       "school",
+       "village",
+       "desert"
+      ],
+      [
+       "happy",
+       "proud",
+       "tired",
+       "pleased"
+      ],
+      [
+       "thank",
+       "thanked",
+       "proud",
+       "well done",
+       "praise"
+      ],
+      [
+       "again",
+       "plant",
+       "trees",
+       "visit",
+       "hospital",
+       "next"
+      ]
+     ],
+     "model": "(a) Cleaned the beach (b) Fifty (c) The beach (d) Proud and tired (e) She thanked them / was proud (f) Plant trees.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "في الشهر الماضي نظّف طلاب مدرستنا الشاطئ."
+      },
+      {
+       "s": "f",
+       "t": "شارك خمسون طالبًا في الحملة."
+      },
+      {
+       "s": "f",
+       "t": "ذهبنا إلى شاطئ المدينة صباح السبت."
+      },
+      {
+       "s": "f",
+       "t": "كنا فخورين ومتعبين في الوقت نفسه."
+      },
+      {
+       "s": "f",
+       "t": "وشكرتنا المديرة وقالت إنها فخورة بنا."
+      },
+      {
+       "s": "f",
+       "t": "وسنزرع الأشجار في الشهر القادم."
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "type": "short",
+     "q": "Debate on homework. (a) What does Fatima think? Give TWO reasons. (b) What does Zayed think? Give TWO reasons. (c) What does the teacher suggest?",
+     "max": 6,
+     "pts": [
+      [
+       "against",
+       "too much",
+       "does not like",
+       "negative"
+      ],
+      [
+       "tired",
+       "stress",
+       "no time",
+       "family",
+       "hobbies"
+      ],
+      [
+       "tired",
+       "stress",
+       "no time",
+       "family",
+       "hobbies"
+      ],
+      [
+       "for",
+       "useful",
+       "good",
+       "agrees"
+      ],
+      [
+       "practice",
+       "revise",
+       "responsibility",
+       "learn"
+      ],
+      [
+       "practice",
+       "revise",
+       "responsibility",
+       "learn"
+      ],
+      [
+       "less",
+       "shorter",
+       "weekend",
+       "limit",
+       "compromise"
+      ]
+     ],
+     "model": "(a) Against it: tired and no time for hobbies (b) For it: practice and responsibility (c) Less homework at weekends.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أنا ضدّ الواجبات الكثيرة، فهي تتعبني ولا يبقى لي وقت لهواياتي."
+      },
+      {
+       "s": "m",
+       "t": "وأنا معها لأنها تساعدني على التدريب وتعلّمني المسؤولية."
+      },
+      {
+       "s": "f",
+       "t": "أقترح تقليل الواجبات في عطلة نهاية الأسبوع."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

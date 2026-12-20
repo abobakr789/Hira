@@ -1,0 +1,540 @@
+{
+ "id": "GC-M2-P3",
+ "qual": "1AA0",
+ "title": "Mock 2 — Paper 3: Reading and understanding in Arabic (Higher) · 50 marks",
+ "minutes": 65,
+ "note": "امتحان تجريبي (2) من تأليف حراء بشكل الورقة 3 (القراءة) في GCSE العربية 1AA0 للمستوى الأعلى: القسم أ بالإنجليزية (28)، والقسم ب بالعربية (15)، والقسم ج ترجمة إلى الإنجليزية (7). النصوص أصلية.",
+ "texts": {
+  "t1": {
+   "title": "Text 1 — رسالة من ياسمين",
+   "body": [
+    "مرحبًا يا هالة! كيف كانت امتحانات الفصل؟ أكتب إليك من رأس الخيمة حيث نقضي أسبوعًا عند أقاربنا. وصلنا يوم الأحد بالسيارة، واستغرقت الرحلة ساعتين تقريبًا. الجوّ هنا أبرد من دبي، ولذلك لبستُ معطفي كل مساء. في اليوم الثاني تسلّقنا جبلًا صغيرًا مع ابن خالي، وأعجبتني المناظر كثيرًا من القمة. أمّا الغداء فكان سمكًا طازجًا اشتريناه من الميناء. لم أحبّ شيئًا واحدًا: الطريق إلى الجبل كان طويلًا ومتعبًا. سأعود إلى المدرسة يوم الاثنين القادم. إلى اللقاء! ياسمين"
+   ]
+  },
+  "t2": {
+   "title": "Text 2 — نادي القراءة",
+   "body": [
+    "افتتحت مدرسة الأمل في عجمان «نادي القراءة» لطلاب الصفوف الثامن إلى العاشر. يجتمع الأعضاء كل خميس في المكتبة بعد الحصة الخامسة. في كل أسبوع يقرأ الطلاب فصلًا من رواية يختارونها معًا، ثم يناقشونها ويكتبون ملخصًا قصيرًا. وفي نهاية كل شهر يدعو النادي كاتبًا لزيارة المدرسة. تقول المشرفة أمل: «اشترك في النادي خمسة وعشرون طالبًا في الأسبوع الأول، وأصبحت أرى الطلاب يحملون الكتب في الاستراحة بدل الهواتف». ويقول الطالب سالم: «كنتُ لا أقرأ إلا للامتحان، أمّا الآن فأقرأ كل يوم قبل النوم لأني أحببت القصص»."
+   ]
+  },
+  "t3": {
+   "title": "النص الثالث — يومي مع جدّي",
+   "body": [
+    "في عطلة نهاية الأسبوع أزور جدّي في مزرعته قرب العين. نصل في الصباح الباكر، فيستقبلنا بالقهوة والتمر. في المزرعة نخيل وأشجار ليمون وبعض الأغنام والدجاج. أساعد جدّي في سقي الأشجار وإطعام الدجاج، ثم نجلس تحت النخلة ويحكي لي قصصًا عن حياته حين كان صغيرًا. أحبّ هذه الزيارة لأن الهواء نظيف والمكان هادئ، لكني لا أحبّ الحشرات في الصيف. في العطلة القادمة سنزرع شجرة جديدة معًا."
+   ]
+  },
+  "t4": {
+   "title": "Text 4 — معرض الكتاب",
+   "body": [
+    "أقيم معرض الكتاب هذا العام في مركز المعارض بالشارقة، واستمرّ أحد عشر يومًا من نوفمبر. زار المعرض أخي أحمد مع أصدقائه يوم السبت. كان فيه أكثر من ألف دار نشر، وركن خاص للأطفال فيه ورش للرسم والقصص. اشترى أحمد ثلاثة كتب عن الفضاء، وحضر محاضرة مع رائد فضاء إماراتي. أعجبه في المعرض أنه التقى كتّابًا يحبّهم، لكنّه تضايق لأن الصفّ عند الدخول كان طويلًا جدًّا. ينوي أن يزور المعرض مرة أخرى مع والده."
+   ]
+  },
+  "t5": {
+   "title": "النص الخامس — حملة إعادة التدوير",
+   "body": [
+    "نظّمت مدرستنا حملة لإعادة التدوير استمرّت أسبوعين. وضع الطلاب صناديق ملوّنة في الساحة: صندوق أزرق للورق، وأخضر للزجاج، وأصفر للبلاستيك. جمعنا في الأسبوع الأول مئتي كيلوغرام من الورق وحده! وتقول المعلّمة منى إن إعادة تدوير طنّ واحد من الورق تحمي عددًا من الأشجار من القطع. بعد الحملة أرسلنا المواد إلى مصنع قريب، وصنعنا من الورق المعاد دفاتر صغيرة وزّعناها على طلاب الصفّ الأول. وفي الشهر القادم سنزور المصنع لنرى كيف تُصنع الدفاتر، وسندعو مدارس أخرى للمشاركة في الحملة."
+   ]
+  },
+  "t6": {
+   "title": "Text 6 — نادي الروبوت",
+   "body": [
+    "بدأت الأستاذة ليلى نادي الروبوت في مدرستنا قبل سنتين. في البداية لم ينضمّ إلا خمسة طلاب لأنّ كثيرين ظنّوا أنّ البرمجة صعبة جدًّا. أمّا الآن فعدد الأعضاء ثمانية عشر طالبًا وطالبة. تقول الأستاذة ليلى إن الروبوت يعلّم الطلاب التفكير المنطقي والصبر، ويعلّمهم أن يتقبّلوا الخطأ ويصلحوه. فاز الفريق في العام الماضي بالمركز الأول في مسابقة بين مدارس إمارة الشارقة. وحلمهم الآن هو المشاركة في مسابقة وطنية تُقام في أبوظبي."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "title": "Section A (questions in English)",
+   "intro": "Answer the questions in English.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "text": "t1",
+     "q": "Read Yasmine's letter (Text 1). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where is Yasmine staying?",
+       "options": [
+        "Ras Al Khaimah",
+        "Dubai",
+        "Ajman",
+        "Fujairah"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How long was the journey?",
+       "options": [
+        "About two hours",
+        "About five hours",
+        "Twenty minutes",
+        "All day"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why did she wear a coat in the evening?",
+       "options": [
+        "It is colder than Dubai",
+        "She was ill",
+        "It was raining",
+        "It was a school rule"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did she dislike?",
+       "options": [
+        "The long, tiring road to the mountain",
+        "The fish",
+        "The weather",
+        "Her cousin"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "type": "short",
+     "text": "t1",
+     "q": "Read Text 1. (a) How did Yasmine's family travel? (b) Who did she climb the mountain with? (c) Where did they buy lunch?",
+     "max": 3,
+     "pts": [
+      [
+       "car"
+      ],
+      [
+       "cousin",
+       "khal"
+      ],
+      [
+       "port",
+       "harbour",
+       "harbor"
+      ]
+     ],
+     "model": "(a) By car. (b) With her cousin. (c) At the port."
+    },
+    {
+     "n": 3,
+     "type": "short",
+     "text": "t1",
+     "q": "Read Text 1. (a) What did she like about the mountain? (b) When does she go back to school?",
+     "max": 3,
+     "pts": [
+      [
+       "view",
+       "views",
+       "scenery",
+       "landscape"
+      ],
+      [
+       "monday"
+      ],
+      [
+       "next",
+       "coming"
+      ]
+     ],
+     "model": "(a) The beautiful view from the top. (b) Next Monday."
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "text": "t4",
+     "q": "Read Text 4 about the book fair. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where was the book fair held?",
+       "options": [
+        "Sharjah",
+        "Dubai",
+        "Abu Dhabi",
+        "Ajman"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How long did it last?",
+       "options": [
+        "Eleven days",
+        "One week",
+        "Two days",
+        "A month"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What was there for children?",
+       "options": [
+        "Drawing and story workshops",
+        "A swimming pool",
+        "A cinema",
+        "Nothing"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did Ahmed buy?",
+       "options": [
+        "Three books about space",
+        "Toys",
+        "A map",
+        "Pens"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "text": "t4",
+     "q": "Read Text 4. (a) Who did Ahmed meet at the fair? (b) What upset him? (c) Who will he visit the fair with next time?",
+     "max": 3,
+     "pts": [
+      [
+       "author",
+       "writers",
+       "writer"
+      ],
+      [
+       "queue",
+       "line",
+       "long"
+      ],
+      [
+       "father",
+       "dad"
+      ]
+     ],
+     "model": "(a) Authors he likes / an Emirati astronaut. (b) The long queue at the entrance. (c) His father."
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "text": "t6",
+     "q": "Read Text 6 about the robotics club. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "When did the club start?",
+       "options": [
+        "Two years ago",
+        "Last week",
+        "Ten years ago",
+        "This month"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why did few students join at first?",
+       "options": [
+        "They thought programming was too difficult",
+        "The club was expensive",
+        "It was at night",
+        "They did not know the teacher"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How many members are there now?",
+       "options": [
+        "Eighteen",
+        "Five",
+        "Fifty",
+        "Eight"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does Miss Layla say robots teach?",
+       "options": [
+        "Logical thinking and patience",
+        "How to play",
+        "How to draw",
+        "How to cook"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did the team win last year?",
+       "options": [
+        "First place in a competition between schools",
+        "A trip",
+        "A new computer",
+        "Nothing"
+       ],
+       "c": 0
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "text": "t6",
+     "q": "Read Text 6. (a) In which emirate was last year's competition? (b) What do students learn about mistakes, according to Miss Layla? (c) Where will the national competition be held? (d) What is the team's dream? Give TWO details for (b).",
+     "max": 6,
+     "pts": [
+      [
+       "sharjah"
+      ],
+      [
+       "accept",
+       "fix",
+       "correct",
+       "repair"
+      ],
+      [
+       "mistake",
+       "mistakes",
+       "error"
+      ],
+      [
+       "abu dhabi"
+      ],
+      [
+       "national",
+       "competition"
+      ],
+      [
+       "take part",
+       "participate",
+       "join"
+      ]
+     ],
+     "model": "(a) Sharjah. (b) They learn to accept their mistakes and fix them. (c) Abu Dhabi. (d) To take part in a national competition."
+    }
+   ]
+  },
+  {
+   "title": "القسم ب (الأسئلة بالعربية)",
+   "intro": "أجب عن الأسئلة باللغة العربية.",
+   "qs": [
+    {
+     "n": 8,
+     "type": "short",
+     "text": "t3",
+     "q": "اقرأ النص الثالث. أ) أين مزرعة الجدّ؟ ب) بماذا يستقبلهم الجدّ؟ ج) ماذا يفعل الكاتب في المزرعة؟",
+     "max": 3,
+     "pts": [
+      [
+       "العين"
+      ],
+      [
+       "القهوه",
+       "التمر"
+      ],
+      [
+       "سقي",
+       "يسقي",
+       "اطعام",
+       "يطعم"
+      ]
+     ],
+     "model": "قرب العين؛ بالقهوة والتمر؛ يساعد جدّه في سقي الأشجار وإطعام الدجاج."
+    },
+    {
+     "n": 9,
+     "type": "short",
+     "text": "t3",
+     "q": "لماذا يحبّ الكاتب الزيارة؟ (اذكر سببين)",
+     "max": 2,
+     "pts": [
+      [
+       "الهواء نظيف",
+       "نظيف"
+      ],
+      [
+       "المكان هادئ",
+       "هادئ"
+      ]
+     ],
+     "model": "لأن الهواء نظيف والمكان هادئ."
+    },
+    {
+     "n": 10,
+     "type": "short",
+     "text": "t3",
+     "q": "أ) ماذا يحكي الجدّ للكاتب؟ ب) ما الشيء الذي لا يحبّه الكاتب؟ ج) ماذا سيفعلان في العطلة القادمة؟",
+     "max": 4,
+     "pts": [
+      [
+       "قصص",
+       "قصصا"
+      ],
+      [
+       "حياته",
+       "صغيرا",
+       "صغير"
+      ],
+      [
+       "الحشرات"
+      ],
+      [
+       "شجره",
+       "يزرعان",
+       "زرع"
+      ]
+     ],
+     "model": "قصصًا عن حياته حين كان صغيرًا؛ الحشرات في الصيف؛ سيزرعان شجرة جديدة معًا."
+    },
+    {
+     "n": 11,
+     "type": "short",
+     "text": "t5",
+     "q": "اقرأ النص الخامس. أ) ما ألوان الصناديق، وماذا يوضع في كل واحد؟ ب) كم جمعوا من الورق في الأسبوع الأول؟ ج) ماذا صنعوا من الورق المعاد؟ د) ما خطّتهم للشهر القادم؟",
+     "max": 6,
+     "pts": [
+      [
+       "ازرق",
+       "الورق"
+      ],
+      [
+       "اخضر",
+       "الزجاج"
+      ],
+      [
+       "اصفر",
+       "البلاستيك"
+      ],
+      [
+       "مئتي",
+       "200",
+       "مائتي"
+      ],
+      [
+       "دفاتر"
+      ],
+      [
+       "زياره",
+       "المصنع",
+       "يزورون"
+      ]
+     ],
+     "model": "أزرق للورق وأخضر للزجاج وأصفر للبلاستيك؛ مئتي كيلوغرام؛ دفاتر صغيرة؛ زيارة المصنع ودعوة مدارس أخرى."
+    }
+   ]
+  },
+  {
+   "title": "Section C: Translation into English",
+   "intro": "Translate the sentences into English. (7 marks)",
+   "qs": [
+    {
+     "n": 12,
+     "type": "trans",
+     "dir": "en",
+     "q": "Translate into English:",
+     "max": 7,
+     "items": [
+      {
+       "src": "أذهب إلى المدرسة بالحافلة كل صباح.",
+       "pts": [
+        [
+         "go",
+         "i go"
+        ],
+        [
+         "school"
+        ],
+        [
+         "bus"
+        ],
+        [
+         "every morning",
+         "each morning"
+        ]
+       ]
+      },
+      {
+       "src": "أخي الصغير يحبّ كرة القدم كثيرًا.",
+       "pts": [
+        [
+         "brother"
+        ],
+        [
+         "little",
+         "young",
+         "small"
+        ],
+        [
+         "like",
+         "love"
+        ],
+        [
+         "football",
+         "soccer"
+        ]
+       ]
+      },
+      {
+       "src": "سنزور جدّتي في الأسبوع القادم.",
+       "pts": [
+        [
+         "will visit",
+         "going to visit",
+         "shall visit"
+        ],
+        [
+         "grandmother",
+         "grandma"
+        ],
+        [
+         "next week"
+        ]
+       ]
+      },
+      {
+       "src": "لم أشاهد الفيلم لأنني كنت مشغولًا.",
+       "pts": [
+        [
+         "did not watch",
+         "didn't watch",
+         "did not see",
+         "didn't see",
+         "have not seen",
+         "haven't seen"
+        ],
+        [
+         "film",
+         "movie"
+        ],
+        [
+         "because"
+        ],
+        [
+         "busy"
+        ]
+       ]
+      },
+      {
+       "src": "المكتبة قريبة من بيتنا وتفتح في التاسعة.",
+       "pts": [
+        [
+         "library"
+        ],
+        [
+         "near",
+         "close"
+        ],
+        [
+         "house",
+         "home"
+        ],
+        [
+         "open",
+         "opens"
+        ],
+        [
+         "nine",
+         "9"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

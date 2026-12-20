@@ -1,0 +1,490 @@
+{
+ "id": "GC-M3-P3",
+ "qual": "1AA0",
+ "title": "Mock 3 — Paper 3: Reading and understanding in Arabic (Higher) · 50 marks",
+ "minutes": 65,
+ "note": "امتحان تجريبي (3) من تأليف حراء بشكل الورقة 3 (القراءة) في GCSE العربية 1AA0 للمستوى الأعلى: القسم أ بالإنجليزية (28)، والقسم ب بالعربية (15)، والقسم ج ترجمة إلى الإنجليزية (7). النصوص أصلية.",
+ "texts": {
+  "t1": {
+   "title": "Text 1 — رسالة من خالد",
+   "body": [
+    "مرحبًا يا ماجد! أكتب إليك من مدينة الفجيرة حيث نقضي عطلة قصيرة. وصلنا أمس بالحافلة بعد رحلة طويلة استغرقت ثلاث ساعات. الفندق قريب من الشاطئ، وقد سبحتُ في البحر صباح اليوم مع أخي. أعجبني الماء الصافي كثيرًا، لكنّ الطعام في الفندق لم يعجبني لأنه بارد. بعد غد سنزور حصنًا قديمًا فوق التلّ. سأرجع يوم السبت. مع السلامة! خالد"
+   ]
+  },
+  "t2": {
+   "title": "Text 2 — مسابقة الرسم",
+   "body": [
+    "تنظّم مدرسة النور مسابقة للرسم لطلاب الصفوف الخامس إلى التاسع. موضوع المسابقة هذا العام «بيئتي الجميلة». يسلّم الطالب لوحته إلى معلّم الفنون قبل نهاية الشهر. وستُعرض أفضل عشرين لوحة في مكتبة المدينة. تقول المعلّمة سلمى: «شارك في العام الماضي ثلاثون طالبًا، ونتوقّع هذا العام ضعف العدد». ويقول الطالب عمر: «أحبّ الرسم لأنه يساعدني على التعبير عن مشاعري، وأتمنى أن أفوز بالجائزة الأولى وهي حاسوب لوحي»."
+   ]
+  },
+  "t3": {
+   "title": "النص الثالث — أسرتي وعملها",
+   "body": [
+    "يعمل أبي مهندسًا في شركة للكهرباء، وتعمل أمّي ممرّضة في مستشفى كبير. يخرجان من البيت في السابعة صباحًا ويعودان في الخامسة. أمّا أنا وأختي فنعود من المدرسة في الثالثة، فنتناول الغداء الذي تجهّزه جدّتي، ثم نؤدّي واجباتنا. في المساء تجتمع الأسرة كلها حول المائدة، ونتحدّث عن يومنا. أحبّ هذا الوقت أكثر من أي وقت آخر. وفي الإجازة نسافر جميعًا إلى بلد جديد."
+   ]
+  },
+  "t4": {
+   "title": "Text 4 — أسبوع الصحة",
+   "body": [
+    "أقامت مدرستنا «أسبوع الصحة» في الأسبوع الماضي. في اليوم الأول جاء طبيب وتحدّث عن أهمية النوم. وفي اليوم الثاني قدّمت المقصف وجبات من الفواكه والخضار مجّانًا. وفي اليوم الثالث أقيم سباق جري في الملعب شارك فيه أكثر من مئة طالب. فازت ريم بالمركز الأول، وفاز الفريق الأزرق بكأس الأسبوع. تقول المديرة إنّ المدرسة ستنظّم نشاطًا مماثلًا كل فصل."
+   ]
+  },
+  "t5": {
+   "title": "النص الخامس — المتحف الجديد",
+   "body": [
+    "افتُتح في مدينتنا متحف جديد للتاريخ الطبيعي. يضمّ المتحف هياكل ديناصورات ضخمة وصخورًا نادرة وعشرات الحيوانات المحنّطة. وفي قاعة خاصة يشاهد الزوّار فيلمًا عن نشأة الأرض بتقنية ثلاثية الأبعاد. زارت صديقتي لمى المتحف مع صفّها، وقالت إنّ الفيلم أعجبها أكثر من أي شيء آخر. غير أنها تضايقت لأن المتحف كان مزدحمًا جدًّا. ويقول مدير المتحف إنه سيزيد عدد الأدلّاء في الأسابيع القادمة."
+   ]
+  },
+  "t6": {
+   "title": "Text 6 — فريق كرة السلة",
+   "body": [
+    "تأسّس فريق كرة السلة في مدرستنا قبل ثلاث سنوات على يد المعلّم فيصل. في البداية كان في الفريق ستة لاعبين فقط، ولم يكن للفريق ملعب خاص. أمّا اليوم فيضمّ اثني عشر لاعبًا، وقد بُني له ملعب جديد. يتدرّب الفريق ثلاث مرات في الأسبوع، ويقول المعلّم فيصل إنّ اللعبة تعلّم الطلاب العمل الجماعي والانضباط. فاز الفريق في العام الماضي بالمركز الثاني في بطولة المدارس، وهدفه هذا العام هو الفوز بالمركز الأول."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "title": "Section A (questions in English)",
+   "intro": "Answer the questions in English.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "q": "Read Khalid's letter (Text 1). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where is Khalid?",
+       "options": [
+        "Fujairah",
+        "Dubai",
+        "Ajman",
+        "Sharjah"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How did they travel?",
+       "options": [
+        "By bus",
+        "By car",
+        "By plane",
+        "By train"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How long was the journey?",
+       "options": [
+        "Three hours",
+        "One hour",
+        "Six hours",
+        "Thirty minutes"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did he not like?",
+       "options": [
+        "The cold food",
+        "The beach",
+        "The hotel",
+        "The water"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t1"
+    },
+    {
+     "n": 2,
+     "type": "short",
+     "q": "Read Text 1. (a) Who did he swim with? (b) What did he like about the sea? (c) Where will they go the day after tomorrow? (d) When does he go back?",
+     "max": 4,
+     "pts": [
+      [
+       "brother"
+      ],
+      [
+       "clear",
+       "water",
+       "clean"
+      ],
+      [
+       "fort",
+       "castle",
+       "hill"
+      ],
+      [
+       "saturday"
+      ]
+     ],
+     "model": "(a) His brother (b) The clear water (c) An old fort on a hill (d) Saturday.",
+     "text": "t1"
+    },
+    {
+     "n": 3,
+     "type": "short",
+     "q": "Read Text 2 (the drawing competition). (a) Who can take part? (b) What is the topic? (c) How many paintings will be displayed?",
+     "max": 3,
+     "pts": [
+      [
+       "grade",
+       "years",
+       "fifth",
+       "ninth",
+       "students"
+      ],
+      [
+       "environment",
+       "beautiful",
+       "my environment"
+      ],
+      [
+       "twenty",
+       "20"
+      ]
+     ],
+     "model": "(a) Students in Years 5–9 (b) My beautiful environment (c) Twenty.",
+     "text": "t2"
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Read Text 4 (Health Week). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "What did the doctor talk about?",
+       "options": [
+        "Sleep",
+        "Sport",
+        "Food",
+        "Water"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What was free on day two?",
+       "options": [
+        "Fruit and vegetables",
+        "Sandwiches",
+        "Drinks",
+        "Books"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How many students ran in the race?",
+       "options": [
+        "More than 100",
+        "Ten",
+        "Fifty",
+        "Thirty"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Who won the first place?",
+       "options": [
+        "Reem",
+        "Sara",
+        "Layla",
+        "Nada"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t4"
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "Read Text 4. (a) Which team won the cup? (b) What will the school do every term?",
+     "max": 3,
+     "pts": [
+      [
+       "blue"
+      ],
+      [
+       "similar",
+       "activity",
+       "event",
+       "week",
+       "organise",
+       "organize"
+      ],
+      [
+       "term",
+       "every"
+      ]
+     ],
+     "model": "(a) The blue team (b) Organise a similar activity every term.",
+     "text": "t4"
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "Read Text 6 (the basketball team). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Who started the team?",
+       "options": [
+        "Mr Faisal",
+        "Mr Ahmad",
+        "Mr Salem",
+        "Mr Omar"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How many players at first?",
+       "options": [
+        "Six",
+        "Twelve",
+        "Ten",
+        "Three"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How often do they train?",
+       "options": [
+        "Three times a week",
+        "Every day",
+        "Once a week",
+        "Twice a month"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does basketball teach students?",
+       "options": [
+        "Teamwork and discipline",
+        "Singing",
+        "Cooking",
+        "Painting"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t6"
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "q": "Read Text 6. (a) When was the team founded? (b) What did the team not have at first? (c) How many players now? (d) What was the result last year? (e) What is new? (f) Who is the coach?",
+     "max": 6,
+     "pts": [
+      [
+       "three",
+       "3"
+      ],
+      [
+       "court",
+       "pitch",
+       "ground",
+       "stadium"
+      ],
+      [
+       "twelve",
+       "12"
+      ],
+      [
+       "second"
+      ],
+      [
+       "court",
+       "pitch",
+       "ground",
+       "stadium"
+      ],
+      [
+       "faisal"
+      ]
+     ],
+     "model": "(a) Three years ago (b) A special court (c) Twelve (d) Second place (e) A new court (f) Mr Faisal.",
+     "text": "t6"
+    }
+   ]
+  },
+  {
+   "title": "القسم ب (الأسئلة بالعربية)",
+   "intro": "أجب عن الأسئلة باللغة العربية.",
+   "qs": [
+    {
+     "n": 8,
+     "type": "short",
+     "q": "اقرأ النص الثالث. أ) ماذا يعمل أبوه؟ ب) ماذا تعمل أمّه؟ ج) من يجهّز الغداء؟",
+     "max": 3,
+     "pts": [
+      [
+       "مهندس"
+      ],
+      [
+       "ممرضه"
+      ],
+      [
+       "جدتي",
+       "الجده"
+      ]
+     ],
+     "model": "مهندس؛ ممرّضة؛ الجدّة.",
+     "text": "t3"
+    },
+    {
+     "n": 9,
+     "type": "short",
+     "q": "متى يعود الأب والأم من العمل؟ ومتى تعود الأخوات من المدرسة؟",
+     "max": 2,
+     "pts": [
+      [
+       "الخامسه",
+       "5"
+      ],
+      [
+       "الثالثه",
+       "3"
+      ]
+     ],
+     "model": "في الخامسة؛ في الثالثة.",
+     "text": "t3"
+    },
+    {
+     "n": 10,
+     "type": "short",
+     "q": "اقرأ النص الثالث. أ) ماذا تفعل الأسرة في المساء؟ ب) لماذا يحبّ الكاتب هذا الوقت؟ ج) ماذا تفعل الأسرة في الإجازة؟ د) ماذا يفعل الكاتب بعد الغداء؟",
+     "max": 4,
+     "pts": [
+      [
+       "المائده",
+       "تجتمع",
+       "تتحدث"
+      ],
+      [
+       "يحب",
+       "اكثر",
+       "الاسره",
+       "معا",
+       "يتحدثون"
+      ],
+      [
+       "تسافر",
+       "بلد جديد",
+       "جميعا"
+      ],
+      [
+       "واجبات",
+       "يؤدي"
+      ]
+     ],
+     "model": "تجتمع حول المائدة وتتحدّث؛ لأنه يحبّ هذا الوقت أكثر من أي وقت؛ تسافر إلى بلد جديد؛ يؤدّي واجباته.",
+     "text": "t3"
+    },
+    {
+     "n": 11,
+     "type": "short",
+     "q": "اقرأ النص الخامس. أ) ماذا يضمّ المتحف؟ (اذكر ثلاثة أشياء) ب) أين يُعرض الفيلم؟ ج) ماذا أعجب لمى؟ د) ما مشكلة المتحف؟ هـ) ماذا سيفعل المدير؟",
+     "max": 6,
+     "pts": [
+      [
+       "ديناصورات",
+       "هياكل"
+      ],
+      [
+       "صخور",
+       "صخورا"
+      ],
+      [
+       "حيوانات",
+       "محنطه"
+      ],
+      [
+       "قاعه",
+       "خاصه"
+      ],
+      [
+       "الفيلم"
+      ],
+      [
+       "ازدحام",
+       "مزدحما",
+       "مزدحم"
+      ],
+      [
+       "الادله",
+       "يزيد"
+      ]
+     ],
+     "model": "هياكل ديناصورات وصخور نادرة وحيوانات محنّطة؛ في قاعة خاصة؛ الفيلم؛ الازدحام؛ سيزيد عدد الأدلّاء.",
+     "text": "t5"
+    }
+   ]
+  },
+  {
+   "title": "Section C: Translation into English",
+   "intro": "Translate the sentences into English. (7 marks)",
+   "qs": [
+    {
+     "n": 12,
+     "type": "trans",
+     "dir": "en",
+     "q": "Translate into English:",
+     "items": [
+      {
+       "src": "أحبّ أن أقرأ القصص في المساء.",
+       "pts": [
+        [
+         "like",
+         "love"
+        ],
+        [
+         "read"
+        ],
+        [
+         "stories"
+        ],
+        [
+         "evening",
+         "night"
+        ]
+       ]
+      },
+      {
+       "src": "ذهب أبي إلى العمل بالسيارة.",
+       "pts": [
+        [
+         "father",
+         "dad"
+        ],
+        [
+         "went"
+        ],
+        [
+         "work"
+        ],
+        [
+         "car",
+         "by car"
+        ]
+       ]
+      },
+      {
+       "src": "سنزور المتحف يوم الأحد.",
+       "pts": [
+        [
+         "visit"
+        ],
+        [
+         "museum"
+        ],
+        [
+         "sunday"
+        ]
+       ]
+      }
+     ],
+     "max": 7
+    }
+   ]
+  }
+ ]
+}

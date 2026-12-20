@@ -15514,7 +15514,7 @@ o[t][0]+=tq[n]!=null?+tq[n]:+m.got||0
 o[t][1]+=+m.max||0})})
 return o}const arIgRows=M=>Object.keys(AR_IG_TYPES).filter(k=>M[k]).map(k=>({k,label:AR_IG_TYPES[k][0],got:M[k][0],max:M[k][1],href:"#/lesson/"+AR_IG_TYPES[k][1]}))
 const AR_AO=[["AO1","القراءة والتلخيص",44,["short","explain","analysis","compare","summary"],"AR-Y9-IG-T1-L07"],["AO2","الكتابة",40,["essay"],"AR-Y9-IG-T3-L01"],["AO3","القواعد والنحو",16,["grammar"],"AR-Y9-IG-T2-L03"]]
-const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_translate:"تحدّي الترجمة"}
+const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي"}
 const arAO=(M,T=AR_AO)=>T.map(([k,l,w,ts,lc])=>{let g=0,m=0
 ts.forEach(t=>{if(M[t]){g+=M[t][0]
 m+=M[t][1]}})
@@ -15554,7 +15554,7 @@ if(p.every(Boolean)){const pc=p.map(x=>sc(x)/Math.max(1,x.max))
 return{mock:m,pct:(.4*pc[0]+.3*pc[1]+.3*pc[2])*100,parts:p.map(x=>sc(x)+" / "+x.max),confirmed:p.every(x=>x.teacher_marks)}}}return null}function arAlCombinedHtml(mine){const cb=arAlCombined(mine)
 if(!cb)return""
 const nx=qbNext("9AA0",cb.pct,100)
-return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}const arTxCards=q=>q==="gcse"?[["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
+return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}const arTxCards=q=>q==="gcse"?[["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#/ar-evidence/alevel","🎬 أيّ مشهد يدعم الفكرة؟","الاستشهاد من الأعمال الستة المقرّرة.","اختر المشهد الذي يخدم الفكرة المطلوبة في عمل مقرّر (AO4 في الورقة 2)، من مشاهد موثّقة في مخططات تصحيح Pearson."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
 function arTxTabs(q,tx,mine){const has=mine.some(x=>tx.re.test(x.paper)),C=arTxCards(q),card=(c,long)=>`<a class="form-card" style="margin:0;text-decoration:none;color:inherit" href="${c[0]}"><b>${c[1]}</b><p class="muted" style="margin:6px 0 0">${long?c[3]:c[2]}</p></a>`
 return`<nav class="ig-tabs" aria-label="${tx.qual}">${[["overview","نظرة عامة"],["practise","تدرّب"],["exam","الامتحانات"],["progress","تقدّمي"]].map(([k,t])=>`<a href="#" data-tab="${k}">${t}</a>`).join("")}</nav>\n      <div data-pane="overview"><div class="ig-nextstep"><div><small>خطوتك التالية</small><h2>${has?"تدرّب على أضعف مهاراتك":"ابدأ بامتحان تجريبي كامل"}</h2><p>${has?"افتح تبويب «تقدّمي» لترى مهاراتك، ثم تدرّب على الأضعف.":tx.first}</p></div><a class="btn btn-primary" href="#" data-tab="${has?"progress":"exam"}">${has?"مهاراتي":"الامتحانات"}</a></div>\n        <p class="muted" style="margin:0 0 10px">${tx.info}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${C.map(c=>card(c,false)).join("")}</div></div>\n      <div data-pane="practise" style="display:none"><p class="muted" style="margin:0 0 10px">تدرّب بأسئلة حراء نفسها، وتُحفظ نتائجك ليراها معلمك.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${C.map(c=>card(c,true)).join("")}</div></div>`}function arTxProgress(q,tx,mine){const M=arSkMastery(mine,q),R=arSkRows(M,q)
 if(!R.length)return""
@@ -15948,9 +15948,11 @@ if(n===qs.length){igSaveAct("ar_summary",d.paper.slice(0,10),s1+s2,9)
 document.getElementById("smEnd").innerHTML=`<div class="ig-done" style="font-size:1.2rem;margin:14px 0"><b>🏁 ${s1+s2} / 9</b> (النقاط ${s1}/6 · الصياغة ${s2}/3)</div><p class="muted">الخطوة التالية: اكتب ملخّصك الكامل (100–150 كلمة) في ورشة التلخيص أو في امتحان تجريبي.</p><div style="text-align:center"><a class="btn btn-primary" href="#/ar-ig-summary" onclick="setTimeout(()=>location.reload(),0)">نص جديد</a> <a class="btn btn-ghost" href="#/lesson/AR-Y9-IG-T2-L01">ورشة التلخيص</a> <a class="btn btn-ghost" href="#/arq/igcse">رجوع</a></div>`}})}}const arTxPre=q=>q==="alevel"?"al:":"gc:"
 const arTxSave=(kind,q,item,got,max)=>{if(max>20){got=Math.round(got/max*20)
 max=20}igSaveAct(kind,arTxPre(q)+item,Math.max(0,Math.min(got,max)),max)}
-const arTxIds=(q,f)=>q==="alevel"?["AL-M1-P1","AL-M1-P2","AL-M1-P3"]:["GC-M1-P3","GC-M1-P3F","GC-M1-P4","GC-M1-P4F"]
+const arTxIds=(q,f)=>[1,2,3].flatMap(m=>q==="alevel"?[`AL-M${m}-P1`,`AL-M${m}-P2`,`AL-M${m}-P3`]:[`GC-M${m}-P3`,`GC-M${m}-P3F`,`GC-M${m}-P4`,`GC-M${m}-P4F`])
 const arPaperMarks=P=>{const m=/(\d+)\s*marks/i.exec(P.title||"")
-return m?+m[1]:{"AL-M1-P1":80,"AL-M1-P2":110,"AL-M1-P3":60}[P.id]||50}
+if(m)return+m[1]
+const k=/^AL-M\d+-P([123])$/.exec(P.id||"")
+return k?[80,110,60][+k[1]-1]:50}
 async function pageArSprint(q){const h=navH()
 q=q==="alevel"?"alevel":"gcse"
 const tx=AR_TK[q]
@@ -16013,7 +16015,31 @@ got+=per.filter(Boolean).length
 return per})
 arTxSave("ar_translate",q,"trans",got,tot)
 root.innerHTML=`<div class="ig-done" style="font-size:1.3rem;margin:12px 0"><b>${got} / ${tot}</b> عنصرًا صحيحًا · ${Math.round(got/Math.max(1,tot)*100)}%</div>`+R.map((x,k)=>`<article class="form-card" style="margin:12px 0"><p dir="${x.dir==="ar"?"ltr":"rtl"}"><b>${esc(x.src)}</b></p><p>${x.pts.map((a,i)=>`<span class="pill" style="margin:3px;background:${res[k][i]?"#E7F6EC":"#FDECEA"}">${res[k][i]?"✓":"✗"} ${esc(a[0])}</span>`).join("")}</p></article>`).join("")+`<p class="muted">يُقبل أكثر من صياغة صحيحة، والتصحيح الآلي يطابق العناصر المتوقعة فقط، فقد تكون صياغتك سليمة وإن لم تُحتسب.</p><div style="text-align:center;margin:20px 0"><a class="btn btn-primary" href="#/ar-translate/${q}" onclick="setTimeout(()=>location.reload(),0)">جمل جديدة</a> <a class="btn btn-ghost" href="#/arq/${q}">رجوع</a></div>`
-window.scrollTo({top:0,behavior:"smooth"})}}async function pageArIgParagraph(trk){const h=navH()
+window.scrollTo({top:0,behavior:"smooth"})}}async function pageArLit(){const h=navH()
+setNav("grades")
+loading()
+let D=[]
+try{D=await(await fetch(new URL("art/exam/ar-lit.json",location.href.split("#")[0]).href)).json()}catch(e){}const crumb=`<div class="crumbs"><a href="#/arq/alevel">A Level العربية</a></div>`
+if(!D.length){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل التمرين</strong></div></div></section>`)
+return}const R=arShuf(D.flatMap(w=>w.s.map((s,i)=>({w,s,i})))).slice(0,8).map(r=>({r,opts:arShuf([r.s,...arShuf(r.w.s.filter((x,j)=>j!==r.i)).slice(0,3)])}))
+let i=0,score=0
+const draw=()=>{const box=document.getElementById("ltBox")
+if(i>=R.length){arTxSave("ar_lit","alevel","lit",score,R.length)
+box.innerHTML=`<div class="ig-done" style="font-size:1.3rem;margin:16px 0"><b>🏁 ${score} / ${R.length}</b></div><p class="muted">الممتحنون يلاحظون كل عام أن كثيرًا من الطلاب يسرد أحداث العمل بدل أن يحلّلها. القاعدة: اذكر الفكرة، ثم المشهد الذي يدعمها، ثم اشرح كيف يخدم المشهد الفكرة وما أراده الكاتب أو المخرج.</p><p class="muted"><small>المشاهد مأخوذة من المحتوى الإرشادي في مخططات تصحيح Pearson للورقة 2 (2023 إلى 2025) وأُعيدت صياغتها. راجعها مع معلمك على نسختك من العمل.</small></p><div style="text-align:center"><a class="btn btn-primary" href="#/ar-evidence/alevel" onclick="setTimeout(()=>location.reload(),0)">جولة جديدة</a> <a class="btn btn-ghost" href="#/arq/alevel">رجوع</a></div>`
+return}const{r,opts}=R[i]
+box.innerHTML=`<p class="muted">السؤال ${i+1} من ${R.length} · النتيجة ${score}</p><div class="form-card" style="margin:8px 0"><small class="muted">${esc(r.w.w)}</small><p style="font-size:1.15rem;line-height:2;margin:8px 0"><b>الفكرة:</b> ${esc(r.s[1])}</p><p class="muted" style="margin:0 0 8px">أيّ مشهد يصلح دليلًا على هذه الفكرة؟</p>${opts.map((o,k)=>`<label class="ig-ev-opt" style="display:block;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:12px"><input type="radio" name="lt" value="${k}"> ${esc(o[0])}</label>`).join("")}<div id="ltFb" style="margin-top:10px"></div><button class="btn btn-primary" id="ltGo" style="margin-top:8px">تحقّق</button></div>`
+document.getElementById("ltGo").onclick=()=>{const v=box.querySelector("input[name=lt]:checked")
+if(!v)return
+const ok=opts[+v.value][0]===r.s[0]
+if(ok)score++
+box.querySelectorAll("input").forEach(x=>{x.disabled=true})
+document.getElementById("ltFb").innerHTML=`<p style="color:${ok?"#16A34A":"#C2410C"}"><b>${ok?"✓ صحيح":"✗ ليس هذا"}</b></p><p>المشهد الصحيح: «${esc(r.s[0])}»</p>${opts.filter(o=>o[0]!==r.s[0]).map(o=>`<p class="muted" style="margin:4px 0">• «${esc(o[0])}» يدعم فكرة أخرى: ${esc(o[1])}.</p>`).join("")}`
+const b=document.getElementById("ltGo")
+b.textContent=i+1<R.length?"التالي ‹":"النتيجة"
+b.onclick=()=>{i++
+draw()}}}
+h(`<section class="page-head"><div class="wrap">${crumb}<h1>🎬 أيّ مشهد يدعم الفكرة؟</h1><p class="muted">في الورقة الثانية (AO4) لا تكفي معرفة الأحداث: يجب أن تستشهد بالمشهد الذي يخدم الفكرة المطلوبة. تدرّب على ربط الفكرة بدليلها من الأعمال الستة المقرّرة.</p></div></section><section class="section" style="padding-top:8px"><div class="wrap" style="max-width:820px;margin-inline:auto"><div id="ltBox"></div></div></section>`)
+draw()}async function pageArIgParagraph(trk){const h=navH()
 setNav("grades")
 loading()
 let D=[]
@@ -37092,6 +37118,7 @@ if(p0==="ar-ig-summary")return pageArIgSummary()
 if(p0==="ar-ig-paragraph")return pageArIgParagraph()
 if(p0==="ar-paragraph")return pageArIgParagraph(parts[1])
 if(p0==="ar-sprint")return pageArSprint(parts[1])
+if(p0==="ar-evidence")return pageArLit()
 if(p0==="ar-translate")return pageArTranslate(parts[1])
 if(p0==="ar-mock")return pageArMock(parts[1])
 if(p0==="reports")return pageReports()

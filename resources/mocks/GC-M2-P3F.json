@@ -1,0 +1,545 @@
+{
+ "id": "GC-M2-P3F",
+ "qual": "1AA0",
+ "title": "Mock 2 — Paper 3: Reading and understanding in Arabic (Foundation) · 50 marks",
+ "minutes": 50,
+ "note": "امتحان تجريبي (2) من تأليف حراء بشكل الورقة 3 (القراءة) في GCSE العربية 1AA0 للمستوى الأساسي. القسم أ بالإنجليزية (28)، والقسم ب بالعربية (15)، والقسم ج ترجمة إلى الإنجليزية (7). النصوص أصلية.",
+ "texts": {
+  "t1": {
+   "title": "Text 1 — إعلانات",
+   "body": [
+    "أ) مطعم الحديقة: وجبة العائلة بخمسين درهمًا.",
+    "ب) مكتبة المدينة تفتح من التاسعة إلى الخامسة.",
+    "ج) ممنوع إطعام الطيور.",
+    "د) حديقة الحيوان: الدخول مجانًا للأطفال.",
+    "هـ) ملعب المدرسة مغلق يوم الجمعة."
+   ]
+  },
+  "t2": {
+   "title": "Text 2 — رسالة من سلمى",
+   "body": [
+    "مرحبًا يا نورة! أنا الآن في العين مع أسرتي. نسكن عند جدّتي في بيت قديم قرب الواحة. كل صباح أمشي مع جدّتي بين النخيل، وبعد الظهر ألعب مع أبناء خالتي. أعجبني الطعام هنا، خاصة الخبز الذي تصنعه جدّتي. لم أحبّ شيئًا واحدًا: الجوّ حارّ جدًّا في النهار. سأعود يوم الأحد. إلى اللقاء! سلمى"
+   ]
+  },
+  "t3": {
+   "title": "النص الثالث — أسرتي",
+   "body": [
+    "اسمي علي، وعمري أربعة عشر عامًا. أسكن في الشارقة مع أبي وأمّي وأخي الصغير. أبي يعمل طبيبًا، وأمّي مدرّسة. أحبّ أخي لأنه مرح، لكنّه يكسر ألعابي أحيانًا. في المساء نجلس جميعًا ونشاهد التلفاز معًا. وفي نهاية الأسبوع نزور جدّي في عجمان."
+   ]
+  },
+  "t4": {
+   "title": "النص الرابع — نادي القراءة",
+   "body": [
+    "في مدرستنا نادٍ للقراءة يجتمع كل يوم أربعاء بعد الحصة الأخيرة. نقرأ قصة قصيرة ثم نتحدّث عنها. تدير النادي الأستاذة هند، وهي لطيفة وتحبّ الكتب. أحبّ النادي لأنني أتعلّم كلمات جديدة وأتعرّف إلى أصدقاء. وفي الشهر القادم سنزور معرض الكتاب في الشارقة."
+   ]
+  },
+  "t5": {
+   "title": "Text 5 — حديقة الحيوان",
+   "body": [
+    "تفتح حديقة الحيوان أبوابها من التاسعة صباحًا إلى الخامسة مساءً. سعر التذكرة عشرون درهمًا للكبار، ومجاني للأطفال تحت ست سنوات. في الحديقة أسود وفيلة وزرافات وطيور ملوّنة. ولا تنسَ أن تحضر الماء وقبّعة لأن الجوّ حارّ. ويوجد مطعم قرب البوابة الرئيسية ومكتب للمعلومات."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "title": "Section A (questions in English)",
+   "intro": "Answer the questions in English.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "q": "Read the signs (Text 1). Which sign (أ–هـ) matches each sentence?",
+     "items": [
+      {
+       "prompt": "You can go in free if you are a child.",
+       "options": [
+        "د",
+        "أ",
+        "ب",
+        "ج",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You must not feed the birds.",
+       "options": [
+        "ج",
+        "أ",
+        "ب",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You can eat as a family here.",
+       "options": [
+        "أ",
+        "ب",
+        "ج",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You cannot play football on Friday.",
+       "options": [
+        "هـ",
+        "أ",
+        "ب",
+        "ج",
+        "د"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You can borrow books here.",
+       "options": [
+        "ب",
+        "أ",
+        "ج",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t1"
+    },
+    {
+     "n": 2,
+     "type": "mcq",
+     "q": "Read Salma's message (Text 2). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where is Salma?",
+       "options": [
+        "Al Ain",
+        "Dubai",
+        "Sharjah",
+        "Ajman"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Who is she staying with?",
+       "options": [
+        "Her grandmother",
+        "Her aunt",
+        "Her friend",
+        "Her teacher"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does she do in the morning?",
+       "options": [
+        "Walks among the palm trees",
+        "Plays football",
+        "Goes shopping",
+        "Sleeps"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What did she like?",
+       "options": [
+        "The bread",
+        "The weather",
+        "The TV",
+        "The road"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "When does she go back?",
+       "options": [
+        "Sunday",
+        "Monday",
+        "Friday",
+        "Tuesday"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t2"
+    },
+    {
+     "n": 3,
+     "type": "short",
+     "q": "Read Text 2. (a) Where is her grandmother's house? (b) Who does she play with in the afternoon? (c) What does she not like? (d) What is the weather like? (e) What does her grandmother make?",
+     "max": 5,
+     "pts": [
+      [
+       "oasis",
+       "near",
+       "palm"
+      ],
+      [
+       "cousin",
+       "cousins",
+       "aunt's",
+       "children"
+      ],
+      [
+       "hot",
+       "weather",
+       "heat"
+      ],
+      [
+       "hot",
+       "very hot",
+       "during the day"
+      ],
+      [
+       "bread"
+      ]
+     ],
+     "model": "(a) Near the oasis (b) Her aunt's children / cousins (c) The heat in the daytime (d) Very hot (e) Bread.",
+     "text": "t2"
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Read Text 5 (the zoo). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "When does the zoo open?",
+       "options": [
+        "9 a.m.",
+        "8 a.m.",
+        "10 a.m.",
+        "12 noon"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How much is an adult ticket?",
+       "options": [
+        "20 dirhams",
+        "10 dirhams",
+        "50 dirhams",
+        "Free"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Who goes in free?",
+       "options": [
+        "Children under six",
+        "Everyone",
+        "Teachers",
+        "Nobody"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What should you bring?",
+       "options": [
+        "Water and a hat",
+        "A coat",
+        "A camera only",
+        "Food only"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t5"
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "Read Text 5. (a) Name TWO animals in the zoo. (b) Where is the restaurant? (c) Where can you get information?",
+     "max": 4,
+     "pts": [
+      [
+       "lion",
+       "lions",
+       "elephant",
+       "elephants",
+       "giraffe",
+       "giraffes",
+       "bird",
+       "birds"
+      ],
+      [
+       "lion",
+       "lions",
+       "elephant",
+       "elephants",
+       "giraffe",
+       "giraffes",
+       "bird",
+       "birds"
+      ],
+      [
+       "gate",
+       "entrance",
+       "main"
+      ],
+      [
+       "office",
+       "information"
+      ]
+     ],
+     "model": "(a) Lions and elephants / giraffes / birds (b) Near the main gate (c) At the information office.",
+     "text": "t5"
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "Read Text 3 (Ali's family). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "How old is Ali?",
+       "options": [
+        "Fourteen",
+        "Twelve",
+        "Sixteen",
+        "Ten"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does his father do?",
+       "options": [
+        "Doctor",
+        "Teacher",
+        "Driver",
+        "Engineer"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why does he like his brother?",
+       "options": [
+        "He is funny",
+        "He is tall",
+        "He is clever",
+        "He is rich"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does his mother do?",
+       "options": [
+        "Teacher",
+        "Doctor",
+        "Nurse",
+        "Cook"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where do they visit his grandfather?",
+       "options": [
+        "Ajman",
+        "Dubai",
+        "Fujairah",
+        "Al Ain"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t3"
+    }
+   ]
+  },
+  {
+   "title": "القسم ب (الأسئلة بالعربية)",
+   "intro": "أجب عن الأسئلة باللغة العربية.",
+   "qs": [
+    {
+     "n": 7,
+     "type": "mcq",
+     "q": "اقرأ النص الثالث، واختر الإجابة الصحيحة.",
+     "items": [
+      {
+       "prompt": "أين يسكن علي؟",
+       "options": [
+        "في الشارقة",
+        "في عجمان",
+        "في دبي",
+        "في العين"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "ماذا تعمل أمّه؟",
+       "options": [
+        "مدرّسة",
+        "طبيبة",
+        "ممرّضة",
+        "مهندسة"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "ماذا يفعلون في المساء؟",
+       "options": [
+        "يشاهدون التلفاز",
+        "يلعبون كرة",
+        "يزورون الجدّ",
+        "يسافرون"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "أين يسكن جدّه؟",
+       "options": [
+        "في عجمان",
+        "في الشارقة",
+        "في أبوظبي",
+        "في العين"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "لماذا يضايقه أخوه أحيانًا؟",
+       "options": [
+        "يكسر ألعابه",
+        "يأخذ كتبه",
+        "يصرخ",
+        "يأكل طعامه"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t3"
+    },
+    {
+     "n": 8,
+     "type": "short",
+     "q": "اقرأ النص الرابع. أ) متى يجتمع النادي؟ ب) ماذا يفعلون؟ ج) من تدير النادي؟ د) لماذا يحبّ الكاتب النادي؟ هـ) ماذا سيفعلون الشهر القادم؟",
+     "max": 5,
+     "pts": [
+      [
+       "الاربعاء"
+      ],
+      [
+       "قصه",
+       "يقرؤون",
+       "يتحدثون",
+       "يقرأون"
+      ],
+      [
+       "هند"
+      ],
+      [
+       "كلمات",
+       "اصدقاء",
+       "يتعلم"
+      ],
+      [
+       "معرض",
+       "الكتاب",
+       "الشارقه"
+      ]
+     ],
+     "model": "يوم الأربعاء؛ يقرؤون قصة ويتحدّثون عنها؛ الأستاذة هند؛ لأنه يتعلّم كلمات جديدة ويتعرّف إلى أصدقاء؛ سيزورون معرض الكتاب.",
+     "text": "t4"
+    },
+    {
+     "n": 9,
+     "type": "short",
+     "q": "أ) كم عمر علي؟ ب) ماذا تعمل أمّه؟ ج) ماذا يفعلون في نهاية الأسبوع؟ د) لماذا يحبّ أخاه؟ هـ) أين يسكنون؟",
+     "max": 5,
+     "pts": [
+      [
+       "اربعه عشر",
+       "14",
+       "اربع عشره"
+      ],
+      [
+       "مدرسه",
+       "مدرسة"
+      ],
+      [
+       "جدي",
+       "عجمان",
+       "يزورون"
+      ],
+      [
+       "مرح"
+      ],
+      [
+       "الشارقه"
+      ]
+     ],
+     "model": "أربعة عشر عامًا؛ مدرّسة؛ يزورون الجدّ في عجمان؛ لأنه مرح؛ في الشارقة.",
+     "text": "t3"
+    }
+   ]
+  },
+  {
+   "title": "Section C: Translation into English",
+   "intro": "Translate the sentences into English. (7 marks)",
+   "qs": [
+    {
+     "n": 10,
+     "type": "trans",
+     "dir": "en",
+     "q": "Translate into English:",
+     "items": [
+      {
+       "src": "أنا أحبّ مدرستي كثيرًا.",
+       "pts": [
+        [
+         "like",
+         "love"
+        ],
+        [
+         "school"
+        ],
+        [
+         "very much",
+         "a lot"
+        ]
+       ]
+      },
+      {
+       "src": "ذهبنا إلى السوق أمس.",
+       "pts": [
+        [
+         "went",
+         "we went"
+        ],
+        [
+         "market",
+         "shop"
+        ],
+        [
+         "yesterday"
+        ]
+       ]
+      },
+      {
+       "src": "أخي يلعب كرة القدم كل يوم.",
+       "pts": [
+        [
+         "brother"
+        ],
+        [
+         "plays",
+         "playing",
+         "play"
+        ],
+        [
+         "football",
+         "soccer"
+        ],
+        [
+         "every day",
+         "each day"
+        ]
+       ]
+      }
+     ],
+     "max": 7
+    }
+   ]
+  }
+ ]
+}

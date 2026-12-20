@@ -1,0 +1,538 @@
+{
+ "id": "GC-M3-P3F",
+ "qual": "1AA0",
+ "title": "Mock 3 — Paper 3: Reading and understanding in Arabic (Foundation) · 50 marks",
+ "minutes": 50,
+ "note": "امتحان تجريبي (3) من تأليف حراء بشكل الورقة 3 (القراءة) في GCSE العربية 1AA0 للمستوى الأساسي. القسم أ بالإنجليزية (28)، والقسم ب بالعربية (15)، والقسم ج ترجمة إلى الإنجليزية (7). النصوص أصلية.",
+ "texts": {
+  "t1": {
+   "title": "Text 1 — لافتات",
+   "body": [
+    "أ) المقصف: عصير وشطائر بسعر خمسة دراهم.",
+    "ب) المسبح مغلق يوم الثلاثاء.",
+    "ج) ممنوع الأكل في المكتبة.",
+    "د) موقف السيارات للزوّار فقط.",
+    "هـ) مكتب البريد يفتح في الثامنة صباحًا."
+   ]
+  },
+  "t2": {
+   "title": "Text 2 — رسالة من عمر",
+   "body": [
+    "مرحبًا يا سالم! أنا في أبوظبي مع عمّي هذا الأسبوع. نسكن في شقة قرب الكورنيش. كل صباح أمشي مع ابن عمّي على الشاطئ، وبعد الظهر نلعب كرة القدم. أعجبتني المدينة لأنها نظيفة وجميلة. لم أحبّ شيئًا واحدًا: الزحام في المساء. سأعود إلى بيتنا يوم الخميس. مع السلامة! عمر"
+   ]
+  },
+  "t3": {
+   "title": "النص الثالث — صديقتي",
+   "body": [
+    "اسم صديقتي هند، وهي في الرابعة عشرة من عمرها. تسكن بجانب بيتنا مع أمّها وأخيها. هند طويلة وشعرها أسود، وهي لطيفة وتحبّ مساعدة الجميع. نذهب معًا إلى المدرسة كل صباح. وفي المساء نذاكر دروسنا ونلعب في الحديقة. أحبّ هندًا لأنها صادقة وتضحك كثيرًا."
+   ]
+  },
+  "t4": {
+   "title": "النص الرابع — حديقتي",
+   "body": [
+    "في بيتنا حديقة صغيرة فيها أشجار ليمون وورود حمراء وبيضاء. يسقي أبي الأشجار كل صباح، وأساعده أنا في نهاية الأسبوع. أحبّ الحديقة لأنّ الجوّ فيها هادئ ورائحة الورد جميلة. وفي الشتاء نجلس فيها مساءً ونشرب الشاي. وفي العام القادم سنزرع شجرة تفاح."
+   ]
+  },
+  "t5": {
+   "title": "Text 5 — نادي الرياضة",
+   "body": [
+    "يفتح نادي الرياضة أبوابه من السادسة صباحًا إلى العاشرة مساءً. الاشتراك الشهري مئة وخمسون درهمًا، وهو مجاني للطلاب في يوم الجمعة. في النادي مسبح وملعب تنس وصالة للتمارين. أحضر معك منشفة وحذاءً رياضيًّا. ويوجد مدرّب لكل نشاط ومكتب استقبال عند الباب."
+   ]
+  }
+ },
+ "sections": [
+  {
+   "title": "Section A (questions in English)",
+   "intro": "Answer the questions in English.",
+   "qs": [
+    {
+     "n": 1,
+     "type": "mcq",
+     "q": "Read the signs (Text 1). Which sign (أ–هـ) matches each sentence?",
+     "items": [
+      {
+       "prompt": "You cannot eat here.",
+       "options": [
+        "ج",
+        "أ",
+        "ب",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You can buy a drink here.",
+       "options": [
+        "أ",
+        "ب",
+        "ج",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You can swim here, but not on Tuesday.",
+       "options": [
+        "ب",
+        "أ",
+        "ج",
+        "د",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Only visitors park here.",
+       "options": [
+        "د",
+        "أ",
+        "ب",
+        "ج",
+        "هـ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "You can post a letter here.",
+       "options": [
+        "هـ",
+        "أ",
+        "ب",
+        "ج",
+        "د"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t1"
+    },
+    {
+     "n": 2,
+     "type": "mcq",
+     "q": "Read Omar's message (Text 2). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Where is Omar?",
+       "options": [
+        "Abu Dhabi",
+        "Dubai",
+        "Ajman",
+        "Al Ain"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Who is he staying with?",
+       "options": [
+        "His uncle",
+        "His aunt",
+        "His friend",
+        "His teacher"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does he do in the morning?",
+       "options": [
+        "Walks on the beach",
+        "Plays football",
+        "Sleeps",
+        "Studies"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What does he like about the city?",
+       "options": [
+        "It is clean and beautiful",
+        "It is cheap",
+        "It is quiet",
+        "It is old"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "When is he going home?",
+       "options": [
+        "Thursday",
+        "Monday",
+        "Friday",
+        "Sunday"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t2"
+    },
+    {
+     "n": 3,
+     "type": "short",
+     "q": "Read Text 2. (a) Where is the flat? (b) Who does he play with? (c) What does he not like? (d) When does he play football?",
+     "max": 5,
+     "pts": [
+      [
+       "corniche",
+       "near",
+       "beach",
+       "sea"
+      ],
+      [
+       "cousin",
+       "uncle's",
+       "uncles",
+       "son"
+      ],
+      [
+       "crowd",
+       "crowded",
+       "traffic",
+       "evening"
+      ],
+      [
+       "afternoon",
+       "after noon"
+      ],
+      [
+       "football"
+      ]
+     ],
+     "model": "(a) Near the Corniche (b) His cousin (c) The crowds in the evening (d) In the afternoon. (football)",
+     "text": "t2"
+    },
+    {
+     "n": 4,
+     "type": "mcq",
+     "q": "Read Text 5 (the sports club). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "When does the club open?",
+       "options": [
+        "6 a.m.",
+        "8 a.m.",
+        "10 a.m.",
+        "Midday"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "How much is a month?",
+       "options": [
+        "150 dirhams",
+        "100 dirhams",
+        "200 dirhams",
+        "Free"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "When is it free for students?",
+       "options": [
+        "Fridays",
+        "Mondays",
+        "Sundays",
+        "Never"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What should you bring?",
+       "options": [
+        "A towel and trainers",
+        "A swimsuit only",
+        "A coat",
+        "Food"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t5"
+    },
+    {
+     "n": 5,
+     "type": "short",
+     "q": "Read Text 5. (a) Name TWO things in the club. (b) Where is the reception? (c) Who helps you in each activity?",
+     "max": 4,
+     "pts": [
+      [
+       "pool",
+       "swimming",
+       "tennis",
+       "court",
+       "gym",
+       "hall"
+      ],
+      [
+       "pool",
+       "swimming",
+       "tennis",
+       "court",
+       "gym",
+       "hall"
+      ],
+      [
+       "door",
+       "entrance",
+       "gate"
+      ],
+      [
+       "coach",
+       "trainer",
+       "instructor"
+      ]
+     ],
+     "model": "(a) A pool and a tennis court / gym (b) At the door (c) A coach.",
+     "text": "t5"
+    },
+    {
+     "n": 6,
+     "type": "mcq",
+     "q": "Read Text 3 (Hind). Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "How old is Hind?",
+       "options": [
+        "Fourteen",
+        "Twelve",
+        "Sixteen",
+        "Ten"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Where does she live?",
+       "options": [
+        "Next to the writer",
+        "Far away",
+        "In Dubai",
+        "In Ajman"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What is she like?",
+       "options": [
+        "Kind",
+        "Shy",
+        "Angry",
+        "Lazy"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "What do they do in the evening?",
+       "options": [
+        "Study and play in the garden",
+        "Watch TV",
+        "Sleep",
+        "Shop"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Why does the writer like her?",
+       "options": [
+        "She is honest and laughs",
+        "She is rich",
+        "She is tall",
+        "She is clever"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t3"
+    }
+   ]
+  },
+  {
+   "title": "القسم ب (الأسئلة بالعربية)",
+   "intro": "أجب عن الأسئلة باللغة العربية.",
+   "qs": [
+    {
+     "n": 7,
+     "type": "mcq",
+     "q": "اقرأ النص الرابع، واختر الإجابة الصحيحة.",
+     "items": [
+      {
+       "prompt": "ماذا يوجد في الحديقة؟",
+       "options": [
+        "ليمون وورود",
+        "تفاح وموز",
+        "نخيل",
+        "عشب فقط"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "من يسقي الأشجار؟",
+       "options": [
+        "الأب",
+        "الأم",
+        "الأخت",
+        "الجدّ"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "متى يساعد الكاتب؟",
+       "options": [
+        "في نهاية الأسبوع",
+        "كل يوم",
+        "في الصيف",
+        "في الليل"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "لماذا يحبّ الحديقة؟",
+       "options": [
+        "هادئة ورائحة الورد جميلة",
+        "كبيرة",
+        "فيها مسبح",
+        "قريبة من المدرسة"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "ماذا سيزرعون؟",
+       "options": [
+        "شجرة تفاح",
+        "شجرة نخيل",
+        "وردًا أحمر",
+        "عنبًا"
+       ],
+       "c": 0
+      }
+     ],
+     "text": "t4"
+    },
+    {
+     "n": 8,
+     "type": "short",
+     "q": "اقرأ النص الثالث. أ) كم عمر هند؟ ب) أين تسكن؟ ج) كيف هي؟ د) ماذا يفعلان في المساء؟ هـ) لماذا يحبّها الكاتب؟",
+     "max": 5,
+     "pts": [
+      [
+       "اربعه عشر",
+       "14",
+       "اربع عشره"
+      ],
+      [
+       "بجانب",
+       "بيتنا"
+      ],
+      [
+       "طويله",
+       "لطيفه",
+       "شعرها"
+      ],
+      [
+       "يذاكران",
+       "نذاكر",
+       "نلعب",
+       "الحديقه"
+      ],
+      [
+       "صادقه",
+       "تضحك"
+      ]
+     ],
+     "model": "أربعة عشر عامًا؛ بجانب بيتنا؛ طويلة ولطيفة؛ نذاكر ونلعب في الحديقة؛ لأنها صادقة وتضحك كثيرًا.",
+     "text": "t3"
+    },
+    {
+     "n": 9,
+     "type": "short",
+     "q": "اقرأ النص الرابع. أ) متى يسقي الأب الأشجار؟ ب) ما لون الورود؟ ج) ماذا يفعلون في الشتاء؟ د) ماذا سيفعلون في العام القادم؟ هـ) كيف الجوّ في الحديقة؟",
+     "max": 5,
+     "pts": [
+      [
+       "كل صباح",
+       "الصباح"
+      ],
+      [
+       "حمراء",
+       "بيضاء"
+      ],
+      [
+       "يجلسون",
+       "نجلس",
+       "الشاي"
+      ],
+      [
+       "شجره تفاح",
+       "تفاح",
+       "يزرعون",
+       "سنزرع"
+      ],
+      [
+       "هادئ"
+      ]
+     ],
+     "model": "كل صباح؛ حمراء وبيضاء؛ يجلسون ويشربون الشاي؛ سيزرعون شجرة تفاح؛ هادئ.",
+     "text": "t4"
+    }
+   ]
+  },
+  {
+   "title": "Section C: Translation into English",
+   "intro": "Translate the sentences into English. (7 marks)",
+   "qs": [
+    {
+     "n": 10,
+     "type": "trans",
+     "dir": "en",
+     "q": "Translate into English:",
+     "items": [
+      {
+       "src": "أحبّ مدرستي كثيرًا.",
+       "pts": [
+        [
+         "like",
+         "love"
+        ],
+        [
+         "school"
+        ],
+        [
+         "very much",
+         "a lot"
+        ]
+       ]
+      },
+      {
+       "src": "ذهبنا إلى الحديقة أمس.",
+       "pts": [
+        [
+         "went"
+        ],
+        [
+         "garden",
+         "park"
+        ],
+        [
+         "yesterday"
+        ]
+       ]
+      },
+      {
+       "src": "أختي تدرس في المكتبة.",
+       "pts": [
+        [
+         "sister"
+        ],
+        [
+         "studies",
+         "studying",
+         "study"
+        ]
+       ]
+      }
+     ],
+     "max": 7
+    }
+   ]
+  }
+ ]
+}

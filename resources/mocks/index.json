@@ -88,5 +88,113 @@
   "qual": "gcse",
   "title": "Mock 1 — Paper 4: Writing (Higher)",
   "sub": "المستوى الأعلى · 60 درجة · 85 دقيقة"
+ },
+ {
+  "id": "GC-M2-P1F",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 1: Listening (Foundation)",
+  "sub": "🎧 المستوى الأساسي · 50 درجة · 35 دقيقة (منها 5 دقائق قراءة)"
+ },
+ {
+  "id": "GC-M2-P1H",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 1: Listening (Higher)",
+  "sub": "🎧 المستوى الأعلى · 50 درجة · 45 دقيقة (منها 5 دقائق قراءة)"
+ },
+ {
+  "id": "GC-M2-P3F",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 3: Reading (Foundation)",
+  "sub": "المستوى الأساسي · 50 درجة · 50 دقيقة"
+ },
+ {
+  "id": "GC-M2-P3",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 3: Reading (Higher)",
+  "sub": "المستوى الأعلى · 50 درجة · 65 دقيقة"
+ },
+ {
+  "id": "GC-M2-P4F",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 4: Writing (Foundation)",
+  "sub": "المستوى الأساسي · 60 درجة · 80 دقيقة"
+ },
+ {
+  "id": "GC-M2-P4",
+  "qual": "gcse",
+  "title": "Mock 2 — Paper 4: Writing (Higher)",
+  "sub": "المستوى الأعلى · 60 درجة · 85 دقيقة"
+ },
+ {
+  "id": "AL-M2-P1",
+  "qual": "alevel",
+  "title": "Mock 2 — Paper 1",
+  "sub": "ترجمة إلى الإنجليزية + قراءة + سؤال بحثي · 80 درجة · ساعتان ونصف"
+ },
+ {
+  "id": "AL-M2-P2",
+  "qual": "alevel",
+  "title": "Mock 2 — Paper 2",
+  "sub": "ترجمة إلى العربية + مقالان عن عملين · 110 درجات · ساعتان و40 دقيقة"
+ },
+ {
+  "id": "AL-M2-P3",
+  "qual": "alevel",
+  "title": "Mock 2 — Paper 3",
+  "sub": "استماع وقراءة وكتابة · 60 درجة · ساعتان وربع"
+ },
+ {
+  "id": "GC-M3-P1F",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 1: Listening (Foundation)",
+  "sub": "🎧 المستوى الأساسي · 50 درجة · 35 دقيقة (منها 5 دقائق قراءة)"
+ },
+ {
+  "id": "GC-M3-P1H",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 1: Listening (Higher)",
+  "sub": "🎧 المستوى الأعلى · 50 درجة · 45 دقيقة (منها 5 دقائق قراءة)"
+ },
+ {
+  "id": "GC-M3-P3F",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 3: Reading (Foundation)",
+  "sub": "المستوى الأساسي · 50 درجة · 50 دقيقة"
+ },
+ {
+  "id": "GC-M3-P3",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 3: Reading (Higher)",
+  "sub": "المستوى الأعلى · 50 درجة · 65 دقيقة"
+ },
+ {
+  "id": "GC-M3-P4F",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 4: Writing (Foundation)",
+  "sub": "المستوى الأساسي · 60 درجة · 80 دقيقة"
+ },
+ {
+  "id": "GC-M3-P4",
+  "qual": "gcse",
+  "title": "Mock 3 — Paper 4: Writing (Higher)",
+  "sub": "المستوى الأعلى · 60 درجة · 85 دقيقة"
+ },
+ {
+  "id": "AL-M3-P1",
+  "qual": "alevel",
+  "title": "Mock 3 — Paper 1",
+  "sub": "ترجمة إلى الإنجليزية + قراءة + سؤال بحثي · 80 درجة · ساعتان ونصف"
+ },
+ {
+  "id": "AL-M3-P2",
+  "qual": "alevel",
+  "title": "Mock 3 — Paper 2",
+  "sub": "ترجمة إلى العربية + مقالان عن عملين · 110 درجات · ساعتان و40 دقيقة"
+ },
+ {
+  "id": "AL-M3-P3",
+  "qual": "alevel",
+  "title": "Mock 3 — Paper 3",
+  "sub": "استماع وقراءة وكتابة · 60 درجة · ساعتان وربع"
  }
 ]
