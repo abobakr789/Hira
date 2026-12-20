@@ -8725,6 +8725,40 @@ html.rd .rd-tsh label { cursor: pointer; }
 html.v2 .v2-sc[data-subj="islamic"] { --v2-sc: #147355; } html.v2 .v2-sc[data-subj="arabic"] { --v2-sc: #70459E; }
 html.v2 .v2-sc[data-subj="social"] { --v2-sc: #AC501F; } html.v2 .v2-sc[data-subj="sanaa"] { --v2-sc: #884F31; }
 
+
+html.v2 .v2-sc[data-subj="international"] { --v2-sc: #244A78; }
+.sec-page { padding: 26px 0 56px !important; }
+.sec-page .sec-back { min-height: 31px; display: flex; align-items: center; margin: 0 0 6px; }
+.sec-page .sec-back a { display: inline-flex; align-items: center; gap: 8px; color: #2a8278; text-decoration: none; font-weight: 700; font-size: .9rem; border-radius: 6px; padding: 4px 7px; }
+.sec-page .sec-back a:hover { background: #f1f8f5; }
+.sec-page .sec-back svg { width: 16px; height: 16px; }
+html[dir="ltr"] .sec-page .sec-back svg { transform: scaleX(-1); }
+.sec-page .v2-sh { text-align: center; margin: 4px 0 30px; }
+.sec-page .v2-sh h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.sec-page .v2-ink { position: relative; display: inline-block; padding-bottom: 10px; }
+.sec-page .v2-ink-u { position: absolute; inset-inline: -6%; bottom: -4px; width: 112%; height: 14px; color: #0A7E86; }
+.sec-grid { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: clamp(18px, 6vw, 96px); }
+.sec-grid.n4 { gap: clamp(12px, 3.5vw, 56px); }
+.sec-grid .sec-card { width: clamp(170px, 20vw, 250px); animation: secRise .35s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+.sec-grid.n4 .sec-card { width: clamp(160px, 18vw, 220px); }
+html.v2 .sec-grid .sec-card .v2-sd { width: 100%; }
+.sec-grid .sec-card b { text-align: center; line-height: 1.45; }
+.sec-grid .sec-card[lang="en"] b, .sec-grid .sec-card[lang="en"] small { font-family: var(--font-ui); }
+html.v2 .sec-grid .sec-card small { text-align: center; line-height: 1.6; max-width: 230px; }
+html.v2 .sec-grid .sec-card small.sec-code { font-weight: 600; letter-spacing: .7px; color: #6d859a; }
+@keyframes secRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sec-grid .sec-card { animation: none; } }
+@media (max-width: 720px) {
+  .sec-grid, .sec-grid.n4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; max-width: 520px; margin: 0 auto; }
+  .sec-grid .sec-card, .sec-grid.n4 .sec-card { width: 100%; }
+  html.v2 .sec-grid .sec-card .v2-sd { width: min(100%, 170px); }
+  .sec-grid.n3 .sec-card:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: 50%; }
+}
+
+html:has(.sec-page) #pgBack { display: none !important; }
+
+html.v2 .v2-hero-txt > .seg { display: none; }
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16537,7 +16571,17 @@ const one=(p,hid)=>`<div class="mk-logo"${hid?' aria-hidden="true"':""}><img src
 const tr=document.getElementById("mkTrack")
 if(rows.length<5){tr.classList.add("mk-still")
 tr.innerHTML=rows.map(p=>one(p,false)).join("")}else tr.innerHTML=rows.map(p=>one(p,false)).join("")+rows.map(p=>one(p,true)).join("")
-sec.hidden=false},()=>{})}async function pageGrades(params){setNav("grades")
+sec.hidden=false},()=>{})}const SECTIONS={islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"social",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",art:"islamic",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",art:"arabic",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",art:"arabic",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",art:"arabic",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
+const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
+async function pageSection(id){const S=SECTIONS[id]
+if(!S){location.hash="#/"
+return}setNav("grades")
+state.pageSubject=SUBJECTS[id]?id:null
+setTheme()
+const en=LANG==="en",title=en?S.en:S.ar
+h(`<section class="section sec-page" data-sec="${id}"><div class="wrap">\n        <nav class="sec-back" aria-label="${en?"Breadcrumb":"مسار التنقل"}"><a href="#/"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${en?"Back to sections":"العودة إلى الأقسام"}</a></nav>\n        <div class="v2-sh"><h1 class="v2-ink">${esc(title)}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h1></div>\n        <div class="sec-grid n${S.items.length}">${S.items.map((it,i)=>{const L=it.lang==="en",d=L?"ltr":"rtl"
+return`<a class="v2-sc sec-card no-brand" data-subj="${it.c}" href="${it.href}" lang="${L?"en":"ar"}" style="--i:${i}"><span class="v2-sd"><img src="art/subjects/${it.art}.webp" alt="" loading="eager"></span><b dir="${d}">${esc(it.ar)}</b><small dir="${d}"${it.code?' class="sec-code"':""}>${esc(it.sub)}</small></a>`}).join("")}</div>\n      </div></section>`)
+document.title=(en?"Hiraa | ":"حراء | ")+title}async function pageGrades(params){setNav("grades")
 const subject=subjOf(params)
 state.pageSubject=subject
 setTheme()
@@ -19344,7 +19388,7 @@ const rows=Object.keys(OPS_T).map(t=>{const x=(D.tests||{})[t]||{},w=W[x.window]
 const open=w.opens_at&&now>=Date.parse(w.opens_at)&&(!w.closes_at||now<=Date.parse(w.closes_at))
 return`<tr data-t="${t}"><td><b>${OPS_T[t]}</b><br><small class="muted">${x.forms||0} نموذجًا من الروضة إلى الصف 12${x.kg?` · منها ${x.kg} للروضة`:""}</small></td>\n        <td>${esc(w.name||"—")}<br><small class="muted">${fd(w.opens_at)} – ${fd(w.closes_at)}${open?" · <b>مفتوحة الآن</b>":""}</small>${x.windows>1?'<br><span class="pill warn">النماذج موزّعة على أكثر من نافذة</span>':""}</td>\n        <td>${pub?'<span class="pill ok">مفعّلة</span>':x.published?`<span class="pill warn">${x.published}/${x.forms}</span>`:'<span class="pill">غير مفعّلة</span>'}<br>\n          <button class="btn btn-small ${pub?"btn-ghost":"btn-dawn"} ops-pub" type="button" data-on="${pub?0:1}">${pub?"إيقاف":"تفعيل للتطبيق"}</button></td>\n        <td>${x.listen_missing?`<span class="pill warn">استماع ناقص ${x.listen_missing}</span><br>`:""}${x.audio_missing?`<small class="muted">تسجيلات ناقصة ${x.audio_missing}</small>`:ok(true)}</td>\n        <td>${x.cuts>=x.cuts_need&&x.cuts_need?ok(true):`<span class="pill warn">${x.cuts||0}/${x.cuts_need||0}</span>`}</td></tr>`}).join("")
 const sch=D.schools||[]
-h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a> / <a href="#/darna">إدارة الجلسات</a></div>\n        <h1>تشغيل معيار حراء</h1><p>ما يلزم قبل كل نافذة: المدارس المشاركة، وتفعيل النماذج، والتسجيلات، ودرجات القطع.</p></div></section>\n      <section class="section"><div class="wrap">\n        <ol class="ops-steps">\n          <li><b>أضف المدرسة</b> إلى المدارس المشاركة (أدناه).</li>\n          <li><b>فعّل الاختبار</b> للتطبيق (يشمل الروضة الثانية). التفعيل وحده لا يفتح شيئًا: الطالب يحتاج أيضًا نافذة مفتوحة، وشعبة فُتح لها النموذج، وبطاقة دخول.</li>\n          <li>من <a href="#/darna">إدارة الجلسات</a>: اختر المدرسة، وافتح النموذج لكل شعبة، وأصدر <b>بطاقات الدخول</b> واطبعها.</li>\n          <li>يوم الاختبار: يمسح الطالب رمز QR في بطاقته فيدخل اختباره مباشرة، وتتابع الشعبة من «المتابعة».</li>\n        </ol>\n        <h2>الاختبارات</h2>\n        <div class="table-wrap"><table class="admin-table ops-t"><thead><tr><th>الاختبار</th><th>النافذة</th><th>التفعيل</th><th>التسجيلات</th><th>درجات القطع المعتمدة</th></tr></thead><tbody>${rows}</tbody></table></div>\n        <p class="muted small">التسجيلات من <a href="#/maeyar-media">استوديو الوسائط</a>، ودرجات القطع من <a href="#/maeyar-angoff">لجنة أنغوف</a>. قبل اعتماد درجتي القطع تعمل التقارير بالنسب للمعلمين، ولا يصدر تقرير للطالب أو لولي الأمر.</p>\n        <h2>المدارس المشاركة (${sch.length})</h2>\n        ${sch.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>المدرسة</th><th>الرمز</th><th>العام</th><th>الشعب</th><th>الطلاب</th><th>المنهج</th><th>أرقام eSIS</th><th>سنوات العربية</th><th>المواطنة مسجّلة</th><th></th></tr></thead><tbody>\n          ${sch.map(s=>`<tr><td>${esc(s.name||"")}</td><td dir="ltr">${esc(s.code||"")}</td><td>${esc(s.year||"")}</td><td>${s.classes}</td><td>${s.students}</td>\n            <td><select class="ops-cur" data-id="${s.id}"><option value="">—</option>${Object.entries(MXI_CUR).map(([k,v])=>`<option value="${k}" ${s.curriculum===k?"selected":""}>${v}</option>`).join("")}</select></td>\n            <td>${s.sis||0}/${s.students}</td><td>${s.arabic||0}</td><td>${s.citizen||0}/${s.students}</td>\n            <td><a class="btn btn-ghost btn-small" href="#/darna?school=${s.id}">إدارة الجلسات</a> <label class="btn btn-ghost btn-small" title="ملف Excel أو CSV: اسم المستخدم، ورقم eSIS، واختياريًّا تاريخ بدء تعلّم العربية أو دخول الدولة أو عدد السنوات">رفع ملف الطلاب<input type="file" class="ops-sis" data-id="${s.id}" accept=".xlsx,.xls,.csv" hidden></label> <button class="btn btn-ghost btn-small ops-rm" type="button" data-id="${s.id}" data-n="${esc(s.name||"")}">إزالة</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">لا مدارس مشاركة بعد. أضف مدرسة لتظهر في إدارة الجلسات.</div>'}\n        <div class="ops-add"><label for="opsQ">أضف مدرسة</label> <input id="opsQ" placeholder="اسم المدرسة أو رمزها" autocomplete="off"> <span id="opsHits"></span></div>\n      </div></section>`)
+h(`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a> / <a href="#/darna">إدارة الجلسات</a></div>\n        <h1>تشغيل معيار حراء</h1><p>ما يلزم قبل كل نافذة: المدارس المشاركة، وتفعيل النماذج، والتسجيلات، ودرجات القطع.</p></div></section>\n      <section class="section"><div class="wrap">\n        <ol class="ops-steps">\n          <li><b>أضف المدرسة</b> إلى المدارس المشاركة (أدناه).</li>\n          <li><b>فعّل الاختبار</b> للتطبيق (يشمل الروضة الثانية). التفعيل وحده لا يفتح شيئًا: الطالب يحتاج أيضًا نافذة مفتوحة، وشعبة فُتح لها النموذج، وبطاقة دخول.</li>\n          <li>من <a href="#/darna">إدارة الجلسات</a>: اختر المدرسة، وافتح النموذج لكل شعبة، وأصدر <b>بطاقات الدخول</b> واطبعها.</li>\n          <li>يوم الاختبار: يمسح الطالب رمز QR في بطاقته فيدخل اختباره مباشرة، وتتابع الشعبة من «المتابعة».</li>\n        </ol>\n        <h2>الاختبارات</h2>\n        <div class="table-wrap"><table class="admin-table ops-t"><thead><tr><th>الاختبار</th><th>النافذة</th><th>التفعيل</th><th>التسجيلات</th><th>درجات القطع المعتمدة</th></tr></thead><tbody>${rows}</tbody></table></div>\n        <p class="muted small">التسجيلات من <a href="#/maeyar-media">استوديو الوسائط</a>، ودرجات القطع من <a href="#/maeyar-angoff">لجنة أنغوف</a>. قبل اعتماد درجتي القطع تعمل التقارير بالنسب للمعلمين، ولا يصدر تقرير للطالب أو لولي الأمر.</p>\n        <h2>المدارس المشاركة (${sch.length})</h2>\n        ${sch.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>المدرسة</th><th>الرمز</th><th>العام</th><th>الشعب</th><th>الطلاب</th><th>المنهج</th><th>أرقام eSIS</th><th>سنوات العربية</th><th>المواطنة مسجّلة</th><th title="رفض وليّ الأمر الاختبار / التسجيل الصوتي">رفض الموافقة</th><th></th></tr></thead><tbody>\n          ${sch.map(s=>`<tr><td>${esc(s.name||"")}</td><td dir="ltr">${esc(s.code||"")}</td><td>${esc(s.year||"")}</td><td>${s.classes}</td><td>${s.students}</td>\n            <td><select class="ops-cur" data-id="${s.id}"><option value="">—</option>${Object.entries(MXI_CUR).map(([k,v])=>`<option value="${k}" ${s.curriculum===k?"selected":""}>${v}</option>`).join("")}</select></td>\n            <td>${s.sis||0}/${s.students}</td><td>${s.arabic||0}</td><td>${s.citizen||0}/${s.students}</td><td>${s.no_test||0} / ${s.no_audio||0}</td>\n            <td><a class="btn btn-ghost btn-small" href="#/darna?school=${s.id}">إدارة الجلسات</a> <label class="btn btn-ghost btn-small" title="ملف Excel أو CSV: اسم المستخدم، ورقم eSIS، واختياريًّا تاريخ بدء تعلّم العربية أو دخول الدولة أو عدد السنوات، وموافقة ولي الأمر على الاختبار وعلى التسجيل الصوتي (نعم/لا)">رفع ملف الطلاب<input type="file" class="ops-sis" data-id="${s.id}" accept=".xlsx,.xls,.csv" hidden></label> <button class="btn btn-ghost btn-small ops-rm" type="button" data-id="${s.id}" data-n="${esc(s.name||"")}">إزالة</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">لا مدارس مشاركة بعد. أضف مدرسة لتظهر في إدارة الجلسات.</div>'}\n        <div class="ops-add"><label for="opsQ">أضف مدرسة</label> <input id="opsQ" placeholder="اسم المدرسة أو رمزها" autocomplete="off"> <span id="opsHits"></span></div>\n      </div></section>`)
 document.querySelectorAll(".ops-pub").forEach(b=>b.onclick=async()=>{const t=b.closest("tr").dataset.t,on=b.dataset.on==="1"
 if(!confirm(on?`تفعيل «${OPS_T[t]}» للتطبيق؟ لن يبدأ طالب إلا داخل النافذة وبشعبة مفتوحة وبطاقة دخول.`:`إيقاف «${OPS_T[t]}»؟ لن يستطيع أي طالب بدء الاختبار.`))return
 b.disabled=true
@@ -19368,23 +19412,29 @@ sc.onload=res
 sc.onerror=res
 document.head.appendChild(sc)})
 if(!window.XLSX){toast("تعذّر تحميل أداة Excel")
-return}const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true}).filter(r=>r&&r.length)
+return}const wb=/\.csv$/i.test(f.name)?XLSX.read(await f.text(),{type:"string",cellDates:true}):XLSX.read(await f.arrayBuffer(),{cellDates:true}),A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true}).filter(r=>r&&r.length)
 if(!A.length){toast("الملف فارغ")
 return}const H=A[0].map(x=>String(x||"").toLowerCase())
 let iu=H.findIndex(x=>/user|اسم المستخدم|hiraa/.test(x)),is_=H.findIndex(x=>/esis|sis|student no|رقم/.test(x))
 const isn=H.findIndex(x=>/since|start|entry|arrival|دخول|بدء|بداية/.test(x)),iy=H.findIndex(x=>/years|سنوات/.test(x))
-const hasHead=iu>=0||is_>=0||isn>=0||iy>=0
+const ia=H.findIndex(x=>/audio|record|تسجيل|صوت/.test(x)),ic=H.findIndex((x,k)=>k!==ia&&/consent|موافقة/.test(x))
+const hasHead=iu>=0||is_>=0||isn>=0||iy>=0||ic>=0||ia>=0
 if(iu<0)iu=0
-if(is_<0&&isn<0&&iy<0)is_=iu===0?1:0
+if(is_<0&&isn<0&&iy<0&&ic<0&&ia<0)is_=iu===0?1:0
 const p2=n=>String(n).padStart(2,"0")
 const cell=(r,i)=>{if(i<0||r[i]==null)return""
 const v=r[i]
 return v instanceof Date?`${v.getFullYear()}-${p2(v.getMonth()+1)}-${p2(v.getDate())}`:String(v).trim()}
-const rows=A.slice(hasHead?1:0).map(r=>({u:cell(r,iu),sis:cell(r,is_),since:cell(r,isn),years:cell(r,iy)})).filter(r=>r.u&&(r.sis||r.since||r.years))
-if(!rows.length){toast("لم أجد عمود اسم المستخدم ومعه رقم eSIS أو سنوات تعلّم العربية")
-return}const{data:R,error:e}=await sb.rpc("maeyar_sis_import",{p_school:inp.dataset.id,p_rows:rows})
+const body=A.slice(hasHead?1:0)
+const rows=body.map(r=>({u:cell(r,iu),sis:cell(r,is_),since:cell(r,isn),years:cell(r,iy)})).filter(r=>r.u&&(r.sis||r.since||r.years))
+const cons=ic>=0||ia>=0?body.map(r=>({u:cell(r,iu),consent:cell(r,ic),audio:cell(r,ia)})).filter(r=>r.u&&(r.consent||r.audio)):[]
+if(!rows.length&&!cons.length){toast("لم أجد عمود اسم المستخدم ومعه رقم eSIS أو سنوات تعلّم العربية أو الموافقة")
+return}let msg=""
+if(rows.length){const{data:R,error:e}=await sb.rpc("maeyar_sis_import",{p_school:inp.dataset.id,p_rows:rows})
 if(e){toast("تعذّر: "+e.message)
-return}alert(`حُفظ ${R.saved} رقم eSIS${R.arabic?` و${R.arabic} تاريخ بدء تعلّم العربية`:""}.`+(R.unknown_n?`\nلم يُعرف اسم المستخدم لـ ${R.unknown_n}: ${R.unknown.join("، ")}`:"")+(R.bad_n?`\nرقم غير صالح لـ ${R.bad_n}: ${R.bad.join("، ")}`:""))
+return}msg=`حُفظ ${R.saved} رقم eSIS${R.arabic?` و${R.arabic} تاريخ بدء تعلّم العربية`:""}.`+(R.unknown_n?`\nلم يُعرف اسم المستخدم لـ ${R.unknown_n}: ${R.unknown.join("، ")}`:"")+(R.bad_n?`\nرقم غير صالح لـ ${R.bad_n}: ${R.bad.join("، ")}`:"")}if(cons.length){const{data:C,error:e2}=await sb.rpc("maeyar_consent_import",{p_rows:cons})
+if(e2){toast("تعذّر حفظ الموافقات: "+e2.message)
+return}msg+=(msg?"\n":"")+`حُفظت موافقات ${C.saved} طالبًا.`+((C.unknown||[]).length?`\nلم يُعرف اسم المستخدم لـ ${C.unknown.length}: ${C.unknown.join("، ")}`:"")}alert(msg)
 pageMaeyarOps()})
 const q=document.getElementById("opsQ"),hits=document.getElementById("opsHits")
 let tm=null
@@ -26294,7 +26344,9 @@ fail("تعذّر الاتصال. تأكد من الشبكة ثم حاول مرة
 return}if(!o){pagePass.busy=null
 fail("اسم المستخدم أو كلمة المرور غير صحيحين، أو انتهت صلاحية البطاقة.")
 return}if(o.legacy)return legacy()
-pxSet(o)
+if(o.blocked==="consent"){pagePass.busy=null
+fail("لم يوافق وليّ أمرك على هذا الاختبار، فلا يُفتح لك. أخبر المراقب. · Your parent has not consented to this test. Tell the invigilator.")
+return}pxSet(o)
 try{await sb.auth.signOut({scope:"local"})}catch(e2){}try{localStorage.setItem("hiraa.benchKiosk","1")}catch(e2){}toast("أهلًا "+String(o.name||"").split(" ")[0]+"، بالتوفيق 🌟")
 location.hash="#/test/"+o.aid
 setTimeout(()=>location.reload(),250)}
@@ -34970,7 +35022,12 @@ const im=art.querySelector("img")
 im.onerror=()=>{im.onerror=null
 im.src=a.scene
 art.classList.add("v2-fallback")}
-w.innerHTML=""
+{const sk=sectionOf(key)
+if(cr&&sk&&!cr.querySelector(".v2-sec-crumb")){const a2=document.createElement("a")
+a2.className="v2-sec-crumb"
+a2.href="#/section/"+sk
+a2.textContent=en?SECTIONS[sk].en:SECTIONS[sk].ar
+cr.append(" / ",a2)}}w.innerHTML=""
 if(cr){cr.classList.add("v2-crumbs")
 w.appendChild(cr)}w.append(txt,art)
 main.querySelectorAll("#ladder .grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
@@ -34982,13 +35039,8 @@ n.textContent=m[1]
 t.prepend(n)})
 const ladderSec=main.querySelector("#ladder")&&main.querySelector("#ladder").closest("section")
 const quals=[...main.querySelectorAll("section.section")].filter(s=>s.querySelector(".ig-promo, .qual-cards, [href^='#/igcse'], [href*='gcse'], [href*='alevel']")&&!s.contains(main.querySelector("#ladder"))&&!s.querySelector(".gs-box"))
-if(ladderSec&&quals.length){const box=document.createElement("section")
-box.className="section v2-quals"
-box.innerHTML=`<div class="wrap"><h2>${T2("الشهادات الدولية","International qualifications")}</h2></div>`
-quals.forEach(s=>{const inner=s.querySelector(".wrap")
-if(inner)[...inner.childNodes].forEach(n=>box.firstChild.appendChild(n))
-s.remove()})
-ladderSec.after(box)}resumeCard(txt,key)
+if(quals.length)quals.forEach(s=>s.remove())
+resumeCard(txt,key)
 {const gs=main.querySelector(".gs-sec"),q2=main.querySelector(".v2-quals")
 const after=q2||ladderSec
 if(gs&&after&&after.parentNode)after.after(gs)}trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
@@ -35371,10 +35423,10 @@ if(ktop)ktop.remove()
 card.append(head,status,...nb?[nb]:[],grid,more)})
 delete main.dataset.v2busy}async function homePage(){const facts=main.querySelector(".hx-facts")
 if(!facts||main.querySelector(".v2-subjects"))return
-const keys=["islamic","arabic","social","sanaa"],en=LANG==="en"
+const keys=["islamic","arabic","social","international"],en=LANG==="en"
 const sec=document.createElement("section")
 sec.className="section v2-subjects"
-sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر مادتك","Choose your subject")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/grades?subject=${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SUBJECTS[k].en:SUBJECTS[k].name)}</b></a>`).join("")}</div></div>`
+sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
 facts.after(sec)}function run(){const hsh=location.hash||"#/"
 try{document.documentElement.classList.toggle("v2-trk-set",/^#\/year\//.test(hsh)&&/[?&]track=(native|non_native)\b/.test(hsh))
 trkCrumb(hsh)
@@ -35419,6 +35471,7 @@ return}if(p0==="complete")return pageComplete()
 if(p0==="mfa")return pageMfa()
 if(p0==="security")return pageSecurity()
 if(p0==="")return pageHome()
+if(p0==="section"&&parts[1])return pageSection(decodeURIComponent(parts[1]))
 if(p0==="grades")return pageGrades(params)
 if(p0==="year"&&/^\d+$/.test(parts[1]||"")){const y=Number(parts[1])
 if(y>=1&&y<=13)return pageYear(y,params)}if(p0==="lesson"&&parts[1])return pageLesson(decodeURIComponent(parts[1]))
