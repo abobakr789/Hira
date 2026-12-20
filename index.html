@@ -15532,7 +15532,7 @@ o[t][0]+=tq[n]!=null?+tq[n]:+m.got||0
 o[t][1]+=+m.max||0})})
 return o}const arIgRows=M=>Object.keys(AR_IG_TYPES).filter(k=>M[k]).map(k=>({k,label:AR_IG_TYPES[k][0],got:M[k][0],max:M[k][1],href:"#/lesson/"+AR_IG_TYPES[k][1]}))
 const AR_AO=[["AO1","القراءة والتلخيص",44,["short","explain","analysis","compare","summary"],"AR-Y9-IG-T1-L07"],["AO2","الكتابة",40,["essay"],"AR-Y9-IG-T3-L01"],["AO3","القواعد والنحو",16,["grammar"],"AR-Y9-IG-T2-L03"]]
-const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي"}
+const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث"}
 const arAO=(M,T=AR_AO)=>T.map(([k,l,w,ts,lc])=>{let g=0,m=0
 ts.forEach(t=>{if(M[t]){g+=M[t][0]
 m+=M[t][1]}})
@@ -15572,7 +15572,7 @@ if(p.every(Boolean)){const pc=p.map(x=>sc(x)/Math.max(1,x.max))
 return{mock:m,pct:(.4*pc[0]+.3*pc[1]+.3*pc[2])*100,parts:p.map(x=>sc(x)+" / "+x.max),confirmed:p.every(x=>x.teacher_marks)}}}return null}function arAlCombinedHtml(mine){const cb=arAlCombined(mine)
 if(!cb)return""
 const nx=qbNext("9AA0",cb.pct,100)
-return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}const arTxCards=q=>q==="gcse"?[["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#/ar-evidence/alevel","🎬 أيّ مشهد يدعم الفكرة؟","الاستشهاد من الأعمال الستة المقرّرة.","اختر المشهد الذي يخدم الفكرة المطلوبة في عمل مقرّر (AO4 في الورقة 2)، من مشاهد موثّقة في مخططات تصحيح Pearson."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
+return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}const arTxCards=q=>q==="gcse"?[["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/ar-speak/gcse","🗣 تدرّب على التحدّث","تمثيل أدوار وصورة ومحادثة.","تحدّث بصوت عالٍ مع سؤال المعلّم المسموع، ثم قيّم نفسك بقائمة (الورقة 2، AO2). لا يُسجَّل صوتك."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#/ar-evidence/alevel","🎬 أيّ مشهد يدعم الفكرة؟","الاستشهاد من الأعمال الستة المقرّرة.","اختر المشهد الذي يخدم الفكرة المطلوبة في عمل مقرّر (AO4 في الورقة 2)، من مشاهد موثّقة في مخططات تصحيح Pearson."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
 function arTxTabs(q,tx,mine){const has=mine.some(x=>tx.re.test(x.paper)),C=arTxCards(q),card=(c,long)=>`<a class="form-card" style="margin:0;text-decoration:none;color:inherit" href="${c[0]}"><b>${c[1]}</b><p class="muted" style="margin:6px 0 0">${long?c[3]:c[2]}</p></a>`
 return`<nav class="ig-tabs" aria-label="${tx.qual}">${[["overview","نظرة عامة"],["practise","تدرّب"],["exam","الامتحانات"],["progress","تقدّمي"]].map(([k,t])=>`<a href="#" data-tab="${k}">${t}</a>`).join("")}</nav>\n      <div data-pane="overview"><div class="ig-nextstep"><div><small>خطوتك التالية</small><h2>${has?"تدرّب على أضعف مهاراتك":"ابدأ بامتحان تجريبي كامل"}</h2><p>${has?"افتح تبويب «تقدّمي» لترى مهاراتك، ثم تدرّب على الأضعف.":tx.first}</p></div><a class="btn btn-primary" href="#" data-tab="${has?"progress":"exam"}">${has?"مهاراتي":"الامتحانات"}</a></div>\n        <p class="muted" style="margin:0 0 10px">${tx.info}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${C.map(c=>card(c,false)).join("")}</div></div>\n      <div data-pane="practise" style="display:none"><p class="muted" style="margin:0 0 10px">تدرّب بأسئلة حراء نفسها، وتُحفظ نتائجك ليراها معلمك.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${C.map(c=>card(c,true)).join("")}</div></div>`}function arTxProgress(q,tx,mine){const M=arSkMastery(mine,q),R=arSkRows(M,q)
 if(!R.length)return""
@@ -16059,7 +16059,72 @@ b.textContent=i+1<R.length?"التالي ‹":"النتيجة"
 b.onclick=()=>{i++
 draw()}}}
 h(`<section class="page-head"><div class="wrap">${crumb}<h1>🎬 أيّ مشهد يدعم الفكرة؟</h1><p class="muted">في الورقة الثانية (AO4) لا تكفي معرفة الأحداث: يجب أن تستشهد بالمشهد الذي يخدم الفكرة المطلوبة. تدرّب على ربط الفكرة بدليلها من الأعمال الستة المقرّرة.</p></div></section><section class="section" style="padding-top:8px"><div class="wrap" style="max-width:820px;margin-inline:auto"><div id="ltBox"></div></div></section>`)
-draw()}async function pageArIgParagraph(trk){const h=navH()
+draw()}async function pageArSpeak(q){const h=navH()
+setNav("grades")
+loading()
+let D=null
+try{D=await(await fetch(new URL("art/exam/ar-speak.json",location.href.split("#")[0]).href)).json()}catch(e){}const crumb=`<div class="crumbs"><a href="#/arq/gcse">GCSE العربية</a></div>`
+if(!D){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل التمرين</strong></div></div></section>`)
+return}const pick=A=>A[Math.floor(Math.random()*A.length)],ask=t=>mkSpeak([{t,s:"f"}])
+const TL={pic:"أشرتُ إلى الصورة في إجابتي الأولى",pres:"استعملتُ المضارع (وفعلًا يجري الآن)",past:"استعملتُ الماضي بشكل صحيح",fut:"استعملتُ المستقبل (سـ / سوف)",op:"ذكرتُ رأيي مع سبب"}
+const CK=t=>[TL[t]||TL.op,"أجبتُ عن السؤال كلّه","قلتُ ثلاث جمل أو أكثر لا كلمة واحدة","لم أخلط الأزمنة داخل الجملة الواحدة"]
+const el=()=>document.getElementById("spBox")
+let note=""
+const home=()=>{el().innerHTML=`<p class="muted">اختر مهمّة. تتحدّث بصوت عالٍ ثم تقيّم نفسك بالقائمة. لا يُسجَّل صوتك ولا تُحفظ ملاحظاتك، ويُحفظ مجموع التقييم الذاتي فقط ليراه معلّمك.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">\n      ${[["role","🎭 تمثيل الأدوار","خمس مهامّ قصيرة مع المعلّم، آخرها سؤال غير متوقّع."],["pic","🖼 مهمّة الصورة","صف مشهدًا ثم أجب عن خمسة أسئلة."],["conv","💬 المحادثة","قدّم موضوعًا في دقيقة ثم أجب عن ستة أسئلة."]].map(([k,t,d])=>`<button class="form-card" data-k="${k}" style="margin:0;text-align:right;cursor:pointer"><b>${t}</b><p class="muted" style="margin:6px 0 0">${d}</p></button>`).join("")}</div>\n      <p class="muted" style="margin-top:14px"><small>بنية الورقة الثانية في 1AA0 (تمثيل الأدوار ثم الصورة ثم المحادثة، مع 12 دقيقة تحضير للأوليين) من وثائق Pearson. البطاقات والأسئلة من تأليف حراء، ومعايير القائمة مأخوذة من ملاحظات الممتحنين في تقاريرهم، وهي ليست شبكة Pearson الرسمية.</small></p>`
+el().querySelectorAll("[data-k]").forEach(b=>{b.onclick=()=>({role,pic,conv}[b.dataset.k]())})}
+const done=(k,got,max,extra)=>{arTxSave("ar_speak","gcse",k,got,max)
+el().innerHTML=`<div class="ig-done" style="font-size:1.3rem;margin:16px 0"><b>🏁 ${got} / ${max}</b></div>${extra||""}<p class="muted">هذا تقييمك الذاتي. اعرض إجاباتك على معلّمك ليسمعها ويصحّح تقييمك.</p><div style="text-align:center"><button class="btn btn-primary" id="spAgain">مهمّة أخرى</button></div>`
+document.getElementById("spAgain").onclick=home}
+const prep=(title,body,go)=>{el().innerHTML=`<h2 style="margin:0 0 8px">${esc(title)}</h2>${body}<p class="muted" style="margin:10px 0 4px">ملاحظاتك (سطر A4 واحد في الامتحان، ولا تُحفظ هنا):</p><textarea id="spNote" rows="3" style="width:100%" placeholder="كلمات مفتاحية فقط"></textarea><p style="margin:8px 0"><button class="btn btn-ghost" id="spTm">⏱ ابدأ 12 دقيقة تحضير</button> <span id="spClk" class="muted"></span></p><div style="text-align:center"><button class="btn btn-primary" id="spGo">ابدأ الآن</button></div>`
+let tm=null
+document.getElementById("spTm").onclick=()=>{let t=720
+clearInterval(tm)
+tm=setInterval(()=>{t--
+const c=document.getElementById("spClk")
+if(!c||t<0){clearInterval(tm)
+return}c.textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0")},1e3)}
+document.getElementById("spGo").onclick=()=>{clearInterval(tm)
+note=(document.getElementById("spNote")||{}).value||""
+go()}}
+const role=()=>{const R=pick(D.role)
+prep("🎭 "+R.title,`<p>${esc(R.situ)}</p><ul style="line-height:2">${R.steps.map(s=>`<li>${s.q?"؟ ":s.u?"! ":""}${esc(s.hint)}</li>`).join("")}</ul>`,()=>{let i=0,tot=0
+const draw=()=>{if(i>=R.steps.length){done("role",tot,R.steps.length*2)
+return}const s=R.steps[i]
+el().innerHTML=`<p class="muted">${i+1} من ${R.steps.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.1rem">🗒 ${esc(s.hint)}</p><button class="btn btn-ghost" id="spEx">${s.q?"🎤 سألتُ سؤالي: اسمع الردّ":"🔊 اسمع المعلّم"}</button></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>تقييم جوابك (للتواصل فقط):</b></p>${[[2,"واضح ومناسب ولا لبس فيه"],[1,"مفهوم لكن ناقص أو فيه لبس"],[0,"لم أجب أو لم يُفهم"]].map(([v,t])=>`<label style="display:block;margin:4px 0"><input type="radio" name="sp" value="${v}"> ${v} · ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
+document.getElementById("spEx").onclick=()=>ask(s.q?s.reply:s.ex)
+document.getElementById("spNx").onclick=()=>{const v=el().querySelector("input[name=sp]:checked")
+if(!v)return
+tot+=+v.value
+i++
+draw()}}
+draw()})}
+const runQs=(kind,Q,intro)=>{let i=0,tot=0,mx=0
+const draw=()=>{if(i>=Q.length){done(kind,tot,mx)
+return}const s=Q[i],C=CK(s.t)
+el().innerHTML=`<p class="muted">${i+1} من ${Q.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.15rem"><b>${esc(s.q)}</b></p><button class="btn btn-ghost" id="spEx">🔊 اسمع المعلّم</button></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>بعد أن تجيب بصوت عالٍ، علّم ما فعلته:</b></p>${C.map(t=>`<label style="display:block;margin:4px 0"><input type="checkbox"> ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
+document.getElementById("spEx").onclick=()=>ask(s.q)
+document.getElementById("spNx").onclick=()=>{tot+=el().querySelectorAll("input:checked").length
+mx+=C.length
+i++
+draw()}}
+draw()}
+const pic=()=>{const P=pick(D.pic)
+prep("🖼 "+P.title,`<div class="form-card" style="margin:8px 0"><p style="line-height:2">${esc(P.scene)}</p></div><p class="muted">في الامتحان تُعطى صورة حقيقية. هنا تتخيّل المشهد من الوصف.</p>`,()=>runQs("pic",P.qs))}
+const conv=()=>{const C=pick(D.conv)
+el().innerHTML=`<h2 style="margin:0 0 8px">💬 ${esc(C.theme)}</h2><p>${esc(C.topic)}</p><p class="muted">تحدّث دقيقة واحدة بلا توقّف، ثم تبدأ أسئلة المعلّم. التزم بالوقت: المقدّمة الطويلة تأخذ من وقت الأسئلة.</p><p><button class="btn btn-ghost" id="spTm">⏱ دقيقة المقدّمة</button> <span id="spClk" class="muted"></span></p><div style="text-align:center"><button class="btn btn-primary" id="spGo">ابدأ الأسئلة</button></div>`
+let tm=null
+document.getElementById("spTm").onclick=()=>{let t=60
+clearInterval(tm)
+tm=setInterval(()=>{t--
+const c=document.getElementById("spClk")
+if(!c||t<0){clearInterval(tm)
+if(c)c.textContent="انتهى الوقت"
+return}c.textContent="0:"+String(t).padStart(2,"0")},1e3)}
+document.getElementById("spGo").onclick=()=>{clearInterval(tm)
+note=""
+runQs("conv",C.qs)}}
+h(`<section class="page-head"><div class="wrap">${crumb}<h1>🗣 تدرّب على التحدّث</h1><p class="muted">الورقة الثانية في GCSE عربي: تمثيل أدوار وصورة ومحادثة. تحدّث بصوت عالٍ ثم قيّم نفسك بصدق.</p></div></section><section class="section" style="padding-top:8px"><div class="wrap" style="max-width:760px"><div id="spBox"></div></div></section>`)
+home()}async function pageArIgParagraph(trk){const h=navH()
 setNav("grades")
 loading()
 let D=[]
@@ -37147,6 +37212,7 @@ if(p0==="ar-ig-paragraph")return pageArIgParagraph()
 if(p0==="ar-paragraph")return pageArIgParagraph(parts[1])
 if(p0==="ar-sprint")return pageArSprint(parts[1])
 if(p0==="ar-evidence")return pageArLit()
+if(p0==="ar-speak")return pageArSpeak(parts[1])
 if(p0==="ar-translate")return pageArTranslate(parts[1])
 if(p0==="ar-mock")return pageArMock(parts[1])
 if(p0==="reports")return pageReports()
