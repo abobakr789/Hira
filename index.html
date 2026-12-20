@@ -8773,6 +8773,26 @@ html:has(.sec-page) #pgBack { display: none !important; }
 
 html.v2 .v2-hero-txt > .seg { display: none; }
 
+
+.fo-hook .lv-btn { width: 88px; height: 88px; padding: 0; border: 0; border-radius: 4px; background: #142e58; cursor: zoom-in; overflow: hidden; display: block; direction: ltr; }
+.fo-hook .lv-btn canvas { display: block; width: 100%; height: 100%; }
+.fo-hook .lv-btn:focus-visible { outline: 3px solid #398e77; outline-offset: 3px; }
+@media (max-width: 560px) { .fo-hook .lv-btn { width: 68px; height: 68px; } }
+.hx-folio .lv-ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.lv-modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #102b3cce; z-index: 2000; padding: 16px; }
+.lv-modal.open { display: flex; }
+.lv-dialog { width: min(92vw, 540px, 88vh); max-height: 96vh; overflow: auto; background: #fff; border-radius: 15px; padding: 13px; box-shadow: 0 20px 80px #06151e66; color: #15334a; }
+.lv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.lv-head strong { font-size: 1rem; }
+.lv-dialog canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 9px; background: #142e58; }
+.lv-stage { padding: 10px 2px 0; min-height: 45px; text-align: center; color: #17685d; font-size: 1.1rem; line-height: 1.6; }
+.lv-ctl { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 7px 0; }
+.lv-modal button { font: inherit; font-size: .85rem; border-radius: 8px; border: 1px solid #d9e5df; background: #fff; color: #205548; cursor: pointer; padding: 8px 14px; }
+.lv-modal button:hover { background: #edf6ef; }
+.lv-modal button.lv-primary { background: #17685d; border-color: #17685d; color: #fff; font-weight: 700; }
+.lv-modal button:focus-visible { outline: 3px solid #81b6a1; outline-offset: 3px; }
+.lv-foot { color: #77847d; font-size: .75rem; text-align: center; line-height: 1.8; margin: 8px 4px 0; }
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16336,7 +16356,7 @@ d.onclick=e=>{if(e.target===d)d.close()}
 d.showModal()
 const t=d.querySelector("#seeP"+pi)
 if(t)t.scrollIntoView({block:"start"})}async function pageHome(){setNav("")
-h(`\n    <section class="hero2 hero3">\n      <svg class="h2-art h2-left" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n            <path d="M0 200 C40 200 46 198 52 196"/>\n            <path d="M52 196 L58 70 Q60 52 70 56 L72 70 L66 198"/><path d="M58 70 L72 70"/><path d="M60 88 L70 88"/>\n            <path d="M66 198 C90 204 96 150 110 150"/>\n            <path d="M110 150 L150 92 L232 122 L196 196 Z"/><path d="M150 92 L156 82 L238 112 L232 122"/><path d="M166 112 L214 130 M160 126 L206 144 M156 140 L196 156"/><path d="M118 152 L120 160 M126 140 L130 146 M134 128 L138 134"/>\n            <path d="M196 196 C214 210 232 206 244 190"/>\n            <path d="M244 190 L282 108 L294 112 L258 196 L244 200 Z"/><path d="M282 108 L292 92 L294 112"/><path d="M262 150 L276 120"/>\n            <path d="M258 196 C280 214 300 196 320 186"/>\n            <path d="M320 186 C320 150 338 136 352 136 C368 136 384 150 384 172 C384 194 366 204 352 204 C336 204 320 196 320 186 Z"/><path d="M332 152 C342 160 350 150 360 158 C366 164 374 160 380 166"/><path d="M326 178 C338 174 346 186 360 180"/><path d="M352 136 L352 120 M344 120 L360 120"/><path d="M352 204 L352 216 M336 218 L368 218"/>\n            <path d="M368 218 C392 226 402 214 418 208"/>\n            <path d="M418 208 L418 156 Q418 136 444 136 Q470 136 470 156 L470 208 Z"/><path d="M432 136 Q432 120 444 120 Q456 120 456 136"/><path d="M424 172 L464 172 L464 196 L424 196 Z"/><path d="M444 172 L444 182"/>\n            <path d="M470 208 C490 220 500 206 520 204"/>\n            <path d="M520 204 C540 196 580 196 610 206 L610 220 C580 210 540 210 520 218 Z"/><path d="M520 204 L522 192 C546 184 584 186 612 194 L610 206"/><path d="M524 190 L526 180 C550 172 586 174 612 182 L612 194"/><path d="M540 214 L600 214"/>\n            <path d="M612 206 C640 200 660 214 700 230"/>\n          </svg>\n      <div class="wrap hero3-in">\n        <div class="hero2-in hero3-txt">\n          <h1>لمعلمك <em class="hl">وقتٌ أكثر</em>، ولك <em class="hl">درجةٌ أعلى</em>، ولأهلك <em class="hl">طمأنينة</em>.</h1>\n          <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>\n          <div class="hero2-actions">\n            <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n            <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>\n          </div>\n        </div>\n        <div class="hx-folio" aria-hidden="true">\n          <figure class="fo-back"><img src="art/home/sample-worksheet.webp" alt="" width="1200" height="936"></figure>\n          <article class="fo-page">\n            <header class="fo-head"><span>التربية الإسلامية · الصف الخامس</span><span>الدرس الأول</span></header>\n            <h3 class="fo-title">سورة الانفطار</h3>\n            <figure class="fo-hook"><img src="art/hook/y5-infitar.webp" alt="" width="360" height="360"><figcaption>ماذا يحدث للسماء والنجوم والبحار يوم القيامة؟</figcaption></figure>\n            <ol class="fo-steps">\n              <li><b>أتعلّم</b><span>إذا السماء انفطرت، والكواكب انتثرت، والبحار فُجّرت.</span></li>\n              <li><b>أتدرّب</b><span>انفطرت: انشقّت · انتثرت: تساقطت وتفرّقت</span></li>\n              <li class="fo-ok"><b>أتحقّق</b><span>الملائكة الكاتبون يعلمون ما نفعل. <i>صح</i></span></li>\n            </ol>\n            <p class="fo-note">أحسنت! راجِع معنى «بُعثرت»</p>\n          </article>\n          <img class="fo-salama" src="art/salama/pose-book.webp" alt="" width="300" height="560">\n          <img class="fo-salem" src="art/salem/pose-welcome.webp" alt="" width="370" height="595">\n        </div>\n      </div>\n    </section>\n\n\n    <section class="section hx-facts"><div class="wrap"><div class="fx-grid">\n      <div class="fx k1"><b>المواد الوزارية</b><p>التربية الإسلامية واللغة العربية والدراسات الاجتماعية والسنع الإماراتي.</p></div>\n      <div class="fx k2"><b>من الصف الأول إلى الثاني عشر</b><p>الدروس بترتيب الكتاب، فصلًا بعد فصل.</p></div>\n      <div class="fx k3"><b>للناطقين بالعربية ولغير الناطقين بها</b><p>يختار الطالب مساره، فيجد دروسًا تناسب لغته ومستواه.</p></div>\n      <div class="fx k4"><b>اختبارات</b><p>اختبار تشخيصي في بداية كل فصل وبعدي في نهايته، وبطاقة خروج في كل درس، فيعرف المعلم وولي الأمر أين يحتاج الطالب إلى دعم وكم تقدّم.</p></div>\n    </div></div></section>\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>نصف دقيقة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour.mp4" poster="art/home/hiraa-tour.webp" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      <div class="hx-tabs" role="tablist" aria-label="لمن حراء">\n        <button type="button" role="tab" class="hx-tab k1" data-aud="student" aria-selected="true">الطلاب</button>\n        <button type="button" role="tab" class="hx-tab k2" data-aud="teacher" aria-selected="false">المعلمون</button>\n        <button type="button" role="tab" class="hx-tab k3" data-aud="parent" aria-selected="false">أولياء الأمور</button>\n        <button type="button" role="tab" class="hx-tab k4" data-aud="school" aria-selected="false">المدارس</button>\n      </div>\n      <div class="hx-panel k1" id="audPanel" role="tabpanel"></div>\n    </div></section>\n\n    <section class="section see-sec" id="seeSec"><div class="wrap">${seeHtml()}</div></section>\n\n    <section class="section section-alt">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الصف الأول إلى الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>\n      </div>\n    </section>\n\n\n    <section class="vx" id="mkVoices" hidden><div class="wrap"><h2 class="vx-h no-brand">قالوا عن حراء</h2><div class="vx-box" id="vxBox"></div></div></section>\n\n    <section class="mk-partners" id="mkPartners" hidden>\n      <div class="mk-rub">شركاء التميّز</div>\n      <h2>مدارس اختارت الإتقان.</h2>\n      <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>\n      <a class="mk-join" href="#/demo">كن شريك تميّز</a>\n    </section>\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
+h(`\n    <section class="hero2 hero3">\n      <svg class="h2-art h2-left" viewBox="0 0 700 230" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n            <path d="M0 200 C40 200 46 198 52 196"/>\n            <path d="M52 196 L58 70 Q60 52 70 56 L72 70 L66 198"/><path d="M58 70 L72 70"/><path d="M60 88 L70 88"/>\n            <path d="M66 198 C90 204 96 150 110 150"/>\n            <path d="M110 150 L150 92 L232 122 L196 196 Z"/><path d="M150 92 L156 82 L238 112 L232 122"/><path d="M166 112 L214 130 M160 126 L206 144 M156 140 L196 156"/><path d="M118 152 L120 160 M126 140 L130 146 M134 128 L138 134"/>\n            <path d="M196 196 C214 210 232 206 244 190"/>\n            <path d="M244 190 L282 108 L294 112 L258 196 L244 200 Z"/><path d="M282 108 L292 92 L294 112"/><path d="M262 150 L276 120"/>\n            <path d="M258 196 C280 214 300 196 320 186"/>\n            <path d="M320 186 C320 150 338 136 352 136 C368 136 384 150 384 172 C384 194 366 204 352 204 C336 204 320 196 320 186 Z"/><path d="M332 152 C342 160 350 150 360 158 C366 164 374 160 380 166"/><path d="M326 178 C338 174 346 186 360 180"/><path d="M352 136 L352 120 M344 120 L360 120"/><path d="M352 204 L352 216 M336 218 L368 218"/>\n            <path d="M368 218 C392 226 402 214 418 208"/>\n            <path d="M418 208 L418 156 Q418 136 444 136 Q470 136 470 156 L470 208 Z"/><path d="M432 136 Q432 120 444 120 Q456 120 456 136"/><path d="M424 172 L464 172 L464 196 L424 196 Z"/><path d="M444 172 L444 182"/>\n            <path d="M470 208 C490 220 500 206 520 204"/>\n            <path d="M520 204 C540 196 580 196 610 206 L610 220 C580 210 540 210 520 218 Z"/><path d="M520 204 L522 192 C546 184 584 186 612 194 L610 206"/><path d="M524 190 L526 180 C550 172 586 174 612 182 L612 194"/><path d="M540 214 L600 214"/>\n            <path d="M612 206 C640 200 660 214 700 230"/>\n          </svg>\n      <div class="wrap hero3-in">\n        <div class="hero2-in hero3-txt">\n          <h1>لمعلمك <em class="hl">وقتٌ أكثر</em>، ولك <em class="hl">درجةٌ أعلى</em>، ولأهلك <em class="hl">طمأنينة</em>.</h1>\n          <p>حراء منصة المواد الوزارية وفق منهج دولة الإمارات، من الصف الأول إلى الثاني عشر، للناطقين بالعربية وغير الناطقين بها.</p>\n          <div class="hero2-actions">\n            <a class="btn btn-dawn" href="#/try">جرّب مجانًا</a>\n            <a class="btn btn-ghost" href="#/grades">تصفّح الصفوف</a>\n          </div>\n        </div>\n        <div class="hx-folio">\n          <figure class="fo-back"><img src="art/home/sample-worksheet.webp" alt="" width="1200" height="936"></figure>\n          <article class="fo-page">\n            <header class="fo-head"><span>التربية الإسلامية · الصف الخامس</span><span>الدرس الأول</span></header>\n            <h3 class="fo-title">سورة الانفطار</h3>\n            <figure class="fo-hook"><img src="art/hook/y5-infitar.webp" alt="" width="360" height="360"><figcaption>ماذا يحدث للسماء والنجوم والبحار يوم القيامة؟</figcaption></figure>\n            <ol class="fo-steps">\n              <li><b>أتعلّم</b><span>إذا السماء انفطرت، والكواكب انتثرت، والبحار فُجّرت.</span></li>\n              <li><b>أتدرّب</b><span>انفطرت: انشقّت · انتثرت: تساقطت وتفرّقت</span></li>\n              <li class="fo-ok"><b>أتحقّق</b><span>الملائكة الكاتبون يعلمون ما نفعل. <i>صح</i></span></li>\n            </ol>\n            <p class="fo-note">أحسنت! راجِع معنى «بُعثرت»</p>\n          </article>\n          <img class="fo-salama" src="art/salama/pose-book.webp" alt="" width="300" height="560">\n          <img class="fo-salem" src="art/salem/pose-welcome.webp" alt="" width="370" height="595">\n        </div>\n      </div>\n    </section>\n\n\n    <section class="section hx-facts"><div class="wrap"><div class="fx-grid">\n      <div class="fx k1"><b>المواد الوزارية</b><p>التربية الإسلامية واللغة العربية والدراسات الاجتماعية والسنع الإماراتي.</p></div>\n      <div class="fx k2"><b>من الصف الأول إلى الثاني عشر</b><p>الدروس بترتيب الكتاب، فصلًا بعد فصل.</p></div>\n      <div class="fx k3"><b>للناطقين بالعربية ولغير الناطقين بها</b><p>يختار الطالب مساره، فيجد دروسًا تناسب لغته ومستواه.</p></div>\n      <div class="fx k4"><b>اختبارات</b><p>اختبار تشخيصي في بداية كل فصل وبعدي في نهايته، وبطاقة خروج في كل درس، فيعرف المعلم وولي الأمر أين يحتاج الطالب إلى دعم وكم تقدّم.</p></div>\n    </div></div></section>\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>نصف دقيقة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour.mp4" poster="art/home/hiraa-tour.webp" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      <div class="hx-tabs" role="tablist" aria-label="لمن حراء">\n        <button type="button" role="tab" class="hx-tab k1" data-aud="student" aria-selected="true">الطلاب</button>\n        <button type="button" role="tab" class="hx-tab k2" data-aud="teacher" aria-selected="false">المعلمون</button>\n        <button type="button" role="tab" class="hx-tab k3" data-aud="parent" aria-selected="false">أولياء الأمور</button>\n        <button type="button" role="tab" class="hx-tab k4" data-aud="school" aria-selected="false">المدارس</button>\n      </div>\n      <div class="hx-panel k1" id="audPanel" role="tabpanel"></div>\n    </div></section>\n\n    <section class="section see-sec" id="seeSec"><div class="wrap">${seeHtml()}</div></section>\n\n    <section class="section section-alt">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الصف الأول إلى الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        <p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>\n      </div>\n    </section>\n\n\n    <section class="vx" id="mkVoices" hidden><div class="wrap"><h2 class="vx-h no-brand">قالوا عن حراء</h2><div class="vx-box" id="vxBox"></div></div></section>\n\n    <section class="mk-partners" id="mkPartners" hidden>\n      <div class="mk-rub">شركاء التميّز</div>\n      <h2>مدارس اختارت الإتقان.</h2>\n      <div class="mk-marquee"><div class="mk-track" id="mkTrack"></div></div>\n      <a class="mk-join" href="#/demo">كن شريك تميّز</a>\n    </section>\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta">\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
 const AUD={student:{k:1,h:"تفهم، ثم تتدرّب، ثم تعرف أين أنت",p:"كل درس بشرح واضح يغنيك عن الكتاب، ثم ألعاب وتدريب، واختبار تجريبي يعطيك درجتك المتوقعة قبل الامتحان.",pts:["رحلة القنديل: تذاكر في البيت، ويرى معلمك أين وصلت","ملخّص وبطاقات وألعاب لكل درس","دفتر أخطاء تراجع منه ما أخطأت فيه","اختبار تجريبي بدرجة متوقعة"],cta:["جرّب الدرس الأول مجانًا","#/try","btn-dawn"],img:"journey",cap:"رحلة القنديل في درس سورة الانفطار"},teacher:{k:2,h:"حصّتك جاهزة قبل أن تدخل الصف",p:"عرض الدرس وورقة العمل جاهزان. والاختبار تبنيه في دقائق، ويُصحَّح وحده.",pts:["ورقة عمل بالمستويات الأربعة، جاهزة للطباعة","اختبار لأي درس من بنك الأسئلة","تحليل لكل سؤال يقول أيّ فكرة تعيد شرحها","ربط بالهوية الوطنية ونواتج الإطار الوطني"],cta:["ابدأ كمعلم",state.session?"#/tests/new":"#/signup?as=teacher","btn-primary"],img:"work",cap:"ورقة عمل درس سورة الانفطار"},parent:{k:3,h:"تعرف أين وصل ابنك، دون أن تكون خبيرًا",p:"ترى ما تعلّمه ابنك ونتائجه وحفظه، وبعد كل اختبار مرحلي تعرف المجال الذي يحتاج مساعدتك.",pts:["الدرس والواجب ونتيجته أولًا بأول","أين يتميّز ابنك، وأين يحتاج مساعدتك","ماذا حفظ من القرآن هذا الأسبوع","اشتراك لصف ابنك أو لأكثر من صف"],cta:["سجّل وتابع أبناءك",state.session?"#/my":"#/signup?as=parent","btn-ghost"],img:"parent",cap:"تقرير الطالب، نموذج ببيانات افتراضية"},school:{k:4,h:"منهج كامل، ودليل جاهز للرقابة",p:"منهج الإمارات للصفوف 1–12 بمسارَيه. وثلاث مرات في العام يخبرك الاختبار المرحلي أين يقف كل طالب.",pts:["حساب واحد للمواد الثلاث: الإسلامية والعربية والاجتماعيات","مساران: الناطقون بالعربية وغير الناطقين","اختبارات مرحلية موحّدة مع التسميع","تقرير لكل فصل يقارنه بمتوسط المنصة"],cta:["اطلب عرضًا لمدرستك","#/demo","btn-primary"],img:"school",cap:"تقرير الفصل، نموذج ببيانات افتراضية",more:["تعرّف على حراء للمدارس","#/schools"]}}
 const HXC=[["#8EC8F2","#4F9BD8"],["#F7D37A","#E3A72F"],["#C9B8F2","#9A82DD"],["#F8B7A2","#E9826A"],["#93DCCB","#4DB59F"],["#F9D3B2","#EBA472"]]
 const HXI={doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',quiz:'<path d="M9 5H6v16h12V5h-3"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/>',game:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',finger:'<path d="M12 11v4M8 8a5 5 0 0 1 8 1v5a8 8 0 0 1-1 4M5 12a7 7 0 0 1 1-5M9 21a9 9 0 0 0 1-5v-4a2 2 0 0 1 4 0"/>',meal:'<path d="M3 13h18a9 9 0 0 1-18 0zM12 4v4M8 6v2M16 6v2"/>',kids:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/>',route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',badge:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',grow:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6"/>'}
@@ -35008,7 +35028,388 @@ return}h(`<section class="section" style="min-height:62vh;display:flex;align-ite
 const o=document.getElementById("mtOut")
 if(o)o.onclick=async()=>{await sb.auth.signOut()
 await loadProfile()
-route()}}const V2=(()=>{document.documentElement.classList.add("v2")
+route()}}const LIVING=(()=>{const S=540,DUR=12,BASE="art/hook/living/infitar-",LT=(ar,en)=>LANG==="en"?en:ar
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp(x)
+return x*x*(3-2*x)},ramp=(x,a,b)=>smooth((x-a)/(b-a))
+const rng=seed=>()=>{seed=Math.imul(seed,1664525)+1013904223>>>0
+return seed/4294967296}
+const mk=(w,h)=>{const c=document.createElement("canvas")
+c.width=w
+c.height=h
+return c}
+const loadImgs=()=>Promise.all([0,1,2,3,4].map(i=>new Promise((ok,no)=>{const im=new Image
+im.onload=()=>ok(im)
+im.onerror=no
+im.src=BASE+i+".webp"})))
+const stageOf=t=>t<1.5?LT("المشهد الهادئ","A calm scene"):t<4.1?"﴿إِذَا السَّمَاءُ انْفَطَرَتْ﴾":t<6.8?"﴿وَإِذَا الْكَوَاكِبُ انْتَثَرَتْ﴾":t<10.85?"﴿وَإِذَا الْبِحَارُ فُجِّرَتْ﴾":LT("ختام المشهد","End of the scene")
+function engine(imgs){const compact=matchMedia("(max-width: 600px)").matches
+const C=mk(S,S),ctx=C.getContext("2d"),marineImgs=imgs.slice(1)
+const layer=mk(S,S),lc=layer.getContext("2d"),breachMask=mk(S,S),bm=breachMask.getContext("2d")
+const sea=mk(S,S),sc=sea.getContext("2d"),seaWarp=mk(S,S),swc=seaWarp.getContext("2d"),seaMaskCanvas=mk(S,S),smc=seaMaskCanvas.getContext("2d")
+let seaMasks=[],planetSprites=[],stoneSprites=[]
+const calmSky=mk(540,243),calmCtx=calmSky.getContext("2d"),skyReveal=mk(540,243),skyRevealCtx=skyReveal.getContext("2d"),skyAperture=mk(540,243),skyApertureCtx=skyAperture.getContext("2d")
+function prepareSeaMasks(){const work=mk(S,S),g=work.getContext("2d",{willReadFrequently:true})
+seaMasks=marineImgs.map(im=>{g.clearRect(0,0,S,S)
+g.drawImage(im,0,0,S,S)
+const pix=g.getImageData(0,0,S,S),d=pix.data
+for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4,r=d[i],green=d[i+1],b=d[i+2]
+const a=smooth((Math.max(b,green)-r-3)/33)*ramp(y,232,251)*(1-ramp(y,465,507))
+d[i]=d[i+1]=d[i+2]=255
+d[i+3]=Math.round(255*a)}const c=mk(S,S)
+c.getContext("2d").putImageData(pix,0,0)
+return c})}function seaMaskPhase(time){if(time<6.8)return[0,0,0]
+if(time>=10.85)return[3,0,ramp(time,10.85,12)]
+const old=5.98+(time-6.8)*(8.35-5.98)/(10.85-6.8)
+if(old<6.77)return[0,1,ramp(old,5.98,6.77)]
+if(old<7.63)return[1,2,ramp(old,6.77,7.63)]
+return[2,3,ramp(old,7.63,8.26)]}function movingSea(time,strength,phaseTime){if(!seaMasks.length)return
+sc.clearRect(0,0,S,S)
+sc.drawImage(C,0,0)
+swc.clearRect(0,0,S,S)
+const step=compact?3:2
+for(let y=240;y<503;y+=step){const v=(y-240)/263,edge=Math.sin(Math.PI*v)**1.3
+const dx=(Math.sin(y*.068-time*3.2)+.45*Math.sin(y*.18+time*2.05))*(.8+strength*4.2)*edge
+const dy=Math.sin(y*.08-time*3.1)*strength*1.65*edge
+swc.drawImage(sea,0,y+dy,S,step,dx,y,S,step+.25)}const[a,b,mix]=seaMaskPhase(phaseTime)
+smc.clearRect(0,0,S,S)
+smc.globalAlpha=1
+smc.drawImage(seaMasks[a],0,0)
+if(mix>0){smc.globalCompositeOperation="copy"
+smc.clearRect(0,0,S,S)
+smc.globalCompositeOperation="source-over"
+smc.globalAlpha=1-mix
+smc.drawImage(seaMasks[a],0,0)
+smc.globalAlpha=mix
+smc.drawImage(seaMasks[b],0,0)
+smc.globalAlpha=1}swc.globalCompositeOperation="destination-in"
+swc.drawImage(seaMaskCanvas,0,0)
+swc.globalCompositeOperation="source-over"
+ctx.drawImage(seaWarp,0,0)}const sprayRand=rng(1729)
+const spray=Array.from({length:128},(_,i)=>({group:i%2,birth:6.91+i%2*.35+sprayRand()*2.85,life:.36+sprayRand()*.76,vx:(sprayRand()-.24)*90,vy:17+sprayRand()*52,diam:1+sprayRand()*2.5,phase:sprayRand()*6.28}))
+function insideSeaSpray(time){if(time<6.85||time>10.85)return
+const quiet=1-ramp(time,10.2,10.85)
+ctx.save()
+ctx.beginPath()
+ctx.rect(0,0,S,S)
+ctx.clip()
+spray.forEach(p=>{const u=(time-p.birth)/p.life
+if(u<=0||u>=1)return
+const sign=p.group?-1:1,baseX=p.group?377:133,baseY=p.group?280:396
+const x=baseX+sign*p.vx*u+Math.sin(u*6+p.phase)*3,y=baseY-Math.sin(Math.PI*u)*p.vy+u*u*23
+const size=p.diam*(.7+.3*Math.sin(Math.PI*u)),a=Math.sin(Math.PI*u)*quiet*.82
+ctx.save()
+ctx.translate(x,y)
+ctx.rotate(Math.atan2(40*u,sign*p.vx))
+ctx.globalAlpha=a
+ctx.fillStyle=p.diam>2.5?"#e0e7d7":"#f0ead7"
+ctx.beginPath()
+ctx.ellipse(0,0,size*1.25,size*.62,0,0,Math.PI*2)
+ctx.fill()
+ctx.restore()})
+ctx.restore()}function makeSprites(){const source=mk(540,540),sx=source.getContext("2d",{willReadFrequently:true})
+sx.drawImage(imgs[0],0,0,540,540)
+const spec=[{x:37,y:50,w:125,h:88,kind:0,cx:62,cy:44,rx:34,ry:31},{x:421,y:77,w:67,h:66,kind:1,cx:32,cy:33,rx:32,ry:30},{x:323,y:130,w:31,h:30,kind:2,cx:15,cy:14,rx:14,ry:12}]
+planetSprites=spec.map(p=>{const c=mk(p.w,p.h),g=c.getContext("2d",{willReadFrequently:true})
+g.drawImage(source,p.x,p.y,p.w,p.h,0,0,p.w,p.h)
+const im=g.getImageData(0,0,p.w,p.h),d=im.data
+for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){const i=(y*p.w+x)*4
+const ellipse=Math.sqrt(((x-p.cx)/p.rx)**2+((y-p.cy)/p.ry)**2)
+let a=1-smooth((ellipse-.93)/.09)
+if(p.kind===0){const X=x-p.cx,Y=y-p.cy,theta=.43,rx=X*Math.cos(theta)-Y*Math.sin(theta),ry=X*Math.sin(theta)+Y*Math.cos(theta)
+const ring=Math.sqrt((rx/62)**2+(ry/13)**2)
+const rMask=1-smooth((ring-.92)/.09)
+const pigment=smooth((d[i]-d[i+2]+3)/33)
+a=Math.max(a,rMask)*pigment}d[i+3]=Math.round(255*a)}g.putImageData(im,0,0)
+return c})}const trajectories=[{start:3.72,end:6.55,x0:390,y0:126,x1:230,y1:317,sw:17,ew:42,angle:-.5},{start:3.98,end:6.8,x0:437,y0:130,x1:425,y1:319,sw:10,ew:31,angle:.42},{start:4.18,end:6.38,x0:420,y0:139,x1:325,y1:278,sw:5,ew:18,angle:.8}]
+const marinePlate=(index,alpha=1)=>{ctx.globalAlpha=alpha
+ctx.drawImage(marineImgs[index],0,0,S,S)
+ctx.globalAlpha=1}
+function breachReveal(index,spots){lc.clearRect(0,0,S,S)
+lc.drawImage(marineImgs[index],0,0,S,S)
+bm.clearRect(0,0,S,S)
+spots.forEach(([x,y,r])=>{if(r<1)return
+const g=bm.createRadialGradient(x,y,Math.max(0,r-30),x,y,r)
+g.addColorStop(0,"#fff")
+g.addColorStop(1,"rgba(255,255,255,0)")
+bm.fillStyle=g
+bm.fillRect(0,0,S,S)})
+lc.globalCompositeOperation="destination-in"
+lc.drawImage(breachMask,0,0)
+lc.globalCompositeOperation="source-over"
+ctx.drawImage(layer,0,0)}function renderMarine(time){if(time<5.98){marinePlate(0)
+return}if(time<6.77){marinePlate(0)
+const a=ramp(time,5.98,6.72),b=ramp(time,6.17,6.77)
+breachReveal(1,[[132,403,5+560*a],[379,276,5+540*b]])
+return}if(time<7.63){marinePlate(1)
+const a=ramp(time,6.77,7.62),b=ramp(time,6.93,7.63)
+breachReveal(2,[[133,405,7+560*a],[376,292,7+540*b]])
+return}marinePlate(2)
+const join=ramp(time,7.63,8.26)
+breachReveal(3,[[247,361,6+590*join]])}const fractureCache=new Map
+function fractureCells(seed){if(fractureCache.has(seed))return fractureCache.get(seed)
+const points=[[-.36,-.29],[-.07,-.37],[.31,-.21],[-.26,.08],[.07,.04],[.32,.26],[-.13,.35]]
+const sr=rng(741+seed*37),centres=points.map(([x,y])=>[x+(sr()-.5)*.12,y+(sr()-.5)*.12])
+const cells=centres.map((p,i)=>{let poly=[[-.54,-.54],[.54,-.54],[.54,.54],[-.54,.54]]
+centres.forEach((q,j)=>{if(i===j||!poly.length)return
+const nx=q[0]-p[0],ny=q[1]-p[1],b=(q[0]*q[0]+q[1]*q[1]-p[0]*p[0]-p[1]*p[1])/2,next=[]
+for(let k=0;k<poly.length;k++){const a=poly[k],z=poly[(k+1)%poly.length],fa=a[0]*nx+a[1]*ny-b,fz=z[0]*nx+z[1]*ny-b
+if(fa<=0)next.push(a)
+if(fa<=0!==fz<=0){const t=fa/(fa-fz)
+next.push([a[0]+t*(z[0]-a[0]),a[1]+t*(z[1]-a[1])])}}poly=next})
+const c=poly.reduce((a,p2)=>[a[0]+p2[0]/poly.length,a[1]+p2[1]/poly.length],[0,0])
+return{poly,c,spin:(sr()-.5)*1.8}})
+fractureCache.set(seed,cells)
+return cells}function fracturedPlanet(g,sprite,w,h,u,seed){const start=[.45,.64,.53][seed]??.55,b=clamp((u-start)/(1-start))
+if(b<=0){g.drawImage(sprite,-w/2,-h/2,w,h)
+return}const cells=fractureCells(seed),fly=b*.18+b*b*.82
+for(const shard of cells){const[cx,cy]=shard.c,L=Math.hypot(cx,cy)||1,distance=(w*.33+4)*fly
+const dx=cx/L*distance*(.6+L),dy=cy/L*distance+b*b*10,px=cx*w,py=cy*h
+g.save()
+g.translate(px+dx,py+dy)
+g.rotate(shard.spin*b)
+g.translate(-px,-py)
+g.beginPath()
+shard.poly.forEach(([x,y],i)=>i?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h))
+g.closePath()
+g.clip()
+g.drawImage(sprite,-w/2,-h/2,w,h)
+g.restore()}}const starSpecs=[{x:397,y:121,tx:344,ty:246,start:3.88,end:6.16,size:4.1},{x:429,y:124,tx:392,ty:257,start:4.12,end:6.52,size:3.4},{x:407,y:135,tx:282,ty:273,start:4.29,end:6.48,size:3.2},{x:443,y:118,tx:463,ty:277,start:4,end:6.62,size:3.7},{x:418,y:131,tx:323,ty:232,start:4.38,end:6.51,size:2.7}]
+function paintedStar(g,r){g.beginPath()
+for(let k=0;k<8;k++){const a=-Math.PI/2+k*Math.PI/4,rr=k%2?r*.24:r*(k===0?1.26:1),x=rr*Math.cos(a),y=rr*Math.sin(a)
+k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()
+g.fillStyle="#d6ba78"
+g.fill()
+g.strokeStyle="#aa8d55"
+g.lineWidth=.35
+g.stroke()}function fallingStars(g,time){starSpecs.forEach((p,i)=>{const u=(time-p.start)/(p.end-p.start)
+if(u<=0||u>=1)return
+const b=clamp((u-.56)/.44),x=p.x+(p.tx-p.x)*smooth(u),y=p.y+(p.ty-p.y)*(.35*u+.65*u*u)
+g.save()
+g.translate(x,y)
+g.rotate(.8*u*(i%2?1:-1))
+g.globalAlpha=(1-ramp(u,.77,1))*.87
+if(!b)paintedStar(g,p.size)
+else for(let k=0;k<4;k++){const a=k*Math.PI/2+.38,dist=b*(p.size*1.1+3),rr=p.size*(.44-.15*b)
+g.save()
+g.translate(dist*Math.cos(a),dist*Math.sin(a)+6*b*b)
+g.rotate(b*(k+1)*.43)
+g.beginPath()
+g.moveTo(-rr,-rr*.3)
+g.lineTo(rr*.7,-rr)
+g.lineTo(rr*.58,rr*.8)
+g.closePath()
+g.fillStyle=k%2?"#d8bc80":"#c9a15c"
+g.fill()
+g.restore()}g.restore()})}function prepareUnifiedScene(){calmCtx.clearRect(0,0,540,243)
+calmCtx.drawImage(marineImgs[0],0,0,540,540)
+skyRevealCtx.clearRect(0,0,540,243)
+skyRevealCtx.drawImage(marineImgs[0],-154,0,540,540)
+skyRevealCtx.globalCompositeOperation="destination-in"
+const feather=skyRevealCtx.createLinearGradient(184,0,361,0)
+feather.addColorStop(0,"transparent")
+feather.addColorStop(.18,"#fff")
+feather.addColorStop(.8,"#fff")
+feather.addColorStop(1,"transparent")
+skyRevealCtx.fillStyle=feather
+skyRevealCtx.fillRect(0,0,540,243)
+skyRevealCtx.globalCompositeOperation="source-over"
+calmCtx.drawImage(skyReveal,0,0)
+const base=mk(540,540),g=base.getContext("2d")
+g.drawImage(marineImgs[0],0,0,540,540)
+stoneSprites=[[137,393],[188,365],[249,337],[378,276],[432,258]].map(([x,y],i)=>{const c=mk(32,24),s2=c.getContext("2d")
+s2.beginPath()
+s2.moveTo(1,9)
+s2.lineTo(8,2+i%3)
+s2.lineTo(24,1)
+s2.lineTo(31,12)
+s2.lineTo(22,23)
+s2.lineTo(6,21)
+s2.closePath()
+s2.clip()
+s2.drawImage(base,x-13,y-10,30,23,0,0,32,24)
+return c})}function skyOpening(time){const p=ramp(time,1.5,4.1)
+if(p>=.999)return
+ctx.drawImage(calmSky,0,0)
+if(p<=.001)return
+skyRevealCtx.clearRect(0,0,540,243)
+skyRevealCtx.drawImage(marineImgs[0],0,0,540,540)
+skyApertureCtx.clearRect(0,0,540,243)
+const tip=243*ramp(time,1.5,3.65),width=8+91*p
+for(let y=0;y<243;y+=2){const a=1-smooth((y-tip+20)/40)
+if(a<=.001)continue
+const center=269-17*Math.sin(y/50)+8*Math.sin(y/19),w=width*(.32+.68*(1-y/250))+(1-y/245)*12
+const grad=skyApertureCtx.createLinearGradient(center-w-8,0,center+w+8,0)
+grad.addColorStop(0,"transparent")
+grad.addColorStop(.1,"rgba(255,255,255,"+a+")")
+grad.addColorStop(.9,"rgba(255,255,255,"+a+")")
+grad.addColorStop(1,"transparent")
+skyApertureCtx.fillStyle=grad
+skyApertureCtx.fillRect(center-w-8,y,2*w+16,2)}skyRevealCtx.globalCompositeOperation="destination-in"
+skyRevealCtx.drawImage(skyAperture,0,0)
+skyRevealCtx.globalCompositeOperation="source-over"
+ctx.drawImage(skyReveal,0,0)
+ctx.save()
+ctx.beginPath()
+ctx.rect(0,0,540,243)
+ctx.clip()
+ctx.globalAlpha=ramp(time,3.69,4.1)
+ctx.drawImage(marineImgs[0],0,0,540,540)
+ctx.restore()}const oldPlanetTimes=time=>3.65+Math.max(0,time-4.1)*3.15/2.9
+function planetState(p,i,clock,time){if(clock>=p.end)return null
+const u=clamp((clock-p.start)/(p.end-p.start)),move=smooth(u),fall=u*(.37+.63*u),bob=(1-ramp(time,3.85,4.17))*Math.sin(time*1.55+i*1.7)*.6
+return{u,x:p.x0+(p.x1-p.x0)*move+Math.sin(u*Math.PI)*(i===1?18:-15),y:p.y0+(p.y1-p.y0)*fall+bob,w:p.sw+(p.ew-p.sw)*ramp(u,0,.6),a:1-ramp(u,.72,1)}}function drawPlanets(g,clock,time,inside,resetAlpha=1){trajectories.forEach((p,i)=>{const st=planetState(p,i,clock,time)
+if(!st)return
+const{u,x,y,w,a}=st,sprite=planetSprites[i],h=w*sprite.height/sprite.width
+g.save()
+if(inside){const factor=540/73
+g.scale(factor,factor)
+g.translate(-376,-113)}else if(clock<=p.start){g.restore()
+return}g.globalAlpha=a*.96*resetAlpha
+g.translate(x,y)
+g.rotate(p.angle*u)
+fracturedPlanet(g,sprite,w,h,u,i)
+g.restore()})}const debrisRng=rng(1417)
+const debris=Array.from({length:24},(_,i)=>({group:i%2,birth:6.9+i%2*.39+debrisRng()*.62,life:.7+debrisRng()*.64,vx:(debrisRng()-.5)*95,vy:28+debrisRng()*52,size:5+debrisRng()*9,spin:(debrisRng()-.5)*3,kind:i%5}))
+function rockBreak(time){if(time<6.8||time>9.6)return
+debris.forEach(d=>{const u=(time-d.birth)/d.life
+if(u<=0||u>=1)return
+const x=(d.group?376:132)+d.vx*u,y=(d.group?278:396)-Math.sin(u*Math.PI)*d.vy+19*u*u
+ctx.save()
+ctx.translate(x,y)
+ctx.rotate(d.spin*u)
+ctx.globalAlpha=(1-ramp(u,.68,1))*ramp(u,0,.08)
+ctx.drawImage(stoneSprites[d.kind],-d.size/2,-d.size*.36,d.size,d.size*.72)
+ctx.restore()})}function render(time){ctx.clearRect(0,0,S,S)
+if(time<6.8){marinePlate(0)
+skyOpening(time)
+drawPlanets(ctx,oldPlanetTimes(time),time,true)}else if(time<10.85){renderMarine(5.98+(time-6.8)*(8.35-5.98)/(10.85-6.8))}else{marinePlate(3)
+const a=ramp(time,10.85,12)
+ctx.globalAlpha=a
+ctx.drawImage(marineImgs[0],0,0,S,S)
+ctx.drawImage(calmSky,0,0)
+ctx.globalAlpha=1
+drawPlanets(ctx,3.65,0,true,a)}const strength=ramp(time,6.8,9.9)*(1-ramp(time,10.85,12))
+movingSea(time>=10.85?time*(1-ramp(time,10.85,12)):time,strength,time)
+rockBreak(time)
+insideSeaSpray(time)}function overflow(g,time,geo){g.setTransform(geo.dpr,0,0,geo.dpr,0,0)
+g.clearRect(0,0,geo.w,geo.h)
+if(time<4.1||time>=7.05)return
+g.save()
+g.beginPath()
+g.rect(geo.page.l,geo.page.t,geo.page.w,geo.page.h)
+g.rect(geo.thumb.l,geo.thumb.t,geo.thumb.s,geo.thumb.s)
+g.clip("evenodd")
+g.transform(geo.k,0,0,geo.k,geo.thumb.l-376*geo.k,geo.thumb.t-113*geo.k)
+const clock=oldPlanetTimes(time)
+drawPlanets(g,clock,time,false)
+fallingStars(g,clock)
+g.restore()}makeSprites()
+prepareUnifiedScene()
+prepareSeaMasks()
+return{C,render,overflow}}function start(folio,fig,img,imgs){const eng=engine(imgs),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,compact=matchMedia("(max-width: 600px)").matches
+const interval=compact?1e3/24:1e3/30,SW=264
+const btn=document.createElement("button")
+btn.type="button"
+btn.className="lv-btn"
+btn.title=LT("اضغط لتكبير المشهد","Tap to enlarge")
+btn.setAttribute("aria-label",LT("تكبير مشهد سورة الانفطار","Enlarge the Al-Infitar scene"))
+const small=mk(SW,SW)
+btn.appendChild(small)
+const sg=small.getContext("2d")
+const ov=document.createElement("canvas")
+ov.className="lv-ov"
+ov.setAttribute("aria-hidden","true")
+const og=ov.getContext("2d")
+img.replaceWith(btn)
+folio.appendChild(ov)
+const modal=document.createElement("div")
+modal.className="lv-modal"
+modal.setAttribute("role","dialog")
+modal.setAttribute("aria-modal","true")
+modal.setAttribute("aria-label",LT("معاينة مكبرة للمشهد","Enlarged scene"))
+modal.lang=LANG==="en"?"en":"ar"
+modal.innerHTML=`<div class="lv-dialog"><div class="lv-head"><strong>${LT("سورة الانفطار","Surat Al-Infitar")}</strong><button type="button" class="lv-close">${LT("إغلاق ×","Close ×")}</button></div><canvas width="540" height="540"></canvas><div class="lv-stage" lang="ar" dir="rtl"></div><div class="lv-ctl"><button type="button" class="lv-pp lv-primary"></button><button type="button" class="lv-rp">${LT("↻ إعادة","↻ Replay")}</button></div><p class="lv-foot">${LT("تصوير تعليمي تقريبي لأحد أقوال المفسرين في تفجير البحار: أن بعضها فُجِّر في بعض فاختلط عذبها بمالحها (الطبري وابن كثير)، وليس تصويرًا لحقيقة الغيب.","An approximate teaching picture of one of the commentators' views on the seas bursting forth into one another (al-Tabari, Ibn Kathir). It does not depict the reality of the unseen.")}</p></div>`
+document.body.appendChild(modal)
+const big=modal.querySelector("canvas"),lg=big.getContext("2d"),stageEl=modal.querySelector(".lv-stage"),pp=modal.querySelector(".lv-pp"),rp=modal.querySelector(".lv-rp"),cl=modal.querySelector(".lv-close")
+let t=0,running=!reduced,open=false,visible=false,last=performance.now(),lastPaint=-1e3,raf=0,geo=null,io=null,ro=null,opener=null,prevStage=""
+const measure=()=>{const f=folio.getBoundingClientRect(),p=folio.querySelector(".fo-page"),th=btn.getBoundingClientRect()
+if(!p||!f.width||!th.width){geo=null
+return}const pr=p.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1)
+geo={dpr,w:f.width,h:f.height,k:th.width/73,thumb:{l:th.left-f.left,t:th.top-f.top,s:th.width},page:{l:pr.left-f.left,t:pr.top-f.top,w:pr.width,h:pr.height}}
+const W=Math.round(f.width*dpr),H=Math.round(f.height*dpr)
+if(ov.width!==W||ov.height!==H){ov.width=W
+ov.height=H}}
+const label=()=>{pp.textContent=running?LT("إيقاف مؤقت","Pause"):LT("تشغيل","Play")}
+const paint=()=>{eng.render(t)
+sg.drawImage(eng.C,0,0,SW,SW)
+if(geo)eng.overflow(og,t,geo)
+if(open){lg.drawImage(eng.C,0,0)
+const s=stageOf(t)
+if(s!==prevStage){stageEl.textContent=s
+prevStage=s}}}
+const destroy=()=>{cancelAnimationFrame(raf)
+if(io)io.disconnect()
+if(ro)ro.disconnect()
+modal.remove()
+document.removeEventListener("keydown",onKey)}
+const frame=now=>{if(!btn.isConnected){destroy()
+return}const dt=Math.max(0,(now-last)/1e3)
+last=now
+if(running&&(visible||open)&&!document.hidden){t+=dt
+if(t>=DUR){t=DUR
+running=false
+label()}if(now-lastPaint>=interval-.8||!running){paint()
+lastPaint=now}}raf=requestAnimationFrame(frame)}
+const openIt=e=>{opener=e&&e.currentTarget
+open=true
+modal.classList.add("open")
+label()
+paint()
+cl.focus()}
+const closeIt=()=>{open=false
+modal.classList.remove("open")
+if(opener&&opener.focus)opener.focus()}
+const toggle=()=>{if(t>=DUR){t=0
+running=true}else running=!running
+last=performance.now()
+label()
+paint()}
+const replay=()=>{t=0
+running=true
+last=performance.now()
+label()
+paint()}
+function onKey(e){if(!open)return
+if(e.key==="Escape"){closeIt()
+return}if(e.key==="Tab"){const fs=[cl,pp,rp]
+const i=fs.indexOf(document.activeElement)
+if(e.shiftKey&&i<=0){e.preventDefault()
+fs[2].focus()}else if(!e.shiftKey&&(i===2||i<0)){e.preventDefault()
+fs[0].focus()}}}btn.onclick=openIt
+cl.onclick=closeIt
+pp.onclick=toggle
+rp.onclick=replay
+modal.onclick=e=>{if(e.target===modal)closeIt()}
+document.addEventListener("keydown",onKey)
+if("IntersectionObserver"in window){io=new IntersectionObserver(([en])=>{visible=en.isIntersecting
+last=performance.now()},{threshold:.12})
+io.observe(btn)}else visible=true
+if("ResizeObserver"in window){ro=new ResizeObserver(()=>{measure()
+paint()})
+ro.observe(folio)}addEventListener("resize",measure)
+measure()
+label()
+paint()
+last=performance.now()
+raf=requestAnimationFrame(frame)}function mount(){const fig=document.querySelector(".hx-folio .fo-hook")
+if(!fig||fig.dataset.lv)return
+try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}fig.dataset.lv="1"
+const go=()=>{const folio=fig.closest(".hx-folio"),img=fig.querySelector("img")
+if(!folio||!img||!fig.isConnected)return
+loadImgs().then(imgs=>{if(fig.isConnected)start(folio,fig,img,imgs)}).catch(()=>{delete fig.dataset.lv})}
+if(document.readyState==="complete"){if("requestIdleCallback"in window)requestIdleCallback(go,{timeout:2500})
+else setTimeout(go,800)}else addEventListener("load",()=>setTimeout(go,400),{once:true})}return{mount}})()
+const V2=(()=>{document.documentElement.classList.add("v2")
 const T2=(ar,en)=>LANG==="en"?en:ar
 const ROLES=["v2-subj","v2-year","v2-lesson","v2-teacher","v2-admin","v2-parent","v2-staff"]
 const mark=on=>ROLES.forEach(c=>document.documentElement.classList.toggle(c,on.includes(c)))
@@ -35463,7 +35864,8 @@ lessonPage()}else if(/^#\/teacher/.test(hsh)){mark(["v2-teacher","v2-staff"])
 teacherPage()}else if(/^#\/manage/.test(hsh)){mark(["v2-admin","v2-staff"])
 adminPage()}else if(/^#\/my/.test(hsh)&&state.profile&&isParent()){mark(["v2-parent"])
 parentPage()}else if(hsh==="#/"||hsh==="#"||hsh===""){mark([])
-homePage()}else mark([])}catch(e){console.warn("v2",e)}}const pickState=()=>{const hsh=location.hash||"",sk=(/[?&]subject=([a-z]+)/.exec(hsh)||[,"islamic"])[1]
+homePage()
+LIVING.mount()}else mark([])}catch(e){console.warn("v2",e)}}const pickState=()=>{const hsh=location.hash||"",sk=(/[?&]subject=([a-z]+)/.exec(hsh)||[,"islamic"])[1]
 document.documentElement.classList.toggle("v2-trk-pick",/^#\/grades/.test(hsh)&&!/[?&]track=(native|non_native)\b/.test(hsh)&&sk!=="sanaa"&&sk!=="igcse")}
 pickState()
 let tmr=null
