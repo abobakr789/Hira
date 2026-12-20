@@ -33393,7 +33393,7 @@ g.querySelectorAll(".star").forEach(s=>s.onclick=()=>save(Number(s.dataset.g)))
 g.querySelector(".hw-note").onchange=()=>{const on=g.querySelectorAll(".star.on").length
 save(on||null)}})}const SUBJ_NAMES={1:["التربية الإسلامية","Islamic Education"],2:["اللغة العربية","Arabic"],3:["الدراسات الاجتماعية","Social Studies"]}
 const LIVE_SUBJECTS=[1]
-const PRICES={school:{core:[35,60,75],full:[55,95,120],benchmark:[30,50,65],min:3e3},student:{monthly:[15,25,29],annual:[99,159,199]},family:{annual:[179,279,349]},teacher:{monthly:[29,39,45],annual:[249,329,399]},department:{annual:[1500,2500,3200]}}
+const PRICES={school:{core:[50,85,110],full:[80,115,140],benchmark:[40,40,40],min:3e3},student:{monthly:[15,25,29],annual:[99,159,199]},family:{annual:[179,279,349]},teacher:{monthly:[29,39,45],annual:[249,329,399]},department:{annual:[1500,2500,3200]}}
 const PLAN_AR={core:"الأساسية للمدارس",full:"الكاملة للمدارس",benchmark:"الاختبار المرحلي",student:"طالب",family:"عائلة",teacher:"معلم",teacher_all:"معلم",department:"رخصة قسم",pilot:"مدرسة مؤسِّسة",grade:"اشتراك صف",teacher3:"معلم مستقل · 3 صفوف"}
 async function refreshPlan(){if(!state.session){state.plan=null
 return}const{data}=await sb.rpc("my_plan")
