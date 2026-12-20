@@ -2,7 +2,7 @@
 if(window.__fcPics)return
 window.__fcPics=true
 const BASE=location.href.split("#")[0].replace(/[^/]*$/,"")+"art/fc/"
-let man=null,manGrade=null,loading=null
+let man=null,manGrade=null,loading=null,dbRows={}
 const norm=s=>String(s||"").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[^\p{L}\p{N}]/gu,"").toLowerCase()
 const code=()=>{const m=location.hash.match(/#\/lesson\/((?:[A-Z]+-)?Y(\d+)-(?:[A-Z]+-)?T\d+-L\d+)/)
 return m?m[1]:null}
@@ -20,11 +20,18 @@ manGrade=g}).catch(()=>{man={}
 manGrade=g})
 loading={g,p}
 return p}
+const cfg=()=>window.HIRAA_CONFIG||{}
+const loadDb=c=>{if(dbRows[c])return dbRows[c]
+const u=cfg().supabaseUrl,k=cfg().supabaseKey
+if(!u||!k)return dbRows[c]=Promise.resolve({})
+return dbRows[c]=fetch(u+"/rest/v1/fc_card_images?select=card_key,kind,file&lesson_code=eq."+encodeURIComponent(c),{headers:{apikey:k}}).then(r=>r.ok?r.json():[]).then(rows=>{const o={}
+rows.forEach(x=>{o[x.card_key]=[u+"/storage/v1/object/public/fc-images/"+String(x.file).split("/").map(encodeURIComponent).join("/"),x.kind]})
+return o}).catch(()=>({}))}
 const mk=k=>{const i=document.createElement("img")
 i.className="fc-pic"
 i.alt=""
 i.decoding="async"
-i.src=BASE+k
+i.src=/^https?:/.test(k)?k:BASE+k
 return i}
 function apply(){const c=code()
 if(!c)return
@@ -32,13 +39,13 @@ const card=document.getElementById("fcCard")
 if(!card||card.dataset.pic)return
 card.dataset.pic="1"
 card.classList.add("fc-th")
-load().then(()=>{const m=man&&man[c]
-if(!m)return
+Promise.all([load(),loadDb(c)]).then(([,d])=>{const m=man&&man[c]
+if(!m&&!Object.keys(d).length)return
 const f=card.querySelector(".fc-f")
 if(!f)return
 const t=f.cloneNode(true)
 t.querySelectorAll("small").forEach(x=>x.remove())
-const hit=m[norm(t.textContent)]
+const key=norm(t.textContent),hit=d[key]||m&&m[key]
 if(!hit)return
 f.insertBefore(mk(hit[0]),f.firstChild)
 card.classList.add("has-pic")
