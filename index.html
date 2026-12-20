@@ -15297,7 +15297,14 @@ for(const[g,b]of B.g)if(m>=b)return g
 return"U"}
 const mkGradeQ=(qual,p,id)=>qual==="9AA0"||qual==="alevel"?qbGrade("9AA0",p):qual==="4AA1"||qual==="igcse"?qbGrade("4AA1",p):qbGrade(/F$/.test(id||"")?"1AA0F":"1AA0H",p)
 function mkArVoice(){const v=window.speechSynthesis&&speechSynthesis.getVoices()||[]
-return v.find(x=>/^ar(-|_|$)/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^ar(-|_|$)/i.test(x.lang))||null}function mkSpeak(lines,onEnd){if(!window.speechSynthesis){onEnd&&onEnd(false)
+return v.find(x=>/^ar(-|_|$)/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^ar(-|_|$)/i.test(x.lang))||null}let MK_REC=null
+const mkRecLoad=async()=>{if(MK_REC)return MK_REC
+try{MK_REC=new Set(await(await fetch(new URL("resources/mocks/audio/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json())}catch(e){MK_REC=new Set}return MK_REC}
+let mkAu=null
+function mkPlayRec(url,onEnd){try{if(mkAu)mkAu.pause()}catch(e){}mkAu=new Audio(url)
+mkAu.onended=()=>onEnd&&onEnd(true)
+mkAu.onerror=()=>onEnd&&onEnd(false)
+mkAu.play().catch(()=>onEnd&&onEnd(false))}function mkSpeak(lines,onEnd){if(!window.speechSynthesis){onEnd&&onEnd(false)
 return}speechSynthesis.cancel()
 const voice=mkArVoice()
 let i=0
@@ -15415,7 +15422,8 @@ setNav("grades")
 loading()
 let P
 try{P=await(await fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل الامتحان</strong>${errLine("")}</div></div></section>`)
-return}const key="hiraa.armock."+id
+return}const REC=await mkRecLoad()
+const key="hiraa.armock."+id
 let ans={}
 try{ans=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}P.sections.forEach((sc,k)=>{if(P.choose&&!sc.choose&&k===0)sc.choose=P.choose})
 let picks=ans._picks&&!Array.isArray(ans._picks)?ans._picks:{}
@@ -15464,7 +15472,16 @@ if(b&&c>=PL&&!isStaff())b.disabled=true}
 document.querySelectorAll("[data-play]").forEach(b=>{const n=+b.dataset.play
 updPlays(n)
 b.onclick=()=>{const q=allQ.find(x=>x.n===n)
-if(!window.speechSynthesis){toast("المتصفح لا يدعم القراءة الصوتية. استخدم Chrome أو Edge أو الهاتف.")
+const recKey=`${P.id}-q${n}`
+if(REC.has(recKey)){if((ans._plays[n]||0)>=PL&&!isStaff())return
+ans._plays[n]=(ans._plays[n]||0)+1
+save()
+updPlays(n)
+b.disabled=true
+b.textContent="🔊 يُسمَع…"
+mkPlayRec(new URL(`resources/mocks/audio/${recKey}.mp3`,location.href.split("#")[0]).href,()=>{b.textContent="▶ استمع"
+b.disabled=(ans._plays[n]||0)>=PL&&!isStaff()})
+return}if(!window.speechSynthesis){toast("المتصفح لا يدعم القراءة الصوتية. استخدم Chrome أو Edge أو الهاتف.")
 return}if(!mkArVoice())toast("لا يوجد صوت عربي على هذا الجهاز؛ قد تُقرأ الكلمات بنطق غير دقيق. جرّب Chrome أو Edge أو الهاتف.")
 if((ans._plays[n]||0)>=PL&&!isStaff())return
 ans._plays[n]=(ans._plays[n]||0)+1
