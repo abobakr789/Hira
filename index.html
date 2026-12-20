@@ -21475,7 +21475,7 @@ if(!forT.length)return resItems(forS)
 return`<h3 class="res-group">${tLabel} <span class="pill warn">لا تظهر للطلاب</span></h3>${resItems(forT)}\n        <h3 class="res-group">${sLabel}</h3>${forS.length?resItems(forS):'<p class="muted">لم تُضف مواد للطالب بعد.</p>'}`}
 const slidesPanel=()=>{if(lockedForMe)return lockedMsg
 const sl=res.filter(r=>r.kind==="slides")
-const ieDeck=subject==="islamic"||subject==="igcse"||/^(SS|SN)-/.test(l.code||"")?sl.find(r=>r.audience==="teacher"&&/^resources\/(ie|ssd)\/.+\.html$/i.test(r.url||"")):subject==="arabic"&&/^AR-Y\d+-[A-Z]+-T[123]-L\d\d$/.test(l.code||"")?{url:"resources/ar/"+l.code+"/teacher-deck.html"}:null
+const ieDeck=subject==="islamic"||subject==="igcse"||/^(SS|SN|EH)-/.test(l.code||"")?sl.find(r=>r.audience==="teacher"&&/^resources\/(ie|ssd)\/.+\.html$/i.test(r.url||"")):subject==="arabic"&&/^AR-Y\d+-[A-Z]+-T[123]-L\d\d$/.test(l.code||"")?{url:"resources/ar/"+l.code+"/teacher-deck.html"}:null
 const T=sl.filter(r=>r.audience==="teacher"&&r!==ieDeck),Sd=sl.filter(r=>r.audience!=="teacher")
 const tdBtn=ieDeck?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary ie-deck-open" data-src="${esc(slideEmbed(ieDeck.url))}" data-vid="${esc((()=>{const r0=res.find(r=>r.kind==="video"&&r.storage_path&&(!r.url||r._signed))
 if(!r0)return""
