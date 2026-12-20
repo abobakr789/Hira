@@ -15775,7 +15775,8 @@ if(Array.isArray(o.grids))return o.grids
 for(const v of Object.values(o)){const r=find(v)
 if(r)return r}return null}
 const cache={}
-for(const q of P.sections.flatMap(x=>x.qs)){if(q.type!=="essay"||P.qual==="9AA0"&&q.form!=="research")continue
+for(const q of P.sections.flatMap(x=>x.qs)){const alP3=P.qual==="9AA0"&&/-P3$/.test(P.id)&&q.type==="essay"&&+q.max===22
+if(!alP3&&(q.type!=="essay"||P.qual==="9AA0"&&q.form!=="research"))continue
 const r=IX.rules.find(x=>x.qual===P.qual&&x.type==="essay"&&(x.max==null||+x.max===+q.max)&&(!x.form||x.form===q.form)&&(!x.paper||new RegExp(x.paper).test(P.id)))
 if(!r)continue
 if(!cache[r.code]){try{cache[r.code]=find(await(await fetch(new URL("art/exam/"+r.code+".json",base).href)).json())}catch(e){cache[r.code]=null}}const g=cache[r.code]
@@ -16234,7 +16235,7 @@ if(Array.isArray(o.grids))return o.grids
 for(const v of Object.values(o)){const r=find(v)
 if(r)return r}return null}
 GR=find(W)}catch(e){}}const GX=await arGridsFor(P)
-const grFor=q=>q.type!=="essay"?null:P&&P.qual==="9AA0"&&q.form==="literary"?AR_LIT_GR:GX[q.n]||GR
+const grFor=q=>q.type!=="essay"&&!GX[q.n]?null:P&&P.qual==="9AA0"&&q.form==="literary"?AR_LIT_GR:GX[q.n]||GR
 const gridHtml=(q,m)=>!grFor(q)?"":`<div class="form-card" style="max-width:none;margin:10px 0 0;background:#F6FBFA"><b>${grFor(q).length===3?"التصحيح بالجداول الثلاثة":"التصحيح بالجدولين"}</b>${grFor(q).map((g,gi)=>{const v=(tg[q.n]||[])[gi]
 return`<div style="margin:8px 0"><label>${esc(g.t)} (من ${g.max}): <select data-gq="${q.n}" data-gi="${gi}"><option value="">—</option><option value="0" ${v===0?"selected":""}>0 · لا شيء يستحق الدرجة</option>${g.bands.flatMap(b=>Array.from({length:b[1]-b[0]+1},(_,k)=>b[0]+k).map(x=>`<option value="${x}" ${v===x?"selected":""}>${x} · ${esc(b[3]||"")}</option>`)).join("")}</select></label>\n        <details><summary class="muted" style="cursor:pointer">وصف المستويات</summary>${g.bands.map(b=>`<p style="margin:4px 0"><b>${b[0]}–${b[1]}:</b> ${esc(b[2])}</p>`).join("")}</details></div>`}).join("")}<small class="muted">مجموع الجداول يُكتب في درجة المعلم تلقائيًّا.</small></div>`
 const ansView=q=>{const v=a.answers[q.n]
