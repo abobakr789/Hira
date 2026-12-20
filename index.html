@@ -23962,6 +23962,7 @@ if(!/^[A-Z0-9-]{5,24}$/.test(c)){toast("⚠️ اكتب رمز الدرس، مث
 return}location.hash="#/lesson/"+c+"?tab=reader"}
 const edBox=document.getElementById("edBox")
 if(edBox){const drawEd=async()=>{const{data:eds,error:ee}=await sb.rpc("editor_list")
+if(!edBox.isConnected)return
 if(ee){edBox.innerHTML=""
 return}const fmt=d=>new Date(d).toLocaleString("ar-AE",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})
 edBox.innerHTML=`<details class="msgs" ${(eds||[]).some(e=>e.active)?"open":""}><summary><strong>محرّرو المحتوى</strong> <span class="pill ${(eds||[]).some(e=>e.active)?"warn":""}">${(eds||[]).filter(e=>e.active).length} نشط</span></summary>\n          <p class="muted">حساب مؤقت يضيف مواد الدروس فقط (فيديو، تسجيل، صورة، ملف)، ويُقفل تلقائيًّا في الموعد. أنشئ الحساب أولًا من Supabase ← Authentication ← Add user.</p>\n          ${(eds||[]).map(e=>`<div class="msg"><div class="msg-head"><strong dir="ltr">${esc(e.email)}</strong> <span class="muted">· ${e.active?"نشط حتى "+fmt(e.expires_at):"مُقفل"} · ${e.edits} تعديل</span>\n            ${e.active?`<button class="btn btn-ghost btn-small" data-edrev="${e.user_id}">أقفل الآن</button>`:""}</div></div>`).join("")}\n          <form id="edForm" class="admin-filters"><div class="field"><label for="edMail">بريد الحساب</label><input id="edMail" type="email" dir="ltr" required></div>\n            <div class="field"><label for="edDays">المدة بالأيام</label><input id="edDays" type="number" min="1" max="30" value="7" required></div>\n            <button class="btn btn-primary" type="submit">امنح الصلاحية</button></form></details>`
@@ -23970,7 +23971,9 @@ const{error:e}=await sb.rpc("editor_revoke",{p_user:b.dataset.edrev})
 if(e)toast("تعذّر: "+e.message)
 else{toast("أُقفلت الصلاحية")
 drawEd()}}))
-document.getElementById("edForm").onsubmit=async ev=>{ev.preventDefault()
+const edF=edBox.querySelector("#edForm")
+if(!edF)return
+edF.onsubmit=async ev=>{ev.preventDefault()
 const{data:until,error:e}=await sb.rpc("editor_grant",{p_email:document.getElementById("edMail").value,p_days:Number(document.getElementById("edDays").value)})
 if(e)toast("تعذّر: "+e.message)
 else{toast("مُنحت الصلاحية حتى "+fmt(until))
