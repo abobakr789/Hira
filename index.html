@@ -16210,7 +16210,8 @@ try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"null")}catch(e){}if(!is
 renderViewAs()
 return}state.viewAs=v.role
 if(v.role==="student"||v.role==="parent"){state.myGrades=[v.grade||7]
-state.myTrack=v.track||"native"}state.vaSubs=v.role==="hod"?[v.subj||1]:null
+state.myTrack=v.track||"native"}state.vaSchool=v.role==="school_admin"?v.school||null:null
+state.vaSubs=v.role==="hod"?[v.subj||1]:null
 state.vaDeleg=v.role==="coord"?{subject_id:v.subj||1,grades:VA_STAGES[v.stage||"p1"][2],perms:v.kit?["classes","curr","tt","kit"]:["classes","curr","tt"],by:"معاينة"}:null
 renderViewAs()}const VA_STAGES={p1:["الحلقة الأولى (1–4)","Cycle 1 (1–4)",[1,2,3,4]],p2:["الحلقة الثانية (5–8)","Cycle 2 (5–8)",[5,6,7,8]],p3:["الحلقة الثالثة (9–12)","Cycle 3 (9–12)",[9,10,11,12]]}
 function setViewAs(v){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
@@ -16226,20 +16227,20 @@ bar.id="viewAsBar"
 document.body.appendChild(bar)}document.body.classList.add("has-va")
 let v={}
 try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"{}")||{}}catch(e){}const role=state.viewAs||"super_admin",en=LANG==="en"
-const R=[["super_admin","🛡️","الإدارة","Admin"],["hod","🧭","رئيس قسم","Head of dept"],["coord","🧩","منسق","Coordinator"],["teacher","🧑‍🏫","معلم","Teacher"],["student","🎒","طالب","Student"],["parent","👪","ولي أمر","Parent"]]
+const R=[["super_admin","🛡️","مشرف","Platform admin"],["school_admin","🏫","مدير مدرسة","School principal"],["hod","🧭","رئيس قسم","Head of dept"],["coord","🧩","منسق","Coordinator"],["teacher","🧑‍🏫","معلم","Teacher"],["student","🎒","طالب","Student"],["parent","👪","ولي أمر","Parent"]]
 bar.className=role==="super_admin"?"va-bar":"va-bar on"
 bar.setAttribute("role","toolbar")
 bar.setAttribute("aria-label",en?"View as":"عرض الموقع كـ")
 let open=false
 try{open=sessionStorage.getItem("hira-va-open")==="1"}catch(e){}bar.classList.toggle("open",open)
 const cur=R.find(x=>x[0]===role)||R[0]
-bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
+bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
 bar.querySelector(".va-tog").onclick=()=>{const o=!bar.classList.contains("open")
 bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade||7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit})
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade||7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null})
 if(r==="hod")location.hash="#/dept-lead"
 else if(r==="coord")location.hash="#/teacher"
 else if(r==="teacher")location.hash="#/teacher"
@@ -16248,7 +16249,12 @@ else if(r==="parent")location.hash="#/my"
 else location.hash="#/admin"})
 const vs=bar.querySelector("#vaSubj"),vst=bar.querySelector("#vaStage"),vk=bar.querySelector("#vaKit")
 const upd2=()=>setViewAs({role,subj:+vs.value,stage:vst?vst.value:"p1",kit:vk?!!vk.value:false});[vs,vst,vk].forEach(x=>{if(x)x.onchange=upd2})
-const g=bar.querySelector("#vaGrade"),t=bar.querySelector("#vaTrack")
+const vsc=bar.querySelector("#vaSchool")
+if(vsc){vsc.onchange=()=>setViewAs({role,school:vsc.value||null})
+if(!state.vaSchools&&!state.vaSchoolsLoading){state.vaSchoolsLoading=true
+sb.rpc("darna_schools_list").then(({data})=>{state.vaSchools=data||[]
+state.vaSchoolsLoading=false
+if(state.viewAs==="school_admin")renderViewAs()},()=>{state.vaSchoolsLoading=false})}}const g=bar.querySelector("#vaGrade"),t=bar.querySelector("#vaTrack")
 const upd=()=>setViewAs({role,grade:+g.value,track:t.value})
 if(g)g.onchange=upd
 if(t)t.onchange=upd}let bellTimer=null
@@ -19038,8 +19044,9 @@ if(isSuper()){const{data:L}=await sb.rpc("darna_schools_list")
 SCH=L||[]
 sch=(SCH.find(x=>x.id===params.get("school"))||SCH[0]||{}).id||null}let cq=sb.from("classes").select("id, name, year_group, track, subject_id, school_id, class_teachers(teacher_id)").order("year_group").order("name")
 if(isSuper())cq=cq.eq("school_id",sch||"00000000-0000-0000-0000-000000000000")
+else if(state.viewAs==="school_admin")cq=cq.eq("school_id",state.vaSchool||"00000000-0000-0000-0000-000000000000")
 const{data:all}=await cq
-const isAdm=isSuper()||state.profile.role==="school_admin"
+const isAdm=isSuper()||effRole()==="school_admin"
 const mine=isAdm?all||[]:(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me))
 const ids=mine.map(c=>c.id)
 const[{data:cs},{data:ca}]=await Promise.all([ids.length?sb.from("class_students").select("class_id, student_id").in("class_id",ids):{data:[]},ids.length&&F.length?sb.from("class_assessments").select("class_id, assessment_id").in("class_id",ids).in("assessment_id",F.map(f=>f.id)):{data:[]}])
@@ -19181,7 +19188,7 @@ if(!state.session){location.hash="#/login"
 return}if(!isStaff()){h('<div class="wrap loading">هذه الصفحة لإدارات المدارس.</div>')
 return}loading()
 const TST=mxTest(params),MYA=TST!=="darna",AR=TST==="maeyar_ar",SST=TST==="maeyar_ss",NM=MX_NAME[TST]
-let sch=state.profile&&state.profile.school_id,SCH=[]
+let sch=(state.viewAs==="school_admin"?state.vaSchool:null)||state.profile&&state.profile.school_id,SCH=[]
 if(isSuper()){const{data:L}=await sb.rpc("darna_schools_list")
 SCH=L||[]
 sch=(SCH.find(x=>x.id===params.get("school"))||SCH[0]||{}).id||null}const head=`<section class="bench-hero slim no-print"><div class="wrap"><div class="crumbs"><a href="#/darna${mxQ(TST,1)}">${NM} · إدارة الجلسات</a></div>\n      <h1>${NM} · تقرير المدرسة</h1><p>نتائج التجربة الميدانية. وصفية فقط حتى تُعاير الحدود.</p>\n      <p><a class="btn btn-ghost btn-small" id="drEn" href="#/darna-report?${MYA?"test="+TST+"&":""}${sch&&isSuper()?"school="+sch+"&":""}lang=en">English version</a></p>\n      ${SCH.length?`<label>المدرسة <select id="drSch">${SCH.map(x=>`<option value="${x.id}" ${x.id===sch?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select></label>`:""}</div></section>`
@@ -19375,7 +19382,7 @@ if(!state.session){location.hash="#/login"
 return}if(!isSuper()&&!isSchoolAdmin()){h('<div class="wrap loading">صفحة التفتيش لمدير المدرسة وفريق حراء.</div>')
 return}loading()
 const TST=mxTest(params),NM=MX_SHORT[TST],EL=mxEl(TST)||[],COG=mxCog(TST)||{}
-let sch=params.get("school")||state.profile&&state.profile.school_id,SCH=[]
+let sch=params.get("school")||(state.viewAs==="school_admin"?state.vaSchool:null)||state.profile&&state.profile.school_id,SCH=[]
 if(isSuper()){const{data:L}=await sb.rpc("darna_schools_list")
 SCH=L||[]
 if(!SCH.some(x=>x.id===sch))sch=(SCH[0]||{}).id||null}const qs=(t,s)=>`#/maeyar-inspect?test=${t}${isSuper()&&s?"&school="+s:""}`
@@ -19848,7 +19855,7 @@ return}loading()
 const me=state.session.user.id
 let cq=sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id)").gt("year_group",0).order("year_group").order("name")
 const{data:all}=await cq
-const isAdm=isSuper()||state.profile.role==="school_admin"
+const isAdm=isSuper()||effRole()==="school_admin"
 const mine=isAdm?all||[]:(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me))
 const cls=mine.find(c=>c.id===params.get("class"))||mine[0]
 const head=`<section class="bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>اختبار تحديد المستوى للطالب الجديد</h1><p>يحدد من أين يبدأ الطالب الجديد في العربية والتربية الإسلامية والدراسات الاجتماعية. ليس اختبار قبول، ولا يُرفض به طالب.</p></div></section>`
