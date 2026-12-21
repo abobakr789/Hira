@@ -7093,6 +7093,26 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .rd-nextb span{flex:1;display:grid}.rd-nextb small{color:#8A5A0B}.rd-nextb b{font-size:1.05rem}.rd-nextb em{font-style:normal;font-size:1.6rem;color:#8A5A0B}
 
 
+.lx-lib .lx-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 14px;margin:0;background:none;box-shadow:none;border-radius:0;scrollbar-width:thin}
+.lx-lib .lx-rail .bk-card{flex:0 0 148px;scroll-snap-align:start;padding:0;gap:8px}
+.lx-lib .lx-rail .bk-card::after{display:none}
+.lx-lib .lx-rail .bk-card b{min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem}
+.lx-lib .lx-bk-l{display:none}
+.lx-uh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.lx-arr{display:flex;gap:6px;margin-bottom:12px}
+.lx-arr button{width:34px;height:34px;border-radius:50%;border:1.5px solid #D9CDB4;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#0F3D3E}
+.lx-arr button:hover{background:#FFF8E6}
+@media (max-width:700px){.lx-arr{display:none}.lx-lib .lx-rail .bk-card{flex-basis:128px}}
+.lx-cont{margin-top:10px;padding:4px 14px 0;background:#FFF8E6;border-radius:18px;border:1.5px solid #E9D49A}
+.lx-cont .bk-h{margin:14px 0 4px}
+.lx-chips{display:flex;gap:8px;margin:16px 0 0}
+.lx-chips .chip{cursor:pointer}.lx-chips .chip.on{background:#0F6E72;color:#fff;border-color:#0F6E72}
+.lx-ug[hidden]{display:none}
+.lx-lib .lx-ug .bk-card[data-st]{transition:opacity .15s}
+.lx-lib[data-f="new"] .bk-card[data-st="fin"],.lx-lib[data-f="fin"] .bk-card[data-st="new"]{display:none}
+.lx-lib .lx-cont .bk-card{display:flex !important}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12160,18 +12180,26 @@ ALL.forEach(b=>{if((!term||b.term===term)&&!units.some(x=>x.id===b.uid))units.pu
 const norm=t=>String(t||"").replace(/[ً-ْٰ]/g,"").replace(/[إأآ]/g,"ا")
 const B=ALL.filter(b=>(!term||b.term===term)&&(!unitSel||b.uid===unitSel)&&(!q||norm(b.R.title+" "+b.lt).includes(norm(q))))
 let RR={}
-if(me&&B.length){const{data:rr}=await sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score").eq("student_id",me).in("lesson_id",B.map(b=>b.id));(rr||[]).forEach(r=>{RR[r.lesson_id]=r})}const stars=r=>{if(!r||!r.quiz_at)return""
+if(me&&ALL.length)for(let k=0;k<ALL.length;k+=100){const{data:rr}=await sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score").eq("student_id",me).in("lesson_id",ALL.slice(k,k+100).map(b=>b.id));(rr||[]).forEach(r=>{RR[r.lesson_id]=r})}const stars=r=>{if(!r||!r.quiz_at)return""
 const x=r.score/(r.max_score||5)
 return x>=1?"⭐⭐⭐":x>=.8?"⭐⭐":x>=.6?"⭐":""}
-const card=b=>{const r=RR[b.id],src=lxCoverSrc(b.code,b.R),fin=r&&r.finished_at
-return`<a class="bk-card${fin?" fin":""}" href="#/read/${encodeURIComponent(b.code)}?from=lib"><span class="bk-cv">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${fin?`<em class="bk-rb">✅ ${stars(r)||"قرأتُه"}</em>`:""}</span><b>${esc(b.R.title)}</b><small class="lx-bk-l">${esc(b.lt)}</small></a>`}
+const card=b=>{const r=RR[b.id],src=lxCoverSrc(b.code,b.R),fin=r&&r.finished_at,ip=r&&!r.finished_at
+return`<a class="bk-card${fin?" fin":""}" data-st="${fin?"fin":"new"}" title="${esc(b.lt)}" href="#/read/${encodeURIComponent(b.code)}?from=lib"><span class="bk-cv">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<i>${esc(b.R.cover||"📘")}</i>`}${fin?`<em class="bk-rb">✅ ${stars(r)||"قرأتُه"}</em>`:ip?`<em class="bk-rb nx">▶ تابِع</em>`:""}</span><b>${esc(b.R.title)}</b></a>`}
+const inProg=me?ALL.filter(b=>RR[b.id]&&!RR[b.id].finished_at).slice(0,8):[],nextU=me&&!inProg.length?ALL.find(b=>!(RR[b.id]&&RR[b.id].finished_at)):null
+const contRow=inProg.length||nextU?`<section class="lx-cont"><h2 class="bk-h">${inProg.length?"▶ تابِعِ القراءة":"⭐ الكتاب التالي لك"}</h2><div class="lx-rail">${(inProg.length?inProg:[nextU]).map(card).join("")}</div></section>`:""
+const chips=me?`<div class="lx-chips" role="group" aria-label="تصفية الكتب">${[["","الكل"],["new","لم أقرأه"],["fin","قرأتُه"]].map(([k,t])=>`<button type="button" class="chip${k===""?" on":""}" data-f="${k}">${t}</button>`).join("")}</div>`:""
 const groups=[]
 B.forEach(b=>{let gp=groups.find(x=>x.id===b.uid)
 if(!gp)groups.push(gp={id:b.uid,term:b.term,unit:b.unit,L:[]})
 gp.L.push(b)})
 const filters=`<div class="lx-filters">\n        <label>المادة <select id="lxS">${SUB.map(([k,t,n])=>`<option value="${k}|${t}"${k===subj&&t===trk?" selected":""}>${n}</option>`).join("")}</select></label>\n        <label>الصف <select id="lxG">${Array.from({length:12},(_,i)=>i+1).map(n=>`<option value="${n}"${n===g?" selected":""}>${ORD_GRADE[n]||n}</option>`).join("")}</select></label>\n        <label>الفصل <select id="lxT"><option value="0">كل الفصول</option>${[1,2,3].map(n=>`<option value="${n}"${n===term?" selected":""}>${TERMS[n]}</option>`).join("")}</select></label>\n        <label>الوحدة <select id="lxU"><option value="">كل الوحدات</option>${units.map(x=>`<option value="${x.id}"${x.id===unitSel?" selected":""}>${esc(x.t)}</option>`).join("")}</select></label>\n        <input id="lxQ" class="input" type="search" placeholder="ابحث بعنوان الكتاب أو الدرس" value="${esc(q)}"></div>\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${ALL.filter(b=>RR[b.id]&&RR[b.id].finished_at).length}</b> من <b>${B.length}</b> كتابًا هنا</span></div>`:""}`
-page(filters,`<section class="wrap bk-lib lx-lib">${!ALL.length?`<div class="empty"><strong>لا توجد كتب متاحة لك في هذه المادة والصف.</strong></div>`:!B.length?`<div class="empty"><strong>لا نتائج.</strong></div>`:groups.map(gp=>`<h2 class="bk-h lx-unit"><small>${TERMS[gp.term]||""}</small>${esc(gp.unit)}</h2><div class="bk-shelf">${gp.L.map(card).join("")}</div>`).join("")}</section>`)
-const go=o=>{location.hash=href(o)}
+page(filters,`<section class="wrap bk-lib lx-lib">${!ALL.length?`<div class="empty"><strong>لا توجد كتب متاحة لك في هذه المادة والصف.</strong></div>`:!B.length?`<div class="empty"><strong>لا نتائج.</strong></div>`:contRow+chips+groups.map(gp=>`<div class="lx-ug"><div class="lx-uh"><h2 class="bk-h lx-unit"><small>${TERMS[gp.term]||""}</small>${esc(gp.unit)}</h2><span class="lx-arr"><button type="button" data-d="1" aria-label="السابق">›</button><button type="button" data-d="-1" aria-label="التالي">‹</button></span></div><div class="bk-shelf lx-rail">${gp.L.map(card).join("")}</div></div>`).join("")}</section>`)
+{const root=document.querySelector(".lx-lib")
+if(root){root.querySelectorAll(".lx-arr button").forEach(b=>b.onclick=()=>{const rl=b.closest(".lx-ug").querySelector(".lx-rail")
+rl.scrollBy({left:(getComputedStyle(rl).direction==="rtl"?-1:1)*+b.dataset.d*-1*rl.clientWidth*.8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})})
+root.querySelectorAll(".lx-chips .chip").forEach(c=>c.onclick=()=>{root.querySelectorAll(".lx-chips .chip").forEach(x=>x.classList.toggle("on",x===c))
+root.dataset.f=c.dataset.f
+root.querySelectorAll(".lx-ug").forEach(g=>{g.hidden=!!c.dataset.f&&!g.querySelector(`.bk-card[data-st="${c.dataset.f}"]`)})})}}const go=o=>{location.hash=href(o)}
 const ss=document.getElementById("lxS")
 if(ss)ss.onchange=()=>{const[k,t]=ss.value.split("|")
 go({subject:k,tr:t,term:"",unit:""})}
