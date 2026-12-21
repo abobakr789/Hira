@@ -38,7 +38,8 @@ let BG=known?ch==="salama"?"female":"male":ch==="salama"?"female":null
 const ADM=!!(d.profile&&d.profile.role==="super_admin")
 let PV=null
 if(ADM){try{PV=sessionStorage.getItem("hira-bd-pv")}catch(e){}if(PV==="male"||PV==="female")BG=PV
-else if(PV==="neutral")BG=null}if(BG)ch=BG==="female"?"salama":"salem"
+else if(PV==="neutral")BG=null
+else if(!BG)BG="male"}if(BG)ch=BG==="female"?"salama":"salem"
 const F=BG==="female",NEU=!BG,NM=NEU?nn?"Study buddy":"رفيق المذاكرة":F?"سلامة":"سالم",NE=NEU?"your study buddy":F?"Salama":"Salem"
 const T2=(a,e)=>nn?e:a
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition

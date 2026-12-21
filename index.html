@@ -7155,17 +7155,17 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 @media print{.mm-dec{display:none!important}}
 
 
-.ig-plan{background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--hira);border-radius:18px;padding:18px 20px;margin:0 0 18px}
-.ig-plan-top{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
-.ig-plan-top small{color:var(--muted)}.ig-plan-top>div:first-child small{letter-spacing:.08em;font-weight:700;color:var(--hira)}.ig-plan h2{margin:4px 0;font-size:1.35rem}
+.ig-today{background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--hira);border-radius:18px;padding:18px 20px;margin:0 0 18px}
+.ig-today-top{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.ig-today-top small{color:var(--muted)}.ig-today-top>div:first-child small{letter-spacing:.08em;font-weight:700;color:var(--hira)}.ig-today h2{margin:4px 0;font-size:1.35rem}
 .ig-goal label{display:flex;gap:8px;align-items:center;font-weight:600}.ig-goal select{width:auto;min-width:90px}.ig-goal>small{display:block}
-.ig-plan .ig-days{display:block;background:none;border:0;padding:0;margin:0;text-align:center}
-.ig-plan ol{list-style:none;margin:12px 0 0;padding:0}
-.ig-plan li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.ig-plan li b{display:block}.ig-plan li small{color:var(--muted)}
-.ig-plan-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700}
-.ig-plan li.next .ig-plan-n{border-color:var(--hira);color:var(--hira)}.ig-plan li.done .ig-plan-n{background:var(--hira);border-color:var(--hira);color:#fff}
-.ig-plan-note{margin:10px 0 0}
+.ig-today .ig-days{display:block;background:none;border:0;padding:0;margin:0;text-align:center}
+.ig-today ol{list-style:none;margin:12px 0 0;padding:0}
+.ig-today li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ig-today li b{display:block}.ig-today li small{color:var(--muted)}
+.ig-today-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700}
+.ig-today li.next .ig-today-n{border-color:var(--hira);color:var(--hira)}.ig-today li.done .ig-today-n{background:var(--hira);border-color:var(--hira);color:#fff}
+.ig-today-note{margin:10px 0 0}
 .ig-imp textarea,.ig-aim input{width:100%}.ig-aim{display:block;margin:14px 0}.ig-aim input{margin-top:6px}
 .ig-mine,.ig-two p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ig-steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 14px;counter-reset:s}
@@ -7173,7 +7173,7 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 .ig-steps li.on{border-color:var(--hira);color:var(--hira)}.ig-steps li.past{border-color:var(--hira)}
 .ig-ideas{list-style:none;padding:0}.ig-ideas li{margin:0 0 8px}.ig-ideas label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer}.ig-ideas input{width:20px;height:20px;flex:none;margin-top:3px}.ig-ideas small{display:block;color:var(--hira);font-weight:700}
 .ig-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ig-two>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;min-width:0}.ig-two h4{margin:0 0 6px}.ig-two h4 small{color:var(--muted);font-weight:400}
-@media(max-width:640px){.ig-two{grid-template-columns:1fr}.ig-plan{padding:16px 14px}}
+@media(max-width:640px){.ig-two{grid-template-columns:1fr}.ig-today{padding:16px 14px}}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -16327,7 +16327,7 @@ const low=L=>L.find(([k])=>avg(k)==null)||L.slice().sort((a,b)=>avg(a[0])-avg(b[
 const sk=low(P.skill),wr=low(P.write),why=k=>avg(k)==null?"لم تجرّبه بعد":`أضعف نشاط عندك: ${Math.round(avg(k)*100)}%`
 const steps=[[P.warm,"تدريب موقوت",5],[sk,why(sk[0]),10],[wr,"كتابة منظّمة",10]].map(([[k,href],why2,m])=>({t:AR_ACT[k],s:why2,m,href,done:now.some(r=>r.kind===k)}))
 const n=steps.filter(x=>x.done).length,nxt=steps.find(x=>!x.done),d=Math.max(0,Math.ceil((new Date(E.first+"T08:00:00")-new Date)/864e5))
-return`<div class="ig-plan"><div class="ig-plan-top"><div><small>خطة اليوم</small><h2>${n===3?"أنجزتَ خطة اليوم ✓":`أنجزتَ ${n} من 3`}</h2></div><div class="ig-days"><b>${d}</b><small>يومًا لأول ورقة</small></div></div>\n      <ol>${steps.map((x,i)=>`<li class="${x.done?"done":x===nxt?"next":""}"><span class="ig-plan-n">${x.done?"✓":i+1}</span><span><b>${x.t}</b><small>${x.s} · نحو ${x.m} دقائق</small></span><a class="btn ${x===nxt?"btn-primary":"btn-ghost"} btn-small" href="${x.href}">${x.done?"أعد":"ابدأ"}</a></li>`).join("")}</ol></div>`}async function fillArMocks(){const el=document.getElementById("arMocksPane")
+return`<div class="ig-today"><div class="ig-today-top"><div><small>خطة اليوم</small><h2>${n===3?"أنجزتَ خطة اليوم ✓":`أنجزتَ ${n} من 3`}</h2></div><div class="ig-days"><b>${d}</b><small>يومًا لأول ورقة</small></div></div>\n      <ol>${steps.map((x,i)=>`<li class="${x.done?"done":x===nxt?"next":""}"><span class="ig-today-n">${x.done?"✓":i+1}</span><span><b>${x.t}</b><small>${x.s} · نحو ${x.m} دقائق</small></span><a class="btn ${x===nxt?"btn-primary":"btn-ghost"} btn-small" href="${x.href}">${x.done?"أعد":"ابدأ"}</a></li>`).join("")}</ol></div>`}async function fillArMocks(){const el=document.getElementById("arMocksPane")
 if(!el)return
 const q=el.dataset.q
 try{localStorage.setItem("hiraa.mockBack",location.hash)}catch(e){}let idx=[]
@@ -24037,7 +24037,7 @@ const steps=[due.length?{t:`Review ${need} missed question${need===1?"":"s"}`,s:
 const n=steps.filter(x=>x.done).length,nxt=steps.find(x=>!x.done)
 const last=mine.find(x=>x.status==="marked"&&x.teacher_total!=null)||mine[0]
 const cur=last?qbNext("4IS1",last.status==="marked"&&last.teacher_total!=null?last.teacher_total:last.total,last.max).cur:null
-return`<div class="ig-plan"><div class="ig-plan-top"><div><small>TODAY'S PLAN</small><h2>${n===3?"Done for today ✓":`${n} of 3 steps done`}</h2></div>\n      <div class="ig-goal"><label>My target grade <select id="igGoal"><option value="">Choose</option>${[9,8,7,6,5,4].map(g=>`<option value="${g}" ${goal===g?"selected":""}>${g}</option>`).join("")}</select></label><small>${cur?`Latest mock paper: grade ${cur} (estimate)`:"Sit a mock paper to see your grade estimate"}</small></div>\n      <div class="ig-days"><b>${days}</b><small>days to exam</small></div></div>\n      <ol>${steps.map((x,i)=>`<li class="${x.done?"done":x===nxt?"next":""}"><span class="ig-plan-n">${x.done?"✓":i+1}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)} · about ${x.m} min</small></span><a class="btn ${x===nxt?"btn-primary":"btn-ghost"} btn-small" href="${x.href}">${x.done?"Again":"Start"}</a></li>`).join("")}</ol>\n      ${imp.some(r=>r.t_note)?`<p class="ig-plan-note">💬 Your teacher has commented on an improved answer. <a href="#/igcse-improve">Read it →</a></p>`:""}</div>`}const igWords=t=>String(t||"").trim()?String(t).trim().split(/\s+/).length:0
+return`<div class="ig-today"><div class="ig-today-top"><div><small>TODAY'S PLAN</small><h2>${n===3?"Done for today ✓":`${n} of 3 steps done`}</h2></div>\n      <div class="ig-goal"><label>My target grade <select id="igGoal"><option value="">Choose</option>${[9,8,7,6,5,4].map(g=>`<option value="${g}" ${goal===g?"selected":""}>${g}</option>`).join("")}</select></label><small>${cur?`Latest mock paper: grade ${cur} (estimate)`:"Sit a mock paper to see your grade estimate"}</small></div>\n      <div class="ig-days"><b>${days}</b><small>days to exam</small></div></div>\n      <ol>${steps.map((x,i)=>`<li class="${x.done?"done":x===nxt?"next":""}"><span class="ig-today-n">${x.done?"✓":i+1}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)} · about ${x.m} min</small></span><a class="btn ${x===nxt?"btn-primary":"btn-ghost"} btn-small" href="${x.href}">${x.done?"Again":"Start"}</a></li>`).join("")}</ol>\n      ${imp.some(r=>r.t_note)?`<p class="ig-today-note">💬 Your teacher has commented on an improved answer. <a href="#/igcse-improve">Read it →</a></p>`:""}</div>`}const igWords=t=>String(t||"").trim()?String(t).trim().split(/\s+/).length:0
 function igImproveItems(){const out=[]
 IG_PAPERS.forEach(P=>P.qs.forEach(q=>["c","d"].forEach(p=>{if(q[p]&&q[p].model)out.push({id:`${P.id}:${q.n}:${p}`,P,q,p,pt:q[p],topic:q.topic.split(" ")[0],ideas:igSentences(q[p].model)})})))
 return out}const igTwo=(a,b)=>`<div class="ig-two"><div><h4>First draft <small>${igWords(a)} words</small></h4><p>${esc(a)}</p></div><div><h4>Second draft <small>${b?igWords(b)+" words":""}</small></h4><p>${b?esc(b):'<span class="muted">Not rewritten yet</span>'}</p></div></div>`
