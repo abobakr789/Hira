@@ -10186,8 +10186,10 @@ const parts=ctx.parts||[]
 {const q=ctx.params&&ctx.params.get?ctx.params.get("subject"):null,M={islamic:"isl",arabic:"ar",social:"soc"}
 if(M[q]){SUBJ_SEL=M[q]
 try{localStorage.setItem("hiraa-maarij-subj",SUBJ_SEL)}catch(e){}}}MINE=ctx.subjs?ctx.subjs.map(k=>({islamic:"isl",arabic:"ar",social:"soc"}[k])).filter(Boolean):null
-if(MINE&&MINE.length&&!MINE.includes(SUBJ_SEL)){SUBJ_SEL=MINE[0]}if(MINE&&MINE.length&&parts[1]){const sj=SUBJ.find(s=>s.courses.some(c=>c.id===parts[1]))
-if(sj&&!MINE.includes(sj.id)){location.hash="#/maarij"
+if(MINE&&MINE.length&&!MINE.includes(SUBJ_SEL)){if(ctx.params&&ctx.params.get&&ctx.params.get("subject")&&ctx.notMine)ctx.notMine("subject")
+SUBJ_SEL=MINE[0]}if(MINE&&MINE.length&&parts[1]){const sj=SUBJ.find(s=>s.courses.some(c=>c.id===parts[1]))
+if(sj&&!MINE.includes(sj.id)){if(ctx.notMine)ctx.notMine("subject")
+location.hash="#/maarij"
 return}}if(parts[1]&&!COURSES[parts[1]]){location.hash="#/maarij"
 return}SUB=!parts[1]?"courses":parts[2]||"course"
 ctx.h(`<div class="mj" dir="${L()?"ltr":"rtl"}" lang="${L()?"en":"ar"}"><div class="wrap"><nav class="mj-crumb" id="mjCrumb"></nav><div id="mjApp">${t("loading")}</div><p class="note">${parts[1]==="madarij"?t("foot3"):parts[1]==="tajweed"?t("foot"):t("foot2")}${ctx.state.session?"":" · "+t("signHint")}</p></div></div>`)
@@ -17127,7 +17129,8 @@ state.independent=!!(sc&&sc.is_open)
 state.schoolCode=sc?sc.code:null
 state.teacherSchool=!!(sc&&/^t\d{6}$/.test(sc.code||""))}if(state.teacherSchool&&p&&p.role==="school_admin"){state.mfaRequired=false
 state.mfaDue=null}try{await refreshPlan()
-setTimeout(planBanner,50)}catch(e){}if(p&&p.role==="student"){const{data:cs}=await sb.from("class_students").select("classes(year_group, track)").eq("student_id",p.id)
+setTimeout(planBanner,50)}catch(e){}if(p&&p.role==="student"){const{data:cs}=await sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id)
+state.myClassSubjs=[...new Set((cs||[]).flatMap(r=>r.classes&&r.classes.subject_id?r.classes.subject_id===6?[1,2,3]:[r.classes.subject_id]:[]))]
 const g=new Set((cs||[]).map(r=>r.classes&&r.classes.year_group).filter(Boolean))
 if(p.year_group)g.add(p.year_group)
 state.myGrades=[...g].sort((a,b)=>a-b)
@@ -26579,14 +26582,19 @@ const lv=w.teacher&&w.teacher.levels?Object.values(w.teacher.levels).reduce((s,x
 return{ch:Math.round(ch),mi:Math.round(mi),pr:lv==null?null:Math.round(lv/16*60),total:lv==null?null:Math.round(ch+mi+lv/16*60)}}
 async function stuSubjs(){if(!(state.session&&isStudent()))return null
 if(state.plan===undefined){try{await refreshPlan()}catch(e){}}const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[])
-const ks=[...new Set(ids.map(x=>SUBJECT_BY_ID[x]).filter(k=>/^(islamic|arabic|social)$/.test(k||"")))]
-return ks.length?ks:null}const hubTabsFor=(route,subj,mine)=>!mine?hubTabs(route,subj):mine.length>1?hubTabs(route,subj).replace(new RegExp('<a role="tab"[^>]*href="#\\/'+route+'\\?subject=(\\w+)[^"]*">[^<]*<\\/a>',"g"),(m,k)=>mine.includes(k)?m:""):""
+const pick=L=>[...new Set(L.map(x=>SUBJECT_BY_ID[x]).filter(k=>/^(islamic|arabic|social)$/.test(k||"")))]
+const ks=pick(ids)
+if(ks.length)return ks
+const cl=pick(state.myClassSubjs||[])
+return cl.length?cl:null}const notMine=()=>{}
+const hubTabsFor=(route,subj,mine)=>!mine?hubTabs(route,subj):mine.length>1?hubTabs(route,subj).replace(new RegExp('<a role="tab"[^>]*href="#\\/'+route+'\\?subject=(\\w+)[^"]*">[^<]*<\\/a>',"g"),(m,k)=>mine.includes(k)?m:""):""
 async function pageEnrich(params){const h=navH()
 try{await enrReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل المنهج الإثرائي","Could not load the enrichment curriculum")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
 return}setNav("enrich")
 const stuOnly=!!(state.session&&isStudent())
 const mySubjs=await stuSubjs()
 if(mySubjs&&!mySubjs.includes(params.get("subject")||"")){const cur=(()=>{try{return localStorage.getItem("hubSubj")}catch(e){return null}})()
+if(params.get("subject"))notMine("subject")
 location.replace("#/enrich?subject="+(mySubjs.includes(cur)?cur:mySubjs[0]))
 return}const subj=hubSubj(params)
 enrNNv=subj==="arabic"&&enrNNof(params)
@@ -26596,7 +26604,8 @@ if(!L.length){h(`<section class="page-head enr-head"><div class="wrap"><h1>${ET(
 return}const g=state.session&&isStudent()?myGradeNow():null
 const sP=+params.get("s"),y=enrYearOf(params.get("y")||(sP&&ENR_STAGES[sP]?ENR_STAGES[sP][2]:g||1)),st=enrStageOf(y)
 let W={}
-if(state.session&&isStudent()){const{data}=await sb.from("enrich_work").select("unit_key, status, missions, check_score, check_max, teacher").eq("student_id",state.session.user.id);(data||[]).forEach(w=>{W[w.unit_key]=w})}if(stuOnly&&g&&y!==g){location.replace("#/enrich?subject="+subj+"&y="+g+(nn?"&tr=nn":""))
+if(state.session&&isStudent()){const{data}=await sb.from("enrich_work").select("unit_key, status, missions, check_score, check_max, teacher").eq("student_id",state.session.user.id);(data||[]).forEach(w=>{W[w.unit_key]=w})}if(stuOnly&&g&&y!==g){if(params.get("y"))notMine("grade")
+location.replace("#/enrich?subject="+subj+"&y="+g+(nn?"&tr=nn":""))
 return}const units=L.filter(u=>u.y===y).sort((a,b)=>a.t-b.t).concat(L.filter(u=>u.y===0&&u.st===st)).map(enrU)
 const tabs=[1,2,3].map(n=>`<div class="enr-ytabs"><span>${enrEN()?"Stage "+n:ENR_STAGES[n][0]}</span>${Array.from({length:4},(_,i)=>ENR_STAGES[n][2]+i).map(yy=>`<a class="btn btn-small ${yy===y?"btn-primary":"btn-ghost"}" href="#/enrich?y=${yy}${trq}">${ET("الصف "+yy,"Year "+yy)}</a>`).join("")}</div>`).join("")
 const sTabs=hubTabsFor("enrich",subj,mySubjs)
@@ -33347,6 +33356,7 @@ setNav("eca")
 loading()
 const mySubjs=await stuSubjs()
 if(mySubjs&&!mySubjs.includes(params.get("subject")||"")){const cur=(()=>{try{return localStorage.getItem("hubSubj")}catch(e){return null}})()
+if(params.get("subject"))notMine("subject")
 location.replace("#/eca?subject="+(mySubjs.includes(cur)?cur:mySubjs[0]))
 return}const subj=hubSubj(params)
 if(!state.session){h(`<div class="wrap loading">${CT("سجّل الدخول لترى أنديتك.","Sign in to see your clubs.")} <a href="#/login">${CT("تسجيل الدخول","Sign in")}</a></div>`)
@@ -37817,7 +37827,7 @@ if(p0==="enrich"&&parts[1])return pageEnrichUnit(parts[1])
 if(p0==="enrich")return pageEnrich(params)
 if(p0==="enrich-mark")return pageEnrichMark(params)
 if(p0==="maarij"){setNav("maarij")
-return window.HiraaMaarij?window.HiraaMaarij({h,sb,state,esc,parts,params,isStaff,lang:()=>LANG,subjs:await stuSubjs()}):h('<div class="wrap loading">…</div>')}if(p0==="wasabiqu"){setNav("wasabiqu")
+return window.HiraaMaarij?window.HiraaMaarij({h,sb,state,esc,parts,params,isStaff,lang:()=>LANG,subjs:await stuSubjs(),notMine}):h('<div class="wrap loading">…</div>')}if(p0==="wasabiqu"){setNav("wasabiqu")
 return window.HiraaWasabiqu?window.HiraaWasabiqu({h,sb,state,esc,parts,params,isStaff,lang:()=>LANG}):h('<div class="wrap loading">…</div>')}if(p0==="igcse-cards")return pageIgcseCards(params)
 if(p0==="igcse-guide")return pageIgcseGuide()
 if(p0==="igcse-12mark")return pageIgcse12(params)
