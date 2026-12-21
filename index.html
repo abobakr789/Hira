@@ -7061,6 +7061,7 @@ body, body::before { background: var(--page-bg, var(--paper)); }
 body:has(.va-bar) { padding-bottom: 64px; }
 .va-bar[hidden] { display: none !important; }
 .va-bar .va-x { margin-inline-start: 2px; padding: 2px 8px; line-height: 1; font-size: 16px; }
+.hira-word{position:relative}.hira-word .hira-copy{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;font-size:1px;pointer-events:none}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -9634,7 +9635,8 @@ ROOT.addEventListener("change",onChange)
 document.removeEventListener("click",docClick)
 document.addEventListener("click",docClick)
 heroAyah()
-try{await loadRemote()}catch(e){console.warn("wsq remote",e)}try{await loadContext()}catch(e){console.warn("wsq context",e)}if(!document.getElementById("wsq"))return
+const lim=p=>Promise.race([p,new Promise(r=>setTimeout(r,4e3))])
+try{await lim(loadRemote())}catch(e){console.warn("wsq remote",e)}try{await lim(loadContext())}catch(e){console.warn("wsq context",e)}if(!document.getElementById("wsq"))return
 if(ROOT)ROOT.className="wsq "+tier()
 if(parts[1]==="surah"&&parts[2]){SEGI=0
 await renderSurah(+parts[2])
@@ -11397,7 +11399,7 @@ nodes.forEach(n=>{const frag=document.createDocumentFragment(),parts=n.nodeValue
 parts.forEach((part,i)=>{if(i){if(/(غار|جبل|كهف)[ً-ْ]*\s*$/.test(parts[i-1]))frag.appendChild(document.createTextNode("حراء"))
 else{const sp=document.createElement("span")
 sp.className="hira-word"
-sp.innerHTML=HIRA_LOGO
+sp.innerHTML=HIRA_LOGO+'<span class="hira-copy" aria-hidden="true">حراء</span>'
 frag.appendChild(sp)}}if(part)frag.appendChild(document.createTextNode(part))})
 n.parentNode.replaceChild(frag,n)})}
 let PREFS={size:1,theme:"auto",cb:false}
@@ -30514,7 +30516,7 @@ done()}})}async function achStaff(params){const{data:tc}=await sb.from("class_te
 const cls=(tc||[]).map(x=>x.classes).filter(Boolean)
 const cid=params.get("class")||cls[0]&&cls[0].id
 const{data:rows}=cid?await sb.rpc("xp_class",{p_class:cid}):{data:[]}
-h(`<section class="page-head"><div class="wrap"><h1>${CT("لوحة نقاط الفصل","Class points board")}</h1><p class="muted">${CT("نقاط الأسبوع لكل طالب. امنح الأوسمة لتكريم المتميزين، وتظهر للطالب وولي أمره.","Weekly points per student. Give awards to recognise achievers; students and parents see them.")}</p>\n      <div class="seg prep-terms">${cls.map(c=>`<a href="#/achievements?class=${c.id}" class="${c.id===cid?"on":""}">${esc(c.name)}</a>`).join("")}</div>\n      <p style="margin-top:10px"><a class="btn btn-ghost btn-small" href="#/league">🏆 ${CT("دوري الفصول","Class league")}</a> <a class="btn btn-ghost btn-small" href="#/live">⚡ ${CT("ابدأ تحدّيًا مباشرًا","Start a live challenge")}</a></p></div></section>\n      <section class="section"><div class="wrap">${(rows||[]).length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>${CT("الطالب","Student")}</th><th>${CT("هذا الأسبوع","This week")}</th><th>${CT("المجموع","Total")}</th><th></th></tr></thead><tbody>\n        ${rows.map((r,i)=>`<tr><td>${i<3&&r.week?["🥇","🥈","🥉"][i]:i+1}</td><td><a href="#/achievements?s=${r.student_id}">${esc(r.name)}</a></td><td><b>${r.week}</b></td><td>${r.total}</td><td><button class="btn btn-ghost btn-small" data-give="${r.student_id}">🎁</button></td></tr>`).join("")}</tbody></table></div>\n        ${rows[0]&&rows[0].week?`<p>⭐ ${CT("نجم الأسبوع المقترح:","Suggested star of the week:")} <b>${esc(rows[0].name)}</b> <button class="btn btn-dawn btn-small" data-give="${rows[0].student_id}" data-star="1">${CT("امنحه «نجم الأسبوع»","Award «Star of the week»")}</button></p>`:""}`:`<div class="empty">${CT("لا يوجد طلاب أو فصول بعد.","No students or classes yet.")}</div>`}</div></section>`)
+h(`<section class="page-head"><div class="wrap"><h1>${CT("لوحة نقاط الفصل","Class points board")}</h1><p class="muted">${CT("نقاط الأسبوع لكل طالب. امنح الأوسمة لتكريم المتميزين، وتظهر للطالب وولي أمره.","Weekly points per student. Give awards to recognise achievers; students and parents see them.")}</p>\n      <div class="seg prep-terms">${cls.map(c=>`<a href="#/achievements?class=${c.id}" class="${c.id===cid?"on":""}">${esc(c.name)}</a>`).join("")}</div>\n      <p style="margin-top:10px"><a class="btn btn-ghost btn-small" href="#/league">🏆 ${CT("دوري الفصول","Class league")}</a> <a class="btn btn-ghost btn-small" href="#/live">⚡ ${CT("ابدأ تحدّيًا مباشرًا","Start a live challenge")}</a></p></div></section>\n      <section class="section"><div class="wrap">${(rows||[]).length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>${CT("الطالب","Student")}</th><th>${CT("هذا الأسبوع","This week")}</th><th>${CT("المجموع","Total")}</th><th></th></tr></thead><tbody>\n        ${rows.map((r,i)=>`<tr><td>${i<3&&r.week?["🥇","🥈","🥉"][i]:i+1}</td><td><a href="#/achievements?s=${r.student_id}">${esc(r.name)}</a></td><td><b>${r.week}</b></td><td>${r.total}</td><td><button class="btn btn-ghost btn-small" data-give="${r.student_id}">🎁</button></td></tr>`).join("")}</tbody></table></div>\n        ${rows[0]&&rows[0].week?`<p>⭐ ${CT("نجم الأسبوع المقترح:","Suggested star of the week:")} <b>${esc(rows[0].name)}</b> <button class="btn btn-dawn btn-small" data-give="${rows[0].student_id}" data-star="1">${CT("امنحه «نجم الأسبوع»","Award «Star of the week»")}</button></p>`:""}`:`<div class="empty">${CT("لا يوجد طلاب أو فصول بعد.","No students or classes yet.")}<br><a class="btn btn-dawn btn-small" href="#/teacher">${CT("إنشاء فصل","Create a class")}</a>${isSuper()||isSchoolAdmin()?` <a class="btn btn-ghost btn-small" href="#/import">${CT("استيراد من Excel","Import from Excel")}</a>`:""}</div>`}</div></section>`)
 document.querySelectorAll("[data-give]").forEach(b=>b.onclick=()=>{if(b.dataset.star){sb.from("student_rewards").insert({student_id:b.dataset.give,title:"نجم الأسبوع",icon:"⭐",given_by:state.session.user.id}).then(({error})=>{if(error)toast(error.message)
 else{toast("مُنح الوسام ✓")
 achStaff(params)}})}else achGive(b.dataset.give,()=>achStaff(params))})}function achCertificate(who,S,got,en){const w=document.createElement("iframe")
@@ -31168,7 +31170,13 @@ menu.hidden=!menu.hidden
 btn.setAttribute("aria-expanded",String(!menu.hidden))}
 document.addEventListener("click",()=>{menu.hidden=true
 btn.setAttribute("aria-expanded","false")})
-menu.addEventListener("click",()=>{menu.hidden=true})}const menu=more.querySelector(".nav-more-menu")
+menu.addEventListener("click",()=>{menu.hidden=true
+btn.setAttribute("aria-expanded","false")})
+const shut=()=>{menu.hidden=true
+btn.setAttribute("aria-expanded","false")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){shut()
+btn.focus()}})
+window.addEventListener("hashchange",shut)}const menu=more.querySelector(".nav-more-menu")
 const all=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")]
 const by=k=>all.find(x=>x.dataset.nav===k)
 const role=!state.session?"visitor":isSuper()?"super":isEditor()?"editor":isSchoolAdmin()&&!state.teacherSchool?"admin":isStaff()?"teacher":isParent()?"parent":"student"
