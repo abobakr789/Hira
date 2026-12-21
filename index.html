@@ -7176,6 +7176,20 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 @media(max-width:640px){.ig-two{grid-template-columns:1fr}.ig-today{padding:16px 14px}}
 
 
+.dp-studio{margin-top:12px;text-align:start}.dp-studio h2{font-size:1.2rem;margin:0 0 8px}.dp-studio h3{font-size:1rem;margin:14px 0 6px}
+.dg-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.dg-pick button{font:inherit;font-weight:800;min-height:56px;border:2px solid var(--c);border-inline-start-width:10px;border-radius:14px;background:#fff;color:#102235;cursor:pointer}
+.dg-me{border-inline-start:8px solid var(--c);padding-inline-start:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}
+.dg-me button{font:inherit;font-size:.85rem;border:0;background:none;text-decoration:underline;cursor:pointer;color:inherit;min-height:32px}
+.dg-task,.dg-guid,.dg-final{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;padding:10px 12px;margin:0 0 8px;line-height:1.7}
+.dg-task{background:#EEF6F5;color:#12323A}.dg-guid{background:#FFF6DC;color:#6B4E00}.dg-final{background:#E6F6EC;color:#14472A}
+.dp-studio textarea.dp-in{width:100%;box-sizing:border-box;resize:vertical;line-height:1.7;text-align:start}
+.dg-acts{display:flex;gap:8px;margin-top:8px}.dg-acts .btn{flex:1}
+.dg-status{font-weight:800;margin:0 0 8px}.dg-st{color:#E0A100}
+.dg-shown article{border-inline-start:8px solid var(--c);background:#fff;color:#102235;border-radius:10px;padding:8px 12px;margin:0 0 8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dg-shown p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -17422,7 +17436,10 @@ const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||n
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 const s=d.createElement("script")
 s.src=new URL("hiraa/presenter/hbar.js?v=20261222c",location.href.split("#")[0]).href
-d.head.appendChild(s)}catch(e){}}
+d.head.appendChild(s)
+if(isStaff()){const g=d.createElement("script")
+g.src=new URL("hiraa/presenter/studio.js?v=20261222",location.href.split("#")[0]).href
+d.head.appendChild(g)}}catch(e){}}
 waitDeep()})
 setTimeout(()=>{try{fr.focus()}catch(e){}},300)}document.addEventListener("click",e=>{const b=e.target.closest(".ie-deck-open")
 if(b)openIeDeck(b.dataset.src,b.dataset.vid)})
@@ -31170,6 +31187,79 @@ const CT=(ar,en)=>(dpNN||LANG==="en")&&en?en:ar
 const mkFaces=()=>[[LAMPS[0],CT("لم أتعلّمه بعد","Not yet"),"#F28B82"],[LAMPS[1],CT("أعرف قليلًا","A little"),"#FFD25C"],[LAMPS[2],CT("أستطيع وحدي","I can do it"),"#7BCB8A"]]
 let FACES=mkFaces()
 let L=null,key="",mine={},editing=false,celebrated=-1
+let G=null,gSig="",gDraft=null,gBase="",gVer=-1,gBusy=false,gMsg="",gPick=false
+const GCOL=["#E58A2B","#3F8FCF","#6B54C6","#3E9E5B","#C94F6D","#0F9D9D","#8C5D27","#546A7B"]
+const gCall=async(action,data)=>{try{const r=await sb.rpc("dg_player",{p_player:me.player,p_token:me.token,p_action:action,p_data:data||{}})
+return r.error?null:r.data}catch(e){return null}}
+const gSet=d=>{if(!d)return
+G=d
+const w=d.work
+if(w&&w.ver!==gVer){if(gDraft===null||gDraft===gBase)gDraft=w.body
+else if(w.body!==gBase&&w.body!==gDraft)gMsg=CT("حفظ زميل لكم نصًّا جديدًا: «","A teammate saved new text: “")+w.body+CT("». الحفظ من عندك يحلّ محله.","”. Saving yours will replace it.")
+gBase=w.body
+gVer=w.ver}gPaint()}
+const gPull=async()=>{if(!gBusy){const d=await gCall("state")
+if(!gBusy)gSet(d)}}
+const gPaint=()=>{const shell=document.getElementById("dpShell")
+if(!shell)return
+let el=document.getElementById("dpStudio")
+if(!G||!G.open){if(el)el.remove()
+gSig=""
+return}if(!el){el=document.createElement("div")
+el.id="dpStudio"
+el.className="dp-card dp-studio"
+shell.insertBefore(el,document.getElementById("dpBody"))
+gSig=""}const sig=JSON.stringify([G,gMsg,gPick])
+if(sig===gSig)return
+const ta0=document.getElementById("dgTa"),had=ta0&&document.activeElement===ta0,at=had?ta0.selectionStart:0
+gSig=sig
+const head2=`<h2>🧩 ${CT("استوديو المجموعات","Group Studio")}</h2>`
+const shown=(G.shown||[]).length?`<div class="dg-shown"><h3>${CT("أعمال المجموعات","Group work from the class")}</h3>${G.shown.map(x=>`<article style="--c:${GCOL[(x.grp-1)%8]}"><b>${esc((G.teams[x.grp-1]||{}).name||x.grp)}</b> <span class="dg-st">${"★".repeat(x.stars)}</span><p dir="auto">${esc(x.body)}</p></article>`).join("")}</div>`:""
+if(!G.grp||gPick){el.innerHTML=head2+`<p class="muted">${CT("اختر مجموعتك","Choose your group")}</p><div class="dg-pick">${G.teams.map((t,i)=>`<button type="button" data-g="${i+1}" style="--c:${GCOL[i%8]}">${esc(t.name)}</button>`).join("")}</div>`+shown
+el.querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{if(gBusy)return
+gBusy=true
+const d=await gCall("join",{grp:+b.dataset.g})
+gBusy=false
+if(!d){toast(CT("تعذّر الانضمام. حاول مرة أخرى.","Could not join. Try again."))
+return}gPick=false
+gDraft=null
+gBase=""
+gVer=-1
+gMsg=""
+gSet(d)})
+return}const t=G.teams[G.grp-1]||{},w=G.work||{},done=w.status==="published"
+const st={sent:CT("أُرسل العمل إلى المعلم","Sent to your teacher"),revision:CT("أعاده المعلم لتحسينه","Your teacher sent it back to improve"),published:CT("اعتمده المعلم وعرضه للصف","Approved and shown to the class")}[w.status]||""
+el.innerHTML=head2+`<p class="dg-me" style="--c:${GCOL[(G.grp-1)%8]}"><b>${esc(t.name||"")}</b>${done?"":` <button type="button" id="dgSwap">${CT("غيّر المجموعة","Change group")}</button>`}</p>${t.task?`<p class="dg-task" dir="auto">${esc(t.task)}</p>`:""}\n        ${w.guidance?`<p class="dg-guid" dir="auto">💬 <b>${CT("توجيه المعلم","Teacher's feedback")}:</b> ${esc(w.guidance)}</p>`:""}\n        ${st?`<p class="dg-status">${st}${w.stars?` <span class="dg-st">${"★".repeat(w.stars)}</span>`:""}</p>`:""}\n        ${done?`<p class="dg-final" dir="auto">${esc(w.body)}</p>`:`<textarea id="dgTa" class="dp-in" rows="5" maxlength="2000" dir="auto" placeholder="${CT("اكتبوا إجابة المجموعة هنا","Type your group's answer here")}">${esc(gDraft||"")}</textarea>\n        <div class="dg-acts"><button type="button" class="btn btn-ghost" id="dgSave">${CT("احفظ","Save")}</button><button type="button" class="btn btn-dawn" id="dgSend">${CT("أرسل للمعلم","Send to teacher")}</button></div>\n        <p class="muted small" role="status" aria-live="polite">${esc(gMsg||(w.by?CT("آخر حفظ: ","Last saved by ")+w.by:CT("يكتب طالب واحد للمجموعة في كل مرة.","One student types for the group at a time.")))}</p>`}`+shown
+const sw=document.getElementById("dgSwap")
+if(sw)sw.onclick=()=>{gPick=true
+gPaint()}
+const ta=document.getElementById("dgTa")
+if(!ta)return
+ta.oninput=()=>{gDraft=ta.value}
+if(had){ta.focus()
+try{ta.setSelectionRange(at,at)}catch(e){}}const save=async sendIt=>{if(gBusy)return
+if(sendIt&&!ta.value.trim()){gMsg=CT("اكتبوا الإجابة أولًا.","Write your answer first.")
+gPaint()
+return}gBusy=true
+const mineTxt=ta.value
+const d=await gCall("save",{body:mineTxt,ver:gVer,send:sendIt})
+gBusy=false
+if(!d)gMsg=CT("لم يُحفظ بعد. تحقّقوا من الإنترنت واضغطوا مرة أخرى.","Not saved yet. Check the internet and try again.")
+else if(d.error==="conflict"){gVer=d.ver
+gBase=d.body
+G.work=Object.assign({},G.work,{body:d.body,ver:d.ver,by:d.by})
+gMsg=CT("حفظ زميل لكم قبلكم. نصّه: «","A teammate saved first. Their text: “")+d.body+CT("». نصّك ما زال في المربع؛ اضغط مرة أخرى ليحلّ محله.","”. Yours is still in the box; press again to replace it.")
+gPaint()
+return}else if(d.error)gMsg=""
+else{gVer=d.work.ver
+gDraft=gBase=d.work.body
+gMsg=sendIt?"":CT("حُفظ ✓","Saved ✓")
+G=d
+gPaint()
+return}gPaint()
+gPull()}
+document.getElementById("dgSave").onclick=()=>save(false)
+document.getElementById("dgSend").onclick=()=>save(true)}
 const head=()=>`<div class="dp-head"><span class="dp-live"><i></i>${CT("حصة مباشرة","Live lesson")}</span><b>${esc(me.title||"")}</b><small>${CT("أهلًا","Hi")} ${esc(me.nick)} 👋</small><span class="dp-tmr" id="dpTmr" hidden></span></div>`
 const PK="hiraa.dl.pend."+(me.player||"")
 let pend=[]
@@ -31442,7 +31532,10 @@ const pull=async()=>{const{data}=await sb.from("deck_live").select("id, title, q
 L=data
 langSync()
 render()
-applyPos()}
+applyPos()
+if(L&&L.state!=="done")gPull()
+else{G=null
+gPaint()}}
 await pull()
 state._liveCh=sb.channel("dl-"+me.live+"-"+Math.random().toString(36).slice(2,7)).on("postgres_changes",{event:"UPDATE",schema:"public",table:"deck_live",filter:`id=eq.${me.live}`},p=>{L=p.new
 langSync()
