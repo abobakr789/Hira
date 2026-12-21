@@ -8354,7 +8354,6 @@ body.mjboard .mj .wrap,body.mjboard .mj{max-width:none}
 
 
 .wsq-hero{position:relative;overflow:hidden;margin:18px 0 14px;padding:26px 26px 22px;border-radius:26px;color:#fff;background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 100%)}
-.wsq-hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(196,148,58,.55),rgba(196,148,58,0) 70%)}
 .wsq-hero h1{font-size:40px;color:#fff}
 .wsq-k{color:#E9D6A9;font-size:15px;margin-bottom:2px}
 .wsq-ayah{margin-top:8px;color:var(--goldl)}.wsq-ayah .wsq-q{font-size:26px;color:#FFE9B5}.wsq-ayah small{display:block;font-family:var(--font-ui);font-size:13px;opacity:.85;margin-top:-6px}
@@ -8548,6 +8547,29 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
 .wsq-read .rd-b{flex:1;min-height:60px;border-radius:18px;border:2px solid #C4943A;background:#fff;font-size:1.25rem;font-weight:800;font-family:inherit;cursor:pointer;color:#102A4C}
 .wsq-read .rd-b.go{flex:2;background:#C4943A;color:#fff}.wsq-read .rd-b:disabled{opacity:.35}
 .wsq-read .rd-sl{font-size:1.1rem;font-family:var(--font-text)}
+
+
+.wsq-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;min-height:210px;background:#0F4A45;isolation:isolate}
+.wsq-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:url(art/banner/wasabiqu.webp) left center/cover no-repeat}
+.wsq[dir=ltr] .wsq-hero:before{transform:scaleX(-1)}
+.wsq-hero>div:first-child{position:relative;z-index:1}
+.wsq-hero .wsq-k{color:#F2E3BC}
+.wsq-ayah{display:inline-block;text-align:center}
+.wsq-ayah .wsq-q{line-height:2.1;color:#FFE9B5}
+.wsq-ayah small{color:#F7EBD2;opacity:1;margin-top:-4px}
+.wsq-hring{--r:0%;position:absolute;inset-inline-end:22px;bottom:16px;width:74px;height:74px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;
+  background:radial-gradient(circle,rgba(10,50,46,.88) 56%,transparent 58%),conic-gradient(#E9C46A var(--r),rgba(255,255,255,.22) 0%)}
+.wsq-hring b{font-size:20px;line-height:1;font-weight:800}.wsq-hring b small{font-size:12px;opacity:.8}
+.wsq-hring span{font-size:10px;line-height:1.2;opacity:.9;margin-top:2px}
+@media(max-width:560px){.wsq-hero{min-height:190px}.wsq-hring{width:62px;height:62px;inset-inline-end:14px;bottom:12px}.wsq-hring span{display:none}}
+.wsq-step .wsq-go{margin-inline-start:auto;background:var(--navy);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px;white-space:nowrap}
+.wsq-step.rev .wsq-go{background:#9A6B10}
+.wsq-step:hover .wsq-go{background:#0FA4AF}
+.wsq-pg{--r:0%;margin-inline-start:auto;width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle,#FFFEFB 56%,transparent 58%),conic-gradient(#0FA4AF var(--r),#E7E1D3 0%)}
+.wsq-pg+.wsq-go{margin-inline-start:0}
+.wsq-pr.st1{background:linear-gradient(180deg,#FFF6DC,#F7E7B8);border-color:#E3B34E;box-shadow:0 0 0 3px rgba(227,179,78,.18)}.wsq-pr.st1 b{color:#8A5A0B}
+.wsq-back{word-spacing:.14em}
+@media(max-width:560px){.wsq-hero>div:first-child{max-width:64%}.wsq-hero{min-height:200px}}
 
 
 
@@ -9266,7 +9288,7 @@ let gap=0
 if(act.has(today)){if(n<=1&&gapDays>=3)gap=gapDays}else if(gapDays>=3)gap=gapDays
 return{n,gap}}const bar=(a,b)=>`<div class="wsq-bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`
 const stLabel=v=>t("s"+v)
-function pips(sn){return`<span class="wsq-pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="p${eff(sn,i)}"></i>`).join("")}</span>`}function head(){return`<header class="wsq-hero"><div><div class="wsq-k">${t("sub")}</div><h1>${t("title")}</h1><div class="wsq-ayah" id="wsqAyah"></div></div></header>`}async function heroAyah(){try{const r=await C.sb.from("quran_ayahs").select("text_ar").eq("surah",57).eq("ayah",21).maybeSingle()
+function pips(sn){return`<span class="wsq-pips" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="p${eff(sn,i)}"></i>`).join("")}</span>`}function head(){return`<header class="wsq-hero"><div><div class="wsq-k">${t("sub")}</div><h1>${t("title")}</h1><div class="wsq-ayah" id="wsqAyah"></div></div><div class="wsq-hring" id="wsqRing" aria-hidden="true"></div></header>`}async function heroAyah(){try{const r=await C.sb.from("quran_ayahs").select("text_ar").eq("surah",57).eq("ayah",21).maybeSingle()
 const el=document.getElementById("wsqAyah")
 if(!el||!r||!r.data)return
 const w=String(r.data.text_ar).trim().split(/\s+/).slice(0,5).join(" ")
@@ -9384,7 +9406,7 @@ ASSIGN.slice().sort((a,b)=>String(a.due_at||"9").localeCompare(String(b.due_at||
 if(i>=0&&!steps.some(x=>x.sn===sn&&x.kind==="go"))steps.push({sn,kind:"go",i,due:a.due_at})}))
 Object.keys(S.surahs).map(Number).forEach(sn=>{const i=firstOpenStage(sn)
 if(i>=0&&!steps.some(x=>x.sn===sn))steps.push({sn,kind:"go",i})})
-h+=`<section class="wsq-card"><h2>${t("next")}</h2>`+(steps.length?`<ul class="wsq-steps">${steps.slice(0,5).map(s=>s.kind==="rev"?`<li><a class="wsq-step rev" href="#/wasabiqu/surah/${s.sn}"><span class="ic">🔁</span><span><b>${t("review")} ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${t("dueRev")}</small></span></a></li>`:`<li><a class="wsq-step" href="#/wasabiqu/surah/${s.sn}"><span class="ic">${ST[s.i].ic}</span><span><b>${ST[s.i].n[L()]} — ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${s.due?t("due")+": "+esc(s.due):stLabel(eff(s.sn,s.i))}</small></span></a></li>`).join("")}</ul>`:`<p class="wsq-hint">${t("nothing")}</p>`)+`</section>`
+h+=`<section class="wsq-card"><h2>${t("next")}</h2>`+(steps.length?`<ul class="wsq-steps">${steps.slice(0,5).map(s=>s.kind==="rev"?`<li><a class="wsq-step rev" href="#/wasabiqu/surah/${s.sn}"><span class="ic">🔁</span><span><b>${t("review")} ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${t("dueRev")}</small></span><span class="wsq-go">${L()?"Review":"راجِع"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`:`<li><a class="wsq-step" href="#/wasabiqu/surah/${s.sn}"><span class="ic">${ST[s.i].ic}</span><span><b>${ST[s.i].n[L()]} — ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${s.due?t("due")+": "+esc(s.due):stLabel(eff(s.sn,s.i))}</small></span><span class="wsq-pg" style="--r:${Math.round(pct(s.sn)/5*100)}%" aria-hidden="true"></span><span class="wsq-go">${pct(s.sn)>0?L()?"Continue":"تابِع":L()?"Start":"ابدأ"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`).join("")}</ul>`:`<p class="wsq-hint">${t("nothing")}</p>`)+`</section>`
 h+=`<section class="wsq-card"><h2>${t("prayersToday")}</h2><div class="wsq-prs">${PR.map((p,i)=>`<button class="wsq-pr st${d.p[i]||0}" data-act="pc" data-d="${tk}" data-i="${i}"><span>${p[L()]}</span><b>${PSYM[d.p[i]||0]||"·"}</b><small>${PST[d.p[i]||0][L()]}</small></button>`).join("")}</div>\n    <h3>${t("adhkarToday")}</h3><div class="wsq-ads">${AD.map((a,i)=>`<button class="wsq-ad${d.a[i]?" on":""}" data-act="ad" data-d="${tk}" data-i="${i}" aria-pressed="${d.a[i]?"true":"false"}">${d.a[i]?"✓ ":""}${a[L()]}</button>`).join("")}</div>\n    <p class="wsq-hint">${t("privateNote")}</p></section>`
 return h}function viewWeek(){const keys=[]
 for(let o=0;o>=-6;o--)keys.push(dayKey(o))
@@ -9704,8 +9726,14 @@ save()
 rerender()}if(el.id==="wsqCls"){SELCLS=el.value
 renderTeacher()}}let CURSN=0
 const curSurah=()=>CURSN
-function rerender(keepPicker){const app=document.getElementById("wsqApp")
+function ringUpdate(){const el=document.getElementById("wsqRing")
+if(!el)return
+const d=S&&S.days&&S.days[dayKey(0)]||{p:[0,0,0,0,0]}
+const n=(d.p||[]).filter(x=>x>=1&&x<=3).length
+el.style.setProperty("--r",Math.round(n/5*100)+"%")
+el.innerHTML=`<b>${n}<small>/5</small></b><span>${L()?"prayers today":"صلوات اليوم"}</span>`}function rerender(keepPicker){const app=document.getElementById("wsqApp")
 if(!app)return
+ringUpdate()
 if(staff()&&!PREVIEW){renderTeacher()
 return}if(curSurah()){renderSurah(curSurah())
 return}const pk=document.getElementById("wsqPicker")
