@@ -6949,7 +6949,7 @@ html:not([lang="en"]) :is(h1, h2, h3, h4, figcaption, .btn, b, strong):not(.mf-t
 .va-bar { background: #f5f3ea; color: #1b363a; border-color: #d9d6c8; bottom: 12px !important; }
 .va-bar.on { background: #eef4f3; border: 2px solid #0f2537; color: #0f2537; }
 .va-bar:not(.open) { inset-inline-end: auto; padding: 4px; gap: 4px; border-radius: 99px; }
-.va-bar:not(.open) > :not(.va-tog):not(.va-maint) { display: none !important; }
+.va-bar:not(.open) > :not(.va-tog):not(.va-maint):not(.va-x) { display: none !important; }
 .va-bar.open .va-t { display: none; }
 .va-maint { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; background: #0f2537; color: #fff !important; font-weight: 700; font-size: .8rem; text-decoration: none; white-space: nowrap; }
 .va-maint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0FA4AF; }
@@ -7059,6 +7059,8 @@ body, body::before { background: var(--page-bg, var(--paper)); }
 @media (prefers-reduced-motion: reduce) { .loading.sk i { animation: none; } }
 .va-bar { bottom: max(12px, env(safe-area-inset-bottom)); }
 body:has(.va-bar) { padding-bottom: 64px; }
+.va-bar[hidden] { display: none !important; }
+.va-bar .va-x { margin-inline-start: 2px; padding: 2px 8px; line-height: 1; font-size: 16px; }
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -17000,7 +17002,14 @@ try{open=sessionStorage.getItem("hira-va-open")==="1"}catch(e){}bar.classList.to
 const cur=R.find(x=>x[0]===role)||R[0]
 bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
 vaMaintChip(bar)
-bar.querySelector(".va-tog").onclick=()=>{const o=!bar.classList.contains("open")
+if(!bar.querySelector(".va-x")){const x=document.createElement("button")
+x.type="button"
+x.className="va-x"
+x.textContent="×"
+x.setAttribute("aria-label",en?"Hide until reload":"إخفاء حتى إعادة تحميل الصفحة")
+x.title=x.getAttribute("aria-label")
+x.onclick=()=>{bar.hidden=true}
+bar.appendChild(x)}bar.querySelector(".va-tog").onclick=()=>{const o=!bar.classList.contains("open")
 bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
@@ -26314,7 +26323,7 @@ box.querySelectorAll("audio").forEach(a=>a.pause())
 if(!showAll){box.remove()
 if(wasCur)seqFocus(nxt||null)}else pageRecitations(params)}})}))}const COMP_CATS={quran:{ar:"القرآن الكريم",en:"Holy Qur'an",icon:"📖"},hadith:{ar:"الحديث الشريف",en:"Hadith",icon:"📜"},seerah:{ar:"السيرة النبوية",en:"Seerah",icon:"🕌"},madih:{ar:"أشعار المديح",en:"Praise Poetry",icon:"🎙️"},nabati:{ar:"الشعر النبطي",en:"Nabati Poetry",icon:"🪶"},speech:{ar:"الإلقاء والخطابة",en:"Public Speaking",icon:"🎤"},reading:{ar:"تحدي القراءة",en:"Reading Challenge",icon:"📚"},writing:{ar:"تحدي الكتابة",en:"Writing Challenge",icon:"✍️"},identity:{ar:"الهوية الوطنية",en:"National Identity",icon:"🇦🇪"},arabic:{ar:"اللغة العربية",en:"Arabic Language",icon:"ض"},other:{ar:"مسابقات أخرى",en:"Other",icon:"⭐"}}
 const COMP_PIC={"📖":"icons-v13/open-book","📜":"icons-v13/scroll","🕌":"icons-v13/mosque","🎙️":"icons-v14/microphone","🎙":"icons-v14/microphone","🎤":"icons-v14/microphone","🪶":"icons-v15/feather","📚":"icons-v16/books-stack","💡":"icons-v16/light-bulb","✍️":"icons-v13/writing","✍":"icons-v13/writing","🇦🇪":"icons-v13/uae-flag","⭐":"icons-v13/star","🏆":"icons-v13/trophy","🌱":"icons-v13/seedling","🧠":"icons-v13/brain","📝":"icons-v13/writing","🏅":"icons-v13/ribbon","⚡":"icons-v14/crossed-swords","🎯":"icons-v15/archery","🔥":"icons-v13/fire","🌟":"icons-v13/shooting-star","💎":"icons-v13/gem","👑":"icons-v13/crown","🌍":"icons-v13/globe","🌙":"icons-v13/crescent","✨":"icons-v13/magic-wand","🤝":"icons-v13/handshake","🧹":"icons-v13/broom"}
-const compIc=e=>COMP_PIC[e]?`<img class="comp-pic" src="art/${COMP_PIC[e]}.webp" alt="" data-e="${e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">`:e
+const compIc=e=>COMP_PIC[e]?`<img class="comp-pic" src="art/${COMP_PIC[e]}.webp" alt="" data-e="${e}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src+'?r=1'}else{this.replaceWith(document.createTextNode(this.dataset.e))}">`:e
 const CT=(ar,en)=>LANG==="en"&&en?en:ar
 const isParent=()=>!!state.profile&&effRole()==="parent"
 const catOf=c=>({icon:c.icon||COMP_CATS[c.category].icon,name:c.category==="other"&&c.category_label?c.category_label:CT(COMP_CATS[c.category].ar,COMP_CATS[c.category].en)})
