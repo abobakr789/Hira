@@ -8631,6 +8631,21 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
 .wsq-read .rd-meta{font-size:1rem}
 
 
+.wsq-read .rd-ar.l1,.wsq-read .rd-multi.l1 .rd-ar{font-size:clamp(1.8rem,5.4vw,2.6rem)}
+.wsq-read .rd-ar.l2,.wsq-read .rd-multi.l2 .rd-ar{font-size:clamp(1.5rem,4vw,2.05rem);line-height:2.15}
+.wsq-read .rd-ar.l3,.wsq-read .rd-multi.l3 .rd-ar{font-size:clamp(1.3rem,3.2vw,1.7rem);line-height:2.1}
+.wsq-read .rd-multi .rd-ar{font-size:clamp(1.5rem,3.6vw,1.9rem);line-height:2.1}
+.wsq-read .rd-q1{padding:8px 0}.wsq-read .rd-q1+.rd-q1{border-top:1px solid #EFE6CC;margin-top:4px}
+.wsq-read .rd-q1 small{display:inline-block;color:#8A6A1F;font-weight:700;font-size:.95rem;background:#F7F4EA;border-radius:99px;padding:2px 12px}
+.wsq-read .rd-card{scrollbar-width:thin;scrollbar-color:#D6B06A transparent;justify-content:flex-start}
+.wsq-read .rd-card::-webkit-scrollbar{width:6px}.wsq-read .rd-card::-webkit-scrollbar-thumb{background:#D6B06A;border-radius:6px}
+.wsq-read .rd-card>:first-child{margin-top:auto}.wsq-read .rd-card>:last-child{margin-bottom:auto}
+@media(min-width:900px){.wsq-read .rd-box{max-width:760px}}
+.wsq-read .rd-multi .rd-ar{font-size:clamp(1.3rem,3vw,1.65rem);line-height:2}
+.wsq-read .rd-multi.l1 .rd-ar,.wsq-read .rd-multi.l2 .rd-ar,.wsq-read .rd-multi.l3 .rd-ar{font-size:clamp(1.3rem,3vw,1.65rem);line-height:2}
+.wsq-read .rd-q1{padding:4px 0}
+
+
 
 
 html.v2 {
@@ -9416,8 +9431,7 @@ return true}try{navigator.wakeLock.request("screen").then(w=>{TSWAKE=w
 w.addEventListener("release",()=>{TSWAKE=null})
 if(TAB==="tsb")rerender()}).catch(()=>{})}catch(e){}return true}return false}function wirdCard(){const g=grade(),ln=L(),kd=(new Date).getHours()<12?0:1
 const list=ADK.filter(x=>x.kinds.includes(kd)&&(!g||x.min<=g))
-const core=list.filter(x=>x.core)
-const vis=core.length>=3?core:list
+const vis=list.slice()
 if(!vis.length)return""
 const dn=vis.filter(x=>(ADCNT[x.id+"@"+kd]||0)>=adTot(x)).length,d=S.days[dayKey(0)],fin=d&&d.a&&d.a[kd]
 return`<section class="wsq-card wsq-wird"><div><small>${t("wirdNow")}</small><h2>${kd?t("wirdE"):t("wirdM")}</h2><div class="wsq-bar"><i style="width:${Math.round(dn/vis.length*100)}%"></i></div><small>${fin?"✓ "+t("wirdDone"):t("adOf").replace("{n}",dn).replace("{t}",vis.length)}</small></div><button class="wsq-btn gold" data-act="wirdGo" data-v="${kd}">${t("wirdGo")} ${ln?"→":"←"}</button></section>`}const ADQ={},ADQE={},ADQT={}
@@ -9462,7 +9476,11 @@ const rec=x.q&&x.q.length===1?`<div class="wsq-rec"><button class="wsq-recbtn" d
 const mb=`<div class="wsq-admem"><button class="wsq-chip${hid?" on":""}" data-act="adHide" data-v="${x.id}" aria-pressed="${hid}">${hid?t("adShowTxt"):t("adTest")}</button><button class="wsq-chip${mem?" on":""}" data-act="adMem" data-v="${x.id}" aria-pressed="${mem}">${mem?"✓ "+t("adMemd"):t("adMemQ")}</button></div>`
 const fv=FAV.has(x.id)
 return`<article class="wsq-adc${mem?" mem":""}"><button class="wsq-fav${fv?" on":""}" data-act="adFav" data-v="${x.id}" aria-pressed="${fv}" aria-label="${ln?"Favourite":"المفضلة"}">${fv?"★":"☆"}</button>${ttl?`<h4>${esc(ttl)}</h4>`:""}<div class="wsq-adbody${hid?" hid":""}"${hid?` data-act="adPeek" data-v="${x.id}" title="${t("adPeek")}"`:""}>${body}</div>${hid?`<p class="wsq-hint">${t("adPeek")}</p>`:""}<p class="wsq-adm">${meta}</p>${fz}${cn}${rec}${mb}</article>`}const ADFULL={}
-function adNow(){const g=grade()
+const ADORD=["kursi_me","qul3","mulk_m","mulk_e","asbahna","amsayna","sayyid","ushhid_m","ushhid_e","ma_m","ma_e","afini","hasbi","afw","fatir","bismillah3","raditu","hayy","fath_m","fath_e","fitra_m","fitra_e","subhan100","tahlil10","tahlil100","adad","ilman","kalimat","salawat"]
+function adOrdered(){const l=adNow()
+if(ADKIND<2)l.sort((p,q)=>{const i=ADORD.indexOf(p.id),j=ADORD.indexOf(q.id)
+return(i<0?99:i)-(j<0?99:j)})
+return l}function adNow(){const g=grade()
 return ADK.filter(x=>(ADKIND===10?FAV.has(x.id):x.kinds.includes(ADKIND))&&(!g||x.min<=g))}function adVisible(now){if(ADKIND>1||ADFULL[ADKIND])return now
 const c=now.filter(x=>x.core)
 return c.length>=3?c:now}function adRingHtml(vis){const n=vis.filter(adDone).length,tot=vis.length,r=22,C2=2*Math.PI*r,off=C2*(1-n/tot),full=n>=tot
@@ -9478,7 +9496,17 @@ if(bt){bt.setAttribute("aria-pressed","true")
 bt.textContent="✓ "+t("adhkarDone")}}}}let RD=null
 const rdCan=()=>true
 function rdTxt(x){if(x.q)return x.q.map(r=>ADQ[r.join(":")]||"…").join(" ")
-return x.ar}function rdRender(){if(!RD)return
+return x.ar}function arBody(x){const len=rdTxt(x).length,sz=len<90?"l1":len<230?"l2":"l3"
+if(x.q&&x.q.length>1)return`<div class="rd-multi ${sz}">${x.q.map(r=>`<div class="rd-q1"><small>${nm(r[0])}</small><p class="rd-ar" lang="ar" dir="rtl">${esc(ADQ[r.join(":")]||"…")}</p></div>`).join("")}</div>`
+return`<p class="rd-ar ${sz}" lang="ar" dir="rtl">${esc(rdTxt(x))}</p>`}function rdFit(el){const card=el.querySelector(".rd-card")
+if(!card)return
+const ar=[...card.querySelectorAll(".rd-ar")]
+if(!ar.length)return
+card.scrollTop=0
+ar.forEach(a=>{a.style.fontSize=""})
+let fs=parseFloat(getComputedStyle(ar[0]).fontSize)||28,g=0
+while(card.scrollHeight>card.clientHeight+1&&fs>17&&g++<60){fs-=1
+ar.forEach(a=>{a.style.fontSize=fs+"px"})}card.scrollTop=0}function rdRender(){if(!RD)return
 let el=document.getElementById("wsqSheet")
 if(!el||!el.classList.contains("wsq-read")){closeSheet()
 el=document.createElement("div")
@@ -9488,7 +9516,8 @@ el.setAttribute("role","dialog")
 el.setAttribute("aria-label",t("rdBtn"))
 document.body.appendChild(el)}const ln=L(),n=RD.l.length,i=RD.i,x=ADK.find(z=>z.id===RD.l[i])
 if(!x){rdClose(false)
-return}const ttl=x.w&&x.w[ln]||x.cap&&x.cap[ln]||x.n[ln]||""
+return}const SECN={0:["أذكار الصباح","Morning adhkar"],1:["أذكار المساء","Evening adhkar"],2:["أذكار بعد الصلاة","After-prayer adhkar"],3:["النوم والاستيقاظ","Sleep & waking"],9:["أذكار خلال اليوم","Adhkar through the day"],10:["المفضلة","Favourites"]}
+const ttl=x.w&&x.w[ln]||x.cap&&x.cap[ln]||(SECN[ADKIND]||SECN[9])[ln]
 const tot=adTot(x),c=ADCNT[ck(x)]||0,rep=tot>1
 const f=x.f?`<p class="rd-f"><b>${t("fadl")}</b> ${esc(lat(x.f[ln]||x.f[0]))}</p>`:""
 const last=i===n-1
@@ -9499,15 +9528,16 @@ for(let k=0;k<segs.length;k++){if(c<acc+segs[k]){sg={lab:TSB[k][ln],cur:c-acc,go
 break}acc+=segs[k]}}el.setAttribute("dir",ln?"ltr":"rtl")
 const dg=v=>String(v)
 const rng=r=>`<bdi dir="rtl">${nm(r[0])} <span dir="ltr">${r[1]===r[2]?r[1]:r[1]+"–"+r[2]}</span></bdi>`
-const src=x.q?x.q.map(rng).join(" · "):x.src?`${t("srcL")} · ${t("srcNo")} <span dir="ltr">${lat(x.src)}</span>${x.by?" — "+esc(lat(x.by)):""}`:""
+const src=x.q?x.q.length>1?"":x.q.map(rng).join(" · "):x.src?`${t("srcL")} · ${t("srcNo")} <span dir="ltr">${lat(x.src)}</span>${x.by?" — "+esc(lat(x.by)):""}`:""
 const fv=FAV.has(x.id)
 const prog=segs.length>1||rep?Math.min(1,c/tot):c>=1?1:0
 const R=46,CC=2*Math.PI*R
 const circ=rep?`<button class="rd-cnt${c>=tot?" done":""}" data-act="rdC" aria-label="${t("rdTap")}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${CC.toFixed(1)}" stroke-dashoffset="${(CC*(1-prog)).toFixed(1)}"/></svg>${c>=tot?"<b>✓</b>":`${sg.lab?`<span class="rd-sl">${sg.lab}</span>`:""}<b>${dg(sg.cur)}</b><small>${t("tsbOf").replace("{n}",dg(sg.goal))}</small>`}</button>`:`<button class="rd-cnt${c>=1?" done":""}" data-act="rdD" aria-label="${t("tapRead")}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${CC.toFixed(1)}" stroke-dashoffset="${(CC*(1-(c>=1?1:0))).toFixed(1)}"/></svg><b>✓</b></button>`
-el.innerHTML=`<div class="rd-box"><div class="rd-top"><button class="rd-x" data-act="rdX" aria-label="${t("rdClose")}">✕</button><h3 class="rd-t">${esc(ttl)}</h3><button class="rd-fv${fv?" on":""}" data-act="adFav" data-v="${x.id}" aria-pressed="${fv}" aria-label="${ln?"Favourite":"المفضلة"}">${fv?"★":"☆"}</button></div>\n   <div class="rd-segs" aria-hidden="true">${RD.l.map((_,k)=>`<i class="${k<i?"d":k===i?"c":""}"></i>`).join("")}</div>\n   <div class="rd-card"><p class="rd-ar" lang="ar" dir="rtl">${esc(rdTxt(x))}</p>${ln&&ADEN[x.id]&&!x.q?`<p class="rd-en" lang="en" dir="ltr">${esc(ADEN[x.id])}</p>`:""}${src?`<div class="rd-src"><b>${ln?"Source":"المصدر"}</b> ${src}</div>`:""}${f}</div>\n   <div class="rd-ctl"><button class="rd-nv" data-act="rdP" aria-label="${t("rdPrev")}"${i?"":" disabled"}>${ln?"←":"→"}</button>${circ}<button class="rd-nv go" data-act="rdN" aria-label="${last?t("rdFin"):t("rdNext")}">${last?"✓":ln?"→":"←"}</button></div>\n   <p class="rd-meta"><span>${t("dhikrOf").replace("{n}",dg(i+1)).replace("{t}",dg(n))}</span><span>${rep?t("times").replace("{n}",dg(tot)):t("once")}</span></p></div>`
+el.innerHTML=`<div class="rd-box"><div class="rd-top"><button class="rd-x" data-act="rdX" aria-label="${t("rdClose")}">✕</button><h3 class="rd-t">${esc(ttl)}</h3><button class="rd-fv${fv?" on":""}" data-act="adFav" data-v="${x.id}" aria-pressed="${fv}" aria-label="${ln?"Favourite":"المفضلة"}">${fv?"★":"☆"}</button></div>\n   <div class="rd-segs" aria-hidden="true">${RD.l.map((_,k)=>`<i class="${k<i?"d":k===i?"c":""}"></i>`).join("")}</div>\n   <div class="rd-card">${arBody(x)}${ln&&ADEN[x.id]&&!x.q?`<p class="rd-en" lang="en" dir="ltr">${esc(ADEN[x.id])}</p>`:""}${src?`<div class="rd-src"><b>${ln?"Source":"المصدر"}</b> ${src}</div>`:""}${f}</div>\n   <div class="rd-ctl"><button class="rd-nv" data-act="rdP" aria-label="${t("rdPrev")}"${i?"":" disabled"}>${ln?"←":"→"}</button>${circ}<button class="rd-nv go" data-act="rdN" aria-label="${last?t("rdFin"):t("rdNext")}">${last?"✓":ln?"→":"←"}</button></div>\n   <p class="rd-meta"><span>${t("dhikrOf").replace("{n}",dg(i+1)).replace("{t}",dg(n))}</span><span>${rep?t("times").replace("{n}",dg(tot)):t("once")}</span></p></div>`
 const g=el.querySelector(".rd-cnt")
 if(g&&!el.dataset.f){el.dataset.f="1"
-g.focus()}}function rdClose(done){closeSheet()
+try{g.focus({preventScroll:true})}catch(e){g.focus()}}rdFit(el)
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(RD)rdFit(el)})}catch(e){}}function rdClose(done){closeSheet()
 RD=null
 if(done){rerender()
 adRing()}else rerender()}function viewAdhkar(){const g=grade()
@@ -9515,7 +9545,7 @@ const ln=L()
 let h=`<section class="wsq-card"><h2>${t("adhkarTab")}</h2><p class="wsq-hint">${t("adhkarNote")}</p>\n   <div class="wsq-chips">${ADK_SEC.map(([k,a,e])=>`<button class="wsq-chip${ADKIND===k?" on":""}" data-act="adk" data-v="${k}">${ln?e:a}</button>`).join("")}</div>${ln?`<button class="wsq-btn wsq-btn-ghost wsq-trbtn" data-act="adtr" aria-pressed="${ADTRON}">${ADTRON?t("adtrHide"):t("adtrShow")}</button>`:""}<input class="wsq-srch" id="wsqAdQ" type="search" autocomplete="off" placeholder="${t("srchAd")}" value="${esc(ADQS)}" aria-label="${t("srchAd")}"></section><div id="wsqAdRes">${ADQS?adSearchHtml():""}</div><div id="wsqAdMain"${ADQS?" hidden":""}>`
 const elig=ADK.filter(x=>!g||x.min<=g),nm2=elig.filter(x=>adMem(x.id)).length
 h=h.replace("</section>",`<p class="wsq-adprog">${t("adMemCount").replace("{n}",nm2).replace("{t}",elig.length)}</p><p class="wsq-hint">${t("adMemNote")}</p></section>`)
-const ORD=["kursi_me","qul3","mulk_m","mulk_e","asbahna","amsayna","sayyid","ushhid_m","ushhid_e","ma_m","ma_e","afini","hasbi","afw","fatir","bismillah3","raditu","hayy","fath_m","fath_e","fitra_m","fitra_e","subhan100","tahlil10","tahlil100","adad","ilman","kalimat","salawat"]
+const ORD=ADORD
 const all=ADK.filter(x=>ADKIND===10?FAV.has(x.id):x.kinds.includes(ADKIND))
 if(ADKIND<2)all.sort((p,q)=>{const i=ORD.indexOf(p.id),j=ORD.indexOf(q.id)
 return(i<0?99:i)-(j<0?99:j)})
@@ -9709,11 +9739,11 @@ return}if(a==="wirdGo"){const kd=+b.dataset.v
 ADKIND=kd
 TAB="adhkar"
 rerender()
-loadAdQ().then(()=>{const l=adVisible(adNow()).map(x=>x.id)
+loadAdQ().then(()=>{const l=adOrdered().map(x=>x.id)
 if(!l.length){rerender()
 return}RD={i:0,l}
 rdRender()})
-return}if(a==="rdOpen"){const l=adVisible(adNow()).map(x=>x.id)
+return}if(a==="rdOpen"){const l=adOrdered().map(x=>x.id)
 if(!l.length)return
 RD={i:0,l}
 rdRender()
