@@ -220,13 +220,13 @@ if(p){p.style.display="block"
 anchor(p,btn)}}
 on("hbPg",function(e,b){oldPop("bPg","pP",b)})
 on("hbT",function(e,b){oldPop("bT","pT",b)})
-on("hbS",function(e,b){oldPop("bS","pS",b)});[["hbGrp","bGrp"],["hbTps","bTps"],["hbRep","bRep"],["hbPa","bPa"],["hbTk","bTk"],["hbMo","bMo"]].forEach(function(m){on(m[0],function(){closePops()
+on("hbS",function(e,b){oldPop("bS","pS",b)});[["hbGrp","bGrp"],["hbTps","bTps"],["hbRep","bRep"],["hbPa","bPa"],["hbMo","bMo"]].forEach(function(m){on(m[0],function(){closePops()
 var o=$(m[1])
 if(o)o.click()})
 var o=$(m[1]),n=$(m[0])
 if(!o||!n)return
 var sync=function(){n.classList.toggle("on",o.classList.contains("on"))
-if(m[0]==="hbTk"||m[0]==="hbMo"){var l=n.querySelector(".hb-lbl")
+if(m[0]==="hbMo"){var l=n.querySelector(".hb-lbl")
 if(l)l.textContent=o.textContent}}
 new MutationObserver(sync).observe(o,{attributes:true,childList:true,characterData:true,subtree:true})
 sync()});(function(){var ph=$("phaseStrip")
@@ -239,9 +239,14 @@ ph.style.top=BARH()+6+"px"
 ph.style.left=Math.max(8,Math.min(innerWidth-316,r.left))+"px"})
 ph.addEventListener("click",function(e){if(e.target.closest("button")){ph.classList.remove("open")
 $("hbPh").classList.remove("on")}})})()
+on("hbTk",function(e,b){var T2=W.__hbTash
+if(!T2)return
+if($("bE")&&$("bE").classList.contains("on")){say(T("أخفِ التشكيل بعد حفظ التعديل","Hide vowel marks after saving your edits"))
+return}T2.set(!T2.get())})
 on("hbNo",function(e,b){$("bNo").click()
 b.classList.toggle("on",$("bNo").classList.contains("on"))})
-on("hbE",function(e,b){$("bE").click()
+on("hbE",function(e,b){if(W.__hbTash&&W.__hbTash.get()&&!$("bE").classList.contains("on"))W.__hbTash.set(false)
+$("bE").click()
 var ed=$("bE").classList.contains("on")
 b.classList.toggle("on",ed)
 b.querySelector(".hb-lbl").textContent=ed?T("حفظ التعديلات","Save edits"):T("تعديل","Edit")
@@ -2421,7 +2426,14 @@ if(!pe||pe.closest("aside,script,style")||isQuran(pe))continue
 var v=n.nodeValue.replace(HAR,"")
 orig.set(n,[n.nodeValue,v])
 n.nodeValue=v}}else{orig.forEach(function(o,n){if(n.nodeValue===o[1])n.nodeValue=o[0]})
-orig.clear()}}var rl=mk("div","hbRuler","<i></i><b></b><i></i>"),rH=+LS.get("hb-ruler-h","110"),rY=innerHeight/2
+orig.clear()}}W.__hbTash={get:function(){return noTash},set:function(v){setTash(!!v)
+var c=$("hsT")
+if(c)c.checked=!!v
+var b=$("hbTk")
+if(b){b.classList.toggle("on",!!v)
+var l=b.querySelector(".hb-lbl")
+if(l)l.textContent=v?T("إظهار التشكيل","Show vowel marks"):T("تشكيل","Vowel marks")}if($("hbSup"))$("hbSup").classList.toggle("on",!!v||rl.classList.contains("on")||reading)}}
+var rl=mk("div","hbRuler","<i></i><b></b><i></i>"),rH=+LS.get("hb-ruler-h","110"),rY=innerHeight/2
 function paintRuler(){var top=parseFloat(getComputedStyle(rl).top)||0,y=rY-top,a=Math.max(0,y-rH/2)
 rl.children[0].style.height=a+"px"
 rl.children[1].style.top=a+"px"
@@ -2489,7 +2501,7 @@ if(!L.length)say(T("لا نص للقراءة على هذه الشريحة","No t
 else speak(L)}
 $("hsStop").onclick=stopSpeak
 $("hsRate").oninput=function(){rate=+this.value
-LS.set("hb-tts-rate",rate)}}$("hsT").onchange=function(){setTash(this.checked)}
+LS.set("hb-tts-rate",rate)}}$("hsT").onchange=function(){W.__hbTash.set(this.checked)}
 $("hsRl").onchange=function(){rl.classList.toggle("on",this.checked)
 paintRuler()
 $("hbSup").classList.toggle("on",rl.classList.contains("on")||reading||noTash)}
