@@ -7051,6 +7051,16 @@ body, body::before { background: var(--page-bg, var(--paper)); }
 .pri-intl-list{display:flex;flex-wrap:wrap;gap:8px}.pri-intl-b{display:flex;flex-direction:column;align-items:flex-start;padding:10px 14px}.pri-intl-b small{opacity:.75}.pri-intl-b.on{border-color:var(--primary,#1B3A63);background:#EDF1F7}
 
 
+.loading.sk { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; max-width: 760px; margin-inline: auto; padding: 44px 16px; min-height: 320px; font-weight: 400; }
+.loading.sk::after { display: none !important; content: none !important; }
+.loading.sk .sk-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.loading.sk i { display: block; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #ece6d8 25%, #f7f2e6 50%, #ece6d8 75%) 0 0 / 200% 100%; animation: skShim 1.3s linear infinite; }
+@keyframes skShim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .loading.sk i { animation: none; } }
+.va-bar { bottom: max(12px, env(safe-area-inset-bottom)); }
+body:has(.va-bar) { padding-bottom: 64px; }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -11578,7 +11588,7 @@ t.textContent=msg
 t.classList.add("show")
 clearTimeout(toast._t)
 toast._t=setTimeout(()=>t.classList.remove("show"),hm?4200:2600)}
-const loading=()=>h(`<div class="wrap loading">${typeof LANG!=="undefined"&&LANG==="en"?"One moment":"لحظة من فضلك"}</div>`)
+const loading=()=>h(`<div class="wrap loading sk" role="status" aria-live="polite"><span class="sk-t">${typeof LANG!=="undefined"&&LANG==="en"?"One moment":"لحظة من فضلك"}</span><i style="width:46%;height:26px"></i><i style="width:100%"></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:64%"></i></div>`)
 const isRealSuper=()=>!!state.profile&&state.profile.role==="super_admin"
 const isEditor=()=>!!state.editorUntil&&state.editorUntil>new Date&&!(state.profile&&state.profile.role==="super_admin")
 const effRole=()=>{const va=isRealSuper()&&state.viewAs
