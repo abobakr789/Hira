@@ -20204,7 +20204,39 @@ sc.onerror=rej
 document.head.appendChild(sc)})
 return!!window.XLSX}catch(e){toast("تعذّر تحميل قارئ Excel")
 return false}}
-async function mxImport(fi,X){const f=fi.files[0]
+const mxLastBatch=sch=>{try{const b=JSON.parse(localStorage.getItem("mx-last-batch-"+sch)||"null")
+return b&&(b.s||[]).length+(b.c||[]).length?b:null}catch(e){return null}}
+async function mxUndo(sch,params){const b=mxLastBatch(sch)
+if(!b)return
+if(!confirm(`سيُزال من هذه المدرسة ${b.s.length} طالبًا أُضيفوا في آخر دفعة، وتُلغى بطاقاتهم، وتُحذف الشعب التي أُنشئت لهم إن فرغت. متابعة؟`))return
+const{data,error}=await sb.rpc("mx_undo_batch",{p_students:b.s,p_classes:b.c})
+if(error){toast("تعذّر التراجع: "+error.message)
+return}try{localStorage.removeItem("mx-last-batch-"+sch)}catch(e){}toast(`أُزيل ${data.students} طالبًا وحُذفت ${data.classes} شعبة`)
+pageDarnaAdmin(params)}async function mxSchoolStudents(X){const ids=X.all.map(c=>c.id)
+if(!ids.length)return[]
+const L=[]
+for(let i=0;i<ids.length;i+=50){const{data}=await sb.from("class_students").select("class_id, student_id, profiles(full_name_ar, full_name_en, username, gender, year_group, track, is_active)").in("class_id",ids.slice(i,i+50))
+L.push(...data||[])}const sids=[...new Set(L.map(r=>r.student_id))],nat={}
+for(let i=0;i<sids.length;i+=200){const{data}=await sb.rpc("mx_citizen_get",{p_ids:sids.slice(i,i+200)});(data||[]).forEach(x=>{nat[x.student_id]=x})}const cl=Object.fromEntries(X.all.map(c=>[c.id,c]))
+return L.filter(r=>r.profiles&&r.profiles.is_active!==false).map(r=>({r,c:cl[r.class_id],n:nat[r.student_id]}))}async function mxRoster(X){if(!await mxXl())return
+const S=await mxSchoolStudents(X)
+if(!S.length){toast("لا طلاب في شعب هذه المدرسة")
+return}const rows=S.sort((a,b)=>a.c.year_group-b.c.year_group||String(a.c.name).localeCompare(b.c.name,"ar")||String(a.r.profiles.full_name_ar).localeCompare(b.r.profiles.full_name_ar,"ar")).map(({r,c,n})=>({الاسم:r.profiles.full_name_ar||"","الاسم بالإنجليزية":r.profiles.full_name_en||"",الصف:c.year_group,الشعبة:c.name,المسار:c.track==="non_native"?"غير الناطقين":"الناطقون",الجنس:r.profiles.gender==="M"?"ذكر":r.profiles.gender==="F"?"أنثى":"",الجنسية:n?n.nationality||(n.emirati?"إماراتي":"غير إماراتي"):"","اسم المستخدم":r.profiles.username||""}))
+const wb=XLSX.utils.book_new()
+wb.Workbook={Views:[{RTL:true}]}
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"الطلاب")
+XLSX.writeFile(wb,`Hiraa_Benchmark_roster_${(new Date).toISOString().slice(0,10)}.xlsx`)}async function mxAllCards(X){const out=document.getElementById("mxImpOut")
+const say=m=>{if(out)out.innerHTML=m}
+const use=(X.groups||[]).flatMap(g=>g.use.map(c=>({c,fm:X.formFor(c,g.formOf(c))||X.formFor(c,1)}))).filter(x=>x.fm)
+if(!use.length){toast("لا شعب لها صيغة اختبار في هذه المدرسة")
+return}if(!confirm(`ستُصدر بطاقات جديدة لكل طلاب ${use.length} شعبة، وتُلغى بطاقاتهم السابقة لهذا الاختبار. متابعة؟`))return
+const rs=[],fail=[]
+for(const{c,fm}of use){say(`جارٍ: ${GR(c.year_group)} · ${esc(c.name)}…`)
+const{data:r,error}=await sb.rpc("bench_issue_passes",{p_class:c.id,p_assessment:fm.id,p_part:"test"})
+if(error)fail.push(`${c.name}: ${/window closed/.test(error.message)?"نافذة الاختبار مغلقة":error.message}`)
+else if(r&&(r.passes||[]).length)rs.push(r)}const n=rs.reduce((a,r)=>a+r.passes.length,0)
+say(`✓ البطاقات المصدرة: ${n} في ${rs.length} شعبة.${fail.length?`<br><span style="color:#a0221b">تعذّر: ${fail.slice(0,6).map(esc).join(" · ")}${fail.length>6?" …":""}</span>`:""}`)
+if(rs.length)await printBenchPasses(rs)}async function mxImport(fi,X){const f=fi.files[0]
 fi.value=""
 if(!f)return
 const out=document.getElementById("mxImpOut")
@@ -20218,28 +20250,36 @@ R=L.map(r=>Object.fromEntries(hd.map((k,i)=>[k,r[i]])))}else{if(!await mxXl())re
 const wb=XLSX.read(await f.arrayBuffer(),{type:"array"})
 R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}const col=(r,ns)=>{const k=Object.keys(r).find(h=>ns.some(n=>nz(h).includes(nz(n))))
 return k?String(r[k]).trim():""}
-const rows=R.map(r=>{const nm=col(r,["الاسم","name","الطالب"]),gt=col(r,["الصف","grade","year"]),sec=col(r,["الشعبه","section","class"]),nat=col(r,["الجنسيه","nationality"]),tr=col(r,["المسار","track"])
+const rows=R.map(r=>{const nm=col(r,["الاسم","name","الطالب"]),gt=col(r,["الصف","grade","year"]),sec=col(r,["الشعبه","section","class"]),nat=col(r,["الجنسيه","nationality"]),tr=col(r,["المسار","track"]),gn=nz((()=>{const k=Object.keys(r).find(h=>/^(الجنس|النوع|gender|sex)$/.test(nz(h)))
+return k?r[k]:""})())
 const g=/روض|kg/i.test(gt)?0:parseInt(String(gt).replace(/[^0-9٠-٩]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)),10)
-return{nm,g,sec:sec||String(gt),nat,tr:/غير|non/i.test(tr)?"non_native":"native"}}).filter(x=>x.nm&&!/^مثال/.test(x.nm)&&x.g>=0&&x.g<=12)
+return{nm,g,sec:sec||String(gt),nat,tr:/غير|non/i.test(tr)?"non_native":"native",gd:/^(ذكر|m|male|ولد|boy)$/.test(gn)?"M":/^(انثي|انثى|f|female|بنت|girl)$/.test(gn)?"F":null}}).filter(x=>x.nm&&!/^مثال/.test(x.nm)&&x.g>=0&&x.g<=12)
 if(!rows.length){say("لم أجد صفوفًا صالحة. تأكد من أعمدة الاسم والصف والشعبة.")
 return}const G={}
 rows.forEach(x=>{const k=x.g+"|"+nz(x.sec)+"|"+x.tr;(G[k]=G[k]||{g:x.g,sec:x.sec,tr:x.tr,L:[]}).L.push(x)})
 if(!confirm(`الطلاب في الملف: ${rows.length} · الشعب: ${Object.keys(G).length}\nسيُضافون إلى هذه المدرسة وتُصدر بطاقاتهم. متابعة؟`))return
-const done=[]
+const done=[],newS=[],newC=[]
 let made=0,skip=0,fail=[]
 for(const grp of Object.values(G)){say(`جارٍ: ${GR(grp.g)} · ${esc(grp.sec)}…`)
 let c=X.all.find(y=>+y.year_group===grp.g&&y.track===grp.tr&&nz(y.name)===nz(grp.sec))
 if(!c){const r=await sb.from("classes").insert({school_id:X.sch,name:grp.sec,year_group:grp.g,track:grp.tr,subject_id:MXSID[X.TST]||7,academic_year:"2026-2027"}).select("id, name, year_group, track, subject_id, school_id").single()
 if(r.error){fail.push(grp.sec+": "+r.error.message)
 continue}c=r.data
-X.all.push(c)}const{data:ex}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",c.id)
+X.all.push(c)
+newC.push(c.id)}const{data:ex}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",c.id)
 const have=new Map((ex||[]).map(e=>[nz(e.profiles&&e.profiles.full_name_ar),e.student_id]))
 const toMake=grp.L.filter(x=>!have.has(nz(x.nm)))
 skip+=grp.L.length-toMake.length
 for(let i=0;i<toMake.length;i+=60){const chunk=toMake.slice(i,i+60)
 try{const res=await callManage({action:"create_students",class_id:c.id,students:chunk.map(x=>({name:x.nm}))});(res.results||[]).forEach(o=>{if(o.id){made++
+newS.push(o.id)
 have.set(nz(o.name),o.id)}else fail.push(o.name+": "+(o.error||""))})}catch(e){fail.push(grp.sec+": "+(e.message||e))}}for(const x of grp.L){const sid=have.get(nz(x.nm))
-if(sid&&x.nat)await sb.rpc("student_nationality_set",{p_student:sid,p_nat:x.nat})}done.push(c)}const rs=[]
+if(!sid)continue
+if(x.nat)await sb.rpc("student_nationality_set",{p_student:sid,p_nat:x.nat})
+if(x.gd)await sb.from("profiles").update({gender:x.gd}).eq("id",sid)}done.push(c)}if(newS.length||newC.length){try{localStorage.setItem("mx-last-batch-"+X.sch,JSON.stringify({s:newS,c:newC,at:Date.now()}))}catch(e){}const ub=document.getElementById("mxUndo")
+if(ub){ub.hidden=false
+ub.textContent=`↩️ تراجع عن آخر دفعة (${newS.length})`
+ub.onclick=()=>mxUndo(X.sch,X.params)}}const rs=[]
 for(const c of done){const fm=X.formFor(c,1)
 if(!fm){fail.push(`${GR(c.year_group)} · ${c.name}: لا صيغة لهذا الصف`)
 continue}const{data:r,error}=await sb.rpc("bench_issue_passes",{p_class:c.id,p_assessment:fm.id,p_part:"test"})
@@ -20311,16 +20351,24 @@ const trk=t=>t==="non_native"?"غير الناطقين بالعربية":"الن
 const pub=F.some(f=>f.published)
 h(head(`${AR?"اختبار اللغة العربية المعياري":TST==="maeyar_ss"?"اختبار الدراسات الاجتماعية المعياري":MYA?"اختبار التربية الإسلامية المعياري":"اختبار الهوية الوطنية"} · ${esc(W.name_ar||"")}: من ${fd(W.opens_at)} إلى ${fd(W.closes_at)}`)+`<section class="section" style="padding-top:22px"><div class="wrap">\n      ${!pub?`<p class="br-judge">الصيغ لم تُفعَّل بعد، وتُفعَّل قبل بدء الفترة. تستطيع الآن تجهيز الصفوف، ولن يبدأ أي طالب قبل التفعيل.</p>`:""}\n      ${isSuper()?`<div class="seg" style="margin-bottom:14px">${SCH.map(x=>`<a role="button" href="#/darna?school=${x.id}${QT}" aria-pressed="${x.id===sch}">${esc(x.name||"")}</a>`).join("")||'<span class="muted">لا مدارس مسجلة في دارنا بعد.</span>'}</div>`:""}\n      <div class="form-card" style="max-width:none"><p style="margin:0"><b>كيف تُدار الجلسة:</b> ${admin?`افتح ${SN} لكل صف بزر واحد، ثم أرسل بطاقات الدخول إلى المدرسة.`:`يفتح فريق حراء ${SN} لكل صف ويرسل بطاقات الدخول إلى المدرسة. دوركم تنظيم القاعة ومتابعة الطلاب حيًّا.`} يُفتح الاختبار لكل طالب في الصف مرة واحدة، وتتوزع الصيغتان بين الشُّعب بالتناوب، فالبنود المشتركة تربط بينهما.${admin?" ثم اطبع بطاقات الدخول لكل شعبة، وتابع الجلسة حيًّا، وأغلق الصف بعد انتهاء جلساته.":""}</p></div>\n      ${!groups.length?`<div class="empty" style="margin-top:16px"><strong>لا صفوف</strong>${admin?"لا توجد شعب فيها طلاب في هذه المدرسة بعد.":`لا شعب لك في صفوف ${SN}.`}</div>`:`<div class="table-wrap" style="margin-top:16px"><table class="admin-table dn-adm"><thead><tr><th>الصف</th><th>الطلاب</th><th>الحالة</th><th>الشُّعب والصيغ</th><th></th></tr></thead><tbody>\n        ${groups.map((g,gi)=>{const f1=formFor(g.cls[0],1),on=g.open.length>0
 return`<tr data-g="${gi}"><td><b>${esc(GR(g.yg))}</b>${both[g.yg]>1||g.tr==="non_native"?`<br><small class="muted">${trk(g.tr)}</small>`:""}<br><small class="muted">${f1.units} بندًا · ${f1.minutes} دقيقة${f1.writing?AR?" · ومهمة كتابة":" · وسؤال مكتوب":""}</small></td>\n            <td>${g.covered.size}${g.missing?`<br><small style="color:#8a5a00">${g.missing} خارج الشُّعب</small>`:""}${g.dup.size?`<br><small style="color:#a0221b">${g.dup.size} في شعبتين</small>`:""}</td>\n            <td>${on?'<b style="color:#2f6b3a">مفتوح</b>':'<span class="muted">مقفل</span>'}</td>\n            <td class="dn-secs">${g.use.map(c=>{const fm=formFor(c,g.formOf(c))||f1
-return`<div class="dn-sec"><b>${esc(c.name)}</b> ${nnLv(c)?openOf[c.id]?`<small class="muted">المستوى ${LVN(lvOf(c))}</small> `:`<select class="dn-lv" data-lvc="${c.id}" aria-label="مستوى ${esc(c.name)}">${LVS.filter(st=>F.some(f=>f.year_group===c.year_group&&f.track===c.track&&f.stage===st)).map(st=>`<option value="${st}"${st===lvOf(c)?" selected":""}>المستوى ${LVN(st)}</option>`).join("")}</select> `:""}<small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links">${admin?`<a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · `:""}<a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a>${+g.yg===0&&isSuper()?` · <a href="#/maeyar-kg/${fm.id}?class=${c.id}${mxQ(TST)}">جلسة فردية (فريق حراء)</a>`:""} · <a href="#/maeyar-class?class=${c.id}${mxQ(TST)}">تقرير الشعبة</a>${W.closes_at&&new Date(W.closes_at)<new Date?` · <a href="#/maeyar-makeup/${fm.id}?class=${c.id}${mxQ(TST)}">التعويض</a>`:""}</span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${AR&&groups.some(g=>g.tr==="non_native")?`<p class="muted small">غير الناطقين: اختر لكل شعبة مستواها قبل فتح الاختبار، بحسب سنوات دراسة طلابها للعربية: المستوى 1 للمبتدئين (أقل من سنتين تقريبًا)، و2 (سنتان إلى أربع)، و3 (خمس إلى ست)، و4 (سبع فأكثر). لا يتغيّر المستوى بعد الفتح.</p>`:""}\n      ${groups.some(g=>+g.yg===0)?`<p class="muted small">الروضة الثانية: لكل طفل بطاقة دخول برمز QR مثل بقية الصفوف. يسمع الطفل التعليمات والأسئلة مسجّلة ويضغط الصورة بنفسه، والمعلمة تراقب فقط.</p>`:""}\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      ${isSuper()&&sch?`<div class="form-card" id="mxImp" style="max-width:none;margin-top:16px"><h3 style="margin-top:0">📥 إضافة طلاب من ملف وإصدار بطاقاتهم</h3>\n        <p class="muted small" style="margin:0 0 8px">ملف Excel أو CSV بأعمدة: <b>الاسم</b>، <b>الصف</b> (رقم، أو «روضة»)، <b>الشعبة</b>، <b>الجنسية</b>، و«المسار» اختياريًّا (ناطق / غير ناطق). يُنشأ الطالب في شعبته بهذه المدرسة (وتُنشأ الشعبة إن لم تكن)، ثم تُصدر بطاقته بالاسم والصف والجنسية ورمز QR يُدخله إلى ${SN} مباشرة، وتُفتح الطباعة.</p>\n        <p style="margin:0"><button class="btn btn-ghost btn-small" id="mxImpT">📄 نزّل القالب</button> <label class="btn btn-dawn btn-small" style="cursor:pointer">📥 اختر الملف<input type="file" id="mxImpF" accept=".xlsx,.xls,.csv,.txt" hidden></label></p>\n        <div id="mxImpOut" class="muted small" style="margin-top:8px"></div></div>`:""}\n      <div id="dnPart"></div>\n      <p class="muted small" style="margin-top:18px">${AR?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا كتابات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. في الاختبار جزء استماع: يحتاج كل طالب سمّاعة. تُصحَّح الكتابة آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":MYA?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه، ولا يرى الطلاب ولا أولياء الأمور درجات، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":`دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا فقرات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. تُصحَّح الفقرات آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.`}</p>\n    </div></section>`)
+return`<div class="dn-sec"><b>${esc(c.name)}</b> ${nnLv(c)?openOf[c.id]?`<small class="muted">المستوى ${LVN(lvOf(c))}</small> `:`<select class="dn-lv" data-lvc="${c.id}" aria-label="مستوى ${esc(c.name)}">${LVS.filter(st=>F.some(f=>f.year_group===c.year_group&&f.track===c.track&&f.stage===st)).map(st=>`<option value="${st}"${st===lvOf(c)?" selected":""}>المستوى ${LVN(st)}</option>`).join("")}</select> `:""}<small class="muted">الصيغة ${g.formOf(c)}</small>\n              <span class="dn-links">${admin?`<a href="#/bench-passes/${fm.id}?class=${c.id}">البطاقات</a> · `:""}<a href="#/bench-live/${fm.id}?class=${c.id}&dn=1">المتابعة</a>${+g.yg===0&&isSuper()?` · <a href="#/maeyar-kg/${fm.id}?class=${c.id}${mxQ(TST)}">جلسة فردية (فريق حراء)</a>`:""} · <a href="#/maeyar-class?class=${c.id}${mxQ(TST)}">تقرير الشعبة</a>${W.closes_at&&new Date(W.closes_at)<new Date?` · <a href="#/maeyar-makeup/${fm.id}?class=${c.id}${mxQ(TST)}">التعويض</a>`:""}</span></div>`}).join("")||'<span class="muted">لا شعب فيها طلاب</span>'}</td>\n            <td>${admin&&g.use.length?`<button class="btn btn-small ${on?"btn-ghost":"btn-dawn"}" data-tog="${gi}">${on?"أغلق":"افتح للصف"}</button>`:""}</td></tr>`}).join("")}\n      </tbody></table></div>\n      ${AR&&groups.some(g=>g.tr==="non_native")?`<p class="muted small">غير الناطقين: اختر لكل شعبة مستواها قبل فتح الاختبار، بحسب سنوات دراسة طلابها للعربية: المستوى 1 للمبتدئين (أقل من سنتين تقريبًا)، و2 (سنتان إلى أربع)، و3 (خمس إلى ست)، و4 (سبع فأكثر). لا يتغيّر المستوى بعد الفتح.</p>`:""}\n      ${groups.some(g=>+g.yg===0)?`<p class="muted small">الروضة الثانية: لكل طفل بطاقة دخول برمز QR مثل بقية الصفوف. يسمع الطفل التعليمات والأسئلة مسجّلة ويضغط الصورة بنفسه، والمعلمة تراقب فقط.</p>`:""}\n      ${groups.some(g=>g.missing)?`<p class="muted small">«خارج الشُّعب»: طلاب في الصف ليسوا في الشُّعب التي اختارتها المنصة. افتح لهم من صفحة المتابعة الحية بزر «فتح له وحده»، أو أضفهم إلى شعبهم.</p>`:""}`}\n      ${isSuper()&&sch?`<div class="form-card" id="mxImp" style="max-width:none;margin-top:16px"><h3 style="margin-top:0">📥 إضافة طلاب من ملف وإصدار بطاقاتهم</h3>\n        <p class="muted small" style="margin:0 0 8px">ملف Excel أو CSV بأعمدة: <b>الاسم</b>، <b>الصف</b> (رقم، أو «روضة»)، <b>الشعبة</b>، <b>الجنسية</b>، و«الجنس» و«المسار» اختياريًّا (ناطق / غير ناطق). يُنشأ الطالب في شعبته بهذه المدرسة (وتُنشأ الشعبة إن لم تكن)، ثم تُصدر بطاقته بالاسم والصف والجنسية ورمز QR يُدخله إلى ${SN} مباشرة، وتُفتح الطباعة.</p>\n        <p style="margin:0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-ghost btn-small" id="mxImpT">📄 نزّل القالب</button> <label class="btn btn-dawn btn-small" style="cursor:pointer">📥 اختر الملف<input type="file" id="mxImpF" accept=".xlsx,.xls,.csv,.txt" hidden></label> <button class="btn btn-ghost btn-small" id="mxUndo" hidden>↩️ تراجع عن آخر دفعة</button></p>\n        <h3 style="margin:16px 0 6px">🏫 طلاب المدرسة المسجّلون</h3>\n        <p class="muted small" style="margin:0 0 8px">كل طلاب هذه المدرسة في الشعب أعلاه، ببياناتهم كما في المنصة: الاسم والصف والشعبة والمسار والجنس والجنسية واسم المستخدم.</p>\n        <p style="margin:0;display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-ghost btn-small" id="mxRoster">📊 كشف الطلاب (Excel)</button> <button class="btn btn-dawn btn-small" id="mxAllCards">🎫 بطاقات كل طلاب المدرسة</button></p>\n        <div id="mxImpOut" class="muted small" style="margin-top:8px"></div></div>`:""}\n      <div id="dnPart"></div>\n      <p class="muted small" style="margin-top:18px">${AR?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا كتابات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. في الاختبار جزء استماع: يحتاج كل طالب سمّاعة. تُصحَّح الكتابة آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":MYA?"معيار حراء اختبار خارجي مركزي: يفتح فريق حراء الجلسات ويصدر البطاقات. لا يرى أحد في المدرسة بنوده ولا مفاتيحه، ولا يرى الطلاب ولا أولياء الأمور درجات، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.":`دارنا اختبار الهوية الوطنية، ولا يتبع مادة دراسية. لا يرى أحد في المدرسة بنوده ولا مفاتيحه ولا فقرات الطلاب، ولا يرى الطلاب ولا أولياء الأمور درجات. تُصحَّح الفقرات آليًّا ويراجع فريق حراء عيّنة منها، وتصل النتائج إلى المدرسة في تقرير بعد انتهاء الفترة.`}</p>\n    </div></section>`)
 darnaParticipation(TST)
 {const tb=document.getElementById("mxImpT")
 if(tb)tb.onclick=async()=>{if(!await mxXl())return
 const wb=XLSX.utils.book_new()
 wb.Workbook={Views:[{RTL:true}]}
-XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["الاسم","الصف","الشعبة","الجنسية","المسار"],["مثال: محمد أحمد علي",5,"5أ","إماراتي","ناطق"]]),"الطلاب")
+XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["الاسم","الصف","الشعبة","الجنسية","الجنس","المسار"],["مثال: محمد أحمد علي",5,"5أ","إماراتي","ذكر","ناطق"]]),"الطلاب")
 XLSX.writeFile(wb,"Hiraa_Benchmark_students.xlsx")}
+const X={sch,all,F,formFor,TST,SN,params,groups}
 const fi=document.getElementById("mxImpF")
-if(fi)fi.onchange=()=>mxImport(fi,{sch,all,F,formFor,TST,SN,params})}{const xb=document.getElementById("mxXl")
+if(fi)fi.onchange=()=>mxImport(fi,X)
+const ub=document.getElementById("mxUndo"),lb=mxLastBatch(sch)
+if(ub&&lb){ub.hidden=false
+ub.textContent=`↩️ تراجع عن آخر دفعة (${lb.s.length} طالبًا)`.replace(/\((\d+) طالبًا\)/,(m,n)=>`(${n})`)
+ub.onclick=()=>mxUndo(sch,params)}const rb=document.getElementById("mxRoster")
+if(rb)rb.onclick=()=>mxRoster(X)
+const ab=document.getElementById("mxAllCards")
+if(ab)ab.onclick=()=>mxAllCards(X)}{const xb=document.getElementById("mxXl")
 if(xb)xb.onclick=()=>mxExport(TST)}main.querySelectorAll("[data-lvc]").forEach(sel=>sel.onchange=()=>{try{localStorage.setItem("mxar-lv-"+sel.dataset.lvc,sel.value)}catch(e){}pageDarnaAdmin(params)})
 main.querySelectorAll("[data-tog]").forEach(b=>b.onclick=async()=>{const g=groups[+b.dataset.tog],on=g.open.length>0
 if(on&&!confirm(`إغلاق ${SN} لـ${GR(g.yg)}؟ من بدأ ولم يسلّم يستطيع إكمال وقته.`))return
