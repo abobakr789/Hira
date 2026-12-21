@@ -8645,6 +8645,27 @@ details.wsq-card>summary{cursor:pointer;font-weight:700}
 .wsq-read .rd-multi.l1 .rd-ar,.wsq-read .rd-multi.l2 .rd-ar,.wsq-read .rd-multi.l3 .rd-ar{font-size:clamp(1.3rem,3vw,1.65rem);line-height:2}
 .wsq-read .rd-q1{padding:4px 0}
 
+.wsq-read .rd-tools{display:inline-flex;gap:6px}
+.wsq-read .rd-tools button{border:1px solid #E1D8BC;background:#fff;color:#102A4C;border-radius:99px;min-width:38px;height:32px;font-weight:700;cursor:pointer;font-family:inherit}
+.wsq-read .rd-tools button:disabled{opacity:.35;cursor:default}.wsq-read .rd-tools button[aria-pressed=true]{background:#102A4C;color:#fff;border-color:#102A4C}
+.wsq-read.night{background:#0E1A2B}
+.wsq-read.night .rd-t,.wsq-read.night .rd-meta{color:#E9DFC2}
+.wsq-read.night .rd-x,.wsq-read.night .rd-fv,.wsq-read.night .rd-nv,.wsq-read.night .rd-tools button{background:#16263C;color:#E9DFC2;border-color:#2B4262;box-shadow:none}
+.wsq-read.night .rd-tools button[aria-pressed=true]{background:#C4943A;color:#0E1A2B;border-color:#C4943A}
+.wsq-read.night .rd-nv.go{background:#C4943A;color:#0E1A2B;border-color:#C4943A}
+.wsq-read.night .rd-card{background:#14263D;border-color:#8A6A1F;box-shadow:0 18px 34px -18px rgba(0,0,0,.6)}
+.wsq-read.night .rd-ar{color:#F4EBD3}.wsq-read.night .rd-q1+.rd-q1{border-color:#2B4262}.wsq-read.night .rd-q1 small{background:#1D3350;color:#E9C46A}
+.wsq-read.night .rd-src{background:#1A2D47;border-color:#2B4262;color:#D9CFB2}.wsq-read.night .rd-src b{color:#E9C46A}
+.wsq-read.night .rd-f{background:#15333A;border-color:#24505A;color:#CFE6E4}.wsq-read.night .rd-f b{color:#7FD6DA}
+.wsq-read.night .rd-segs i{background:#2B4262}.wsq-read.night .rd-segs i.d{background:#C4943A}.wsq-read.night .rd-segs i.c{background:#0FA4AF}
+.wsq-read.night .rd-cnt{background:#14263D;color:#E9DFC2}.wsq-read.night .rd-cnt .bg{stroke:#2B4262}.wsq-read.night .rd-cnt.done{background:#0FA4AF;color:#fff}
+.tsb-stage{cursor:pointer}
+.tsb-btn{width:min(78vw,290px);height:min(78vw,290px)}
+.tsb-week{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;margin:14px 0 4px;padding:10px 8px 6px;border:1px solid var(--line);border-radius:16px;background:#FBF8F1}
+.tsb-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:92px}
+.tsb-bar b{font-size:12px;color:var(--muted);min-height:16px}.tsb-bar i{width:70%;max-width:26px;border-radius:6px 6px 3px 3px;background:#B9DCDD}.tsb-bar.now i{background:#0FA4AF}.tsb-bar small{font-size:12px;color:var(--muted)}
+.wsq-mini{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}.wsq-mini b{font-size:22px;margin-inline:4px}
+
 
 
 
@@ -9382,16 +9403,22 @@ let TS=null,TSWAKE=null
 const tsbKey=()=>"hiraa-wsq-tsb-"+UID
 function tsbLoad(){if(TS&&TS.u===UID)return TS
 let o={}
-try{o=JSON.parse(localStorage.getItem(tsbKey())||"{}")}catch(e){}TS={u:UID,p:+o.p||0,goal:o.goal==null?33:+o.goal,cnt:o.cnt||{},days:o.days||{},rnd:o.rnd||{}}
+try{o=JSON.parse(localStorage.getItem(tsbKey())||"{}")}catch(e){}TS={u:UID,p:+o.p||0,goal:o.goal==null?33:+o.goal,cnt:o.cnt||{},days:o.days||{},rnd:o.rnd||{},vib:o.vib!==0}
 return TS}function tsbSave(){try{const k=dayKey(0),keep=Object.keys(TS.days).sort().slice(-30)
 const d={}
 keep.forEach(x=>d[x]=TS.days[x])
 TS.days=d
-localStorage.setItem(tsbKey(),JSON.stringify({p:TS.p,goal:TS.goal,cnt:TS.cnt,days:TS.days,rnd:TS.rnd}))}catch(e){}}const SVGC=(n,goal)=>{const r=96,C2=2*Math.PI*r,f=goal?Math.min(1,n/goal):0
+localStorage.setItem(tsbKey(),JSON.stringify({p:TS.p,goal:TS.goal,cnt:TS.cnt,days:TS.days,rnd:TS.rnd,vib:TS.vib?1:0}))}catch(e){}}const SVGC=(n,goal)=>{const r=96,C2=2*Math.PI*r,f=goal?Math.min(1,n/goal):0
 return`<svg class="tsb-svg" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="${r}" class="bg"/><circle cx="110" cy="110" r="${r}" class="fg" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2*(1-f)).toFixed(1)}"/></svg>`}
 function viewTsb(){const ts=tsbLoad(),ln=L(),k=dayKey(0),n=ts.cnt[ts.p]||0
 const dig=v=>String(v)
-return`<section class="wsq-card tsb"><div class="tsb-chips" role="tablist">${TSBP.map((x,i)=>`<button class="tsb-chip${ts.p===i?" on":""}" data-act="tsbPick" data-v="${i}" aria-pressed="${ts.p===i}">${x[ln]}</button>`).join("")}</div>\n   <div class="tsb-stage"><p class="tsb-txt" id="tsbTxt" lang="ar" dir="rtl">${TSBP[ts.p][0]}</p>\n   <button class="tsb-btn" id="tsbBtn" data-act="tsbTap" aria-label="${t("tsbTap")}">${SVGC(n,ts.goal)}<b id="tsbN">${dig(n)}</b><small id="tsbG">${ts.goal?t("tsbOf").replace("{n}",dig(ts.goal)):t("tsbOpen")}</small></button>\n   <p class="tsb-st"><span>${t("tsbToday")}: <b id="tsbD">${dig(ts.days[k]||0)}</b></span><span>${t("tsbRounds")}: <b id="tsbR">${dig(ts.rnd[k]||0)}</b></span></p></div>\n   <div class="tsb-goals">${TSBG.map(g=>`<button class="tsb-chip sm${ts.goal===g?" on":""}" data-act="tsbGoal" data-v="${g}" aria-pressed="${ts.goal===g}">${g?dig(g):t("tsbOpen")}</button>`).join("")}</div>\n   <div class="tsb-ctl"><button class="tsb-c" data-act="tsbUndo">↩ ${t("tsbUndo")}</button><button class="tsb-c" data-act="tsbReset">⟲ ${t("tsbReset")}</button>${navigator.wakeLock?`<button class="tsb-c${TSWAKE?" on":""}" data-act="tsbWake" aria-pressed="${!!TSWAKE}">☀ ${t("tsbWake")}</button>`:""}</div>\n   <p class="wsq-hint">${t("tsbNote")}</p></section>`}function tsbPaint(){const ts=tsbLoad(),ln=L(),k=dayKey(0),n=ts.cnt[ts.p]||0
+return`<section class="wsq-card tsb"><div class="tsb-chips" role="tablist">${TSBP.map((x,i)=>`<button class="tsb-chip${ts.p===i?" on":""}" data-act="tsbPick" data-v="${i}" aria-pressed="${ts.p===i}">${x[ln]}</button>`).join("")}</div>\n   <div class="tsb-stage" data-act="tsbTap"><p class="tsb-txt" id="tsbTxt" lang="ar" dir="rtl">${TSBP[ts.p][0]}</p>\n   <button class="tsb-btn" id="tsbBtn" data-act="tsbTap" aria-label="${t("tsbTap")}">${SVGC(n,ts.goal)}<b id="tsbN">${dig(n)}</b><small id="tsbG">${ts.goal?t("tsbOf").replace("{n}",dig(ts.goal)):t("tsbOpen")}</small></button>\n   <p class="tsb-st"><span>${t("tsbToday")}: <b id="tsbD">${dig(ts.days[k]||0)}</b></span><span>${t("tsbRounds")}: <b id="tsbR">${dig(ts.rnd[k]||0)}</b></span></p></div>\n   <div class="tsb-goals">${TSBG.map(g=>`<button class="tsb-chip sm${ts.goal===g?" on":""}" data-act="tsbGoal" data-v="${g}" aria-pressed="${ts.goal===g}">${g?dig(g):t("tsbOpen")}</button>`).join("")}</div>\n   <div class="tsb-ctl"><button class="tsb-c" data-act="tsbUndo">↩ ${t("tsbUndo")}</button><button class="tsb-c" data-act="tsbReset">⟲ ${t("tsbReset")}</button><button class="tsb-c${ts.vib?" on":""}" data-act="tsbVib" aria-pressed="${ts.vib}">${ts.vib?"📳":"🔇"} ${L()?"Vibration":"الاهتزاز"}</button>${navigator.wakeLock?`<button class="tsb-c${TSWAKE?" on":""}" data-act="tsbWake" aria-pressed="${!!TSWAKE}">☀ ${t("tsbWake")}</button>`:""}</div>\n   <div class="tsb-week" aria-label="${ln?"Last 7 days":"آخر 7 أيام"}">${tsbWeek(ts)}</div>\n   <p class="wsq-hint">${t("tsbNote")}</p></section>`}function tsbWeek(ts){const days=[]
+for(let o=-6;o<=0;o++)days.push(dayKey(o))
+const v=days.map(k=>ts.days[k]||0),mx=Math.max(1,...v)
+const nmD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ar=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"]
+return days.map((k,i)=>{const d=new Date(k+"T12:00:00")
+return`<div class="tsb-bar${i===6?" now":""}"><b>${v[i]||""}</b><i style="height:${Math.max(4,Math.round(v[i]/mx*54))}px"></i><small>${(L()?nmD:ar)[d.getDay()]}</small></div>`}).join("")}function tsbMini(){const ts=tsbLoad(),n=ts.days[dayKey(0)]||0
+return`<section class="wsq-card wsq-mini"><div><small>${t("tsbTab")}</small><b>${n?n:"—"}</b> <small>${t("tsbToday")}</small></div><button class="wsq-btn gold" data-act="tab" data-v="tsb">${L()?"Open":"افتح"}</button></section>`}function tsbPaint(){const ts=tsbLoad(),ln=L(),k=dayKey(0),n=ts.cnt[ts.p]||0
 const dig=v=>String(v)
 const q=id=>document.getElementById(id)
 if(!q("tsbN"))return
@@ -9414,7 +9441,7 @@ if(ts.goal&&n>=ts.goal){ts.rnd[k]=(ts.rnd[k]||0)+1
 n=0
 rd=true}ts.cnt[ts.p]=n
 tsbSave()
-try{if(navigator.vibrate)navigator.vibrate(rd?[60,50,120]:14)}catch(e){}tsbPaint()
+try{if(ts.vib&&navigator.vibrate)navigator.vibrate(rd?[60,50,120]:14)}catch(e){}tsbPaint()
 if(rd)toast(t("tsbRound"))
 return true}if(a==="tsbUndo"){const n=ts.cnt[ts.p]||0
 if(n>0){ts.cnt[ts.p]=n-1
@@ -9425,11 +9452,14 @@ ts.days[k]=Math.max(0,(ts.days[k]||0)-n)
 ts.cnt[ts.p]=0
 tsbSave()
 tsbPaint()
+return true}if(a==="tsbVib"){ts.vib=!ts.vib
+tsbSave()
+rerender()
 return true}if(a==="tsbWake"){if(TSWAKE){try{TSWAKE.release()}catch(e){}TSWAKE=null
 rerender()
 return true}try{navigator.wakeLock.request("screen").then(w=>{TSWAKE=w
 w.addEventListener("release",()=>{TSWAKE=null})
-if(TAB==="tsb")rerender()}).catch(()=>{})}catch(e){}return true}return false}function wirdCard(){const g=grade(),ln=L(),kd=(new Date).getHours()<12?0:1
+if(TAB==="tsb")rerender()}).catch(()=>{})}catch(e){}return true}return false}function wirdCard(){const g=grade(),ln=L(),hh=(new Date).getHours(),kd=hh>=15||hh<4?1:0
 const list=ADK.filter(x=>x.kinds.includes(kd)&&(!g||x.min<=g))
 const vis=list.slice()
 if(!vis.length)return""
@@ -9498,13 +9528,43 @@ const rdCan=()=>true
 function rdTxt(x){if(x.q)return x.q.map(r=>ADQ[r.join(":")]||"…").join(" ")
 return x.ar}function arBody(x){const len=rdTxt(x).length,sz=len<90?"l1":len<230?"l2":"l3"
 if(x.q&&x.q.length>1)return`<div class="rd-multi ${sz}">${x.q.map(r=>`<div class="rd-q1"><small>${nm(r[0])}</small><p class="rd-ar" lang="ar" dir="rtl">${esc(ADQ[r.join(":")]||"…")}</p></div>`).join("")}</div>`
-return`<p class="rd-ar ${sz}" lang="ar" dir="rtl">${esc(rdTxt(x))}</p>`}function rdFit(el){const card=el.querySelector(".rd-card")
+return`<p class="rd-ar ${sz}" lang="ar" dir="rtl">${esc(rdTxt(x))}</p>`}const RDP=(()=>{let z=1,n=null
+try{z=+localStorage.getItem("hiraa-wsq-rdz")||1
+const v=localStorage.getItem("hiraa-wsq-rdn")
+n=v==null?null:v==="1"}catch(e){}return{z,n}})()
+const rdSavePrefs=()=>{try{localStorage.setItem("hiraa-wsq-rdz",String(RDP.z))
+if(RDP.n!=null)localStorage.setItem("hiraa-wsq-rdn",RDP.n?"1":"0")}catch(e){}}
+const rdNight=()=>RDP.n!=null?RDP.n:ADKIND===3&&((new Date).getHours()>=19||(new Date).getHours()<5)
+function rdGo(d){if(!RD)return
+const x=ADK.find(z=>z.id===RD.l[RD.i])
+if(d>0){if(x&&!x.c){ADCNT[ck(x)]=1
+cntSave()}if(RD.i<RD.l.length-1){RD.i++
+rdRender()}else rdClose(true)}else if(RD.i>0){RD.i--
+rdRender()}}function rdKey(e){if(!RD||e.ctrlKey||e.metaKey||e.altKey)return
+const rtl=!L()
+if(e.key==="Escape"){rdClose(false)
+return}if(e.key==="ArrowLeft"){e.preventDefault()
+rdGo(rtl?1:-1)
+return}if(e.key==="ArrowRight"){e.preventDefault()
+rdGo(rtl?-1:1)
+return}if(e.key===" "||e.key==="Enter"){const b=document.querySelector(".wsq-read .rd-cnt")
+if(b&&!(document.activeElement&&document.activeElement.tagName==="BUTTON"&&document.activeElement!==b)){e.preventDefault()
+b.click()}}}document.addEventListener("keydown",rdKey)
+function rdSwipe(el){let x0=null,y0=0
+el.addEventListener("touchstart",e=>{const t0=e.touches[0]
+x0=t0.clientX
+y0=t0.clientY},{passive:true})
+el.addEventListener("touchend",e=>{if(x0==null)return
+const t0=e.changedTouches[0],dx=t0.clientX-x0,dy=t0.clientY-y0
+x0=null
+if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)rdGo(dx<0?1:-1)},{passive:true})}function rdFit(el){const card=el.querySelector(".rd-card")
 if(!card)return
 const ar=[...card.querySelectorAll(".rd-ar")]
 if(!ar.length)return
 card.scrollTop=0
 ar.forEach(a=>{a.style.fontSize=""})
-let fs=parseFloat(getComputedStyle(ar[0]).fontSize)||28,g=0
+let fs=(parseFloat(getComputedStyle(ar[0]).fontSize)||28)*RDP.z,g=0
+ar.forEach(a=>{a.style.fontSize=fs+"px"})
 while(card.scrollHeight>card.clientHeight+1&&fs>17&&g++<60){fs-=1
 ar.forEach(a=>{a.style.fontSize=fs+"px"})}card.scrollTop=0}function rdRender(){if(!RD)return
 let el=document.getElementById("wsqSheet")
@@ -9514,7 +9574,8 @@ el.id="wsqSheet"
 el.className="wsq-sheet wsq-read"
 el.setAttribute("role","dialog")
 el.setAttribute("aria-label",t("rdBtn"))
-document.body.appendChild(el)}const ln=L(),n=RD.l.length,i=RD.i,x=ADK.find(z=>z.id===RD.l[i])
+document.body.appendChild(el)
+rdSwipe(el)}const ln=L(),n=RD.l.length,i=RD.i,x=ADK.find(z=>z.id===RD.l[i])
 if(!x){rdClose(false)
 return}const SECN={0:["أذكار الصباح","Morning adhkar"],1:["أذكار المساء","Evening adhkar"],2:["أذكار بعد الصلاة","After-prayer adhkar"],3:["النوم والاستيقاظ","Sleep & waking"],9:["أذكار خلال اليوم","Adhkar through the day"],10:["المفضلة","Favourites"]}
 const ttl=x.w&&x.w[ln]||x.cap&&x.cap[ln]||(SECN[ADKIND]||SECN[9])[ln]
@@ -9526,6 +9587,7 @@ let sg={lab:"",cur:c,goal:tot}
 if(segs.length>1&&c<tot){let acc=0
 for(let k=0;k<segs.length;k++){if(c<acc+segs[k]){sg={lab:TSB[k][ln],cur:c-acc,goal:segs[k]}
 break}acc+=segs[k]}}el.setAttribute("dir",ln?"ltr":"rtl")
+el.classList.toggle("night",rdNight())
 const dg=v=>String(v)
 const rng=r=>`<bdi dir="rtl">${nm(r[0])} <span dir="ltr">${r[1]===r[2]?r[1]:r[1]+"–"+r[2]}</span></bdi>`
 const src=x.q?x.q.length>1?"":x.q.map(rng).join(" · "):x.src?`${t("srcL")} · ${t("srcNo")} <span dir="ltr">${lat(x.src)}</span>${x.by?" — "+esc(lat(x.by)):""}`:""
@@ -9533,7 +9595,7 @@ const fv=FAV.has(x.id)
 const prog=segs.length>1||rep?Math.min(1,c/tot):c>=1?1:0
 const R=46,CC=2*Math.PI*R
 const circ=rep?`<button class="rd-cnt${c>=tot?" done":""}" data-act="rdC" aria-label="${t("rdTap")}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${CC.toFixed(1)}" stroke-dashoffset="${(CC*(1-prog)).toFixed(1)}"/></svg>${c>=tot?"<b>✓</b>":`${sg.lab?`<span class="rd-sl">${sg.lab}</span>`:""}<b>${dg(sg.cur)}</b><small>${t("tsbOf").replace("{n}",dg(sg.goal))}</small>`}</button>`:`<button class="rd-cnt${c>=1?" done":""}" data-act="rdD" aria-label="${t("tapRead")}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" stroke-dasharray="${CC.toFixed(1)}" stroke-dashoffset="${(CC*(1-(c>=1?1:0))).toFixed(1)}"/></svg><b>✓</b></button>`
-el.innerHTML=`<div class="rd-box"><div class="rd-top"><button class="rd-x" data-act="rdX" aria-label="${t("rdClose")}">✕</button><h3 class="rd-t">${esc(ttl)}</h3><button class="rd-fv${fv?" on":""}" data-act="adFav" data-v="${x.id}" aria-pressed="${fv}" aria-label="${ln?"Favourite":"المفضلة"}">${fv?"★":"☆"}</button></div>\n   <div class="rd-segs" aria-hidden="true">${RD.l.map((_,k)=>`<i class="${k<i?"d":k===i?"c":""}"></i>`).join("")}</div>\n   <div class="rd-card">${arBody(x)}${ln&&ADEN[x.id]&&!x.q?`<p class="rd-en" lang="en" dir="ltr">${esc(ADEN[x.id])}</p>`:""}${src?`<div class="rd-src"><b>${ln?"Source":"المصدر"}</b> ${src}</div>`:""}${f}</div>\n   <div class="rd-ctl"><button class="rd-nv" data-act="rdP" aria-label="${t("rdPrev")}"${i?"":" disabled"}>${ln?"←":"→"}</button>${circ}<button class="rd-nv go" data-act="rdN" aria-label="${last?t("rdFin"):t("rdNext")}">${last?"✓":ln?"→":"←"}</button></div>\n   <p class="rd-meta"><span>${t("dhikrOf").replace("{n}",dg(i+1)).replace("{t}",dg(n))}</span><span>${rep?t("times").replace("{n}",dg(tot)):t("once")}</span></p></div>`
+el.innerHTML=`<div class="rd-box"><div class="rd-top"><button class="rd-x" data-act="rdX" aria-label="${t("rdClose")}">✕</button><h3 class="rd-t">${esc(ttl)}</h3><button class="rd-fv${fv?" on":""}" data-act="adFav" data-v="${x.id}" aria-pressed="${fv}" aria-label="${ln?"Favourite":"المفضلة"}">${fv?"★":"☆"}</button></div>\n   <div class="rd-segs" aria-hidden="true">${RD.l.map((_,k)=>`<i class="${k<i?"d":k===i?"c":""}"></i>`).join("")}</div>\n   <div class="rd-card">${arBody(x)}${ln&&ADEN[x.id]&&!x.q?`<p class="rd-en" lang="en" dir="ltr">${esc(ADEN[x.id])}</p>`:""}${src?`<div class="rd-src"><b>${ln?"Source":"المصدر"}</b> ${src}</div>`:""}${f}</div>\n   <div class="rd-ctl"><button class="rd-nv" data-act="rdP" aria-label="${t("rdPrev")}"${i?"":" disabled"}>${ln?"←":"→"}</button>${circ}<button class="rd-nv go" data-act="rdN" aria-label="${last?t("rdFin"):t("rdNext")}">${last?"✓":ln?"→":"←"}</button></div>\n   <p class="rd-meta"><span>${t("dhikrOf").replace("{n}",dg(i+1)).replace("{t}",dg(n))}</span><span class="rd-tools"><button data-act="rdZ" data-v="-1" aria-label="${ln?"Smaller text":"تصغير الخط"}"${RDP.z<=.8?" disabled":""}>A−</button><button data-act="rdZ" data-v="1" aria-label="${ln?"Larger text":"تكبير الخط"}"${RDP.z>=1.5?" disabled":""}>A+</button><button data-act="rdNt" aria-pressed="${rdNight()}" aria-label="${ln?"Night mode":"الوضع الليلي"}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a.5.5 0 0 0-.7-.6A9.5 9.5 0 1 0 20.6 15.2a.5.5 0 0 0-.6-.7z"/></svg></button></span><span>${rep?t("times").replace("{n}",dg(tot)):t("once")}</span></p></div>`
 const g=el.querySelector(".rd-cnt")
 if(g&&!el.dataset.f){el.dataset.f="1"
 try{g.focus({preventScroll:true})}catch(e){g.focus()}}rdFit(el)
@@ -9563,7 +9625,7 @@ let h=""
 if(!sess())h+=`<p class="wsq-note">${t("login")}</p>`
 if(sk.gap)h+=`<div class="wsq-back">🌿 ${t("welcomeBack")}</div>`
 else if(sk.n>=2)h+=`<div class="wsq-streak">🔥 <b>${sk.n}</b> ${t("streak")}</div>`
-h+=wirdCard()
+h+=wirdCard()+tsbMini()
 if(CLS.length)h+=`<div class="wsq-mode"><b>${t("modeIs")}:</b> ${MODES[MODE][L()]} — ${MODES[MODE][2][L()]}</div>`
 const steps=[]
 due.forEach(sn=>steps.push({sn,kind:"rev"}))
@@ -9755,6 +9817,12 @@ if(n>=tot)return
 ADCNT[ck(x)]=n+1
 cntSave()
 try{if(navigator.vibrate)navigator.vibrate(n+1>=tot?[60,60,120]:30)}catch(e){}rdRender()
+return}if(a==="rdZ"&&RD){RDP.z=Math.max(.8,Math.min(1.5,Math.round((RDP.z+ +b.dataset.v*.1)*10)/10))
+rdSavePrefs()
+rdRender()
+return}if(a==="rdNt"&&RD){RDP.n=!rdNight()
+rdSavePrefs()
+rdRender()
 return}if(a==="rdD"&&RD){const x=ADK.find(z=>z.id===RD.l[RD.i])
 if(x){ADCNT[ck(x)]=1
 cntSave()}rdRender()
