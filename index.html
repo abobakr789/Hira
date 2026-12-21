@@ -7078,6 +7078,16 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .rd-txt .rd-w.rd-gl:not(.rd-on){text-decoration:underline dotted #0F6E72;text-decoration-thickness:2px;text-underline-offset:6px;cursor:help}
 
 
+.rd-wc-sv{display:block;margin-top:8px;border:1.5px solid #E3B34E;background:#FFF8E6;color:#5A3D07;border-radius:99px;padding:5px 12px;font-weight:700;cursor:pointer}
+.rd-wc-sv a{margin-inline-start:8px;color:#0F6E72}
+.mw-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mw-i{position:relative;background:#fff;border:1.5px solid #E7DFCB;border-radius:14px;padding:12px 38px 12px 14px;display:grid;gap:4px}
+.mw-i b{font-size:1.4rem;color:#0F3D3E}.mw-x{position:absolute;inset-block-start:8px;inset-inline-end:8px;border:0;background:none;cursor:pointer;color:#8A8470;font-size:1rem}
+.mw-card{background:#FFFDF7;border:2px solid #E3B34E;border-radius:20px;padding:40px 20px;text-align:center;max-width:460px;margin:10px auto}
+.mw-big{font-size:2.4rem;display:block}.mw-ans{margin-top:16px;font-size:1.25rem;color:#0F6E72}
+.mw-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12715,8 +12725,12 @@ const card=document.createElement("div")
 card.className="rd-wc"
 card.dir=en?"ltr":"rtl"
 card.setAttribute("role","dialog")
-card.innerHTML=`<b class="rd-wc-w">${esc(full)}</b>${tm||pgSrc?`<button type="button" class="rd-wc-say">🔊 ${T2("اِسْمَعِ الْكَلِمَةَ","Hear the word")}</button>`:""}${gw?`<span class="rd-wc-m">${esc(gw[2]?rdNoEmo(gw[1]):gw[1]||"")}</span>${rdEnOf(R,gw)}`:""}<button type="button" class="rd-wc-x" aria-label="${T2("إِغْلاقٌ","Close")}">✕</button>`
-const pgE=box.querySelector(".rd-book>.rd-page"),r0=wEl.getBoundingClientRect(),pr=pgE.getBoundingClientRect()
+card.innerHTML=`<b class="rd-wc-w">${esc(full)}</b>${tm||pgSrc?`<button type="button" class="rd-wc-say">🔊 ${T2("اِسْمَعِ الْكَلِمَةَ","Hear the word")}</button>`:""}${gw?`<span class="rd-wc-m">${esc(gw[2]?rdNoEmo(gw[1]):gw[1]||"")}</span>${rdEnOf(R,gw)}`:""}${gw&&(gw[1]||gw[2])?`<button type="button" class="rd-wc-sv">${mwHas(full)?"✓ "+T2("في كَلِماتي","Saved"):"⭐ "+T2("اِحْفَظْها في كَلِماتي","Save to my words")}</button>`:""}<button type="button" class="rd-wc-x" aria-label="${T2("إِغْلاقٌ","Close")}">✕</button>`
+{const sv=card.querySelector(".rd-wc-sv")
+if(sv)sv.onclick=()=>{const a=mwGet(),j=a.findIndex(x=>x.w===full)
+if(j>=0){a.splice(j,1)
+sv.textContent="⭐ "+T2("اِحْفَظْها في كَلِماتي","Save to my words")}else{a.unshift({w:full,m:gw[2]?rdNoEmo(gw[1]):gw[1]||"",b:R.title||"",c:(location.hash.match(/#\/read\/([^?\/]+)/)||[])[1]||""})
+sv.innerHTML="✓ "+T2("في كَلِماتي","Saved")+` <a href="#/mywords">${T2("اِفْتَحْ","Open")}</a>`}mwSet(a)}}const pgE=box.querySelector(".rd-book>.rd-page"),r0=wEl.getBoundingClientRect(),pr=pgE.getBoundingClientRect()
 card.style.top=Math.max(6,r0.bottom-pr.top+8)+"px"
 card.style.left=Math.max(6,Math.min(pr.width-270,r0.left-pr.left+r0.width/2-130))+"px"
 pgE.appendChild(card)
@@ -30541,7 +30555,39 @@ render()}const BADGES=[["first","🌱","البداية","First steps",s=>s.total
 const xpLevel=xp=>{const lv=Math.floor(Math.sqrt(xp/50))+1,cur=50*(lv-1)*(lv-1),nxt=50*lv*lv
 return{lv,pct:Math.round((xp-cur)/(nxt-cur)*100),nxt}}
 const REWARD_PRESETS=[["⭐","نجم الأسبوع"],["🎙️","أجمل تلاوة"],["🤝","قدوة في الأخلاق"],["📚","قارئ متميز"],["💡","مشارك متميز"],["🧹","خادم الصف"]]
-async function pageAchievements(params){const h=navH()
+const mwKey=()=>"hira-mywords:"+(state.session?state.session.user.id:"anon")
+const mwGet=()=>{try{const a=JSON.parse(localStorage.getItem(mwKey())||"[]")
+return Array.isArray(a)?a:[]}catch(e){return[]}}
+const mwSet=a=>{try{localStorage.setItem(mwKey(),JSON.stringify(a.slice(0,300)))}catch(e){}}
+const mwHas=w=>mwGet().some(x=>x.w===w)
+async function pageMyWords(){const h=navH()
+setNav("")
+const draw=()=>{const L=mwGet()
+h(`<section class="wrap mw"><div class="crumbs" style="margin:14px 0"><a href="#/maktaba">${CT("المكتبة","Library")}</a> / ${CT("كلماتي","My words")}</div>\n        <h1 style="margin:0 0 6px">📝 ${CT("دفتر كلماتي","My word book")}</h1>\n        <p class="muted">${CT("الكلمات التي حفظتَها من الكتب. المس كلمة منقّطة في أي كتاب ثم اضغط «احفظها».","Words you saved from books. Tap a dotted word in any book, then press Save.")}</p>\n        ${L.length?`<p><button class="btn btn-primary" id="mwRev">🔁 ${CT("راجِعْ كلماتي","Review my words")} (${L.length})</button></p>\n        <div class="mw-list">${L.map((x,i)=>`<div class="mw-i"><b>${esc(x.w)}</b><span>${esc(x.m||"")}</span>${x.c?`<a class="muted small" href="#/read/${encodeURIComponent(x.c)}">${esc(x.b||"")}</a>`:""}<button class="mw-x" data-i="${i}" aria-label="${CT("احذف","Remove")}">✕</button></div>`).join("")}</div>`:`<div class="empty"><strong>${CT("لا كلمات بعد","No words yet")}</strong>${CT("افتح كتابًا واضغط على كلمة منقّطة لتحفظها هنا.","Open a book and tap a dotted word to save it here.")}<p><a class="btn btn-primary" href="#/maktaba">${CT("اذهب إلى المكتبة","Go to the library")}</a></p></div>`}</section>`)
+document.querySelectorAll(".mw-x").forEach(b=>b.onclick=()=>{const a=mwGet()
+a.splice(+b.dataset.i,1)
+mwSet(a)
+draw()})
+const rv=document.getElementById("mwRev")
+if(rv)rv.onclick=review}
+const review=()=>{const Q=mwGet().sort(()=>Math.random()-.5)
+let i=0,ok=0
+const card=()=>{if(i>=Q.length){h(`<section class="wrap mw"><div class="empty"><strong>🎉 ${CT("أحسنتَ!","Well done!")}</strong>${CT("عرفتَ","You knew")} ${ok} ${CT("من","of")} ${Q.length}<p><button class="btn btn-primary" id="mwBack">${CT("العودة إلى كلماتي","Back to my words")}</button></p></div></section>`)
+document.getElementById("mwBack").onclick=draw
+return}const x=Q[i]
+h(`<section class="wrap mw"><p class="muted">${i+1} / ${Q.length}</p><div class="mw-card"><b class="mw-big">${esc(x.w)}</b><div class="mw-ans" hidden>${esc(x.m||"")}</div></div>\n          <p class="mw-acts"><button class="btn btn-ghost" id="mwShow">${CT("أَظْهِرِ الْمَعْنى","Show meaning")}</button><button class="btn btn-primary" id="mwKnow" hidden>✓ ${CT("عرفتُها","I knew it")}</button><button class="btn btn-ghost" id="mwNo" hidden>↺ ${CT("أُراجِعُها","Review again")}</button></p></section>`)
+const a=document.querySelector(".mw-ans")
+document.getElementById("mwShow").onclick=e=>{a.hidden=false
+e.target.hidden=true
+document.getElementById("mwKnow").hidden=false
+document.getElementById("mwNo").hidden=false}
+document.getElementById("mwKnow").onclick=()=>{ok++
+i++
+card()}
+document.getElementById("mwNo").onclick=()=>{i++
+card()}}
+card()}
+draw()}async function pageAchievements(params){const h=navH()
 setNav("ach")
 if(!state.session){location.hash="#/login"
 return}loading()
@@ -37588,6 +37634,7 @@ if(p0==="offline")return pageOfflineDecks()
 if(p0==="notes"&&parts[1])return pageDeckNotes(parts[1])
 if(p0==="live")return pageLive(params)
 if(p0==="achievements")return pageAchievements(params)
+if(p0==="mywords")return pageMyWords()
 if(p0==="duel"&&parts[1])return pageDuel(parts[1])
 if(p0==="duel")return pageDuels(params)
 if(p0==="league")return pageLeague(params)
