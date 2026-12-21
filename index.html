@@ -1154,7 +1154,7 @@ html[dir="ltr"] .tq-stem, html[dir="ltr"] .pv-q, html[dir="ltr"] .identity-card 
 .sm-ev-t { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 1.5rem; line-height: 2; margin: 0; } .sm-ev-en { margin: 6px 0 0; opacity: .9; } .sm-ev small { opacity: .8; }
 .sm-words { display: flex; flex-wrap: wrap; gap: 8px; } .sm-w { background: var(--dawn-soft); border-radius: 16px; padding: 6px 12px; } .sm-w b { color: #7A5600; }
 .sm-do { display: grid; gap: 8px; } .sm-chk { display: flex; gap: 10px; align-items: center; background: var(--paper); border: 1.5px dashed var(--line); border-radius: 16px; padding: 10px 12px; cursor: pointer; }
-.sm-chk input { width: 22px; height: 22px; accent-color: #2E9E5B; } .sm-chk input:checked + span { text-decoration: line-through; color: #1B6B3A; }
+.sm-chk input { width: 22px; height: 22px; accent-color: #2E9E5B; } .sm-chk input:checked + span { color: #1B6B3A; }
 .sm-think { margin-top: 14px; background: #F2ECFF; border-radius: 16px; padding: 12px 14px; }
 .sm-quiz { display: grid; gap: 8px; } .sm-q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 12px; }
 .sm-q p { flex: 1 1 220px; margin: 0; } .sm-q button { font: inherit; font-weight: 700; border: 2px solid var(--line); background: var(--paper); border-radius: 16px; padding: 6px 14px; cursor: pointer; }
@@ -11697,15 +11697,21 @@ const smIcon=(e,x)=>{if(e&&e!=="🎯")return e
 const s=String(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إآ]/g,"أ").trim()
 const m=SM_VERB.find(([re])=>re.test(s))
 return m?m[1]:"🎯"}
-function summaryCard(c,l){const en=c.lang==="en",t=(a,e)=>en?e:a,id="sm"+Math.random().toString(36).slice(2,7)
+function smReady(id,fn){const wire=()=>{const r=document.getElementById(id)
+if(r&&!r.dataset.wired){r.dataset.wired="1"
+fn()}}
+wire()
+if(!window.MutationObserver)return
+const mo=new MutationObserver(wire)
+mo.observe(document.body,{childList:true,subtree:true})
+setTimeout(()=>mo.disconnect(),9e5)}function summaryCard(c,l){const en=c.lang==="en",t=(a,e)=>en?e:a,id="sm"+Math.random().toString(36).slice(2,7)
 let ev=c.ev
 if(ev==="lesson"){const e=(l.evidences||[]).slice().sort((a,b)=>a.sort_order-b.sort_order)[0]
 ev=e?{text:e.text_ar,en:e.translation_en,src:e.source||(e.surah_no?t("القرآن الكريم","The Holy Qur'an"):""),surah:e.surah_no&&/كامل/.test(e.text_ar||"")?e.surah_no:0}:null}const speak=[c.hook,c.idea,...(c.learn||[]).map(x=>x[1]),...c.do||[]].join(". ")
 const young=!!(l.units&&l.units.year_group&&l.units.year_group<=3)
 if(young)return summaryYoung(c,l,en,t,id,ev,speak)
 const html=`<div class="sm-card ${(l.units&&l.units.year_group||9)>=9?"sm-sec":(l.units&&l.units.year_group||9)>=4?"sm-mid":""}" id="${id}" dir="${en?"ltr":"rtl"}">\n      <div class="sm-top">${smBuddy(l,c,l.units&&l.units.year_group)}<p class="sm-hook">${esc(c.hook)}</p>\n</div>\n      ${c.scene?`<div class="sm-scene"><b>${t("موقف يفتح الدرس","A situation to start")}</b><p>${esc(c.scene)}</p></div>`:""}\n      <div class="sm-idea">${hiP("idea")}<b>${t("فكرة الدرس","The big idea")}</b><p>${esc(c.idea)}</p></div>\n      <h3 class="sm-h">${hiP("learned")}${t("تعلّمتُ","I learned")}</h3>\n      <div class="sm-learn">${(c.learn||[]).map(([e,x],i)=>`<div class="sm-pt"><span class="sm-num">${i+1}</span><p>${esc(x)}</p></div>`).join("")}</div>\n      ${ev&&ev.surah?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(String(ev.text).replace(/\s*كامل[ةً]*\s*$/,""))}</p><a class="btn btn-small sm-ev-go" href="#/mushaf?k=${ev.surah}:1">📖 ${t("اقرأها في المصحف","Read it in the Mushaf")}</a></div>`:ev?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(ev.text)}</p>${en&&ev.en?`<p class="sm-ev-en">${esc(ev.en)}</p>`:""}${ev.src?`<small>${esc(ev.src)}</small>`:""}</div>`:""}\n      ${(c.words||[]).filter(([w])=>!isSkillW(w)).length?`<h3 class="sm-h">${hiP("words")}${t("كلمات جديدة","New words")}</h3><div class="sm-words">${c.words.filter(([w])=>!isSkillW(w)).map(([w,m])=>`<span class="sm-w"><b>${esc(w)}</b> ${esc(m)}</span>`).join("")}</div>`:""}${(c.words||[]).filter(([w])=>isSkillW(w)).map(([,m])=>`<p class="sm-skill"><b>${t("مهارة الدرس:","Lesson skill:")}</b> ${esc(m)}</p>`).join("")}\n      <h3 class="sm-h">${hiP("apply")}${t("أطبّق","I will")}</h3>\n      <div class="sm-do">${(c.do||[]).map((x,i)=>`<label class="sm-chk"><input type="checkbox"> <span>${esc(x)}</span></label>`).join("")}</div>\n      ${c.deep&&c.deep.q?`<div class="sm-deep"><h3 class="sm-h">${t("فكّر أعمق","Think deeper")} <small>${{case:t("حالة للتحليل","Case analysis"),compare:t("قارن وحلّل","Compare & analyse"),debate:t("مع أم ضد؟","Agree or disagree?")}[c.deep.k]||""}</small></h3><p>${esc(c.deep.q)}</p>${c.deep.hint?`<details><summary>${t("تلميح","Hint")}</summary><p>${esc(c.deep.hint)}</p></details>`:""}</div>`:""}\n      <h3 class="sm-h">${hiP("verify")}${t("تحقّق من فهمك على ثلاث درجات","Check your understanding in three steps")}</h3>\n      ${(c.quiz||[]).length?`<p class="sm-lvl">${lvDots(1)} ${t("أتذكّر: صح أم خطأ؟","I recall: true or false?")}</p><div class="sm-quiz">${c.quiz.map(([q,a],i)=>`<div class="sm-q" data-a="${a?1:0}"><p>${esc(q)}</p>\n        <button type="button" data-v="1">✓ ${t("صح","True")}</button><button type="button" data-v="0">✗ ${t("خطأ","False")}</button><span class="sm-fb"></span></div>`).join("")}</div>`:""}\n      <div class="sm-levels" data-lid="${esc(l.id||"")}"></div>\n      ${c.think?`<div class="sm-explain"><p class="sm-lvl">${smIc("write")} ${t("أشرح بأسلوبي","I explain in my own words")}</p><p class="sm-xq">${esc(c.think)}</p>\n        <textarea rows="3" placeholder="${t("اكتب إجابتك في سطرين أو ثلاثة…","Write your answer in two or three lines…")}"></textarea>\n        <button type="button" class="btn btn-ghost btn-small sm-xbtn">${t("قارن إجابتك بالنموذج","Compare with the model")}</button>\n        <div class="sm-model" hidden><b>${t("نقاط ينبغي أن تتضمّنها إجابتك:","Points your answer should include:")}</b><ul>${[c.idea,...(c.learn||[]).map(x=>x[1])].filter(Boolean).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>\n          <p class="muted small">${t("قيّم نفسك: كم نقطة ذكرت؟ 3 فأكثر ممتاز.","Self-check: how many points did you include? 3 or more is excellent.")}</p></div></div>`:""}\n      <div class="sm-badge" hidden>🏅 ${esc(c.badge||t("أحسنت!","Well done!"))}</div>\n      <a class="sm-next" hidden><span></span><b class="sm-next-ar" aria-hidden="true">${en?"→":"←"}</b></a>\n    </div>`
-setTimeout(()=>{const root=document.getElementById(id)
-if(!root)return
+smReady(id,()=>{const root=document.getElementById(id)
 if(l&&l.code)sb.from("lessons").select("code, title_ar, title_en").like("code",l.code.split("-").slice(0,2).join("-")+"-%").gt("code",l.code).order("code").limit(1).then(({data})=>{const nx=data&&data[0],el=root.querySelector(".sm-next")
 if(!nx||!el)return
 el.href="#/lesson/"+nx.code
@@ -11744,7 +11750,7 @@ q.querySelector(".sm-fb").textContent=right?t("أحسنت!","Great!"):t("ارج�
 if(right)ok++
 if([...qs].every(x=>x.dataset.done)){const bd=root.querySelector(".sm-badge")
 bd.hidden=false
-if(ok===qs.length&&typeof confetti==="function")confetti()}}))},0)
+if(ok===qs.length&&typeof confetti==="function")confetti()}}))})
 return html}let kidStoryP=null
 const kidStoryIndex=()=>kidStoryP||(kidStoryP=fetch("art/kidstory/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})))
 const KS_IX={}
@@ -11771,8 +11777,7 @@ const key="hira-stars-"+l.id
 let got=[]
 try{got=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}const isSurah=/سورة/.test(l.title_ar||"")
 const html=`<div class="sm-card kid-sm" id="${id}" dir="${en?"ltr":"rtl"}">\n      <div class="sm-top">${smBuddy(l,c,1)}<p class="sm-hook">${esc(c.hook)}</p></div>\n      ${c.scene?`<div class="sm-scene"><b>${smIc("chat")} ${t("لنفكّر معًا","Let's think together")}</b><p>${esc(c.scene)}</p></div>`:""}\n      <div class="sm-idea">${hiP("idea")}<b>${t("فكرة الدرس","The big idea")}</b><p>${esc(c.idea)}</p></div>\n      <h3 class="sm-h">${hiP("learn")}${t("قصتي بالصور","My picture story")}</h3>\n      <div class="ky-story" data-yg="${l.units&&l.units.year_group||""}">${(c.learn||[]).map(([e,x],i)=>`<div class="ky-sc"><span class="ky-n">${i+1}</span><span class="ky-pic" data-e="${esc(smIcon(e,x))}">${kidScenePic(smIcon(e,x))}</span><p>${esc(x)}</p></div>`).join("")}</div>\n      ${ev&&ev.surah?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(String(ev.text).replace(/\s*كامل[ةً]*\s*$/,""))}</p><a class="btn btn-small sm-ev-go" href="#/mushaf?k=${ev.surah}:1">📖 ${t("اقرأها في المصحف","Read it in the Mushaf")}</a></div>`:ev?`<div class="sm-ev"><p class="sm-ev-t" dir="rtl">${esc(ev.text)}</p>${en&&ev.en?`<p class="sm-ev-en">${esc(ev.en)}</p>`:""}${ev.src?`<small>${esc(ev.src)}</small>`:""}</div>`:""}\n      ${(c.words||[]).length?`<h3 class="sm-h">${hiP("words")}${t("بطاقات الكلمات: اضغط لترى المعنى","Word cards: tap to see the meaning")}</h3><div class="ky-cards">${c.words.map(([w,m])=>`<button type="button" class="ky-flip"><span class="f"><i class="ky-fic" data-w="${esc(w)}" data-m="${esc(m)}">${kidWordIc(w,m)}</i>${esc(w)}</span><span class="b">${esc(m)}</span></button>`).join("")}</div>`:""}\n      ${sc.length?`<h3 class="sm-h">${hiP("progress")}${t("نجومي: لوّن النجمة عندما تستطيع","My stars: colour a star when you can")}</h3><div class="ky-stars">${sc.map((x,i)=>`<button type="button" class="ky-star ${got.includes(i)?"on":""}" data-i="${i}"><span class="ky-st">${smIc("star")}</span><p>${t("أستطيع أن ","I can ")}${esc((v=>en?v.charAt(0).toLowerCase()+v.slice(1):v)(hiNoCan(x)))}</p></button>`).join("")}</div>`:""}\n      <h3 class="sm-h">${hiP("apply")}${t("أطبّق","I will")}</h3>\n      <div class="sm-do">${(c.do||[]).map(x=>`<label class="sm-chk"><input type="checkbox"> <span>${esc(x)}</span></label>`).join("")}</div>\n      ${(c.quiz||[]).length?`<h3 class="sm-h">${hiP("verify")}${t("هل فهمت؟","Did you get it?")}</h3><div class="sm-quiz">${c.quiz.map(([q,a2])=>`<div class="sm-q" data-a="${a2?1:0}"><p>${esc(q)}</p>\n        <button type="button" data-v="1">✓ ${t("صح","True")}</button><button type="button" data-v="0">✗ ${t("خطأ","False")}</button><span class="sm-fb"></span></div>`).join("")}</div>`:""}\n      <div class="ky-home">${smIc("home")} <b>${t("مع أسرتي","With my family")}:</b> ${isSurah?t("أسمّع السورة لأحد والديّ، وأحكي له قصتها.","I recite the surah to a parent and tell its story."):t("أحكي لأسرتي ما تعلّمته، ونطبّقه معًا اليوم.","I tell my family what I learned and we do it together today.")}</div>\n      <div class="sm-badge" hidden>${smIc("medal")} ${esc(c.badge||t("أحسنت!","Well done!"))}</div>\n    </div>`
-setTimeout(()=>{const root=document.getElementById(id)
-if(!root)return
+smReady(id,()=>{const root=document.getElementById(id)
 const kyFill=()=>(document.getElementById(id)||root).querySelectorAll(".ky-story .ky-pic[data-e]").forEach(p=>{if(!p.classList.contains("ky-img"))p.innerHTML=kidScenePic(p.dataset.e)})
 Promise.all([hicPicP,kidPicP]).then(kyFill)
 if(l&&l.code)kidStoryIndex().then(ix=>{const tp=ix[l.code]
@@ -11803,7 +11808,7 @@ q.querySelector(".sm-fb").textContent=right?t("أحسنت!","Great!"):t("ارج�
 if(right)ok++
 if([...qs].every(x=>x.dataset.done)){const bd=root.querySelector(".sm-badge")
 bd.hidden=false
-if(ok===qs.length&&typeof confetti==="function")confetti()}}))},0)
+if(ok===qs.length&&typeof confetti==="function")confetti()}}))})
 return html}function paywallBox(){return`<div class="grade-gate"><div class="gate-in pay-gate">${lockIcon}<strong>${CT("اشترك أولًا","Subscribe first")}</strong>${CT("أنشئ حسابًا مجانيًا واختر صفك ومسارك، فيُفتح لك الدرس الأول فيه للتجربة. أما بقية الدروس والاختبارات فللمشتركين.","Create a free account and pick your grade and track to try its first lesson. Other lessons and tests are for subscribers.")}\n      <span><a class="btn btn-dawn btn-small" href="#/pricing">${CT("اشترك في الصف","Subscribe to the grade")}</a> <a class="btn btn-ghost btn-small" href="#/signup">${CT("أنشئ حسابًا مجانيًا","Create a free account")}</a> <a class="btn btn-ghost btn-small" href="#/login">${CT("تسجيل الدخول","Sign in")}</a></span></div></div>`}function paywallDlg(){let d=document.getElementById("payDlg")
 if(!d){d=document.createElement("dialog")
 d.id="payDlg"
