@@ -37769,9 +37769,9 @@ const t=h?txt(h).slice(0,70):""
 const nt=t?`${t} · ${LANG==="en"?"Hiraa":"حراء"}`:HOME
 if(document.title!==nt)document.title=nt}
 new MutationObserver(()=>{clearTimeout(tm)
-tm=setTimeout(set,250)}).observe(main,{childList:true,subtree:true})
+tm=setTimeout(set,60)}).observe(main,{childList:true,subtree:true})
 window.addEventListener("hashchange",()=>{clearTimeout(tm)
-tm=setTimeout(set,600)})})()
+tm=setTimeout(set,120)})})()
 window.addEventListener("hashchange",route)
 const resCookie=s=>{try{const sec=location.protocol==="https:"?"; Secure":""
 if(s&&s.access_token)document.cookie="hira_at="+encodeURIComponent(s.access_token)+"; Path=/resources/; Max-Age="+Math.max(60,Math.min(3600,(s.expires_at||0)-Math.floor(Date.now()/1e3)))+"; SameSite=Lax"+sec
