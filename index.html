@@ -7120,6 +7120,16 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .lv-shelf[hidden]{display:none}
 .lx-lib[data-f="new"] .lx-cont .bk-card,.lx-lib[data-f="fin"] .lx-cont .bk-card{display:flex !important}
 
+@media (min-width:900px){
+  .rd-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:30px;text-align:start;padding:26px 34px 26px 40px}
+  .rd-cover .rd-cv-art.rd-cv-img{min-height:0;background:none;box-shadow:var(--hs)}
+  .rd-cover .rd-cv-art.rd-cv-img img{aspect-ratio:4/3;max-height:none;height:auto;object-fit:cover}
+  .rd-cover .rd-cv-body{align-items:flex-start;text-align:start}
+  .rd-cover .rd-cv-tags,.rd-cover .rd-nav,.rd-cover .rd-snd-cv{justify-content:flex-start}
+  .rd-cover .rd-steps{margin-inline:0}
+}
+body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-brand{display:none}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
