@@ -7072,6 +7072,12 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .lx-rd-crumbs .lx-back.btn-primary,.lx-rd-crumbs .lx-back.btn-primary:hover{color:#fff}
 
 
+.rd-snd-s{border:1.5px solid #0F6E72;background:#fff;color:#0F6E72;border-radius:99px;padding:3px 11px;font:700 .9rem/1.2 inherit;cursor:pointer;min-width:46px}
+.rd-snd-s.slow{background:#0F6E72;color:#fff}
+.rd-snd.bad .rd-snd-s{display:none}
+.rd-txt .rd-w.rd-gl:not(.rd-on){text-decoration:underline dotted #0F6E72;text-decoration-thickness:2px;text-underline-offset:6px;cursor:help}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -11990,10 +11996,18 @@ function rdSnd(host,src,en,auto,onTime,onEnd){if(!host)return
 const T2=(a,b)=>en?b:a
 if(!src){host.hidden=true
 return}host.hidden=false
-host.innerHTML=`<button class="rd-snd-b" type="button"><span class="rd-snd-i" aria-hidden="true">🔊</span><span class="rd-snd-t">${T2("اِسْتَمِعْ","Listen")}</span></button>\n      <button class="rd-snd-r" type="button" title="${T2("مِنَ الْبِدايَةِ","From the start")}" aria-label="${T2("أَعِدِ الِاسْتِماعَ مِنَ الْبِدايَةِ","Replay from the start")}" hidden>↻</button>\n      <div class="rd-snd-p" aria-hidden="true"><i></i></div>\n      ${auto===null?"":`<label class="rd-snd-a"><input type="checkbox" ${rdSndAuto()?"checked":""}> ${T2("يَعْمَلُ وَحْدَهُ","Play on its own")}</label>`}`
+host.innerHTML=`<button class="rd-snd-b" type="button"><span class="rd-snd-i" aria-hidden="true">🔊</span><span class="rd-snd-t">${T2("اِسْتَمِعْ","Listen")}</span></button>\n      <button class="rd-snd-r" type="button" title="${T2("مِنَ الْبِدايَةِ","From the start")}" aria-label="${T2("أَعِدِ الِاسْتِماعَ مِنَ الْبِدايَةِ","Replay from the start")}" hidden>↻</button>\n      <button class="rd-snd-s" type="button" aria-label="${T2("سُرْعَةُ الْقِراءَةِ","Reading speed")}"></button>\n      <div class="rd-snd-p" aria-hidden="true"><i></i></div>\n      ${auto===null?"":`<label class="rd-snd-a"><input type="checkbox" ${rdSndAuto()?"checked":""}> ${T2("يَعْمَلُ وَحْدَهُ","Play on its own")}</label>`}`
 const b=host.querySelector(".rd-snd-b"),rb=host.querySelector(".rd-snd-r"),bar=host.querySelector(".rd-snd-p i"),cb=host.querySelector(".rd-snd-a input")
 const au=new Audio(src)
 au.preload="auto"
+const spB=host.querySelector(".rd-snd-s"),spGet=()=>{try{return localStorage.getItem("hira.rdspd")==="0.8"?.8:1}catch(er){return 1}}
+const spPaint=()=>{const v=spGet()
+au.playbackRate=v
+try{au.preservesPitch=true}catch(er){}spB.textContent=v===1?"1×":"0.8×"
+spB.classList.toggle("slow",v!==1)
+spB.title=v===1?T2("أَبْطِئِ الْقِراءَةَ","Slow it down"):T2("الْقِراءَةُ بَطيئَةٌ الْآنَ","Slow reading is on")}
+spB.onclick=()=>{try{localStorage.setItem("hira.rdspd",spGet()===1?"0.8":"1")}catch(er){}spPaint()}
+spPaint()
 const lbl=(t,ic)=>{host.querySelector(".rd-snd-t").textContent=t
 host.querySelector(".rd-snd-i").textContent=ic}
 const idle=()=>{host.classList.remove("on")
@@ -12022,6 +12036,7 @@ b.disabled=true
 rb.hidden=true}
 const go=()=>{rdSndStop()
 rdSndCur=au
+spPaint()
 const p=au.play()
 if(p&&p.catch)p.catch(()=>idle())}
 b.onclick=()=>{if(au.paused)go()
@@ -12594,6 +12609,10 @@ tx.addEventListener("touchend",chk)}}const spans=[...box.querySelectorAll(".rd-t
 const tm0=i<pages.length&&R.timing&&R.timing["p"+(i+1)]
 let tm=Array.isArray(tm0)&&tm0.length===spans.length?tm0:null
 if(!tm&&pgSrc&&spans.length)rdAutoTiming(pgSrc,spans.map(x=>x.textContent)).then(t=>{if(t&&t.length===spans.length&&spans[0].isConnected)tm=t})
+if(words&&words.length)spans.forEach(x=>{if(x.classList.contains("rd-q"))return
+const t=x.textContent.replace(/[.،,؛;:!؟?«»()﴿﴾"]/g,"").trim()
+const g=t&&rdWordOf(words,t)
+if(g&&(g[1]||g[2]))x.classList.add("rd-gl")})
 let cur=-1
 const onTime=pgSrc?t=>{if(!tm)return
 let k=-1
