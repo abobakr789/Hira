@@ -7088,6 +7088,11 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .mw-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 
+.rd-nextb{display:flex;align-items:center;gap:12px;margin:10px auto;max-width:420px;background:#FFF8E6;border:2px solid #E3B34E;border-radius:16px;padding:8px 14px;text-decoration:none;color:#3d2a05}
+.rd-nextb img,.rd-nextb i{width:52px;height:52px;border-radius:10px;object-fit:cover;font-style:normal;font-size:1.8rem;display:grid;place-items:center;background:#fff}
+.rd-nextb span{flex:1;display:grid}.rd-nextb small{color:#8A5A0B}.rd-nextb b{font-size:1.05rem}.rd-nextb em{font-style:normal;font-size:1.6rem;color:#8A5A0B}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12780,7 +12785,26 @@ if(old0&&bkD){rdTurnSound()
 rdFlip(bkD,old0,"fwd")}}box.querySelector("#rdAgain").onclick=()=>{i=0
 dir="back"
 draw()}
-box.querySelector("#rdGoQ").onclick=()=>opt.done()
+box.querySelector("#rdGoQ").onclick=()=>opt.done();(async()=>{try{const cc=decodeURIComponent((location.hash.match(/#\/(?:read|lesson)\/([^?\/]+)/)||[])[1]||"")
+if(!cc||!state.session)return
+const pre=rdLibOf(cc)
+if(pre===cc)return
+const key=c=>{const x=/-T(\d+)-L(\d+)$/.exec(c)||[0,0,0]
+return+x[1]*1e3+ +x[2]}
+const{data}=await sb.from("lessons").select("id, code, title_ar, lesson_readers!inner(title, cover)").like("code",pre+"-%")
+if(!data||!box.isConnected)return
+const B=data.filter(l=>l.code!==cc).sort((a,b)=>key(a.code)-key(b.code))
+let nx=B.find(l=>key(l.code)>key(cc))
+if(isStudent()){const{data:rr}=await sb.from("reader_reads").select("lesson_id, finished_at").eq("student_id",state.session.user.id).in("lesson_id",B.map(l=>l.id))
+const fin=new Set((rr||[]).filter(r=>r.finished_at).map(r=>r.lesson_id))
+nx=B.find(l=>key(l.code)>key(cc)&&!fin.has(l.id))||B.find(l=>!fin.has(l.id))||nx}const nav=box.querySelector(".rd-done .rd-nav")
+if(!nx||!nav||nav.previousElementSibling&&nav.previousElementSibling.classList.contains("rd-nextb"))return
+const R2=Array.isArray(nx.lesson_readers)?nx.lesson_readers[0]:nx.lesson_readers,ci=rdCoverImg(R2)
+const a=document.createElement("a")
+a.className="rd-nextb"
+a.href="#/lesson/"+encodeURIComponent(nx.code)+"?tab=reader"
+a.innerHTML=`${ci?`<img src="${rdImgUrl(ci)}" alt="">`:`<i>${esc(R2&&R2.cover||"📘")}</i>`}<span><small>${T2("الْكِتابُ التّالي","Next book")}</small><b>${esc(R2&&R2.title||nx.title_ar)}</b></span><em aria-hidden="true">›</em>`
+nav.parentNode.insertBefore(a,nav)}catch(er){}})()
 box.scrollIntoView({block:"start",behavior:"smooth"})}
 const begin=()=>pr&&pr.at===1&&guess==null?predictScreen():draw()
 const pre=opt.pre&&words.length>=2?words.map((w,k)=>({w,k,s:(w[2]?0:10)+k})).sort((a,b)=>a.s-b.s).slice(0,3).map(x=>x.w):[]
