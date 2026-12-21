@@ -37,7 +37,7 @@ html body a:focus-visible, html body button:focus-visible { outline: 3px solid v
 .hp-nav a:hover, .hp-nav a[aria-current] { background: var(--hp-soft); color: var(--hp-cd); }
 .hp-acts { display: flex; gap: 8px; margin-inline-start: auto; }
 .hp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 15.2px; font-weight: 600; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
-.hp-dawn { background: var(--hp-dawn); color: var(--hp-dawn-ink) !important; }
+.hp-dawn { background: #0B7F88; color: #fff !important; } /* 21 Dec 2026: white text on a deeper teal (5:1), instead of dark text on the mid teal */
 .hp-dawn:hover { filter: brightness(.95); }
 .hp-ghost { border-color: var(--hp-line); color: var(--hp-ink) !important; background: #fff; }
 .hp-ghost:hover { border-color: var(--hp-navy); color: var(--hp-navy) !important; }
@@ -47,7 +47,8 @@ html body a:focus-visible, html body button:focus-visible { outline: 3px solid v
 html body :is(.pill, .ibtn) { border-radius: 8px !important; font-weight: 600 !important; font-size: 15.2px !important; padding: 10px 20px !important; box-shadow: none !important; transform: none !important;
   background: var(--hp-navy) !important; color: #fff !important; border: 1px solid transparent !important; text-decoration: none !important; }
 html body :is(.pill, .ibtn):hover { background: var(--hp-navy-d) !important; }
-html body :is(.pill.gold, .ibtn.primary) { background: var(--hp-dawn) !important; color: var(--hp-dawn-ink) !important; }
+html body :is(.pill.gold, .ibtn.primary) { background: #0B7F88 !important; color: #fff !important; }
+html body :is(.pill.gold, .ibtn.primary):hover { background: #096A72 !important; }
 html body :is(.pill.line, .ibtn.secondary) { background: #fff !important; color: var(--hp-ink) !important; border-color: var(--hp-line) !important; }
 html body :is(.pill.line, .ibtn.secondary):hover { border-color: var(--hp-navy) !important; color: var(--hp-navy) !important; }
 

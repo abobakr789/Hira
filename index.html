@@ -7068,6 +7068,7 @@ body:has(.va-bar) { padding-bottom: 64px; }
 .enr-ic .enr-pic{width:44px;height:44px;object-fit:contain;display:block}
 .enr-ic .hi-pic{width:52px;height:52px;display:block}
 .cpi{display:inline-flex;vertical-align:middle}.cpi .hi-pic{width:1.3em;height:1.3em}.comp-cat .ic .cpi .hi-pic{width:1.45em;height:1.45em}.ach-badges .cpi .hi-pic{width:1.6em;height:1.6em}.eca-ic .cpi .hi-pic{width:1.4em;height:1.4em}.eca-ic.big .cpi .hi-pic{width:2.2em;height:2.2em}.cc-ic .cpi .hi-pic,.cp-ic .cpi .hi-pic{width:1.8em;height:1.8em}
+.nav-more-menu[hidden]{display:none !important}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -9655,9 +9656,13 @@ heroAyah()
 const lim=p=>Promise.race([p,new Promise(r=>setTimeout(r,4e3))])
 try{await lim(loadRemote())}catch(e){console.warn("wsq remote",e)}try{await lim(loadContext())}catch(e){console.warn("wsq context",e)}if(!document.getElementById("wsq"))return
 if(ROOT)ROOT.className="wsq "+tier()
-if(parts[1]==="surah"&&parts[2]){SEGI=0
+try{if(parts[1]==="surah"&&parts[2]){SEGI=0
 await renderSurah(+parts[2])
-return}rerender()}
+return}rerender()}catch(e){console.error("wsq render",e)
+const ap=document.getElementById("wsqApp")
+if(ap)ap.innerHTML='<p class="wsq-hint">'+(L()?"Something went wrong while opening this page.":"تعذّر فتح هذه الصفحة.")+'</p><p><button type="button" class="wsq-btn" id="wsqReload">'+(L()?"Try again":"أعد المحاولة")+"</button></p>"
+const b=document.getElementById("wsqReload")
+if(b)b.onclick=()=>{location.reload()}}}
 function docClick(e){const s=document.getElementById("wsqSheet")
 if(s&&e.target.closest("#wsqSheet [data-act]"))onClick(e)}window.HiraaWasabiquMini=function(uid){try{const o=JSON.parse(localStorage.getItem("hiraa-wsq-"+(uid||"anon"))||"{}")
 const d=(o.days||{})[dayKey(0)]
