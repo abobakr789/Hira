@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="df1d710ea9f1"
+window.__moreBuild="3d33bdb65e0f"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -9419,6 +9419,8 @@ side=`<div class="unit-cards">\n        ${prac?`<div class="unit-card"><span cla
 const me=state.session.user.id,mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
 side=`<div class="unit-cards"><div class="unit-card wide"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة الرسمي","Official unit test")}</b><small>${T(`${nQ} سؤالًا جديدة لا يراها الطلاب في التدريب. افتحه لفصلك وقت الاختبار.`,`${nQ} new questions not seen in practice. Open it for your class at test time.`)}</small>\n        ${mine.length?mine.map(c=>{const on=(c.class_assessments||[]).some(x=>x.assessment_id===test.id)
 return`<div class="uc-row"><b>${esc(c.name)}</b><button class="btn btn-small ${on?"btn-ghost":"btn-primary"}" data-ut="${c.id}" data-on="${on}">${on?"🔒 "+T("إغلاق الاختبار","Close test"):"🔓 "+T("فتح الاختبار","Open test")}</button>\n            <a class="btn btn-ghost btn-small" href="#/results?class=${c.id}&test=${test.id}">📊 ${T("النتائج","Results")}</a>${prac?`<a class="btn btn-ghost btn-small" href="#/results?class=${c.id}&test=${prac.id}">🏋️ ${T("التدريب","Practice")}</a>`:""}</div>`}).join(""):`<small class="muted">${T("لا فصول لك في هذا الصف والمسار.","You have no class for this grade and track.")}</small>`}\n        <div class="uc-row"><button class="btn btn-ghost btn-small" data-prev="${test.id}">👁 ${T(`معاينة أسئلة الاختبار (${nQ}) مع الإجابات`,`Preview the ${nQ} test questions with answers`)}</button>${prac?`<button class="btn btn-ghost btn-small" data-prev="${prac.id}">👁 ${T("معاينة بنك التدريب","Preview the practice bank")}</button>`:""}</div>\n        <div id="ucPrev"></div></div></div>`}const lv=s=>soloIcon(s||2,en,13)
+const{data:planRow}=await sb.from("unit_plans").select("axes").eq("unit_id",u.id).maybeSingle()
+const axes=planRow&&Array.isArray(planRow.axes)&&planRow.axes.length?planRow.axes:null
 const rows=L.map((l,i)=>{const ls=Array.isArray(l.lesson_summaries)?l.lesson_summaries[0]:l.lesson_summaries
 const c=ls&&ls.content||{}
 return{l,c,i,t:en&&l.title_en?l.title_en:l.title_ar}})
@@ -9431,8 +9433,12 @@ const tf=rows.flatMap(r=>(r.c.quiz||[]).slice(0,2).map(q=>({s:q[0],ok:!!q[1],i:r
 const think=rows.map(r=>({q:r.c.think,i:r.i+1})).filter(x=>x.q)
 const fill=rows.map(r=>{const w=(r.c.words||[])[0]
 return w?{q:T(`معنى «${w[0]}»:`,`«${w[0]}» means:`),a:w[1],i:r.i+1}:null}).filter(Boolean)
-const sheet=`<div class="ur-sheet" dir="${en?"ltr":"rtl"}" id="urSheet">\n      <div class="ur-head"><div><h1>${T("ورقة مراجعة الوحدة","Unit review sheet")}</h1><h2>${esc(en&&u.title_en?u.title_en:u.title_ar)}</h2></div><div class="ur-meta">${u.year_group<=0?T(u.year_group===0?"الروضة الثانية":"الروضة الأولى",u.year_group===0?"KG2":"KG1"):T("الصف "+(ORD_GRADE[u.year_group]||u.year_group),"Grade "+u.year_group)} · ${T("الفصل الدراسي","Term")} ${u.term}<br>${T("الاسم","Name")}: ................</div></div>\n      <h3>🗺️ ${T("خريطة الوحدة","Unit map")}</h3><table class="ur-t"><tbody>${rows.map(r=>`<tr><th>${r.i+1}. ${esc(r.t)}</th><td>${esc(r.c.idea||"")}</td></tr>`).join("")}</tbody></table>\n      <h3>🎯 ${T("ما يجب أن أتقنه","What I must master")}</h3><table class="ur-t sc"><thead><tr><th>${T("أستطيع أن…","I can…")}</th><th>😀</th><th>🙂</th><th>😟</th></tr></thead><tbody>${rows.map(r=>(r.l.success_criteria||[]).sort((x,y)=>x.sort_order-y.sort_order).map(s=>`<tr><td>${lv(s.solo)} ${esc(en?s.statement_en||s.statement_ar:s.statement_ar)} <small>(${r.i+1})</small></td><td>○</td><td>○</td><td>○</td></tr>`).join("")).join("")}</tbody></table>\n      ${evs.length?`<h3>📖 ${T("أدلة الوحدة","Evidence in this unit")}</h3>${evs.map(x=>`<div class="ur-ev"><p class="ar" dir="rtl">${esc(x.e.text_ar)}</p>${en&&x.e.translation_en?`<p class="tr">${esc(x.e.translation_en)}</p>`:""}<small>${esc(x.e.source||"")} · ${T("الدرس","Lesson")} ${x.i}</small></div>`).join("")}`:""}\n      ${allWords.length?`<h3>🔤 ${T("مفردات الوحدة","Key words")}</h3><table class="ur-t words"><tbody>${allWords.map(w=>`<tr><th>${esc(w[0])}</th><td>${key?esc(w[1]):"........................................"}</td></tr>`).join("")}</tbody></table>`:""}\n      <h3>✍️ ${T("تدريبات","Practice")}</h3>\n      <p><b>${T("أ. ضع ✓ أو ✗، وصحّح الخطأ:","A. Tick ✓ or cross ✗, and correct the false ones:")}</b></p><ol class="ur-ol">${tf.map(x=>`<li>${esc(x.s)} <span class="ur-box">${key?x.ok?"✓":"✗":"( &nbsp; )"}</span></li>`).join("")}</ol>\n      <p><b>${T("ب. أكمل:","B. Complete:")}</b></p><ol class="ur-ol">${fill.map(x=>`<li>${esc(x.q)} <span class="ur-line">${key?esc(x.a):""}</span></li>`).join("")}</ol>\n      ${think.length?`<p><b>${T("ج. فكّر وأجب:","C. Think and answer:")}</b></p><ol class="ur-ol">${think.map(x=>`<li>${esc(x.q)}<div class="ur-write"></div></li>`).join("")}</ol>`:""}\n      ${key?`<p class="ur-key">🔑 ${T("نسخة المعلم: مع الإجابات","Teacher copy: with answers")}</p>`:""}</div>`
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/year/${u.year_group}?subject=${u.subject_id}&track=${u.track}&term=${u.term}">${GR(u.year_group)}</a></div>\n        <h1>${T("مراجعة الوحدة واختبارها","Unit review and test")}</h1><p class="muted">${esc(en&&u.title_en?u.title_en:u.title_ar)} · ${L.length} ${T("دروس","lessons")}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">${side}\n        <div class="ur-bar"><button class="btn btn-dawn btn-small" id="urPrint">🖨️ ${T("طباعة ورقة المراجعة","Print the review sheet")}</button>\n          ${staff?`<a class="btn btn-ghost btn-small" href="#/unit/${u.id}${key?"":"?key=1"}">${key?T("نسخة الطالب","Student copy"):"🔑 "+T("نسخة المعلم مع الإجابات","Teacher copy with answers")}</a>`:""}\n          ${staff&&"caches"in window?`<button class="btn btn-ghost btn-small" id="urOff">📴 ${T("احفظ عروض الوحدة للعمل دون إنترنت","Save this unit's decks for offline use")}</button><small class="muted" id="urOffM"></small>`:""}</div>\n        ${sheet}</div></section>`)
+const qr=a=>a.q[0]===a.q[1]?a.q[0]:a.q[0]+"–"+a.q[1]
+const hkK="hira-hk-"+u.id
+let hkDone={}
+try{hkDone=JSON.parse(localStorage.getItem(hkK)||"{}")||{}}catch(e){hkDone={}}const sheet=axes?`<div class="hk" dir="${en?"ltr":"rtl"}" id="urSheet">\n      <h2 class="hk-h">${T("هيكل الوحدة","Unit structure")}</h2>\n      <div class="hk-map">${axes.map((a,i)=>`<button type="button" class="hk-row" data-hkgo="${i}"><span class="n">${qr(a)}</span><span class="tx"><b>${esc(a.t)}</b><small>${esc(a.o||"")}</small><small class="m">${T("الدروس","Lessons")} ${(a.les||[]).map(n=>esc(String(n))).join(T("، ",", "))} · ${esc(a.kind||"")}</small></span><span class="dn${hkDone[i]?" on":""}" data-hkdn="${i}">${hkDone[i]?"✓":""}</span></button>`).join("")}</div>\n      <p class="hk-n">${u.year_group<=2?T("هيكل مبسّط من إعداد حراء، على شكل هياكل الاختبارات.","A simplified structure prepared by Hiraa, in the style of the exam structures."):T("هيكل من إعداد حراء، على شكل هياكل الاختبارات.","A structure prepared by Hiraa, in the style of the exam structures.")}</p>\n      <h2 class="hk-h">${T("أراجع وأجرّب","Review and try")}</h2>\n      ${axes.map((a,i)=>{const t=a.try
+return`<section class="hk-ax" id="hkAx${i}"><h3><span>${qr(a)}</span>${esc(a.t)}</h3><ul>${(a.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${t?`<div class="hk-try"><p>${esc(t[0])}</p><div class="hk-op">${t[1].map((o,k)=>`<button type="button" data-hk="${i}" data-k="${k}"${key&&k===t[2]?' class="ok"':""}>${esc(o)}</button>`).join("")}</div><p class="hk-fb" id="hkFb${i}" aria-live="polite"></p></div>`:""}</section>`}).join("")}</div>`:`<div class="ur-sheet" dir="${en?"ltr":"rtl"}" id="urSheet">\n      <div class="ur-head"><div><h1>${T("ورقة مراجعة الوحدة","Unit review sheet")}</h1><h2>${esc(en&&u.title_en?u.title_en:u.title_ar)}</h2></div><div class="ur-meta">${u.year_group<=0?T(u.year_group===0?"الروضة الثانية":"الروضة الأولى",u.year_group===0?"KG2":"KG1"):T("الصف "+(ORD_GRADE[u.year_group]||u.year_group),"Grade "+u.year_group)} · ${T("الفصل الدراسي","Term")} ${u.term}<br>${T("الاسم","Name")}: ................</div></div>\n      <h3>🗺️ ${T("خريطة الوحدة","Unit map")}</h3><table class="ur-t"><tbody>${rows.map(r=>`<tr><th>${r.i+1}. ${esc(r.t)}</th><td>${esc(r.c.idea||"")}</td></tr>`).join("")}</tbody></table>\n      <h3>🎯 ${T("ما يجب أن أتقنه","What I must master")}</h3><table class="ur-t sc"><thead><tr><th>${T("أستطيع أن…","I can…")}</th><th>😀</th><th>🙂</th><th>😟</th></tr></thead><tbody>${rows.map(r=>(r.l.success_criteria||[]).sort((x,y)=>x.sort_order-y.sort_order).map(s=>`<tr><td>${lv(s.solo)} ${esc(en?s.statement_en||s.statement_ar:s.statement_ar)} <small>(${r.i+1})</small></td><td>○</td><td>○</td><td>○</td></tr>`).join("")).join("")}</tbody></table>\n      ${evs.length?`<h3>📖 ${T("أدلة الوحدة","Evidence in this unit")}</h3>${evs.map(x=>`<div class="ur-ev"><p class="ar" dir="rtl">${esc(x.e.text_ar)}</p>${en&&x.e.translation_en?`<p class="tr">${esc(x.e.translation_en)}</p>`:""}<small>${esc(x.e.source||"")} · ${T("الدرس","Lesson")} ${x.i}</small></div>`).join("")}`:""}\n      ${allWords.length?`<h3>🔤 ${T("مفردات الوحدة","Key words")}</h3><table class="ur-t words"><tbody>${allWords.map(w=>`<tr><th>${esc(w[0])}</th><td>${key?esc(w[1]):"........................................"}</td></tr>`).join("")}</tbody></table>`:""}\n      <h3>✍️ ${T("تدريبات","Practice")}</h3>\n      <p><b>${T("أ. ضع ✓ أو ✗، وصحّح الخطأ:","A. Tick ✓ or cross ✗, and correct the false ones:")}</b></p><ol class="ur-ol">${tf.map(x=>`<li>${esc(x.s)} <span class="ur-box">${key?x.ok?"✓":"✗":"( &nbsp; )"}</span></li>`).join("")}</ol>\n      <p><b>${T("ب. أكمل:","B. Complete:")}</b></p><ol class="ur-ol">${fill.map(x=>`<li>${esc(x.q)} <span class="ur-line">${key?esc(x.a):""}</span></li>`).join("")}</ol>\n      ${think.length?`<p><b>${T("ج. فكّر وأجب:","C. Think and answer:")}</b></p><ol class="ur-ol">${think.map(x=>`<li>${esc(x.q)}<div class="ur-write"></div></li>`).join("")}</ol>`:""}\n      ${key?`<p class="ur-key">🔑 ${T("نسخة المعلم: مع الإجابات","Teacher copy: with answers")}</p>`:""}</div>`
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/year/${u.year_group}?subject=${u.subject_id}&track=${u.track}&term=${u.term}">${GR(u.year_group)}</a></div>\n        <h1>${T("مراجعة الوحدة واختبارها","Unit review and test")}</h1><p class="muted">${esc(en&&u.title_en?u.title_en:u.title_ar)} · ${L.length} ${T("دروس","lessons")}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">${side}\n        <div class="ur-bar">${axes?"":`<button class="btn btn-dawn btn-small" id="urPrint">🖨️ ${T("طباعة ورقة المراجعة","Print the review sheet")}</button>`}\n          ${staff?`<a class="btn btn-ghost btn-small" href="#/unit/${u.id}${key?"":"?key=1"}">${key?T("نسخة الطالب","Student copy"):"🔑 "+T("نسخة المعلم مع الإجابات","Teacher copy with answers")}</a>`:""}\n          ${staff&&"caches"in window?`<button class="btn btn-ghost btn-small" id="urOff">📴 ${T("احفظ عروض الوحدة للعمل دون إنترنت","Save this unit's decks for offline use")}</button><small class="muted" id="urOffM"></small>`:""}</div>\n        ${sheet}</div></section>`)
 if(!document.getElementById("urCss")){const st=document.createElement("style")
 st.id="urCss"
 st.textContent=UR_CSS
@@ -9454,7 +9460,17 @@ a.href="#/offline"
 a.textContent=T("عروضي المحفوظة","My saved decks")
 msg.appendChild(a)
 offB.disabled=false}
-document.getElementById("urPrint").onclick=()=>{const f=document.createElement("iframe")
+if(axes){document.querySelectorAll("[data-hkgo]").forEach(b=>b.onclick=()=>document.getElementById("hkAx"+b.dataset.hkgo).scrollIntoView({behavior:"smooth",block:"start"}))
+document.querySelectorAll("[data-hk]").forEach(b=>b.onclick=()=>{const i=+b.dataset.hk,t=axes[i].try,ok=+b.dataset.k===t[2],fb=document.getElementById("hkFb"+i)
+b.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("ok","no"))
+b.classList.add(ok?"ok":"no")
+fb.textContent=ok?T("أحسنت! إجابة صحيحة.","Well done! Correct."):T("راجع النقاط أعلاه، ثم حاول مرة أخرى.","Look at the points above, then try again.")
+fb.className="hk-fb "+(ok?"ok":"no")
+if(ok){hkDone[i]=1
+try{localStorage.setItem(hkK,JSON.stringify(hkDone))}catch(e){}const d=document.querySelector(`[data-hkdn="${i}"]`)
+if(d){d.textContent="✓"
+d.classList.add("on")}}})}const urP=document.getElementById("urPrint")
+if(urP)urP.onclick=()=>{const f=document.createElement("iframe")
 f.style.cssText="position:fixed;width:0;height:0;border:0"
 document.body.appendChild(f)
 f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Amiri&family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet"><style>${UR_CSS}@page{size:A4;margin:12mm}body{margin:0;font-family:"Readex Pro",sans-serif}</style></head><body>${document.getElementById("urSheet").outerHTML}</body></html>`)
@@ -9473,21 +9489,26 @@ if(box.dataset.id===b.dataset.prev){box.innerHTML=""
 box.dataset.id=""
 return}box.dataset.id=b.dataset.prev
 box.innerHTML=`<p class="muted">…</p>`
-const{data:aq}=await sb.from("assessment_questions").select("sort_order, questions(id, stem_ar, stem_en, options, thinking_level, lesson_id)").eq("assessment_id",b.dataset.prev).order("sort_order")
+const{data:aq}=await sb.from("assessment_questions").select("sort_order, questions(id, stem_ar, stem_en, options, thinking_level, lesson_id, stimulus_id)").eq("assessment_id",b.dataset.prev).order("sort_order")
 const qs=(aq||[]).map(x=>x.questions).filter(Boolean)
 const{data:ks}=await sb.from("question_keys").select("question_id, correct").in("question_id",qs.map(q=>q.id))
 const K={};(ks||[]).forEach(k=>{K[k.question_id]=k.correct})
 const lessonNo={}
 L.forEach((l,i)=>{lessonNo[l.id]=i+1})
 const lvl={unistructural:1,multistructural:2,relational:3,extended_abstract:4}
-box.innerHTML=`<ol class="uc-prev">${qs.map(q=>`<li><p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul></li>`).join("")}</ol>`})
+const sIds=[...new Set(qs.map(q=>q.stimulus_id).filter(Boolean))],ST={}
+if(sIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl").in("id",sIds);(st||[]).forEach(s=>{ST[s.id]=s})}box.innerHTML=`<ol class="uc-prev">${qs.map((q,qi)=>`<li>${q.stimulus_id&&ST[q.stimulus_id]&&(!qi||qs[qi-1].stimulus_id!==q.stimulus_id)?stimCard(ST[q.stimulus_id]):""}<p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul></li>`).join("")}</ol>`})
 document.querySelectorAll("[data-ut]").forEach(b=>b.onclick=async()=>{const on=b.dataset.on==="true"
 b.disabled=true
 const r=on?await sb.from("class_assessments").delete().eq("class_id",b.dataset.ut).eq("assessment_id",test.id):await sb.from("class_assessments").insert({class_id:b.dataset.ut,assessment_id:test.id,opened_by:state.session.user.id})
 if(r.error){toast(r.error.message)
 b.disabled=false
 return}toast(on?T("أُغلق الاختبار","Test closed"):T("فُتح الاختبار لطلاب الفصل","Test opened for the class"))
-pageUnit(id,params)})}async function pageReset(){const h=navH()
+pageUnit(id,params)})}var stimCard=s=>{const paras=Array.isArray(s.paras)?s.paras:[]
+const t=s.tbl
+const sd=/[\u0600-\u06FF]/.test((s.title_ar||"")+paras.join(""))?"rtl":"ltr"
+return`<details class="bench-stim" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${esc(s.title_ar)}</summary>\n        <div class="bs-body">${paras.map((p,k)=>`<p>${esc(p)}${paras.length>1||!/^UT-/.test(s.id||"")?` <sup>${k+1}</sup>`:""}</p>`).join("")}\n        ${t&&Array.isArray(t.imgs)?t.imgs.filter(m=>m&&/^art\/[\w\/-]+\.(webp|png|jpe?g)$/.test(m.src)).map(m=>`<img class="bs-img" src="${m.src}" alt="${esc(m.alt||"")}">`).join(""):""}\n        ${t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}\n        ${t&&Array.isArray(t.bars)?`<div class="bs-bars">${t.caption?`<p class="muted">${esc(t.caption)}</p>`:""}${t.bars.map(b=>`<div class="bs-bar"><span>${esc(b[0])}</span><i><em style="width:${Math.max(0,Math.min(100,+b[1]||0))}%"></em></i><b>${esc(String(b[1]))}${esc(t.unit==null?"%":t.unit)}</b></div>`).join("")}</div>`:""}</div></details>`}
+async function pageReset(){const h=navH()
 setNav("")
 if(!state.session){for(let i=0;i<15&&!state.session;i++){const{data}=await sb.auth.getSession()
 state.session=data.session
@@ -12738,10 +12759,7 @@ const STIM={}
 if(stimIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, is_audio, audio_url").in("id",stimIds);(st||[]).forEach(s=>{STIM[s.id]=s})}const stimHtml=q=>{const s=q.stimulus_id&&STIM[q.stimulus_id]
 if(!s)return""
 if(s.is_audio)return`<div class="bench-stim audio"><span class="bs-kind">${esc(s.kind_ar||"")}</span><h2>${esc(s.title_ar)}</h2>\n        ${s.audio_url?`<audio controls preload="none" src="${esc(s.audio_url)}"></audio><p class="muted small">استمع إلى النص مرتين، ثم أجب.</p>`:`<p class="muted small">🎧 يُسمَع هذا النص مرتين بصوت المعلم قبل الإجابة، ولا يُعرض مكتوبًا للطالب.</p>`}</div>`
-const paras=Array.isArray(s.paras)?s.paras:[]
-const t=s.tbl
-const sd=/[\u0600-\u06FF]/.test((s.title_ar||"")+paras.join(""))?"rtl":"ltr"
-return`<details class="bench-stim" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${esc(s.title_ar)}</summary>\n        <div class="bs-body">${paras.map((p,k)=>`<p>${esc(p)} <sup>${k+1}</sup></p>`).join("")}\n        ${t&&Array.isArray(t.imgs)?t.imgs.filter(m=>m&&/^art\/[\w\/-]+\.(webp|png|jpe?g)$/.test(m.src)).map(m=>`<img class="bs-img" src="${m.src}" alt="${esc(m.alt||"")}">`).join(""):""}\n        ${t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}</div></details>`}
+return stimCard(s)}
 const oKey="hira-opt-"+att
 let oSaved={}
 try{oSaved=JSON.parse(localStorage.getItem(oKey)||"{}")}catch(e){oSaved={}}const keepOrder=(q,list,tag)=>{const k=q.id+tag,ids=(list||[]).map(o=>o&&o.id!=null?String(o.id):String(o))
@@ -12752,7 +12770,8 @@ let qs=(aq||[]).map(x=>x.questions?{...x.questions,pts:x.points}:null).filter(Bo
 try{localStorage.setItem(oKey,JSON.stringify(oSaved))}catch(e){}const practice=a&&a.kind==="unit_practice",unitTest=a&&a.kind==="unit_test"
 if(practice||unitTest){const pk="hira-set-"+att
 let ids=null
-try{ids=JSON.parse(localStorage.getItem(pk)||"null")}catch(e){}if(!ids){ids=shuffle(qs.map(q=>q.id)).slice(0,practice?(a.year_group||9)<=3?10:20:qs.length)
+try{ids=JSON.parse(localStorage.getItem(pk)||"null")}catch(e){}const byPlan=unitTest&&qs.some(q=>q.stimulus_id)
+if(!ids){ids=(byPlan?qs.map(q=>q.id):shuffle(qs.map(q=>q.id))).slice(0,practice?(a.year_group||9)<=3?10:20:qs.length)
 try{localStorage.setItem(pk,JSON.stringify(ids))}catch(e){}}const byId={}
 qs.forEach(q=>{byId[q.id]=q})
 qs=ids.map(x=>byId[x]).filter(Boolean)}const examKind=!!(a&&["benchmark","diagnostic","post"].includes(a.kind))

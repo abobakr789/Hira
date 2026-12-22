@@ -2585,6 +2585,12 @@ h1, h2, .page-head h1 { font-family: var(--font-brand); }
 .bs-tbl caption { text-align: start; font-weight: 600; color: var(--muted); padding-bottom: 6px; }
 .bs-tbl th, .bs-tbl td { border: 1px solid var(--line); padding: 6px 10px; text-align: start; }
 .bs-tbl th { background: var(--stone); }
+.bs-bars { margin-top: 8px; }
+.bs-bar { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bs-bar span { flex: 0 0 90px; }
+.bs-bar i { flex: 1; max-width: 420px; height: 22px; background: var(--stone); border-radius: 4px; overflow: hidden; }
+.bs-bar em { display: block; height: 100%; background: #2F7FB5; }
+.bs-bar b { flex: 0 0 48px; }
 
 .bp-task{background:#fff;border:1px solid var(--line,#e5e2d8);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .bp-prompt{background:#0A1D36;color:#fff;border-radius:16px;padding:16px 20px;font-size:1.12rem;line-height:1.9}
@@ -8431,6 +8437,7 @@ html[data-theme="dark"] .ig-days{background:var(--stone)}
 .links-help{margin:0 0 12px;font-weight:600}
 .links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .links-grid button{font:600 clamp(.78rem,3cqw,1rem)/1.55 Qomra,sans-serif;min-height:82px;padding:6px 4px;border:2px solid transparent;border-radius:12px;background:#fffcf4;color:#103346;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 4px #b9a170;transition:transform .12s,background .12s}
+.links-grid button.long{font-size:clamp(.66rem,2.5cqw,1rem);padding-inline:1px}
 .links-grid button[aria-pressed=true]{background:#f3d58f;border-color:#fff;transform:translateY(3px);box-shadow:0 1px #8d6b2b}
 .links-grid.shake{animation:links-shake .4s}
 @keyframes links-shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
@@ -11738,12 +11745,13 @@ note=best===3?T("قريب جدًّا: ثلاث منها مترابطة.","So clo
 return false}for(const ids of history){if(lives&&found.length<4)play(ids)}root.innerHTML=hud(title)+`<div class="arc-qbox senior-round links-round"></div>`
 bindHud()
 const box=root.querySelector(".links-round")
-const group=(g,missed)=>`<li class="links-g g${g}${missed?" missed":""}"><b dir="auto">${esc(groups[g].name)}</b><span dir="auto">${groups[g].items.map(esc).join(" · ")}</span></li>`
+const dirOf=t=>/[A-Za-z]/.test(t)?"ltr":"auto"
+const group=(g,missed)=>`<li class="links-g g${g}${missed?" missed":""}"><b dir="auto">${esc(groups[g].name)}</b><span>${groups[g].items.map(t=>`<bdi dir="${dirOf(t)}">${esc(t)}</bdi>`).join(" · ")}</span></li>`
 function end(){const missed=groups.map((g,i)=>found.includes(i)?null:{prompt:g.name,solution:g.items.join(" · "),lid:g.lid}).filter(Boolean)
 finish("links",found.length,4,{title,missed,sub:T("الأخطاء","Mistakes")+" · "+(LIVES-lives)+" / "+LIVES})}function draw(){const over=!lives||found.length===4
 const rest=groups.map((_,i)=>i).filter(i=>!found.includes(i))
 box.innerHTML=`<p class="links-help">${T("اختر أربع بطاقات تجمعها رابطة واحدة.","Pick four cards that share one link.")}</p>\n          <ul class="links-done">${found.map(g=>group(g)).join("")}${over?rest.map(g=>group(g,true)).join(""):""}</ul>\n          ${over?"":`<div class="links-grid${shake?" shake":""}">${tiles.map(c=>{const i=cards.indexOf(c)
-return`<button type="button" data-card="${i}" dir="auto" aria-pressed="${picked.has(i)}">${esc(c.t)}</button>`}).join("")}</div>`}\n          <div class="links-lives">${T("الأخطاء المتاحة","Mistakes left")} · ${lives}<span aria-hidden="true">${Array.from({length:LIVES},(_,i)=>`<i class="${i<lives?"on":""}"></i>`).join("")}</span></div>\n          <div class="arc-fb" aria-live="polite">${over?found.length===4?T("كشفت الروابط كلّها!","You found every link!"):T("انتهت المحاولات — هذه هي الروابط.","Out of tries — here are the links."):note}</div>\n          ${over?"":`<div class="links-acts"><button type="button" data-mix>${T("اخلط","Shuffle")}</button><button type="button" data-clear ${picked.size?"":"disabled"}>${T("امسح","Clear")}</button><button type="button" class="links-go" data-check ${picked.size===4?"":"disabled"}>${T("تحقّق","Check")}</button></div>`}`
+return`<button type="button" data-card="${i}" dir="${dirOf(c.t)}"${/[A-Za-z]{10}/.test(c.t)?' class="long"':""} aria-pressed="${picked.has(i)}">${esc(c.t).replace(/([A-Za-z]{9,})(ship|tion|ment|ness)\b/g,"$1&shy;$2")}</button>`}).join("")}</div>`}\n          <div class="links-lives">${T("الأخطاء المتاحة","Mistakes left")} · ${lives}<span aria-hidden="true">${Array.from({length:LIVES},(_,i)=>`<i class="${i<lives?"on":""}"></i>`).join("")}</span></div>\n          <div class="arc-fb" aria-live="polite">${over?found.length===4?T("كشفت الروابط كلّها!","You found every link!"):T("انتهت المحاولات — هذه هي الروابط.","Out of tries — here are the links."):note}</div>\n          ${over?"":`<div class="links-acts"><button type="button" data-mix>${T("اخلط","Shuffle")}</button><button type="button" data-clear ${picked.size?"":"disabled"}>${T("امسح","Clear")}</button><button type="button" class="links-go" data-check ${picked.size===4?"":"disabled"}>${T("تحقّق","Check")}</button></div>`}`
 shake=false
 if(over){nextBtn(box,T("النتيجة","Results"),end)
 return}box.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>{const i=+b.dataset.card
@@ -13312,9 +13320,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=df1d710ea9f1";
+    var s=document.createElement("script");s.src="app-more.js?v=3d33bdb65e0f";
     s.onload=function(){
-      if(window.__moreBuild==="df1d710ea9f1")return ok();
+      if(window.__moreBuild==="3d33bdb65e0f")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16011,7 +16019,8 @@ LANG="en"
 applyLangChrome()}}catch(e2){}toast(LANG==="en"?"Welcome":"أهلًا بك")
 let first=null
 try{first=localStorage.getItem("hiraa.firstLesson")
-if(first)localStorage.removeItem("hiraa.firstLesson")}catch(e2){}location.hash=isSuper()?"#/admin":first?first:isStaff()?"#/teacher":"#/my"}};const UR_CSS=`.ur-sheet{color:#142033;line-height:1.6}.ur-head{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #0F7A55;padding-bottom:8px;margin-bottom:10px}\n    .ur-head h1{margin:0;color:#0F7A55;font-size:20pt}.ur-head h2{margin:2px 0 0;font-size:13pt;font-family:Amiri,serif}.ur-meta{font-size:10pt;text-align:end;color:#444}\n    .ur-sheet h3{background:#EAEFF6;color:#102A4C;padding:4px 10px;border-radius:8px;font-size:12pt;margin:14px 0 6px}\n    .ur-t{width:100%;border-collapse:collapse;font-size:10pt}.ur-t th,.ur-t td{border:1px solid #B8DCCF;padding:5px 8px;vertical-align:top;text-align:start}.ur-t th{background:#F4FAF7;width:32%}\n    .ur-t.sc th:not(:first-child),.ur-t.sc td:not(:first-child){width:34px;text-align:center}.ur-t.sc thead th:first-child{width:auto}\n    .ur-ev{border:1px solid #E8D9A8;background:#FFFBEF;border-radius:10px;padding:6px 12px;margin:6px 0}.ur-ev .ar{font-family:Amiri,serif;font-size:13pt;margin:0}.ur-ev .tr{margin:2px 0;font-size:10pt}.ur-ev small{color:#0A6B72}\n    .ur-ol{margin:4px 0;padding-inline-start:22px;font-size:10.5pt}.ur-ol li{margin:4px 0}.ur-box{color:#0F7A55;font-weight:700}.ur-line{display:inline-block;min-width:200px;border-bottom:1px dotted #777;color:#0F7A55;font-weight:700}\n    .ur-write{border-bottom:1px dotted #999;height:22px;margin-top:4px}.ur-key{color:#B42318;font-weight:700}`
+if(first)localStorage.removeItem("hiraa.firstLesson")}catch(e2){}location.hash=isSuper()?"#/admin":first?first:isStaff()?"#/teacher":"#/my"}};;
+const UR_CSS=`.ur-sheet{color:#142033;line-height:1.6}.ur-head{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #0F7A55;padding-bottom:8px;margin-bottom:10px}\n    .ur-head h1{margin:0;color:#0F7A55;font-size:20pt}.ur-head h2{margin:2px 0 0;font-size:13pt;font-family:Amiri,serif}.ur-meta{font-size:10pt;text-align:end;color:#444}\n    .ur-sheet h3{background:#EAEFF6;color:#102A4C;padding:4px 10px;border-radius:8px;font-size:12pt;margin:14px 0 6px}\n    .ur-t{width:100%;border-collapse:collapse;font-size:10pt}.ur-t th,.ur-t td{border:1px solid #B8DCCF;padding:5px 8px;vertical-align:top;text-align:start}.ur-t th{background:#F4FAF7;width:32%}\n    .ur-t.sc th:not(:first-child),.ur-t.sc td:not(:first-child){width:34px;text-align:center}.ur-t.sc thead th:first-child{width:auto}\n    .ur-ev{border:1px solid #E8D9A8;background:#FFFBEF;border-radius:10px;padding:6px 12px;margin:6px 0}.ur-ev .ar{font-family:Amiri,serif;font-size:13pt;margin:0}.ur-ev .tr{margin:2px 0;font-size:10pt}.ur-ev small{color:#0A6B72}\n    .ur-ol{margin:4px 0;padding-inline-start:22px;font-size:10.5pt}.ur-ol li{margin:4px 0}.ur-box{color:#0F7A55;font-weight:700}.ur-line{display:inline-block;min-width:200px;border-bottom:1px dotted #777;color:#0F7A55;font-weight:700}\n    .ur-write{border-bottom:1px dotted #999;height:22px;margin-top:4px}.ur-key{color:#B42318;font-weight:700}\n    .hk{max-width:820px;margin-inline:auto}.hk-h{font-size:1.3rem;margin:22px 0 10px}.hk-map{display:grid;gap:8px}\n    .hk-row{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}\n    .hk-row .n{flex:0 0 56px;text-align:center;font-weight:700;color:#0F7A55}.hk-row .tx{flex:1;display:grid;gap:2px}.hk-row small{color:var(--muted);line-height:1.6}\n    .hk-row .dn{flex:0 0 30px;height:30px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-weight:700}.hk-row .dn.on{background:#0F7A55;border-color:#0F7A55;color:#fff}\n    .hk-n{font-size:.88rem;color:var(--muted);margin:10px 0}.hk-ax{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 14px;scroll-margin-top:90px}\n    .hk-ax h3{margin:0 0 6px;font-size:1.15rem}.hk-ax h3 span{background:#0F7A55;color:#fff;border-radius:6px;padding:1px 10px;margin-inline-end:9px;font-size:.95rem}.hk-ax ul{margin:0;padding-inline-start:22px;line-height:2}\n    .hk-try{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}.hk-try p{margin:4px 0 8px;font-weight:700}.hk-op{display:flex;flex-wrap:wrap;gap:8px}\n    .hk-op button{min-height:46px;padding:8px 18px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#142033;font:inherit;cursor:pointer}.hk-op button.ok{border-color:#0F7A55;background:#E6F5EE}.hk-op button.no{border-color:#B42318;background:#FDECEA}\n    .hk-try .hk-fb{min-height:1.6em;margin:8px 0 0}.hk-fb.ok{color:#0F7A55}.hk-fb.no{color:#B42318}`
 ;;;;;;
 const KH_VOICE=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15])
 let khAudio=null
