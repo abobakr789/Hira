@@ -971,6 +971,13 @@ tr.is-finalist td { background: var(--hira-soft); }
 .hw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; } .hw-tabs .chip[aria-current="true"] { background: var(--hira); color: var(--on-hira); border-color: var(--hira); }
 .hw-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .hw-head h2 { margin: 0; } .hw-ratio { color: var(--hira-deep); }
 .hw-matrix td.cell-ok { color: #1B6B3A; font-weight: 800; } .hw-ans { font-weight: 400; font-size: .85rem; color: var(--ink); max-width: 260px; margin-top: 4px; }
+.fam-link .fam-code { display: flex; flex-wrap: wrap; gap: 8px; } .fam-link .fam-code input { flex: 1 1 200px; min-width: 0; width: auto; max-width: 100%; box-sizing: border-box; }
+.hw-again { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--hira); color: var(--on-hira); }
+.hw-pct { font-weight: 400; font-size: .85rem; color: var(--ink); white-space: nowrap; }
+.hw-ag-note { margin: 0 0 6px; color: var(--muted); } .hw-ag-rule { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; } .hw-ag-rule select { font: inherit; padding: 5px 8px; border: 1.5px solid var(--line); border-radius: var(--radius-s); background: var(--paper); color: var(--ink); }
+.hw-ag-list { max-height: 264px; overflow: auto; border: 1.5px solid var(--line); border-radius: var(--radius-s); } .hw-ag-list label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 44px; box-sizing: border-box; border-bottom: 1px solid var(--line); cursor: pointer; } .hw-ag-list label:last-child { border-bottom: 0; }
+.hw-ag-list span { flex: 1; min-width: 0; } .hw-ag-list small { color: var(--muted); text-align: end; } .hw-ag-list .hit span { font-weight: 700; }
+@media (max-width: 560px) { .hw-ag-list label { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; } .hw-ag-list input { grid-row: 1 / 3; } .hw-ag-list small { grid-column: 2; text-align: start; } }
 .hw-grade { display: flex; gap: 4px; align-items: center; } .hw-grade .hw-note { max-width: 160px; padding: 4px 8px; }
 .star { font-size: 1.3rem; background: none; border: 0; color: var(--line); cursor: pointer; padding: 0 1px; } .star.on { color: var(--dawn); }
 @media (max-width: 700px) { .my-stats { grid-template-columns: repeat(2, 1fr); } }
@@ -13320,9 +13327,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=3d33bdb65e0f";
+    var s=document.createElement("script");s.src="app-more.js?v=5484d973a229";
     s.onload=function(){
-      if(window.__moreBuild==="3d33bdb65e0f")return ok();
+      if(window.__moreBuild==="5484d973a229")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19376,6 +19383,7 @@ addEventListener("hashchange",()=>setTimeout(rvFlush,1500))
 const hwInstr=t=>String(t||"").split("\n").filter(x=>!x.startsWith("السؤال: ")&&!x.startsWith("IGCSE: ")&&!x.startsWith("MOCK: ")&&!x.startsWith("HIDE: ")&&!x.startsWith("LIVE: ")&&!x.startsWith("REMOTE: ")).join(" ")
 ;
 ;;;
+;const HW_AGAIN_ERR={not_allowed:"لا تملك صلاحية هذا الفصل.",no_students:"اختر طالبًا واحدًا على الأقل.",not_in_class:"أحد الطلاب لم يعد في هذا الفصل. حدّث الصفحة.",no_tasks:"اختر مهمة واحدة على الأقل.",bad_due:"اختر موعدًا من اليوم إلى 60 يومًا.",bad_note:"ابدأ الرسالة بكلمة أخرى.",already_open:"لدى أحد هؤلاء الطلاب إعادة مفتوحة لهذا الواجب. انتظر موعدها أو احذفها."}
 ;;const SUBJ_NAMES={1:["التربية الإسلامية","Islamic Education"],2:["اللغة العربية","Arabic"],3:["الدراسات الاجتماعية","Social Studies"]}
 const LIVE_SUBJECTS=[1]
 const PRICES={school:{core:[50,85,110],full:[80,115,140],benchmark:[40,40,40],min:3e3,vol:[[1e3,.15],[500,.1]]},student:{monthly:[15,25,29],annual:[99,159,199]},family:{annual:[179,279,349]},teacher:{monthly:[29,39,45],annual:[249,329,399]},department:{annual:[1500,2500,3200]}}

@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3d33bdb65e0f"
+window.__moreBuild="5484d973a229"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -9616,7 +9616,7 @@ const girl=p.gender==="F"||p.gender==="f"
 const ORDER=["islamic","arabic","social","sanaa"]
 const C=cls.slice().sort((a,b)=>ORDER.indexOf(SUBJECT_BY_ID[a.subject_id])-ORDER.indexOf(SUBJECT_BY_ID[b.subject_id]))
 const today=C.map(c=>todayBy[c.id]&&Object.assign({},todayBy[c.id],{c})).filter(Boolean).sort((a,b)=>(a.seen?1:0)-(b.seen?1:0))[0]
-const[st0,asg0,rv]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}).then(r=>r.data).catch(()=>null),C.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id").in("class_id",C.map(c=>c.id)).order("due_at",{ascending:true}).then(r=>r.data||[]).catch(()=>[]):Promise.resolve([]),rvCounts().catch(()=>null),hookIxP])
+const[st0,asg0,rv]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}).then(r=>r.data).catch(()=>null),C.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, targeted").in("class_id",C.map(c=>c.id)).order("due_at",{ascending:true}).then(r=>r.data||[]).catch(()=>[]):Promise.resolve([]),rvCounts().catch(()=>null),hookIxP])
 const st=st0||{total:0,streak:0}
 const prog=asg0.length?await hwProgress(asg0,[me]).catch(()=>({})):{}
 const hw=asg0.filter(a=>!(prog[a.id+"|"+me]||{}).done).slice(0,3)
@@ -9626,7 +9626,7 @@ const hook=today&&HOOK_IX[today.code]?"art/hook/"+HOOK_IX[today.code]:today?`art
 const lit=Math.min(+st.streak||0,5)
 const lamps=Array.from({length:5},(_,i)=>`<li>${KH_LAMP(i<lit)}</li>`).join("")
 const task=(href,title,sub,cls2)=>`<a class="kh-task ${cls2||""}" href="${href}"><b>${title}</b><small>${sub}</small><span aria-hidden="true">←</span></a>`
-const tasks=[...hw.map(a=>task("#/homework",esc(a.title_ar||"واجب"),"واجب · "+esc(dueTxt(a.due_at)))),...tests.map(t=>task("#/test/"+t.id,esc(tTitle(t)),"اختبار مفتوح الآن","hot"))]
+const tasks=[...hw.map(a=>task("#/homework",esc(a.title_ar||"واجب"),(a.targeted?"فرصة ثانية · ":"واجب · ")+esc(dueTxt(a.due_at)))),...tests.map(t=>task("#/test/"+t.id,esc(tTitle(t)),"اختبار مفتوح الآن","hot"))]
 const isl=C.find(c=>SUBJECT_BY_ID[c.subject_id]==="islamic")||C[0]
 const nav=`<nav class="kh-nav" aria-label="قائمة الصغار">\n        <a href="#/my" aria-current="page"><img src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" loading="lazy" style="object-fit:contain;background:#E8F6F6"><b>صفحتي</b>${khSay(1,"استمع: صفحتي")}</a>\n        ${isl?`<a href="#/year/${isl.year_group}?subject=${SUBJECT_BY_ID[isl.subject_id]}&track=${isl.track}"><img src="art/subjects/${SUBJECT_BY_ID[isl.subject_id]}.webp" alt="" loading="lazy"><b>دروسي</b>${khSay(2,"استمع: دروسي")}</a>`:""}\n        <a href="#/maktaba"><span aria-hidden="true">📚</span><b>المكتبة</b>${khSay(3,"استمع: المكتبة")}</a>\n        <a href="#/achievements"><span aria-hidden="true">${KH_LAMP(true)}</span><b>إنجازاتي</b>${khSay(4,"استمع: إنجازاتي")}</a></nav>`
 h(`<section class="kh"><div class="wrap">${nav}\n      <div class="kh-hi"><h1>أهلًا يا ${first}</h1>\n        <a class="kh-pts" href="#/achievements" title="نقاطك في «إنجازاتي»">${KH_LAMP(true)}<b>${+st.total||0}</b> نقطة</a>\n        <ol class="kh-week" aria-label="أيامي المتتالية: ${+st.streak||0}">${lamps}</ol></div>\n      <div class="kh-top">\n        ${today?`<a class="kh-lesson" href="#/lesson/${esc(today.code)}">\n          <img src="${hook}" alt="" loading="lazy">\n          <div><span class="kh-tag">درس اليوم · ${subjName(today.c)}${khSay(5,"استمع: درس اليوم")}</span>\n            <h2>${esc(today.title_ar)}</h2>\n            <div class="kh-steps-row"><ol class="kh-steps" aria-label="خطوات الدرس"><li>أتعلّم</li><li>أتدرّب</li><li>أتحقّق</li></ol>${khSay(7,"استمع: خطوات الدرس")}</div>\n            <span class="kh-go">${today.seen?"أكمل درسي":"ابدأ الدرس"} <span aria-hidden="true">←</span></span></div></a>`:`<div class="kh-lesson kh-wait"><div><span class="kh-tag">درس اليوم</span><h2>لم يفتحه معلمك بعد ${khSay(6,"استمع")}</h2>\n            <p>يفتحه معلمك في الحصة. إلى ذلك الحين:</p><a class="kh-go" href="#/review">وِرد المراجعة ←</a></div></div>`}\n        <section class="kh-tasks" aria-label="مهامي"><h2>مهامي ${khSay(8,"استمع: مهامي")}</h2>\n          ${tasks.length?tasks.join(""):`<p class="kh-none">لا مهام اليوم. ما شاء الله! ${khSay(9,"استمع")}</p>`}\n          <img class="kh-buddy" src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt="" aria-hidden="true"></section>\n      </div>\n      <div id="khLamp"></div>\n      <h2 class="kh-h">موادي ${khSay(10,"استمع: موادي")}</h2>\n      <div class="kh-subj">${C.map(c=>{const k=SUBJECT_BY_ID[c.subject_id]
@@ -12671,12 +12671,14 @@ box.querySelector("[data-wcopy]").onclick=()=>{navigator.clipboard&&navigator.cl
 toast(en?"Copied":"نُسخ الملخص")}}for(const box of[...main.querySelectorAll("[data-kid-hw]")]){const kid=box.dataset.kidHw
 const{data:kc}=await sb.from("class_students").select("class_id").eq("student_id",kid)
 if(!(kc||[]).length)continue
-const{data:A}=await sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, teacher_id").in("class_id",kc.map(x=>x.class_id)).order("created_at",{ascending:false}).limit(5)
-if(!(A||[]).length)continue
-const pr=await hwProgress(A,[kid])
+const{data:A0}=await sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, teacher_id, targeted").in("class_id",kc.map(x=>x.class_id)).order("created_at",{ascending:false}).limit(12)
+if(!(A0||[]).length)continue
+const pr=await hwProgress(A0,[kid])
+const A=A0.filter(a=>pr[a.id+"|"+kid]).slice(0,5)
+if(!A.length)continue
 box.innerHTML=`<h3>${en?"Homework":"الواجبات"}</h3><ul class="kid-hw-list">${A.map(a=>{const p=pr[a.id+"|"+kid]||{}
 const late=a.due_at&&new Date(a.due_at)<new Date&&!p.done
-return`<li class="${p.done?"ok":late?"late":""}">${p.done?"✓":late?"!":"○"} ${esc(a.title_ar)} <small class="muted">${p.done?en?"done":"أنجزه":esc(dueTxt(a.due_at))} · ${p.n||0}/${p.tot||0}</small>${p.sub&&p.sub.grade!=null?` <span class="hw-fb">${"★".repeat(Number(p.sub.grade))}</span>`:""}${p.sub&&p.sub.feedback_ar?` <small>«${esc(p.sub.feedback_ar)}» ${tSig(a.teacher_id)}</small>`:""}</li>`}).join("")}</ul>`}for(const box of[...main.querySelectorAll("[data-kid-acc]")]){const kid=box.dataset.kidAcc,g=Number(box.dataset.kg)
+return`<li class="${p.done?"ok":late?"late":""}">${p.done?"✓":late?"!":"○"} ${a.targeted?`<span class="hw-again">${en?"Second chance":"فرصة ثانية"}</span> `:""}${esc(a.title_ar)} <small class="muted">${p.done?en?"done":"أنجزه":esc(dueTxt(a.due_at))} · ${p.n||0}/${p.tot||0}</small>${p.sub&&p.sub.grade!=null?` <span class="hw-fb">${"★".repeat(Number(p.sub.grade))}</span>`:""}${p.sub&&p.sub.feedback_ar?` <small>«${esc(p.sub.feedback_ar)}» ${tSig(a.teacher_id)}</small>`:""}</li>`}).join("")}</ul>`}for(const box of[...main.querySelectorAll("[data-kid-acc]")]){const kid=box.dataset.kidAcc,g=Number(box.dataset.kg)
 const[{data:gr},{data:rq}]=await Promise.all([sb.from("access_grants").select("year_group").eq("user_id",kid),sb.from("access_requests").select("id").eq("user_id",kid).eq("status","pending")])
 const has=(gr||[]).some(x=>x.year_group==null||x.year_group===g)
 box.innerHTML=has?`<span class="lv mastered">✓ ${en?"Grade content open":"محتوى الصف مفتوح"}</span>`:(rq||[]).length?`<span class="lv developing">⏳ ${en?"Awaiting approval":"بانتظار موافقة الإدارة"}</span>`:`<button class="btn btn-dawn btn-small" data-req-access="${g}" data-for="${kid}">${en?"Request access":"طلب فتح محتوى الصف"}</button>`}let kg=null,ktr=en?"non_native":"native"
@@ -17999,7 +18001,7 @@ return m?`<p class="hw-live"><a class="btn btn-dawn btn-small" href="${esc(m[1])
 async function hwProgress(assignments,studentIds){if(!assignments.length||!studentIds.length)return{}
 const lids=[...new Set(assignments.map(a=>a.lesson_id).filter(Boolean))]
 const since=assignments.reduce((m,a)=>a.created_at<m?a.created_at:m,assignments[0].created_at)
-const[{data:views},{data:tickets},{data:recs},{data:plays},{data:subs}]=await Promise.all([lids.length?sb.from("lesson_views").select("student_id, lesson_id, last_seen").in("lesson_id",lids).in("student_id",studentIds):{data:[]},lids.length?sb.from("assessments").select("id, lesson_id, attempts(student_id, submitted_at)").eq("kind","lesson_quiz").in("lesson_id",lids):{data:[]},lids.length?sb.from("recitations").select("student_id, lesson_id, created_at").in("lesson_id",lids).in("student_id",studentIds).gte("created_at",since):{data:[]},lids.length?sb.from("game_plays").select("user_id, lesson_id, played_at").in("lesson_id",lids).in("user_id",studentIds).gte("played_at",since):{data:[]},sb.from("submissions").select("id, assignment_id, student_id, status, content, grade, feedback_ar, submitted_at").in("assignment_id",assignments.map(a=>a.id)).in("student_id",studentIds)])
+const[{data:views},{data:tickets},{data:recs},{data:plays},{data:subs}]=await Promise.all([lids.length?sb.from("lesson_views").select("student_id, lesson_id, last_seen").in("lesson_id",lids).in("student_id",studentIds):{data:[]},lids.length?sb.from("assessments").select("id, lesson_id, attempts(student_id, submitted_at, score, max_score)").eq("kind","lesson_quiz").in("lesson_id",lids):{data:[]},lids.length?sb.from("recitations").select("student_id, lesson_id, created_at").in("lesson_id",lids).in("student_id",studentIds).gte("created_at",since):{data:[]},lids.length?sb.from("game_plays").select("user_id, lesson_id, played_at").in("lesson_id",lids).in("user_id",studentIds).gte("played_at",since):{data:[]},sb.from("submissions").select("id, assignment_id, student_id, status, content, grade, feedback_ar, submitted_at").in("assignment_id",assignments.map(a=>a.id)).in("student_id",studentIds)])
 const mIds=assignments.filter(a=>(a.tasks||[]).includes("mrec")).map(a=>a.id)
 const{data:mrecs}=mIds.length?await sb.from("recitations").select("student_id, assignment_id").in("assignment_id",mIds).in("student_id",studentIds):{data:[]}
 const{data:rdg}=lids.length&&assignments.some(a=>(a.tasks||[]).some(k=>k==="reading"||k==="rexpr"))?await sb.from("lesson_reading").select("student_id, lesson_id, quiz_at, expr_at").in("lesson_id",lids).in("student_id",studentIds):{data:[]}
@@ -18009,8 +18011,13 @@ const igA=assignments.filter(a=>(a.tasks||[]).includes("igpaper")),amA=assignmen
 const[{data:igAtt},{data:amAtt}]=await Promise.all([igA.length?sb.from("igcse_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]},amA.length?sb.from("ar_mock_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]}])
 const wgA=assignments.filter(a=>(a.tasks||[]).some(k=>k==="work"||k==="group"))
 const{data:tsn}=wgA.length?await sb.from("lesson_tabs_seen").select("student_id, lesson_id, tabs, updated_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds):{data:[]}
+const tgA=assignments.filter(a=>a.targeted)
+const{data:tgR}=tgA.length?await sb.from("assignment_targets").select("assignment_id, student_id").in("assignment_id",tgA.map(a=>a.id)).in("student_id",studentIds):{data:[]}
+const bestPct=(a,s,ok)=>{const v=(tickets||[]).filter(x=>x.lesson_id===a.lesson_id).flatMap(x=>x.attempts||[]).filter(y=>y.student_id===s&&y.submitted_at&&Number(y.max_score)>0&&ok(y.submitted_at)).map(y=>Math.round(100*Math.min(1,Number(y.score||0)/Number(y.max_score))))
+return v.length?Math.max(...v):null}
 const out={}
-assignments.forEach(a=>{studentIds.forEach(s=>{const t={}
+assignments.forEach(a=>{studentIds.forEach(s=>{if(a.targeted&&!(tgR||[]).some(x=>x.assignment_id===a.id&&x.student_id===s))return
+const t={}
 const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="work"||k==="group")t[k]=(tsn||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&(r.tabs||[]).includes(k)&&after(r.updated_at))});(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
 if(k==="ticket")t[k]=(tickets||[]).some(x=>x.lesson_id===a.lesson_id&&(x.attempts||[]).some(y=>y.student_id===s&&after(y.submitted_at)))
 if(k==="recite")t[k]=(recs||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.created_at))
@@ -18024,7 +18031,8 @@ if(k==="book")t[k]=(bkR||[]).some(x=>x.student_id===s&&x.lesson_id===a.lesson_id
 if(k==="mrec")t[k]=(mrecs||[]).some(x=>x.student_id===s&&x.assignment_id===a.id)})
 const sub=(subs||[]).find(x=>x.assignment_id===a.id&&x.student_id===s)||null
 const n=Object.values(t).filter(Boolean).length,tot=(a.tasks||[]).length
-out[a.id+"|"+s]={t,done:tot>0&&n===tot,n,tot,sub}})})
+const tk=(a.tasks||[]).includes("ticket")
+out[a.id+"|"+s]={t,done:tot>0&&n===tot,n,tot,sub,pct:tk?bestPct(a,s,d=>d>=a.created_at):null,was:tk&&a.targeted?bestPct(a,s,d=>d<a.created_at):null}})})
 return out}async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading,more){more=more||{}
 const me=state.session.user.id
 const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name")
@@ -18068,7 +18076,7 @@ const box=document.createElement("div")
 box.id="myExtras"
 host.prepend(box)
 const me=state.session.user.id,en=LANG==="en"
-const[{data:stats},{data:asg}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),cls.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}])
+const[{data:stats},{data:asg}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),cls.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, targeted, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}])
 const A=asg||[]
 const prog=await hwProgress(A,[me])
 const open=A.filter(a=>!(prog[a.id+"|"+me]||{}).done)
@@ -18076,7 +18084,7 @@ const st=stats||{total:0,streak:0,lessons:0}
 box.innerHTML=`<div class="my-stats"><div><b>${st.total}</b><span>${en?"points":"نقطة"}</span></div><div><b>🔥 ${st.streak}</b><span>${en?"day streak":"أيام متتالية"}</span></div><div><b>${st.lessons}</b><span>${en?"lessons played":"دروس لعبتها"}</span></div>\n        <div><b>${A.length-open.length}/${A.length}</b><span>${en?"homework done":"واجبات أنجزتها"}</span></div></div>\n      ${A.length?`<h2>${en?"My homework":"واجباتي"}${open.length?` <span class="badge-n">${open.length}</span>`:""}</h2><div class="hw-list">${A.map(a=>{const p=prog[a.id+"|"+me]||{t:{},done:false}
 const late=a.due_at&&new Date(a.due_at)<new Date&&!p.done
 const q=(a.instructions_ar||"").split("\n").find(x=>x.startsWith("السؤال: "))
-return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${hwInstr(a.instructions_ar)?`<p class="muted">${esc(hwInstr(a.instructions_ar))}</p>`:""}${p.done?"":hwLive(a.instructions_ar,en)}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="armock"&&hwIgPaper(a)?`<a href="#/ar-mock/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="igpaper"&&hwIgPaper(a)?`<a href="#/igcse-paper/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}${k==="work"||k==="group"?"?tab="+k:k==="book"?"?tab=reader":""}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}${p.sub.feedback_ar?tSig(a.teacher_id):""}</p>`:""}</div>`}).join("")}</div>`:""}`
+return`<div class="hw-card ${p.done?"done":late?"late":""}" data-a="${a.id}"><div class="hw-h"><strong>${a.targeted?`<span class="hw-again">${en?"Second chance":"فرصة ثانية"}</span> `:""}${esc(en&&a.lessons&&a.lessons.title_en?a.lessons.title_en:a.title_ar)}</strong>\n          <span class="hw-due">${p.done?en?"✓ Done":"✓ أنجزته":esc(dueTxt(a.due_at))}</span></div>\n          ${hwInstr(a.instructions_ar)?`<p class="muted">${esc(hwInstr(a.instructions_ar))}</p>`:""}${p.done?"":hwLive(a.instructions_ar,en)}\n          <ul class="hw-tasks-st">${(a.tasks||[]).map(k=>`<li class="${p.t[k]?"ok":""}">${p.t[k]?"✓":"○"} ${k==="armock"&&hwIgPaper(a)?`<a href="#/ar-mock/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="igpaper"&&hwIgPaper(a)?`<a href="#/igcse-paper/${esc(hwIgPaper(a))}">📝 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="mrec"?`<a href="#/mushaf?hw=${a.id}">📗 ${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`:k==="written"||!a.lessons?esc(CT(HW_TASKS[k][0],HW_TASKS[k][1])):`<a href="#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${esc(a.lessons.code)}${k==="work"||k==="group"?"?tab="+k:k==="book"?"?tab=reader":""}">${esc(CT(HW_TASKS[k][0],HW_TASKS[k][1]))}</a>`}</li>`).join("")}</ul>\n          ${(a.tasks||[]).includes("written")?`<div class="hw-write">${q?`<p><b>${esc(q.replace("السؤال: ",""))}</b></p>`:""}<textarea rows="2" data-wa="${a.id}" placeholder="${en?"Your answer":"إجابتك"}">${esc(p.sub&&p.sub.content||"")}</textarea>\n            <button class="btn btn-ghost btn-small" data-ws="${a.id}" ${p.sub&&p.sub.grade!=null?"disabled":""}>${p.sub&&p.sub.content?en?"Update":"تحديث الإجابة":en?"Send":"أرسل الإجابة"}</button></div>`:""}\n          ${p.sub&&(p.sub.feedback_ar||p.sub.grade!=null)?`<p class="hw-fb">${p.sub.grade!=null?"★".repeat(Number(p.sub.grade))+" ":""}${esc(p.sub.feedback_ar||"")}${p.sub.feedback_ar?tSig(a.teacher_id):""}</p>`:""}</div>`}).join("")}</div>`:""}`
 box.querySelectorAll("[data-ws]").forEach(b=>b.onclick=async()=>{const aid=b.dataset.ws,txt=box.querySelector(`[data-wa="${aid}"]`).value.trim()
 if(txt.length<2){toast(en?"Write your answer":"اكتب إجابتك")
 return}const ex=(await sb.from("submissions").select("id").eq("assignment_id",aid).eq("student_id",me).maybeSingle()).data
@@ -18084,21 +18092,80 @@ const r=ex?await sb.from("submissions").update({content:txt,submitted_at:(new Da
 if(r.error)toast((en?"Could not send: ":"تعذّر الإرسال: ")+r.error.message)
 else{toast(en?"Sent":"أُرسلت إجابتك")
 myExtras(cls)
-box.remove()}})}async function pageHomework(params){const h=navH()
+box.remove()}})}function hwAgainDlg(a,roster,prog,clsId){const P=s=>prog[a.id+"|"+s]||{t:{}},hasT=(a.tasks||[]).includes("ticket"),open=a.due_at&&new Date(a.due_at)>new Date
+const cnt=n=>n===0?"لم تختر أحدًا":n===1?"طالب واحد":n===2?"طالبان":n<11?`${n} طلاب`:`${n} طالبًا`
+let und=!open,lim=hasT?NEARLY:0
+const why=s=>{const p=P(s),miss=(a.tasks||[]).filter(k=>!p.t[k])
+return{und:miss.length>0,low:p.pct!=null&&p.pct<lim,pct:p.pct,none:miss.length===(a.tasks||[]).length,n:(a.tasks||[]).length-miss.length}}
+const hit=s=>{const w=why(s)
+return und&&w.und||w.low}
+let pick=new Set
+const day=n=>{const d=new Date(Date.now()+n*864e5)
+return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+let d=document.getElementById("hwAgDlg")
+if(!d){d=document.createElement("dialog")
+d.id="hwAgDlg"
+d.className="wide-dlg"
+d.setAttribute("aria-labelledby","hwAgT")
+document.body.appendChild(d)}d.innerHTML=`<h2 id="hwAgT" style="font-size:1.25rem">فرصة ثانية: ${esc(a.title_ar)}</h2>\n      ${open?'<p class="hw-ag-note">موعد الواجب لم ينتهِ بعد، فلم نختر من لم يكمله.</p>':""}\n      <p class="pref-label">لمن يُعاد؟</p>\n      <div class="hw-ag-rule"><label class="check"><input type="checkbox" id="agU" ${und?"checked":""}> من لم يكمل الواجب</label>\n        ${hasT?`<label class="check">بطاقة الخروج <select id="agL" aria-label="حدّ بطاقة الخروج"><option value="0">لا تنظر إليها</option><option value="${NEARLY}" selected>أقل من ${NEARLY}%</option><option value="${MASTERED}">أقل من ${MASTERED}%</option></select></label>`:""}</div>\n      <div class="hw-ag-list" id="agList"></div>\n      <p class="pref-label">المطلوب منهم</p><div class="hw-tasks">${(a.tasks||[]).map(k=>`<label class="check"><input type="checkbox" data-agt="${k}" checked> ${HW_TASKS[k][0]}</label>`).join("")}</div>\n      <div class="admin-filters"><div class="field"><label for="agD">آخر موعد للتسليم</label><input type="date" id="agD" min="${day(0)}" max="${day(60)}" value="${day(2)}"></div></div>\n      <div class="field"><label for="agN">رسالة للطلاب (اختياري)</label><input id="agN" maxlength="300" placeholder="مثال: راجع الشرائح أولًا، ثم أعد بطاقة الخروج."></div>\n      <p class="muted" style="font-size:.85rem">يراه المختارون وأولياء أمورهم فقط، ولا يعرف أحد منهم من شاركه الإعادة.</p>\n      <p class="form-error" id="agE" role="alert"></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="agGo"></button><button class="btn btn-ghost" id="agX">إلغاء</button></div>`
+const go=d.querySelector("#agGo"),err=d.querySelector("#agE")
+const lbl=()=>{go.textContent=pick.size?`أرسل إلى ${cnt(pick.size).replace("طالبان","طالبين")}`:"اختر الطلاب"
+go.disabled=!pick.size}
+const draw=()=>{const R=roster.map(r=>({...r,w:why(r.id),h:hit(r.id)})).sort((x,y)=>y.h-x.h)
+d.querySelector("#agList").innerHTML=R.map(r=>`<label class="${r.h?"hit":""}"><input type="checkbox" data-ags="${r.id}" ${pick.has(r.id)?"checked":""}><span>${esc(r.name)}</span><small>${[r.w.none?"لم يبدأ":r.w.und?`أنجز ${r.w.n} من ${(a.tasks||[]).length}`:"أكمل الواجب",r.w.pct!=null?`بطاقة الخروج ${r.w.pct}%`:""].filter(Boolean).join(" · ")}</small></label>`).join("")
+d.querySelectorAll("[data-ags]").forEach(x=>x.onchange=()=>{x.checked?pick.add(x.dataset.ags):pick.delete(x.dataset.ags)
+lbl()})
+lbl()}
+const rule=()=>{pick=new Set(roster.filter(r=>hit(r.id)).map(r=>r.id))
+draw()}
+d.querySelector("#agU").onchange=e=>{und=e.target.checked
+rule()}
+const L=d.querySelector("#agL")
+if(L)L.onchange=()=>{lim=Number(L.value)
+rule()}
+d.querySelector("#agX").onclick=()=>d.close()
+go.onclick=async()=>{const ts=[...d.querySelectorAll("[data-agt]:checked")].map(x=>x.dataset.agt),due=d.querySelector("#agD").value
+if(!ts.length){err.textContent=HW_AGAIN_ERR.no_tasks
+return}if(!due){err.textContent=HW_AGAIN_ERR.bad_due
+return}go.disabled=true
+err.textContent=""
+const r=await sb.rpc("reassign_homework",{p_assignment:a.id,p_students:[...pick],p_tasks:ts,p_due:due,p_note:d.querySelector("#agN").value.trim()||null})
+if(r.error){const k=Object.keys(HW_AGAIN_ERR).find(x=>r.error.message.includes(x))
+err.textContent=k?HW_AGAIN_ERR[k]:"تعذّر الإرسال: "+r.error.message
+go.disabled=false
+return}d.close()
+toast(`أُرسلت الفرصة الثانية إلى ${cnt(pick.size).replace("طالبان","طالبين")}`)
+location.hash=`#/homework?class=${clsId}&a=${r.data}`}
+rule()
+d.showModal()}async function pageHomework(params){const h=navH()
 setNav("teacher")
-if(!isStaff()){h('<div class="wrap loading">صفحة الواجبات للمعلمين.</div>')
+if(state.session&&isStudent()){setNav("")
+loading()
+const en=LANG==="en"
+const{data:cs}=await sb.from("class_students").select("class_id").eq("student_id",state.session.user.id)
+h(`<section class="section"><div class="wrap"><p><a href="#/my">${en?"My page":"صفحتي"}</a></p></div></section>`)
+const cls=(cs||[]).map(r=>({id:r.class_id}))
+await myExtras(cls)
+if(!main.querySelector(".hw-card"))main.querySelector(".section .wrap").insertAdjacentHTML("beforeend",`<div class="empty"><strong>${en?"No homework yet":"لا واجبات بعد"}</strong></div>`)
+return}if(!isStaff()){h('<div class="wrap loading">صفحة الواجبات للمعلمين.</div>')
 return}loading()
 const clsId=params.get("class")
-const[{data:c},{data:cs},{data:asg}]=await Promise.all([sb.from("classes").select("id, name, year_group, track").eq("id",clsId).maybeSingle(),sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",clsId),sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, mushaf, lessons(code)").eq("class_id",clsId).order("created_at",{ascending:false}).limit(30)])
+const[{data:c},{data:cs},{data:asg}]=await Promise.all([sb.from("classes").select("id, name, year_group, track").eq("id",clsId).maybeSingle(),sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",clsId),sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, mushaf, targeted, source_id, lessons(code)").eq("class_id",clsId).order("created_at",{ascending:false}).limit(30)])
 if(!c){h('<div class="wrap loading">لم يُعثر على الفصل.</div>')
-return}const roster=(cs||[]).map(r=>({id:r.student_id,name:r.profiles?r.profiles.full_name_ar:""})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
+return}const all=(cs||[]).map(r=>({id:r.student_id,name:r.profiles?r.profiles.full_name_ar:""})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
 const A=asg||[]
 const sel=A.find(a=>a.id===params.get("a"))||A[0]
-const prog=sel?await hwProgress([sel],roster.map(r=>r.id)):{}
+const prog=sel?await hwProgress([sel],all.map(r=>r.id)):{}
+const roster=sel&&sel.targeted?all.filter(r=>prog[sel.id+"|"+r.id]):all
+const src=sel&&sel.source_id?A.find(a=>a.id===sel.source_id):null,again=sel?A.filter(a=>a.source_id===sel.id):[]
+const canAgain=sel&&!(sel.targeted&&sel.due_at&&new Date(sel.due_at)>new Date)&&roster.some(r=>{const p=prog[sel.id+"|"+r.id]||{}
+return!p.done||p.pct!=null&&p.pct<MASTERED})
 const doneN=sel?roster.filter(r=>(prog[sel.id+"|"+r.id]||{}).done).length:0
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${clsId}">لوحة الفصل</a></div>\n        <h1>واجبات ${esc(c.name)}</h1><p class="muted">لإرسال واجب جديد: افتح أي درس واضغط «كلّف بواجب»، أو اختر مقطعًا في <a href="#/mushaf">المصحف</a> واضغط «📤 واجب».</p></div></section>\n      <section class="section" style="padding-top:24px"><div class="wrap">\n        ${A.length?`<div class="hw-tabs">${A.map(a=>`<a class="chip" href="#/homework?class=${clsId}&a=${a.id}" aria-current="${sel&&a.id===sel.id}">${esc(a.title_ar)} <small class="muted">${a.due_at?new Date(a.due_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short"}):""}</small></a>`).join("")}</div>\n        <div class="hw-head"><h2>${esc(sel.title_ar)}</h2><span class="hw-due">${esc(dueTxt(sel.due_at))}</span><b class="hw-ratio">${doneN}/${roster.length} أنجزوا</b>\n          ${sel.lessons?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(sel.lessons.code)}">الدرس</a>`:""}${sel.mushaf?`<a class="btn btn-ghost btn-small" href="#/mushaf?k=${sel.mushaf.s1}:${sel.mushaf.a1}">📗 المقطع في المصحف</a><a class="btn btn-ghost btn-small" href="#/recitations?class=${clsId}">🎙️ التسميع</a>`:""}<button class="btn btn-ghost btn-small" id="hwDel">حذف الواجب</button></div>\n        ${hwInstr(sel.instructions_ar)?`<p class="muted">${esc(hwInstr(sel.instructions_ar))}</p>`:""}${hwLive(sel.instructions_ar,false)}\n        <div class="table-wrap"><table class="admin-table hw-matrix"><thead><tr><th>الطالب</th>${(sel.tasks||[]).map(k=>`<th>${HW_TASKS[k][0]}</th>`).join("")}<th>الحالة</th><th>التقييم</th></tr></thead><tbody>\n          ${roster.map(r=>{const p=prog[sel.id+"|"+r.id]||{t:{}}
-return`<tr><td>${esc(r.name)}</td>${(sel.tasks||[]).map(k=>`<td class="${p.t[k]?"cell-ok":""}">${p.t[k]?"✓":"—"}${k==="written"&&p.sub&&p.sub.content?`<div class="hw-ans">${esc(p.sub.content)}</div>`:""}</td>`).join("")}\n            <td>${p.done?'<span class="lv mastered">أنجز</span>':sel.due_at&&new Date(sel.due_at)<new Date?'<span class="lv needs_support">متأخر</span>':`<span class="muted">${p.n||0}/${p.tot||(sel.tasks||[]).length}</span>`}</td>\n            <td><div class="hw-grade" data-s="${r.id}" data-sub="${p.sub?p.sub.id:""}">${[1,2,3].map(g=>`<button class="star ${p.sub&&Number(p.sub.grade)>=g?"on":""}" data-g="${g}" aria-label="${g}">★</button>`).join("")}\n              <input class="hw-note" placeholder="ملاحظة" value="${esc(p.sub&&p.sub.feedback_ar||"")}"></div></td></tr>`}).join("")}\n        </tbody></table></div>\n        <p class="muted">تُحتسب المهام تلقائيًا: فتح الدرس، وبطاقة الخروج، واللعبة، والتسميع، والإجابة المكتوبة بعد تاريخ الواجب. والنجوم والملاحظة تصل للطالب وولي أمره.</p>\n        <button class="btn btn-ghost btn-small" id="hwCopy">نسخ أسماء من لم ينجز</button>`:`<div class="empty"><strong>لا واجبات بعد</strong>افتح أي درس من «الصفوف» واضغط «كلّف بواجب».</div>`}\n      </div></section>`)
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${clsId}">لوحة الفصل</a></div>\n        <h1>واجبات ${esc(c.name)}</h1><p class="muted">لإرسال واجب جديد: افتح أي درس واضغط «كلّف بواجب»، أو اختر مقطعًا في <a href="#/mushaf">المصحف</a> واضغط «📤 واجب».</p></div></section>\n      <section class="section" style="padding-top:24px"><div class="wrap">\n        ${A.length?`<div class="hw-tabs">${A.map(a=>`<a class="chip" href="#/homework?class=${clsId}&a=${a.id}" aria-current="${sel&&a.id===sel.id}">${a.targeted?"فرصة ثانية: ":""}${esc(a.title_ar)} <small class="muted">${a.due_at?new Date(a.due_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short"}):""}</small></a>`).join("")}</div>\n        <div class="hw-head"><h2>${sel.targeted?"فرصة ثانية: ":""}${esc(sel.title_ar)}</h2><span class="hw-due">${esc(dueTxt(sel.due_at))}</span><b class="hw-ratio">${doneN}/${roster.length} أنجزوا</b>\n          ${sel.lessons?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(sel.lessons.code)}">الدرس</a>`:""}${sel.mushaf?`<a class="btn btn-ghost btn-small" href="#/mushaf?k=${sel.mushaf.s1}:${sel.mushaf.a1}">📗 المقطع في المصحف</a><a class="btn btn-ghost btn-small" href="#/recitations?class=${clsId}">🎙️ التسميع</a>`:""}${canAgain?'<button class="btn btn-primary btn-small" id="hwAgain">أعد الواجب للمتعثرين</button>':""}<button class="btn btn-ghost btn-small" id="hwDel">حذف الواجب</button></div>\n        ${sel.targeted?`<p class="muted">يراه ${roster.length===1?"طالب واحد":roster.length===2?"طالبان":roster.length<11?`${roster.length} طلاب`:`${roster.length} طالبًا`} وأولياء أمورهم فقط.${src?` <a href="#/homework?class=${clsId}&a=${src.id}">الواجب الأصلي</a>`:""}</p>`:again.length?`<p class="muted">أُعيد هذا الواجب: ${again.map(x=>`<a href="#/homework?class=${clsId}&a=${x.id}">${new Date(x.created_at).toLocaleDateString("ar-AE-u-nu-latn",{day:"numeric",month:"long"})}</a>`).join("، ")}</p>`:""}\n        ${hwInstr(sel.instructions_ar)?`<p class="muted">${esc(hwInstr(sel.instructions_ar))}</p>`:""}${hwLive(sel.instructions_ar,false)}\n        <div class="table-wrap"><table class="admin-table hw-matrix"><thead><tr><th>الطالب</th>${(sel.tasks||[]).map(k=>`<th>${HW_TASKS[k][0]}</th>`).join("")}<th>الحالة</th><th>التقييم</th></tr></thead><tbody>\n          ${roster.map(r=>{const p=prog[sel.id+"|"+r.id]||{t:{}}
+return`<tr><td>${esc(r.name)}</td>${(sel.tasks||[]).map(k=>`<td class="${p.t[k]?"cell-ok":""}">${p.t[k]?"✓":"—"}${k==="ticket"&&(p.pct!=null||p.was!=null)?` <span class="hw-pct">${sel.targeted&&p.was!=null?p.pct!=null?`${p.was}% ← `:`كان ${p.was}%`:""}${p.pct!=null?`<b>${p.pct}%</b>`:""}</span>`:""}${k==="written"&&p.sub&&p.sub.content?`<div class="hw-ans">${esc(p.sub.content)}</div>`:""}</td>`).join("")}\n            <td>${p.done?'<span class="lv mastered">أنجز</span>':sel.due_at&&new Date(sel.due_at)<new Date?'<span class="lv needs_support">متأخر</span>':`<span class="muted">${p.n||0}/${p.tot||(sel.tasks||[]).length}</span>`}</td>\n            <td><div class="hw-grade" data-s="${r.id}" data-sub="${p.sub?p.sub.id:""}">${[1,2,3].map(g=>`<button class="star ${p.sub&&Number(p.sub.grade)>=g?"on":""}" data-g="${g}" aria-label="${g}">★</button>`).join("")}\n              <input class="hw-note" placeholder="ملاحظة" value="${esc(p.sub&&p.sub.feedback_ar||"")}"></div></td></tr>`}).join("")}\n        </tbody></table></div>\n        <p class="muted">تُحتسب المهام تلقائيًا: فتح الدرس، وبطاقة الخروج، واللعبة، والتسميع، والإجابة المكتوبة بعد تاريخ الواجب. والنجوم والملاحظة تصل للطالب وولي أمره.</p>\n        <button class="btn btn-ghost btn-small" id="hwCopy">نسخ أسماء من لم ينجز</button>`:`<div class="empty"><strong>لا واجبات بعد</strong>افتح أي درس من «الصفوف» واضغط «كلّف بواجب».</div>`}\n      </div></section>`)
 if(!sel)return
+const ag=document.getElementById("hwAgain")
+if(ag)ag.onclick=()=>hwAgainDlg(sel,roster,prog,clsId)
 const del=document.getElementById("hwDel")
 if(del)del.onclick=async()=>{if(!confirm("حذف هذا الواجب؟"))return
 await sb.from("assignments").delete().eq("id",sel.id)
