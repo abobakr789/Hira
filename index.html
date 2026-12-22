@@ -18442,7 +18442,7 @@ const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||n
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 if(lc&&/^AR-Y\d+-NN-/.test(lc))deckGoals(lc,fr)
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261222c",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261222d",location.href.split("#")[0]).href
 d.head.appendChild(s)
 if(isStaff()){const g=d.createElement("script")
 g.src=new URL("hiraa/presenter/studio.js?v=20261223",location.href.split("#")[0]).href
@@ -32545,7 +32545,7 @@ fr.src=String(L.deck).split("?")[0]
 fr.onload=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
 w.__followPending=L.pos
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/follow.js?v=20261214b",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/follow.js?v=20261222e",location.href.split("#")[0]).href
 d.head.appendChild(s)}catch(e){}}}try{const w=fr.contentWindow
 if(w&&w.__follow)w.__follow(p)
 else if(w)w.__followPending=p}catch(e){}}

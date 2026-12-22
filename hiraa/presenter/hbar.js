@@ -2992,7 +2992,15 @@ for(var n=0;n<Math.abs(d)&&n<300;n++)btn.click()}
 setTo("N",Math.max(N0,R0))
 setTo("R",R0)
 C.forEach(function(c,j){setTo("c"+j,c)})
-return true}function sendSlideQ(q,as){sentQ[q.text]=1
+return true}function fillCompare(k,cnt,n){var src=SL[k]&&SL[k].querySelector("[data-measure]")
+if(!src)return
+SL.forEach(function(sl){var box=sl.querySelector('[data-compare] [data-ph="'+src.dataset.measure+'"]')
+if(!box)return
+cnt.forEach(function(c,i){var v=box.querySelector('[data-o="'+i+'"]'),bar=box.querySelector('[data-bar="'+i+'"]')
+if(v)v.textContent=c
+if(bar)bar.style.width=(n?c/n*100:0)+"%"})
+var t=box.querySelector("[data-n]")
+if(t)t.textContent=n})}function sendSlideQ(q,as){sentQ[q.text]=1
 if(as==="mc"||as==="tf")ask({t:as,text:q.text,opts:q.opts},q.ans)
 else if(as==="yn")ask({t:"tf",text:q.text,opts:[T("نعم","Yes"),T("لا","No")]})
 else ask({t:"word",text:q.text})}function slideQsHtml(){var X=exitCard(cur)
@@ -3250,6 +3258,7 @@ else if(q.t==="mc"||q.t==="tf"){var cnt=q.opts.map(function(){return 0})
 answers.forEach(function(a){var o=a.answer&&a.answer.o
 if(cnt[o]!=null)cnt[o]++})
 var mx=Math.max.apply(null,cnt.concat([1]))
+fillCompare(q.slide,cnt,n)
 body=q.opts.map(function(o,i){var col=q.t==="tf"?i?"#E53B3B":"#2E9E6A":COLS[i]
 return'<button type="button" class="hb-bar'+(pick===i?" ok":"")+'" data-o="'+i+'"><span class="lab"><i style="background:'+col+'">'+(q.t==="tf"?i?"✗":"✓":SH[i])+"</i><span>"+esc(o)+'</span></span><span class="trk"><span class="fil" style="display:block;width:'+cnt[i]/mx*100+"%;background:"+col+'"></span></span><b>'+cnt[i]+"</b></button>"}).join("")+(S.state==="reveal"?function(){var m=misFind(q.opts,cnt,pick,n)
 misLog("s"+S.q_seq,q.text||"S"+((q.slide||0)+1),m,n)
