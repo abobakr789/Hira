@@ -981,6 +981,8 @@ dialog.pl-hwd { padding-bottom: 0; } .pl-hwd .dialog-actions { position: sticky;
 .hwp-list h3 { font-size: 1rem; margin: 10px 0 2px; }
 .hwp-r { display: grid; grid-template-columns: minmax(180px, 1.1fr) 1.5fr auto; gap: 4px 14px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--line); } .hwp-r.off .hwp-n b { font-weight: 400; color: var(--muted); }
 .hwp-n { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; } .hwp-n input { margin-top: 7px; } .hwp-n small, .hwp-d small { display: block; color: var(--muted); }
+.hwp-note { grid-column: 1 / -1; padding-inline-start: 24px; } .hwp-note input { width: 100%; box-sizing: border-box; font: inherit; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: var(--radius-s); background: var(--paper); color: var(--ink); } .hwp-r.off .hwp-note { display: none; }
+.pl-hwd .dialog-actions .form-error { flex: 1 0 100%; margin: 0; } .pl-hwd .dialog-actions .form-error:empty { display: none; } .hwp-peers small { color: var(--muted); }
 @media (max-width: 700px) { .hwp-r { grid-template-columns: 1fr; } .hwp-r > .hwp-t, .hwp-r > .hwp-d { padding-inline-start: 24px; } .hwp-d { display: flex; align-items: center; gap: 10px; } }
 .hw-again { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--hira); color: var(--on-hira); }
 .hw-pct { font-weight: 400; font-size: .85rem; color: var(--ink); white-space: nowrap; }
@@ -13346,9 +13348,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=4a4191cffadc";
+    var s=document.createElement("script");s.src="app-more.js?v=1a396599c8cb";
     s.onload=function(){
-      if(window.__moreBuild==="4a4191cffadc")return ok();
+      if(window.__moreBuild==="1a396599c8cb")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

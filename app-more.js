@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="4a4191cffadc"
+window.__moreBuild="1a396599c8cb"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6158,7 +6158,8 @@ if(!el)return
 const{data}=await sb.rpc("planner_hw_get",{p_class:D.cls.id})
 if(!data||!el.isConnected)return
 const w=data.rows.filter(r=>!r.sent).length,s=data.rows.filter(r=>r.sent).length
-el.textContent=data.on?CT(`${w?plHwN(w)+" بانتظار موعد الدرس":"أُرسلت كلها"}${s?` · أُرسل ${s}`:""}`,`${w} waiting for the lesson date${s?` · ${s} sent`:""}`):CT("لم تُعتمد بعد، ولا يُرسل شيء قبل اعتمادك.","Not approved yet; nothing is sent until you approve.")}async function plHwOpen(D){const[{data:H,error}]=await Promise.all([sb.rpc("planner_hw_get",{p_class:D.cls.id})])
+el.textContent=data.on?CT(`${w?plHwN(w)+" بانتظار موعد الدرس":"أُرسلت كلها"}${s?` · أُرسل ${s}`:""}`,`${w} waiting for the lesson date${s?` · ${s} sent`:""}`):CT("لم تُعتمد بعد، ولا يُرسل شيء قبل اعتمادك.","Not approved yet; nothing is sent until you approve.")}async function plHwOpen(D){const[{data:H,error},{data:pe}]=await Promise.all([sb.rpc("planner_hw_get",{p_class:D.cls.id}),sb.rpc("planner_hw_peers",{p_class:D.cls.id})])
+const peers=pe||[]
 if(error||!H){toast(CT("تعذّر فتح الواجبات. حاول مرة أخرى.","Could not open homework. Try again."))
 return}const en=LANG==="en",old=new Map(H.rows.map(r=>[r.l,r])),given=new Set(H.given),rule={tasks:new Set(["lesson","ticket"]),days:2}
 const rows=plSchedule(plModel(D),D).placed.filter(x=>x.k==="l"&&x.at&&x.p>0&&!(old.get(x.l.id)||{}).sent&&!given.has(x.l.id)).map(x=>{const o=old.get(x.l.id),av=H.avail[x.l.id]||["lesson"]
@@ -6173,7 +6174,7 @@ for(let i=0;i<60&&(D.holidays||[]).some(h0=>x>=h0.starts&&x<=h0.ends);i++)x=ttAd
 return x}
 const dayOpts=v=>[1,2,3,5,7,14].map(n=>`<option value="${n}" ${n===v?"selected":""}>${CT(n===1?"في اليوم التالي":n===2?"بعد يومين":n===7?"بعد أسبوع":n===14?"بعد أسبوعين":`بعد ${n} أيام`,n===1?"next day":`in ${n} days`)}</option>`).join("")
 const box=(attr,k,name,on,dis)=>`<label class="${dis?"dis":""}"><input type="checkbox" ${attr}="${k}" ${on?"checked":""} ${dis?"disabled":""}> ${name}</label>`
-dlg.innerHTML=`<div class="pl-d"><h2 id="hwpT">${CT("واجبات الدروس القادمة","Homework for upcoming lessons")} · ${esc(D.cls.name)}</h2>\n      <p class="muted small">${CT("يُرسل كل واجب وحده بعد حصة درسه. وإذا أجّلت الدرس تأجّل واجبه معه. ولا يتكرر واجب أرسلته بنفسك.","Each homework is sent by itself after its lesson. If you postpone the lesson, its homework moves too. Homework you sent yourself is not repeated.")}</p>\n      <fieldset class="hwp-rule"><legend>${CT("للدروس كلها","For all lessons")}</legend><div class="hwp-t">${PL_HW.map(([k,a,e])=>box("data-hwrt",k,CT(a,e),rule.tasks.has(k))).join("")}</div>\n        <label>${CT("التسليم","Due")} <select id="hwpD">${dayOpts(rule.days)}</select></label><button class="btn btn-ghost btn-small" id="hwpAll">${CT("طبّق على الكل","Apply to all")}</button></fieldset>\n      <div class="hwp-list" id="hwpL"></div><p class="form-error" id="hwpE" role="alert"></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="hwpGo"></button><button class="btn btn-ghost" id="hwpX">${CT("إلغاء","Cancel")}</button>${H.on?`<button class="btn btn-ghost" id="hwpOff">${CT("أوقف الواجبات التلقائية","Stop automatic homework")}</button>`:""}</div></div>`
+dlg.innerHTML=`<div class="pl-d"><h2 id="hwpT">${CT("واجبات الدروس القادمة","Homework for upcoming lessons")} · ${esc(D.cls.name)}</h2>\n      <p class="muted small">${CT("يُرسل كل واجب وحده بعد حصة درسه. وإذا أجّلت الدرس تأجّل واجبه معه. ولا يتكرر واجب أرسلته بنفسك.","Each homework is sent by itself after its lesson. If you postpone the lesson, its homework moves too. Homework you sent yourself is not repeated.")}</p>\n      <fieldset class="hwp-rule"><legend>${CT("للدروس كلها","For all lessons")}</legend><div class="hwp-t">${PL_HW.map(([k,a,e])=>box("data-hwrt",k,CT(a,e),rule.tasks.has(k))).join("")}</div>\n        <label>${CT("التسليم","Due")} <select id="hwpD">${dayOpts(rule.days)}</select></label><button class="btn btn-ghost btn-small" id="hwpAll">${CT("طبّق على الكل","Apply to all")}</button></fieldset>\n      ${peers.length?`<fieldset class="hwp-rule hwp-peers"><legend>${CT("اعتمدها أيضًا لفصولك المتوازية","Approve for your parallel classes too")}</legend><div class="hwp-t">${peers.map(c=>`<label class="${c.auto?"":"dis"}"><input type="checkbox" data-hwpeer="${c.id}" ${c.auto?"":"disabled"}> <span>${esc(c.name)}${!c.auto?` <small>${CT("شغّل خطته أولًا","run its plan first")}</small>`:c.waiting?` <small>${CT(`يستبدل ${plHwN(c.waiting).replace("واجبان","واجبين")} معتمدة`.replace("واجب واحد معتمدة","واجبًا معتمدًا").replace("واجبين معتمدة","واجبين معتمدين"),`replaces ${c.waiting} approved`)}</small>`:""}</span></label>`).join("")}</div>\n        <small class="muted">${CT("كل فصل يمشي بمواعيد جدوله. والدرس الذي فُتح هناك من قبل لا يُنسخ واجبه.","Each class follows its own timetable. Lessons already opened there are skipped.")}</small></fieldset>`:""}\n      <div class="hwp-list" id="hwpL"></div>\n      <div class="dialog-actions"><p class="form-error" id="hwpE" role="alert"></p><button class="btn btn-primary" id="hwpGo"></button><button class="btn btn-ghost" id="hwpX">${CT("إلغاء","Cancel")}</button>${H.on?`<button class="btn btn-ghost" id="hwpOff">${CT("أوقف الواجبات التلقائية","Stop automatic homework")}</button>`:""}</div></div>`
 dlg.setAttribute("aria-labelledby","hwpT")
 const $=q=>dlg.querySelector(q),go=$("#hwpGo")
 const due=r=>plFmt(hol(ttAdd(r.at,r.days)))
@@ -6182,16 +6183,29 @@ go.textContent=n?CT(`اعتمد ${plHwN(n).replace("واجبان","واجبين"
 go.disabled=!n}
 const draw=()=>{let t=0
 $("#hwpL").innerHTML=rows.map((r,i)=>{const head=r.term!==t?`<h3>${CT("الفصل الدراسي","Term")} ${t=r.term}</h3>`:""
-return`${head}<div class="hwp-r ${r.on?"":"off"}" data-hwi="${i}"><label class="hwp-n"><input type="checkbox" data-hwon ${r.on?"checked":""}><span><b>${esc(r.title)}</b><small>${CT("الحصة","Lesson")} ${plFmt(r.at)}</small></span></label>\n          <div class="hwp-t">${PL_HW.filter(([k])=>r.av.includes(k)).map(([k,a,e])=>box("data-hwt",k,CT(a,e),r.tasks.has(k),!r.on)).join("")}</div>\n          <label class="hwp-d"><select data-hwd aria-label="${CT("موعد التسليم","Due")}: ${esc(r.title)}" ${r.on?"":"disabled"}>${dayOpts(r.days)}</select><small>${r.on?due(r):""}</small></label></div>`}).join("")
+return`${head}<div class="hwp-r ${r.on?"":"off"}" data-hwi="${i}"><label class="hwp-n"><input type="checkbox" data-hwon ${r.on?"checked":""}><span><b>${esc(r.title)}</b><small>${CT("الحصة","Lesson")} ${plFmt(r.at)}</small></span></label>\n          <div class="hwp-t">${PL_HW.filter(([k])=>r.av.includes(k)).map(([k,a,e])=>box("data-hwt",k,CT(a,e),r.tasks.has(k),!r.on)).join("")}</div>\n          <label class="hwp-d"><select data-hwd aria-label="${CT("موعد التسليم","Due")}: ${esc(r.title)}" ${r.on?"":"disabled"}>${dayOpts(r.days)}</select><small>${r.on?due(r):""}</small></label>\n          <div class="hwp-note">${r.note||r.open?`<input data-hwnote maxlength="300" value="${esc(r.note)}" ${r.on?"":"disabled"} aria-label="${CT("ملاحظة للطلاب","Note to students")}: ${esc(r.title)}" placeholder="${CT("مثال: اقرأ الحديث مع والدك أولًا.","e.g. Read the hadith with a parent first.")}">`:`<button type="button" class="linklike small" data-hwaddn ${r.on?"":"disabled"}>${CT("أضف ملاحظة","Add a note")}</button>`}</div></div>`}).join("")
 lbl()}
-$("#hwpL").onchange=e=>{const el=e.target.closest("[data-hwi]"),r=rows[+el.dataset.hwi],x=e.target
+$("#hwpL").onclick=e=>{const b=e.target.closest("[data-hwaddn]")
+if(!b)return
+const i=+b.closest("[data-hwi]").dataset.hwi,y=dlg.scrollTop
+rows[i].open=true
+draw()
+dlg.scrollTop=y
+dlg.querySelector(`[data-hwi="${i}"] [data-hwnote]`).focus({preventScroll:true})}
+$("#hwpL").oninput=e=>{if(e.target.hasAttribute("data-hwnote"))rows[+e.target.closest("[data-hwi]").dataset.hwi].note=e.target.value}
+$("#hwpL").onchange=e=>{const x=e.target
+if(x.hasAttribute("data-hwnote"))return
+const el=x.closest("[data-hwi]"),r=rows[+el.dataset.hwi]
 if(x.hasAttribute("data-hwon")){r.on=x.checked
 el.classList.toggle("off",!r.on)
 el.querySelectorAll("[data-hwt],[data-hwd]").forEach(y=>{y.disabled=!r.on
-y.closest("label").classList.toggle("dis",!r.on)})}else if(x.dataset.hwt)x.checked?r.tasks.add(x.dataset.hwt):r.tasks.delete(x.dataset.hwt)
+y.closest("label").classList.toggle("dis",!r.on)})
+el.querySelectorAll("[data-hwnote],[data-hwaddn]").forEach(y=>{y.disabled=!r.on})}else if(x.dataset.hwt)x.checked?r.tasks.add(x.dataset.hwt):r.tasks.delete(x.dataset.hwt)
 else r.days=+x.value
 el.querySelector(".hwp-d small").textContent=r.on?due(r):""
 lbl()}
+dlg.onchange=()=>{const e=$("#hwpE")
+if(e)e.textContent=""}
 $("#hwpAll").onclick=()=>{const ts=[...dlg.querySelectorAll("[data-hwrt]:checked")].map(x=>x.dataset.hwrt),d=+$("#hwpD").value
 if(!ts.length){$("#hwpE").textContent=CT("اختر مهمة واحدة على الأقل.","Choose at least one task.")
 return}$("#hwpE").textContent=""
@@ -6205,7 +6219,11 @@ $("#hwpX").onclick=close
 dlg.addEventListener("close",()=>dlg.classList.remove("pl-hwd"),{once:true})
 const ERR={not_allowed:CT("لا تملك صلاحية هذا الفصل.","You cannot manage this class."),plan_off:CT("شغّل الخطة أولًا، ثم اعتمد الواجبات.","Run the plan first."),bad_lesson:CT("تغيّرت دروس الصف. أغلق النافذة وافتحها من جديد.","The lessons changed. Reopen this window.")}
 const send=async(on,list,msg)=>{const{error:er}=await sb.rpc("planner_hw_save",{p_class:D.cls.id,p_on:on,p_rows:list})
-if(er){const k=Object.keys(ERR).find(x=>er.message.includes(x))
+const to=on&&!er?[...dlg.querySelectorAll("[data-hwpeer]:checked")].map(x=>x.dataset.hwpeer):[]
+if(to.length){const{data:cp,error:e2}=await sb.rpc("planner_hw_copy",{p_from:D.cls.id,p_to:to})
+if(e2){$("#hwpE").textContent=CT(`اعتُمدت واجبات ${D.cls.name}، وتعذّر نسخها إلى الفصول الأخرى. اضغط «اعتمد» مرة أخرى.`,`${D.cls.name} is approved, but copying to the other classes failed. Approve again.`)
+plHwStatus(D)
+return false}msg+=CT("، و","; ")+cp.map(c=>`${c.name}: ${c.n}`).join(CT("، ",", "))}if(er){const k=Object.keys(ERR).find(x=>er.message.includes(x))
 $("#hwpE").textContent=k?ERR[k]:CT("تعذّر الحفظ: ","Could not save: ")+er.message
 return false}close()
 toast(msg)
