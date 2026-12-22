@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="bd94772a18a4"
+window.__moreBuild="93eeca970f25"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -1152,7 +1152,7 @@ try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.w
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
 const cvImg=((R.pages||[]).find(p=>p&&p.img)||{}).img
 const lib=rdLibOf(l.code),hasAud=!!(R.audio&&R.audio.p1)
-const lvC=/^AR-/.test(l.code)?(rdLevel(l.code)||{}).c||"#70459E":/^SS-.*-NN-/.test(l.code)?"#235F95":/^SS-/.test(l.code)?"#AC501F":/^Y\d+-/.test(l.code)?"#147355":"#C99A62"
+const lvC=/^AR-/.test(l.code)?(rdLevel(l.code)||{}).c||"#8FC2A6":/^SS-.*-NN-/.test(l.code)?"#A7CEB4":/^SS-/.test(l.code)?"#BFD9C1":/^Y\d+-/.test(l.code)?"#5F8D7A":"#C99A62"
 const rdPagesW=n=>LANG==="en"?`${n} page${n===1?"":"s"}`:n===1?"صَفْحَةٌ واحِدَةٌ":n===2?"صَفْحَتانِ":n%100>=3&&n%100<=10?`${n} صَفَحاتٍ`:n%100===0||n%100===1||n%100===2?`${n} صَفْحَةٍ`:`${n} صَفْحَةً`
 const cover=extra=>`<div class="rd-cover" style="--lv:${lvC}"><a class="rd-lib" href="${ro?ro.href:"#/library/"+esc(lib)}">${window.HI?HI.pic("kitab",{size:22}):""} ${ro?T2("مَكْتَبَةُ حِراءٍ","Hiraa library"):T2("مَكْتَبَةُ الصَّفِّ","Class library")}</a>${cvImg?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="${rdImgUrl(cvImg)}" alt=""></div>`:lxOn()&&HOOK_IX[l.code]?`<div class="rd-cv-art rd-cv-img" aria-hidden="true"><img src="art/hook/${esc(HOOK_IX[l.code])}" alt=""></div>`:`<div class="rd-cv-art" aria-hidden="true">${esc(R.cover||"📘")}</div>`}<div class="rd-cv-body"><div class="rd-cv-tags"><span class="rd-brand">📘 ${T2("كِتابُ حِراءٍ","Hiraa book")}</span>${rdLevelChip(l.code)}</div><h2>${esc(R.title)}${rdSndSrc(R,"title")?` <button class="rd-cv-say" id="rdCvSay" type="button" title="${T2("اِسْتَمِعْ إِلى الْعُنْوانِ","Hear the title")}" aria-label="${T2("اِسْتَمِعْ إِلى الْعُنْوانِ","Hear the title")}">🔊</button>`:""}</h2><p class="rd-by">${T2("تَأْليفُ: مِنَصَّةِ حِراءٍ","By Hiraa")} · ${rdPagesW(total)}${T2("، ثُمَّ خَمْسَةُ أَسْئِلَةٍ",", then five questions")}</p>${extra}</div></div>`
 const coverSnd=()=>{const b=box.querySelector("#rdCvSay")
