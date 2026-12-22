@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="1a396599c8cb"
+window.__moreBuild="e18f3d718b52"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -19180,7 +19180,7 @@ state.pageSubject="quran"
 setTheme()
 const en=LANG==="en"||state.myTrack==="non_native"
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:14px">${state.session?memoTabs("mushaf",en):""}\n      <h1>${en?"The Holy Qur'an: Madinah Mushaf":"المصحف الشريف: مصحف المدينة"}</h1>\n      <p class="muted">${en?"Read page by page in the Madinah print, and listen as each ayah lights up with the recitation of Sheikh Khalifa Al-Tunaiji.":"اقرأ صفحةً صفحة برسم مصحف المدينة، واستمع إلى تلاوة الشيخ خليفة الطنيجي والآية تُظلَّل أمامك."}</p></div></section>\n      <section class="section" style="padding-top:8px"><div class="wrap"><div class="mf-root" id="mfRoot"></div></div></section>`)
-const rec={can:!!(state.session&&state.profile&&state.profile.school_id&&isStudent()),send:async(blob,dur,title,aid)=>{const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm",path=`${state.session.user.id}/${Date.now()}.${ext}`
+const rec={voice:!!state.session,can:!!(state.session&&state.profile&&state.profile.school_id&&isStudent()),send:async(blob,dur,title,aid)=>{const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm",path=`${state.session.user.id}/${Date.now()}.${ext}`
 const up=await sb.storage.from("recitations").upload(path,blob,{contentType:blob.type.split(";")[0]})
 if(up.error){toast((en?"Upload failed: ":"تعذّر الرفع: ")+up.error.message)
 return false}const ins=await sb.from("recitations").insert(Object.assign({student_id:state.session.user.id,school_id:state.profile.school_id,lesson_id:null,title,audio_path:path,duration_sec:dur},aid?{assignment_id:aid}:{}))

@@ -1,9 +1,10 @@
-const VERSION="hira-v1032"
+const VERSION="hira-v1033"
 const DECKS="hira-decks"
+const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 const CURRICULUM=/\/rest\/v1\/(units|lessons|learning_outcomes|lesson_outcomes|fw_domains|fw_axes|fw_standards|evidences|identity_tags|lesson_identity_links|success_criteria|lesson_book_texts|lesson_readers|game_items|reader_word_en)\b/
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))})
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))})
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS&&k!==TASMEE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))})
 const networkFirst=async(req,key)=>{const cache=await caches.open(VERSION)
 try{const res=await fetch(req,{cache:"no-cache"})
 if(res.ok)cache.put(key||req,res.clone())
@@ -30,7 +31,7 @@ self.addEventListener("fetch",e=>{const req=e.request
 if(req.method!=="GET")return
 const url=new URL(req.url)
 if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/hiraa/presenter/"))&&!req.headers.has("range")&&!/\.(mp4|webm|mov|pdf|m4a)$/i.test(url.pathname)){e.respondWith(deckFile(req))
-return}if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/art/madarij/audio/")))return
+return}if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/art/madarij/audio/")||url.pathname.includes("/art/tasmee/")&&!/engine\.min\.js$/.test(url.pathname)))return
 if(req.mode==="navigate"){const root=new URL(self.registration.scope).pathname
 if(url.pathname===root||url.pathname===root+"index.html")appShell(e,req)
 else e.respondWith(networkFirst(req))
