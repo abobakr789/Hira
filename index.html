@@ -18806,7 +18806,7 @@ if(error)toast("تعذّر تحميل الصفوف: "+error.message)
 const map={};(data||[]).forEach(u=>{(map[u.year_group]=map[u.year_group]||new Set).add(u.track)})
 return map}function gradeLadder(ready,subject){const only=null
 const kgSubj=subject==="islamic"||subject==="arabic"&&isSuper()
-const kgStage=!kgSubj?"":`<div class="stage st-kg">\n        <div class="stage-title"><h3>${LANG==="en"?"Kindergarten":"رياض الأطفال"}</h3></div>\n        <div class="grade-row">${[[-1,"KG1","الروضة الأولى"],[0,"KG2","الروضة الثانية"]].slice(0,subject==="arabic"?1:2).map(([y,k,ar])=>`<a class="grade-tile ready kg-tile" data-gs="${subject}" href="#/year/${y}?subject=${subject}"><span class="v2-num" aria-hidden="true" dir="ltr">${k}</span><span class="g">${LANG==="en"?"Kindergarten "+k.slice(2):ar}</span></a>`).join("")}</div>\n      </div>`
+const kgStage=!kgSubj?"":`<div class="stage st-kg">\n        <div class="stage-title"><h3>${LANG==="en"?"Kindergarten":"رياض الأطفال"}</h3></div>\n        <div class="grade-row">${[[-1,"KG1","الروضة الأولى"],[0,"KG2","الروضة الثانية"]].map(([y,k,ar])=>`<a class="grade-tile ready kg-tile" data-gs="${subject}" href="#/year/${y}?subject=${subject}"><span class="v2-num" aria-hidden="true" dir="ltr">${k}</span><span class="g">${LANG==="en"?"Kindergarten "+k.slice(2):ar}</span></a>`).join("")}</div>\n      </div>`
 return kgStage+stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map((s,si)=>`\n      <div class="stage st${si+1}">\n        <div class="stage-title"><h3>${s.title}</h3>${LANG==="en"?`<span dir="ltr">${s.sub}</span>`:""}</div>\n        <div class="grade-row">\n          ${s.years.filter(y=>!only||only.has(y)).map(y=>{const tr=ready[y]
 const ok=!!tr
 const g=`الصف ${ORD_GRADE[y]||y}`
