@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="e578cde21112"
+window.__moreBuild="bd94772a18a4"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -17810,7 +17810,7 @@ const body=rep.querySelector(".arc-rep-body")
 const cnt=(n,one,two,few,many,enOne,enMany)=>en?`${n} ${n===1?enOne:enMany}`:n===1?`${one} واحد`:n===2?two:`${n} ${n<=10?few:many}`
 const stN=n=>cnt(n,"طالب","طالبان","طلاب","طالبًا","student","students")
 const rdN=n=>en?cnt(n,"","","","","round","rounds"):n===1?"جولة واحدة":n===2?"جولتان":`${n} ${n<=10?"جولات":"جولة"}`
-const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?")}
+const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?"),links:T("الروابط الخفية","Hidden links")}
 const load=async cid=>{body.innerHTML=`<p class="muted">${T("جارٍ التحميل…","Loading…")}</p>`
 const{data:st}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cid)
 const ids=(st||[]).map(s=>s.student_id)

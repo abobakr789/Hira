@@ -8409,6 +8409,32 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 @media (max-width:460px){.code-rows li{grid-template-columns:30px minmax(0,1fr)}.code-rows button{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.code-round *{animation:none!important;transition:none!important}}
 
+
+.arc .senior-round.links-round{max-width:760px;margin-inline:auto;padding:clamp(10px,2.4vw,24px);background:radial-gradient(ellipse at top,#1c4a55,#0b2633 72%);box-shadow:inset 0 0 0 1px #c9a35a80;border-radius:20px;color:#f7f1e1}
+.links-help{margin:0 0 12px;font-weight:600}
+.links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.links-grid button{font:600 clamp(.78rem,3cqw,1rem)/1.55 Qomra,sans-serif;min-height:82px;padding:6px 4px;border:2px solid transparent;border-radius:12px;background:#fffcf4;color:#103346;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 4px #b9a170;transition:transform .12s,background .12s}
+.links-grid button[aria-pressed=true]{background:#f3d58f;border-color:#fff;transform:translateY(3px);box-shadow:0 1px #8d6b2b}
+.links-grid.shake{animation:links-shake .4s}
+@keyframes links-shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.links-done{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links-done:not(:empty){margin-bottom:9px}
+.links-g{display:grid;gap:3px;padding:10px 12px;border-radius:13px;color:#10252e;line-height:1.7}
+.links-g b{font-size:1.05rem}.links-g span{font-size:.9rem}
+.links-g.g0{background:#f3d58f}.links-g.g1{background:#8fe0c2}.links-g.g2{background:#b7c9f5}.links-g.g3{background:#f4b99b}
+.links-g.missed{opacity:.82;border:2px dashed #fff}
+.links-lives{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;font-size:.9rem;color:#c5dbda}
+.links-lives span{display:flex;gap:5px}.links-lives i{width:12px;height:12px;border-radius:50%;border:1.5px solid #f0ca78}.links-lives i.on{background:#f0ca78}
+.links-round .arc-fb{margin-top:10px;color:#ffe3a6;min-height:1.6em}
+.links-round .arc-fb:empty{min-height:0}
+.links-round .arc-next{display:block;margin:12px auto 0;min-height:48px}
+.links-acts{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.links-acts button{font:700 1rem Qomra,sans-serif;min-height:48px;padding:6px 22px;border-radius:13px;border:1px solid #9dbfc0;background:transparent;color:#f7f1e1;cursor:pointer}
+.links-acts .links-go{background:linear-gradient(#35c79b,#148a6c);border:0}
+.links-acts button:disabled{opacity:.4;cursor:default}
+.links-round button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.links-round *{animation:none!important;transition:none!important}}
+
 @font-face{font-family:"MaarijHafs";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
 .mj{
   --navy:#102A4C;--navy-2:#1C3D66;--gold:#C4943A;--gold-l:#D4AA55;--gold-s:#F7EBD2;
@@ -11428,7 +11454,7 @@ if(q)break}if(q)out.push(q)})
 return shuffle(out).sort((a,b)=>(b.lid===focusId)-(a.lid===focusId))}function interleave(qs){const tf=qs.filter(q=>q.type==="tf"),mc=qs.filter(q=>q.type!=="tf"),out=[]
 while(tf.length||mc.length){if(mc.length)out.push(mc.shift())
 if(mc.length&&drawRandom()<.5)out.push(mc.shift())
-if(tf.length)out.push(tf.shift())}return out}const ART={classic:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="22" y="14" width="76" height="56" rx="12" fill="#E7ECF4"/><rect x="34" y="28" width="52" height="8" rx="4" fill="#102A4C"/><rect x="34" y="44" width="22" height="12" rx="6" fill="#14A37F"/><rect x="64" y="44" width="22" height="12" rx="6" fill="#E8833A"/></svg>`}
+if(tf.length)out.push(tf.shift())}return out}const ART={links:`<svg viewBox="0 0 120 84" aria-hidden="true">${["#d4aa55","#2fbf93","#5b7fd1","#d9754b"].map((c,i)=>[0,1,2,3].map(j=>`<rect x="${10+j*26}" y="${6+i*19}" width="22" height="15" rx="4" fill="${[c,"#2fbf93","#d4aa55","#5b7fd1"][(i+j*3)%4]}"/>`).join("")).join("")}</svg>`,classic:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="22" y="14" width="76" height="56" rx="12" fill="#E7ECF4"/><rect x="34" y="28" width="52" height="8" rx="4" fill="#102A4C"/><rect x="34" y="44" width="22" height="12" rx="6" fill="#14A37F"/><rect x="64" y="44" width="22" height="12" rx="6" fill="#E8833A"/></svg>`}
 function mount(root,cfg){const en=!!cfg.en,T=(a,b)=>en?b:a
 const senior=!cfg.review&&!cfg.worldsOnly&&cfg.year>=6&&cfg.year<=12
 const advanced=senior&&cfg.year>=9
@@ -11439,9 +11465,9 @@ root.classList.toggle("arc-senior",senior)
 const poolL=buildPool([focus],{drafts:!!cfg.drafts}),poolU=buildPool(all,{drafts:!!cfg.drafts})
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
-const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario})
+const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
 const okFor=P=>{const qn=bank(P,T,focus.id).length
-return{memory:new Set(P.pairs.map(labelKey).filter(Boolean)).size>=3,tower:qn>=4,ladder:qn>=5,sentence:P.sents.length>=2,spot:spotBank(P).length>=3,irab:P.irabs.length>=1,wazn:P.wazns.length>=3,timeline:tlCal(P).length>=3,scenario:P.scns.length>=2,sort:P.sorts.length>=1,seq:P.seqs.length>=1,classic:true}}
+return{memory:new Set(P.pairs.map(labelKey).filter(Boolean)).size>=3,tower:qn>=4,ladder:qn>=5,sentence:P.sents.length>=2,spot:spotBank(P).length>=3,irab:P.irabs.length>=1,wazn:P.wazns.length>=3,timeline:tlCal(P).length>=3,scenario:P.scns.length>=2,sort:P.sorts.length>=1,seq:P.seqs.length>=1,links:senior&&linksReady(P),classic:true}}
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#af5216",T("عملة ذهبية","Coins")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#5243af",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#006c74",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#793bb3",T("تجربة","Experiments")],wazn:[T("ميزان الذهب","Golden Balance"),T("زِن الكلمات","Find the word pattern"),"#006447",T("سبيكة","Gold bars")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#b23e53",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -11449,6 +11475,7 @@ concepts=P.pairs.filter(p=>p.b&&kindOf(p)==="t"&&labelKey(p))
 recallReady=new Set(concepts.map(labelKey)).size>=3
 claims=P.tf.map(t=>tfQ(t,T)).concat(P.mcq.filter(m=>m.options.length>=2).map(mcqQ))
 caseFallback=spotBank(P).length<3&&claims.length>=3}const conceptTitle=T("شفرة المفاهيم","Concept code")
+const linksTitle=T("الروابط الخفية","Hidden links")
 const pathTitle=T("مسارات المعرفة","Knowledge paths")
 if(senior){Object.assign(worlds.spot,{0:T("ملف القضية","Case file"),1:T("دقّق في الأدلة","Examine evidence")})
 worlds.scenario[0]=T("غرفة القرار","Decision room")
@@ -11522,7 +11549,7 @@ root.querySelector(".arc-head").append(toggle)
 sync()}const head=root.querySelector(".arc-head>div")
 head.querySelector("h2").textContent=T("ساحة التحديات","Challenge arena")
 head.querySelector("p").textContent=scope==="unit"?T("أسئلة من دروس الوحدة كلّها","Questions from the whole unit"):focus.title||T("هذا الدرس فقط","This lesson only")
-const copy={ladder:[T("تحدّي القمّة","Summit challenge"),T("اصعد درب جبل جيس بإجاباتك. استخدم وسائل المساعدة الثلاث بحكمة.","Climb Jebel Jais. Make the most of your three lifelines.")],memory:[conceptTitle,T("وزّع المصطلحات على تعاريفها وافتح الأقفال، ولن نخبرك أيّها الخطأ.","Match terms to definitions and crack each lock. You only learn how many are right.")],sentence:[pathTitle,T("أعد بناء العبارة واستبعد الكلمة الدخيلة إن وُجدت.","Rebuild the sentence and avoid decoys.")],spot:[worlds.spot[0],caseFallback?T("راجع أسئلة الدرس وحدّد مدى ثقتك قبل اعتماد الإجابة.","Review the evidence and assess your confidence."):T("اكتشف الخلل وصحّحه من معطيات الدرس.","Find the inconsistency and correct it.")],scenario:[worlds.scenario[0],T("وازن بين الخيارات ثم اعتمد قرارك وراجع أثره.","Compare options, commit, and review the outcome.")],seq:[worlds.seq[0],T("رتّب مراحل المهمة وفق تسلسل الدرس.","Reconstruct the steps in order.")],sort:[worlds.sort[0],T("اربط كل عنصر بالفئة التي ينتمي إليها.","Match each item with its category.")]}
+const copy={ladder:[T("تحدّي القمّة","Summit challenge"),T("اصعد درب جبل جيس بإجاباتك. استخدم وسائل المساعدة الثلاث بحكمة.","Climb Jebel Jais. Make the most of your three lifelines.")],memory:[conceptTitle,T("وزّع المصطلحات على تعاريفها وافتح الأقفال، ولن نخبرك أيّها الخطأ.","Match terms to definitions and crack each lock. You only learn how many are right.")],sentence:[pathTitle,T("أعد بناء العبارة واستبعد الكلمة الدخيلة إن وُجدت.","Rebuild the sentence and avoid decoys.")],spot:[worlds.spot[0],caseFallback?T("راجع أسئلة الدرس وحدّد مدى ثقتك قبل اعتماد الإجابة.","Review the evidence and assess your confidence."):T("اكتشف الخلل وصحّحه من معطيات الدرس.","Find the inconsistency and correct it.")],scenario:[worlds.scenario[0],T("وازن بين الخيارات ثم اعتمد قرارك وراجع أثره.","Compare options, commit, and review the outcome.")],seq:[worlds.seq[0],T("رتّب مراحل المهمة وفق تسلسل الدرس.","Reconstruct the steps in order.")],sort:[worlds.sort[0],T("اربط كل عنصر بالفئة التي ينتمي إليها.","Match each item with its category.")],links:[linksTitle,T("ستّ عشرة بطاقة وأربع مجموعات خفيّة. اكتشف ما يجمعها.","Sixteen cards, four hidden groups. Find what links them.")]}
 for(const tile of[...grid.children]){const k=tile.dataset.g
 if(tile.disabled){tile.remove()
 continue}if(k==="sentence")tile.querySelector("img").src="/art/train/coast.webp"
@@ -11532,7 +11559,7 @@ tag.textContent=scope==="unit"||tile.dataset.unit?T("الوحدة كلّها","W
 const launch=document.createElement("strong")
 launch.textContent=T("ابدأ ←","Start →")
 tag.append(launch)
-if(k==="memory"||k==="spot")tile.querySelector(".arc-n")?.remove()}for(const key of["scenario","spot"]){const tile=grid.querySelector(`[data-g="${key}"]`)
+if(k==="memory"||k==="spot")tile.querySelector(".arc-n")?.remove()}for(const key of["scenario","spot","links"]){const tile=grid.querySelector(`[data-g="${key}"]`)
 if(tile)grid.prepend(tile)}if(grid.children.length)lessonHub(grid)
 if(!grid.children.length)head.querySelector("p").textContent=T("لا تتوفر تحديات كافية لهذا الدرس بعد.","This lesson has no available challenges yet.")}function conceptLocks(){const seenK=new Set,seenL=new Set
 const list=shuffle(concepts).filter(p=>!seenK.has(p.k)&&!seenL.has(labelKey(p))&&seenK.add(p.k)&&seenL.add(labelKey(p)))
@@ -11600,7 +11627,71 @@ if(done)nextBtn(box,at+1<count?T("القفل التالي","Next lock"):T("ال�
 tries=[]
 picks=Array(size).fill(null)
 active=null
-draw()})}draw()}function challenge(){const mode="spot",title=worlds.spot[0]
+draw()})}draw()}function linkGroups(P){const items=new Set,names=new Set,perLesson=new Map,out=[]
+const bySet=new Map
+for(const set of shuffle(P.sorts)){if(!bySet.has(set.lid))bySet.set(set.lid,[])
+bySet.get(set.lid).push(...set.cats)}for(const lid of shuffle([...bySet.keys()]))for(const c of shuffle(bySet.get(lid))){if(out.length===4||(perLesson.get(lid)||0)===2||names.has(norm(c.name)))continue
+const own=shuffle([...new Set(c.items)]).filter(x=>!items.has(norm(x)))
+if(own.length<4)continue
+const four=own.slice(0,4)
+four.forEach(x=>items.add(norm(x)))
+names.add(norm(c.name))
+perLesson.set(lid,(perLesson.get(lid)||0)+1)
+out.push({name:c.name,items:four,lid})}return out.length===4?out:null}function linksReady(P){const items=new Set,names=new Set,per=new Map
+let n=0
+for(const set of P.sorts)for(const c of set.cats){const own=[...new Set(c.items)].filter(x=>!items.has(norm(x)))
+if((per.get(set.lid)||0)===2||names.has(norm(c.name))||own.length<4)continue
+own.slice(0,4).forEach(x=>items.add(norm(x)))
+names.add(norm(c.name))
+per.set(set.lid,(per.get(set.lid)||0)+1)
+n++}return n>=4}function links(){const groups=linkGroups(pool())
+if(!groups)return menu()
+const title=linksTitle,LIVES=4
+let tiles=shuffle(groups.flatMap((g,i)=>g.items.map(t=>({t,g:i}))))
+const history=draft?.data.links||[],found=[],picked=new Set
+let lives=LIVES,note="",shake=false
+const cards=tiles.slice()
+function play(ids){const got=ids.map(i=>cards[i]),count=groups.map((_,g)=>got.filter(c=>c.g===g).length),best=Math.max(...count)
+if(best===4){found.push(count.indexOf(4))
+tiles=tiles.filter(c=>!got.includes(c))
+return true}lives--
+note=best===3?T("قريب جدًّا: ثلاث منها مترابطة.","So close: three of them belong together."):T("هذه الأربع لا تجمعها رابطة واحدة.","These four do not share one link.")
+return false}for(const ids of history){if(lives&&found.length<4)play(ids)}root.innerHTML=hud(title)+`<div class="arc-qbox senior-round links-round"></div>`
+bindHud()
+const box=root.querySelector(".links-round")
+const group=(g,missed)=>`<li class="links-g g${g}${missed?" missed":""}"><b dir="auto">${esc(groups[g].name)}</b><span dir="auto">${groups[g].items.map(esc).join(" · ")}</span></li>`
+function end(){const missed=groups.map((g,i)=>found.includes(i)?null:{prompt:g.name,solution:g.items.join(" · "),lid:g.lid}).filter(Boolean)
+finish("links",found.length,4,{title,missed,sub:T("الأخطاء","Mistakes")+" · "+(LIVES-lives)+" / "+LIVES})}function draw(){const over=!lives||found.length===4
+const rest=groups.map((_,i)=>i).filter(i=>!found.includes(i))
+box.innerHTML=`<p class="links-help">${T("اختر أربع بطاقات تجمعها رابطة واحدة.","Pick four cards that share one link.")}</p>\n          <ul class="links-done">${found.map(g=>group(g)).join("")}${over?rest.map(g=>group(g,true)).join(""):""}</ul>\n          ${over?"":`<div class="links-grid${shake?" shake":""}">${tiles.map(c=>{const i=cards.indexOf(c)
+return`<button type="button" data-card="${i}" dir="auto" aria-pressed="${picked.has(i)}">${esc(c.t)}</button>`}).join("")}</div>`}\n          <div class="links-lives">${T("الأخطاء المتاحة","Mistakes left")} · ${lives}<span aria-hidden="true">${Array.from({length:LIVES},(_,i)=>`<i class="${i<lives?"on":""}"></i>`).join("")}</span></div>\n          <div class="arc-fb" aria-live="polite">${over?found.length===4?T("كشفت الروابط كلّها!","You found every link!"):T("انتهت المحاولات — هذه هي الروابط.","Out of tries — here are the links."):note}</div>\n          ${over?"":`<div class="links-acts"><button type="button" data-mix>${T("اخلط","Shuffle")}</button><button type="button" data-clear ${picked.size?"":"disabled"}>${T("امسح","Clear")}</button><button type="button" class="links-go" data-check ${picked.size===4?"":"disabled"}>${T("تحقّق","Check")}</button></div>`}`
+shake=false
+if(over){nextBtn(box,T("النتيجة","Results"),end)
+return}box.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>{const i=+b.dataset.card
+if(picked.has(i))picked.delete(i)
+else if(picked.size<4)picked.add(i)
+else return
+note=""
+SND.p("tick")
+draw()
+box.querySelector(`[data-card="${i}"]`).focus({preventScroll:true})})
+box.querySelector("[data-mix]").onclick=()=>{tiles=tiles.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+SND.p("paper")
+draw()}
+box.querySelector("[data-clear]").onclick=()=>{picked.clear()
+draw()}
+box.querySelector("[data-check]").onclick=()=>{if(picked.size!==4)return
+const ids=[...picked].sort((a,b)=>a-b)
+if(history.some(h=>h.join()===ids.join())){note=T("جرّبت هذه المجموعة من قبل.","You already tried this set.")
+draw()
+return}note=""
+const ok=play(ids)
+if(ok)picked.clear()
+else shake=true
+history.push(ids)
+checkpoint({links:history})
+SND.p(ok?"combo":"no")
+draw()}}draw()}function challenge(){const mode="spot",title=worlds.spot[0]
 const questions=interleave(shuffle(claims))
 const round=questions.slice(0,advanced?8:5),n=round.length
 if(!n)return menu()
@@ -11812,7 +11903,7 @@ const launch=saved=>{draft=saved
 const previous=drawRandom
 if(saved){let seed=saved.seed
 drawRandom=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296}try{GAMES()[g]()}finally{drawRandom=previous}if(worlds[k]&&!root.querySelector(".arc-end")&&root.querySelector(".arc-hud"))decorate(k)}
-if(!cfg.playerId||cfg.review||cfg.drafts||!["memory","tower","sentence","blitz","scenario","seq","wazn","ladder","sorter","timeline","spot","irab"].includes(g))return launch(null)
+if(!cfg.playerId||cfg.review||cfg.drafts||!["memory","tower","sentence","blitz","scenario","seq","wazn","ladder","sorter","timeline","spot","irab","links"].includes(g))return launch(null)
 const key=["hiraa.round.v1",cfg.playerId,focus.id,scope,cfg.year,en,g].join(":")
 const content=JSON.stringify(pool())
 let version=0
@@ -11847,7 +11938,7 @@ seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:ART[k]?`<span class="arc-art">${ART[k]}</span>`:`<span class="arc-art arc-photo"><img src="/art/arcade/${k}.webp" alt="" width="480" height="260" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`.replace(/^<button([^>]*) disabled>/,(m,a)=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?`<button${a} data-unit="1">`:m).replace(T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson"),m=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?T("تُلعب من دروس الوحدة كلّها","Plays from the whole unit"):m)
 root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف نجومك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
-return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
+return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&(linksReady(P)||scope==="lesson"&&unitExtra&&linksReady(poolU))?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
@@ -13142,9 +13233,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=e578cde21112";
+    var s=document.createElement("script");s.src="app-more.js?v=bd94772a18a4";
     s.onload=function(){
-      if(window.__moreBuild==="e578cde21112")return ok();
+      if(window.__moreBuild==="bd94772a18a4")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
