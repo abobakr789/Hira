@@ -38,9 +38,9 @@ p.setAttribute("d",d)
 const L=p.getTotalLength(),n=Math.max(2,Math.ceil(L/32))
 return Array.from({length:n+1},(_,i)=>{const q=p.getPointAtLength(L*i/n)
 return[q.x,q.y]})}
-const STROKES=D.strokes.map(sample),PARTS=[...STROKES,...D.dots.map(d=>[d])],ALL=PARTS.flat()
 const near=(a,b,r)=>Math.hypot(a[0]-b[0],a[1]-b[1])<r
-function trace(s,done){const start=U("ابْدَأْ مِنَ الدّائِرَةِ الْخَضْراءِ، وَاتْبَعِ الْأَسْهُمَ.","Start at the green circle and follow the arrows.")
+function trace(s,done,G=D){const STROKES=G.strokes.map(sample),PARTS=[...STROKES,...G.dots.map(d=>[d])],ALL=PARTS.flat()
+const start=U("ابْدَأْ مِنَ الدّائِرَةِ الْخَضْراءِ، وَاتْبَعِ الْأَسْهُمَ.","Start at the green circle and follow the arrows.")
 const hint=$(`<p class="note">${start}</p>`)
 s.append(hint)
 const p=$('<div class="pad"><canvas width="600" height="600"></canvas><canvas width="600" height="600"></canvas></div>')
@@ -49,7 +49,7 @@ const[bg,fg]=p.querySelectorAll("canvas"),b=bg.getContext("2d"),f=fg.getContext(
 let down=false,last=null,won=false,part=0,next=0,off_=0,all=0
 function guide(){b.clearRect(0,0,600,600)
 b.lineCap=b.lineJoin="round"
-D.strokes.forEach(d=>{const path=new Path2D(d)
+G.strokes.forEach(d=>{const path=new Path2D(d)
 b.strokeStyle="#D3D9E1"
 b.lineWidth=70
 b.setLineDash([])
@@ -59,7 +59,7 @@ b.lineWidth=5
 b.setLineDash([2,18])
 b.stroke(path)})
 b.setLineDash([])
-D.dots.forEach(([x,y])=>{b.fillStyle="#D3D9E1"
+G.dots.forEach(([x,y])=>{b.fillStyle="#D3D9E1"
 b.beginPath()
 b.arc(x,y,30,0,7)
 b.fill()})
@@ -123,7 +123,7 @@ if(won)return
 if(part<STROKES.length){if(next===STROKES[part].length){part++
 next=0
 guide()}else next=0}if(part===PARTS.length&&off_<all*.25){won=true
-hint.textContent=U(`أَحْسَنْتَ! كَتَبْتَ ${D.name}.`,`Well done! You wrote ${D.name}.`)
+hint.textContent=U(`أَحْسَنْتَ! كَتَبْتَ ${G.name}.`,`Well done! You wrote ${G.name}.`)
 done()}}
 const r=$(`<div class="row"><button class="btn">${U("امسح وأعد","Clear")}</button></div>`)
 r.firstChild.onclick=()=>{clear()
@@ -143,7 +143,7 @@ s3.append(r,c)},()=>{const[s,done]=section(U("أَقْلِبُ الْبِطاق�
 const g=$('<div class="grid"></div>')
 s.append(g)
 const seen=new Set
-const cards=[...D.sounds.map(c=>({a:c,b:D.ch,k:c})),...D.words.filter(w=>w.d).map(w=>({a:`<img src="${w.img}" alt="">`,b:w.t,k:w.t}))]
+const cards=[...D.sounds.map(c=>({a:c,b:[...c][0],k:c})),...D.words.filter(w=>w.d||w.l).map(w=>({a:`<img src="${w.img}" alt="">`,b:w.t,k:w.t}))]
 cards.forEach((c,i)=>{const e=$(`<button class="flip"><div><span>${c.a}</span><span class="big">${c.b}</span></div></button>`)
 e.onclick=()=>{e.classList.toggle("on")
 seen.add(i)
@@ -226,7 +226,46 @@ msg.textContent=""
 setTimeout(()=>{if(m.state==="recording")m.stop()},5e3)}catch(e){rec=null
 msg.textContent=U("لم يُسمح بالميكروفون. اسمحي باستعماله ثم أعيدي.","The microphone is blocked. Allow it and try again.")}}
 s.append(r)})
-s.append(msg)}const panels=views.map(v=>{panel=$("<div hidden></div>")
+s.append(msg)}if(D.letters){const L=D.letters
+views[0]=()=>{let[s,done]=section(U("أَتَتَبَّعُ الْحُروفَ بِإِصْبَعي","I trace the letters with my finger"))
+const bar=$('<div class="row" style="margin:0 0 8px"></div>'),box=$("<div></div>"),got=new Set,traced=done
+s.append(bar,box)
+const open=i=>{[...bar.children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i))
+box.innerHTML=""
+trace(box,()=>{got.add(i)
+bar.children[i].classList.add("got")
+if(got.size===L.length)traced()},L[i])}
+L.forEach((x,i)=>{const b=$(`<button type="button" class="btn let">${x.ch}</button>`)
+b.onclick=()=>open(i)
+bar.append(b)})
+open(0);[s,done]=section(U("بِأَيِّ حَرْفٍ تَبْدَأُ الْكَلِمَةُ؟","Which letter does the word start with?"))
+const sorted=done,W=mix(D.words)
+let n=0
+W.forEach(w=>{const r=$(`<div class="sort"><img src="${w.img}" alt=""><b>${w.t}${EN?`<small>${w.e}</small>`:""}</b><div></div></div>`)
+L.forEach(x=>{const b=$(`<button type="button" class="btn let">${x.ch}</button>`)
+b.onclick=()=>{if(r.dataset.ok)return
+if(x.ch===w.l){r.dataset.ok=1
+r.classList.add("ok")
+b.classList.add("got")
+if(++n===W.length)sorted()}else{b.classList.remove("bad")
+void b.offsetWidth
+b.classList.add("bad")}}
+r.lastChild.append(b)})
+r.prepend(speaker(w.t))
+s.append(r)})
+const[s3,done3]=section(U("أَقولُ كَلِمَةً جَديدَةً لِكُلِّ صَوْتٍ","I say a new word for each sound"))
+s3.append($(`<p class="note">${U("المعلمة: المسي الحرف حين تسمعين كلمة صحيحة.","Teacher: tap the letter when you hear a correct word.")}</p>`))
+const row=$('<div class="row"></div>'),said=new Set
+s3.append(row)
+L.forEach(x=>{const b=$(`<button type="button" class="btn let">${x.ch}</button>`)
+b.onclick=()=>{b.classList.add("got")
+said.add(x.ch)
+if(said.size===L.length)done3()}
+row.append(b)})}
+views[2]=()=>{L.forEach((x,i)=>{const[s,done]=section(U(`أَيُّها يَبْدَأُ بِحَرْفِ «${x.ch}»؟`,`Which one starts with ${x.ch}?`))
+const yes=D.words.find(w=>w.l===x.ch),no=D.words.find(w=>w.l===L[(i+1)%L.length].ch)
+choices(s,mix([{...yes,d:true},{...no,d:false}]),1,done)})
+panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))}}const panels=views.map(v=>{panel=$("<div hidden></div>")
 m.append(panel)
 v()
 return panel})

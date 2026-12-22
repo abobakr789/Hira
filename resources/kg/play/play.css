@@ -42,3 +42,5 @@ input{font:18px X;border:2px solid #cbd2d9;border-radius:12px;padding:8px 12px;m
 body{margin:0;padding-bottom:1px}.pick small{display:block;font:14px X;color:#52606d;direction:ltr}[dir=ltr] .note{text-align:left}
 body.in{background:transparent}.in header{display:none}.in main{padding:0}.in nav{padding:0 0 10px}.in .box{padding:12px}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:8px}.pick img{height:80px}.pick{font-size:22px}}
+.let{font:28px/1.4 T;min-width:56px}.let[aria-pressed=true]{background:#14294A;color:#fff}.let.got{background:#E6F3D8;color:#14294A;border-color:#5E9B1F}.let.bad{animation:no .35s;border-color:#C2500F}
+.sort{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e2ddd0;padding:8px 0}.sort.ok{background:#F1F8E9}.sort img{width:56px;height:56px;object-fit:contain}.sort b{font:22px/1.6 T;flex:1}.sort b small{display:block;font:13px X;color:#52606d}.sort>div{display:flex;gap:6px}.sort .let{min-width:46px;padding:4px 8px}.sort .say{position:static}
