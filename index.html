@@ -7249,7 +7249,7 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
-.arc-head h2 { margin: 0; font-family: var(--font-deck-display, var(--font-brand)); font-size: 1.7rem; color: var(--hira); }
+.arc-head h2 { margin: 0; font-family: var(--font-brand); font-size: 1.7rem; color: var(--hira); }
 .arc-head p { margin: 2px 0 0; color: var(--muted); }
 .arc-scope { display: inline-flex; background: var(--stone); border-radius: 999px; padding: 4px; gap: 4px; }
 .arc-scope button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; color: var(--muted); }
@@ -7266,13 +7266,13 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 .arc-card:hover:not(:disabled) .arc-photo img { transform: scale(1.05); }
 .arc-c-classic .arc-art { background: linear-gradient(135deg, #F4F1FA, #E9E3F5); }
 .arc-ct { display: grid; gap: 4px; padding: 12px 16px 16px; }
-.arc-ct b { font-family: var(--font-deck-display, var(--font-brand)); font-size: 1.25rem; color: var(--hira); }
+.arc-ct b { font-family: var(--font-brand); font-size: 1.25rem; color: var(--hira); }
 .arc-ct span { color: var(--ink); font-size: .93rem; line-height: 1.6; }
 .arc-ct em { font-style: normal; font-size: .8rem; color: var(--muted); margin-top: 2px; }
 .arc-n { position: absolute; top: 10px; inset-inline-start: 10px; font-style: normal; font-size: .78rem; font-weight: 700; background: var(--paper); color: var(--hira); border-radius: 999px; padding: 2px 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 
 .arc-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-.arc-title { font-family: var(--font-deck-display, var(--font-brand)); font-size: 1.3rem; color: var(--hira); margin-inline-end: auto; }
+.arc-title { font-family: var(--font-brand); font-size: 1.3rem; color: var(--hira); margin-inline-end: auto; }
 .arc-back, .arc-snd { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
 .arc-snd { padding: 4px 10px; }
 .arc-pill { background: var(--stone); border-radius: 999px; padding: 4px 12px; font-size: .9rem; }
@@ -7286,7 +7286,7 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 .arc-qbox { min-width: 0; }
 .arc-q { border: 2px solid var(--line); border-radius: var(--arc-r); background: var(--paper); padding: 18px; display: grid; gap: 12px; animation: arcIn .3s ease; }
 .arc-kind { margin: 0; font-size: .85rem; font-weight: 700; color: var(--muted); }
-.arc-prompt { margin: 0; font-family: var(--font-deck-text, var(--font-ui)); font-size: 1.35rem; line-height: 1.8; font-weight: 600; }
+.arc-prompt { margin: 0; font-family: var(--font-ui); font-size: 1.35rem; line-height: 1.8; font-weight: 600; }
 .arc-bigic { font-size: 3.4rem; text-align: center; line-height: 1.2; }
 .arc-opts { display: grid; gap: 10px; }
 .arc-opts.tf { grid-template-columns: 1fr 1fr; }
@@ -7318,7 +7318,7 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 .arc-medal { font-size: 3.4rem; line-height: 1.1; animation: arcPop .6s ease; }
 .arc-stars { display: flex; gap: 6px; font-size: 2.3rem; line-height: 1; }
 .arc-stars i { font-style: normal; color: #D6DCE4; } .arc-stars i.on { color: var(--arc-gold); animation: arcPop .5s ease both; animation-delay: var(--d); }
-.arc-end h3 { margin: 6px 0 0; font-family: var(--font-deck-display, var(--font-brand)); color: var(--hira); font-size: 1.5rem; }
+.arc-end h3 { margin: 6px 0 0; font-family: var(--font-brand); color: var(--hira); font-size: 1.5rem; }
 .arc-big { margin: 0; font-size: 2rem; font-weight: 800; color: var(--hira); direction: ltr; }
 .arc-sub, .arc-pts { margin: 0; color: var(--muted); }
 .arc-pts b { color: var(--hira); }
@@ -7536,7 +7536,7 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 
 
 .arc .kt-bar, .arc .kt-bar + .arc-end, .arc .kt-game {
-  --kt-type:"Qomra","ThmanyahSans","Segoe UI",Tahoma,sans-serif;
+  --kt-type:var(--font-ui);
   --font-deck-text:var(--kt-type);
   --font-deck-display:var(--kt-type);
   font-family:var(--kt-type);
@@ -8354,6 +8354,54 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 
 .seg.prep-terms.league-filters{display:flex;flex-wrap:wrap;overflow:visible;width:100%;max-width:100%;height:auto;border-radius:16px;gap:6px;padding:6px}
 .league-filters a{min-height:44px;display:grid;place-items:center;touch-action:manipulation}
+
+
+.arc .senior-round.code-round{padding:clamp(10px,2.4vw,24px);background:radial-gradient(ellipse at top,#1c4a55,#0b2633 72%);box-shadow:inset 0 0 0 1px #c9a35a80;border-radius:20px;color:#f7f1e1;text-align:start;max-width:760px;margin-inline:auto}
+.code-head{display:flex;align-items:center;gap:12px;padding:2px 2px 14px;border-bottom:1px solid #c9a35a55;margin-bottom:14px}
+.code-lock{width:46px;height:54px;flex:none;overflow:visible}
+.code-lock rect{fill:#d4aa55;stroke:#f3d58f;stroke-width:1.5}
+.code-lock .shackle{fill:none;stroke:#d9dfe0;stroke-width:5;stroke-linecap:round;transition:transform .35s ease}
+.code-lock circle{fill:#3a2a0c}.code-lock .key{stroke:#3a2a0c;stroke-width:4;stroke-linecap:round}
+.code-lock.open rect{fill:#2fbf93;stroke:#9af0d2}
+.code-lock.open .shackle{transform:translateY(-9px)}
+.opening .code-lock.open .shackle{animation:code-open .55s ease both}
+.opening .code-lock.open{animation:code-glow .9s ease}
+@keyframes code-open{from{transform:translateY(0)}60%{transform:translateY(-12px)}to{transform:translateY(-9px)}}
+@keyframes code-glow{40%{filter:drop-shadow(0 0 12px #6fe8c2)}}
+.code-title{flex:1;min-width:0}.code-title b{display:block;font-size:1.12rem}
+.code-steps{display:flex;gap:5px;margin-top:7px}
+.code-steps i{width:28px;height:6px;border-radius:6px;background:#ffffff2b}
+.code-steps i.now{background:#f0ca78}.code-steps i.won{background:#2fbf93}.code-steps i.lost{background:#d98a4b}
+.code-tries{text-align:end}.code-tries small{display:block;color:#c5dbda;font-size:.8rem}
+.code-tries span{display:inline-flex;gap:5px;margin-top:5px}
+.code-tries i{width:12px;height:12px;border-radius:50%;border:1.5px solid #f0ca78}.code-tries i.on{background:#f0ca78}
+.code-rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.code-rows li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(8em,38%);gap:10px;align-items:center;background:#fffcf4;color:#103346;border:2px solid transparent;border-radius:14px;padding:10px;transition:border-color .2s,box-shadow .2s}
+.code-rows li.active{border-color:#f0ca78;box-shadow:0 0 0 3px #f0ca7855}
+.code-rows li.ok{border-color:#14a37f;background:#e4f8ef}
+.code-rows li.no{border-color:#c9822e;background:#fff0dc}
+.code-num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#103f4b;color:#f7dc9c;font:700 .9rem Qomra,sans-serif}
+.code-clue{margin:0;line-height:1.7;font-size:1rem;overflow-wrap:anywhere}
+.code-rows button,.code-bank button{font:700 .95rem Qomra,sans-serif;min-height:46px;border-radius:11px;padding:6px 8px;cursor:pointer;overflow-wrap:anywhere;min-width:0}
+.code-rows button{border:2px solid #0a6a61;background:#e9f6f2;color:#0d3a44}
+.code-rows button.blank{border-style:dashed;border-color:#8aa8a2;background:transparent;color:#66807d;font-weight:400}
+.code-rows button:disabled{cursor:default;opacity:1;color:#103346}
+.code-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 14px}
+.code-bank small{flex-basis:100%;text-align:center;color:#c5dbda}
+.code-bank button{border:1px solid #f3d58f;background:linear-gradient(#fff8e6,#f1dcaa);color:#3a2a0c;box-shadow:0 4px #8d6b2b;padding-inline:14px}
+.code-bank button:active:enabled{transform:translateY(3px);box-shadow:0 1px #8d6b2b}
+.code-bank button:disabled{opacity:.22;box-shadow:none;cursor:default}
+.code-try{display:block;width:min(100%,320px);margin:0 auto;min-height:50px;border:0;border-radius:14px;background:linear-gradient(#35c79b,#148a6c);color:#fff;font:700 1.08rem Qomra,sans-serif;cursor:pointer;box-shadow:0 5px #0a5142}
+.code-try:disabled{background:#3b5a63;color:#a9bfc2;box-shadow:none;cursor:default}
+.code-round .arc-fb{text-align:center;margin-top:14px;color:#ffe3a6}
+.code-round .arc-fb .arc-next{display:block;margin:12px auto 0;min-height:48px}
+.code-log{list-style:none;margin:14px 0 0;padding:10px 12px;background:#00000033;border-radius:12px;display:grid;gap:7px;font-size:.88rem}
+.code-log li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.code-pips{display:flex;gap:5px;flex:1;justify-content:center}
+.code-pips i{width:14px;height:14px;border-radius:4px;border:1.5px solid #7fa4a8}.code-pips i.on{background:#2fbf93;border-color:#2fbf93}
+.code-round button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:460px){.code-rows li{grid-template-columns:30px minmax(0,1fr)}.code-rows button{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.code-round *{animation:none!important;transition:none!important}}
 
 @font-face{font-family:"MaarijHafs";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
 .mj{
@@ -11468,7 +11516,7 @@ root.querySelector(".arc-head").append(toggle)
 sync()}const head=root.querySelector(".arc-head>div")
 head.querySelector("h2").textContent=T("ساحة التحديات","Challenge arena")
 head.querySelector("p").textContent=scope==="unit"?T("أسئلة من دروس الوحدة كلّها","Questions from the whole unit"):focus.title||T("هذا الدرس فقط","This lesson only")
-const copy={ladder:[T("تحدّي القمّة","Summit challenge"),T("اصعد درب جبل جيس بإجاباتك. استخدم وسائل المساعدة الثلاث بحكمة.","Climb Jebel Jais. Make the most of your three lifelines.")],memory:[conceptTitle,T("استرجع المفهوم قبل كشف البدائل، ثم اختبر ذاكرتك بالعكس.","Recall a concept, then reverse the challenge.")],sentence:[pathTitle,T("أعد بناء العبارة واستبعد الكلمة الدخيلة إن وُجدت.","Rebuild the sentence and avoid decoys.")],spot:[worlds.spot[0],caseFallback?T("راجع أسئلة الدرس وحدّد مدى ثقتك قبل اعتماد الإجابة.","Review the evidence and assess your confidence."):T("اكتشف الخلل وصحّحه من معطيات الدرس.","Find the inconsistency and correct it.")],scenario:[worlds.scenario[0],T("وازن بين الخيارات ثم اعتمد قرارك وراجع أثره.","Compare options, commit, and review the outcome.")],seq:[worlds.seq[0],T("رتّب مراحل المهمة وفق تسلسل الدرس.","Reconstruct the steps in order.")],sort:[worlds.sort[0],T("اربط كل عنصر بالفئة التي ينتمي إليها.","Match each item with its category.")]}
+const copy={ladder:[T("تحدّي القمّة","Summit challenge"),T("اصعد درب جبل جيس بإجاباتك. استخدم وسائل المساعدة الثلاث بحكمة.","Climb Jebel Jais. Make the most of your three lifelines.")],memory:[conceptTitle,T("وزّع المصطلحات على تعاريفها وافتح الأقفال، ولن نخبرك أيّها الخطأ.","Match terms to definitions and crack each lock. You only learn how many are right.")],sentence:[pathTitle,T("أعد بناء العبارة واستبعد الكلمة الدخيلة إن وُجدت.","Rebuild the sentence and avoid decoys.")],spot:[worlds.spot[0],caseFallback?T("راجع أسئلة الدرس وحدّد مدى ثقتك قبل اعتماد الإجابة.","Review the evidence and assess your confidence."):T("اكتشف الخلل وصحّحه من معطيات الدرس.","Find the inconsistency and correct it.")],scenario:[worlds.scenario[0],T("وازن بين الخيارات ثم اعتمد قرارك وراجع أثره.","Compare options, commit, and review the outcome.")],seq:[worlds.seq[0],T("رتّب مراحل المهمة وفق تسلسل الدرس.","Reconstruct the steps in order.")],sort:[worlds.sort[0],T("اربط كل عنصر بالفئة التي ينتمي إليها.","Match each item with its category.")]}
 for(const tile of[...grid.children]){const k=tile.dataset.g
 if(tile.disabled){tile.remove()
 continue}if(k==="sentence")tile.querySelector("img").src="/art/train/coast.webp"
@@ -11480,11 +11528,77 @@ launch.textContent=T("ابدأ ←","Start →")
 tag.append(launch)
 if(k==="memory"||k==="spot")tile.querySelector(".arc-n")?.remove()}for(const key of["scenario","spot"]){const tile=grid.querySelector(`[data-g="${key}"]`)
 if(tile)grid.prepend(tile)}if(grid.children.length)lessonHub(grid)
-if(!grid.children.length)head.querySelector("p").textContent=T("لا تتوفر تحديات كافية لهذا الدرس بعد.","This lesson has no available challenges yet.")}function challenge(mode){const recall=mode==="memory",title=recall?conceptTitle:worlds.spot[0]
-const questions=recall?shuffle(concepts).map((p,i)=>pairQ({pairs:concepts},p,i%2?"ab":"ba",advanced?4:3,T)).filter(Boolean):interleave(shuffle(claims))
+if(!grid.children.length)head.querySelector("p").textContent=T("لا تتوفر تحديات كافية لهذا الدرس بعد.","This lesson has no available challenges yet.")}function conceptLocks(){const seenK=new Set,seenL=new Set
+const list=shuffle(concepts).filter(p=>!seenK.has(p.k)&&!seenL.has(labelKey(p))&&seenK.add(p.k)&&seenL.add(labelKey(p)))
+const count=Math.min(advanced?3:2,Math.floor(list.length/3))
+if(!count)return menu()
+const size=Math.min(4,Math.floor(list.length/count))
+const locks=Array.from({length:count},(_,i)=>{const own=list.slice(i*size,(i+1)*size),extra=list[count*size+i]
+return{own,terms:shuffle(extra?own.concat(extra):own.slice())}})
+const total=count*size,missed=[],opened=[]
+const history=draft?.data.locks||[]
+let at=0,score=0,tries=[],picks=Array(size).fill(null),active=null,opening=false
+const right=(lock,t)=>lock.own.filter((p,i)=>lock.terms[t[i]]===p).length
+function submit(t){const lock=locks[at],n=right(lock,t)
+if(!tries.length){score+=n
+lock.own.forEach((p,i)=>{if(lock.terms[t[i]]===p)return
+const q=pairQ({pairs:concepts},p,"ba",4,T)
+missed.push(q||{prompt:p.b,solution:p.a})})}tries.push({t:t.slice(),n})
+const done=n===size||tries.length===3
+if(done)opened[at]=n===size
+return done}for(const t of history){if(at>=count)break
+if(submit(t)){at++
+tries=[]}}if(tries.length)picks=tries[tries.length-1].t.slice()
+const padlock=open=>`<svg class="code-lock${open?" open":""}" viewBox="0 0 48 56" aria-hidden="true"><path class="shackle" d="M13 27V17a11 11 0 0 1 22 0v10"/><rect x="6" y="25" width="36" height="27" rx="7"/><circle cx="24" cy="36" r="4"/><path class="key" d="M24 38v7"/></svg>`
+const pips=(n,label)=>`<span class="code-pips" role="img" aria-label="${label}">${Array.from({length:size},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span>`
+root.innerHTML=hud(conceptTitle)+`<div class="arc-qbox senior-round code-round"></div>`
+bindHud()
+const box=root.querySelector(".code-round")
+const clue=p=>p.b.split(p.a).join("……")
+function draw(){const lock=locks[at]
+if(!lock){finish("memory",score,total,{title:conceptTitle,missed,sub:T("أقفال فتحتها","Locks opened")+" · "+opened.filter(Boolean).length+" / "+count})
+return}const last=tries[tries.length-1]
+const done=!!last&&(last.n===size||tries.length===3)
+const shown=done?lock.own.map(p=>lock.terms.indexOf(p)):picks
+const next=active!==null&&shown[active]===null?active:shown.indexOf(null)
+const full=shown.indexOf(null)<0
+const same=!!last&&shown.every((v,i)=>v===last.t[i])
+const solved=!!last&&last.n===size
+const status=!last?T("المس خانة ثم اختر مصطلحها.","Pick a slot, then choose its term."):solved?T("انفتح القفل! الشفرة صحيحة.","Unlocked! The code is correct."):done?T("انتهت المحاولات — هذه هي الشفرة الصحيحة.","Out of attempts — here is the right code."):T("في موضعه الصحيح","In the right place")+": "+last.n+" "+T("من","of")+" "+size+" — "+T("استنتج أيّها الخطأ.","Work out which are wrong.")
+box.innerHTML=`<header class="code-head${done&&solved?" solved":""}${opening&&solved?" opening":""}">\n            ${padlock(done&&solved)}\n            <div class="code-title"><b>${T("القفل","Lock")} ${at+1} ${T("من","of")} ${count}</b>\n              <span class="code-steps" aria-hidden="true">${locks.map((_,i)=>`<i class="${i===at?"now ":""}${i<opened.length?opened[i]?"won":"lost":""}"></i>`).join("")}</span></div>\n            <div class="code-tries"><small>${T("المحاولات الباقية","Attempts left")} · ${3-tries.length}</small>\n              <span aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<3-tries.length?"on":""}"></i>`).join("")}</span></div>\n          </header>\n          <ol class="code-rows">${lock.own.map((p,i)=>`<li class="${done?last.t[i]===shown[i]?"ok":"no":i===next?"active":""}"><i class="code-num" aria-hidden="true">${i+1}</i><p class="code-clue" dir="auto">${esc(clue(p)).replace(/ﷺ/g,"<bdi>ﷺ</bdi>")}</p>\n            <button type="button" data-slot="${i}" dir="auto" class="${shown[i]===null?"blank":""}" ${done?"disabled":""} aria-label="${T("الخانة","Slot")} ${i+1}: ${shown[i]===null?T("فارغة","empty"):esc(lock.terms[shown[i]].a)}">${shown[i]===null?T("ضع المصطلح","Place term"):esc(lock.terms[shown[i]].a)}</button></li>`).join("")}</ol>\n          ${done?"":`<div class="code-bank" role="group" aria-label="${T("المصطلحات","Terms")}"><small>${T("المصطلحات","Terms")}${lock.terms.length>size?" · "+T("بينها دخيل","one does not belong"):""}</small>${lock.terms.map((p,j)=>`<button type="button" data-term="${j}" dir="auto" ${shown.includes(j)?"disabled":""}>${esc(p.a)}</button>`).join("")}</div>\n          <button type="button" class="code-try" data-check ${full&&!same?"":"disabled"}>${T("جرّب الشفرة","Try the code")}</button>`}\n          <div class="arc-fb" aria-live="polite">${status}</div>\n          ${tries.length?`<ul class="code-log" aria-label="${T("سجلّ المحاولات","Attempt log")}">${tries.map((x,i)=>`<li><span>${T("المحاولة","Attempt")} ${i+1}</span>${pips(x.n,x.n+" "+T("من","of")+" "+size)}<b>${x.n} ${T("من","of")} ${size}</b></li>`).join("")}</ul>`:""}`
+opening=false
+const focus=sel=>box.querySelector(sel)?.focus({preventScroll:true})
+box.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{const i=next
+if(i<0)return
+picks[i]=+b.dataset.term
+active=null
+SND.p("tick")
+draw()
+focus(picks.includes(null)?"[data-term]:not([disabled])":"[data-check]:not([disabled])")})
+box.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{const i=+b.dataset.slot
+active=i
+picks[i]=null
+SND.p("tick")
+draw()
+focus(`[data-slot="${i}"]`)})
+const check=box.querySelector("[data-check]")
+if(check)check.onclick=()=>{if(picks.includes(null))return
+const ok=submit(picks)&&tries[tries.length-1].n===size
+history.push(picks.slice())
+checkpoint({locks:history})
+active=null
+opening=true
+SND.p(ok?"combo":"no")
+draw()}
+if(done)nextBtn(box,at+1<count?T("القفل التالي","Next lock"):T("النتيجة","Results"),()=>{at++
+tries=[]
+picks=Array(size).fill(null)
+active=null
+draw()})}draw()}function challenge(){const mode="spot",title=worlds.spot[0]
+const questions=interleave(shuffle(claims))
 const round=questions.slice(0,advanced?8:5),n=round.length
 if(!n)return menu()
-if(!recall)fileCount=n
+fileCount=n
 const missed=[],retry=[]
 let turn=0,score=0,streak=0,longest=0,corrected=0
 const history=draft?.data.answers||[]
@@ -11492,7 +11606,7 @@ function tally(ok,unsure){if(turn>=n)corrected+=Number(ok)
 else{if(ok){score++
 streak++
 longest=Math.max(longest,streak)}else{streak=0
-missed.push(round[turn])}if(advanced&&(!ok||unsure))retry.push(round[turn])}}for(const[ok,unsure]of history){if(!recall&&turn<n)evidence.push({ok,text:round[turn].prompt+" — "+round[turn].solution})
+missed.push(round[turn])}if(advanced&&(!ok||unsure))retry.push(round[turn])}}for(const[ok,unsure]of history){if(turn<n)evidence.push({ok,text:round[turn].prompt+" — "+round[turn].solution})
 tally(ok,unsure)
 turn++}root.innerHTML=hud(title)+`<div class="arc-qbox senior-round"></div>`
 bindHud()
@@ -11500,14 +11614,9 @@ const box=root.querySelector(".senior-round")
 function draw(){const practice=turn>=n,q=practice?retry[turn-n]:round[turn]
 if(!q){finish(mode,score,n,{title,missed,sub:T("أطول سلسلة صحيحة","Longest streak")+" · "+longest+(retry.length?"　"+T("صحّحت في المراجعة","Corrected in review")+" "+corrected+" / "+retry.length:"")})
 return}const opts=q.type==="tf"?[{t:T("صح","True"),ok:q.answer},{t:T("خطأ","False"),ok:!q.answer}]:shuffle(q.options)
-const gated=recall&&!practice
 const step=practice?turn-n:turn,total=practice?retry.length:n
-box.innerHTML=`<div class="senior-line"><b>${practice?T("مراجعة بلا نقاط","Unscored review"):title} · ${step+1} ${T("من","of")} ${total}</b><span>${T("السلسلة","Streak")} · ${streak}</span></div>\n          <progress value="${step}" max="${total}"></progress>\n          <p class="arc-prompt" dir="auto">${esc(q.prompt)}</p>\n          ${gated?`<button type="button" class="arc-btn" data-reveal>${T("فكّر أولًا ثم اكشف الخيارات","Recall first, then reveal choices")}</button>`:""}\n          <div class="arc-opts" ${gated?"hidden":""}>${opts.map((o,i)=>`<button type="button" class="arc-opt" aria-pressed="false" dir="auto">${esc(o.t)}</button>`).join("")}</div>\n          <div class="senior-line" data-confirm hidden><button type="button" class="arc-btn">${T("واثق","Confident")}</button><button type="button" class="arc-btn">${T("متردّد","Unsure")}</button></div>\n          <div class="arc-fb" aria-live="polite"></div>`
+box.innerHTML=`<div class="senior-line"><b>${practice?T("مراجعة بلا نقاط","Unscored review"):title} · ${step+1} ${T("من","of")} ${total}</b><span>${T("السلسلة","Streak")} · ${streak}</span></div>\n          <progress value="${step}" max="${total}"></progress>\n          <p class="arc-prompt" dir="auto">${esc(q.prompt)}</p>\n          <div class="arc-opts">${opts.map((o,i)=>`<button type="button" class="arc-opt" aria-pressed="false" dir="auto">${esc(o.t)}</button>`).join("")}</div>\n          <div class="senior-line" data-confirm hidden><button type="button" class="arc-btn">${T("واثق","Confident")}</button><button type="button" class="arc-btn">${T("متردّد","Unsure")}</button></div>\n          <div class="arc-fb" aria-live="polite"></div>`
 const answers=box.querySelector(".arc-opts"),controls=box.querySelector("[data-confirm]"),fb=box.querySelector(".arc-fb")
-const reveal=box.querySelector("[data-reveal]")
-if(reveal)reveal.onclick=()=>{answers.hidden=false
-reveal.remove()
-answers.firstElementChild.focus({preventScroll:true})}
 let selected=-1,locked=false
 const buttons=[...answers.children]
 function resolve(unsure){if(locked||selected<0)return
@@ -11521,14 +11630,14 @@ tally(ok,unsure)
 history.push([!!ok,!!unsure])
 checkpoint({answers:history})
 SND.p(ok?streak===3?"combo":"coin":"no")
-if(!recall&&!practice)stage(ok,turn+1,n,q.prompt+" — "+q.solution)
+if(!practice)stage(ok,turn+1,n,q.prompt+" — "+q.solution)
 box.querySelector("progress").value=step+1
 box.querySelector(".senior-line span").textContent=T("السلسلة","Streak")+" · "+streak
 fb.textContent=(ok?T("صحيح","Correct"):T("الصواب","Answer"))+" · "+q.solution
 const more=turn+1<n+retry.length
 nextBtn(box,!more?T("النتيجة","Results"):turn+1===n?T("ابدأ المراجعة","Review"):T("التالي","Next"),()=>{turn++
 draw()})}buttons.forEach((b,i)=>b.onclick=()=>{selected=i
-if(!recall&&!practice){buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
+if(!practice){buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
 controls.hidden=false
 fb.textContent=T("ما مدى ثقتك؟ اختر لاعتماد الإجابة.","How confident are you? Choose to confirm.")}else resolve(false)})
 controls.firstElementChild.onclick=()=>resolve(false)
@@ -11788,7 +11897,7 @@ if(root.contains(b))fn()}
 fb.appendChild(b)
 const t=auto?setTimeout(()=>{if(root.contains(b))fn()},auto):0
 if(!auto)b.focus({preventScroll:true})}
-function memory(){if(senior)return challenge("memory")
+function memory(){if(senior)return conceptLocks()
 const P=pool()
 const order=shuffle(P.pairs).sort((a,b)=>(b.lid===focus.id)-(a.lid===focus.id))
 const kc={}
@@ -12548,7 +12657,7 @@ total+=steps.length
 got+=mark
 if(mark<steps.length)noteMiss(s,steps)}if(i===n)end()
 else draw()}function spot(){if(senior)evidence=[]
-if(caseFallback)return challenge("spot")
+if(caseFallback)return challenge()
 const B=byFocus(spotBank(pool())),byKind={word:[],odd:[],order:[]}
 B.forEach(r=>byKind[r.kind].push(r))
 const rounds=[]
