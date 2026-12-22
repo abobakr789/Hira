@@ -7200,6 +7200,36 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 @keyframes boot-spin { to { transform: rotate(1turn); } }
 
 
+.unit-head .um-t{margin-inline-start:auto;flex:none;font-weight:700;font-size:1rem;color:var(--ink)}
+.unit-head .um-t.full{color:var(--v-emer)}
+.unit-head:has(.um-t) .en{display:none}
+.um-note{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
+.lesson-row.um-row{grid-template-columns:46px 1fr auto;align-items:center}
+.um-l{position:relative;display:grid;place-items:center;align-self:stretch}
+.um-l::before{content:"";position:absolute;inset-block:-12px;inset-inline-start:50%;width:1.5px;background:var(--line);transform:translateX(.75px)}
+.unit-head+.um-row .um-l::before{inset-block-start:50%}
+.um-lamp{position:relative;stroke:#97A2AA;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.um-lamp .g{fill:var(--paper)}.um-lamp circle{fill:var(--paper)}
+.um-lamp.ok{stroke:var(--v-emer)}.um-lamp.ok .g{fill:var(--v-emer-s)}.um-lamp.ok .f{fill:var(--v-emer);stroke:none}
+.um-lamp.near{stroke:var(--v-emer)}.um-lamp.near .f{fill:var(--v-emer);stroke:none}
+.um-lamp.again{stroke:var(--muted)}.um-lamp.again .f{fill:var(--v-coral);stroke:none}
+.um-s{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.um-v{font-size:.92rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.um-v.ok{color:var(--v-emer)}
+.um-row .meta{gap:14px}
+.um-v{display:inline-flex;align-items:center;gap:12px}
+.um-ring{flex:none;fill:none;stroke-width:4}
+.um-ring .b{stroke:var(--stone-2);fill:var(--paper)}
+.um-ring .v{stroke:var(--v-emer)}.um-ring.near .v{stroke:var(--v-sun)}.um-ring.again .v{stroke:var(--v-coral)}
+.um-ring text{fill:var(--ink);stroke:none;font:700 13px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+html.v2.v2-year .lesson-row.um-row.nx{background:var(--v-emer-s)!important}
+html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx circle{fill:var(--paper)}
+.um-go{pointer-events:none}
+@media (min-width:701px){.um-go{order:-1}}
+@media (max-width:700px){.unit-head:has(.um-t){flex-wrap:wrap}.unit-head .um-t{flex-basis:100%;margin:0}
+.lesson-row.um-row{grid-template-columns:42px 1fr}.um-l{grid-row:1 / span 2}.um-lamp{align-self:start;margin-top:8px}.um-row .meta{grid-column:2;flex-wrap:wrap;gap:8px 12px}.um-v{flex-direction:row-reverse}.um-row .meta:empty{display:none}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12978,9 +13008,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c7ea2e17fcd0";
+    var s=document.createElement("script");s.src="app-more.js?v=1f268e7bb3b8";
     s.onload=function(){
-      if(window.__moreBuild==="c7ea2e17fcd0")return ok();
+      if(window.__moreBuild==="1f268e7bb3b8")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -14945,7 +14975,10 @@ play()},()=>{})}const LOGO_BASE="https://vsbktjbwjykgtkkqfblj.supabase.co/storag
 function okLogo(u){u=u||""
 return/^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u)||u.startsWith(LOGO_BASE)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(LOGO_BASE.length))};;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"social",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",art:"islamic",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",art:"arabic-ig",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",art:"arabic-gc",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",art:"arabic-al",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
-;;;;;const TT_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"],["sanaa","🤝","السنع الإماراتي","Emirati Sanaa"],["ittihad","🇦🇪","دارنا","Darna"]]
+;;;;const MASTERED=80,NEARLY=60
+;
+;;
+;const TT_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"],["sanaa","🤝","السنع الإماراتي","Emirati Sanaa"],["ittihad","🇦🇪","دارنا","Darna"]]
 const TT_SID={arabic:2,islamic:1,social:3,sanaa:5,ittihad:6}
 ;
 ;
