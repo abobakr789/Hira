@@ -1,4 +1,4 @@
-const VERSION="hira-v990"
+const VERSION="hira-v992"
 const DECKS="hira-decks"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 const CURRICULUM=/\/rest\/v1\/(units|lessons|learning_outcomes|lesson_outcomes|fw_domains|fw_axes|fw_standards|evidences|identity_tags|lesson_identity_links|success_criteria|lesson_book_texts|lesson_readers|game_items|reader_word_en)\b/
@@ -10,6 +10,11 @@ if(res.ok)cache.put(key||req,res.clone())
 return res}catch(err){const hit=await cache.match(key||req)||await caches.match(key||req,{ignoreSearch:true})
 if(hit)return hit
 throw err}}
+const appShell=(e,req)=>{const net=networkFirst(req,"./index.html")
+e.waitUntil(net.catch(()=>{}))
+e.respondWith((async()=>{const hit=await(await caches.open(VERSION)).match("./index.html")
+if(!hit)return net
+return Promise.race([net,new Promise(done=>setTimeout(()=>done(hit),3500))])})())}
 const cacheFirst=async req=>{const cache=await caches.open(VERSION)
 const hit=await cache.match(req)||await caches.match(req)
 if(hit)return hit
@@ -26,7 +31,9 @@ if(req.method!=="GET")return
 const url=new URL(req.url)
 if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/hiraa/presenter/"))&&!req.headers.has("range")&&!/\.(mp4|webm|mov|pdf|m4a)$/i.test(url.pathname)){e.respondWith(deckFile(req))
 return}if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/art/madarij/audio/")))return
-if(req.mode==="navigate"){e.respondWith(networkFirst(req,"./index.html"))
+if(req.mode==="navigate"){const root=new URL(self.registration.scope).pathname
+if(url.pathname===root||url.pathname===root+"index.html")appShell(e,req)
+else e.respondWith(networkFirst(req))
 return}if(url.origin===location.origin){e.respondWith(networkFirst(req))
 return}if(/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)||url.hostname==="cdnjs.cloudflare.com"||url.hostname==="cdn.jsdelivr.net"){e.respondWith(cacheFirst(req))
 return}if(url.hostname.endsWith(".supabase.co")&&CURRICULUM.test(url.pathname)){e.respondWith(networkFirst(req))

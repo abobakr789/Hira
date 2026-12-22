@@ -7194,6 +7194,12 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 .dg-shown p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 
 
+#main:empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 60vh; }
+#main:empty::before { content: ""; width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(15, 164, 175, .25); border-top-color: #0FA4AF; animation: boot-spin .8s linear infinite; }
+#main:empty::after { content: "جارٍ فتح حراء…"; font-size: .95rem; opacity: .7; }
+@keyframes boot-spin { to { transform: rotate(1turn); } }
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
