@@ -9575,7 +9575,9 @@ html.v2 .v2-hero-txt > .seg { display: none; }
 @media(prefers-reduced-motion:reduce){.jd-st{transition:none}}
 
 html.v2 .v2-sc[data-subj="kg"] { --v2-sc: #A8561F; }
-@media (min-width: 861px) { html.v2 .v2-sgrid.has-kg { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+
+html.v2.v2-subj #ladder .stage.st-kg { grid-column: 1 / -1; --v2-cc: #6a7f22; }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -18803,7 +18805,8 @@ translateTree(document.querySelector(".main-nav"))}function stageGroups(){return
 if(error)toast("تعذّر تحميل الصفوف: "+error.message)
 const map={};(data||[]).forEach(u=>{(map[u.year_group]=map[u.year_group]||new Set).add(u.track)})
 return map}function gradeLadder(ready,subject){const only=null
-return stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map((s,si)=>`\n      <div class="stage st${si+1}">\n        <div class="stage-title"><h3>${s.title}</h3>${LANG==="en"?`<span dir="ltr">${s.sub}</span>`:""}</div>\n        <div class="grade-row">\n          ${s.years.filter(y=>!only||only.has(y)).map(y=>{const tr=ready[y]
+const kgStage=subject!=="islamic"||!isSuper()?"":`<div class="stage st-kg">\n        <div class="stage-title"><h3>${LANG==="en"?"Kindergarten":"رياض الأطفال"}</h3></div>\n        <div class="grade-row">${[[-1,"KG1","الروضة الأولى"],[0,"KG2","الروضة الثانية"]].map(([y,k,ar])=>`<a class="grade-tile ready kg-tile" data-gs="islamic" href="#/year/${y}?subject=islamic"><span class="v2-num" aria-hidden="true" dir="ltr">${k}</span><span class="g">${LANG==="en"?"Kindergarten "+k.slice(2):ar}</span></a>`).join("")}</div>\n      </div>`
+return kgStage+stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map((s,si)=>`\n      <div class="stage st${si+1}">\n        <div class="stage-title"><h3>${s.title}</h3>${LANG==="en"?`<span dir="ltr">${s.sub}</span>`:""}</div>\n        <div class="grade-row">\n          ${s.years.filter(y=>!only||only.has(y)).map(y=>{const tr=ready[y]
 const ok=!!tr
 const g=`الصف ${ORD_GRADE[y]||y}`
 const status=ok?"المحتوى متاح":"قيد الإعداد"
@@ -19109,6 +19112,7 @@ const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"internati
 async function pageSection(id){const h=navH()
 const S=SECTIONS[id]
 if(!S||/^kg/.test(id)&&!isSuper()){location.hash="#/"
+return}if(id==="kg"){location.replace("#/section/islamic")
 return}setNav("grades")
 state.pageSubject=SUBJECTS[id]?id:null
 setTheme()
@@ -19206,11 +19210,12 @@ const mdrN=mdrHas?((await mdrIdxGet())[String(year)]||[]).filter(x=>x.term===ter
 const chipsHtml=subjDomains.length?`<nav class="chips" aria-label="تصفية حسب المجال">\n      <span class="chips-label">المجال:</span>\n      <a class="chip" href="${href(term,track,0)}" aria-current="${!domain&&!mdrMode}">الكل <span>${termLessons.length}</span></a>\n      ${subjDomains.map(d=>`<a class="chip d${d.id}" href="${href(term,track,d.id)}" aria-current="${domain===d.id&&!mdrMode}">${esc(d.name_ar)} <span>${dCounts[d.id]}</span></a>`).join("")}\n      ${mdrN?`<a class="chip mdr-chip-nav" href="${href(term,track,0)}&mdr=1" aria-current="${mdrMode}">📗 كتاب مدارج القراءة <span>${mdrN}</span></a>`:""}\n      ${lxOn()&&subject==="social"?`<a class="chip rd-lib-chip no-brand" href="#/maktaba?by=curriculum&subject=social&g=${year}&tr=${track==="non_native"?"NN":"N"}"><span class="chip-pic" aria-hidden="true">${window.HI?HI.pic("kitab",{size:22}):""}</span>مكتبة حراء</a>`:""}\n      ${!kg&&(subject==="arabic"||subject==="islamic")?`<a class="chip rd-lib-chip no-brand" href="#/library/${subject==="arabic"?"AR-":""}Y${year}-${{native:"N",non_native:"NN",launch:"LA",gcse:"GC",igcse:"IG",alevel:"AL"}[track]||"N"}" title="كتب حراء لدروس هذا الصف${subject==="arabic"?"، وقصص بمستواك":""}"><span class="chip-pic" aria-hidden="true">${window.HI?HI.pic("kitab",{size:22}):""}</span>مكتبة حراء</a>`:""}\n    </nav>`:""
 let unitNo=units.filter(u=>u.term<term).length
 const unitsHtml=termUnits.length?termUnits.map(u=>{unitNo+=1
+const shownNo=year<=0?u.sort_order:unitNo
 const allLessons=(u.lessons||[]).sort((a,b)=>a.sort_order-b.sort_order)
 const lessons=domain?allLessons.filter(l=>domainOf(l.axis_code)===domain):allLessons
 if(!lessons.length)return""
 const uOpen=allLessons.filter(l=>lessonOpenFor(l)).length
-return`<div class="unit">\n        <div class="unit-head"><span class="n">${unitNo}</span><h2>${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</h2>\n          <span class="en">${LANG==="en"?"":esc(nn?u.title_ar:u.title_en||"")}</span>\n          ${ctl&&ctl.lock_lessons?`<button class="btn btn-ghost btn-small unit-lk" data-unit="${u.id}" data-allopen="${uOpen===allLessons.length}">${uOpen===allLessons.length?lockIcon+" قفل الوحدة":unlockIcon+" فتح الوحدة"}</button>`:""}</div>\n        ${ctl&&ctl.lock_lessons?lessons.map(l=>{const on=ctlOpen.has(l.id),when=ctlSched[l.id]
+return`<div class="unit">\n        <div class="unit-head"><span class="n">${shownNo}</span><h2>${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</h2>\n          <span class="en">${LANG==="en"?"":esc(nn?u.title_ar:u.title_en||"")}</span>\n          ${ctl&&ctl.lock_lessons?`<button class="btn btn-ghost btn-small unit-lk" data-unit="${u.id}" data-allopen="${uOpen===allLessons.length}">${uOpen===allLessons.length?lockIcon+" قفل الوحدة":unlockIcon+" فتح الوحدة"}</button>`:""}</div>\n        ${ctl&&ctl.lock_lessons?lessons.map(l=>{const on=ctlOpen.has(l.id),when=ctlSched[l.id]
 return`<div class="lesson-row ctl-row ${on?"":"locked"}">\n            <span class="idx">${allLessons.indexOf(l)+1}</span>\n            <span><a class="t" href="#/lesson/${esc(l.code)}" ${nn?'dir="ltr" style="text-align:start"':""}>${esc((nn||LANG==="en")&&l.title_en?l.title_en:l.title_ar)}</a>\n              ${when?`<span class="pill warn sched-pill">يُفتح ${new Date(when).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})}</span>`:""}</span>\n            <span class="meta"><span class="pill axis d${domainOf(l.axis_code)||0}">${esc(axisName(l.axis_code))}</span>\n              <button class="lk ${on?"on":""}" data-lk="${l.id}" data-on="${on}" aria-label="${on?"قفل الدرس":"فتح الدرس"}">${on?unlockIcon+" مفتوح":lockIcon+" مقفل"}</button></span>\n          </div>`}).join(""):lessons.map((l,i)=>{const kinds=new Set((l.lesson_resources||[]).map(r=>r.kind))
 const dot=k=>`<span class="res-dot ${kinds.has(k)?"on":""}" title="${KIND[k]}"></span>`
 const visitor=!state.session,free=false
@@ -39710,7 +39715,8 @@ ladderSec.classList.add("v2-off")
 if(quals)quals.classList.add("v2-off")
 ladderSec.before(ch)
 return}const have=new Set(tr==="native"?f.native:f.nn)
-ladderSec.querySelectorAll(".grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
+ladderSec.querySelectorAll(".grade-tile").forEach(t=>{if(t.classList.contains("kg-tile")){t.setAttribute("href",`${t.getAttribute("href").split("?")[0]}?subject=${key}&track=${tr}`)
+return}const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
 if(!m)return
 if(!have.has(+m[1])){t.classList.add("v2-off")
 return}t.setAttribute("href",`#/year/${m[1]}?subject=${key}&track=${tr}`)})
@@ -40071,18 +40077,12 @@ if(ktop)ktop.remove()
 card.append(head,status,...nb?[nb]:[],grid,more)})
 delete main.dataset.v2busy}async function homePage(){const facts=main.querySelector(".hx-facts")
 if(!facts)return
-if(main.querySelector(".v2-subjects")){kgCard()
-return}const keys=["islamic","arabic","social","international"],en=LANG==="en"
+if(main.querySelector(".v2-subjects"))return
+const keys=["islamic","arabic","social","international"],en=LANG==="en"
 const sec=document.createElement("section")
 sec.className="section v2-subjects"
 sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="art/subjects/${k}.webp" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
-facts.after(sec)
-kgCard()}function kgCard(){const g=main.querySelector(".v2-subjects .v2-sgrid")
-if(!g)return
-const has=g.querySelector('[data-subj="kg"]')
-if(isSuper()&&!has)g.insertAdjacentHTML("afterbegin",`<a class="v2-sc" data-subj="kg" href="#/section/kg"><span class="v2-sd"><img src="art/subjects/kg.webp" alt="" loading="lazy"></span><b>${esc(LANG==="en"?SECTIONS.kg.en:SECTIONS.kg.ar)}</b></a>`)
-else if(!isSuper()&&has)has.remove()
-g.classList.toggle("has-kg",isSuper())}document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest('a[data-goto="sections"]')
+facts.after(sec)}document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest('a[data-goto="sections"]')
 if(!g)return
 const sec=main.querySelector(".v2-subjects")
 if(!sec||(location.hash||"#/")!=="#/")return
