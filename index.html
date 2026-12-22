@@ -2578,6 +2578,9 @@ h1, h2, .page-head h1 { font-family: var(--font-brand); }
 .bench-stim .bs-body p { font-family: var(--font-text); font-size: 1.2rem; line-height: 2.1; margin: 0 0 10px; }
 .bench-stim .bs-body sup { color: var(--muted); font-family: var(--font-ui); font-size: .7rem; }
 .bench-stim audio { width: 100%; margin-top: 6px; }
+.bs-img { display: block; width: 100%; max-width: 760px; height: auto; margin: 10px auto; border-radius: var(--radius-s); background: #fff; }
+.bench-stim .bs-body:has(.bs-img) { max-height: 68vh; }
+.bench-stim .bs-img { max-width: 640px; }
 .bs-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--paper); }
 .bs-tbl caption { text-align: start; font-weight: 600; color: var(--muted); padding-bottom: 6px; }
 .bs-tbl th, .bs-tbl td { border: 1px solid var(--line); padding: 6px 10px; text-align: start; }
@@ -28060,7 +28063,7 @@ if(s.is_audio)return`<div class="bench-stim audio"><span class="bs-kind">${esc(s
 const paras=Array.isArray(s.paras)?s.paras:[]
 const t=s.tbl
 const sd=/[\u0600-\u06FF]/.test((s.title_ar||"")+paras.join(""))?"rtl":"ltr"
-return`<details class="bench-stim" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${esc(s.title_ar)}</summary>\n        <div class="bs-body">${paras.map((p,k)=>`<p>${esc(p)} <sup>${k+1}</sup></p>`).join("")}\n        ${t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}</div></details>`}
+return`<details class="bench-stim" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${esc(s.title_ar)}</summary>\n        <div class="bs-body">${paras.map((p,k)=>`<p>${esc(p)} <sup>${k+1}</sup></p>`).join("")}\n        ${t&&Array.isArray(t.imgs)?t.imgs.filter(m=>m&&/^art\/[\w\/-]+\.(webp|png|jpe?g)$/.test(m.src)).map(m=>`<img class="bs-img" src="${m.src}" alt="${esc(m.alt||"")}">`).join(""):""}\n        ${t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}</div></details>`}
 const oKey="hira-opt-"+att
 let oSaved={}
 try{oSaved=JSON.parse(localStorage.getItem(oKey)||"{}")}catch(e){oSaved={}}const keepOrder=(q,list,tag)=>{const k=q.id+tag,ids=(list||[]).map(o=>o&&o.id!=null?String(o.id):String(o))
