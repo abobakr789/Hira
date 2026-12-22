@@ -11343,7 +11343,7 @@ tone(135,0,.11,"sine",.12,38)},ascent:()=>clap(0),summit:()=>play.cheer(),prPear
 tone(142,.062,.05,"triangle",.035,73)},railBell:()=>tone(980,0,.28,"sine",.045),tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>tone(660,0,.07,"sine",.05,600),coin:()=>tone(660,0,.07,"sine",.05,600),combo:()=>{},no:()=>tone(240,0,.09,"sine",.05,200),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
 return{get on(){return on},toggle(){on=!on
 try{localStorage.setItem("hiraArcSnd",on?"1":"0")}catch(e){}return on},p(k){if(on&&play[k])try{play[k]()}catch(e){}}}})()
-function buildPool(lessons,opt){const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
+function buildPool(lessons,opt){const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],groups=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
 const addStmt=(text,lid)=>{const t=String(text||"").trim(),w=t.split(/\s+/)
 if(w.length<4||w.length>20||QURANIC(t))return
 const k=norm(t)
@@ -11380,8 +11380,9 @@ if(p.s&&o.length>=2&&o.filter(x=>x.ok).length===1&&!QURANIC(p.s)&&!o.some(x=>QUR
 return}if(it.game==="match")(p.pairs||[]).forEach(x=>addPair(x[0],x[1],L.id))
 else if(it.game==="tf"){addTF(p.text,p.answer,L.id)
 if(p.answer===true)addSent(p.text,"",L.id)}else if(it.game==="order"&&it.source==="lesson")addSent(p.text,/^رتّب$|^رَتِّبِ الْكَلِمَاتِ$/.test(p.ref||"")?"":p.ref,L.id,"order")
-else if(it.game==="sort"&&Array.isArray(p.cats)&&p.cats.length>=2)sorts.push({title:p.title||"",cats:p.cats.filter(c=>c&&c.name&&Array.isArray(c.items)&&c.items.length),lid:L.id})
-else if(it.game==="seq"&&Array.isArray(p.steps)&&p.steps.length>=3)seqs.push({title:p.title||"",steps:p.steps.filter(Boolean),lid:L.id})
+else if(it.game==="sort"&&Array.isArray(p.cats)){const cats=p.cats.filter(c=>c&&c.name&&Array.isArray(c.items)&&c.items.length)
+if(cats.length)groups.push({cats,lid:L.id})
+if(p.cats.length>=2)sorts.push({title:p.title||"",cats,lid:L.id})}else if(it.game==="seq"&&Array.isArray(p.steps)&&p.steps.length>=3)seqs.push({title:p.title||"",steps:p.steps.filter(Boolean),lid:L.id})
 else if(it.game==="mcq"){const m=String(p.q||"").match(/^ما معنى «(.+)»؟$/)
 if(m)addPair(m[1],p.answer,L.id)
 else if(p.q&&p.answer&&Array.isArray(p.options)&&p.options.includes(p.answer)&&!QURANIC(p.q)&&!p.options.some(QURANIC)){const k=norm(p.q)
@@ -11400,7 +11401,7 @@ const seenE=new Set,tlsU=tls.filter(x=>{const k=x.cal+norm(x.e)+x.k
 if(seenE.has(k))return false
 seenE.add(k)
 return true})
-return{pairs:clean,tf,mcq,sents,sorts,seqs,stmts,irabs,wazns,tls:tlsU,scns}}const labelOf=p=>p.b||p.icon
+return{pairs:clean,tf,mcq,sents,sorts,seqs,stmts,irabs,wazns,tls:tlsU,scns,groups}}const labelOf=p=>p.b||p.icon
 const labelKey=p=>p.b?norm(p.b):p.icon
 const kindOf=p=>(p.b?"t":"i")+(/\s[+=]\s|\+/.test(p.a+" "+p.b)?"s":"")
 function pairQ(pool,p,dir,n,T){const kd=kindOf(p)
@@ -11653,7 +11654,7 @@ picks=Array(size).fill(null)
 active=null
 draw()})}draw()}function linkGroups(P){const items=new Set,names=new Set,perLesson=new Map,out=[]
 const bySet=new Map
-for(const set of shuffle(P.sorts)){if(!bySet.has(set.lid))bySet.set(set.lid,[])
+for(const set of shuffle(P.groups)){if(!bySet.has(set.lid))bySet.set(set.lid,[])
 bySet.get(set.lid).push(...set.cats)}for(const lid of shuffle([...bySet.keys()]))for(const c of shuffle(bySet.get(lid))){if(out.length===4||(perLesson.get(lid)||0)===2||names.has(norm(c.name)))continue
 const own=shuffle([...new Set(c.items)]).filter(x=>!items.has(norm(x)))
 if(own.length<4)continue
@@ -11663,7 +11664,7 @@ names.add(norm(c.name))
 perLesson.set(lid,(perLesson.get(lid)||0)+1)
 out.push({name:c.name,items:four,lid})}return out.length===4?out:null}function linksReady(P){const items=new Set,names=new Set,per=new Map
 let n=0
-for(const set of P.sorts)for(const c of set.cats){const own=[...new Set(c.items)].filter(x=>!items.has(norm(x)))
+for(const set of P.groups)for(const c of set.cats){const own=[...new Set(c.items)].filter(x=>!items.has(norm(x)))
 if((per.get(set.lid)||0)===2||names.has(norm(c.name))||own.length<4)continue
 own.slice(0,4).forEach(x=>items.add(norm(x)))
 names.add(norm(c.name))
