@@ -11363,21 +11363,22 @@ function mount(root,cfg){const en=!!cfg.en,T=(a,b)=>en?b:a
 const senior=!cfg.review&&!cfg.worldsOnly&&cfg.year>=6&&cfg.year<=12
 const advanced=senior&&cfg.year>=9
 const supplied=cfg.lessons||[]
-const all=senior?supplied.filter(x=>cfg.focusId!=null&&x.id===cfg.focusId).slice(0,1):supplied
+const all=supplied
 const focus=all.find(x=>x.id===cfg.focusId)||all[0]||{id:null}
 root.classList.toggle("arc-senior",senior)
 const poolL=buildPool([focus],{drafts:!!cfg.drafts}),poolU=buildPool(all,{drafts:!!cfg.drafts})
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
-const raceReady=focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&poolL.tf.length+poolL.pairs.length>=6
+const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
 const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario})
 const okFor=P=>{const qn=bank(P,T,focus.id).length
-return{memory:new Set(P.pairs.map(labelKey).filter(Boolean)).size>=3,tower:qn>=4,ladder:qn>=5,sentence:P.sents.length>=2,spot:spotBank(P).length>=3,irab:P.irabs.length>=1,wazn:P.wazns.length>=3,timeline:tlCal(P).length>=3,scenario:P.scns.length>=2,sort:P.sorts.length>=1,seq:(senior?poolL:P).seqs.length>=1,classic:true}}
+return{memory:new Set(P.pairs.map(labelKey).filter(Boolean)).size>=3,tower:qn>=4,ladder:qn>=5,sentence:P.sents.length>=2,spot:spotBank(P).length>=3,irab:P.irabs.length>=1,wazn:P.wazns.length>=3,timeline:tlCal(P).length>=3,scenario:P.scns.length>=2,sort:P.sorts.length>=1,seq:P.seqs.length>=1,classic:true}}
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#af5216",T("عملة ذهبية","Coins")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#5243af",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#006c74",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#793bb3",T("تجربة","Experiments")],wazn:[T("ميزان الذهب","Golden Balance"),T("زِن الكلمات","Find the word pattern"),"#006447",T("سبيكة","Gold bars")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#b23e53",T("وسام","Medals")]}
-const concepts=senior?poolL.pairs.filter(p=>p.b&&kindOf(p)==="t"&&labelKey(p)):[]
-const recallReady=new Set(concepts.map(labelKey)).size>=3
-const claims=senior?poolL.tf.map(t=>tfQ(t,T)).concat(poolL.mcq.filter(m=>m.options.length>=2).map(mcqQ)):[]
-const caseFallback=senior&&spotBank(poolL).length<3&&claims.length>=3
-const conceptTitle=T("شفرة المفاهيم","Concept code")
+let concepts=[],recallReady=false,claims=[],caseFallback=false
+function seniorData(P){if(!senior)return
+concepts=P.pairs.filter(p=>p.b&&kindOf(p)==="t"&&labelKey(p))
+recallReady=new Set(concepts.map(labelKey)).size>=3
+claims=P.tf.map(t=>tfQ(t,T)).concat(P.mcq.filter(m=>m.options.length>=2).map(mcqQ))
+caseFallback=spotBank(P).length<3&&claims.length>=3}const conceptTitle=T("شفرة المفاهيم","Concept code")
 const pathTitle=T("مسارات المعرفة","Knowledge paths")
 if(senior){Object.assign(worlds.spot,{0:T("ملف القضية","Case file"),1:T("دقّق في الأدلة","Examine evidence")})
 worlds.scenario[0]=T("غرفة القرار","Decision room")
@@ -11450,14 +11451,14 @@ if(document.fullscreenElement!==root)root.querySelector("[data-leave-full]")?.re
 root.querySelector(".arc-head").append(toggle)
 sync()}const head=root.querySelector(".arc-head>div")
 head.querySelector("h2").textContent=T("ساحة التحديات","Challenge arena")
-head.querySelector("p").textContent=focus.title||T("هذا الدرس فقط","This lesson only")
+head.querySelector("p").textContent=scope==="unit"?T("أسئلة من دروس الوحدة كلّها","Questions from the whole unit"):focus.title||T("هذا الدرس فقط","This lesson only")
 const copy={ladder:[T("تحدّي القمّة","Summit challenge"),T("اصعد درب جبل جيس بإجاباتك. استخدم وسائل المساعدة الثلاث بحكمة.","Climb Jebel Jais. Make the most of your three lifelines.")],memory:[conceptTitle,T("استرجع المفهوم قبل كشف البدائل، ثم اختبر ذاكرتك بالعكس.","Recall a concept, then reverse the challenge.")],sentence:[pathTitle,T("أعد بناء العبارة واستبعد الكلمة الدخيلة إن وُجدت.","Rebuild the sentence and avoid decoys.")],spot:[worlds.spot[0],caseFallback?T("راجع أسئلة الدرس وحدّد مدى ثقتك قبل اعتماد الإجابة.","Review the evidence and assess your confidence."):T("اكتشف الخلل وصحّحه من معطيات الدرس.","Find the inconsistency and correct it.")],scenario:[worlds.scenario[0],T("وازن بين الخيارات ثم اعتمد قرارك وراجع أثره.","Compare options, commit, and review the outcome.")],seq:[worlds.seq[0],T("رتّب مراحل المهمة وفق تسلسل الدرس.","Reconstruct the steps in order.")],sort:[worlds.sort[0],T("اربط كل عنصر بالفئة التي ينتمي إليها.","Match each item with its category.")]}
 for(const tile of[...grid.children]){const k=tile.dataset.g
 if(tile.disabled){tile.remove()
 continue}if(k==="sentence")tile.querySelector("img").src="/art/train/coast.webp"
 if(copy[k]){tile.querySelector(".arc-ct b").textContent=copy[k][0]
 tile.querySelector(".arc-ct span").textContent=copy[k][1]}const tag=tile.querySelector("em")
-tag.textContent=T("هذا الدرس فقط","This lesson only")
+tag.textContent=scope==="unit"||tile.dataset.unit?T("الوحدة كلّها","Whole unit"):T("هذا الدرس فقط","This lesson only")
 const launch=document.createElement("strong")
 launch.textContent=T("ابدأ ←","Start →")
 tag.append(launch)
@@ -11694,7 +11695,7 @@ root.querySelector("[data-resume]").onclick=()=>{try{if(localStorage.getItem(key
 root.querySelector("[data-restart]").onclick=fresh}
 function tlCal(P){const g=P.tls.filter(x=>x.cal==="g"),h=P.tls.filter(x=>x.cal==="h")
 const L=g.length>=h.length?g:h
-return new Set(L.map(x=>x.k)).size>=2?L:[]}let scope=sizeOf(poolL)>=8||all.length<2?"lesson":"unit"
+return new Set(L.map(x=>x.k)).size>=2?L:[]}let scope=senior||sizeOf(poolL)>=8||all.length<2?"lesson":"unit"
 const pool=()=>scope==="lesson"?poolL:poolU
 const unitExtra=all.length>1&&sizeOf(poolU)>sizeOf(poolL)
 root.classList.add("arc")
@@ -11710,9 +11711,11 @@ if(s)s.onclick=()=>{s.textContent=SND.toggle()?"🔊":"🔇"
 SND.p("tick")}}
 function menu(){draft=null
 stopTimer()
-const P=pool(),qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
+const P=pool()
+seniorData(P)
+const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:ART[k]?`<span class="arc-art">${ART[k]}</span>`:`<span class="arc-art arc-photo"><img src="/art/arcade/${k}.webp" alt="" width="480" height="260" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`.replace(/^<button([^>]*) disabled>/,(m,a)=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?`<button${a} data-unit="1">`:m).replace(T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson"),m=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?T("تُلعب من دروس الوحدة كلّها","Plays from the whole unit"):m)
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف نجومك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceReady,best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف نجومك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
@@ -11721,8 +11724,8 @@ SND.p("tick")
 menu()})
 root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SND.p("tick")
 const g=b.dataset.g
-if(b.dataset.unit)scope="unit"
-if(g==="classic"){root.innerHTML=""
+if(b.dataset.unit){scope="unit"
+seniorData(pool())}if(g==="classic"){root.innerHTML=""
 cfg.classic()}else run(g==="sort"?"sorter":g)})}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
 const msg=stars===3?T("ممتاز! جولة كاملة","Perfect round!"):stars===2?T("أحسنت! أنت قريب من القمّة","Well done! Almost perfect"):T("بداية طيّبة، جرّب مرّة أخرى","Good start, try again")
@@ -11867,7 +11870,7 @@ setTimeout(()=>{if(!root.contains(board))return
 flip(x,false)
 flip(y,false)
 locked=false
-msg.textContent=intro},1450)}checkpoint({moves,seen:[...seen],confused:chosen.flatMap((p,id)=>confused.has(p.a)?[id]:[]),paired:[...buttons].flatMap((button,k)=>button.disabled?[k]:[])})})}function tower(){const qs=interleave(bank(pool(),T,focus.id).slice(0,10)),n=qs.length
+msg.textContent=intro},1450)}checkpoint({moves,seen:[...seen],confused:chosen.flatMap((p,id)=>confused.has(p.a)?[id]:[]),paired:[...buttons].flatMap((button,k)=>button.disabled?[k]:[])})})}function tower(){const qs=interleave(bank(pool(),T,senior&&scope==="unit"?null:focus.id).slice(0,10)),n=qs.length
 const missed=[],step=Math.min(48,210/n)
 let built=0,i=0,right=0,streak=0,pts=0,reviewing=false
 const course=(sourceY,sourceHeight,width,height,offset=0)=>`<svg x="${-width/2}" y="${offset}" width="${width}" height="${height}" viewBox="0 ${sourceY} 1024 ${sourceHeight}" overflow="hidden" preserveAspectRatio="none"><image width="1024" height="1536" href="/art/tower/fort.webp" preserveAspectRatio="none"/></svg>`
@@ -11979,7 +11982,7 @@ pts+=streak>=3?200:100
 build(streak>=3,true)}else{missed.push(qs[i])
 streak=0}i++}update()
 if(i===n)end()
-else draw()}function ladder(){const B=bank(pool(),T,focus.id),P=pool()
+else draw()}function ladder(){const B=bank(pool(),T,senior&&scope==="unit"?null:focus.id),P=pool()
 const hard=shuffle(P.pairs).map(p=>pairQ(P,p,drawRandom()<.6?"ba":"ab",4,T)).filter(Boolean)
 const byD={1:shuffle(B.filter(q=>q.diff===1)),2:shuffle(B.filter(q=>q.diff===2)),3:shuffle(B.filter(q=>q.diff===3).concat(hard))}
 const used=new Set,take=d=>{for(const k of[d,d===1?2:d-1,d===3?2:3,1,2,3]){const L=byD[k]
@@ -12176,8 +12179,8 @@ const stopTimer=()=>{if(timer){clearInterval(timer)
 timer=null}}
 const bestKey=m=>`hiraArcBest:${cfg.playerId||"guest"}:${focus.id}:${m}`
 function best(m){try{return Number(localStorage.getItem(bestKey(m)))||0}catch(e){return 0}}function setBest(m,v){try{localStorage.setItem(bestKey(m),String(v))}catch(e){}}const isAr=t=>/[؀-ۿ]/.test(t)
-const byFocus=list=>shuffle(list).sort((a,b)=>(b.lid===focus.id)-(a.lid===focus.id))
-function blitzBank(){const P=poolL,out=P.tf.map(t=>({text:t.text,answer:t.answer,lid:t.lid}))
+const byFocus=list=>senior&&scope==="unit"?shuffle(list):shuffle(list).sort((a,b)=>(b.lid===focus.id)-(a.lid===focus.id))
+function blitzBank(){const P=pool(),out=P.tf.map(t=>({text:t.text,answer:t.answer,lid:t.lid}))
 P.pairs.forEach(p=>{const truth=drawRandom()<.5,kd=kindOf(p)
 const other=shuffle(P.pairs.filter(o=>o!==p&&kindOf(o)===kd&&labelKey(o)!==labelKey(p)))[0]
 const show=x=>x.b?`«${p.a}» ${T("معناها","means")}: ${x.b}`:`«${p.a}» ${x.icon}`
@@ -12187,7 +12190,7 @@ return shuffle(out)}function blitz(){stopTimer()
 const title=T("سباق الهجن","Camel Race")
 const digits=s=>String(s).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))
 let large=false
-if(!raceReady)return menu()
+if(!raceOk(pool()))return menu()
 const camel=player=>`<div aria-hidden="true" class="rc-runner ${player?"rc-me":"rc-other"}"><span class="rc-stride"></span><b>${player?1:2}</b></div>`
 const track=`<div class="rc-track"><div class="rc-finish"></div>${camel(false)}${camel(true)}<div class="rc-tags"><b>${T("أنت","You")} · 1</b><b>${T("المنافس","Rival")} · 2</b></div></div>`
 function setup(){const bar=root.querySelector(".arc-hud")
@@ -12203,7 +12206,7 @@ zoom.onclick=()=>{large=!large
 sync()}
 bar.append(zoom)
 sync()
-bar.querySelector(".arc-back").addEventListener("click",stopTimer)}root.innerHTML=hud(title)+track+`<div class="rc-panel">\n      <h3>${T("هل تسبق منافسك؟ · هذا الدرس فقط","Can you beat your rival? · This lesson only")}</h3>\n      <p>${T("اجمع أكثر من 10 نقاط للفوز. كل إجابة صحيحة تضيف نقطة، والخطأ يخصم نقطة.","Beat 10 points to win. Each right answer adds a point, each mistake costs one.")}</p>\n      ${best("blitz")?`<strong>${T("أفضل نتيجة","Personal best")} · ${best("blitz")}</strong>`:""}\n      <div class="rc-actions"><button type="button" data-go="60">${T("انطلق  ·  60 ثانية","Race  ·  60 seconds")}</button><button type="button" data-go="0">${T("بلا مؤقّت  ·  20 عبارة","Untimed  ·  20 statements")}</button></div></div>`
+bar.querySelector(".arc-back").addEventListener("click",stopTimer)}root.innerHTML=hud(title)+track+`<div class="rc-panel">\n      <h3>${scope==="unit"?T("هل تسبق منافسك؟ · الوحدة كلّها","Can you beat your rival? · Whole unit"):T("هل تسبق منافسك؟ · هذا الدرس فقط","Can you beat your rival? · This lesson only")}</h3>\n      <p>${T("اجمع أكثر من 10 نقاط للفوز. كل إجابة صحيحة تضيف نقطة، والخطأ يخصم نقطة.","Beat 10 points to win. Each right answer adds a point, each mistake costs one.")}</p>\n      ${best("blitz")?`<strong>${T("أفضل نتيجة","Personal best")} · ${best("blitz")}</strong>`:""}\n      <div class="rc-actions"><button type="button" data-go="60">${T("انطلق  ·  60 ثانية","Race  ·  60 seconds")}</button><button type="button" data-go="0">${T("بلا مؤقّت  ·  20 عبارة","Untimed  ·  20 statements")}</button></div></div>`
 bindHud()
 setup()
 root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{SND.p("tick")
@@ -12470,7 +12473,7 @@ else end()},ok?650:1400)})
 const end=()=>finish("sort",right,items.length,{title:T("السلال","Baskets"),medal:"🧺",sub:T(`صنّفت ${right} من ${items.length} بطاقة في سلّتها الصحيحة.`,`${right} of ${items.length} cards in the right basket.`),missed})
 for(const ci of chosen){const it=items[i++]
 classify(it,ci===it.ci)}if(i===items.length)end()
-else show()}function seq(){const P=senior?poolL:pool(),sets=byFocus(P.seqs).slice(0,3),n=sets.length
+else show()}function seq(){const P=pool(),sets=byFocus(P.seqs).slice(0,3),n=sets.length
 if(!n)return menu()
 const marks=draft?.data.marks||[]
 function noteMiss(s,steps){missed.push({prompt:s.title||T("رتّب الخطوات","Order the steps"),solution:steps.map((t,k)=>`${k+1}. ${t}`).join("  "),rq:{key:rkey("q",s.title,steps.join(" ")),lid:s.lid,q:{t:"seq",p:s.title||"",steps}}})}const planned=sets.reduce((sum,s)=>sum+Math.min(8,s.steps.length),0)
@@ -13008,9 +13011,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=cf844c5d12bc";
+    var s=document.createElement("script");s.src="app-more.js?v=fc055d3e89d6";
     s.onload=function(){
-      if(window.__moreBuild==="cf844c5d12bc")return ok();
+      if(window.__moreBuild==="fc055d3e89d6")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
