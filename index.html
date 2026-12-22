@@ -27411,7 +27411,7 @@ const head={speech:CT("🎤 بنك المواضيع","🎤 Topic bank"),reading:
 return`<div class="cc-box"><h3>${head}</h3>${L.map(([t,items])=>`<details class="cc-grade"><summary><b>${esc(t)}</b> <small class="muted">(${items.length})</small></summary><ol class="cc-list">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}\n      ${c.category==="reading"?`<p class="muted small">${CT("القائمة مقترحة، ويختار الطالب كتبه بإشراف المعلم بما يناسب عمره.","Suggestions only; students choose books with their teacher's guidance.")}</p>`:""}</div>`}const ENR_STAGES={1:["المرحلة الأولى","الصفوف 1–4",1,4],2:["المرحلة الثانية","الصفوف 5–8",5,8],3:["المرحلة الثالثة","الصفوف 9–12",9,12]}
 const ENR_RUB4=["بداية","نامٍ","متمكّن","متميّز"]
 const ENRICH=[],ENRICH_AR=[],ENRICH_SS=[],ENRICH_AN=[]
-const ENR_URL="art/enrich/units.json?v=9e9e4ede78"
+const ENR_URL="art/enrich/units.json?v=88f17d1377"
 const ENR_ALL=()=>[...ENRICH,...ENRICH_AR,...ENRICH_SS,...ENRICH_AN]
 let _enrP=null
 const enrReady=()=>_enrP||(_enrP=fetch(ENR_URL).then(r=>{if(!r.ok)throw new Error("enrich "+r.status)
