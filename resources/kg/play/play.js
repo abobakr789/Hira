@@ -8,6 +8,9 @@ const m=document.getElementById("m")
 let tab=0
 const ICON_SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>'
 const ICON_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'
+const KG=(()=>{try{return window.frameElement&&parent.hiraKg||null}catch(e){return null}})()
+let kgClass=null
+const showSay=()=>document.querySelectorAll(".say").forEach(x=>{if(voices[x.dataset.say])x.hidden=false})
 let voices={}
 try{voices=JSON.parse(localStorage.getItem("kgplay-voice")||"{}")}catch(e){}function speaker(key){const b=$(`<button type="button" class="say" data-say="${key}" aria-label="${U("استمع","Listen")}" ${voices[key]?"":"hidden"}>${ICON_SAY}</button>`)
 b.onclick=e=>{e.stopPropagation()
@@ -160,35 +163,38 @@ if(voices[w])new Audio(voices[w]).play()
 if(k.size===D.sight.length)done2()}
 h.append(cell(b,w))})},()=>{const d=D.words.filter(w=>w.d),n=D.words.filter(w=>!w.d)
 for(let i=0;i<Math.min(3,d.length,n.length);i++){const[s,done]=section(U(`أَيُّها يَبْدَأُ بِحَرْفِ «${D.ch}»؟`,`Which one starts with ${D.ch}?`))
-choices(s,mix([d[i],n[i]]),1,done)}panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))},()=>{const s=$(`<section class="box"><h2>${U("مَنْ أُلاحِظُ؟","Who am I observing?")}</h2></section>`)
+choices(s,mix([d[i],n[i]]),1,done)}panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))},()=>{const s=$(`<section class="box"><h2>${U("مَنْ أُلاحِظُ؟","Who am I observing?")}</h2><div></div></section>`),box=s.lastChild
 panel.append(s)
+const L=[U("يحتاج مساعدة","needs help"),U("يؤدي مع تذكير","with a reminder"),U("يؤدي وحده","on their own")],SYM=["○","◐","●"]
+const key=`<p class="note">○ ${L[0]} · ◐ ${L[1]} · ● ${L[2]}</p>`
+const rows=(at,get,set)=>D.sc.forEach((c,i)=>{const r=$(`<div class="crit"><span>${c}</span><div class="lv"></div></div>`),paint=()=>[...r.lastChild.children].forEach((y,n)=>y.setAttribute("aria-pressed",n===get(i)))
+SYM.forEach((sym,j)=>{const b=$(`<button type="button" title="${L[j]}" aria-label="${L[j]}">${sym}</button>`)
+b.onclick=()=>set(i,j,paint)
+r.lastChild.append(b)})
+paint()
+at.append(r)})
+const help=(sum,kids)=>{const h=kids.filter(k=>k.lv.includes(0)).map(k=>k.n)
+sum.textContent=h.length?U("يحتاج مساعدة: ","Needs help: ")+h.join(U("، ",", ")):""}
+function local(why){box.innerHTML=""
 const KEY="kgplay-record-"+D.code
 let kids=[]
 try{kids=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(kids))}catch(e){}}
-const f=$(`<form class="row"><input placeholder="${U("اسم الطفل","Child name")}" aria-label="${U("اسم الطفل","Child name")}"><button class="btn">${U("أضيفي","Add")}</button></form>`)
-s.append(f)
-const list=$("<div></div>"),sum=$('<p class="note" role="status"></p>')
-s.append(list,sum)
-const L=[U("يحتاج مساعدة","needs help"),U("يؤدي مع تذكير","with a reminder"),U("يؤدي وحده","on their own")]
-const summary=()=>{const h=kids.filter(k=>k.lv.includes(0)).map(k=>k.n)
-sum.textContent=h.length?U("يحتاج مساعدة: ","Needs help: ")+h.join(U("، ",", ")):""}
+const f=$(`<form class="row"><input placeholder="${U("اسم الطفل","Child name")}" aria-label="${U("اسم الطفل","Child name")}"><button class="btn">${U("أضيفي","Add")}</button></form>`),list=$("<div></div>"),sum=$('<p class="note" role="status"></p>')
+box.append(f,list,sum)
 const draw=()=>{list.innerHTML=""
 kids.forEach((k,x)=>{const d=$('<div class="kid"><b></b></div>')
 d.firstChild.textContent=k.n
-D.sc.forEach((c,i)=>{const r=$(`<div class="crit"><span>${c}</span><div class="lv"></div></div>`);["○","◐","●"].forEach((sym,j)=>{const b=$(`<button type="button" title="${L[j]}" aria-label="${L[j]}" aria-pressed="${k.lv[i]===j}">${sym}</button>`)
-b.onclick=()=>{k.lv[i]=j
+rows(d,i=>k.lv[i],(i,j,paint)=>{k.lv[i]=j
 save()
-r.querySelectorAll("button").forEach((y,n)=>y.setAttribute("aria-pressed",n===j))
-summary()}
-r.lastChild.append(b)})
-d.append(r)})
+paint()
+help(sum,kids)})
 const del=$(`<button type="button" class="btn">${U("حذف","Remove")}</button>`)
 del.onclick=()=>{if(confirm(U("حذف سجل ","Remove ")+k.n+U("؟","?"))){kids.splice(x,1)
 save()
 draw()}}
 d.append(del)
 list.append(d)})
-summary()}
+help(sum,kids)}
 f.onsubmit=e=>{e.preventDefault()
 const v=f.firstChild.value.trim()
 if(!v)return
@@ -197,13 +203,64 @@ kids.push({n:v,lv:[]})
 save()
 draw()}
 draw()
-s.append($(`<p class="note">○ ${L[0]} · ◐ ${L[1]} · ● ${L[2]}. ${U("السجل محفوظ في هذا الجهاز فقط.","The record is kept on this device only.")}</p>`))
+box.append($(key),$(`<p class="note">${why} ${U("السجل محفوظ في هذا الجهاز فقط.","The record is kept on this device only.")}</p>`))}async function linked(){box.innerHTML=`<p class="note">${U("جارٍ التحميل…","Loading…")}</p>`
+let cls
+try{cls=await KG.classes()}catch(e){box.innerHTML=""
+const b=$(`<button type="button" class="btn">${U("تعذّر تحميل الفصل. حاولي مرة أخرى","Could not load the class. Try again")}</button>`)
+b.onclick=linked
+box.append(b)
+return}if(!cls.length){local(U("لا يوجد فصل روضة مرتبط بحسابك لهذا المسار.","No KG class of this track is linked to your account."))
+return}kgClass=kgClass||cls[0].id
+box.innerHTML=""
+const pick=$(`<div class="row"></div>`),list=$("<div></div>"),sum=$('<p class="note" role="status"></p>'),st=$('<p class="note" role="status"></p>')
+if(cls.length>1){const sel=$(`<select class="btn" aria-label="${U("الفصل","Class")}"></select>`)
+cls.forEach(c=>{const o=document.createElement("option")
+o.value=c.id
+o.textContent=c.name
+o.selected=c.id===kgClass
+sel.append(o)})
+sel.onchange=()=>{kgClass=sel.value
+linked()
+loadVoices()}
+pick.append(sel)}else{const b=document.createElement("b")
+b.textContent=cls[0].name
+pick.append(b)}box.append(pick,st,list,sum,$(key),$(`<p class="note">${U("يُحفظ تلقائيًا، ويراه من يدير الفصل فقط. لمسة ثانية على الدائرة تمسحها.","Saved automatically; only the staff who manage this class see it. Tap a circle again to clear it.")}</p>`))
+const here=kgClass
+let kids
+try{kids=(await KG.roster(here)).map(k=>({id:k.id,n:k.n,lv:D.sc.map((_,i)=>k.marks[i]?k.marks[i]-1:null)}))}catch(e){st.textContent=U("تعذّر تحميل أسماء الفصل.","Could not load the class list.")
+return}if(here!==kgClass)return
+if(!kids.length){st.textContent=U("لا أطفال في هذا الفصل بعد.","No children in this class yet.")
+return}const waiting={}
+kids.forEach(k=>{const d=$('<details class="kid"><summary><b></b><i></i></summary></details>')
+d.querySelector("b").textContent=k.n
+const head=()=>d.querySelector("i").textContent=k.lv.map(v=>v===null?"–":SYM[v]).join(" ")
+head()
+rows(d,i=>k.lv[i],(i,j,paint)=>{k.lv[i]=k.lv[i]===j?null:j
+paint()
+head()
+help(sum,kids)
+st.textContent=U("جارٍ الحفظ…","Saving…")
+const send=async()=>{try{do{k.dirty=false
+await KG.mark(here,k.id,k.lv.map(v=>v===null?null:v+1))}while(k.dirty)
+delete waiting[k.id]}catch(e){waiting[k.id]=k.n}k.busy=false
+const bad=Object.values(waiting)
+st.textContent=bad.length?U("لم يُحفظ: ","Not saved: ")+bad.join(U("، ",", "))+U(". المسي الدائرة مرة أخرى بعد عودة الاتصال.",". Tap again when you are back online."):U("حُفظ","Saved")
+st.classList.toggle("err",!!bad.length)}
+k.dirty=true
+if(!k.busy){k.busy=true
+send()}})
+list.append(d)})
+help(sum,kids)}KG?linked():local("")
 voiceBox()}]
 if(!STAFF)views.pop()
-function voiceBox(){const s=$(`<section class="box"><h2>${U("صَوْتُ الْمُعَلِّمَةِ","Teacher voice")}</h2><p class="note">${U("سجّلي كل صوت وكلمة مرة واحدة، فيظهر زر السماعة عندها للطفل على هذا الجهاز.","Record each sound and word once. A speaker button then appears for the child on this device.")}</p></section>`)
+const VKEYS=()=>[...new Set([...D.sounds,...D.words.map(w=>w.t),...D.sight])]
+async function loadVoices(){if(!KG)return
+try{Object.assign(voices,await KG.voices(VKEYS(),STAFF?kgClass:null))
+showSay()}catch(e){}}function voiceBox(){const s=$(`<section class="box"><h2>${U("صَوْتُ الْمُعَلِّمَةِ","Teacher voice")}</h2><p class="note">${U("سجّلي كل صوت وكلمة مرة واحدة، فيظهر زر السماعة عندها للطفل"+(KG?".":" على هذا الجهاز."),"Record each sound and word once. A speaker button then appears for the child"+(KG?".":" on this device."))}</p></section>`)
 panel.append(s)
 let rec=null
-const msg=$('<p class="note" role="status"></p>');[...D.sounds,...D.words.map(w=>w.t),...D.sight].forEach(key=>{const r=$(`<div class="voice"><b>${key}</b><button type="button" class="btn rec">${ICON_MIC}<span>${U("سجّلي","Record")}</span></button></div>`)
+const msg=$('<p class="note" role="status"></p>')
+VKEYS().forEach(key=>{const r=$(`<div class="voice"><b>${key}</b><button type="button" class="btn rec">${ICON_MIC}<span>${U("سجّلي","Record")}</span></button></div>`)
 const b=r.lastChild
 r.append(speaker(key))
 r.lastChild.style.position="static"
@@ -215,10 +272,18 @@ m.onstop=()=>{st.getTracks().forEach(t=>t.stop())
 rec=null
 b.classList.remove("on")
 b.lastChild.textContent=U("أعيدي","Again")
-const fr=new FileReader
-fr.onload=()=>{voices[key]=fr.result
-try{localStorage.setItem("kgplay-voice",JSON.stringify(voices))}catch(e){}document.querySelectorAll(".say").forEach(x=>{if(x.dataset.say===key)x.hidden=false})}
-fr.readAsDataURL(new Blob(parts,{type:m.mimeType}))}
+const blob=new Blob(parts,{type:m.mimeType})
+if(KG&&kgClass){voices[key]=URL.createObjectURL(blob)
+showSay()
+msg.classList.remove("err")
+msg.textContent=U("جارٍ الحفظ…","Saving…")
+KG.saveVoice(kgClass,key,blob).then(()=>msg.textContent=U(`حُفظ «${key}» لأطفال الفصل.`,`Saved ${key} for the class.`),()=>{msg.classList.add("err")
+msg.textContent=U(`لم يُحفظ «${key}». أعيدي التسجيل.`,`${key} was not saved. Record it again.`)})
+return}const fr=new FileReader
+fr.onload=()=>{let mine={}
+try{mine=JSON.parse(localStorage.getItem("kgplay-voice")||"{}")}catch(e){}voices[key]=mine[key]=fr.result
+try{localStorage.setItem("kgplay-voice",JSON.stringify(mine))}catch(e){}showSay()}
+fr.readAsDataURL(blob)}
 m.start()
 b.classList.add("on")
 b.lastChild.textContent=U("إيقاف","Stop")
@@ -380,6 +445,7 @@ tab=0
 show()
 scrollTo(0,0)}
 show()
+loadVoices()
 let lastY=300
 addEventListener("pointerdown",e=>lastY=e.pageY,true)
 if(window.frameElement){document.body.classList.add("in")

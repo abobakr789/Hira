@@ -13008,9 +13008,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=1f268e7bb3b8";
+    var s=document.createElement("script");s.src="app-more.js?v=cf844c5d12bc";
     s.onload=function(){
-      if(window.__moreBuild==="1f268e7bb3b8")return ok();
+      if(window.__moreBuild==="cf844c5d12bc")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -14216,6 +14216,8 @@ const parts=path.split("/").filter(Boolean)
 const params=new URLSearchParams(query||"")
 return{parts,params}}
 const setNav=key=>document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===key))
+;
+const KGV="kg-voice"
 ;
 ;
 const FILE_BUCKET="lesson-files"

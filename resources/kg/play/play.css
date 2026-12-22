@@ -49,3 +49,4 @@ body.in{background:transparent}.in header{display:none}.in main{padding:0}.in na
 .part{font-size:34px}.sort em{font-style:normal;color:#D92D20}.sort .bin{font-size:19px;padding:6px 10px}.sort b{min-width:90px}
 .scene{width:100%;background:none;border:0;border-top:1px solid #e2ddd0;color:inherit;text-align:start;cursor:pointer;flex-wrap:nowrap}.scene b{font-size:19px}.scene.bad{animation:no .35s}.num{font:26px T;color:#47741C;min-width:22px}
 .sort small,.pick small,.flip small{direction:ltr;unicode-bidi:isolate}.grid.g3{grid-template-columns:repeat(3,1fr)}.g3 .big{font-size:46px}
+details.kid summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:44px;list-style:none}details.kid summary::-webkit-details-marker{display:none}details.kid summary b{margin:0}details.kid summary i{font:20px Tahoma;letter-spacing:3px;flex:none}.err{color:#B3260E;font-weight:700}

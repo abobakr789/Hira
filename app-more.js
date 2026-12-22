@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="1f268e7bb3b8"
+window.__moreBuild="cf844c5d12bc"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -4343,6 +4343,36 @@ var tTitle=t=>t&&t.track==="non_native"&&t.title_en?t.title_en:t?t.title_ar:""
 var uaeFlag=()=>{const n=24
 const slices=Array.from({length:n},(_,i)=>`<i class="${i<n/4?"r":"s"}" style="animation-delay:${(-i*.09).toFixed(2)}s"></i>`).join("")
 return`<div class="uae-flag" role="img" aria-label="علم دولة الإمارات العربية المتحدة"><span class="uf-pole"></span><div class="uf-cloth">${slices}</div></div>`}
+var kgBridge=(l,u)=>{const ok=r=>{if(r.error)throw r.error
+return r.data||[]}
+let clsP=null
+const classes=()=>clsP||(clsP=(async()=>{if(!isStaff())return[]
+const fit=c=>c&&!c.archived&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id
+const mine=ok(await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, archived)").eq("teacher_id",state.session.user.id)).map(x=>x.classes).filter(fit)
+if(mine.length||!isSchoolAdmin())return mine.map(c=>({id:c.id,name:c.name,own:true}))
+return ok(await sb.from("classes").select("id, name").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name").limit(30)).map(c=>({id:c.id,name:c.name,own:false}))})().catch(e=>{clsP=null
+throw e}))
+return{classes,async roster(cid){const[cs,mk]=await Promise.all([sb.from("class_students").select("profiles(id, full_name_ar, full_name_en)").eq("class_id",cid),sb.from("skill_rubric_marks").select("student_id, marks").eq("lesson_id",l.id).eq("class_id",cid).eq("kind","kg_obs")])
+const M={}
+ok(mk).forEach(r=>{M[r.student_id]=r.marks||[]})
+const nm=p=>(u.track==="non_native"?p.full_name_en||p.full_name_ar:p.full_name_ar||p.full_name_en)||"—"
+return ok(cs).map(x=>x.profiles).filter(Boolean).map(p=>({id:p.id,n:nm(p),marks:M[p.id]||[]})).sort((a,b)=>a.n.localeCompare(b.n,"ar"))},async mark(cid,sid,marks){const got=marks.filter(x=>x)
+if(!got.length)return void ok(await sb.from("skill_rubric_marks").delete().eq("lesson_id",l.id).eq("student_id",sid).eq("class_id",cid).eq("kind","kg_obs"))
+ok(await sb.from("skill_rubric_marks").upsert({lesson_id:l.id,student_id:sid,class_id:cid,kind:"kg_obs",marks,total:got.reduce((a,b)=>a+b,0),max_total:marks.length*3,graded_by:state.session.user.id,updated_at:(new Date).toISOString()},{onConflict:"lesson_id,student_id"}))},async voices(keys,cid){let q=sb.from("kg_voice").select("class_id, key, path").in("key",keys)
+if(cid)q=q.eq("class_id",cid)
+const rows=ok(await q.order("updated_at"))
+if(!rows.length)return{}
+const urls=ok(await sb.storage.from(KGV).createSignedUrls(rows.map(r=>r.path),6*3600)),out={}
+rows.forEach((r,i)=>{if(urls[i]&&urls[i].signedUrl)out[r.key]=urls[i].signedUrl})
+return out},async saveVoice(cid,key,blob){const type=String(blob.type||"audio/webm").split(";")[0],ext={"audio/webm":"webm","audio/mp4":"m4a","audio/ogg":"ogg"}[type]
+if(!ext)throw new Error(type)
+const all=await classes(),to=all.filter(c=>c.own).length?all.map(c=>c.id):[cid]
+for(const c of to){const old=ok(await sb.from("kg_voice").select("path").eq("class_id",c).eq("key",key))
+const path=`${c}/${[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("")}-${Date.now()}.${ext}`
+ok(await sb.storage.from(KGV).upload(path,blob,{contentType:type,upsert:false}))
+const r=await sb.from("kg_voice").upsert({class_id:c,key,path,updated_by:state.session.user.id,updated_at:(new Date).toISOString()})
+if(r.error){await sb.storage.from(KGV).remove([path])
+throw r.error}if(old.length)await sb.storage.from(KGV).remove(old.map(x=>x.path))}}}}
 var slideEmbed=url=>{if(/^resources\/.+\.html$/i.test(url||""))return new URL(url,location.href.split("#")[0]).href
 try{const u=new URL(url)
 let m
@@ -8482,6 +8512,7 @@ return r0.storage_path})())}">📽️ ${CT("عرض المعلم","Teacher presen
 const box=(cls,ic,title,sub,items,empty)=>`<div class="sl-box ${cls}"><div class="sl-h"><span class="sl-ic">${ic}</span><div><strong>${title}</strong><small>${sub}</small></div></div>\n        ${cls==="tch"?tdBtn:""}${items.length?(cls==="tch"&&tdBtn?`<h4 class="td-up">${CT("ملفات مرفوعة","Uploaded files")}</h4>`:"")+resItems(items):empty?`<p class="muted sl-empty">${empty}</p>`:""}</div>`
 const kgm=/^AR-KG([12])-(N|NN)-T\d-L(\d\d)$/.exec(l.code||"")
 const kgPlay=kgm&&+kgm[3]<=(kgm[1]==="1"?35:24)?`<iframe class="kg-play" src="resources/kg/ar${kgm[1]}-${kgm[3]}/play${kgm[2]==="NN"?"-en":""}.html${isStaff()?"?staff=1":""}" title="${CT("نشاط الطفل","Child activity")}" allow="microphone" style="display:block;width:100%;height:900px;border:0;border-radius:18px;margin-top:16px"></iframe>`:""
+window.hiraKg=kgPlay&&state.session&&!lockedForMe?kgBridge(l,u):null
 if(summary){const sm=summaryCard(summary.content,l),extra=Sd.length?`<details class="sm-more"><summary>${CT("شرائح الطالب للتحميل","Student slides to download")}</summary>${resItems(Sd)}</details>`:""
 if(!isStaff())return sm+extra
 return`<div class="sl-grid sm-staff">${box("tch",window.HI?HI.pic("guide",{size:30}):"","شرائح المعلم","عرض الدرس في الصف · لا تظهر للطلاب",T,"")}<div class="sl-box stu"><div class="sl-h"><span class="sl-ic">${window.HI?HI.pic("summary",{size:30}):""}</span><div><strong>${CT("ملخص الطالب","Student summary")}</strong><small>${CT("هذا ما يراه الطالب","This is what students see")}</small></div></div>${sm}${extra}</div></div>`}const stu=box("stu",window.HI?HI.pic("summary",{size:30}):"","شرائح الطالب","ملخص الدرس للمراجعة والمذاكرة",Sd,isStaff()?"لم يُرفع ملخص الطالب بعد. ارفعه من «إدارة المحتوى» واختر «شرائح الطالب».":"لم يُضف ملخص هذا الدرس بعد.")
@@ -11941,7 +11972,7 @@ let schools=[]
 if(canCreate){const r=await sb.from("schools").select("id, name_ar").order("name_ar")
 schools=r.data||[]}const myClassesBySchool={};(allClasses||[]).forEach(c=>{(myClassesBySchool[c.school_id]=myClassesBySchool[c.school_id]||[]).push(c)})
 const LETTERS=["A","B","C","D","E","F"]
-const createHtml=!canCreate?"":`<details class="msgs quick-setup" ${classes.length?"":"open"}><summary><strong>${classes.length?"إضافة فصول":"إعداد سريع: مدرستك وفصولك"}</strong></summary>\n      <div class="qs-body">\n        ${schools.length?schools.length>1?`<div class="field"><label for="qsSchool">المدرسة</label><select id="qsSchool">${schools.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join("")}</select></div>`:`<input type="hidden" id="qsSchool" value="${schools[0].id}"><p class="qs-school">المدرسة: <strong>${esc(schools[0].name_ar)}</strong></p>`:`<div class="field"><label for="qsNewSchool">اسم مدرستك</label><input id="qsNewSchool" placeholder="مثال: مدرسة النور الخاصة"></div>`}\n        <p class="pref-label">1. اختر الصفوف</p>\n        <div class="qs-grades">${Array.from({length:12},(_,i)=>`<button type="button" class="qs-g" data-g="${i+1}" aria-pressed="false">${i+1}</button>`).join("")}</div>\n        <div class="qs-row">\n          <div><p class="pref-label">2. كم شعبة في كل صف؟</p>\n            <div class="seg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-sec="${n}" aria-pressed="${n===1}">${n}</button>`).join("")}</div></div>\n          <div><p class="pref-label">3. المسار</p>\n            <div class="seg"><button type="button" data-tr="native" aria-pressed="true">الناطقون بالعربية</button><button type="button" data-tr="non_native" aria-pressed="false">غير الناطقين</button><button type="button" data-tr="both" aria-pressed="false">كلاهما</button></div></div>\n          <div><p class="pref-label">4. المادة</p>\n            <div class="seg">${Object.keys(SUBJECTS).map((k,i)=>`<button type="button" data-sub="${SUBJECTS[k].id}" aria-pressed="${i===0}">${SUBJECTS[k].name}</button>`).join("")}</div></div>\n        </div>\n        <div class="qs-preview" id="qsPreview"><span class="muted">اختر صفًا واحدًا على الأقل.</span></div>\n        <button class="btn btn-primary" id="qsGo" disabled>إنشاء الفصول</button>\n      </div></details>`
+const createHtml=!canCreate?"":`<details class="msgs quick-setup" ${classes.length?"":"open"}><summary><strong>${classes.length?"إضافة فصول":"إعداد سريع: مدرستك وفصولك"}</strong></summary>\n      <div class="qs-body">\n        ${schools.length?schools.length>1?`<div class="field"><label for="qsSchool">المدرسة</label><select id="qsSchool">${schools.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join("")}</select></div>`:`<input type="hidden" id="qsSchool" value="${schools[0].id}"><p class="qs-school">المدرسة: <strong>${esc(schools[0].name_ar)}</strong></p>`:`<div class="field"><label for="qsNewSchool">اسم مدرستك</label><input id="qsNewSchool" placeholder="مثال: مدرسة النور الخاصة"></div>`}\n        <p class="pref-label">1. اختر الصفوف</p>\n        <div class="qs-grades">${[-1,0].concat(Array.from({length:12},(_,i)=>i+1)).map(g=>`<button type="button" class="qs-g" data-g="${g}" aria-pressed="false">${g<=0?`KG${g+2}`:g}</button>`).join("")}</div>\n        <div class="qs-row">\n          <div><p class="pref-label">2. كم شعبة في كل صف؟</p>\n            <div class="seg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-sec="${n}" aria-pressed="${n===1}">${n}</button>`).join("")}</div></div>\n          <div><p class="pref-label">3. المسار</p>\n            <div class="seg"><button type="button" data-tr="native" aria-pressed="true">الناطقون بالعربية</button><button type="button" data-tr="non_native" aria-pressed="false">غير الناطقين</button><button type="button" data-tr="both" aria-pressed="false">كلاهما</button></div></div>\n          <div><p class="pref-label">4. المادة</p>\n            <div class="seg">${Object.keys(SUBJECTS).map((k,i)=>`<button type="button" data-sub="${SUBJECTS[k].id}" aria-pressed="${i===0}">${SUBJECTS[k].name}</button>`).join("")}</div></div>\n        </div>\n        <div class="qs-preview" id="qsPreview"><span class="muted">اختر صفًا واحدًا على الأقل.</span></div>\n        <button class="btn btn-primary" id="qsGo" disabled>إنشاء الفصول</button>\n      </div></details>`
 let lessonsHtml=""
 if(cls){const[{data:units},{data:unl}]=await Promise.all([sb.from("units").select("id, term, sort_order, title_ar, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",cls.year_group).eq("track",cls.track).eq("subject_id",cls.subject_id).eq("term",term).order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").eq("class_id",cls.id)])
 const now=Date.now()
@@ -12006,7 +12037,7 @@ const qs={grades:new Set,sec:1,tr:"native",sub:SUBJECTS[Object.keys(SUBJECTS)[0]
 const qsPlan=()=>{const tracks=qs.tr==="both"?["native","non_native"]:[qs.tr]
 const sid=(document.getElementById("qsSchool")||{}).value
 const existing=new Set((sid&&myClassesBySchool[sid]||[]).map(c=>`${c.name}|${c.track}|${c.subject_id}`))
-const out=[];[...qs.grades].sort((a,b)=>a-b).forEach(g=>tracks.forEach(t=>LETTERS.slice(0,qs.sec).forEach(L=>{const name=qs.sec===1?`${g}`+"A":`${g}${L}`
+const out=[];[...qs.grades].sort((a,b)=>a-b).forEach(g=>tracks.forEach(t=>LETTERS.slice(0,qs.sec).forEach(L=>{const name=`${g<=0?`KG${g+2}-`:g}${L}`
 if(qs.sec===1&&L!=="A")return
 out.push({name,year_group:g,track:t,subject_id:qs.sub,dup:existing.has(`${name}|${t}|${qs.sub}`)})})))
 return out}
