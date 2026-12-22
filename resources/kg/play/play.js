@@ -1,0 +1,256 @@
+const EN=D.en,U=(a,e)=>EN?e:a,STAFF=new URLSearchParams(location.search).has("staff")
+const $=h=>{const t=document.createElement("template")
+t.innerHTML=h.trim()
+return t.content.firstChild}
+const TABS=[U("نشاطي","My activity"),U("بطاقاتي","My cards"),U("نشاط أصحاب الهمم","Adapted activity"),...STAFF?[U("سجل الملاحظة (للمعلمة)","Teacher record")]:[]]
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])
+const m=document.getElementById("m")
+let tab=0
+const ICON_SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>'
+const ICON_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'
+let voices={}
+try{voices=JSON.parse(localStorage.getItem("kgplay-voice")||"{}")}catch(e){}function speaker(key){const b=$(`<button type="button" class="say" data-say="${key}" aria-label="${U("استمع","Listen")}" ${voices[key]?"":"hidden"}>${ICON_SAY}</button>`)
+b.onclick=e=>{e.stopPropagation()
+if(voices[key])new Audio(voices[key]).play()}
+return b}function cell(el,key){const c=$('<div class="cell"></div>')
+c.append(el,speaker(key))
+return c}let panel=null
+const party=()=>document.getElementById("party")
+function cheer(p){const l=[...p.querySelectorAll(".lamp")]
+if(l.length&&l.every(x=>x.classList.contains("on"))&&!p.dataset.done){p.dataset.done=1
+setTimeout(()=>{party().hidden=false},700)}}function section(title){const s=$(`<section class="box"><h2><span>${title}</span><img class="lamp" src="${D.lantern}" alt=""></h2></section>`)
+const p=panel
+p.append(s)
+return[s,()=>{s.querySelector(".lamp").classList.add("on")
+cheer(p)}]}function off(s){s.querySelector(".lamp").classList.remove("on")
+delete s.parentElement.dataset.done}function choices(s,list,need,done){const g=$('<div class="grid"></div>')
+s.append(g)
+let n=0
+list.forEach(w=>{const b=$(`<button class="pick">${w.img?`<img src="${w.img}" alt="">`:""}<span class="${w.img?"":"big"}">${w.t}</span>${EN&&w.e?`<small>${w.e}</small>`:""}</button>`)
+b.onclick=()=>{if(b.classList.contains("ok"))return
+if(w.d){b.classList.add("ok")
+if(++n===need)done()}else{b.classList.remove("bad")
+void b.offsetWidth
+b.classList.add("bad")}}
+g.append(cell(b,w.t))})}const NS="http://www.w3.org/2000/svg"
+const sample=d=>{const p=document.createElementNS(NS,"path")
+p.setAttribute("d",d)
+const L=p.getTotalLength(),n=Math.max(2,Math.ceil(L/32))
+return Array.from({length:n+1},(_,i)=>{const q=p.getPointAtLength(L*i/n)
+return[q.x,q.y]})}
+const STROKES=D.strokes.map(sample),PARTS=[...STROKES,...D.dots.map(d=>[d])],ALL=PARTS.flat()
+const near=(a,b,r)=>Math.hypot(a[0]-b[0],a[1]-b[1])<r
+function trace(s,done){const start=U("ابْدَأْ مِنَ الدّائِرَةِ الْخَضْراءِ، وَاتْبَعِ الْأَسْهُمَ.","Start at the green circle and follow the arrows.")
+const hint=$(`<p class="note">${start}</p>`)
+s.append(hint)
+const p=$('<div class="pad"><canvas width="600" height="600"></canvas><canvas width="600" height="600"></canvas></div>')
+s.append(p)
+const[bg,fg]=p.querySelectorAll("canvas"),b=bg.getContext("2d"),f=fg.getContext("2d")
+let down=false,last=null,won=false,part=0,next=0,off_=0,all=0
+function guide(){b.clearRect(0,0,600,600)
+b.lineCap=b.lineJoin="round"
+D.strokes.forEach(d=>{const path=new Path2D(d)
+b.strokeStyle="#D3D9E1"
+b.lineWidth=70
+b.setLineDash([])
+b.stroke(path)
+b.strokeStyle="#64748b"
+b.lineWidth=5
+b.setLineDash([2,18])
+b.stroke(path)})
+b.setLineDash([])
+D.dots.forEach(([x,y])=>{b.fillStyle="#D3D9E1"
+b.beginPath()
+b.arc(x,y,30,0,7)
+b.fill()})
+if(part>=PARTS.length)return
+const pts=PARTS[part]
+if(part<STROKES.length)[.3,.6,.9].forEach(t=>{const i=Math.min(pts.length-2,Math.floor(t*(pts.length-1))),[x,y]=pts[i],[nx,ny]=pts[i+1]
+b.save()
+b.translate(x,y)
+b.rotate(Math.atan2(ny-y,nx-x))
+b.fillStyle="#14294A"
+b.beginPath()
+b.moveTo(16,0)
+b.lineTo(-10,-13)
+b.lineTo(-10,13)
+b.fill()
+b.restore()})
+const[x,y]=pts[0]
+b.fillStyle="#5E9B1F"
+b.beginPath()
+b.arc(x,y,27,0,7)
+b.fill()
+b.fillStyle="#fff"
+b.font="32px T"
+b.textAlign="center"
+b.textBaseline="middle"
+b.fillText(part+1,x,y)}guide()
+document.fonts.ready.then(guide)
+const at=e=>{const r=fg.getBoundingClientRect()
+return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}
+const step=c=>{all++
+if(!ALL.some(q=>near(c,q,70)))off_++
+if(part<STROKES.length){const pts=STROKES[part]
+while(next<pts.length&&near(c,pts[next],48))next++}}
+const line=(a,c)=>{f.strokeStyle="#0A7E86"
+f.lineWidth=40
+f.lineCap="round"
+f.beginPath()
+f.moveTo(...a)
+f.lineTo(...c)
+f.stroke()
+const n=Math.ceil(Math.hypot(c[0]-a[0],c[1]-a[1])/10)||1
+for(let i=1;i<=n;i++)step([a[0]+(c[0]-a[0])*i/n,a[1]+(c[1]-a[1])*i/n])}
+const clear=()=>{f.clearRect(0,0,600,600)
+part=0
+next=0
+off_=0
+all=0
+guide()}
+fg.onpointerdown=e=>{down=true
+fg.setPointerCapture(e.pointerId)
+last=at(e)
+if(part>=STROKES.length&&part<PARTS.length&&near(last,PARTS[part][0],55)){part++
+next=0
+guide()}line(last,last)}
+fg.onpointermove=e=>{if(!down)return
+const c=at(e)
+line(last,c)
+last=c}
+fg.onpointerup=fg.onpointercancel=()=>{down=false
+if(won)return
+if(part<STROKES.length){if(next===STROKES[part].length){part++
+next=0
+guide()}else next=0}if(part===PARTS.length&&off_<all*.25){won=true
+hint.textContent=U(`أَحْسَنْتَ! كَتَبْتَ ${D.name}.`,`Well done! You wrote ${D.name}.`)
+done()}}
+const r=$(`<div class="row"><button class="btn">${U("امسح وأعد","Clear")}</button></div>`)
+r.firstChild.onclick=()=>{clear()
+won=false
+hint.textContent=start
+off(s)}
+s.append(r)}const views=[()=>{let[s,done]=section(U("أَتَتَبَّعُ الْحَرْفَ بِإِصْبَعي","I trace the letter with my finger"))
+trace(s,done);[s,done]=section(U(`أَلْمِسُ ما يَبْدَأُ بِحَرْفِ «${D.ch}»`,`I tap what starts with ${D.ch}`))
+const W=mix(D.words)
+choices(s,W,W.filter(w=>w.d).length,done)
+const[s3,done3]=section(U(`أَقولُ كَلِمَةً جَديدَةً تَبْدَأُ بِحَرْفِ «${D.ch}»`,`I say a new word that starts with ${D.ch}`))
+const r=$(`<div class="row"><button class="btn">${U("المعلمة: سمعتُ كلمةً صحيحة ✓","Teacher: I heard a correct word ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
+let n=0
+r.firstChild.onclick=()=>{c.textContent=U("عدد الكلمات: ","Words: ")+ ++n
+done3()}
+s3.append(r,c)},()=>{const[s,done]=section(U("أَقْلِبُ الْبِطاقَةَ","I flip the card"))
+const g=$('<div class="grid"></div>')
+s.append(g)
+const seen=new Set
+const cards=[...D.sounds.map(c=>({a:c,b:D.ch,k:c})),...D.words.filter(w=>w.d).map(w=>({a:`<img src="${w.img}" alt="">`,b:w.t,k:w.t}))]
+cards.forEach((c,i)=>{const e=$(`<button class="flip"><div><span>${c.a}</span><span class="big">${c.b}</span></div></button>`)
+e.onclick=()=>{e.classList.toggle("on")
+seen.add(i)
+if(seen.size===cards.length)done()}
+g.append(cell(e,c.k))})
+const[s2,done2]=section(U(`كَلِماتي الْبَصَرِيَّةُ: ${D.sightTitle}`,`My sight words: ${D.sightTitle}`))
+const h=$('<div class="grid"></div>')
+s2.append(h)
+const k=new Set
+D.sight.forEach(w=>{const b=$(`<button class="pick">${w}</button>`)
+b.onclick=()=>{b.classList.add("ok")
+k.add(w)
+if(voices[w])new Audio(voices[w]).play()
+if(k.size===D.sight.length)done2()}
+h.append(cell(b,w))})},()=>{const d=D.words.filter(w=>w.d),n=D.words.filter(w=>!w.d)
+for(let i=0;i<Math.min(3,d.length,n.length);i++){const[s,done]=section(U(`أَيُّها يَبْدَأُ بِحَرْفِ «${D.ch}»؟`,`Which one starts with ${D.ch}?`))
+choices(s,mix([d[i],n[i]]),1,done)}panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))},()=>{const s=$(`<section class="box"><h2>${U("مَنْ أُلاحِظُ؟","Who am I observing?")}</h2></section>`)
+panel.append(s)
+const KEY="kgplay-record-"+D.code
+let kids=[]
+try{kids=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(kids))}catch(e){}}
+const f=$(`<form class="row"><input placeholder="${U("اسم الطفل","Child name")}" aria-label="${U("اسم الطفل","Child name")}"><button class="btn">${U("أضيفي","Add")}</button></form>`)
+s.append(f)
+const list=$("<div></div>"),sum=$('<p class="note" role="status"></p>')
+s.append(list,sum)
+const L=[U("يحتاج مساعدة","needs help"),U("يؤدي مع تذكير","with a reminder"),U("يؤدي وحده","on their own")]
+const summary=()=>{const h=kids.filter(k=>k.lv.includes(0)).map(k=>k.n)
+sum.textContent=h.length?U("يحتاج مساعدة: ","Needs help: ")+h.join(U("، ",", ")):""}
+const draw=()=>{list.innerHTML=""
+kids.forEach((k,x)=>{const d=$('<div class="kid"><b></b></div>')
+d.firstChild.textContent=k.n
+D.sc.forEach((c,i)=>{const r=$(`<div class="crit"><span>${c}</span><div class="lv"></div></div>`);["○","◐","●"].forEach((sym,j)=>{const b=$(`<button type="button" title="${L[j]}" aria-label="${L[j]}" aria-pressed="${k.lv[i]===j}">${sym}</button>`)
+b.onclick=()=>{k.lv[i]=j
+save()
+r.querySelectorAll("button").forEach((y,n)=>y.setAttribute("aria-pressed",n===j))
+summary()}
+r.lastChild.append(b)})
+d.append(r)})
+const del=$(`<button type="button" class="btn">${U("حذف","Remove")}</button>`)
+del.onclick=()=>{if(confirm(U("حذف سجل ","Remove ")+k.n+U("؟","?"))){kids.splice(x,1)
+save()
+draw()}}
+d.append(del)
+list.append(d)})
+summary()}
+f.onsubmit=e=>{e.preventDefault()
+const v=f.firstChild.value.trim()
+if(!v)return
+f.reset()
+kids.push({n:v,lv:[]})
+save()
+draw()}
+draw()
+s.append($(`<p class="note">○ ${L[0]} · ◐ ${L[1]} · ● ${L[2]}. ${U("السجل محفوظ في هذا الجهاز فقط.","The record is kept on this device only.")}</p>`))
+voiceBox()}]
+if(!STAFF)views.pop()
+function voiceBox(){const s=$(`<section class="box"><h2>${U("صَوْتُ الْمُعَلِّمَةِ","Teacher voice")}</h2><p class="note">${U("سجّلي كل صوت وكلمة مرة واحدة، فيظهر زر السماعة عندها للطفل على هذا الجهاز.","Record each sound and word once. A speaker button then appears for the child on this device.")}</p></section>`)
+panel.append(s)
+let rec=null
+const msg=$('<p class="note" role="status"></p>');[...D.sounds,...D.words.map(w=>w.t),...D.sight].forEach(key=>{const r=$(`<div class="voice"><b>${key}</b><button type="button" class="btn rec">${ICON_MIC}<span>${U("سجّلي","Record")}</span></button></div>`)
+const b=r.lastChild
+r.append(speaker(key))
+r.lastChild.style.position="static"
+b.onclick=async()=>{if(rec){if(rec.btn===b)rec.m.stop()
+return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),m=new MediaRecorder(st),parts=[]
+rec={m,btn:b}
+m.ondataavailable=e=>parts.push(e.data)
+m.onstop=()=>{st.getTracks().forEach(t=>t.stop())
+rec=null
+b.classList.remove("on")
+b.lastChild.textContent=U("أعيدي","Again")
+const fr=new FileReader
+fr.onload=()=>{voices[key]=fr.result
+try{localStorage.setItem("kgplay-voice",JSON.stringify(voices))}catch(e){}document.querySelectorAll(".say").forEach(x=>{if(x.dataset.say===key)x.hidden=false})}
+fr.readAsDataURL(new Blob(parts,{type:m.mimeType}))}
+m.start()
+b.classList.add("on")
+b.lastChild.textContent=U("إيقاف","Stop")
+msg.textContent=""
+setTimeout(()=>{if(m.state==="recording")m.stop()},5e3)}catch(e){rec=null
+msg.textContent=U("لم يُسمح بالميكروفون. اسمحي باستعماله ثم أعيدي.","The microphone is blocked. Allow it and try again.")}}
+s.append(r)})
+s.append(msg)}const panels=views.map(v=>{panel=$("<div hidden></div>")
+m.append(panel)
+v()
+return panel})
+function show(){panels.forEach((p,i)=>p.hidden=i!==tab);[...document.getElementById("nav").children].forEach((b,i)=>b.setAttribute("aria-selected",i===tab))}TABS.forEach((t,i)=>{const b=$(`<button role="tab">${t}</button>`)
+b.onclick=()=>{tab=i
+show()}
+document.getElementById("nav").append(b)})
+document.querySelector("#party button").onclick=()=>party().hidden=true
+document.getElementById("again").onclick=()=>{panels.slice(0,3).forEach((p,i)=>{p.innerHTML=""
+delete p.dataset.done
+panel=p
+views[i]()})
+tab=0
+show()
+scrollTo(0,0)}
+show()
+let lastY=300
+addEventListener("pointerdown",e=>lastY=e.pageY,true)
+if(window.frameElement){document.body.classList.add("in")
+const fit=()=>{frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height)+"px"}
+new ResizeObserver(fit).observe(document.body)
+fit()
+const p=party()
+p.style.position="absolute"
+p.style.bottom="auto"
+p.style.height="440px"
+new MutationObserver(()=>{p.style.top=Math.max(0,lastY-260)+"px"}).observe(p,{attributes:true,attributeFilter:["hidden"]})}
