@@ -11484,7 +11484,8 @@ tone(135,0,.11,"sine",.12,38)},ascent:()=>clap(0),summit:()=>play.cheer(),prPear
 tone(142,.062,.05,"triangle",.035,73)},railBell:()=>tone(980,0,.28,"sine",.045),tick:()=>tone(1250,0,.04,"triangle",.035),flip:()=>tone(700,0,.07,"sine",.05,950),ok:()=>tone(660,0,.07,"sine",.05,600),coin:()=>tone(660,0,.07,"sine",.05,600),combo:()=>{},no:()=>tone(240,0,.09,"sine",.05,200),drop:()=>tone(150,0,.16,"sine",.14,85),win:()=>{},cheer:()=>{for(let k=0;k<14;k++)clap(Math.random()*.7)}}
 return{get on(){return on},toggle(){on=!on
 try{localStorage.setItem("hiraArcSnd",on?"1":"0")}catch(e){}return on},p(k){if(on&&play[k])try{play[k]()}catch(e){}}}})()
-function buildPool(lessons,opt){const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],groups=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
+function buildPool(lessons,opt){const kg=!!(opt&&opt.kg)
+const pairs=[],tf=[],mcq=[],sents=[],sorts=[],seqs=[],stmts=[],irabs=[],wazns=[],tls=[],scns=[],groups=[],seenM=new Set,seenP=new Set,seenT=new Set,seenQ=new Set,seenS=new Set
 const addStmt=(text,lid)=>{const t=String(text||"").trim(),w=t.split(/\s+/)
 if(w.length<4||w.length>20||QURANIC(t))return
 const k=norm(t)
@@ -11520,7 +11521,7 @@ return}if(it.game==="scn"){const o=Array.isArray(p.o)?p.o.filter(x=>x&&x.t):[]
 if(p.s&&o.length>=2&&o.filter(x=>x.ok).length===1&&!QURANIC(p.s)&&!o.some(x=>QURANIC(x.t)))scns.push({s:p.s,o,ev:p.ev&&p.ev.t&&!QURANIC(p.ev.t)?p.ev:null,lid:L.id})
 return}if(it.game==="match")(p.pairs||[]).forEach(x=>addPair(x[0],x[1],L.id))
 else if(it.game==="tf"){addTF(p.text,p.answer,L.id)
-if(p.answer===true)addSent(p.text,"",L.id)}else if(it.game==="order"&&it.source==="lesson")addSent(p.text,/^رتّب$|^رَتِّبِ الْكَلِمَاتِ$/.test(p.ref||"")?"":p.ref,L.id,"order")
+if(p.answer===true&&!kg)addSent(p.text,"",L.id)}else if(it.game==="order"&&it.source==="lesson")addSent(p.text,/^رتّب$|^رَتِّبِ الْكَلِمَاتِ$/.test(p.ref||"")?"":p.ref,L.id,"order")
 else if(it.game==="sort"&&Array.isArray(p.cats)){const cats=p.cats.filter(c=>c&&c.name&&Array.isArray(c.items)&&c.items.length)
 if(cats.length)groups.push({cats,lid:L.id})
 if(p.cats.length>=2)sorts.push({title:p.title||"",cats,lid:L.id})}else if(it.game==="seq"&&Array.isArray(p.steps)&&p.steps.length>=3)seqs.push({title:p.title||"",steps:p.steps.filter(Boolean),lid:L.id})
@@ -11529,7 +11530,7 @@ if(m)addPair(m[1],p.answer,L.id)
 else if(p.q&&p.answer&&Array.isArray(p.options)&&p.options.includes(p.answer)&&!QURANIC(p.q)&&!p.options.some(QURANIC)){const k=norm(p.q)
 if(!seenQ.has(k)){seenQ.add(k)
 mcq.push({k,q:p.q,answer:p.answer,options:[...new Set(p.options)],lid:L.id})}}}});(L.words||[]).forEach(w=>Array.isArray(w)&&addPair(w[0],w[1],L.id));(L.rw||[]).forEach(w=>Array.isArray(w)&&addPair(w[0],w[1],L.id));(L.quiz||[]).forEach(q=>{if(Array.isArray(q)){addTF(q[0],q[1],L.id)
-if(q[1]===true)addSent(q[0],"",L.id)}})})
+if(q[1]===true&&!kg)addSent(q[0],"",L.id)}})})
 const cnt={}
 pairs.forEach(p=>{if(p.b)cnt[norm(p.b)]=(cnt[norm(p.b)]||0)+1})
 const seenB=new Set
@@ -11629,7 +11630,7 @@ const supplied=cfg.lessons||[]
 const all=supplied
 const focus=all.find(x=>x.id===cfg.focusId)||all[0]||{id:null}
 root.classList.toggle("arc-senior",senior)
-const poolL=buildPool([focus],{drafts:!!cfg.drafts}),poolU=buildPool(all,{drafts:!!cfg.drafts})
+const kgO={drafts:!!cfg.drafts,kg:typeof cfg.year==="number"&&cfg.year<=0&&!cfg.review},poolL=buildPool([focus],kgO),poolU=buildPool(all,kgO)
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
 const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
