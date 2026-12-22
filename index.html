@@ -7246,6 +7246,12 @@ html.v2.v2-year .lesson-row.um-row.nx .g,html.v2.v2-year .lesson-row.um-row.nx c
 .sv-x .sv-mark{fill:currentColor}.sv-x:hover{background:var(--stone)}
 
 
+.g-hint{display:grid;gap:8px}.g-hint:empty{display:none}
+.g-hint-i{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--dawn-soft);color:var(--ink)}
+.g-hint-i svg{flex:none}.g-hint-i p{margin:0;line-height:1.8}.g-hint-i b{display:block;color:var(--muted);font-size:.88rem}
+.g-hint-b{justify-self:start;min-height:44px}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -13136,9 +13142,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=48001bc602d9";
+    var s=document.createElement("script");s.src="app-more.js?v=e578cde21112";
     s.onload=function(){
-      if(window.__moreBuild==="48001bc602d9")return ok();
+      if(window.__moreBuild==="e578cde21112")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

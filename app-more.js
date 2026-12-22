@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="48001bc602d9"
+window.__moreBuild="e578cde21112"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -17580,7 +17580,7 @@ const shuffle=values=>{const result=values.slice()
 for(let k=result.length-1;k>0;k--){const j=Math.floor(random()*(k+1));[result[k],result[j]]=[result[j],result[k]]}return result}
 const content=allItems.filter(it=>["tf","mcq","match"].includes(it.game))
 const items=allItems.filter(it=>["order","complete"].includes(it.game)&&it.payload&&it.payload.text)
-const cOut=shuffle(content.map(it=>it.game==="tf"?{type:"tf",text:it.payload.text,answer:!!it.payload.answer}:it.game==="mcq"?{type:"mcq",q:it.payload.q,options:shuffle(it.payload.options.slice()),answer:it.payload.answer}:{type:"match",pairs:it.payload.pairs}))
+const cOut=shuffle(content.map(it=>it.game==="tf"?{type:"tf",text:it.payload.text,answer:!!it.payload.answer,hint:it.payload.hint}:it.game==="mcq"?{type:"mcq",q:it.payload.q,options:shuffle(it.payload.options.slice()),answer:it.payload.answer,hint:it.payload.hint}:{type:"match",pairs:it.payload.pairs,hint:it.payload.hint}))
 const vOut=buildVerseChallenges(items,shuffle,random)
 return cOut.length?[...cOut,...vOut.slice(0,Math.max(2,8-cOut.length))].slice(0,8):vOut}function buildVerseChallenges(items,shuffle,random){const pool=[]
 items.forEach(it=>gClean(it.payload.text).split(/\s+/).forEach(w=>{if(gBare(w).length>=3)pool.push(w)}))
@@ -17598,7 +17598,7 @@ if(ow.length<=6)chunks=ow.slice()
 else{const n=5,sz=ow.length/n
 chunks=[]
 for(let i=0;i<n;i++){const c=ow.slice(Math.round(i*sz),Math.round((i+1)*sz)).join(" ")
-if(c)chunks.push(c)}}out.push({type:"order",ref,chunks,more:ws.length>12,source:it.source})}const cand=ws.map((w,i)=>({w,i})).filter(x=>x.i>0&&gBare(gClean(x.w)).length>=3)
+if(c)chunks.push(c)}}out.push({type:"order",ref,chunks,more:ws.length>12,source:it.source,hint:it.payload.hint})}const cand=ws.map((w,i)=>({w,i})).filter(x=>x.i>0&&gBare(gClean(x.w)).length>=3)
 if(cand.length){cand.sort((a,b)=>gBare(b.w).length-gBare(a.w).length)
 const pick=cand[Math.floor(random()*Math.min(3,cand.length))]
 const ans=gClean(pick.w),tail=pick.w.slice(ans.length)
@@ -17855,7 +17855,24 @@ const fb=stage.querySelector(".g-fb")
 fb.className="g-fb "+(ok?"ok":"no")
 fb.innerHTML=ok?`<b>${en?"Excellent!":["أحسنت!","ممتاز!","رائع!","بارك الله فيك!"][Math.floor(Math.random()*4)]}</b>`:`<b>${en?"The correct answer:":"الصواب:"}</b> <span class="g-correct">${correctHtml}</span>`
 stage.querySelector(".g-next").hidden=false
+const hb=stage.querySelector(".g-hint-b")
+if(hb)hb.remove()
 stage.querySelectorAll(".g-chip, .g-opt, .g-check").forEach(b=>{b.disabled=true})}
+const hintBox=c=>{const H=(Array.isArray(c.hint)?c.hint:[]).filter(x=>typeof x==="string"&&x.trim()).slice(0,2)
+if(!H.length)return
+const acts=stage.querySelector(".g-acts"),b=document.createElement("button")
+let k=0
+b.type="button"
+b.className="btn btn-ghost g-hint-b"
+b.textContent=en?"I need a hint":"أحتاج تلميحًا"
+const box=document.createElement("div")
+box.className="g-hint"
+box.setAttribute("role","status")
+acts.before(box,b)
+b.onclick=()=>{box.insertAdjacentHTML("beforeend",`<div class="g-hint-i">${window.HI?HI.pic("idea",{size:34}):""}<p dir="auto"><b>${k?en?"A clearer hint":"تلميح أوضح":en?"Hint":"تلميح"}</b>${esc(H[k])}</p></div>`)
+k++
+if(k>=H.length)b.remove()
+else b.textContent=en?"A clearer hint":"تلميح أوضح"}}
 const draw=()=>{checkpoint(i)
 const c=ch[i]
 if(c.type==="tf"){stage.innerHTML=`<div class="g-card">${dots()}<p class="g-kind">${en?"True or false?":"صح أم خطأ؟"}</p><p class="g-sentence">${esc(c.text)}</p>\n          <div class="g-opts g-tf"><button class="g-opt" data-v="1">✓ ${en?"True":"صح"}</button><button class="g-opt" data-v="0">✗ ${en?"False":"خطأ"}</button></div>\n          <div class="g-acts">${i>0?`<button class="btn btn-ghost g-prev">${en?"← Back":"→ السابق"}</button>`:""}<button class="btn btn-ghost g-next" hidden>${en?"Next":"التالي"}</button></div><div class="g-fb"></div></div>`
@@ -17895,7 +17912,8 @@ stage.querySelectorAll(".g-opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.o=
 b.classList.add(ok?"ok":"no")
 if(!ok)stage.querySelectorAll(".g-opt").forEach(x=>{if(x.dataset.o===c.answer)x.classList.add("ok")})
 stage.querySelector(".g-blank").textContent=c.answer
-feedback(ok,esc(c.answer))})}stage.querySelector(".g-next").onclick=next
+feedback(ok,esc(c.answer))})}hintBox(c)
+stage.querySelector(".g-next").onclick=next
 const pb=stage.querySelector(".g-prev")
 if(pb)pb.onclick=prev
 stage.querySelectorAll(".g-sentence, .g-chip, .g-opt").forEach(x=>{if(/[\u0600-\u06FF]/.test(x.textContent)&&!/[A-Za-z]{3}/.test(x.textContent))x.setAttribute("dir","rtl")})
