@@ -9,140 +9,154 @@ const who=window.hiraaCharacter(forced),EN=lang==="en"
 const NEUTRAL='<svg style="position:absolute;bottom:8px;right:12px" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#097d79"/><path fill="white" d="M12 16Q12 13 16 13H36Q40 13 40 17V30Q40 34 36 34H25L17 40V34H16Q12 34 12 30Z"/><path stroke="#097d79" stroke-width="3" d="M18 21H34M18 27H29"/></svg>'
 if(!who){root.innerHTML=NEUTRAL
 return Object.assign(()=>host.remove(),{play:()=>{}})}const girl=who==="salama",name=girl?"سلامة":"سالم"
-root.innerHTML="<style>canvas{position:absolute;bottom:0;right:2px;width:124px;z-index:1;filter:drop-shadow(0 2px 3px #102a4c18)}i{position:absolute;bottom:-21px;border:1px solid #42b9bf;background:radial-gradient(circle at 30% 25%,white 10%,transparent 14%),linear-gradient(130deg,#dff 0%,#52cfdb44 85%);border-radius:50%}b{position:absolute;inset:0;overflow:hidden}span{position:absolute;bottom:140px;"+(EN?"left":"right")+':4px;white-space:nowrap;background:white;color:#08635f;padding:7px 12px;border-radius:14px;box-shadow:0 3px 12px #102a4c20;font:bold 14px Tahoma;line-height:1.4;opacity:0;transition:opacity .2s}span:after{content:"";position:absolute;bottom:-6px;'+(EN?"left":"right")+':26px;border:6px solid transparent;border-top-color:white;border-bottom:0}</style><b><canvas></canvas></b><span dir="auto"></span>'
+root.innerHTML=`<style>\nb,div,canvas{position:absolute;bottom:0;right:0;display:block}\nb{inset:0;overflow:hidden}\ndiv{width:124px;height:126px;right:2px;opacity:0}\ncanvas{width:100%;height:100%}\nspan{position:absolute;bottom:136px;${EN?"left":"right"}:4px;white-space:nowrap;background:white;color:#08635f;padding:7px 12px;border-radius:14px;box-shadow:0 3px 12px #102a4c20;font:700 15px/1.45 Qomra,ThmanyahSans,Arial,sans-serif;opacity:0;transition:opacity .2s}\nspan:after{content:"";position:absolute;bottom:-6px;${EN?"left":"right"}:28px;border:6px solid transparent;border-top-color:white;border-bottom:0}\n@media(prefers-reduced-motion:reduce){span{transition:none}}\n</style><b><div><canvas></canvas><canvas></canvas><canvas></canvas></div></b><span dir="auto"></span>`
 const ASK=EN?"Ask me about the lesson!":"اسألني عن الدرس!"
-const clip=root.querySelector("b"),canvas=root.querySelector("canvas"),tip=root.querySelector("span"),ctx=canvas.getContext("2d"),img=new Image,reduce=matchMedia("(prefers-reduced-motion: reduce)")
-const files={}
-const url=key=>files[key]||assets+key
-const id=girl?"s":"b",W=girl?150:120,H=girl?174:198,rest=girl?0:5
-const sheet=new Image,think=new Image,good=new Image
-const level=year<=4?0:year<=8?1:2,amount=[1,.82,.56][level]
-let active=true,ready=false,queued=firstVisit?"intro":"lesson",mode="idle",frame,timer,blinkTimer,hideTimer,n=rest,eye=0,lean=0,gaze=0,blinkFrame,token=0
-const eyes=girl?[[197,179,26,25,199,184,14],[277,160,21,25,272,166,12]]:[[142,108,11,14,146,112,6],[185,106,13,15,186,109,7]]
-function face(){for(const[x,y,rx,ry,cx,cy,r]of eyes){ctx.save()
-if(gaze){ctx.beginPath()
-ctx.ellipse(cx,cy,r+.4,r*1.22,0,0,7)
-ctx.clip()
-ctx.fillStyle="#fffaf5"
-ctx.fillRect(cx-r-1,cy-2*r,r*2+2,4*r)
-ctx.drawImage(img,gaze*r*.14,0)}ctx.restore()
-if(eye<.01)continue
-ctx.save()
-ctx.translate(x,y)
-ctx.rotate(girl?-.17:-.06)
-ctx.beginPath()
-ctx.ellipse(0,0,rx+1,ry+1,0,0,7)
-ctx.clip()
-const skin=ctx.createLinearGradient(0,-ry,0,ry)
-skin.addColorStop(0,girl?"#ffcd95":"#ffc784")
-skin.addColorStop(1,girl?"#ffcf9c":"#ffca8c")
-ctx.fillStyle=skin
-ctx.fillRect(-rx-2,-ry-2,rx*2+4,ry*2+4)
-let h=1-eye
-if(h>.1){ctx.save()
-ctx.rotate(girl?.17:.06)
-ctx.translate(0,eye*ry*.17)
-ctx.scale(1,h)
-ctx.drawImage(img,x-rx-1,y-ry-1,2*rx+2,2*ry+2,-rx-1,-ry-1,2*rx+2,2*ry+2)
-ctx.restore()}if(h<.25){ctx.strokeStyle="#37221a"
-ctx.lineWidth=girl?4:2.1
-ctx.lineCap="round"
-ctx.beginPath()
-ctx.moveTo(-rx*.77,0)
-ctx.quadraticCurveTo(0,ry*.55,rx*.77,0)
-ctx.stroke()}ctx.restore()}}function paint(){if(!ready||!active)return
-const w=canvas.width,h=canvas.height
-ctx.clearRect(0,0,w,h)
-if(mode==="think"||mode==="good"){const pic=mode==="think"?think:good,ht=h*.96,wd=pic.width*ht/pic.height
-ctx.drawImage(pic,(w-wd)/2,h-ht,wd,ht)
-return}ctx.save()
-const x=girl?226:173,y=girl?259:165
-ctx.translate(x,y)
-ctx.rotate(lean)
-ctx.translate(-x,-y)
-ctx.drawImage(img,0,0)
-face()
-ctx.drawImage(sheet,n%5*W,Math.floor(n/5)*H,W,H,0,0,W,H)
-ctx.restore()}function blink(){if(!ready||!active||reduce.matches||document.hidden)return
-cancelAnimationFrame(blinkFrame)
-let start
-function run(t){start??=t
-let u=Math.min(1,(t-start)*speed/185)
-eye=Math.min(1,Math.sin(u*Math.PI)*1.18)
-paint()
-if(u<1)blinkFrame=requestAnimationFrame(run)}blinkFrame=requestAnimationFrame(run)}function schedule(){blinkTimer=setTimeout(()=>{if(mode==="idle")blink()
-if(active)schedule()},4e3+Math.random()*4e3)}function pop(out=false){for(let j=0;j<[13,8,4][level];j++){const b=document.createElement("i"),s=6+j*7%15,d=(j%2?1:-1)*(6+j%5*3),h=92+j*33%92
-b.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(5+j*37%100)+"px"
-clip.append(b)
-b.animate([{opacity:0,transform:"translateY(0) scale(.35)"},{opacity:.9,offset:.22},{opacity:.8,offset:.88,transform:"translate("+d+"px,-"+h+"px)"},{opacity:0,transform:"translate("+d+"px,-"+(h+6)+"px) scale(1.36)"}],{duration:(out?820:1170+j*23)/speed,delay:j*(out?32:57)/speed,fill:"both"}).onfinish=()=>b.remove()}}function hide(){tip.style.opacity=0}function say(msg){tip.textContent=msg
+const char=root.querySelector("div"),tip=root.querySelector("span"),W=300,H=304,reduce=matchMedia("(prefers-reduced-motion: reduce)")
+const layers=Array.from(root.querySelectorAll("canvas"))
+for(const layer of layers){layer.width=W
+layer.height=H}const[ctx,arm,eyeCtx]=layers.map(el=>el.getContext("2d")),canvas=layers[0]
+const profiles={salem:{x:0,scale:300/424,eyes:[[137,103,18,18],[184,100,19,19]]},salama:{x:25,scale:.78,eyes:[[161,101,23,20],[211,88,15,19]]}}
+const p=profiles[who],clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x)
+return x*x*(3-2*x)}
+let ready=false,active=true,frames,original,eyeData,lastAngle,lastBlink,raf,timer,hideTimer,anim,mode="idle",queued=firstVisit?"intro":"lesson"
+const id=girl?"s":"b",think=new Image,good=new Image,img=new Image
+think.src=assets+id+"think.webp"
+good.src=assets+id+"good.webp"
+function drawHand(a){const{boy,pixels:src,patch}=frames
+const[px,py]=boy?[74,161]:[64,74],angle=a*(boy?a>0?.073:.265:a>0?.062:.235)
+const[x0,y0,w,h]=boy?[0,90,107,106]:[0,0,107,111]
+if(Math.abs(a)<1e-5){arm.putImageData(original,0,0,x0,y0,w,h)
+return}const data=patch.data
+for(let y=y0;y<y0+h;y++){const z=-angle*(1-smooth((y-(boy?144:47))/(boy?29:17))),cs=Math.cos(z),sn=Math.sin(z)
+for(let x=0;x<w;x++){const i=(y-y0)*w*4+4*x
+const edge=t=>boy?Math.min(107,Math.min(95,82+(t-90)*.72)+Math.max(0,t-140)*.39):Math.max(85,Math.min(94,93-(t-39)*.55))
+const limit=edge(y)
+if(x>=limit||y>=(boy?172:61)){const j=(y*W+x)*4
+for(let k=0;k<4;k++)data[i+k]=src[j+k]
+continue}const wt=boy?smooth((limit-x)/Math.max(1,Math.min(14,y-152))):smooth((limit-x)/Math.max(1,Math.min(10,y-44)))
+const u=x+wt*((x-px)*(cs-1)-(y-py)*sn),v=y+wt*((x-px)*sn+(y-py)*(cs-1))
+const xx=Math.floor(u),yy=Math.floor(v),dx=u-xx,dy=v-yy
+data[i+3]=0
+if(xx<0||yy<0||u>=edge(v))continue
+let r=0,b=0,green=0,alpha=0
+for(let k=0;k<4;k++){const j=((yy+(k>>1))*W+xx+(k&1))*4,t=(k&1?dx:1-dx)*(k&2?dy:1-dy)*src[j+3]
+alpha+=t
+r+=t*src[j]
+green+=t*src[j+1]
+b+=t*src[j+2]}if(alpha){data[i]=r/alpha
+data[i+1]=green/alpha
+data[i+2]=b/alpha
+data[i+3]=alpha}}}arm.putImageData(patch,x0,y0)}function rgb(src,x,y){const i=(Math.round(y)*W+Math.round(x))*4
+return[src[i],src[i+1],src[i+2]]}function build(img,profile){ctx.clearRect(0,0,W,H)
+ctx.drawImage(img,profile.x,0,img.width*profile.scale,img.height*profile.scale)
+const org=ctx.getImageData(0,0,W,H),src=org.data,outFrames=[],eyes=[]
+const boy=profile===profiles.salem,parts={boy,pixels:src,patch:ctx.createImageData(107,boy?106:111)}
+for(const[cx,cy,rx,ry]of profile.eyes){const x0=Math.floor(cx-rx-2),y0=Math.floor(cy-ry-2),w=Math.ceil(2*rx+4),h=Math.ceil(2*ry+4)
+const eye=ctx.getImageData(x0,y0,w,h),colors=[rgb(src,cx,cy-ry-2),rgb(src,cx,cy+ry+2)],closed=ctx.createImageData(w,h)
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(x+x0-cx)/rx,dy=(y+y0-cy)/ry,rad=Math.hypot(dx,dy),a=1-smooth((rad-.84)/.19),z=clamp((dy+1)/2),i=(y*w+x)*4
+for(let k=0;k<3;k++)closed.data[i+k]=eye.data[i+k]*(1-a)+(colors[0][k]*(1-z)+colors[1][k]*z)*a
+closed.data[i+3]=eye.data[i+3]}const openCanvas=document.createElement("canvas"),closedCanvas=document.createElement("canvas")
+for(const c of[openCanvas,closedCanvas]){c.width=w
+c.height=h}openCanvas.getContext("2d").putImageData(eye,0,0)
+closedCanvas.getContext("2d").putImageData(closed,0,0)
+eyes.push({cx,cy,rx,ry,x0,y0,w,h,openCanvas,closedCanvas})}return{original:org,frames:parts,eyes}}function mountLayers(){ctx.clearRect(0,0,W,H)
+ctx.putImageData(original,0,0)
+ctx.clearRect(0,frames.boy?90:0,107,frames.boy?106:111)
+arm.clearRect(0,0,W,H)
+eyeCtx.clearRect(0,0,W,H)
+lastAngle=lastBlink=null}function paint(angle=0,blink=0){if(!ready)return
+if(lastAngle===null||Math.abs(angle-lastAngle)>3e-4||angle===0&&lastAngle!==0){drawHand(angle)
+lastAngle=angle}if(blink===lastBlink)return
+lastBlink=blink
+eyeCtx.clearRect(0,0,W,H)
+if(blink<.01)return
+for(const e of eyeData){const{cx,cy,rx,ry,x0,y0,w,h,openCanvas,closedCanvas}=e
+const k=blink,ey=cy+ry*.14,side=rx*(who==="salama"?.79:.76),outer=who==="salama"&&cx>190?1:-1
+const g=eyeCtx
+g.save()
+g.globalAlpha=smooth(k/.25)
+g.drawImage(closedCanvas,x0,y0)
+g.globalAlpha=1
+const yr=ey+ry*.04*k,top=yr-ry*1.15*(1-k)+ry*.17*k,bot=yr+ry*.79*(1-k)+ry*.17*k
+function lid(){g.moveTo(cx-side,yr)
+g.bezierCurveTo(cx-side*.68,top,cx+side*.66,top,cx+side,yr)}if(k<.999){g.save()
+g.beginPath()
+lid()
+g.bezierCurveTo(cx+side*.66,bot,cx-side*.68,bot,cx-side,yr)
+g.closePath()
+g.clip()
+g.drawImage(openCanvas,x0,y0)
+g.restore()}g.globalAlpha=smooth(k/.23)
+g.strokeStyle=who==="salama"?"#38211c":"#502c20"
+g.lineWidth=who==="salama"?2.15:1.8
+g.lineCap="round"
+g.beginPath()
+lid()
+g.stroke()
+if(who==="salama"){g.lineWidth=1.4
+g.beginPath()
+g.moveTo(cx+outer*side,yr)
+g.quadraticCurveTo(cx+outer*(side+2),yr,cx+outer*(side+3),yr-2.2)
+g.stroke()}g.restore()}}function gesture(u){const keys=[[0,0],[.094,.49],[.285,-1],[.48,.78],[.66,-.74],[.835,.37],[1,0]]
+let i=1
+while(i<keys.length-1&&u>keys[i][0])i++
+const[t,x]=keys[i-1],[end,y]=keys[i]
+return x+(y-x)*(.5-.5*Math.cos(Math.PI*clamp((u-t)/(end-t))))}function lidMotion(v){return v<.35?smooth(v/.35):v<.44?1:1-smooth((v-.44)/.56)}function hide(){tip.style.opacity=0}function say(msg){clearTimeout(hideTimer)
+tip.textContent=msg
 tip.style.opacity=1
-clearTimeout(hideTimer)
-hideTimer=setTimeout(hide,2100)}function play(state){if(!active)return
-if(!ready){queued=state
-return}const rev=++token
-cancelAnimationFrame(frame)
-cancelAnimationFrame(blinkFrame)
-clearTimeout(timer)
-hide()
-canvas.getAnimations().forEach(a=>a.cancel())
-clip.querySelectorAll("i").forEach(b=>b.remove())
-mode=state
-n=rest
-lean=eye=0
-canvas.style.opacity="1"
-paint()
-const motion=!reduce.matches
-if(state==="exit"){if(!motion){canvas.style.opacity="0"
-return}pop(true)
-canvas.animate([{transform:"translateY(0)"},{transform:"translateY(134px)"}],{duration:760/speed,easing:"ease-in-out",fill:"forwards"})
-return}if(state==="think"||state==="good"){say(state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
-if(motion)canvas.animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:245/speed,easing:"ease-out"})
-if(state==="good")timer=setTimeout(()=>play("idle"),2050/speed)
-return}if(!motion){mode="idle"
-return}if(state==="intro"){pop()
-canvas.animate([{transform:"translateY(132px)"},{transform:"translateY(0)"}],{duration:920/speed,delay:230/speed,fill:"backwards",easing:"cubic-bezier(.33,0,.16,1)"}).onfinish=()=>{if(active&&rev===token)wave(true)}
-return}if(state==="wave"){wave()
-return}mode="idle"
-if(state==="lesson")blink()
-if(level<2)canvas.animate([{transform:"translateY(0)"},{transform:"translateY(1px)"},{transform:"translateY(0)"}],{duration:4800,easing:"ease-in-out",iterations:Infinity})}function greetWhenStill(k){timer=setTimeout(()=>{if(!active)return
-if(still())say(ASK)
-else if(k<10)greetWhenStill(k+1)},(k?150:260)/speed)}function wave(greet){mode="wave"
+hideTimer=setTimeout(hide,2100)}function stop(){clearTimeout(timer)
+cancelAnimationFrame(raf)
+if(anim){anim.onfinish=null
+anim.cancel()
+anim=null}}function schedule(){if(!active||document.hidden||reduce.matches)return
+timer=setTimeout(()=>{if(mode==="idle")motion(false)},(2900+Math.random()*3200)/speed)}function motion(wave){stop()
+mode=wave?"wave":"idle"
 let start
-const keys=[[0,rest],[.245,24],[.465,0],[.675,19],[.87,2],[1,rest]]
-function step(t){start??=t
-const u=Math.min(1,(t-start)*speed/(level===2?1050:1430))
-let j=1
-while(keys[j][0]<u)j++
-let[a,b]=keys[j-1],[c,d]=keys[j]
-n=Math.round(rest+amount*(b+(d-b)*(.5-.5*Math.cos(Math.PI*(u-a)/(c-a)))-rest))
-lean=.013*amount*Math.sin(u*Math.PI)**2
+const length=wave?girl?1780:1660:201,blink=wave?710+Math.random()*420:0
+function draw(t){if(!active)return
+start??=t
+const ms=(t-start)*speed,u=clamp(ms/length)
+paint(wave?gesture(u)*(year>=9?.8:1):0,lidMotion(clamp((ms-blink)/201)))
+if(u<1)raf=requestAnimationFrame(draw)
+else{mode="idle"
 paint()
-if(u<1)frame=requestAnimationFrame(step)
-else{play("idle")
-if(greet)greetWhenStill(0)}}frame=requestAnimationFrame(step)}const still=()=>ready&&mode==="idle"&&!clip.querySelector("i")&&!canvas.getAnimations().some(a=>a.playState==="running"&&a.effect&&a.effect.getTiming().iterations!==Infinity)
-function hover(){if(still())say(ASK)}function move(e){if(mode!=="idle"||reduce.matches||e.pointerType!=="mouse")return
-const r=button.getBoundingClientRect()
-gaze=Math.max(-1,Math.min(1,2*(e.clientX-r.left)/r.width-1))
-paint()}function leave(){gaze=0
+schedule()}}raf=requestAnimationFrame(draw)}function play(state){if(!active)return
+if(!ready){queued=state
+return}stop()
+hide()
+mode=state
+char.style.opacity="1"
+mountLayers()
 paint()
-if(mode==="idle")hide()}function tap(){if(!still())return
-hover()
-if(!reduce.matches)canvas.animate([{translate:"0 0"},{translate:"0 3px"},{translate:"0 0"}],220)}const events={pointerenter:hover,pointermove:move,pointerleave:leave,focus:hover,blur:leave,click:tap}
+if(state==="exit"){if(reduce.matches){char.style.opacity="0"
+return}anim=char.animate([{transform:"translateY(0)"},{transform:"translateY(102%)"}],{duration:650/speed,easing:"ease-in-out",fill:"forwards"})
+return}if(state==="think"||state==="good"){const pic=state==="think"?think:good
+if(pic.complete&&pic.naturalWidth){const h=H*.96,w=pic.naturalWidth*h/pic.naturalHeight
+ctx.clearRect(0,0,W,H)
+arm.clearRect(0,0,W,H)
+ctx.drawImage(pic,(W-w)/2,H-h,w,h)}say(state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
+if(state==="good")timer=setTimeout(()=>play("idle"),2050/speed)
+return}if(reduce.matches||document.hidden){mode="idle"
+if(state==="intro")say(ASK)
+return}if(state==="intro"){anim=char.animate([{transform:"translateY(100%)",opacity:0},{transform:"translateY(23%)",opacity:1,offset:.55},{transform:"translateY(0)",opacity:1}],{duration:950/speed,easing:"cubic-bezier(.19,.69,.25,1)"})
+anim.onfinish=()=>{if(!active||mode!=="intro")return
+anim=null
+say(ASK)
+timer=setTimeout(()=>motion(true),250/speed)}}else if(state==="wave")motion(true)
+else{mode="idle"
+schedule()}}function hover(){if(ready&&(mode==="idle"||mode==="wave"))say(ASK)}function leave(){if(mode==="idle")hide()}function change(){if(ready&&!["exit","think","good"].includes(mode))play("idle")}const events={pointerenter:hover,pointerleave:leave,focus:hover,blur:leave}
 for(const k in events)button.addEventListener(k,events[k])
-function change(){if(ready)play(["good","think","exit"].includes(mode)?mode:"idle")}reduce.addEventListener("change",change)
-Promise.all([img,sheet,think,good].map((p,i)=>{p.src=url(id+[".png",".webp","think.webp","good.webp"][i])
-return p.decode()})).then(()=>{if(!active)return
-canvas.width=img.width
-canvas.height=img.height
+reduce.addEventListener("change",change)
+document.addEventListener("visibilitychange",change)
+img.src=assets+(girl?"../salama/pose-raise.webp":"../salem/full.webp")
+img.decode().then(()=>{if(!active)return;({original,frames,eyes:eyeData}=build(img,p))
 ready=true
-play(queued)
-schedule()}).catch(()=>{if(active)root.innerHTML=NEUTRAL})
+play(queued)}).catch(()=>{if(active){ready=false
+root.innerHTML=NEUTRAL}})
 function dispose(){active=false
-clearTimeout(timer)
+stop()
 clearTimeout(hideTimer)
-clearTimeout(blinkTimer)
-cancelAnimationFrame(frame)
-cancelAnimationFrame(blinkFrame)
 reduce.removeEventListener("change",change)
+document.removeEventListener("visibilitychange",change)
 for(const k in events)button.removeEventListener(k,events[k])
 host.remove()}return Object.assign(dispose,{play})}
