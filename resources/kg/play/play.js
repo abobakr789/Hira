@@ -330,7 +330,8 @@ row.append(b)})}
 views[2]=()=>{L.forEach((x,i)=>{const[s,done]=section(U(`أَيُّها يَبْدَأُ بِحَرْفِ «${x.ch}»؟`,`Which one starts with ${x.ch}?`))
 const yes=D.words.find(w=>w.l===x.ch),no=D.words.find(w=>w.l===L[(i+1)%L.length].ch)
 choices(s,mix([{...yes,d:true},{...no,d:false}]),1,done)})
-panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))}}if(D.secs){const ar=t=>`<span dir="rtl" lang="ar">${t}</span>`,small=e=>EN&&e?`<small>${e}</small>`:"",shake=b=>{b.classList.remove("bad")
+panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال والاختيارين ببطء، وتُقبل الإشارة أو النظر.","Teacher: read slowly. Pointing or looking counts as an answer.")}</p>`))}}if(D.secs){const DIR=D.ltr?"ltr":"rtl",imgs=x=>(x.imgs||[x.img]).filter(Boolean).map(p=>`<img src="${p}" alt="">`).join("")
+const ar=t=>`<span dir="${DIR}">${t}</span>`,small=e=>EN&&e?`<small>${e}</small>`:"",shake=b=>{b.classList.remove("bad")
 void b.offsetWidth
 b.classList.add("bad")}
 const rounds=(s,list,draw,done)=>{const c=$('<p class="note" role="status"></p>'),box=$("<div></div>")
@@ -346,13 +347,13 @@ if(r.pic)box.append($(`<img class="askpic" src="${r.pic}" alt="">`))
 const g=$(`<div class="grid${r.opts.length===3&&r.opts.every(o=>o.big)?" g3":""}"></div>`)
 box.append(g)
 let won=false
-mix(r.opts).forEach(o=>{const b=$(`<button type="button" class="pick">${o.img?`<img src="${o.img}" alt="">`:""}${o.t?`<span class="${o.big?"big":""}" dir="rtl">${o.t}</span>`:""}${small(o.e)}</button>`)
+mix(r.opts).forEach(o=>{const b=$(`<button type="button" class="pick">${o.img?`<img src="${o.img}" alt="">`:""}${o.t?`<span class="${o.big?"big":""}" dir="${DIR}">${o.t}</span>`:""}${small(o.e)}</button>`)
 b.onclick=()=>{if(won)return
 if(o.ok){won=true
 b.classList.add("ok")
 ok()}else shake(b)}
 g.append(cell(b,o.v||""))})},done),sort:(s,x,done)=>{let n=0
-mix(x.items).forEach(w=>{const r=$(`<div class="sort">${w.img?`<img src="${w.img}" alt="">`:""}<b dir="rtl">${w.t}${small(w.e)}</b><div></div></div>`)
+mix(x.items).forEach(w=>{const r=$(`<div class="sort">${w.img?`<img src="${w.img}" alt="">`:""}<b dir="${DIR}">${w.t}${small(w.e)}</b><div></div></div>`)
 x.bins.forEach((t,i)=>{const b=$(`<button type="button" class="btn let bin">${t}</button>`)
 b.onclick=()=>{if(r.dataset.ok)return
 if(i===w.b){r.dataset.ok=1
@@ -363,7 +364,7 @@ r.lastChild.append(b)})
 r.prepend(speaker(w.v||""))
 s.append(r)})},build:(s,x,done)=>rounds(s,x.words,(box,w,ok)=>{if(w.img)box.append($(`<img class="askpic" src="${w.img}" alt="">`))
 if(EN&&w.e)box.append($(`<p class="ask">${w.e}</p>`))
-const line=$('<div class="built" dir="rtl" lang="ar"></div>'),row=$('<div class="row" dir="rtl"></div>')
+const line=$(`<div class="built" dir="${DIR}"></div>`),row=$(`<div class="row" dir="${DIR}"></div>`)
 box.append(line,row)
 let i=0
 let t=mix(w.parts)
@@ -377,7 +378,7 @@ if(i===w.parts.length){line.textContent=w.t
 line.classList.add("ok")
 ok()}}else shake(b)}
 row.append(b)})},done),clap:(s,x,done)=>rounds(s,x.words,(box,w,ok)=>{if(w.img)box.append($(`<img class="askpic" src="${w.img}" alt="">`))
-const line=$(`<div class="built" dir="rtl" lang="ar">${w.t}</div>`)
+const line=$(`<div class="built" dir="${DIR}">${w.t}</div>`)
 box.append(line)
 if(EN&&w.e)box.append($(`<p class="ask">${w.e}</p>`))
 const r=$(`<div class="row"><button type="button" class="btn let">${U("أُصَفِّقُ","Clap")}</button></div>`)
@@ -388,21 +389,30 @@ i++
 line.innerHTML=w.parts.slice(0,i).map(p=>`<i>${p}</i>`).join("")
 if(i===w.parts.length){line.classList.add("ok")
 ok()}}},done),read:(s,x,done)=>{let n=0
-s.append($(`<p class="note">${U("المعلمة: المسي ✓ حين يقرأ الطفل الجملة.","Teacher: tap ✓ when the child has read the sentence.")}</p>`))
-x.lines.forEach(l=>{const r=$(`<div class="sort"><img src="${l.img}" alt=""><b dir="rtl">${l.t}${small(l.e)}</b><div><button type="button" class="btn let" aria-label="${U("قرأها","Read it")}">✓</button></div></div>`)
+s.append($(`<p class="note">${x.hint||U("المعلمة: المسي ✓ حين يقرأ الطفل الجملة.","Teacher: tap ✓ when the child has read the sentence.")}</p>`))
+x.lines.forEach(l=>{const r=$(`<div class="sort">${imgs(l)}<b dir="${DIR}">${l.t}${small(l.e)}</b><div><button type="button" class="btn let" aria-label="${U("أجاد","Done")}">✓</button></div></div>`)
 r.querySelector("button").onclick=e=>{if(r.dataset.ok)return
 r.dataset.ok=1
 r.classList.add("ok")
 e.target.classList.add("got")
 if(++n===x.lines.length)done()}
-s.append(r)})},order:(s,x,done)=>{let i=0
-mix(x.panels.map((p,k)=>({...p,k}))).forEach(p=>{const r=$(`<button type="button" class="sort scene"><img src="${p.who}" alt=""><img src="${p.img}" alt=""><b dir="rtl">${p.t}${small(p.e)}</b><span class="num"></span></button>`)
+s.append(r)})},recite:(s,x,done)=>{let n=0
+s.append($(`<p class="note">${x.hint}</p>`))
+x.parts.forEach(p=>{const r=$(`<div class="sort aya"><b dir="rtl" lang="ar"><span class="${x.q?"q":""}">${p.t}</span>${p.n?` <i>﴿${p.n}﴾</i>`:""}${p.e?`<small>${p.e}</small>`:""}</b><div><button type="button" class="btn let" aria-label="${U("أجاد","Done")}">✓</button></div></div>`)
+r.querySelector("button").onclick=e=>{if(r.dataset.ok)return
+r.dataset.ok=1
+r.classList.add("ok")
+e.target.classList.add("got")
+if(++n===x.parts.length)done()}
+s.append(r)})
+if(x.src)s.append($(`<p class="note">${x.src}</p>`))},order:(s,x,done)=>{let i=0
+mix(x.panels.map((p,k)=>({...p,k}))).forEach(p=>{const r=$(`<button type="button" class="sort scene">${p.imgs?imgs(p):`<img src="${p.who}" alt=""><img src="${p.img}" alt="">`}<b dir="${DIR}">${p.t}${small(p.e)}</b><span class="num"></span></button>`)
 r.onclick=()=>{if(r.dataset.ok)return
 if(p.k===i){r.dataset.ok=1
 r.classList.add("ok")
 r.querySelector(".num").textContent=++i
 if(i===x.panels.length)done()}else shake(r)}
-s.append(r)})},say:(s,x,done)=>{if(x.show)s.append($(`<div class="built" dir="rtl" lang="ar">${x.show.map(t=>`<i>${t}</i>`).join("")}</div>`))
+s.append(r)})},say:(s,x,done)=>{if(x.show)s.append($(`<div class="built" dir="${DIR}">${x.show.map(t=>`<i>${t}</i>`).join("")}</div>`))
 const r=$(`<div class="row"><button type="button" class="btn">${U("المعلمة: أجاب الطفل ✓","Teacher: the child did it ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
 let n=0
 r.firstChild.onclick=()=>{c.textContent=U("عدد المرات: ","Times: ")+ ++n
@@ -411,16 +421,18 @@ s.append(r,c)}}
 const play=list=>()=>list.forEach(x=>{const[s,done]=section(x.title)
 KIND[x.k](s,x,done)})
 views[0]=play(D.secs)
-views[1]=()=>{const[s,done]=section(U("أَقْلِبُ الْبِطاقَةَ","I flip the card")),g=$('<div class="grid"></div>'),seen=new Set
+const flips=(title,W)=>{const[s,done]=section(title),g=$('<div class="grid"></div>'),seen=new Set
 s.append(g)
-D.words.forEach((w,i)=>{const e=$(`<button type="button" class="flip"><div><span><img src="${w.img}" alt=""></span><span>${ar(w.t)}${small(w.e)}</span></div></button>`)
+W.forEach((w,i)=>{const e=$(`<button type="button" class="flip"><div><span><img src="${w.img}" alt=""></span><span>${ar(w.t)}${small(w.e)}</span></div></button>`)
 e.onclick=()=>{e.classList.toggle("on")
 seen.add(i)
-if(seen.size===D.words.length)done()}
-g.append(cell(e,w.t))});[[U("أَقْرَأُ وَأَلْمِسُ","I read, then tap"),D.sounds],[U(`كَلِماتي الْبَصَرِيَّةُ: ${D.sightTitle}`,`My sight words: ${D.sightTitle}`),D.sight]].forEach(([t,L])=>{if(!L.length)return
+if(seen.size===W.length)done()}
+g.append(cell(e,w.t))})}
+views[1]=()=>{flips(U("أَقْلِبُ الْبِطاقَةَ","I flip the card"),D.words)
+if(D.mean)flips(D.mean.title,D.mean.words);[[D.saysTitle||U("أَقْرَأُ وَأَلْمِسُ","I read, then tap"),D.sounds],[U(`كَلِماتي الْبَصَرِيَّةُ: ${D.sightTitle}`,`My sight words: ${D.sightTitle}`),D.sight]].forEach(([t,L])=>{if(!L.length)return
 const[s2,d2]=section(t),h=$('<div class="grid"></div>'),k=new Set
 s2.append(h)
-L.forEach(w=>{const b=$(`<button type="button" class="pick" dir="rtl">${w}</button>`)
+L.forEach(w=>{const b=$(`<button type="button" class="pick" dir="${DIR}">${D.arab&&D.arab[w]?`<span class="arab" dir="rtl" lang="ar">${D.arab[w]}</span>`:""}${w}</button>`)
 b.onclick=()=>{b.classList.add("ok")
 k.add(w)
 if(voices[w])new Audio(voices[w]).play()
