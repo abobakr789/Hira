@@ -13327,9 +13327,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=5484d973a229";
+    var s=document.createElement("script");s.src="app-more.js?v=6a897589231b";
     s.onload=function(){
-      if(window.__moreBuild==="5484d973a229")return ok();
+      if(window.__moreBuild==="6a897589231b")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20722,8 +20722,8 @@ return}if(p0==="grades"&&!/^(native|non_native)$/.test(params.get("track")||"")&
 return}if(p0==="grades")return pageGrades(params)
 if(p0==="year"&&/^(\d+|-1)$/.test(parts[1]||"")){const y=Number(parts[1])
 if(y>=1&&y<=13||y===-1||y===0)return pageYear(y,params)}if(p0==="lesson"&&parts[1])return pageLesson(decodeURIComponent(parts[1]))
-if(p0==="library"&&parts[1]&&lxOn()){const m=/^(AR-)?Y(\d+)-([A-Z]+)$/.exec(decodeURIComponent(parts[1]))||[]
-return pageLessonShelf(new URLSearchParams({by:"curriculum",subject:m[1]?"arabic":"islamic",g:m[2]||"",tr:m[3]==="NN"?"NN":"N"}))}if(p0==="library"&&parts[1])return pageRdLib(decodeURIComponent(parts[1]))
+if(p0==="library"&&parts[1]&&lxOn()){const m=/^(AR-)?(KG\d|Y\d+)-([A-Z]+)$/.exec(decodeURIComponent(parts[1]))||[]
+return pageLessonShelf(new URLSearchParams({by:"curriculum",subject:m[1]?"arabic":"islamic",g:(m[2]||"").replace("Y",""),tr:m[3]==="NN"?"NN":"N"}))}if(p0==="library"&&parts[1])return pageRdLib(decodeURIComponent(parts[1]))
 if((p0==="levels"||p0==="maktaba")&&lxOn()&&params.get("by")==="curriculum")return pageLessonShelf(params)
 if(p0==="levelcheck")return pageLevelCheck(params)
 if(p0==="levels"||p0==="maktaba")return pageLevels(params)
