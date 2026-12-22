@@ -9773,8 +9773,8 @@ html[data-subj] .hub-tab { background: var(--paper); color: var(--ink); border-c
 html[data-subj] .hub-tab.on { background: var(--hira) !important; color: var(--on-hira) !important; border-color: transparent; }
 .page-head:has(h1 .hub-sc) > .wrap { padding-bottom: 22px; }
 html[data-subj][data-theme="dark"] .hub-tab.on { color: var(--on-hira) !important; }
-html[data-theme="dark"] .empty { background: var(--paper); color: var(--ink); }
-@media (prefers-color-scheme: dark) { html[data-subj]:not([data-theme]) .hub-tab.on { color: var(--on-hira) !important; } html:not([data-theme]) .empty { background: var(--paper); color: var(--ink); } }
+html[data-theme="dark"] .empty.empty:not(.locked-box):not(.rel-lock) { background: var(--paper); color: var(--ink); }
+@media (prefers-color-scheme: dark) { html[data-subj]:not([data-theme]) .hub-tab.on { color: var(--on-hira) !important; } html:not([data-theme]) .empty.empty:not(.locked-box):not(.rel-lock) { background: var(--paper); color: var(--ink); } }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
