@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fc055d3e89d6"
+window.__moreBuild="35d8c1e433bb"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -4610,7 +4610,62 @@ tmr=setTimeout(run,250)}
 inp.onkeydown=e=>{if(e.key==="Enter"){const a=out.querySelector("a")
 if(a){e.preventDefault()
 location.hash=a.getAttribute("href")}}}}async function pageYear(year,params){const tr=params.get("track")||isStudent()&&state.myTrack||"",sj=subjOf(params)
-return pageYearIn(year,params,LANG!=="en"&&tr==="non_native"&&(sj==="social"||sj==="sanaa"))}var nLessons=n=>{const m=n%100
+return pageYearIn(year,params,LANG!=="en"&&tr==="non_native"&&(sj==="social"||sj==="sanaa"))}var svOn=u=>!!state.session&&isStudent()&&!state.viewAs&&u.year_group>=4&&u.subject_id!==4&&!QUAL_TRACKS.includes(u.track)
+async function svButton(l,en){const box=document.getElementById("svBox")
+if(!box)return
+const me=state.session.user.id
+const{data,error}=await sb.from("saved_lessons").select("lesson_id").eq("student_id",me).eq("lesson_id",l.id).limit(1)
+if(error||!box.isConnected)return
+let on=!!(data||[]).length,busy=false
+const b=document.createElement("button")
+b.type="button"
+b.id="svBtn"
+b.className="sv-btn"
+const paint=()=>{b.setAttribute("aria-pressed",String(on))
+b.innerHTML=`${SV_MARK}<span>${on?en?"Saved":"محفوظ":en?"Save lesson":"احفظ الدرس"}</span>`
+b.title=on?en?"Remove it from your saved lessons":"أزله من دروسك المحفوظة":en?"Keep it in your saved lessons":"تجده في «دروسي المحفوظة» في صفحتك"}
+b.onclick=async()=>{if(busy)return
+busy=true
+on=!on
+paint()
+const{error:er}=on?await sb.from("saved_lessons").upsert({student_id:me,lesson_id:l.id},{onConflict:"student_id,lesson_id",ignoreDuplicates:true}):await sb.from("saved_lessons").delete().eq("student_id",me).eq("lesson_id",l.id)
+busy=false
+if(er){on=!on
+paint()
+toast(en?"Couldn't save. Try again.":"تعذّر الحفظ. حاول مرة أخرى.")
+return}toast(on?en?"Saved. Find it on your page.":"حُفظ الدرس، وتجده في صفحتك.":en?"Removed from your saved lessons.":"أُزيل من دروسك المحفوظة.")}
+paint()
+box.replaceWith(b)}async function savedHome(){if(!state.session||!isStudent()||state.viewAs)return
+const row=document.querySelector("#main .grade-row")
+if(!row||document.getElementById("svHome"))return
+const me=state.session.user.id,en=state.myTrack==="non_native"||LANG==="en"
+const{data,error}=await sb.from("saved_lessons").select("lesson_id, created_at, lessons(code, title_ar, title_en, units(subject_id, track, year_group, term))").eq("student_id",me).order("created_at",{ascending:false}).limit(200)
+let L=(data||[]).filter(x=>x.lessons&&x.lessons.units)
+if(error||!L.length||!row.isConnected||document.getElementById("svHome"))return
+const box=document.createElement("section")
+box.id="svHome"
+box.className="sv-home"
+box.setAttribute("aria-labelledby","svH")
+let all=false
+const N=4
+const paint=()=>{if(!L.length){box.remove()
+return}box.innerHTML=`<h2 id="svH">${en?"My saved lessons":"دروسي المحفوظة"} <small>${L.length}</small></h2><ul>${(all?L:L.slice(0,N)).map(x=>{const l=x.lessons,u=l.units,k=SUBJECT_BY_ID[u.subject_id],e=u.track==="non_native"&&l.title_en&&u.subject_id!==2,t=(e||LANG==="en")&&l.title_en?l.title_en:l.title_ar
+return`<li><a href="#/lesson/${esc(l.code)}"><b ${t===l.title_en?'dir="ltr"':""}>${esc(t)}</b><small>${esc(en?(SUBJECTS[k]||{}).en||(SUBJECTS[k]||{}).name||"":(SUBJECTS[k]||{}).name||"")} · ${en?"Term "+u.term:TERMS[u.term]}</small></a><button type="button" class="sv-x" data-sv="${x.lesson_id}" aria-label="${esc((en?"Remove from saved: ":"أزل من المحفوظ: ")+t)}" title="${en?"Remove":"إزالة"}">${SV_MARK}</button></li>`}).join("")}</ul>${L.length>N?`<button type="button" class="btn btn-ghost btn-small" data-svall>${all?en?"Show fewer":"اعرض أقل":en?`Show all ${L.length}`:`اعرض الكل (${L.length})`}</button>`:""}`}
+box.onclick=async ev=>{if(ev.target.closest("[data-svall]")){all=!all
+paint()
+return}const b=ev.target.closest("[data-sv]")
+if(!b)return
+const was=L,id=b.dataset.sv
+L=L.filter(x=>x.lesson_id!==id)
+b.disabled=true
+const{error:er}=await sb.from("saved_lessons").delete().eq("student_id",me).eq("lesson_id",id)
+if(er){L=was
+paint()
+toast(en?"Couldn't remove it. Try again.":"تعذّرت الإزالة. حاول مرة أخرى.")
+return}paint()
+toast(en?"Removed from your saved lessons.":"أُزيل من دروسك المحفوظة.")}
+paint()
+row.after(box)}var nLessons=n=>{const m=n%100
 return n===1?"درس واحد":n===2?"درسين":m>=3&&m<=10?`${n} دروس`:m>=11?`${n} درسًا`:`${n} درس`}
 async function lessonMastery(year,sid){if(!state.session||!isStudent())return null
 if(state.viewAs)return{}
@@ -8679,7 +8734,7 @@ const tools=LXT.filter(t=>t.st==="staff")
 return`<details class="lx-out"${lxOutSeen||window.innerWidth<=640?"":" open"}><summary><span class="lx-out-i" aria-hidden="true">${window.HI?HI.pic("progress",{size:30}):""}</span><span class="lx-out-t">${lxOS&&lxOS.obj?`<span class="muted">${LXL("هدف الدرس:","Lesson objective:")}</span> <b>${esc(lxOS.obj)}</b>`:`<b>${LXL("نواتج التعلم ومعايير النجاح","Learning outcomes and success criteria")}</b>`}</span><span class="lx-out-c">${LXL("النواتج والمعايير","Outcomes & criteria")}</span></summary><div class="lx-out-b">${outHtml}</div></details>\n        <nav class="ls-steps lx-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${stg.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify"}[st[0]],{size:36}):""}<i class="ls-k">${i+1}</i></span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${LXT.filter(t=>t.st===st[0]).map(t=>t.t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs lx-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${LXT.filter(t=>t.st!=="staff").map((t,i)=>`<button class="lesson-tab" role="tab" id="tab-${t.k}" aria-controls="panel" aria-selected="${i===0}" data-k="${t.k}" data-g="${t.st}">${t.t}${(t.kind==="enrich"||t.kind==="class")&&isStudent()?lxReq(t)?` <small class="lx-opt lx-req">${LXL("مطلوب","assigned")}</small>`:t.kind==="enrich"?` <small class="lx-opt">${LXL("اختياري","optional")}</small>`:"":""}</button>`).join("")}\n        </div>\n        ${tools.length?`<div class="lx-tools"><span>${isStaff()?LXL("للمعلم فقط:","Teacher only:"):LXL("لولي الأمر:","For parents:")}</span>${tools.map(t=>`<button type="button" class="lx-tool" data-k="${t.k}" aria-pressed="false">${t.t}</button>`).join("")}</div>`:""}`}
 const lxExtra=()=>!LX||!lxIdOn&&!lxJr?"":`<section class="wrap lx-extra" id="lxExtra">${lxIdOn?`<div class="lx-id"><span class="lx-id-i" aria-hidden="true">${window.HI?HI.pic("nation",{size:44}):""}</span><div><h3>${LXL("الهوية الوطنية","National identity")}</h3>${(l.lesson_identity_links||[]).map(x=>`<p class="lx-id-p"><span class="pill">${nn?esc({culture:"Culture",values:"Values",citizenship:"Citizenship"}[x.identity_tags.pillar]||x.identity_tags.pillar)+" · "+esc(x.identity_tags.name_en||x.identity_tags.name_ar):esc(PILLAR[x.identity_tags.pillar]||"")+" · "+esc(x.identity_tags.name_ar)}</span> ${esc(nn&&x.connection_en?x.connection_en:x.connection_ar)}</p>`).join("")}</div></div>`:""}${lxJr?`<div class="lx-jr ars">${lxJr}</div>`:""}</section>`
 const lbImg=await lbBanner(l.code,nnEn?l.title_en||l.title_ar:l.title_ar)
-h(`\n    <section class="page-head${nnEn?" nn-ltr":""}${lbImg?" has-banner":""}"${nnEn?' dir="ltr"':""}><div class="wrap">${lbImg}\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(subjName(subject,u.track,true))}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${u.year_group===-1?"KG1":u.year_group===0?"KG2":"Grade "+u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${subjName(subject,u.track,false)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">${u.year_group===-1?"KG1":u.year_group===0?"KG2":"Grade "+u.year_group}</span>`:`${u.year_group===-1?"الروضة الأولى":u.year_group===0?"الروضة الثانية":"الصف "+(ORD_GRADE[u.year_group]||u.year_group)}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>${QUAL_TRACKS.includes(u.track)?`<span class="pill">${TRACK_SHORT[u.track]}</span>`:""}`}\n        ${LX&&reader&&!moe&&!lockedForMe?`<a class="lx-book" href="#/read/${encodeURIComponent(l.code)}?from=lesson">${window.HI?HI.pic("kitab",{size:22}):""}${LXL("اقرأ كتاب الدرس","Read the lesson book")}</a>`:""}\n        ${isStaff()?`<button class="btn btn-primary btn-small" id="todayBtn">${nnEn?"Today's lesson":"حصّة اليوم"}</button> <button class="btn btn-dawn btn-small" id="planBtn">${nnEn?"Printable lesson plan":"خطة الدرس للطباعة"}</button> <button class="btn btn-primary btn-small" id="hwBtn">${nnEn?"Set as homework":"كلّف بواجب"}</button>`:""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${LX?lxNav():(()=>{const g=k=>LS_GROUP[k]||"learn"
+h(`\n    <section class="page-head${nnEn?" nn-ltr":""}${lbImg?" has-banner":""}"${nnEn?' dir="ltr"':""}><div class="wrap">${lbImg}\n      ${nnEn?`<div class="crumbs"><a href="#/">Home</a> / <a href="#/grades?subject=${subject}">${esc(subjName(subject,u.track,true))}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${u.year_group===-1?"KG1":u.year_group===0?"KG2":"Grade "+u.year_group} · Non-native</a> / Term ${u.term}</div>`:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${subjName(subject,u.track,false)}</a> / <a href="#/year/${u.year_group}?subject=${subject}&track=${u.track}&term=${u.term}">${nn||LANG==="en"?`<span dir="ltr">${u.year_group===-1?"KG1":u.year_group===0?"KG2":"Grade "+u.year_group}</span>`:`${u.year_group===-1?"الروضة الأولى":u.year_group===0?"الروضة الثانية":"الصف "+(ORD_GRADE[u.year_group]||u.year_group)}`} · ${TRACKS[u.track]}</a> / ${LANG==="en"?"Term "+u.term:TERMS[u.term]}</div>`}\n      ${(nn||LANG==="en")&&l.title_en?`<h1 dir="ltr" style="text-align:start">${esc(l.title_en)}</h1>${LANG==="en"||nnEn?"":`<p class="muted" style="font-size:1.15rem">${esc(l.title_ar)}</p>`}`:`<h1>${esc(l.title_ar)}</h1>`}\n      ${isStaff()?(setTimeout(()=>plReflBanner(l.id),300),`<div id="reflBanner"></div>`):""}\n      ${!isStaff()&&state.session&&rubFor(l.code,l.title_ar)?`<a class="btn btn-small btn-ghost" style="float:inline-end" href="#/rubric?lesson=${l.id}">📋 ${CT("تقييم معلمي","My teacher's rubric")}</a>`:""}\n      <div class="head-meta">\n        ${QUAL_TRACKS.includes(u.track)?"":`<span class="pill axis">${esc(nnEn?EN[axisName]||axisName:axisName)}</span>`}\n        ${nnEn?`<span class="pill">${esc(u.title_en||u.title_ar)}</span>`:`<span class="pill">وحدة: ${esc((nn||LANG==="en")&&u.title_en?u.title_en:u.title_ar)}</span>${QUAL_TRACKS.includes(u.track)?`<span class="pill">${TRACK_SHORT[u.track]}</span>`:""}`}\n        ${LX&&reader&&!moe&&!lockedForMe?`<a class="lx-book" href="#/read/${encodeURIComponent(l.code)}?from=lesson">${window.HI?HI.pic("kitab",{size:22}):""}${LXL("اقرأ كتاب الدرس","Read the lesson book")}</a>`:""}\n        ${!lockedForMe&&svOn(u)?(setTimeout(()=>svButton(l,nnEn||LANG==="en").catch(()=>{}),0),`<span id="svBox"></span>`):""}\n        ${isStaff()?`<button class="btn btn-primary btn-small" id="todayBtn">${nnEn?"Today's lesson":"حصّة اليوم"}</button> <button class="btn btn-dawn btn-small" id="planBtn">${nnEn?"Printable lesson plan":"خطة الدرس للطباعة"}</button> <button class="btn btn-primary btn-small" id="hwBtn">${nnEn?"Set as homework":"كلّف بواجب"}</button>`:""}\n      </div>\n      ${isStaff()&&moe&&!QUAL_TRACKS.includes(u.track)?`<p class="moe-legend">🖋️ ${MOE_NOTE}</p>`:""}\n      ${LX?lxNav():(()=>{const g=k=>LS_GROUP[k]||"learn"
 const vis=TABS.filter(([k])=>g(k)!=="staff"||isStaff()||k==="parent"&&isParent())
 const steps=LS_STEPS.filter(st=>vis.some(([k])=>g(k)===st[0]))
 return`<nav class="ls-steps" aria-label="${nnEn?"Lesson steps":"خطوات الدرس"}">${steps.map((st,i)=>`<button type="button" class="ls-step ls-${st[0]}" data-g="${st[0]}" aria-pressed="${i===0}">\n            <span class="ls-n ls-pic" aria-hidden="true">${window.HI?HI.pic({learn:"learn",practice:"practice",check:"verify",staff:"guide"}[st[0]],{size:36}):""}${st[0]==="staff"?"":`<i class="ls-k">${i+1}</i>`}</span><span class="ls-t"><b>${nnEn?st[2]:st[1]}</b><small>${vis.filter(([k])=>g(k)===st[0]).map(([,t])=>t.replace(/^\P{L}+/u,"")).join(" · ")}</small></span><span class="ls-c" data-g="${st[0]}"></span></button>`).join("")}</nav>\n        <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">\n        ${vis.map(([k,t],i)=>`<button class="lesson-tab" role="tab" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-k="${k}" data-g="${g(k)}">${t}</button>`).join("")}\n        </div>`})()}\n    </div></section>\n    ${state._liveBanner?`<div class="wrap" style="margin-top:14px">${state._liveBanner}</div>`:""}\n    <section class="wrap panel" id="panel" role="tabpanel"></section>${lxExtra()}\n    <p class="wrap ls-rev no-brand">${(()=>{const d=summary&&summary.updated_at?new Date(summary.updated_at):null
@@ -9631,6 +9686,7 @@ const pic=HOOK_IX[t.code]?"art/hook/"+HOOK_IX[t.code]:`art/subjects/${k}.webp`
 return`<a class="tc2" href="#/lesson/${esc(t.code)}"><img src="${pic}" alt="" loading="lazy" width="96" height="96"><span class="tc2-b"><strong ${nn&&t.title_en?'dir="ltr"':""}>${esc(nn&&t.title_en?t.title_en:t.title_ar)}</strong><small>${nn?SUBJECTS[k].en||SUBJECTS[k].name:SUBJECTS[k].name}</small><span class="tc2-go">${t.seen?nn?"Open again":"افتحه مرة أخرى":nn?"Start the lesson":"ابدأ الدرس"} ${nn?"→":"←"}</span></span></a>`}).join(""):cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 reviewHome().catch(()=>{})
 fixHome().catch(()=>{})
+savedHome().catch(()=>{})
 offRun()
 myExtras(cls).then(()=>todayStrip(cls)).then(()=>{const m=document.getElementById("main")
 if(!m||!isStudent())return
