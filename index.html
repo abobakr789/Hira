@@ -11257,7 +11257,8 @@ if(!K||used.has(K)||!p.b&&!o.icon||p.b&&!o.b)continue
 used.add(K)
 opts.push({t:o.b,icon:o.icon,ok:false})}if(opts.length<Math.min(n,3))return null
 return{type:"mcq",key:"p:"+p.k,lid:p.lid,diff:n>=4?3:2,prompt:p.b?T(`ما معنى «${p.a}»؟`,`What does “${p.a}” mean?`):T(`اختر الصورة المناسبة: «${p.a}»`,`Choose the picture: “${p.a}”`),options:shuffle(opts),solution:p.b?`${p.a}: ${p.b}`:`${p.a} ${p.icon}`}}const used=new Set([p.k]),opts=[{t:p.a,ok:true}]
-for(const o of others){if(opts.length>=n)break
+const arTerm=x=>/[\u0621-\u064A]/.test(x.a)
+for(const o of others.filter(x=>arTerm(x)===arTerm(p))){if(opts.length>=n)break
 if(used.has(o.k)||labelKey(o)===labelKey(p))continue
 used.add(o.k)
 opts.push({t:o.a,ok:false})}if(opts.length<Math.min(n,3))return null
@@ -35949,7 +35950,11 @@ async function arcadeRun(l,gameItems,summary,reader,en){const box=document.getEl
 if(!box||!window.HiraArcade)return
 box.innerHTML=`<p class="muted">${en?"Loading games…":"جارٍ تجهيز الألعاب…"}</p>`
 const c=summary&&summary.content||{}
-const lessons=[{id:l.id,title:l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw:reader&&reader.words||[]}]
+let rw=reader&&reader.words||[]
+if(en&&rw.length){const hasEn=w=>/[A-Za-z]/.test(w&&w[1]||""),tx={}
+const need=rw.filter(w=>w&&w[0]&&!hasEn(w)).map(w=>w[0])
+if(need.length){try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",need);(data||[]).forEach(r=>{tx[r.word]=r.en})}catch(e){}}if(need.some(w=>!tx[w])){try{const d=await(await fetch("data/reader-en.json")).json()
+need.forEach(w=>{if(!tx[w]&&Object.prototype.hasOwnProperty.call(d,w))tx[w]=d[w]})}catch(e){}}rw=rw.map(w=>!w?null:hasEn(w)?w:tx[w[0]]?[w[0],tx[w[0]]]:null).filter(Boolean)}const lessons=[{id:l.id,title:l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw}]
 const lessonYear=Number((l.units||{}).year_group)
 if(l.unit_id&&!(lessonYear>=6&&lessonYear<=12)){try{const{data}=await sb.from("lessons").select("id, sort_order, title_ar, game_items(game, source, payload, sort_order), lesson_summaries(content)").eq("unit_id",l.unit_id).neq("id",l.id).order("sort_order");(data||[]).forEach(x=>{const ls=Array.isArray(x.lesson_summaries)?x.lesson_summaries[0]:x.lesson_summaries
 const k=ls&&ls.content||{}
