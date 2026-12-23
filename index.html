@@ -10721,6 +10721,29 @@ html[data-theme="dark"] .ttc-tags span { background: #17395A; color: #CFE6FB; }
 html[data-theme="dark"] :is(.ttc-meta, .ttc-st) { color: #A9BED2; }
 
 
+.ttr { margin: 22px 0; padding: 18px; background: #fff; border: 1px solid #CFE1F2; border-radius: 16px; color: #14304D; }
+.ttr-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.ttr :is(h2, h3) { margin: 0; color: #0D4C8C; } .ttr h2 { font-size: 1.25rem; } .ttr h3 { font-size: 1.08rem; }
+.ttr :is(ul) { list-style: none; margin: 14px 0 0; padding: 0; }
+.ttr small { color: #4C6178; font-size: .88rem; }
+.ttr-l li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(90px, 1fr) 52px minmax(150px, .9fr); gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid #E1EDF8; }
+.ttr-l strong { font-weight: 700; line-height: 1.6; } .ttr-l b { text-align: center; }
+.ttr-bar { height: 10px; border-radius: 99px; background: #E1F0FE; overflow: hidden; } .ttr-bar i { display: block; height: 100%; border-radius: 99px; background: #7DB9EE; }
+.ttr-l .low .ttr-bar i { background: #1266BB; } .ttr-l .low b { color: #1266BB; }
+.ttr-tag { margin-top: 12px; padding-top: 12px; border-top: 1px solid #E1EDF8; } .ttr-tag summary { cursor: pointer; font-weight: 700; color: #0D4C8C; }
+.ttr-q { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 12px; align-items: center; padding: 8px 0; } .ttr-q select { width: 100%; font: inherit; padding: 8px 10px; border: 1.5px solid #CFE1F2; border-radius: 10px; background: #fff; color: inherit; }
+.ttr-r { margin-top: 18px; padding: 16px; border-radius: 14px; background: #EFF8FF; } .ttr-sum { margin: 8px 0 0; }
+.ttr-s { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 24px; } .ttr-s li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #CFE1F2; }
+.ttr-ba { display: inline-flex; gap: 8px; color: #4C6178; } .ttr-ba b { color: #14304D; } .ttr-ba.up b { color: #1E7A46; }
+#ttrDlg .admin-filters { margin: 18px 0; align-items: flex-end; gap: 14px; } #ttrDlg .admin-filters .field { margin: 0; } #ttrDlg .admin-filters :is(select, input) { height: 50px; min-width: 130px; box-sizing: border-box; }
+.ttg { max-width: 620px; } .ttg-l { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; } .ttg-n b { font-size: 1.3rem; color: #1266BB; }
+@media (max-width: 640px) { .ttr { padding: 14px; } .ttr-l li { grid-template-columns: 1fr 52px; gap: 6px 12px; } .ttr-l strong, .ttr-l small { grid-column: 1 / -1; } .ttr-q { grid-template-columns: 1fr; } }
+html[data-theme="dark"] .ttr { background: #13212F; border-color: #2A4560; color: #DCE9F5; }
+html[data-theme="dark"] :is(.ttr h2, .ttr h3, .ttr-tag summary, .ttr-ba b) { color: #CFE6FB; } html[data-theme="dark"] :is(.ttr small, .ttr-ba) { color: #A9BED2; }
+html[data-theme="dark"] :is(.ttr-l li, .ttr-tag, .ttr-s li) { border-color: #2A4560; } html[data-theme="dark"] .ttr-bar { background: #17395A; } html[data-theme="dark"] .ttr-l .low .ttr-bar i { background: #2F9BF0; } html[data-theme="dark"] :is(.ttr-l .low b, .ttg-n b) { color: #7DC0FA; }
+html[data-theme="dark"] .ttr-r { background: #0C1723; } html[data-theme="dark"] .ttr-q select { background: #0C1723; border-color: #2A4560; } html[data-theme="dark"] .ttr-ba.up b { color: #7BD3A0; }
+
+
 .ec-nw { white-space: nowrap; } .ec-nx small { font-size: 1rem; }
 .ec-art { width: 100%; height: auto; display: block; }
 .ec-h { font-size: 1.2rem; margin: 26px 0 12px; } .ec-h:first-child { margin-top: 0; }
@@ -14391,9 +14414,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=32e96a79860a";
+    var s=document.createElement("script");s.src="app-more.js?v=a30e327699b1";
     s.onload=function(){
-      if(window.__moreBuild==="32e96a79860a")return ok();
+      if(window.__moreBuild==="a30e327699b1")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17010,7 +17033,7 @@ async function nxSteps(){const me=state.session.user.id,en=state.myTrack==="non_
 const add=(r,t,o)=>L.push({r,t,...o}),sName=(id,e)=>{const s=SUBJECTS[SUBJECT_BY_ID[id]]
 return s?e&&s.en||s.name:""},cBy=Object.fromEntries(cls.map(c=>[c.id,c]))
 const jobs=[async()=>{if(!cls.length)return
-const[{data:op},{data:at}]=await Promise.all([sb.from("class_assessments").select("class_id, assessments(id, kind, title_ar, title_en, subject_id, due_at, is_published)").in("class_id",cls.map(c=>c.id)),sb.from("attempts").select("assessment_id, submitted_at, deadline_at").eq("student_id",me)])
+const[{data:op},{data:at}]=await Promise.all([Promise.all([sb.from("class_assessments").select("class_id, assessments(id, kind, title_ar, title_en, subject_id, due_at, is_published)").in("class_id",cls.map(c=>c.id)),sb.from("student_assessments").select("class_id, assessments(id, kind, title_ar, title_en, subject_id, due_at, is_published)").eq("student_id",me)]).then(([x,y])=>({data:[...x.data||[],...y.data||[]]})),sb.from("attempts").select("assessment_id, submitted_at, deadline_at").eq("student_id",me)])
 const done=new Set,run=new Set;(at||[]).forEach(x=>{if(x.submitted_at||x.deadline_at&&new Date(x.deadline_at)<new Date)done.add(x.assessment_id)
 else run.add(x.assessment_id)})
 const seen=new Set;(op||[]).forEach(x=>{const a=x.assessments
@@ -17731,7 +17754,8 @@ speechSynthesis.onvoiceschanged=()=>{}}catch(e){}const spk='<svg viewBox="0 0 24
 ;;;;;
 const QT_AR={mcq:"اختيار من متعدد",true_false:"صح أو خطأ",matching:"توصيل",ordering:"ترتيب",fill_blank:"أكمل الفراغ",short:"إجابة مكتوبة"}
 ;
-;;;;;;const COMP_CATS={quran:{ar:"القرآن الكريم",en:"Holy Qur'an",icon:"📖"},hadith:{ar:"الحديث الشريف",en:"Hadith",icon:"📜"},seerah:{ar:"السيرة النبوية",en:"Seerah",icon:"🕌"},madih:{ar:"أشعار المديح",en:"Praise Poetry",icon:"🎙️"},nabati:{ar:"الشعر النبطي",en:"Nabati Poetry",icon:"🪶"},speech:{ar:"الإلقاء والخطابة",en:"Public Speaking",icon:"🎤"},reading:{ar:"تحدي القراءة",en:"Reading Challenge",icon:"📚"},writing:{ar:"تحدي الكتابة",en:"Writing Challenge",icon:"✍️"},identity:{ar:"الهوية الوطنية",en:"National Identity",icon:"🇦🇪"},arabic:{ar:"اللغة العربية",en:"Arabic Language",icon:"ض"},other:{ar:"مسابقات أخرى",en:"Other",icon:"⭐"}}
+;;;;
+;;;;const COMP_CATS={quran:{ar:"القرآن الكريم",en:"Holy Qur'an",icon:"📖"},hadith:{ar:"الحديث الشريف",en:"Hadith",icon:"📜"},seerah:{ar:"السيرة النبوية",en:"Seerah",icon:"🕌"},madih:{ar:"أشعار المديح",en:"Praise Poetry",icon:"🎙️"},nabati:{ar:"الشعر النبطي",en:"Nabati Poetry",icon:"🪶"},speech:{ar:"الإلقاء والخطابة",en:"Public Speaking",icon:"🎤"},reading:{ar:"تحدي القراءة",en:"Reading Challenge",icon:"📚"},writing:{ar:"تحدي الكتابة",en:"Writing Challenge",icon:"✍️"},identity:{ar:"الهوية الوطنية",en:"National Identity",icon:"🇦🇪"},arabic:{ar:"اللغة العربية",en:"Arabic Language",icon:"ض"},other:{ar:"مسابقات أخرى",en:"Other",icon:"⭐"}}
 const COMP_PIC={"📖":"icons-v13/open-book","📜":"icons-v13/scroll","🕌":"icons-v13/mosque","🎙️":"icons-v14/microphone","🎙":"icons-v14/microphone","🎤":"icons-v14/microphone","🪶":"icons-v15/feather","📚":"icons-v16/books-stack","💡":"icons-v16/light-bulb","✍️":"icons-v13/writing","✍":"icons-v13/writing","🇦🇪":"icons-v13/uae-flag","⭐":"icons-v17/qandeel","🏆":"icons-v13/trophy","🌱":"icons-v13/seedling","🧠":"icons-v13/brain","📝":"icons-v13/writing","🏅":"icons-v13/ribbon","⚡":"icons-v14/crossed-swords","🎯":"icons-v15/archery","🔥":"icons-v13/fire","🌟":"icons-v17/qandeel","💎":"icons-v13/gem","👑":"icons-v13/crown","🌍":"icons-v13/globe","🌙":"icons-v13/crescent","✨":"icons-v17/qandeel","🤝":"icons-v13/handshake","🧹":"icons-v13/broom"}
 const ENR_PIC={"🌿":"icons-v13/herb","💧":"icons-v13/water-drop","☀️":"icons-v13/sun","🦸":"icons-v13/strength","🏠":"icons-v13/house","🔎":"icons-v13/magnifier","🔍":"icons-v13/magnifier","💌":"icons-v15/love-letter","🍳":"icons-v15/fried-egg","🎭":"icons-v13/role-play","🗺️":"icons-v13/map","👋":"icons-v15/raised-hand","🐪":"icons-v13/camel","🚂":"icons-v15/metro","🚆":"icons-v15/metro","⏰":"icons-v13/clock","📸":"icons-v14/camera","🚀":"icons-v14/rocket","🌦️":"icons-v13/sun-cloud","⛅":"icons-v13/sun-cloud","🎈":"icons-v15/balloon","🌊":"icons-v13/wave","📒":"icons-v15/notebook","✈️":"icons-v13/plane","🍲":"icons-v13/food-pot","🏇":"icons-v15/horse-racing","🏙️":"icons-v13/city","📡":"icons-v15/satellite-dish","🛰️":"icons-v15/satellite","🛒":"icons-v13/cart","🧳":"icons-v13/briefcase","💼":"icons-v13/briefcase","⛰️":"icons-v13/mountain","📣":"icons-v13/announce","🌹":"icons-v13/rose","🖋️":"icons-v15/fountain-pen","⚖️":"icons-v13/scales","🎬":"icons-v15/film-camera","💻":"icons-v14/laptop","🕊️":"icons-v13/dove","🌐":"icons-v13/globe","🤖":"icons-v14/robot","🏛️":"icons-v14/institution","🌋":"icons-v13/volcano","✉️":"icons-v15/inbox","⚽":"icons-v13/football","👔":"icons-v15/shirt-tie","🌳":"icons-v13/tree","⚓":"icons-v15/anchor","🌴":"icons-v13/palm","🏜️":"icons-v13/desert","📊":"icons-v13/clipboard","🛂":"icons-v15/id-card","🏺":"icons-v14/clay-jug","🔭":"icons-v13/telescope","⛵":"icons-v13/boat","🤲":"icons-v15/open-hands","🕋":"icons-v13/kaaba","👵":"icons-v13/grandmother","🧭":"icons-v13/compass","💳":"icons-v15/credit-card","🛡️":"icons-v13/shield","🎓":"icons-v13/graduation"}
 ;
@@ -19066,7 +19090,11 @@ document.head.appendChild(fs)}}catch(e){};;;
 ;;;;const SOLO_AR={unistructural:"أحادي",multistructural:"متعدد",relational:"علائقي",extended_abstract:"تجريد ممتد"}
 const SOLO_C={unistructural:"#7aa6c2",multistructural:"#2e86ab",relational:"#c8941a",extended_abstract:"#7b3fa0"}
 ;;;
-;;;;;;;const famHash=async s=>{const b=await crypto.subtle.digest("SHA-256",(new TextEncoder).encode("hiraa:"+s))
+;;;;const TTR_ERR={no_students:["اختر طالبًا واحدًا على الأقل ممن أدّوا الاختبار.","Choose at least one student who took the test."],not_in_class:["أحد الطلاب لم يعد في فصلك. حدّث الصفحة.","One of these students is no longer in your class. Refresh the page."],no_lessons:["اختر درسًا واحدًا على الأقل.","Choose at least one lesson."],too_many:["اختر 4 دروس على الأكثر.","Choose up to 4 lessons."],bad_due:["اختر موعدًا من اليوم إلى 60 يومًا.","Choose a date from today to 60 days ahead."],already_open:["لدى أحد هؤلاء الطلاب فرصة ثانية لم يؤدِّها بعد. انتظر موعدها، أو أزل اسمه.","One of these students has an open second chance. Wait for its date, or untick the name."],few_questions:["لم يبقَ في أحد الدروس أسئلة جديدة تكفي. أزل الدرس الذي لا يكفي.","One of the lessons has too few new questions left. Untick it."]}
+;
+;
+;;
+;;;;const famHash=async s=>{const b=await crypto.subtle.digest("SHA-256",(new TextEncoder).encode("hiraa:"+s))
 return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 ;async function famBack(){let P=null
 try{P=JSON.parse(localStorage.getItem("hiraa.famParent")||"null")}catch(e){}if(!P)return
