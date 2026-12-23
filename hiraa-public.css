@@ -96,3 +96,52 @@ html body .hp-head .hp-nav a[aria-current] { background: #fff; color: #0D4C8C !i
 html body .hp-head .hp-dawn { background: #fff; color: #0D4C8C !important; }
 html body .hp-head .hp-ghost { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, .55); }
 .hp-logo img { content: url("/art/brand/hiraa-lockup-on-blue.svg"); }
+
+/* 23 Dec 2026: the subject banner on /islamic/ /arabic/ /social/, as SubjectHero in the platform: the whole 3:1 picture, the title as text on its sky, the words below on white */
+html body .institution-hero.hp-ban { padding: 0 !important; background: #fff !important; --hp-c: #0D4C8C; --hp-cd: #0D4C8C; --hp-muted: #2B567F; --hp-ink: #0B2F52; }
+html body .institution-hero.hp-ban::after { content: none !important; }
+.hp-ban-top { position: relative; background: linear-gradient(90deg, #68D0FD 0%, #4EC9FD 6%, #28BBFE 16%, #11B2FD 50%, #06B0FE 100%); }
+.hp-islamic .hp-ban-top { background: linear-gradient(90deg, #60C9FD 0%, #4AC1FD 6%, #29B2FC 16%, #17ABFB 50%, #0BA8F9 100%); }
+.hp-ban-img { display: block; box-sizing: content-box; width: 100%; height: auto; aspect-ratio: 3 / 1; padding-top: 40px; -webkit-mask-image: linear-gradient(transparent 40px, #000 calc(40px + 5%)); mask-image: linear-gradient(transparent 40px, #000 calc(40px + 5%)); }
+.hp-ban-top > .iwrap { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; }
+html body.subject-v4 .hp-ban .breadcrumb { margin: 9px 0 0; }
+html body .hp-ban :is(.breadcrumb, .breadcrumb a, .breadcrumb span) { color: #041B30 !important; }
+html body.subject-v4 .hp-ban h1 { margin: auto 0; padding-top: 1vw; color: #041B30 !important; font-size: clamp(1.9rem, 3.5vw, 3.1rem) !important; line-height: 1.3; white-space: nowrap; font-family: var(--hp-font); }
+html body.subject-social .hp-ban h1 { padding: 0 0 3.4vw; font-size: clamp(1.8rem, 3.1vw, 2.8rem) !important; }
+.hp-ban-txt { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 26px 28px; }
+html body .hp-ban-sub { margin: 0 0 4px; color: #0B2F52 !important; font-size: 1.45rem; font-weight: 700; line-height: 1.5; }
+html body.subject-v4 .hp-ban .intro-lead { margin: 0; max-width: 62ch; font-size: 1.05rem; line-height: 1.85; }
+html body.subject-v4 .hp-ban .iactions { flex: none; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 1500px) { .hp-ban-top { width: min(1440px, calc(100% - 48px)); margin: 20px auto 0; border-radius: 16px; overflow: hidden; } }
+@media (max-width: 1100px) { .hp-ban-txt { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 860px) {
+  .hp-ban-img { padding-top: 0; -webkit-mask-image: linear-gradient(transparent, #000 8%); mask-image: linear-gradient(transparent, #000 8%); }
+  .hp-ban-top > .iwrap { position: static; padding-block: 12px 8px; }
+  html body.subject-v4 .hp-ban .breadcrumb { margin: 0; }
+  html body.subject-v4 .hp-ban h1 { margin: 4px 0 0; padding: 0; text-align: center; }
+}
+/* the rest of these three pages in the sky family (they were cream, sage and teal) */
+html body.subject-v4 { --subject-tint: #E3F3FF; --subject-line: #B9DAF5; --i-teal: #1266BB; --i-line: #CFE1F2; --i-muted: #44617E; --i-paper: #EFF8FF; --i-white: #fff; }
+html body.subject-v4 .principles { background: #E3F3FF !important; border-color: #CFE1F2; }
+html body.subject-v4 .principles div { border-color: #B9DAF5; }
+html body.subject-v4 .isection { border-color: #CFE1F2; }
+html body.subject-v4 .grade-section { background: #fff; }
+html body.subject-v4 :is(.section-kicker, .principles) span { color: #2B567F; }
+html body.subject-v4 .section-kicker { color: #1266BB; }
+html body.subject-v4 .grade-links a { background: #F4FAFF; border-color: #CFE1F2; border-radius: 12px; }
+html body.subject-v4 .grade-links a:hover { background: #DDF0FF; border-color: #1266BB; }
+html body.subject-v4 .grade-links a .num { border-color: #CFE1F2; font-family: var(--hp-font); }
+html body.subject-v4 .audience-strip { background: #fff; }
+html body.subject-v4 .editorial-features { gap: 16px; border-color: transparent; }
+html body.subject-v4 .editorial-features article { padding: 18px 20px !important; }
+html body.subject-v4 .process-list article { padding: 18px 20px; }
+html body.subject-v4 .other-subjects { background: #fff; border-color: #CFE1F2; border-radius: 16px; }
+html body.subject-v4 .other-subjects a { border-color: #CFE1F2; }
+html body.subject-v4 .other-subjects a[aria-current=page] { color: #0D4C8C; font-weight: 700; border-radius: 8px; }
+html body.subject-v4 .school-call { background: #0D4C8C; color: #fff; border: 0; border-radius: 16px; }
+html body.subject-v4 .institution-icon { stroke: #0D4C8C; }
+html body.subject-v4 .institution-icon [fill="#f6e5bd"] { fill: #DDF0FF; }
+html body.subject-v4 .institution-icon [fill="#83c5bc"] { fill: #80C8FC; }
+html body.subject-v4 .institution-icon [fill="#d9ebe4"] { fill: #EFF8FF; }
+html body.subject-v4 .school-call .ibtn { background: #fff !important; color: #0D4C8C !important; }
+html body.subject-v4 .institution-footer p { color: #44617E !important; opacity: 1; }
