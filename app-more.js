@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="49191235b900"
+window.__moreBuild="ec83d630147d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -11795,9 +11795,18 @@ if(r.ends)(en[r.period]=en[r.period]||{})[r.ends]=((en[r.period]||{})[r.ends]||0
 const top=o=>o?Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]:""
 const out={}
 Object.keys({...st,...en}).forEach(p=>{out[p]={s:top(st[p]),e:top(en[p])}})
-return out}function ttCard(c,cls,badge,o){o=o||{}
-const h=ttHue(ttKey(c))
-return`<div class="ttv-card ${cls||""}" style="--h:${h}" data-key="${esc(ttKey(c).toLowerCase())}">\n      ${badge?`<span class="ttv-badge">${badge}</span>`:""}\n      <b class="ttv-cls">${esc(c.class_name||c.label)}</b>\n      <span class="ttv-meta">${c.subject_id&&o.multiSubj?`<i class="ttv-chip">${esc(ttSubjShort(c.subject_id))}</i>`:""}${c.track&&(o.multiTrack||c.track==="non_native")?`<i class="ttv-chip ${c.track}" title="${c.track==="non_native"?"Non-Native":"Native"}">${c.track==="non_native"?"NN":"N"}</i>`:""}${!c.class_id?`<i class="ttv-chip warn" title="${CT("غير مربوط بفصل على المنصة","not linked to a platform class")}">⚠︎</i>`:""}${o.obs?`<i class="ttv-chip obs" title="${esc(o.obs)}">👁️ ${CT("مشاهدة","observed")}</i>`:""}</span>\n      ${c.class_name&&c.label&&ttNorm(c.label)!==ttNorm(c.class_name)?`<span class="ttv-sub">${esc(c.label)}</span>`:""}\n      <span class="ttv-foot">${c.room?`<span>🚪 ${esc(c.room)}</span>`:"<span></span>"}${c.starts?`<span dir="ltr">${esc(c.starts)}${c.ends?"–"+esc(c.ends):""}</span>`:""}</span></div>`}function ttGridHtml(rows,week,evs){rows=rows.filter(r=>ttWkOk(r.week,week))
+return out}function ttCard(t,A,subj){const n=t.assessment_questions&&t.assessment_questions[0]?t.assessment_questions[0].count:0
+const avg=A.length?Math.round(A.reduce((s,x)=>s+(x.max_score?x.score/x.max_score:0),0)/A.length*100):null
+const cls=(t.class_assessments||[]).map(c=>c.classes?c.classes.name:"").filter(Boolean)
+const cnt=(k,one,two,few,many)=>k===1?one:k===2?two:k%100>=3&&k%100<=10?k+" "+few:k+" "+many
+let title=t.title_ar||"",term=0
+const cut=title.lastIndexOf(":")
+if(cut>0){const tail=ttPlain(title.slice(cut+1)),g=ttPlain("الصف "+(ORD_GRADE[t.year_group]||t.year_group))
+const k=[0,1,2,3].find(i=>tail===g+(i?"، "+ttPlain(TERMS[i]):""))
+if(k!==undefined){title=title.slice(0,cut).trim()
+term=k}}const meta=[CT(cnt(n,"سؤال واحد","سؤالان","أسئلة","سؤالًا"),n+(n===1?" question":" questions")),t.time_limit_min?CT(cnt(t.time_limit_min,"دقيقة واحدة","دقيقتان","دقائق","دقيقة"),t.time_limit_min+" min"):"",t.due_at?CT("حتى","due")+" "+fmtD(t.due_at):""].filter(Boolean)
+const st=A.length?CT("أدّاه "+cnt(A.length,"طالب واحد","طالبان","طلاب","طالبًا"),A.length+" done")+(avg!=null?" · "+CT("المتوسط","average")+" "+avg+"%":""):cls.length?CT("لم يؤدِّه أحد بعد","No one has taken it yet"):CT("لم يُرسل إلى فصل بعد","Not sent to a class yet")
+return`<a class="ttc" href="#/tests/${t.id}"><img src="${subjPic(subj,t.track)}" alt="" width="112" height="112" loading="lazy">\n      <div><p class="ttc-tags"><span>${GR(t.year_group)}</span>${term?`<span>${CT(TERMS[term],"Term "+term)}</span>`:""}${t.track==="non_native"?`<span>${CT("غير الناطقين","Non-Arabic speakers")}</span>`:""}</p>\n        <strong><bdi>${esc(title)}</bdi></strong><p class="ttc-meta">${meta.join(" · ")}</p>\n        <p class="ttc-st${A.length?" on":""}">${cls.length?`<b>${cls.map(esc).join("، ")}</b> · `:""}${st}</p></div></a>`}function ttGridHtml(rows,week,evs){rows=rows.filter(r=>ttWkOk(r.week,week))
 if(!rows.length)return`<p class="muted">${CT("لا حصص.","No lessons.")}</p>`
 const set=state._ttSet||{},today=ttToday(),td=ttDow(today),n=ttDubaiNow()
 const thisWk=ttWkOk(week,set.week_now||"*"),ws=ttWeekStart(today)
@@ -17751,7 +17760,8 @@ return}const{data:F,error:e2}=await RPC("form")
 if(e2||!F){h('<div class="wrap loading">تعذّر تحميل الأسئلة. حدّث الصفحة. <span dir="ltr">Could not load the questions. Refresh the page.</span></div>')
 return}const a=F.a,aq=F.aq||[]
 if([8,9,10].includes(a.subject_id)&&+a.year_group===0)return kgSelf(id,att)
-return darnaTake(id,att,a,aq)}async function pageTests(params){const h=navH()
+return darnaTake(id,att,a,aq)}var ttPlain=x=>String(x||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/\s+/g," ").trim()
+async function pageTests(params){const h=navH()
 setNav("tests")
 if(!state.session||!isStaff()){h('<div class="wrap loading">للمعلمين.</div>')
 return}loading()
@@ -17759,8 +17769,7 @@ const subj=hubSubj(params),sid=HUB_SID[subj]
 const{data:T}=await sb.from("assessments").select("id, title_ar, year_group, track, created_at, due_at, time_limit_min, assessment_questions(count), class_assessments(class_id, classes(name))").eq("kind","teacher_test").eq("subject_id",sid).eq("created_by",state.session.user.id).order("created_at",{ascending:false})
 const ids=(T||[]).map(t=>t.id)
 const{data:att}=ids.length?await sb.from("attempts").select("assessment_id, score, max_score").in("assessment_id",ids).not("submitted_at","is",null):{data:[]}
-h(`<section class="page-head"><div class="wrap"><h1>${CT("اختباراتي","My tests")}</h1>${hubTabs("tests",subj)}<p class="muted">${CT("ابنِ اختبارًا من بنك الأسئلة أو من أسئلتك، وأرسله لفصولك، ويُصحَّح وحده.","Build a test from the question bank or your own questions, send it to your classes, and it marks itself.")}</p>\n      <a class="btn btn-dawn" href="#/tests/new">＋ ${CT("اختبار جديد","New test")}</a></div></section>\n      <section class="section"><div class="wrap">${(T||[]).length?`<div class="bk-grid">${T.map(t=>{const A=(att||[]).filter(x=>x.assessment_id===t.id),avg=A.length?Math.round(A.reduce((s,x)=>s+x.score/x.max_score,0)/A.length*100):null
-return`<a class="bk-card tt-card" href="#/tests/${t.id}"><span class="bk-cover ph">📝</span><div><strong>${esc(t.title_ar)}</strong><small dir="ltr" style="text-align:start">${GR(t.year_group)}${t.track==="non_native"?" · NN":""}</small>\n          <small>${t.assessment_questions&&t.assessment_questions[0]?t.assessment_questions[0].count:0} ${CT("سؤالًا","questions")}${t.time_limit_min?" · "+t.time_limit_min+CT(" دقيقة"," min"):""}${t.due_at?" · "+CT("حتى","due")+" "+fmtD(t.due_at):""}</small>\n          <small>${(t.class_assessments||[]).map(c=>esc(c.classes?c.classes.name:"")).join("، ")}</small>\n          <small>✓ ${A.length} ${CT("أدّوا","done")}${avg!=null?" · "+CT("المتوسط","avg")+" "+avg+"%":""}</small></div></a>`}).join("")}</div>`:`<div class="empty"><strong>${CT("لم تنشئ اختبارًا بعد","No tests yet")}</strong>${CT("ابدأ بـ«اختبار جديد».","Start with «New test».")}</div>`}</div></section>`)}async function pageTestBuilder(editId){const h=navH()
+h(`<section class="page-head"><div class="wrap"><h1>${CT("اختباراتي","My tests")}</h1>${hubTabs("tests",subj)}<p class="muted">${CT("ابنِ اختبارًا من بنك الأسئلة أو من أسئلتك، وأرسله لفصولك، ويُصحَّح وحده.","Build a test from the question bank or your own questions, send it to your classes, and it marks itself.")}</p>\n      <a class="btn btn-dawn ttc-new" href="#/tests/new">＋ ${CT("اختبار جديد","New test")}</a></div></section>\n      <section class="section"><div class="wrap">${(T||[]).length?`<div class="ttc-grid">${T.map(t=>ttCard(t,(att||[]).filter(x=>x.assessment_id===t.id),subj)).join("")}</div>`:`<div class="empty"><strong>${CT("لم تنشئ اختبارًا بعد","No tests yet")}</strong>${CT("ابدأ بـ«اختبار جديد».","Start with «New test».")}</div>`}</div></section>`)}async function pageTestBuilder(editId){const h=navH()
 setNav("tests")
 if(!state.session||!isStaff()){h('<div class="wrap loading">للمعلمين.</div>')
 return}loading()
