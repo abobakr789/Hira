@@ -9479,6 +9479,15 @@ body.mjboard .mj .stepg>.stepper{top:12px}
 .mj .revl a{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
 
 
+.mj .tgb{min-height:40px;padding:6px 14px;font-size:14px;margin-inline-start:8px;white-space:nowrap}.mj .tgp{background:var(--gold-s);border-radius:12px;padding:10px 14px}
+.mj .tgd{border:0;border-radius:20px;padding:24px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:var(--navy);box-shadow:0 20px 60px rgba(8,30,60,.3)}.mj .tgd::backdrop{background:rgba(8,30,60,.5)}
+.mj .tgd h2{margin:0 0 14px;font-size:22px;line-height:1.4}.mj .tgd fieldset{border:0;margin:0;padding:0}.mj .tgd legend{color:var(--muted);font-size:14px;padding:0;margin-bottom:4px}
+.mj .tgs{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}.mj .tgs input{width:20px;height:20px;flex:none;accent-color:var(--navy)}.mj .tgs small{margin-inline-start:auto;color:var(--muted)}.mj .tgs:has(:disabled){cursor:default;color:var(--muted)}
+.mj .tgd .asgf input{min-height:44px;width:100%}.mj .tge{color:#a8321f;margin:0;font-size:15px}.mj .tge:not(:empty){margin:8px 0}.mj .tgd .row{display:flex;gap:10px;margin-top:14px}
+.mj .panel:has(>table.mjr){overflow-x:auto}
+@media(max-width:640px){.mj .tgd .asgf label{flex:1 1 100%!important}.mj .tgb{margin:8px 0 0;display:block}.mj table.mjr th,.mj table.mjr td{padding:8px}}
+
+
 .wsq{--navy:#102A4C;--navy2:#1C3D66;--gold:#0F5CA8;--goldl:#E0F0FE;--paper:#EFF8FF;--line:#CFE1F2;--muted:#5E6B7C;--ok:#1E8A4C;--oks:#E3F5EA;--no:#B83A2B;--nos:#FBE7E3;--amb:#E6b34a;--blue:#4C8FD6;
   --p0:#DDD8CB;--p1:#8DB9E8;--p2:#E6b34a;--p3:#46B173;--p4:#1E8A4C;--p5:#D2604F;
   background:var(--paper);color:var(--navy);font-family:var(--font-ui);font-size:17px;line-height:1.75;min-height:70vh}
@@ -12153,6 +12162,24 @@ T.updated=["آخر نشاط","Last active"]
 T.noData=["لا يوجد تقدم مسجل لطلابك بعد.","No progress recorded for your students yet."]
 T.loading=["جارٍ التحميل…","Loading…"]
 T.signHint=["سجّل الدخول ليُحفظ تقدّمك ويراه معلمك.","Sign in to save your progress and share it with your teacher."]
+T.tgB=["كلّفهم بهذه الدرجة","Assign this step to them"]
+T.tgB1=["كلّفه بهذه الدرجة","Assign this step"]
+T.tgPick=["اختر فصلًا من أعلى الصفحة لتكلّف من يحتاجون دعمًا بالدرجة التي تعثّروا فيها.","Pick a class at the top of the page to assign a step to the students who need help with it."]
+T.tgWho=["من يُكلَّف؟","Who gets it?"]
+T.tgOpen=["مكلَّف حتى","Assigned until"]
+T.tgPriv=["يصل إشعار إلى من تختارهم وحدهم، ولا يظهر التكليف لبقية الفصل.","Only the students you pick are notified. The rest of the class does not see it."]
+T.tgDue=["آخر موعد","Due date"]
+T.tgSend=["أرسل التكليف","Send"]
+T.tgCancel=["إلغاء","Cancel"]
+T.tgOk=["أُرسل التكليف","Sent"]
+T.tgClose=["تم","Done"]
+T.tgNone=["اختر طالبًا واحدًا على الأقل.","Pick at least one student."]
+T.tgAll=["كل من هنا مكلَّف بهذه الدرجة الآن.","Everyone here already has this step assigned."]
+T.tgDone=["اجتازها","Passed by"]
+T.tgErr=["تعذّر الإرسال. حاول مرة أخرى.","Could not send. Please try again."]
+T.tgErrC=["هذا الفصل ليس من فصولك، فلا يمكنك تكليف طلابه.","This is not one of your classes."]
+T.tgErrD=["اختر موعدًا من اليوم إلى 60 يومًا.","Pick a date from today up to 60 days ahead."]
+T.tgErrO=["اجتازوا هذه الدرجة أو عندهم تكليف مفتوح بها. حدّث الصفحة.","They have passed this step or already have it assigned. Refresh the page."]
 let SURAH,LEVELS,STEPS,PLACE,D=null,C=null,syncT=null,CID="tajweed",N=17
 const COURSES={tajweed:"art/maarij/tajweed.json",fiqh:"art/maarij/fiqh.json",shiir:"art/maarij/shiir.json",imla:"art/maarij/imla.json",nahw:"art/maarij/nahw.json",arbaeen:"art/maarij/arbaeen.json",asmaa:"art/maarij/asmaa.json",iman:"art/maarij/iman.json",seerah:"art/maarij/seerah.json",ittihad:"art/maarij/ittihad.json",turath:"art/maarij/turath.json",ulama:"art/maarij/ulama.json",khareeta:"art/maarij/khareeta.json",qul:"art/maarij/qul.json",balagha:"art/maarij/balagha.json",amthal:"art/maarij/amthal.json"}
 const CACHE={},LOADED={}
@@ -12754,8 +12781,10 @@ const d=new Date(r.updated_at)
 const hz=Object.keys((r.scores||{}).hifz||{}).length
 return`<tr><td>${C.esc(nm[r.user_id]||"—")}</td><td>${p.length} / ${N}</td><td>${mastN(r,2)-mastN(r,3)||"—"}</td><td>${mastN(r,3)||"—"}</td><td>${stuck(r).map(i=>`<a href="${hashFor("step-"+i)}">${i}</a>`).join("، ")||"—"}</td><td>${cur} · ${tx(STEPS[cur-1].t)}</td><td>${["l1","l2","final"].filter(k=>ts[k]).map(k=>k==="final"&&p.length<N?t("finOk"):tx(LEVELS[k==="l1"?0:k==="l2"?1:2].medal)).join("، ")||"—"}</td><td>${hz||"—"}</td><td>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}</td></tr>`}).join("")}</table>`
 if(!$("rpS"))$("rp").insertAdjacentHTML("afterend",'<div class="panel" id="rpS" style="margin-top:14px"></div>')
-$("rpS").innerHTML=`<h2>${t("mapT")}</h2><p class="hint">${t("mapH")}</p><table class="mjr"><tr><th>${t("stepOf")}</th><th>${t("psN")}</th><th>${t("msN")}</th><th>${t("helpN")}</th></tr>${STEPS.map((x,k)=>{const i=k+1,ps=rows.filter(r=>(r.passed||[]).includes(i)).length,ms=rows.filter(r=>mastOf(r,i)>=2).length,hp=rows.filter(r=>stuck(r).includes(i))
-return`<tr><td><a href="${hashFor("step-"+i)}">${i} · ${tx(x.t)}</a></td><td>${ps} / ${rows.length}</td><td>${ms||"—"}</td><td>${hp.map(r=>C.esc(nm[r.user_id]||"—")).join("، ")||"—"}</td></tr>`}).join("")}</table>`
+RP={rows,nm,stuck}
+await asgList()
+$("rpS").innerHTML=`<h2>${t("mapT")}</h2><p class="hint">${t("mapH")}</p>${!sel&&rows.some(r=>stuck(r).length)?`<p class="hint tgp">${t("tgPick")}</p>`:""}<table class="mjr"><tr><th>${t("stepOf")}</th><th>${t("helpN")}</th><th>${t("psN")}</th><th>${t("msN")}</th></tr>${STEPS.map((x,k)=>{const i=k+1,ps=rows.filter(r=>(r.passed||[]).includes(i)).length,ms=rows.filter(r=>mastOf(r,i)>=2).length,hp=rows.filter(r=>stuck(r).includes(i))
+return`<tr><td><a href="${hashFor("step-"+i)}">${i} · ${tx(x.t)}</a></td><td>${hp.map(r=>C.esc(nm[r.user_id]||"—")).join("، ")||"—"}${hp.length&&sel?` <button class="btn ghost tgb" onclick="MJ.tg(${i})">${t(hp.length===1?"tgB1":"tgB")}</button>`:""}</td><td>${ps} / ${rows.length}</td><td>${ms||"—"}</td></tr>`}).join("")}</table>`
 const agg={}
 rows.forEach(r=>{const m=(r.scores||{}).miss||{}
 for(const k in m){agg[k]=agg[k]||{n:0,c:0}
@@ -12765,14 +12794,51 @@ const top=Object.entries(agg).sort((a,b)=>b[1].n-a[1].n||b[1].c-a[1].c).slice(0,
 $("rpM").innerHTML=`<h2>${t("missT")}</h2><p class="hint">${t("missH")}</p>`+(top.length?`<table class="mjr"><tr><th>${t("stepOf")}</th><th>${t("qCol")}</th><th>${t("rightAns")}</th><th>${t("missN")}</th></tr>${top.map(([k,v])=>{const[st,j]=k.split(":").map(Number)
 const q=STEPS[st-1]&&STEPS[st-1].quiz[j]
 if(!q)return""
-return`<tr><td><a href="${hashFor("step-"+st)}">${st}</a></td><td>${tx(q.q)}</td><td>${tx(q.o)[q.c]}</td><td><b>${v.n}</b> ${t("stud")}</td></tr>`}).join("")}</table>`:`<p class="hint">${t("noMiss")}</p>`)}catch(e){$("rp").textContent=String(e.message||e)}}let RCL=""
-async function asgList(){const el=$("aList")
+return`<tr><td><a href="${hashFor("step-"+st)}">${st}</a></td><td>${tx(q.q)}</td><td>${tx(q.o)[q.c]}</td><td><b>${v.n}</b> ${t("stud")}</td></tr>`}).join("")}</table>`:`<p class="hint">${t("noMiss")}</p>`)}catch(e){$("rp").textContent=String(e.message||e)}}let RCL="",RP=null,ASG=[]
+const dStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
+const stuN=n=>L()?`${n} student${n===1?"":"s"}`:n===1?"طالب واحد":n===2?"طالبان":n<=10?`${n} طلاب`:`${n} طالبًا`
+const dSay=s=>{const p=String(s).split("-")
+return`${+p[2]}/${+p[1]}`}
+function tg(i){const cls=RCL,hp=RP?RP.rows.filter(r=>RP.stuck(r).includes(i)):[]
+if(!cls||!hp.length)return
+const now=dStr(new Date),max=new Date,def=new Date
+max.setDate(max.getDate()+60)
+def.setDate(def.getDate()+7)
+const open=id=>ASG.find(a=>a.targeted&&(a.steps||[]).includes(i)&&a.due_at>=now&&(a.maarij_targets||[]).some(x=>x.student_id===id))
+const free=hp.filter(r=>!open(r.user_id)).length
+let d=$("tgD")
+if(d)d.remove()
+d=document.createElement("dialog")
+d.id="tgD"
+d.className="tgd"
+d.setAttribute("aria-labelledby","tgH")
+d.innerHTML=`<form method="dialog"><h2 id="tgH">${t("stepOf")} ${i}: ${tx(STEPS[i-1].t)}</h2><fieldset><legend>${t("tgWho")}</legend>${hp.map((r,k)=>{const o=open(r.user_id)
+return`<label class="tgs"><input type="checkbox" id="tgs${k}" value="${r.user_id}" ${o?"disabled":"checked"}><span>${C.esc(RP.nm[r.user_id]||"—")}</span>${o?`<small>${t("tgOpen")} ${dSay(o.due_at)}</small>`:""}</label>`}).join("")}</fieldset>\n   ${free?`<div class="asgf"><label>${t("tgDue")}<input type="date" id="tgDue" value="${dStr(def)}" min="${now}" max="${dStr(max)}"></label><label style="flex:2">${t("asgNote")}<input id="tgNote" maxlength="140"></label></div><p class="hint">${t("tgPriv")}</p>`:`<p class="hint">${t("tgAll")}</p>`}\n   <p class="tge" id="tgE" role="alert"></p><div class="row">${free?`<button type="button" class="btn" id="tgGo">${t("tgSend")}</button>`:""}<button class="btn ghost">${t(free?"tgCancel":"tgClose")}</button></div></form>`
+$("mjApp").appendChild(d)
+d.addEventListener("close",()=>d.remove())
+d.showModal()
+if(free)$("tgGo").onclick=async()=>{const b=$("tgGo"),ids=[...d.querySelectorAll(".tgs input:checked:not(:disabled)")].map(x=>x.value),due=$("tgDue").value
+if(!ids.length){$("tgE").textContent=t("tgNone")
+return}if(!due||due<now||due>dStr(max)){$("tgE").textContent=t("tgErrD")
+return}b.disabled=true
+$("tgE").textContent=""
+let r
+try{r=await C.sb.rpc("maarij_assign",{p_class:cls,p_course:CID,p_step:i,p_students:ids,p_due:due,p_note:$("tgNote").value.trim()||null})}catch(e){r={error:e}}if(!$("tgD"))return
+if(r.error||!r.data){b.disabled=false
+const m=String(r.error&&r.error.message||"")
+$("tgE").textContent=t(/not_allowed/.test(m)?"tgErrC":/bad_due/.test(m)?"tgErrD":/already_open/.test(m)?"tgErrO":"tgErr")
+return}const n=r.data.sent
+d.innerHTML=`<form method="dialog"><h2 id="tgH" role="status">${t("tgOk")}</h2><p>${L()?`${stuN(n)} · ${t("asgDue")} ${dSay(due)}`:`${n===1?"إلى طالب واحد":n===2?"إلى طالبين":n<=10?`إلى ${n} طلاب`:`إلى ${n} طالبًا`} · ${t("asgDue")} ${dSay(due)}`}</p><div class="row"><button class="btn">${t("tgClose")}</button></div></form>`
+asgList()}}async function asgList(){const el=$("aList")
 if(!el)return
 const cls=await myClasses()
 const nm={}
 cls.forEach(c=>nm[c.id]=c.name)
-const{data}=await C.sb.from("maarij_assignments").select("id,class_id,steps,due_at,note").eq("course",CID).order("created_at",{ascending:false})
-el.innerHTML=data&&data.length?`<ul class="asgl">${data.map(a=>`<li><b>${C.esc(nm[a.class_id]||"—")}</b> · ${stepsLabel(a.steps)}${a.due_at?" · "+t("asgDue")+" "+a.due_at:""}${a.note?" · "+C.esc(a.note):""} <button class="tlink" onclick="MJ.asgDel('${a.id}')">${t("asgDel")}</button></li>`).join("")}</ul>`:t("asgNone")}async function asgAdd(){const cl=$("aCl").value
+const{data}=await C.sb.from("maarij_assignments").select("id,class_id,steps,due_at,note,targeted,maarij_targets(student_id)").eq("course",CID).order("created_at",{ascending:false})
+ASG=data||[]
+const who=a=>{const T0=(a.maarij_targets||[]).map(x=>x.student_id),ns=T0.map(x=>RP&&RP.nm[x]).filter(Boolean),ok=RP?RP.rows.filter(r=>T0.includes(r.user_id)&&(a.steps||[]).every(s=>(r.passed||[]).includes(s))).length:0
+return` · ${ns.length===T0.length&&T0.length?ns.map(C.esc).join("، "):stuN(T0.length)}${RP&&T0.length?` · ${t("tgDone")} ${ok} / ${T0.length}`:""}`}
+el.innerHTML=data&&data.length?`<ul class="asgl">${data.map(a=>`<li><b>${C.esc(nm[a.class_id]||"—")}</b> · ${stepsLabel(a.steps)}${a.targeted?who(a):""}${a.due_at?" · "+t("asgDue")+" "+a.due_at:""}${a.note?" · "+C.esc(a.note):""} <button class="tlink" onclick="MJ.asgDel('${a.id}')">${t("asgDel")}</button></li>`).join("")}</ul>`:t("asgNone")}async function asgAdd(){const cl=$("aCl").value
 if(!cl){alert(t("pickCls"))
 return}const c=(await myClasses()).find(x=>x.id===cl)
 const v=$("aSt").value
@@ -12793,7 +12859,7 @@ try{localStorage.setItem("mj-en",EN?"1":"0")}catch(e){}const p=part
 renderStep($("mjApp"),CUR)
 if(p)showPart(p)},lvl:li=>{const e=$("lvl"+li)
 if(e){const x=e.classList.toggle("shut")
-e.querySelector(".lvlname").setAttribute("aria-expanded",!x)}},showPart,rc,board,asgAdd,asgDel,rcl:v=>{RCL=v
+e.querySelector(".lvlname").setAttribute("aria-expanded",!x)}},showPart,rc,board,tg,asgAdd,asgDel,rcl:v=>{RCL=v
 route()},readPart,rans,rfin,lstep,play,setRep,setSlow,drawAct,pick,drop,tap,ord,answer,subj:s=>{SUBJ_SEL=s
 try{localStorage.setItem("hiraa-maarij-subj",s)}catch(e){}route()},openC:c=>{location.hash="#/maarij/"+c},teacher:()=>{if(!isStaffC())return
 S.open=!S.open
@@ -12824,8 +12890,16 @@ try{MINE=ctx.subjs?ctx.subjs.map(k=>({islamic:"isl",arabic:"ar",social:"soc"}[k]
 const u=uid()
 await loadAll()
 if(!u||uid()!==u||ALLP!==u)throw new Error("maarij progress")
+const{data,error}=await C.sb.from("maarij_assignments").select("id,course,steps,due_at,note").order("created_at",{ascending:false}).limit(20)
+if(error)throw error
+const old=new Date
+old.setDate(old.getDate()-14)
+const asg=[];(Array.isArray(data)?data:[]).forEach(x=>{const sj=subjOf(x.course),c=sj&&sj.courses.find(y=>y.id===x.course)
+if(!c||MINE&&MINE.length&&!MINE.includes(sj.id)||x.due_at&&x.due_at<dStr(old))return
+const st=x.steps&&x.steps.length?x.steps:Array.from({length:c.n},(_,k)=>k+1),ps=(lsGet(c.id)||{}).passed||[],i=st.find(k=>!ps.includes(k))
+if(i&&!asg.some(y=>y.cid===c.id&&y.i===i))asg.push({id:x.id,cid:c.id,t:c.t,i,left:st.filter(k=>!ps.includes(k)).length,due:x.due_at,note:x.note})})
 const a=dueAll(),k=[...new Set(a.map(x=>x.cid))]
-return{n:a.length,courses:k.length,one:k.length===1?a[0].t:null}}finally{if(C===ctx){C=keep
+return{asg,n:a.length,courses:k.length,one:k.length===1?a[0].t:null}}finally{if(C===ctx){C=keep
 MINE=km}}}
 window.HiraaMaarij=async function(ctx){C=ctx
 const parts=ctx.parts||[]
@@ -14951,9 +15025,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=fb0ade2c6518";
+    var s=document.createElement("script");s.src="app-more.js?v=8067700abd7d";
     s.onload=function(){
-      if(window.__moreBuild==="fb0ade2c6518")return ok();
+      if(window.__moreBuild==="8067700abd7d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17574,7 +17648,7 @@ return k(d)-k(Date.now())}
 const nxAgo=n=>n===1?"أمس":n===2?"قبل يومين":n%100>=3&&n%100<=10?`قبل ${n} أيام`:`قبل ${n} يومًا`
 const nxCards=n=>n===1?"بطاقة واحدة":n===2?"بطاقتين":n%100>=3&&n%100<=10?`${n} بطاقات`:`${n} بطاقة`
 const mjSteps=n=>n===1?"درجة واحدة":n===2?"درجتين":n%100>=3&&n%100<=10?`${n} درجات`:`${n} درجة`
-const mjDueNow=async()=>window.HiraaMaarij&&HiraaMaarij.due?HiraaMaarij.due({sb,state,lang:()=>LANG,subjs:await stuSubjs()}):{n:0}
+const mjDueNow=async()=>window.HiraaMaarij&&HiraaMaarij.due?HiraaMaarij.due({sb,state,lang:()=>LANG,subjs:await stuSubjs()}):{n:0,asg:[]}
 function myHw(cls){const me=state.session.user.id,k=me+cls.map(c=>c.id).join()
 if(state._hw&&state._hw.k===k&&Date.now()-state._hw.t<15e3)return state._hw.p
 const p=(async()=>{const{data}=cls.length?await sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, targeted, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}
@@ -17582,7 +17656,7 @@ return{A:data||[],prog:await hwProgress(data||[],[me])}})()
 state._hw={k,t:Date.now(),p}
 p.catch(()=>{state._hw=null})
 return p}const hwHref=(a,k)=>k==="armock"&&hwIgPaper(a)?`#/ar-mock/${hwIgPaper(a)}`:k==="igpaper"&&hwIgPaper(a)?`#/igcse-paper/${hwIgPaper(a)}`:k==="mrec"?`#/mushaf?hw=${a.id}`:k==="written"||!a.lessons?"":`#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${a.lessons.code}${k==="work"||k==="group"?"?tab="+k:k==="book"?"?tab=reader":""}`
-const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",maarij:"icons-v13/mountain",enrich:"icons-v13/compass",club:"icons-v13/speaking",done:"icons-v17/qandeel"}
+const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",maarij:"icons-v13/mountain",mjhw:"icons-v13/mountain",enrich:"icons-v13/compass",club:"icons-v13/speaking",done:"icons-v17/qandeel"}
 async function nxSteps(){const me=state.session.user.id,en=state.myTrack==="non_native"||LANG==="en",T=(a,b)=>en?b:a,My=state._my||{cls:[],today:{}},cls=My.cls,L=[],today=new Set
 const add=(r,t,o)=>L.push({r,t,...o}),sName=(id,e)=>{const s=SUBJECTS[SUBJECT_BY_ID[id]]
 return s?e&&s.en||s.name:""},cBy=Object.fromEntries(cls.map(c=>[c.id,c]))
@@ -17621,7 +17695,8 @@ if(n>0)add(62,"keep",{k:"day",h:T("ثبّت ما أتقنته","Keep what you ma
 for(const c of cls.filter(x=>x.subject_id===4||QUAL_TRACKS.includes(x.track))){const x=await ixKeepMine(c.track,c.subject_id)
 if(!x)continue
 const e=c.subject_id===4,nm=dcName(x.D,{code:x.k})
-add(61,"keep",{k:c.id,h:e?`Keep it fresh: ${nm}`:`ثبّت: ${nm}`,s:c.subject_id,u:dcGo(x.D,{code:x.k}),w:e?`You did well on this ${x.ago} days ago. A short practice keeps it fresh.`:`أحسنت فيه ${nxAgo(x.ago)}. جولة قصيرة تثبّته.`,c:e?"Practise":"ابدأ"})}},async()=>{const x=await mjDueNow()
+add(61,"keep",{k:c.id,h:e?`Keep it fresh: ${nm}`:`ثبّت: ${nm}`,s:c.subject_id,u:dcGo(x.D,{code:x.k}),w:e?`You did well on this ${x.ago} days ago. A short practice keeps it fresh.`:`أحسنت فيه ${nxAgo(x.ago)}. جولة قصيرة تثبّته.`,c:e?"Practise":"ابدأ"})}},async()=>{const x=await mjDueNow();(x.asg||[]).slice(0,3).forEach(a=>{const d=a.due?nxDays(a.due):99,past=d<0
+add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"mjhw",{k:a.id+"-"+a.i,h:T(`الدرجة ${a.i} من «${a.t[0]}»`,`${a.t[1]}: step ${a.i}`),u:`#/maarij/${a.cid}/step-${a.i}`,w:`${T("كلّفك بها معلمك في معارج","Your teacher assigned this in Maarij")}${a.left>1?T(`، وبقي لك ${mjSteps(a.left)}`,`, ${a.left} steps left`):""}. ${past?T("فات موعدها، ويمكنك إكمالها الآن.","It is overdue, but you can still finish it."):a.due?dueTxt(a.due+"T19:59:00Z")+".":""}`,c:T("ابدأ الدرجة","Start the step")})})
 if(!x.n)return
 const c=x.one&&x.one[en?1:0]
 add(63,"maarij",{k:"day",h:T(`راجع ${mjSteps(x.n)} في معارج`,`Review ${x.n} Maarij ${x.n===1?"step":"steps"}`),u:"#/maarij/review",w:`${c?T(`من دورة «${c}». `,`From “${c}”. `):""}${T(x.n===1?"اجتزتها من قبل، وسؤالان يكفيان لتثبيتها.":"اجتزتها من قبل، وسؤالان عن كل درجة يكفيان لتثبيتها.","You passed this before. Two questions a step keep it fresh.")}`,c:T("ابدأ المراجعة","Start the review")})},async()=>{(await ecaTodayRows()).filter(c=>c.todo>0).slice(0,2).forEach((c,i)=>add(40-i,"club",{k:c.id,h:(ECA_KINDS[c.kind]||{}).ar===c.title?T(c.title,ECA_KINDS[c.kind].en):c.title,u:"#/eca/"+c.id,w:c.todo===1?T("في ناديك جلسة مفتوحة لم تنجزها بعد.","Your club has an open session you have not finished."):c.todo===2?T("في ناديك جلستان مفتوحتان لم تنجزهما بعد.","Your club has 2 open sessions you have not finished."):T(`في ناديك ${c.todo} ${c.todo<=10?"جلسات":"جلسة"} مفتوحة لم تنجزها بعد.`,`Your club has ${c.todo} open sessions you have not finished.`),c:T("افتح النادي","Open the club")}))},async()=>{await enrReady()
@@ -17648,7 +17723,7 @@ return{done,left}}async function nxHome(){const{out,today,en,T,sName,ok,sure}=aw
 if(!ok||!m||!/^#\/my(\?|$)/.test(location.hash)||m.querySelector(".now-sec"))return
 const must=out.filter(x=>x.t!=="enrich"),ex=out.find(x=>x.t==="enrich"),{done,left}=nxPlan(must,today,sure)
 if(!left.length&&!sure)return
-const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),maarij:T("مراجعة","Review"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen"),club:T("نادٍ","Club")},at=x=>x.u?"":` data-nxhw="${x.hw}"`,sub=x=>esc([x.s?sName(x.s,en):"",KIND[x.t]].filter(Boolean).join(" · ")),pic=x=>{const k=x.t==="lesson"&&SUBJECT_BY_ID[x.s]
+const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),maarij:T("مراجعة","Review"),mjhw:T("واجب","Homework"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen"),club:T("نادٍ","Club")},at=x=>x.u?"":` data-nxhw="${x.hw}"`,sub=x=>esc([x.s?sName(x.s,en):"",KIND[x.t]].filter(Boolean).join(" · ")),pic=x=>{const k=x.t==="lesson"&&SUBJECT_BY_ID[x.s]
 return`<img ${k?'class="f" ':""}src="${artUrl(`art/${k?"subjects/"+(k==="igcse"?"international":k):NX_PIC[x.t]}.webp`)}" alt="">`}
 const cur=left[0]||(ex?{...ex,h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T(`إن بقي لديك وقت: «${ex.h}».`,`If you have time left: “${ex.h}”.`),t:"done"}:{t:"done",h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T("إن بقي لديك وقت، فاقرأ قصة من المكتبة.","If you have time left, read a story from the library."),u:"#/maktaba",c:T("افتح المكتبة","Open the library")})
 const rest=left.slice(1,Math.max(2,4-Math.min(done.length,2))),D=done.slice(-2),tot=done.length+left.length,s=document.createElement("section")
