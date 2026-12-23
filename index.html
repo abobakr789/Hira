@@ -11043,6 +11043,10 @@ html[data-theme="dark"] :is(.ttw-n, .ttw-top, .ttw-c p) { color: #A9BED2; } html
 
 :root[data-theme="dark"] .ec-art { background: #F4F8FC; border-radius: 12px; }
 
+.ec-home { padding: 14px 0 0; } .ec-home .ec-today { margin-bottom: 0; }
+.ec-dates { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+html.rd.st-home #main > .ec-home { order: 1; }
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -14839,9 +14843,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=182165d32c25";
+    var s=document.createElement("script");s.src="app-more.js?v=8239a987e71a";
     s.onload=function(){
-      if(window.__moreBuild==="182165d32c25")return ok();
+      if(window.__moreBuild==="8239a987e71a")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17455,7 +17459,7 @@ return{A:data||[],prog:await hwProgress(data||[],[me])}})()
 state._hw={k,t:Date.now(),p}
 p.catch(()=>{state._hw=null})
 return p}const hwHref=(a,k)=>k==="armock"&&hwIgPaper(a)?`#/ar-mock/${hwIgPaper(a)}`:k==="igpaper"&&hwIgPaper(a)?`#/igcse-paper/${hwIgPaper(a)}`:k==="mrec"?`#/mushaf?hw=${a.id}`:k==="written"||!a.lessons?"":`#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${a.lessons.code}${k==="work"||k==="group"?"?tab="+k:k==="book"?"?tab=reader":""}`
-const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",enrich:"icons-v13/compass",done:"icons-v17/qandeel"}
+const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",enrich:"icons-v13/compass",club:"icons-v13/speaking",done:"icons-v17/qandeel"}
 async function nxSteps(){const me=state.session.user.id,en=state.myTrack==="non_native"||LANG==="en",T=(a,b)=>en?b:a,My=state._my||{cls:[],today:{}},cls=My.cls,L=[],today=new Set
 const add=(r,t,o)=>L.push({r,t,...o}),sName=(id,e)=>{const s=SUBJECTS[SUBJECT_BY_ID[id]]
 return s?e&&s.en||s.name:""},cBy=Object.fromEntries(cls.map(c=>[c.id,c]))
@@ -17494,7 +17498,7 @@ if(n>0)add(62,"keep",{k:"day",h:T("ثبّت ما أتقنته","Keep what you ma
 for(const c of cls.filter(x=>x.subject_id===4||QUAL_TRACKS.includes(x.track))){const x=await ixKeepMine(c.track,c.subject_id)
 if(!x)continue
 const e=c.subject_id===4,nm=dcName(x.D,{code:x.k})
-add(61,"keep",{k:c.id,h:e?`Keep it fresh: ${nm}`:`ثبّت: ${nm}`,s:c.subject_id,u:dcGo(x.D,{code:x.k}),w:e?`You did well on this ${x.ago} days ago. A short practice keeps it fresh.`:`أحسنت فيه ${nxAgo(x.ago)}. جولة قصيرة تثبّته.`,c:e?"Practise":"ابدأ"})}},async()=>{await enrReady()
+add(61,"keep",{k:c.id,h:e?`Keep it fresh: ${nm}`:`ثبّت: ${nm}`,s:c.subject_id,u:dcGo(x.D,{code:x.k}),w:e?`You did well on this ${x.ago} days ago. A short practice keeps it fresh.`:`أحسنت فيه ${nxAgo(x.ago)}. جولة قصيرة تثبّته.`,c:e?"Practise":"ابدأ"})}},async()=>{(await ecaTodayRows()).filter(c=>c.todo>0).slice(0,2).forEach((c,i)=>add(40-i,"club",{k:c.id,h:(ECA_KINDS[c.kind]||{}).ar===c.title?T(c.title,ECA_KINDS[c.kind].en):c.title,u:"#/eca/"+c.id,w:c.todo===1?T("في ناديك جلسة مفتوحة لم تنجزها بعد.","Your club has an open session you have not finished."):c.todo===2?T("في ناديك جلستان مفتوحتان لم تنجزهما بعد.","Your club has 2 open sessions you have not finished."):T(`في ناديك ${c.todo} ${c.todo<=10?"جلسات":"جلسة"} مفتوحة لم تنجزها بعد.`,`Your club has ${c.todo} open sessions you have not finished.`),c:T("افتح النادي","Open the club")}))},async()=>{await enrReady()
 const g=myGradeNow(),yy=enrYearOf(g),tm=bookTermNow(),u=[...ENRICH,...ENRICH_AR].find(x=>x.y===yy&&x.t===tm)
 if(!u)return
 const{data:w}=await sb.from("enrich_work").select("status, missions").eq("unit_key",u.k).eq("student_id",me).maybeSingle()
@@ -17507,7 +17511,7 @@ const used=new Set,out=L.sort((a,b)=>b.r-a.r).filter(x=>{const k=x.u||"hw"+x.hw
 if(used.has(k))return false
 used.add(k)
 return true})
-return{out,today,en,T,sName,ok:R.slice(0,6).some(x=>x.status==="fulfilled"),sure:R.slice(0,6).every(x=>x.status==="fulfilled")}}function nxPlan(out,today,sure){const me=state.session.user.id,d=new Date(Date.now()+4*36e5).toISOString().slice(0,10),key="hira-day:"+me,id=x=>x.t+":"+x.k
+return{out,today,en,T,sName,ok:R.slice(0,6).some(x=>x.status==="fulfilled"),sure:R.slice(0,7).every(x=>x.status==="fulfilled")}}function nxPlan(out,today,sure){const me=state.session.user.id,d=new Date(Date.now()+4*36e5).toISOString().slice(0,10),key="hira-day:"+me,id=x=>x.t+":"+x.k
 let P=null
 try{P=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}const now=Object.fromEntries(out.map(x=>[id(x),x])),fin=x=>sure&&!now[id(x)]||x.l&&today.has(x.l)
 let I=P&&P.d===d&&Array.isArray(P.i)?P.i.filter(x=>now[id(x)]||sure):[]
@@ -17518,7 +17522,7 @@ return{done,left}}async function nxHome(){const{out,today,en,T,sName,ok,sure}=aw
 if(!ok||!m||!/^#\/my(\?|$)/.test(location.hash)||m.querySelector(".now-sec"))return
 const must=out.filter(x=>x.t!=="enrich"),ex=out.find(x=>x.t==="enrich"),{done,left}=nxPlan(must,today,sure)
 if(!left.length&&!sure)return
-const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen")},at=x=>x.u?"":` data-nxhw="${x.hw}"`,sub=x=>esc([x.s?sName(x.s,en):"",KIND[x.t]].filter(Boolean).join(" · ")),pic=x=>{const k=x.t==="lesson"&&SUBJECT_BY_ID[x.s]
+const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen"),club:T("نادٍ","Club")},at=x=>x.u?"":` data-nxhw="${x.hw}"`,sub=x=>esc([x.s?sName(x.s,en):"",KIND[x.t]].filter(Boolean).join(" · ")),pic=x=>{const k=x.t==="lesson"&&SUBJECT_BY_ID[x.s]
 return`<img ${k?'class="f" ':""}src="${artUrl(`art/${k?"subjects/"+(k==="igcse"?"international":k):NX_PIC[x.t]}.webp`)}" alt="">`}
 const cur=left[0]||(ex?{...ex,h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T(`إن بقي لديك وقت: «${ex.h}».`,`If you have time left: “${ex.h}”.`),t:"done"}:{t:"done",h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T("إن بقي لديك وقت، فاقرأ قصة من المكتبة.","If you have time left, read a story from the library."),u:"#/maktaba",c:T("افتح المكتبة","Open the library")})
 const rest=left.slice(1,Math.max(2,4-Math.min(done.length,2))),D=done.slice(-2),tot=done.length+left.length,s=document.createElement("section")
@@ -21485,7 +21489,7 @@ const RUB_SETS_X={reading:{title:"قائمة تقييم القرائية",src:"�
 ;
 ;;const ECA_KINDS={prayer:{icon:"🕌",ar:"فقه الصلاة العملي",en:"Practical Prayer (Fiqh)",color:"#0F7A55"},tajweed:{icon:"📖",ar:"التجويد",en:"Tajweed",color:"#2E86AB"},seerah:{icon:"🌙",ar:"السيرة النبوية",en:"The Prophet's Life (Seerah)",color:"#C8941A"},nabati:{icon:"🪶",ar:"نادي الشعر النبطي",en:"Nabati Poetry Club",color:"#A0522D"},speech:{icon:"🎤",ar:"نادي الإلقاء والخطابة",en:"Public Speaking Club",color:"#C0392B"},reading:{icon:"📚",ar:"نادي القراءة (تحدي القراءة)",en:"Reading Club",color:"#1E8449"},writing:{icon:"✍️",ar:"نادي الكتابة الإبداعية",en:"Creative Writing Club",color:"#6C3483"},identity:{icon:"🇦🇪",ar:"نادي سفراء الهوية الوطنية",en:"National Identity Ambassadors",color:"#00732F"},arabic:{icon:"ض",ar:"نادي لغتي (الخط والإملاء والنحو)",en:"My Arabic Club",color:"#1F618D"},custom:{icon:"✨",ar:"نادٍ خاص",en:"Custom club",color:"#7B3FA0"}}
 const ECA_SESSIONS={}
-const ECA_URL="art/eca/sessions.json?v=8d5a1f6530"
+const ECA_URL="art/eca/sessions.json?v=f4f603b1bd"
 let _ecaP=null
 ;
 ;
@@ -21497,24 +21501,55 @@ const ECA_ABOUT={prayer:["يتوضأ الطالب ويصلي بخطوات صحي
 const ECA_DAYS=[["الأحد","Sun"],["الاثنين","Mon"],["الثلاثاء","Tue"],["الأربعاء","Wed"],["الخميس","Thu"],["الجمعة","Fri"],["السبت","Sat"]]
 const ECA_ATT=[["present","حاضر","Present"],["late","متأخر","Late"],["absent","غائب","Absent"],["excused","بعذر","Excused"]]
 ;
+const ecaKind=c=>ECA_KINDS[c.kind]||ECA_KINDS.custom
+const ecaIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
+const ecaDate=iso=>{const[y,m,d]=String(iso).split("-").map(Number)
+return new Date(y,m-1,d)}
+const ecaDay=iso=>ecaDate(iso).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long",numberingSystem:"latn"})
+const ecaT=t=>{const[h,m]=String(t).split(":").map(Number)
+return`${h%12||12}:${String(m).padStart(2,"0")}`}
+;
+;
+function ecaWhen(c){const ds=(c.days||[]).slice().sort((a,b)=>a-b).map(d=>CT(ECA_DAYS[d][0],ECA_DAYS[d][1])).join(CT(" و",", "))
+const pm=c.t_from?+c.t_from.split(":")[0]>=12?CT("م","pm"):CT("ص","am"):""
+const tm=c.t_from?`<span class="ec-nw"><bdi dir="${CT("rtl","ltr")}">${ecaT(c.t_from)}${c.t_to?"–"+ecaT(c.t_to):""}</bdi> ${pm}</span>`:""
+return[ds,tm].filter(Boolean).join(" · ")||esc(c.meeting||"")};
+;const ecaNextLbl=iso=>{const t=new Date,m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)
+return iso===ecaIso(t)?CT("اليوم","Today"):iso===ecaIso(m)?CT("غدًا","Tomorrow"):ecaDay(iso)}
+const ecaName=c=>{const k=ecaKind(c)
+return[k.ar,k.en].includes(c.title)?CT(k.ar,k.en):c.title}
 ;
 ;
 ;
 ;
 ;
 ;
+;
+;const ECA_WEEKS=[4,6,8,10,12]
 ;
 ;;
-;;
-;
-;
-;
-;
-;
-;
-;
-;
-;;;;;;const ECA_STEPS=[5,10,20,30]
+let _ecaT=null
+function ecaTodayRows(){const k=state.session.user.id
+if(_ecaT&&_ecaT.k===k&&Date.now()-_ecaT.t<15e3)return _ecaT.p
+const p=sb.rpc("eca_today").then(r=>{if(r.error)throw new Error(r.error.message)
+return r.data||[]})
+_ecaT={k,t:Date.now(),p}
+p.catch(()=>{_ecaT=null})
+return p}const ecaAt=c=>[ecaWhen({...c,days:[]}),esc(c.place||"")].filter(Boolean).join(" · ")
+async function ecaHomeStrip(){let L=[]
+try{L=(await ecaTodayRows()).filter(c=>c.day)}catch(e){return}const m=document.getElementById("main")
+if(!L.length||!m||!/^#\/(my|teacher)(\?|$)/.test(location.hash)||m.querySelector(".ec-home"))return
+const par=isParent(),stf=isStaff(),en=LANG==="en"||!par&&state.myTrack==="non_native",T=(a,b)=>en?b:a,lg=LANG
+const s=document.createElement("section")
+s.className="ec-home"
+if(en){s.dir="ltr"
+s.lang="en"}const row=c=>`<li><span><b>${esc(ecaName(c))}${par?` <small>${esc(String(c.name||"").split(" ")[0])}</small>`:""}</b> <small>${[ecaNextLbl(c.day),ecaAt(c)].filter(Boolean).join(" · ")}</small></span><a class="btn btn-primary btn-small" href="#/eca/${c.id}${par?"?kid="+c.s:stf&&!c.saved?"?tab=attendance":""}">${stf&&!c.saved?CT("سجّل الحضور","Take attendance"):CT("افتح النادي","Open the club")}</a></li>`
+if(en)LANG="en"
+let rows=""
+try{rows=L.slice(0,4).map(row).join("")}finally{LANG=lg}s.innerHTML=`<div class="wrap"><div class="ec-today"><h2>${stf?T("ناديك اليوم","Your club today"):par?T("لقاءات أندية الأبناء","Your children's club meetings"):T("لقاء ناديك","Your club meeting")}</h2><ul>${rows}</ul></div></div>`
+const a=!stf&&m.querySelector(".now-sec")||m.querySelector(".page-head")
+if(a)a.after(s)
+else m.prepend(s)};;;;;const ECA_STEPS=[5,10,20,30]
 ;;;
 ;;;;;const ECA_PLAN={prayer:{mat:["سجادة صلاة","بطاقات خطوات مصوّرة","ساعة أو تقويم مواقيت"],sup:"اعرض الخطوات بالصور وطبّق مع الطالب خطوة بخطوة.",ch:"يعلّم الطالب المتقن زميلًا ويصحّح له.",home:"يطبّق ما تعلمه في صلاة البيت ويخبر أسرته."},tajweed:{mat:["مصاحف","تسجيلات قارئ متقن","بطاقات أحكام ملوّنة"],sup:"الاستماع ثم الترديد خلف القارئ آية آية.",ch:"يستخرج الطالب أمثلة جديدة للحكم من سورة يختارها.",home:"يسمّع سورة قصيرة لأسرته مطبّقًا الحكم."},seerah:{mat:["خريطة الجزيرة العربية","خط زمني","بطاقات شخصيات"],sup:"قصة مصوّرة قصيرة مع أسئلة نعم/لا.",ch:"يقارن الطالب بين موقفين من السيرة ويستخرج قاعدة.",home:"يروي القصة لأسرته ويسألهم عن الدرس المستفاد."},nabati:{mat:["كتيّب «قصائدي النبطية»","تسجيل القصيدة ملحّنة","مكبّر صوت أو جهاز تسجيل"],sup:"تقسيم البيت إلى شطرين وحفظهما بالتكرار مع اللحن.",ch:"يؤلّف الطالب بيتًا على وزن القصيدة وقافيتها.",home:"يلقي القصيدة على جده أو جدته ويسألهم عن قصيدة يحفظونها."},speech:{mat:["مؤقت","بطاقات مواضيع","بطاقة تقييم المعايير الأربعة","كاميرا الجوال للتسجيل"],sup:"بطاقة رؤوس أقلام وجمل افتتاحية جاهزة.",ch:"إلقاء مرتجل في موضوع مفاجئ مع تقييم الأقران.",home:"يتدرّب أمام المرآة أو يسجّل نفسه ويقيّم أداءه."},reading:{mat:["كتب متنوعة من المكتبة","جواز القراءة","بطاقات أدوار نادي الكتاب"],sup:"كتب مصوّرة قصيرة وقراءة ثنائية مع زميل.",ch:"مراجعة نقدية مكتوبة ومقارنة بين كتابين.",home:"20 دقيقة قراءة يوميًّا وتلخيص في الجواز."},writing:{mat:["دفتر الكاتب","قائمة تدقيق لغوي","نماذج نصوص جيدة"],sup:"إطار كتابة بجمل مساعدة (في البداية… ثم… وأخيرًا…).",ch:"تنويع الأسلوب: حوار، وصورة بيانية، ونهاية مفتوحة.",home:"يكتب فقرة يومية في دفتر خواطر."},identity:{mat:["صور الرموز الوطنية","خريطة الإمارات","أدوات المجلس (دلة وفناجين)","مقابلة مسجلة مع كبير سن"],sup:"بطاقات صور مع كلمات مفتاحية.",ch:"مشروع بحث قصير ومقابلة مع أحد كبار السن.",home:"يسأل أسرته عن عادة إماراتية قديمة ويوثّقها."},arabic:{mat:["أقلام خط (نسخ ورقعة)","كراسة تدريب","بطاقات كلمات وجمل"],sup:"نماذج منقّطة للمتابعة، وأمثلة محلولة.",ch:"تصحيح فقرة فيها أخطاء متعمّدة وشرح القاعدة.",home:"يكتب خمس جمل صحيحة عن يومه بخط جميل."},custom:{mat:["حسب موضوع الجلسة"],sup:"تبسيط المهمة وتقسيمها.",ch:"مهمة إثرائية مفتوحة.",home:"تطبيق عملي في البيت."}}
 ;
@@ -23007,7 +23042,8 @@ plMyCard().catch(()=>{})
 if(isStudent()){wsqShortcut(false)
 hpShortcut().catch(()=>{})}liveJourneyCard().catch(()=>{})
 setTimeout(()=>{try{installCard()}catch(e){}},1800)
-return injectNow()}if(p0==="ar-levels")return pageArLevels(params)
+await injectNow()
+return ecaHomeStrip()}if(p0==="ar-levels")return pageArLevels(params)
 if(p0==="ar-place")return pageArPlace()
 if(p0==="manage")return pageManage(params)
 if(p0==="buddy-log")return pageBuddyLog(params)
@@ -23237,7 +23273,8 @@ if(p0==="buddy-report"){const S=await loadSalem()
 await S.report(params,{sb,cfg,esc,h,loading,state})
 return}if(p0==="teacher"){await pageTeacher(params)
 if(isStaff())wsqShortcut(true)
-return injectNow()}{const E=LANG==="en"
+await injectNow()
+return ecaHomeStrip()}{const E=LANG==="en"
 h(`<section class="section"><div class="wrap"><div class="empty nf"><strong>${E?"We couldn't find this page":"لم نجد هذه الصفحة"}</strong>${E?"Perhaps the link is old, or a letter slipped while typing it. These will take you back:":"ربما الرابط قديم، أو سقط منه حرف أثناء كتابته. هذه الطرق تعيدك:"}<p class="nf-go"><a class="btn btn-primary btn-small" href="#/grades">${E?"Grades":"الصفوف"}</a> <a class="btn btn-ghost btn-small" href="${homeHash()}">${E?"Home":"الرئيسية"}</a></p></div></div></section>`)}}catch(e){if(e&&e.staleNav||navPath()!==state.navPath)return
 console.error(e)
 {const E=LANG==="en"
