@@ -1,4 +1,4 @@
-const VERSION="hira-v1080"
+const VERSION="hira-v1081"
 const DECKS="hira-decks"
 const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
