@@ -10037,6 +10037,24 @@ html:not([data-theme="dark"]) .empty:not(.locked-box):not(.rel-lock) { backgroun
 html.v2 .site-header .nav-more-btn:hover { background: #0D4C8C !important; }
 html:not([data-theme="dark"]):not([data-subj]) .hx-cta p { color: #EAF3FC; }
 
+
+html.v2.v2-subj[data-subj] .page-head.ph-deco.v2-ban { --sj-ink: #041B30; background: linear-gradient(90deg, #60C9FD 0%, #58C7FD 3%, #4AC1FD 6%, #39BAFD 10%, #29B2FC 16%, #21B0FC 25%, #17ABFB 50%, #10A7F9 75%, #0BA8F9 100%); color: #041B30; overflow: hidden; }
+html.v2.v2-subj .page-head.v2-ban::after { display: none !important; }
+html.v2 .v2-ban .v2-ban-img { margin-top: 44px; line-height: 0; }
+html.v2 .v2-ban .v2-ban-img img { width: 100%; height: auto; max-height: 540px; object-fit: cover; object-position: 50% 38%; display: block; -webkit-mask-image: linear-gradient(transparent, #000 7%); mask-image: linear-gradient(transparent, #000 7%); }
+html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap { position: absolute; inset: 0; margin-inline: auto; display: grid; grid-template-columns: 1fr; grid-template-rows: 44px minmax(0, 1fr); gap: 0; padding: 0 !important; }
+html.v2 .v2-ban .v2-crumbs { margin: 0; align-self: end; }
+html.v2 .v2-ban .pg-back { background: #fff !important; color: #041B30 !important; border-color: transparent !important; }
+html.v2 .v2-ban .v2-hero-txt { direction: ltr; text-align: right; align-self: center; padding-top: 1.8vw; }
+html.v2 .v2-ban .v2-hero-txt h1 { margin: 0; white-space: nowrap; font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1.3; }
+html.v2 .v2-ban-more { margin-top: 16px; }
+html.v2 .v2-ban-more:empty { display: none; }
+@media (max-width: 860px) {
+  html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap { position: relative; inset: auto; grid-template-rows: auto; gap: 8px; padding: 14px 0 6px !important; }
+  html.v2 .v2-ban .v2-hero-txt { direction: inherit; text-align: center; padding-top: 0; }
+  html.v2 .v2-ban .v2-ban-img { margin-top: 0; }
+}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -20939,7 +20957,8 @@ if(!units||!units.length)return null
 const by={native:new Set,non_native:new Set}
 units.forEach(u=>by[u.track]&&by[u.track].add(u.year_group))
 const g=t=>[...by[t]].sort((a,b)=>a-b)
-return factsCache[key]={native:g("native"),nn:g("non_native"),lessons:count||0}}async function subjectPage(){const ph=main.querySelector(".page-head.ph-deco")
+return factsCache[key]={native:g("native"),nn:g("non_native"),lessons:count||0}}const BANNERS={islamic:"art/banner/subject-islamic"}
+async function subjectPage(){const ph=main.querySelector(".page-head.ph-deco")
 if(!ph||ph.dataset.v2)return
 const w=ph.querySelector(".wrap")
 const h1=w&&w.querySelector("h1")
@@ -20969,7 +20988,17 @@ a2.href="#/section/"+sk
 a2.textContent=en?SECTIONS[sk].en:SECTIONS[sk].ar
 cr.append(" / ",a2)}}w.innerHTML=""
 if(cr){cr.classList.add("v2-crumbs")
-w.appendChild(cr)}w.append(txt,art)
+w.appendChild(cr)}let more=txt
+if(BANNERS[key]){const b=BANNERS[key],ban=document.createElement("div")
+ban.className="v2-ban-img"
+ban.setAttribute("aria-hidden","true")
+ban.innerHTML=`<img src="${b}.webp" srcset="${b}-s.webp 1086w, ${b}.webp 2172w" sizes="100vw" width="2172" height="724" alt="" loading="eager" fetchpriority="high">`
+ph.classList.add("v2-ban")
+w.append(txt)
+ph.append(ban)
+more=document.createElement("div")
+more.className="wrap v2-ban-more"
+ph.after(more)}else w.append(txt,art)
 main.querySelectorAll("#ladder .grade-tile").forEach(t=>{const m=/year\/(\d+)/.exec(t.getAttribute("href")||"")
 if(!m||t.querySelector(".v2-num"))return
 const n=document.createElement("span")
@@ -20980,7 +21009,7 @@ t.prepend(n)})
 const ladderSec=main.querySelector("#ladder")&&main.querySelector("#ladder").closest("section")
 const quals=[...main.querySelectorAll("section.section")].filter(s=>s.querySelector(".ig-promo, .qual-cards, [href^='#/igcse'], [href*='gcse'], [href*='alevel']")&&!s.contains(main.querySelector("#ladder"))&&!s.querySelector(".gs-box"))
 if(quals.length)quals.forEach(s=>s.remove())
-resumeCard(txt,key)
+resumeCard(more,key)
 {const gs=main.querySelector(".gs-sec"),q2=main.querySelector(".v2-quals")
 const after=q2||ladderSec
 if(gs&&after&&after.parentNode)after.after(gs)}trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
