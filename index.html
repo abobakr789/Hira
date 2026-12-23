@@ -7285,6 +7285,12 @@ dialog.prz-dlg{width:min(720px,calc(100vw - 24px));max-width:none;box-sizing:bor
 @media (max-width:640px){.prz-top{grid-template-columns:auto 1fr;gap:10px}.prz-lamp{width:72px;height:90px}.prz-tools{grid-column:1/-1;flex-direction:row}.prz-grid{grid-template-columns:repeat(3,1fr);gap:8px}.prz-kid{min-height:112px;padding:10px 4px}.prz-kid .uav{width:58px;height:58px}.prz-kid b{font-size:1rem}.prz-sk{grid-template-columns:repeat(2,1fr)}.prz-cnt{columns:1}}
 @media (prefers-reduced-motion:reduce){.prz-kid.lit,#prLamp.full svg{animation:none}.prz-kid.lit{border-color:#F2A93B}.prz-bar i,.prz-glow{transition:none}}
 
+.rec-voice{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#EAF3EF;border-radius:16px;padding:14px 18px;margin:12px 0;text-align:start}.rec-voice>div{flex:1 1 260px}.rec-voice p{margin:4px 0 0}.rec-or{margin:14px 0 0}
+.rvm{background:#F4F8F6;border-radius:14px;padding:10px 14px;margin:10px 0}.rvm-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rvm-l button{font:inherit;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid #96C6B0;background:#fff;color:inherit;cursor:pointer}.rvm-l button[aria-pressed=true]{outline:2px solid #0F7A55;outline-offset:1px}.rvm-l .y{background:#FFE9BF;border-color:#D79A1E}.rvm-l .n{opacity:.6}
+.rvm-d{margin-top:10px}.rvm-t{min-height:3.4em}.rvm-ay{font-size:28px;line-height:1.9;color:#111}.rvm-w{background:#FFE9BF;border-radius:.2em}.rvm-d p{margin:2px 0 8px}.rvm-b{display:flex;flex-wrap:wrap;gap:8px}.rvm-ok{margin:6px 0}
+.mf-les a{color:inherit;text-decoration:underline}
+
 
 .prs{padding:18px 0 70px}.prs h1{margin:0 0 6px;font-size:clamp(1.5rem,3.2vw,2.1rem)}.prs h2{font-size:1.2rem;margin:0 0 10px}.prs-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}.prs-in{display:grid;grid-template-columns:minmax(250px,1fr) 2fr;gap:24px;align-items:start}.prs-sth{display:flex;justify-content:space-between;align-items:baseline}.prs-st #psList{max-height:560px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
 .prs-s{display:flex;align-items:center;gap:12px;padding:9px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}.prs-s+.prs-s{border-top:1px solid var(--line)}.prs-s:has(:checked){background:var(--hira-soft)}.prs-s input{width:20px;height:20px;flex:none}.prs-s span{flex:1}.prs-s em{font-style:normal;font-weight:700}.prs-s img{width:26px;height:26px;object-fit:contain}.prs-none{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);background:#FFF6E0;color:#4A3500}
@@ -13468,9 +13474,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=eefb1ba33e42";
+    var s=document.createElement("script");s.src="app-more.js?v=17f8c21ffd3d";
     s.onload=function(){
-      if(window.__moreBuild==="eefb1ba33e42")return ok();
+      if(window.__moreBuild==="17f8c21ffd3d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16073,7 +16079,11 @@ try{await kgvChallenge(l,u,vidId,qs)}catch(e){toast((file?"رُفع الفيدي
 if(file)return pageLesson(code)
 return fail("تعذّر حفظ الأسئلة: "+e.message)}}toast("تم الحفظ. افتح تبويب «الفيديو» لتراه.")
 pageLesson(code)})
-;;;;;let LB_MAP=null
+;;;;;
+const RM_AU={}
+let rmAc=null,rmSrc=null
+;;
+;;;let LB_MAP=null
 ;;;;const homeHash=()=>isSuper()?"#/admin":isStaff()?"#/teacher":isStudent()||isParent()?"#/my":"#/"
 ;const TURNSTILE_SITEKEY=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"1x00000000000000000000AA":"0x4AAAAAAGbYIuekdwXTOcKG"
 let tsLoad=null,tsWidget=null,tsBox=null
@@ -18806,7 +18816,19 @@ let last=0
 L.forEach((x,i)=>{if(i&&isAy(x))last=i})
 const tail=L.slice(last+1).filter((x,k)=>!(k===0&&!/[\u0600-\u06FF]/.test(x)))
 const after=tail.length?`<div class="mus-after bk-read" dir="rtl">${tail.map(x=>`<p dir="auto">${hx(x)}</p>`).join("")}</div>`:""
-return`<div class="mus" data-no-tilawa data-mus="${a}-${z}" data-mus-q="${hx(JSON.stringify(ay.slice(0,4).map(x=>x[1])))}"${o.tr?` data-mus-tr="${hx(o.tr)}"`:""}${o.en?' data-mus-en="1"':""}${o.compact?' data-mus-c="1"':""}>${fallback||""}</div>`+after}function musMount(el){el.setAttribute("data-mus-on","1")
+return`<div class="mus" data-no-tilawa data-mus="${a}-${z}" data-mus-q="${hx(JSON.stringify(ay.slice(0,4).map(x=>x[1])))}"${o.tr?` data-mus-tr="${hx(o.tr)}"`:""}${o.en?' data-mus-en="1"':""}${o.compact?' data-mus-c="1"':""}>${fallback||""}</div>`+after}function refOf(body){const h=musHtml(body,"")
+if(!h)return Promise.resolve(null)
+const x=document.createElement("div")
+x.innerHTML=h
+const el=x.querySelector(".mus"),[a1,a2]=el.dataset.mus.split("-").map(Number),q=JSON.parse(el.dataset.musQ||"[]")
+return ready().then(()=>{for(let k=0;k<q.length;k++){const r=find(q[k],{s:new Set,n:a1+k,prev:null})
+if(r&&r[0]===r[1]&&IX.keys[r[0]][1]===a1+k){const s=IX.keys[r[0]][0]
+return TM.st[s-1]&&TM.st[s-1].length>=a2?{s,a1,a2}:null}}return null}).catch(()=>null)}function ayahHl(s,a,w,n){return qAyahs(document,s,a,a,false).then(({ay})=>{let k=0
+const all=ay[a].length
+const from=Math.max(0,w-9),to=Math.min(all,w+n+8)
+return`<span class="rvm-ay" dir="rtl">${from?"… ":""}${ay[a].map(([i,g,p])=>{k++
+if(k<=from||k>to)return""
+return`<span style="font-family:'qcf-p${p}'"${i>=w&&i<w+n?' class="rvm-w"':""}>${hx(g)}</span>`}).join(" ")}${to<all?" …":""}</span>`})}function musMount(el){el.setAttribute("data-mus-on","1")
 const[la,lz]=el.dataset.mus.split("-").map(Number)
 let q=[]
 try{q=JSON.parse(el.dataset.musQ||"[]")}catch(e){}ready().then(()=>{let s=+el.dataset.musS||0
@@ -18951,7 +18973,12 @@ if(root._mf.page)mfMarkMem(root)}).catch(()=>{})
 const H=o.hw&&o.hw.mushaf
 if(H&&L.ap[H.s1-1]&&L.ap[H.s2-1]){const lst=rngList(H.s1,H.a1,H.s2,H.a2)
 if(lst.length){root._mf.rng={s1:H.s1,a1:H.a1,s2:H.s2,a2:H.a2,list:lst}
-root._mf.p=L.ap[H.s1-1][H.a1-1]}}root.innerHTML=`<div class="mf-view"></div><div class="mf-bh"></div><p class="mf-tip">${tx("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب","Tap an ayah for its meaning & audio · swipe to turn")}</p>`
+root._mf.p=L.ap[H.s1-1][H.a1-1]}}const vm=String(o.v||"").match(/^(\d{1,3}):(\d{1,3})-(\d{1,3})$/),va=vm&&L.ap[+vm[1]-1]
+if(va&&va[+vm[2]-1]&&va[+vm[3]-1]&&+vm[2]<=+vm[3]&&o.rec&&!o.rec.other){const s1=+vm[1],a1=+vm[2],a2=+vm[3]
+root._mf.rng={s1,a1,s2:s1,a2,list:rngList(s1,a1,s1,a2)}
+root._mf.p=va[a1-1]
+root._mf.v={s:"idle",g:{}}
+root._mf.les=o.les||null}root.innerHTML=`<div class="mf-view"></div><div class="mf-bh"></div><p class="mf-tip">${tx("اضغط على آية لتفسيرها وسماعها · اسحب للتقليب","Tap an ayah for its meaning & audio · swipe to turn")}</p>`
 mfDraw(root,false)
 if(!root._mfKeys){root._mfKeys=1
 d.addEventListener("keydown",e=>{if(!root.isConnected||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target&&e.target.tagName||""))return
@@ -19014,7 +19041,7 @@ for(let k=0;k<114;k++)if(L.sp[k]<=p)s=k+1
 return s})()
 const R=st.rng,HD=[T("🙈 تسميع","🙈 Recite"),T("🙈 تسميع: أوائل الأسطر","🙈 Recite: line starts"),T("🙈 تسميع: الصفحة مخفية","🙈 Recite: page hidden")]
 const view=root.querySelector(".mf-view")
-view.innerHTML=`<div class="mf-nav" dir="${st.en?"ltr":"rtl"}">\n            <label><span class="mf-lt">${T("السورة","Surah")}</span> <select class="mf-s">${opt(114,curS,k=>N(k)+". "+hx(nameOf(k)))}</select></label>\n            <label><span class="mf-lt">${T("الجزء","Juz")}</span> <select class="mf-j">${opt(30,L.juz[p-1],N)}</select></label>\n            <label><span class="mf-lt">${T("الصفحة","Page")}</span> <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>\n            ${st.rec&&!st.rec.other?`<button type="button" class="mus-b mf-vcb${st.v?" sel":""}" title="${T("الصفحة مخفية، وتظهر كلماتها مع صوتك","The page is hidden and its words appear as you recite")}">🎙️ ${T("سمّع بصوتك","Recite aloud")}</button>`:""}\n            <button type="button" class="mus-b mf-tlb" aria-expanded="false">🧰 ${T("أدوات","Tools")} ▾</button><span class="mf-tl">\n            <button type="button" class="mus-b mf-auto${st.auto?" sel":""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية","When the page ends, the recitation moves on to the next page")}">${st.auto?"✓ ":""}${T("تابع للصفحة التالية","Continue to next page")}</button>\n            <button type="button" class="mus-b mf-rgb${R?" sel":""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله","Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ","Passage")}</button>\n            <button type="button" class="mus-b mf-hdb${st.hide?" sel":""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه","Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide||0]}</button>\n            <button type="button" class="mus-b mf-tjb${st.tj?" sel":""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها","Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد","Tajweed colours")}</button>\n            ${st.memo?`<button type="button" class="mus-b mf-mmb" title="${T("سجّل المقطع (أو آيات الصفحة) في «مسار حفظي»: يعود إليك للمراجعة في موعده","Log the passage (or this page) in My memorisation path, with spaced reviews")}">✓ ${T("حفظته","Memorised")}</button>`:""}\n            ${st.hwNew?`<button type="button" class="mus-b mf-hwb" title="${T("أرسل المقطع المختار (أو آيات هذه الصفحة) واجبَ حفظ وتسميع لفصولك","Send the chosen passage (or this page) as memorisation homework")}">📤 ${T("واجب","Homework")}</button>`:""}</span>\n          </div>\n          ${st.hw?`<div class="mf-hwc" dir="${st.en?"ltr":"rtl"}">📝 ${T("واجب: ","Homework: ")}<b>${hx(st.hw.title_ar)}</b>${st.hw.due_at?` · ${T("آخر موعد ","due ")}${hx(new Date(st.hw.due_at).toLocaleDateString(st.en?"en-GB":"ar-AE",{day:"numeric",month:"short"}))}`:""}${st.hw.instructions_ar?`<div class="muted">${hx(hwInstr(st.hw.instructions_ar))}</div>`:""}<span class="mf-rec mf-rec-hw"></span></div>`:""}\n          ${R?`<div class="mf-chip" dir="${st.en?"ltr":"rtl"}">🔁 ${T("المقطع: ","Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية","ayat")}\n            <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع","Clear the passage")}">✕</button></div>`:""}\n          <div class="mf-rgp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          <div class="mf-rgp mf-mmp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          ${st.hide?`<div class="mf-hdp" dir="${st.en?"ltr":"rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي","Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة","Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد","Hide again")}</button>${st.rec&&!st.hw?`<span class="mf-rec"></span>`:""}</div>`:""}\n          ${st.tj?`<div class="mf-leg" dir="${st.en?"ltr":"rtl"}">${TJL.map(g=>`<span><i style="background:${g[0]}"></i>${st.en?g[2]:g[1]}</span>`).join("")}</div>`:""}\n          <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية","Next page")}" ${p>=604?"disabled":""}>‹</button>\n          <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide?" mf-hid"+(st.hide===1?" mf-hint":""):""}">${html}</div></div>\n          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة","Previous page")}" ${p<=1?"disabled":""}>›</button></div>`
+view.innerHTML=`<div class="mf-nav" dir="${st.en?"ltr":"rtl"}">\n            <label><span class="mf-lt">${T("السورة","Surah")}</span> <select class="mf-s">${opt(114,curS,k=>N(k)+". "+hx(nameOf(k)))}</select></label>\n            <label><span class="mf-lt">${T("الجزء","Juz")}</span> <select class="mf-j">${opt(30,L.juz[p-1],N)}</select></label>\n            <label><span class="mf-lt">${T("الصفحة","Page")}</span> <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>\n            ${st.rec&&!st.rec.other?`<button type="button" class="mus-b mf-vcb${st.v?" sel":""}" title="${T("الصفحة مخفية، وتظهر كلماتها مع صوتك","The page is hidden and its words appear as you recite")}">🎙️ ${T("سمّع بصوتك","Recite aloud")}</button>`:""}\n            <button type="button" class="mus-b mf-tlb" aria-expanded="false">🧰 ${T("أدوات","Tools")} ▾</button><span class="mf-tl">\n            <button type="button" class="mus-b mf-auto${st.auto?" sel":""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية","When the page ends, the recitation moves on to the next page")}">${st.auto?"✓ ":""}${T("تابع للصفحة التالية","Continue to next page")}</button>\n            <button type="button" class="mus-b mf-rgb${R?" sel":""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله","Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ","Passage")}</button>\n            <button type="button" class="mus-b mf-hdb${st.hide?" sel":""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه","Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide||0]}</button>\n            <button type="button" class="mus-b mf-tjb${st.tj?" sel":""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها","Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد","Tajweed colours")}</button>\n            ${st.memo?`<button type="button" class="mus-b mf-mmb" title="${T("سجّل المقطع (أو آيات الصفحة) في «مسار حفظي»: يعود إليك للمراجعة في موعده","Log the passage (or this page) in My memorisation path, with spaced reviews")}">✓ ${T("حفظته","Memorised")}</button>`:""}\n            ${st.hwNew?`<button type="button" class="mus-b mf-hwb" title="${T("أرسل المقطع المختار (أو آيات هذه الصفحة) واجبَ حفظ وتسميع لفصولك","Send the chosen passage (or this page) as memorisation homework")}">📤 ${T("واجب","Homework")}</button>`:""}</span>\n          </div>\n          ${st.les?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تسميع درس: ","Lesson recitation: ")}<b>${hx(st.les.title)}</b> <a href="#/lesson/${hx(st.les.code)}">${T("ارجع إلى الدرس","Back to the lesson")}</a></div>`:""}\n          ${st.hw?`<div class="mf-hwc" dir="${st.en?"ltr":"rtl"}">📝 ${T("واجب: ","Homework: ")}<b>${hx(st.hw.title_ar)}</b>${st.hw.due_at?` · ${T("آخر موعد ","due ")}${hx(new Date(st.hw.due_at).toLocaleDateString(st.en?"en-GB":"ar-AE",{day:"numeric",month:"short"}))}`:""}${st.hw.instructions_ar?`<div class="muted">${hx(hwInstr(st.hw.instructions_ar))}</div>`:""}<span class="mf-rec mf-rec-hw"></span></div>`:""}\n          ${R?`<div class="mf-chip" dir="${st.en?"ltr":"rtl"}">🔁 ${T("المقطع: ","Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية","ayat")}\n            <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع","Clear the passage")}">✕</button></div>`:""}\n          <div class="mf-rgp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          <div class="mf-rgp mf-mmp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          ${st.hide?`<div class="mf-hdp" dir="${st.en?"ltr":"rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي","Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة","Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد","Hide again")}</button>${st.rec&&!st.hw?`<span class="mf-rec"></span>`:""}</div>`:""}\n          ${st.tj?`<div class="mf-leg" dir="${st.en?"ltr":"rtl"}">${TJL.map(g=>`<span><i style="background:${g[0]}"></i>${st.en?g[2]:g[1]}</span>`).join("")}</div>`:""}\n          <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية","Next page")}" ${p>=604?"disabled":""}>‹</button>\n          <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide?" mf-hid"+(st.hide===1?" mf-hint":""):""}">${html}</div></div>\n          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة","Previous page")}" ${p<=1?"disabled":""}>›</button></div>`
 const page=view.querySelector(".mf-page")
 const blist=R?R.list:list,at={}
 blist.forEach((k,i)=>at[kOf(k)]=i)
@@ -19298,14 +19325,11 @@ const x=vAu=new Audio(urlOf(s))
 x.onloadedmetadata=()=>{x.currentTime=t0}
 x.ontimeupdate=()=>{if(x.currentTime>=t1-.05)x.pause()}
 try{await x.play()}catch(e){}}function vRef(root){const st=root._mf,G=st.v.segs,nm=s=>TM.names[s-1][st.en?1:0],a=G[0],z=G[G.length-1]
-return a===z?`${nm(a.s)} ${a.a1}–${a.a2}`:`${nm(a.s)} ${a.a1} – ${nm(z.s)} ${z.a2}`}async function vSend(root,L){const st=root._mf,v=st.v,T=(ar,en)=>st.en?en:ar,pl=[...new Set(L.map(b=>{const[s,a]=v.F.words[b.i].split(":")
-return`${TM.names[s-1][st.en?1:0]} ${a}`}))]
-let t=st.hw?T("واجب: ","Homework: ")+st.hw.title_ar.replace(/^📗\s*/,""):T("تسميع من المصحف: ","Mushaf recitation: ")+vRef(root)
-const more=v.res.hint?T(` · كشف ${v.res.hint} كلمة`,` · revealed ${v.res.hint}`):""
-t=t.slice(0,130)+more
-if(pl.length){let x=T(" · للمراجعة (اقتراح آلي): "," · to check (automatic): "),n=0
-for(const p of pl){if((t+x+p).length>190)break
-x+=(n++?"، ":"")+p}t+=x}return st.rec.send(v.res.blob,Math.round(v.res.sec),t.slice(0,200),st.hw?st.hw.id:null).catch(()=>false)}async function vStart(root){const st=root._mf,T=(ar,en)=>st.en?en:ar
+return a===z?`${nm(a.s)} ${a.a1}–${a.a2}`:`${nm(a.s)} ${a.a1} – ${nm(z.s)} ${z.a2}`}async function vSend(root,L){const st=root._mf,v=st.v,T=(ar,en)=>st.en?en:ar,F=v.F
+const marks=L.slice(0,60).map(b=>Object.assign({k:F.words[b.i],n:b.n,c:b.c,t:Math.round(b.t/100)/10},b.soft?{s:1}:{}))
+let t=st.hw?T("واجب: ","Homework: ")+st.hw.title_ar.replace(/^📗\s*/,""):st.les?T("تسميع: ","Recitation: ")+st.les.title+" · "+vRef(root):T("تسميع من المصحف: ","Mushaf recitation: ")+vRef(root)
+t=t.slice(0,150)+(v.res.hint?T(` · كشف ${v.res.hint} كلمة`,` · revealed ${v.res.hint}`):"")
+return st.rec.send(v.res.blob,Math.round(v.res.sec),t.slice(0,200),st.hw?st.hw.id:null,marks,st.les?st.les.id:null).catch(()=>false)}async function vStart(root){const st=root._mf,T=(ar,en)=>st.en?en:ar
 let mic=null,v=st.v
 if(!v||v.s==="load"||v.s==="run")return
 if(E.on)stop()
@@ -19520,7 +19544,7 @@ window.addEventListener("hashchange",()=>stop())
 if(hasC())loadSaved().then(()=>BARS.forEach(paint))
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>hook(document))
 else hook(document)
-return{strip,bar,start,stop,ready,musHtml,mushaf,prefs,find:t=>IX?find(t,{s:new Set,n:0,prev:null}):null,keys:()=>IX&&IX.keys,skel}})()
+return{strip,bar,start,stop,ready,musHtml,refOf,ayahHl,VC,mushaf,prefs,find:t=>IX?find(t,{s:new Set,n:0,prev:null}):null,keys:()=>IX&&IX.keys,skel}})()
 ;const LX_DEFAULT=true
 function lxOn(){try{const v=localStorage.getItem("hira-lx")
 if(v==="0")return false

@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="eefb1ba33e42"
+window.__moreBuild="17f8c21ffd3d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -5333,7 +5333,8 @@ hzRecordings(document.getElementById("hzRecs"),sid,own)}async function hzRecordi
 const{data,error}=await sb.from("recitations").select("id, title, status, teacher_note, teacher_audio_path, audio_path, created_at, reviewed_by, lessons(code)").eq("student_id",sid).order("created_at",{ascending:false}).limit(20)
 if(error||!(data||[]).length)return
 const ST={submitted:["بانتظار تقييم المعلم","developing"],mastered:["أتقن ✓","mastered"],redo:["يحتاج إلى إعادة التسميع","needs_support"]}
-box.innerHTML=`<h3 class="hz-term">🎙️ ${own?"تسجيلات حفظي":"تسجيلات الحفظ"}</h3><div class="hz-recs">${data.map(r=>`<div class="m-item ${ST[r.status][1]}">\n        <div class="m-head"><strong>${esc(String(r.title||"").replace(/^(تسميع|Recitation):\s*/,""))}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleDateString("ar-AE")}</span></span></div>\n        ${r.teacher_note?`<p class="t-note">${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}\n        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" class="btn btn-ghost btn-small" data-hzp="${esc(r.audio_path)}">▶ ${own?"تسجيلي":"تسجيل الطالب"}</button>\n          ${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-hzp="${esc(r.teacher_audio_path)}">🎧 ملاحظة المعلم الصوتية</button>`:""}\n          ${r.lessons&&r.lessons.code?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(r.lessons.code)}">الدرس ←</a>`:""}</div></div>`).join("")}</div>`
+box.innerHTML=`<h3 class="hz-term">🎙️ ${own?"تسجيلات حفظي":"تسجيلات الحفظ"}</h3><div class="hz-recs">${data.map(r=>`<div class="m-item ${ST[r.status][1]}">\n        <div class="m-head"><strong>${esc(String(r.title||"").replace(/^(تسميع|Recitation):\s*/,""))}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleDateString("ar-AE")}</span></span></div>\n        ${r.teacher_note?`<p class="t-note">${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}<div data-rmk="${r.id}"></div>\n        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button type="button" class="btn btn-ghost btn-small" data-hzp="${esc(r.audio_path)}">▶ ${own?"تسجيلي":"تسجيل الطالب"}</button>\n          ${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-hzp="${esc(r.teacher_audio_path)}">🎧 ملاحظة المعلم الصوتية</button>`:""}\n          ${r.lessons&&r.lessons.code?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(r.lessons.code)}">الدرس ←</a>`:""}</div></div>`).join("")}</div>`
+recMarks(data.filter(r=>r.status!=="submitted").map(r=>r.id)).then(M=>box.querySelectorAll("[data-rmk]").forEach(x=>{x.innerHTML=rmDone(M[x.dataset.rmk],false)}))
 box.querySelectorAll("[data-hzp]").forEach(b=>b.onclick=async()=>{b.disabled=true
 const au=await recAudioEl(b.dataset.hzp)
 if(au)b.replaceWith(au)
@@ -8957,7 +8958,7 @@ const first=(t,n)=>{const w=t.split(/\s+/)
 return w.slice(0,n).join(" ")+(w.length>n?" …":"")}
 const qf=hq?' style="font-size:1.12em"':""
 return`<div class="rec-cue" style="background:#F9FCFB;border:1px solid #96C6B0;border-radius:14px;padding:10px 14px;margin:10px 0">\n        <div><span class="muted">${nn?"What to recite:":"ماذا تسمّع:"}</span> <b>${esc(ref)}</b></div>\n        <div style="margin-top:4px"><span class="muted">${nn?"Start with:":"ابدأ بـ:"}</span> <span dir="rtl"${qf}>${esc(first(units[0],2))}</span></div>\n        ${units.length>1?`<details style="margin-top:6px"><summary style="cursor:pointer">💡 ${nn?"Remind me (first words only)":"ذكّرني (أوائل الكلمات فقط)"}</summary>\n          <ol class="rec-cues" dir="rtl" style="margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px">${units.map((t,i)=>`<li style="background:#fff;border:1px solid #C1DDD0;border-radius:10px;padding:2px 10px"><small class="muted">${i+1}</small> <span${qf}>${esc(first(t,2))}</span></li>`).join("")}</ol></details>`:""}</div>`})()
-const recHtml=!state.session?`<div class="empty"><strong>تسميع الحفظ للطلاب المسجّلين في المنصة</strong><a class="btn btn-primary" style="margin-top:12px" href="#/login">تسجيل الدخول</a></div>`:isStudent()?lockedForMe?lockedMsg:`<div class="rec-box">\n          <h3>${nn?"Recite from memory":"سمّع حفظك لمعلمك"}</h3>\n          <p class="muted">${recWhat}</p>${recCue}\n          <div class="rec-ctrl"><button class="rec-btn" id="recBtn" aria-label="${nn?"Start recording":"ابدأ التسجيل"}"><span></span></button>\n            <span class="rec-time" id="recTime">0:00</span></div>\n          <audio id="recPlay" controls hidden></audio>\n          <div class="rec-actions" id="recActions" hidden><button class="btn btn-primary" id="recSend">${nn?"Send to my teacher":"أرسل لمعلمي"}</button>\n            <button class="btn btn-ghost" id="recAgain">${nn?"Record again":"سجّل من جديد"}</button></div>\n          <div id="recList"></div></div>`:`<div class="empty"><strong>تسجيلات حفظ الطلاب</strong>تصل تسجيلات حفظ طلاب فصولك إلى صفحة «التسميع» في لوحة الفصل.<a class="btn btn-ghost" style="margin-top:12px" href="#/recitations">صفحة التسميع</a></div>`
+const recHtml=!state.session?`<div class="empty"><strong>تسميع الحفظ للطلاب المسجّلين في المنصة</strong><a class="btn btn-primary" style="margin-top:12px" href="#/login">تسجيل الدخول</a></div>`:isStudent()?lockedForMe?lockedMsg:`<div class="rec-box">\n          <h3>${nn?"Recite from memory":"سمّع حفظك لمعلمك"}</h3>\n          <p class="muted">${recWhat}</p><div id="recVoice" hidden></div>${recCue}\n          <div class="rec-ctrl"><button class="rec-btn" id="recBtn" aria-label="${nn?"Start recording":"ابدأ التسجيل"}"><span></span></button>\n            <span class="rec-time" id="recTime">0:00</span></div>\n          <audio id="recPlay" controls hidden></audio>\n          <div class="rec-actions" id="recActions" hidden><button class="btn btn-primary" id="recSend">${nn?"Send to my teacher":"أرسل لمعلمي"}</button>\n            <button class="btn btn-ghost" id="recAgain">${nn?"Record again":"سجّل من جديد"}</button></div>\n          <div id="recList"></div></div>`:`<div class="empty"><strong>تسجيلات حفظ الطلاب</strong>تصل تسجيلات حفظ طلاب فصولك إلى صفحة «التسميع» في لوحة الفصل.<a class="btn btn-ghost" style="margin-top:12px" href="#/recitations">صفحة التسميع</a></div>`
 const liveS=isStudent()&&!lockedForMe?((await sb.from("progress_sessions").select("id, phase").eq("lesson_id",l.id).neq("phase","closed").limit(1)).data||[])[0]:null
 state._liveBanner=liveS?`<a class="pg-banner" href="#/progress?s=${liveS.id}">✍️ ${nn||LANG==="en"?"Your teacher opened the progress measure:":"معلمك فتح قياس التقدّم الآن:"} <b>${liveS.phase==="before"?nn||LANG==="en"?"write what you know":"اكتب ما تعرفه":nn||LANG==="en"?"write what you learned":"اكتب ما استفدته"}</b> ←</a>`:""
 const P2=(l.periods||1)>1
@@ -9103,8 +9104,11 @@ panel.setAttribute("aria-labelledby","tab-"+tab[0])
 document.querySelectorAll(".lesson-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===tab[0])))}
 const wire=k=>{if(k==="quiz"){const eb=document.getElementById("editTicket")
 if(eb)eb.onclick=()=>ticketEditor(l,u,ticket)}if(k==="clsprog"){const cb=document.getElementById("clsProgBox")
-if(cb)LX?lxClassBoard(cb,l,u,LXT,ticket,reader,nnEn):classStepsBoard(cb,l,u,LS_GROUP,TABS.map(t=>t[0]))}if(k==="recite"&&isStudent()&&!lockedForMe)recorder(l,nn)
-if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
+if(cb)LX?lxClassBoard(cb,l,u,LXT,ticket,reader,nnEn):classStepsBoard(cb,l,u,LS_GROUP,TABS.map(t=>t[0]))}if(k==="recite"&&isStudent()&&!lockedForMe){recorder(l,nn)
+const rv=document.getElementById("recVoice")
+if(rv&&subject==="islamic"&&l.axis_code==="1.1"&&bookTx&&bookTx.body)TIL.refOf(bookTx.body).then(g=>{if(!g||!rv.isConnected)return
+rv.hidden=false
+rv.innerHTML=`<div class="rec-voice"><div><b>${nn?"Recite aloud and watch the verses appear":"سمّع بصوتك وتظهر الآيات معك"}</b> <span class="pill">${nn?"Beta":"تجريبي"}</span>\n            <p class="muted">${nn?"The page is hidden. As you recite, the words appear, then you see which places to check before sending to your teacher.":"الصفحة مخفية، وتظهر كلماتها وأنت تقرأ، ثم ترى المواضع التي تحتاج إلى مراجعة قبل أن ترسل لمعلمك."}</p></div>\n            <a class="btn btn-primary" href="#/mushaf?v=${g.s}:${g.a1}-${g.a2}&lesson=${encodeURIComponent(l.code)}">🎙️ ${nn?"Start reciting":"ابدأ التسميع"}</a></div><p class="muted rec-or">${nn?"Or make an ordinary recording:":"أو سجّل تسجيلًا عاديًّا:"}</p>`})}if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
 if(k==="cards"&&!lockedForMe)fcRun(l,fcCards,nnEn)
 if(k==="istidlal"){const ib=document.getElementById("isdBox")
 if(ib)isdRun(ib,l,isdItems,isdPool,u,nnEn)}if(k==="mawqif"){const mb=document.getElementById("mwqBox")
@@ -9375,7 +9379,45 @@ au.controls=true
 au.src=data.signedUrl
 au.className="rec-audio"
 au.play().catch(()=>{})
-return au}function fbRecorder(holder,onBlob){const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||""
+return au}async function recMarks(ids){const o={}
+if(!ids.length)return o
+const{data,error}=await sb.from("recitations").select("id, marks").in("id",ids).not("marks","is",null)
+if(!error)(data||[]).forEach(r=>{if(Array.isArray(r.marks)&&r.marks.length)o[r.id]=r.marks.filter(m=>m&&/^\d+:\d+:\d+$/.test(m.k))})
+return o}var rmRef=m=>{const[s,a]=m.k.split(":")
+return`${TD_SURAHS[s-1]||""} ${a}`}
+async function rmClip(path,t){rmAc=rmAc||new AudioContext
+if(rmAc.state==="suspended")rmAc.resume()
+const buf=await(RM_AU[path]||(RM_AU[path]=(async()=>{const{data,error}=await sb.storage.from("recitations").download(path)
+if(error)throw error
+return rmAc.decodeAudioData(await data.arrayBuffer())})().catch(e=>{delete RM_AU[path]
+throw e})))
+if(rmSrc){try{rmSrc.stop()}catch(e){}}const from=Math.max(0,t-4)
+rmSrc=rmAc.createBufferSource()
+rmSrc.buffer=buf
+rmSrc.connect(rmAc.destination)
+rmSrc.start(0,Math.min(from,Math.max(0,buf.duration-.5)),6.5)}var rmDone=(ms,en)=>{const l=[...new Set((ms||[]).filter(m=>m.v===1).map(rmRef))]
+return l.length?`<p class="rvm-ok">${en?"Practise these verses:":"راجع هذه الآيات:"} <b>${l.map(esc).join(en?", ":"، ")}</b></p>`:""}
+function rmTeacher(host,r,ms){let cur=-1
+const draw=()=>{const n=ms.filter(m=>m.v==null).length
+host.innerHTML=`<div class="rvm"><div class="rvm-h"><b>مواضع للمراجعة (${ms.length})</b> <span class="muted">${n?`اقتراح آلي، بقي ${n} دون حكم`:"حكمت عليها كلها"}</span></div>\n        <div class="rvm-l">${ms.map((m,i)=>`<button type="button" data-rm="${i}" class="${m.v===1?"y":m.v===0?"n":""}" aria-pressed="${i===cur}">${esc(rmRef(m))}${m.v===1?" ✓":m.v===0?" ✕":""}</button>`).join("")}</div>\n        ${cur>=0?`<div class="rvm-d"><div class="rvm-t"></div><p>${ms[cur].s?"للتأكّد: ":""}${esc((TIL.VC[ms[cur].c]||TIL.VC.wrong_word)[0])}، عند ${Math.floor(ms[cur].t/60)}:${String(Math.floor(ms[cur].t%60)).padStart(2,"0")}</p>\n          <div class="rvm-b"><button type="button" class="btn btn-ghost btn-small" data-rp>اسمع الموضع</button><button type="button" class="btn btn-small ${ms[cur].v===1?"btn-primary":"btn-ghost"}" data-rv="1">أخطأ الطالب</button><button type="button" class="btn btn-small ${ms[cur].v===0?"btn-primary":"btn-ghost"}" data-rv="0">قراءته سليمة</button></div></div>`:""}</div>`
+if(cur>=0){const[s,a,w]=ms[cur].k.split(":").map(Number),at=cur
+TIL.ayahHl(s,a,w,ms[cur].n||1).then(x=>{const t=host.querySelector(".rvm-t")
+if(t&&at===cur)t.innerHTML=x}).catch(()=>{})}}
+const play=()=>rmClip(r.audio_path,ms[cur].t).catch(()=>toast("تعذّر تشغيل التسجيل"))
+host.onclick=async e=>{const b=e.target.closest("button")
+if(!b)return
+if(b.dataset.rm!=null){cur=+b.dataset.rm
+draw()
+play()}else if(b.dataset.rp!=null)play()
+else if(b.dataset.rv!=null){const old=ms[cur].v,v=+b.dataset.rv
+ms[cur].v=v
+draw()
+const{error}=await sb.from("recitations").update({marks:ms}).eq("id",r.id)
+if(error){if(old==null)delete ms[cur].v
+else ms[cur].v=old
+draw()
+toast("تعذّر الحفظ: "+error.message)}}}
+draw()}function fbRecorder(holder,onBlob){const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||""
 let rec=null,stream=null,chunks=[],t0=0,tmr=null
 holder.innerHTML=`<button type="button" class="btn btn-ghost btn-small fb-go">🎙️ سجّل ملاحظة صوتية</button><span class="muted fb-t"></span><span class="fb-prev"></span>`
 const go=holder.querySelector(".fb-go"),tt=holder.querySelector(".fb-t"),prev=holder.querySelector(".fb-prev")
@@ -9455,7 +9497,8 @@ const ST={submitted:nn?"Waiting for review":"بانتظار التقييم",mast
 const LV={submitted:"developing",mastered:"mastered",redo:"needs_support"}
 const box=document.getElementById("recList")
 if(!box)return
-box.innerHTML=(data||[]).length?`<h3 class="res-group">${nn?"My recordings":"تسجيلات حفظي"}</h3>${data.map(r=>`<div class="m-item ${LV[r.status]}"><div class="m-head"><span class="lv ${LV[r.status]}">${ST[r.status]}</span><span class="muted">${new Date(r.created_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")}</span></div>${r.teacher_note?`<p>${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-fb="${esc(r.teacher_audio_path)}">🎧 ${nn?"Listen to your teacher's note":"استمع لملاحظة معلمك"}</button>`:""}</div>`).join("")}`:""
+box.innerHTML=(data||[]).length?`<h3 class="res-group">${nn?"My recordings":"تسجيلات حفظي"}</h3>${data.map(r=>`<div class="m-item ${LV[r.status]}"><div class="m-head"><span class="lv ${LV[r.status]}">${ST[r.status]}</span><span class="muted">${new Date(r.created_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")}</span></div>${r.teacher_note?`<p>${esc(r.teacher_note)}${tSig(r.reviewed_by)}</p>`:""}${r.teacher_audio_path?`<button type="button" class="btn btn-dawn btn-small" data-fb="${esc(r.teacher_audio_path)}">🎧 ${nn?"Listen to your teacher's note":"استمع لملاحظة معلمك"}</button>`:""}<div data-rmk="${r.id}"></div></div>`).join("")}`:""
+recMarks((data||[]).filter(r=>r.status!=="submitted").map(r=>r.id)).then(M=>box.querySelectorAll("[data-rmk]").forEach(x=>{x.innerHTML=rmDone(M[x.dataset.rmk],nn)}))
 box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{const au=await recAudioEl(b.dataset.fb)
 if(au)b.replaceWith(au)
 else toast(nn?"Could not play the note":"تعذّر تشغيل الملاحظة")})}
@@ -13464,10 +13507,12 @@ const{data:recs}=await q
 const ST={submitted:["بانتظار التقييم","developing"],mastered:["أتقن","mastered"],redo:["يحتاج إعادة","needs_support"]}
 const lesOpts=Object.entries(LES).sort((a,b)=>String(a[1].c).localeCompare(String(b[1].c),"en",{numeric:true}))
 const missing=lessonId?Object.keys(names).filter(s=>!LES[lessonId].s.has(s)).map(s=>names[s]||"—").sort((a,b)=>a.localeCompare(b,"ar")):[]
-h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher?class=${cls.id}">لوحة الفصل</a></div>\n        <h1>التسميع</h1>\n        <div class="controls"><div class="chips" style="margin:0">${clsChipsHtml(classes,cls.id,c=>`#/recitations?class=${c.id}`)}</div>\n          <div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="${url(false,lessonId)}" aria-selected="${!showAll}">بانتظار التقييم</a><a class="term-tab" style="text-decoration:none" href="${url(true,lessonId)}" aria-selected="${showAll}">الكل</a></div>\n          ${lesOpts.length?`<label class="rec-les" style="display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid rgba(16,42,76,.18);border-radius:12px;padding:4px 10px;position:relative;z-index:1">📖 الدرس <select id="recLes" style="font:inherit;max-width:16em"><option value="">كل الدروس</option>${lesOpts.map(([id,o])=>`<option value="${id}" ${id===lessonId?"selected":""}>${esc(o.t)}</option>`).join("")}</select></label>`:""}</div>\n      </div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap rec-review">\n        ${lessonId?`<div class="rec-les-sum" style="background:var(--paper,#F9FCFB);border:1px solid #96C6B0;border-radius:14px;padding:12px 16px;margin-bottom:14px">\n          <b>${esc(LES[lessonId].t)}</b> · سمّع <b>${Object.keys(names).length-missing.length}</b> من <b>${Object.keys(names).length}</b> طالبًا\n          ${missing.length?`<p style="margin:6px 0 0"><span class="muted">لم يسمّعوا بعد (${missing.length}):</span> ${missing.map(esc).join("، ")}</p>`:`<p style="margin:6px 0 0">✓ سمّع طلاب الفصل كلهم.</p>`}</div>`:""}\n        ${!showAll&&(recs||[]).length>1?`<div class="rec-seqbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px"><button class="btn btn-primary" id="recSeq">▶ تصحيح متتابع (${recs.length})</button>\n          <small class="muted">يُشغَّل كل تسجيل تلقائيًا، وبعد تقييمه تنتقل إلى الطالب التالي. الاختصارات: <b>1</b> أتقن · <b>2</b> يحتاج إعادة · <b>مسافة</b> تشغيل/إيقاف · <b>←</b> تخطَّ</small></div>`:""}\n        ${(recs||[]).length?recs.map(r=>`<div class="m-item ${ST[r.status][1]}" data-rec="${r.id}">\n          <div class="m-head"><strong>${esc(names[r.student_id]||"")}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleString(LANG==="en"?"en-GB":"ar-AE")}</span></span></div>\n          <p>${esc(r.title)}${r.duration_sec?` · ${Math.floor(r.duration_sec/60)}:${String(r.duration_sec%60).padStart(2,"0")}`:""}</p>\n          <button class="btn btn-ghost btn-small" data-listen="${esc(r.audio_path)}">استمع</button>\n          <div class="rec-eval"><input class="rec-note" placeholder="ملاحظة للطالب (اختياري)" value="${esc(r.teacher_note||"")}">\n            <button class="btn btn-primary btn-small" data-eval="mastered">أتقن</button><button class="btn btn-ghost btn-small" data-eval="redo">يحتاج إعادة</button>\n            <button class="btn btn-dawn btn-small" data-grade="${r.id}">🎙️ ضع درجة</button></div>\n          <div class="rec-fb" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${r.teacher_audio_path?`<button type="button" class="btn btn-ghost btn-small" data-fbplay="${esc(r.teacher_audio_path)}">🎧 ملاحظتك الصوتية</button>`:""}<span class="fb-rec" data-fbrec="${r.id}"></span></div></div>`).join(""):`<div class="empty"><strong>${showAll?"لا توجد تسميعات بعد":"لا توجد تسميعات بانتظار التقييم"}</strong>يسمّع الطلاب حفظهم من تبويب «سمّع حفظك» في صفحة الدرس.</div>`}\n      </div></section>`)
+h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher?class=${cls.id}">لوحة الفصل</a></div>\n        <h1>التسميع</h1>\n        <div class="controls"><div class="chips" style="margin:0">${clsChipsHtml(classes,cls.id,c=>`#/recitations?class=${c.id}`)}</div>\n          <div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="${url(false,lessonId)}" aria-selected="${!showAll}">بانتظار التقييم</a><a class="term-tab" style="text-decoration:none" href="${url(true,lessonId)}" aria-selected="${showAll}">الكل</a></div>\n          ${lesOpts.length?`<label class="rec-les" style="display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid rgba(16,42,76,.18);border-radius:12px;padding:4px 10px;position:relative;z-index:1">📖 الدرس <select id="recLes" style="font:inherit;max-width:16em"><option value="">كل الدروس</option>${lesOpts.map(([id,o])=>`<option value="${id}" ${id===lessonId?"selected":""}>${esc(o.t)}</option>`).join("")}</select></label>`:""}</div>\n      </div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap rec-review">\n        ${lessonId?`<div class="rec-les-sum" style="background:var(--paper,#F9FCFB);border:1px solid #96C6B0;border-radius:14px;padding:12px 16px;margin-bottom:14px">\n          <b>${esc(LES[lessonId].t)}</b> · سمّع <b>${Object.keys(names).length-missing.length}</b> من <b>${Object.keys(names).length}</b> طالبًا\n          ${missing.length?`<p style="margin:6px 0 0"><span class="muted">لم يسمّعوا بعد (${missing.length}):</span> ${missing.map(esc).join("، ")}</p>`:`<p style="margin:6px 0 0">✓ سمّع طلاب الفصل كلهم.</p>`}</div>`:""}\n        ${!showAll&&(recs||[]).length>1?`<div class="rec-seqbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px"><button class="btn btn-primary" id="recSeq">▶ تصحيح متتابع (${recs.length})</button>\n          <small class="muted">يُشغَّل كل تسجيل تلقائيًا، وبعد تقييمه تنتقل إلى الطالب التالي. الاختصارات: <b>1</b> أتقن · <b>2</b> يحتاج إعادة · <b>مسافة</b> تشغيل/إيقاف · <b>←</b> تخطَّ</small></div>`:""}\n        ${(recs||[]).length?recs.map(r=>`<div class="m-item ${ST[r.status][1]}" data-rec="${r.id}">\n          <div class="m-head"><strong>${esc(names[r.student_id]||"")}</strong><span><span class="lv ${ST[r.status][1]}">${ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleString(LANG==="en"?"en-GB":"ar-AE")}</span></span></div>\n          <p>${esc(r.title)}${r.duration_sec?` · ${Math.floor(r.duration_sec/60)}:${String(r.duration_sec%60).padStart(2,"0")}`:""}</p>\n          <button class="btn btn-ghost btn-small" data-listen="${esc(r.audio_path)}">استمع</button><div class="rvm-host" data-rmh="${r.id}"></div>\n          <div class="rec-eval"><input class="rec-note" placeholder="ملاحظة للطالب (اختياري)" value="${esc(r.teacher_note||"")}">\n            <button class="btn btn-primary btn-small" data-eval="mastered">أتقن</button><button class="btn btn-ghost btn-small" data-eval="redo">يحتاج إعادة</button>\n            <button class="btn btn-dawn btn-small" data-grade="${r.id}">🎙️ ضع درجة</button></div>\n          <div class="rec-fb" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${r.teacher_audio_path?`<button type="button" class="btn btn-ghost btn-small" data-fbplay="${esc(r.teacher_audio_path)}">🎧 ملاحظتك الصوتية</button>`:""}<span class="fb-rec" data-fbrec="${r.id}"></span></div></div>`).join(""):`<div class="empty"><strong>${showAll?"لا توجد تسميعات بعد":"لا توجد تسميعات بانتظار التقييم"}</strong>يسمّع الطلاب حفظهم من تبويب «سمّع حفظك» في صفحة الدرس.</div>`}\n      </div></section>`)
 main.querySelectorAll("[data-listen]").forEach(b=>b.addEventListener("click",async()=>{const au=await recAudioEl(b.dataset.listen)
 if(!au){toast("تعذّر تشغيل التسجيل")
 return}b.replaceWith(au)}))
+recMarks((recs||[]).map(r=>r.id)).then(M=>main.querySelectorAll("[data-rmh]").forEach(x=>{const ms=M[x.dataset.rmh]
+if(ms)rmTeacher(x,recs.find(r=>r.id===x.dataset.rmh),ms)}))
 const ls=main.querySelector("#recLes")
 if(ls)ls.onchange=()=>{location.hash=url(showAll,ls.value)}
 main.querySelectorAll("[data-fbplay]").forEach(b=>b.addEventListener("click",async()=>{const au=await recAudioEl(b.dataset.fbplay)
@@ -19572,11 +19617,13 @@ state.pageSubject="quran"
 setTheme()
 const en=LANG==="en"||state.myTrack==="non_native"
 h(`<section class="page-head"><div class="wrap" style="padding-bottom:14px">${state.session?memoTabs("mushaf",en):""}\n      <h1>${en?"The Holy Qur'an: Madinah Mushaf":"المصحف الشريف: مصحف المدينة"}</h1>\n      <p class="muted">${en?"Read page by page in the Madinah print, and listen as each ayah lights up with the recitation of Sheikh Khalifa Al-Tunaiji.":"اقرأ صفحةً صفحة برسم مصحف المدينة، واستمع إلى تلاوة الشيخ خليفة الطنيجي والآية تُظلَّل أمامك."}</p></div></section>\n      <section class="section" style="padding-top:8px"><div class="wrap"><div class="mf-root" id="mfRoot"></div></div></section>`)
-const rec={voice:!!state.session&&isStudent(),other:!!state.session&&!isStudent(),signed:!!state.session,can:!!(state.session&&state.profile&&state.profile.school_id&&isStudent()),send:async(blob,dur,title,aid)=>{const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm",path=`${state.session.user.id}/${Date.now()}.${ext}`
+const rec={voice:!!state.session&&isStudent(),other:!!state.session&&!isStudent(),signed:!!state.session,can:!!(state.session&&state.profile&&state.profile.school_id&&isStudent()),send:async(blob,dur,title,aid,marks,lid)=>{const ext=blob.type.includes("mp4")||blob.type.includes("aac")?"m4a":"webm",path=`${state.session.user.id}/${Date.now()}.${ext}`
 const up=await sb.storage.from("recitations").upload(path,blob,{contentType:blob.type.split(";")[0]})
 if(up.error){toast((en?"Upload failed: ":"تعذّر الرفع: ")+up.error.message)
-return false}const ins=await sb.from("recitations").insert(Object.assign({student_id:state.session.user.id,school_id:state.profile.school_id,lesson_id:null,title,audio_path:path,duration_sec:dur},aid?{assignment_id:aid}:{}))
-if(ins.error){toast((en?"Could not save: ":"تعذّر الحفظ: ")+ins.error.message)
+return false}const row=Object.assign({student_id:state.session.user.id,school_id:state.profile.school_id,lesson_id:lid||null,title,audio_path:path,duration_sec:dur},aid?{assignment_id:aid}:{},marks&&marks.length?{marks}:{})
+let ins=await sb.from("recitations").insert(row)
+if(ins.error&&row.marks&&/marks/.test(ins.error.message||"")){delete row.marks
+ins=await sb.from("recitations").insert(row)}if(ins.error){toast((en?"Could not save: ":"تعذّر الحفظ: ")+ins.error.message)
 sb.storage.from("recitations").remove([path]).catch(()=>{})
 return false}toast(en?"Sent to your teacher":"أُرسل التسميع لمعلمك")
 return true}}
@@ -19584,14 +19631,17 @@ let hw=null
 const hid=params.get("hw")
 if(hid&&state.session){const{data}=await sb.from("assignments").select("id, title_ar, instructions_ar, due_at, mushaf").eq("id",hid).maybeSingle()
 if(data&&data.mushaf)hw=data}rec.hwSend=rec.send
-const hwNew=state.session&&isStaff()?R=>mushafHwDialog(R,en):null
+let les=null
+const lcode=params.get("lesson")
+if(lcode&&state.session&&!hw){const{data}=await sb.from("lessons").select("id, code, title_ar, title_en").eq("code",lcode).maybeSingle()
+if(data)les={id:data.id,code:data.code,title:en&&data.title_en?data.title_en:data.title_ar}}const hwNew=state.session&&isStaff()?R=>mushafHwDialog(R,en):null
 const memo=state.session&&isStudent()?{load:async()=>{const{data}=await sb.from("hifz_path_log").select("surah, a1, a2, rating, kind").eq("student_id",state.session.user.id).eq("kind","new").gte("rating",1).limit(3e3)
 const S=new Set;(data||[]).forEach(g=>{for(let a=g.a1;a<=g.a2;a++)S.add(g.surah+":"+a)})
 return S},add:async(segs,v)=>{for(const g of segs){const{error}=await sb.rpc("hifz_log_add",{p_student:state.session.user.id,p_kind:"new",p_surah:g.s,p_a1:g.a1,p_a2:g.a2,p_rating:v,p_note:en?"From the Mushaf":"من المصحف"})
 if(error){toast(/subscription/.test(error.message)?en?"Memorisation tracking needs an active subscription.":"متابعة الحفظ تحتاج اشتراكًا فعّالًا.":(en?"Could not save: ":"تعذّر الحفظ: ")+error.message)
 return false}}toast(v?en?"Saved to your memorisation path":"سُجّل في مسار حفظك":en?"Marked for review":"سُجّل للمراجعة")
 return true}}:null
-TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",en,rec,hw,hwNew,memo})}async function pageOverview(params){const h=navH()
+TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",v:params.get("v")||"",les,en,rec,hw,hwNew,memo})}async function pageOverview(params){const h=navH()
 setNav("manage")
 const hod=!isSchoolAdmin()&&isHodAny()
 if(!isSchoolAdmin()&&!hod){h('<div class="wrap loading">هذه الصفحة لإدارة المدرسة ورؤساء الأقسام.</div>')
