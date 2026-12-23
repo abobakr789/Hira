@@ -1,4 +1,4 @@
-window.HiraKG=function(){const V="3"
+window.HiraKG=function(){const V="4"
 let DATA={},VOICE={},run=0,audio=null,said="",mineSay=0
 let voiceP
 const load=sub=>DATA[sub]||(DATA[sub]=Promise.all([fetch("art/kgp/data"+(sub?"-"+sub:"")+".json?v="+V).then(r=>{if(!r.ok)throw 0
@@ -12,9 +12,11 @@ function stop(){mineSay++
 try{if(audio)audio.pause()
 audio=null
 speechSynthesis.cancel()}catch(e){}}const cut=t=>(/[A-Za-z]/.test(t)?t.split(/([\u0600-\u06FF][\u0600-\u06FF\s]*)/):[t]).map(x=>x.replace(/[«»]/g," ").trim()).filter(x=>/[A-Za-z0-9\u0600-\u06FF]/.test(x))
-function say(t){said=t
+function pieces(t){const m=/^(أَيْنَ صورَةُ): (.+)؟$/.exec(t)||/^(Where is the picture): (.+)\?$/.exec(t),n=/^Listen: «(.+)»\. Find the picture\.$/.exec(t),l=/^Letter (.)$/.exec(t)
+const r=m?[m[1]+(m[1][0]==="W"?"?":"؟"),m[2]]:n?["Listen, then find the picture.",n[1]]:l?[`حَرْفُ «${l[1]}»`]:null
+return r&&r.every(x=>VOICE[x])?r:null}function say(t){said=t
 stop()
-const parts=VOICE[t]?[t]:cut(t)
+const parts=VOICE[t]?[t]:pieces(t)||cut(t)
 const tts=x=>{try{const u=new SpeechSynthesisUtterance(x)
 u.lang=/[\u0600-\u06FF]/.test(x)?"ar-SA":"en-GB"
 u.rate=.8
