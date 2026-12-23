@@ -6,7 +6,7 @@ const AV=(id,k)=>BA+id+(k==="think"||k==="listen"?"think.webp":k==="cheer"?"good
 let BUD=null,seq=0,BL=null
 const NOOP=Object.assign(()=>{},{play:()=>{}})
 const loadBuddy=()=>window.mountHiraaBuddy?Promise.resolve():BL=BL||new Promise((res,rej)=>{const s=document.createElement("script")
-s.src="art/buddy/buddy.js?v=20261223-fluid2"
+s.src="art/buddy/buddy.js?v=20261223-fluid3"
 s.onload=()=>res()
 s.onerror=()=>{BL=null
 rej(new Error("buddy"))}
