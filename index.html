@@ -10039,21 +10039,36 @@ html:not([data-theme="dark"]):not([data-subj]) .hx-cta p { color: #EAF3FC; }
 
 
 html.v2.v2-subj[data-subj] .page-head.ph-deco.v2-ban { --sj-ink: #041B30; background: linear-gradient(90deg, #60C9FD 0%, #58C7FD 3%, #4AC1FD 6%, #39BAFD 10%, #29B2FC 16%, #21B0FC 25%, #17ABFB 50%, #10A7F9 75%, #0BA8F9 100%); color: #041B30; overflow: hidden; }
-html.v2.v2-subj .page-head.v2-ban::after { display: none !important; }
+html.v2 .page-head.v2-ban::before, html.v2 .page-head.v2-ban::after { display: none !important; }
 html.v2 .v2-ban .v2-ban-img { margin-top: 44px; line-height: 0; }
 html.v2 .v2-ban .v2-ban-img img { width: 100%; height: auto; max-height: 540px; object-fit: cover; object-position: 50% 38%; display: block; -webkit-mask-image: linear-gradient(transparent, #000 7%); mask-image: linear-gradient(transparent, #000 7%); }
-html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap { position: absolute; inset: 0; margin-inline: auto; display: grid; grid-template-columns: 1fr; grid-template-rows: 44px minmax(0, 1fr); gap: 0; padding: 0 !important; }
+html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap, html.v2 .sec-ban > .wrap { position: absolute; inset: 0; margin-inline: auto; display: grid; grid-template-columns: 1fr; grid-template-rows: 44px minmax(0, 1fr); gap: 0; padding: 0 !important; }
 html.v2 .v2-ban .v2-crumbs { margin: 0; align-self: end; }
 html.v2 .v2-ban .pg-back { background: #fff !important; color: #041B30 !important; border-color: transparent !important; }
 html.v2 .v2-ban .v2-hero-txt { direction: ltr; text-align: right; align-self: center; padding-top: 1.8vw; }
 html.v2 .v2-ban .v2-hero-txt h1 { margin: 0; white-space: nowrap; font-size: clamp(1.9rem, 3.5vw, 3.2rem); line-height: 1.3; }
+
+html.v2 .v2-ban[data-ban]:not([data-ban="islamic"], [data-ban="arabic"]) .v2-hero-txt { padding-top: 0; padding-bottom: 2.6vw; }
+html.v2 .page-head.v2-ban[data-ban][data-ban]:not([data-ban="islamic"]), html.v2.v2-subj[data-subj] .page-head.ph-deco.v2-ban:not([data-ban="islamic"]) { background: linear-gradient(90deg, #68D0FD 0%, #5CCDFD 3%, #4EC9FD 6%, #3BC3FE 10%, #28BBFE 16%, #1DB7FD 25%, #11B2FD 50%, #0AAFFD 75%, #06B0FE 100%); }
+html.v2 .page-head.sec-ban { position: relative; overflow: hidden; padding: 0; border: 0; color: #041B30; }
+html.v2 .sec-ban h1 { color: #041B30; }
+html.v2 .sec-ban .sec-back { align-self: end; margin: 0; }
+html.v2 .sec-ban .sec-back a { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #041B30; text-decoration: none; font-weight: 700; font-size: .9rem; border-radius: 999px; padding: 5px 14px; }
+html.v2 .sec-ban .sec-back svg { width: 16px; height: 16px; }
+html[dir="ltr"] .sec-ban .sec-back svg { transform: scaleX(-1); }
+html.v2 .sec-ban + .sec-page { padding-top: 34px !important; }
 html.v2 .v2-ban-more { margin-top: 16px; }
 html.v2 .v2-ban-more:empty { display: none; }
 @media (max-width: 860px) {
-  html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap { position: relative; inset: auto; grid-template-rows: auto; gap: 8px; padding: 14px 0 6px !important; }
-  html.v2 .v2-ban .v2-hero-txt { direction: inherit; text-align: center; padding-top: 0; }
+  html.v2.v2-subj .page-head.ph-deco.v2-ban > .wrap, html.v2 .sec-ban > .wrap { position: relative; inset: auto; grid-template-rows: auto; gap: 8px; padding: 14px 0 6px !important; }
+  html.v2 .v2-ban .v2-hero-txt { direction: inherit; text-align: center; padding-block: 0 !important; }
   html.v2 .v2-ban .v2-ban-img { margin-top: 0; }
 }
+@media (min-width: 861px) and (max-width: 1160px) { html.v2.v2-subj #ladder .grade-tile { column-gap: 8px; padding-inline: 8px !important; } html.v2.v2-subj #ladder .grade-tile .g { white-space: normal; } html.v2.v2-subj #ladder .grade-tile .v2-num { font-size: 2.2rem; } }
+@media (min-width: 861px) and (max-width: 980px) { html.v2.v2-subj #ladder .grade-tile { padding-inline: 5px !important; column-gap: 5px; } html.v2.v2-subj #ladder .grade-tile .v2-num { font-size: 1.8rem; } html.v2.v2-subj #ladder .grade-tile .g { font-size: .84rem !important; } }
+html.v2 .v2-ban[data-ban]:not([data-ban="islamic"], [data-ban="arabic"]) .v2-hero-txt h1 { font-size: clamp(1.8rem, 3.1vw, 3.2rem); }
+@media (min-width: 641px) and (max-width: 900px) { .hx-cta.hx-cta-duo .btn { width: auto; margin-inline-end: 0; } }
+@media (min-width: 1700px) { html.v2 .v2-ban[data-ban]:not([data-ban="islamic"], [data-ban="arabic"]) .v2-hero-txt { padding-bottom: 1.2vw; } }
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -13657,9 +13672,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=319f35d472b0";
+    var s=document.createElement("script");s.src="app-more.js?v=64281f0e1b64";
     s.onload=function(){
-      if(window.__moreBuild==="319f35d472b0")return ok();
+      if(window.__moreBuild==="64281f0e1b64")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20961,7 +20976,7 @@ if(!units||!units.length)return null
 const by={native:new Set,non_native:new Set}
 units.forEach(u=>by[u.track]&&by[u.track].add(u.year_group))
 const g=t=>[...by[t]].sort((a,b)=>a-b)
-return factsCache[key]={native:g("native"),nn:g("non_native"),lessons:count||0}}const BANNERS={islamic:"art/banner/subject-islamic"}
+return factsCache[key]={native:g("native"),nn:g("non_native"),lessons:count||0}}const BANNERS={islamic:1,arabic:1,social:1,sanaa:1}
 async function subjectPage(){const ph=main.querySelector(".page-head.ph-deco")
 if(!ph||ph.dataset.v2)return
 const w=ph.querySelector(".wrap")
@@ -20993,11 +21008,12 @@ a2.textContent=en?SECTIONS[sk].en:SECTIONS[sk].ar
 cr.append(" / ",a2)}}w.innerHTML=""
 if(cr){cr.classList.add("v2-crumbs")
 w.appendChild(cr)}let more=txt
-if(BANNERS[key]){const b=BANNERS[key],ban=document.createElement("div")
+if(BANNERS[key]){const b="art/banner/subject-"+key,ban=document.createElement("div")
 ban.className="v2-ban-img"
 ban.setAttribute("aria-hidden","true")
 ban.innerHTML=`<img src="${b}.webp" srcset="${b}-s.webp 1086w, ${b}.webp 2172w" sizes="100vw" width="2172" height="724" alt="" loading="eager" fetchpriority="high">`
 ph.classList.add("v2-ban")
+ph.dataset.ban=key
 w.append(txt)
 ph.append(ban)
 more=document.createElement("div")
