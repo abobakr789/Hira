@@ -18,7 +18,7 @@ layer.height=H}const[ctx,arm,eyeCtx]=layers.map(el=>el.getContext("2d")),canvas=
 const profiles={salem:{x:0,scale:300/424,eyes:[[137,103,18,18],[184,100,19,19]]},salama:{x:25,scale:.78,eyes:[[161,101,23,20],[211,88,15,19]]}}
 const p=profiles[who],clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x)
 return x*x*(3-2*x)}
-let ready=false,active=true,frames,original,eyeData,lastAngle,lastBlink,raf,timer,hideTimer,anim,mode="idle",queued=firstVisit?"intro":"lesson"
+let ready=false,active=true,frames,original,eyeData,lastAngle,lastBlink,raf,timer,hideTimer,mode="idle",queued=firstVisit?"intro":"lesson"
 const id=girl?"s":"b",think=new Image,good=new Image,img=new Image
 think.src=assets+id+"think.webp"
 good.src=assets+id+"good.webp"
@@ -104,11 +104,73 @@ const[t,x]=keys[i-1],[end,y]=keys[i]
 return x+(y-x)*(.5-.5*Math.cos(Math.PI*clamp((u-t)/(end-t))))}function lidMotion(v){return v<.35?smooth(v/.35):v<.44?1:1-smooth((v-.44)/.56)}function hide(){tip.style.opacity=0}function say(msg){clearTimeout(hideTimer)
 tip.textContent=msg
 tip.style.opacity=1
-hideTimer=setTimeout(hide,2100)}function stop(){clearTimeout(timer)
-cancelAnimationFrame(raf)
-if(anim){anim.onfinish=null
-anim.cancel()
-anim=null}}function schedule(){if(!active||document.hidden||reduce.matches)return
+hideTimer=setTimeout(hide,2100)}function film(g,x,y,r,alpha,girl,w){if(alpha<.005||r<1)return
+g.save()
+g.translate(x,y)
+g.scale(r*(1+w),r*(1-w))
+g.globalAlpha=alpha
+let f=g.createRadialGradient(0,0,.04,0,0,1)
+for(const[p,col]of[[0,"#ffffff06"],[.7,"#dfffff23"],[.87,girl?"#f0bfe645":"#7bdfee47"],[.958,"#a3f3f882"],[.99,"#ffffffb0"],[1,"#ffffff22"]])f.addColorStop(p,col)
+g.fillStyle=f
+g.beginPath()
+g.arc(0,0,1,0,Math.PI*2)
+g.fill()
+let edge=g.createLinearGradient(-.5,-1,.5,1);["#52adcb","#fff","#65c6d6","#e5ade4","#fff2c6","#61c6cc"].forEach((c,i)=>edge.addColorStop(i/5,c))
+g.lineCap="round"
+function arc(radius,start,end,width,color){g.strokeStyle=color
+g.lineWidth=width
+g.beginPath()
+g.arc(0,0,radius,start,end)
+g.stroke()}arc(1,0,6.284,Math.max(.014,1.85/r),edge)
+arc(.91,3.55,4.23,.047,"#fffffff0")
+arc(.87,3.78,4.08,.019,"#ffffffbd")
+arc(.94,.37,1.31,.041,"#fff9f2d9")
+arc(.89,.65,1.12,.022,"#ffcae4bb")
+arc(.96,2.1,2.83,.027,"#8bffedec")
+arc(.9,5.27,5.76,.04,"#ffffff88")
+g.fillStyle="#fff"
+g.beginPath()
+g.arc(-.3,-.86,.035,0,6.29)
+g.fill()
+g.restore()}let foam
+function soapEntrance(exit){const fx=foam=document.createElement("canvas")
+fx.width=320
+fx.height=512
+const g=fx.getContext("2d")
+if(!g){foam=null
+if(exit)char.style.opacity="0"
+else motion(true)
+return}root.querySelector("b").append(fx)
+char.style.opacity="0"
+let start
+function frame(now){if(!active||foam!==fx)return
+start??=now
+const progress=clamp((now-start)*speed/(exit?650:1850))
+const t=exit?1-progress:progress
+const grow=smooth((t-.09)/.68),rise=1-(1-clamp(t/.76))**2
+const x=160+16*Math.sin(t*8)*(1-grow),y=585-231*rise-10*Math.sin(grow*Math.PI)
+const r=31+119*grow,burst=smooth((t-.76)/.1)
+g.clearRect(0,0,320,512)
+for(let i=0;i<14;i++){const k=clamp((t-i*7%17*.019)/(.53+.11*(i%4)))
+if(k>0&&k<1)film(g,160+(i%2?1:-1)*(48+i*6+21*Math.sin(6*k+i)),545-k*(174+i*15),8+i*7%16,Math.sin(k*Math.PI)*.94,girl,.02*Math.sin(k*6))}const scale=.15+.85*grow
+g.save()
+g.globalAlpha=smooth((t-.11)/.35)
+g.beginPath()
+g.arc(x,y,r+burst*95,0,Math.PI*2)
+g.clip()
+for(const layer of layers)g.drawImage(layer,x-155*scale,y-157*scale,310*scale,315*scale)
+g.restore()
+film(g,x,y,r+burst*6,1-burst,girl,.022*Math.sin(t*11)*(1-grow))
+const z=clamp((t-.77)/.23)
+if(z>0)for(let i=0;i<12;i++){const a=i*2.4,d=142+z*(30+i*4)
+film(g,x+Math.cos(a)*d,y+Math.sin(a)*d-z*47,6+i%4*3,Math.sin(z*Math.PI),girl,0)}if(progress<1){raf=requestAnimationFrame(frame)
+return}fx.remove()
+foam=null
+if(!exit){char.style.opacity="1"
+say(ASK)
+timer=setTimeout(()=>motion(true),150/speed)}}raf=requestAnimationFrame(frame)}function stop(){if(foam){foam.remove()
+foam=null}clearTimeout(timer)
+cancelAnimationFrame(raf)}function schedule(){if(!active||document.hidden||reduce.matches)return
 timer=setTimeout(()=>{if(mode==="idle")motion(false)},(2900+Math.random()*3200)/speed)}function motion(wave){stop()
 mode=wave?"wave":"idle"
 let start
@@ -129,7 +191,7 @@ char.style.opacity="1"
 mountLayers()
 paint()
 if(state==="exit"){if(reduce.matches){char.style.opacity="0"
-return}anim=char.animate([{transform:"translateY(0)"},{transform:"translateY(102%)"}],{duration:650/speed,easing:"ease-in-out",fill:"forwards"})
+return}soapEntrance(true)
 return}if(state==="think"||state==="good"){const pic=state==="think"?think:good
 if(pic.complete&&pic.naturalWidth){const h=H*.96,w=pic.naturalWidth*h/pic.naturalHeight
 ctx.clearRect(0,0,W,H)
@@ -138,11 +200,7 @@ ctx.drawImage(pic,(W-w)/2,H-h,w,h)}say(state==="think"?EN?"One moment, thinkingâ
 if(state==="good")timer=setTimeout(()=>play("idle"),2050/speed)
 return}if(reduce.matches||document.hidden){mode="idle"
 if(state==="intro")say(ASK)
-return}if(state==="intro"){anim=char.animate([{transform:"translateY(100%)",opacity:0},{transform:"translateY(23%)",opacity:1,offset:.55},{transform:"translateY(0)",opacity:1}],{duration:950/speed,easing:"cubic-bezier(.19,.69,.25,1)"})
-anim.onfinish=()=>{if(!active||mode!=="intro")return
-anim=null
-say(ASK)
-timer=setTimeout(()=>motion(true),250/speed)}}else if(state==="wave")motion(true)
+return}if(state==="intro"){soapEntrance(false)}else if(state==="wave")motion(true)
 else{mode="idle"
 schedule()}}function hover(){if(ready&&(mode==="idle"||mode==="wave"))say(ASK)}function leave(){if(mode==="idle")hide()}function change(){if(ready&&!["exit","think","good"].includes(mode))play("idle")}const events={pointerenter:hover,pointerleave:leave,focus:hover,blur:leave}
 for(const k in events)button.addEventListener(k,events[k])
