@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fd28f9cc97f0"
+window.__moreBuild="32e96a79860a"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -14282,11 +14282,17 @@ var ET=(ar,en)=>enrEN()&&en?en:ar
 var enrStageOf=g=>g>=9?3:g>=5?2:1
 var enrList=subj=>subj==="arabic"?enrNNv?ENRICH_AN:ENRICH_AR:subj==="social"?ENRICH_SS:ENRICH
 var enrSubjOf=k=>k.startsWith("ar-")||k.startsWith("an-")?"arabic":k.startsWith("ss-")?"social":"islamic"
-var enrGradeLbl=u=>u.y?ET("الصف "+u.y,"Year "+u.y):enrEN()?"Grades "+ENR_STAGES[u.st][2]+"–"+ENR_STAGES[u.st][3]:ENR_STAGES[u.st][1]
+var enrGradeLbl=u=>u.y?ET("الصف "+(ORD_GRADE[u.y]||u.y),"Year "+u.y):enrEN()?"Grades "+ENR_STAGES[u.st][2]+"–"+ENR_STAGES[u.st][3]:ENR_STAGES[u.st][1]
+var enrLink=x=>{const t=String(x||"").trim()
+return/^https?:\/\/[^\s]+$/i.test(t)?t:""}
 var enrScore=w=>{if(!w)return null
 const ch=w.check_max?w.check_score/w.check_max*20:0,mi=Object.values(w.missions||{}).filter(x=>x&&x.done).length/4*20
 const lv=w.teacher&&w.teacher.levels?Object.values(w.teacher.levels).reduce((s,x)=>s+(+x||0),0):null
 return{ch:Math.round(ch),mi:Math.round(mi),pr:lv==null?null:Math.round(lv/16*60),total:lv==null?null:Math.round(ch+mi+lv/16*60)}}
+var enrCv=(u,cls,eager)=>u.cv?`<span class="${cls}"><img src="art/enrich/cv/${esc(u.cv)}.webp" alt="" width="600" height="400" ${eager?"":'loading="lazy"'} decoding="async" onerror="this.parentNode.remove()"></span>`:""
+var enrStep=w=>{const M=w&&w.missions||{},mi=[0,1,2,3].map(i=>!!(M[i]&&M[i].done)),ck=!!(w&&w.check_max),sent=!!(w&&w.status&&w.status!=="progress"),S=[...mi,ck,sent],n=S.filter(Boolean).length,i=S.indexOf(false),back=!sent&&!!(w&&w.teacher&&w.teacher.returned)
+return{S,n,mi:mi.filter(Boolean).length,ck,sent,to:sent?"rub":back?"prod":i<4?"mis":i===4?"chk":"prod",next:sent?"":back?ET("تحسين المنتج","Improve your product"):i<4?ET("المهمة "+(i+1),"Mission "+(i+1)):i===4?ET("الفحص المعرفي","Knowledge check"):ET("المنتج النهائي","Final product")}}
+var enrBar=S=>`<span class="enr-seg" aria-hidden="true">${S.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span>`
 var hubTabsFor=(route,subj,mine)=>!mine?hubTabs(route,subj):mine.length>1?hubTabs(route,subj).replace(new RegExp('<a role="tab"[^>]*href="#\\/'+route+'\\?subject=(\\w+)[^"]*">[^<]*<\\/a>',"g"),(m,k)=>mine.includes(k)?m:""):""
 async function pageEnrich(params){const h=navH()
 try{await enrReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل المنهج الإثرائي","Could not load the enrichment curriculum")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
@@ -14309,10 +14315,12 @@ let W={}
 if(state.session&&isStudent()){const{data}=await sb.from("enrich_work").select("unit_key, status, missions, check_score, check_max, teacher").eq("student_id",state.session.user.id);(data||[]).forEach(w=>{W[w.unit_key]=w})}if(stuOnly&&g&&y!==g){if(params.get("y"))notMine("grade")
 location.replace("#/enrich?subject="+subj+"&y="+g+(params.get("g")==="1"?"&g=1&track="+(params.get("track")||"native"):"")+(nn?"&tr=nn":""))
 return}const units=L.filter(u=>u.y===y).sort((a,b)=>a.t-b.t).concat(L.filter(u=>u.y===0&&u.st===st)).map(enrU)
-const tabs=[1,2,3].map(n=>`<div class="enr-ytabs"><span>${enrEN()?"Stage "+n:ENR_STAGES[n][0]}</span>${Array.from({length:4},(_,i)=>ENR_STAGES[n][2]+i).map(yy=>`<a class="btn btn-small ${yy===y?"btn-primary":"btn-ghost"}" href="#/enrich?y=${yy}${trq}">${ET("الصف "+yy,"Year "+yy)}</a>`).join("")}</div>`).join("")
+const tabs=[1,2,3].map(n=>`<div class="enr-ytabs"><span>${enrEN()?"Stage "+n:ENR_STAGES[n][0]}</span>${Array.from({length:4},(_,i)=>ENR_STAGES[n][2]+i).map(yy=>`<a class="btn btn-small ${yy===y?"btn-primary":"btn-ghost"}" href="#/enrich?subject=${subj}&y=${yy}${nn?"&tr=nn":subj==="arabic"?"&tr=nat":""}">${ET("الصف "+yy,"Year "+yy)}</a>`).join("")}</div>`).join("")
 const sTabs=hs?"":hubTabsFor("enrich",subj,mySubjs)
-h(`<section class="page-head enr-head"><div class="wrap">${hs?hs.crumb:""}<h1>${ET("المنهج الإثرائي","Enrichment curriculum")}${hs?` <span class="hub-sc">${esc(hs.label)}</span>`:stuOnly&&g?` <span class="muted" style="font-size:.55em">· ${ET("الصف "+(ORD_GRADE[g]||g),"Year "+g)}</span>`:""}</h1>${sTabs}${hs?"":trTog}\n        ${hs||stuOnly&&g?"":`<div class="enr-ygrid">${tabs}</div>`}</div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">${units.length?`<div class="enr-grid">\n        ${units.map(u=>{const w=W[u.k],sc=enrScore(w),done=w?Object.values(w.missions||{}).filter(x=>x&&x.done).length:0
-return`<a class="enr-card" style="--c:${u.color}" href="#/enrich/${u.k}"><span class="enr-term">${u.t?ET(TERMS[u.t],"Term "+u.t):ET("طوال العام","All year")}</span><span class="enr-ic">${enrIc(u.icon)}</span><b>${esc(u.title)}</b>${u.area?`<span class="enr-area">${esc(u.area)}</span>`:""}<small>${esc(u.q)}</small>\n            ${w?`<span class="enr-st ${w.status}">${w.status==="assessed"?`🏅 ${sc.total}/100`:w.status==="submitted"?ET("📤 بانتظار تقييم المعلم","📤 Awaiting assessment"):ET(`🧭 ${done}/4 مهام`,`🧭 ${done}/4 missions`)}</span>`:`<span class="enr-st">${ET("ابدأ الرحلة ←","Start →")}</span>`}</a>`}).join("")}\n      </div>`:nn&&y>10?`<div class="empty"><strong>${ET("مسار غير الناطقين حتى الصف العاشر","The non-native track runs to Year 10")}</strong>${ET("في الصفين 11 و12 يدرس الطلاب منهج GCSE أو IGCSE أو A Level، ووحدات الإثراء متاحة حتى الصف العاشر.","In Years 11 and 12 students follow GCSE, IGCSE or A Level, so enrichment units run to Year 10.")}</div>`:hubSoon("وحدات هذا الصف قيد الإعداد.","Units for this year are being prepared.")}${isStaff()?`<p style="margin-top:18px"><a class="btn btn-dawn" href="#/enrich-mark">📊 ${ET("تقييم منتجات الطلاب","Assess student products")}</a></p>`:""}</div></section>`)}async function pageEnrichUnit(key){const h=navH()
+const cu=stuOnly?units.find(u=>W[u.k]&&W[u.k].status==="progress"&&enrStep(W[u.k]).n):null,cP=cu&&enrStep(W[cu.k])
+const contH=cu?`<a class="enr-cont" href="#/enrich/${cu.k}?go=${cP.to}">${enrCv(cu,"enr-cv",true)}<span class="enr-ct"><small>${ET("تابع من حيث توقفت","Continue where you stopped")}</small><b>${esc(cu.title)}</b>${enrBar(cP.S)}<em>${ET(`أنجزت ${cP.n} من 6 خطوات`,`${cP.n} of 6 steps done`)} · ${ET("التالي: ","Next: ")}${cP.next}</em></span><span class="btn btn-primary">${ET("تابع","Continue")}</span></a>`:""
+h(`<section class="page-head enr-head"><div class="wrap">${hs?hs.crumb:""}<h1>${ET("المنهج الإثرائي","Enrichment curriculum")}${hs?` <span class="hub-sc">${esc(hs.label)}</span>`:stuOnly&&g?` <span class="muted" style="font-size:.55em">· ${ET("الصف "+(ORD_GRADE[g]||g),"Year "+g)}</span>`:""}</h1>${sTabs}${hs?"":trTog}\n        ${hs||stuOnly&&g?"":`<div class="enr-ygrid">${tabs}</div>`}</div></section>\n      <section class="section enr-hub"><div class="wrap">${units.length?`${contH}<ol class="enr-how4">${[["explore",ET("استكشف","Explore"),ET("4 مهام: اقرأ، ونفّذ، وتأمّل","4 missions: read, do, reflect")],["verify",ET("تحقّق","Check"),ET("8 أسئلة تقيس فهمك","8 questions on what you learned")],["apply",ET("أنتج","Create"),ET("منتج تختاره من 3","One product, chosen from 3")],["progress",ET("قيّم","Assess"),ET("تقييمك وتقييم معلمك","Your rating and your teacher's")]].map(x=>`<li>${window.HI?HI.pic(x[0],{size:34}):""}<span><b>${x[1]}</b><small>${x[2]}</small></span></li>`).join("")}</ol>\n        <div class="enr-grid">${units.map(u=>{const w=W[u.k],sc=enrScore(w),P=enrStep(w)
+return`<a class="enr-card${u.t?"":" wide"}" href="#/enrich/${u.k}">${enrCv(u,"enr-cv")}<span class="enr-cb"><span class="enr-tags"><span class="enr-term">${u.t?ET(TERMS[u.t],"Term "+u.t):ET("طوال العام","All year")}</span>${u.area?`<span class="enr-area">${esc(u.area)}</span>`:""}</span><b>${esc(u.title)}</b><small>${esc(u.q)}</small>\n            <span class="enr-ft">${stuOnly?enrBar(P.S):""}<span class="enr-st">${!stuOnly?ET("افتح الوحدة","Open the unit"):w&&w.status==="assessed"?ET("درجتك","Your score")+` <bdi>${sc.total}/100</bdi>`:w&&w.status==="submitted"?ET("بانتظار تقييم المعلم","Awaiting assessment"):P.n?ET("التالي: ","Next: ")+P.next:ET("ابدأ الوحدة","Start the unit")}</span></span></span></a>`}).join("")}\n      </div>`:nn&&y>10?`<div class="empty"><strong>${ET("مسار غير الناطقين حتى الصف العاشر","The non-native track runs to Year 10")}</strong>${ET("في الصفين 11 و12 يدرس الطلاب منهج GCSE أو IGCSE أو A Level، ووحدات الإثراء متاحة حتى الصف العاشر.","In Years 11 and 12 students follow GCSE, IGCSE or A Level, so enrichment units run to Year 10.")}</div>`:hubSoon("وحدات هذا الصف قيد الإعداد.","Units for this year are being prepared.")}${isStaff()?`<p style="margin-top:18px"><a class="btn btn-dawn" href="#/enrich-mark?y=${y}&s=${subj}">📊 ${ET("تقييم منتجات الطلاب","Assess student products")}</a></p>`:""}</div></section>`)}async function pageEnrichUnit(key,params){const h=navH()
 try{await enrReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل المنهج الإثرائي","Could not load the enrichment curriculum")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
 return}setNav("enrich")
 const u0=ENR_ALL().find(x=>x.k===key)
@@ -14329,67 +14337,143 @@ const{data,error}=await sb.from("enrich_work").upsert(row,{onConflict:"unit_key,
 if(error){toast(error.message)
 return null}w=data
 return data}
-const sc=enrScore(w),locked=w&&w.status!=="progress"
-h(`<section class="page-head enr-head" style="--c:${u.color}"><div class="wrap"><div class="crumbs"><a href="${hs||`#/enrich?subject=${enrSubjOf(key)}&y=${u.y||ENR_STAGES[u.st][2]}${key.startsWith("an-")?"&tr=nn":key.startsWith("ar-")?"&tr=nat":""}`}">${ET("المنهج الإثرائي","Enrichment")} · ${enrGradeLbl(u)}</a></div>\n        <span class="enr-term">${u.t?ET(TERMS[u.t],"Term "+u.t):ET("طوال العام","All year")} · ${enrGradeLbl(u)}${u.area?" · "+esc(u.area):""}</span><h1>${esc(u.title)}</h1>\n        <div class="enr-bq"><small>${ET("السؤال الكبير","The big question")}</small><b>${esc(u.q)}</b></div></div></section>\n      <section class="section" style="padding-top:18px"><div class="wrap enr-wrap">\n        <div class="enr-meta"><div><h3>🎯 ${ET("ماذا سأتعلّم؟","What will I learn?")}</h3><ul>${u.out.map(o=>`<li>${esc(o[0])} <span class="pill">${esc(o[1])}</span></li>`).join("")}</ul></div>\n          <div><h3>💡 ${ET("لماذا هذه الوحدة؟","Why this unit?")}</h3><p>${esc(u.why)}</p>${u.uae?`<p class="enr-uae">🇦🇪 ${esc(u.uae)}</p>`:""}${u.link?`<p class="enr-link">🔗 ${esc(u.link)}</p>`:""}</div></div>\n        ${u.hifz?`<div class="enr-hifz"><h3>📜 ${ET("نصّ الحفظ","Memorisation text")}</h3><p class="enr-hifz-ar" dir="rtl" lang="ar">${esc(u.hifz.ar)}</p><small>${esc(u.hifz.ref)}</small>${enrEN()&&u.hifz.en?`<p class="enr-hifz-en" dir="ltr">${esc(u.hifz.en)}</p>`:""}</div>`:""}\n        ${staff?`<div class="enr-guide"><b>👩‍🏫 ${ET("دليل المعلم:","Teacher guide:")}</b> ${esc(u.guide)} <a class="btn btn-ghost btn-small" href="#/enrich-mark?u=${u.k}">📊 ${ET("تقييم منتجات هذه الوحدة","Assess this unit")}</a></div>`:""}\n        ${sc?`<div class="enr-score"><div><b>${sc.mi}/20</b><span>${ET("المهام","Missions")}</span></div><div><b>${sc.ch}/20</b><span>${ET("الفحص المعرفي","Check")}</span></div><div><b>${sc.pr==null?"—":sc.pr}/60</b><span>${ET("المنتج","Product")}</span></div><div class="tot"><b>${sc.total==null?"…":sc.total}/100</b><span>${ET("المجموع","Total")}</span></div></div>`:""}\n        <h2>${window.HI?HI.pic("explore",{size:30}):""} ${ET("المهام الاستكشافية","Discovery missions")}</h2>\n        ${u.m.map((m,i)=>{const d=M[i]||{}
-return`<details class="enr-m ${d.done?"done":""}" ${!d.done&&(i===0||M[i-1]&&M[i-1].done)?"open":""}><summary><span class="enr-mn">${d.done?"✓":i+1}</span><b>${esc(m.t)}</b></summary>\n          <div class="enr-in">📖 ${esc(m.in)}</div><p><b>🛠️ ${ET("المهمة:","Task:")}</b> ${esc(m.act)}</p>\n          <label class="enr-ref">🪞 ${esc(m.ref)}<textarea rows="3" data-mi="${i}" ${locked?"disabled":""}>${esc(d.text||"")}</textarea></label>\n          ${locked?"":`<button class="btn btn-primary btn-small" data-md="${i}">${d.done?ET("تحديث","Update"):ET("أنجزت المهمة ✓","Mission done ✓")}</button>`}</details>`}).join("")}\n        <h2>${ET("الفحص المعرفي","Knowledge check")}</h2>\n        <div class="enr-chk" id="enrChk">${w&&w.check_max?`<p class="enr-done">${ET("نتيجتك:","Your score:")} <b>${w.check_score}/${w.check_max}</b> ${locked?"":`<button class="btn btn-ghost btn-small" id="chkAgain">${ET("أعد المحاولة","Retry")}</button>`}</p>`:""}\n          <div id="chkQs" ${w&&w.check_max?"hidden":""}>${u.chk.map((q,i)=>{const ord=[0,1,2,3].sort(()=>Math.random()-.5)
-return`<div class="eca-q" data-ci="${i}"><p><b>${i+1}.</b> ${esc(q[0])}</p><div>${ord.map(j=>`<button class="eca-o" data-j="${j}">${esc(q[1][j])}</button>`).join("")}</div></div>`}).join("")}</div></div>\n        <h2>${ET("المنتج النهائي: اختر واحدًا","Final product: choose one")}</h2>\n        <div class="enr-prod">${u.prod.map((p,i)=>`<label class="enr-opt ${w&&w.product&&w.product.choice===i?"on":""}"><input type="radio" name="pc" value="${i}" ${w&&w.product&&w.product.choice===i?"checked":""} ${locked?"disabled":""}><b>${esc(p[0])}</b><small>${esc(p[1])}</small></label>`).join("")}</div>\n        <div class="field"><label>${ET("صف منتجك أو الصق نصّه","Describe your product or paste its text")}</label><textarea id="pText" rows="6" ${locked?"disabled":""}>${esc(w&&w.product&&w.product.text||"")}</textarea></div>\n        <div class="field"><label>${ET("رابط (اختياري): ملف، أو فيديو، أو عرض","Link (optional): file, video or slides")}</label><input id="pLink" dir="ltr" value="${esc(w&&w.product&&w.product.link||"")}" ${locked?"disabled":""}></div>\n        <h3>📊 ${ET("سلّم التقييم: قيّم نفسك أولًا","Rubric: assess yourself first")}</h3>\n        <div class="rb-wrap"><table class="enr-rub"><thead><tr><th>${ET("المعيار","Criterion")}</th>${(enrEN()?["Beginning","Developing","Secure","Excellent"]:ENR_RUB4).map((x,i)=>`<th>${i+1} · ${x}</th>`).join("")}</tr></thead><tbody>\n          ${u.rub.map((r,ri)=>`<tr><td><b>${esc(r[0])}</b></td>${r[1].map((d,li)=>{const self=w&&w.self&&+w.self[ri]===li+1,tch=w&&w.teacher&&w.teacher.levels&&+w.teacher.levels[ri]===li+1
-return`<td class="${self?"self":""} ${tch?"tch":""}" data-ri="${ri}" data-li="${li+1}">${esc(d)}${self?`<i>🙋 ${ET("تقييمي","Me")}</i>`:""}${tch?`<i>👩‍🏫 ${ET("المعلم","Teacher")}</i>`:""}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>\n        ${w&&w.teacher&&w.teacher.feedback?`<div class="enr-fb"><b>💬 ${ET("ملاحظات المعلم:","Teacher feedback:")}</b><p>${esc(w.teacher.feedback)}</p></div>`:""}\n        ${stu&&!locked?`<div class="ig-submit"><button class="btn btn-ghost" id="pSave">${ET("حفظ","Save")}</button> <button class="btn btn-primary" id="pSend">${ET("سلّم المنتج للتقييم","Submit for assessment")}</button></div>`:""}\n        ${w&&w.status==="assessed"?`<div class="enr-badge">🏅 ${ET("أتممت الوحدة الإثرائية. أحسنت!","Enrichment unit completed!")}</div>`:""}\n      </div></section>`)
+const locked=w&&w.status!=="progress"
+const scoreH=()=>{const sc=enrScore(w)
+return sc?`<div class="enr-score"><div><b>${sc.mi}/20</b><span>${ET("المهام","Missions")}</span></div><div><b>${sc.ch}/20</b><span>${ET("الفحص المعرفي","Check")}</span></div><div><b>${sc.pr==null?"—":sc.pr}/60</b><span>${ET("المنتج","Product")}</span></div><div class="tot"><b>${sc.total==null?"…":sc.total}/100</b><span>${ET("المجموع","Total")}</span></div></div>`:""}
+const scoreUp=()=>{const e=document.getElementById("enrScore")
+if(e)e.innerHTML=scoreH()
+const n=document.getElementById("enrNav")
+if(n){n.innerHTML=navIn()
+wireGo(n)
+spy()}}
+const preview=stu?"":`<p class="enr-pre">${staff?ET("هذه معاينة الوحدة كما يراها الطالب. يكتب الطالب تأملاته ومنتجه من حسابه.","This is a preview of what the student sees. Students write their reflections and product from their own accounts."):ET("هذه معاينة الوحدة. يكتب الطالب تأملاته ويسلّم منتجه بعد تسجيل الدخول بحسابه.","This is a preview. Students write their reflections and submit their product after signing in.")}</p>`
+const P0=enrStep(w),SIB=(key.startsWith("an-")?ENRICH_AN:key.startsWith("ar-")?ENRICH_AR:key.startsWith("ss-")?ENRICH_SS:ENRICH).filter(x=>u.y?x.y===u.y:x.k===key).sort((p,q)=>p.t-q.t),at=SIB.findIndex(x=>x.k===key)
+const sibA=(x,nx)=>x?`<a class="enr-sib${nx?" nx":""}" href="#/enrich/${x.k}">${enrCv(x,"enr-cv")}<span><small>${nx?ET("الوحدة التالية","Next unit"):ET("الوحدة السابقة","Previous unit")}</small><b>${esc(enrU(x).title)}</b></span></a>`:"<span></span>"
+const navIn=()=>{const P=enrStep(w),sc=enrScore(w),it=[["over",ET("تعرّف الوحدة","About the unit"),"",false],["mis",ET("المهام","Missions"),stu?`${P.mi}/4`:"4",P.mi===4],["chk",ET("الفحص المعرفي","Knowledge check"),P.ck?`${w.check_score}/${w.check_max}`:String(u.chk.length),P.ck],["prod",ET("المنتج النهائي","Final product"),"",P.sent],["rub",ET("التقييم","Rubric"),sc&&sc.total!=null?`${sc.total}/100`:"",!!(w&&w.status==="assessed")]]
+return`<ol>${it.map((x,i)=>`<li><button type="button" data-go="${x[0]}" class="${x[3]?"ok":""}"><i>${x[3]?"✓":i+1}</i><span>${x[1]}</span>${x[2]?`<bdi>${x[2]}</bdi>`:""}</button></li>`).join("")}</ol>${stu?`<div class="enr-np">${enrBar(P.S)}<small>${ET(`${P.n} من 6 خطوات`,`${P.n} of 6 steps`)}</small></div>`:""}`}
+h(`<section class="page-head enr-head enr-hero"><div class="wrap"><div class="enr-ht"><div class="crumbs"><a href="${hs||`#/enrich?subject=${enrSubjOf(key)}&y=${u.y||ENR_STAGES[u.st][2]}${key.startsWith("an-")?"&tr=nn":key.startsWith("ar-")?"&tr=nat":""}`}">${ET("المنهج الإثرائي","Enrichment")} · ${enrGradeLbl(u)}</a></div>\n        <span class="enr-term">${u.t?ET(TERMS[u.t],"Term "+u.t):ET("طوال العام","All year")}${u.area?" · "+esc(u.area):""}</span><h1>${esc(u.title)}</h1>\n        <div class="enr-bq"><small>${ET("السؤال الكبير","The big question")}</small><b>${esc(u.q)}</b></div>\n        ${stu?`<button type="button" class="btn btn-primary enr-go" data-go="${P0.to}">${w&&w.status==="assessed"?ET("شاهد تقييمك","See your assessment"):P0.sent?ET("راجع ما سلّمته","Review your submission"):P0.n?ET("تابع: ","Continue: ")+P0.next:ET("ابدأ المهمة الأولى","Start mission 1")}</button>`:""}</div>${enrCv(u,"enr-hp",true)}</div></section>\n      <section class="section enr-sec"><div class="wrap enr-lay"><nav class="enr-nav" id="enrNav" aria-label="${ET("خطوات الوحدة","Unit steps")}">${navIn()}</nav><div class="enr-wrap">\n        <div class="enr-meta" id="enr-over"><div><h3>🎯 ${ET("ماذا سأتعلّم؟","What will I learn?")}</h3><ul class="sc-solo enr-out">${u.out.map((o,oi)=>`<li>${soloIcon([2,3,4][oi]||2,enrEN(),18)} ${qEsc(o[0])}</li>`).join("")}</ul></div>\n          <div><h3>💡 ${ET("لماذا هذه الوحدة؟","Why this unit?")}</h3><p>${qEsc(u.why)}</p>${u.uae?`<p class="enr-uae">🇦🇪 ${esc(u.uae)}</p>`:""}${u.link?`<p class="enr-link">🔗 ${esc(u.link)}</p>`:""}</div></div>\n        ${u.hifz?`<div class="enr-hifz"><h3>📜 ${ET("نصّ الحفظ","Memorisation text")}</h3><p class="enr-hifz-ar" dir="rtl" lang="ar">${esc(u.hifz.ar).replace(/\((\d+)\)/g,'<bdi class="enr-an">$1</bdi>')}</p><small>${esc(u.hifz.ref)}</small>${enrEN()&&u.hifz.en?`<p class="enr-hifz-en" dir="ltr">${esc(u.hifz.en)}</p>`:""}</div>`:""}\n        ${staff?`<div class="enr-guide"><b>👩‍🏫 ${ET("دليل المعلم:","Teacher guide:")}</b> ${qEsc(u.guide)} <a class="btn btn-ghost btn-small" href="#/enrich-mark?u=${u.k}">📊 ${ET("تقييم منتجات هذه الوحدة","Assess this unit")}</a></div>`:""}\n        <div id="enrScore">${scoreH()}</div>\n        ${preview}\n        <h2 id="enr-mis">${ET("المهام الاستكشافية","Discovery missions")}</h2>\n        <div class="enr-path">${u.m.map((m,i)=>{const d=M[i]||{}
+return`<details class="enr-m ${d.done?"done":""}" ${!d.done&&(i===0||M[i-1]&&M[i-1].done)?"open":""}><summary><span class="enr-mn">${d.done?"✓":i+1}</span><b>${esc(m.t)}</b></summary>\n          <div class="enr-p3"><b class="enr-pl">${window.HI?HI.pic("learn",{size:26}):""}${ET("اقرأ","Read")}</b><div class="enr-in">${qEsc(m.in)}</div></div>\n          <div class="enr-p3"><b class="enr-pl">${window.HI?HI.pic("practice",{size:26}):""}${ET("نفّذ","Do")}</b><p>${qEsc(m.act)}</p></div>\n          <div class="enr-p3"><b class="enr-pl">${window.HI?HI.pic("e-mirror",{size:26}):""}${ET("تأمّل","Reflect")}</b><label class="enr-ref">${qEsc(m.ref)}${stu?`<textarea rows="3" data-mi="${i}" ${locked?"disabled":""}>${esc(d.text||"")}</textarea>`:""}</label></div>\n          ${locked||!stu?"":`<button class="btn btn-primary btn-small" data-md="${i}">${d.done?ET("تحديث","Update"):ET("أنجزت المهمة ✓","Mission done ✓")}</button>`}</details>`}).join("")}</div>\n        <h2 id="enr-chk">${ET("الفحص المعرفي","Knowledge check")}</h2>\n        <div class="enr-chk" id="enrChk">${w&&w.check_max?`<p class="enr-done">${ET("أفضل نتيجة لك:","Your best score:")} <b><bdi>${w.check_score}/${w.check_max}</bdi></b> ${locked?"":`<button class="btn btn-ghost btn-small" id="chkAgain">${ET("أعد المحاولة","Retry")}</button>`}</p>`:""}\n          <div id="chkQs" ${w&&w.check_max?"hidden":""}>${u.chk.map((q,i)=>{const ord=[0,1,2,3]
+for(let a=3;a>0;a--){const b=Math.floor(Math.random()*(a+1));[ord[a],ord[b]]=[ord[b],ord[a]]}return`<div class="eca-q" data-ci="${i}"><p><b class="enr-qn">${i+1}</b> <span>${qEsc(q[0])}</span></p><div>${ord.map(j=>`<button class="eca-o" data-j="${j}">${qEsc(q[1][j])}</button>`).join("")}</div></div>`}).join("")}\n            <p class="enr-chkgo"><button class="btn btn-primary" id="chkGo" disabled>${ET("تحقّق من إجاباتي","Check my answers")}</button> <span id="chkMsg" role="status" aria-live="polite">${ET(`أجب عن الأسئلة كلها (${u.chk.length})، ويمكنك تغيير اختيارك قبل التحقّق.`,`Answer all ${u.chk.length} questions; you can change a choice before checking.`)}</span></p></div></div>\n        <h2 id="enr-prod">${ET("المنتج النهائي: اختر واحدًا","Final product: choose one")}</h2>\n        <div class="enr-prod">${u.prod.map((p,i)=>`<label class="enr-opt ${w&&w.product&&w.product.choice===i?"on":""}"><input type="radio" name="pc" value="${i}" ${w&&w.product&&w.product.choice===i?"checked":""} ${locked||!stu?"disabled":""}><b>${qEsc(p[0])}</b><small>${qEsc(p[1])}</small></label>`).join("")}</div>\n        ${stu?`<div class="field"><label for="pText">${ET("صف منتجك أو الصق نصّه","Describe your product or paste its text")}</label><textarea id="pText" rows="6" ${locked?"disabled":""}>${esc(w&&w.product&&w.product.text||"")}</textarea></div>\n        <div class="field"><label for="pLink">${ET("رابط (اختياري): ملف، أو فيديو، أو عرض","Link (optional): file, video or slides")}</label><input id="pLink" type="url" dir="ltr" placeholder="https://" value="${esc(w&&w.product&&w.product.link||"")}" ${locked?"disabled":""}></div>`:""}\n        <h2 id="enr-rub">${stu?ET("سلّم التقييم: قيّم نفسك أولًا","Rubric: assess yourself first"):ET("سلّم التقييم","Rubric")}</h2>\n        <div class="rb-wrap"><table class="enr-rub"><thead><tr><th>${ET("المعيار","Criterion")}</th>${(enrEN()?["Beginning","Developing","Secure","Excellent"]:ENR_RUB4).map((x,i)=>`<th>${i+1} · ${x}</th>`).join("")}</tr></thead><tbody>\n          ${u.rub.map((r,ri)=>`<tr><td><b>${esc(r[0])}</b></td>${r[1].map((d,li)=>{const self=w&&w.self&&+w.self[ri]===li+1,tch=w&&w.teacher&&w.teacher.levels&&+w.teacher.levels[ri]===li+1
+return`<td class="${self?"self":""} ${tch?"tch":""}" data-ri="${ri}" data-li="${li+1}" data-l="${li+1} · ${(enrEN()?["Beginning","Developing","Secure","Excellent"]:ENR_RUB4)[li]}">${esc(d)}${self?`<i class="me">🙋 ${ET("تقييمي","Me")}</i>`:""}${tch?`<i>👩‍🏫 ${ET("المعلم","Teacher")}</i>`:""}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>\n        ${w&&w.teacher&&w.teacher.feedback?`<div class="enr-fb"><b>💬 ${ET("ملاحظات المعلم:","Teacher feedback:")}</b><p>${esc(w.teacher.feedback)}</p></div>`:""}\n        ${stu&&!locked?`<div class="ig-submit"><button class="btn btn-ghost" id="pSave">${ET("حفظ","Save")}</button> <button class="btn btn-primary" id="pSend">${ET("سلّم المنتج للتقييم","Submit for assessment")}</button></div>`:""}\n        ${w&&w.status==="assessed"?`<div class="enr-badge">🏅 ${ET("أتممت الوحدة الإثرائية. أحسنت!","Enrichment unit completed!")}</div>`:""}\n        ${SIB.length>1?`<nav class="enr-sibs" aria-label="${ET("وحدات الصف","Units of this year")}">${sibA(SIB[at-1])}${sibA(SIB[at+1],true)}</nav>`:""}\n      </div></div></section>`)
+const nav=document.getElementById("enrNav"),hd=document.querySelector(".site-header"),PARTS=["over","mis","chk","prod","rub"]
+const hdH=()=>hd&&getComputedStyle(hd).position==="sticky"?hd.offsetHeight:0
+nav.style.setProperty("--enr-top",hdH()+"px")
+const goPart=k=>{const e=document.getElementById("enr-"+k)
+if(!e)return
+const bar=nav.offsetWidth>nav.parentNode.offsetWidth/2?nav.offsetHeight:0
+window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-hdH()-bar-16,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const wireGo=root=>root.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>goPart(b.dataset.go)})
+wireGo(document.querySelector(".enr-hero"))
+wireGo(nav)
+const spy=()=>{if(!nav.isConnected){window.removeEventListener("scroll",spy)
+return}let cur="over"
+PARTS.forEach(k=>{const e=document.getElementById("enr-"+k)
+if(e&&e.getBoundingClientRect().top<innerHeight*.4)cur=k})
+nav.querySelectorAll("[data-go]").forEach(b=>{const on=b.dataset.go===cur
+if(on===b.classList.contains("on"))return
+b.classList.toggle("on",on)
+if(!on){b.removeAttribute("aria-current")
+return}b.setAttribute("aria-current","step")
+const ol=b.closest("ol"),l=b.parentNode
+if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:l.offsetLeft-(ol.clientWidth-l.offsetWidth)/2})})}
+window.addEventListener("scroll",spy,{passive:true})
+spy()
+if(params&&params.get&&PARTS.includes(params.get("go")))setTimeout(()=>goPart(params.get("go")),300)
 const selfL=Object.assign({},w&&w.self||{})
 if(stu&&!locked)document.querySelectorAll(".enr-rub td[data-ri]").forEach(td=>td.onclick=()=>{selfL[td.dataset.ri]=+td.dataset.li
-td.parentElement.querySelectorAll("td").forEach(x=>x.classList.remove("self"))
-td.classList.add("self")})
+td.parentElement.querySelectorAll("td").forEach(x=>{x.classList.remove("self")
+x.setAttribute("aria-pressed","false")
+const t=x.querySelector("i.me")
+if(t)t.remove()})
+td.classList.add("self")
+td.setAttribute("aria-pressed","true")})
+if(stu&&!locked)document.querySelectorAll(".enr-rub td[data-ri]").forEach(td=>{td.tabIndex=0
+td.setAttribute("role","button")
+td.setAttribute("aria-pressed",String(td.classList.contains("self")))
+td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault()
+td.click()}}})
 document.querySelectorAll("[data-md]").forEach(b=>b.onclick=async()=>{const i=b.dataset.md,t=document.querySelector(`textarea[data-mi="${i}"]`).value.trim()
 if(t.length<10){toast(ET("اكتب تأملك في سطر على الأقل","Write at least a line of reflection"))
 return}const ms={...w&&w.missions||{}}
 ms[i]={done:true,text:t,at:(new Date).toISOString()}
-if(await save({missions:ms})){toast(ET("أحسنت! أُنجزت المهمة 🌟","Well done! Mission complete 🌟"))
-pageEnrichUnit(key)}})
-const ans={}
-document.querySelectorAll("#chkQs .eca-q").forEach(qd=>qd.querySelectorAll(".eca-o").forEach(b=>b.onclick=async()=>{const i=+qd.dataset.ci
-if(ans[i]!=null)return
-ans[i]=+b.dataset.j
-qd.querySelectorAll(".eca-o").forEach(x=>x.classList.toggle("picked",x===b))
-if(Object.keys(ans).length===u.chk.length)document.querySelectorAll("#chkQs .eca-q").forEach(q2=>{const i2=+q2.dataset.ci,ok2=ans[i2]===u.chk[i2][2]
-q2.querySelector(`.eca-o[data-j="${ans[i2]}"]`).classList.add(ok2?"ok":"no")})
-if(Object.keys(ans).length===u.chk.length){const s=Object.entries(ans).filter(([k,v])=>v===u.chk[k][2]).length
-if(await save({check_score:s,check_max:u.chk.length})){toast(ET(`نتيجتك ${s}/${u.chk.length}. راجع الأسئلة الحمراء ثم أعد المحاولة`,`Score ${s}/${u.chk.length}. Review the red ones, then retry`))
-setTimeout(()=>pageEnrichUnit(key),2600)}}}))
+if(await save({missions:ms})){toast(ET("أحسنت! أُنجزت المهمة","Well done! Mission complete"))
+const D=[...document.querySelectorAll(".enr-m")],me=D[+i]
+me.classList.add("done")
+me.querySelector(".enr-mn").textContent="✓"
+b.textContent=ET("تحديث","Update")
+scoreUp()
+const nx=D.find((x,j)=>j>+i&&!x.classList.contains("done"))
+if(nx)nx.open=true}})
+const ans={},cq=document.getElementById("chkQs"),go=document.getElementById("chkGo"),cm=document.getElementById("chkMsg"),N=u.chk.length
+let marked=false
+const cqs=()=>[...cq.querySelectorAll(".eca-q")]
+cqs().forEach(qd=>qd.querySelectorAll(".eca-o").forEach(b=>b.onclick=()=>{if(marked)return
+ans[+qd.dataset.ci]=+b.dataset.j
+qd.querySelectorAll(".eca-o").forEach(x=>{x.classList.toggle("picked",x===b)
+x.setAttribute("aria-pressed",String(x===b))})
+const n=Object.keys(ans).length
+go.disabled=n<N
+cm.textContent=n<N?ET(`أجبت عن ${n} من ${N}`,`${n} of ${N} answered`):""}))
+const chkReset=()=>{marked=false
+Object.keys(ans).forEach(k=>delete ans[k])
+cq.querySelectorAll(".eca-o").forEach(x=>{x.classList.remove("picked","ok","no")
+x.removeAttribute("aria-pressed")})
+go.textContent=ET("تحقّق من إجاباتي","Check my answers")
+go.disabled=true
+cm.textContent=""}
+if(go)go.onclick=async()=>{if(marked){chkReset()
+cq.scrollIntoView({block:"start"})
+return}const s=u.chk.filter((q,i)=>ans[i]===q[2]).length
+marked=true
+cqs().forEach(qd=>{const i=+qd.dataset.ci,good=ans[i]===u.chk[i][2]
+qd.querySelector(`.eca-o[data-j="${ans[i]}"]`).classList.add(good?"ok":"no")
+if(staff&&!good)qd.querySelector(`.eca-o[data-j="${u.chk[i][2]}"]`).classList.add("ok")})
+go.textContent=ET("أعد المحاولة","Try again")
+cm.innerHTML=`<b>${ET("نتيجتك:","Your score:")} <bdi>${s}/${N}</bdi></b> ${s===N?ET("أحسنت، كلها صحيحة.","Well done, all correct."):staff?ET("الإجابة الصحيحة بالأخضر.","The correct answer is in green."):ET("راجع الأسئلة الملوّنة بالأحمر في المهام، ثم أعد المحاولة.","Review the red questions in the missions, then try again.")}`
+if(!stu||locked)return
+const best=Math.max(s,w&&w.check_max===N?+w.check_score||0:0)
+if(await save({check_score:best,check_max:N}))scoreUp()}
 const ca=document.getElementById("chkAgain")
-if(ca)ca.onclick=()=>{document.getElementById("chkQs").hidden=false
+if(ca)ca.onclick=()=>{cq.hidden=false
 ca.parentElement.hidden=true}
 const prod=()=>{const r=document.querySelector('input[name="pc"]:checked')
 return{choice:r?+r.value:null,text:document.getElementById("pText").value.trim(),link:document.getElementById("pLink").value.trim()}}
 document.querySelectorAll('input[name="pc"]').forEach(r=>r.onchange=()=>{document.querySelectorAll(".enr-opt").forEach(x=>x.classList.toggle("on",x.contains(r)&&r.checked))})
 const ps=document.getElementById("pSave")
-if(ps)ps.onclick=async()=>{if(await save({product:prod(),self:selfL}))toast(ET("حُفظ","Saved"))}
+if(ps)ps.onclick=async()=>{const l=document.getElementById("pLink").value.trim()
+if(l&&!enrLink(l)){toast(ET("اكتب الرابط كاملًا ويبدأ بـ https://","Write the full link, starting with https://"))
+return}if(await save({product:prod(),self:selfL}))toast(ET("حُفظ","Saved"))}
 const pd=document.getElementById("pSend")
 if(pd)pd.onclick=async()=>{const p=prod(),done=Object.values(w&&w.missions||{}).filter(x=>x&&x.done).length
-if(p.choice==null||p.text.length<30){toast(ET("اختر منتجًا واكتب وصفه (30 حرفًا على الأقل)","Choose a product and describe it (30+ characters)"))
+if(p.link&&!enrLink(p.link)){toast(ET("اكتب الرابط كاملًا ويبدأ بـ https://","Write the full link, starting with https://"))
+return}if(p.choice==null||p.text.length<30){toast(ET("اختر منتجًا واكتب وصفه (30 حرفًا على الأقل)","Choose a product and describe it (30+ characters)"))
 return}if(Object.keys(selfL).length<u.rub.length){toast(ET("قيّم نفسك في كل معايير السلّم أولًا","Self-assess every rubric criterion first"))
 return}if(done<4&&!confirm(ET(`أنجزت ${done} من 4 مهام. هل تريد التسليم الآن؟`,`You finished ${done}/4 missions. Submit anyway?`)))return
-if(await save({product:p,self:selfL,status:"submitted"})){toast(ET("سُلّم المنتج لمعلمك 📤","Submitted to your teacher 📤"))
+if(await save({product:p,self:selfL,status:"submitted"})){toast(ET("سُلّم المنتج لمعلمك","Submitted to your teacher"))
 pageEnrichUnit(key)}}}async function pageEnrichMark(params){const h=navH()
 try{await enrReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل المنهج الإثرائي","Could not load the enrichment curriculum")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
 return}setNav("enrich")
 if(!isStaff()){location.hash="#/enrich"
 return}loading()
-const uf=params.get("u")||"",yf=params.get("y")||""
+const uf=params.get("u")||"",yf=params.get("y")||"",sf=/^(islamic|arabic|social)$/.test(params.get("s")||"")?params.get("s"):""
 let q=sb.from("enrich_work").select("id, unit_key, status, missions, check_score, check_max, product, self, teacher, updated_at, profiles(full_name_ar, year_group)").neq("status","progress").order("updated_at",{ascending:false}).limit(200)
 if(uf)q=q.eq("unit_key",uf)
-const{data:rows0}=await q
-const rows=(rows0||[]).filter(r=>!yf||String(r.profiles&&r.profiles.year_group)===yf)
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/enrich">${ET("المنهج الإثرائي","Enrichment")}</a></div><h1>${ET("تقييم المنتجات الإثرائية","Assess enrichment products")}</h1>\n        <div class="field" style="max-width:420px"><select id="uSel"><option value="">${ET("كل الوحدات","All units")}</option>${ENR_ALL().map(u=>`<option value="${u.k}" ${u.k===uf?"selected":""}>${hubName(enrSubjOf(u.k))} · ${enrGradeLbl(u)} · ${esc(u.title)}</option>`).join("")}</select></div>\n        <div class="field" style="max-width:220px"><select id="ySel"><option value="">${ET("كل الصفوف","All years")}</option>${Array.from({length:13},(_,i)=>i+1).map(yy=>`<option value="${yy}" ${String(yy)===yf?"selected":""}>${ET("الصف "+yy,"Year "+yy)}</option>`).join("")}</select></div></div></section>\n      <section class="section" style="padding-top:12px"><div class="wrap">${(rows||[]).length?`<div class="rb-wrap"><table class="manage-table"><thead><tr><th>${ET("الطالب","Student")}</th><th>${ET("الوحدة","Unit")}</th><th>${ET("الحالة","Status")}</th><th>${ET("الدرجة","Score")}</th><th></th></tr></thead><tbody>\n        ${rows.map(r=>{const u=ENR_ALL().find(x=>x.k===r.unit_key)||{title:r.unit_key},sc=enrScore(r)
-return`<tr><td>${esc(r.profiles&&r.profiles.full_name_ar||"—")} <small class="muted">G${r.profiles&&r.profiles.year_group||""}</small></td><td>${esc(u.title)}</td><td>${r.status==="assessed"?"✅ "+ET("قُيّم","Assessed"):"📤 "+ET("بانتظار التقييم","Awaiting")}</td><td>${sc&&sc.total!=null?sc.total+"/100":"—"}</td><td><button class="btn btn-primary btn-small" data-as="${r.id}">${ET("تقييم","Assess")}</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty"><strong>${ET("لا توجد منتجات مسلّمة بعد","No submissions yet")}</strong></div>`}</div></section>`)
-const goMark=()=>{const a=document.getElementById("uSel").value,b=document.getElementById("ySel").value,qs=[a&&"u="+a,b&&"y="+b].filter(Boolean).join("&")
+else if(sf)q=q.eq("subject",sf)
+const{data:rows0,error:rErr}=await q
+if(rErr){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${ET("تعذّر تحميل منتجات الطلاب","Could not load the student products")}</strong>${ET("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
+return}const rows=(rows0||[]).filter(r=>!yf||String(r.profiles&&r.profiles.year_group)===yf).sort((a,b)=>(a.status==="assessed")-(b.status==="assessed"))
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/enrich">${ET("المنهج الإثرائي","Enrichment")}</a></div><h1>${ET("تقييم المنتجات الإثرائية","Assess enrichment products")}</h1>\n        <div class="field" style="max-width:420px"><select id="uSel"><option value="">${ET("كل الوحدات","All units")}</option>${["islamic","arabic","social"].map(sj=>`<optgroup label="${hubName(sj)}">${ENR_ALL().filter(u=>enrSubjOf(u.k)===sj&&(!yf||!u.y||String(u.y)===yf||u.k===uf)).map(u=>`<option value="${u.k}" ${u.k===uf?"selected":""}>${enrGradeLbl(u)}${u.k.startsWith("an-")?" · "+ET("غير الناطقين","Non-native"):""} · ${esc(enrU(u).title)}</option>`).join("")}</optgroup>`).join("")}</select></div>\n        <div class="field" style="max-width:220px"><select id="ySel"><option value="">${ET("كل الصفوف","All years")}</option>${Array.from({length:12},(_,i)=>i+1).map(yy=>`<option value="${yy}" ${String(yy)===yf?"selected":""}>${ET("الصف "+(ORD_GRADE[yy]||yy),"Year "+yy)}</option>`).join("")}</select></div></div></section>\n      <section class="section" style="padding-top:12px"><div class="wrap">${(rows||[]).length?`<div class="rb-wrap"><table class="manage-table"><thead><tr><th>${ET("الطالب","Student")}</th><th>${ET("الوحدة","Unit")}</th><th>${ET("الحالة","Status")}</th><th>${ET("الدرجة","Score")}</th><th></th></tr></thead><tbody>\n        ${rows.map(r=>{const u=ENR_ALL().find(x=>x.k===r.unit_key)||{title:r.unit_key},sc=enrScore(r)
+return`<tr><td>${esc(r.profiles&&r.profiles.full_name_ar||"—")} <small class="muted">${r.profiles&&r.profiles.year_group?ET("الصف "+(ORD_GRADE[r.profiles.year_group]||r.profiles.year_group),"Year "+r.profiles.year_group):""}</small></td><td>${esc(u.title)}</td><td>${r.status==="assessed"?"✅ "+ET("قُيّم","Assessed"):"📤 "+ET("بانتظار التقييم","Awaiting")}</td><td>${sc&&sc.total!=null?sc.total+"/100":"—"}</td><td><button class="btn btn-primary btn-small" data-as="${r.id}">${ET("تقييم","Assess")}</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty"><strong>${ET("لا توجد منتجات مسلّمة بعد","No submissions yet")}</strong></div>`}</div></section>`)
+const goMark=()=>{const a=document.getElementById("uSel").value,b=document.getElementById("ySel").value,qs=[a&&"u="+a,b&&"y="+b,!a&&sf&&"s="+sf].filter(Boolean).join("&")
 location.hash="#/enrich-mark"+(qs?"?"+qs:"")}
 document.getElementById("uSel").onchange=goMark
 document.getElementById("ySel").onchange=goMark
 document.querySelectorAll("[data-as]").forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.as),u=ENR_ALL().find(x=>x.k===r.unit_key)
 if(!u)return
-const L=Object.assign({},r.teacher&&r.teacher.levels||r.self||{})
+const L=Object.assign({},r.teacher&&r.teacher.levels||{})
 const d=document.createElement("dialog")
 d.className="wide-dlg"
-d.innerHTML=`<h2 style="font-size:1.2rem">${esc(u.title)} — ${esc(r.profiles&&r.profiles.full_name_ar||"")}</h2>\n        <p><b>${ET("المهام:","Missions:")}</b> ${Object.values(r.missions||{}).filter(x=>x&&x.done).length}/4 · <b>${ET("الفحص:","Check:")}</b> ${r.check_score??"—"}/${r.check_max??5}</p>\n        <details><summary>${ET("تأملات الطالب في المهام","Mission reflections")}</summary>${u.m.map((m,i)=>`<p><b>${esc(m.t)}:</b> ${esc(r.missions&&r.missions[i]&&r.missions[i].text||"—")}</p>`).join("")}</details>\n        <div class="enr-fb"><b>${esc(u.prod[r.product&&r.product.choice||0][0])}</b><p style="white-space:pre-wrap">${esc(r.product&&r.product.text||"")}</p>${r.product&&r.product.link?`<a href="${esc(r.product.link)}" target="_blank" rel="noopener">🔗 ${esc(r.product.link)}</a>`:""}</div>\n        <div class="rb-wrap"><table class="enr-rub mark"><tbody>${u.rub.map((c,ri)=>`<tr><td><b>${esc(c[0])}</b></td>${c[1].map((t,li)=>`<td data-ri="${ri}" data-li="${li+1}" class="${+L[ri]===li+1?"tch":""} ${r.self&&+r.self[ri]===li+1?"self":""}">${esc(t)}${r.self&&+r.self[ri]===li+1?"<i>🙋</i>":""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n        <div class="field"><label>${ET("ملاحظات للطالب (نقطة قوة + خطوة تطوير)","Feedback (a strength + a next step)")}</label><textarea id="fbT" rows="3">${esc(r.teacher&&r.teacher.feedback||"")}</textarea></div>\n        <div class="dialog-actions"><button class="btn btn-ghost" id="mX">${ET("إغلاق","Close")}</button><button class="btn btn-ghost" id="mBack">${ET("إعادة للطالب للتحسين","Return for improvement")}</button><button class="btn btn-primary" id="mOk">${ET("اعتماد التقييم","Save assessment")}</button></div>`
+d.innerHTML=`<h2 style="font-size:1.2rem">${esc(u.title)} — ${esc(r.profiles&&r.profiles.full_name_ar||"")}</h2>\n        <p><b>${ET("المهام:","Missions:")}</b> ${Object.values(r.missions||{}).filter(x=>x&&x.done).length}/4 · <b>${ET("الفحص:","Check:")}</b> <bdi>${r.check_score??"—"}/${r.check_max??u.chk.length}</bdi></p>\n        <details><summary>${ET("تأملات الطالب في المهام","Mission reflections")}</summary>${u.m.map((m,i)=>`<p><b>${esc(m.t)}:</b> ${esc(r.missions&&r.missions[i]&&r.missions[i].text||"—")}</p>`).join("")}</details>\n        <div class="enr-fb"><b>${esc(u.prod[r.product&&r.product.choice||0][0])}</b><p style="white-space:pre-wrap">${esc(r.product&&r.product.text||"")}</p>${r.product&&r.product.link?enrLink(r.product.link)?`<a href="${esc(enrLink(r.product.link))}" target="_blank" rel="noopener noreferrer">🔗 ${esc(r.product.link)}</a>`:`<span dir="ltr">${esc(r.product.link)}</span>`:""}</div>\n        <div class="rb-wrap"><table class="enr-rub mark"><tbody>${u.rub.map((c,ri)=>`<tr><td><b>${esc(c[0])}</b></td>${c[1].map((t,li)=>`<td data-ri="${ri}" data-li="${li+1}" class="${+L[ri]===li+1?"tch":""} ${r.self&&+r.self[ri]===li+1?"self":""}">${esc(t)}${r.self&&+r.self[ri]===li+1?"<i>🙋</i>":""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>\n        <div class="field"><label>${ET("ملاحظات للطالب (نقطة قوة + خطوة تطوير)","Feedback (a strength + a next step)")}</label><textarea id="fbT" rows="3">${esc(r.teacher&&r.teacher.feedback||"")}</textarea></div>\n        <div class="dialog-actions"><button class="btn btn-ghost" id="mX">${ET("إغلاق","Close")}</button><button class="btn btn-ghost" id="mBack">${ET("إعادة للطالب للتحسين","Return for improvement")}</button><button class="btn btn-primary" id="mOk">${ET("اعتماد التقييم","Save assessment")}</button></div>`
 document.body.appendChild(d)
 d.showModal()
 d.querySelectorAll("td[data-ri]").forEach(td=>td.onclick=()=>{L[td.dataset.ri]=+td.dataset.li
