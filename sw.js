@@ -1,4 +1,4 @@
-const VERSION="hira-v1177"
+const VERSION="hira-v1179"
 const DECKS="hira-decks"
 const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
@@ -39,3 +39,12 @@ return}if(url.origin===location.origin){e.respondWith(networkFirst(req))
 return}if(/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)||url.hostname==="cdnjs.cloudflare.com"||url.hostname==="cdn.jsdelivr.net"){e.respondWith(cacheFirst(req))
 return}if(url.hostname.endsWith(".supabase.co")&&CURRICULUM.test(url.pathname)){e.respondWith(networkFirst(req))
 return}})
+self.addEventListener("push",e=>{let d={}
+try{d=e.data.json()}catch(err){}const ar=/[\u0600-\u06FF]/.test(d.title||"حراء")
+e.waitUntil(self.registration.showNotification(d.title||"وصلك تنبيه جديد في حراء",{icon:"icon-192.png",badge:"icon-192.png",tag:d.id||"hiraa",dir:ar?"rtl":"ltr",lang:ar?"ar":"en",data:{link:d.link||"#/"}}))})
+self.addEventListener("notificationclick",e=>{e.notification.close()
+const l=String((e.notification.data||{}).link||"#/"),u=new URL("./"+(l[0]==="#"?l:"#/"),self.registration.scope).href
+e.waitUntil(self.clients.matchAll({type:"window"}).then(async W=>{const w=W.find(x=>x.url.startsWith(self.registration.scope)&&!x.url.includes("/resources/"))
+if(w){try{await w.focus()
+w.postMessage({hiraaGo:l[0]==="#"?l:"#/"})
+return}catch(err){}}return self.clients.openWindow(u)}))})
