@@ -95,4 +95,4 @@ html body .hp-head .hp-nav a:hover { background: rgba(255, 255, 255, .16); }
 html body .hp-head .hp-nav a[aria-current] { background: #fff; color: #0D4C8C !important; }
 html body .hp-head .hp-dawn { background: #fff; color: #0D4C8C !important; }
 html body .hp-head .hp-ghost { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, .55); }
-.hp-logo img { content: url("/art/brand/hiraa-lockup-on-dark.svg"); }
+.hp-logo img { content: url("/art/brand/hiraa-lockup-on-blue.svg"); }
