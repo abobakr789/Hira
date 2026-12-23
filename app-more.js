@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="36ad3ee3223e"
+window.__moreBuild="bf1483ceb36d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6335,7 +6335,7 @@ if(i.value===R.right)l.classList.add("ok")
 else if(i.value===pick)l.classList.add("no")})
 head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
 const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: ${esc(txt)}</p>`:""}${R.why&&!(en&&/[ء-ي]/.test(R.why))?`<p>${esc(R.why)}</p>`:""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: ${esc(txt)}</p>`:""}${R.why&&!(en&&/[ء-ي]/.test(R.why.replace(/﴿[^﴾]*﴾|ﷺ/g,"")))?`<p>${esc(R.why)}</p>`:""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${R.done?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
 const nx=f.querySelector(".drl-a button")
 nx.onclick=()=>{if(R.done)return end(R)
