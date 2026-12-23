@@ -12,8 +12,8 @@
 @font-face { font-family: "HpDigits"; font-weight: 550 1000; src: url("/art/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #DDE2E0; --hp-stone: #F1F3F2;
-  --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #0FA4AF; --hp-dawn-ink: #03262B;
+  --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #CFE1F2; --hp-stone: #EFF8FF;
+  --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #2F9BF0; --hp-dawn-ink: #03262B;
   --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #5F8D7A 0 25%, #8FC2A6 25% 50%, #BFD9C1 50% 75%, #E8F2E1 75%);
   --hp-font: "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
 }
@@ -22,7 +22,7 @@ body.hp-arabic { --hp-c: #39694F; --hp-cd: #294D3A; --hp-soft: #E6F3EB; --hp-sj:
 body.hp-social { --hp-c: #48694B; --hp-cd: #344D36; --hp-soft: #EFF6EF; --hp-sj: #BFD9C1; --hp-sji: #17331E; --hp-bar: linear-gradient(to left, #8FC2A6, #8FC2A659); }
 
 /* type and page */
-html body { font-family: var(--hp-font) !important; background: #fff !important; color: var(--hp-ink) !important; }
+html body { font-family: var(--hp-font) !important; background: #EFF8FF !important; color: var(--hp-ink) !important; }
 html body *:not(svg):not(svg *) { font-family: inherit !important; }
 html body :is(h1, h2, h3, h4) { font-weight: 700 !important; letter-spacing: 0 !important; }
 html body :is(h2, h3) { color: var(--hp-ink) !important; }
@@ -37,7 +37,7 @@ html body a:focus-visible, html body button:focus-visible { outline: 3px solid v
 .hp-nav a:hover, .hp-nav a[aria-current] { background: var(--hp-soft); color: var(--hp-cd); }
 .hp-acts { display: flex; gap: 8px; margin-inline-start: auto; }
 .hp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; border-radius: 8px; font-size: 15.2px; font-weight: 600; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
-.hp-dawn { background: #0B7F88; color: #fff !important; } /* 21 Dec 2026: white text on a deeper teal (5:1), instead of dark text on the mid teal */
+.hp-dawn { background: #1266BB; color: #fff !important; } /* 21 Dec 2026: white text on a deeper teal (5:1), instead of dark text on the mid teal */
 .hp-dawn:hover { filter: brightness(.95); }
 .hp-ghost { border-color: var(--hp-line); color: var(--hp-ink) !important; background: #fff; }
 .hp-ghost:hover { border-color: var(--hp-navy); color: var(--hp-navy) !important; }
@@ -47,8 +47,8 @@ html body a:focus-visible, html body button:focus-visible { outline: 3px solid v
 html body :is(.pill, .ibtn) { border-radius: 8px !important; font-weight: 600 !important; font-size: 15.2px !important; padding: 10px 20px !important; box-shadow: none !important; transform: none !important;
   background: var(--hp-navy) !important; color: #fff !important; border: 1px solid transparent !important; text-decoration: none !important; }
 html body :is(.pill, .ibtn):hover { background: var(--hp-navy-d) !important; }
-html body :is(.pill.gold, .ibtn.primary) { background: #0B7F88 !important; color: #fff !important; }
-html body :is(.pill.gold, .ibtn.primary):hover { background: #096A72 !important; }
+html body :is(.pill.gold, .ibtn.primary) { background: #1266BB !important; color: #fff !important; }
+html body :is(.pill.gold, .ibtn.primary):hover { background: #0D4C8C !important; }
 html body :is(.pill.line, .ibtn.secondary) { background: #fff !important; color: var(--hp-ink) !important; border-color: var(--hp-line) !important; }
 html body :is(.pill.line, .ibtn.secondary):hover { border-color: var(--hp-navy) !important; color: var(--hp-navy) !important; }
 
@@ -87,3 +87,12 @@ html body :is(.cta, .school-call) :is(p, .lead) { color: #D6E0EE !important; }
 /* 23 Dec 2026: subject shade (sage palette) fills the title band; text on it uses the matching dark ink */
 html body:is(.hp-islamic, .hp-arabic, .hp-social) :is(.hero, .institution-hero) { background: var(--hp-sj) !important; --hp-c: var(--hp-sji); --hp-cd: var(--hp-sji); --hp-muted: var(--hp-sji); --hp-ink: var(--hp-sji); }
 html body:is(.hp-islamic, .hp-arabic, .hp-social) :is(.hero, .institution-hero) :is(.en, .breadcrumb span, h1 em, .hero-note p, figcaption) { color: var(--hp-sji) !important; }
+
+/* 23 Dec 2026 (evening): the blue bar, as in the platform */
+.hp-head { background: #1266BB; border-bottom: 0; backdrop-filter: none; box-shadow: 0 1px 6px rgba(13, 76, 140, .25); }
+html body .hp-head .hp-nav a { color: #fff !important; }
+html body .hp-head .hp-nav a:hover { background: rgba(255, 255, 255, .16); }
+html body .hp-head .hp-nav a[aria-current] { background: #fff; color: #0D4C8C !important; }
+html body .hp-head .hp-dawn { background: #fff; color: #0D4C8C !important; }
+html body .hp-head .hp-ghost { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, .55); }
+.hp-logo img { content: url("/art/brand/hiraa-lockup-on-dark.svg"); }
