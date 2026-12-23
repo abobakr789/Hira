@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="923acbbb9f5f"
+window.__moreBuild="05c369567e84"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -16523,9 +16523,12 @@ const opt=b.dataset.o,st=document.getElementById("lvSend")
 document.querySelectorAll(".lv-btns [data-o]").forEach(x=>{x.disabled=true
 x.classList.toggle("on",x===b)})
 if(st)st.textContent=CT("جارٍ إرسال إجابتك…","Sending your answer…")
+const stillCurrent=()=>G.state==="question"&&G.q_idx===round&&location.hash===playRoute&&b.isConnected
 let r=null
-for(let i=0;i<2;i++){try{r=await sb.rpc("live_answer",{p_player:me.player,p_token:me.token,p_option:opt})}catch(e){r={error:e}}if(!r.error||/late|closed|already|dup/i.test(r.error.message||""))break
-await new Promise(ok=>setTimeout(ok,800))}if(!r.error){picked=opt
+for(let i=0;i<2;i++){if(!stillCurrent())return
+try{r=await sb.rpc("live_answer",{p_player:me.player,p_token:me.token,p_option:opt})}catch(e){r={error:e}}if(!r.error||/late|closed|already|dup/i.test(r.error.message||""))break
+await new Promise(ok=>setTimeout(ok,800))}if(!stillCurrent())return
+if(!r.error){picked=opt
 res=r.data
 sendErr=""}else if(/late|closed/i.test(r.error.message||"")){sendErr="late"
 picked=null
@@ -16612,7 +16615,9 @@ if(user!==sid||!/^[\w-]+$/.test(id||""))continue
 const classic=type==="hiraa.classic.v1"&&scope===LANG
 if(!classic&&!(type==="hiraa.round.v1"&&scope==="lesson"&&lang===String(en)&&mode))continue
 try{const d=JSON.parse(localStorage.getItem(key)),age=Date.now()-d.time
-if(age>=0&&age<864e5&&Number.isInteger(d.seed)&&(classic?Array.isArray(d.results):d.key===key&&d.data))lesson(id).saved++}catch{}}}catch{}const due=host.querySelector("a")
+if(age>=0&&age<864e5&&Number.isInteger(d.seed)&&(classic?Array.isArray(d.results):d.key===key&&d.data)){const draft=lesson(id)
+draft.saved++
+draft.latest=Math.max(draft.latest||0,Number(d.time))}}catch{}}}catch{}const due=host.querySelector("a")
 Promise.resolve(sb.from("review_cards").select("qkey",{count:"exact",head:true}).eq("user_id",sid).lte("due_on",dubaiDay(0))).then(({count,error})=>{if(active()&&!error&&Number.isInteger(count))due.textContent+=T(" · مستحق الآن "," · Due now ")+count}).catch(()=>{})
 const box=host.querySelector(".ach-grid")
 try{const{data,error}=await sb.from("game_plays").select("lesson_id,mode,score,max_score").eq("user_id",sid).order("played_at",{ascending:false}).limit(100)
@@ -16627,12 +16632,14 @@ if(!active())return
 if(res.error)throw res.error
 const titles=new Map(res.data.map(l=>[String(l.id),l]))
 const stations=[]
-let perfectCount=0
+let perfectCount=0,recommendation=null
 const cards=ids.filter(id=>titles.get(id)?.code).map(id=>{const l=titles.get(id),{saved,scores}=games.get(id)
-const n=scores.size,pct=n?Math.floor([...scores.values()].reduce((a,b)=>a+b,0)*100/n):0
+const n=scores.size,average=n?[...scores.values()].reduce((sum,x)=>sum+x,0)/n:0
+const pct=Math.floor(average*100)
 const perfect=n>0&&pct===100
 if(perfect)perfectCount++
-const status=n?pct+"%":T("محفوظة","Saved")
+const latest=games.get(id).latest||0
+if((saved||!perfect)&&(!recommendation||latest>recommendation.latest||!latest&&!recommendation.latest&&average<recommendation.average)){recommendation={latest,average,pct,code:l.code,title:en&&l.title_en||l.title_ar||l.code}}const status=n?pct+"%":T("محفوظة","Saved")
 stations.push(`<a class="${perfect?"lit":""}" href="#/lesson/${encodeURIComponent(l.code)}?tab=games">\n          <b style="--lit:${pct}%">${perfect?'<span aria-hidden="true">★</span>':status}</b>\n          <span>${esc(en&&l.title_en||l.title_ar||l.code)}</span>\n          ${perfect?"<bdi>100%</bdi>":""}</a>`)
 return`<a class="ach-game" href="#/lesson/${encodeURIComponent(l.code)}?tab=games">\n          <strong>${esc(en&&l.title_en||l.title_ar||l.code)}</strong>\n          ${saved?`<b>${T("جولات محفوظة على هذا الجهاز","Saved on this device")} · ${saved}</b>`:""}\n          ${n?`<span>${T("عدد الألعاب","Games")} · ${n} <bdi dir="ltr">${pct}%</bdi></span><progress aria-label="${T("متوسط الأداء","Average score")}" value="${pct}" max="100"></progress>`:""}\n          <em>${T("افتح ألعاب الدرس ←","Open lesson games →")}</em></a>`})
 if(!cards.length){host.hidden=true
@@ -16641,7 +16648,10 @@ journey.className="ach-journey"
 journey.dir=en?"ltr":"rtl"
 const name=T("رحلة الإتقان","Mastery journey")
 journey.setAttribute("aria-label",name)
-journey.innerHTML=`<header><strong>${name}</strong><span>★ ${perfectCount} / ${stations.length}</span></header>\n        <p>${T("المحطات المحفوظة أولًا ثم أحدث الدروس. تضيء النجمة عند بلوغ متوسط ألعاب الدرس 100%.","Saved rounds first, then recent lessons. A star lights up at a 100% game average.")}</p>\n        <div class="ach-route">${stations.join("")}</div>\n        <footer><button type="button" data-prev>${T("→ السابق","← Previous")}</button>\n        <span aria-live="polite"></span><button type="button" data-next>${T("التالي ←","Next →")}</button></footer>`
+const pick=recommendation
+const why=pick?.latest?T("لديك جولة محفوظة هنا على هذا الجهاز.","Your most recent saved round is here."):pick?T("هنا أكبر فرصة للتحسّن. متوسط ألعابك ","Room to improve. Your game average is ")+`<bdi dir="ltr">${pick.pct}%</bdi>`:T("أضأت كل النجوم في هذه الخريطة. جرّب مهمة اليوم.","All visible stars are lit. Try the daily mission.")
+const target=pick?"#/lesson/"+encodeURIComponent(pick.code)+"?tab=games":"#/review?mission=1"
+journey.innerHTML=`<header><strong>${name}</strong><span>★ ${perfectCount} / ${stations.length}</span></header>\n        <p>${T("المحطات المحفوظة أولًا ثم أحدث الدروس. تضيء النجمة عند بلوغ متوسط ألعاب الدرس 100%.","Saved rounds first, then recent lessons. A star lights up at a 100% game average.")}</p>\n        <a class="ach-next-stop" href="${target}">\n          <span><small>${T("محطتك التالية","Your next stop")}</small>\n          <strong dir="auto">${pick?esc(pick.title):T("مهمة اليوم","Daily mission")}</strong>\n          ${why}</span><b>${pick?T("ألعاب الدرس ←","Lesson games →"):T("افتح المهمة ←","Open mission →")}</b>\n        </a>\n        <div class="ach-route">${stations.join("")}</div>\n        <footer><button type="button" data-prev>${T("→ السابق","← Previous")}</button>\n        <span aria-live="polite"></span><button type="button" data-next>${T("التالي ←","Next →")}</button></footer>`
 box.before(journey)
 const track=journey.querySelector(".ach-route"),footer=journey.querySelector("footer")
 const prev=footer.querySelector("[data-prev]"),next=footer.querySelector("[data-next]")
@@ -16659,6 +16669,35 @@ next.onclick=()=>moveRoute(1)
 track.onscroll=syncRoute
 if(window.ResizeObserver)new ResizeObserver(syncRoute).observe(track)
 syncRoute()
+const passport=document.createElement("details")
+passport.className="ach-passport"
+passport.dir=en?"ltr":"rtl"
+passport.innerHTML=`<summary>${T("جواز إنجاز حراء","Hiraa achievement passport")}</summary>\n        <p>${T("احصل على 100% في جولة واحدة لتكسب ختم الدرس. يبقى ختمك حتى لو انخفضت نتيجتك لاحقًا.","Score 100% in one round to earn a lesson stamp. Later scores do not remove it.")}</p>\n        <div aria-live="polite"></div>`
+box.before(passport)
+const stampCode=new URLSearchParams(location.hash.split("?")[1]).get("stamp")
+const pages=passport.querySelector("div")
+let busy=false
+passport.ontoggle=async()=>{if(!passport.open||busy||!active())return
+busy=true
+pages.textContent=T("نجمع أختامك…","Collecting stamps…")
+try{const earned=new Set,groups=new Map
+for(let offset=0;;offset+=500){const result=await sb.from("game_plays").select("lesson_id,score,max_score").eq("user_id",sid).order("played_at",{ascending:false}).range(offset,offset+499)
+if(!active())return
+if(result.error)throw result.error
+for(const r of result.data){if(r.lesson_id&&r.max_score>0&&+r.score===+r.max_score)earned.add(String(r.lesson_id))}if(result.data.length<500)break}const keys=[...earned]
+for(let i=0;i<keys.length;i+=40){const result=await sb.from("lessons").select("id,code,title_ar,title_en,units(subject_id,track)").in("id",keys.slice(i,i+40))
+if(!active())return
+if(result.error)throw result.error
+for(const l of result.data){if(!l.code)continue
+const subject=SUBJECT_BY_ID[l.units?.subject_id]
+const name=subject?subjName(subject,l.units.track,en):T("دروس أخرى","Other lessons")
+if(!groups.has(name))groups.set(name,[])
+groups.get(name).push(l)}}pages.innerHTML=[...groups].map(([name,list])=>`<details>\n            <summary>${esc(name)} · ${list.length}</summary>\n            <div class="stamp-book">${list.sort((a,b)=>a.code.localeCompare(b.code)).map(l=>`\n              <a href="#/lesson/${encodeURIComponent(l.code)}?tab=games">\n                <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">\n                  <circle cx="40" cy="40" r="37" stroke-dasharray="2 3"/>\n                  <path d="M40 6 50 16H64V30L74 40 64 50V64H50L40 74 30 64H16V50L6 40 16 30V16H30Z"/>\n                  <path d="M22 55H58M26 55V29H31V33H37V29H43V33H49V29H54V55M35 55V46Q40 36 45 46V55M31 39V43M49 39V43"/>\n                </svg>\n                <bdi>100%</bdi><strong dir="auto">${esc(en&&l.title_en||l.title_ar||l.code)}</strong>\n              </a>`).join("")}</div></details>`).join("")||T("ابدأ بألعاب أحد دروسك لتجمع أول ختم.","Play a lesson game to earn your first stamp.")
+const selected=stampCode&&[...pages.querySelectorAll("a")].find(a=>a.hash==="#/lesson/"+encodeURIComponent(stampCode)+"?tab=games")
+if(selected&&passport.open){selected.closest("details").open=true
+selected.focus()}else if(pages.firstElementChild)pages.firstElementChild.open=true}catch{busy=false
+pages.textContent=T("تعذّر تحميل الأختام. أغلق الجواز وافتحه للمحاولة مجددًا.","Close and reopen the passport to retry.")}}
+if(stampCode)passport.open=true
 box.innerHTML=cards.slice(0,3).join("")
 if(cards.length>3){const more=document.createElement("button")
 more.className="btn btn-ghost"
@@ -16785,9 +16824,33 @@ if(!e1&&!S?.questions?.length){toast(T2("لا توجد أسئلة متاحة","N
 return}if(e1){toast(/played/.test(e1.message)?T2("لعبت هذا التحدّي من قبل","You already played"):/expired/.test(e1.message)?T2("انتهى التحدّي","Challenge ended"):e1.message)
 return}const Q=(S.questions||[]).map(q=>({...q,opts:shuffleArr(q.options||[])})),ans={},t0=Date.now()
 h(`<section class="section"><div class="wrap prep-exam" style="max-width:760px"><div class="prep-bar"><b>⚔️ ${esc(S.title||"")}</b><span id="dT" dir="ltr">0:00</span><span id="prepA">0/${Q.length}</span></div>${faceoff(true)}<section class="duel-map"><progress id="duelMeter" value="0" max="${Q.length}" aria-label="${T2("تقدّمك","Your progress")}"></progress><div id="duelMap">${Q.map((_,i)=>`<button type="button" aria-label="${T2("السؤال ","Question ")}${i+1}">${i+1}</button>`).join("")}</div><button id="duelJump" type="button">${T2("أول سؤال بلا إجابة","First unanswered question")}</button></section>\n        ${Q.map((q,i)=>`<div class="prep-q" id="pq${i}"><p><b>${i+1}.</b> ${esc(q.stem)}</p><div class="prep-opts">${q.opts.map(o=>`<button type="button" data-q="${i}" data-o="${esc(o.id)}">${esc(o.text)}</button>`).join("")}</div></div>`).join("")}\n        <button class="btn btn-dawn" id="dSend">${T2("أنهيت!","Done!")}</button></div></section>`)
+const changed=new Set,race=document.createElement("section")
+race.className="duel-race"
+const lane=label=>`<div><span>${label}</span><b dir="ltr">0 / ${Q.length}</b><i><em></em></i></div>`
+race.innerHTML=`<small>${T2("سباق الإجابات · التقدّم لا يحدّد الفائز","Answer progress · not the final score")}</small>${lane(T2("أنت","You"))}${lane(T2("منافس مباشر","Live rival"))}`
+document.querySelector(".duel-map").before(race)
+const lanes=race.querySelectorAll("div")
+function position(row,count){row.hidden=count==null
+row.querySelector("b").textContent=(count||0)+" / "+Q.length
+row.querySelector("em").style.width=(count||0)*100/Q.length+"%"}position(lanes[1],null)
+let channel,ready=false,closed=false
+const key=crypto.randomUUID?.()||Math.random().toString(36).slice(2)
+const publish=()=>{if(ready&&!closed)channel.track({count:Object.keys(ans).length}).catch(()=>{})}
+const cleanup=()=>{if(closed)return
+closed=true
+window.removeEventListener("pagehide",cleanup)
+if(channel)sb.removeChannel(channel).catch(()=>{})}
+window.addEventListener("pagehide",cleanup)
+if(sb.channel)try{channel=sb.channel("duel-progress-"+code,{config:{presence:{key}}})
+channel.on("presence",{event:"sync"},()=>{if(!race.isConnected||closed)return
+const counts=Object.entries(channel.presenceState()).filter(([id])=>id!==key).flatMap(([,entries])=>entries.map(item=>item.count)).filter(n=>Number.isInteger(n)&&n>=0&&n<=Q.length)
+position(lanes[1],counts.length?Math.max(...counts):null)}).subscribe(status=>{ready=status==="SUBSCRIBED"
+if(ready)publish()
+else position(lanes[1],null)})}catch{position(lanes[1],null)}const startHash=location.hash
 const tm=setInterval(()=>{const el=document.getElementById("dT")
-if(el)el.textContent=fmtMs(Date.now()-t0)
-else clearInterval(tm)},500)
+if(el&&race.isConnected)el.textContent=fmtMs(Date.now()-t0)
+else{clearInterval(tm)
+cleanup()}},500)
 const countLabel=document.getElementById("duelCount")
 if(countLabel)countLabel.textContent="0 / "+Q.length
 const nav=document.getElementById("duelMap"),jump=document.getElementById("duelJump")
@@ -16802,7 +16865,10 @@ if(i>=0)moveTo(i)
 else send.focus()}
 document.querySelectorAll(".prep-opts [data-q]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.q)
 const first=!Object.hasOwn(ans,Q[i].id)
+if(!first&&ans[Q[i].id]!==b.dataset.o)changed.add(Q[i].id)
 ans[Q[i].id]=b.dataset.o
+position(lanes[0],Object.keys(ans).length)
+if(first)publish()
 b.parentElement.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b)
 x.setAttribute("aria-pressed",String(x===b))})
 const count=Object.keys(ans).length
@@ -16822,11 +16888,16 @@ controls.forEach(x=>x.disabled=true)
 try{const{data:R,error}=await sb.rpc("duel_submit",{p_code:code,p_answers:ans})
 if(error||!R)throw error||new Error
 clearInterval(tm)
+cleanup()
 if(!send.isConnected)return
 sfx("liveClap")
 toast(T2(`درجتك ${R.score}/${R.max} في ${fmtMs(R.ms)}`,`Your score ${R.score}/${R.max} in ${fmtMs(R.ms)}`))
 await pageDuel(code)
-window.scrollTo(0,0)}catch(err){controls.forEach(x=>x.disabled=false)
+if(state.session?.user?.id===me&&location.hash===startHash){const result=document.querySelector(".duel-versus")
+const skipped=Q.length-Object.keys(ans).length
+const rows=Q.map((q,i)=>{const choice=q.opts.find(o=>String(o.id)===ans[q.id])
+return`<li><b>${i+1}. ${esc(q.stem)}</b><br>${choice?T2("اختيارك · ","Your choice · ")+esc(choice.text):T2("لم تجب","Skipped")}\n                ${changed.has(q.id)?`<small>${T2("غيّرت اختيارك","Changed choice")}</small>`:""}</li>`})
+result?.insertAdjacentHTML("afterend",`<section class="duel-reflect">\n              <b>${T2("حصيلة جولتك","Your round")}</b>\n              <p>${T2("صحيح","Correct")} ${Number(R.score)} · ${T2("غير صحيح","Incorrect")} ${Math.max(0,Q.length-skipped-Number(R.score))} · ${T2("بلا إجابة","Skipped")} ${skipped}</p>\n              <details><summary>${T2("راجع اختياراتك","Review your choices")}</summary>\n              <p>${T2("هذه اختياراتك فقط. تغيير الاختيار لا يعني أنه خطأ.","These are your choices. A change does not mean an error.")}</p>\n              <ol>${rows.join("")}</ol></details></section>`)}window.scrollTo(0,0)}catch(err){controls.forEach(x=>x.disabled=false)
 toast(err?.message||T2("تعذّر التسليم، حاول مجددًا","Could not submit. Try again."))}}}}async function pageLeague(params){const h=navH()
 setNav("ach")
 if(!state.session){location.hash="#/login"
@@ -16848,7 +16919,8 @@ R.forEach((r,index)=>{const points=Number(r.avg_pts)
 if(!ranks.has(points))ranks.set(points,index+1)})
 const rankOf=r=>ranks.get(Number(r.avg_pts))
 const leaders=R.filter(r=>Number(r.avg_pts)>0&&rankOf(r)<=3)
-const leagueHero=leaders.length?`<section class="league-spotlight">\n      <h2>${T2("منصّة الفصول","Class podium")}</h2>\n      <div class="league-winners">${leaders.map(r=>`<div data-place="${rankOf(r)}"><small>${T2("المركز ","Rank ")}${rankOf(r)}</small><b dir="auto">${esc(r.name)}</b><strong>${Number(r.avg_pts)}</strong></div>`).join("")}</div>\n      <small>${T2("متوسط النقاط لكل طالب","Average points per student")}</small>\n    </section>`:""
+const leagueHero=leaders.length?`<section class="league-spotlight">\n      <h2>${month===iso(cur)?T2("متصدّرو الشهر حتى الآن","Current leaders"):T2("منصّة التتويج","Monthly podium")}</h2>\n      <div class="league-regatta">\n        <b>${T2("سباق المحامل","Dhow race")}</b>\n        <small>${T2("موقع كل محمل يمثّل متوسط فصله مقارنة بالمتصدّر","Each boat shows its class average relative to the leader")}</small>\n        ${R.filter(r=>leaders.includes(r)||myIds.includes(r.id)).map(r=>{const pts=Number(r.avg_pts)
+return`<div class="sail-row">\n            <div><b dir="auto">${esc(r.name)}</b> ${myIds.includes(r.id)?T2("· فصلي","· My class"):""} <bdi>${pts}</bdi></div>\n            <div class="sail-water" dir="ltr"><span style="--reach:${100*pts/Number(leaders[0].avg_pts)}%">\n              <svg aria-hidden="true" viewBox="0 0 80 58">\n                <path stroke="#f7cb82" stroke-width="3" d="M34 48V4M11 19L60 5"/>\n                <path fill="#fffbdd" d="M36 14L60 7Q56 26 70 39L36 42Z"/>\n                <path fill="#efbd66" d="M31 16L10 21Q21 32 7 41L31 42Z"/>\n                <path fill="#b95c30" stroke="#ffd288" stroke-width="2" d="M4 44Q40 50 76 41L65 54H16Z"/>\n                <path fill="#26d6ac" d="M33 3H16L21 7L16 11H33Z"/>\n              </svg></span></div></div>`}).join("")}\n      </div>\n      <div class="regatta-controls">\n        <button type="button" id="sailReplay">${T2("إعادة العرض","Replay")}</button>\n        <button type="button" id="sailSound" hidden></button>\n      </div>\n      <div class="league-winners">${leaders.map(r=>`<div data-place="${rankOf(r)}"><small>${T2("المركز ","Rank ")}${rankOf(r)}</small><b dir="auto">${esc(r.name)}</b><strong>${Number(r.avg_pts)}</strong></div>`).join("")}</div>\n      <small>${T2("متوسط النقاط لكل طالب","Average points per student")}</small>\n    </section>`:""
 const teamCards=R.filter(r=>myIds.includes(r.id)).map(r=>{const pts=Number(r.avg_pts),rank=rankOf(r)
 const ahead=R[rank-2]
 const gap=ahead?Number((Number(ahead.avg_pts)-pts).toFixed(2)):0
@@ -16862,7 +16934,24 @@ const grades=[...new Set((rows||[]).map(r=>r.year_group))].sort((a,b)=>a-b)
 const mName=d=>new Date(d).toLocaleDateString(en?"en-GB":"ar-AE",{month:"long",year:"numeric",timeZone:"UTC",numberingSystem:"latn"})
 const daysLeft2=Math.ceil((new Date(now.getFullYear(),now.getMonth()+1,1)-now)/864e5)
 h(`<section class="ach-hero"><div class="wrap"><h1>${T2("دوري الفصول","Class league")} · ${mName(month)}</h1>\n      <p>${T2("تتنافس فصول المدرسة شهريًّا. نقاط الفصل = متوسط نقاط طلابه، بحد أقصى 100 نقطة للطالب في اليوم، فكل طالب يشارك يرفع فصله.","School classes compete monthly. Class score = average points per student, capped at 100 per student per day , so every student who takes part lifts the class.")}</p>\n      ${month===iso(cur)?`<p class="muted small" style="color:#cde">⏳ ${T2(daysLeft2<=0?"آخر يوم في الشهر":daysLeftAr(daysLeft2)+" على نهاية الشهر",daysLeft2<=0?"last day of the month":daysLeftEn(daysLeft2)+" this month")}</p>`:""}</div></section>\n      <section class="section"><div class="wrap">\n        ${champs.map(champ=>`<div class="league-champ">👑 ${T2("بطل الشهر الماضي","Last month's champion")} · <b>${esc(champ.name)}</b> <small dir="ltr">${GR(champ.year_group)}</small> · ${champ.avg_pts} ${T2("نقطة للطالب","pts/student")}</div>`).join("")}\n        <div class="seg prep-terms league-filters"><a href="#/league?g=all&m=${month}" class="${gf==="all"?"on":""}">${T2("كل الصفوف","All grades")}</a>${grades.map(g=>`<a href="#/league?g=${g}&m=${month}" class="${gf===String(g)?"on":""}">${T2("الصف "+(ORD_GRADE[g]||g),"Grade "+g)}</a>`).join("")}\n          <a href="#/league?g=${gf}&m=${iso(prev)}" class="${month===iso(prev)?"on":""}">${T2("الشهر الماضي","Last month")}</a><a href="#/league?g=${gf}&m=${iso(cur)}" class="${month===iso(cur)?"on":""}">${T2("هذا الشهر","This month")}</a></div>\n        ${teamCards}${leagueHero}${R.length?`<div class="league-list">${R.map((r,i)=>{const top=Number(R[0].avg_pts)||1
-return`<div class="league-row ${Number(r.avg_pts)>0&&rankOf(r)===1?"leader":""} ${myIds.includes(r.id)?"me":""}"><span class="lr-rank">${Number(r.avg_pts)>0?["🥇","🥈","🥉"][rankOf(r)-1]||rankOf(r):"—"}</span>\n          <div class="lr-main"><b>${esc(r.name)}</b><small>${T2("الصف "+(ORD_GRADE[r.year_group]||r.year_group),"Grade "+r.year_group)}${r.track==="non_native"?T2(" · غير الناطقين"," · NN"):""}</small><div class="lr-bar"><i style="width:${Math.round(r.avg_pts/top*100)}%"></i></div></div>\n          <div class="lr-stats"><b>${r.avg_pts}</b><small>${T2("نقطة للطالب","pts/student")}</small><small>${r.active_pct}% ${T2("مشاركون","active")}</small></div></div>`}).join("")}</div>`:`<div class="empty">${T2("لا توجد فصول في مدرستك بعد.","No classes in your school yet.")}</div>`}\n        <div class="ach-how"><b>${T2("كيف يتقدّم فصلي؟","How does my class move up?")}</b> ${T2("كل درس تفتحه، واختبار تنهيه، ومراجعة حفظ، وتحدٍّ تلعبه، يضيف نقاطًا لفصلك. شجّع زملاءك، فمشاركة الجميع ترفع المتوسط!","Every lesson, test, memorisation review and challenge adds points for your class. Encourage classmates, everyone taking part raises the average!")}</div>\n      </div></section>`)}async function myTeachClasses(){const{data}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
+return`<div class="league-row ${Number(r.avg_pts)>0&&rankOf(r)===1?"leader":""} ${myIds.includes(r.id)?"me":""}"><span class="lr-rank">${Number(r.avg_pts)>0?["🥇","🥈","🥉"][rankOf(r)-1]||rankOf(r):"—"}</span>\n          <div class="lr-main"><b>${esc(r.name)}</b><small>${T2("الصف "+(ORD_GRADE[r.year_group]||r.year_group),"Grade "+r.year_group)}${r.track==="non_native"?T2(" · غير الناطقين"," · NN"):""}</small><div class="lr-bar"><i style="width:${Math.round(r.avg_pts/top*100)}%"></i></div></div>\n          <div class="lr-stats"><b>${r.avg_pts}</b><small>${T2("نقطة للطالب","pts/student")}</small><small>${r.active_pct}% ${T2("مشاركون","active")}</small></div></div>`}).join("")}</div>`:`<div class="empty">${T2("لا توجد فصول في مدرستك بعد.","No classes in your school yet.")}</div>`}\n        <div class="ach-how"><b>${T2("كيف يتقدّم فصلي؟","How does my class move up?")}</b> ${T2("كل درس تفتحه، واختبار تنهيه، ومراجعة حفظ، وتحدٍّ تلعبه، يضيف نقاطًا لفصلك. شجّع زملاءك، فمشاركة الجميع ترفع المتوسط!","Every lesson, test, memorisation review and challenge adds points for your class. Encourage classmates, everyone taking part raises the average!")}</div>\n      </div></section>`)
+const replay=document.getElementById("sailReplay")
+if(replay){const hero=replay.closest(".league-spotlight"),sound=window.HiraArcade?.sound
+const audio=document.getElementById("sailSound")
+if(sound){const sync=()=>{audio.textContent=sound.on?T2("كتم الصوت","Mute"):T2("تشغيل الصوت","Enable sound")
+audio.setAttribute("aria-pressed",String(sound.on))}
+audio.hidden=false
+sync()
+audio.onclick=()=>{sound.toggle()
+sync()}}const reduced=matchMedia("(prefers-reduced-motion: reduce)")
+replay.hidden=reduced.matches
+replay.onclick=()=>{if(reduced.matches)return
+hero.getAnimations({subtree:true}).forEach(a=>{if(["sailAcross","lvCrown","sailRise"].includes(a.animationName)){a.cancel()
+a.play()}})
+sound?.p("paper")
+const ticket=String(performance.now())
+replay.dataset.run=ticket
+setTimeout(()=>{if(hero.isConnected&&replay.dataset.run===ticket&&!document.hidden)sound?.p("cheer")},1450)}}}async function myTeachClasses(){const{data}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
 return(data||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===1)}async function pxTest(id){loading()
 const{data:att,error}=await RPC("start_attempt",{p_assessment:id})
 if(error){if(/already taken/.test(error.message)){location.hash="#/darna-done/"+id
@@ -17948,9 +18037,20 @@ const k=ls&&ls.content||{}
 lessons.push({id:x.id,title:x.title_ar,items:x.game_items||[],words:k.words||[],quiz:k.quiz||[]})})}catch(e){}}if(!document.body.contains(box))return
 const playerId=state.session?.user?.id&&isStudent()?state.session.user.id:null
 let pendingResult
-let historyRows=null,initialHistory=null
-function loadHistory(){const loading=lessonResults().then(rows=>{if(initialHistory===loading)historyRows=rows
-return rows})
+let hasStamp=null
+function celebrateStamp(el,score,max,saving){if(hasStamp!==false||!el||max<=0||score!==max)return
+saving.then(({data,error})=>{if(!data||error||data.capped||hasStamp!==false||!ownsRound(playerId))return
+hasStamp=true
+if(!el.isConnected)return
+const award=document.createElement("a")
+award.className="lesson-seal"
+award.href="#/achievements?stamp="+encodeURIComponent(l.code)
+award.innerHTML=`<span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">\n                  <circle cx="40" cy="40" r="37" stroke-dasharray="2 3"/>\n                  <path d="M40 6 50 16H64V30L74 40 64 50V64H50L40 74 30 64H16V50L6 40 16 30V16H30Z"/>\n                  <path d="M22 55H58M26 55V29H31V33H37V29H43V33H49V29H54V55M35 55V46Q40 36 45 46V55M31 39V43M49 39V43"/>\n                </svg></span>\n          <span role="status"><strong>${en?"New lesson stamp!":"ختم جديد لدرسك!"}</strong>\n          ${en?"Open your passport →":"افتح جواز إنجازك ←"}</span>`
+el.before(award)
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches
+setTimeout(()=>{if(award.isConnected&&ownsRound(playerId)&&!document.hidden)window.HiraArcade?.sound?.p("stamp")},reduced?0:260)}).catch(()=>{})}let historyRows=null,initialHistory=null
+function loadHistory(){const loading=lessonResults().then(rows=>{if(initialHistory===loading){historyRows=rows
+if(rows&&hasStamp!==true)hasStamp=rows.some(r=>r.max_score>0&&+r.score===+r.max_score)}return rows})
 initialHistory=loading
 return loading}if(playerId)loadHistory()
 function personalChallenge(el,mode,score,max){initialHistory=null
@@ -17974,10 +18074,12 @@ rows.push(...data)
 if(data.length<500)return rows}}catch{return null}}const cfg={lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
 document.getElementById("arcBack").onclick=()=>window.HiraArcade.mount(box,cfg)
 runGame(l,gameItems,(promise,el,score,max)=>{pendingResult=promise
+celebrateStamp(el,score,max,promise)
 personalChallenge(el,"classic",score,max)})}:null,onFinish:async(mode,score,max,missed)=>{if(!state.session)return en?"Sign in to save your points.":"سجّل الدخول لتُحفظ نقاطك."
 if(!isStudent())return en?"Teacher preview: points are not counted.":"معاينة المعلم: لا تُحتسب النقاط."
 personalChallenge(box.querySelector(".arc-pts"),mode,score,max)
 pendingResult=saveRound(playerId,{p_lesson:l.id,p_score:Math.min(score,max),p_max:Math.min(Math.max(max,1),30),p_mode:mode,p_missed:(missed||[]).slice(0,10)},en)
+celebrateStamp(box.querySelector(".arc-pts"),score,max,pendingResult)
 const{data,error,notice}=await pendingResult
 if(error||!data)return notice||roundNotice(en)
 return data.capped?en?"You reached today's limit for this lesson. Try another lesson!":"بلغت حدّ النقاط اليوميّ لهذا الدرس، جرّب درسًا آخر!":`<b>+${data.points}</b> ${en?"points":"نقطة"} · ${en?"Total":"رصيدك"} <b>${data.total}</b>${data.streak>1?` · 🔥 ${data.streak} ${en?"days in a row":"أيام متتالية"}`:""}`+rvAddedNote(en)},onMissed:rq=>rvSaveMissed(rq,en)}

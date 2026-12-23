@@ -8369,6 +8369,63 @@ dialog.prz-dlg{width:min(720px,calc(100vw - 24px));max-width:none;box-sizing:bor
 .ach-route .lit b{color:#ffe093;font-size:1.6rem;box-shadow:0 0 18px #ffce5966;background:radial-gradient(circle,#483319 59%,transparent 61%),#ffce59}
 .ach-route a span{display:block;padding-inline:7px}
 .ach-route a:focus-visible,.ach-journey button:focus-visible{outline:3px solid #AED4C2;outline-offset:-3px}
+.ach-journey .ach-next-stop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#f2fcf9;color:#143d46;text-decoration:none;padding:14px 16px;border-radius:16px;margin-bottom:14px;line-height:1.6}
+.ach-next-stop>span{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.ach-next-stop small,.ach-next-stop strong{display:block}
+.ach-next-stop small{color:#006857;font-weight:bold}
+.ach-next-stop strong{font-size:1.2rem}
+.ach-next-stop b{display:inline-flex;align-items:center;min-height:46px;padding-inline:14px;border-radius:14px;background:#006857;color:white}
+.ach-next-stop:focus-visible{outline:3px solid #ffdc83;outline-offset:3px}
+.ach-passport{margin:18px 0;border:4px double #dab66e;border-radius:18px;overflow:hidden;background:#fffbef;color:#183d40}
+.ach-passport summary{cursor:pointer;padding:12px 18px;min-height:48px;box-sizing:border-box;font-weight:bold;line-height:1.65}
+.ach-passport>summary{background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 12px),linear-gradient(110deg,#07332e,#11635c);color:#ffdf98;font-size:1.35rem}
+.ach-passport>p,.ach-passport>div{padding:10px 16px;margin:0;color:inherit}
+.ach-passport details{border-top:1px dashed #ac8548}
+.stamp-book{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;padding-bottom:14px}
+.stamp-book a{display:grid;justify-items:center;align-content:start;text-align:center;color:#07574f;overflow-wrap:anywhere;text-decoration:none;padding:10px;border-radius:14px;background:#fff;border:1px solid #dfd4b6}
+.stamp-book svg{width:76px;transform:rotate(-8deg)}
+.stamp-book strong{max-width:100%;color:#183d40}
+.ach-passport :focus-visible{outline:3px solid #db8a0e;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){.stamp-book svg{animation:stampPress .32s ease-out}}
+@keyframes stampPress{from{opacity:0;transform:scale(1.25) rotate(-16deg)}}
+a.lesson-seal{display:flex;align-items:center;justify-content:center;gap:14px;max-width:26rem;margin:12px auto;padding:12px;background:linear-gradient(115deg,#fff7db,#fffdf6);color:#07574f;border:4px double #b88b3d;border-radius:18px;text-decoration:none;line-height:1.6;font:1rem/1.6 Qomra,sans-serif}
+.lesson-seal strong{display:block;font-size:1.25rem;color:#123b36}
+.lesson-seal svg{display:block;width:72px;transform:rotate(-8deg)}
+.lesson-seal:focus-visible{outline:3px solid #f6bf4c;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.lesson-seal svg{animation:lessonImprint .52s both}}
+@keyframes lessonImprint{0%{opacity:0;transform:translateY(-22px) scale(1.65) rotate(-18deg)}50%{opacity:1;transform:scale(1.08,.89) rotate(-8deg)}68%{transform:scale(.98,1.03) rotate(-8deg)}100%{transform:rotate(-8deg)}}
+.duel-race,.duel-reflect{background:linear-gradient(120deg,#10334a,#073c42);color:white;padding:14px 18px;border-radius:18px;margin:12px auto;line-height:1.6;overflow-wrap:anywhere}
+.duel-race div{margin-top:8px;--lane:#5be6c3}
+.duel-race div:last-child{--lane:#ffce71}
+.duel-race b{float:inline-end;color:var(--lane)}
+.duel-race i{display:block;height:9px;margin:9px 8px;border-radius:10px;background:#ffffff30}
+.duel-race em{display:block;width:0;height:100%;position:relative;background:var(--lane);border-radius:10px}
+.duel-race em:after{content:"";position:absolute;inset-inline-end:-7px;top:-3px;width:15px;height:15px;border-radius:50%;background:var(--lane);box-shadow:0 0 10px var(--lane)}
+@media(prefers-reduced-motion:no-preference){.duel-race em{transition:width .45s ease-out}}
+.duel-reflect summary{cursor:pointer;min-height:48px;line-height:48px;color:#ffde91}
+.duel-reflect ol{padding:0;list-style:none}
+.duel-reflect li{border-top:1px solid #ffffff44;padding-block:10px}
+.duel-reflect small{display:block;color:#ffde91}
+.league-regatta{background:radial-gradient(ellipse at 15% 0%,#345379,transparent 60%),linear-gradient(#092740,#005965);padding:14px;border-radius:18px;margin:14px auto;border:1px solid #86d6ca66;color:#fff}
+.league-regatta>b{color:#ffdc90;font-size:1.35rem}
+.league-regatta small{display:block;line-height:1.6}
+.sail-row{margin-top:14px;text-align:start;overflow-wrap:anywhere}
+.sail-row bdi{float:inline-end;color:#ffe491;font-weight:bold}
+.sail-water{clear:both;position:relative;height:54px;margin:0 5px 0 0;padding-right:68px;background:repeating-linear-gradient(172deg,#70e7e633 0 1px,transparent 2px 8px) bottom/100% 10px no-repeat;border-bottom:2px solid #62dddd99;border-right:2px dashed #ffdc90}
+.sail-water span{position:relative;display:block;width:var(--reach);height:100%}
+.sail-water span:before{content:"";position:absolute;bottom:8px;right:0;width:100%;height:4px;background:linear-gradient(90deg,transparent,#bcfcff);border-radius:50%}
+.sail-water svg{position:absolute;left:100%;bottom:2px;width:68px}
+.regatta-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.regatta-controls button{min-height:46px;padding:6px 16px;color:#062f45;background:#ffda87;border:0;border-radius:24px;cursor:pointer;font:inherit}
+.regatta-controls button+button{background:#dcfffa}
+.regatta-controls button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+.sail-water span{animation:sailAcross 1.45s ease-in-out both}
+.league-spotlight .league-winners>div{animation:sailRise .48s 1.05s backwards}
+.league-spotlight .league-winners>div[data-place="1"]{animation-delay:1.4s}
+}
+@keyframes sailAcross{from{width:0}to{width:var(--reach)}}
+@keyframes sailRise{from{transform:translateY(14px);opacity:.35}to{transform:none;opacity:1}}
 .league-team{font:1.1rem/1.65 Qomra,sans-serif;margin:16px auto;padding:18px;border-radius:20px;color:#fff;background:radial-gradient(ellipse at top right,#125469,transparent 68%),#0c2246;overflow-wrap:anywhere}
 .league-team header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .league-team h3{color:white;margin:0}
@@ -8475,6 +8532,8 @@ hg-i{position:relative;display:inline-block;width:1.3em;height:1.3em;vertical-al
 hg-i.ink{width:1em;height:1em;vertical-align:-.12em}
 hg-i>svg{display:block;width:100%!important;height:100%!important;margin:0!important;position:static!important}
 hg-i>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.pr-face.pic hg-i{width:3.6em;height:3.6em;vertical-align:middle}
 
 @font-face{font-family:"MaarijHafs";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
 .mj{
@@ -9893,7 +9952,7 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
 
 </script>
   <script>
-window.HIRA_PICS_URL="gamepics.js?v=e78f8b4ffd";(function(g){"use strict"
+window.HIRA_PICS_URL="gamepics.js?v=4020d49ca0";(function(g){"use strict"
 const O="#2B2A26"
 const c={paper:"#FFFEFA",cream:"#F6E0BC",sand:"#F7D093",gold:"#F5C16B",dgold:"#ECB11E",wood:"#B48254",clay:"#CDAA83",pale:"#CAE3F5",sky:"#92D8F9",green:"#519520",leaf:"#A1CA18",pen:"#1E7A46",pink:"#ED83A2",teal:"#0B6F78"}
 const ln=w=>`stroke="${O}" stroke-width="${w||2.25}" stroke-linecap="round" stroke-linejoin="round"`
@@ -11628,12 +11687,10 @@ const supplied=cfg.lessons||[]
 const all=supplied
 const focus=all.find(x=>x.id===cfg.focusId)||all[0]||{id:null}
 root.classList.toggle("arc-senior",senior)
-const kgO={drafts:!!cfg.drafts,kg:typeof cfg.year==="number"&&cfg.year<=0&&!cfg.review},poolL=buildPool([focus],kgO),poolU=buildPool(all,kgO)
+const kgO={drafts:!!cfg.drafts,kg:typeof cfg.year==="number"&&cfg.year<=0&&!cfg.review},poolL=buildPool([focus],kgO),poolU=all.length===1?poolL:buildPool(all,kgO)
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
 const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
-const okFor=P=>{const qn=bank(P,T,focus.id).length
-return{memory:new Set(P.pairs.map(labelKey).filter(Boolean)).size>=3,tower:qn>=4,ladder:qn>=5,sentence:P.sents.length>=2,spot:spotBank(P).length>=3,irab:P.irabs.length>=1,wazn:P.wazns.length>=3,timeline:tlCal(P).length>=3,scenario:P.scns.length>=2,sort:P.sorts.length>=1,seq:P.seqs.length>=1,links:senior&&linksReady(P),classic:true}}
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#af5216",T("عملة ذهبية","Coins")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#5243af",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#006c74",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#793bb3",T("تجربة","Experiments")],wazn:[T("ميزان الذهب","Golden Balance"),T("زِن الكلمات","Find the word pattern"),"#006447",T("سبيكة","Gold bars")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#b23e53",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -11676,6 +11733,7 @@ panel.querySelector("h3").textContent=pick.querySelector(".arc-ct b").textConten
 panel.querySelector("p").textContent=pick.querySelector(".arc-ct span").textContent
 panel.querySelector(".lesson-picture").append(pick.querySelector(".arc-art").cloneNode(true))
 panel.querySelector("[data-play]").onclick=()=>pick.click()
+if(grid.firstElementChild===pick&&tiles.length>1)grid.append(pick)
 if(!records)return
 const filters=document.createElement("div")
 filters.className="lesson-filters"
@@ -12084,7 +12142,7 @@ root.querySelector("[data-resume]").onclick=()=>{try{if(localStorage.getItem(key
 root.querySelector("[data-restart]").onclick=fresh}
 function tlCal(P){const g=P.tls.filter(x=>x.cal==="g"),h=P.tls.filter(x=>x.cal==="h")
 const L=g.length>=h.length?g:h
-return new Set(L.map(x=>x.k)).size>=2?L:[]}let scope=senior||sizeOf(poolL)>=8||all.length<2?"lesson":"unit"
+return new Set(L.map(x=>x.k)).size>=2?L:[]}let scope="lesson"
 const pool=()=>scope==="lesson"?poolL:poolU
 const unitExtra=all.length>1&&sizeOf(poolU)>sizeOf(poolL)
 root.classList.add("arc")
@@ -12103,9 +12161,9 @@ stopTimer()
 const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
-const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:ART[k]?`<span class="arc-art">${ART[k]}</span>`:`<span class="arc-art arc-photo"><img src="/art/arcade/${k}.webp" alt="" width="480" height="260" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`.replace(/^<button([^>]*) disabled>/,(m,a)=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?`<button${a} data-unit="1">`:m).replace(T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson"),m=>scope==="lesson"&&unitExtra&&okFor(poolU)[k]?T("تُلعب من دروس الوحدة كلّها","Plays from the whole unit"):m)
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف نجومك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length||scope==="lesson"&&unitExtra&&poolU.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length||scope==="lesson"&&unitExtra&&poolU.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length||scope==="lesson"&&unitExtra&&poolU.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length||scope==="lesson"&&unitExtra&&poolU.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
-return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&(linksReady(P)||scope==="lesson"&&unitExtra&&linksReady(poolU))?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
+const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:ART[k]?`<span class="arc-art">${ART[k]}</span>`:`<span class="arc-art arc-photo"><img src="/art/arcade/${k}.webp" alt="" width="480" height="260" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف نجومك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
@@ -12113,8 +12171,7 @@ SND.p("tick")
 menu()})
 root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SND.p("tick")
 const g=b.dataset.g
-if(b.dataset.unit){scope="unit"
-seniorData(pool())}if(g==="classic"){root.innerHTML=""
+if(g==="classic"){root.innerHTML=""
 cfg.classic()}else run(g==="sort"?"sorter":g)})}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
 const msg=stars===3?T("ممتاز! جولة كاملة","Perfect round!"):stars===2?T("أحسنت! أنت قريب من القمّة","Well done! Almost perfect"):T("بداية طيّبة، جرّب مرّة أخرى","Good start, try again")
@@ -12198,7 +12255,7 @@ z.setAttribute("aria-pressed",String(big))}
 z.onclick=()=>{big=!big
 sync()}
 sync()}
-root.innerHTML=`<section class="pr">${header()}${banner}\n      <div class="pr-stats"><span>${T("اللآلئ","Pearls")} <b dir="ltr"><span data-found>0</span> / ${N}</b></span><div class="pr-string">${"<i></i>".repeat(N)}</div><span>${T("المحاولات","Moves")} <b data-moves>0</b></span></div>\n      <div class="pr-msg" role="status"></div>\n      <div class="pr-board" style="--cols:${Math.ceil(N/2)}">${[0,1].map(side=>`<div class="pr-set s${side}">${cards.map((c,k)=>c.side!==side?"":`<button type="button" class="pr-card" data-k="${k}" aria-label="${labels[side]} ${k+1}"><span class="pr-back"><b>${k+1}</b>${mark(side)}</span><span class="pr-face"><span dir="auto">${c.icon||""} ${esc(digits(c.text))}</span></span></button>`).join("")}</div>`).join("")}</div></section>`
+root.innerHTML=`<section class="pr">${header()}${banner}\n      <div class="pr-stats"><span>${T("اللآلئ","Pearls")} <b dir="ltr"><span data-found>0</span> / ${N}</b></span><div class="pr-string">${"<i></i>".repeat(N)}</div><span>${T("المحاولات","Moves")} <b data-moves>0</b></span></div>\n      <div class="pr-msg" role="status"></div>\n      <div class="pr-board" style="--cols:${Math.ceil(N/2)}">${[0,1].map(side=>`<div class="pr-set s${side}">${cards.map((c,k)=>c.side!==side?"":`<button type="button" class="pr-card" data-k="${k}" aria-label="${labels[side]} ${k+1}"><span class="pr-back"><b>${k+1}</b>${mark(side)}</span><span class="pr-face${/[\p{L}\p{N}]/u.test(c.text)?"":" pic"}"><span dir="auto">${c.icon||""} ${esc(digits(c.text))}</span></span></button>`).join("")}</div>`).join("")}</div></section>`
 setup()
 const board=root.querySelector(".pr-board"),buttons=[...board.querySelectorAll("button")],msg=root.querySelector(".pr-msg")
 const intro=T("افتح مفتاحًا، ثم ابحث عن الصدفة المطابقة.","Choose a key, then find its matching shell.")
@@ -13400,9 +13457,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=923acbbb9f5f";
+    var s=document.createElement("script");s.src="app-more.js?v=05c369567e84";
     s.onload=function(){
-      if(window.__moreBuild==="923acbbb9f5f")return ok();
+      if(window.__moreBuild==="05c369567e84")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
