@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="750e5e5d8df4"
+window.__moreBuild="a955555b9b4d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -19001,7 +19001,7 @@ score=res.filter(Boolean).length
 checkpoint(i+1)
 const fb=stage.querySelector(".g-fb")
 fb.className="g-fb "+(ok?"ok":"no")
-fb.innerHTML=ok?`<b>${en?"Excellent!":["أحسنت!","ممتاز!","رائع!","بارك الله فيك!"][Math.floor(Math.random()*4)]}</b>`:`<b>${en?"The correct answer:":"الصواب:"}</b> <span class="g-correct">${correctHtml}</span>`
+fb.innerHTML=ok?`<b>${en?"Excellent!":["أحسنت!","ممتاز!","رائع!","بارك الله فيك!"][Math.floor(Math.random()*4)]}</b>`:`<b>${en?"The correct answer:":"الصواب:"}</b> <span class="g-correct" dir="auto">${correctHtml}</span>`
 if(fixed){fb.className="g-fb ok"
 fb.innerHTML=`<b>${en?"Well done! You looked again and got it.":"أحسنت! راجعت ثم أصبت."}</b>`}if(ok||fixed)mate("good",fixed?"retry":undefined)
 stage.querySelector(".g-next").hidden=false
@@ -19072,7 +19072,9 @@ feedback(ok,esc(c.answer))})}hintBox(c)
 stage.querySelector(".g-next").onclick=next
 const pb=stage.querySelector(".g-prev")
 if(pb)pb.onclick=prev
-stage.querySelectorAll(".g-sentence, .g-chip, .g-opt").forEach(x=>{if(/[\u0600-\u06FF]/.test(x.textContent)&&!/[A-Za-z]{3}/.test(x.textContent))x.setAttribute("dir","rtl")})
+stage.querySelectorAll(".g-sentence, .g-chip, .g-opt").forEach(x=>{if(/[\u0600-\u06FF]/.test(x.textContent)&&!/[A-Za-z]{3}/.test(x.textContent))x.setAttribute("dir","rtl")
+else if(/[A-Za-z]/.test(x.textContent)&&!/[\u0600-\u06FF]/.test(x.textContent)){x.setAttribute("dir","ltr")
+x.classList.add("g-lat")}})
 stage.scrollIntoView({behavior:"smooth",block:"nearest"})
 keepClear(0)
 clearT=setTimeout(()=>keepClear(0),700)}
