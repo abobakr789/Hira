@@ -6,7 +6,7 @@ const AV=(id,k)=>BA+id+(k==="think"||k==="listen"?"think.webp":k==="cheer"?"good
 let BUD=null,seq=0,BL=null
 const NOOP=Object.assign(()=>{},{play:()=>{}})
 const loadBuddy=()=>window.mountHiraaBuddy?Promise.resolve():BL=BL||new Promise((res,rej)=>{const s=document.createElement("script")
-s.src="art/buddy/buddy.js?v=20261222-natural1"
+s.src="art/buddy/buddy.js?v=20261223-fluid2"
 s.onload=()=>res()
 s.onerror=()=>{BL=null
 rej(new Error("buddy"))}
@@ -17,7 +17,7 @@ const b=BUD
 BUD=null
 const box=document.getElementById("buddyBox")
 if(box)box.remove()
-if(soft){try{b.buddy.play("exit")}catch(e){}setTimeout(()=>{try{b.buddy()}catch(e){}b.fig.remove()},800)}else{try{b.buddy()}catch(e){}b.fig.remove()}}async function firstOfLogin(sb,uid){try{const t=(await sb.auth.getSession()).data.session?.access_token
+if(soft){try{b.buddy.play("exit")}catch(e){}setTimeout(()=>{try{b.buddy()}catch(e){}b.fig.remove()},860)}else{try{b.buddy()}catch(e){}b.fig.remove()}}async function firstOfLogin(sb,uid){try{const t=(await sb.auth.getSession()).data.session?.access_token
 if(!t||!uid)return false
 const sid=JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).session_id
 if(!sid)return false
