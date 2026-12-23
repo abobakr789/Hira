@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="397d9f50f20d"
+window.__moreBuild="dead3c25d5d8"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -16288,7 +16288,7 @@ return 0}const b=await r.clone().blob()
 await c.put(same?u.split("?")[0]:u,r)
 return b.size}catch(e){if(same)miss++
 return 0}}
-const extra=[new URL("hiraa/presenter/hbar.js",base).href,new URL("hiraa/presenter/follow.js",base).href,new URL("hiraa/presenter/hbar-hic.js",base).href,new URL("hiraa/presenter/slide-hic.js",base).href]
+const extra=[new URL("hiraa/presenter/tools.js",base).href,new URL("hiraa/presenter/hbar.js",base).href,new URL("hiraa/presenter/follow.js",base).href,new URL("hiraa/presenter/hbar-hic.js",base).href,new URL("hiraa/presenter/slide-hic.js",base).href]
 for(const x of extra)size+=await put(x)
 for(let i=0;i<list.length;i++){onStep&&onStep(i+1,list.length)
 const deckUrl=new URL(list[i].url.split("?")[0],base).href
