@@ -6862,7 +6862,7 @@ body.rd-imm .rd-book{background:radial-gradient(ellipse at center,#FBF6EC 0%,col
 .ig-tabs::-webkit-scrollbar{display:none}
 .ig-tabs a{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;white-space:nowrap;background:var(--paper)}
 .ig-tabs a.on{background:var(--hira);color:#fff;border-color:var(--hira)}
-.ig-nextstep{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--hira);border-radius:18px;padding:18px 20px;margin:0 0 18px}
+.ig-nextstep{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px}
 .ig-nextstep small{letter-spacing:.08em;font-weight:700;color:var(--hira)}
 .ig-nextstep h2{margin:4px 0 4px;font-size:1.35rem}
 .ig-nextstep p{margin:0;color:var(--muted)}
@@ -7093,7 +7093,7 @@ body:has(.lx-rd-crumbs) .rd-cover .rd-lib,body:has(.lx-rd-crumbs) .rd-cover .rd-
 @media print{.mm-dec{display:none!important}}
 
 
-.ig-today{background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--hira);border-radius:18px;padding:18px 20px;margin:0 0 18px}
+.ig-today{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px}
 .ig-today-top{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
 .ig-today-top small{color:var(--muted)}.ig-today-top>div:first-child small{letter-spacing:.08em;font-weight:700;color:var(--hira)}.ig-today h2{margin:4px 0;font-size:1.35rem}
 .ig-goal label{display:flex;gap:8px;align-items:center;font-weight:600}.ig-goal select{width:auto;min-width:90px}.ig-goal>small{display:block}
@@ -7601,6 +7601,22 @@ html[data-theme="dark"] .dv-d .ok{background:#173A26;color:#9BE3B6}html[data-the
 
 .ph-row{display:grid;gap:6px;justify-items:start;padding:14px;border-top:1px solid var(--line);background:var(--hira-soft)}.ph-row small{color:var(--muted);line-height:1.7;font-size:.9rem}.ph-row .btn{min-height:44px;margin-top:4px}
 .site-header .bell-panel .ph-row .btn.btn-ghost{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+
+.sec-who{display:block;margin-top:2px;font-size:.88rem;line-height:1.5;color:var(--muted);font-weight:500}
+.aq-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.aq-doors a{min-height:104px}
+.aq-more{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:0 16px;margin:0 0 18px}
+.aq-more>summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px;box-sizing:border-box}
+.aq-more>p{margin:0 0 14px;line-height:1.8}
+.aq-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.qz-rev{margin-top:22px}.qz-rev .qz-why{background:#EAF5FF;color:#0B2F52;border-radius:10px;padding:9px 12px;line-height:1.8}
+html[data-theme="dark"] .qz-rev .qz-why{background:#15304A;color:#CFE6FB}
+@media (max-width:640px){
+  .ig-tabs{gap:4px;overflow:visible}
+  .ig-tabs a{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;font-size:.86rem;display:flex;align-items:center;justify-content:center}
+  .ig-tools{grid-template-columns:1fr 1fr}
+  .aq-acts{grid-template-columns:1fr 1fr;gap:8px}.aq-acts .form-card{padding:12px}.aq-acts p{font-size:.88rem;line-height:1.6}
+}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -15049,9 +15065,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=04f1d82de1ba";
+    var s=document.createElement("script");s.src="app-more.js?v=b71d2fe0d2ea";
     s.onload=function(){
-      if(window.__moreBuild==="04f1d82de1ba")return ok();
+      if(window.__moreBuild==="b71d2fe0d2ea")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16147,7 +16163,7 @@ const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: ا�
 const AQ_COURSE={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة: لاحظ ممتحنو Pearson (يونيو 2023) أن من اكتفى بالاقتباس نال درجة واحدة فقط. (Pearson: «Explain» للأسئلة ذات المستويات.)","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. (تقرير الممتحنين: السؤال عن كيف استخدم الكاتب العبارات وبنية اللغة.)","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
-;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_sprint","#/ar-sprint/gcse"],skill:[["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_sprint","#/ar-sprint/alevel"],skill:[["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
+;;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_sprint","#/ar-sprint/gcse"],skill:[["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_sprint","#/ar-sprint/alevel"],skill:[["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
 ;;const AR_AI={}
 let arAiN=0
 ;
@@ -17256,7 +17272,7 @@ sec.hidden=false
 arabicDir(sec)
 play()},()=>{})}const LOGO_BASE="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/partners/"
 function okLogo(u){u=u||""
-return/^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u)||u.startsWith(LOGO_BASE)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(LOGO_BASE.length))};;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"msc-sky",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",art:"ig-islamic-sky",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",art:"arabic-ig-sky",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",art:"arabic-gc-sky",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",art:"arabic-al-sky",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
+return/^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u)||u.startsWith(LOGO_BASE)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(LOGO_BASE.length))};;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"msc-sky",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",who:"التربية الإسلامية، بالإنجليزية",whoEn:"Taught in English",art:"ig-islamic-sky",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",who:"للناطقين بالعربية · الصفان 9 و10",whoEn:"For Arabic speakers · Grades 9–10",art:"arabic-ig-sky",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",who:"لمن يتعلّم العربية · الصفان 9 و10",whoEn:"For learners of Arabic · Grades 9–10",art:"arabic-gc-sky",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",who:"الصفان 11 و12",whoEn:"Grades 11–12",art:"arabic-al-sky",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
 const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky"}[k]||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
