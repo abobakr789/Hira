@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="5fd59a35b9e7"
+window.__moreBuild="923acbbb9f5f"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -5874,7 +5874,7 @@ d.dir=en?"ltr":"rtl"
 d.innerHTML=html
 if(!d.open)d.showModal()
 return d}
-const ask=ids=>{const one=ids.length===1&&D.students.find(s=>s.id===ids[0]),S=[...["coop","help","honest","listen","effort","tidy","idea","read"].map(k=>[k,null]),...D.own.map(x=>["own",x])],L=D.lesson,LD=!L?[]:L.do.length?L.do:[T(`تميّز في درس «${L.ar}»`,`Did great in the lesson «${L.en||L.ar}»`)]
+const ask=ids=>{const one=ids.length===1&&D.students.find(s=>s.id===ids[0]),S=[...(PR_SET[D.subject]||PR_SET[1]).map(k=>[k,null]),...D.own.map(x=>["own",x])],L=D.lesson,LD=!L?[]:L.do.length?L.do:[T(`تميّز في درس «${L.ar}»`,`Did great in the lesson «${L.en||L.ar}»`)]
 const d=dlg(`<h2>${one?T(`بمَ تُشيد بـ${esc(nm(one))}؟`,`What did ${esc(nm(one))} do well?`):ids.length===D.students.length?T("بمَ تُشيد بالفصل كله؟","What did the whole class do well?"):T(`بمَ تُشيد بالمجموعة؟ (${ids.length})`,`What did the group do well? (${ids.length})`)}</h2><p class="form-error" id="prE" role="alert"></p>\n        <div class="prz-sk">${S.map(([k,x],i)=>`<button type="button" data-prsk="${i}">${prPic(k)}<b>${esc(prName(k,x,en,D.subject))}</b></button>`).join("")}</div>\n        ${L?`<div class="prz-les"><p>${T("من درس","From the lesson")} «${esc(en&&L.en||L.ar)}»</p>${LD.map((x,i)=>`<button type="button" data-prles="${i}">${prPic("lesson")}<b>${esc(x)}</b></button>`).join("")}</div>`:""}\n        <div class="field"><label for="prNote">${T("كلمة للطفل وأهله (اختياري)","A word for the child and family (optional)")}</label><input id="prNote" maxlength="200" placeholder="${T("مثال: شرحت الفكرة لزميلك بهدوء.","e.g. You explained the idea calmly.")}"></div>\n        <div class="dialog-actions"><button class="btn btn-ghost" id="prX">${T("إغلاق","Close")}</button></div>`)
 d.querySelector("#prX").onclick=()=>d.close()
 const give=async(k,label)=>{const bs=d.querySelectorAll("button")
