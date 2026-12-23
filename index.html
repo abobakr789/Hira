@@ -12274,7 +12274,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=4"
+t.src="art/kgp/kgplay.js?v=5"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
@@ -13561,9 +13561,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=417895c4513d";
+    var s=document.createElement("script");s.src="app-more.js?v=167aebfd908a";
     s.onload=function(){
-      if(window.__moreBuild==="417895c4513d")return ok();
+      if(window.__moreBuild==="167aebfd908a")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

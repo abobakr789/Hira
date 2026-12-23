@@ -1,5 +1,5 @@
-window.HiraKG=function(){const V="4"
-let DATA={},VOICE={},run=0,audio=null,said="",mineSay=0
+window.HiraKG=function(){const V="5"
+let DATA={},VOICE={},run=0,audio=null,said="",saidF="",mineSay=0
 let voiceP
 const load=sub=>DATA[sub]||(DATA[sub]=Promise.all([fetch("art/kgp/data"+(sub?"-"+sub:"")+".json?v="+V).then(r=>{if(!r.ok)throw 0
 return r.json()}),voiceP||(voiceP=fetch("art/kgp/voice/index.json?v="+V).then(r=>r.ok?r.json():{}).catch(()=>({})))]).then(([d,v])=>{VOICE=v||{}
@@ -14,9 +14,10 @@ audio=null
 speechSynthesis.cancel()}catch(e){}}const cut=t=>(/[A-Za-z]/.test(t)?t.split(/([\u0600-\u06FF][\u0600-\u06FF\s]*)/):[t]).map(x=>x.replace(/[«»]/g," ").trim()).filter(x=>/[A-Za-z0-9\u0600-\u06FF]/.test(x))
 function pieces(t){const m=/^(أَيْنَ صورَةُ): (.+)؟$/.exec(t)||/^(Where is the picture): (.+)\?$/.exec(t),n=/^Listen: «(.+)»\. Find the picture\.$/.exec(t),l=/^Letter (.)$/.exec(t)
 const r=m?[m[1]+(m[1][0]==="W"?"?":"؟"),m[2]]:n?["Listen, then find the picture.",n[1]]:l?[`حَرْفُ «${l[1]}»`]:null
-return r&&r.every(x=>VOICE[x])?r:null}function say(t){said=t
+return r&&r.every(x=>VOICE[x])?r:null}function say(t,f){said=t
+saidF=f||""
 stop()
-const parts=VOICE[t]?[t]:pieces(t)||cut(t)
+const parts=(VOICE[t]?[t]:pieces(t)||cut(t)).concat(f?[{f}]:[])
 const tts=x=>{try{const u=new SpeechSynthesisUtterance(x)
 u.lang=/[\u0600-\u06FF]/.test(x)?"ar-SA":"en-GB"
 u.rate=.8
@@ -25,7 +26,10 @@ speechSynthesis.speak(u)}catch(e){}}
 const n=++mineSay
 function go(){const x=parts.shift()
 if(!x||mineSay!==n)return
-if(VOICE[x]){audio=new Audio("art/kgp/voice/"+VOICE[x])
+if(f&&parts.length===1)setTimeout(()=>{if(mineSay===n&&parts.length===1){try{speechSynthesis.cancel()}catch(e){}go()}},4500)
+if(x.f){audio=new Audio(x.f)
+audio.play().catch(()=>{})
+return}if(VOICE[x]){audio=new Audio("art/kgp/voice/"+VOICE[x])
 audio.onended=go
 audio.play().catch(()=>tts(x))}else tts(x)}go()}const svg=(b,v)=>`<svg viewBox="0 0 ${v||"48 48"}" fill="none" stroke="#2B2A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`
 const lamp=svg('<path d="M15 2v5"/><path d="M8 13q7-9 14 0z" fill="#1F6F68"/><path class="kg-g" d="M8 13h14l3 11-5 10H10L5 24z"/><path d="M10 34h10v4H10z" fill="#1F6F68"/>',"30 40")
@@ -51,7 +55,7 @@ const later=(f,ms)=>setTimeout(()=>{if(alive())f()},ms)
 const buddy=Math.random()<.5?"salem":"salama",pose=(p,b)=>`art/${b||buddy}/pose-${p}.webp`
 root.innerHTML=`<div class="kgp kgp-game" dir="${o.en?"ltr":"rtl"}">${scene(o.sub||"ie")}<div class="kgp-bar"><button type="button" class="kgp-round w" data-home aria-label="${T("رجوع","Back")}">${ICON.home}</button><span class="sp"></span><div class="kgp-lamps"></div><span class="sp"></span><button type="button" class="kgp-round w kgp-full" data-full aria-label="${T("ملء الشاشة","Full screen")}">${ICON.full}</button><button type="button" class="kgp-round" data-hear aria-label="${T("أعد الصوت","Say it again")}">${ICON.hear}</button></div><div class="kgp-stage"></div><img class="kgp-guide" alt="" src="${pose("welcome")}"></div>`
 const box=root.querySelector(".kgp-game"),stage=box.querySelector(".kgp-stage"),lamps=box.querySelector(".kgp-lamps"),guide=box.querySelector(".kgp-guide"),hear=box.querySelector("[data-hear]")
-const tell=t=>{say(t)
+const tell=(t,f)=>{say(t,f)
 hear.classList.add("on")
 clearTimeout(tell.t)
 tell.t=setTimeout(()=>hear.classList.remove("on"),700+t.length*60)}
@@ -61,7 +65,7 @@ if(document.fullscreenElement)document.exitFullscreen()
 snd("tick")
 o.back()}
 box.querySelector("[data-home]").onclick=leave
-hear.onclick=()=>tell(said)
+hear.onclick=()=>tell(said,saidF)
 const full=box.querySelector("[data-full]")
 if(box.requestFullscreen)full.onclick=()=>document.fullscreenElement?document.exitFullscreen():box.requestFullscreen().catch(()=>{})
 else full.remove()
@@ -154,10 +158,10 @@ tell(x.n[k])
 if(isLead(x.p))slips+=.5
 else{bad(b)
 later(()=>b.classList.add("out"),500)}if(miss>=2||r.o.length===2)later(()=>right.classList.add("tip"),900)
-later(()=>{if(!busy)tell(r.q[k])},1700)},n)
+later(()=>{if(!busy)tell(r.q[k],r.a)},1700)},n)
 if(x.ok)right=b0})
 act("point")
-tell(r.q[k])})()},go(){const used=new Set,P=shuffle(L.go.r).filter(([a,b])=>{const u=a.t||a.p
+tell(r.q[k],r.a)})()},go(){const used=new Set,P=shuffle(L.go.r).filter(([a,b])=>{const u=a.t||a.p
 return!used.has(u)&&!used.has(b.p)&&used.add(u)&&used.add(b.p)}).slice(0,4)
 setLamps(P.length)
 stage.innerHTML=`<div class="kgp-go"><svg aria-hidden="true"></svg></div>`

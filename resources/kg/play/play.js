@@ -377,7 +377,9 @@ line.textContent=w.parts.slice(0,i).join(w.gap||" ")
 if(i===w.parts.length){line.textContent=w.t
 line.classList.add("ok")
 ok()}}else shake(b)}
-row.append(b)})},done),clap:(s,x,done)=>rounds(s,x.words,(box,w,ok)=>{if(w.img)box.append($(`<img class="askpic" src="${w.img}" alt="">`))
+row.append(b)})},done),oral:(s,x,done)=>{const h=$('<div class="oral"></div>')
+s.append(h)
+HiraOral.mount(h,x.c,{en:EN,up:"../../../",pic:p=>"../../../"+(/^(oral|ss)\//.test(p)||/^(boy|girl|family|yes|no|hand-)/.test(p)?"resources/kg/art/":"art/")+p+".webp",ok:done})},clap:(s,x,done)=>rounds(s,x.words,(box,w,ok)=>{if(w.img)box.append($(`<img class="askpic" src="${w.img}" alt="">`))
 const line=$(`<div class="built" dir="${DIR}">${w.t}</div>`)
 box.append(line)
 if(EN&&w.e)box.append($(`<p class="ask">${w.e}</p>`))
