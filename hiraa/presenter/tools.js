@@ -7,7 +7,7 @@ if(!S.length)return
 const EN=(D.documentElement.lang||"").toLowerCase()==="en"
 const CODE=W.__hiraa&&W.__hiraa.lesson||(location.pathname.match(/IE-Y\d+-N+-T\d-L\d+/)||["IE"])[0]
 const gr=(CODE.match(/-Y(\d+)/)||[])[1]
-const GRADE=EN?"Year "+(gr||""):{5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن"}[gr]||""
+const GRADE=EN?"Year "+(gr||""):{5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"}[gr]||""
 const clean=s=>String(s||"").replace(/\s+/g," ").trim()
 const coverH=S[0].querySelector("h1,h2")
 const TITLE=clean(coverH?coverH.innerHTML.replace(/<br[^>]*>/g," ").replace(/<[^>]+>/g,""):D.title)

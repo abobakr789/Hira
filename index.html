@@ -15748,8 +15748,8 @@ if(!d||d.getElementById("hb-css")||!d.getElementById("tb"))return
 const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||null
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 if(lc&&/^AR-Y\d+-NN-/.test(lc))deckGoals(lc,fr)
-if(/^IE-Y[5-8]-/.test(lc||"")){const tl=d.createElement("script")
-tl.src=new URL("hiraa/presenter/tools.js?v=1",location.href.split("#")[0]).href
+if(/^IE-Y([5-9]|1[0-2])-/.test(lc||"")){const tl=d.createElement("script")
+tl.src=new URL("hiraa/presenter/tools.js?v=2",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
 s.src=new URL("hiraa/presenter/hbar.js?v=20261223p",location.href.split("#")[0]).href
