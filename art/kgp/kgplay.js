@@ -1,4 +1,4 @@
-window.HiraKG=function(){const V="6"
+window.HiraKG=function(){const V="7"
 let DATA={},VOICE={},run=0,audio=null,said="",saidF="",mineSay=0
 let voiceP
 const load=sub=>DATA[sub]||(DATA[sub]=Promise.all([fetch("art/kgp/data"+(sub?"-"+sub:"")+".json?v="+V).then(r=>{if(!r.ok)throw 0
