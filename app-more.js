@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="d91c73b0110e"
+window.__moreBuild="9adbb00b77a3"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6289,7 +6289,69 @@ document.getElementById("ptN").hidden=!!n}}async function ptSchool(params){const
 if(error||!D)return ptFail("school",en)
 const N={week:T("هذا الأسبوع","This week"),month:T("هذا الشهر","This month"),year:T("هذا العام","This year")},bars=L=>{const m=Math.max(1,...L.map(x=>x.v))
 return`<ol class="pnt-bars">${L.map(x=>`<li><span>${esc(x.n)}</span><i><u style="width:${Math.max(2,100*x.v/m)}%"></u></i><b>${ptNum(x.v)}</b></li>`).join("")}</ol>`}
-h(`<section class="pnt" ${en?'dir="ltr" lang="en"':""}><div class="wrap print-main">${ptNav("school",en)}<div class="pnt-hd"><h1>${T("نقاط المدرسة","School points")}</h1><div class="pnt-seg no-print">${Object.keys(N).map(k=>`<a href="#/points?tab=school&p=${k}" ${k===per?'aria-current="true"':""}>${N[k]}</a>`).join("")}</div></div>\n      ${+D.total?`<p class="pnt-lead">${T(`<b>${prPts(+D.total)}</b> نالها ${prStuN(+D.students)}.`,`<b>${ptNum(D.total)}</b> ${+D.total===1?"point":"points"} earned by ${ptNum(D.students)} ${+D.students===1?"student":"students"}.`)}</p><div class="pnt-2"><section><h2>${T("على ماذا مُنحت؟","Points given for")}</h2>${ptPie(ptBy(D.by,en),en)}</section><section><h2>${T("لأي صف؟","Points given to")}</h2>${ptPie(ptYears(D.years,en),en,true)}</section></div>\n      <div class="pnt-2"><section><h2>${T("المواد","Subjects")}</h2>${bars(D.subs.map(x=>({n:ptSub(x.s,en),v:+x.pts})))}</section><section><h2>${T("أعلى الفصول","Top classes")}</h2>${bars(D.classes.map(x=>({n:`${x.name} · ${ptSub(x.sub,en)}`,v:+x.pts})))}</section></div>`:`<div class="empty"><strong>${T("لا نقاط في هذه الفترة بعد","No points in this period yet")}</strong></div>`}</div></section>`)}var pageRamadan=params=>pageSeason(SZ.ramadan,params)
+h(`<section class="pnt" ${en?'dir="ltr" lang="en"':""}><div class="wrap print-main">${ptNav("school",en)}<div class="pnt-hd"><h1>${T("نقاط المدرسة","School points")}</h1><div class="pnt-seg no-print">${Object.keys(N).map(k=>`<a href="#/points?tab=school&p=${k}" ${k===per?'aria-current="true"':""}>${N[k]}</a>`).join("")}</div></div>\n      ${+D.total?`<p class="pnt-lead">${T(`<b>${prPts(+D.total)}</b> نالها ${prStuN(+D.students)}.`,`<b>${ptNum(D.total)}</b> ${+D.total===1?"point":"points"} earned by ${ptNum(D.students)} ${+D.students===1?"student":"students"}.`)}</p><div class="pnt-2"><section><h2>${T("على ماذا مُنحت؟","Points given for")}</h2>${ptPie(ptBy(D.by,en),en)}</section><section><h2>${T("لأي صف؟","Points given to")}</h2>${ptPie(ptYears(D.years,en),en,true)}</section></div>\n      <div class="pnt-2"><section><h2>${T("المواد","Subjects")}</h2>${bars(D.subs.map(x=>({n:ptSub(x.s,en),v:+x.pts})))}</section><section><h2>${T("أعلى الفصول","Top classes")}</h2>${bars(D.classes.map(x=>({n:`${x.name} · ${ptSub(x.sub,en)}`,v:+x.pts})))}</section></div>`:`<div class="empty"><strong>${T("لا نقاط في هذه الفترة بعد","No points in this period yet")}</strong></div>`}</div></section>`)}var drLv=st=>st<=1?0:st<=3?1:2
+var drEn=x=>x.tr==="non_native"&&x.subj!==2
+var drSteps=(st,en)=>`<ol class="drl-st" role="img" aria-label="${en?`Step ${st} of ${DR_N}`:`الدرجة ${st} من ${DR_N}`}">${Array.from({length:DR_N},(_,i)=>`<li class="${i<st?"on":i===st?"now":""}"></li>`).join("")}</ol>`
+async function pageDrill(params){setNav("my")
+if(!state.session){try{sessionStorage.setItem("hiraa.after",location.hash)}catch(e){}location.hash="#/login"
+return}if(!isStudent()){h(`<div class="wrap"><div class="empty"><strong>${LANG==="en"?"Practice to mastery is for students":"«تدرّب حتى تتقن» للطلاب"}</strong></div></div>`)
+return}loading()
+return params.get("o")?drRun(params.get("o")):drList()}var drFail=(en,m)=>h(`<div class="wrap"><div class="empty"><strong>${m||(en?"Could not load. Refresh the page.":"تعذّر التحميل. حدّث الصفحة.")}</strong><a class="btn btn-ghost" href="#/drill">${en?"Back to my outcomes":"كل نواتجي"}</a></div></div>`)
+async function drList(){const{data:L,error}=await sb.rpc("drill_list"),en=state.myTrack==="non_native"||LANG==="en",T=(a,b)=>en?b:a
+if(error||!L)return drFail(en)
+const S=[...new Set(L.map(x=>x.subj))],lab=x=>x.done?T("أتقنته","Mastered"):x.n?T("أكمل","Continue"):T("ابدأ","Start")
+const row=x=>{const e=drEn(x)
+return`<li><a class="${x.done?"ok":""}" href="#/drill?o=${encodeURIComponent(x.code)}"${e?' dir="ltr" lang="en"':""}><b>${esc(e&&x.en?x.en:x.ar)}</b>${x.done?"":drSteps(x.step,en)}<span>${lab(x)}</span></a></li>`}
+h(`<section class="drl" ${en?'dir="ltr" lang="en"':""}><div class="wrap"><h1>${T("تدرّب حتى تتقن","Practise to mastery")}</h1><p class="drl-lead">${T("اختر ناتجًا. كل إجابة صحيحة ترفعك درجة، والخطأ يعيدك درجة واحدة. خمس درجات وتتقنه.","Choose an outcome. A right answer moves you up a step and a wrong one moves you back one. Five steps and it is yours.")}</p>\n      ${L.length?S.map(s=>{const A=L.filter(x=>x.subj===s),sub=SUBJECTS[SUBJECT_BY_ID[s]]||{}
+A.sort((a,b)=>a.done-b.done||(b.n>0)-(a.n>0))
+return`<section class="drl-g"><h2>${esc(en&&sub.en||sub.name||"")}<small>${T(`أتقنت ${A.filter(x=>x.done).length} من ${A.length}`,`${A.filter(x=>x.done).length} of ${A.length} mastered`)}</small></h2><ul class="drl-l">${A.map(row).join("")}</ul></section>`}).join(""):`<div class="empty"><strong>${T("لا نواتج جاهزة لصفك بعد","No outcomes are ready for your grade yet")}</strong></div>`}</div></section>`)}async function drRun(code){const{data:D,error}=await sb.rpc("drill_open",{p_code:code})
+if(error||!D||!D.q)return drFail(state.myTrack==="non_native"||LANG==="en",/not_ready/.test(error&&error.message||"")?LANG==="en"?"This outcome is not ready for practice yet":"هذا الناتج لم يجهز للتدريب بعد":"")
+const en=drEn(D),T=(a,b)=>en?b:a,les=D.lesson,start=D.answered
+let q=D.q,st=D.step,busy=false,up=0
+h(`<section class="drl drl-run" ${en?'dir="ltr" lang="en"':""}><div class="wrap"><header><a class="drl-x" href="#/drill">${T("كل نواتجي","My outcomes")}</a><h1>${esc(en&&D.en?D.en:D.ar)}</h1><div class="drl-top"><div id="drS"></div><span id="drT" aria-live="polite"></span></div></header><div id="drB"></div></div></section>`)
+const B=document.getElementById("drB"),head=msg=>{document.getElementById("drS").innerHTML=drSteps(st,en)
+document.getElementById("drT").textContent=msg||drL(en)[drLv(st)]}
+const lessonBtn=c=>les?`<a class="btn ${c}" href="#/lesson/${esc(les.code)}">${T("راجع الدرس","Review the lesson")}: ${esc(en&&les.en?les.en:les.ar)}</a>`:""
+const ask=()=>{head()
+const O=q.o||[]
+B.innerHTML=`<form class="drl-q"><fieldset><legend tabindex="-1">${esc(en&&q.en?q.en:q.ar||q.en)}</legend><div class="drl-o ${q.tf?"two":""}">${O.map(o=>`<label><input type="radio" name="a" value="${esc(o.id)}"><span>${esc(en&&(o.text_en||o.en)||(q.tf&&en?o.id==="t"?"True":"False":o.text))}</span></label>`).join("")}</div></fieldset><div class="drl-f" role="status"></div><div class="drl-a"><button type="submit" class="btn btn-primary" disabled>${T("تحقّق","Check")}</button></div></form>`
+const f=B.querySelector("form"),b=f.querySelector("[type=submit]")
+f.onchange=()=>{b.disabled=false}
+f.onsubmit=async e=>{e.preventDefault()
+if(busy||!f.a.value)return
+busy=true
+b.disabled=true
+const pick=f.a.value,{data:R,error:er}=await sb.rpc("drill_answer",{p_code:code,p_q:q.id,p_a:pick})
+busy=false
+if(er||!R){if(er&&/stale/.test(er.message||""))return drRun(code)
+b.disabled=false
+f.querySelector(".drl-f").innerHTML=`<p class="no">${T("لم تُحفظ إجابتك. تحقّق من الإنترنت وأعد المحاولة.","Your answer was not saved. Check your connection and try again.")}</p>`
+return}const lv0=drLv(st)
+st=R.step
+up=drLv(Math.min(st,4))-lv0
+f.querySelectorAll("input").forEach(i=>{i.disabled=true
+const l=i.closest("label")
+if(i.value===R.right)l.classList.add("ok")
+else if(i.value===pick)l.classList.add("no")})
+head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
+const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: ${esc(txt)}</p>`:""}${R.why&&!(en&&/[ء-ي]/.test(R.why))?`<p>${esc(R.why)}</p>`:""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${R.done?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
+const nx=f.querySelector(".drl-a button")
+nx.onclick=()=>{if(R.done)return end(R)
+q=R.q
+ask()
+B.querySelector("legend").focus({preventScroll:true})
+scrollTo({top:0,behavior:"auto"})}
+nx.focus({preventScroll:true})
+if(innerWidth<700)nx.scrollIntoView({block:"nearest"})}}
+const end=R=>{const n=R.answered-start
+B.innerHTML=`<div class="drl-end"><img src="art/salem/great.webp" alt="" width="180" height="180"><h2>${T("أتقنت هذا الناتج","You mastered this outcome")}</h2><p>${T(`وصلت إلى الدرجة الخامسة بعد ${n===1?"سؤال واحد":n===2?"سؤالين":n%100>=3&&n%100<=10?`${n} أسئلة`:`${n} سؤالًا`}${R.first?"، ونلت 10 نقاط":""}.`,`You reached step five in ${n} question${n===1?"":"s"}${R.first?" and earned 10 points":""}.`)}</p><div class="drl-a"><a class="btn btn-primary" href="#/drill">${T("اختر ناتجًا آخر","Choose another outcome")}</a><a class="btn btn-ghost" href="#/my">${T("صفحتي","My page")}</a></div></div>`
+head(T("أتقنته","Mastered"))
+const x=B.querySelector("h2")
+x.tabIndex=-1
+x.focus({preventScroll:true})}
+ask()}var pageRamadan=params=>pageSeason(SZ.ramadan,params)
 var pageAshr=params=>pageSeason(SZ.ashr,params)
 async function pageSeason(C,params){const h=navH()
 setNav("")
@@ -18536,7 +18598,16 @@ box.id="fixHome"
 box.className="fx-home"
 box.setAttribute("aria-labelledby","fxH")
 box.innerHTML=`<h2 id="fxH">🎯 ${en?"Strengthen what you haven't mastered yet":"قوِّ ما لم تتقنه بعد"}</h2>\n      <p class="muted">${en?"From your test results and your lanterns. Review the lesson, then re-check yourself.":"من نتائج اختباراتك وقناديلك: راجع الدرس، ثم أعد القياس."}</p>\n      <ol class="fx-l">${O.map(o=>item(`<b>${esc(E(o)&&o.st_en?o.st_en:o.st_ar)}</b><span class="fx-lv ${o.lvl}">${lv(o)}${o.pct!=null?` · ${o.pct}%`:""}</span>`,`${o.lesson?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(o.lesson)}">📘 ${E(o)?"Review":"راجع"}: ${esc(tt(o))}</a>`:""}${o.form?`<a class="btn btn-dawn btn-small" href="#/recheck/${esc(o.form)}">🔁 ${E(o)?"Re-check":"أعد القياس"}</a>`:""}`,E(o))).join("")}\n        ${L.map(x=>item(`<b>${esc(tt(x))}</b><span class="fx-lv lamp">🏮 ${E(x)?"You said: I need help":"قلت: أحتاج مساعدة"}</span>`,`<a class="btn btn-ghost btn-small" href="#/lesson/${esc(x.lesson)}">📘 ${E(x)?"Review it, then light your lantern again":"راجعه، ثم أضئ قنديلك من جديد"}</a>`,E(x))).join("")}</ol>`
-row.before(box)}async function reviewHome(){if(!state.session||!isStudent())return
+row.before(box)
+if(O.length)drMine().then(K=>{const R=new Set((K||[]).map(x=>x.code))
+O.forEach((o,i)=>{if(!R.has(o.code))return
+const b=document.createElement("a")
+b.className="btn btn-dawn btn-small"
+b.href="#/drill?o="+encodeURIComponent(o.code)
+b.textContent=E(o)?"Practise to mastery":"تدرّب حتى تتقن"
+const c=box.querySelectorAll(".fx-i")[i],z=c&&c.querySelector(".fx-a")
+if(z){z.querySelectorAll(".btn-dawn").forEach(y=>y.classList.replace("btn-dawn","btn-ghost"))
+z.prepend(b)}})}).catch(()=>{})}async function reviewHome(){if(!state.session||!isStudent())return
 const row=document.querySelector("#main .grade-row")
 if(!row||document.getElementById("rvHome"))return
 let c
