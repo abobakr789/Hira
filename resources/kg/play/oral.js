@@ -151,7 +151,7 @@ const r=$('<div class="ho-row" style="min-height:9.5em"></div>'),b=$(`<button ty
 box.append(r,b)
 let was=""
 b.onclick=()=>{let q
-do{q=mix(A).slice(0,c.n)}while(q.map(x=>x[1]).join()===was||c.n===2&&q[1][1]==="اِمْشِ"&&q[0][1]==="اِجْلِسْ")
+do{q=mix(A).slice(0,c.n)}while(q.map(x=>x[1]).join()===was||q.some((x,j)=>j&&x[1]==="اِمْشِ"&&q[j-1][1]==="اِجْلِسْ"))
 was=q.map(x=>x[1]).join()
 soft()
 r.innerHTML=""
@@ -163,11 +163,11 @@ b.click()},steps(){box.append($(`<p class="ho-t" style="margin:0;font-size:1.5em
 const r=row()
 let i=0
 mix(c.a.map((x,k)=>[...x,k])).forEach(([p,n,k])=>{const b=card(p,n)
-b.onclick=()=>{if(b.classList.contains("ok")||i>1)return
+b.onclick=()=>{if(b.classList.contains("ok")||i>=(c.n||2))return
 if(k===i){i++
 b.classList.add("ok")
 b.append($(`<span class="n">${i}</span>`))
-if(i===2)ok()
+if(i===(c.n||2))ok()
 else soft()}else bad(b)}
 r.append(b)})},track(){box.append($(`<img src="${src(c.img)}" alt="" style="height:8em">`))
 const r=$('<div class="ho-row" style="gap:.3em;background:#fff;border-radius:1em;padding:.4em 1em"></div>')
@@ -212,20 +212,24 @@ soft()
 setTimeout(()=>{busy=false
 k++
 draw()},950)}
-draw()},predict(){const s=row()
-c.imgs.forEach(p=>s.append($(`<img src="${src(p)}" alt="" style="height:5.4em">`)))
-const t=$(`<p class="ho-t" style="margin:0;font-size:1.1em">${lab(c.t)}</p>`)
+draw()},predict(){box.style.gap=".3em"
+const s=row()
+s.style.minHeight="3.9em"
+c.imgs.forEach(p=>s.append($(`<img src="${src(p)}" alt="" style="height:3.6em">`)))
+const t=$(`<p class="ho-t" style="margin:0;font-size:1.1em;line-height:1.4">${lab(c.t)}</p>`)
 box.append(t)
 const r=row(),go=$(`<button type="button" class="ho-b p" style="visibility:hidden">${U("ماذا حَدَثَ؟","What happened?")}</button>`)
 box.append(go)
-mix(c.o).forEach(([p,n])=>{const b=card(p,n)
+mix(c.o).forEach(([p,n])=>{const b=card(p,n),g=b.querySelector("img")
+b.style.minHeight="7em"
+if(g)g.style.width=g.style.height="3.9em"
 b.onclick=()=>{r.querySelectorAll(".ho-c").forEach(x=>x.classList.remove("on"))
 b.classList.add("on")
 soft()
 go.style.visibility=""}
 r.append(b)})
 go.onclick=()=>{s.innerHTML=""
-c.r[0].forEach(p=>s.append($(`<img src="${src(p)}" alt="" style="height:7em;animation:ho-pop .5s">`)))
+c.r[0].forEach(p=>s.append($(`<img src="${src(p)}" alt="" style="height:3.9em;animation:ho-pop .5s">`)))
 t.innerHTML=lab(c.r[1])
 r.querySelectorAll(".ho-c:not(.on)").forEach(x=>{x.style.opacity=.35})
 go.style.visibility="hidden"
@@ -302,7 +306,7 @@ st.style.display=""
 paint()}
 box.append(b)
 paint()},name(){const z=$('<div class="ho" style="min-height:8em;justify-content:center"></div>')
-const say=$(`<p class="ho-t" style="margin:0;opacity:.7">${U("اُكْتُبي اسْمَ الطِّفْلِ أَوَّلًا.","Type the child's name in Arabic first.")}</p>`)
+const say=$(`<p class="ho-t" style="margin:0;opacity:.7">${c.two?U("اُكْتُبي اسْمَ الطِّفْلِ وَاسْمَ أَبيهِ.","Type the child's name and father's name in Arabic."):U("اُكْتُبي اسْمَ الطِّفْلِ أَوَّلًا.","Type the child's name in Arabic first.")}</p>`)
 z.append(say)
 const M={card(v){z.innerHTML=`<b class="ho-t" style="font-size:1.4em">${c.pre?lab(c.pre):U("أَنا اسْمي","أَنا اسْمي<small>My name is</small>")}</b><div class="ho-nm">${v}</div>`
 ok()},find(v){const p=x=>x.replace(/[\u064B-\u0652]/g,"")
