@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="ffee87fffe1e"
+window.__moreBuild="79e18ca5f1ee"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -18939,12 +18939,30 @@ if(i>=ch.length)finish()
 else draw()}
 const prev=()=>{if(i>0){i--
 draw()}}
-const feedback=(ok,correctHtml)=>{res[i]=!!ok
+const mate=(k,m)=>{try{const S=window.HiraaSalem
+if(S&&S[k])S[k](m)}catch(e){}}
+const secondTry=c=>{if(c.tried||!(Array.isArray(c.hint)&&c.hint.some(x=>typeof x==="string"&&x.trim()))||c.type==="mcq"&&c.options.length<3)return false
+c.tried=true
+const box=stage.querySelector(".g-hint"),hb=stage.querySelector(".g-hint-b")
+if(box&&!box.children.length&&hb)hb.click()
+const fb=stage.querySelector(".g-fb")
+fb.className="g-fb try"
+fb.setAttribute("role","status")
+if(box)box.before(fb)
+fb.innerHTML=`<b>${en?"So close!":"قريب!"}</b> ${en?"The hint can help. Try once more.":"في التلميح ما يساعدك، ولك محاولة ثانية."}`
+if(innerWidth<700)(box||fb).scrollIntoView({block:"center",behavior:"smooth"})
+mate("hint")
+return true}
+const feedback=(ok,correctHtml)=>{const c0=ch[i],fixed=!!(c0.tried&&(ok||c0.type==="match"))
+if(fixed)c0.fixed=true
+res[i]=!!ok&&!c0.tried
 score=res.filter(Boolean).length
 checkpoint(i+1)
 const fb=stage.querySelector(".g-fb")
 fb.className="g-fb "+(ok?"ok":"no")
 fb.innerHTML=ok?`<b>${en?"Excellent!":["أحسنت!","ممتاز!","رائع!","بارك الله فيك!"][Math.floor(Math.random()*4)]}</b>`:`<b>${en?"The correct answer:":"الصواب:"}</b> <span class="g-correct">${correctHtml}</span>`
+if(fixed){fb.className="g-fb ok"
+fb.innerHTML=`<b>${en?"Well done! You looked again and got it.":"أحسنت! راجعت ثم أصبت."}</b>`}if(ok||fixed)mate("good",fixed?"retry":undefined)
 stage.querySelector(".g-next").hidden=false
 const hb=stage.querySelector(".g-hint-b")
 if(hb)hb.remove()
@@ -18973,7 +18991,8 @@ if(!ok)stage.querySelector(`.g-opt[data-v="${c.answer?1:0}"]`).classList.add("ok
 feedback(ok,c.answer?en?"True":"صح":en?"False":"خطأ")})}else if(c.type==="mcq"){stage.innerHTML=`<div class="g-card">${dots()}<p class="g-kind">${en?"Choose the answer":"اختر الإجابة"}</p><p class="g-sentence">${esc(c.q)}</p>\n          <div class="g-opts">${c.options.map(o=>`<button class="g-opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>\n          <div class="g-acts">${i>0?`<button class="btn btn-ghost g-prev">${en?"← Back":"→ السابق"}</button>`:""}<button class="btn btn-ghost g-next" hidden>${en?"Next":"التالي"}</button></div><div class="g-fb"></div></div>`
 stage.querySelectorAll(".g-opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===c.answer
 b.classList.add(ok?"ok":"no")
-if(!ok)stage.querySelectorAll(".g-opt").forEach(x=>{if(x.dataset.o===c.answer)x.classList.add("ok")})
+if(!ok&&secondTry(c)){b.disabled=true
+return}if(!ok)stage.querySelectorAll(".g-opt").forEach(x=>{if(x.dataset.o===c.answer)x.classList.add("ok")})
 feedback(ok,esc(c.answer))})}else if(c.type==="match"){const right=shuffle(c.pairs.map((p,k)=>({t:p[1],k})))
 stage.innerHTML=`<div class="g-card">${dots()}<p class="g-kind">${en?"Match each item with its pair":"صِل كل عبارة بما يناسبها"}</p>\n          <div class="g-match"><div class="g-col">${c.pairs.map((p,k)=>`<button class="g-chip g-l" data-k="${k}">${esc(p[0])}</button>`).join("")}</div>\n          <div class="g-col">${right.map(r=>`<button class="g-chip g-r" data-k="${r.k}">${esc(r.t)}</button>`).join("")}</div></div>\n          <div class="g-acts">${i>0?`<button class="btn btn-ghost g-prev">${en?"← Back":"→ السابق"}</button>`:""}<button class="btn btn-ghost g-next" hidden>${en?"Next":"التالي"}</button></div><div class="g-fb"></div></div>`
 let sel=null,done=0,miss=0
@@ -18988,6 +19007,7 @@ sel.classList.remove("sel")
 sel=null
 done++
 if(done===c.pairs.length)feedback(miss===0,c.pairs.map(p=>`${esc(p[0])} ← ${esc(p[1])}`).join("<br>"))}else{miss++
+secondTry(c)
 b.classList.add("no")
 setTimeout(()=>b.classList.remove("no"),500)}})}else if(c.type==="order"){const bank=shuffle(c.chunks.map((t,k)=>({t,k})))
 stage.innerHTML=`<div class="g-card">${dots()}<p class="g-kind">${en?"Put in order":"رتّب"} · ${esc(c.ref)}</p>\n          <div class="g-answer" dir="rtl" aria-live="polite"></div><div class="g-bank" dir="rtl">${bank.map(b=>`<button class="g-chip" data-k="${b.k}">${esc(b.t)}</button>`).join("")}</div>\n          <div class="g-acts">${i>0?`<button class="btn btn-ghost g-prev">${en?"← Back":"→ السابق"}</button>`:""}<button class="btn btn-primary g-check" disabled>${en?"Check":"تحقّق"}</button><button class="btn btn-ghost g-next" hidden>${en?"Next":"التالي"}</button></div><div class="g-fb"></div></div>`
@@ -18997,7 +19017,9 @@ stage.querySelectorAll(".g-chip").forEach(b=>b.onclick=()=>{(b.parentElement===b
 upd()})
 chk.onclick=()=>{const got=[...ans.querySelectorAll(".g-chip")].map(b=>c.chunks[Number(b.dataset.k)])
 const ok=got.join(" ")===c.chunks.join(" ")
-ans.classList.add(ok?"ok":"no")
+if(!ok&&secondTry(c)){ans.classList.add("no")
+setTimeout(()=>ans.classList.remove("no"),900)
+return}ans.classList.add(ok?"ok":"no")
 feedback(ok,esc(c.chunks.join(" "))+(c.more?" …":""))}}else{stage.innerHTML=`<div class="g-card">${dots()}<p class="g-kind">${en?"Complete the missing word":"أكمل الكلمة الناقصة"} · ${esc(c.ref)}</p>\n          <p class="g-sentence">${c.lead?"… ":""}${esc(c.before)} <span class="g-blank">؟</span> ${esc(c.after)}${c.trail?" …":""}</p>\n          <div class="g-opts">${c.options.map(o=>`<button class="g-opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>\n          <div class="g-acts">${i>0?`<button class="btn btn-ghost g-prev">${en?"← Back":"→ السابق"}</button>`:""}<button class="btn btn-ghost g-next" hidden>${en?"Next":"التالي"}</button></div><div class="g-fb"></div></div>`
 stage.querySelectorAll(".g-opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===c.answer
 b.classList.add(ok?"ok":"no")
@@ -19009,8 +19031,9 @@ const pb=stage.querySelector(".g-prev")
 if(pb)pb.onclick=prev
 stage.querySelectorAll(".g-sentence, .g-chip, .g-opt").forEach(x=>{if(/[\u0600-\u06FF]/.test(x.textContent)&&!/[A-Za-z]{3}/.test(x.textContent))x.setAttribute("dir","rtl")})
 stage.scrollIntoView({behavior:"smooth",block:"nearest"})}
-const finish=async()=>{if(key&&readDraft()?.seed===seed)try{localStorage.removeItem(key)}catch{}const max=ch.length,perfect=score===max
-stage.innerHTML=`<div class="g-card g-end"><div class="g-stars">${"★".repeat(perfect?3:score>=max*.6?2:score>0?1:0)}${"☆".repeat(3-(perfect?3:score>=max*.6?2:score>0?1:0))}</div>\n        <h2>${score} / ${max}</h2><p class="g-pts" id="gPts">${en?"Saving your points…":"جارٍ حفظ نقاطك…"}</p>\n        <div class="g-acts"><button class="btn btn-dawn" id="gCert">🏅 ${en?"Certificate of appreciation":"شهادة تقدير"}</button><button class="btn btn-primary" id="gAgain">🔁 ${en?"Play again to improve":"العب مرة أخرى لتحسين درجتك"}</button></div></div>`
+const finish=async()=>{if(key&&readDraft()?.seed===seed)try{localStorage.removeItem(key)}catch{}const max=ch.length,perfect=score===max,eff=score+ch.filter(c=>c.fixed).length/2,stN=perfect?3:eff>=max*.6?2:eff>0?1:0
+stage.innerHTML=`<div class="g-card g-end"><div class="g-stars">${"★".repeat(stN)}${"☆".repeat(3-stN)}</div>\n        <h2>${score} / ${max}</h2>${(()=>{const n=ch.filter(c=>c.fixed).length
+return n?`<p class="g-fixed">${en?`You corrected ${n} by yourself after a hint.`:`وصحّحت ${n===1?"سؤالًا واحدًا":n===2?"سؤالين":n+" أسئلة"} بنفسك بعد التلميح.`}</p>`:""})()}<p class="g-pts" id="gPts">${en?"Saving your points…":"جارٍ حفظ نقاطك…"}</p>\n        <div class="g-acts"><button class="btn btn-dawn" id="gCert">🏅 ${en?"Certificate of appreciation":"شهادة تقدير"}</button><button class="btn btn-primary" id="gAgain">🔁 ${en?"Play again to improve":"العب مرة أخرى لتحسين درجتك"}</button></div></div>`
 if(perfect)confetti()
 document.getElementById("gAgain").onclick=()=>start()
 document.getElementById("gCert").onclick=()=>printAppreciation({title:en&&l.title_en?l.title_en:l.title_ar,score,max,en,kind:"game"})

@@ -259,8 +259,8 @@ return}let start;(function draw(t){if(!active)return
 if(t){start??=t
 const d=(t-start)*speed/1e3
 if(d>1){present()
-return}present(0,.045*Math.exp(-5*d)*Math.sin(d*13))}raf=requestAnimationFrame(draw)})()}function play(state){if(!active)return
-if(!ready){queued=state
+return}present(0,.045*Math.exp(-5*d)*Math.sin(d*13))}raf=requestAnimationFrame(draw)})()}function play(state,msg){if(!active)return
+if(!ready){if(state!=="hint")queued=state
 return}stop()
 hide()
 mode=state
@@ -268,17 +268,17 @@ char.style.opacity="1"
 paint()
 if(state==="exit"){if(reduce.matches){char.style.opacity="0"
 return}soapEntrance(true)
-return}if(state==="think"||state==="good"){const pic=state==="think"?think:good
+return}if(state==="think"||state==="good"||state==="hint"){const pic=state==="good"?good:think
 if(pic.complete&&pic.naturalWidth){const h=H*.96,w=pic.naturalWidth*h/pic.naturalHeight
 cg.clearRect(0,0,W,H)
 cg.drawImage(pic,(W-w)/2,H-h,w,h)
-settle()}say(state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
-if(state==="good")timer=setTimeout(()=>play("idle"),2050/speed)
+settle()}say(state==="hint"?EN?"So close! Read the hint, then try again":girl?"قريب! اقرئي التلميح، ثم حاولي":"قريب! اقرأ التلميح، ثم حاول":state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":msg==="retry"?EN?"You looked again and got it!":girl?"أحسنتِ! راجعتِ ثم أصبتِ":"أحسنتَ! راجعتَ ثم أصبتَ":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
+if(state!=="think")timer=setTimeout(()=>play("idle"),(state==="hint"?3200:msg?2600:2050)/speed)
 return}if(reduce.matches||document.hidden){mode="idle"
 if(state==="intro")say(ASK)
 return}if(state==="intro"){soapEntrance(false)}else if(state==="wave")motion(true)
 else{mode="idle"
-schedule()}}function hover(){if(ready&&(mode==="idle"||mode==="wave"))say(ASK)}function leave(){if(mode==="idle")hide()}function change(){if(ready&&!["exit","think","good"].includes(mode))play("idle")}const events={pointerdown:tap,pointerenter:hover,pointerleave:leave,focus:hover,blur:leave}
+schedule()}}function hover(){if(ready&&(mode==="idle"||mode==="wave"))say(ASK)}function leave(){if(mode==="idle")hide()}function change(){if(ready&&!["exit","think","good","hint"].includes(mode))play("idle")}const events={pointerdown:tap,pointerenter:hover,pointerleave:leave,focus:hover,blur:leave}
 for(const k in events)button.addEventListener(k,events[k])
 reduce.addEventListener("change",change)
 document.addEventListener("visibilitychange",change)

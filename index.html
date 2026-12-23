@@ -7591,6 +7591,9 @@ html.rd.st-home[lang="en"] #main>.page-head .ph-art,html.rd.st-home[dir="ltr"] #
 .lx-lib .lx-ug .lx-uh:has(.lx-unit){margin-top:0}
 
 
+.g-fb.try{background:var(--dawn-soft);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.g-fixed{margin:0 0 8px;color:var(--muted)}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -14098,9 +14101,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=ffee87fffe1e";
+    var s=document.createElement("script");s.src="app-more.js?v=79e18ca5f1ee";
     s.onload=function(){
-      if(window.__moreBuild==="ffee87fffe1e")return ok();
+      if(window.__moreBuild==="79e18ca5f1ee")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
