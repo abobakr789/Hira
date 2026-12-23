@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="740680d03381"
+window.__moreBuild="50f103ce5be8"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -13682,7 +13682,7 @@ if(student&&state.session){const{data}=await sb.from("syllabus_progress").select
 done=new Set((data||[]).map(x=>x.item_key))}const lvObj=levelsAll.find(l=>l.key===st.lv),en=st.track==="non_native"||LANG==="en"
 const canEdit=staff&&(isSuper()||state.profile&&state.profile.school_id)
 const nDone=lvItems.filter(x=>done.has(x.key)).length
-box.innerHTML=`<section class="syl"><div class="syl-head"><h2>${student?CT("مقرّري في المسابقة","My syllabus"):CT("مقرر المسابقة","Competition syllabus")}</h2>\n        ${staff?`<div class="syl-pick"><select id="sylTrack">${(c.tracks||["native","non_native"]).map(t=>`<option value="${t}" ${t===st.track?"selected":""}>${CT(TRK_AR[t]||t,t==="native"?"Arabic speakers":"Non-Arabic speakers")}</option>`).join("")}</select>\n          <select id="sylLv">${levelsAll.map(l=>`<option value="${l.key}" ${l.key===st.lv?"selected":""}>${esc(L_(l,"name"))}</option>`).join("")}</select></div>`:""}</div>\n      ${lvObj?`<p class="syl-req"><b>${esc(L_(lvObj,"name"))}:</b> ${esc(L_(lvObj,"requirement"))}</p>`:""}\n      ${row&&row.school_id?`<p class="muted">✏️ ${CT("مقرر معدَّل من مدرستك","Edited by your school")}</p>`:""}\n      ${student&&lvItems.length?`<div class="syl-prog"><i style="--p:${Math.round(nDone/lvItems.length*100)}%"></i><span>${CT(`أنجزت ${nDone} من ${lvItems.length}`,`${nDone} of ${lvItems.length} done`)}</span></div>`:""}\n      <div class="syl-tools"><button class="btn btn-ghost btn-small ${st.test?"on":""}" id="sylTest">🧠 ${st.test?CT("إظهار النص كاملًا","Show full text"):CT("اختبر نفسي","Test myself")}</button>\n        ${c.category==="hadith"?`<a class="btn btn-ghost btn-small" href="#/memorize?t=hadith">🔁 ${CT("راجع بنظام «احفظ»","Review in Memorise")}</a>`:c.category==="quran"?`<a class="btn btn-ghost btn-small" href="#/memorize?t=quran">🔁 ${CT("احفظ وراجع في «احفظ»","Memorise in «Memorise»")}</a>`:""}\n        <button class="btn btn-ghost btn-small" id="sylPrint">🖨️ ${CT("طباعة","Print")}</button>\n        ${staff&&lvItems.length?`<button class="btn btn-ghost btn-small" id="sylShow">📽️ ${CT("اعرضه على الطلاب","Present to students")}</button>`:""}\n        ${canEdit?`<button class="btn btn-dawn btn-small" id="sylEdit">✏️ ${isSuper()?CT("تعديل المقرر","Edit syllabus"):CT("تعديل المقرر لمدرستي","Edit for my school")}</button>`:""}</div>\n      <div class="syl-list ${c.category}">${lvItems.map((it,i)=>sylCard(it,i,{en,done,student,test:st.test})).join("")||`<div class="empty"><strong>${CT("لا يوجد مقرر لهذه الفئة بعد","No syllabus for this category yet")}</strong></div>`}</div></section>`
+box.innerHTML=`<section class="syl"><div class="syl-head"><h2>${student?CT("مقرّري في المسابقة","My syllabus"):CT("مقرر المسابقة","Competition syllabus")}</h2>\n        ${staff?`<div class="syl-pick"><select id="sylTrack">${(c.tracks||["native","non_native"]).map(t=>`<option value="${t}" ${t===st.track?"selected":""}>${CT(TRK_AR[t]||t,t==="native"?"Arabic speakers":"Non-Arabic speakers")}</option>`).join("")}</select>\n          <select id="sylLv">${levelsAll.map(l=>`<option value="${l.key}" ${l.key===st.lv?"selected":""}>${esc(L_(l,"name"))}</option>`).join("")}</select></div>`:""}</div>\n      ${lvObj?`<p class="syl-req"><b>${esc(L_(lvObj,"name"))}:</b> ${esc(L_(lvObj,"requirement"))}</p>`:""}\n      ${row&&row.school_id?`<p class="muted">✏️ ${CT("مقرر معدَّل من مدرستك","Edited by your school")}</p>`:""}\n      ${student&&lvItems.length?`<div class="syl-prog"><i style="--p:${Math.round(nDone/lvItems.length*100)}%"></i><span>${CT(`أنجزت ${nDone} من ${lvItems.length}`,`${nDone} of ${lvItems.length} done`)}</span></div>`:""}\n      <div class="syl-tools"><button class="btn btn-ghost btn-small ${st.test?"on":""}" id="sylTest">🧠 ${st.test?CT("إظهار النص كاملًا","Show full text"):CT("اختبر نفسي","Test myself")}</button>\n        ${c.category==="hadith"?`<a class="btn btn-ghost btn-small" href="#/memorize?t=hadith">🔁 ${CT("راجع بنظام «احفظ»","Review in Memorise")}</a>`:c.category==="quran"?`<a class="btn btn-ghost btn-small" href="#/mushaf">🔁 ${CT("احفظ وسمّع في المصحف","Memorise in the Mushaf")}</a>`:""}\n        <button class="btn btn-ghost btn-small" id="sylPrint">🖨️ ${CT("طباعة","Print")}</button>\n        ${staff&&lvItems.length?`<button class="btn btn-ghost btn-small" id="sylShow">📽️ ${CT("اعرضه على الطلاب","Present to students")}</button>`:""}\n        ${canEdit?`<button class="btn btn-dawn btn-small" id="sylEdit">✏️ ${isSuper()?CT("تعديل المقرر","Edit syllabus"):CT("تعديل المقرر لمدرستي","Edit for my school")}</button>`:""}</div>\n      <div class="syl-list ${c.category}">${lvItems.map((it,i)=>sylCard(it,i,{en,done,student,test:st.test})).join("")||`<div class="empty"><strong>${CT("لا يوجد مقرر لهذه الفئة بعد","No syllabus for this category yet")}</strong></div>`}</div></section>`
 const re=()=>renderCompSyllabus(c,entry)
 const on=(id,f)=>{const b=document.getElementById(id)
 if(b)b.onclick=f}
@@ -18937,7 +18937,7 @@ const doneSet=new Set((done||[]).map(x=>x.assessment_id))
 const test=(open||[]).map(x=>x.assessments).find(a=>a&&!doneSet.has(a.id)&&a.kind!=="lesson_quiz")
 const les=(un||[])[0]&&un[0].lessons
 const hw=host.querySelector(".hw-card:not(.done)")
-const items=[les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>📖</span><b>${en?"Today's lesson":"درس اليوم"}</b><small>${esc(en&&les.title_en?les.title_en:les.title_ar)}</small></a>`,hw&&`<a class="td-item" href="#myExtras" onclick="document.querySelector('.hw-card:not(.done)').scrollIntoView({behavior:'smooth'});return false"><span>📝</span><b>${en?"Homework":"واجب مطلوب"}</b><small>${esc(hw.querySelector("strong").textContent)}</small></a>`,test&&`<a class="td-item hot" href="#/test/${test.id}"><span>✅</span><b>${en?"Test open now":"اختبار مفتوح الآن"}</b><small>${esc(en&&test.title_en?test.title_en:test.title_ar)}</small></a>`,les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>🎮</span><b>${en?"Quick game":"لعبة سريعة"}</b><small>${en?"Earn points today":"اجمع نقاط اليوم"}</small></a>`,`<a class="td-item" href="#/memorize"><span>🧠</span><b>${en?"Memorise":"احفظ"}</b><small>${en?"Qur'an & Forty Hadith":"القرآن والأربعون النووية"}</small></a>`,(()=>{let pg=0
+const items=[les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>📖</span><b>${en?"Today's lesson":"درس اليوم"}</b><small>${esc(en&&les.title_en?les.title_en:les.title_ar)}</small></a>`,hw&&`<a class="td-item" href="#myExtras" onclick="document.querySelector('.hw-card:not(.done)').scrollIntoView({behavior:'smooth'});return false"><span>📝</span><b>${en?"Homework":"واجب مطلوب"}</b><small>${esc(hw.querySelector("strong").textContent)}</small></a>`,test&&`<a class="td-item hot" href="#/test/${test.id}"><span>✅</span><b>${en?"Test open now":"اختبار مفتوح الآن"}</b><small>${esc(en&&test.title_en?test.title_en:test.title_ar)}</small></a>`,les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>🎮</span><b>${en?"Quick game":"لعبة سريعة"}</b><small>${en?"Earn points today":"اجمع نقاط اليوم"}</small></a>`,`<a class="td-item" href="#/memorize?t=hadith"><span>📜</span><b>${en?"Forty Hadith":"الأربعون النووية"}</b><small>${en?"Memorise & review":"احفظ وراجع"}</small></a>`,(()=>{let pg=0
 try{pg=+(JSON.parse(localStorage.getItem("hiraa-mushaf")||"{}").pg||0)}catch(e){}return`<a class="td-item" href="#/mushaf${pg?"?p="+pg:""}"><span>📗</span><b>${en?"The Mushaf":"المصحف"}</b><small>${pg>1?en?"Continue from page "+pg:"كمّل من صفحة "+pg:en?"Read & listen, page by page":"اقرأ واستمع صفحةً صفحة"}</small></a>`})()].filter(Boolean)
 if(items.length)host.insertAdjacentHTML("afterbegin",`<h2>${en?"Today":"اليوم"}</h2><div class="td-strip">${items.join("")}</div>`)}async function pageEvidence(params){const h=navH()
 setNav("")
@@ -19186,7 +19186,8 @@ if(r===0)queue.push(c)
 i++
 hide=false
 draw()})}
-draw()}function memoTabs(cur,en){return`<div class="memo-tabs"><a href="#/memorize?t=quran" class="${cur==="quran"?"on":""}">📖 ${en?"The Holy Qur'an":"القرآن الكريم"}</a><a href="#/memorize?t=hadith" class="${cur==="hadith"?"on":""}">📜 ${en?"Forty Hadith":"الأربعون النووية"}</a><a href="#/hifz-path">🌱 ${en?"My memorisation path":"مسار حفظي"}</a><a href="#/mushaf">📗 ${en?"The Mushaf":"المصحف"}</a></div>`}async function mushafHwDialog(R,en){const me=state.session.user.id
+draw()}function memoTabs(cur,en){const t=(k,href,ic,ar,e)=>`<a href="${href}" class="${cur===k?"on":""}">${ic} ${en?e:ar}</a>`
+return`<div class="memo-tabs">${t("mushaf","#/mushaf","📗","المصحف","The Mushaf")}${t("path","#/hifz-path","🌱","مسار حفظي","My memorisation path")}${t("hadith","#/memorize?t=hadith","📜","الأربعون النووية","Forty Hadith")}</div>`}async function mushafHwDialog(R,en){const me=state.session.user.id
 const{data:all}=await sb.from("classes").select("id, name, year_group, school_id, subject_id, archived, class_teachers(teacher_id)").eq("archived",false).order("year_group").order("name")
 const mine=(all||[]).filter(c=>(c.subject_id==null||c.subject_id===1)&&(state.profile.role!=="teacher"||(c.class_teachers||[]).some(x=>x.teacher_id===me)))
 let d=document.getElementById("mhwDlg")
@@ -19234,90 +19235,7 @@ return S},add:async(segs,v)=>{for(const g of segs){const{error}=await sb.rpc("hi
 if(error){toast(/subscription/.test(error.message)?en?"Memorisation tracking needs an active subscription.":"متابعة الحفظ تحتاج اشتراكًا فعّالًا.":(en?"Could not save: ":"تعذّر الحفظ: ")+error.message)
 return false}}toast(v?en?"Saved to your memorisation path":"سُجّل في مسار حفظك":en?"Marked for review":"سُجّل للمراجعة")
 return true}}:null
-TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",en,rec,hw,hwNew,memo})}async function pageMemoQuran(params){const h=navH()
-setNav("")
-if(!state.session){location.hash="#/login"
-return}const en=LANG==="en"||state.myTrack==="non_native",me=state.session.user.id,deck="quran"
-const T2=(ar,e)=>en?e:ar
-loading()
-const{data:rows}=await sb.from("memo_progress").select("card, box, due_at, reviews").eq("user_id",me).eq("deck",deck)
-const P=new Map((rows||[]).map(r=>[r.card,r]))
-const pref=(()=>{try{return JSON.parse(localStorage.getItem("hiraa.mq")||"{}")}catch(e){return{}}})()
-const S=state._mq=state._mq||{s:+(params.get("s")||pref.s||78),a1:+(params.get("a1")||pref.a1||1),a2:+(params.get("a2")||pref.a2||5),tr:pref.tr!=null?pref.tr:en,tl:pref.tl!=null?pref.tl:en,mode:"read",ay:[]}
-if(params.get("s")){S.s=+params.get("s")
-S.a1=+(params.get("a1")||1)
-S.a2=+(params.get("a2")||Math.min(TD_AYAHS[S.s-1],S.a1+4))}const save=()=>{try{localStorage.setItem("hiraa.mq",JSON.stringify({s:S.s,a1:S.a1,a2:S.a2,tr:S.tr,tl:S.tl}))}catch(e){}}
-const key=()=>`${S.s}:${S.a1}-${S.a2}`
-const nm=s=>`${T2("سورة ","Surah ")}${TD_SURAHS[s-1]}`
-const lbl=k=>{const[s,r]=k.split(":")
-return`${nm(+s)} (${r.replace("-","–")})`}
-const now=Date.now()
-const saved=[...P.values()].sort((x,y)=>new Date(x.due_at)-new Date(y.due_at))
-const dueList=saved.filter(r=>new Date(r.due_at).getTime()<=now)
-const pad=n=>String(n).padStart(3,"0")
-async function load(){try{S.ay=await sb.from("quran_ayahs").select("ayah, text_ar, text_en, text_tr").eq("surah",S.s).gte("ayah",S.a1).lte("ayah",S.a2).order("ayah").then(r=>{if(r.error)throw r.error
-return r.data||[]})}catch(e){S.ay=[]
-toast(T2("تعذّر تحميل الآيات","Could not load the verses"))}}const cloze=t=>t.split(" ").map((w,k)=>k%3===2&&w.length>2?`<button class="memo-gap" type="button">${esc(w)}</button>`:esc(w)).join(" ")
-const ayHtml=x=>{const ar=S.mode==="hide"?`<button class="mq-hidden" type="button" data-rev="${x.ayah}"><span>${esc(x.text_ar.split(" ").slice(0,2).join(" "))} …</span><small>${T2("اضغط لإظهار الآية","tap to reveal")}</small></button>`:S.mode==="cloze"?cloze(x.text_ar):esc(x.text_ar)
-return`<div class="mq-ay" data-ay="${x.ayah}"><div class="mq-ar" dir="rtl">${ar} <span class="mq-n">﴿${arDigits(x.ayah)}﴾</span>\n        <button class="mq-play" type="button" data-play="${x.ayah}" title="${T2("استمع","Listen")}">🔊</button></div>\n        ${S.tl&&x.text_tr?`<p class="mq-tl" dir="ltr">${esc(x.text_tr)}</p>`:""}\n        ${S.tr&&x.text_en?`<p class="mq-en" dir="ltr"><b>${x.ayah}.</b> ${esc(x.text_en)}</p>`:""}</div>`}
-const draw=()=>{const max=TD_AYAHS[S.s-1],st=P.get(key())
-const opts=(sel,from)=>Array.from({length:max-from+1},(_,k)=>k+from).map(n=>`<option value="${n}" ${n===sel?"selected":""}>${n}</option>`).join("")
-h(`<section class="page-head"><div class="wrap" style="padding-bottom:22px"><div class="crumbs"><a href="#/my">${T2("صفحتي","My page")}</a></div>\n        ${memoTabs("quran",en)}\n        <h1>${T2("احفظ: القرآن الكريم","Memorise: The Holy Qur'an")}</h1>\n        <p class="muted">${T2("اختر السورة والآيات، واقرأ مع الترجمة أو النطق، ثم اختبر نفسك وأضفها إلى محفوظاتك لتعود إليك للمراجعة قبل أن تنساها.","Choose a surah and verses, read with the translation or pronunciation, then test yourself and add them to your memorised list to review before you forget.")}</p>\n        <div class="memo-stats"><div><b>${saved.length}</b><span>${T2("مقاطع في محفوظاتي","passages saved")}</span></div><div><b>${dueList.length}</b><span>${T2("للمراجعة اليوم","to review today")}</span></div><div><b>${saved.filter(r=>r.box>=3).length}</b><span>${T2("أتقنتها","mastered")}</span></div></div></div></section>\n      <section class="section"><div class="wrap" style="max-width:900px;margin-inline:auto">\n        ${dueList.length?`<div class="mq-due"><b>🔁 ${T2("راجع اليوم:","Review today:")}</b> ${dueList.map(r=>`<button class="chip" data-load="${esc(r.card)}">${esc(lbl(r.card))}</button>`).join(" ")}</div>`:""}\n        <div class="mq-box">\n          <div class="mq-pick">\n            <label>${T2("السورة","Surah")}<select id="mqS">${TD_SURAHS.map((n,k)=>`<option value="${k+1}" ${S.s===k+1?"selected":""}>${k+1}. ${n}${en?"":""}</option>`).join("")}</select></label>\n            <label>${T2("من الآية","From verse")}<select id="mqA1">${opts(S.a1,1)}</select></label>\n            <label>${T2("إلى الآية","To verse")}<select id="mqA2">${opts(S.a2,S.a1)}</select></label>\n            <button class="btn btn-primary" id="mqGo">${T2("اعرض الآيات","Show verses")}</button>\n          </div>\n          <div class="mq-opts">\n            <label class="mq-tg"><input type="checkbox" id="mqTr" ${S.tr?"checked":""}> 🌍 ${T2("الترجمة الإنجليزية","English translation")}</label>\n            <label class="mq-tg"><input type="checkbox" id="mqTl" ${S.tl?"checked":""}> 🔤 ${T2("النطق بالحروف الإنجليزية","Pronunciation in English letters")}</label>\n          </div>\n          <div class="seg mq-mode">${[["read",T2("📖 اقرأ","📖 Read")],["hide",T2("🙈 أخفِ الآيات","🙈 Hide verses")],["cloze",T2("🧩 أخفِ بعض الكلمات","🧩 Hide some words")]].map(([k,t])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${t}</button>`).join("")}</div>\n          <div class="mq-head"><h2>${esc(nm(S.s))} <small>(${S.a1}–${S.a2})</small></h2>${st?`<span class="pill">${T2("في محفوظاتي","Saved")} · ${T2("المراجعة","review")} ${fmtD(st.due_at)}</span>`:""}</div>\n          ${S.s!==1&&S.s!==9&&S.a1===1?`<div class="mq-basmala">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`:""}\n          <div class="mq-list">${S.ay.length?S.ay.map(ayHtml).join(""):`<p class="muted">${T2("اختر الآيات ثم اضغط «اعرض الآيات».","Choose the verses, then press «Show verses».")}</p>`}</div>\n          ${S.ay.length?`<div class="mq-acts"><button class="btn btn-ghost btn-small" id="mqPlayAll">🔊 ${T2("استمع للمقطع كله","Play the whole passage")}</button></div>\n          <div class="memo-rate"><p class="pref-label">${T2("بعد أن تسمّع المقطع لنفسك: كيف حفظك له؟","After reciting it from memory: how well do you know it?")}</p>\n            <button class="memo-r r0" data-r="0">${LAMPS[0]} ${T2("لم أحفظه بعد","Not yet")}</button><button class="memo-r r1" data-r="1">${LAMPS[1]} ${T2("بصعوبة","With effort")}</button><button class="memo-r r2" data-r="2">${LAMPS[2]} ${T2("أحفظه جيدًا","Well")}</button></div>`:""}\n        </div>\n        ${saved.length?`<div class="mq-saved"><h3>📚 ${T2("محفوظاتي","My memorised passages")}</h3>${saved.map(r=>`<button class="mq-sv ${new Date(r.due_at).getTime()<=now?"due":""}" data-load="${esc(r.card)}"><b>${esc(lbl(r.card))}</b><small>${"★".repeat(Math.min(r.box,6))}${"☆".repeat(Math.max(0,6-r.box))} · ${new Date(r.due_at).getTime()<=now?T2("راجعه الآن","review now"):T2("المراجعة ","next review ")+fmtD(r.due_at)}</small></button>`).join("")}</div>`:""}\n        <audio id="mqAudio" hidden></audio>\n      </div></section>`)
-const sS=document.getElementById("mqS"),s1=document.getElementById("mqA1"),s2=document.getElementById("mqA2")
-sS.onchange=()=>{S.s=+sS.value
-S.a1=1
-S.a2=Math.min(TD_AYAHS[S.s-1],5)
-S.ay=[]
-draw()}
-s1.onchange=()=>{S.a1=+s1.value
-if(S.a2<S.a1)S.a2=S.a1
-S.ay=[]
-draw()}
-s2.onchange=()=>{S.a2=+s2.value
-S.ay=[]
-draw()}
-document.getElementById("mqGo").onclick=async()=>{if(S.a2-S.a1>49){S.a2=S.a1+49
-toast(T2("الحد الأقصى 50 آية في المرة","Up to 50 verses at a time"))}save()
-await load()
-draw()}
-document.getElementById("mqTr").onchange=e=>{S.tr=e.target.checked
-save()
-draw()}
-document.getElementById("mqTl").onchange=e=>{S.tl=e.target.checked
-save()
-draw()}
-document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode
-draw()})
-document.querySelectorAll("[data-rev]").forEach(b=>b.onclick=()=>{const x=S.ay.find(y=>y.ayah===+b.dataset.rev)
-b.outerHTML=esc(x.text_ar)})
-document.querySelectorAll(".memo-gap").forEach(g=>g.onclick=()=>g.classList.add("open"))
-document.querySelectorAll("[data-load]").forEach(b=>b.onclick=async()=>{const[s,r]=b.dataset.load.split(":")
-const[x1,x2]=r.split("-")
-S.s=+s
-S.a1=+x1
-S.a2=+x2
-S.mode="hide"
-save()
-await load()
-draw()
-window.scrollTo({top:0,behavior:"smooth"})})
-const mark=n=>document.querySelectorAll(".mq-ay").forEach(d=>d.classList.toggle("playing",+d.dataset.ay===n))
-const pa=document.getElementById("mqPlayAll")
-const tilBar=S.ay.length?TIL.bar(document,S.ay.map(x=>[S.s,x.ayah]),{onAyah:k=>mark(k?k[1]:0)}):null
-if(tilBar&&pa){pa.insertAdjacentElement("afterend",tilBar)
-pa.hidden=true}document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const k=S.ay.findIndex(x=>x.ayah===+b.dataset.play)
-if(tilBar&&k>=0)TIL.start(tilBar,k)})
-document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const r=+b.dataset.r,st2=P.get(key()),old=st2?st2.box:0
-const box=r===0?0:r===1?Math.max(1,old):Math.min(6,old+1)
-const dueAt=r===0?new Date(Date.now()+10*6e4):new Date(Date.now()+MEMO_DAYS[box]*864e5)
-const row={user_id:me,deck,card:key(),box,due_at:dueAt.toISOString(),reviews:(st2?st2.reviews:0)+1,last_review:(new Date).toISOString()}
-const{error}=await sb.from("memo_progress").upsert(row)
-if(error){toast(error.message)
-return}P.set(row.card,row)
-toast(r===0?T2("سيعود إليك بعد قليل، استمر في المحاولة","It will come back soon. Keep trying"):T2("أُضيف إلى محفوظاتي ✓ موعد المراجعة: ","Saved ✓ Next review: ")+fmtD(row.due_at))
-pageMemoQuran(new URLSearchParams)})}
-if(params.get("s")||S.ay.length||pref.s)await load()
-draw()}async function pageOverview(params){const h=navH()
+TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",en,rec,hw,hwNew,memo})}async function pageOverview(params){const h=navH()
 setNav("manage")
 const hod=!isSchoolAdmin()&&isHodAny()
 if(!isSchoolAdmin()&&!hod){h('<div class="wrap loading">هذه الصفحة لإدارة المدرسة ورؤساء الأقسام.</div>')
