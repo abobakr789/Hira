@@ -125,7 +125,7 @@ txtTimer=setTimeout(function(){txtShow(k,!!p.black||tch)},120)}
 if(W.__followPending)W.__follow(W.__followPending)})();(function(){try{if(window.__hbHic)return
 window.__hbHic=1
 var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/follow\.js(\?.*)?$/,"hbar-hic.js"):"/hiraa/presenter/hbar-hic.js"
-if(!/\?v=/.test(src))src+="?v=20261214h"
+if(!/\?v=/.test(src))src+="?v=20261223q"
 var s=document.createElement("script")
 s.src=src
 s.defer=true
