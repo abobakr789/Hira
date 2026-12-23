@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="0315393f2fb2"
+window.__moreBuild="6fa9b2355cdc"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -10367,20 +10367,22 @@ if(cls.length){const cids=cls.map(c=>c.id)
 const[{data:full},{data:myViews}]=await Promise.all([sb.from("classes").select("id, lock_lessons, class_lesson_unlocks(lesson_id, unlock_at)").in("id",cids),sb.from("lesson_views").select("lesson_id").eq("student_id",state.session.user.id)])
 const seen=new Set((myViews||[]).map(v=>v.lesson_id))
 const wantIds=[]
-const pick={}
+const pick={},pickAt={}
 for(const c of cls){const f=(full||[]).find(x=>x.id===c.id)
 if(f&&f.lock_lessons){const open=(f.class_lesson_unlocks||[]).filter(k=>new Date(k.unlock_at).getTime()<=Date.now()).sort((a,b)=>new Date(b.unlock_at)-new Date(a.unlock_at))[0]
 if(open){pick[c.id]=open.lesson_id
+pickAt[c.id]=open.unlock_at
 wantIds.push(open.lesson_id)}}else{const{data:us}=await sb.from("units").select("term, sort_order, lessons(id, sort_order)").eq("year_group",c.year_group).eq("subject_id",c.subject_id).eq("track",c.track).order("term").order("sort_order")
 const ordered=(us||[]).flatMap(u=>(u.lessons||[]).sort((a,b)=>a.sort_order-b.sort_order))
 const nxt=ordered.find(l=>!seen.has(l.id))||ordered[ordered.length-1]
 if(nxt){pick[c.id]=nxt.id
 wantIds.push(nxt.id)}}}if(wantIds.length){const{data:li}=await sb.from("lessons").select("id, code, title_ar, title_en").in("id",wantIds)
 cls.forEach(c=>{const l=(li||[]).find(x=>x.id===pick[c.id])
-if(l)todayBy[c.id]={...l,seen:seen.has(l.id)}})}}if(cls.length){const[{data:tests},{data:mine},{data:opened}]=await Promise.all([sb.from("assessments").select("id, kind, term, year_group, subject_id, track, title_ar, title_en").in("kind",["diagnostic","post","teacher_test"]).eq("is_published",true).in("year_group",[...new Set(cls.map(c=>c.year_group))]).order("term"),sb.from("attempts").select("assessment_id, score, max_score, submitted_at").eq("student_id",state.session.user.id),sb.from("class_assessments").select("class_id, assessment_id").in("class_id",cls.map(c=>c.id))])
+if(l)todayBy[c.id]={...l,seen:seen.has(l.id),at:pickAt[c.id]}})}}if(cls.length){const[{data:tests},{data:mine},{data:opened}]=await Promise.all([sb.from("assessments").select("id, kind, term, year_group, subject_id, track, title_ar, title_en").in("kind",["diagnostic","post","teacher_test"]).eq("is_published",true).in("year_group",[...new Set(cls.map(c=>c.year_group))]).order("term"),sb.from("attempts").select("assessment_id, score, max_score, submitted_at").eq("student_id",state.session.user.id),sb.from("class_assessments").select("class_id, assessment_id").in("class_id",cls.map(c=>c.id))])
 const isOpen=new Set((opened||[]).map(x=>x.class_id+"|"+x.assessment_id))
 const done={};(mine||[]).forEach(a=>{if(a.submitted_at)done[a.assessment_id]=a})
-cls.forEach(c=>{testsBy[c.id]=(tests||[]).filter(t=>t.year_group===c.year_group&&t.subject_id===c.subject_id&&t.track===c.track).map(t=>({...t,done:done[t.id]})).filter(t=>t.done||isOpen.has(c.id+"|"+t.id))})}const offRun=()=>{const go=()=>offlineToday(Object.values(todayBy).filter(Boolean).map(t=>t.code)).catch(()=>{})
+cls.forEach(c=>{testsBy[c.id]=(tests||[]).filter(t=>t.year_group===c.year_group&&t.subject_id===c.subject_id&&t.track===c.track).map(t=>({...t,done:done[t.id]})).filter(t=>t.done||isOpen.has(c.id+"|"+t.id))})}state._my={cls,today:todayBy}
+const offRun=()=>{const go=()=>offlineToday(Object.values(todayBy).filter(Boolean).map(t=>t.code)).catch(()=>{})
 "requestIdleCallback"in window?requestIdleCallback(go,{timeout:4e3}):setTimeout(go,2500)}
 if(cls.length&&kidsOn(cls)){await kidsHome(p,cls,todayBy,testsBy)
 offRun()
@@ -10389,11 +10391,9 @@ root.classList.add("st-home")
 await hookIxP
 const off=()=>{if(!/^#\/my(\?|$)/.test(location.hash)){root.classList.remove("st-home")
 window.removeEventListener("hashchange",off)}}
-window.addEventListener("hashchange",off)}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p></div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${rdOn()?cls.map(c=>{const t=todayBy[c.id]
-if(!t)return""
-const nn=c.track==="non_native",k=SUBJECT_BY_ID[c.subject_id]
-const pic=HOOK_IX[t.code]?"art/hook/"+HOOK_IX[t.code]:`art/subjects/${k}.webp`
-return`<a class="tc2" href="#/lesson/${esc(t.code)}"><img src="${pic}" alt="" loading="lazy" width="96" height="96"><span class="tc2-b"><strong ${nn&&t.title_en?'dir="ltr"':""}>${esc(nn&&t.title_en?t.title_en:t.title_ar)}</strong><small>${nn?SUBJECTS[k].en||SUBJECTS[k].name:SUBJECTS[k].name}</small><span class="tc2-go">${t.seen?nn?"Open again":"افتحه مرة أخرى":nn?"Start the lesson":"ابدأ الدرس"} ${nn?"→":"←"}</span></span></a>`}).join(""):cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
+window.addEventListener("hashchange",off)}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p></div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${rdOn()?cls.map(c=>{const t=todayBy[c.id],nn=c.track==="non_native",k=SUBJECT_BY_ID[c.subject_id],all=`#/year/${c.year_group}?subject=${k}&track=${c.track}`,nm=nn?SUBJECTS[k].en||SUBJECTS[k].name:SUBJECTS[k].name
+const pic=t&&HOOK_IX[t.code]?"art/hook/"+HOOK_IX[t.code]:`art/subjects/${k}.webp`
+return`<article class="sb1" data-gs="${k}" ${nn?'dir="ltr"':""}><a class="sb1-a" href="${t?"#/lesson/"+esc(t.code):all}"><img src="${pic}" alt="" loading="lazy" width="96" height="96"><span><small>${esc(nm)}</small><strong>${esc(t?nn&&t.title_en?t.title_en:t.title_ar:c.name)}</strong><span class="sb1-go">${t?t.seen?nn?"Open again":"افتحه مرة أخرى":nn?"Start the lesson":"ابدأ الدرس":nn?"Open the lessons":"افتح الدروس"} ${nn?"→":"←"}</span></span></a>${t?`<a class="sb1-all" href="${all}">${nn?"All lessons":"كل الدروس"} · ${esc(c.name)}</a>`:""}</article>`}).join(""):cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`${rdOn()?"":`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>`}\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 reviewHome().catch(()=>{})
 fixHome().catch(()=>{})
 savedHome().catch(()=>{})
@@ -18493,8 +18493,7 @@ if(isStaff()){let rep=document.getElementById("arcRep")
 if(!rep){rep=document.createElement("section")
 rep.id="arcRep"
 rep.className="arc-rep"
-box.after(rep)}gameReport(rep,l,en)}}var dubaiDay=plus=>new Date(Date.now()+4*36e5+(plus||0)*864e5).toISOString().slice(0,10)
-function rvSaveMissed(rq,en){rvLastAdded=0
+box.after(rep)}gameReport(rep,l,en)}}function rvSaveMissed(rq,en){rvLastAdded=0
 if(!state.session||!isStudent()||!rq||!rq.length)return
 const me=state.session.user.id,rows=rq.slice(0,12).map(x=>({user_id:me,qkey:x.key,lesson_id:x.lid||null,q:{...x.q,en:!!en},box:1,due_on:dubaiDay(1),last_ok:false}))
 rvLastAdded=rows.length
@@ -18502,9 +18501,7 @@ rvSend(me,rows,en)}var rvAddedNote=en=>{const n=rvLastAdded
 rvLastAdded=0
 if(!n)return""
 return`<br><small>📦 ${en?`${n} ${n===1?"question":"questions"} added to your <a href="#/review">daily review</a>; they come back tomorrow.`:`أُضيف ${n===1?"سؤال واحد":n===2?"سؤالان":n+(n<=10?" أسئلة":" سؤالًا")} إلى <a href="#/review">وِرد المراجعة</a>، ${n===1?"يعود":"تعود"} إليك غدًا.`}</small>`}
-async function rvCounts(){const me=state.session.user.id,today=dubaiDay(0)
-const[{count:due},{count:all},{count:done}]=await Promise.all([sb.from("review_cards").select("qkey",{count:"exact",head:true}).eq("user_id",me).lte("due_on",today),sb.from("review_cards").select("qkey",{count:"exact",head:true}).eq("user_id",me),sb.from("review_cards").select("qkey",{count:"exact",head:true}).eq("user_id",me).eq("box",6)])
-return{due:due||0,all:all||0,done:done||0}}async function fixHome(){if(!state.session||!isStudent())return
+async function fixHome(){if(!state.session||!isStudent())return
 const row=document.querySelector("#main .grade-row")
 if(!row||document.getElementById("fixHome"))return
 const{data:F,error}=await sb.rpc("my_fix_plan")
@@ -18800,46 +18797,9 @@ box.style.setProperty("--rot",rot+"deg")
 box.innerHTML=`<svg viewBox="0 0 240 240" aria-hidden="true"><defs><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${Math.floor(Math.random()*50)}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>\n      <g filter="url(#${id})" fill="none" stroke="currentColor"><circle cx="120" cy="120" r="104" stroke-width="7"/><circle cx="120" cy="120" r="88" stroke-width="2.5"/></g>\n      <g filter="url(#${id})" fill="currentColor"><circle cx="40" cy="120" r="4"/><circle cx="200" cy="120" r="4"/></g></svg><b>${w}</b><small>${en?"Hiraa":"حراء"}</small>`
 document.body.appendChild(box)
 setTimeout(()=>box.classList.add("out"),1900)
-setTimeout(()=>box.remove(),2500)}var hwIgPaper=a=>{const m=String(a.instructions_ar||"").match(/^(?:IGCSE|MOCK): (\S+)$/m)
-return m?m[1]:null}
-var hwLive=(t,en)=>{const m=String(t||"").match(/^LIVE: (https:\/\/\S+)$/m)
+setTimeout(()=>box.remove(),2500)}var hwLive=(t,en)=>{const m=String(t||"").match(/^LIVE: (https:\/\/\S+)$/m)
 return m?`<p class="hw-live"><a class="btn btn-dawn btn-small" href="${esc(m[1])}" target="_blank" rel="noopener noreferrer">🎥 ${en?"Join the live lesson":"انضم إلى الحصة المباشرة"}</a></p>`:""}
-async function hwProgress(assignments,studentIds){if(!assignments.length||!studentIds.length)return{}
-const lids=[...new Set(assignments.map(a=>a.lesson_id).filter(Boolean))]
-const since=assignments.reduce((m,a)=>a.created_at<m?a.created_at:m,assignments[0].created_at)
-const[{data:views},{data:tickets},{data:recs},{data:plays},{data:subs}]=await Promise.all([lids.length?sb.from("lesson_views").select("student_id, lesson_id, last_seen").in("lesson_id",lids).in("student_id",studentIds):{data:[]},lids.length?sb.from("assessments").select("id, lesson_id, attempts(student_id, submitted_at, score, max_score)").eq("kind","lesson_quiz").in("lesson_id",lids):{data:[]},lids.length?sb.from("recitations").select("student_id, lesson_id, created_at").in("lesson_id",lids).in("student_id",studentIds).gte("created_at",since):{data:[]},lids.length?sb.from("game_plays").select("user_id, lesson_id, played_at").in("lesson_id",lids).in("user_id",studentIds).gte("played_at",since):{data:[]},sb.from("submissions").select("id, assignment_id, student_id, status, content, grade, feedback_ar, submitted_at").in("assignment_id",assignments.map(a=>a.id)).in("student_id",studentIds)])
-const mIds=assignments.filter(a=>(a.tasks||[]).includes("mrec")).map(a=>a.id)
-const{data:mrecs}=mIds.length?await sb.from("recitations").select("student_id, assignment_id").in("assignment_id",mIds).in("student_id",studentIds):{data:[]}
-const{data:rdg}=lids.length&&assignments.some(a=>(a.tasks||[]).some(k=>k==="reading"||k==="rexpr"))?await sb.from("lesson_reading").select("student_id, lesson_id, quiz_at, expr_at").in("lesson_id",lids).in("student_id",studentIds):{data:[]}
-const bkA=assignments.filter(a=>(a.tasks||[]).includes("book"))
-const{data:bkR}=bkA.length?await sb.from("reader_reads").select("student_id, lesson_id, quiz_at").in("lesson_id",[...new Set(bkA.map(a=>a.lesson_id))]).in("student_id",studentIds):{data:[]}
-const igA=assignments.filter(a=>(a.tasks||[]).includes("igpaper")),amA=assignments.filter(a=>(a.tasks||[]).includes("armock"))
-const[{data:igAtt},{data:amAtt}]=await Promise.all([igA.length?sb.from("igcse_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]},amA.length?sb.from("ar_mock_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]}])
-const wgA=assignments.filter(a=>(a.tasks||[]).some(k=>k==="work"||k==="group"))
-const{data:tsn}=wgA.length?await sb.from("lesson_tabs_seen").select("student_id, lesson_id, tabs, updated_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds):{data:[]}
-const tgA=assignments.filter(a=>a.targeted)
-const{data:tgR}=tgA.length?await sb.from("assignment_targets").select("assignment_id, student_id").in("assignment_id",tgA.map(a=>a.id)).in("student_id",studentIds):{data:[]}
-const bestPct=(a,s,ok)=>{const v=(tickets||[]).filter(x=>x.lesson_id===a.lesson_id).flatMap(x=>x.attempts||[]).filter(y=>y.student_id===s&&y.submitted_at&&Number(y.max_score)>0&&ok(y.submitted_at)).map(y=>Math.round(100*Math.min(1,Number(y.score||0)/Number(y.max_score))))
-return v.length?Math.max(...v):null}
-const out={}
-assignments.forEach(a=>{studentIds.forEach(s=>{if(a.targeted&&!(tgR||[]).some(x=>x.assignment_id===a.id&&x.student_id===s))return
-const t={}
-const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="work"||k==="group")t[k]=(tsn||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&(r.tabs||[]).includes(k)&&after(r.updated_at))});(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
-if(k==="ticket")t[k]=(tickets||[]).some(x=>x.lesson_id===a.lesson_id&&(x.attempts||[]).some(y=>y.student_id===s&&after(y.submitted_at)))
-if(k==="recite")t[k]=(recs||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.created_at))
-if(k==="game")t[k]=(plays||[]).some(p=>p.user_id===s&&p.lesson_id===a.lesson_id&&after(p.played_at))
-if(k==="written")t[k]=(subs||[]).some(x=>x.assignment_id===a.id&&x.student_id===s&&x.content)
-if(k==="igpaper")t[k]=(igAtt||[]).some(x=>x.student_id===s&&x.paper===hwIgPaper(a)&&after(x.created_at))
-if(k==="armock")t[k]=(amAtt||[]).some(x=>x.student_id===s&&x.paper===hwIgPaper(a)&&after(x.created_at))
-if(k==="reading")t[k]=(rdg||[]).some(x=>x.student_id===s&&x.lesson_id===a.lesson_id&&after(x.quiz_at))
-if(k==="rexpr")t[k]=(rdg||[]).some(x=>x.student_id===s&&x.lesson_id===a.lesson_id&&after(x.expr_at))
-if(k==="book")t[k]=(bkR||[]).some(x=>x.student_id===s&&x.lesson_id===a.lesson_id&&after(x.quiz_at))
-if(k==="mrec")t[k]=(mrecs||[]).some(x=>x.student_id===s&&x.assignment_id===a.id)})
-const sub=(subs||[]).find(x=>x.assignment_id===a.id&&x.student_id===s)||null
-const n=Object.values(t).filter(Boolean).length,tot=(a.tasks||[]).length
-const tk=(a.tasks||[]).includes("ticket")
-out[a.id+"|"+s]={t,done:tot>0&&n===tot,n,tot,sub,pct:tk?bestPct(a,s,d=>d>=a.created_at):null,was:tk&&a.targeted?bestPct(a,s,d=>d<a.created_at):null}})})
-return out}async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading,more){more=more||{}
+async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading,more){more=more||{}
 const me=state.session.user.id
 const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name")
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
@@ -18873,18 +18833,13 @@ sv.disabled=false
 return}await sb.from("class_lesson_unlocks").upsert(cids.map(c=>({class_id:c,lesson_id:l.id,unlocked_by:me,unlock_at:(new Date).toISOString()})),{onConflict:"class_id,lesson_id"})
 d.close()
 toast(`أُرسل الواجب إلى ${cids.length} ${cids.length===1?"فصل":"فصول"}`)}
-d.showModal()}var dueTxt=d=>{if(!d)return LANG==="en"?"No due date":"بلا موعد"
-const days=Math.ceil((new Date(d)-Date.now())/864e5)
-return days<0?LANG==="en"?"Overdue":"متأخر":days===0?LANG==="en"?"Due today":"اليوم آخر موعد":days===1?LANG==="en"?"Due tomorrow":"غدًا آخر موعد":LANG==="en"?`Due in ${days} days`:`بعد ${days} أيام`}
-async function myExtras(cls){const host=main.querySelector(".section .wrap")
+d.showModal()}async function myExtras(cls){const host=main.querySelector(".section .wrap")
 if(!host)return
 const box=document.createElement("div")
 box.id="myExtras"
 host.prepend(box)
 const me=state.session.user.id,en=LANG==="en"
-const[{data:stats},{data:asg}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),cls.length?sb.from("assignments").select("id, title_ar, instructions_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, targeted, lessons(code, title_en)").in("class_id",cls.map(c=>c.id)).order("created_at",{ascending:false}).limit(12):{data:[]}])
-const A=asg||[]
-const prog=await hwProgress(A,[me])
+const[{data:stats},{A,prog}]=await Promise.all([sb.rpc("my_game_stats",{p_user:null}),myHw(cls)])
 const open=A.filter(a=>!(prog[a.id+"|"+me]||{}).done)
 const st=stats||{total:0,streak:0,lessons:0}
 box.innerHTML=`<div class="my-stats"><div><b>${st.total}</b><span>${en?"points":"نقطة"}</span></div><div><b>🔥 ${st.streak}</b><span>${en?"day streak":"أيام متتالية"}</span></div><div><b>${st.lessons}</b><span>${en?"lessons played":"دروس لعبتها"}</span></div>\n        <div><b>${A.length-open.length}/${A.length}</b><span>${en?"homework done":"واجبات أنجزتها"}</span></div></div>\n      ${A.length?`<h2>${en?"My homework":"واجباتي"}${open.length?` <span class="badge-n">${open.length}</span>`:""}</h2><div class="hw-list">${A.map(a=>{const p=prog[a.id+"|"+me]||{t:{},done:false}
@@ -18897,6 +18852,7 @@ return}const ex=(await sb.from("submissions").select("id").eq("assignment_id",ai
 const r=ex?await sb.from("submissions").update({content:txt,submitted_at:(new Date).toISOString()}).eq("id",ex.id):await sb.from("submissions").insert({assignment_id:aid,student_id:me,school_id:state.profile.school_id,status:"submitted",content:txt})
 if(r.error)toast((en?"Could not send: ":"تعذّر الإرسال: ")+r.error.message)
 else{toast(en?"Sent":"أُرسلت إجابتك")
+state._hw=null
 myExtras(cls)
 box.remove()}})}function hwAgainDlg(a,roster,prog,clsId){const P=s=>prog[a.id+"|"+s]||{t:{}},hasT=(a.tasks||[]).includes("ticket"),open=a.due_at&&new Date(a.due_at)>new Date
 const cnt=n=>n===0?"لم تختر أحدًا":n===1?"طالب واحد":n===2?"طالبان":n<11?`${n} طلاب`:`${n} طالبًا`
@@ -19574,13 +19530,9 @@ out.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{const m=made.filter(
 printCards(sc.name_ar,sc.code,m.rows.map(r=>({name:r.name,username:r.username,password:r.password})))})}render()}async function todayStrip(cls){const host=document.getElementById("myExtras")
 if(!host||!cls.length)return
 const me=state.session.user.id,en=LANG==="en"
-const cids=cls.map(c=>c.id)
-const[{data:un},{data:open},{data:done}]=await Promise.all([sb.from("class_lesson_unlocks").select("lesson_id, unlock_at, lessons(code, title_ar, title_en)").in("class_id",cids).lte("unlock_at",(new Date).toISOString()).order("unlock_at",{ascending:false}).limit(1),sb.from("class_assessments").select("assessment_id, assessments(id, kind, title_ar, title_en)").in("class_id",cids),sb.from("attempts").select("assessment_id").eq("student_id",me).not("submitted_at","is",null)])
-const doneSet=new Set((done||[]).map(x=>x.assessment_id))
-const test=(open||[]).map(x=>x.assessments).find(a=>a&&!doneSet.has(a.id)&&a.kind!=="lesson_quiz")
+const{data:un}=await sb.from("class_lesson_unlocks").select("lesson_id, unlock_at, lessons(code)").in("class_id",cls.map(c=>c.id)).lte("unlock_at",(new Date).toISOString()).order("unlock_at",{ascending:false}).limit(1)
 const les=(un||[])[0]&&un[0].lessons
-const hw=host.querySelector(".hw-card:not(.done)")
-const items=[les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>📖</span><b>${en?"Today's lesson":"درس اليوم"}</b><small>${esc(en&&les.title_en?les.title_en:les.title_ar)}</small></a>`,hw&&`<a class="td-item" href="#myExtras" onclick="document.querySelector('.hw-card:not(.done)').scrollIntoView({behavior:'smooth'});return false"><span>📝</span><b>${en?"Homework":"واجب مطلوب"}</b><small>${esc(hw.querySelector("strong").textContent)}</small></a>`,test&&`<a class="td-item hot" href="#/test/${test.id}"><span>✅</span><b>${en?"Test open now":"اختبار مفتوح الآن"}</b><small>${esc(en&&test.title_en?test.title_en:test.title_ar)}</small></a>`,les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>🎮</span><b>${en?"Quick game":"لعبة سريعة"}</b><small>${en?"Earn points today":"اجمع نقاط اليوم"}</small></a>`,`<a class="td-item" href="#/memorize?t=hadith"><span>📜</span><b>${en?"Forty Hadith":"الأربعون النووية"}</b><small>${en?"Memorise & review":"احفظ وراجع"}</small></a>`,(()=>{let pg=0
+const items=[les&&`<a class="td-item" href="#/lesson/${esc(les.code)}"><span>🎮</span><b>${en?"Quick game":"لعبة سريعة"}</b><small>${en?"Earn points today":"اجمع نقاط اليوم"}</small></a>`,`<a class="td-item" href="#/memorize?t=hadith"><span>📜</span><b>${en?"Forty Hadith":"الأربعون النووية"}</b><small>${en?"Memorise & review":"احفظ وراجع"}</small></a>`,(()=>{let pg=0
 try{pg=+(JSON.parse(localStorage.getItem("hiraa-mushaf")||"{}").pg||0)}catch(e){}return`<a class="td-item" href="#/mushaf${pg?"?p="+pg:""}"><span>📗</span><b>${en?"The Mushaf":"المصحف"}</b><small>${pg>1?en?"Continue from page "+pg:"كمّل من صفحة "+pg:en?"Read & listen, page by page":"اقرأ واستمع صفحةً صفحة"}</small></a>`})()].filter(Boolean)
 if(items.length)host.insertAdjacentHTML("afterbegin",`<h2>${en?"Today":"اليوم"}</h2><div class="td-strip">${items.join("")}</div>`)}async function pageEvidence(params){const h=navH()
 setNav("")
