@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="40cdd4b68315"
+window.__moreBuild="8745c5430370"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -459,7 +459,7 @@ return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" o
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">${yrT}</a></div>\n        <h1 class="lib-h1">📚 مكتبة حراء</h1><p class="muted">كتب حراء لدروس ${ar?"اللغة العربية":"التربية الإسلامية"} · ${yrT} · ${TR[trk]||trk}</p>\n        ${ar&&(trk==="N"||trk==="NN")?`<p><a class="chip rd-lib-chip rd-stories-chip no-brand" href="#/maktaba?t=${trk}">📖 قصص بمستواك: اقرأ من مستواك</a></p>`:""}\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib lx-lib">${(()=>{const ip=me?B.filter(b=>RR[b.id]&&!RR[b.id].finished_at).slice(0,8):[]
 return ip.length||nextB?`<section class="lx-cont"><h2 class="bk-h">${ip.length?"▶ تابِعِ القراءة":"⭐ الكتاب التالي لك"}</h2><div class="lx-rail">${(ip.length?ip:[nextB]).map(card).join("")}</div></section>`:""})()}${me&&B.length?lxChipsHtml():""}${B.length?`<div class="lx-ug"><div class="bk-shelf lx-flat">${B.map(card).join("")}</div></div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)
 lxWire(document.querySelector(".lx-lib"),".lx-ug")}var lxCoverSrc=(code,R)=>{const ci=rdCoverImg(R)
-return ci?rdImgUrl(ci):LB_MAP&&LB_MAP[code]?"art/banner/"+LB_MAP[code]:HOOK_IX[code]?"art/hook/"+HOOK_IX[code]:""}
+return ci?rdImgUrl(ci):LB_MAP&&LB_MAP[code]?"art/banner/"+LB_MAP[code]:HOOK_IX[code]?"art/hook/"+HOOK_IX[code]:BK_MAP[code]?"art/banner/"+BK_MAP[code]:""}
 var lxLibModes=(cur,trk,cq)=>lxOn()?`<nav class="lx-modes" aria-label="طريقة الاستعراض"><a class="${cur==="lv"?"on":""}"${cur==="lv"?' aria-current="page"':""} href="#/maktaba?t=${trk||"N"}">حسب المستوى القرائي</a><a class="${cur==="cu"?"on":""}"${cur==="cu"?' aria-current="page"':""} href="#/maktaba?by=curriculum${cq||""}">حسب المنهج</a></nav>`:""
 async function pageLessonShelf(params){const h=navH()
 setNav("lib")
@@ -10050,7 +10050,7 @@ recMarks((data||[]).filter(r=>r.status!=="submitted").map(r=>r.id)).then(M=>box.
 box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{const au=await recAudioEl(b.dataset.fb)
 if(au)b.replaceWith(au)
 else toast(nn?"Could not play the note":"تعذّر تشغيل الملاحظة")})}
-listMine()}async function lbMap(){if(!LB_MAP){try{LB_MAP=await(await fetch("art/banner/index.json",{cache:"no-cache"})).json()}catch(e){LB_MAP={}}}return LB_MAP}async function lbBanner(code,alt){await lbMap()
+listMine()}async function lbMap(){if(!LB_MAP){const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])}return LB_MAP}async function lbBanner(code,alt){await lbMap()
 const f=LB_MAP&&LB_MAP[code]
 if(!f||!/^[a-z0-9-]+\.webp$/.test(f))return""
 return`<img class="lb-img" src="art/banner/${f}" alt="" aria-hidden="true" width="720" height="480" decoding="async">`}function todaySession(l,o){const en=!!o.en,L=(e,a)=>en?e:a,N=n=>String(n)
