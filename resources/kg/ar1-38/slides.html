@@ -461,6 +461,6 @@ document.querySelectorAll('.sl.kg').forEach(s=>{
  if(again)stop(again,()=>{opts.forEach(o=>o.classList.remove('ok','no'));s.querySelectorAll('.got').forEach(g=>g.innerHTML='');items.forEach(x=>x.classList.remove('gone','sel','no'));s.classList.remove('win');sel=null;say(s,'');});
 });
 })();
-</script><script src="../play/oral.js?v=1"></script><script>(function(){const UP="../../../";document.querySelectorAll(".sl.kg .oral").forEach(h=>{const s=h.closest(".sl"),c=JSON.parse(h.dataset.c);
+</script><script src="../play/oral.js?v=2"></script><script>(function(){const UP="../../../";document.querySelectorAll(".sl.kg .oral").forEach(h=>{const s=h.closest(".sl"),c=JSON.parse(h.dataset.c);
 HiraOral.mount(h,c,{en:s.classList.contains("en"),up:UP,pic:p=>UP+(/^(oral|ss)\//.test(p)||/^(boy|girl|family|yes|no|hand-)/.test(p)?"resources/kg/art/":"art/")+p+".webp",
 ok(){s.classList.add("win");try{tone(660,.18,"sine",.25);tone(880,.3,"sine",.25,.16)}catch(e){}},bad(){try{tone(220,.25,"triangle",.2)}catch(e){}},tick(){try{tone(520,.1,"sine",.18)}catch(e){}}})})})()</script></body></html>
