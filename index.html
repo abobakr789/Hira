@@ -7422,6 +7422,23 @@ html.rd.st-home .grade-row:has(.sb1){grid-template-columns:repeat(auto-fill,minm
 html.rd.st-home[lang="en"] #main>.page-head .ph-art,html.rd.st-home[dir="ltr"] #main>.page-head .ph-art{left:auto!important;right:0!important;transform:scaleX(-1)}
 
 
+:root[data-theme="dark"] :is(.hw-card,.fx-home,.fam-link,.hp-mini,.kh-nav a,.prep-start,.bk-stats span,.hp-pts>div){background:var(--paper);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .kh-nav a[aria-current="page"]{background:#152C44;border-color:#6DB7F5}
+:root[data-theme="dark"] :is(.hp-pts b,.bk-stats b,.prep-start b){color:var(--ink)}
+:root[data-theme="dark"] :is(.hw-card .hw-due,.hp-pts small,.prep-start span,.dt-d,.kh-more small,.mf-wait){color:var(--muted)}
+:root[data-theme="dark"] .kid-card :is(.muted,.v2-kid-status){color:var(--muted)}
+:root[data-theme="dark"] :is(.hw-card,.fx-home) a:not(.btn){color:#9CCFF9}
+:root[data-theme="dark"] .fx-lv{color:#F2C879!important}
+:root[data-theme="dark"] .kh-more :is(.m-lib,.m-rev,.m-game){background:var(--paper)}
+:root[data-theme="dark"] .kh-pts,:root[data-theme="dark"] .kh-pts b{color:#D8ECFD;background:#152C44}
+:root[data-theme="dark"] .kh-tag,:root[data-theme="dark"] .kh-lesson li{color:#9CCFF9}
+:root[data-theme="dark"] .kh-go,:root[data-theme="dark"] .tt-tabs a.on,:root[data-theme="dark"] .mt-tabs button.on{color:#0C1723!important}
+:root[data-theme="dark"] #ljGo{color:#fff!important}
+:root[data-theme="dark"] .hp-gold .hp-pts>div{background:#fff;border-color:#BBDAF7;color:#142033}:root[data-theme="dark"] .hp-gold .hp-pts b{color:#142033}:root[data-theme="dark"] .hp-gold .hp-pts small{color:#4F5B69}
+:root[data-theme="dark"] main button[aria-pressed="true"]:where(.tt-term button,.mt-tabs button,.seg button){color:#0C1723}
+:root[data-theme="dark"] .hz-legend span{color:#4A5160}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -13672,9 +13689,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=64281f0e1b64";
+    var s=document.createElement("script");s.src="app-more.js?v=a75819a7364d";
     s.onload=function(){
-      if(window.__moreBuild==="64281f0e1b64")return ok();
+      if(window.__moreBuild==="a75819a7364d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -13939,12 +13956,17 @@ sp.innerHTML=HIRA_LOGO+'<span class="hira-copy" aria-hidden="true">حراء</spa
 frag.appendChild(sp)}}if(part)frag.appendChild(document.createTextNode(part))})
 n.parentNode.replaceChild(frag,n)})}
 let PREFS={size:1,theme:"auto",cb:false}
-try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem("hira-prefs")||"{}"))}catch(e){}function applyPrefs(){const r=document.documentElement
+try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem("hira-prefs")||"{}"))}catch(e){}const dkQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null
+function applyPrefs(){const r=document.documentElement
 r.style.setProperty("--fs-scale",String(PREFS.size))
-if(PREFS.theme==="auto")r.removeAttribute("data-theme")
-else r.setAttribute("data-theme",PREFS.theme)
+const th=PREFS.theme==="auto"?dkQ&&dkQ.matches?"dark":"":PREFS.theme
+if(th)r.setAttribute("data-theme",th)
+else r.removeAttribute("data-theme")
 if(PREFS.cb)r.setAttribute("data-cb","1")
 else r.removeAttribute("data-cb")}function savePrefs(){try{localStorage.setItem("hira-prefs",JSON.stringify(PREFS))}catch(e){}applyPrefs()}applyPrefs()
+if(dkQ&&dkQ.addEventListener)dkQ.addEventListener("change",applyPrefs)
+window.addEventListener("beforeprint",()=>document.documentElement.setAttribute("data-theme","light"))
+window.addEventListener("afterprint",applyPrefs)
 let installEvt=null
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault()
 installEvt=e
@@ -14154,7 +14176,20 @@ sc.onerror=rej
 document.head.appendChild(sc)}))
 ;const isStaff=()=>!!state.profile&&["super_admin","school_admin","teacher"].includes(effRole())
 const isStudent=()=>!!state.profile&&effRole()==="student"
-;;;const SM_OBJ={kaaba:1,quranstand:1,crescent:1,allah:1,mosque2:1}
+;async function gradeAccess(year,subjectId=1){if(!state.session)return"anon"
+if(isStaff())return"staff"
+if(isEditor())return"grant"
+const me=state.session.user.id
+if(isStudent()&&state.myGrades&&state.myGrades.includes(Number(year))&&!state.independent)return"class"
+if(state.independent&&state.plan&&(state.plan.subjects||[]).includes(subjectId)&&(isParent()||(state.myGrades||[]).includes(Number(year))))return"grant"
+if(state.independent&&!(state.plan&&(state.plan.subjects||[]).includes(subjectId)))return"need_sub"
+const kids=isParent()?((await sb.from("parent_links").select("student_id").eq("parent_id",me)).data||[]).map(x=>x.student_id):[]
+const ids=[me,...kids]
+const{data:g}=await sb.from("access_grants").select("year_group, expires_at").in("user_id",ids).eq("subject_id",subjectId)
+if((g||[]).some(x=>(x.year_group==null||x.year_group===Number(year))&&(!x.expires_at||new Date(x.expires_at)>new Date)))return"grant"
+if(isParent()){const{data:cs}=kids.length?await sb.from("class_students").select("classes(year_group, subject_id)").in("student_id",kids):{data:[]}
+if((cs||[]).some(r=>r.classes&&r.classes.year_group===Number(year)&&r.classes.subject_id===subjectId))return"class"}const{data:q}=await sb.from("access_requests").select("id").eq("user_id",me).eq("year_group",year).eq("status","pending")
+return(q||[]).length?"pending":"none"};const SM_OBJ={kaaba:1,quranstand:1,crescent:1,allah:1,mosque2:1}
 const SM_EMO=[[/صلاة|الصلاة|الوضوء|الطهارة|الجمعة|التيمم|سجود|prayer|wudu/i,"🕌"],[/دعاء|الذكر|الأذكار|الاستغفار|Du'?a/i,"🤲"],[/الوالدين|الأم |الأمهات|بر |برّ|الأسرة|parents|mother|family/i,"👨‍👩‍👧"],[/الأخوة|صلة الرحم|الجار|الأصدقاء|الصداقة|المجتمع|neighbour|friends/i,"🤝"],[/الوطن|الإمارات|الهوية|زايد|الاتحاد|المواطنة|homeland|UAE|Zayed/i,"🇦🇪"],[/النمر|الحيوان|حيوانات|الانقراض|animal/i,"🐆"],[/البيئة|النبات|الشجر|الماء|الأرض|environment|nature/i,"🌿"],[/الرياضة|الصحة|الجسم|الغذاء|النظافة|health|sport/i,"⚽"],[/الشتاء|المطر|الطقس/i,"🌧️"],[/الكتاب|القراءة|اقرأ|reading|book/i,"📚"],[/المدرسة|school/i,"🏫"],[/الدعوة|النصيحة|advice/i,"💬"],[/الحلم|أحلام|حلم/i,"🌠"],[/الشهيد|الشهداء/i,"🇦🇪"]]
 const HOOK_IX={}
 const hookIxP=fetch("art/hook/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>Object.assign(HOOK_IX,j)).catch(()=>{})
@@ -16092,7 +16127,8 @@ if(cls.length)cls.forEach(c=>{const l=My.today[c.id]
 if(l&&!l.seen)next.push({l,s:c.subject_id,tr:c.track,at:l.at})})
 else{const g=myGradeNow(),tr=state.myTrack||"native",sj=(state.plan&&state.plan.subjects||[]).length?state.plan.subjects:[1]
 const{data:us}=g==null?{data:[]}:await sb.from("units").select("subject_id, term, sort_order, lessons(id, code, title_ar, title_en, sort_order)").eq("year_group",g).eq("track",tr).in("subject_id",sj).order("term").order("sort_order")
-sj.forEach(s=>{const l=(us||[]).filter(u=>u.subject_id===s).flatMap(u=>(u.lessons||[]).slice().sort((a,b)=>a.sort_order-b.sort_order)).find(x=>!seen.has(x.id))
+const acc=await Promise.all(sj.map(s=>gradeAccess(g,s).catch(()=>"none")))
+sj.forEach((s,i)=>{const all=(us||[]).filter(u=>u.subject_id===s).flatMap(u=>(u.lessons||[]).slice().sort((a,b)=>a.sort_order-b.sort_order)),l=(["grant","class","staff"].includes(acc[i])?all:all.slice(0,1)).find(x=>!seen.has(x.id))
 if(l)next.push({l,s,tr})})}next.forEach(x=>{const ago=last[x.s]?-nxDays(last[x.s]):60,fresh=x.at&&nxDays(x.at)>=-4,e=x.tr==="non_native"&&x.s!==2
 add(fresh?75-Math.max(0,-nxDays(x.at))/10:30+Math.min(ago,60)/10,"lesson",{k:x.l.id,h:e&&x.l.title_en?x.l.title_en:x.l.title_ar,s:x.s,u:"#/lesson/"+x.l.code,w:fresh?T("درس فصلك، ولم تفتحه بعد.","Your class lesson. You have not opened it yet."):last[x.s]&&ago>0?T(`درسك التالي. آخر مرة درست هذه المادة ${nxAgo(ago)}.`,`Your next lesson. You last studied this subject ${ago===1?"yesterday":ago+" days ago"}.`):T("درسك التالي في هذه المادة.","Your next lesson in this subject."),c:T("ابدأ الدرس","Start the lesson")})})},async()=>{await enrReady()
 const g=myGradeNow(),yy=enrYearOf(g),tm=bookTermNow(),u=[...ENRICH,...ENRICH_AR].find(x=>x.y===yy&&x.t===tm)

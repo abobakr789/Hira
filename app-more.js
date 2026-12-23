@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="64281f0e1b64"
+window.__moreBuild="a75819a7364d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -39,20 +39,7 @@ students.forEach((st,i)=>{const url=appUrl()+"#/qr?c="+encodeURIComponent(school
 new QR(document.getElementById("qr"+i),{text:url,width:110,height:110,correctLevel:QR.CorrectLevel.M})})
 setTimeout(()=>window.print(),400)}async function studentLocks(){if(!isStudent())return[]
 const{data}=await sb.from("class_students").select("classes(id, lock_lessons, year_group, subject_id, class_lesson_unlocks(lesson_id, unlock_at))").eq("student_id",state.session.user.id)
-return(data||[]).map(r=>r.classes).filter(c=>c&&c.lock_lessons)}async function gradeAccess(year,subjectId=1){if(!state.session)return"anon"
-if(isStaff())return"staff"
-if(isEditor())return"grant"
-const me=state.session.user.id
-if(isStudent()&&state.myGrades&&state.myGrades.includes(Number(year))&&!state.independent)return"class"
-if(state.independent&&state.plan&&(state.plan.subjects||[]).includes(subjectId)&&(isParent()||(state.myGrades||[]).includes(Number(year))))return"grant"
-if(state.independent&&!(state.plan&&(state.plan.subjects||[]).includes(subjectId)))return"need_sub"
-const kids=isParent()?((await sb.from("parent_links").select("student_id").eq("parent_id",me)).data||[]).map(x=>x.student_id):[]
-const ids=[me,...kids]
-const{data:g}=await sb.from("access_grants").select("year_group, expires_at").in("user_id",ids).eq("subject_id",subjectId)
-if((g||[]).some(x=>(x.year_group==null||x.year_group===Number(year))&&(!x.expires_at||new Date(x.expires_at)>new Date)))return"grant"
-if(isParent()){const{data:cs}=kids.length?await sb.from("class_students").select("classes(year_group, subject_id)").in("student_id",kids):{data:[]}
-if((cs||[]).some(r=>r.classes&&r.classes.year_group===Number(year)&&r.classes.subject_id===subjectId))return"class"}const{data:q}=await sb.from("access_requests").select("id").eq("user_id",me).eq("year_group",year).eq("status","pending")
-return(q||[]).length?"pending":"none"}function visitorGate(term,en){const CT=(ar,e)=>(en||LANG==="en")&&e?e:ar
+return(data||[]).map(r=>r.classes).filter(c=>c&&c.lock_lessons)}function visitorGate(term,en){const CT=(ar,e)=>(en||LANG==="en")&&e?e:ar
 return term===1?`<div class="grade-gate"><div class="gate-in free-gate">🎁<strong>${CT("الدرس الأول مفتوح لك للتجربة مجانًا","The first lesson is free to try")}</strong>${CT("تصفّح شرائحه وأوراقه وأدلته والعب لعبته. وبقية الدروس والاختبارات للمشتركين.","Browse its slides, worksheets and evidence, and play its game. The other lessons and the tests are for subscribers.")}\n          <span><a class="btn btn-primary btn-small" href="#/signup">${CT("أنشئ حسابًا مجانيًا","Create a free account")}</a> <a class="btn btn-ghost btn-small" href="#/login">${CT("تسجيل الدخول","Sign in")}</a></span></div></div>`:paywallBox()}var hiP=k=>`<span class="sm-pic" aria-hidden="true">${window.HI?HI.pic(k,{size:32}):""}</span>`
 var smIc=(k,cls)=>`<span class="sm-ic ${cls||""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${SMI[k]}</svg></span>`
 var isSkillW=w=>String(w||"").replace(/[\u064B-\u0652]/g,"").trim()==="مهارة"
