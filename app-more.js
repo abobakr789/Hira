@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="9cca5e7553f7"
+window.__moreBuild="b3b545652312"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -18554,7 +18554,7 @@ throw e}))
 var ecaEn=()=>LANG==="en"||state.myTrack==="non_native"
 var ecaL=(ar,en)=>ecaEn()?en:ar
 var ecaLevel=n=>[CT("مبتدئ","Beginner"),CT("متوسط","Intermediate"),CT("متقدم","Advanced")][(n||1)-1]
-function ecaSessions(club){const base=(ECA_SESSIONS[club.kind]||[]).filter(s=>s[1]<=(club.level||1)).map(s=>({key:s[0],lv:s[1],title:ecaL(s[2],s[3]).replace(/^[^\p{L}\p{N}]+/u,""),goal:ecaL(s[4],s[5]),points:s[6].map(p=>ecaL(p[0],p[1])),activity:ecaL(s[7][0],s[7][1]).replace(/^[^\p{L}\p{N}«]+/u,""),quiz:s[8].filter(q=>q[5]==null||q[5]<=(club.level||1)).slice(-3).map((q,qi)=>{const o=ecaL(q[2],q[3]),idx=o.map((_,j)=>j),seed=(s[0].charCodeAt(0)+s[0].length*7+qi*13)%6
+function ecaSessions(club){const base=(ECA_SESSIONS[club.kind]||[]).filter(s=>s[1]<=(club.level||1)).map(s=>({key:s[0],lv:s[1],title:ecaL(s[2],s[3]).replace(/^[^\p{L}\p{N}]+/u,""),goal:ecaL(s[4],s[5]),points:s[6].map(p=>ecaL(p[0],p[1])),activity:ecaL(s[7][0],s[7][1]).replace(/^[^\p{L}\p{N}«]+/u,""),quiz:s[8].filter(q=>q[5]==null||q[5]<=(club.level||1)).slice(-3).map((q,qi)=>{const o=ecaL(q[2],q[3]),idx=o.map((_,j)=>j),seed=Array.from(q[0]).reduce((n,ch)=>(n*31+ch.codePointAt(0))%9973,qi)%12
 for(let r=0;r<seed;r++)idx.push(idx.shift())
 return{q:ecaL(q[0],q[1]),o:idx.map(j=>o[j]),c:idx.indexOf(q[4])}})}))
 const extra=(club.custom||[]).map((s,i)=>({key:s.key||"c"+i,lv:s.lv||club.level,title:s.title||"",goal:s.goal||"",points:(s.points||[]).filter(Boolean),activity:s.activity||"",quiz:[],custom:true}))
