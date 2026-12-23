@@ -13487,9 +13487,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=3ad187cea1aa";
+    var s=document.createElement("script");s.src="app-more.js?v=dec400c86197";
     s.onload=function(){
-      if(window.__moreBuild==="3ad187cea1aa")return ok();
+      if(window.__moreBuild==="dec400c86197")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -14007,11 +14007,12 @@ if(!a)return
 e.preventDefault()
 e.stopPropagation()
 paywallDlg()},true)
+const gLbl=g=>+g<=0?GR(g):`${LANG==="en"?"Grade":"الصف"} ${g}`
 ;document.addEventListener("click",async e=>{const b=e.target.closest("[data-tg-set], [data-tg-change]")
 if(!b)return
 const g=Number(b.dataset.tgChange||(document.getElementById("tgSel")||{}).value)
 const tr=b.dataset.tgChange?b.dataset.tgTrack||"native":(document.getElementById("tgTr")||{}).value||"native"
-if(b.dataset.tgChange&&!confirm(LANG==="en"?`Move your free trial to Grade ${g} (${tr==="non_native"?"non-Arabic speakers":"Arabic speakers"})? You cannot change it again.`:`نقل تجربتك المجانية إلى الصف ${g} (${tr==="non_native"?"غير الناطقين":"الناطقون بالعربية"})؟ لن تستطيع تغييرها بعد ذلك.`))return
+if(b.dataset.tgChange&&!confirm(LANG==="en"?`Move your free trial to ${gLbl(g)} (${tr==="non_native"?"non-Arabic speakers":"Arabic speakers"})? You cannot change it again.`:`نقل تجربتك المجانية إلى ${gLbl(g)} (${tr==="non_native"?"غير الناطقين":"الناطقون بالعربية"})؟ لن تستطيع تغييرها بعد ذلك.`))return
 b.disabled=true
 const{error}=await sb.rpc("set_trial_grade",{p_grade:g,p_track:tr})
 if(error){b.disabled=false
@@ -14023,8 +14024,8 @@ const{data:T}=await sb.rpc("my_trial_grade")
 if(!T)return
 const en=LANG==="en",gs=T.grades||[],y=box.dataset.tgOther
 const info=box.querySelector(".tg-info"),ps=T.pairs||[],ytr=box.dataset.tgTrack||"native",trN=t=>t==="non_native"?en?"non-Arabic speakers":"غير الناطقين":en?"Arabic speakers":"الناطقون بالعربية"
-if(info&&ps.length)info.innerHTML=(en?"Your free lesson: ":"درسك المجاني: ")+ps.map(p=>`<a href="#/lesson/Y${p.grade}-${p.track==="non_native"?"NN":"N"}-T1-L01">${en?"Grade "+p.grade:"الصف "+p.grade} · ${trN(p.track)}</a>`).join(en?", ":"، ")
-if(T.can_change&&T.chosen&&T.role!=="student")box.querySelector("div").insertAdjacentHTML("beforeend",`<button class="btn btn-ghost" data-tg-change="${y}" data-tg-track="${ytr}">${en?"Move my trial to Grade "+y+" · "+trN(ytr)+" (once)":"انقل تجربتي إلى الصف "+y+" · "+trN(ytr)+" (مرة واحدة)"}</button>`)}))
+if(info&&ps.length)info.innerHTML=(en?"Your free lesson: ":"درسك المجاني: ")+ps.map(p=>`<a href="#/lesson/${firstLesson(p.grade,p.track)}">${gLbl(p.grade)} · ${trN(p.track)}</a>`).join(en?", ":"، ")
+if(T.can_change&&T.chosen&&T.role!=="student")box.querySelector("div").insertAdjacentHTML("beforeend",`<button class="btn btn-ghost" data-tg-change="${y}" data-tg-track="${ytr}">${en?"Move my trial to "+gLbl(y)+" · "+trN(ytr)+" (once)":"انقل تجربتي إلى "+gLbl(y)+" · "+trN(ytr)+" (مرة واحدة)"}</button>`)}))
 tgObs.observe(document.body,{childList:true,subtree:true})
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-req-access]")
 if(!b)return
@@ -14680,6 +14681,9 @@ const QUAL_TRACKS=["gcse","igcse","alevel"]
 ;
 ;
 const ORD_GRADE=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر"]
+const gShort=g=>+g<=0?"KG"+(+g+2):String(g)
+const KG_TO_12=[-1,0,1,2,3,4,5,6,7,8,9,10,11,12]
+const firstLesson=(g,tr)=>`${+g<=0?gShort(g):"Y"+g}-${tr==="non_native"?"NN":"N"}-T1-L01`
 const GR=y=>+y===-1?LANG==="en"?"KG1":"الروضة الأولى (KG1)":+y===0?LANG==="en"?"KG2":"الروضة الثانية (KG2)":LANG==="en"?"Grade "+y:"الصف "+(ORD_GRADE[y]||y)
 const LEVEL_AR={mastered:"أتقن",developing:"قريب من الإتقان",needs_support:"يحتاج دعمًا"}
 ;
@@ -15175,8 +15179,8 @@ state.teacherSchool=!!(sc&&/^t\d{6}$/.test(sc.code||""))}if(state.teacherSchool&
 state.mfaDue=null}try{await refreshPlan()
 setTimeout(planBanner,50)}catch(e){}if(p&&p.role==="student"){const{data:cs}=await sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id)
 state.myClassSubjs=[...new Set((cs||[]).flatMap(r=>r.classes&&r.classes.subject_id?r.classes.subject_id===6?[1,2,3]:[r.classes.subject_id]:[]))]
-const g=new Set((cs||[]).map(r=>r.classes&&r.classes.year_group).filter(Boolean))
-if(p.year_group)g.add(p.year_group)
+const g=new Set((cs||[]).map(r=>r.classes?r.classes.year_group:null).filter(x=>x!=null))
+if(p.year_group!=null)g.add(p.year_group)
 state.myGrades=[...g].sort((a,b)=>a-b)
 const t=(cs||[]).map(r=>r.classes&&r.classes.track).find(Boolean)
 if(t)state.myTrack=t}}applyViewAs()
@@ -15319,7 +15323,7 @@ translateTree(document.querySelector(".main-nav"))}function stageGroups(){return
 if(error)toast("تعذّر تحميل الصفوف: "+error.message)
 const map={};(data||[]).forEach(u=>{(map[u.year_group]=map[u.year_group]||new Set).add(u.track)})
 return map}function gradeLadder(ready,subject){const only=null
-const kgSubj=subject==="islamic"||subject==="arabic"
+const kgSubj=subject==="islamic"||subject==="arabic"||subject==="social"
 const kgStage=!kgSubj?"":`<div class="stage st-kg">\n        <div class="stage-title"><h3>${LANG==="en"?"Kindergarten":"رياض الأطفال"}</h3></div>\n        <div class="grade-row">${[[-1,"KG1","الروضة الأولى"],[0,"KG2","الروضة الثانية"]].map(([y,k,ar])=>`<a class="grade-tile ready kg-tile" data-gs="${subject}" href="#/year/${y}?subject=${subject}"><span class="v2-num" aria-hidden="true" dir="ltr">${k}</span><span class="g">${LANG==="en"?"Kindergarten "+k.slice(2):ar}</span></a>`).join("")}</div>\n      </div>`
 return kgStage+stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map((s,si)=>`\n      <div class="stage st${si+1}">\n        <div class="stage-title"><h3>${s.title}</h3>${LANG==="en"?`<span dir="ltr">${s.sub}</span>`:""}</div>\n        <div class="grade-row">\n          ${s.years.filter(y=>!only||only.has(y)).map(y=>{const tr=ready[y]
 const ok=!!tr
@@ -16475,7 +16479,7 @@ const COMP_TEMPLATES={quran:{title_ar:"مسابقة القرآن الكريم",t
 const PHASE={soon:["يبدأ التسجيل قريبًا","Registration opens soon"],registration:["التسجيل مفتوح","Registration open"],waiting:["انتهى التسجيل","Registration closed"],submission:["التسميع/الاختبار جارٍ","Submissions open"],judging:["التحكيم جارٍ","Judging"],final:["التصفية النهائية","Final round"],results:["النتائج معلنة","Results announced"]}
 ;
 ;
-const myGradeNow=()=>state.myGrades&&state.myGrades[0]||state.profile&&state.profile.year_group||null
+const myGradeNow=()=>(state.myGrades||[])[0]??(state.profile||{}).year_group??null
 ;
 ;
 ;
@@ -16662,7 +16666,7 @@ const tdMeasurable=(s,en)=>{let t=String(s||"").trim()
 for(const[re,r]of TD_MEAS)if(re.test(t)){t=t.replace(re,r)
 break}return en?t.charAt(0).toUpperCase()+t.slice(1):t}
 const SC_FILL=(en,title)=>({1:en?`Identify the key ideas and words of «${title}»`:`أحدّد المفاهيم والكلمات الرئيسة في «${title}»`,2:en?"Explain the evidence from the Qur'an and Sunnah used in the lesson":"أوضّح الأدلة من القرآن والسنة الواردة في الدرس",3:en?"Link the lesson's values to each other and give reasons":"أربط بين قيم الدرس وأعلّل العلاقة بينها",4:en?"Apply what I have learned to a real situation in my life in the UAE":"أطبّق ما تعلّمته في موقف واقعي من حياتي في الإمارات"})
-const scFill=(list,en,title,key,code)=>{if(/^AR-KG/.test(code||""))return list.sort((a,b)=>a[key]-b[key])
+const scFill=(list,en,title,key,code)=>{if(/^(AR|SS)-KG/.test(code||""))return list.sort((a,b)=>a[key]-b[key])
 const have=new Set(list.map(x=>x[key]))
 const F=SC_FILL(en,title)
 if(/^KG[12]-/.test(code||""))F[4]=en?"Suggest something I can do at home with what I learned":"أقترح عملًا أقوم به في البيت ممّا تعلّمته";[1,2,3,4].forEach(k=>{if(!have.has(k))list.push({t:F[k],[key]:k,auto:true})})
