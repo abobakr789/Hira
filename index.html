@@ -10560,6 +10560,8 @@ html[lang="en"]{--font-brand:"ThmanyahDisplay","ThmanyahSans",Georgia,serif}html
 .site-header .uav-btn{flex:none}.header-row.fit1 #installBtn,.header-row.fit2 .user-chip{display:none!important}
 @media(max-width:700px){.hs .hs-subj{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;width:calc(100% - 20px);box-sizing:border-box;padding:4px 6px}.hs-subj::-webkit-scrollbar{display:none}html .hs .hs-subj a{flex:none;padding:8px 11px;font-size:.82rem}}
 
+html.v2 .v2-subj-row.v2-mj { flex-wrap: wrap; gap: 0 10px; justify-content: flex-start; } html.v2 .v2-mj span:first-child { font-weight: 600; }
+
 
 
 
@@ -12248,7 +12250,7 @@ function save(){try{localStorage.setItem(KEY(),JSON.stringify(uid()?S:Object.ass
 setLast(CID)
 const u=uid()
 if(!u)return
-PEND[CID]={user_id:u,course:CID,passed:[...S.passed],tests:Object.assign({},S.tests),scores:JSON.parse(JSON.stringify({start:S.start||0,rev:S.rev||{},hifz:S.hifz||{},miss:S.miss||{},att:S.att||{},pt:S.pt||{}})),cert_name:S.name||null,updated_at:(new Date).toISOString()}
+PEND[CID]={user_id:u,course:CID,passed:[...S.passed],tests:Object.assign({},S.tests),scores:JSON.parse(JSON.stringify({start:S.start||0,rev:S.rev||{},hifz:S.hifz||{},miss:S.miss||{},att:S.att||{},pt:S.pt||{},pd:S.pd||{}})),cert_name:S.name||null,updated_at:(new Date).toISOString()}
 clearTimeout(syncT)
 syncT=setTimeout(flush,600)}function flush(){clearTimeout(syncT)
 for(const c in PEND){const row=PEND[c]
@@ -12267,7 +12269,10 @@ for(const k in n)if(!o.att[k]||n[k][0]>o.att[k][0])o.att[k]=n[k]
 o.pt=Object.assign({},a.pt||{})
 const q=sb.pt||{}
 for(const k in q){const x=o.pt[k]||{},y=q[k]
-o.pt[k]={l:Math.max(x.l||0,y.l||0),e:x.e||y.e||0,p:[...new Set([...x.p||[],...y.p||[]])]}}return o}function takeGuest(cid){try{const g=JSON.parse(localStorage.getItem("hiraa-maarij-"+cid)||"null")
+o.pt[k]={l:Math.max(x.l||0,y.l||0),e:x.e||y.e||0,p:[...new Set([...x.p||[],...y.p||[]])]}}o.pd=Object.assign({},a.pd||{})
+const w=sb.pd||{}
+for(const k in w)o.pd[k]=o.pd[k]?Math.min(o.pd[k],w[k]):w[k]
+return o}function takeGuest(cid){try{const g=JSON.parse(localStorage.getItem("hiraa-maarij-"+cid)||"null")
 if(!g||!g.guest)return null
 localStorage.removeItem("hiraa-maarij-"+cid)
 return g}catch(e){return null}}async function loadRemote(){const u=uid()
@@ -12678,7 +12683,7 @@ const at=S.att[i]||[0,0,[]]
 if(!isPassed(i))S.att[i]=[at[0]+1,sc,own.filter(k=>!QZ.ans[k]&&QZ.sl[k].key).map(k=>QZ.sl[k].key)]
 save()
 const first=!isPassed(i)
-if(pass&&!isPassed(i)){S.passed.push(i)
+if(pass&&!isPassed(i)){S.passed.push(i);(S.pd=S.pd||{})[i]=today()
 S.rev=S.rev||{}
 if(!S.rev[i])S.rev[i]=[0,today()+1]
 save()
@@ -12871,7 +12876,7 @@ try{localStorage.setItem("hiraa-maarij-subj",s)}catch(e){}route()},openC:c=>{loc
 S.open=!S.open
 save()
 route()},reset:()=>{if(!confirm(t("resetQ")))return
-S={passed:[],tests:{},open:false,name:S.name,start:0,rev:{},hifz:{},miss:{},att:{},pt:{}}
+S={passed:[],tests:{},open:false,name:S.name,start:0,rev:{},hifz:{},miss:{},att:{},pt:{},pd:{}}
 save()
 route()},pans:k=>{const q=PLACE[P.i]
 P.ans.push(k===q.c)
@@ -12942,7 +12947,20 @@ if(location.hash.indexOf("#/maarij/"+cid)!==0)return}route()
 if(!parts[1]&&uid()&&await loadAll()&&/^#\/maarij(\?|$)/.test(location.hash)&&$("mjApp")){const y=scrollY
 route()
 window.scrollTo(0,y)}}
-window.HiraaMaarij.due=mjDue})();(function(){const COURSE_FILES={tajweed:"art/maarij/tajweed.json",fiqh:"art/maarij/fiqh.json",shiir:"art/maarij/shiir.json",imla:"art/maarij/imla.json",nahw:"art/maarij/nahw.json",arbaeen:"art/maarij/arbaeen.json",asmaa:"art/maarij/asmaa.json",iman:"art/maarij/iman.json",seerah:"art/maarij/seerah.json",ittihad:"art/maarij/ittihad.json",turath:"art/maarij/turath.json",ulama:"art/maarij/ulama.json",khareeta:"art/maarij/khareeta.json",qul:"art/maarij/qul.json",balagha:"art/maarij/balagha.json",amthal:"art/maarij/amthal.json"}
+window.HiraaMaarij.due=mjDue
+window.HiraaMaarij.kids=async function(sb,ids){const{data,error}=await sb.from("maarij_progress").select("user_id,course,passed,scores").in("user_id",ids)
+if(error)throw error
+const out={},d=today();(Array.isArray(data)?data:[]).forEach(r=>{const sj=subjOf(r.course),c=sj&&sj.courses.find(x=>x.id===r.course)
+if(!c)return
+const o=out[r.user_id]=out[r.user_id]||{week:0,passed:0,mastered:0,stuck:[]},p=(r.passed||[]).filter(i=>i>=1&&i<=c.n),s=r.scores||{},pd=s.pd||{},a=s.att||{}
+o.passed+=p.length
+o.mastered+=p.filter(i=>mastOf(r,i)>=2).length
+o.week+=p.filter(i=>pd[i]&&d-pd[i]<7).length
+Object.keys(a).map(Number).filter(i=>i>=1&&i<=c.n&&a[i][0]>=2&&!p.includes(i)).forEach(i=>o.stuck.push({cid:r.course,t:c.t,i,n:a[i][0]}))})
+for(const k in out){const o=out[k]
+o.stuck=o.stuck.sort((x,y)=>y.n-x.n).slice(0,2)
+await Promise.all(o.stuck.map(async x=>{try{CACHE[x.cid]=CACHE[x.cid]||await loadCourse(x.cid)
+x.s=CACHE[x.cid].STEPS[x.i-1].t}catch(e){}}))}return out}})();(function(){const COURSE_FILES={tajweed:"art/maarij/tajweed.json",fiqh:"art/maarij/fiqh.json",shiir:"art/maarij/shiir.json",imla:"art/maarij/imla.json",nahw:"art/maarij/nahw.json",arbaeen:"art/maarij/arbaeen.json",asmaa:"art/maarij/asmaa.json",iman:"art/maarij/iman.json",seerah:"art/maarij/seerah.json",ittihad:"art/maarij/ittihad.json",turath:"art/maarij/turath.json",ulama:"art/maarij/ulama.json",khareeta:"art/maarij/khareeta.json",qul:"art/maarij/qul.json",balagha:"art/maarij/balagha.json",amthal:"art/maarij/amthal.json"}
 const NAMES={tajweed:["التجويد","Tajwīd"],fiqh:["أحكام الطهارة والصلاة","Purification & Prayer"],shiir:["الشعر عبر العصور","Poetry Through the Ages"],imla:["فن الإملاء","The Art of Spelling"],nahw:["مفاتيح النحو","Keys to Grammar"],arbaeen:["الأربعون النووية","An-Nawawī’s Forty"],asmaa:["أسماء الله الحسنى","The Beautiful Names"],iman:["أركان الإيمان","The Pillars of Īmān"],seerah:["السيرة النبوية","The Prophet’s Biography"],ittihad:["الآباء المؤسسون وقصة الاتحاد","The Founding Fathers"],turath:["التراث الإماراتي","Emirati Heritage"],ulama:["علماء الحضارة الإسلامية","Scholars of Islamic Civilisation"],khareeta:["مهارة الخريطة","Map Skills"],qul:["قل ولا تقل","Say It Right"],balagha:["البلاغة الميسّرة","Rhetoric Made Easy"],amthal:["الأمثال والحكم","Proverbs & Wisdom"]}
 const RULES=[[/غار حراء|نزول الوحي|بدء الوحي/,"seerah",3,0],[/الهجره الي الحبشه/,"seerah",5,0],[/الاسراء والمعراج|عام الحزن|بيعه العقبه/,"seerah",6,0],[/الهجره النبويه|غار ثور|المؤاخاه|المسجد النبوي/,"seerah",7,0],[/غزوه بدر/,"seerah",8,0],[/فتح مكه|حجه الوداع|وفاه النبي/,"seerah",9,0],[/مولد النبي|حلف الفضول/,"seerah",1,0],[/السيره النبويه|سيره النبي/,"seerah",0,0],[/الخوارزمي|الجبر والمقابله/,"ulama",1,0],[/البيروني/,"ulama",2,0],[/الرازي|الحاوي/,"ulama",3,0],[/ابن سينا|القانون في الطب/,"ulama",4,0],[/ابن الهيثم|علم المناظر/,"ulama",5,0],[/الزهراوي|البيمارستان/,"ulama",6,0],[/علماء الحضاره|علماء المسلمين/,"ulama",0,0],[/لقاء السمحه/,"ittihad",3,0],[/^(?!.*(سنع|السنع|التراث|البيئه|الصحراء|هوايات)).*(الشيخ زايد|زايد بن سلطان)/,"ittihad",2,0],[/الحكام المؤسسين|الاباء المؤسسين|الاباء المؤسسون/,"ittihad",4,0],[/عيد الاتحاد|قيام الاتحاد|2 ديسمبر/,"ittihad",5,0],[/قصه الاتحاد/,"ittihad",0,0],[/السدو(?!د)/,"turath",1,0],[/الصقاره|الصقار/,"turath",2,0],[/الغوص|اللؤلؤ|النوخذه/,"turath",3,0],[/القهوه العربيه|المجالس|المجلس الاماراتي/,"turath",4,2],[/العياله/,"turath",5,0],[/الافلاج|الفلج/,"turath",6,0],[/التراث الاماراتي/,"turath",0,0],[/عناصر الخريطه|مفتاح الخريطه/,"khareeta",1,0],[/الاتجاهات الاصليه|الاتجاهات/,"khareeta",2,0],[/مقياس الرسم/,"khareeta",3,0],[/دائره الاستواء|خطوط الطول|دوائر العرض|غرينتش/,"khareeta",5,0],[/خريطه الامارات/,"khareeta",6,0],[/مهاره الخريطه|الخريطه/,"khareeta",0,0],[/الاعمال بالنيات|حديث جبريل|الاسلام والايمان والاحسان/,"arbaeen",1,0],[/بني الاسلام علي خمس/,"arbaeen",2,0],[/الحلال بين/,"arbaeen",3,0],[/الدين النصيحه/,"arbaeen",4,0],[/دع ما يريبك/,"arbaeen",6,0],[/لا تغضب/,"arbaeen",8,0],[/احفظ الله/,"arbaeen",10,0],[/قل امنت بالله/,"arbaeen",11,0],[/لا ضرر ولا ضرار/,"arbaeen",16,0],[/من راي منكم منكرا/,"arbaeen",17,0],[/لا تحاسدوا/,"arbaeen",18,0],[/الاربعين النوويه|الاربعون النوويه/,"arbaeen",0,0],[/الاسماء الحسني|اسماء الله/,"asmaa",0,0],[/اركان الايمان/,"iman",0,0],[/الايمان بالملائكه/,"iman",4,0],[/الايمان بالكتب|الكتب السماويه/,"iman",5,0],[/الايمان بالرسل|اولو العزم|اولي العزم/,"iman",6,0],[/الايمان باليوم الاخر/,"iman",7,0],[/الايمان بالقدر|القضاء والقدر/,"iman",8,0],[/قل ولا تقل|الاخطاء الشائعه|الاخطاء اللغويه/,"qul",0,1],[/التشبيه/,"balagha",1,1],[/الاستعاره/,"balagha",3,1],[/الكنايه/,"balagha",5,1],[/الطباق/,"balagha",6,1],[/المقابله/,"balagha",7,1],[/الجناس/,"balagha",8,1],[/السجع/,"balagha",9,1],[/الامثال|المثل العربي|الحكم والامثال/,"amthal",0,1],[/الخبر والانشاء|الانشاء الطلبي/,"balagha",10,1],[/اسلوب الامر/,"balagha",11,1],[/اسلوب الاستفهام|ادوات الاستفهام/,"balagha",12,1],[/البلاغه|علم البيان|علم البديع|علم المعاني/,"balagha",0,1],[/اسم التفضيل/,"qul",4,1],[/الحي القيوم/,"asmaa",5,0],[/التواب|التوبه/,"asmaa",6,0],[/الاظهار|النون الساكنه والتنوين/,"tajweed",1,0],[/الادغام/,"tajweed",2,0],[/الاقلاب/,"tajweed",4,0],[/الاخفاء/,"tajweed",5,0],[/الميم الساكنه/,"tajweed",7,0],[/المد الاصلي/,"tajweed",12,0],[/المد الفرعي/,"tajweed",13,0],[/احكام المد/,"tajweed",12,0],[/مخارج الحروف/,"tajweed",15,0],[/صفات الحروف/,"tajweed",16,0],[/(التفخيم والترقيق|احكام الراء|لام لفظ الجلاله)/,"tajweed",17,0],[/التجويد/,"tajweed",0,0],[/نواقض الوضوء/,"fiqh",4,0],[/الوضوء/,"fiqh",2,0],[/الطهاره/,"fiqh",1,0],[/شروط الصلاه/,"fiqh",5,0],[/(فرائض|اركان) الصلاه/,"fiqh",7,0],[/(سنن|مبطلات)/,"fiqh",8,-1],[/الغسل/,"fiqh",9,0],[/التيمم/,"fiqh",10,0],[/المسح علي الخفين/,"fiqh",11,0],[/(صلاه المسافر|قصر الصلاه|الجمع بين)/,"fiqh",12,0],[/(اهميه الصلاه|الصلاه المفروضه)/,"fiqh",6,0],[/الشعر الاندلسي/,"shiir",8,1],[/(\(شعر\)|قصيده)/,"shiir",0,1],[/(الهمزه|الاملاء|التاء المربوطه|علامات الترقيم)/,"imla",0,1],[/الاستثناء/,"nahw",11,1],[/(النداء|المنادي)/,"nahw",11,1],[/لا النافيه للجنس/,"nahw",11,1],[/المفعول المطلق/,"nahw",10,1],[/الجر والاضافه/,"nahw",12,1],[/(البدل|التوكيد|النعت|العطف(?! علي))/,"nahw",9,1],[/الممنوع من الصرف/,"nahw",3,1],[/الاسماء الخمسه/,"nahw",4,1],[/(تنصب مفعولين|كان واخواتها|ان واخواتها)/,"nahw",8,1],[/(الشرط الجازم|الجوازم|النواصب)/,"nahw",5,1],[/(^|[^م ]\s?)الفاعل/,"nahw",6,1],[/(المبتدا|الخبر)/,"nahw",7,1],[/(^|النحو: )المفعول/,"nahw",10,1],[/(^|\s|:)و?(الحال|التمييز)(\s|$)(?!بين)/,"nahw",11,1],[/الاعراب/,"nahw",2,1],[/النحو/,"nahw",0,1]]
 const YR={tajweed:[4,12],fiqh:[3,8],arbaeen:[6,12],asmaa:[3,9],iman:[4,9],seerah:[3,9],imla:[4,9],qul:[7,12],nahw:[7,12],balagha:[9,12],shiir:[8,12],amthal:[6,12],ittihad:[3,7],turath:[2,6],ulama:[5,9],khareeta:[4,8]}
@@ -23156,6 +23174,7 @@ const _=0
 const SUBJ=[[/^AR-/,T2("اللغة العربية","Arabic")],[/^SS-/,T2("الدراسات الاجتماعية","Social Studies")],[/^SN-/,T2("السنع الإماراتي","Emirati Sanaa")],[/^IG-/,"IGCSE"],[/^Y\d/,T2("التربية الإسلامية","Islamic Education")]]
 const subjOf=code=>(SUBJ.find(([re])=>re.test(code))||[,T2("أخرى","Other")])[1]
 const tt=a=>(a.assessments?LANG==="en"&&a.assessments.title_en?a.assessments.title_en:a.assessments.title_ar:"")||T2("اختبار","Test")
+const mjKids=window.HiraaMaarij&&HiraaMaarij.kids&&ids.length?HiraaMaarij.kids(sb,ids).catch(()=>({})):Promise.resolve({})
 cards.forEach(card=>{const kidId=card.querySelector("[data-kid-week]").dataset.kidWeek
 const k=(kids||[]).find(x=>x.id===kidId)||{}
 const name=k.full_name_ar||(card.querySelector(".kid-top h2")||{}).textContent||""
@@ -23202,6 +23221,19 @@ if(em)em.remove()
 let ul=sup.querySelector("ul")
 if(!ul){ul=document.createElement("ul")
 sup.appendChild(ul)}ul.insertAdjacentHTML("afterbegin",L.map(x=>`<li>🏮 <a href="#/lesson/${esc(x.lessons.code)}">${esc(LANG==="en"&&x.lessons.title_en?x.lessons.title_en:x.lessons.title_ar)}</a> <span class="muted">${T2(`${V("اختار","اختارت")} «أحتاج مساعدة» بعد الدرس`,"chose «I need help» after the lesson")}</span></li>`).join(""))},()=>{})
+mjKids.then(M=>{const m=M[kidId]
+if(!m)return
+const mS=n=>n===1?"درجة واحدة":n===2?"درجتين":n%100>=3&&n%100<=10?`${n} درجات`:`${n} درجة`,eS=n=>`${n} step${n===1?"":"s"}`,times=n=>n===2?"مرتين":n<=10?`${n} مرات`:`${n} مرة`
+const into=(sel,html)=>{const box=grid.querySelector(sel),em=box&&box.querySelector(".v2-empty")
+if(!box)return
+if(em)em.remove()
+if(sel===".v2-prog"){box.insertAdjacentHTML("beforeend",html)
+return}let ul=box.querySelector("ul")
+if(!ul){ul=document.createElement("ul")
+box.appendChild(ul)}ul.insertAdjacentHTML("beforeend",html)}
+if(m.passed){const bits=[m.week?T2(`${V("اجتاز","اجتازت")} ${mS(m.week)} في آخر 7 أيام`,`passed ${eS(m.week)} in the last 7 days`):T2(`${V("اجتاز","اجتازت")} ${mS(m.passed)}`,`passed ${eS(m.passed)}`)]
+if(m.mastered)bits.push(T2(`${V("أتقن","أتقنت")} ${mS(m.mastered)}`,`${m.mastered} mastered`))
+into(".v2-prog",`<div class="v2-subj-row v2-mj"><span>${T2("دورات معارج","Maarij courses")}</span><span>${bits.join(" · ")}</span></div>`)}if(m.stuck.length)into(".v2-support",m.stuck.map(x=>`<li><a href="#/maarij/${esc(x.cid)}/step-${x.i}" title="${esc(T2(x.t[0],x.t[1]))}">${x.s?esc(T2(x.s[0],x.s[1])):esc(T2(`${x.t[0]}، الدرجة ${x.i}`,`${x.t[1]}, step ${x.i}`))}</a> <span class="muted">(${T2(`معارج: ${V("حاول","حاولت")} ${times(x.n)}`,`Maarij: ${x.n} tries`)})</span></li>`).join(""))})
 const mv=(sel,to)=>{const el=card.querySelector(sel)
 if(el)to.appendChild(el)
 return el}
