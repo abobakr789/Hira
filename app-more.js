@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="ec83d630147d"
+window.__moreBuild="100077656fb5"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -18535,142 +18535,327 @@ throw e}))
 var ecaEn=()=>LANG==="en"||state.myTrack==="non_native"
 var ecaL=(ar,en)=>ecaEn()?en:ar
 var ecaLevel=n=>[CT("مبتدئ","Beginner"),CT("متوسط","Intermediate"),CT("متقدم","Advanced")][(n||1)-1]
-function ecaSessions(club){const base=(ECA_SESSIONS[club.kind]||[]).filter(s=>s[1]<=(club.level||1)).map(s=>({key:s[0],lv:s[1],title:ecaL(s[2],s[3]),goal:ecaL(s[4],s[5]),points:s[6].map(p=>ecaL(p[0],p[1])),activity:ecaL(s[7][0],s[7][1]),quiz:s[8].filter(q=>q[5]==null||q[5]<=(club.level||1)).slice(-3).map((q,qi)=>{const o=ecaL(q[2],q[3]),idx=o.map((_,j)=>j),seed=(s[0].charCodeAt(0)+s[0].length*7+qi*13)%6
+function ecaSessions(club){const base=(ECA_SESSIONS[club.kind]||[]).filter(s=>s[1]<=(club.level||1)).map(s=>({key:s[0],lv:s[1],title:ecaL(s[2],s[3]).replace(/^[^\p{L}\p{N}]+/u,""),goal:ecaL(s[4],s[5]),points:s[6].map(p=>ecaL(p[0],p[1])),activity:ecaL(s[7][0],s[7][1]).replace(/^[^\p{L}\p{N}«]+/u,""),quiz:s[8].filter(q=>q[5]==null||q[5]<=(club.level||1)).slice(-3).map((q,qi)=>{const o=ecaL(q[2],q[3]),idx=o.map((_,j)=>j),seed=(s[0].charCodeAt(0)+s[0].length*7+qi*13)%6
 for(let r=0;r<seed;r++)idx.push(idx.shift())
 return{q:ecaL(q[0],q[1]),o:idx.map(j=>o[j]),c:idx.indexOf(q[4])}})}))
 const extra=(club.custom||[]).map((s,i)=>({key:s.key||"c"+i,lv:s.lv||club.level,title:s.title||"",goal:s.goal||"",points:(s.points||[]).filter(Boolean),activity:s.activity||"",quiz:[],custom:true}))
-return base.concat(extra)}var ecaJoinUrl=c=>appUrl()+"#/eca-join?c="+c.join_code
-async function pageEca(params){const h=navH()
+base.sort((a,b)=>(a.key==="end")-(b.key==="end")||a.lv-b.lv)
+const fin=base.filter(x=>x.key==="end")
+return base.filter(x=>x.key!=="end").concat(extra,fin)}var ecaJoinUrl=c=>appUrl()+"#/eca-join?c="+c.join_code
+var ecaImg=(kind,cls)=>`<img class="${cls||"ec-art"}" src="art/banner/${ECA_ART[kind]||ECA_ART.custom}.webp" alt="" width="720" height="480" loading="lazy">`
+var ecaKind=c=>ECA_KINDS[c.kind]||ECA_KINDS.custom
+var ecaIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
+var ecaDate=iso=>{const[y,m,d]=String(iso).split("-").map(Number)
+return new Date(y,m-1,d)}
+var ecaDay=iso=>ecaDate(iso).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long",numberingSystem:"latn"})
+var ecaT=t=>{const[h,m]=String(t).split(":").map(Number)
+return`${h%12||12}:${String(m).padStart(2,"0")}`}
+var ecaMins=c=>{if(!c||!c.t_from||!c.t_to)return 0
+const f=t=>{const[h,m]=t.split(":").map(Number)
+return h*60+m}
+return Math.max(0,f(c.t_to)-f(c.t_from))}
+var ecaHrs=min=>String(Math.round(min/6)/10)
+function ecaWhen(c){const ds=(c.days||[]).slice().sort((a,b)=>a-b).map(d=>CT(ECA_DAYS[d][0],ECA_DAYS[d][1])).join(CT(" و",", "))
+const pm=c.t_from?+c.t_from.split(":")[0]>=12?CT("م","pm"):CT("ص","am"):""
+const tm=c.t_from?`<span class="ec-nw"><bdi dir="${CT("rtl","ltr")}">${ecaT(c.t_from)}${c.t_to?"–"+ecaT(c.t_to):""}</bdi> ${pm}</span>`:""
+return[ds,tm].filter(Boolean).join(" · ")||esc(c.meeting||"")}var ecaGrades=c=>c.y_from&&c.y_to?c.y_from===c.y_to?CT(`الصف ${ORD_GRADE[c.y_from]}`,`Grade ${c.y_from}`):`<span class="ec-nw">${CT("الصفوف","Grades")} <bdi dir="${CT("rtl","ltr")}">${c.y_from}–${c.y_to}</bdi></span>`:c.y_from?CT(`من الصف ${c.y_from}`,`Grade ${c.y_from} and up`):c.y_to?CT(`حتى الصف ${c.y_to}`,`Up to Grade ${c.y_to}`):""
+function ecaNext(c){if(!(c.days||[]).length)return null
+const now=new Date,d=new Date(now.getFullYear(),now.getMonth(),now.getDate())
+if(c.starts_on&&ecaDate(c.starts_on)>d)d.setTime(ecaDate(c.starts_on).getTime())
+for(let i=0;i<7;i++,d.setDate(d.getDate()+1))if(c.days.includes(d.getDay()))return c.ends_on&&ecaIso(d)>c.ends_on?null:ecaIso(d)
+return null}var ecaNextLbl=iso=>{const t=new Date,m=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1)
+return iso===ecaIso(t)?CT("اليوم","Today"):iso===ecaIso(m)?CT("غدًا","Tomorrow"):ecaDay(iso)}
+var ecaName=c=>{const k=ecaKind(c)
+return[k.ar,k.en].includes(c.title)?CT(k.ar,k.en):c.title}
+var ecaErr=m=>{m=String(m||"")
+const E={wrong_grade:["هذا النادي لصفوف أخرى.","This club is for other grades."],closed:["التسجيل في هذا النادي مغلق الآن.","Enrolment in this club is closed."],not_found:["لم نجد هذا النادي.","We could not find this club."],students_only:["التسجيل في الأندية للطلاب.","Clubs are for students."],not_your_child:["هذا الطالب غير مرتبط بحسابك.","This student is not linked to your account."]}
+for(const x in E)if(m.includes(x))return CT(E[x][0],E[x][1])
+return CT("لم يتم الأمر. تحقق من الاتصال وحاول مرة أخرى.","That did not work. Check your connection and try again.")}
+var ecaAttended=a=>a.state?a.state==="present"||a.state==="late":a.present
+var ecaPct=A=>{const n=A.filter(x=>x.state!=="excused")
+return n.length?Math.round(n.filter(ecaAttended).length/n.length*100):null}
+var ecaNum=(n,one,two,few,many)=>n===1?one:n===2?two:`${n} ${n>=3&&n<=10?few:many}`
+var ecaMembersN=n=>CT(n?ecaNum(n,"طالب واحد","طالبان","طلاب","طالبًا"):"لا أعضاء بعد",n?`${n} student${n===1?"":"s"}`:"No members yet")
+var ecaMeets=n=>CT(ecaNum(n,"لقاء واحد","لقاءان","لقاءات","لقاءً"),`${n} meeting${n===1?"":"s"}`)
+var ecaFail=h=>h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل الأنشطة","Could not load the activities")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
+function ecaFacts(c,extra){const x=[[CT("الموعد","When"),ecaWhen(c)],[CT("المكان","Where"),esc(c.place||"")],[CT("الصفوف","Grades"),ecaGrades(c)],[CT("المشرف","Supervisor"),esc(c.teacher||"")]].concat(extra||[]).filter(r=>r[1])
+return x.length?`<dl class="ec-facts">${x.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`:""}function ecaFormHtml(c,subj,kind0){const n=!c
+c=c||{level:1,days:[],is_open:true}
+const hhmm=t=>t?t.slice(0,5):"",g=v=>`<option value="">${CT("كل الصفوف","Any")}</option>`+rng(1,12).map(y=>`<option value="${y}"${+v===y?" selected":""}>${y}</option>`).join("")
+return`<form class="ec-form" id="ecForm" novalidate>\n      ${n?`<label>${CT("نوع النادي","Club type")}<select name="kind">${Object.entries(ECA_KINDS).filter(([k])=>k==="custom"||ECA_KIND_SUBJ[k]===subj).map(([k,v])=>`<option value="${k}"${kind0===k?" selected":""}>${CT(v.ar,v.en)}</option>`).join("")}</select></label>`:""}\n      <label>${CT("اسم النادي","Club name")}<input name="title" maxlength="80" value="${esc(c.title||"")}" placeholder="${CT("مثال: نادي التجويد للبنات","e.g. Girls' Tajweed Club")}"></label>\n      <label>${CT("المستوى","Level")}<select name="level">${[1,2,3].map(x=>`<option value="${x}"${+c.level===x?" selected":""}>${ecaLevel(x)}</option>`).join("")}</select></label>\n      <fieldset class="wide"><legend>${CT("أيام اللقاء","Meeting days")}</legend><div class="ec-days">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" name="days" value="${d}"${(c.days||[]).includes(d)?" checked":""}><span>${CT(ECA_DAYS[d][0],ECA_DAYS[d][1])}</span></label>`).join("")}</div></fieldset>\n      <label>${CT("من الساعة","From")}<input type="time" name="t_from" value="${hhmm(c.t_from)}"></label><label>${CT("إلى الساعة","To")}<input type="time" name="t_to" value="${hhmm(c.t_to)}"></label>\n      <label>${CT("المكان","Place")}<input name="place" maxlength="80" value="${esc(c.place||"")}" placeholder="${CT("مثال: المكتبة","e.g. Library")}"></label>\n      <label>${CT("من الصف","From grade")}<select name="y_from">${g(c.y_from)}</select></label><label>${CT("إلى الصف","To grade")}<select name="y_to">${g(c.y_to)}</select></label>\n      <label>${CT("عدد المقاعد","Places")}<input type="number" name="cap" min="1" max="500" inputmode="numeric" value="${c.cap||""}" placeholder="${CT("بلا حد","No limit")}"></label>\n      <label>${CT("أول لقاء","First meeting")}<input type="date" name="starts_on" value="${c.starts_on||""}"></label><label>${CT("آخر لقاء","Last meeting")}<input type="date" name="ends_on" value="${c.ends_on||""}"></label>\n      <label class="wide">${CT("نبذة لولي الأمر والطالب","A short note for families")}<textarea name="about" rows="2" maxlength="600" placeholder="${CT("ماذا سيفعل الطالب في النادي؟ وماذا يُحضر معه؟","What will students do? What should they bring?")}">${esc(c.about||"")}</textarea></label>\n      ${state.profile&&state.profile.school_id?`<label class="wide ec-check"><input type="checkbox" name="listed"${n||c.listed?" checked":""}><span><b>${CT("اعرضه في برنامج المدرسة","Show it in the school programme")}</b><small>${CT("يراه طلاب مدرستك وأولياء أمورهم ويسجّلون فيه بلا رمز.","Students and parents in your school can see it and enrol without a code.")}</small></span></label>`:""}\n      <p class="ec-ferr wide" role="alert" hidden></p>\n      <button class="btn btn-primary" type="submit">${n?CT("أنشئ النادي","Create the club"):CT("احفظ الإعدادات","Save settings")}</button></form>`}function ecaFormRead(f){const v=k=>f.elements[k]?String(f.elements[k].value).trim():"",o={title:v("title"),level:+v("level"),days:[...f.querySelectorAll('[name="days"]:checked')].map(x=>+x.value),t_from:v("t_from")||null,t_to:v("t_to")||null,place:v("place")||null,y_from:+v("y_from")||null,y_to:+v("y_to")||null,cap:v("cap")?Math.trunc(+v("cap")):null,starts_on:v("starts_on")||null,ends_on:v("ends_on")||null,about:v("about")||null}
+if(f.elements.listed)o.listed=f.elements.listed.checked
+let e=""
+if(o.t_to&&!o.t_from)e=CT("اكتب ساعة البداية أيضًا.","Add the start time too.")
+else if(o.t_from&&o.t_to&&o.t_to<=o.t_from)e=CT("ساعة النهاية قبل ساعة البداية.","The end time is before the start time.")
+else if(o.y_from&&o.y_to&&o.y_to<o.y_from)e=CT("«إلى الصف» أصغر من «من الصف».","The last grade is lower than the first.")
+else if(o.starts_on&&o.ends_on&&o.ends_on<o.starts_on)e=CT("آخر لقاء قبل أول لقاء.","The last meeting is before the first.")
+else if(o.cap!=null&&!(o.cap>=1&&o.cap<=500))e=CT("عدد المقاعد بين 1 و500.","Places must be between 1 and 500.")
+const p=f.querySelector(".ec-ferr")
+p.hidden=!e
+p.textContent=e
+return e?null:o}async function pageEca(params){const h=navH()
 setNav("eca")
 loading()
-const mySubjs=await stuSubjs()
+const mySubjs=await stuSubjs(),kind0=params.get("kind")
 if(mySubjs&&!mySubjs.includes(params.get("subject")||"")){const cur=(()=>{try{return localStorage.getItem("hubSubj")}catch(e){return null}})()
 if(params.get("subject"))notMine("subject")
 location.replace("#/eca?subject="+(mySubjs.includes(cur)?cur:mySubjs[0]))
-return}const subj=hubSubj(params)
+return}if(kind0&&ECA_KIND_SUBJ[kind0]&&!params.get("subject"))params.set("subject",ECA_KIND_SUBJ[kind0])
+const subj=hubSubj(params)
 hubPaint(subj)
 const hs=hubScope("eca",params,subj)
-const ecaH1=`${hs?hs.crumb:""}<h1>${CT("الأنشطة اللاصفية","Extra-curricular clubs (ECA)")}${hs?` <span class="hub-sc">${esc(hs.label)}</span>`:""}</h1>${hs?"":hubTabsFor("eca",subj,mySubjs)}`
-if(!state.session){h(`<section class="page-head"><div class="wrap">${ecaH1}</div></section><section class="section" style="padding-top:20px"><div class="wrap"><div class="empty"><strong>${CT("سجّل الدخول لترى أنديتك","Sign in to see your clubs")}</strong><p class="nf-go"><a class="btn btn-primary btn-small" href="#/login">${CT("تسجيل الدخول","Sign in")}</a></p></div></div></section>`)
-return}const staff=isStaff()
-const{data:clubs}=await sb.from("eca_clubs").select("*, eca_members(count)").order("created_at",{ascending:false})
-const C=(clubs||[]).filter(c=>(c.subject||"islamic")===subj)
-let kidsHtml=""
-if(isParent()){const{data:kids}=await sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id",state.session.user.id)
-const{data:mem}=await sb.from("eca_members").select("club_id, student_id")
-kidsHtml=(kids||[]).map(k=>{const mine=(mem||[]).filter(m=>m.student_id===k.student_id).map(m=>C.find(c=>c.id===m.club_id)).filter(Boolean)
-return`<div class="eca-kid"><b>${esc(k.profiles?k.profiles.full_name_ar:"")}</b> ${mine.length?mine.map(c=>`<a class="pill" href="#/eca/${c.id}">${ECA_KINDS[c.kind]?ECA_KINDS[c.kind].icon:"✨"} ${esc(c.title)}</a>`).join(" "):`<span class="muted">${CT("لم ينضمّ إلى نادٍ بعد","Not in a club yet")}</span>`}</div>`}).join("")}h(`<section class="page-head"><div class="wrap">${ecaH1}\n        <p class="muted">${staff?CT("أنشئ ناديًا، وشارك رابطه مع الطلاب وأولياء الأمور، وتابع الحضور والتقدّم.","Create a club, share its link with students and parents, and track attendance and progress."):CT("أنديتك التي انضممت إليها بدعوة من معلمك.","The clubs you joined through your teacher.")}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">\n        ${staff?`<details class="eca-new" ${C.length?"":"open"}><summary class="btn btn-primary">+ ${CT("نادٍ جديد","New club")}</summary>\n          <div class="eca-form"><label>${CT("نوع النادي","Club type")}<select id="ecKind">${Object.entries(ECA_KINDS).filter(([k])=>k==="custom"||ECA_KIND_SUBJ[k]===subj).map(([k,v])=>`<option value="${k}" ${new URLSearchParams(location.hash.split("?")[1]||"").get("kind")===k?"selected":""}>${v.icon} ${CT(v.ar,v.en)}</option>`).join("")}</select></label>\n            <label>${CT("اسم النادي","Club name")}<input id="ecTitle" placeholder="${CT("مثال: نادي التجويد · الخميس","e.g. Tajweed Club · Thursday")}"></label>\n            <label>${CT("المستوى","Level")}<select id="ecLevel">${[1,2,3].map(n=>`<option value="${n}"${hs&&enrStageOf(hs.y)===n?" selected":""}>${ecaLevel(n)}</option>`).join("")}</select></label>\n            <label>${CT("الموعد","Meeting time")}<input id="ecMeet" placeholder="${CT("مثال: الخميس 2:30–3:30","e.g. Thursday 2:30–3:30")}"></label>\n            <button class="btn btn-primary" id="ecCreate">${CT("إنشاء النادي","Create club")}</button></div></details>`:""}\n        ${isParent()?`<h3>${CT("أبنائي","My children")}</h3>${kidsHtml||`<p class="muted">${CT("لا يوجد أبناء مرتبطون بحسابك.","No children linked to your account.")}</p>`}`:""}\n        <div class="eca-grid">${C.map(c=>{const k=ECA_KINDS[c.kind]||ECA_KINDS.custom,n=c.eca_members&&c.eca_members[0]&&c.eca_members[0].count||0
-return`<a class="eca-card" href="#/eca/${c.id}" style="--c:${k.color}"><span class="eca-ic">${compIc(k.icon)}</span><b>${esc(c.title)}</b><small>${CT(k.ar,k.en)} · ${ecaLevel(c.level)}</small>${c.meeting?`<small>🗓 ${esc(c.meeting)}</small>`:""}${staff?`<small>👥 ${n} ${CT("طالبًا","students")}${c.is_open?"":" · "+CT("الانضمام مغلق","joining closed")}</small>`:""}</a>`}).join("")||`<div class="empty"><strong>${staff?CT("لا توجد أندية بعد","No clubs yet"):CT("لم تنضمّ إلى نادٍ بعد","You have not joined a club yet")}</strong>${staff?"":CT("اطلب من معلمك رابط النادي أو رمزه.","Ask your teacher for the club link or code.")}</div>`}</div>\n        ${!staff?`<div class="eca-code"><label>${CT("لديك رمز نادٍ؟","Have a club code?")} <input id="ecCode" maxlength="6" placeholder="ABC123"></label><button class="btn btn-dawn btn-small" id="ecGo">${CT("انضمام","Join")}</button></div>`:""}\n      </div></section>`)
-const cr=document.getElementById("ecCreate")
-if(cr)cr.onclick=async()=>{const kind=document.getElementById("ecKind").value,title=document.getElementById("ecTitle").value.trim()||CT(ECA_KINDS[kind].ar,ECA_KINDS[kind].en)
-cr.disabled=true
-const r=await sb.from("eca_clubs").insert({title,kind,level:+document.getElementById("ecLevel").value,meeting:document.getElementById("ecMeet").value.trim()||null,school_id:state.profile.school_id||null,owner:state.session.user.id,subject:subj}).select("id").single()
-cr.disabled=false
-if(r.error){toast(CT("تعذّر: ","Failed: ")+r.error.message)
-return}location.hash="#/eca/"+r.data.id}
-const go=document.getElementById("ecGo")
-if(go)go.onclick=()=>{const v=document.getElementById("ecCode").value.trim()
-if(v)location.hash="#/eca-join?c="+encodeURIComponent(v)}}async function pageEcaJoin(params){const h=navH()
+const head=p=>`<section class="page-head"><div class="wrap">${hs?hs.crumb:""}<h1>${CT("الأنشطة اللاصفية","Extra-curricular clubs (ECA)")}${hs?` <span class="hub-sc">${esc(hs.label)}</span>`:""}</h1>${hs?"":hubTabsFor("eca",subj,mySubjs)}${p?`<p class="muted">${p}</p>`:""}</div></section>`
+if(!state.session){h(`${head(CT("أندية بعد الدوام في التلاوة والسيرة والشعر والخطابة والهوية.","After-school clubs in recitation, Seerah, poetry, speaking and identity."))}<section class="section" style="padding-top:20px"><div class="wrap"><div class="ec-tour">${Object.keys(ECA_KINDS).filter(k=>ECA_KIND_SUBJ[k]===subj).map(k=>`<article>${ecaImg(k)}<h2>${CT(ECA_KINDS[k].ar,ECA_KINDS[k].en)}</h2><p>${CT(ECA_ABOUT[k][0],ECA_ABOUT[k][1])}</p></article>`).join("")}</div><p class="ec-signin">${CT("سجّل الدخول لترى أندية مدرستك وتنضم إليها.","Sign in to see your school's clubs and join them.")} <a class="btn btn-primary btn-small" href="#/login">${CT("تسجيل الدخول","Sign in")}</a></p></div></section>`)
+return}try{await(isStaff()?ecaHubStaff(h,head,subj,hs,kind0):ecaHubFamily(h,head,subj,params,mySubjs))}catch(e){ecaFail(h)}}async function ecaHubStaff(h,head,subj,hs,kind0){const[r]=await Promise.all([sb.from("eca_clubs").select("*, eca_members(status)").order("created_at",{ascending:true}),ecaReady()])
+if(r.error)throw r.error
+const C=(r.data||[]).filter(c=>(c.subject||"islamic")===subj),today=ecaIso(new Date)
+C.forEach(c=>{const m=c.eca_members||[]
+c.nIn=m.filter(x=>x.status!=="wait").length
+c.nWait=m.length-c.nIn})
+const due=C.filter(c=>ecaNext(c)===today).sort((a,b)=>String(a.t_from||"").localeCompare(String(b.t_from||"")))
+const kinds=Object.keys(ECA_KINDS).filter(k=>C.some(c=>(ECA_KINDS[c.kind]?c.kind:"custom")===k))
+const row=c=>{const S=ecaSessions(c),op=S.filter(s=>(c.opened||[]).includes(s.key)).length,same=ecaName(c)===CT(ecaKind(c).ar,ecaKind(c).en),w=ecaWhen(c)
+return`<li><a href="#/eca/${c.id}"><span class="ec-lv" data-l="${c.level}" aria-hidden="true"><i></i><i></i><i></i></span><span class="ec-rt"><b>${same?ecaLevel(c.level):esc(c.title)}</b><small>${[same?"":ecaLevel(c.level),w||CT("بلا موعد بعد","No time set yet"),ecaGrades(c)].filter(Boolean).join(" · ")}</small></span>\n        <span class="ec-rn"><b>${c.cap?`<bdi>${c.nIn}/${c.cap}</bdi>`:c.nIn}</b><small>${CT("الأعضاء","Members")}${c.nWait?` · ${CT(`${c.nWait} ينتظر`,`${c.nWait} waiting`)}`:""}</small></span><span class="ec-rn"><b><bdi>${op}/${S.length}</bdi></b><small>${CT("جلسات مفتوحة","Sessions open")}</small></span>${c.is_open?"":`<em>${CT("التسجيل مغلق","Enrolment closed")}</em>`}</a></li>`}
+h(`${head(CT("أنشئ النادي بموعده ومقاعده، ثم تابع حضور طلابه وتقدّمهم.","Set up a club with its times and places, then follow attendance and progress."))}\n      <section class="section" style="padding-top:20px"><div class="wrap">\n        ${due.length?`<div class="ec-today"><h2>${CT("لقاءات اليوم","Meeting today")}</h2><ul>${due.map(c=>`<li><span><b>${esc(ecaName(c))}</b> <small>${ecaLevel(c.level)} · ${ecaWhen({...c,days:[]})}${c.place?" · "+esc(c.place):""}</small></span><a class="btn btn-primary btn-small" href="#/eca/${c.id}?tab=attendance">${CT("سجّل الحضور","Take attendance")}</a></li>`).join("")}</ul></div>`:""}\n        <details class="ec-new"${C.length&&!kind0?"":" open"}><summary class="btn btn-primary">${CT("نادٍ جديد","New club")}</summary>${ecaFormHtml(null,subj,kind0)}</details>\n        <div class="ec-kinds">${kinds.map(k=>`<article class="ec-k"><header>${ecaImg(k)}<div><h2>${CT(ECA_KINDS[k].ar,ECA_KINDS[k].en)}</h2><p>${CT(ECA_ABOUT[k][0],ECA_ABOUT[k][1])}</p></div></header><ul>${C.filter(c=>(ECA_KINDS[c.kind]?c.kind:"custom")===k).sort((a,b)=>a.level-b.level).map(row).join("")}</ul></article>`).join("")||`<p class="muted">${CT("لا أندية في هذه المادة بعد. ابدأ بأول نادٍ من النموذج أعلاه.","No clubs in this subject yet. Start your first one with the form above.")}</p>`}</div></div></section>`)
+const f=document.getElementById("ecForm")
+if(hs)f.elements.level.value=enrStageOf(hs.y)
+f.onsubmit=async ev=>{ev.preventDefault()
+const o=ecaFormRead(f)
+if(!o)return
+const kind=f.elements.kind.value,b=f.querySelector('[type="submit"]')
+b.disabled=true
+const r2=await sb.from("eca_clubs").insert({...o,title:o.title||CT(ECA_KINDS[kind].ar,ECA_KINDS[kind].en),kind,subject:subj,school_id:state.profile.school_id||null,owner:state.session.user.id}).select("id").single()
+b.disabled=false
+if(r2.error){toast(ecaErr(r2.error.message))
+return}location.hash="#/eca/"+r2.data.id}}async function ecaKids(){if(!isParent())return[{id:state.session.user.id,name:state.profile?state.profile.full_name_ar:""}]
+const{data}=await sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id",state.session.user.id)
+return(data||[]).map(k=>({id:k.student_id,name:k.profiles?k.profiles.full_name_ar:""}))}async function ecaHubFamily(h,head,subj,params,mySubjs){const kids=await ecaKids(),kid=kids.find(k=>k.id===params.get("kid"))||kids[0],par=isParent()
+const code=`<form class="ec-code" id="ecCodeF"><label for="ecCode">${CT("معك رمز نادٍ من المعلم؟","Have a club code from a teacher?")}</label><input id="ecCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123"><button class="btn btn-ghost btn-small" type="submit">${CT("افتح النادي","Open the club")}</button></form>`
+const wire=()=>{document.getElementById("ecCodeF").onsubmit=e=>{e.preventDefault()
+const v=document.getElementById("ecCode").value.trim()
+if(v)location.hash="#/eca-join?c="+encodeURIComponent(v)}}
+if(!kid){h(`${head("")}<section class="section" style="padding-top:20px"><div class="wrap"><div class="empty"><strong>${CT("لا أبناء مرتبطون بحسابك","No children linked to your account")}</strong>${CT("اربط حساب ابنك من «صفحتي»، ثم عد لترى أندية مدرسته.","Link your child from «My page», then come back to see the school's clubs.")}</div></div></section>`)
+return}const[pr,at,pg]=await Promise.all([sb.rpc("eca_programme"),sb.from("eca_attendance").select("club_id, day, present, state").eq("student_id",kid.id),sb.from("eca_progress").select("club_id, session_key").eq("student_id",kid.id)])
+if(pr.error)throw pr.error
+const all=pr.data||[],st=c=>((c.mine||[]).find(m=>m.s===kid.id)||{}).st,ok=c=>!mySubjs||mySubjs.includes(c.subject)
+const mine=all.filter(c=>st(c)),here=all.filter(c=>!st(c)&&(c.can||[]).includes(kid.id)&&c.subject===subj&&ok(c)),other=all.filter(c=>!st(c)&&(c.can||[]).includes(kid.id)&&c.subject!==subj&&ok(c)).length
+const A=at.data||[],went=A.filter(ecaAttended),mins=went.reduce((n,a)=>n+ecaMins(all.find(c=>c.id===a.club_id)),0),nxt=ECA_STEPS.find(x=>x>went.length),q=par&&kids.length>1?"?kid="+kid.id:""
+const card=c=>{const s=st(c),left=c.cap?c.cap-c.n:null,nx=ecaNext(c)
+const seat=s?"":!c.is_open?CT("التسجيل مغلق","Enrolment closed"):left==null?"":left>0?CT(left===1?"بقي مقعد واحد":left===2?"بقي مقعدان":`بقي ${left} ${left<=10?"مقاعد":"مقعدًا"}`,`${left} place${left===1?"":"s"} left`):CT("اكتمل العدد","Full")
+return`<article class="ec-card">${ecaImg(c.kind)}<div class="ec-cb"><h3>${esc(ecaName(c))}</h3><p>${esc(c.about||CT((ECA_ABOUT[c.kind]||ECA_ABOUT.custom)[0],(ECA_ABOUT[c.kind]||ECA_ABOUT.custom)[1]))}</p>${ecaFacts(c,[[CT("المستوى","Level"),ecaLevel(c.level)]])}\n        <div class="ec-ca">${s==="in"?`<a class="btn btn-primary btn-small" href="#/eca/${c.id}${q}">${CT("افتح النادي","Open the club")}</a>${nx?`<small>${CT("اللقاء القادم:","Next meeting:")} ${ecaNextLbl(nx)}</small>`:""}`:s==="wait"?`<button class="btn btn-ghost btn-small" data-leave="${c.id}">${CT("ألغِ الانتظار","Leave the waiting list")}</button><small>${CT("في قائمة الانتظار. نخبرك حين يخلو مقعد.","On the waiting list. We will tell you when a place opens.")}</small>`:c.is_open?`<button class="btn btn-primary btn-small" data-enrol="${c.id}">${left!=null&&left<=0?CT("انضم إلى الانتظار","Join the waiting list"):par?CT("سجّله في النادي","Enrol my child"):CT("انضم إلى النادي","Join the club")}</button><small>${seat}</small>`:`<small>${seat}</small>`}</div></div></article>`}
+h(`${head(par?CT("أندية مدرسة أبنائك: سجّلهم، وتابع حضورهم.","Your children's school clubs: enrol them and follow their attendance."):CT("اختر ناديًا تحبه، وتابع ساعاتك وإنجازك.","Pick a club you like and follow your hours and progress."))}\n      <section class="section" style="padding-top:20px"><div class="wrap">\n        ${par&&kids.length>1?`<div class="ec-kidtabs" role="tablist" aria-label="${CT("الأبناء","Children")}">${kids.map(k=>`<a role="tab" aria-selected="${k.id===kid.id}" class="${k.id===kid.id?"on":""}" href="#/eca?subject=${subj}&kid=${k.id}">${esc(k.name)}</a>`).join("")}</div>`:""}\n        ${mine.length||went.length?`<div class="ec-pass"><div><h2>${par?CT(`سجلّ ${esc(kid.name)}`,`${esc(kid.name)}'s record`):CT("سجلّ نشاطي","My activity record")}</h2><p>${nxt?CT(`يضيء القنديل التالي عند ${ecaNum(nxt,"","","لقاءات","لقاءً")}.`,`The next lantern lights at ${nxt} meetings.`):CT("أضاءت القناديل كلها.","All the lanterns are lit.")}</p></div>\n          <ol class="ec-lamps" aria-label="${CT("القناديل","Lanterns")}">${ECA_STEPS.map(x=>`<li class="${went.length>=x?"on":""}"><img src="art/icons-v17/qandeel.webp" alt="" width="40" height="40"><span>${x}</span></li>`).join("")}</ol>\n          <dl><div><dd>${went.length}</dd><dt>${CT("لقاءات حضرها","Meetings attended")}</dt></div>${mins?`<div><dd>${ecaHrs(mins)}</dd><dt>${CT("ساعات","Hours")}</dt></div>`:""}<div><dd>${(pg.data||[]).length}</dd><dt>${CT("جلسات أتمّها","Sessions finished")}</dt></div></dl>\n          <button class="btn btn-ghost btn-small" id="ecRec">${CT("اطبع السجل","Print the record")}</button></div>`:""}\n        ${mine.length?`<h2 class="ec-h">${par?CT("أنديته","Their clubs"):CT("أنديتي","My clubs")}</h2><div class="ec-cards">${mine.map(card).join("")}</div>`:""}\n        <h2 class="ec-h">${CT("برنامج المدرسة","School programme")}</h2>${here.length?`<div class="ec-cards">${here.map(card).join("")}</div>`:`<p class="muted">${other?CT("لا أندية جديدة في هذه المادة. اختر مادة أخرى من الأعلى.","No new clubs in this subject. Choose another subject above."):CT("لم تعرض المدرسة أندية جديدة بعد. إن أعطاك المعلم رمزًا فاكتبه هنا.","The school has not listed new clubs yet. If your teacher gave you a code, enter it here.")}</p>`}\n        ${code}</div></section>`)
+wire()
+const re=()=>pageEca(params)
+document.querySelectorAll("[data-enrol]").forEach(b=>b.onclick=async()=>{b.disabled=true
+const r=await sb.rpc("eca_enrol",{p_club:b.dataset.enrol,p_student:kid.id})
+if(r.error){b.disabled=false
+toast(ecaErr(r.error.message))
+return}toast(r.data&&r.data.status==="wait"?CT("سُجّل الاسم في قائمة الانتظار","Added to the waiting list"):CT("تم التسجيل في النادي","Enrolled in the club"))
+re()})
+document.querySelectorAll("[data-leave]").forEach(b=>b.onclick=async()=>{b.disabled=true
+const r=await sb.rpc("eca_leave",{p_club:b.dataset.leave,p_student:kid.id})
+if(r.error){b.disabled=false
+toast(ecaErr(r.error.message))
+return}re()})
+const rec=document.getElementById("ecRec")
+if(rec)rec.onclick=()=>{const rows=mine.filter(c=>st(c)==="in").map(c=>{const a=A.filter(x=>x.club_id===c.id),w=a.filter(ecaAttended).length
+return[ecaName(c),ecaLevel(c.level),c.teacher||"",w,ecaMins(c)?ecaHrs(w*ecaMins(c)):"—",(pg.data||[]).filter(x=>x.club_id===c.id).length]})
+ecaPrint(`<div class="r"><img class="lg" src="art/brand/hiraa-lockup-light.svg" alt=""><h1>${CT("سجل الأنشطة اللاصفية","Extra-curricular record")}</h1><h2>${esc(kid.name)}</h2><table><thead><tr>${[CT("النادي","Club"),CT("المستوى","Level"),CT("المشرف","Supervisor"),CT("اللقاءات","Meetings"),CT("الساعات","Hours"),CT("الجلسات المنجزة","Sessions done")].map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><p>${CT("المجموع:","Total:")} ${ecaMeets(went.length)}${mins?` · ${CT("الساعات","Hours")}: ${ecaHrs(mins)}`:""}</p><div class="sg"><div>${CT("توقيع المشرف","Supervisor's signature")}</div><div>${(new Date).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"long",year:"numeric",numberingSystem:"latn"})}</div></div></div>`,false)}}async function pageEcaJoin(params){const h=navH()
 setNav("eca")
 loading()
-const code=(params.get("c")||"").toUpperCase()
-const{data:pv}=await sb.rpc("eca_preview",{p_code:code})
-if(!pv){h(`<div class="wrap loading">${CT("رمز النادي غير صحيح.","This club code is not valid.")}</div>`)
-return}const k=ECA_KINDS[pv.kind]||ECA_KINDS.custom
-let action=""
-if(!state.session)action=`<p>${CT("سجّل الدخول بحساب الطالب أو ولي الأمر، ثم افتح الرابط مرة أخرى.","Sign in with a student or parent account, then open this link again.")}</p><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول","Sign in")}</a>`
-else if(isStudent())action=`<button class="btn btn-primary" id="ejGo">✅ ${CT("انضمّ إلى النادي","Join the club")}</button>`
-else if(isParent()){const{data:kids}=await sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id",state.session.user.id)
-action=(kids||[]).length?`<label>${CT("اختر الابن أو الابنة:","Choose your child:")} <select id="ejKid">${kids.map(x=>`<option value="${x.student_id}">${esc(x.profiles?x.profiles.full_name_ar:"")}</option>`).join("")}</select></label> <button class="btn btn-primary" id="ejGo">✅ ${CT("سجّله في النادي","Enrol in the club")}</button>`:`<p class="muted">${CT("لا يوجد أبناء مرتبطون بحسابك. اربط حساب ابنك أولًا من «صفحتي».","No children are linked to your account. Link your child first from «My page».")}</p>`}else action=`<p class="muted">${CT("هذا الرابط للطلاب وأولياء الأمور. يدير المعلم النادي من «الأنشطة اللاصفية».","This link is for students and parents. Teachers manage the club from the ECA page.")}</p>`
-h(`<section class="section"><div class="wrap"><div class="eca-join" style="--c:${k.color}"><span class="eca-ic big">${compIc(k.icon)}</span><h1>${esc(pv.title)}</h1>\n      <p>${CT(k.ar,k.en)} · ${ecaLevel(pv.level)}${pv.meeting?" · 🗓 "+esc(pv.meeting):""}</p><p class="muted">${esc(pv.teacher||"")}${pv.school?" · "+esc(pv.school):""}</p>\n      ${pv.is_open?action:`<p class="muted">${CT("الانضمام إلى هذا النادي مغلق حاليًا.","Joining this club is closed for now.")}</p>`}</div></div></section>`)
+const code=(params.get("c")||"").toUpperCase(),{data:pv}=await sb.rpc("eca_preview",{p_code:code})
+if(!pv){h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>${CT("لم نجد ناديًا بهذا الرمز","No club has this code")}</strong>${CT("راجع الأحرف مع معلمك، فقد يكون الرمز قد تغيّر.","Check the letters with your teacher; the code may have changed.")}</div></div>`)
+return}let act=""
+if(!state.session)act=`<p>${CT("سجّل الدخول بحساب الطالب أو ولي الأمر، ثم افتح الرابط مرة أخرى.","Sign in with a student or parent account, then open this link again.")}</p><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول","Sign in")}</a>`
+else if(isStaff())act=`<p class="muted">${CT("هذا الرابط للطلاب وأولياء الأمور. تدير النادي من «الأنشطة اللاصفية».","This link is for students and parents. Manage the club from the ECA page.")}</p>`
+else if(!pv.is_open)act=`<p class="muted">${CT("التسجيل في هذا النادي مغلق الآن.","Enrolment in this club is closed for now.")}</p>`
+else{const kids=await ecaKids()
+const go=pv.full?CT("انضم إلى قائمة الانتظار","Join the waiting list"):isParent()?CT("سجّله في النادي","Enrol my child"):CT("انضم إلى النادي","Join the club")
+act=kids.length?`${pv.full?`<p>${CT("اكتمل العدد. نخبرك حين يخلو مقعد.","The club is full. We will tell you when a place opens.")}</p>`:""}${isParent()?`<label>${CT("الابن أو الابنة","Child")} <select id="ejKid">${kids.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></label>`:""}<button class="btn btn-primary" id="ejGo">${go}</button>`:`<p class="muted">${CT("لا أبناء مرتبطون بحسابك. اربط حساب ابنك من «صفحتي» أولًا.","No children are linked to your account. Link your child from «My page» first.")}</p>`}const ab=ECA_ABOUT[pv.kind]||ECA_ABOUT.custom
+h(`<section class="section"><div class="wrap"><div class="ec-join">${ecaImg(pv.kind)}<div><p class="ec-sup">${esc(pv.school||CT("الأنشطة اللاصفية","Extra-curricular clubs"))}</p><h1>${esc(ecaName(pv))}</h1><p>${esc(pv.about||CT(ab[0],ab[1]))}</p>${ecaFacts(pv,[[CT("المستوى","Level"),ecaLevel(pv.level)]])}<div class="ec-ja">${act}</div></div></div></div></section>`)
 const b=document.getElementById("ejGo")
 if(b)b.onclick=async()=>{b.disabled=true
-const kid=document.getElementById("ejKid")
-const r=await sb.rpc("eca_join",{p_code:code,p_student:kid?kid.value:null})
+const kid=document.getElementById("ejKid"),r=await sb.rpc("eca_join",{p_code:code,p_student:kid?kid.value:null})
 b.disabled=false
-if(r.error){toast(/closed/.test(r.error.message)?CT("الانضمام مغلق","Joining is closed"):CT("تعذّر الانضمام: ","Could not join: ")+r.error.message)
-return}toast(CT("انضممت. أهلًا بك في الفصل","Joined. Welcome to the class"))
-location.hash="#/eca/"+r.data.id}}async function pageEcaClub(id,params){const h=navH()
-try{await ecaReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل الأنشطة","Could not load the activities")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
-return}setNav("eca")
+if(r.error){toast(ecaErr(r.error.message))
+return}if(r.data.status==="wait"){toast(CT("سُجّل الاسم في قائمة الانتظار","Added to the waiting list"))
+location.hash="#/eca"+(kid?"?kid="+kid.value:"")
+return}toast(CT("تم التسجيل. أهلًا بك في النادي","Enrolled. Welcome to the club"))
+location.hash="#/eca/"+r.data.id+(kid?"?kid="+kid.value:"")}}var ecaPostsHtml=(P,manage)=>P.length?`<ul class="ec-posts">${P.map(p=>`<li><time>${ecaDay(ecaIso(new Date(p.created_at)))}</time><p>${esc(p.body)}</p>${manage?`<button class="btn btn-ghost btn-small" data-pdel="${p.id}">${CT("احذف","Delete")}</button>`:""}</li>`).join("")}</ul>`:""
+async function pageEcaClub(id,params){const h=navH()
+setNav("eca")
 loading()
-const{data:c}=await sb.from("eca_clubs").select("*").eq("id",id).maybeSingle()
-if(!c){h(`<div class="wrap loading">${CT("لم يُعثر على النادي، أو لست عضوًا فيه.","Club not found, or you are not a member.")}</div>`)
-return}hubPaint(c.subject||"islamic")
-const ecaUp=HUB_SC.eca&&HUB_SC.eca.subj===(c.subject||"islamic")?HUB_SC.eca.href:"#/eca?subject="+(c.subject||"islamic")
-const manage=isStaff()&&(c.owner===state.session.user.id||isSchoolAdmin()||isSuper())
-const k=ECA_KINDS[c.kind]||ECA_KINDS.custom,S=ecaSessions(c),tab=params.get("tab")||"sessions"
-const opened=new Set(c.opened||[])
-let body=""
-if(manage){const[{data:roster},{data:prog},{data:att}]=await Promise.all([sb.rpc("eca_roster",{p_club:c.id}),sb.from("eca_progress").select("student_id, session_key, score").eq("club_id",c.id),sb.from("eca_attendance").select("day, student_id, present").eq("club_id",c.id)])
-const R=roster||[],P=prog||[],A=att||[],days=[...new Set(A.map(x=>x.day))].sort()
-const done=sid=>P.filter(x=>x.student_id===sid).length
-const pct=sid=>days.length?Math.round(A.filter(x=>x.student_id===sid&&x.present).length/days.length*100):null
-const today=(new Date).toISOString().slice(0,10),day=params.get("day")||today
-if(tab==="sessions")body=`<p class="muted">${CT("افتح الجلسة للطلاب عندما تبدؤها في النادي. الجلسات المغلقة لا يراها الطلاب.","Open a session for students when you start it in the club. Closed sessions are hidden from students.")}</p>\n        <div class="eca-sess">${S.map((s,i)=>`<div class="eca-s ${opened.has(s.key)?"on":""}"><span class="eca-n">${i+1}</span><div><b>${esc(s.title)}</b><small>${esc(s.goal)}</small></div>\n          <span class="muted">✅ ${P.filter(x=>x.session_key===s.key).length}/${R.length}</span>\n          <a class="btn btn-ghost btn-small" href="#/eca-session/${c.id}/${s.key}">👁 ${CT("عرض","View")}</a>\n          <button class="btn btn-small ${opened.has(s.key)?"btn-ghost":"btn-primary"}" data-open="${s.key}">${opened.has(s.key)?CT("إغلاق","Close"):CT("فتح للطلاب","Open for students")}</button></div>`).join("")}</div>\n        <details class="eca-add"><summary class="btn btn-ghost btn-small">+ ${CT("إضافة جلسة خاصة","Add your own session")}</summary><div class="eca-form">\n          <label>${CT("العنوان","Title")}<input id="csT"></label><label>${CT("الهدف","Goal")}<input id="csG"></label>\n          <label class="wide">${CT("أتعلّم (كل نقطة في سطر)","Learning points (one per line)")}<textarea id="csP" rows="4"></textarea></label>\n          <label class="wide">${CT("النشاط","Activity")}<textarea id="csA" rows="2"></textarea></label><button class="btn btn-primary btn-small" id="csAdd">${CT("إضافة","Add")}</button></div></details>`
-if(tab==="members")body=`<div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الطالب","Student")}</th><th>${CT("الصف","Grade")}</th><th>${CT("الجلسات المنجزة","Sessions done")}</th><th>${CT("الحضور","Attendance")}</th><th></th></tr></thead><tbody>\n        ${R.map(m=>`<tr><td><b>${esc(m.full_name)}</b></td><td>${m.year_group||"—"}</td><td>${done(m.student_id)} / ${S.length}</td><td>${pct(m.student_id)==null?"—":pct(m.student_id)+"%"}</td><td><button class="btn btn-ghost btn-small" data-rm="${m.student_id}">${CT("إزالة","Remove")}</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">${CT("لا أعضاء بعد. شارك رابط النادي من تبويب «المشاركة».","No members yet. Share the club link from the Share tab.")}</td></tr>`}</tbody></table></div>`
-if(tab==="attendance")body=`<div class="eca-att-head"><label>${CT("التاريخ","Date")} <input type="date" id="atDay" value="${day}"></label><button class="btn btn-ghost btn-small" id="atAll">${CT("الكل حاضر","All present")}</button></div>\n        <div class="eca-att">${R.map(m=>{const rec=A.find(x=>x.day===day&&x.student_id===m.student_id)
-return`<label class="eca-chk"><input type="checkbox" data-st="${m.student_id}" ${!rec||rec.present?"checked":""}> ${esc(m.full_name)}</label>`}).join("")||`<p class="muted">${CT("لا أعضاء بعد.","No members yet.")}</p>`}</div>\n        ${R.length?`<button class="btn btn-primary" id="atSave">💾 ${CT("حفظ الحضور","Save attendance")}</button>`:""}<p class="muted">${CT("عدد الجلسات المسجّلة:","Sessions recorded:")} ${days.length}</p>`
-if(tab==="share")body=`<div class="eca-share"><div><p>${CT("شارك هذا الرابط مع الطلاب وأولياء الأمور. يدخل الطالب بحسابه فينضمّ، أو يسجّل ولي الأمر ابنه.","Share this link with students and parents. A student signs in to join, or a parent enrols their child.")}</p>\n          <div class="eca-link"><input readonly value="${esc(ecaJoinUrl(c))}" id="shUrl"><button class="btn btn-primary btn-small" id="shCopy">📋 ${CT("نسخ","Copy")}</button></div>\n          <p>${CT("أو رمز النادي:","Or the club code:")} <b class="eca-codebig">${esc(c.join_code)}</b></p>\n          <p><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(CT("انضمّ إلى ","Join ")+c.title+": "+ecaJoinUrl(c))}">🟢 ${CT("مشاركة عبر واتساب","Share on WhatsApp")}</a>\n            <button class="btn btn-ghost btn-small" id="shOpen">${c.is_open?"🔒 "+CT("إغلاق الانضمام","Close joining"):"🔓 "+CT("فتح الانضمام","Open joining")}</button>\n            <button class="btn btn-ghost btn-small" id="shNew">🔁 ${CT("رمز جديد","New code")}</button></p></div><div id="shQr" class="pg-qr"></div></div>`
-if(tab==="report")body=`<div class="eca-report"><h3>${esc(c.title)} — ${CT("تقرير النادي","Club report")}</h3>\n        <p>${CT(k.ar,k.en)} · ${ecaLevel(c.level)}${c.meeting?" · "+esc(c.meeting):""} · ${CT("الأعضاء","Members")}: ${R.length} · ${CT("الجلسات المسجّلة","Sessions held")}: ${days.length} · ${CT("الجلسات المفتوحة","Sessions opened")}: ${opened.size}/${S.length}</p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الطالب","Student")}</th><th>${CT("الحضور","Attendance")}</th><th>${CT("الجلسات المنجزة","Sessions done")}</th><th>${CT("متوسط الاختبار","Quiz average")}</th></tr></thead><tbody>\n        ${R.map(m=>{const mine=P.filter(x=>x.student_id===m.student_id&&x.score!=null),avg=mine.length?(mine.reduce((a,b)=>a+b.score,0)/mine.length).toFixed(1):"—"
-return`<tr><td>${esc(m.full_name)}</td><td>${pct(m.student_id)==null?"—":pct(m.student_id)+"%"}</td><td>${done(m.student_id)} / ${S.length}</td><td>${avg}${avg!=="—"?" / 3":""}</td></tr>`}).join("")}</tbody></table></div>\n        <button class="btn btn-dawn btn-small" onclick="window.print()">🖨️ ${CT("طباعة التقرير","Print report")}</button></div>`
-h(`<section class="page-head eca-head" style="--c:${k.color}"><div class="wrap"><div class="crumbs"><a href="${ecaUp}">${CT("الأنشطة اللاصفية","ECA clubs")}</a></div>\n          <h1>${esc(c.title)}</h1><p class="muted">${CT(k.ar,k.en)} · ${ecaLevel(c.level)}${c.meeting?" · 🗓 "+esc(c.meeting):""} · ${CT("رمز النادي","Club code")}: <b>${esc(c.join_code)}</b></p>\n          <div class="tabs">${[["sessions","📚 "+CT("الجلسات","Sessions")],["members","👥 "+CT("الأعضاء","Members")],["attendance","✅ "+CT("الحضور","Attendance")],["share","🔗 "+CT("المشاركة","Share")],["report","📊 "+CT("التقرير","Report")]].map(([t,l])=>`<a class="tab ${t===tab?"active":""}" href="#/eca/${c.id}?tab=${t}">${l}</a>`).join("")}\n          <button class="btn btn-ghost btn-small" id="ecDel" style="margin-inline-start:auto">🗑 ${CT("حذف النادي","Delete club")}</button></div></div></section>\n        <section class="section" style="padding-top:20px"><div class="wrap">${body}</div></section>`)
-const re=()=>pageEcaClub(id,params)
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{const s=b.dataset.open
-const arr=opened.has(s)?[...opened].filter(x=>x!==s):[...opened,s]
-const r=await sb.from("eca_clubs").update({opened:arr}).eq("id",c.id)
-if(r.error){toast(r.error.message)
-return}re()})
-const ca=document.getElementById("csAdd")
-if(ca)ca.onclick=async()=>{const t=document.getElementById("csT").value.trim()
-if(!t){toast(CT("اكتب عنوان الجلسة","Write a session title"))
-return}const custom=(c.custom||[]).concat([{key:"c"+Date.now().toString(36),title:t,goal:document.getElementById("csG").value.trim(),points:document.getElementById("csP").value.split("\n").map(x=>x.trim()).filter(Boolean),activity:document.getElementById("csA").value.trim(),lv:c.level}])
-const r=await sb.from("eca_clubs").update({custom}).eq("id",c.id)
-if(r.error){toast(r.error.message)
-return}re()}
-document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm(CT("إزالة الطالب من النادي؟","Remove this student from the club?")))return
-await sb.from("eca_members").delete().eq("club_id",c.id).eq("student_id",b.dataset.rm)
-re()})
-const ad=document.getElementById("atDay")
-if(ad)ad.onchange=()=>{location.hash=`#/eca/${c.id}?tab=attendance&day=${ad.value}`}
-const aa=document.getElementById("atAll")
-if(aa)aa.onclick=()=>document.querySelectorAll("[data-st]").forEach(x=>{x.checked=true})
-const as=document.getElementById("atSave")
-if(as)as.onclick=async()=>{const rows=[...document.querySelectorAll("[data-st]")].map(x=>({club_id:c.id,day:document.getElementById("atDay").value,student_id:x.dataset.st,present:x.checked}))
-const r=await sb.from("eca_attendance").upsert(rows,{onConflict:"club_id,day,student_id"})
-if(r.error){toast(r.error.message)
-return}toast(CT("حُفظ الحضور","Attendance saved"))
-re()}
-const cp=document.getElementById("shCopy")
-if(cp)cp.onclick=()=>{navigator.clipboard.writeText(ecaJoinUrl(c)).then(()=>toast(CT("نُسخ الرابط","Link copied")))}
-const so=document.getElementById("shOpen")
-if(so)so.onclick=async()=>{await sb.from("eca_clubs").update({is_open:!c.is_open}).eq("id",c.id)
-re()}
-const sn=document.getElementById("shNew")
-if(sn)sn.onclick=async()=>{if(!confirm(CT("سيتوقّف الرابط القديم عن العمل. متابعة؟","The old link will stop working. Continue?")))return
-await sb.from("eca_clubs").update({join_code:Math.random().toString(36).slice(2,8).toUpperCase()}).eq("id",c.id)
-re()}
-const qr=document.getElementById("shQr")
-if(qr)loadQr().then(Q=>new Q(qr,{text:ecaJoinUrl(c),width:180,height:180,correctLevel:Q.CorrectLevel.M})).catch(()=>{})
-const dl=document.getElementById("ecDel")
-if(dl)dl.onclick=async()=>{if(!confirm(CT("حذف النادي وكل بياناته نهائيًا؟","Delete the club and all its data permanently?")))return
-await sb.from("eca_clubs").delete().eq("id",c.id)
-location.hash="#/eca"}
-return}let sid=state.session.user.id
-if(isParent()){const{data:m}=await sb.from("eca_members").select("student_id").eq("club_id",c.id).limit(1)
-sid=m&&m[0]?m[0].student_id:sid}const{data:prog}=await sb.from("eca_progress").select("session_key, score").eq("club_id",c.id).eq("student_id",sid)
-const doneSet=new Set((prog||[]).map(x=>x.session_key)),vis=S.filter(s=>opened.has(s.key))
-const allDone=S.length&&S.every(s=>doneSet.has(s.key))
-h(`<section class="page-head eca-head" style="--c:${k.color}"><div class="wrap"><div class="crumbs"><a href="${ecaUp}">${CT("الأنشطة اللاصفية","ECA clubs")}</a></div>\n        <h1>${esc(c.title)}</h1><p class="muted">${CT(k.ar,k.en)} · ${ecaLevel(c.level)}${c.meeting?" · 🗓 "+esc(c.meeting):""}</p>\n        <div class="syl-prog"><i style="--p:${S.length?Math.round(doneSet.size/S.length*100):0}%"></i><span>${CT(`أنجزت ${doneSet.size} من ${S.length} جلسات`,`${doneSet.size} of ${S.length} sessions done`)}</span></div></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">\n        ${allDone?`<div class="eca-cert-cta">🏅 ${CT("أتممت كل جلسات النادي!","You completed every session!")} <button class="btn btn-dawn btn-small" id="ecCert">${CT("اطبع شهادتي","Print my certificate")}</button></div>`:""}\n        <div class="eca-sess">${vis.map((s,i)=>`<a class="eca-s ${doneSet.has(s.key)?"done":""}" href="#/eca-session/${c.id}/${s.key}"><span class="eca-n">${doneSet.has(s.key)?"✓":i+1}</span><div><b>${esc(s.title)}</b><small>${esc(s.goal)}</small></div><span>${doneSet.has(s.key)?"🏅":"▶"}</span></a>`).join("")||`<div class="empty"><strong>${CT("لم يفتح المعلم أي جلسة بعد","Your teacher has not opened a session yet")}</strong>${CT("ستظهر الجلسات هنا عندما يبدؤها المعلم.","Sessions appear here when your teacher starts them.")}</div>`}</div></div></section>`)
+try{await ecaReady()}catch(e){ecaFail(h)
+return}const{data:c}=await sb.from("eca_clubs").select("*").eq("id",id).maybeSingle()
+if(!c){h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>${CT("هذا النادي غير متاح لك","This club is not available to you")}</strong>${CT("قد يكون اسمك في قائمة الانتظار، أو حُذف النادي.","You may be on the waiting list, or the club was deleted.")}<p class="nf-go"><a class="btn btn-primary btn-small" href="#/eca">${CT("كل الأندية","All clubs")}</a></p></div></div>`)
+return}const subj=c.subject||"islamic"
+hubPaint(subj)
+const up=HUB_SC.eca&&HUB_SC.eca.subj===subj?HUB_SC.eca.href:"#/eca?subject="+subj,manage=isStaff()&&(c.owner===state.session.user.id||isSchoolAdmin()||isSuper())
+const S=ecaSessions(c),opened=new Set(c.opened||[]),k=ecaKind(c),nx=ecaNext(c)
+const head=tabs=>`<section class="page-head eca-head"><div class="wrap"><div class="crumbs"><a href="${up}">${CT("الأنشطة اللاصفية","ECA clubs")}</a></div><h1>${esc(ecaName(c))}</h1><p class="muted">${[ecaName(c)===CT(k.ar,k.en)?"":CT(k.ar,k.en),ecaLevel(c.level),ecaWhen(c),esc(c.place||""),ecaGrades(c)].filter(Boolean).join(" · ")}</p>${tabs||""}</div></section>`
+if(manage){try{await ecaClubStaff(h,head,c,S,opened,params,up)}catch(e){ecaFail(h)}return}const kids=await ecaKids(),kid=kids.find(x=>x.id===params.get("kid")),par=isParent()
+let sid=kid?kid.id:state.session.user.id
+if(par&&!kid){const{data:m}=await sb.from("eca_members").select("student_id").eq("club_id",c.id).limit(1)
+if(m&&m[0])sid=m[0].student_id}const[{data:prog},{data:att},{data:posts}]=await Promise.all([sb.from("eca_progress").select("session_key, score").eq("club_id",c.id).eq("student_id",sid),sb.from("eca_attendance").select("day, present, state").eq("club_id",c.id).eq("student_id",sid),sb.from("eca_posts").select("*").eq("club_id",c.id).order("created_at",{ascending:false}).limit(5)])
+const done=new Set((prog||[]).map(x=>x.session_key)),vis=S.filter(s=>opened.has(s.key)),nDone=S.filter(s=>done.has(s.key)).length,A=att||[],went=A.filter(ecaAttended).length,all=S.length>0&&nDone===S.length,cur=vis.find(s=>!done.has(s.key)),who=(kids.find(x=>x.id===sid)||{}).name||""
+h(`${head()}<section class="section" style="padding-top:20px"><div class="wrap ec-club"><div>\n        ${all?`<div class="ec-done"><b>${CT("اكتملت جلسات النادي كلها","Every club session is complete")}</b><button class="btn btn-primary btn-small" id="ecCert">${CT("اطبع الشهادة","Print the certificate")}</button></div>`:""}\n        <h2 class="ec-h">${CT("جلسات النادي","Club sessions")}</h2>\n        ${vis.length?`<ol class="ec-path">${vis.map(s=>{const d=done.has(s.key),on=s===cur&&!par,inner=`<b>${esc(s.title)}</b><small>${esc(s.goal)}</small><em>${d?CT("أُنجزت","Done"):on?CT("ابدأ هنا","Start here"):""}</em>`
+return`<li class="${d?"done":on?"now":""}"><a href="#/eca-session/${c.id}/${s.key}">${inner}</a></li>`}).join("")}</ol>`:`<p class="muted">${CT("لم تبدأ الجلسات بعد. تظهر هنا حين يفتحها المشرف في اللقاء.","Sessions have not started. They appear here when your supervisor opens them.")}</p>`}</div>\n      <aside>${ecaImg(c.kind)}${c.about?`<p>${esc(c.about)}</p>`:""}\n        ${nx?`<p class="ec-nx"><span>${CT("اللقاء القادم","Next meeting")}</span><b>${ecaNextLbl(nx)}</b><small>${ecaWhen({...c,days:[]})}</small></p>`:""}\n        <div class="ec-meter"><p>${CT(`أُنجز ${nDone} من ${S.length} جلسات`,`${nDone} of ${S.length} sessions done`)}</p><i style="--p:${S.length?Math.round(nDone/S.length*100):0}%"></i>${A.length?`<p>${CT(`الحضور: ${went} من ${A.length}`,`Attendance: ${went} of ${A.length}`)}</p>`:""}</div>\n        ${(posts||[]).length?`<h3>${CT("من المشرف","From the supervisor")}</h3>${ecaPostsHtml(posts,false)}`:""}\n        <button class="ec-leave" id="ecLeave">${par?CT("إلغاء تسجيله في النادي","Withdraw from the club"):CT("مغادرة النادي","Leave the club")}</button></aside></div></section>`)
 const ce=document.getElementById("ecCert")
-if(ce)ce.onclick=()=>ecaCertificate(c,k)}function ecaCertificate(c,k){const name=state.profile?state.profile.full_name_ar:""
-const w=document.createElement("iframe")
+if(ce)ce.onclick=()=>ecaCertificate(c,[{name:who,n:went}])
+document.getElementById("ecLeave").onclick=async()=>{if(!confirm(CT("سيذهب المقعد إلى طالب آخر إن كان هناك من ينتظر. هل نتابع؟","The place goes to the next student waiting. Continue?")))return
+const r=await sb.rpc("eca_leave",{p_club:c.id,p_student:sid})
+if(r.error){toast(ecaErr(r.error.message))
+return}location.hash=up}}async function ecaClubStaff(h,head,c,S,opened,params,up){const[ro,pr,at,po]=await Promise.all([sb.rpc("eca_roster",{p_club:c.id}),sb.from("eca_progress").select("student_id, session_key, score, reflect").eq("club_id",c.id),sb.from("eca_attendance").select("day, student_id, present, state").eq("club_id",c.id),sb.from("eca_posts").select("*").eq("club_id",c.id).order("created_at",{ascending:false})])
+if(ro.error)throw ro.error
+const all=ro.data||[],R=all.filter(m=>m.status!=="wait"),W=all.filter(m=>m.status==="wait").sort((a,b)=>String(a.joined_at).localeCompare(String(b.joined_at))),P=pr.data||[],A=at.data||[],days=[...new Set(A.map(x=>x.day))].sort()
+const TABS=[["sessions",CT("الجلسات","Sessions")],["members",CT("الأعضاء","Members")],["attendance",CT("الحضور","Attendance")],["posts",CT("الإعلانات","Announcements")],["share",CT("التسجيل","Enrolment")],["report",CT("التقرير","Report")],["settings",CT("الإعدادات","Settings")]],tab=TABS.some(x=>x[0]===params.get("tab"))?params.get("tab"):"sessions"
+const of=sid=>A.filter(x=>x.student_id===sid),done=sid=>{const k=new Set(P.filter(x=>x.student_id===sid).map(x=>x.session_key))
+return S.filter(s=>k.has(s.key)).length},went=sid=>of(sid).filter(ecaAttended).length,pc=v=>v==null?"—":v+"%"
+const today=ecaIso(new Date),last=days[days.length-1],day=/^\d{4}-\d\d-\d\d$/.test(params.get("day")||"")?params.get("day"):today,none=`<div class="empty"><strong>${CT("لا أعضاء بعد","No members yet")}</strong>${CT("أضف من طلاب فصولك، أو شارك رابط التسجيل.","Add students from your classes, or share the enrolment link.")}<p class="nf-go"><a class="btn btn-primary btn-small" href="#/eca/${c.id}?tab=members&add=1">${CT("أضف طلابًا","Add students")}</a> <a class="btn btn-ghost btn-small" href="#/eca/${c.id}?tab=share">${CT("رابط التسجيل","Enrolment link")}</a></p></div>`
+let body="",cand=null
+if(tab==="sessions"){const next=S.find(s=>!opened.has(s.key))
+body=`<p class="muted">${CT("اعرض الجلسة في اللقاء، ثم افتحها ليعود إليها الطلاب ويختبروا أنفسهم.","Teach the session in the meeting, then open it so students can return and check themselves.")}</p>\n        <ol class="ec-path staff">${S.map(s=>{const o=opened.has(s.key),n=P.filter(x=>x.session_key===s.key).length
+return`<li class="${o?"done":s===next?"now":""}"><div><b>${esc(s.title)}</b><small>${esc(s.goal)}</small><em>${o?CT("مفتوحة للطلاب","Open to students"):s===next?CT("الجلسة التالية","Next session"):""}${o&&R.length?` · ${CT(`أنجزها ${n} من ${R.length}`,`${n} of ${R.length} finished`)}`:""}</em></div>\n          <span><a class="btn btn-ghost btn-small" href="#/eca-session/${c.id}/${s.key}">${CT("اعرض الجلسة","View")}</a><button class="btn btn-small ${o?"btn-ghost":"btn-primary"}" data-open="${esc(s.key)}">${o?CT("أغلقها","Close"):CT("افتحها للطلاب","Open to students")}</button>${s.custom?`<button class="btn btn-ghost btn-small" data-cdel="${esc(s.key)}">${CT("احذفها","Delete")}</button>`:""}</span></li>`}).join("")}</ol>\n        <details class="ec-new"><summary class="btn btn-ghost btn-small">${CT("أضف جلسة من عندك","Add your own session")}</summary><form class="ec-form" id="csF"><label>${CT("العنوان","Title")}<input name="t" maxlength="120" required></label><label>${CT("الهدف","Goal")}<input name="g" maxlength="200"></label>\n          <label class="wide">${CT("ما يتعلمه الطالب (كل نقطة في سطر)","Learning points (one per line)")}<textarea name="p" rows="4"></textarea></label><label class="wide">${CT("النشاط","Activity")}<textarea name="a" rows="2"></textarea></label><button class="btn btn-primary btn-small" type="submit">${CT("أضف الجلسة","Add the session")}</button></form></details>`}if(tab==="members"){if(params.get("add")==="1"){const r=await sb.rpc("eca_candidates",{p_club:c.id})
+cand=r.data||[]}const free=c.cap?c.cap-R.length:null
+body=cand?`<form class="ec-add" id="ecAdd"><h2 class="ec-h">${CT("أضف من طلاب فصولك","Add students from your classes")}</h2>${cand.length?`<p class="muted">${CT("من يزيد على المقاعد يدخل قائمة الانتظار.","Students beyond the number of places join the waiting list.")}</p><input type="search" id="ecQ" aria-label="${CT("ابحث بالاسم أو الفصل","Search by name or class")}" placeholder="${CT("ابحث بالاسم أو الفصل","Search by name or class")}"><div class="ec-pick">${cand.map(s=>`<label data-s="${esc(s.full_name+" "+(s.classes||""))}"><input type="checkbox" value="${s.student_id}"><span>${esc(s.full_name)}<small>${esc(s.classes||"")}</small></span></label>`).join("")}</div><button class="btn btn-primary" type="submit" disabled>${CT("أضف المختارين","Add selected")}</button>`:`<p class="muted">${CT("لا طلاب في فصولك يناسبون صفوف النادي، أو هم مسجّلون فيه.","No students in your classes match this club's grades, or they are already members.")}</p>`} <a class="btn btn-ghost" href="#/eca/${c.id}?tab=members">${CT("رجوع","Back")}</a></form>`:!all.length?none:`<div class="ec-bar"><p>${ecaMembersN(R.length)}${free!=null?` · ${free>0?CT(`المقاعد الخالية: ${free}`,`${free} free`):CT("اكتمل العدد","Full")}`:""}</p><a class="btn btn-primary btn-small" href="#/eca/${c.id}?tab=members&add=1">${CT("أضف طلابًا","Add students")}</a></div>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الطالب","Student")}</th><th>${CT("الصف","Grade")}</th><th>${CT("الجلسات المنجزة","Sessions done")}</th><th>${CT("الحضور","Attendance")}</th><th></th></tr></thead><tbody>${R.map(m=>`<tr><td><b>${esc(m.full_name)}</b></td><td>${m.year_group||"—"}</td><td><bdi>${done(m.student_id)}/${S.length}</bdi></td><td>${pc(ecaPct(of(m.student_id)))}</td><td><button class="btn btn-ghost btn-small" data-rm="${m.student_id}">${CT("أزله","Remove")}</button></td></tr>`).join("")}</tbody></table></div>\n        ${W.length?`<h2 class="ec-h">${CT("قائمة الانتظار","Waiting list")}</h2><p class="muted">${CT("يدخل الأول تلقائيًّا حين يخلو مقعد، أو حين تزيد المقاعد من الإعدادات.","The first student moves in when a place opens or when you add places in Settings.")}</p><ol class="ec-wait">${W.map(m=>`<li><b>${esc(m.full_name)}</b> <small>${m.year_group?CT(`الصف ${m.year_group}`,`Grade ${m.year_group}`):""}</small><button class="btn btn-ghost btn-small" data-rm="${m.student_id}">${CT("أزله","Remove")}</button></li>`).join("")}</ol>`:""}`}if(tab==="attendance"){const saved=days.includes(day),off=(c.days||[]).length&&!c.days.includes(ecaDate(day).getDay())
+body=!R.length?none:`<div class="ec-bar"><label>${CT("تاريخ اللقاء","Meeting date")} <input type="date" id="atDay" value="${day}" max="${today}"></label><p>${saved?CT("محفوظ","Saved"):CT("لم يُحفظ بعد","Not saved yet")}${off?` · ${CT("ليس من أيام النادي","Not a club day")}`:""}</p></div>\n        <p class="muted">${CT("الكل حاضر في البداية. غيّر من تأخر أو غاب، ثم احفظ.","Everyone starts as present. Change who was late or absent, then save.")}</p>\n        <div class="ec-att">${R.map(m=>{const r=A.find(x=>x.day===day&&x.student_id===m.student_id),v=r?r.state||(r.present?"present":"absent"):"present"
+return`<fieldset data-st="${m.student_id}"><legend>${esc(m.full_name)}</legend>${ECA_ATT.map(([s,ar,en])=>`<label class="s-${s}"><input type="radio" name="a-${m.student_id}" value="${s}"${v===s?" checked":""}><span>${CT(ar,en)}</span></label>`).join("")}</fieldset>`}).join("")}</div>\n        <div class="ec-save"><button class="btn btn-primary" id="atSave">${CT("احفظ الحضور","Save attendance")}</button><span id="atSum" aria-live="polite"></span></div>\n        ${days.length?`<h2 class="ec-h">${CT("اللقاءات السابقة","Past meetings")}</h2><ul class="ec-past">${days.slice().reverse().map(d=>{const x=A.filter(r=>r.day===d)
+return`<li><a href="#/eca/${c.id}?tab=attendance&day=${d}"${d===day?' aria-current="true"':""}><b>${ecaDay(d)}</b><small>${CT(`حضر ${x.filter(ecaAttended).length} من ${x.length}`,`${x.filter(ecaAttended).length} of ${x.length} attended`)}</small></a></li>`}).join("")}</ul>`:""}`}if(tab==="posts")body=`<form class="ec-form" id="poF"><label class="wide">${CT("إعلان جديد","New announcement")}<textarea name="b" rows="3" maxlength="600" required placeholder="${CT("مثال: لقاؤنا يوم الثلاثاء في المكتبة. أحضروا المصاحف.","e.g. We meet in the library on Tuesday. Bring your Mushaf.")}"></textarea></label><button class="btn btn-primary" type="submit">${CT("أرسل إلى الأعضاء","Send to members")}</button><p class="muted wide">${CT("يصل إشعار إلى الطلاب، وإلى ولي الأمر الذي اختار استقبال الإشعارات.","Students are notified, and so are parents who chose to receive notifications.")}</p></form>${ecaPostsHtml(po.data||[],true)}`
+if(tab==="share")body=`<div class="ec-share"><div><p>${CT("شارك هذا الرابط مع الطلاب وأولياء الأمور. يدخل الطالب بحسابه فينضم، أو يسجّل ولي الأمر ابنه.","Share this link with students and parents. A student signs in to join, or a parent enrols their child.")}</p>\n          <div class="eca-link"><input readonly value="${esc(ecaJoinUrl(c))}" id="shUrl" aria-label="${CT("رابط التسجيل","Enrolment link")}"><button class="btn btn-primary btn-small" id="shCopy">${CT("انسخ الرابط","Copy link")}</button></div>\n          <p>${CT("أو أعطهم رمز النادي:","Or give them the club code:")} <b class="eca-codebig">${esc(c.join_code)}</b></p>\n          <p class="ec-acts"><button class="btn btn-ghost btn-small" id="shOpen">${c.is_open?CT("أغلق التسجيل","Close enrolment"):CT("افتح التسجيل","Open enrolment")}</button><button class="btn btn-ghost btn-small" id="shNew">${CT("غيّر الرمز","New code")}</button><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(CT("انضم إلى ","Join ")+c.title+": "+ecaJoinUrl(c))}">${CT("أرسله بواتساب","Send on WhatsApp")}</a></p>\n          <p class="muted">${c.listed?CT("النادي معروض في برنامج المدرسة، ويسجّل فيه الطلاب مباشرة.","The club is in the school programme; students can enrol directly."):c.school_id?CT("النادي غير معروض في برنامج المدرسة. اعرضه من الإعدادات إن أردت.","The club is not in the school programme. You can show it from Settings."):CT("ينضم الطلاب إلى هذا النادي بالرابط أو الرمز.","Students join this club with the link or code.")}</p></div><div id="shQr" class="pg-qr"></div></div>`
+const good=R.filter(m=>S.length&&done(m.student_id)===S.length||of(m.student_id).length>=3&&ecaPct(of(m.student_id))>=80)
+const RT=R.map(m=>{const q=P.filter(x=>x.student_id===m.student_id&&x.score!=null)
+return{m,w:went(m.student_id),p:ecaPct(of(m.student_id)),d:done(m.student_id),q:q.length?Math.round(q.reduce((a,b)=>a+b.score/Math.max(1,((S.find(s=>s.key===b.session_key)||{}).quiz||[1,1,1]).length),0)/q.length*100):null}})
+if(tab==="report"){const rf=P.filter(x=>x.reflect&&R.some(m=>m.student_id===x.student_id)),av=ecaPct(A)
+body=!R.length?none:`<div class="eca-report"><dl class="ec-stats">${[[R.length,CT("الأعضاء","Members")],[days.length,CT("لقاءات سُجّل حضورها","Meetings recorded")],[pc(av),CT("متوسط الحضور","Average attendance")],[`<bdi>${S.filter(s=>opened.has(s.key)).length}/${S.length}</bdi>`,CT("جلسات فُتحت","Sessions opened")]].map(x=>`<div><dd>${x[0]}</dd><dt>${x[1]}</dt></div>`).join("")}</dl>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الطالب","Student")}</th><th>${CT("اللقاءات","Meetings")}</th><th>${CT("الحضور","Attendance")}</th>${ecaMins(c)?`<th>${CT("الساعات","Hours")}</th>`:""}<th>${CT("الجلسات المنجزة","Sessions done")}</th><th>${CT("متوسط الاختبار","Quiz average")}</th></tr></thead><tbody>${RT.map(x=>`<tr${x.p!=null&&x.p<70?' class="low"':""}><td>${esc(x.m.full_name)}</td><td>${x.w}</td><td>${pc(x.p)}</td>${ecaMins(c)?`<td>${ecaHrs(x.w*ecaMins(c))}</td>`:""}<td><bdi>${x.d}/${S.length}</bdi></td><td>${pc(x.q)}</td></tr>`).join("")}</tbody></table></div>\n        ${RT.some(x=>x.p!=null&&x.p<70)?`<p class="muted">${CT("الصفوف المظللة: حضور أقل من 70%.","Shaded rows: attendance below 70%.")}</p>`:""}\n        <p class="ec-acts"><button class="btn btn-primary btn-small" id="rpPrint">${CT("اطبع التقرير","Print report")}</button><button class="btn btn-ghost btn-small" id="rpCsv">${CT("نزّله لإكسل","Download for Excel")}</button><button class="btn btn-ghost btn-small" id="rpCert"${good.length?"":" disabled"}>${CT(`اطبع الشهادات (${good.length})`,`Print certificates (${good.length})`)}</button></p><p class="muted ec-np">${CT("الشهادة لمن أتمّ الجلسات كلها، أو حضر 80% من ثلاثة لقاءات فأكثر.","Certificates go to students who finished every session, or attended 80% of at least three meetings.")}</p>\n        ${rf.length?`<div class="ec-np"><h2 class="ec-h">${CT("ما كتبه الطلاب بعد الجلسات","What students wrote after sessions")}</h2><ul class="ec-refl">${rf.map(x=>`<li><p>${esc(x.reflect)}</p><small>${esc((R.find(m=>m.student_id===x.student_id)||{}).full_name||"")} · ${esc((S.find(s=>s.key===x.session_key)||{}).title||"")}</small></li>`).join("")}</ul></div>`:""}</div>`}if(tab==="settings")body=`${ecaFormHtml(c,c.subject)}<div class="ec-del"><p>${CT("حذف النادي يحذف أعضاءه وحضورهم وتقدّمهم، ولا رجوع عنه.","Deleting the club also deletes its members, attendance and progress. This cannot be undone.")}</p><button class="btn btn-ghost btn-small" id="ecDel">${CT("احذف النادي","Delete the club")}</button></div>`
+h(`${head(`<div class="hub-tabs">${TABS.map(([t,l])=>`<a class="hub-tab ${t===tab?"on":""}"${t===tab?' aria-current="page"':""} href="#/eca/${c.id}?tab=${t}">${l}${t==="members"&&all.length?` <bdi>${R.length}</bdi>`:""}</a>`).join("")}</div>`)}<section class="section" style="padding-top:20px"><div class="wrap">${body}</div></section>`)
+const $=x=>document.getElementById(x),re=()=>pageEcaClub(c.id,params),upd=async(o,msg)=>{const r=await sb.from("eca_clubs").update(o).eq("id",c.id)
+if(r.error){toast(ecaErr(r.error.message))
+return}if(msg)toast(msg)
+re()}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const s=b.dataset.open
+b.disabled=true
+upd({opened:opened.has(s)?[...opened].filter(x=>x!==s):[...opened,s]})})
+document.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{if(confirm(CT("نحذف هذه الجلسة؟","Delete this session?")))upd({custom:(c.custom||[]).filter(x=>x.key!==b.dataset.cdel)})})
+if($("csF"))$("csF").onsubmit=e=>{e.preventDefault()
+const f=e.target.elements,t=f.t.value.trim()
+if(!t)return
+upd({custom:(c.custom||[]).concat([{key:"c"+Date.now().toString(36),title:t,goal:f.g.value.trim(),points:f.p.value.split("\n").map(x=>x.trim()).filter(Boolean),activity:f.a.value.trim(),lv:c.level}])},CT("أُضيفت الجلسة","Session added"))}
+document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{if(!confirm(CT("نزيل الطالب من النادي؟","Remove this student from the club?")))return
+const r=await sb.from("eca_members").delete().eq("club_id",c.id).eq("student_id",b.dataset.rm)
+if(r.error){toast(ecaErr(r.error.message))
+return}re()})
+if($("ecAdd")&&cand.length){const f=$("ecAdd"),go=f.querySelector('[type="submit"]'),pick=()=>[...f.querySelectorAll(".ec-pick input:checked")].map(x=>x.value)
+f.onchange=()=>{go.disabled=!pick().length}
+$("ecQ").oninput=e=>{const q=e.target.value.trim()
+f.querySelectorAll(".ec-pick label").forEach(l=>{l.hidden=!!q&&!l.dataset.s.includes(q)})}
+f.onsubmit=async e=>{e.preventDefault()
+go.disabled=true
+const r=await sb.rpc("eca_admit",{p_club:c.id,p_students:pick()})
+if(r.error){go.disabled=false
+toast(ecaErr(r.error.message))
+return}toast(r.data.waiting?CT(`انضم ${r.data.added}، وفي الانتظار ${r.data.waiting}`,`${r.data.added} added, ${r.data.waiting} waiting`):CT("أُضيف الطلاب","Students added"))
+location.hash=`#/eca/${c.id}?tab=members`}}if($("atSave")){const read=()=>[...document.querySelectorAll("[data-st]")].map(x=>({club_id:c.id,day,student_id:x.dataset.st,state:x.querySelector("input:checked").value})),sum=()=>{const r=read(),n=r.filter(ecaAttended).length
+$("atSum").textContent=CT(`الحاضرون ${n} من ${r.length}`,`${n} of ${r.length} attending`)}
+sum()
+document.querySelector(".ec-att").onchange=sum
+$("atDay").onchange=e=>{if(e.target.value)location.hash=`#/eca/${c.id}?tab=attendance&day=${e.target.value}`}
+$("atSave").onclick=async()=>{$("atSave").disabled=true
+const r=await sb.from("eca_attendance").upsert(read().map(x=>({...x,present:ecaAttended(x)})),{onConflict:"club_id,day,student_id"})
+if(r.error){$("atSave").disabled=false
+toast(ecaErr(r.error.message))
+return}toast(CT("حُفظ الحضور","Attendance saved"))
+re()}}if($("poF"))$("poF").onsubmit=async e=>{e.preventDefault()
+const b=e.target.elements.b.value.trim(),go=e.target.querySelector("button")
+if(b.length<2)return
+go.disabled=true
+const r=await sb.from("eca_posts").insert({club_id:c.id,body:b})
+if(r.error){go.disabled=false
+toast(ecaErr(r.error.message))
+return}toast(CT("أُرسل الإعلان","Announcement sent"))
+re()}
+document.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=async()=>{const r=await sb.from("eca_posts").delete().eq("id",b.dataset.pdel)
+if(r.error){toast(ecaErr(r.error.message))
+return}re()})
+if($("shCopy")){$("shCopy").onclick=()=>navigator.clipboard.writeText(ecaJoinUrl(c)).then(()=>toast(CT("نُسخ الرابط","Link copied"))).catch(()=>$("shUrl").select())
+$("shOpen").onclick=()=>upd({is_open:!c.is_open})
+$("shNew").onclick=()=>{if(confirm(CT("لن يعمل الرابط القديم بعد ذلك. نتابع؟","The old link will stop working. Continue?")))upd({join_code:Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("")})}
+loadQr().then(Q=>{if($("shQr"))new Q($("shQr"),{text:ecaJoinUrl(c),width:180,height:180,correctLevel:Q.CorrectLevel.M})}).catch(()=>{})}if($("rpPrint")){$("rpPrint").onclick=()=>window.print()
+$("rpCert").onclick=()=>ecaCertificate(c,good.map(m=>({name:m.full_name,n:went(m.student_id)})))
+$("rpCsv").onclick=()=>{const q=v=>{v=String(v==null?"":v)
+if(/^[=+\-@]/.test(v))v="'"+v
+return'"'+v.replace(/"/g,'""')+'"'},L=[[CT("الطالب","Student"),CT("الصف","Grade"),CT("اللقاءات","Meetings"),CT("الحضور %","Attendance %"),CT("الساعات","Hours"),CT("الجلسات المنجزة","Sessions done"),CT("متوسط الاختبار %","Quiz average %")].concat(days)].concat(RT.map(x=>[x.m.full_name,x.m.year_group,x.w,x.p,ecaMins(c)?ecaHrs(x.w*ecaMins(c)):"",x.d,x.q].concat(days.map(d=>{const r=A.find(y=>y.day===d&&y.student_id===x.m.student_id),s=r&&(r.state||(r.present?"present":"absent")),t=ECA_ATT.find(y=>y[0]===s)
+return t?CT(t[1],t[2]):""}))))
+const a=document.createElement("a")
+a.href=URL.createObjectURL(new Blob(["\ufeff"+L.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}))
+a.download=`club_${c.join_code}.csv`
+a.click()
+setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}}if(tab==="settings"){const f=$("ecForm")
+f.onsubmit=e=>{e.preventDefault()
+const o=ecaFormRead(f)
+if(!o)return
+o.title=o.title||c.title
+o.meeting=o.days.length||o.t_from?null:c.meeting
+upd(o,CT("حُفظت الإعدادات","Settings saved"))}
+$("ecDel").onclick=async()=>{if(!confirm(CT("نحذف النادي وكل بياناته نهائيًّا؟","Delete the club and all its data permanently?")))return
+const r=await sb.from("eca_clubs").delete().eq("id",c.id)
+if(r.error){toast(ecaErr(r.error.message))
+return}location.hash=up}}}function ecaPrint(html,land){const w=document.createElement("iframe"),en=LANG==="en",F="art/fonts/"
 w.style.cssText="position:fixed;width:0;height:0;border:0"
+w.className="ec-frame"
 document.body.appendChild(w)
-w.contentDocument.write(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Readex+Pro:wght@400;700&display=swap" rel="stylesheet"><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:"Readex Pro",sans-serif}\n      .c{width:297mm;height:210mm;box-sizing:border-box;padding:18mm;border:8mm solid ${k.color};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm}\n      h1{font-family:Amiri,serif;font-size:40pt;margin:0;color:${k.color}}h2{font-size:26pt;margin:0}p{font-size:15pt;margin:0;color:#333}.i{font-size:46pt}</style></head><body><div class="c"><div class="i">${k.icon}</div>\n      <h1>شهادة إتمام</h1><p>تشهد منصة حراء بأنّ الطالب/ة</p><h2>${esc(name)}</h2><p>قد أتمّ جميع جلسات «${esc(c.title)}» · ${esc(k.ar)} · المستوى ${esc(ecaLevel(c.level))}</p>\n      <p>${(new Date).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"})}</p><p style="margin-top:12mm">توقيع المشرف: ....................</p></div></body></html>`)
-w.contentDocument.close(),window.__hicClean&&window.__hicClean(w.contentDocument)
-setTimeout(()=>{w.contentWindow.print()
-setTimeout(()=>w.remove(),2e3)},900)}var ecaPlanHtml=(s,kind)=>{const P=ECA_PLAN[kind]||ECA_PLAN.custom,goal=String(s.goal||"").replace(/^أن\s*/,"").replace(/^To\s*/i,"")
+w.contentDocument.write(`<!doctype html><html dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}"><head><meta charset="utf-8"><base href="${esc(document.baseURI.split("#")[0])}"><title>${CT("الأنشطة اللاصفية","ECA")}</title><style>\n      @font-face{font-family:Q;font-weight:400;src:url(${F}qomra-Regular.woff2) format("woff2")}@font-face{font-family:Q;font-weight:700;src:url(${F}qomra-Bold.woff2) format("woff2")}\n      @page{size:A4 ${land?"landscape":"portrait"};margin:12mm}*{box-sizing:border-box}body{margin:0;font-family:Q,Tahoma,Arial,sans-serif;color:#102A4C;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n      .c{height:184mm;border:1.5mm solid #1266BB;outline:.4mm solid #1266BB;outline-offset:-4mm;padding:12mm 18mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm;break-after:page}.c:last-child{break-after:auto}\n      .lg{height:22mm}.pic{height:44mm}h1{font-size:30pt;margin:0;color:#0D4C8C}h2{font-size:25pt;margin:0}p{font-size:14pt;margin:0;line-height:1.7}.sg{display:flex;justify-content:space-around;width:100%;margin-top:9mm;font-size:12pt}.sg div{width:62mm;border-top:.4mm solid #102A4C;padding-top:2mm}\n      .r h1{font-size:22pt;margin:4mm 0 0}.r h2{font-size:17pt;margin:2mm 0 6mm}table{width:100%;border-collapse:collapse;font-size:12pt;margin-bottom:6mm}th,td{border:.3mm solid #A5C4E4;padding:2.4mm;text-align:start}th{background:#E3F1FD}</style></head><body>${html}</body></html>`)
+w.contentDocument.close()
+if(window.__hicClean)window.__hicClean(w.contentDocument)
+setTimeout(()=>{const f=w.contentDocument.fonts;(f&&f.ready?f.ready:Promise.resolve()).then(()=>setTimeout(()=>{w.contentWindow.print()
+setTimeout(()=>w.remove(),2e3)},250))},600)}function ecaCertificate(c,list){const m=ecaMins(c)
+ecaPrint(list.map(x=>`<div class="c"><img class="lg" src="art/brand/hiraa-lockup-light.svg" alt="${CT("حراء","Hiraa")}"><h1>${CT("شهادة نشاط","Certificate of activity")}</h1><p>${CT("تُمنح هذه الشهادة إلى","Awarded to")}</p><h2>${esc(x.name)}</h2><p>${CT("لمشاركته في","for taking part in")} «${esc(ecaName(c))}» · ${CT("المستوى","Level")}: ${ecaLevel(c.level)}${x.n?`<br>${ecaMeets(x.n)}${m?` · ${CT("ساعات النشاط","Hours of activity")}: ${ecaHrs(x.n*m)}`:""}`:""}</p><img class="pic" src="art/banner/${ECA_ART[c.kind]||ECA_ART.custom}.webp" alt=""><div class="sg"><div>${CT("توقيع المشرف","Supervisor's signature")}</div><div>${(new Date).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"long",year:"numeric",numberingSystem:"latn"})}</div></div></div>`).join(""),true)}async function pageEcaSession(id,key){const h=navH()
+setNav("eca")
+loading()
+try{await ecaReady()}catch(e){ecaFail(h)
+return}const{data:c}=await sb.from("eca_clubs").select("*").eq("id",id).maybeSingle(),staff=isStaff(),stu=isStudent()
+const L=c?ecaSessions(c):[],s=L.find(x=>x.key===key)
+if(!s||!staff&&!(c.opened||[]).includes(key)){h(`<div class="wrap" style="padding:40px 0"><div class="empty"><strong>${CT("هذه الجلسة لم تُفتح بعد","This session is not open yet")}</strong>${CT("يفتحها المشرف في لقاء النادي.","Your supervisor opens it in the club meeting.")}<p class="nf-go"><a class="btn btn-primary btn-small" href="#/eca${c?"/"+c.id:""}">${CT("العودة إلى النادي","Back to the club")}</a></p></div></div>`)
+return}let old=null
+if(stu){const r=await sb.from("eca_progress").select("score, reflect").eq("club_id",id).eq("session_key",key).eq("student_id",state.session.user.id).maybeSingle()
+old=r.data}const at=L.indexOf(s),nav=(x,t)=>x&&(staff||(c.opened||[]).includes(x.key))?`<a class="btn btn-ghost btn-small" href="#/eca-session/${c.id}/${x.key}">${t}: ${esc(x.title)}</a>`:"<span></span>",srh=c.kind==="seerah"&&!s.custom&&key!=="end"
+hubPaint(c.subject||"islamic")
+h(`<section class="page-head eca-head"><div class="wrap"><div class="crumbs"><a href="#/eca/${c.id}">${esc(ecaName(c))}</a></div><h1>${esc(s.title)}</h1><p class="eca-goal">${esc(s.goal)}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap eca-lesson ec-lesson">\n        ${staff?ecaPlanHtml(s,c.kind):""}\n        ${s.points.length?`<div class="eca-box"><h2>${CT("أتعلّم","I learn")}</h2><ul class="ec-pts">${s.points.map(p=>`<li>${esc(p).replace(/﴿[^﴾]*﴾/g,m=>`<span class="ec-q">${m}</span>`)}</li>`).join("")}</ul></div>`:""}\n        ${s.activity?`<div class="eca-box act"><h2>${key==="end"?CT("المعرض","The showcase"):CT("أطبّق","I practise")}</h2><p>${esc(s.activity)}</p></div>`:""}\n        ${srh?seerahGameHtml(s.key)+`<div class="eca-box"><h2>${CT("اختبار الفصل","Chapter test")}</h2><p class="muted">${CT("أسئلة هذا الفصل كلها حتى مستوى ناديك، مع الشرح.","All this chapter's questions up to your club's level, with explanations.")}</p><button class="btn btn-primary btn-small" id="srChTest">${CT("ابدأ اختبار الفصل","Start the chapter test")}</button><div id="srChRun"></div></div>`:""}\n        ${s.quiz.length?`<div class="eca-box quiz" id="ecQuiz"><h2>${CT("أتحقّق","I check")}</h2>${s.quiz.map((q,i)=>`<div class="eca-q" data-q="${i}"><p><b>${i+1}.</b> ${esc(q.q)}</p><div>${q.o.map((o,j)=>`<button class="eca-o${/[ٱۡ]/.test(o)?" ec-q":""}" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}<p id="eqMsg" role="status"></p></div>`:""}\n        ${stu?`<div class="eca-box"><h2>${CT("ماذا سآخذ معي؟","What will I take with me?")}</h2><label for="eqR">${CT("اكتب شيئًا واحدًا ستجرّبه هذا الأسبوع. يقرؤه مشرفك.","Write one thing you will try this week. Your supervisor will read it.")}</label><textarea id="eqR" rows="2" maxlength="500">${esc(old&&old.reflect||"")}</textarea><button class="btn btn-primary" id="eqDone"${s.quiz.length&&!old?" disabled":""}>${old?CT("احفظ ما كتبت","Save what I wrote"):CT("أنهيت الجلسة","Finish the session")}</button></div>`:""}\n        ${staff?`<button class="btn btn-ghost btn-small ec-np" id="ssPrint">${CT("اطبع الجلسة","Print session")}</button>`:""}<nav class="ec-sn ec-np">${nav(L[at-1],CT("السابقة","Previous"))}${nav(L[at+1],CT("التالية","Next"))}</nav></div></section>`)
+wireSeerahGame(document.getElementById("main"))
+const sp=document.getElementById("ssPrint")
+if(sp)sp.onclick=()=>window.print()
+const sct=document.getElementById("srChTest")
+if(sct)sct.onclick=async()=>{sct.disabled=true
+const ch=Math.max(0,(parseInt(String(s.key).replace(/\D/g,""),10)||1)-1),items=(await seerahBank()).filter(q=>q.ch===ch&&q.lvl<=(c.level||1)),run=document.getElementById("srChRun")
+run.className="sr-run"
+seerahRunner(run,shuffle(items),{en:ecaEn()})
+sct.hidden=true}
+const d=document.getElementById("eqDone"),msg=document.getElementById("eqMsg"),need=Math.ceil(s.quiz.length*.6)
+let ans={}
+const qs=[...document.querySelectorAll("#ecQuiz .eca-q")],score=()=>s.quiz.filter((q,i)=>ans[i]===q.c).length
+qs.forEach(qd=>qd.querySelectorAll(".eca-o").forEach(b=>b.onclick=()=>{const i=+qd.dataset.q
+if(ans[i]!=null)return
+ans[i]=+b.dataset.j
+const ok=ans[i]===s.quiz[i].c,bs=qd.querySelectorAll(".eca-o")
+b.classList.add(ok?"ok":"no")
+if(!ok)bs[s.quiz[i].c].classList.add("ok")
+bs.forEach(x=>{x.disabled=true})
+try{(ok?TD_SOUNDS.correct:TD_SOUNDS.wrong)()}catch(e){}if(Object.keys(ans).length<s.quiz.length)return
+const n=score()
+if(n>=need){msg.textContent=CT(`أجبت عن ${n} من ${s.quiz.length} إجابة صحيحة.`,`You answered ${n} of ${s.quiz.length} correctly.`)
+if(d)d.disabled=false
+return}msg.innerHTML=`${CT(`أجبت عن ${n} من ${s.quiz.length} إجابة صحيحة. راجع «أتعلّم» ثم أعد المحاولة.`,`You answered ${n} of ${s.quiz.length} correctly. Read «I learn» again, then retry.`)} <button class="btn btn-ghost btn-small">${CT("أعد المحاولة","Try again")}</button>`
+msg.querySelector("button").onclick=()=>{ans={}
+msg.textContent=""
+qs.forEach(x=>x.querySelectorAll(".eca-o").forEach(o=>{o.disabled=false
+o.classList.remove("ok","no")}))
+qs[0].scrollIntoView({block:"center"})}}))
+if(d)d.onclick=async()=>{d.disabled=true
+const full=Object.keys(ans).length===s.quiz.length&&s.quiz.length,row={club_id:c.id,session_key:key,student_id:state.session.user.id,reflect:document.getElementById("eqR").value.trim()||null,score:full?Math.max(score(),old&&old.score||0):old?old.score:null}
+const r=await sb.from("eca_progress").upsert(row,{onConflict:"club_id,student_id,session_key"})
+if(r.error){d.disabled=false
+toast(ecaErr(r.error.message))
+return}toast(old?CT("حُفظ ما كتبت","Saved"):CT("أنهيت الجلسة","Session finished"))
+location.hash="#/eca/"+c.id}}var ecaPlanHtml=(s,kind)=>{const P=ECA_PLAN[kind]||ECA_PLAN.custom,goal=String(s.goal||"").replace(/^أن\s*/,"").replace(/^To\s*/i,"")
 const steps=[[5,CT("التهيئة","Warm-up"),CT("سؤال مثير أو صورة أو موقف قصير يربط الجلسة بحياة الطلاب.","A hook question, picture or short scenario linking the session to students' lives.")],[10,CT("أتعلّم","I learn"),CT("عرض نقاط التعلم بأمثلة ونمذجة من المشرف.","Present the learning points with examples and modelling.")],[20,CT("النشاط","Activity"),s.activity||""],[5,CT("أختبر نفسي","Check"),CT("أسئلة الجلسة القصيرة، ومراجعة الإجابات فورًا.","The short session quiz, reviewed instantly.")],[5,CT("التأمل والختام","Reflection"),CT("ماذا تعلمت؟ كيف أطبّقه هذا الأسبوع؟","What did I learn? How will I use it this week?")]]
 return`<details class="eca-box plan" open><summary><h3>🗂️ ${CT("خطة الجلسة للمشرف (45 دقيقة)","Session plan for the supervisor (45 min)")}</h3></summary>\n      <p><b>✅ ${CT("معيار النجاح:","Success criterion:")}</b> ${CT("أستطيع أن ","I can ")}${esc(hiAn(goal))}</p>\n      <table class="eca-steps"><tbody>${steps.map(x=>`<tr><td>${x[0]}′</td><td><b>${x[1]}</b></td><td>${esc(x[2])}</td></tr>`).join("")}</tbody></table>\n      <p><b>🧰 ${CT("المواد:","Materials:")}</b> ${P.mat.map(esc).join(" · ")}</p>\n      <div class="eca-diff"><div><b>🤝 ${CT("دعم","Support")}</b><p>${esc(P.sup)}</p></div><div><b>🚀 ${CT("تحدٍّ","Challenge")}</b><p>${esc(P.ch)}</p></div></div>\n      <p><b>📎 ${CT("دليل التعلم:","Evidence of learning:")}</b> ${CT("ناتج النشاط + نتيجة «أختبر نفسي» المسجلة في تقدّم النادي.","The activity product + the quiz result saved in club progress.")}</p>\n      <p><b>🏠 ${CT("ربط بالبيت:","Home link:")}</b> ${esc(P.home)}</p></details>`}
 function seerahGameHtml(key){const n=Math.max(1,parseInt(String(key).replace(/\D/g,""),10)||1),ty=(n-1)%3,L=x=>ecaL(x[0],x[1])
@@ -18755,43 +18940,7 @@ seerahRunner(run,items,{en})})}
 draw()
 const ach=params.get("ch")
 if(ach!=null&&ach!==""){const b=wrap.querySelector(`[data-ch="${ach==="all"?"all":+ach}"]`)
-if(b)b.click()}}async function pageEcaSession(id,key){const h=navH()
-try{await ecaReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل الأنشطة","Could not load the activities")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
-return}setNav("eca")
-loading()
-const{data:c}=await sb.from("eca_clubs").select("*").eq("id",id).maybeSingle()
-if(!c){h(`<div class="wrap loading">${CT("لم يُعثر على النادي.","Club not found.")}</div>`)
-return}const s=ecaSessions(c).find(x=>x.key===key),k=ECA_KINDS[c.kind]||ECA_KINDS.custom
-const staff=isStaff()
-if(!s||!staff&&!(c.opened||[]).includes(key)){h(`<div class="wrap loading">${CT("هذه الجلسة غير متاحة بعد.","This session is not open yet.")}</div>`)
-return}hubPaint(c.subject||"islamic")
-h(`<section class="page-head eca-head" style="--c:${k.color}"><div class="wrap"><div class="crumbs"><a href="#/eca/${c.id}">${esc(c.title)}</a></div><h1>${esc(s.title)}</h1><p class="eca-goal">🎯 ${esc(s.goal)}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap eca-lesson">\n        ${staff?ecaPlanHtml(s,c.kind):""}\n        <div class="eca-box"><h3>📘 ${CT("أتعلّم","I learn")}</h3><ul>${s.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>\n        ${s.activity?`<div class="eca-box act"><h3>🧩 ${CT("النشاط","Activity")}</h3><p>${esc(s.activity)}</p></div>`:""}\n        ${c.kind==="seerah"&&!s.custom?seerahGameHtml(s.key)+`<div class="eca-box"><h3>📝 ${CT("اختبار الفصل","Chapter test")}</h3><p class="muted">${CT("كل أسئلة هذا الفصل من بنك السيرة النبوية حتى مستوى ناديك، مع الشرح.","All this chapter's questions from the Seerah bank up to your club's level, with explanations.")}</p><button class="btn btn-dawn btn-small" id="srChTest">${CT("ابدأ اختبار الفصل","Start the chapter test")}</button><div id="srChRun"></div></div>`:""}\n        ${s.quiz.length?`<div class="eca-box quiz"><h3>✍️ ${CT("أختبر نفسي","Check myself")}</h3>${s.quiz.map((q,i)=>`<div class="eca-q" data-q="${i}"><p><b>${i+1}.</b> ${esc(q.q)}</p><div>${q.o.map((o,j)=>`<button class="eca-o" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}\n          ${staff?"":`<button class="btn btn-primary" id="eqDone" disabled>${CT("أنهيت الجلسة","Finish the session")}</button>`}<p id="eqMsg"></p></div>`:staff?"":`<button class="btn btn-primary" id="eqDone">${CT("أنهيت الجلسة","Finish the session")}</button><p id="eqMsg"></p>`}\n        ${staff?`<button class="btn btn-dawn btn-small" onclick="window.print()">🖨️ ${CT("طباعة الجلسة","Print session")}</button>`:""}\n      </div></section>`)
-wireSeerahGame(document.getElementById("main"))
-const sct=document.getElementById("srChTest")
-if(sct)sct.onclick=async()=>{sct.disabled=true
-const ch=Math.max(0,(parseInt(String(s.key).replace(/\D/g,""),10)||1)-1)
-const items=(await seerahBank()).filter(q=>q.ch===ch&&q.lvl<=(c.level||1))
-const run=document.getElementById("srChRun")
-run.className="sr-run"
-seerahRunner(run,shuffle(items),{en:LANG==="en"})
-sct.hidden=true}
-const ans={}
-document.querySelectorAll(".eca-q").forEach(qd=>qd.querySelectorAll(".eca-o").forEach(b=>b.onclick=()=>{const i=+qd.dataset.q
-if(ans[i]!=null)return
-ans[i]=+b.dataset.j
-const ok=ans[i]===s.quiz[i].c
-b.classList.add(ok?"ok":"no")
-if(!ok)qd.querySelectorAll(".eca-o")[s.quiz[i].c].classList.add("ok")
-try{(ok?TD_SOUNDS.correct:TD_SOUNDS.wrong)()}catch(e){}const d=document.getElementById("eqDone")
-if(d&&Object.keys(ans).length===s.quiz.length)d.disabled=false}))
-const d=document.getElementById("eqDone")
-if(d)d.onclick=async()=>{const score=s.quiz.filter((q,i)=>ans[i]===q.c).length
-if(s.quiz.length&&score<2){document.getElementById("eqMsg").textContent=CT(`أجبت ${score} من ${s.quiz.length}. راجع النقاط وحاول مرة أخرى.`,`You got ${score} of ${s.quiz.length}. Review the points and try again.`)
-setTimeout(()=>pageEcaSession(id,key),2200)
-return}const r=await sb.from("eca_progress").upsert({club_id:c.id,session_key:key,score:s.quiz.length?score:null,student_id:state.session.user.id},{onConflict:"club_id,student_id,session_key"})
-if(r.error){toast(CT("تعذّر الحفظ: ","Could not save: ")+r.error.message)
-return}toast(CT("أحسنت! حصلت على شارة الجلسة 🏅","Well done! You earned the session badge 🏅"))
-location.hash="#/eca/"+c.id}}var gBare=w=>String(w).replace(G_DIAC,"")
+if(b)b.click()}}var gBare=w=>String(w).replace(G_DIAC,"")
 var gClean=w=>String(w).replace(/[،,:؛؟!.«»()]/g,"")
 function buildChallenges(allItems,seed){const random=()=>{seed=Math.imul(seed,1664525)+1013904223>>>0
 return seed/4294967296}
