@@ -112,6 +112,56 @@ if(++i===L.length){ok()
 d.textContent="✓"}else{soft()
 draw()}}else bad(b)}
 r.append(b)})
+draw()},maker(){const S=c.s.map(()=>({p:[],a:null})),sl=row(),pal=$('<div class="ho-row" style="gap:.35em"></div>'),bar=$('<div class="ho-row" style="gap:.6em"></div>'),msg=$('<p class="ho-t" style="margin:0;font-size:.75em"></p>')
+let on=0,rec=null,won=false,au2=null
+box.append(pal,bar,msg)
+const mic=$('<button type="button" class="ho-b p"></button>'),hear=$(`<button type="button" class="ho-b">${U("اِسْمَعْ","Listen")}</button>`),del=$(`<button type="button" class="ho-b">${U("اِمْسَحِ الْمَشْهَدَ","Clear scene")}</button>`)
+bar.append(mic,hear,del)
+const draw=()=>{sl.innerHTML=""
+S.forEach((s,i)=>{const b=$(`<button type="button" class="ho-c${i===on?" on":""}" style="width:8.6em;min-height:5.6em;padding:.35em;justify-content:space-between"><span style="display:flex;gap:.2em;height:3.2em;align-items:center">${s.p.map(p=>`<img src="${src(p)}" alt="" style="width:${s.p.length>2?2.4:3}em;height:3em">`).join("")}</span><b>${lab(c.s[i])}${s.a?" ♪":""}</b></button>`)
+b.onclick=()=>{if(rec)return
+on=i
+soft()
+draw()}
+sl.append(b)})
+mic.innerHTML=rec?U("أَوْقِفِ التَّسْجيلَ","Stop"):U("سَجِّلْ صَوْتَكَ","Record")
+mic.style.background=rec?"#D92D20":""
+hear.style.visibility=S[on].a&&!rec?"":"hidden"}
+c.p.forEach(([p,n])=>{const b=$(`<button type="button" class="ho-c" style="width:3.5em;min-height:3.5em;padding:.25em" aria-label="${o.en?n[1]:n[0]}"><img src="${src(p)}" alt="" style="width:2.8em;height:2.8em"></button>`)
+b.onclick=()=>{if(rec)return
+const s=S[on]
+if(s.p.includes(p))s.p=s.p.filter(x=>x!==p)
+else if(s.p.length<3)s.p.push(p)
+else return bad(b)
+soft()
+draw()
+if(!won&&S.every(x=>x.p.length)){won=true
+ok()}}
+pal.append(b)})
+mic.onclick=async()=>{if(rec){rec.stop()
+return}msg.textContent=""
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],i=on
+rec=new MediaRecorder(st)
+rec.ondataavailable=e=>ch.push(e.data)
+const tm=setTimeout(()=>rec&&rec.stop(),4e4)
+rec.onstop=()=>{clearTimeout(tm)
+st.getTracks().forEach(t=>t.stop())
+if(S[i].a)URL.revokeObjectURL(S[i].a)
+S[i].a=URL.createObjectURL(new Blob(ch,{type:rec.mimeType}))
+rec=null
+draw()}
+rec.start()
+draw()}catch(e){rec=null
+msg.innerHTML=U("الْميكْروفونُ غَيْرُ مُتاحٍ هُنا. اِحْكِ الْمَشْهَدَ بِصَوْتِكَ.","No microphone here. Tell the scene aloud.")
+draw()}}
+hear.onclick=()=>{if(au2)au2.pause()
+au2=new Audio(S[on].a)
+au2.play().catch(()=>{})}
+del.onclick=()=>{if(rec)return
+if(S[on].a)URL.revokeObjectURL(S[on].a)
+S[on]={p:[],a:null}
+soft()
+draw()}
 draw()},sounds(){const r=row()
 let n=0
 c.c.forEach(([s,p,a,e])=>{const b=$(`<button type="button" class="ho-c" aria-label="${U("صوت","Sound")}"><img class="hid" src="${src(p)}" alt=""><b class="hid">${lab([a,e])}</b><span class="wv">${SPK}</span></button>`)
@@ -151,11 +201,12 @@ const r=$('<div class="ho-row" style="min-height:9.5em"></div>'),b=$(`<button ty
 box.append(r,b)
 let was=""
 b.onclick=()=>{let q
-do{q=mix(A).slice(0,c.n)}while(q.map(x=>x[1]).join()===was||q.some((x,j)=>j&&x[1]==="اِمْشِ"&&q[j-1][1]==="اِجْلِسْ"))
-was=q.map(x=>x[1]).join()
+do{const k=2*(Math.random()*(A.length>>1)|0)
+q=c.or?A.slice(k,k+2):mix(A).slice(0,c.n)}while(q.map(x=>x[0]+x[1]).join()===was||q.some((x,j)=>j&&x[1]==="اِمْشِ"&&q[j-1][1]==="اِجْلِسْ"))
+was=q.map(x=>x[0]+x[1]).join()
 soft()
 r.innerHTML=""
-q.forEach((x,i)=>{if(i)r.append($(`<b class="ho-t">${U("ثُمَّ","ثُمَّ<small>then</small>")}</b>`))
+q.forEach((x,i)=>{if(i)r.append($(`<b class="ho-t">${c.or?U("أَمْ","أَمْ<small>or</small>"):c.set?"+":U("ثُمَّ","ثُمَّ<small>then</small>")}</b>`))
 const t=card(x[0],[x[1],x[2]])
 t.style.animation=`ho-pop .4s ${i*.5}s both`
 r.append(t)})}
