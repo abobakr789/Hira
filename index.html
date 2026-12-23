@@ -11052,6 +11052,12 @@ html[data-theme="dark"] :is(.ttw-n, .ttw-top, .ttw-c p) { color: #A9BED2; } html
 .ec-dates { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 html.rd.st-home #main > .ec-home { order: 1; }
 
+.ec-sb { padding: 4px 18px 18px; border-top: 1px solid var(--line); line-height: 1.9; } .ec-sb > p { margin: 12px 0; } .ec-sb .ec-pts { margin: 12px 0; padding-inline-start: 22px; line-height: 2; font-size: 1.05rem; } .ec-sb > label { display: block; margin: 12px 0 0; } .ec-sb textarea { font: inherit; color: var(--ink); background: var(--paper); border-color: #8CA6BF; }
+.ec-sb .ec-nxt, .ec-sb #eqDone { display: block; margin-top: 12px; } #eqWhy { display: block; margin-top: 8px; } .ec-sb .enr-chk { padding-top: 14px; } .ec-sb #eqMsg { margin: 0; font-weight: 600; } .ec-sb #eqMsg:empty { display: none; } .ec-sb #eqMsg .btn { margin-inline-start: 8px; }
+.ec-cnt { margin: 12px 10px 0; color: var(--muted); font-size: .92rem; } .ec-steps.kid { grid-template-columns: minmax(0, 760px); justify-content: center; }
+@media (max-width: 1000px) { .ec-cnt { margin: 6px 0 0; } }
+.ec-sb #ecQuiz .eca-q > div { grid-template-columns: minmax(0, 1fr); }
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -14910,9 +14916,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=8239a987e71a";
+    var s=document.createElement("script");s.src="app-more.js?v=3f4c057f8a73";
     s.onload=function(){
-      if(window.__moreBuild==="8239a987e71a")return ok();
+      if(window.__moreBuild==="3f4c057f8a73")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18313,7 +18319,7 @@ const COMP_CONTENT={seerah:[["محاور مسابقة السيرة النبوي�
 ;const ENR_STAGES={1:["المرحلة الأولى","الصفوف 1–4",1,4],2:["المرحلة الثانية","الصفوف 5–8",5,8],3:["المرحلة الثالثة","الصفوف 9–12",9,12]}
 const ENR_RUB4=["بداية","نامٍ","متمكّن","متميّز"]
 const ENRICH=[],ENRICH_AR=[],ENRICH_SS=[],ENRICH_AN=[]
-const ENR_URL="art/enrich/units.json?v=34edc7081c"
+const ENR_URL="art/enrich/units.json?v=dad3f61bb1"
 ;
 let _enrP=null
 const enrReady=()=>_enrP||(_enrP=fetch(ENR_URL).then(r=>{if(!r.ok)throw new Error("enrich "+r.status)

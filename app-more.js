@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="8239a987e71a"
+window.__moreBuild="3f4c057f8a73"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -19277,9 +19277,42 @@ if(!s||!staff&&!(c.opened||[]).includes(key)){h(`<div class="wrap" style="paddin
 return}let old=null
 if(stu){const r=await sb.from("eca_progress").select("score, reflect").eq("club_id",id).eq("session_key",key).eq("student_id",state.session.user.id).maybeSingle()
 old=r.data}const at=L.indexOf(s),nav=(x,t)=>x&&(staff||(c.opened||[]).includes(x.key))?`<a class="btn btn-ghost btn-small" href="#/eca-session/${c.id}/${x.key}">${t}: ${esc(x.title)}</a>`:"<span></span>",srh=c.kind==="seerah"&&!s.custom&&key!=="end"
-hubPaint(c.subject||"islamic")
-h(`<section class="page-head eca-head"><div class="wrap"><div class="crumbs"><a href="#/eca/${c.id}">${esc(ecaName(c))}</a></div><h1>${esc(s.title)}</h1><p class="eca-goal">${esc(s.goal)}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap eca-lesson ec-lesson">\n        ${staff?ecaPlanHtml(s,c.kind):""}\n        ${s.points.length?`<div class="eca-box"><h2>${CT("أتعلّم","I learn")}</h2><ul class="ec-pts">${s.points.map(p=>`<li>${esc(p).replace(/﴿[^﴾]*﴾/g,m=>`<span class="ec-q">${m}</span>`)}</li>`).join("")}</ul></div>`:""}\n        ${s.activity?`<div class="eca-box act"><h2>${key==="end"?CT("المعرض","The showcase"):CT("أطبّق","I practise")}</h2><p>${esc(s.activity)}</p></div>`:""}\n        ${srh?seerahGameHtml(s.key)+`<div class="eca-box"><h2>${CT("اختبار الفصل","Chapter test")}</h2><p class="muted">${CT("أسئلة هذا الفصل كلها حتى مستوى ناديك، مع الشرح.","All this chapter's questions up to your club's level, with explanations.")}</p><button class="btn btn-primary btn-small" id="srChTest">${CT("ابدأ اختبار الفصل","Start the chapter test")}</button><div id="srChRun"></div></div>`:""}\n        ${s.quiz.length?`<div class="eca-box quiz" id="ecQuiz"><h2>${CT("أتحقّق","I check")}</h2>${s.quiz.map((q,i)=>`<div class="eca-q" data-q="${i}"><p><b>${i+1}.</b> ${esc(q.q)}</p><div>${q.o.map((o,j)=>`<button class="eca-o${/[ٱۡ]/.test(o)?" ec-q":""}" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}<p id="eqMsg" role="status"></p></div>`:""}\n        ${stu?`<div class="eca-box"><h2>${CT("ماذا سآخذ معي؟","What will I take with me?")}</h2><label for="eqR">${CT("اكتب شيئًا واحدًا ستجرّبه هذا الأسبوع. يقرؤه مشرفك.","Write one thing you will try this week. Your supervisor will read it.")}</label><textarea id="eqR" rows="2" maxlength="500">${esc(old&&old.reflect||"")}</textarea><button class="btn btn-primary" id="eqDone"${s.quiz.length&&!old?" disabled":""}>${old?CT("احفظ ما كتبت","Save what I wrote"):CT("أنهيت الجلسة","Finish the session")}</button></div>`:""}\n        ${staff?`<button class="btn btn-ghost btn-small ec-np" id="ssPrint">${CT("اطبع الجلسة","Print session")}</button>`:""}<nav class="ec-sn ec-np">${nav(L[at-1],CT("السابقة","Previous"))}${nav(L[at+1],CT("التالية","Next"))}</nav></div></section>`)
-wireSeerahGame(document.getElementById("main"))
+const ptsH=`<ul class="ec-pts">${s.points.map(p=>`<li>${esc(p).replace(/﴿[^﴾]*﴾/g,m=>`<span class="ec-q">${m}</span>`)}</li>`).join("")}</ul>`,quizH=s.quiz.map((q,i)=>`<div class="eca-q" data-q="${i}"><p><b>${i+1}.</b> <span>${esc(q.q)}</span></p><div>${q.o.map((o,j)=>`<button class="eca-o${/[ٱۡ]/.test(o)?" ec-q":""}" data-j="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")+'<p id="eqMsg" role="status"></p>'
+const srT=srh?`<p class="muted">${CT("أسئلة هذا الفصل كلها حتى مستوى ناديك، مع الشرح.","All this chapter's questions up to your club's level, with explanations.")}</p><button class="btn btn-ghost btn-small" id="srChTest">${CT("ابدأ اختبار الفصل","Start the chapter test")}</button><div id="srChRun"></div>`:"",actT=key==="end"?CT("المعرض","The showcase"):CT("أطبّق","I practise")
+const sk=stu?`hira-ecs:${state.session.user.id}:${c.id}:${key}`:""
+let fin={}
+if(stu)try{fin=JSON.parse(localStorage.getItem(sk)||"{}")||{}}catch(e){}const STEPS=!stu?[]:[s.points.length&&["learn",CT("أتعلّم","I learn"),ptsH,CT("قرأت وفهمت","I have read this")],s.activity&&["do",actT,`<p>${esc(s.activity)}</p>`,CT("طبّقت النشاط","I did the activity")],srh&&["game",CT("ألعب","I play"),seerahGameHtml(s.key)+srT,CT("انتهيت من اللعب","I finished playing")],s.quiz.length&&["check",CT("أتحقّق","I check"),`<div class="enr-chk" id="ecQuiz">${quizH}</div>`,""],["keep",CT("ماذا سآخذ معي؟","What will I take with me?"),`<label for="eqR">${CT("اكتب شيئًا واحدًا ستجرّبه هذا الأسبوع. يقرؤه مشرفك.","Write one thing you will try this week. Your supervisor will read it.")}</label><textarea id="eqR" rows="3" maxlength="500">${esc(old&&old.reflect||"")}</textarea><button class="btn btn-primary" id="eqDone"${s.quiz.length&&!old?" disabled":""}>${old?CT("احفظ ما كتبت","Save what I wrote"):CT("أنهيت الجلسة","Finish the session")}</button>${s.quiz.length&&!old?`<small class="muted" id="eqWhy">${CT("أجب عن أسئلة «أتحقّق» أولًا، ثم أنهِ الجلسة.","Answer the «I check» questions first, then finish the session.")}</small>`:""}`,""]].filter(Boolean)
+const isF=k=>!!old||!!fin[k],first=(STEPS.find(x=>!isF(x[0]))||STEPS[0]||[])[0],kid=stu&&state.profile&&+state.profile.year_group<=4
+if(stu){hubPaint(c.subject||"islamic")
+h(`<section class="page-head eca-head"><div class="wrap"><div class="crumbs"><a href="#/eca/${c.id}">${esc(ecaName(c))}</a></div><h1>${esc(s.title)}</h1><p class="eca-goal">${esc(s.goal)}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap enr-lay ec-steps${kid?" kid":""}">${kid?"":`<nav class="enr-nav" id="ecNav" aria-label="${CT("خطوات الجلسة","Session steps")}"><ol>${STEPS.map(x=>`<li><button type="button" data-go="${x[0]}"><i></i><span>${x[1]}</span></button></li>`).join("")}</ol><p class="ec-cnt" aria-live="polite"></p></nav>`}\n        <div class="enr-wrap"><div class="enr-path">${STEPS.map(x=>`<details class="enr-m" name="ecs" data-s="${x[0]}"${x[0]===first?" open":""}><summary><span class="enr-mn"></span><b>${x[1]}</b></summary><div class="ec-sb">${x[2]}${x[3]?`<button class="btn btn-primary ec-nxt" data-fin="${x[0]}">${x[3]}</button>`:""}</div></details>`).join("")}</div>\n        <nav class="ec-sn ec-np">${nav(L[at-1],CT("السابقة","Previous"))}${nav(L[at+1],CT("التالية","Next"))}</nav></div></div></section>`)}else{hubPaint(c.subject||"islamic")
+h(`<section class="page-head eca-head"><div class="wrap"><div class="crumbs"><a href="#/eca/${c.id}">${esc(ecaName(c))}</a></div><h1>${esc(s.title)}</h1><p class="eca-goal">${esc(s.goal)}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap eca-lesson ec-lesson">\n        ${staff?ecaPlanHtml(s,c.kind):""}\n        ${s.points.length?`<div class="eca-box"><h2>${CT("أتعلّم","I learn")}</h2>${ptsH}</div>`:""}\n        ${s.activity?`<div class="eca-box act"><h2>${actT}</h2><p>${esc(s.activity)}</p></div>`:""}\n        ${srh?seerahGameHtml(s.key)+`<div class="eca-box"><h2>${CT("اختبار الفصل","Chapter test")}</h2>${srT}</div>`:""}\n        ${s.quiz.length?`<div class="eca-box quiz" id="ecQuiz"><h2>${CT("أتحقّق","I check")}</h2>${quizH}</div>`:""}\n        ${staff?`<button class="btn btn-ghost btn-small ec-np" id="ssPrint">${CT("اطبع الجلسة","Print session")}</button>`:""}<nav class="ec-sn ec-np">${nav(L[at-1],CT("السابقة","Previous"))}${nav(L[at+1],CT("التالية","Next"))}</nav></div></section>`)}const D=[...document.querySelectorAll(".ec-steps [data-s]")],snav=document.getElementById("ecNav"),hd=document.querySelector(".site-header"),hdH=()=>hd&&getComputedStyle(hd).position==="sticky"?hd.offsetHeight:0
+if(snav)snav.style.setProperty("--enr-top",hdH()+"px")
+const paint=()=>{D.forEach((x,i)=>{const k=x.dataset.s,f=isF(k)
+x.classList.toggle("done",f)
+x.querySelector(".enr-mn").textContent=f?"✓":i+1
+const b=snav&&snav.querySelector(`[data-go="${k}"]`)
+if(b){b.classList.toggle("ok",f)
+b.classList.toggle("on",x.open)
+b.toggleAttribute("aria-current",x.open)
+if(x.open){b.setAttribute("aria-current","step")
+const ol=b.closest("ol"),l=b.parentNode
+if(ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:l.offsetLeft-(ol.clientWidth-l.offsetWidth)/2})}b.querySelector("i").textContent=f?"✓":i+1}})
+if(snav)snav.querySelector(".ec-cnt").textContent=CT(`أنجزت ${D.filter(x=>isF(x.dataset.s)).length} من ${D.length}`,`${D.filter(x=>isF(x.dataset.s)).length} of ${D.length} done`)}
+const goStep=k=>{const x=D.find(e=>e.dataset.s===k)
+if(!x)return
+D.forEach(e=>{e.open=e===x})
+paint()
+const bar=snav&&snav.offsetWidth>snav.parentNode.offsetWidth/2?snav.offsetHeight:0
+window.scrollTo({top:x.getBoundingClientRect().top+window.scrollY-hdH()-bar-14,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const finish=k=>{fin[k]=1
+try{localStorage.setItem(sk,JSON.stringify(fin))}catch(e){}paint()}
+const nextOf=k=>(D.slice(D.findIndex(x=>x.dataset.s===k)+1).find(x=>!isF(x.dataset.s))||D.find(x=>!isF(x.dataset.s))||D[D.length-1]).dataset.s
+if(D.length){D.forEach(x=>x.addEventListener("toggle",()=>{if(x.open)D.forEach(e=>{if(e!==x)e.open=false})
+paint()}))
+if(snav)snav.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>goStep(b.dataset.go)})
+document.querySelectorAll("[data-fin]").forEach(b=>{b.onclick=()=>{finish(b.dataset.fin)
+goStep(nextOf(b.dataset.fin))}})
+paint()}wireSeerahGame(document.getElementById("main"))
 const sp=document.getElementById("ssPrint")
 if(sp)sp.onclick=()=>window.print()
 const sct=document.getElementById("srChTest")
@@ -19301,8 +19334,15 @@ bs.forEach(x=>{x.disabled=true})
 try{(ok?TD_SOUNDS.correct:TD_SOUNDS.wrong)()}catch(e){}if(Object.keys(ans).length<s.quiz.length)return
 const n=score()
 if(n>=need){msg.textContent=CT(`أجبت عن ${n} من ${s.quiz.length} إجابة صحيحة.`,`You answered ${n} of ${s.quiz.length} correctly.`)
-if(d)d.disabled=false
-return}msg.innerHTML=`${CT(`أجبت عن ${n} من ${s.quiz.length} إجابة صحيحة. راجع «أتعلّم» ثم أعد المحاولة.`,`You answered ${n} of ${s.quiz.length} correctly. Read «I learn» again, then retry.`)} <button class="btn btn-ghost btn-small">${CT("أعد المحاولة","Try again")}</button>`
+if(d){d.disabled=false
+const y=document.getElementById("eqWhy")
+if(y)y.remove()
+finish("check")
+const b=document.createElement("button")
+b.className="btn btn-primary btn-small"
+b.textContent=CT("التالي","Next")
+b.onclick=()=>goStep(nextOf("check"))
+msg.append(" ",b)}return}msg.innerHTML=`${CT(`أجبت عن ${n} من ${s.quiz.length} إجابة صحيحة. راجع «أتعلّم» ثم أعد المحاولة.`,`You answered ${n} of ${s.quiz.length} correctly. Read «I learn» again, then retry.`)} <button class="btn btn-ghost btn-small">${CT("أعد المحاولة","Try again")}</button>`
 msg.querySelector("button").onclick=()=>{ans={}
 msg.textContent=""
 qs.forEach(x=>x.querySelectorAll(".eca-o").forEach(o=>{o.disabled=false
