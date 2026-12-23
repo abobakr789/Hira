@@ -6090,7 +6090,7 @@ html.rd.st-home #main>.inst-card{order:1}
   .kp-blank { display: inline-block; width: 8mm; border-bottom: .3mm solid var(--ink); }
   
   .kp-h { display: flex; align-items: baseline; gap: 2mm; margin: 3.4mm 0 1.8mm; font-size: 11.6pt; font-weight: 800; color: var(--nv); }
-  .kp-h i { font-style: normal; font-family: "HiraRuqaa", "Qomra", serif; font-size: 15pt; line-height: 1; color: var(--gd); }
+  .kp-h i { font-style: normal; font-weight: 700; font-family: "Qomra", sans-serif; font-size: 15pt; line-height: 1; color: var(--gd); }
   .plan4[lang=en] .kp-h i { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-size: 13pt; }
   .kp-h::after { content: ""; flex: 1; height: 0; border-top: .25mm solid var(--ln); transform: translateY(-1mm); }
   
@@ -6145,7 +6145,7 @@ html.rd.st-home #main>.inst-card{order:1}
     background: repeating-linear-gradient(to right, transparent 0 calc(20% - .25mm), #9AA3AD calc(20% - .25mm) 20%) bottom / 100% 1.6mm no-repeat; }
   .kp-ruler span:last-child { border-inline-end: .4mm solid var(--nv); }
   .kp-ruler b { font-size: 7.8pt; color: var(--nv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 1.6mm; }
-  .kp-ruler i { font-style: normal; font-family: "HiraRuqaa", serif; font-size: 9pt; color: var(--gd); padding-bottom: 1.4mm; }
+  .kp-ruler i { font-style: normal; font-family: "Qomra", sans-serif; font-size: 9pt; color: var(--gd); padding-bottom: 1.4mm; }
   .plan4[lang=en] .kp-ruler i { font-family: "HiraaSerif", Georgia, serif; font-style: italic; }
   .kp-path { list-style: none; position: relative; }
   .kp-path li { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; position: relative; padding: 1.4mm 0; }
@@ -6153,7 +6153,7 @@ html.rd.st-home #main>.inst-card{order:1}
   .kp-path li:last-child::before { display: none; }
   .kp-path li::after { content: ""; position: absolute; inset-inline-start: 14.3mm; top: 2.6mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #fff; border: .45mm solid var(--tl); }
   .kp-min { text-align: center; font-size: 7.4pt; color: var(--mu); line-height: 1.1; padding-top: .4mm; }
-  .kp-min b { display: block; font-family: "HiraRuqaa", "Qomra", serif; font-weight: 400; font-size: 17pt; line-height: 1; color: var(--gd); }
+  .kp-min b { display: block; font-family: "Qomra", sans-serif; font-weight: 700; font-size: 16pt; line-height: 1.15; margin-bottom: .4mm; color: var(--gd); }
   .plan4[lang=en] .kp-min b { font-family: "HiraaSerif", Georgia, serif; font-style: italic; font-size: 15pt; }
   .kp-st { padding-inline-start: 1.6mm; }
   .kp-st h4 { font-size: 10.6pt; font-weight: 800; color: var(--nv); margin-bottom: .4mm; }
@@ -6173,7 +6173,7 @@ html.rd.st-home #main>.inst-card{order:1}
   .kp-diff li::before, .kp-list li::before { content: "–"; position: absolute; inset-inline-start: 0; color: var(--tl); font-weight: 700; }
   .kp-ol { counter-reset: q; } .kp-ol li { counter-increment: q; padding-inline-start: 4.4mm; }
   .kp-ol li::before { content: counter(q) "."; font-size: 8.4pt; }
-  .plan4[lang=ar] .kp-ol li::before { content: counter(q, arabic-indic) "."; }
+  .plan4[lang=ar] .kp-ol li::before { content: counter(q) "."; }
   .kp-page > .kp-refl + .kp-foot { margin-top: 3mm; }
   .kp-incl { font-size: 8.6pt; color: var(--mu); margin-top: 1.6mm; } .kp-incl em { font-size: 10pt; margin-inline-end: 1.4mm; }
   
@@ -6234,36 +6234,31 @@ html.v2.v2-year .layout-2.one-col { grid-template-columns: minmax(0, 1fr) !impor
 @media (max-width: 900px) { .hx-cta.hx-cta-duo .btn { width: 100%; justify-content: center; } }
 
 
-.see-head p { color: var(--muted); max-width: 60ch; margin-inline: auto; }
-.see { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
-.see-list { display: grid; gap: 10px; }
-.see-it { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; text-align: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .2s, background .2s; }
-.see-it img { width: 64px; height: auto; border-radius: 4px; border: 1px solid var(--line); background: #fff; }
-.see-it b { display: block; font-size: 1.02rem; }
-.see-it em { display: block; font-style: normal; font-size: .84rem; color: var(--hira); font-weight: 600; }
-.see-it small { color: var(--muted); font-size: .8rem; }
-.see-it:hover { border-color: var(--hira); }
-.see-it[aria-selected="true"] { border-color: var(--hira); background: var(--hira-soft); }
-.see-desk { margin: 0; background: var(--stone); border-radius: 16px; padding: 30px 30px 22px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 26px; align-items: center; }
-.see-paper { position: relative; justify-self: center; width: min(100%, 430px); }
-.see-paper::before, .see-paper::after { content: ""; position: absolute; inset: 0; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(20, 32, 51, .12); }
-.see-paper::before { transform: rotate(2.4deg) translate(-6px, 6px); }
-.see-paper::after { transform: rotate(-1.6deg) translate(5px, 3px); }
-.see-paper img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 3px; background: #fff; box-shadow: 0 2px 4px rgba(20, 32, 51, .1), 0 16px 32px -18px rgba(20, 32, 51, .45); cursor: zoom-in; transform: rotate(-.4deg); }
-.see-clip { position: absolute; z-index: 2; top: -44px; inset-inline-start: 34px; width: 22px; height: 58px; border: 3px solid #8A96A6; border-radius: 12px; border-bottom-color: transparent; transform: rotate(-8deg); }
-
-.see-clip::after { content: ""; position: absolute; inset: 7px 3px 12px; border: 3px solid #8A96A6; border-top-color: transparent; border-radius: 0 0 8px 8px; }
-.see-desk figcaption { display: grid; gap: 18px; }
-.see-cap b { font-size: 1.3rem; display: block; margin-bottom: 4px; }
-.see-cap p { color: var(--muted); margin: 0; line-height: 1.8; }
-.see-nav { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .92rem; }
-.see-pg { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.see-pg:disabled { opacity: .35; cursor: default; }
-.see-pg:not(:disabled):hover { border-color: var(--hira); color: var(--hira); }
-.see-acts { display: grid; gap: 10px; }
+.see-sec .see-head { display: block; max-width: none; text-align: center; } .see-sec .see-head h2 { margin-inline: auto; }
+.see-sec .see-head p { color: var(--muted); max-width: 60ch; margin-inline: auto; text-wrap: balance; }
+.see-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 26px; }
+.see-tab { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: .96rem; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.see-tab:hover { border-color: var(--hira); }
+.see-tab[aria-pressed="true"] { background: var(--hira); border-color: var(--hira); color: #fff; }
+.see-cap { text-align: center; display: grid; gap: 2px; }
+.see-cap b { font-size: 1.45rem; line-height: 1.4; } .see-cap span { color: var(--muted); font-size: .95rem; }
+.see-stage { --w: clamp(210px, 22vw, 312px); position: relative; height: calc(var(--w) * 1.414 + 56px); margin-inline: calc(50% - 50vw); perspective: 1150px; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+.see-stage.drag { cursor: grabbing; }
+.see-card { position: absolute; left: 50%; top: 50%; width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; transform: translate(-50%, -50%); }
+.see-stage.drag .see-card { cursor: grabbing; }
+.see-card img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; border: 1px solid #D5E4F2; box-shadow: 0 10px 22px -14px rgba(20, 48, 77, .35); pointer-events: none; }
+.see-card.on { cursor: zoom-in; }
+.see-card:focus-visible { outline: none; } .see-card:focus-visible img, .see-stage:focus-visible .see-card.on img { outline: 3px solid var(--hira); outline-offset: 3px; }
+.see-nav { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; }
+.see-pg { width: 48px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.see-pg:hover { border-color: var(--hira); color: var(--hira); }
+.see-pg.see-next { width: 78px; background: var(--hira); border-color: var(--hira); color: #fff; } .see-pg.see-next:hover { background: #0D4C8C; color: #fff; }
+html[data-theme="dark"] :is(.see-tab[aria-pressed="true"], .see-pg.see-next) { background: #1266BB; border-color: #1266BB; color: #fff; }
+.see-d { text-align: center; color: var(--muted); max-width: 56ch; margin: 16px auto 14px; line-height: 1.8; text-wrap: balance; }
+.see-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .see-acts .btn { justify-content: center; min-height: 46px; }
-.see-acts small { opacity: .8; font-weight: 400; margin-inline-start: 6px; }
-.see-guides { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+.see-acts small { opacity: .85; font-weight: 400; margin-inline-start: 6px; }
+.see-guides { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 40px; }
 .see-gh { font-weight: 700; color: var(--muted); margin-inline-end: 6px; }
 .see-g { flex: 1 1 320px; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; }
 .see-g:hover { border-color: var(--hira); }
@@ -6275,8 +6270,8 @@ html.v2.v2-year .layout-2.one-col { grid-template-columns: minmax(0, 1fr) !impor
 .see-dlg-bar b { flex: 0 1 auto; } .see-dlg-bar span { flex: 1; color: var(--muted); font-size: .9rem; }
 .see-dlg-pages { display: grid; gap: 18px; padding: 18px; }
 .see-dlg-pages img { width: 100%; height: auto; background: #fff; box-shadow: var(--hs); }
-@media (max-width: 980px) { .see { grid-template-columns: 1fr; } .see-list { grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; } .see-it { scroll-snap-align: start; } .see-desk { grid-template-columns: 1fr; padding: 22px 16px; } .see-paper { width: min(100%, 360px); } }
-@media (prefers-reduced-motion: reduce) { .see-it, .see-paper img { transition: none; } }
+@media (max-width: 700px) { .see-stage { --w: min(62vw, 270px); perspective: 900px; } .see-d { min-height: 3.6em; } .see-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; } .see-tab { padding: 8px 10px; font-size: .92rem; } }
+@media (prefers-reduced-motion: reduce) { .see-tab { transition: none; } }
 
 
 .dn .wrap{max-width:760px}
@@ -13901,9 +13896,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c4889ad7b57a";
+    var s=document.createElement("script");s.src="app-more.js?v=dbca77148c19";
     s.onload=function(){
-      if(window.__moreBuild==="c4889ad7b57a")return ok();
+      if(window.__moreBuild==="dbca77148c19")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -15769,39 +15764,110 @@ return kgStage+stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map(
 const ok=!!tr
 const g=`الصف ${ORD_GRADE[y]||y}`
 const status=ok?"المحتوى متاح":"قيد الإعداد"
-return`<a class="grade-tile ${ok?"ready":"soon"}" data-gs="${subject}" href="#/year/${y}?subject=${subject}">\n              <span class="g">${g}</span>\n              ${ok?"":`<span class="status">${status}</span>`}</a>`}).join("")}\n        </div>\n      </div>`).join("")}const SEE_DOCS=[{k:"lesson-plan",t:["خطة الدرس","Lesson plan"],who:["للمعلم وقائد المدرسة","For teachers and school leaders"],d:["مراحل الدرس بالدقائق، ومعايير النجاح بمستويات SOLO، والتمايز، والهوية الوطنية.","Stages in minutes, SOLO success criteria, differentiation and national identity."],n:2,kb:259},{k:"worksheet",t:["ورقة العمل","Worksheet"],who:["للطالب","For the student"],d:["أربعة مستويات، من التذكّر إلى التطبيق، يختار المعلم منها ما يناسب كل طالب.","Four levels, from recall to application, matched to each student."],n:4,kb:424},{k:"sources",t:["ورقة المصادر والمفاهيم","Sources and concepts"],who:["للطالب","For the student"],d:["نص الآيات من الكتاب، ومعاني الكلمات، وأفكار الدرس وهداياته في صفحة واحدة.","The verses, word meanings and the lesson's ideas on one page."],n:1,kb:137},{k:"group",t:["مهام المجموعات","Group tasks"],who:["للمعلم","For the teacher"],d:["لكل مجموعة مهمة ووقت، ولكل طالب دور: القائد والباحث والكاتب والمقدّم.","A task and a time for each group, and a role for every student."],n:2,kb:325}]
+return`<a class="grade-tile ${ok?"ready":"soon"}" data-gs="${subject}" href="#/year/${y}?subject=${subject}">\n              <span class="g">${g}</span>\n              ${ok?"":`<span class="status">${status}</span>`}</a>`}).join("")}\n        </div>\n      </div>`).join("")}const SEE_DOCS=[{k:"lesson-plan",t:["خطة الدرس","Lesson plan"],who:["للمعلم وقائد المدرسة","For teachers and school leaders"],d:["مراحل الدرس بالدقائق، ومعايير النجاح بمستويات SOLO، والتمايز، والهوية الوطنية.","Stages in minutes, SOLO success criteria, differentiation and national identity."],n:2,kb:239},{k:"worksheet",t:["ورقة العمل","Worksheet"],who:["للطالب","For the student"],d:["أربعة مستويات برموز SOLO، من التذكّر إلى التطبيق، ولكل مستوى معيار نجاح يقيسه.","Four SOLO levels, from recall to application, each measuring its own success criterion."],n:4,kb:308},{k:"sources",t:["ورقة المصادر والمفاهيم","Sources and concepts"],who:["للطالب","For the student"],d:["نص الآيات من الكتاب، ومعاني الكلمات، وأفكار الدرس وهداياته في صفحة واحدة.","The verses, word meanings and the lesson's ideas on one page."],n:1,kb:345},{k:"group",t:["مهام المجموعات","Group tasks"],who:["للمعلم","For the teacher"],d:["لكل مجموعة معيار ومهمة ووقت، ولكل طالب دور، ومعها ورقة يقيّم بها الزملاء والمعلم.","A criterion, a task and a time for each group, a role for every student, and a peer and teacher rubric."],n:3,kb:826}]
 const SEE_GUIDES=[["guides/hiraa-parent-guide.pdf","art/home/guide-parent.webp",["دليل ولي الأمر","Parent guide"],["كيف تتابع ابنك في حراء، وأدوات تجمع الأسرة على التعلّم.","How to follow your child on Hiraa, and tools that bring the family together."]],["guides/hiraa-for-schools.pdf","art/home/guide-schools.webp",["حراء للمدارس","Hiraa for schools"],["المنهج والأدوات والاختبارات المعيارية الخارجية، وكيف نبدأ معكم.","The curriculum, the tools, external benchmark tests, and how we start with you."]]]
 const seePages=n=>LANG==="en"?`${n} page${n>1?"s":""}`:n===1?"صفحة واحدة":n===2?"صفحتان":n%100>=3&&n%100<=10?`${n} صفحات`:`${n} صفحة`
 const seeSize=kb=>kb>=1e3?(kb/1024).toFixed(1)+(LANG==="en"?" MB":" م.ب"):kb+(LANG==="en"?" KB":" ك.ب")
 const seeL=x=>LANG==="en"?x[1]:x[0]
-function seeHtml(){const D=SEE_DOCS[0]
-return`<div class="section-head see-head"><h2>${CT("تصفّح درسًا حقيقيًا قبل أن تقرّر","Browse a real lesson before you decide")}</h2>\n        <p>${CT("أوراق درس «سورة الانفطار» للصف الخامس كما يطبعها المعلم، من الدرس نفسه في حراء. قلّبها هنا، أو افتحها بحجمها، أو حمّلها.","The printed sheets of one real lesson, Surat Al-Infitar for Grade 5. Flip through them here, open them full size, or download them.")}</p></div>\n      <div class="see">\n        <div class="see-list" role="tablist" aria-label="${CT("أوراق الدرس","Lesson sheets")}">${SEE_DOCS.map((x,i)=>`<button type="button" role="tab" class="see-it" data-see="${i}" aria-selected="${i===0}">\n          <img src="samples/${x.k}-t.webp" alt="" width="96" height="136" loading="lazy"><span><b>${seeL(x.t)}</b><em>${seeL(x.who)}</em><small>${seePages(x.n)} · PDF</small></span></button>`).join("")}</div>\n        <figure class="see-desk" aria-live="polite">\n          <div class="see-paper"><span class="see-clip" aria-hidden="true"></span><img id="seeImg" src="samples/${D.k}-1.webp" alt="" width="1200" height="1697" loading="lazy"></div>\n          <figcaption>\n            <div class="see-cap"><b id="seeT">${seeL(D.t)}</b><p id="seeD">${seeL(D.d)}</p></div>\n            <div class="see-nav"><button type="button" class="see-pg" id="seePrev" aria-label="${CT("الصفحة السابقة","Previous page")}">‹</button><span id="seeN"></span><button type="button" class="see-pg" id="seeNext" aria-label="${CT("الصفحة التالية","Next page")}">›</button></div>\n            <div class="see-acts"><button type="button" class="btn btn-ghost" id="seeOpen">${CT("افتحها بحجمها","Open full size")}</button>\n              <a class="btn btn-primary" id="seeDl" href="samples/${D.k}.pdf" download>${CT("حمّل PDF","Download PDF")} <small id="seeSz"></small></a></div>\n          </figcaption>\n        </figure>\n      </div>\n      <div class="see-guides"><span class="see-gh">${CT("أدلة","Guides")}</span>${SEE_GUIDES.map(([u,im,t,d])=>`<a class="see-g" href="${u}" target="_blank" rel="noopener"><img src="${im}" alt="" width="120" height="90" loading="lazy"><span><b>${seeL(t)}</b><small>${seeL(d)} ${seePages(2)} · PDF</small></span></a>`).join("")}</div>`}function seeInit(){const sec=document.getElementById("seeSec")
-if(!sec)return
-let di=0,pi=1
-const $=id=>document.getElementById(id)
-const draw=()=>{const D=SEE_DOCS[di]
-$("seeImg").src=`samples/${D.k}-${pi}.webp`
-$("seeImg").alt=`${seeL(D.t)} · ${pi}/${D.n}`
+const SEE_PAGES=SEE_DOCS.flatMap((x,di)=>Array.from({length:x.n},(_,i)=>({di,pi:i+1})))
+function seeHtml(){return`<div class="section-head see-head"><h2>${CT("تصفّح درسًا حقيقيًا قبل أن تقرّر","Browse a real lesson before you decide")}</h2>\n        <p>${CT("أوراق درس «سورة الانفطار» للصف الخامس كما يطبعها المعلم. اسحبها لتتنقّل بينها، واضغط الورقة لتقرأها بحجمها.","The printed sheets of one real lesson, Surat Al-Infitar for Grade 5. Drag to move between them, and press a sheet to read it full size.")}</p></div>\n      <div class="see-tabs" role="group" aria-label="${CT("أوراق الدرس","Lesson sheets")}">${SEE_DOCS.map((x,i)=>`<button type="button" class="see-tab" data-see="${i}" aria-pressed="${i===0}">${seeL(x.t)}</button>`).join("")}</div>\n      <div class="see-cap" aria-live="polite"><b id="seeT"></b><span id="seeN"></span></div>\n      <div class="see-stage" id="seeStage" role="group" tabindex="0" aria-label="${CT("أوراق الدرس. استعمل السهمين للتنقّل","Lesson sheets. Use the arrow keys to move")}">${SEE_PAGES.map((g,i)=>{const D=SEE_DOCS[g.di]
+return`<button type="button" class="see-card" data-i="${i}" tabindex="-1" aria-hidden="true" aria-label="${CT("افتح بحجمها","Open full size")}: ${seeL(D.t)} ${g.pi}/${D.n}"><img src="samples/${D.k}-${g.pi}-m.webp" alt="" width="720" height="1018" draggable="false" decoding="async"></button>`}).join("")}</div>\n      <div class="see-nav"><button type="button" class="see-pg" id="seePrev" aria-label="${CT("الورقة السابقة","Previous sheet")}">${seeArrow(LANG!=="en")}</button><button type="button" class="see-pg see-next" id="seeNext" aria-label="${CT("الورقة التالية","Next sheet")}">${seeArrow(LANG==="en")}</button></div>\n      <p class="see-d" id="seeD"></p>\n      <div class="see-acts"><button type="button" class="btn btn-ghost" id="seeOpen">${CT("افتحها بحجمها","Open full size")}</button>\n        <a class="btn btn-primary" id="seeDl" href="samples/${SEE_DOCS[0].k}.pdf" download>${CT("حمّل PDF","Download PDF")} <small id="seeSz"></small></a></div>\n      <div class="see-guides"><span class="see-gh">${CT("أدلة","Guides")}</span>${SEE_GUIDES.map(([u,im,t,d])=>`<a class="see-g" href="${u}" target="_blank" rel="noopener"><img src="${im}" alt="" width="120" height="90" loading="lazy"><span><b>${seeL(t)}</b><small>${seeL(d)} ${seePages(2)} · PDF</small></span></a>`).join("")}</div>`}function seeArrow(right){return`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${right?"M5 12h14M13 6l6 6-6 6":"M19 12H5M11 6l-6 6 6 6"}"/></svg>`}function seeInit(){const st=document.getElementById("seeStage")
+if(!st)return
+const $=id=>document.getElementById(id),sec=document.getElementById("seeSec"),cards=[...st.querySelectorAll(".see-card")],N=cards.length
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,dir=LANG==="en"?1:-1
+const mod=x=>(x%N+N)%N
+let pos=0,goal=0,open=still?1:0,openGoal=open,raf=0,last=0,shown=-1,step=200
+const measure=()=>{step=cards[0].offsetWidth*(st.clientWidth<700?.84:.9)}
+const paint=()=>{cards.forEach((c,i)=>{let d=mod(i-pos)
+if(d>N/2)d-=N
+const a=Math.abs(d),s=Math.sign(d)*dir,near=Math.min(a,1)
+const x=s*(near*1.08+Math.max(0,a-1)*.86)*step*open,turn=-s*(near*30+Math.min(Math.max(0,a-1),1.5)*9)*open
+const size=1-near*.1-Math.min(Math.max(0,a-1),2)*.1,fade=Math.max(0,Math.min(1,(2.95-a)/.6))
+c.style.transform=`translate(-50%, -50%) translateX(${x.toFixed(1)}px) rotateY(${turn.toFixed(2)}deg) rotateZ(${((1-open)*d*2.2).toFixed(2)}deg) scale(${size.toFixed(3)})`
+c.style.opacity=fade.toFixed(2)
+c.style.visibility=fade?"visible":"hidden"
+c.style.zIndex=String(100-Math.round(a*10))})
+const now=mod(Math.round(pos))
+if(now!==shown){shown=now
+label(now)}}
+const label=i=>{const g=SEE_PAGES[i],D=SEE_DOCS[g.di]
 $("seeT").textContent=seeL(D.t)
+$("seeN").textContent=`${seeL(D.who)} · ${LANG==="en"?`page ${g.pi} of ${D.n}`:`صفحة ${g.pi} من ${D.n}`}`
 $("seeD").textContent=seeL(D.d)
-$("seeN").textContent=LANG==="en"?`Page ${pi} of ${D.n}`:`صفحة ${pi} من ${D.n}`
-$("seePrev").disabled=pi<=1
-$("seeNext").disabled=pi>=D.n
 $("seeDl").href=`samples/${D.k}.pdf`
 $("seeSz").textContent=`${seePages(D.n)} · ${seeSize(D.kb)}`
-sec.querySelectorAll("[data-see]").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.see===di)))
-if(pi<D.n){const im=new Image
-im.src=`samples/${D.k}-${pi+1}.webp`}}
-sec.querySelectorAll("[data-see]").forEach(b=>b.onclick=()=>{di=+b.dataset.see
-pi=1
-draw()})
-$("seePrev").onclick=()=>{if(pi>1){pi--
-draw()}}
-$("seeNext").onclick=()=>{if(pi<SEE_DOCS[di].n){pi++
-draw()}}
-$("seeImg").onclick=()=>seeViewer(di,pi)
-$("seeOpen").onclick=()=>seeViewer(di,pi)
-draw()}function seeViewer(di,pi){const D=SEE_DOCS[di]
+sec.querySelectorAll("[data-see]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.see===g.di)))
+cards.forEach((c,j)=>{c.classList.toggle("on",j===i)
+c.tabIndex=j===i?0:-1
+c.setAttribute("aria-hidden",String(j!==i))})}
+const tick=t=>{raf=0
+if(!st.isConnected)return
+const dt=Math.min(.05,(t-last)/1e3||.016)
+last=t
+const k=1-Math.exp(-dt*9)
+pos+=(goal-pos)*k
+open+=(openGoal-open)*(1-Math.exp(-dt*5))
+if(Math.abs(goal-pos)<.002)pos=goal
+if(Math.abs(openGoal-open)<.002)open=openGoal
+paint()
+if(pos!==goal||open!==openGoal)raf=requestAnimationFrame(tick)}
+const run=()=>{if(still){pos=goal
+paint()
+return}if(!raf){last=performance.now()
+raf=requestAnimationFrame(tick)}}
+const by=n=>{goal=Math.round(goal)+n
+run()}
+const to=i=>{let d=mod(i-Math.round(goal))
+if(d>N/2)d-=N
+by(d)}
+const view=()=>{const g=SEE_PAGES[mod(Math.round(goal))]
+seeViewer(g.di,g.pi)}
+$("seePrev").onclick=()=>by(-1)
+$("seeNext").onclick=()=>by(1)
+$("seeOpen").onclick=view
+sec.querySelectorAll("[data-see]").forEach(b=>b.onclick=()=>to(SEE_PAGES.findIndex(g=>g.di===+b.dataset.see)))
+st.onkeydown=e=>{const n=e.key==="ArrowRight"?dir:e.key==="ArrowLeft"?-dir:0
+if(n){e.preventDefault()
+by(n)}}
+let drag=null,moved=false
+st.onpointerdown=e=>{if(e.button)return
+moved=false
+drag={x:e.clientX,at:goal,id:e.pointerId,px:e.clientX,pt:e.timeStamp,v:0}}
+st.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return
+const dx=e.clientX-drag.x
+if(!moved){if(Math.abs(dx)<7)return
+moved=true
+st.setPointerCapture(e.pointerId)
+st.classList.add("drag")}const dt=Math.max(1,e.timeStamp-drag.pt)
+drag.v=.6*drag.v+.4*(e.clientX-drag.px)/dt
+drag.px=e.clientX
+drag.pt=e.timeStamp
+goal=drag.at-dir*dx/step
+if(still){pos=goal
+paint()}else run()}
+const drop=()=>{if(!drag)return
+const v=drag.v
+drag=null
+st.classList.remove("drag")
+if(!moved)return
+goal=Math.round(goal-dir*Math.max(-1.4,Math.min(1.4,v*120/step)))
+run()}
+st.onpointerup=drop
+st.onpointercancel=drop
+cards.forEach((c,i)=>c.onclick=e=>{if(moved&&e.detail){moved=false
+return}if(i===mod(Math.round(goal)))view()
+else to(i)})
+measure()
+paint()
+window.addEventListener("resize",function rs(){if(!st.isConnected)return window.removeEventListener("resize",rs)
+measure()
+paint()})
+if(still)return
+const fan=()=>{openGoal=1
+run()}
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect()
+fan()}},{threshold:.35})
+io.observe(st)}else fan()}function seeViewer(di,pi){const D=SEE_DOCS[di]
 let d=document.getElementById("seeDlg")
 if(!d){d=document.createElement("dialog")
 d.id="seeDlg"
