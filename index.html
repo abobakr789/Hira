@@ -10755,6 +10755,21 @@ html[data-theme="dark"] :is(.ttr-l li, .ttr-tag, .ttr-s li) { border-color: #2A4
 html[data-theme="dark"] .ttr-r { background: #0C1723; } html[data-theme="dark"] .ttr-q select { background: #0C1723; border-color: #2A4560; } html[data-theme="dark"] .ttr-ba.up b { color: #7BD3A0; }
 
 
+.ttw { display: grid; gap: 8px; margin-bottom: 22px; }
+.ttw-i { background: #fff; border: 1px solid #CFE1F2; border-radius: 14px; color: #14304D; }
+.ttw-h { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 56px 14px; gap: 12px; align-items: center; padding: 12px 14px; list-style: none; }
+summary.ttw-h { cursor: pointer; border-radius: 14px; } .ttw-h::-webkit-details-marker { display: none; } summary.ttw-h:hover { background: #F7FBFF; } summary.ttw-h:focus-visible { outline: 3px solid #2F9BF0; }
+summary.ttw-h::after { content: ""; width: 8px; height: 8px; border: solid #1266BB; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); } .ttw-i[open] > .ttw-h::after { transform: rotate(225deg) translate(-2px, -2px); }
+.ttw-n { color: #4C6178; } .ttw-q { line-height: 1.7; } .ttw-p { text-align: center; } .ttw-i.low .ttw-p { color: #1266BB; }
+.ttw-top { display: block; font-size: .9rem; color: #4C6178; } .ttw-top b { color: #0D4C8C; }
+.ttw-c { list-style: none; margin: 0; padding: 0 14px 10px 14px; } .ttw-c li { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(80px, 1fr) 34px; gap: 4px 14px; align-items: center; padding: 10px 0; border-top: 1px solid #E1EDF8; }
+.ttw-c strong { font-weight: 700; line-height: 1.6; } .ttw-c b { text-align: center; } .ttw-c em { display: inline-block; margin-inline-start: 8px; padding: 1px 9px; border-radius: 99px; background: #E3F4EA; color: #1E6B3E; font-style: normal; font-size: .8rem; font-weight: 700; }
+.ttw-c .ok .ttr-bar i { background: #5DB487; } .ttw-c p { grid-column: 1 / -1; margin: 0; font-size: .9rem; line-height: 1.8; color: #4C6178; } .ttw-c .ttw-why { color: #0D4C8C; font-weight: 700; }
+@media (max-width: 640px) { .ttw-h { grid-template-columns: 22px minmax(0, 1fr) 48px 12px; gap: 8px; } .ttw-h .solo { display: none; } }
+html[data-theme="dark"] .ttw-i { background: #13212F; border-color: #2A4560; color: #DCE9F5; } html[data-theme="dark"] summary.ttw-h:hover { background: #17293A; } html[data-theme="dark"] .ttw-c li { border-color: #2A4560; }
+html[data-theme="dark"] :is(.ttw-n, .ttw-top, .ttw-c p) { color: #A9BED2; } html[data-theme="dark"] :is(.ttw-top b, .ttw-c .ttw-why, .ttw-i.low .ttw-p) { color: #7DC0FA; } html[data-theme="dark"] .ttw-c em { background: #1D4030; color: #A5E0BF; }
+
+
 .ec-nw { white-space: nowrap; } .ec-nx small { font-size: 1rem; }
 .ec-art { width: 100%; height: auto; display: block; }
 .ec-h { font-size: 1.2rem; margin: 26px 0 12px; } .ec-h:first-child { margin-top: 0; }
@@ -14425,9 +14440,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=0ef6d143fa9a";
+    var s=document.createElement("script");s.src="app-more.js?v=7c79c004b62d";
     s.onload=function(){
-      if(window.__moreBuild==="0ef6d143fa9a")return ok();
+      if(window.__moreBuild==="7c79c004b62d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19130,7 +19145,7 @@ document.head.appendChild(fs)}}catch(e){};;;
 ;;;;const SOLO_AR={unistructural:"أحادي",multistructural:"متعدد",relational:"علائقي",extended_abstract:"تجريد ممتد"}
 const SOLO_C={unistructural:"#7aa6c2",multistructural:"#2e86ab",relational:"#c8941a",extended_abstract:"#7b3fa0"}
 ;;;
-;;;;const TTR_ERR={no_students:["اختر طالبًا واحدًا على الأقل ممن أدّوا الاختبار.","Choose at least one student who took the test."],not_in_class:["أحد الطلاب لم يعد في فصلك. حدّث الصفحة.","One of these students is no longer in your class. Refresh the page."],no_lessons:["اختر درسًا واحدًا على الأقل.","Choose at least one lesson."],too_many:["اختر 4 دروس على الأكثر.","Choose up to 4 lessons."],bad_due:["اختر موعدًا من اليوم إلى 60 يومًا.","Choose a date from today to 60 days ahead."],already_open:["لدى أحد هؤلاء الطلاب فرصة ثانية لم يؤدِّها بعد. انتظر موعدها، أو أزل اسمه.","One of these students has an open second chance. Wait for its date, or untick the name."],few_questions:["لم يبقَ في أحد الدروس أسئلة جديدة تكفي. أزل الدرس الذي لا يكفي.","One of the lessons has too few new questions left. Untick it."]}
+;;;;;const TTR_ERR={no_students:["اختر طالبًا واحدًا على الأقل ممن أدّوا الاختبار.","Choose at least one student who took the test."],not_in_class:["أحد الطلاب لم يعد في فصلك. حدّث الصفحة.","One of these students is no longer in your class. Refresh the page."],no_lessons:["اختر درسًا واحدًا على الأقل.","Choose at least one lesson."],too_many:["اختر 4 دروس على الأكثر.","Choose up to 4 lessons."],bad_due:["اختر موعدًا من اليوم إلى 60 يومًا.","Choose a date from today to 60 days ahead."],already_open:["لدى أحد هؤلاء الطلاب فرصة ثانية لم يؤدِّها بعد. انتظر موعدها، أو أزل اسمه.","One of these students has an open second chance. Wait for its date, or untick the name."],few_questions:["لم يبقَ في أحد الدروس أسئلة جديدة تكفي. أزل الدرس الذي لا يكفي.","One of the lessons has too few new questions left. Untick it."]}
 ;
 ;
 ;;
