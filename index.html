@@ -1039,6 +1039,7 @@ dialog.pl-hwd { padding-bottom: 0; } .pl-hwd .dialog-actions { position: sticky;
 .bell-wrap { position: relative; } .bell-btn { position: relative; }
 .bell-n { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 18px; height: 18px; border-radius: 999px; background: #D64545; color: #fff; font-size: .7rem; font-weight: 800; display: grid; place-items: center; padding: 0 4px; }
 .bell-panel { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; width: min(360px, 92vw); max-height: 70vh; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--hs); z-index: 200; }
+@media (max-width: 700px) { .bell-panel { position: fixed; top: 62px; inset-inline: 10px; width: auto; } } 
 .bell-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); }
 .bell-item { display: flex; gap: 10px; padding: 10px 14px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
 .bell-item:hover { background: var(--hira-soft); } .bell-item.unread { background: color-mix(in srgb, var(--dawn) 10%, var(--paper)); }
