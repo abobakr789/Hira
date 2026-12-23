@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="063dc4a0a08b"
+window.__moreBuild="929e550ef30a"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -19679,44 +19679,59 @@ draw()
 d.showModal()}async function pageMemorize(){const h=navH()
 setNav("")
 if(!state.session){location.hash="#/login"
-return}const en=LANG==="en"||state.myTrack==="non_native",me=state.session.user.id,deck="nawawi"
+return}state.pageSubject="quran"
+setTheme()
+const en=LANG==="en"||state.myTrack==="non_native",me=state.session.user.id,deck="nawawi"
 loading()
 const{data:rows}=await sb.from("memo_progress").select("card, box, due_at, reviews").eq("user_id",me).eq("deck",deck)
 const P=new Map((rows||[]).map(r=>[r.card,r]))
 const now=Date.now()
 const due=NAWAWI.filter(c=>P.has(String(c.n))&&new Date(P.get(String(c.n)).due_at).getTime()<=now)
 const fresh=NAWAWI.filter(c=>!P.has(String(c.n))).slice(0,5)
-let queue=[...due,...fresh],i=0,hide=false,doneN=0
+let queue=[...due,...fresh],i=0,hide=false
+const seen=new Set,N=NAWAWI.length
 const known=()=>[...P.values()].filter(r=>r.box>=3).length
-const head=()=>`<section class="page-head"><div class="wrap" style="padding-bottom:26px"><div class="crumbs"><a href="#/my">${en?"My page":"صفحتي"}</a></div>\n      ${memoTabs("hadith",en)}\n      <h1>${en?"Memorise: An-Nawawi's Forty Hadith":"احفظ: الأربعون النووية"}</h1>\n      <p class="muted">${en?"Each hadith comes back just before you would forget it. Rate yourself honestly.":"يعود إليك كل حديث قبل أن تنساه بقليل. قيّم نفسك بصدق."}</p>\n      <div class="memo-stats"><div><b>${known()}/42</b><span>${en?"memorised":"حفظتها"}</span></div><div><b>${due.length}</b><span>${en?"to review today":"للمراجعة اليوم"}</span></div><div><b>${fresh.length}</b><span>${en?"new today":"جديدة اليوم"}</span></div></div>\n      <div class="memo-bar"><i style="width:${Math.round(known()/42*100)}%"></i></div></div></section>`
+const ring=(k,l)=>{const pc=Math.round(k/N*100),arc=(n,c)=>n?`<circle class="${c}" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="${n/N*100} 100" transform="rotate(-90 60 60)"/>`:""
+return`<svg class="mz-ring" viewBox="0 0 120 120" role="img" aria-label="${en?`${pc}% memorised`:`حفظت ${pc}%`}"><circle class="b" cx="60" cy="60" r="52"/>${arc(k+l,"l")}${arc(k,"k")}<text x="60" y="57" direction="ltr" text-anchor="middle" dominant-baseline="central">${pc}%</text><text class="s" x="60" y="80" text-anchor="middle" dominant-baseline="central">${en?"memorised":"محفوظ"}</text></svg>`}
+const head=()=>`<section class="page-head mz-head"${en?' dir="ltr"':""}><div class="wrap"><div class="crumbs"><a href="#/my">${en?"My page":"صفحتي"}</a></div>\n      ${memoTabs("hadith",en)}\n      <h1>${en?"Memorise: An-Nawawi's Forty Hadith":"احفظ: الأربعون النووية"}</h1>\n      <p class="muted">${en?"Each hadith comes back just before you would forget it. Rate yourself honestly.":"يعود إليك كل حديث قبل أن تنساه بقليل. قيّم نفسك بصدق."}</p></div></section>`
+const side=()=>{const k=known(),l=P.size-k,rest=queue.slice(i),nw=rest.filter(c=>!P.has(String(c.n))).length
+const row=(c,t,v)=>`<li class="${c}"><span>${t}</span><b>${v}</b></li>`
+return`<aside class="mz-side" aria-label="${en?"My progress":"تقدّمي"}"><h2>${en?"My progress":"تقدّمي"}</h2>${ring(k,l)}\n        <ul class="mz-key">${row("k",en?"Memorised":"حفظتها",k)}${row("l",en?"Still learning":"أتدرّب عليها",l)}${row("n",en?"Not started":"لم أبدأها",N-P.size)}</ul>\n        <ul class="mz-day"><li class="t">${en?"Left today":"بقي اليوم"}</li>${row("",en?"To review":"للمراجعة",rest.length-nw)}${row("",en?"New":"جديدة",nw)}</ul></aside>`}
+const page=card=>h(head()+`<section class="section mz"${en?' dir="ltr"':""}><div class="wrap mz-grid">${card}${side()}</div></section>`)
+const back=(r,old)=>{if(r===0)return en?"again this session":"يعود في آخر الجلسة"
+const d=MEMO_DAYS[r===1?Math.max(1,old):Math.min(6,old+1)]
+return d===1?en?"back tomorrow":"يعود غدًا":en?`back in ${d} days`:`يعود بعد ${d} ${d<=10?"أيام":"يومًا"}`}
+const nHad=n=>n===1?"حديثًا واحدًا":n===2?"حديثين":`${n} ${n<=10?"أحاديث":"حديثًا"}`
 const cloze=t=>t.split(" ").map((w,k)=>k%3===2&&w.length>2?`<button class="memo-gap" type="button">${esc(w)}</button>`:esc(w)).join(" ")
 const draw=()=>{const c=queue[i]
-if(!c){h(head()+`<section class="section"><div class="wrap" style="max-width:760px"><div class="memo-card done"><div style="font-size:3rem">🌟</div>\n        <h2>${en?"Done for today!":"انتهيت لليوم!"}</h2><p class="muted">${en?`You reviewed ${doneN} hadiths. Come back tomorrow for the next ones.`:`راجعت ${doneN} أحاديث. عد غدًا لتكمل.`}</p>\n        <div class="memo-acts"><a class="btn btn-primary" href="#/my">${en?"Back to my page":"العودة إلى صفحتي"}</a>\n        <button class="btn btn-ghost" id="memoMore">${en?"5 more new hadiths":"5 أحاديث جديدة أخرى"}</button></div></div></div></section>`)
+if(!c){page(`<div class="mz-card mz-done">${LAMPS[2]}\n        <h2>${en?"Done for today!":"انتهيت لليوم!"}</h2><p class="muted">${!seen.size?en?"Nothing is due today. Come back tomorrow.":"لا مراجعة مستحقة اليوم. عد غدًا.":en?`You reviewed ${seen.size} ${seen.size===1?"hadith":"hadiths"}. Come back tomorrow for the next ones.`:`راجعت ${nHad(seen.size)}. عد غدًا لتكمل.`}</p>\n        <div class="mz-acts"><a class="btn btn-primary" href="#/my">${en?"Back to my page":"العودة إلى صفحتي"}</a>\n        ${P.size<N?`<button class="btn btn-ghost" id="memoMore">${en?"More new hadiths":"أحاديث جديدة أخرى"}</button>`:""}</div></div>`)
 const mm=document.getElementById("memoMore")
 if(mm)mm.onclick=()=>{const more=NAWAWI.filter(x=>!P.has(String(x.n))&&!queue.includes(x)).slice(0,5)
 if(!more.length){toast(en?"You have started all 42 hadiths":"بدأت الأحاديث الـ42 كلها")
 return}queue=[...queue,...more]
 draw()}
 return}const st=P.get(String(c.n))
-h(head()+`<section class="section"><div class="wrap" style="max-width:760px">\n        <div class="memo-card"><div class="memo-top"><span class="memo-n">${en?"Hadith":"الحديث"} ${c.n}</span><span class="muted">${i+1}/${queue.length}${st?"":` · <b class="memo-new">${en?"new":"جديد"}</b>`}</span></div>\n          <p class="muted">${en?"Narrated by":"عن"} ${esc(c.r)}</p>\n          <div class="memo-text" id="memoText" dir="rtl">${st&&st.box>0&&!hide?`<span class="memo-hint">«${esc(c.t.split(" ").slice(0,4).join(" "))} …»</span>`:`«${hide?cloze(c.t):esc(c.t)}»`}</div>\n          ${c.en&&en?`<p class="memo-en" dir="ltr">${esc(c.en)}</p>`:""}\n          <p class="muted" style="font-size:.9rem">${en?"Reported by":"رواه"} ${esc(c.s)}</p>\n          <div class="memo-acts">${st&&st.box>0&&!hide?`<button class="btn btn-dawn" id="memoShow">${en?"Recite it, then show the text":"سمّعه لنفسك، ثم اعرض النص"}</button>`:""}\n            <button class="btn btn-ghost btn-small" id="memoCloze">${hide?en?"Show all words":"اعرض كل الكلمات":en?"Test me: hide some words":"اختبرني: أخفِ بعض الكلمات"}</button></div>\n          <div class="memo-rate"><p class="pref-label">${en?"How well do you know it?":"كيف حفظك له؟"}</p>\n            <button class="memo-r r0" data-r="0">${LAMPS[0]} ${en?"Not yet":"لم أحفظه بعد"}</button><button class="memo-r r1" data-r="1">${LAMPS[1]} ${en?"With effort":"بصعوبة"}</button><button class="memo-r r2" data-r="2">${LAMPS[2]} ${en?"Well":"أحفظه جيدًا"}</button></div></div></div></section>`)
+const hid=st&&st.box>0&&!hide,old=st?st.box:0
+const rate=(r,t)=>`<button class="mz-r r${r}" data-r="${r}">${LAMPS[r]}<span><b>${t}</b><small>${back(r,old)}</small></span></button>`
+page(`<article class="mz-card">\n          <div class="mz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${queue.length}" aria-valuenow="${i}" aria-label="${en?"This session":"جلسة اليوم"}"><i style="width:${i/queue.length*100}%"></i></div>\n          <div class="mz-top"><h2>${en?"Hadith":"الحديث"} ${c.n}${st?"":` <span class="mz-new">${en?"New":"جديد"}</span>`}</h2><span class="muted">${en?`${i+1} of ${queue.length}`:`${i+1} من ${queue.length}`}</span></div>\n          <p class="mz-by">${en?"Narrated by":"عن"} ${esc(c.r)}</p>\n          <div class="mz-text" id="memoText" dir="rtl" lang="ar">${hid?`<span class="memo-hint">«${esc(c.t.split(" ").slice(0,4).join(" "))} …»</span>`:`«${hide?cloze(c.t):esc(c.t)}»`}</div>\n          ${c.en&&en?`<p class="mz-en" dir="ltr">${esc(c.en)}</p>`:""}\n          <p class="mz-src">${en?"Reported by":"رواه"} ${esc(c.s)}</p>\n          <div class="mz-acts">${hid?`<button class="btn btn-primary" id="memoShow">${en?"Recite it, then show the text":"سمّعه لنفسك، ثم اعرض النص"}</button>`:""}\n            <button class="btn btn-ghost" id="memoCloze">${hide?en?"Show all words":"اعرض كل الكلمات":en?"Test me: hide some words":"اختبرني: أخفِ بعض الكلمات"}</button></div>\n          <div class="mz-rate"><h3>${en?"How well do you know it?":"كيف حفظك له؟"}</h3><div>${rate(0,en?"Not yet":"لم أحفظه بعد")}${rate(1,en?"With effort":"بصعوبة")}${rate(2,en?"Well":"أحفظه جيدًا")}</div></div></article>`)
 const sh=document.getElementById("memoShow")
 if(sh)sh.onclick=()=>{document.getElementById("memoText").innerHTML=`«${esc(c.t)}»`
 sh.remove()}
 document.getElementById("memoCloze").onclick=()=>{hide=!hide
 draw()}
 document.querySelectorAll(".memo-gap").forEach(g=>g.onclick=()=>g.classList.add("open"))
-document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const r=+b.dataset.r,old=st?st.box:0
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{const r=+b.dataset.r
 const box=r===0?0:r===1?Math.max(1,old):Math.min(6,old+1)
 const dueAt=r===0?new Date(Date.now()+10*6e4):new Date(Date.now()+MEMO_DAYS[box]*864e5)
 const row={user_id:me,deck,card:String(c.n),box,due_at:dueAt.toISOString(),reviews:(st?st.reviews:0)+1,last_review:(new Date).toISOString()}
 P.set(row.card,row)
-doneN++
+seen.add(row.card)
 sb.from("memo_progress").upsert(row).then(({error})=>{if(error)console.warn(error)})
 if(r===0)queue.push(c)
 i++
 hide=false
 draw()})}
-draw()}function memoTabs(cur,en){const t=(k,href,ic,ar,e)=>`<a href="${href}" class="${cur===k?"on":""}">${ic} ${en?e:ar}</a>`
+draw()}function memoTabs(cur,en){const t=(k,href,ic,ar,e)=>`<a href="${href}" class="${cur===k?"on":""}"${cur===k?' aria-current="page"':""}>${ic} ${en?e:ar}</a>`
 return`<div class="memo-tabs">${t("mushaf","#/mushaf","📗","المصحف","The Mushaf")}${t("path","#/hifz-path","🌱","مسار حفظي","My memorisation path")}${t("hadith","#/memorize?t=hadith","📜","الأربعون النووية","Forty Hadith")}</div>`}async function mushafHwDialog(R,en){const me=state.session.user.id
 const{data:all}=await sb.from("classes").select("id, name, year_group, school_id, subject_id, archived, class_teachers(teacher_id)").eq("archived",false).order("year_group").order("name")
 const mine=(all||[]).filter(c=>(c.subject_id==null||c.subject_id===1)&&(state.profile.role!=="teacher"||(c.class_teachers||[]).some(x=>x.teacher_id===me)))
