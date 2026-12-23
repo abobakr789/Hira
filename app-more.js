@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="9590f3a22bb3"
+window.__moreBuild="182165d32c25"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6430,7 +6430,7 @@ async function drList(){const[{data:L,error},{data:kn}]=await Promise.all([sb.rp
 if(error||!L)return drFail(en)
 const S=[...new Set(L.map(x=>x.subj))],lab=x=>x.lapsed?T("جدّده","Refresh"):x.done?T("أتقنته","Mastered"):x.n?T("أكمل","Continue"):T("ابدأ","Start")
 const row=x=>{const e=drEn(x)
-return`<li><a class="${x.done?"ok":""}" href="#/drill?o=${encodeURIComponent(x.code)}"${e?' dir="ltr" lang="en"':""}><b>${esc(e&&x.en?x.en:x.ar)}</b>${x.done?"":drSteps(x.step,en)}<span>${lab(x)}</span></a></li>`}
+return`<li><a class="${x.done?"ok":""}" href="#/drill?o=${encodeURIComponent(x.code)}"${e?' dir="ltr" lang="en"':""}><b dir="auto">${esc(e&&x.en?x.en:x.ar)}</b>${x.done?"":drSteps(x.step,en)}<span>${lab(x)}</span></a></li>`}
 h(`<section class="drl" ${en?'dir="ltr" lang="en"':""}><div class="wrap"><h1>${T("تدرّب حتى تتقن","Practise to mastery")}</h1><p class="drl-lead">${T("اختر ناتجًا. كل إجابة صحيحة ترفعك درجة، والخطأ يعيدك درجة واحدة. خمس درجات وتتقنه.","Choose an outcome. A right answer moves you up a step and a wrong one moves you back one. Five steps and it is yours.")}</p>${kn>0?`<div class="drl-kp"><div><b>${T("ثبّت ما أتقنته","Keep what you mastered")}</b><span>${T(`${kn===1?"ناتج واحد حان وقت تثبيته":kn===2?"ناتجان حان وقت تثبيتهما":kn<=10?`${kn} نواتج حان وقت تثبيتها`:`${kn} ناتجًا حان وقت تثبيتها`}، وسؤالان عن كل ناتج يكفيان.`,`${kn} ${kn===1?"outcome is":"outcomes are"} due. Two questions each are enough.`)}</span></div><a class="btn btn-primary" href="#/drill?keep=1">${T("ابدأ التثبيت","Start")}</a></div>`:""}\n      ${L.length?S.map(s=>{const A=L.filter(x=>x.subj===s),sub=SUBJECTS[SUBJECT_BY_ID[s]]||{}
 A.sort((a,b)=>a.done-b.done||(b.n>0)-(a.n>0))
 return`<section class="drl-g"><h2>${esc(en&&sub.en||sub.name||"")}<small>${T(`أتقنت ${A.filter(x=>x.done).length} من ${A.length}`,`${A.filter(x=>x.done).length} of ${A.length} mastered`)}</small></h2><ul class="drl-l">${A.map(row).join("")}</ul></section>`}).join(""):`<div class="empty"><strong>${T("لا نواتج جاهزة لصفك بعد","No outcomes are ready for your grade yet")}</strong></div>`}</div></section>`)}async function drRun(code){const{data:D,error}=await sb.rpc("drill_open",{p_code:code})
