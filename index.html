@@ -12183,13 +12183,26 @@ root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>$
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
+if(kgO.kg&&/^KG[12]-/.test(focus.code||""))kgGames()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
 menu()})
 root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SND.p("tick")
 const g=b.dataset.g
 if(g==="classic"){root.innerHTML=""
-cfg.classic()}else run(g==="sort"?"sorter":g)})}function finish(mode,score,max,opts){discard()
+cfg.classic()}else run(g==="sort"?"sorter":g)})}function kgGames(){const m=root.querySelector(".arc-menu")
+if(!m)return
+m.querySelectorAll('[data-g="tower"],[data-g="ladder"]').forEach(b=>b.remove())
+const host=document.createElement("div")
+m.querySelector(".arc-grid").before(host)
+const go=()=>window.HiraKG&&host.isConnected&&window.HiraKG.strip(host,{root,code:focus.code,en,back:menu,onFinish:cfg.onFinish})
+if(window.HiraKG)return go()
+let t=document.getElementById("kgpJs")
+if(!t){t=document.createElement("script")
+t.id="kgpJs"
+t.src="art/kgp/kgplay.js?v=1"
+t.onerror=()=>t.remove()
+document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
 const msg=stars===3?T("ممتاز! جولة كاملة","Perfect round!"):stars===2?T("أحسنت! أنت قريب من القمّة","Well done! Almost perfect"):T("بداية طيّبة، جرّب مرّة أخرى","Good start, try again")
 root.innerHTML=`${hud(opts.title)}<div class="arc-end">\n          <div class="arc-medal">${opts.medal||"🏅"}</div>\n          <div class="arc-stars" aria-label="${stars} / 3">${[0,1,2].map(i=>`<i class="${i<stars?"on":""}" style="--d:${i*.18}s">★</i>`).join("")}</div>\n          <h3>${msg}</h3><p class="arc-big">${opts.big||`${score} / ${max}`}</p>${opts.sub?`<p class="arc-sub">${opts.sub}</p>`:""}\n          <p class="arc-pts" aria-live="polite">${T("جارٍ حفظ نقاطك…","Saving your points…")}</p>\n          ${opts.missed&&opts.missed.length?`<details class="arc-review" open><summary>${T("راجع ما فاتك","Review what you missed")} (${opts.missed.length})</summary><ul>${opts.missed.map(q=>`<li><span dir="auto">${esc(q.prompt)}</span><b dir="auto">${esc(q.solution)}</b></li>`).join("")}</ul></details>`:""}\n          <div class="arc-acts"><button class="arc-btn gold" type="button" data-again>${opts.againLabel||T("🔁 العب مرّة أخرى","🔁 Play again")}</button><button class="arc-btn" type="button" data-menu>${opts.menuLabel||T("🎮 لعبة أخرى","🎮 Another game")}</button></div></div>`
@@ -13474,9 +13487,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=17f8c21ffd3d";
+    var s=document.createElement("script");s.src="app-more.js?v=3ad187cea1aa";
     s.onload=function(){
-      if(window.__moreBuild==="17f8c21ffd3d")return ok();
+      if(window.__moreBuild==="3ad187cea1aa")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

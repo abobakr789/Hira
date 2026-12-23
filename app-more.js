@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="17f8c21ffd3d"
+window.__moreBuild="3ad187cea1aa"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -18195,7 +18195,7 @@ let rw=reader&&reader.words||[]
 if(en&&rw.length){const hasEn=w=>/[A-Za-z]/.test(w&&w[1]||""),tx={}
 const need=rw.filter(w=>w&&w[0]&&!hasEn(w)).map(w=>w[0])
 if(need.length){try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",need);(data||[]).forEach(r=>{tx[r.word]=r.en})}catch(e){}}if(need.some(w=>!tx[w])){try{const d=await(await fetch("data/reader-en.json")).json()
-need.forEach(w=>{if(!tx[w]&&Object.prototype.hasOwnProperty.call(d,w))tx[w]=d[w]})}catch(e){}}rw=rw.map(w=>!w?null:hasEn(w)?w:tx[w[0]]?[w[0],tx[w[0]]]:null).filter(Boolean)}const lessons=[{id:l.id,title:l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw}]
+need.forEach(w=>{if(!tx[w]&&Object.prototype.hasOwnProperty.call(d,w))tx[w]=d[w]})}catch(e){}}rw=rw.map(w=>!w?null:hasEn(w)?w:tx[w[0]]?[w[0],tx[w[0]]]:null).filter(Boolean)}const lessons=[{id:l.id,code:l.code,title:l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw}]
 if(l.unit_id){try{const{data}=await sb.from("lessons").select("id, sort_order, title_ar, game_items(game, source, payload, sort_order), lesson_summaries(content)").eq("unit_id",l.unit_id).neq("id",l.id).order("sort_order");(data||[]).forEach(x=>{const ls=Array.isArray(x.lesson_summaries)?x.lesson_summaries[0]:x.lesson_summaries
 const k=ls&&ls.content||{}
 lessons.push({id:x.id,title:x.title_ar,items:x.game_items||[],words:k.words||[],quiz:k.quiz||[]})})}catch(e){}}if(!document.body.contains(box))return
