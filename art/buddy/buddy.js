@@ -272,7 +272,7 @@ return}if(state==="think"||state==="good"||state==="hint"){const pic=state==="go
 if(pic.complete&&pic.naturalWidth){const h=H*.96,w=pic.naturalWidth*h/pic.naturalHeight
 cg.clearRect(0,0,W,H)
 cg.drawImage(pic,(W-w)/2,H-h,w,h)
-settle()}say(state==="hint"?EN?"So close! Read the hint, then try again":girl?"قريب! اقرئي التلميح، ثم حاولي":"قريب! اقرأ التلميح، ثم حاول":state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":msg==="retry"?EN?"You looked again and got it!":girl?"أحسنتِ! راجعتِ ثم أصبتِ":"أحسنتَ! راجعتَ ثم أصبتَ":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
+settle()}say(state==="hint"&&msg==="auto"?EN?"So close! Try once more":girl?"قريب! حاولي مرة ثانية":"قريب! حاول مرة ثانية":state==="hint"?EN?"So close! Read the hint, then try again":girl?"قريب! اقرئي التلميح، ثم حاولي":"قريب! اقرأ التلميح، ثم حاول":state==="think"?EN?"One moment, thinking…":"لحظة، أفكّر…":msg==="retry"?EN?"You looked again and got it!":girl?"أحسنتِ! راجعتِ ثم أصبتِ":"أحسنتَ! راجعتَ ثم أصبتَ":EN?"Well done!":girl?"أحسنتِ!":"أحسنتَ!")
 if(state!=="think")timer=setTimeout(()=>play("idle"),(state==="hint"?3200:msg?2600:2050)/speed)
 return}if(reduce.matches||document.hidden){mode="idle"
 if(state==="intro")say(ASK)
