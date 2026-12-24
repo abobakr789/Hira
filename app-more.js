@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="6df709758711"
+window.__moreBuild="59601edc79ad"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -317,7 +317,7 @@ return v?`<span class="rd-lv" style="--lv:${v.c}">المستوى ${v.n}</span>`:
 var rdLibOf=code=>String(code||"").replace(/-T\d+-L\d+$/,"")
 var rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
 var lxChipsHtml=()=>`<div class="lx-chips" role="group" aria-label="تصفية الكتب">${[["","الكل"],["new","لم أقرأه"],["fin","قرأتُه"]].map(([k,t])=>`<button type="button" class="chip${k===""?" on":""}" data-f="${k}">${t}</button>`).join("")}</div>`
-var lxArrHtml=()=>`<span class="lx-arr"><button type="button" class="lx-all" aria-expanded="false">عرض الكل</button><button type="button" data-d="1" aria-label="السابق">›</button><button type="button" data-d="-1" aria-label="التالي">‹</button></span>`
+var lxArrHtml=()=>`<span class="lx-arr"><button type="button" class="lx-all" aria-expanded="false">${CT("عرض الكل","Show all")}</button><button type="button" data-d="1" aria-label="${CT("السابق","Back")}">›</button><button type="button" data-d="-1" aria-label="${CT("التالي","Next")}">‹</button></span>`
 var lxNorm=t=>String(t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()
 var lxStarN=r=>{if(!r||!r.quiz_at)return 0
 const x=r.score/(r.max_score||5)
@@ -432,7 +432,7 @@ lxRails(root,blocks)
 root.querySelectorAll(".lx-all").forEach(b=>b.onclick=()=>{const g=grp(b)
 if(!g)return
 const on=g.classList.toggle("open")
-b.textContent=on?"عرض أقل":"عرض الكل"
+b.textContent=on?CT("عرض أقل","Show less"):CT("عرض الكل","Show all")
 b.setAttribute("aria-expanded",String(on))})
 root.querySelectorAll(".lx-chips .chip").forEach(c=>c.onclick=()=>{root.querySelectorAll(".lx-chips .chip").forEach(x=>x.classList.toggle("on",x===c))
 root.dataset.f=c.dataset.f
@@ -10018,7 +10018,26 @@ if(i<0)i=L.findIndex(b=>!(RR[b.id]&&RR[b.id].finished_at))
 if(i<0)i=0
 i=Math.max(0,Math.min(i-1,L.length-n))
 return L.slice(i,i+n)}
-async function pageLibHome(){const h=navH()
+async function lbTopics(el,M,LV,lv,RR,card){if(!el)return
+if(!LB_TOPICS)LB_TOPICS=await fetch("art/banner/topics.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>null)
+if(!LB_TOPICS||!el.isConnected)return
+const by={},at={}
+LV.forEach(b=>{at[b.code]=b.lv})
+M.forEach(b=>{by[b.code]=b})
+const far=b=>at[b.code]==null?0:Math.abs(at[b.code]-lv),done=b=>!!(RR[b.id]&&RR[b.id].finished_at)
+const L=LB_TOP.map(([k,a,e])=>({k,t:CT(a,e),B:(LB_TOPICS[k]||[]).map(c=>by[c]).filter(b=>b&&(at[b.code]==null||at[b.code]>=lv-9&&at[b.code]<=lv+3)).sort((x,y)=>done(x)-done(y)||far(x)-far(y))})).filter(x=>x.B.length>=3)
+if(L.length<2)return
+L.forEach(x=>{const f=(LB_TOPICS._img||{})[x.k]
+x.src=f?"art/banner/"+f:""})
+let cur=""
+try{cur=localStorage.getItem("hira-lb-topic")||""}catch(e){}el.innerHTML=`<section class="lb-tp"><h2>${CT("ماذا تحب أن تقرأ؟","What do you like to read about?")}</h2><div class="lb-tps">${L.map(x=>`<button type="button" data-tp="${x.k}" aria-pressed="false">${x.src?`<img src="${x.src}" alt="" loading="lazy">`:""}<b>${x.t}</b></button>`).join("")}</div><div id="lbTpS" aria-live="polite"></div></section>`
+const open=(k,by1)=>{const x=L.find(z=>z.k===k),s=el.querySelector("#lbTpS")
+el.querySelectorAll("[data-tp]").forEach(b=>b.setAttribute("aria-pressed",String(!!x&&b.dataset.tp===k)))
+if(by1)try{localStorage.setItem("hira-lb-topic",x?k:"")}catch(e){}s.innerHTML=x?`<div class="lx-ug lb-sh"><header><div><h2>${x.t}</h2><small>${RA_N(x.B.length,LANG==="en","كتاب واحد","كتابان","كتب","book","books").replace(/^(\d{2,}) كتاب واحد$/,"$1 كتابًا")}</small></div>${lxArrHtml()}</header><div class="bk-shelf lx-rail">${x.B.map(b=>card(b)).join("")}</div><i class="lb-board" aria-hidden="true"></i></div>`:""
+if(x)lxRails(s,".lb-sh")}
+el.onclick=e=>{const b=e.target.closest("[data-tp]")
+if(b)open(b.getAttribute("aria-pressed")==="true"?"":b.dataset.tp,true)}
+open(cur)}async function pageLibHome(){const h=navH()
 setNav("lib")
 loading()
 const p=state.profile||{},me=state.session.user.id
@@ -10066,11 +10085,12 @@ const NM={islamic:CT("التربية الإسلامية","Islamic Education"),ar
 const shelf=(id,pic,title,sub,L,all,cls2)=>L.length?`<section class="lx-ug lb-sh ${cls2||""}" id="${id}"><header>${pic?`<span class="lb-pic"><img src="${pic}" alt="" loading="lazy"></span>`:""}<div><h2>${title}</h2>${sub?`<small>${sub}</small>`:""}</div>${all?`<a class="lb-all" href="${all}">${CT("عرض الكل","Show all")}</a>`:""}${lxArrHtml().replace(/<button type="button" class="lx-all".*?<\/button>/,"")}</header><div class="bk-shelf lx-rail">${L.map(b=>card(b)).join("")}</div><i class="lb-board" aria-hidden="true"></i></section>`:""
 const favShelf=()=>shelf("lbFavS","",CT("كتبي المفضلة","My favourites"),"",lbFav().map(id=>M.get(id)).filter(Boolean),"","lb-favs")
 const near=LV.filter(b=>b.lv===lv||b.lv===lv+1),lvL=near.filter(b=>!fin(b)).concat(near.filter(fin)).slice(0,12)
-h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <div id="lbVoice"></div><section class="lb-res" id="lbRes" hidden></section><div id="lbBody">\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
+h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <div id="lbVoice"></div><section class="lb-res" id="lbRes" hidden></section><div id="lbBody"><div id="lbTp"></div>\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
 return shelf("lb-"+x.k,subjPic(x.k,x.trk==="NN"?"non_native":"native"),NM[x.k],CT(`قرأتَ ${d} من ${x.L.length} كتابًا`,`${d} of ${x.L.length} books read`),lbWindow(x.L,RR,kid?8:12),lbAll(x.k,x.y,x.trk))}).join("")}\n      <div id="lbFavBox">${favShelf()}</div>\n      ${shelf("lbLv","",CT("قصص من مستواك","Stories at your level"),CT("تقدّم إلى المستوى التالي حين تتقن ثلاثة كتب","Move up when you master three books"),lvL,`#/maktaba?t=${atrk}`)}\n      ${shelf("lbTop","",CT("الأكثر قراءة في صفك","Most read in your class"),"",TOP,"")}</div></div>`)
 const root=document.querySelector(".lb")
 lxWire(root,".lb-sh")
 raLink(document.getElementById("lbVoice"),me)
+lbTopics(document.getElementById("lbTp"),M,LV,lv,RR,card).catch(()=>{})
 root.addEventListener("click",e=>{const f=e.target.closest(".lb-fav")
 if(f){const id=f.dataset.fav,L=lbFav(),had=L.includes(id),N=had?L.filter(x=>x!==id):[id,...L].slice(0,60)
 try{localStorage.setItem("hira-rd-fav",JSON.stringify(N))}catch(x){}rdSync.soon()
