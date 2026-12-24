@@ -24240,9 +24240,16 @@ if(n)return box48(`<path d="M8 6.500c11-1 21-1 32 0 1.300 11 1.300 23 0 34.500-1
 const f=REG&&REG[k]
 if(f)return`<img src="${new URL("art/"+f+(/\.\w+$/.test(f)?"":".webp"),BASE).href}" alt="" style="display:block;width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none;background:none">`
 return window.HiraGI&&window.HiraGI.art(k)||""}
+const QS=".q-stem, .q-opt, .pv-stem, .pv-opts, .paper-stem, .paper-opts, .lv-q, .lv-opt, .pg .q",QPIC={"🌙":"icons-v13/crescent.webp","👁":"icons-v13/eye.webp","✋":"icons-v15/raised-hand.webp","🇦🇪":"icons-v13/uae-flag.webp","✏":"icons-v13/pencil.webp","😢":"icons-v13/sad-child.webp","🍭":"icons-v13/sweet.webp","⭐":"star","🧢":"cap","🥒":"cucumber","🐸":"frog","🍓":"strawberry","🐇":"rabbit","🐊":"crocodile","👧":"girl","👩‍⚕":"doctor","📕":"book","🍅":"tomato","🐥":"chick","🕒":"clock3","⚪":"circle","🟦":"square","🔴":"red-spot","🍟":"fries","➡":"arrow"}
+const qDrawn=(el,e)=>{const f=QPIC[nk(e)]
+return f&&el.closest(QS)?`<img src="${new URL("art/"+(/\.\w+$/.test(f)?f:"qpic/"+f+".svg"),BASE).href}" alt="" style="display:block;width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none;background:none">`:""}
+const qSize=el=>{const o=el.closest(".q-opt"),st=!o&&el.closest(".q-stem"),has=x=>/[\p{L}\p{N}]/u.test([...x.childNodes].map(c=>c.nodeType===3||!c.querySelector||!c.matches("hg-i")?c.textContent:"").join("").replace(PRE,""))
+if(o&&!has(el.parentNode))el.style.setProperty("--hp","3.6em")
+else if(st&&!(el.previousSibling&&has({childNodes:[el.previousSibling]})))el.style.setProperty("--hp","2.5em")}
 const drawn=e=>{const k=nk(e),g=k.replace(/\u200D[\u2640\u2642]/g,"")
 return draw1(k)||draw1(g)||SAME[g]&&draw1(SAME[g])||""}
-const fillPic=el=>{const e=el.dataset.e,a=/^(⭐|🌟)/.test(e)&&!el.closest(".rd-conf, .lv-podium, .race-list, .lv-board")?STAR:drawn(e)
+const fillPic=el=>{qSize(el)
+const e=el.dataset.e,a=qDrawn(el,e)||(/^(⭐|🌟)/.test(e)&&!el.closest(".rd-conf, .lv-podium, .race-list, .lv-board")?STAR:drawn(e))
 if(a){el.firstChild.innerHTML=a
 const c=el.firstChild.firstElementChild
 if(c){c.style.cssText+=";display:block;width:100%;height:100%;margin:0"
