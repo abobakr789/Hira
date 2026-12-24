@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="df902173e1d6"
+window.__moreBuild="b65756561c54"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -8111,7 +8111,9 @@ const last=help||seen[0]&&by[seen[0].lesson_id]||got[0]
 let act=""
 if(last){const{data:M}=await sb.from("lesson_summaries").select("content").eq("lesson_id",last.id).maybeSingle()
 act=(M&&M.content&&M.content.do||[])[0]||""
-if(!act&&/^AR-KG1-/.test(last.code)){const ch=String(last.title_ar).replace(/^أُراجِعُ:\s*/,"").split(/\s+/).filter(x=>x.length===1)
+const hm=!act&&/^AR-(KG[12])-(N|NN)-T\d-L(\d\d)$/.exec(last.code)
+if(hm){try{const H=await(await fetch("art/kgp/home.json?v=1")).json()
+act=(H[hm[1]+"-"+hm[3]]||[])[hm[2]==="NN"||en?1:0]||""}catch(e){}}if(!act&&/^AR-KG1-/.test(last.code)){const ch=String(last.title_ar).replace(/^أُراجِعُ:\s*/,"").split(/\s+/).filter(x=>x.length===1)
 if(ch.length)act=T(`ابحثوا معًا في كتاب أو لافتة عن حرف «${ch[0]}»، ويتتبّعه ${V("الطفل بإصبعه","الطفلة بإصبعها")}.`,`Look together in a book or on a sign for the letter «${ch[0]}», and let your child trace it with a finger.`)}if(!act)act=T(`افتحوا كتاب الدرس معًا، ثم ${V("يحكيه لكم بكلماته","تحكيه لكم بكلماتها")}.`,"Open the lesson book together, then let your child retell it in their own words.")}const first=esc(String(W.name||"").split(" ")[0]),nm=l=>esc(en&&l.title_en?l.title_en:l.title_ar),pic=(l,n)=>`<img src="${kgCover(l.code)}" alt="" loading="lazy">`
 const plur=(n,one,two,few,e1,e2)=>T(n===1?one:n===2?two:n<=10?n+" "+few:n+" "+one,n+" "+(n===1?e1:e2))
 const facts=[[cnt("explained"),"تعلّم","تعلّمت","درسًا","درسين","دروس","lesson learned","lessons learned"],[cnt("games"),"لعب ألعاب","لعبت ألعاب","درس","درسين","دروس","lesson's games played","lessons' games played"],[cnt("kgbook"),"سمع","سمعت","كتابًا","كتابين","كتب","book heard","books heard"]].filter(x=>x[0])
