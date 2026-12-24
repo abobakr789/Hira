@@ -3280,6 +3280,9 @@ dialog.tt-dlg{width:min(900px,100% - 24px)}
 .dtt-bells{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .dtt-bells h4{margin:0 0 6px}
 .dtt-bells .tt-edit{min-width:0}
+
+.tt-edit.hol{min-width:0;max-width:900px}.hol :is(input,select){width:100%;box-sizing:border-box;min-height:44px;background:var(--paper);color:var(--ink)}.hol td:first-child{width:38%}.hol .btn{height:44px;min-height:0;padding-block:0;white-space:nowrap}#hTop:focus{outline:0}.hol .exp select{border-color:#1266BB;font-weight:700}.tt-body>.hol-n{margin:4px 0;padding:10px 14px;max-width:872px;border-radius:12px;background:#E1F0FE;color:#0D3560;line-height:1.8}:root[data-theme="dark"] .hol-n{background:#152C44;color:#DCEBFA}
+@media(max-width:700px){.dtt-bells{grid-template-columns:minmax(0,1fr)}.dtt-bells .tt-edit{table-layout:fixed}.dtt-bells .tt-edit :is(td,th):nth-child(1){width:52px}.dtt-bells .tt-edit :is(td,th):nth-child(4){width:46px}.dtt-bells .tt-edit input{width:100%!important;min-width:0;box-sizing:border-box}.dtt-form>*{min-width:0}.dtt-form label{min-width:0}.dtt-form :is(input:not([type=checkbox]),select){width:100%;min-width:0;box-sizing:border-box}.dtt-sec .tt-body{grid-template-columns:minmax(0,1fr)}.dtt-pick .seg{flex-wrap:wrap}.hol thead{display:none}.hol,.hol tbody{display:block}.hol tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.hol td{padding:0;min-width:0}.hol td:first-child{grid-column:1/-1;width:auto}}
 .tt-wkh{margin:10px 0 6px;font-size:.95rem}
 .dtt-item.capped,.dtt-pickcover label.capped{opacity:.6}
 .dtt-dutyform{margin-top:10px;align-items:end}
@@ -15764,9 +15767,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=888078a61fdc";
+    var s=document.createElement("script");s.src="app-more.js?v=6df709758711";
     s.onload=function(){
-      if(window.__moreBuild==="888078a61fdc")return ok();
+      if(window.__moreBuild==="6df709758711")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
