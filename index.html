@@ -10786,6 +10786,16 @@ html[data-theme="dark"] .mt-pap{background:#0F2136}html[data-theme="dark"] .mt-b
 @media(min-width:1100px){.mt-subj{gap:26px 18px}.mt-subj li{flex:0 1 172px}.mt-subj img{width:140px;height:140px}}
 
 
+.unit-race{display:grid;grid-template-columns:minmax(0,1fr) auto 264px;align-items:center;gap:20px;padding:0;padding-inline-start:22px;min-height:148px;background:var(--hira-soft);color:var(--ink);text-decoration:none;overflow:hidden}
+.unit-race img{grid-column:3;grid-row:1;width:100%;height:100%;min-height:148px;max-height:170px;object-fit:cover;object-position:50% 60%;display:block}
+.unit-race strong{display:block;font-size:1.4rem;line-height:1.4;color:var(--ink)}.unit-race .ur-b>span{color:var(--muted)}.unit-race:hover strong{text-decoration:underline}
+html[dir="ltr"] .unit-race{grid-template-columns:264px minmax(0,1fr) auto;padding:0 22px 0 0}html[dir="ltr"] .unit-race img{grid-column:1}
+.lesson-list>.unit-race:only-child{border:1px solid var(--line);border-radius:16px}
+@media (max-width:700px){.unit-race,html[dir="ltr"] .unit-race{grid-template-columns:1fr;gap:12px;padding:0 0 18px}.unit-race img,html[dir="ltr"] .unit-race img{grid-column:1;grid-row:auto;height:auto;min-height:0;max-height:none;aspect-ratio:2/1}.unit-race .ur-b,.unit-race .btn{margin-inline:18px}.unit-race .btn{justify-content:center}}
+.nx-p .cur:has(.nx-d img.f){grid-template-columns:128px minmax(0,1fr)}.nx-p .cur .nx-d:has(img.f){width:128px;height:128px}
+@media (max-width:800px){.nx-p li.cur:has(.nx-d img.f){grid-template-columns:48px minmax(0,1fr)}.nx-p .cur .nx-d:has(img.f){width:60px;height:60px;margin-inline-start:-6px}.nx-p li.cur:has(.nx-d img.f):not(:last-child):after{top:64px}}
+
+
 .kgr-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}.kgr-bar label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}.kgr-bar select{min-height:44px;max-width:min(320px,86vw)}#kgrSt{flex:1;min-width:120px;align-self:center;color:var(--muted)}#kgrSt.err{color:#A3271B;font-weight:700}
 .kgr-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}.kgr-tabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1.500px solid var(--line);border-radius:12px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.kgr-tabs span{font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kgr-tabs [aria-pressed=true]{background:#1266BB;border-color:#1266BB;color:#fff}
 .kgr-page h2{margin:14px 0 10px}.kgr-local,.kgr-tip{background:var(--paper,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.kgr-tip{margin-bottom:14px}.kgr-tip p{margin:2px 0}
@@ -15473,9 +15483,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=31ede13edf1c";
+    var s=document.createElement("script");s.src="app-more.js?v=707c036f8298";
     s.onload=function(){
-      if(window.__moreBuild==="31ede13edf1c")return ok();
+      if(window.__moreBuild==="707c036f8298")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17667,7 +17677,7 @@ if(q(".books-link"))q(".books-link").hidden=!state.session
 if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
 if(q(".dive-link"))q(".dive-link").hidden=!(state.session&&isStudent())
 if(q(".cup-link")){const cl=q(".cup-link"),g=(state.myGrades||[])[0]||state.profile&&state.profile.year_group||""
-cl.hidden=!(state.session&&(isStudent()||isStaff()))
+cl.hidden=!(state.session&&isStaff())
 const nnC=isStudent()?state.myTrack==="non_native"||LANG==="en":LANG==="en"
 cl.href="resources/cup/index.html?g="+g+(isStudent()?"":"&tr="+(nnC?"non_native":"native"))+(nnC?"&lang=en":"")}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
 if(q(".ach-link"))q(".ach-link").hidden=!state.session
@@ -18428,7 +18438,7 @@ return{A:data||[],prog:await hwProgress(data||[],[me])}})()
 state._hw={k,t:Date.now(),p}
 p.catch(()=>{state._hw=null})
 return p}const hwHref=(a,k)=>k==="armock"&&hwIgPaper(a)?`#/ar-mock/${hwIgPaper(a)}`:k==="igpaper"&&hwIgPaper(a)?`#/igcse-paper/${hwIgPaper(a)}`:k==="mrec"?`#/mushaf?hw=${a.id}`:k==="written"||!a.lessons?"":`#/${k==="reading"||k==="rexpr"?"rl":"lesson"}/${a.lessons.code}${k==="work"||k==="group"?"?tab="+k:k==="book"?"?tab=reader":""}`
-const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",maarij:"icons-v13/mountain",mjhw:"icons-v13/mountain",enrich:"icons-v13/compass",club:"icons-v13/speaking",done:"icons-v17/qandeel"}
+const NX_PIC={test:"icons-v13/writing",hw:"icons-v13/pencil",lesson:"icons-v13/open-book",review:"icons-v13/repeat",fix:"icons-v13/strength",lamp:"icons-v13/speaking",keep:"icons-v13/brain",maarij:"maarij/steps",mjhw:"maarij/steps",enrich:"icons-v13/compass",club:"icons-v13/speaking",done:"icons-v17/qandeel"}
 async function nxSteps(){const me=state.session.user.id,en=state.myTrack==="non_native"||LANG==="en",T=(a,b)=>en?b:a,My=state._my||{cls:[],today:{}},cls=My.cls,L=[],today=new Set
 const add=(r,t,o)=>L.push({r,t,...o}),sName=(id,e)=>{const s=SUBJECTS[SUBJECT_BY_ID[id]]
 return s?e&&s.en||s.name:""},cBy=Object.fromEntries(cls.map(c=>[c.id,c]))
@@ -18496,7 +18506,7 @@ if(!ok||!m||!/^#\/my(\?|$)/.test(location.hash)||m.querySelector(".now-sec"))ret
 const must=out.filter(x=>x.t!=="enrich"),ex=out.find(x=>x.t==="enrich"),{done,left}=nxPlan(must,today,sure)
 if(!left.length&&!sure)return
 const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),maarij:T("مراجعة","Review"),mjhw:T("واجب","Homework"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen"),club:T("نادٍ","Club")},at=x=>x.u?"":` data-nxhw="${x.hw}"`,sub=x=>esc([x.s?sName(x.s,en):"",KIND[x.t]].filter(Boolean).join(" · ")),pic=x=>{const k=x.t==="lesson"&&SUBJECT_BY_ID[x.s]
-return`<img ${k?'class="f" ':""}src="${artUrl(`art/${k?"subjects/"+(k==="igcse"?"international":k):NX_PIC[x.t]}.webp`)}" alt="">`}
+return`<img ${k||/^maarij/.test(NX_PIC[x.t])?'class="f" ':""}src="${artUrl(`art/${k?"subjects/"+(k==="igcse"?"international":k):NX_PIC[x.t]}.webp`)}" alt="">`}
 const none=!done.length&&!today.size
 const cur=left[0]||(none?{t:"done",h:T("لا شيء مطلوب منك الآن","Nothing is due right now"),w:T("حين يفتح معلمك درسًا أو يرسل واجبًا، تجده هنا. وحتى ذلك الحين تدرّب على ما تحب.","When your teacher opens a lesson or sends homework, you will find it here. Until then, practise what you like."),u:"#/drill",c:T("ابدأ التدريب","Start practising")}:ex?{...ex,h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T(`إن بقي لديك وقت: «${ex.h}».`,`If you have time left: “${ex.h}”.`),t:"done"}:{t:"done",h:T("أنهيت رحلة اليوم، أحسنت!","You finished today's journey. Well done!"),w:T("إن بقي لديك وقت، فاقرأ قصة من المكتبة.","If you have time left, read a story from the library."),u:"#/maktaba",c:T("افتح المكتبة","Open the library")})
 const rest=left.slice(1,Math.max(2,4-Math.min(done.length,2))),D=done.slice(-2),tot=done.length+left.length,s=document.createElement("section")
@@ -19036,7 +19046,10 @@ LANG="en"
 applyLangChrome()}}catch(e2){}toast(LANG==="en"?"Welcome":"أهلًا بك")
 let first=null
 try{first=localStorage.getItem("hiraa.firstLesson")
-if(first)localStorage.removeItem("hiraa.firstLesson")}catch(e2){}location.hash=isSuper()?"#/admin":first?first:isStaff()?"#/teacher":"#/my"}};;
+if(first)localStorage.removeItem("hiraa.firstLesson")}catch(e2){}location.hash=isSuper()?"#/admin":first?first:isStaff()?"#/teacher":"#/my"}};
+;
+;
+;;
 ;
 ;
 ;
