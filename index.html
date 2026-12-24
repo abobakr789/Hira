@@ -8131,20 +8131,12 @@ html:has(.rd-book){overflow-x:clip}
 .lt-paper footer b{font-family:"HiraRuqaa","HiraaSerif",serif;font-weight:400;font-size:1.75rem;line-height:1.5;color:#1266BB}
 .lt-paper footer span{color:#4C6178}
 .lt-ph{border-radius:50%;object-fit:cover}
-.lt-nav{display:flex;align-items:center;gap:18px;max-width:940px;margin:24px auto 0}
+.lt-nav{display:flex;align-items:center;justify-content:center;gap:18px;max-width:940px;margin:24px auto 0}
 .lt-nav[hidden]{display:none}
-.lt-list{flex:1;min-width:0;display:flex;gap:6px 34px;overflow-x:auto;scrollbar-width:none;padding:4px 22px;-webkit-mask:linear-gradient(90deg,#0000,#000 36px calc(100% - 36px),#0000);mask:linear-gradient(90deg,#0000,#000 36px calc(100% - 36px),#0000)}
-.lt-list::-webkit-scrollbar{display:none}
-.lt-list button{flex:none}.lt-list button:first-child{margin-inline-start:auto}.lt-list button:last-child{margin-inline-end:auto}
 .lt-ar{flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid #CFE1F2;border-radius:50%;background:var(--paper);color:var(--hira);cursor:pointer}
 .lt-ar:hover{border-color:var(--hira)}.lt-ar:focus-visible{outline:3px solid var(--dawn);outline-offset:3px}
 .lt-ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir="ltr"] .lt-ar svg{transform:scaleX(-1)}
-.lt-n{display:none;color:var(--muted);min-width:76px;text-align:center}
-.lt-list button{min-height:52px;padding:6px 4px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
-.lt-list b{display:block;font-size:1.02rem;font-weight:500;line-height:1.5}.lt-list small{display:block;font-size:.9rem;line-height:1.45;color:var(--muted)}
-.lt-list button:hover b,.lt-list button[aria-pressed="true"] b{color:var(--hira)}
-.lt-list button[aria-pressed="true"]{border-bottom-color:var(--hira)}
-.lt-list button:focus-visible{outline:3px solid var(--dawn);outline-offset:3px}
+.lt-cnt{color:var(--muted);min-width:76px;text-align:center}
 .lt-fly{position:absolute;z-index:1;left:-70px;top:-74px;width:220px}
 .lt-fly svg{display:block;width:100%;fill:none;stroke:#2F9BF0;stroke-width:2;stroke-dasharray:1.5 8;stroke-linecap:round}
 .lt-fly img{position:absolute;left:0;top:26%;width:36%;height:auto;transform:scaleX(-1) rotate(10deg)}
@@ -8165,7 +8157,7 @@ html:has(.rd-book){overflow-x:clip}
 .pt-top{padding:34px 0 30px}.pt-top .pt-win{margin-top:16px}
 @keyframes ptRun{to{transform:translateX(50%)}}
 [dir="ltr"] .pt-run{animation-name:ptRunL}@keyframes ptRunL{to{transform:translateX(-50%)}}
-@media(max-width:900px){.lt-paper{align-items:start;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 22px 22px;min-height:0}.lt-paper .stamp-sh{position:absolute;top:18px;inset-inline-end:18px}.lt-paper:not(.lt-nologo) .lt-mark{margin-bottom:62px}.lt-logo{width:120px;height:84px}.lt-logo img{max-width:88px;max-height:54px}.lt-paper footer span{flex-basis:100%}.lt-list{display:none}.lt-n{display:block}.lt-nav{justify-content:center}.lt-fly{display:none}.pt-h a{margin-inline-start:0}.pt-track .stamp{width:144px;height:108px}}
+@media(max-width:900px){.lt-paper{align-items:start;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 22px 22px;min-height:0}.lt-paper .stamp-sh{position:absolute;top:18px;inset-inline-end:18px}.lt-paper:not(.lt-nologo) .lt-mark{margin-bottom:62px}.lt-logo{width:120px;height:84px}.lt-logo img{max-width:88px;max-height:54px}.lt-paper footer span{flex-basis:100%}.lt-nav{justify-content:center}.lt-fly{display:none}.pt-h a{margin-inline-start:0}.pt-track .stamp{width:144px;height:108px}}
 @media(prefers-reduced-motion:reduce){.lt-open,.pt-run{animation:none}.pt-run{flex-wrap:wrap;width:auto;justify-content:center;gap:20px 0}.pt-run figure[aria-hidden]{display:none}}
 
 
@@ -15938,9 +15930,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=69cacb3c100a";
+    var s=document.createElement("script");s.src="app-more.js?v=b5d96c6d03c6";
     s.onload=function(){
-      if(window.__moreBuild==="69cacb3c100a")return ok();
+      if(window.__moreBuild==="b5d96c6d03c6")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18590,15 +18582,23 @@ void io}}catch(e){}}const VOICE_PHOTO="https://vsbktjbwjykgtkkqfblj.supabase.co/
 const okVoicePhoto=u=>!!u&&u.startsWith(VOICE_PHOTO)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(VOICE_PHOTO.length))
 const LT_MARK='<svg class="lt-mark" viewBox="0 0 64 58" aria-hidden="true"><path d="M0 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H0z"/><path d="M36 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H36z"/></svg>'
 const LT_FOLD='<svg class="lt-fold" viewBox="0 0 800 480" preserveAspectRatio="none" aria-hidden="true"><path d="M0 240L250 0H0Z" fill-opacity=".055"/><path d="M0 240L250 480H0Z" fill-opacity=".085"/><path d="M0 240L800 480H250Z" fill-opacity=".04"/><path d="M0 240L800 0H250Z" fill-opacity=".018"/><path class="lt-crease" d="M0 240H800M0 240L250 0M0 240L250 480M0 240L800 0M0 240L800 480"/></svg>'
-const lettersHtml=id=>`<section class="section lt" id="${id}" hidden aria-labelledby="${id}H"><div class="wrap">\n      <div class="section-head"><h2 id="${id}H">${CT("قالوا عن حراء","What they say about Hiraa")}</h2></div>\n      <div class="lt-desk"><div class="lt-fly" aria-hidden="true"><svg viewBox="0 0 240 90"><path d="M236 10C200 4 190 52 150 50S110 20 74 44"/></svg><img src="art/home/sky/plane.webp" alt="" loading="lazy" width="455" height="240"></div>\n        <article class="lt-paper no-tr"></article></div>\n      <div class="lt-nav no-tr" hidden>\n        <button type="button" class="lt-ar" data-go="-1" aria-label="${CT("الرسالة السابقة","Previous letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>\n        <div class="lt-list" role="group" aria-label="${CT("أصحاب الرسائل","Letter writers")}"></div>\n        <span class="lt-n" aria-hidden="true"></span>\n        <button type="button" class="lt-ar" data-go="1" aria-label="${CT("الرسالة التالية","Next letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>\n      </div>\n    </div></section>`
+const lettersHtml=id=>`<section class="section lt" id="${id}" hidden aria-labelledby="${id}H"><div class="wrap">\n      <div class="section-head"><h2 id="${id}H">${CT("قالوا عن حراء","What they say about Hiraa")}</h2></div>\n      <div class="lt-desk"><div class="lt-fly" aria-hidden="true"><svg viewBox="0 0 240 90"><path d="M236 10C200 4 190 52 150 50S110 20 74 44"/></svg><img src="art/home/sky/plane.webp" alt="" loading="lazy" width="455" height="240"></div>\n        <article class="lt-paper no-tr"></article></div>\n      <div class="lt-nav no-tr" hidden>\n        <button type="button" class="lt-ar" data-go="-1" aria-label="${CT("الرسالة السابقة","Previous letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>\n        <span class="lt-cnt" aria-hidden="true"></span>\n        <button type="button" class="lt-ar" data-go="1" aria-label="${CT("الرسالة التالية","Next letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>\n      </div>\n    </div></section>`
 let _shw=null
 const showcase=()=>{const p=_shw||(_shw=sb.rpc("site_showcase").then(x=>x))
 setTimeout(()=>{_shw=null},1500)
 return p}
-function loadVoices(secId){showcase().then(({data})=>{data=(data&&data.voices||[]).map(v=>({...v,role:[v.role,v.school].filter(Boolean).join(v.lang==="en"?", ":"، ")})).filter(v=>!/^(أ\.\s*)?أبو\s?بكر/.test((v.name||"").trim()))
+const ltWho=(job,school,lang)=>{job=(job||"").trim()
+school=(school||"").trim()
+if(!job||!school)return job||school
+if(/^Principal$/i.test(job))return`Principal of ${school}`
+const m=job.match(/^(مدير|مديرة) المدرسة$/)
+if(m)return`${m[1]} ${/^(مدرسة|مدارس|أكاديمية|اكاديمية|روضة|حضانة|معهد|مجمع|مجمّع|ثانوية|كلية|كليّة)\s/.test(school)?"":"مدرسة "}${school}`
+return job+(lang==="en"?", ":"، ")+school}
+const ltSign=(name,job,school,lang)=>job?{name,role:ltWho(job,school,lang)}:/^(مديرة? المدرسة|Principal)$/i.test((name||"").trim())?{name:ltWho(name,school,lang),role:""}:{name,role:school||""}
+function loadVoices(secId){showcase().then(({data})=>{data=(data&&data.voices||[]).map(v=>({...v,...ltSign(v.name,v.role,v.school,v.lang)})).filter(v=>!/^(أ\.\s*)?أبو\s?بكر/.test((v.name||"").trim()))
 const sec=document.getElementById(secId)
 if(!sec||!data.length)return
-const paper=sec.querySelector(".lt-paper"),list=sec.querySelector(".lt-list"),nav=sec.querySelector(".lt-nav"),num=sec.querySelector(".lt-n")
+const paper=sec.querySelector(".lt-paper"),nav=sec.querySelector(".lt-nav"),num=sec.querySelector(".lt-cnt")
 let at=0
 const show=(k,move)=>{at=k=(k+data.length)%data.length
 const v=data[k]
@@ -18608,14 +18608,8 @@ paper.innerHTML=`${LT_FOLD}<div class="lt-body" dir="${v.lang==="en"?"ltr":"rtl"
 paper.classList.remove("lt-open")
 if(move){paper.setAttribute("aria-live","polite")
 void paper.offsetWidth
-paper.classList.add("lt-open")}num.textContent=CT(`${k+1} من ${data.length}`,`${k+1} of ${data.length}`)
-list.querySelectorAll("button").forEach((b,n)=>{const on=n===k
-b.setAttribute("aria-pressed",String(on))
-if(on){const q=b.getBoundingClientRect(),w=list.getBoundingClientRect()
-list.scrollBy({left:q.left+q.width/2-w.left-w.width/2,behavior:move&&!matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto"})}})}
+paper.classList.add("lt-open")}num.textContent=CT(`${k+1} من ${data.length}`,`${k+1} of ${data.length}`)}
 nav.hidden=data.length<2
-list.innerHTML=data.length<2?"":data.map(v=>`<button type="button" aria-pressed="false"><b>${esc(v.name)}</b>${v.role?`<small>${esc(v.role)}</small>`:""}</button>`).join("")
-list.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>show(k,true))
 nav.querySelectorAll(".lt-ar").forEach(b=>b.onclick=()=>show(at+Number(b.dataset.go),true))
 let x0=null,y0=0
 paper.addEventListener("touchstart",e=>{x0=e.touches[0].clientX
