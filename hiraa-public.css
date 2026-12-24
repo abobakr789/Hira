@@ -8,6 +8,8 @@
 @font-face { font-family: "Qomra"; font-weight: 450 599; src: url("/art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
 @font-face { font-family: "Qomra"; font-weight: 600 799; src: url("/art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
 @font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("/art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
+/* ﴿ ﴾ from Amiri (two glyphs): Qomra draws them like < > */
+@font-face { font-family: "HpBrackets"; src: url("/art/fonts/verse-brackets.woff2") format("woff2"); font-display: swap; unicode-range: U+FD3E-FD3F; }
 @font-face { font-family: "HpDigits"; font-weight: 100 549; src: url("/art/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "HpDigits"; font-weight: 550 1000; src: url("/art/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-display: swap; }
 
@@ -15,7 +17,7 @@
   --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #CFE1F2; --hp-stone: #EFF8FF;
   --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #2F9BF0; --hp-dawn-ink: #03262B;
   --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #2F8FDB 0 25%, #80C8FC 25% 50%, #B5DEFB 50% 75%, #D9EDFD 75%);
-  --hp-font: "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --hp-font: "HpBrackets", "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
 }
 body.hp-islamic { --hp-c: #0F5CA8; --hp-cd: #0B4580; --hp-soft: #E0F0FE; --hp-sj: #32AAFF; --hp-sji: #041B30; --hp-bar: linear-gradient(to left, #0F5CA8, #0F5CA859); }
 body.hp-arabic { --hp-c: #17649F; --hp-cd: #0F4B79; --hp-soft: #E6F3FE; --hp-sj: #80C8FC; --hp-sji: #08253F; --hp-bar: linear-gradient(to left, #2F8FDB, #2F8FDB59); }
@@ -248,3 +250,40 @@ html body.sky .institution-footer p { color: #44617E !important; opacity: 1; }
   html body.sky .closing-grid { grid-template-columns: 1fr; gap: 0; } html body.sky .closing-grid > div:first-child { padding-bottom: 26px; } html body.sky .closing-duo { justify-content: center; } html body.sky .closing-duo img { height: 200px; }
 }
 @media (prefers-reduced-motion: reduce) { html body.sky .subject-editorial img { transition: none; } }
+
+/* 24 Dec 2026: grade, lesson and IGCSE pages (1,680 generated pages) take the same sky, in a lower band. Styles only: the generated HTML is untouched. */
+body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) { --band: url("/art/home/sky/islamic.webp"); --bandS: url("/art/home/sky/islamic-s.webp"); --c: #1266BB !important; --soft: #EFF8FF !important; --line: #CFE1F2 !important; --muted: #44617E !important; --gold: #1266BB !important; --deep: #0D4C8C !important; --hp-c: #0D4C8C; --hp-cd: #0D4C8C; --hp-ink: #0B2F52; --hp-muted: #44617E; --hp-soft: #E3F3FF; background: #fff !important; }
+body.hp-arabic:not(.institution) { --band: url("/art/home/sky/arabic.webp"); --bandS: url("/art/home/sky/arabic-s.webp"); }
+body.hp-social:not(.institution) { --band: url("/art/home/sky/social.webp"); --bandS: url("/art/home/sky/social-s.webp"); }
+body:is(.hp-islamic, .hp-arabic):not(.institution):has(footer a[href^="/igcse/"]) { --band: url("/art/home/sky/international.webp"); --bandS: url("/art/home/sky/international-s.webp"); }
+html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero { box-sizing: border-box; min-height: min(38vw, 600px); padding: 14px 0 clamp(96px, 11vw, 170px) !important; background: #16AAFA var(--band) 50% 100% / cover no-repeat !important; text-align: center; --hp-c: #0A2647; --hp-cd: #0A2647; --hp-muted: #123456; }
+html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero::after { content: none !important; }
+html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero::before { content: "" !important; position: absolute !important; inset: 0 !important; background: radial-gradient(ellipse 48% 56% at 50% 42%, rgba(255,255,255,.88), rgba(255,255,255,.62) 45%, rgba(255,255,255,0) 100%) !important; }
+html body:not(.institution) .hero > .wrap { position: relative; z-index: 1; }
+html body:not(.institution) .hero .crumbs { margin-bottom: clamp(12px, 2vw, 30px); text-align: start; font-size: 14px; }
+html body:not(.institution) .hero h1 { max-width: 860px; margin: 0 auto 10px; font-size: clamp(1.8rem, 3.2vw, 3rem) !important; line-height: 1.4; text-wrap: balance; }
+html body:not(.institution) .hero .lead { max-width: 56ch; margin: 0 auto 20px; font-size: clamp(1rem, 1.25vw, 1.16rem); line-height: 1.85; text-wrap: balance; }
+html body:not(.institution) .hero .btns { justify-content: center; gap: 12px; }
+html body:not(.institution) .hero .pill { min-height: 50px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding: 10px 26px !important; font-size: 1.05rem !important; background: #0D4C8C !important; }
+html body:not(.institution) .hero .pill:hover { background: #0A3A6C !important; }
+html body:not(.institution) .hero .pill.line { background: #fff !important; color: #0D4C8C !important; border-color: #fff !important; }
+html body:not(.institution) .hero .stats { justify-content: center; margin-bottom: 20px; }
+html body:not(.institution) .hero .facts { max-width: 680px; margin-inline: auto; }
+html body:not(.institution) .hero .facts > div { padding: 10px 8px; }
+html body:not(.institution) .hero .facts b { font-size: 1.3rem; }
+html body:not(.institution) .steps li::before { color: #fff !important; font-family: var(--hp-font) !important; }
+html body:not(.institution) :is(.cta, .lock) { background: #0D4C8C !important; border-radius: 16px !important; }
+html body:not(.institution) :is(.cta, .lock) :is(h2, h3, p, li, ul, .lead) { color: #fff !important; }
+html body:not(.institution) :is(.cta, .lock) .pill { background: #fff !important; color: #0D4C8C !important; }
+html body:not(.institution) :is(.cta, .lock) .pill:hover { background: #E1F0FE !important; }
+html body:not(.institution) .card :is(button, .pill):not(.line) { background: #0D4C8C !important; }
+html body:not(.institution) .model { background: #F4FAFF !important; border-color: #CFE1F2 !important; }
+html body:not(.institution) .aud div { border: 1px solid var(--line); box-shadow: none; }
+@media (max-width: 1100px) { html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero { background-position: 14% 100% !important; } }
+@media (max-width: 700px) {
+  html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero { min-height: 0; padding-bottom: 236px !important; background: var(--bandS) 0 100% / 740px auto no-repeat, linear-gradient(#16AAFA 30%, #3CB9FC 62%) !important; }
+  html body:is(.hp-islamic, .hp-arabic, .hp-social):not(.institution) .hero::before { background: radial-gradient(ellipse 92% 46% at 50% 40%, rgba(255,255,255,.86), rgba(255,255,255,.62) 50%, rgba(255,255,255,0) 100%) !important; }
+  html body:not(.institution) .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  html body:not(.institution) .hero .stat { min-width: 0; padding: 10px 4px; } html body:not(.institution) .hero .stat b { font-size: 1.5rem; }
+  html body:not(.institution) .hero .btns { flex-direction: column; align-items: stretch; }
+}

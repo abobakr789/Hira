@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="048442048b9d"
+window.__moreBuild="3c74430a4b18"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -198,7 +198,7 @@ var rdTokN=t=>{let k=0
 String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).forEach(ln=>ln.split(/[ \t]+/).filter(Boolean).forEach(w=>{if(w.split("**").join(""))k++}))
 return k}
 var rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
-var rdImgUrl=f=>/^art\//.test(String(f))?String(f):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
+var rdImgUrl=f=>/^art\//.test(String(f))?String(f)+(/kg-books\//.test(f)?"?v=2":""):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
 var rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
 if(!f)return null
 return/^https?:/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeURIComponent).join("/")}
