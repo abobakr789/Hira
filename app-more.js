@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="5ded2fa46f17"
+window.__moreBuild="ffb1ba45d114"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -5186,7 +5186,7 @@ const bookIx=(t,u)=>{const b=booksOf(t)
 return b?b.reduce((k,x,i)=>u.sort_order>=x[0]?i:k,0):-1}
 const bookN=(t,i)=>units.reduce((n,u)=>n+(u.term===t&&bookIx(t,u)===i?(u.lessons||[]).length:0),0)
 const termCount=t=>{const main1=booksOf(t)?bookN(t,0):0,rest=counts[t]-main1
-return!main1||!rest?`<span class="muted">(${counts[t]})</span>`:`<span class="muted tb-n">${main1} <span class="tb-x">+ ${rest} ${Number(year)===10?CT("كتاب ثانٍ","second book"):CT("قراءة","reading")}</span></span>`}
+return!main1||!rest?`<span class="muted">(${counts[t]})</span>`:`<span class="muted tb-n">${main1} <span class="tb-x">+ ${rest} ${CT("قراءة","reading")}</span></span>`}
 const fromY=track==="launch"&&Number(params.get("from"))>=1&&Number(params.get("from"))<=12?Number(params.get("from")):0
 const navYear=fromY||year
 const href=(t,tr,d)=>`#/year/${tr==="launch"?year:navYear}?subject=${subject}&track=${tr}&term=${t}${tr==="launch"&&fromY?"&from="+fromY:""}${(d===undefined?domain:d)?"&domain="+(d===undefined?domain:d):""}${d===undefined&&tr===track&&params.get("mdr")==="1"?"&mdr=1":""}${ctl&&tr===track?"&ctl="+ctl.id:""}`
