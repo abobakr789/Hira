@@ -15778,9 +15778,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=59601edc79ad";
+    var s=document.createElement("script");s.src="app-more.js?v=d8bc74263e8c";
     s.onload=function(){
-      if(window.__moreBuild==="59601edc79ad")return ok();
+      if(window.__moreBuild==="d8bc74263e8c")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19621,7 +19621,9 @@ sec.innerHTML=`<div class="wrap"><h2>${CT("ماذا أفعل الآن؟","What s
 const ph=main.querySelector(".page-head")
 if(ph)ph.after(sec)
 else main.prepend(sec)};;;;;;const HIRAA_NEWS=[["2026-12-13","ضع حراء على شاشة جوالك، ودرس اليوم يفتح حتى دون إنترنت.","Put Hiraa on your phone’s home screen; today’s lesson opens even without internet."],["2026-12-13","«قوِّ ما لم تتقنه بعد»: بعد كل اختبار يرى الطالب ما لم يتقنه، فيراجع الدرس ثم يعيد القياس.","“Strengthen what you haven’t mastered”: after each test the student reviews the lesson, then re-checks."],["2026-12-13","يوم التعلّم عن بُعد بضغطة واحدة: الدرس والواجب ورابط الحصة يصل للطلاب وأولياء أمورهم.","A remote learning day in one click: the lesson, homework and live-lesson link reach students and parents."],["2026-12-13","تقرير الأثر لرئيس القسم: الطلاب أنفسهم قبل التعلّم وبعده، حسب الصف والفئة والفصل.","Impact report for heads of department: the same students before and after, by grade, group and class."],["2026-12-09","الاختبارات التشخيصية والبعدية في صفحة واحدة لكل المواد، و«دارنا» صار منها: تشخيصي في بداية العام وبعديّان في منتصفه وآخره.","Diagnostic and post-tests now live on one page for every subject, and Darna joins them: a diagnostic at the start of the year and post-tests mid-year and at the end."],["2026-12-07","سالم وسلامة بحلّة جديدة، بأسلوب مسطّح يناسب ألوان حراء.","Salem and Salama have a new flat look in Hiraa’s colours."]]
-;;;;;;;;let ttsWarned=false
+;;;;;;;const EMIRATES=[["abudhabi","أبوظبي"],["dubai","دبي"],["sharjah","الشارقة"],["ajman","عجمان"],["uaq","أم القيوين"],["rak","رأس الخيمة"],["fujairah","الفجيرة"]]
+;
+;;let ttsWarned=false
 ;try{speechSynthesis.getVoices()
 speechSynthesis.onvoiceschanged=()=>{}}catch(e){}const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
 ;;;;;

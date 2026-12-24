@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="59601edc79ad"
+window.__moreBuild="d8bc74263e8c"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -14620,7 +14620,7 @@ let schools=[]
 if(canCreate){const r=await sb.from("schools").select("id, name_ar").order("name_ar")
 schools=r.data||[]}const myClassesBySchool={};(allClasses||[]).forEach(c=>{(myClassesBySchool[c.school_id]=myClassesBySchool[c.school_id]||[]).push(c)})
 const LETTERS=["A","B","C","D","E","F"]
-const createHtml=!canCreate?"":`<details class="msgs quick-setup" ${classes.length?"":"open"}><summary><strong>${classes.length?"إضافة فصول":"إعداد سريع: مدرستك وفصولك"}</strong></summary>\n      <div class="qs-body">\n        ${schools.length?schools.length>1?`<div class="field"><label for="qsSchool">المدرسة</label><select id="qsSchool">${schools.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join("")}</select></div>`:`<input type="hidden" id="qsSchool" value="${schools[0].id}"><p class="qs-school">المدرسة: <strong>${esc(schools[0].name_ar)}</strong></p>`:`<div class="field"><label for="qsNewSchool">اسم مدرستك</label><input id="qsNewSchool" placeholder="مثال: مدرسة النور الخاصة"></div>`}\n        <p class="pref-label">1. اختر الصفوف</p>\n        <div class="qs-grades">${[-1,0].concat(Array.from({length:12},(_,i)=>i+1)).map(g=>`<button type="button" class="qs-g" data-g="${g}" aria-pressed="false">${g<=0?`KG${g+2}`:g}</button>`).join("")}</div>\n        <div class="qs-row">\n          <div><p class="pref-label">2. كم شعبة في كل صف؟</p>\n            <div class="seg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-sec="${n}" aria-pressed="${n===1}">${n}</button>`).join("")}</div></div>\n          <div><p class="pref-label">3. المسار</p>\n            <div class="seg"><button type="button" data-tr="native" aria-pressed="true">الناطقون بالعربية</button><button type="button" data-tr="non_native" aria-pressed="false">غير الناطقين</button><button type="button" data-tr="both" aria-pressed="false">كلاهما</button></div></div>\n          <div><p class="pref-label">4. المادة</p>\n            <div class="seg">${Object.keys(SUBJECTS).map((k,i)=>`<button type="button" data-sub="${SUBJECTS[k].id}" aria-pressed="${i===0}">${SUBJECTS[k].name}</button>`).join("")}</div></div>\n        </div>\n        <div class="qs-preview" id="qsPreview"><span class="muted">اختر صفًا واحدًا على الأقل.</span></div>\n        <button class="btn btn-primary" id="qsGo" disabled>إنشاء الفصول</button>\n      </div></details>`
+const createHtml=!canCreate?"":`<details class="msgs quick-setup" ${classes.length?"":"open"}><summary><strong>${classes.length?"إضافة فصول":"إعداد سريع: مدرستك وفصولك"}</strong></summary>\n      <div class="qs-body">\n        ${schools.length?schools.length>1?`<div class="field"><label for="qsSchool">المدرسة</label><select id="qsSchool">${schools.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join("")}</select></div>`:`<input type="hidden" id="qsSchool" value="${schools[0].id}"><p class="qs-school">المدرسة: <strong>${esc(schools[0].name_ar)}</strong></p>`:`<div class="field"><label for="qsNewSchool">اسم مدرستك</label><input id="qsNewSchool" placeholder="مثال: مدرسة النور الخاصة"></div><div class="field"><label for="qsEmi">الإمارة</label><select id="qsEmi">${emiOpts()}</select></div>`}\n        <p class="pref-label">1. اختر الصفوف</p>\n        <div class="qs-grades">${[-1,0].concat(Array.from({length:12},(_,i)=>i+1)).map(g=>`<button type="button" class="qs-g" data-g="${g}" aria-pressed="false">${g<=0?`KG${g+2}`:g}</button>`).join("")}</div>\n        <div class="qs-row">\n          <div><p class="pref-label">2. كم شعبة في كل صف؟</p>\n            <div class="seg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-sec="${n}" aria-pressed="${n===1}">${n}</button>`).join("")}</div></div>\n          <div><p class="pref-label">3. المسار</p>\n            <div class="seg"><button type="button" data-tr="native" aria-pressed="true">الناطقون بالعربية</button><button type="button" data-tr="non_native" aria-pressed="false">غير الناطقين</button><button type="button" data-tr="both" aria-pressed="false">كلاهما</button></div></div>\n          <div><p class="pref-label">4. المادة</p>\n            <div class="seg">${Object.keys(SUBJECTS).map((k,i)=>`<button type="button" data-sub="${SUBJECTS[k].id}" aria-pressed="${i===0}">${SUBJECTS[k].name}</button>`).join("")}</div></div>\n        </div>\n        <div class="qs-preview" id="qsPreview"><span class="muted">اختر صفًا واحدًا على الأقل.</span></div>\n        <button class="btn btn-primary" id="qsGo" disabled>إنشاء الفصول</button>\n      </div></details>`
 let lessonsHtml=""
 if(cls){const[{data:units},{data:unl}]=await Promise.all([sb.from("units").select("id, term, sort_order, title_ar, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",cls.year_group).eq("track",cls.track).eq("subject_id",cls.subject_id).eq("term",term).order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").eq("class_id",cls.id)])
 const now=Date.now()
@@ -14715,10 +14715,14 @@ let schoolId=(document.getElementById("qsSchool")||{}).value
 if(!schoolId){const name=(document.getElementById("qsNewSchool").value||"").trim()
 if(name.length<3){toast("اكتب اسم المدرسة")
 qsDraw()
+return}const emi=document.getElementById("qsEmi").value
+if(!emi){toast("اختر الإمارة")
+qsDraw()
+document.getElementById("qsEmi").focus()
 return}const latin=name.toLowerCase().replace(/[^a-z0-9\s-]/g,"").trim().replace(/\s+/g,"-").slice(0,24)
 let made=null
 for(let k=0;k<4&&!made;k++){const code=latin.length>=3&&k===0?latin:`school-${Math.floor(1e3+Math.random()*9e3)}`
-const r=await sb.from("schools").insert({name_ar:name,code}).select("id").single()
+const r=await sb.from("schools").insert({name_ar:name,code,emirate:emi}).select("id").single()
 if(!r.error)made=r.data.id
 else if(!/duplicate|unique/i.test(r.error.message)){toast("تعذّر إنشاء المدرسة: "+r.error.message)
 qsDraw()
@@ -14862,7 +14866,30 @@ add(classes.map(c=>({الفصل:c.name,الصف:c.year_group,المسار:TRACK_
 add(atts.map(a=>({الطالب:who(a.student_id),"اسم المستخدم":usr(a.student_id),الاختبار:a.assessments?a.assessments.title_ar:"",النوع:a.assessments?{benchmark:"مرحلي",lesson_pre:"تشخيصي",lesson_post:"بعدي",lesson_quiz:"اختبار درس",unit:"اختبار وحدة",homework:"واجب"}[a.assessments.kind]||a.assessments.kind:"",المادة:a.assessments?subj(a.assessments.subject_id):"",الصف:a.assessments?a.assessments.year_group:"",الدرجة:a.score,من:a.max_score,"النسبة %":pct(a.score,a.max_score),البدء:d(a.started_at),التسليم:d(a.submitted_at)})),"نتائج الاختبارات",["الطالب"])
 add(prods.map(p=>({الطالب:who(p.student_id),النموذج:p.assessments?p.assessments.title_ar:"",المادة:p.assessments?subj(p.assessments.subject_id):"",المهمة:{writing:"الكتابة",speaking:"التحدث",reading:"القراءة الجهرية",read_aloud:"القراءة الجهرية"}[p.task]||p.task,الدرجة:p.total??"",من:p.max_score??"",التسليم:d(p.submitted_at),التقييم:d(p.marked_at)})),"الكتابة والتحدث",["الطالب"])
 add(recs.map(r=>({الطالب:who(r.student_id),النموذج:r.assessments?r.assessments.title_ar:"",السورة:r.surah??"","الدرجة من 20":r.total??"",التسليم:d(r.submitted_at),التقييم:d(r.marked_at)})),"التسميع",["الطالب"])
-XLSX.writeFile(wb,`hira-${school.code||"school"}-data-${(new Date).toISOString().slice(0,10)}.xlsx`)}async function pageManage(params){const h=navH()
+XLSX.writeFile(wb,`hira-${school.code||"school"}-data-${(new Date).toISOString().slice(0,10)}.xlsx`)}var emiOpts=()=>`<option value="">اختر</option>${EMIRATES.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}`
+function newSchoolDlg(done){let d=document.getElementById("nsDlg")
+if(!d){d=document.createElement("dialog")
+d.id="nsDlg"
+document.body.appendChild(d)}d.innerHTML=`<form id="nsF" novalidate><h2>مدرسة جديدة</h2><div class="field"><label for="nsN">اسم المدرسة</label><input id="nsN" maxlength="120"></div><div class="field"><label for="nsC">رمز المدرسة بالإنجليزية</label><input id="nsC" dir="ltr" maxlength="40" autocapitalize="off" spellcheck="false"><p class="muted small">يظهر في رابط الدخول. حروف صغيرة وأرقام وشرطة.</p></div>\n      <div class="field"><label for="nsE">الإمارة</label><select id="nsE">${emiOpts()}</select><p class="muted small" id="nsH" aria-live="polite">تبدأ المدرسة بتقويم الإجازات المناسب لإمارتها.</p></div><p class="form-error" id="nsX" role="alert"></p><div class="dialog-actions"><button class="btn btn-primary" id="nsGo">أنشئ المدرسة</button><button type="button" class="btn btn-ghost" id="nsNo">إلغاء</button></div></form>`
+const g=k=>d.querySelector("#"+k),bad=(m,f)=>{g("nsX").textContent=m
+if(f)g(f).focus()}
+g("nsNo").onclick=()=>d.close()
+g("nsE").onchange=()=>{g("nsX").textContent=""
+g("nsH").textContent=g("nsE").value==="sharjah"?"تقويم الشارقة مختلف، فتضيف المدرسة إجازاتها بنفسها.":"تبدأ المدرسة بالتقويم الرسمي، وتراجعه إدارتها."}
+g("nsF").onsubmit=async e=>{e.preventDefault()
+const n=g("nsN").value.trim(),c=g("nsC").value.trim().toLowerCase(),m=g("nsE").value
+g("nsX").textContent=""
+if(n.length<3)return bad("اكتب اسم المدرسة.","nsN")
+if(!/^[a-z0-9-]{3,40}$/.test(c))return bad("الرمز: 3 أحرف على الأقل، حروف إنجليزية صغيرة وأرقام وشرطة فقط.","nsC")
+if(!m)return bad("اختر الإمارة.","nsE")
+g("nsGo").disabled=true
+const r=await sb.from("schools").insert({name_ar:n,code:c,emirate:m}).select("id").single()
+if(r.error){g("nsGo").disabled=false
+return bad(/duplicate|unique/i.test(r.error.message)?"هذا الرمز مستعمل. اختر رمزًا آخر.":"تعذّر الإنشاء. أعد المحاولة.",/duplicate|unique/i.test(r.error.message)?"nsC":null)}d.close()
+toast("أُنشئت المدرسة")
+done(r.data.id)}
+d.showModal()
+g("nsN").focus()}async function pageManage(params){const h=navH()
 setNav("manage")
 if(!state.session){location.hash="#/login"
 return}const hod=!isSchoolAdmin()&&isHodAny()
@@ -14985,14 +15012,8 @@ if(error){toast(error.message)
 return}pageManage(params)})
 const ss=document.getElementById("selSchool")
 if(ss)ss.onchange=async()=>{if(ss.value!=="__new"){location.hash=`#/manage?school=${ss.value}&tab=${tab}`
-return}const name=prompt("اسم المدرسة:")
-if(!name){ss.value=sid||""
-return}const code=(prompt("رمز المدرسة بالإنجليزية (يظهر في رابط الدخول):","")||"").trim().toLowerCase()
-if(!/^[a-z0-9-]{3,40}$/.test(code)){toast("الرمز: حروف إنجليزية صغيرة وأرقام فقط، 3 أحرف على الأقل")
-ss.value=sid||""
-return}const r=await sb.from("schools").insert({name_ar:name.trim(),code}).select("id").single()
-if(r.error){toast("تعذّر الإنشاء: "+r.error.message)
-return}location.hash=`#/manage?school=${r.data.id}&tab=${tab}`}
+return}ss.value=sid||""
+newSchoolDlg(id=>{location.hash=`#/manage?school=${id}&tab=${tab}`})}
 const ec=document.getElementById("editCode")
 if(ec)ec.onclick=async()=>{const code=(prompt("رمز المدرسة الجديد بالإنجليزية (يظهر في رابط الدخول وبطاقات الطلاب):",school.code)||"").trim().toLowerCase()
 if(!code||code===school.code)return
