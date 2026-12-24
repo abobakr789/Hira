@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="cc925f43e722"
+window.__moreBuild="08a7b8445712"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -14788,9 +14788,9 @@ wrap.after(d)}}if(a&&a.kind==="lesson_quiz"&&!viewing&&QUAL_TRACKS.includes(a.tr
 try{rv=(await sb.rpc("qual_quiz_review",{p_assessment:id})).data}catch(e){}const wrap=main.querySelector(".mastery-list")||main.querySelector("section:last-of-type .wrap")
 if(Array.isArray(rv)&&rv.length&&wrap){const bad=rv.filter(x=>!x.ok),good=rv.filter(x=>x.ok),d=document.createElement("div")
 d.className="ut-rev qz-rev"
-d.dir="rtl"
-const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b><bdi>${esc(x.stem)}</bdi></b></p>${x.ok?"":`<p>إجابتك: <bdi>${esc(x.mine||"لم تُجب")}</bdi></p>`}${x.held?x.ok?"":`<p class="muted">راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.</p>`:`<p>الإجابة الصحيحة: <b><bdi>${esc(x.right||"")}</bdi></b></p>${x.why?`<p class="qz-why"><b>لماذا؟</b> ${esc(x.why)}</p>`:""}`}</div>`
-d.innerHTML=(bad.length?`<h2>تعلّم من أخطائك</h2>${bad.map(it).join("")}`:`<h2>أحسنت! كل إجاباتك صحيحة</h2>`)+(good.length?`<details class="aq-more"><summary>إجاباتك الصحيحة (${good.length})</summary>${good.map(it).join("")}</details>`:"")+`<p><a class="btn btn-primary" href="#/test/${esc(id)}">أعد المحاولة</a></p>`
+d.dir=LANG==="en"?"ltr":"rtl"
+const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b><bdi>${esc(x.stem)}</bdi></b></p>${x.ok?"":`<p>${CT("إجابتك:","Your answer:")} <bdi>${esc(x.mine||CT("لم تُجب","No answer"))}</bdi></p>`}${x.held?x.ok?"":`<p class="muted">${CT("راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.","Review this idea in the lesson, then try again.")}</p>`:`<p>${CT("الإجابة الصحيحة:","Correct answer:")} <b><bdi>${esc(x.right||"")}</bdi></b></p>${x.why?`<p class="qz-why"><b>${CT("لماذا؟","Why?")}</b> ${LANG==="en"?`<span dir="rtl" style="display:block">${esc(x.why)}</span>`:esc(x.why)}</p>`:""}`}</div>`
+d.innerHTML=(bad.length?`<h2>${CT("تعلّم من أخطائك","Learn from your mistakes")}</h2>${bad.map(it).join("")}`:`<h2>${CT("أحسنت! كل إجاباتك صحيحة","Well done! All your answers are correct")}</h2>`)+(good.length?`<details class="aq-more"><summary>${CT("إجاباتك الصحيحة","Your correct answers")} (${good.length})</summary>${good.map(it).join("")}</details>`:"")+`<p><a class="btn btn-primary" href="#/test/${esc(id)}">${CT("أعد المحاولة","Try again")}</a></p>`
 wrap.after(d)}}const rc=document.getElementById("resCert")
 if(rc)rc.onclick=()=>printAppreciation({title:tTitle(a),score:att.score,max:att.max_score,en:nnR,kind:"test"})
 if(a&&a.subject_id===2&&["diagnostic","post"].includes(a.kind))termProdAppend(id,me,!!viewing)}async function termProdAppend(formId,sid,viewing){const main=document.getElementById("main")
