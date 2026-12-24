@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="9f4a690eee13"
+window.__moreBuild="818157c3ffb6"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -263,7 +263,7 @@ if(auto==="force"||auto&&rdSndAuto())go()}function rdRec(host,en,send){if(!host)
 const T2=(a,b)=>en?b:a
 if(!(navigator.mediaDevices&&window.MediaRecorder)){host.innerHTML=`<small class="muted">${T2("اِقْرَأِ الصَّفْحَةَ بِصَوْتٍ مَسْموعٍ 🗣️","Read the page aloud 🗣️")}</small>`
 return}let rec=null,chunks=[],url=null,stream=null,blob=null,sent=false
-const paint=st=>{host.innerHTML=st==="rec"?`<button class="rd-rec-b on" type="button">⏹ ${T2("أَنْهَيْتُ الْقِراءَةَ","Stop")}</button><span class="rd-rec-dot"></span><small>${T2("أَقْرَأُ الْآنَ بِصَوْتٍ مَسْموعٍ…","Reading aloud…")}</small>`:`<button class="rd-rec-b" type="button">🎙️ ${url?T2("أُعيدُ التَّسْجيلَ","Record again"):T2("سَجِّلْ قِراءَتي","Record my reading")}</button>${url?`<button class="rd-rec-p" type="button">▶️ ${T2("أَسْمَعُ قِراءَتي","Hear my reading")}</button>`:""}${url&&send?sent?`<span class="rd-rec-ok">✓ ${T2("وَصَلَتْ قِراءَتُكَ لِمُعَلِّمِكَ","Sent to your teacher")}</span>`:`<button class="rd-rec-s" type="button">📤 ${T2("أُرْسِلُها لِمُعَلِّمي","Send to my teacher")}</button>`:""}`
+const paint=st=>{host.innerHTML=st==="rec"?`<button class="rd-rec-b on" type="button">⏹ ${T2("أَنْهَيْتُ الْقِراءَةَ","Stop")}</button><span class="rd-rec-dot"></span><small>${T2("أَقْرَأُ الْآنَ بِصَوْتٍ مَسْموعٍ…","Reading aloud…")}</small>`:`<button class="rd-rec-b" type="button">🎙️ ${url?T2("أُعيدُ التَّسْجيلَ","Record again"):T2("سَجِّلْ قِراءَتي","Record my reading")}</button>${url?`<button class="rd-rec-p" type="button">▶️ ${T2("أَسْمَعُ قِراءَتي","Hear my reading")}</button>`:""}${url&&send?sent?`<span class="rd-rec-ok">✓ ${T2("حُفِظَتْ في كِتابِكَ بِصَوْتِكَ، وَوَصَلَتْ لِمُعَلِّمِكَ","Saved in your voice book and sent to your teacher")}</span>`:`<button class="rd-rec-s" type="button">📤 ${T2("أُرْسِلُها لِمُعَلِّمي","Send to my teacher")}</button>`:""}`
 const sb2=host.querySelector(".rd-rec-s")
 if(sb2)sb2.onclick=async()=>{sb2.disabled=true
 sb2.textContent="⏳"
@@ -790,7 +790,7 @@ dir=""
 {const sec=(Date.now()-pgT0)/1e3
 if(flipDir==="fwd"&&pgAt>=0&&pgAt<pages.length&&sec>=2&&sec<=300){spd.w+=pageWords[pgAt]||0
 spd.s+=sec}pgT0=Date.now()
-pgAt=i}box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span>${mode==="listen"?`<span class="rd-mode">🎧 ${T2("اِقْرَأْ لي","Read to me")}</span>`:mode==="self"?`<span class="rd-mode">📖 ${T2("أَقْرَأُ بِنَفْسي","I read myself")}</span>`:""}<span class="rd-n" aria-label="${T2("الصَّفْحَةُ","Page")} ${i+1} ${T2("مِنْ","of")} ${all}"><bdi dir="ltr">${rdNum(i+1)} / ${rdNum(all)}</bdi></span><button class="btn btn-ghost btn-small rd-fs" id="rdFs" type="button" aria-pressed="${rdImm.on()&&!rdImm.soft||!!document.fullscreenElement}" title="${T2("مِلْءُ الشّاشَةِ (F)","Full screen (F)")}"><span class="rd-fs-on">⛶ ${T2("مِلْءُ الشّاشَةِ","Full screen")}</span><span class="rd-fs-off">✕ ${T2("خُروجٌ مِنْ مِلْءِ الشّاشَةِ","Exit full screen")}</span></button><span class="rd-left" id="rdLeft" aria-live="polite"></span><span class="rd-goal" role="img"><i class="rd-goal-r"></i><b class="rd-goal-t"></b><em class="rd-goal-s"></em></span><button class="btn btn-ghost btn-small rd-aa" id="rdAa" type="button" aria-expanded="false" title="${T2("إِعْداداتُ الْقِراءَةِ","Reading settings")}">Aa</button></div>${i===0&&resumeAt>0?`<div class="rd-resume"><span>📖 ${T2("وَصَلْتَ في الْمَرَّةِ الْماضِيَةِ إِلى الصَّفْحَةِ","Last time you reached page")} <b>${rdNum(resumeAt+1)}</b></span><button type="button" class="btn btn-primary btn-small" id="rdResume">${T2("أَكْمِلْ مِنْ هُناكَ","Continue there")} ←</button><button type="button" class="btn btn-ghost btn-small" id="rdResumeNo">${T2("مِنَ الْبِدايَةِ","From the start")}</button></div>`:""}\n        <div class="rd-segs" role="group" aria-label="${T2("صَفَحاتُ الْكِتابِ","Book pages")}">${Array.from({length:all},(_,k)=>`<button type="button" class="rd-seg${k<i?" done":k===i?" now":""}" data-go="${k}" ${k===i||k>=seen?"disabled":""} aria-label="${T2("الصَّفْحَةُ","Page")} ${k+1}"${k===i?' aria-current="page"':""}></button>`).join("")}</div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":i<pages.length&&(pages[i]||{}).art?" rd-has-art":""}${flipDir&&!oldPg?" rd-turn-"+flipDir:""}" dir="rtl">${pr&&guess!=null&&i===pr.at-1?`<div class="rd-pd-res ${guess===pr.a?"ok":""}">${T2("تَوَقَّعْتَ","You guessed")}: «${esc(pr.o[guess])}» — ${guess===pr.a?T2("أَحْسَنْتَ، تَوَقُّعُكَ صَحيحٌ!","well done, you were right!"):T2("اِقْرَأْ لِتَعْرِفَ ماذا حَدَثَ!","read to find out what happened!")}</div>`:""}${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div>${mode==="self"&&i<pages.length?`<div class="rd-rec" id="rdRec"></div>`:""}<div class="rd-pn" aria-label="${T2("الصَّفْحَةُ","Page")} ${i+1}"><span>${rdNum(i+1)}</span></div><i class="rd-peel" aria-hidden="true"></i><button type="button" class="rd-edge rd-edge-prev" data-edge="prev" ${i===0?"hidden":""} aria-label="${T2("السّابِقَةُ","Back")}">${AR[0]}</button><button type="button" class="rd-edge rd-edge-next" data-edge="next" aria-label="${i<all-1?T2("التّالِيَةُ","Next"):T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}">${AR[1]}</button></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>${AR[0]} ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ${AR[1]}</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
+pgAt=i}box.innerHTML=`<div class="rd-book">\n        <div class="rd-top"><button class="btn btn-ghost btn-small" id="rdClose">✖ ${T2("إِغْلاقُ الْكِتابِ","Close the book")}</button><span class="rd-ttl">${esc(R.title)}</span>${opt.voice?`<span class="rd-mode">${esc(opt.voice)}</span>`:mode==="listen"?`<span class="rd-mode">🎧 ${T2("اِقْرَأْ لي","Read to me")}</span>`:mode==="self"?`<span class="rd-mode">📖 ${T2("أَقْرَأُ بِنَفْسي","I read myself")}</span>`:""}<span class="rd-n" aria-label="${T2("الصَّفْحَةُ","Page")} ${i+1} ${T2("مِنْ","of")} ${all}"><bdi dir="ltr">${rdNum(i+1)} / ${rdNum(all)}</bdi></span><button class="btn btn-ghost btn-small rd-fs" id="rdFs" type="button" aria-pressed="${rdImm.on()&&!rdImm.soft||!!document.fullscreenElement}" title="${T2("مِلْءُ الشّاشَةِ (F)","Full screen (F)")}"><span class="rd-fs-on">⛶ ${T2("مِلْءُ الشّاشَةِ","Full screen")}</span><span class="rd-fs-off">✕ ${T2("خُروجٌ مِنْ مِلْءِ الشّاشَةِ","Exit full screen")}</span></button><span class="rd-left" id="rdLeft" aria-live="polite"></span><span class="rd-goal" role="img"><i class="rd-goal-r"></i><b class="rd-goal-t"></b><em class="rd-goal-s"></em></span><button class="btn btn-ghost btn-small rd-aa" id="rdAa" type="button" aria-expanded="false" title="${T2("إِعْداداتُ الْقِراءَةِ","Reading settings")}">Aa</button></div>${i===0&&resumeAt>0?`<div class="rd-resume"><span>📖 ${T2("وَصَلْتَ في الْمَرَّةِ الْماضِيَةِ إِلى الصَّفْحَةِ","Last time you reached page")} <b>${rdNum(resumeAt+1)}</b></span><button type="button" class="btn btn-primary btn-small" id="rdResume">${T2("أَكْمِلْ مِنْ هُناكَ","Continue there")} ←</button><button type="button" class="btn btn-ghost btn-small" id="rdResumeNo">${T2("مِنَ الْبِدايَةِ","From the start")}</button></div>`:""}\n        <div class="rd-segs" role="group" aria-label="${T2("صَفَحاتُ الْكِتابِ","Book pages")}">${Array.from({length:all},(_,k)=>`<button type="button" class="rd-seg${k<i?" done":k===i?" now":""}" data-go="${k}" ${k===i||k>=seen?"disabled":""} aria-label="${T2("الصَّفْحَةُ","Page")} ${k+1}"${k===i?' aria-current="page"':""}></button>`).join("")}</div>\n        <div class="rd-page${i<pages.length&&(pages[i]||{}).img?" rd-has-img":i<pages.length&&(pages[i]||{}).art?" rd-has-art":""}${flipDir&&!oldPg?" rd-turn-"+flipDir:""}" dir="rtl">${pr&&guess!=null&&i===pr.at-1?`<div class="rd-pd-res ${guess===pr.a?"ok":""}">${T2("تَوَقَّعْتَ","You guessed")}: «${esc(pr.o[guess])}» — ${guess===pr.a?T2("أَحْسَنْتَ، تَوَقُّعُكَ صَحيحٌ!","well done, you were right!"):T2("اِقْرَأْ لِتَعْرِفَ ماذا حَدَثَ!","read to find out what happened!")}</div>`:""}${pageHtml()}<div class="rd-snd" id="rdSnd" hidden></div>${mode==="self"&&i<pages.length?`<div class="rd-rec" id="rdRec"></div>`:""}<div class="rd-pn" aria-label="${T2("الصَّفْحَةُ","Page")} ${i+1}"><span>${rdNum(i+1)}</span></div><i class="rd-peel" aria-hidden="true"></i><button type="button" class="rd-edge rd-edge-prev" data-edge="prev" ${i===0?"hidden":""} aria-label="${T2("السّابِقَةُ","Back")}">${AR[0]}</button><button type="button" class="rd-edge rd-edge-next" data-edge="next" aria-label="${i<all-1?T2("التّالِيَةُ","Next"):T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}">${AR[1]}</button></div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdPrev" ${i===0?"disabled":""}>${AR[0]} ${T2("السّابِقَةُ","Back")}</button>\n          ${i<all-1?`<button class="btn btn-primary" id="rdNext">${T2("التّالِيَةُ","Next")} ${AR[1]}</button>`:`<button class="btn btn-dawn" id="rdEnd">🎉 ${T2("أَنْهَيْتُ الْكِتابَ","I finished the book")}</button>`}</div></div>`
 {const bk=box.querySelector(".rd-book")
 rd3d(box,prg(i))
 rdPrefsApply(bk)
@@ -922,7 +922,7 @@ tx.addEventListener("mouseup",chk)
 tx.addEventListener("touchend",chk)}}const spans=[...box.querySelectorAll(".rd-txt .rd-w")],pgSrc=i<pages.length?rdSndSrc(R,"p"+(i+1)):null
 const tm0=i<pages.length&&R.timing&&R.timing["p"+(i+1)]
 let tm=Array.isArray(tm0)&&tm0.length===spans.length?tm0:null
-if(!tm&&pgSrc&&spans.length)rdAutoTiming(pgSrc,spans.map(x=>x.textContent)).then(t=>{if(t&&t.length===spans.length&&spans[0].isConnected)tm=t})
+if(!tm&&pgSrc&&spans.length&&!opt.voice)rdAutoTiming(pgSrc,spans.map(x=>x.textContent)).then(t=>{if(t&&t.length===spans.length&&spans[0].isConnected)tm=t})
 if(words&&words.length)spans.forEach(x=>{if(x.classList.contains("rd-q"))return
 const t=x.textContent.replace(/[.،,؛;:!؟?«»()﴿﴾"]/g,"").trim()
 const g=t&&rdWordOf(words,t)
@@ -944,7 +944,10 @@ a.src=ns}if(i+1===pages.length)words.forEach(w=>{if(w[2]){const im=new Image
 im.src=rdImgUrl(w[2])}})}const here=i
 const autoNext=mode==="listen"&&i<all-1?()=>setTimeout(()=>{if(here===i&&document.body.contains(box)){const b=box.querySelector("#rdNext")
 if(b)b.click()}},1100):null
-if(mode!=="self")rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,mode==="listen"?"force":true,onTime,autoNext)
+if(opt.voice&&!pgSrc){const s0=box.querySelector("#rdSnd")
+s0.hidden=false
+s0.innerHTML=`<small class="muted">${T2("لَمْ تُسَجَّلْ هذِهِ الصَّفْحَةُ بَعْدُ","This page isn't recorded yet")}</small>`
+if(autoNext)setTimeout(autoNext,3e3)}else if(mode!=="self")rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,mode==="listen"?"force":true,onTime,autoNext)
 else rdRec(box.querySelector("#rdRec"),en,opt.lesson&&state.session&&isStudent()?{lesson:opt.lesson,page:i+1}:null)
 box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
 if(!w)return
@@ -1071,7 +1074,10 @@ if(btn&&!btn.disabled)btn.click()},{passive:true})
 const en2=box.querySelector("#rdEnd")
 if(en2)en2.onclick=()=>{rdSndStop()
 flush(true)
-celebrate()}}
+if(opt.voice){if(rdImm.on())rdImm.set(false)
+document.body.classList.remove("rd-dark")
+opt.done()
+return}celebrate()}}
 const tStart=Date.now()
 const celebrate=()=>{const old0=box.querySelector(".rd-book>.rd-page")
 if(rdImm.on())rdImm.set(false)
@@ -1312,6 +1318,13 @@ const{data:rr}=await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq
 const done=rr&&rr.finished_at,sc=rr&&rr.quiz_at
 box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${(R.questions||[]).length===3?T2("أُجيبُ عَنْ ثَلاثَةِ أَسْئِلَةٍ","I answer three questions"):T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div>`)}</div>`
 coverSnd()
+sb.from("reader_recordings").select("page").eq("lesson_id",l.id).eq("student_id",me).then(({data:vp})=>{const nv=box.querySelector(".rd-cover .rd-nav")
+if(!nv||!(vp||[]).length)return
+const a=document.createElement("a")
+a.className="btn btn-ghost"
+a.href="#/my-voice?b="+encodeURIComponent(l.code)
+a.innerHTML=`${T2("كِتابي بِصَوْتي","My voice book")} <bdi dir="ltr">${vp.length}/${(R.pages||[]).length}</bdi>`
+nv.appendChild(a)})
 box.querySelector("#rdRead").onclick=()=>read(done?0:rr&&rr.pages_seen||0,"self",!done)
 const ls=box.querySelector("#rdListen")
 if(ls)ls.onclick=()=>read(0,"listen",!done)
@@ -1343,6 +1356,7 @@ const draw=async()=>{const{data:roster}=await sb.from("class_students").select("
 const S=(roster||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
 const{data:rr}=S.length?await sb.from("reader_reads").select("*").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)):{data:[]}
 const{data:rbr}=S.length?await sb.from("reader_recordings").select("student_id, page, path, created_at").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)).order("page"):{data:[]}
+const{data:rmk}=(rbr||[]).length?await sb.from("reader_aloud_marks").select("path, words, errs").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)):{data:[]},RMK={};(rmk||[]).forEach(m=>{RMK[m.path]=m})
 const REC={};(rbr||[]).forEach(x=>{(REC[x.student_id]=REC[x.student_id]||[]).push(x)})
 const{data:tps}=S.length?await sb.from("reader_word_taps").select("student_id, word, n").eq("lesson_id",l.id).in("student_id",S.map(s=>s.id)):{data:[]}
 const HW={};(tps||[]).forEach(x=>{const h=HW[x.word]=HW[x.word]||{w:x.word,k:0,n:0}
@@ -1364,15 +1378,11 @@ const mm=s=>s>=60?Math.floor(s/60)+T2(" د ","m ")+s%60+T2(" ث","s"):s+T2(" ث"
 rep.innerHTML=`<div class="lp-t"><h3>📊 ${T2("تقرير القراءة","Reading report")}</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${fin.length}/${S.length}</bdi></b><small>${T2("أنهوا الكتاب","finished the book")}</small></div><div><b><bdi dir="ltr">${qd.length}/${S.length}</bdi></b><small>${T2("أجابوا عن الأسئلة","answered the questions")}</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>${T2("متوسط الفهم","Average understanding")}</small></div></div>\n          ${hard.length?`<div class="rd-hard" dir="${en?"ltr":"rtl"}"><b>🔍 ${T2("أكثر الكلمات التي سأل الطلاب عن معناها","Words students tapped most for meaning")}</b>${hard.map(h=>`<span class="rd-hw"><bdi dir="rtl">${esc(h.w)}</bdi> <small><bdi dir="ltr">${h.k}</bdi> ${T2(h.k===1?"طالب":h.k===2?"طالبان":h.k<=10?"طلاب":"طالبًا",h.k===1?"student":"students")}</small></span>`).join("")}<small class="muted">${T2("راجِعْها مع الفصل قبل الأسئلة.","Go over them with the class before the questions.")}</small></div>`:""}\n          ${notesHtml}\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>${T2("الطالب","Student")}</th><th>${T2("القراءة","Reading")}</th><th>${T2("الوقت","Time")}</th><th>${T2("الأسئلة","Questions")}</th><th>${T2("ملاحظة","Note")}</th><th>🎙️ ${T2("قراءته","Reading aloud")}</th></tr></thead><tbody>\n          ${S.map(s=>{const r=M[s.id]
 const fast=r&&r.finished_at&&r.seconds<(R.min_seconds||60)
 const g=r&&r.quiz_at?r.score/(r.max_score||5)>=.8?"🟢":r.score/(r.max_score||5)>=.6?"🟡":"🔴":""
-return`<tr><td>${esc(s.name)}</td><td>${!r?"—":r.finished_at?"✅ "+T2("أنهاه","Finished"):`📖 <bdi dir="ltr">${r.pages_seen}/${r.total_pages||total}</bdi>`}</td><td>${r&&r.seconds?mm(r.seconds):"—"}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${fast?`⚡ ${T2("قراءة سريعة: اطلب منه إعادتها","Fast read: ask for a re-read")}`:!r?T2("لم يبدأ","Not started"):""}</td><td>${(REC[s.id]||[]).length?(REC[s.id]||[]).map(x=>`<button class="rd-rb-p" data-path="${esc(x.path)}" title="${T2("الصفحة","Page")} ${x.page}">▶️ ${x.page}</button>`).join(""):"—"}</td></tr>`}).join("")||`<tr><td colspan="5">${T2("لا يوجد طلاب في هذا الفصل","No students in this class")}</td></tr>`}\n          </tbody></table></div></div>`
+return`<tr><td>${esc(s.name)}</td><td>${!r?"—":r.finished_at?"✅ "+T2("أنهاه","Finished"):`📖 <bdi dir="ltr">${r.pages_seen}/${r.total_pages||total}</bdi>`}</td><td>${r&&r.seconds?mm(r.seconds):"—"}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${fast?`⚡ ${T2("قراءة سريعة: اطلب منه إعادتها","Fast read: ask for a re-read")}`:!r?T2("لم يبدأ","Not started"):""}</td><td>${(REC[s.id]||[]).length?(REC[s.id]||[]).map(x=>`<button class="ra-pg${RMK[x.path]?" ok":""}" data-st="${x.student_id}" data-pg="${x.page}">${T2("ص","p.")} ${x.page}${RMK[x.path]?`<i>${raTick(RMK[x.path])}</i>`:""}</button>`).join(""):"—"}</td></tr>`}).join("")||`<tr><td colspan="5">${T2("لا يوجد طلاب في هذا الفصل","No students in this class")}</td></tr>`}\n          </tbody></table></div>${(rbr||[]).length?`<p class="muted ra-hint">${T2("المس الصفحة لتسمع قراءة الطالب وتصحّحها.","Tap a page to hear and mark the reading.")} <a href="#/read-aloud?class=${cur}">${T2("كل قراءات الفصل","All class readings")}</a></p>`:""}</div>`
 rep.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{cur=b.dataset.cls
 draw()})
-rep.querySelectorAll(".rd-rb-p").forEach(b=>b.onclick=async()=>{const{data,error}=await sb.storage.from("recitations").createSignedUrl(b.dataset.path,600)
-if(error||!data){toast(T2("تعذّر فتح التسجيل","Couldn't open the recording"))
-return}rdSndStop()
-const a=new Audio(data.signedUrl)
-rdSndCur=a
-a.play().catch(()=>{})})}
+rep.querySelectorAll(".ra-pg").forEach(b=>b.onclick=()=>{const g=(REC[b.dataset.st]||[]).map(x=>Object.assign({lesson_id:l.id},x))
+raMark(g,g.findIndex(x=>x.page===+b.dataset.pg),nName,draw)})}
 draw()}
 staff()}async function mdrIdxGet(){if(MDR_IDX)return MDR_IDX
 try{MDR_IDX=await(await fetch("art/madarij/index.json")).json()}catch(e){MDR_IDX={}}return MDR_IDX}async function mdrGet(id){if(!MDR_T[id])MDR_T[id]=await(await fetch("art/madarij/t/"+id+".json")).json()
@@ -3356,7 +3366,218 @@ document.getElementById("mwAns").innerHTML=`<p class="sp-sent">${esc(w.m||CT("(�
 st.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{st.querySelectorAll("[data-ok]").forEach(x=>x.disabled=true)
 const r=await res(w,null,b.dataset.ok==="1")
 if(r)next()})}}}
-show()}function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
+show()}var RA_N=(n,en,a,b,p,e,es)=>en?`${n} ${n===1?e:es}`:n===1?a:n===2?b:`${n} ${n%100>=3&&n%100<=10?p:a}`
+var raSum=L=>{const o={words:0,err:0,w:0,s:0,pages:L.length}
+L.forEach(m=>{const e=(m.errs||[]).length
+o.words+=m.words
+o.err+=e
+if(m.seconds){o.w+=m.words-e
+o.s+=+m.seconds}})
+o.acc=o.words?Math.round((o.words-o.err)*100/o.words):null
+o.wpm=o.s?Math.round(o.w*60/o.s):null
+return o}
+var raReads=M=>{const G=new Map
+M.slice().sort((a,b)=>Date.parse(a.recorded_at)-Date.parse(b.recorded_at)||a.page-b.page).forEach(m=>{const k=m.lesson_id+new Date(m.recorded_at).toDateString()
+if(!G.has(k))G.set(k,[])
+G.get(k).push(m)})
+return[...G.values()].map(L=>Object.assign(raSum(L),{lesson_id:L[0].lesson_id,at:L[0].recorded_at,path:L[0].path}))}
+var raEnds=(M,kid)=>{const L=raReads(M).filter(x=>kid||x.words>=20)
+return L.length>1?[L[0],L[L.length-1]]:L}
+var raTick=m=>`<bdi dir="ltr">${m.words-(m.errs||[]).length}/${m.words}</bdi>`
+var raDate=d=>new Date(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long"})
+var raBand=a=>a>=95?["g",CT("يقرؤه وحده","Reads it independently")]:a>=90?["y",CT("يناسبه مع مساعدة","Right level with support")]:["r",CT("صعب عليه الآن","Too hard for now")]
+var raUrls=async paths=>{const O={},P=[...new Set(paths.filter(Boolean))]
+if(!P.length)return O
+const{data}=await sb.storage.from("recitations").createSignedUrls(P,3600);(data||[]).forEach(x=>{if(x.signedUrl)O[x.path]=x.signedUrl})
+return O}
+var raWords=t=>{let q=false
+return String(t||"").replace(/\\n/g,"\n").replace(/\[\[([^\]]+?)\]\]/g,"$1").replace(/\*\*/g,"").split(/\n+/).filter(Boolean).map(ln=>ln.split(/\s+/).filter(Boolean).map(w=>{const on=q||w.includes("﴿")
+if(w.includes("﴿"))q=true
+if(w.includes("﴾"))q=false
+return{w,q:on,x:!/[\p{L}\p{N}]/u.test(w)}}))}
+async function raSpan(url){const C=window.AudioContext||window.webkitAudioContext
+if(!C)return null
+const c=new C
+try{const b=await c.decodeAudioData(await(await fetch(url)).arrayBuffer()),d=b.getChannelData(0),n=Math.max(1,Math.round(b.sampleRate*.03)),R=[]
+for(let i=0;i+n<=d.length;i+=n){let s=0
+for(let j=i;j<i+n;j+=4)s+=d[j]*d[j]
+R.push(Math.sqrt(s*4/n))}const top=R.slice().sort((a,b2)=>a-b2)[Math.floor(R.length*.95)]||0,th=Math.max(.006,top*.12),on=i=>R[i]>th&&(R[i+1]>th||R[i-1]>th)
+let a=0,z=R.length-1
+while(a<z&&!on(a))a++
+while(z>a&&!on(z))z--
+const s=(z-a+1)*.03
+return top<.004||s<1?null:{from:a*.03,sec:Math.round(s*10)/10}}catch(e){return null}finally{c.close&&c.close().catch(()=>{})}}var raPlay=(b,url)=>{rdSndStop()
+if(!url){toast(CT("تعذّر فتح التسجيل","Couldn't open the recording"))
+return}const a=new Audio(url)
+rdSndCur=a
+b.classList.add("on")
+a.onended=a.onpause=()=>b.classList.remove("on")
+a.play().catch(()=>b.classList.remove("on"))}
+function raFirstLast(M,urls,names,kid){const L=raEnds(M,kid)
+if(!L.length)return kid||!M.length?"":`<p class="muted ra-hint">${CT("تظهر الدقة والسرعة بعد تصحيح 20 كلمة على الأقل.","Accuracy and speed appear once at least 20 words are marked.")}</p>`
+const f=L[0],z=L[L.length-1]
+const one=(m,t)=>`<div class="ra-fl"><small>${t} · ${raDate(m.at)}</small><b>${esc(names[m.lesson_id]||"")}</b>${kid?"":`<div class="ra-nums"><span><i>${m.acc}%</i>${CT("الدقة","accuracy")}</span>${m.wpm!=null?`<span><i>${m.wpm}</i>${CT("كلمة صحيحة في الدقيقة","correct words a minute")}</span>`:""}</div>`}${urls[m.path]?`<button type="button" class="ra-play" data-raurl="${esc(urls[m.path])}">${CT("استمع","Listen")}</button>`:""}</div>`
+if(new Date(f.at).toDateString()===new Date(z.at).toDateString())return kid?"":`<div class="ra-fls one">${one(z,CT("آخر قراءة صُحِّحت","Latest marked reading"))}</div><p class="muted ra-hint">${CT("تظهر المقارنة بعد قراءة ثانية في يوم آخر.","The comparison appears after a second reading on another day.")}</p>`
+return`<div class="ra-fls">${one(f,CT("أول قراءة","First reading"))}${one(z,CT("آخر قراءة","Latest reading"))}</div>`}var raWirePlay=root=>root.querySelectorAll("[data-raurl]").forEach(b=>b.onclick=()=>raPlay(b,b.dataset.raurl))
+async function raMark(list,at,names,done){const d=document.createElement("dialog")
+d.className="rt-dlg ra-dlg"
+d.dir=LANG==="en"?"ltr":"rtl"
+document.body.appendChild(d)
+let k=at||0,changed=false
+const BK={},SM={}
+d.addEventListener("close",()=>{rdSndStop()
+d.querySelectorAll("audio").forEach(a=>a.pause())
+d.remove()
+if(changed&&done)done()})
+const draw=async()=>{const r=list[k]
+rdSndStop()
+d.innerHTML=`<div class="loading">${CT("جارٍ التحميل…","Loading…")}</div>`
+if(!BK[r.lesson_id])BK[r.lesson_id]=(await sb.from("lesson_readers").select("title, pages").eq("lesson_id",r.lesson_id).maybeSingle()).data||{title:"",pages:[]}
+if(!SM[r.student_id])SM[r.student_id]=(await sb.from("reader_aloud_marks").select("*").eq("student_id",r.student_id).order("recorded_at")).data||[]
+const B=BK[r.lesson_id],M=SM[r.student_id],old=M.find(m=>m.path===r.path),LN=raWords((B.pages[r.page-1]||{}).t),W=LN.flat().filter(w=>!w.x),ayah=W.some(w=>w.q)
+const day=new Date(r.created_at).toDateString(),same=M.filter(m=>m.path!==r.path&&m.lesson_id===r.lesson_id&&new Date(m.recorded_at).toDateString()===day),oth=M.filter(m=>m.path!==r.path&&!same.includes(m)),ends=raEnds(oth),U=await raUrls([r.path,...ends.map(m=>m.path)])
+if(k>=list.length||list[k]!==r||!d.isConnected)return
+const E=new Set(old?old.errs:[])
+let stop=old&&old.stopped?old.words-1:-1,pick=false,span=null,sec=old&&old.seconds?+old.seconds:null,n=0
+const TT={}
+TT[r.lesson_id]=B.title
+for(const m of ends)if(!TT[m.lesson_id]){if(!BK[m.lesson_id])BK[m.lesson_id]=(await sb.from("lesson_readers").select("title, pages").eq("lesson_id",m.lesson_id).maybeSingle()).data||{title:"",pages:[]}
+TT[m.lesson_id]=BK[m.lesson_id].title}const ltr=!/[\u0621-\u064A]/.test(W.map(w=>w.w).join(""))
+d.innerHTML=`<div class="rt-top ra-top"><div><b>${esc(names[r.student_id]||"—")}</b><small>${esc(B.title)} · ${CT("الصفحة","page")} ${r.page} · ${raDate(r.created_at)}</small></div>${list.length>1?`<span class="ra-pos"><bdi dir="ltr">${k+1} / ${list.length}</bdi></span>`:""}<button type="button" class="btn btn-ghost btn-small rt-x" aria-label="${CT("إغلاق","Close")}">✕</button></div>\n        <div class="ra-au">${U[r.path]?`<audio controls preload="auto" src="${esc(U[r.path])}"></audio><button type="button" class="btn btn-ghost btn-small" id="raSp" aria-pressed="false">0.75×</button>`:`<p class="muted">${CT("تعذّر فتح التسجيل.","Couldn't open the recording.")}</p>`}</div>\n        <p class="ra-how" id="raHow"></p>\n        <div class="ra-tx${ltr?" ltr":""}" dir="${ltr?"ltr":"rtl"}">${LN.map(ln=>`<p>${ln.map(w=>w.x?esc(w.w):`<button type="button" class="ra-w${w.q?" q":""}" data-w="${n++}">${esc(w.w)}</button>`).join(" ")}</p>`).join("")||`<p class="muted">${CT("نص هذه الصفحة غير متاح.","This page's text isn't available.")}</p>`}</div>\n        <div class="ra-st" id="raSt" aria-live="polite"></div>\n        <label class="ra-note">${CT("ملاحظة للطالب (اختيارية)","Note to the student (optional)")}<textarea id="raNote" rows="2" maxlength="500">${esc(old&&old.note||"")}</textarea></label>\n        <div class="ra-acts"><button type="button" class="btn btn-primary" id="raOk" ${W.length?"":"disabled"}>${k<list.length-1?CT("احفظ وانتقل إلى التالي","Save and go to the next"):CT("احفظ","Save")}</button>${k>0?`<button type="button" class="btn btn-ghost" id="raPrev">${CT("السابق","Previous")}</button>`:""}${k<list.length-1?`<button type="button" class="btn btn-ghost" id="raSkip">${CT("تخطَّ","Skip")}</button>`:""}</div>\n        ${oth.length?`<details class="ra-hist"><summary>${CT("القراءات السابقة","Earlier readings")} (${raReads(oth).length})</summary>${raFirstLast(oth,U,TT)}</details>`:""}`
+const q=s=>d.querySelector(s),read=()=>stop>=0?stop+1:W.length,errs=()=>[...E].filter(x=>x<read()).sort((a,b)=>a-b)
+const paint=()=>{d.querySelectorAll(".ra-w").forEach(b=>{const i=+b.dataset.w
+b.classList.toggle("bad",E.has(i)&&i<read())
+b.classList.toggle("off",i>=read())
+b.classList.toggle("end",i===stop)
+b.setAttribute("aria-pressed",String(E.has(i)))})
+q("#raHow").innerHTML=pick?`<b>${CT("المس آخر كلمة قرأها.","Tap the last word they read.")}</b>`:`${CT("المس كل كلمة أخطأ فيها. لمسة ثانية تلغيها.","Tap each word they misread. Tap again to undo.")} <button type="button" class="ra-link" id="raStop">${stop>=0?CT("بل أكمل الصفحة","They finished the page"):CT("لم يكمل الصفحة","They didn't finish the page")}</button>`
+const sb1=q("#raStop")
+if(sb1)sb1.onclick=()=>{if(stop>=0)stop=-1
+else pick=true
+paint()}
+if(!W.length)return
+const e=errs().length,T=raSum(same.concat([{words:read(),errs:errs(),seconds:ayah?null:sec}])),big=T.words>=50,[c,t]=raBand(T.acc)
+q("#raSt").innerHTML=`<div><b><bdi dir="ltr">${read()-e}/${read()}</bdi></b><small>${CT("كلمات صحيحة في هذه الصفحة","Correct words on this page")}</small></div><div class="${big?"ra-b-"+c:""}"><b>${T.words>=20?T.acc+"%":"—"}</b><small>${CT("دقة قراءة الكتاب","Accuracy for the book")}${T.words<20?` · ${CT("بعد 20 كلمة","after 20 words")}`:big?" · "+t:""}</small></div><div><b>${T.wpm==null||T.words<20?"—":T.wpm}</b><small>${CT("كلمة صحيحة في الدقيقة","Correct words a minute")}${ayah?` · ${CT("بلا صفحات الآيات","ayah pages not counted")}`:""}</small></div>`}
+d.querySelectorAll(".ra-w").forEach(b=>b.onclick=()=>{const i=+b.dataset.w
+if(pick){stop=i===W.length-1?-1:i
+pick=false}else if(i<read()){E.has(i)?E.delete(i):E.add(i)}paint()})
+const au=q("audio"),sp=q("#raSp")
+if(sp)sp.onclick=()=>{const on=sp.getAttribute("aria-pressed")!=="true"
+sp.setAttribute("aria-pressed",String(on))
+au.playbackRate=on?.75:1}
+if(au){au.addEventListener("play",rdSndStop)
+raSpan(U[r.path]).then(s=>{if(!s||!q("#raSt")||list[k]!==r)return
+span=s
+sec=s.sec
+paint()})}raWirePlay(d)
+d.querySelectorAll("[data-raurl]").forEach(b=>b.addEventListener("click",()=>au&&au.pause()))
+q(".rt-x").onclick=()=>d.close()
+const pv=q("#raPrev"),sk=q("#raSkip")
+if(pv)pv.onclick=()=>{k--
+draw()}
+if(sk)sk.onclick=()=>{k++
+draw()}
+q("#raOk").onclick=async()=>{const ok=q("#raOk"),e=errs()
+ok.disabled=true
+const{error}=await sb.rpc("reader_aloud_mark",{p_student:r.student_id,p_lesson:r.lesson_id,p_page:r.page,p_path:r.path,p_words:read(),p_stopped:stop>=0,p_errs:e,p_hard:e.map(i=>W[i].w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu,"").slice(0,60)),p_seconds:ayah||!sec?null:Math.min(900,Math.max(1,sec)),p_note:q("#raNote").value})
+if(error){ok.disabled=false
+toast(/not_allowed/.test(error.message)?CT("التصحيح لمعلم الطالب فقط.","Only the student's teacher can mark this."):CT("لم يُحفظ التصحيح، حاول مرة أخرى.","Not saved. Please try again."))
+return}changed=true
+r.marked=true
+delete SM[r.student_id]
+if(k<list.length-1){k++
+draw()}else{toast(CT("حُفظ التصحيح","Saved"))
+d.close()}}
+paint()
+d.scrollTop=0}
+d.showModal()
+draw()}async function pageReadAloud(params){const h=navH()
+setNav("")
+if(!state.session){location.hash="#/login"
+return}if(!isStaff()){location.replace("#/my-voice")
+return}loading()
+const{data:tc}=await sb.from("class_teachers").select("classes(id, name, archived)").eq("teacher_id",state.session.user.id)
+const cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived),cur=cls.find(c=>c.id===params.get("class"))||cls[0],all=params.get("all")==="1"
+const head=x=>`<section class="page-head"><div class="wrap"><h1>${CT("القراءة الجهرية","Reading aloud")}</h1><p class="muted">${CT("تسجيلات طلابك لصفحات كتب حراء.","Your students' recordings of Hiraa book pages.")}</p>${x||""}</div></section>`
+if(!cur){h(head()+`<section class="wrap"><div class="empty"><strong>${CT("لا توجد فصول مرتبطة بك بعد.","You have no classes yet.")}</strong></div></section>`)
+return}const{data:ro}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur.id),names={};(ro||[]).forEach(r=>{names[r.student_id]=r.profiles&&r.profiles.full_name_ar||"—"})
+const ids=Object.keys(names)
+const[{data:rec},{data:mk}]=ids.length?await Promise.all([sb.from("reader_recordings").select("student_id, lesson_id, page, path, created_at, lessons(code, title_ar)").in("student_id",ids).order("created_at",{ascending:false}).limit(1e3),sb.from("reader_aloud_marks").select("*").in("student_id",ids).order("recorded_at").limit(2e3)]):[{data:[]},{data:[]}]
+const MK={};(mk||[]).forEach(m=>{MK[m.path]=m})
+const G=new Map;(rec||[]).forEach(r=>{const g=r.student_id+r.lesson_id
+if(!G.has(g))G.set(g,[])
+G.get(g).push(r)})
+const L=[...G.values()].map(g=>g.sort((a,b)=>a.page-b.page)).filter(g=>all||g.some(r=>!MK[r.path])).sort((a,b)=>Math.min(...a.map(r=>Date.parse(r.created_at)))-Math.min(...b.map(r=>Date.parse(r.created_at))))
+const wait=(rec||[]).filter(r=>!MK[r.path]).length,href=(c,a)=>`#/read-aloud?class=${c}${a?"&all=1":""}`,seq=L.flat().filter(r=>!MK[r.path])
+h(head(`<div class="controls"><div class="chips" style="margin:0">${cls.length>1?clsChipsHtml(cls,cur.id,c=>href(c.id,all)):""}</div><div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="${href(cur.id)}" aria-selected="${!all}">${CT("بانتظار التصحيح","To mark")}</a><a class="term-tab" style="text-decoration:none" href="${href(cur.id,1)}" aria-selected="${all}">${CT("الكل","All")}</a></div></div>`)+`<section class="section" style="padding-top:26px"><div class="wrap ra-list">${!all&&seq.length>1?`<button class="btn btn-primary" id="raSeq">${CT("صحّحها بالترتيب","Mark them in order")} (${seq.length})</button>`:""}\n      ${L.map((g,i)=>{const w=g.filter(r=>!MK[r.path]).length,done=raSum(g.map(r=>MK[r.path]).filter(Boolean)),ac=done.words>=20?done.acc:null
+return`<article class="ra-row"><div><b>${esc(names[g[0].student_id])}</b><small>${esc(g[0].lessons&&g[0].lessons.title_ar||"")}</small></div><div class="ra-pgs">${g.map(r=>`<button type="button" class="ra-pg${MK[r.path]?" ok":""}" data-g="${i}" data-p="${r.page}">${CT("ص","p.")} ${r.page}${MK[r.path]?`<i>${raTick(MK[r.path])}</i>`:""}</button>`).join("")}</div><small class="muted">${w?CT("بانتظار التصحيح: ","To mark: ")+w:ac==null?CT("صُحِّحت","Marked"):CT(`الدقة ${ac}%`,`Accuracy ${ac}%`)}</small></article>`}).join("")||`<div class="empty"><strong>${wait||all?CT("لا توجد تسجيلات بعد.","No recordings yet."):CT("لا يوجد ما ينتظر التصحيح.","Nothing to mark.")}</strong><p>${CT("يسجّل الطالب صفحة من كتابه من «أقرأ بنفسي» ثم يرسلها، فتظهر هنا.","A student records a page in “I read myself” and sends it; it appears here.")}</p></div>`}</div></section>`)
+const again=()=>{if(location.hash.startsWith("#/read-aloud"))pageReadAloud(params)}
+const sq=document.getElementById("raSeq")
+if(sq)sq.onclick=()=>raMark(seq,0,names,again)
+document.querySelectorAll(".ra-pg").forEach(b=>b.onclick=()=>{const g=L[+b.dataset.g]
+raMark(g,g.findIndex(r=>r.page===+b.dataset.p),names,again)})}async function pageMyVoice(params){const h=navH()
+setNav("lib")
+if(!state.session){location.hash="#/login"
+return}loading()
+const me=state.session.user.id,sid=params.get("student")||me,own=sid===me,code=params.get("b"),qs=own?"":"student="+encodeURIComponent(sid)
+if(own&&!isStudent()){location.replace(isStaff()?"#/read-aloud":"#/my")
+return}const[{data:rec},{data:mk},{data:pr}]=await Promise.all([sb.from("reader_recordings").select("lesson_id, page, path, created_at, lessons(id, code, title_ar)").eq("student_id",sid).order("page"),sb.from("reader_aloud_marks").select("*").eq("student_id",sid).order("recorded_at"),own?{data:state.profile}:sb.from("profiles").select("full_name_ar").eq("id",sid).maybeSingle(),lbMap()])
+const full=pr&&pr.full_name_ar||"",nm=full.split(" ")[0],G={};(rec||[]).forEach(r=>{if(r.lessons)(G[r.lesson_id]=G[r.lesson_id]||[]).push(r)})
+const ids=Object.keys(G),{data:rds}=ids.length?await sb.from("lesson_readers").select("*").in("lesson_id",ids):{data:[]},RD={};(rds||[]).forEach(r=>{RD[r.lesson_id]=r})
+const B=ids.map(id=>({id,code:G[id][0].lessons.code,g:G[id],R:RD[id],at:Math.max(...G[id].map(r=>Date.parse(r.created_at)))})).sort((a,b)=>b.at-a.at)
+const ttl=b=>b.R&&b.R.title||b.g[0].lessons.title_ar,H1=own?CT("كتبي بصوتي","My books in my voice"):CT(`كتب بصوت ${nm}`,`Books in ${nm}'s voice`),base="#/my-voice"+(qs?"?"+qs:""),hb=b=>`#/my-voice?${qs?qs+"&":""}b=${encodeURIComponent(b.code)}`
+const names={};(mk||[]).forEach(m=>{names[m.lesson_id]=RD[m.lesson_id]?RD[m.lesson_id].title:""})
+if(code){const b=B.find(x=>x.code===code)
+if(!b||!b.R){h(`<section class="wrap"><div class="empty"><strong>${CT("لا يوجد تسجيل لهذا الكتاب.","No recordings for this book.")}</strong><p><a class="btn btn-ghost" href="${base}">${H1}</a></p></div></section>`)
+return}const u={},n=(b.R.pages||[]).length,enB=rdLtr(b.R),U=await raUrls([...b.g.map(r=>r.path),...(mk||[]).filter(m=>m.lesson_id===b.id).map(m=>m.path)]),P={}
+b.g.forEach(r=>{if(U[r.path])P["p"+r.page]=U[r.path]})
+const by=own?CT("بصوتي","In my voice"):CT(`بصوت ${nm}`,`In ${nm}'s voice`),now=b.g.map(r=>(mk||[]).find(m=>m.path===r.path)).filter(Boolean),hard=[...new Set(now.flatMap(m=>m.hard||[]))].filter(Boolean),notes=now.filter(m=>m.note),sl=lxCoverSrc(b.code,b.R),im=(b.R.pages||[]).find(p=>p&&p.img),src=im?rdImgUrl(im.img):sl
+const M1=(mk||[]).filter(m=>m.lesson_id===b.id),[c1,c2]=rdCol(b.code)
+h(`<section class="wrap ra-v"><div class="crumbs" style="margin:14px 0"><a href="${base}">${H1}</a></div><div id="rdBox"></div></section>`)
+const box=document.getElementById("rdBox")
+thmFonts()
+const R2=Object.assign({},b.R,{lesson_id:"voice:"+sid+":"+b.id,audio:P,timing:null,predict:null,words:[]})
+const home=()=>{box.classList.remove("rd-ltr")
+box.innerHTML=`<div class="rd-wrap"><div class="rd-cover" style="--c1:${c1};--c2:${c2}"><div class="rd-cvb" aria-hidden="true"><span class="rd-cvb-in"><span class="rd-cvb-b"></span><span class="rd-cvb-p"></span><span class="rd-cvb-s"></span><span class="rd-cvb-f${src?"":" nopic"}"><b class="${lxTc(ttl(b)).trim()}">${esc(ttl(b))}</b>${src?`<img src="${src}" alt="">`:`<em>${esc(b.R.cover||"")}</em>`}<u class="ra-by">${esc(by)}</u></span></span></div>\n          <div class="rd-cv-body ra-cv"><h2>${esc(ttl(b))}</h2><p class="ra-who">${CT("بصوت","Read by")} <b>${esc(full)}</b></p><p class="muted">${b.g.length>=n?CT("الكتاب مكتمل","The whole book is recorded"):CT(`سُجّل ${b.g.length} من ${RA_N(n,false,"صفحة","صفحتين","صفحات")}`,`${b.g.length} of ${n} pages recorded`)}</p>\n          <div class="rd-nav"><button class="rd-cta" id="raGo">${CT("استمع إلى الكتاب","Listen to the book")}</button>${own&&b.g.length<n?`<a class="rd-cta2" href="#/read/${encodeURIComponent(b.code)}">${CT("سجّل بقية الصفحات","Record the other pages")}</a>`:""}<button class="btn btn-ghost" id="raDl">${CT("احفظ نسخة على الجهاز","Save a copy")}</button></div></div></div>\n          ${notes.length||hard.length?`<div class="ra-fb">${notes.map(m=>`<p><small>${CT("ملاحظة المعلم","Teacher's note")} · ${CT("الصفحة","page")} ${m.page}</small>${esc(m.note)}</p>`).join("")}${hard.length?`<div><small>${own?CT("كلمات أتدرّب على قراءتها","Words I'm practising"):CT("كلمات للتدريب على القراءة","Words to practise")}</small><div class="ra-hw">${hard.map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`:""}</div>`:""}\n          ${M1.length?raFirstLast(M1,U,names,own):""}</div>`
+raWirePlay(box)
+box.querySelector("#raGo").onclick=play
+box.querySelector("#raDl").onclick=e=>raSave(e.currentTarget,b,P,ttl(b),full,src)}
+const play=()=>{box.classList.toggle("rd-ltr",enB)
+rdBook(box,R2,LANG==="en",{code:b.code,mode:"listen",voice:by,back:home,done:home})}
+home()
+return}const M=mk||[],ends=raEnds(M,own),U=await raUrls(ends.map(m=>m.path)),prog=raFirstLast(M,U,names,own)
+h(`<section class="page-head"><div class="wrap"><h1>${esc(H1)}</h1><p class="muted">${own?CT("كل صفحة تسجّلها وترسلها تدخل كتابك هنا، ويسمعها أهلك ومعلمك.","Every page you record and send joins your book here, for your family and teacher to hear."):CT("كل صفحة يسجّلها الطالب ويرسلها تُجمع هنا في كتاب مسموع.","Every page the student records and sends is gathered here in a book in their voice.")}</p></div></section>\n      <div class="wrap lx-lib lb ra-v">${prog&&!own?`<section class="ra-prog"><h2>${CT("تقدّم القراءة","Reading progress")}</h2>${prog}</section>`:""}\n      ${B.length?`<section class="lb-sh ra-sh"><div class="lx-rail">${B.map(b=>`<div class="lb-i">${lxCard({id:b.id,code:b.code,R:b.R||{title:ttl(b),pages:[]}},{href:hb(b),src:lxCoverSrc(b.code,b.R||{pages:[]}),sub:""})}<small>${b.R?b.g.length>=b.R.pages.length?CT("مكتمل","Complete"):CT(`${b.g.length} من ${RA_N(b.R.pages.length,false,"صفحة","صفحتين","صفحات")}`,`${b.g.length} of ${b.R.pages.length} pages`):""}</small></div>`).join("")}</div></section>`:`<div class="empty"><strong>${CT("لا توجد كتب مسجّلة بعد.","No recorded books yet.")}</strong><p>${own?CT("افتح كتابًا واختر «أقرأ بنفسي»، ثم سجّل كل صفحة وأرسلها.","Open a book, choose “I read myself”, then record each page and send it."):CT("يفتح الطالب كتابًا من حسابه ويختار «أقرأ بنفسي»، ثم يسجّل كل صفحة ويرسلها.","The student opens a book in their account, chooses “I read myself”, then records and sends each page.")}</p>${own?`<p><a class="btn btn-primary" href="#/maktaba">${CT("إلى المكتبة","To the library")}</a></p>`:""}</div>`}${prog&&own?`<section class="ra-prog"><h2>${CT("اسمع كيف كنت تقرأ","Hear how you used to read")}</h2>${prog}</section>`:""}</div>`)
+raWirePlay(document)}async function raSave(btn,b,P,title,full,cover){const t0=btn.textContent
+btn.disabled=true
+const data=async u=>{const r=await fetch(u)
+if(!r.ok)throw new Error(r.status)
+const bl=await r.blob()
+return new Promise((ok,no)=>{const f=new FileReader
+f.onload=()=>ok(f.result)
+f.onerror=no
+f.readAsDataURL(bl)})}
+try{const pg=b.R.pages||[],S=[],ltr=rdLtr(b.R),EN=ltr,cv=cover?await data(cover).catch(()=>""):""
+for(let i=0;i<pg.length;i++){btn.textContent=CT("جارٍ التجهيز","Preparing")+` ${i+1}/${pg.length}`
+const p=pg[i]||{},a=P["p"+(i+1)]?await data(P["p"+(i+1)]):"",im=p.img?await data(rdImgUrl(p.img)).catch(()=>""):""
+S.push(`<section>${im?`<img src="${im}" alt="">`:""}${raWords(p.t).map(l=>`<p>${l.map(w=>esc(w.w)).join(" ")}</p>`).join("")}${a?`<audio controls src="${a}"></audio>`:""}<small>${i+1}</small></section>`)}const by=(EN?"Read by ":"بصوت ")+full,H=`<!doctype html><html lang="${ltr?"en":"ar"}" dir="${ltr?"ltr":"rtl"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#EAF4FD;color:#14243F;font:22px/2 "Segoe UI",Tahoma,sans-serif}header,section{max-width:720px;margin:22px auto;background:#fff;border-radius:16px;padding:22px;text-align:center;box-sizing:border-box}img{width:100%;border-radius:12px}h1{margin:8px 0;line-height:1.5}p{margin:10px 0}audio{width:100%;margin-top:8px}small{display:block;color:#5b6b7d;font-size:15px}</style></head><body><header>${cv?`<img src="${cv}" alt="">`:""}<h1>${esc(title)}</h1><p>${esc(by)}</p><small>${esc((new Date).toLocaleDateString(EN?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"}))} · ${EN?"Hiraa":"منصة حراء"}</small></header>${S.join("")}<script>var A=[].slice.call(document.querySelectorAll("audio"));A.forEach(function(a,i){a.onended=function(){var n=A[i+1];if(n){n.parentNode.scrollIntoView({behavior:"smooth"});n.play()}};a.onplay=function(){A.forEach(function(x){if(x!==a)x.pause()})}})<\/script></body></html>`
+const u=URL.createObjectURL(new Blob([H],{type:"text/html"})),a=document.createElement("a")
+a.href=u
+a.download=`${title} - ${full}`.replace(/[^\p{L}\p{M}\p{N} _-]/gu,"").trim()+".html"
+document.body.appendChild(a)
+a.click()
+a.remove()
+setTimeout(()=>URL.revokeObjectURL(u),6e4)}catch(e){toast(CT("تعذّر حفظ النسخة، تحقّق من الإنترنت وحاول مرة أخرى.","Couldn't save the copy. Check the internet and try again."))}btn.disabled=false
+btn.textContent=t0}async function raLink(el,sid,name){if(!el)return
+const{data}=await sb.from("reader_recordings").select("lesson_id").eq("student_id",sid).limit(500)
+const n=new Set((data||[]).map(r=>r.lesson_id)).size
+if(!n||!el.isConnected)return
+const t=name?CT(`كتب بصوت ${name}`,`Books in ${name}'s voice`):CT("كتبي بصوتي","My books in my voice"),a=document.createElement("a")
+a.className="ra-lk"
+a.href="#/my-voice"+(name?"?student="+sid:"")
+a.innerHTML=`<b>${esc(t)}</b><small>${RA_N(n,LANG==="en","كتاب واحد","كتابان","كتب","book","books").replace(/^(\d{2,}) كتاب واحد$/,"$1 كتابًا")}</small>`
+const more=el.querySelector(":scope>details.v2-kid-more")
+if(more)more.before(a)
+else el.appendChild(a)}function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
 if(!box)return
 const deck="lesson:"+l.code,me=state.session&&state.session.user&&state.session.user.id
 let q=cards0.slice(),i=0,known=0,flipped=false
@@ -9673,10 +9894,11 @@ const NM={islamic:CT("التربية الإسلامية","Islamic Education"),ar
 const shelf=(id,pic,title,sub,L,all,cls2)=>L.length?`<section class="lx-ug lb-sh ${cls2||""}" id="${id}"><header>${pic?`<span class="lb-pic"><img src="${pic}" alt="" loading="lazy"></span>`:""}<div><h2>${title}</h2>${sub?`<small>${sub}</small>`:""}</div>${all?`<a class="lb-all" href="${all}">${CT("عرض الكل","Show all")}</a>`:""}${lxArrHtml().replace(/<button type="button" class="lx-all".*?<\/button>/,"")}</header><div class="bk-shelf lx-rail">${L.map(b=>card(b)).join("")}</div><i class="lb-board" aria-hidden="true"></i></section>`:""
 const favShelf=()=>shelf("lbFavS","",CT("كتبي المفضلة","My favourites"),"",lbFav().map(id=>M.get(id)).filter(Boolean),"","lb-favs")
 const near=LV.filter(b=>b.lv===lv||b.lv===lv+1),lvL=near.filter(b=>!fin(b)).concat(near.filter(fin)).slice(0,12)
-h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <section class="lb-res" id="lbRes" hidden></section><div id="lbBody">\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
+h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <div id="lbVoice"></div><section class="lb-res" id="lbRes" hidden></section><div id="lbBody">\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
 return shelf("lb-"+x.k,subjPic(x.k,x.trk==="NN"?"non_native":"native"),NM[x.k],CT(`قرأتَ ${d} من ${x.L.length} كتابًا`,`${d} of ${x.L.length} books read`),lbWindow(x.L,RR,kid?8:12),lbAll(x.k,x.y,x.trk))}).join("")}\n      <div id="lbFavBox">${favShelf()}</div>\n      ${shelf("lbLv","",CT("قصص من مستواك","Stories at your level"),CT("تقدّم إلى المستوى التالي حين تتقن ثلاثة كتب","Move up when you master three books"),lvL,`#/maktaba?t=${atrk}`)}\n      ${shelf("lbTop","",CT("الأكثر قراءة في صفك","Most read in your class"),"",TOP,"")}</div></div>`)
 const root=document.querySelector(".lb")
 lxWire(root,".lb-sh")
+raLink(document.getElementById("lbVoice"),me)
 root.addEventListener("click",e=>{const f=e.target.closest(".lb-fav")
 if(f){const id=f.dataset.fav,L=lbFav(),had=L.includes(id),N=had?L.filter(x=>x!==id):[id,...L].slice(0,60)
 try{localStorage.setItem("hira-rd-fav",JSON.stringify(N))}catch(x){}rdSync.soon()
@@ -14798,7 +15020,7 @@ const nm={islamic:CT("التربية الإسلامية","Islamic Education"),ar
 return`<p class="kid-enr" style="display:flex;flex-wrap:wrap;gap:6px">${ks.map(x=>`<a class="btn btn-ghost btn-small" href="#/enrich?subject=${x}${k.year_group?"&y="+k.year_group:""}${x==="arabic"&&k.track==="non_native"?"&tr=nn":""}">🌱 ${CT("الإثرائي","Enrichment")} · ${nm[x]}</a>`).join("")}<a class="btn btn-ghost btn-small" href="#/eca?subject=${ks[0]}">🎨 ${CT("الأنشطة اللاصفية","Clubs")}</a></p>`})()}\n          <div class="kid-jr" data-kid-jr="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-hp" data-kid-hp="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-prep" data-kid-prep="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-ib" data-kid-ib="${k.id}" data-kname="${esc(k.full_name_ar)}"></div>\n          <div class="kid-rec" data-kid-rec="${k.id}"></div>\n          <div class="kid-mx" data-kid-mx="${k.id}"></div>\n          <h3>${en?"Lessons opened this week":"دروس فتحها هذا الأسبوع"} (${kViews.length})</h3>\n          ${kViews.length?`<ul class="kid-list">${kViews.slice(0,8).map(v=>`<li><a href="#/lesson/${esc(v.lessons.code)}">${esc(en&&v.lessons.title_en?v.lessons.title_en:v.lessons.title_ar)}</a></li>`).join("")}</ul>`:`<p class="muted">${en?"No lessons opened this week.":"لم يفتح دروسًا هذا الأسبوع."}</p>`}\n          <h3>${en?"Test results":"نتائج الاختبارات"}</h3>\n          ${kPend.length?`<p class="par-pend">📬 ${en?"Your child has taken "+kPend.length+" diagnostic/post test(s). The teacher will release the result to you soon.":"أدّى ابنكم "+(kPend.length===1?"اختبارًا تشخيصيًّا أو بعديًّا":kPend.length+" اختبارات تشخيصية أو بعدية")+". ستظهر نتيجته هنا بعد أن يتيحها المعلم."}</p>`:""}\n          ${kAtts.length?kAtts.map(a=>`<a class="test-card done" href="${a.assessments&&a.assessments.kind==="benchmark"?`#/parent-report/${a.assessment_id}?s=${k.id}`:a.assessments&&/^(diagnostic|post)$/.test(a.assessments.kind)?`#/term-letter/${a.assessment_id}?s=${k.id}`:`#/result/${a.assessment_id}?s=${k.id}`}"><strong>${esc(tTitle(a.assessments))}</strong>\n            <span>${a.score}/${a.max_score} · ${new Date(a.submitted_at).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE")} · ${en?"View mastery map":"اعرض خريطة الإتقان"}</span></a>`).join(""):`<p class="muted">${en?"No tests taken yet.":"لم يؤدِّ اختبارات بعد."}</p>`}\n        </div>`}).join("")}\n      </div></section>`)
 parentNotifyBox(en).catch(()=>{})
 main.querySelectorAll("[data-kid-read]").forEach(b=>mdrKidRead(b,b.dataset.kidRead,b.dataset.kname,+b.dataset.kg,b.dataset.ktr))
-main.querySelectorAll("[data-kid-rec]").forEach(b=>rtKidBox(b,b.dataset.kidRec))
+main.querySelectorAll("[data-kid-rec]").forEach(b=>rtKidBox(b,b.dataset.kidRec).then(()=>raLink(b.closest(".kid-card"),b.dataset.kidRec,String((b.closest(".kid-card").querySelector("h2")||{}).textContent||"").split(" ")[0])).catch(()=>{}))
 main.querySelectorAll("[data-kid-mx]").forEach(b=>mxKidBox(b,b.dataset.kidMx).catch(()=>{}))
 main.querySelectorAll("[data-kid-hp]").forEach(b=>hpKidBox(b,b.dataset.kidHp,b.dataset.kname).catch(()=>{}))
 main.querySelectorAll("[data-kid-prep]").forEach(b=>prepKidBox(b,b.dataset.kidPrep,b.dataset.kname).catch(()=>{}))
@@ -15232,7 +15454,7 @@ const{data:recs}=await q
 const ST={submitted:["بانتظار التقييم","developing"],mastered:["أتقن","mastered"],redo:["يحتاج إعادة","needs_support"]}
 const lesOpts=Object.entries(LES).sort((a,b)=>String(a[1].c).localeCompare(String(b[1].c),"en",{numeric:true}))
 const missing=lessonId?Object.keys(names).filter(s=>!LES[lessonId].s.has(s)).map(s=>names[s]||"—").sort((a,b)=>a.localeCompare(b,"ar")):[]
-h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher?class=${cls.id}">لوحة الفصل</a></div>\n        <h1>التسميع</h1>\n        <div class="controls"><div class="chips" style="margin:0">${clsChipsHtml(classes,cls.id,c=>`#/recitations?class=${c.id}`)}</div>\n          <div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="${url(false,lessonId)}" aria-selected="${!showAll}">بانتظار التقييم</a><a class="term-tab" style="text-decoration:none" href="${url(true,lessonId)}" aria-selected="${showAll}">الكل</a></div>\n          ${lesOpts.length?`<label class="rec-les" style="display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid rgba(16,42,76,.18);border-radius:12px;padding:4px 10px;position:relative;z-index:1">📖 الدرس <select id="recLes" style="font:inherit;max-width:16em"><option value="">كل الدروس</option>${lesOpts.map(([id,o])=>`<option value="${id}" ${id===lessonId?"selected":""}>${esc(o.t)}</option>`).join("")}</select></label>`:""}</div>\n      </div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap rec-review">\n        ${lessonId?`<div class="rec-les-sum" style="background:var(--paper,#F8FBFE);border:1px solid #8DC1F0;border-radius:14px;padding:12px 16px;margin-bottom:14px">\n          <b>${esc(LES[lessonId].t)}</b> · سمّع <b>${Object.keys(names).length-missing.length}</b> من <b>${Object.keys(names).length}</b> طالبًا\n          ${missing.length?`<p style="margin:6px 0 0"><span class="muted">لم يسمّعوا بعد (${missing.length}):</span> ${missing.map(esc).join("، ")}</p>`:`<p style="margin:6px 0 0">✓ سمّع طلاب الفصل كلهم.</p>`}</div>`:""}\n        ${!showAll&&(recs||[]).length>1?`<div class="rec-seqbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px"><button class="btn btn-primary" id="recSeq">▶ تصحيح متتابع (${recs.length})</button>\n          <small class="muted">يُشغَّل كل تسجيل تلقائيًا، وبعد تقييمه تنتقل إلى الطالب التالي. الاختصارات: <b>1</b> أتقن · <b>2</b> يحتاج إعادة · <b>مسافة</b> تشغيل/إيقاف · <b>←</b> تخطَّ</small></div>`:""}\n        ${(recs||[]).length?recs.map(r=>`<div class="m-item ${ST[r.status][1]}" data-rec="${r.id}">\n          <div class="m-head"><strong>${esc(names[r.student_id]||"")}</strong><span><span class="lv ${ST[r.status][1]}">${r.status==="submitted"&&r.audio_deleted_at?"لم يُقيَّم":ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleString(LANG==="en"?"en-GB":"ar-AE")}</span></span></div>\n          <p>${esc(r.title)}${r.duration_sec?` · ${Math.floor(r.duration_sec/60)}:${String(r.duration_sec%60).padStart(2,"0")}`:""}</p>\n          ${r.audio_deleted_at?recGone(r):`<button class="btn btn-ghost btn-small" data-listen="${esc(r.audio_path)}">استمع</button> ${recLeft(r)}`}<div class="rvm-host" data-rmh="${r.id}"></div>\n          ${r.status==="submitted"&&r.audio_deleted_at?"":`<div class="rec-eval"><input class="rec-note" placeholder="ملاحظة للطالب (اختياري)" value="${esc(r.teacher_note||"")}">\n            <button class="btn btn-primary btn-small" data-eval="mastered">أتقن</button><button class="btn btn-ghost btn-small" data-eval="redo">يحتاج إعادة</button>\n            <button class="btn btn-dawn btn-small" data-grade="${r.id}">🎙️ ضع درجة</button></div>\n          <div class="rec-fb" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${r.teacher_audio_path?`<button type="button" class="btn btn-ghost btn-small" data-fbplay="${esc(r.teacher_audio_path)}">🎧 ملاحظتك الصوتية</button>`:""}<span class="fb-rec" data-fbrec="${r.id}"></span></div>`}</div>`).join(""):`<div class="empty"><strong>${showAll?"لا توجد تسميعات بعد":"لا توجد تسميعات بانتظار التقييم"}</strong>يسمّع الطلاب حفظهم من تبويب «سمّع حفظك» في صفحة الدرس.</div>`}\n      </div></section>`)
+h(`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher?class=${cls.id}">لوحة الفصل</a> · <a href="#/read-aloud?class=${cls.id}">القراءة الجهرية</a></div>\n        <h1>التسميع</h1>\n        <div class="controls"><div class="chips" style="margin:0">${clsChipsHtml(classes,cls.id,c=>`#/recitations?class=${c.id}`)}</div>\n          <div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="${url(false,lessonId)}" aria-selected="${!showAll}">بانتظار التقييم</a><a class="term-tab" style="text-decoration:none" href="${url(true,lessonId)}" aria-selected="${showAll}">الكل</a></div>\n          ${lesOpts.length?`<label class="rec-les" style="display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid rgba(16,42,76,.18);border-radius:12px;padding:4px 10px;position:relative;z-index:1">📖 الدرس <select id="recLes" style="font:inherit;max-width:16em"><option value="">كل الدروس</option>${lesOpts.map(([id,o])=>`<option value="${id}" ${id===lessonId?"selected":""}>${esc(o.t)}</option>`).join("")}</select></label>`:""}</div>\n      </div></section>\n      <section class="section" style="padding-top:30px"><div class="wrap rec-review">\n        ${lessonId?`<div class="rec-les-sum" style="background:var(--paper,#F8FBFE);border:1px solid #8DC1F0;border-radius:14px;padding:12px 16px;margin-bottom:14px">\n          <b>${esc(LES[lessonId].t)}</b> · سمّع <b>${Object.keys(names).length-missing.length}</b> من <b>${Object.keys(names).length}</b> طالبًا\n          ${missing.length?`<p style="margin:6px 0 0"><span class="muted">لم يسمّعوا بعد (${missing.length}):</span> ${missing.map(esc).join("، ")}</p>`:`<p style="margin:6px 0 0">✓ سمّع طلاب الفصل كلهم.</p>`}</div>`:""}\n        ${!showAll&&(recs||[]).length>1?`<div class="rec-seqbar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px"><button class="btn btn-primary" id="recSeq">▶ تصحيح متتابع (${recs.length})</button>\n          <small class="muted">يُشغَّل كل تسجيل تلقائيًا، وبعد تقييمه تنتقل إلى الطالب التالي. الاختصارات: <b>1</b> أتقن · <b>2</b> يحتاج إعادة · <b>مسافة</b> تشغيل/إيقاف · <b>←</b> تخطَّ</small></div>`:""}\n        ${(recs||[]).length?recs.map(r=>`<div class="m-item ${ST[r.status][1]}" data-rec="${r.id}">\n          <div class="m-head"><strong>${esc(names[r.student_id]||"")}</strong><span><span class="lv ${ST[r.status][1]}">${r.status==="submitted"&&r.audio_deleted_at?"لم يُقيَّم":ST[r.status][0]}</span> <span class="muted">${new Date(r.created_at).toLocaleString(LANG==="en"?"en-GB":"ar-AE")}</span></span></div>\n          <p>${esc(r.title)}${r.duration_sec?` · ${Math.floor(r.duration_sec/60)}:${String(r.duration_sec%60).padStart(2,"0")}`:""}</p>\n          ${r.audio_deleted_at?recGone(r):`<button class="btn btn-ghost btn-small" data-listen="${esc(r.audio_path)}">استمع</button> ${recLeft(r)}`}<div class="rvm-host" data-rmh="${r.id}"></div>\n          ${r.status==="submitted"&&r.audio_deleted_at?"":`<div class="rec-eval"><input class="rec-note" placeholder="ملاحظة للطالب (اختياري)" value="${esc(r.teacher_note||"")}">\n            <button class="btn btn-primary btn-small" data-eval="mastered">أتقن</button><button class="btn btn-ghost btn-small" data-eval="redo">يحتاج إعادة</button>\n            <button class="btn btn-dawn btn-small" data-grade="${r.id}">🎙️ ضع درجة</button></div>\n          <div class="rec-fb" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${r.teacher_audio_path?`<button type="button" class="btn btn-ghost btn-small" data-fbplay="${esc(r.teacher_audio_path)}">🎧 ملاحظتك الصوتية</button>`:""}<span class="fb-rec" data-fbrec="${r.id}"></span></div>`}</div>`).join(""):`<div class="empty"><strong>${showAll?"لا توجد تسميعات بعد":"لا توجد تسميعات بانتظار التقييم"}</strong>يسمّع الطلاب حفظهم من تبويب «سمّع حفظك» في صفحة الدرس.</div>`}\n      </div></section>`)
 main.querySelectorAll("[data-listen]").forEach(b=>b.addEventListener("click",async()=>{const au=await recAudioEl(b.dataset.listen)
 if(!au){toast("تعذّر تشغيل التسجيل")
 return}b.replaceWith(au)}))
