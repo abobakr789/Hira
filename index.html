@@ -7626,6 +7626,66 @@ body.rd-imm .rd-page .rd-art.rd-img.rd-sq{width:min(100%,calc(100vh - 210px))}
 .bk-fr img{object-position:50% 25%}
 
 
+.vw{max-width:760px}
+.vw-start{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.vw-start b{display:block;font-size:1.25rem;line-height:1.6}.vw-start div span{color:var(--muted)}
+.vw-start p{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:0}
+.vw-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.vw-bar i{display:block;height:100%;border-radius:99px;background:var(--hira);transition:width .25s}
+.vw-en{font-weight:500;font-size:.6em;color:var(--muted);margin-inline-start:10px}
+.vw-th{font-size:1.1rem;margin:22px 0 10px}
+.vw-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vw-packs a{display:grid;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.vw-packs a:hover{border-color:var(--hira)}.vw-packs small{color:var(--muted);text-align:start}.vw-packs [dir=ltr]{text-align:right}.vw-packs span:last-child{font-size:.86rem;color:var(--muted)}
+[dir=ltr] .vw-packs [dir=ltr],html[lang=en] .vw-packs [dir=ltr]{text-align:left}
+.vw-list,.vw-miss{list-style:none;margin:18px 0 0;padding:0}
+.vw-list li{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.vw-list b{font-size:1.25rem;line-height:1.8}.vw-list small{grid-column:2/-1;color:var(--muted);font-size:1rem;line-height:1.9}
+.vw-say{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--hira);display:grid;place-items:center;cursor:pointer}
+.vw-say:hover{border-color:var(--hira)}
+.vw-run{padding-top:14px}
+.vw-top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:16px;color:var(--muted)}
+.vw-x{width:44px;height:44px;display:grid;place-items:center;color:inherit;text-decoration:none;font-size:1.1rem}
+.vw-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.vw-tag{color:var(--muted);font-weight:600;font-size:.95rem}
+.vw-word{display:flex;gap:14px;align-items:center;justify-content:center;margin:12px 0 4px}.vw-word b{font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.7}
+.vw-mean{font-size:1.3rem;margin:4px 0}.vw-ex{font-size:1.2rem;line-height:2;margin:8px 0 0;color:var(--muted)}
+.vw-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.vw-opts button{min-height:60px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:inherit;font:inherit;font-size:1.12rem;line-height:1.7;cursor:pointer;text-align:center}
+.vw-opts button:hover:not(:disabled){border-color:var(--hira)}.vw-opts button.ok{border-color:#16A34A;background:rgba(22,163,74,.12)}.vw-opts button.no{border-color:#C2410C;background:rgba(194,65,12,.12)}
+.vw-fb{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}.vw-fb p{margin:0 0 4px}.vw-fb.ok p:first-child{color:#15803D}.vw-fb.no p:first-child{color:#C2410C}
+.vw-next{display:block;width:100%;margin:14px 0 0;min-height:52px}
+.vw-end h1{font-size:3rem;margin:6px 0}.vw-miss li{display:flex;justify-content:center;gap:16px;align-items:center;padding:6px 0}.vw-miss b{font-size:1.2rem}
+.vw-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
+.ar-weak{margin:14px 0 24px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper)}
+.ar-weak a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ar-weak a:hover span{text-decoration:underline}.ar-weak>b{display:block;padding-bottom:8px}.ar-weak em{font-style:normal;color:var(--muted);white-space:nowrap}
+@media(max-width:560px){.vw-start{grid-template-columns:1fr}.vw-start .btn{width:100%;min-height:52px}.vw-packs{grid-template-columns:1fr 1fr}.vw-packs a{padding:12px}}
+
+
+.aq-seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);margin:0 0 12px;max-width:560px}
+.aq-seg button{border:0;background:none;font:inherit;color:inherit;padding:10px 12px;min-height:58px;cursor:pointer;text-align:center}
+.aq-seg button+button{border-inline-start:1px solid var(--line)}
+.aq-seg b,.aq-seg small{display:block}.aq-seg small{color:var(--muted)}
+.aq-seg button[aria-pressed=true]{background:var(--hira);color:#fff}.aq-seg button[aria-pressed=true] small{color:#fff}
+.aq-mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0 22px}
+.aq-mocks section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 4px;align-self:start}
+.aq-mocks h3{margin:0 0 4px;font-size:1.1rem}
+.aq-mocks a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:44px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.aq-mocks a b,.aq-mocks a small{display:block}.aq-mocks a small{color:var(--muted);line-height:1.6}
+.aq-mocks em{font-style:normal;font-weight:700;white-space:nowrap;color:#15803D}.aq-mocks em.go{color:var(--hira)}
+.aq-mocks a:hover b{text-decoration:underline}
+.aq-mocks[data-tier=H] a[data-t=F],.aq-mocks[data-tier=F] a[data-t=H]{display:none}
+.aq-years{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:start}
+.aq-year>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:12px 2px;font-size:1.15rem;font-weight:700;list-style:none}
+.aq-year>summary::-webkit-details-marker{display:none}.aq-year>summary em{font-style:normal;font-weight:500;font-size:.92rem;color:var(--muted);margin-inline-start:auto}
+.aq-year>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;opacity:.6}.aq-year[open]>summary::after{transform:rotate(-135deg)}
+.aq-ls a{min-height:44px;box-sizing:border-box}
+.aq-h{font-size:1.2rem;margin:24px 0 10px}
+.aq-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 12px}
+.aq-help a{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:inherit;text-decoration:none}.aq-help a:hover{border-color:var(--hira)}
+.aq-help b,.aq-help small{display:block}.aq-help small{color:var(--muted);line-height:1.7}
+.ig-cmd .pill{margin-inline-start:8px}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -15161,9 +15221,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=fd41aa17d20a";
+    var s=document.createElement("script");s.src="app-more.js?v=37407442d4ff";
     s.onload=function(){
-      if(window.__moreBuild==="fd41aa17d20a")return ok();
+      if(window.__moreBuild==="37407442d4ff")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -15208,6 +15268,7 @@ function pageArIgSprint(...a){return __lazy(()=>pageArIgSprint(...a))}
 function pageArIgGrammar(...a){return __lazy(()=>pageArIgGrammar(...a))}
 function pageArIgTechnique(...a){return __lazy(()=>pageArIgTechnique(...a))}
 function pageArIgSummary(...a){return __lazy(()=>pageArIgSummary(...a))}
+function pageArWords(...a){return __lazy(()=>pageArWords(...a))}
 function pageArSprint(...a){return __lazy(()=>pageArSprint(...a))}
 function pageArTranslate(...a){return __lazy(()=>pageArTranslate(...a))}
 function pageArLit(...a){return __lazy(()=>pageArLit(...a))}
@@ -16242,7 +16303,7 @@ let mkAu=null
 const AR_PAPERS={}
 ;;;
 const AR_AO=[["AO1","القراءة والتلخيص",44,["short","explain","analysis","compare","summary"],"AR-Y9-IG-T1-L07"],["AO2","الكتابة",40,["essay"],"AR-Y9-IG-T3-L01"],["AO3","القواعد والنحو",16,["grammar"],"AR-Y9-IG-T2-L03"]]
-const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_analysis:"ترتيب إجابة التحليل",ar_beat:"تفوّق على الممتحن",ar_compare:"قارن بإحكام",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث"}
+const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_analysis:"ترتيب إجابة التحليل",ar_beat:"تفوّق على الممتحن",ar_compare:"قارن بإحكام",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث",ar_words:"كلمات الامتحان"}
 ;
 ;
 ;;const AR_TSK={gcse:{L:["الاستماع · الورقة 1","AR-Y9-GC-T2-L06"],"R-A":["القراءة: أسئلة بالإنجليزية · الورقة 3","AR-Y9-GC-T3-L05"],"R-B":["القراءة: أسئلة بالعربية · الورقة 3","AR-Y9-GC-T3-L05"],"R-C":["الترجمة إلى الإنجليزية · الورقة 3","AR-Y9-GC-T3-L05"],"W-E":["الكتابة: المهامّ الأولى والثانية · الورقة 4","AR-Y10-GC-T1-L04"],"W-T":["الترجمة إلى العربية · الورقة 4","AR-Y10-GC-T1-L05"]},alevel:{"P1-A":["الترجمة إلى الإنجليزية · الورقة 1 (أ)","AR-Y11-AL-T1-L08"],"P1-B":["الفهم القرائي · الورقة 1 (ب)","AR-Y11-AL-T1-L09"],"P1-C":["السؤال البحثي · الورقة 1 (ج)","AR-Y11-AL-T3-L04"],"P2-A":["الترجمة إلى العربية · الورقة 2 (أ)","AR-Y12-AL-T1-L07"],"P2-B":["المقال النقدي عن عمل أدبي أو فيلم · الورقة 2","AR-Y12-AL-T2-L06"],"P3-A":["فهم الاستماع · الورقة 3 (أ)","AR-Y11-AL-T2-L07"],"P3-B":["الاستماع والقراءة والكتابة · الورقة 3 (ب)","AR-Y11-AL-T2-L08"]}}
@@ -16257,11 +16318,11 @@ const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: ا�
 ;
 ;
 ;
-const AQ_COURSE={}
+const AQ_COURSE={},AQ_UNITS={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة: لاحظ ممتحنو Pearson (يونيو 2023) أن من اكتفى بالاقتباس نال درجة واحدة فقط. (Pearson: «Explain» للأسئلة ذات المستويات.)","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. (تقرير الممتحنين: السؤال عن كيف استخدم الكاتب العبارات وبنية اللغة.)","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
-;;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_sprint","#/ar-sprint/gcse"],skill:[["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_sprint","#/ar-sprint/alevel"],skill:[["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
-;;const AR_AI={}
+;;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
+;;;const AR_AI={}
 let arAiN=0
 ;
 ;function arAiHtml(r){const f=r.feedback||{},d=r.detail||{},li=(a,c)=>(a||[]).length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""
@@ -16403,7 +16464,11 @@ const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
 ;
 ;
 ;
-;;;;;;;;const TRACKS={native:"الناطقون بالعربية",non_native:"غير الناطقين",alevel:"A Level",launch:"أبجد",gcse:"GCSE",igcse:"IGCSE"}
+const VW={},VW_GAP=[0,1,2,4,8,16,30],vwDay=()=>Math.floor((Date.now()+144e5)/864e5)
+;
+;
+;;;;;;;
+;;;;;;;;;const TRACKS={native:"الناطقون بالعربية",non_native:"غير الناطقين",alevel:"A Level",launch:"أبجد",gcse:"GCSE",igcse:"IGCSE"}
 const TRACK_SHORT={native:"عربي",non_native:"Non-native",gcse:"GCSE · 1AA0",igcse:"IGCSE · 4AA1",alevel:"A Level · 9AA0",launch:"أبجد"}
 const QUAL_TRACKS=["gcse","igcse","alevel"]
 ;
@@ -23661,6 +23726,7 @@ if(p0==="ar-ig-compare")return pageArIgCompare()
 if(p0==="ar-ig-paragraph")return pageArIgParagraph()
 if(p0==="ar-paragraph")return pageArIgParagraph(parts[1])
 if(p0==="ar-sprint")return pageArSprint(parts[1])
+if(p0==="ar-words")return pageArWords(parts[1],parts[2])
 if(p0==="ar-evidence")return pageArLit()
 if(p0==="ar-speak")return pageArSpeak(parts[1])
 if(p0==="ar-translate")return pageArTranslate(parts[1])
