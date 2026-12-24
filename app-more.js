@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="a5c743236a97"
+window.__moreBuild="b65885340961"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -7679,7 +7679,71 @@ Object.keys(by).sort().forEach(d=>Object.values(by[d]).forEach(x=>out.push(CT(`$
 Object.keys(wk).sort().forEach(w=>{const n={}
 Object.entries(wk[w]).forEach(([g,s])=>{if(s.size>=2)(n[s.size+1]=n[s.size+1]||[]).push(+g)})
 Object.entries(n).forEach(([k,g])=>out.push(CT(`أسبوع ${calF(w,{day:"numeric",month:"long"})}: يصير فيه ${k} اختبارات، ${calG(g)}. الأفضل اختباران على الأكثر.`,`Week of ${calF(w,{day:"numeric",month:"long"})}: this makes ${k} tests, ${calG(g)}. Two at most is best.`)))})
-return out.length>8?[...out.slice(0,7),CT(`و${out.length-7} غيرها.`,`And ${out.length-7} more.`)]:out}var ipTerm=(k,T)=>{const y=+k.slice(0,4),n=+k.slice(-1)
+return out.length>8?[...out.slice(0,7),CT(`و${out.length-7} غيرها.`,`And ${out.length-7} more.`)]:out}function sdParse(v,mdy){if(v==null||v==="")return null
+if(v instanceof Date)return isNaN(v)?null:{d:v.getDate(),m:v.getMonth()+1}
+if(typeof v==="number"){if(v<366||v>8e4||!window.XLSX)return null
+const c=XLSX.SSF.parse_date_code(Math.floor(v))
+return c?{d:c.d,m:c.m}:null}const s=String(v).trim().toLowerCase().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\u200e\u200f]/g,""),ok=(d,m)=>sdOk(+d,+m)?{d:+d,m:+m}:null
+let x=s.match(/^\d{4}\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/)
+if(x)return ok(x[2],x[1])
+x=s.match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/)
+if(x)return mdy?ok(x[2],x[1]):ok(x[1],x[2])
+const n=s.match(/(?:^|\D)(\d{1,2})(?!\d)/),w=s.replace(/[\d,،/.-]+/g," ").trim(),k=SD_W.findIndex(re=>re.test(w))
+return n&&k>=0?ok(n[1],k+1):null}var sdMdy=L=>{const P=L.map(v=>String(v==null?"":v).trim().match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/)).filter(Boolean)
+return P.some(x=>+x[2]>12)&&!P.some(x=>+x[1]>12)}
+var sdSave=async(sch,rows)=>{for(let i=0;i<rows.length;i+=500){const{error}=await sb.rpc("student_days_set",{p_school:sch,p_rows:rows.slice(i,i+500)})
+if(error)return error}return null}
+async function sdLine(){const{data:L,error}=await sb.rpc("my_student_days")
+if(error||!(L||[]).length)return
+const at=document.querySelector("#main .page-head")
+if(!at||!location.hash.startsWith("#/teacher")||document.getElementById("sdLine"))return
+const nm=(x,day)=>`<b>${esc(x.name)}</b> <span>(<bdi>${esc(LANG==="en"?x.cls.replace(/، /g,", "):x.cls)}</bdi>${day?CT("، ",", ")+calF(x.on,day):""})</span>`,G=k=>L.filter(x=>x.k===k),full={day:"numeric",month:"long"},J=CT("، ",", ")
+const row=(t,a,day)=>a.length?`<p><span class="sd-t">${t}</span> ${a.map(x=>nm(x,day)).join(J)}</p>`:""
+const s=document.createElement("section")
+s.id="sdLine"
+s.className="sd-line"
+s.setAttribute("aria-label",CT("أيام ميلاد طلابك","Your students' birthdays"))
+s.innerHTML=`<div class="wrap">${row(CT("يوم مميز اليوم:","A special day today:"),G("today"))}${row(CT("في أيام العطلة القادمة:","In the coming days off:"),G("off"),full)}${row(CT("هذا الأسبوع:","This week:"),G("week"),{weekday:"long"})}<p class="sd-n">${CT("دعوة بالخير أو كلمة طيبة تكفي. لا يظهر هذا السطر للطلاب.","A kind word is enough. Students do not see this.")}</p></div>`
+at.after(s)}async function sdCol(sch){const T=document.querySelectorAll("[data-sd]")
+if(!T.length)return
+const{data:D,error}=await sb.rpc("student_days_get",{p_school:sch})
+if(error||!D){document.querySelectorAll("[data-sdh],[data-sdc]").forEach(x=>x.remove())
+return}const paint=b=>{const x=sdParse(D[b.dataset.sd])
+b.textContent=x?sdT(x):CT("أضف","Add")
+b.setAttribute("aria-label",`${CT("يوم ميلاد","Birthday of")} ${b.dataset.name}: ${b.textContent}`)}
+T.forEach(b=>{b.hidden=false
+paint(b)
+b.onclick=()=>{const x=sdParse(D[b.dataset.sd])||{}
+let d=document.getElementById("sdDlg")
+if(!d){d=document.createElement("dialog")
+d.id="sdDlg"
+document.body.appendChild(d)}d.className="sd-dlg"
+const days=m=>`<option value="">${CT("اليوم","Day")}</option>`+Array.from({length:m?SD_N[m-1]:31},(_,i)=>`<option>${i+1}</option>`).join("")
+d.innerHTML=`<h2>${CT("يوم الميلاد","Birthday")}</h2><p>${esc(b.dataset.name)}</p><div class="sd-2"><div class="field"><label for="sdD">${CT("اليوم","Day")}</label><select id="sdD">${days(x.m)}</select></div><div class="field"><label for="sdM">${CT("الشهر","Month")}</label><select id="sdM"><option value="">${CT("الشهر","Month")}</option>${SD_M().map((t,i)=>`<option value="${i+1}">${t}</option>`).join("")}</select></div></div>\n        <p class="muted">${CT("اختياري، ولا نسأل عن السنة. لا يراه إلا إدارة المدرسة ومعلمو الطالب. إن لم يرغب وليّ الأمر فاتركه فارغًا.","Optional, and we don't ask for the year. Only school admins and the student's own teachers see it. Leave it empty if the parent prefers.")}</p><p id="sdE" class="sd-e" role="alert"></p>\n        <div class="dialog-actions"><button type="button" class="btn btn-primary" id="sdGo">${CT("احفظ","Save")}</button>${x.d?`<button type="button" class="btn btn-ghost" id="sdDel">${CT("احذفه","Remove")}</button>`:""}<button type="button" class="btn btn-ghost" id="sdX">${CT("إلغاء","Cancel")}</button></div>`
+const q=i=>d.querySelector("#"+i),D1=q("sdD"),M1=q("sdM")
+D1.value=x.d||""
+M1.value=x.m||""
+D1.onchange=()=>{q("sdE").textContent=""}
+M1.onchange=()=>{D1.onchange()
+const v=+D1.value
+D1.innerHTML=days(+M1.value)
+D1.value=v&&v<=(M1.value?SD_N[+M1.value-1]:31)?v:""}
+const put=async(r,btn)=>{btn.disabled=true
+const e=await sdSave(sch,[{s:b.dataset.sd,m:r?r.m:null,d:r?r.d:null}])
+btn.disabled=false
+if(e){q("sdE").textContent=CT("لم يُحفظ. تحقّق من الاتصال وحاول مرة أخرى.","Not saved. Check your connection and try again.")
+return}if(r)D[b.dataset.sd]=`${r.d}/${r.m}`
+else delete D[b.dataset.sd]
+d.close()
+paint(b)
+b.focus()
+toast(r?CT("حُفظ","Saved"):CT("حُذف","Removed"))}
+q("sdX").onclick=()=>d.close()
+if(q("sdDel"))q("sdDel").onclick=e=>put(null,e.target)
+q("sdGo").onclick=e=>{const r={d:+D1.value,m:+M1.value}
+if(!sdOk(r.d,r.m)){q("sdE").textContent=CT("اختر اليوم والشهر.","Choose the day and the month.")
+return}put(r,e.target)}
+d.showModal()}})}var ipTerm=(k,T)=>{const y=+k.slice(0,4),n=+k.slice(-1)
 return`${T(["الفصل الأول","الفصل الثاني","الفصل الثالث"][n-1],"Term "+n)} <bdi dir="ltr">${y}–${y+1}</bdi>`}
 var ipTabs=(k,now,url,T)=>`<nav class="seg ip-tabs" aria-label="${T("الفصل الدراسي","Term")}">${[1,2,3].map(n=>k.slice(0,5)+"T"+n).filter(x=>x<=now).map(x=>`<a role="button" href="${url(x)}" aria-pressed="${x===k}">${ipTerm(x,T)}</a>`).join("")}</nav>`
 var ipD=(t,en)=>new Date(t).toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",timeZone:"Asia/Dubai"})
@@ -14717,6 +14781,7 @@ const nm=Object.fromEntries((ps||[]).map(p=>[p.id,p.full_name_ar])),lt=Object.fr
 const nFlag=(logs||[]).filter(x=>x.flagged).length
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a></div><h1>أسئلة طلابي لرفيق الدراسة</h1>\n        <p class="muted">ما سأله طلاب فصولك لـ«سالم/سلامة» وردوده، من الأحدث. الرسائل المنبَّه إليها (ضيق أو أمر لا يناسب العمر) بخلفية حمراء: تواصل مع الطالب أو المرشد حسب سياسة الحماية في مدرستك.</p>\n        <div class="term-tabs"><a class="term-tab" style="text-decoration:none" href="#/buddy-log" aria-selected="${!onlyFlag}">الكل</a><a class="term-tab" style="text-decoration:none" href="#/buddy-log?flag=1" aria-selected="${onlyFlag}">المنبَّه إليها${nFlag&&!onlyFlag?` (${nFlag})`:""}</a></div></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap"><div class="table-wrap"><table class="admin-table"><thead><tr><th>الوقت</th><th>الطالب</th><th>الدرس</th><th>السؤال</th><th>رد الرفيق</th></tr></thead><tbody>\n      ${(logs||[]).map(x=>`<tr${x.flagged?' style="background:#fdecea"':""}><td dir="ltr" style="text-align:start;white-space:nowrap">${new Date(x.created_at).toLocaleString("en-GB",{dateStyle:"short",timeStyle:"short"})}</td><td>${x.flagged?"⚠️ ":""}${esc(nm[x.student_id]||"")}</td>\n        <td>${lt[x.lesson_id]?`<a href="#/lesson/${encodeURIComponent(lt[x.lesson_id].code)}">${esc(lt[x.lesson_id].title_ar)}</a>`:""}</td><td>${esc(x.question)}</td><td class="muted">${esc((x.answer||"").slice(0,400))}</td></tr>`).join("")||'<tr><td colspan="5" class="muted">لا أسئلة بعد.</td></tr>'}\n      </tbody></table></div></div></section>`)}async function pageTeacher(params){const h=navH()
 setTimeout(maybeTour,900)
+setTimeout(()=>sdLine().catch(()=>{}),900)
 setTimeout(()=>buddyAlert().catch(()=>{}),1500)
 setNav("teacher")
 if(!state.session){location.hash="#/login"
@@ -14962,6 +15027,7 @@ const atts=await all(()=>sb.from("attempts").select("student_id, started_at, sub
 const sids=studs.map(s=>s.id)
 const prods=sids.length?await inChunks(sids,ids=>sb.from("bench_productions").select("student_id, task, total, max_score, submitted_at, marked_at, assessments(title_ar, subject_id)").in("student_id",ids)):[]
 const recs=sids.length?await inChunks(sids,ids=>sb.from("bench_recitations").select("student_id, surah, total, submitted_at, marked_at, assessments(title_ar)").in("student_id",ids)):[]
+const{data:sdD}=await sb.rpc("student_days_get",{p_school:sid})
 const nm={}
 studs.forEach(s=>{nm[s.id]=s})
 const clsName={}
@@ -14975,7 +15041,7 @@ const wb=XLSX.utils.book_new()
 wb.Workbook={Views:[{RTL:true}]}
 const add=(rows,name,head)=>XLSX.utils.book_append_sheet(wb,rows.length?XLSX.utils.json_to_sheet(rows):XLSX.utils.aoa_to_sheet([head]),name)
 add([{البند:"المدرسة",القيمة:school.name_ar},{البند:"تاريخ التصدير",القيمة:d(new Date)},{البند:"الطلاب",القيمة:studs.length},{البند:"المعلمون والإدارة",القيمة:staff.length},{البند:"الفصول",القيمة:classes.length},{البند:"محاولات الاختبارات",القيمة:atts.length},{البند:"ملاحظة",القيمة:"التسجيلات الصوتية ملفات لا تدخل في هذا الملف؛ تُطلب من فريق حراء عند الحاجة. وكلمات المرور لا تُصدَّر."}],"عن الملف",["البند","القيمة"])
-add(studs.map(s=>({الاسم:s.full_name_ar,"الاسم بالإنجليزية":s.full_name_en||"","اسم المستخدم":s.username,الصف:s.year_group,المسار:TRACK_SHORT[s.track]||s.track||"",الجنس:s.gender==="male"||s.gender==="M"?"ذكر":s.gender==="female"||s.gender==="F"?"أنثى":s.gender||"","فئات الدعم":(s.student_groups||[]).join("، "),الفصول:(clsOf[s.id]||[]).join(" | "),فعّال:s.is_active?"نعم":"لا","تاريخ الإنشاء":d(s.created_at)})),"الطلاب",["الاسم"])
+add(studs.map(s=>({الاسم:s.full_name_ar,"الاسم بالإنجليزية":s.full_name_en||"","اسم المستخدم":s.username,الصف:s.year_group,المسار:TRACK_SHORT[s.track]||s.track||"",الجنس:s.gender==="male"||s.gender==="M"?"ذكر":s.gender==="female"||s.gender==="F"?"أنثى":s.gender||"","فئات الدعم":(s.student_groups||[]).join("، "),...sdD?{"يوم الميلاد (يوم/شهر)":sdD[s.id]||""}:{},الفصول:(clsOf[s.id]||[]).join(" | "),فعّال:s.is_active?"نعم":"لا","تاريخ الإنشاء":d(s.created_at)})),"الطلاب",["الاسم"])
 add(staff.map(s=>({الاسم:s.full_name_ar,"اسم المستخدم":s.username||"",الدور:s.role==="school_admin"?"مدير مدرسة":"معلم",فعّال:s.is_active?"نعم":"لا","تاريخ الإنشاء":d(s.created_at)})),"المعلمون",["الاسم"])
 add(classes.map(c=>({الفصل:c.name,الصف:c.year_group,المسار:TRACK_SHORT[c.track]||c.track||"",المادة:subj(c.subject_id),"عدد الطلاب":cs.filter(r=>r.class_id===c.id).length})),"الفصول",["الفصل"])
 add(atts.map(a=>({الطالب:who(a.student_id),"اسم المستخدم":usr(a.student_id),الاختبار:a.assessments?a.assessments.title_ar:"",النوع:a.assessments?{benchmark:"مرحلي",lesson_pre:"تشخيصي",lesson_post:"بعدي",lesson_quiz:"اختبار درس",unit:"اختبار وحدة",homework:"واجب"}[a.assessments.kind]||a.assessments.kind:"",المادة:a.assessments?subj(a.assessments.subject_id):"",الصف:a.assessments?a.assessments.year_group:"",الدرجة:a.score,من:a.max_score,"النسبة %":pct(a.score,a.max_score),البدء:d(a.started_at),التسليم:d(a.submitted_at)})),"نتائج الاختبارات",["الطالب"])
@@ -15021,7 +15087,7 @@ let body=""
 if(!school){body=`<div class="empty"><strong>لا توجد مدرسة بعد</strong>أنشئ أول مدرسة.</div>`}else{const[{data:classes},{data:staff}]=await Promise.all([(hod?sb.from("classes").select("id, name, year_group, track, subject_id").eq("school_id",sid).in("subject_id",hodSubs()):sb.from("classes").select("id, name, year_group, track, subject_id").eq("school_id",sid)).order("year_group").order("name"),sb.from("profiles").select("id, full_name_ar, username, role, is_active, hod_subjects").eq("school_id",sid).in("role",["teacher","school_admin"]).order("full_name_ar")])
 state._mgClasses=classes||[]
 const clsLabel=c=>`${esc(c.name)} · ${GR(c.year_group)} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name} · ${TRACK_SHORT[c.track]}`
-if(tab==="students"){const cid=params.get("class")||classes[0]&&classes[0].id
+if(tab==="students"){const cid=params.get("class")||classes[0]&&classes[0].id,sdAdm=isSchoolAdmin()
 let list=""
 if(cid){const[{data:st},{data:RD}]=await Promise.all([sb.from("class_students").select("profiles(id, full_name_ar, username, is_active)").eq("class_id",cid),sb.rpc("school_readiness",{p_school:sid})])
 const studs=(st||[]).map(r=>r.profiles).filter(Boolean).sort((a,b)=>a.full_name_ar.localeCompare(b.full_name_ar,"ar"))
@@ -15029,7 +15095,7 @@ const unl=new Set(RD&&RD.unlinked||[]),nev=new Set((RD&&RD.never||[]).map(x=>x.i
 const nUnl=studs.filter(x=>unl.has(x.id)).length
 state._famStuds=studs
 state._famUnl=studs.filter(x=>unl.has(x.id))
-list=`<div class="fam-cards-bar"><h3 style="margin:30px 0 0">طلاب الفصل (${studs.length})${RD?` <span class="muted small">· دخل ${studs.length-studs.filter(x=>nev.has(x.id)).length} · أولياء أمور مرتبطون ${studs.length-nUnl}</span>`:""}</h3>${studs.length?`<span>${RD&&nUnl&&nUnl<studs.length?`<button class="btn btn-dawn btn-small" id="famUnl">👨‍👩‍👧 بطاقات لغير المرتبطين (${nUnl})</button> `:""}<button class="btn ${RD&&nUnl&&nUnl<studs.length?"btn-ghost":"btn-dawn"} btn-small" id="famCards">👨‍👩‍👧 بطاقات ربط أولياء الأمور (QR)${RD&&nUnl&&nUnl<studs.length?" للجميع":""}</button></span>`:""}</div>\n            ${studs.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الاسم</th><th>اسم المستخدم</th>${RD?"<th>دخل المنصة</th><th>ولي الأمر</th>":""}<th></th></tr></thead><tbody>\n            ${studs.map(x=>`<tr><td>${esc(x.full_name_ar)}</td><td dir="ltr" style="text-align:start">${esc(x.username)}</td>${RD?`<td>${nev.has(x.id)?'<span class="muted">لم يدخل بعد</span>':"✅"}</td><td>${unl.has(x.id)?'<span class="muted">غير مرتبط</span>':"✅ مرتبط"}</td>`:""}\n              <td><button class="btn btn-ghost btn-small" data-reset="${x.id}" data-name="${esc(x.full_name_ar)}" data-user="${esc(x.username)}">كلمة مرور جديدة وبطاقة</button>\n              <button class="btn btn-ghost btn-small" data-parent="${x.id}" data-name="${esc(x.full_name_ar)}">حساب ولي الأمر</button></td></tr>`).join("")}\n            </tbody></table></div>`:'<p class="muted">لا يوجد طلاب في هذا الفصل بعد.</p>'}`}body=(classes||[]).length?`\n          <div class="field" style="max-width:420px"><label for="selClass">الفصل</label><select id="selClass">${classes.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${clsLabel(c)}</option>`).join("")}</select></div>\n          <div class="form-card" style="max-width:none;margin:16px 0">\n            <h3>إضافة طلاب</h3>\n            <p class="muted">انسخ عمود الأسماء من Excel والصقه هنا، كل اسم في سطر. تُنشأ لكل طالب اسم مستخدم وكلمة مرور تلقائيًا، ثم تطبع بطاقات الدخول.</p>\n            <div class="field"><textarea id="names" rows="8" placeholder="محمد أحمد&#10;فاطمة علي&#10;..."></textarea></div>\n            <button class="btn btn-primary" id="addStudents">إنشاء الحسابات</button>\n            <div id="created"></div>\n          </div>${list}`:`<div class="empty"><strong>أنشئ فصلًا أولًا</strong><a href="#/teacher?setup=1">من «إضافة الفصول وتعديلها»</a></div>`}else if(tab==="ready"){const{data:R,error:rErr}=await sb.rpc("school_readiness",{p_school:sid})
+list=`<div class="fam-cards-bar"><h3 style="margin:30px 0 0">طلاب الفصل (${studs.length})${RD?` <span class="muted small">· دخل ${studs.length-studs.filter(x=>nev.has(x.id)).length} · أولياء أمور مرتبطون ${studs.length-nUnl}</span>`:""}</h3>${studs.length?`<span>${RD&&nUnl&&nUnl<studs.length?`<button class="btn btn-dawn btn-small" id="famUnl">👨‍👩‍👧 بطاقات لغير المرتبطين (${nUnl})</button> `:""}<button class="btn ${RD&&nUnl&&nUnl<studs.length?"btn-ghost":"btn-dawn"} btn-small" id="famCards">👨‍👩‍👧 بطاقات ربط أولياء الأمور (QR)${RD&&nUnl&&nUnl<studs.length?" للجميع":""}</button></span>`:""}</div>\n            ${studs.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>الاسم</th><th>اسم المستخدم</th>${RD?"<th>دخل المنصة</th><th>ولي الأمر</th>":""}${sdAdm?`<th data-sdh>${CT("يوم الميلاد","Birthday")}</th>`:""}<th></th></tr></thead><tbody>\n            ${studs.map(x=>`<tr><td>${esc(x.full_name_ar)}</td><td dir="ltr" style="text-align:start">${esc(x.username)}</td>${RD?`<td>${nev.has(x.id)?'<span class="muted">لم يدخل بعد</span>':"✅"}</td><td>${unl.has(x.id)?'<span class="muted">غير مرتبط</span>':"✅ مرتبط"}</td>`:""}${sdAdm?`<td data-sdc><button type="button" class="linklike" hidden data-sd="${x.id}" data-name="${esc(x.full_name_ar)}"></button></td>`:""}\n              <td><button class="btn btn-ghost btn-small" data-reset="${x.id}" data-name="${esc(x.full_name_ar)}" data-user="${esc(x.username)}">كلمة مرور جديدة وبطاقة</button>\n              <button class="btn btn-ghost btn-small" data-parent="${x.id}" data-name="${esc(x.full_name_ar)}">حساب ولي الأمر</button></td></tr>`).join("")}\n            </tbody></table></div>`:'<p class="muted">لا يوجد طلاب في هذا الفصل بعد.</p>'}`}body=(classes||[]).length?`\n          <div class="field" style="max-width:420px"><label for="selClass">الفصل</label><select id="selClass">${classes.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${clsLabel(c)}</option>`).join("")}</select></div>\n          <div class="form-card" style="max-width:none;margin:16px 0">\n            <h3>إضافة طلاب</h3>\n            <p class="muted">انسخ عمود الأسماء من Excel والصقه هنا، كل اسم في سطر. تُنشأ لكل طالب اسم مستخدم وكلمة مرور تلقائيًا، ثم تطبع بطاقات الدخول.</p>${sdAdm?`<p class="muted" id="sdHint">${CT("ويمكنك أن تنسخ معه عمود يوم الميلاد المجاور (اختياري). نحفظ اليوم والشهر فقط، لا السنة.","You can copy the birthday column next to it too (optional). We save only the day and month, never the year.")}</p>`:""}\n            <div class="field"><textarea id="names" rows="8" placeholder="محمد أحمد&#10;فاطمة علي&#10;..."></textarea></div>\n            <button class="btn btn-primary" id="addStudents">إنشاء الحسابات</button>\n            <div id="created"></div>\n          </div>${list}`:`<div class="empty"><strong>أنشئ فصلًا أولًا</strong><a href="#/teacher?setup=1">من «إضافة الفصول وتعديلها»</a></div>`}else if(tab==="ready"){const{data:R,error:rErr}=await sb.rpc("school_readiness",{p_school:sid})
 if(rErr||!R)body=`<div class="empty err"><strong>تعذّر تحميل الجاهزية</strong>${errLine(rErr)}</div>`
 else{const C=R.classes||[],adm=R.admin
 const cName=c=>`${esc(c.name)}${c.subject_id!==1?` (${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name.replace("التربية ","").replace("الدراسات ","")})`:""}`
@@ -15222,8 +15288,10 @@ const cl=document.getElementById("copyLink")
 if(cl)cl.onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("نُسخ الرابط"))
 const sc=document.getElementById("selClass")
 if(sc)sc.onchange=()=>{location.hash=base("students","&class="+sc.value)}
+if(tab==="students")sdCol(sid).catch(()=>{})
 const add=document.getElementById("addStudents")
-if(add)add.onclick=async()=>{const names=document.getElementById("names").value.split(/\r?\n/).map(x=>x.split("\t")[0].trim()).filter(x=>x.length>=2)
+if(add)add.onclick=async()=>{const pasted=document.getElementById("names").value.split(/\r?\n/).map(x=>x.split("\t").map(c=>c.trim())).filter(x=>x[0].length>=2),names=pasted.map(x=>x[0])
+const mdy=sdMdy(pasted.map(x=>x[1])),days=pasted.map(x=>isSchoolAdmin()?sdParse(x[1],mdy):null),badDay=isSchoolAdmin()?pasted.filter((x,i)=>x[1]&&!days[i]).map(x=>x[0]):[]
 if(!names.length){toast("الصق أسماء الطلاب أولًا")
 return}if(names.length>60){toast("60 طالبًا كحد أقصى في المرة الواحدة")
 return}add.disabled=true
@@ -15231,10 +15299,12 @@ add.textContent="جارٍ الإنشاء…"
 try{const r=await callManage({action:"create_students",class_id:sc.value,students:names.map(n=>({name:n}))})
 const ok=r.results.filter(x=>!x.error),bad=r.results.filter(x=>x.error)
 state._lastCreated=ok
+const dRows=r.results.map((x,i)=>!x.error&&x.id&&days[i]?{s:x.id,...days[i]}:null).filter(Boolean),dErr=dRows.length?await sdSave(sid,dRows):null
+const dNote=dErr?CT("لم تُحفظ أيام الميلاد. أضفها من جدول الفصل.","Birthdays were not saved. Add them from the class table."):`${dRows.length?CT(`حُفظ يوم الميلاد لـ ${dRows.length}.`,`Birthdays saved for ${dRows.length}.`):""}${badDay.length?" "+CT("لم أفهم يوم الميلاد لهؤلاء، فأضفه من الجدول: ","I could not read the birthday for these; add it from the table: ")+badDay.map(esc).join(CT("، ",", "))+".":""}`
 const keep=sc.value
 if(ok.length){await pageManage(new URLSearchParams(`school=${sid}&tab=students&class=${keep}`))}const crt=document.getElementById("created")
 if(!crt)return
-crt.innerHTML=`<div class="notice"><strong>أُنشئ ${ok.length} حسابًا</strong>${bad.length?` · تعذّر ${bad.length}: ${bad.map(b=>esc(b.name)).join("، ")}`:""}\n          <p class="muted">احفظ هذه البيانات أو اطبع البطاقات الآن، فكلمات المرور لا تظهر مرة أخرى.</p>\n          <button class="btn btn-dawn btn-small" id="printNew">طباعة بطاقات الدخول</button></div>\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>كلمة المرور</th></tr></thead><tbody>\n          ${ok.map(x=>`<tr><td>${esc(x.name)}</td><td dir="ltr" style="text-align:start">${esc(x.username)}</td><td dir="ltr" style="text-align:start">${esc(x.password)}</td></tr>`).join("")}</tbody></table></div>`
+crt.innerHTML=`<div class="notice"><strong>أُنشئ ${ok.length} حسابًا</strong>${bad.length?` · تعذّر ${bad.length}: ${bad.map(b=>esc(b.name)).join("، ")}`:""}\n          <p class="muted">احفظ هذه البيانات أو اطبع البطاقات الآن، فكلمات المرور لا تظهر مرة أخرى.</p>${dNote?`<p id="sdNote">${dNote}</p>`:""}\n          <button class="btn btn-dawn btn-small" id="printNew">طباعة بطاقات الدخول</button></div>\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>كلمة المرور</th></tr></thead><tbody>\n          ${ok.map(x=>`<tr><td>${esc(x.name)}</td><td dir="ltr" style="text-align:start">${esc(x.username)}</td><td dir="ltr" style="text-align:start">${esc(x.password)}</td></tr>`).join("")}</tbody></table></div>`
 document.getElementById("printNew").onclick=()=>printCards(school.name_ar,school.code,ok)}catch(e){toast("تعذّر الإنشاء: "+e.message)}add.disabled=false
 add.textContent="إنشاء الحسابات"}
 main.querySelectorAll("[data-parent]").forEach(b=>b.addEventListener("click",async()=>{const existing=prompt("لإنشاء حساب جديد لولي أمر "+b.dataset.name+" اترك الخانة فارغة واضغط موافق.\nولربطه بحساب ولي أمر موجود (لأخ أو أخت في المدرسة) اكتب اسم مستخدم ولي الأمر:","")
@@ -22193,7 +22263,7 @@ setNav("manage")
 if(!isSchoolAdmin()){h('<div class="wrap loading">استيراد الطلاب لإدارة المدرسة.</div>')
 return}const{data:sc}=await sb.from("schools").select("id, name_ar, code").eq("id",state.profile.school_id).maybeSingle()
 let plan=null
-const render=()=>{h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a></div><h1>استيراد الطلاب من Excel</h1>\n          <p class="muted">ارفع قائمة الطلاب كما هي من نظام المدرسة. تُنشأ الفصول الناقصة وحسابات الطلاب وبياناتهم دفعة واحدة، ثم تُطبع بطاقات الدخول لكل فصل.</p></div></section>\n        <section class="section" style="padding-top:22px"><div class="wrap">\n          <div class="imp-drop" id="impDrop"><input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>\n            <strong>اسحب ملف Excel هنا أو <button class="linklike" id="impPick">اختر الملف</button></strong>\n            <span class="muted">يكفي أن يحتوي على: اسم الطالب، والصف (Grade أو Year أو G1Y2)، والشعبة. واختياريًا: الجنس، ولغة الطالب أو «ناطق / غير ناطق»، ورموز الفئات (G+T, POD, HA).</span></div>\n          <div id="impOut">${plan?"":""}</div></div></section>`)
+const render=()=>{h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/manage">إدارة المدرسة</a></div><h1>استيراد الطلاب من Excel</h1>\n          <p class="muted">ارفع قائمة الطلاب كما هي من نظام المدرسة. تُنشأ الفصول الناقصة وحسابات الطلاب وبياناتهم دفعة واحدة، ثم تُطبع بطاقات الدخول لكل فصل.</p></div></section>\n        <section class="section" style="padding-top:22px"><div class="wrap">\n          <div class="imp-drop" id="impDrop"><input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>\n            <strong>اسحب ملف Excel هنا أو <button class="linklike" id="impPick">اختر الملف</button></strong>\n            <span class="muted">يكفي أن يحتوي على: اسم الطالب، والصف (Grade أو Year أو G1Y2)، والشعبة. واختياريًا: الجنس، ولغة الطالب أو «ناطق / غير ناطق»، ورموز الفئات (G+T, POD, HA).</span><span class="muted">${CT("ويوم الميلاد إن وُجد: نحفظ اليوم والشهر فقط، لا السنة.","And the birthday, if it is there: we save only the day and month, never the year.")}</span></div>\n          <div id="impOut">${plan?"":""}</div></div></section>`)
 const pick=document.getElementById("impFile")
 document.getElementById("impPick").onclick=()=>pick.click()
 pick.onchange=()=>pick.files[0]&&readFile(pick.files[0])
@@ -22215,7 +22285,7 @@ const hi=rows.findIndex(r=>r.some(c=>/name|اسم/i.test(norm(c)))&&r.filter(c=>
 if(hi<0)return
 const hdr=rows[hi]
 const cName=findCol(hdr,[/surname|first and|student name|^name|اسم الط/i]),cGrade=findCol(hdr,[/^grade|^year|الصف الدراسي|^المرحلة/i]),cForm=findCol(hdr,[/form|section|class|الشعبة|^الصّفّ|^الصف$/i])
-const cGender=findCol(hdr,[/gender|الجنس/i]),cLang=findCol(hdr,[/arab.*n\.?arab|ناطق|language|اللغة/i]),cCode=findCol(hdr,[/student code|رموز مجموعات|group/i])
+const cGender=findCol(hdr,[/gender|الجنس/i]),cLang=findCol(hdr,[/arab.*n\.?arab|ناطق|language|اللغة/i]),cCode=findCol(hdr,[/student code|رموز مجموعات|group/i]),cDay=findCol(hdr,[/birth|\bdob\b|ميلاد/i])
 const sheetGrade=(()=>{const m=sn.match(/G\s*(\d{1,2})/i)||sn.match(/grade\s*(\d{1,2})/i)
 return m?Number(m[1]):null})()
 rows.slice(hi+1).forEach(r=>{const name=norm(r[cName])
@@ -22233,30 +22303,42 @@ const gd=cGender>=0?norm(r[cGender]):""
 const gender=/^(m|male|ذكر)/i.test(gd)?"M":/^(f|female|أنثى|انثى)/i.test(gd)?"F":null
 const code=cCode>=0?norm(r[cCode]).toLowerCase():""
 const groups=[.../g\s*\+?\s*t|g&t|موهوب/.test(code)?["gt"]:[],.../pod|همم|sen/.test(code)?["pod"]:[],.../\bha\b|high/.test(code)?["ha"]:[]]
-all.push({name,grade,form,track,gender,groups})})})
+all.push({name,grade,form,track,gender,groups,raw:cDay>=0?r[cDay]:""})})})
 if(!all.length){out.innerHTML='<div class="empty"><strong>لم أجد طلابًا في الملف</strong>تأكد أن فيه عمودًا لاسم الطالب وعمودًا للصف.</div>'
-return}const{data:existing}=await sb.from("classes").select("id, name, year_group, track").eq("school_id",sc.id).eq("subject_id",1)
+return}const mdy=sdMdy(all.map(s=>s.raw))
+let dGood=0,dBad=0
+all.forEach(s=>{const has=norm(s.raw)!==""
+s.day=sdParse(s.raw,mdy)
+delete s.raw
+if(s.day)dGood++
+else if(has)dBad++})
+const{data:existing}=await sb.from("classes").select("id, name, year_group, track").eq("school_id",sc.id).eq("subject_id",1)
 const groups={}
 all.forEach(s=>{const cname=s.form?/\d/.test(s.form)?s.form:`${s.grade} ${s.form}`:`${s.grade}A`
 const key=`${s.grade}|${s.track}|${cname}`;(groups[key]=groups[key]||{grade:s.grade,track:s.track,name:cname,students:[]}).students.push(s)})
 plan=Object.values(groups).sort((a,b)=>a.grade-b.grade||a.name.localeCompare(b.name))
 plan.forEach(p=>{p.cls=(existing||[]).find(c=>c.year_group===p.grade&&c.track===p.track&&c.name.toLowerCase()===p.name.toLowerCase())||null})
-out.innerHTML=`<h2>معاينة: ${all.length} طالبًا في ${plan.length} فصلًا</h2>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>الصف</th><th>المسار</th><th>الطلاب</th><th>الحالة</th></tr></thead><tbody>\n        ${plan.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td dir="ltr" style="text-align:start">${GR(p.grade)}</td><td>${p.track==="native"?"ناطقون":"غير ناطقين"}</td><td>${p.students.length} <span class="muted" style="font-size:.8rem">(${p.students.slice(0,3).map(s=>esc(s.name)).join("، ")}${p.students.length>3?"…":""})</span></td><td>${p.cls?'<span class="pill">فصل موجود: يُضاف إليه</span>':'<span class="pill axis">فصل جديد</span>'}</td></tr>`).join("")}\n        </tbody></table></div>\n        <p class="muted">تُنشأ لكل طالب كلمة مرور من 6 أرقام، وتُطبع بطاقته برمز QR. الطلاب الموجودون بالاسم نفسه في الفصل لا يتكررون.</p>\n        <button class="btn btn-primary" id="impGo">استيراد ${all.length} طالبًا</button> <div id="impProg" class="muted" style="margin-top:10px"></div>`
+out.innerHTML=`<h2>معاينة: ${all.length} طالبًا في ${plan.length} فصلًا</h2>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفصل</th><th>الصف</th><th>المسار</th><th>الطلاب</th><th>الحالة</th></tr></thead><tbody>\n        ${plan.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td dir="ltr" style="text-align:start">${GR(p.grade)}</td><td>${p.track==="native"?"ناطقون":"غير ناطقين"}</td><td>${p.students.length} <span class="muted" style="font-size:.8rem">(${p.students.slice(0,3).map(s=>esc(s.name)).join("، ")}${p.students.length>3?"…":""})</span></td><td>${p.cls?'<span class="pill">فصل موجود: يُضاف إليه</span>':'<span class="pill axis">فصل جديد</span>'}</td></tr>`).join("")}\n        </tbody></table></div>\n        <p class="muted">تُنشأ لكل طالب كلمة مرور من 6 أرقام، وتُطبع بطاقته برمز QR. الطلاب الموجودون بالاسم نفسه في الفصل لا يتكررون.</p>${dGood||dBad?`<p id="impDays">${CT(`يوم الميلاد: قرأته لـ ${dGood}${dBad?`، ولم أفهمه لـ ${dBad} فيبقى فارغًا`:""}.`,`Birthdays: read for ${dGood}${dBad?`; not understood for ${dBad}, left empty`:""}.`)}${dGood?` ${CT("تأكد من المثال:","Check the example:")} <b>${all.filter(s=>s.day).slice(0,2).map(s=>`${esc(s.name)}: ${sdT(s.day)}`).join(CT("، ",", "))}</b>.`:""}</p>`:""}\n        <button class="btn btn-primary" id="impGo">استيراد ${all.length} طالبًا</button> <div id="impProg" class="muted" style="margin-top:10px"></div>`
 document.getElementById("impGo").onclick=runImport}async function runImport(e){e.target.disabled=true
 const prog=document.getElementById("impProg")
-const made=[]
+const made=[],dayRows=[]
 for(const[i,p]of plan.entries()){prog.textContent=`جارٍ ${i+1} من ${plan.length}: فصل ${p.name}…`
 if(!p.cls){const r=await sb.from("classes").insert({school_id:sc.id,name:p.name,year_group:p.grade,track:p.track,subject_id:1,academic_year:"2026-2027"}).select("id, name, year_group, track").single()
 if(r.error){toast(`تعذّر إنشاء ${p.name}: ${r.error.message}`)
-continue}p.cls=r.data}const{data:cur}=await sb.from("class_students").select("profiles(full_name_ar)").eq("class_id",p.cls.id)
+continue}p.cls=r.data}const{data:cur}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",p.cls.id)
+p.students.filter(s=>s.day).forEach(s=>{const m=(cur||[]).filter(x=>x.profiles&&x.profiles.full_name_ar===s.name)
+if(m.length===1&&p.students.filter(y=>y.name===s.name).length===1)dayRows.push({s:m[0].student_id,...s.day})})
 const have=new Set((cur||[]).map(x=>x.profiles&&x.profiles.full_name_ar))
 const todo=p.students.filter(s=>!have.has(s.name))
 for(let k=0;k<todo.length;k+=50){const chunk=todo.slice(k,k+50)
 try{const res=await callManage({action:"create_students",class_id:p.cls.id,students:chunk.map(s=>({name:s.name}))})
 const ok=(res.results||[]).filter(x=>x.id)
 for(const x of ok){const s=chunk.find(y=>y.name===x.name)
-if(s&&(s.gender||s.groups.length))await sb.rpc("set_student_meta",{p_student:x.id,p_gender:s.gender,p_groups:s.groups})}made.push({cls:p.cls,rows:ok})}catch(err){toast(`تعذّر إنشاء طلاب ${p.name}: ${err.message}`)}}}const total=made.reduce((a,m)=>a+m.rows.length,0)
-prog.innerHTML=`<b>✓ أُنشئ ${total} حسابًا.</b>`
+if(s&&(s.gender||s.groups.length))await sb.rpc("set_student_meta",{p_student:x.id,p_gender:s.gender,p_groups:s.groups})}(res.results||[]).forEach((x,j)=>{const s=chunk[j]
+if(x.id&&!x.error&&s&&s.day)dayRows.push({s:x.id,...s.day})})
+made.push({cls:p.cls,rows:ok})}catch(err){toast(`تعذّر إنشاء طلاب ${p.name}: ${err.message}`)}}}const total=made.reduce((a,m)=>a+m.rows.length,0)
+const dErr=dayRows.length?await sdSave(sc.id,dayRows):null
+prog.innerHTML=`<b>✓ أُنشئ ${total} حسابًا.</b>${dayRows.length?" "+(dErr?CT("لم تُحفظ أيام الميلاد. ارفع الملف نفسه مرة أخرى: لا يتكرر الطلاب.","Birthdays were not saved. Upload the same file again: students are not duplicated."):CT(`حُفظ يوم الميلاد لـ ${dayRows.length}.`,`Birthdays saved for ${dayRows.length}.`)):""}`
 const out=document.getElementById("impOut")
 out.insertAdjacentHTML("beforeend",`<h2 style="margin-top:20px">بطاقات الدخول</h2><div class="imp-cards">${made.filter(m=>m.rows.length).map((m,i)=>`<button class="btn btn-dawn btn-small" data-pc="${i}">طباعة بطاقات ${esc(m.cls.name)} (${m.rows.length})</button>`).join("")}</div>\n        <p class="muted">احفظ البطاقات الآن: كلمات المرور لا تُعرض مرة أخرى، ويمكن إعادة تعيينها من صفحة الفصل.</p>`)
 out.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{const m=made.filter(x=>x.rows.length)[Number(b.dataset.pc)]
@@ -22688,10 +22770,10 @@ const pre=pc?I.find(x=>x.coordinator===pc&&(!params.get("subject")||x.subject_id
 paint(pre)
 if(pre)setTimeout(()=>{const f=document.getElementById("dgForm")
 if(f){f.scrollIntoView({behavior:"smooth",block:"center"})
-toast(CT("اختر صفوفه ثم احفظ.","Choose his grades, then save."))}},200)}async function dlAudit(params,school,head,qs){const kind=["support","citizen"].includes(params.get("kind"))?params.get("kind"):null
+toast(CT("اختر صفوفه ثم احفظ.","Choose his grades, then save."))}},200)}async function dlAudit(params,school,head,qs){const kind=["support","citizen","birthday"].includes(params.get("kind"))?params.get("kind"):null
 const{data:R,error}=await sb.rpc("sensitive_log_list",{p_school:school,p_kind:kind,p_limit:500})
 if(error){h(head()+`<div class="wrap" style="padding:30px 0"><div class="empty"><strong>${CT("تعذّر فتح السجل","Could not open the log")}</strong>${esc(error.message)}</div></div>`)
-return}const L=R||[],ACT={view:CT("اطّلاع","Viewed"),edit:CT("تعديل","Edited"),delete:CT("حذف","Deleted")},KND={support:CT("خطط الدعم","Support plans"),citizen:CT("المواطنة","Citizenship")}
+return}const L=R||[],ACT={view:CT("اطّلاع","Viewed"),edit:CT("تعديل","Edited"),delete:CT("حذف","Deleted")},KND={support:CT("خطط الدعم","Support plans"),citizen:CT("المواطنة","Citizenship"),birthday:CT("يوم الميلاد","Birthdays")}
 const days=d=>L.filter(x=>new Date(x.at)>new Date(Date.now()-d*864e5))
 const who=new Set(days(30).map(x=>x.actor_name))
 const det=x=>{const d=x.detail||{}
@@ -22701,7 +22783,7 @@ if(d.class)p.push(CT("فصل واحد","one class"))
 if(d.status&&d.status!=="active")p.push(d.status==="closed"?CT("أُغلقت","closed"):d.status)
 if(d.new)p.push(CT("خطة جديدة","new plan"))
 return p.join(" · ")}
-h(head()+`<section class="section" style="padding-top:22px"><div class="wrap print-main">\n      <h2 style="margin:0 0 6px">${CT("سجل البيانات الحساسة","Sensitive data log")}</h2>\n      <p class="muted" style="margin:0 0 12px">${CT("كل اطّلاع على خطط الدعم أو بيانات المواطنة، وكل تعديل أو حذف، يُسجَّل هنا باسم صاحبه ووقته. الاطّلاع المتكرر من الشخص نفسه على البيانات نفسها خلال نصف ساعة يُسجَّل مرة واحدة. لا يرى السجل إلا إدارة المدرسة، ويُحذف ما مضى عليه سنتان. وعند حذف بيانات المدرسة تُحذف هذه البيانات وسجلها وصور أدلة القسم، ومنها نسخها الاحتياطية.","Every view of support plans or citizenship data, and every edit or deletion, is recorded here with the person and time. Repeated views of the same data by the same person within half an hour are recorded once. Only school leaders can see this log, and entries older than two years are removed. When a school's data is deleted, this data, its log and the department's evidence photos are deleted too, including their backups.")}</p>\n      <div class="kpis"><div><b>${days(30).filter(x=>x.action==="view").length}</b><span>${CT("مرات اطّلاع في 30 يومًا","Views in 30 days")}</span></div><div><b>${days(30).filter(x=>x.action!=="view").length}</b><span>${CT("تعديلات وحذف في 30 يومًا","Edits and deletions in 30 days")}</span></div><div><b>${who.size}</b><span>${CT("أشخاص اطّلعوا أو عدّلوا","People who viewed or edited")}</span></div></div>\n      <div class="chips no-print" style="margin:12px 0">${[[null,CT("الكل","All")],["support",KND.support],["citizen",KND.citizen]].map(([k,t])=>`<a class="chip" href="${qs(k?{kind:k}:{})}" aria-current="${k===kind}">${t}</a>`).join("")}\n        <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ ${CT("اطبع / PDF","Print / PDF")}</button></div>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الوقت","Time")}</th><th>${CT("الشخص","Person")}</th><th>${CT("الإجراء","Action")}</th><th>${CT("البيانات","Data")}</th><th>${CT("الطالب","Student")}</th><th>${CT("عدد الطلاب","Students")}</th><th>${CT("تفاصيل","Details")}</th></tr></thead><tbody>\n      ${L.map(x=>`<tr><td dir="ltr" class="small">${esc(new Date(x.at).toLocaleString(LANG==="en"?"en-GB":"ar-AE",{dateStyle:"short",timeStyle:"short"}))}</td><td>${esc(x.actor_name)}</td><td><span class="pill ${x.action==="view"?"":x.action==="delete"?"bad":"warn"}">${ACT[x.action]||esc(x.action)}</span></td><td>${KND[x.kind]||esc(x.kind)}</td><td>${esc(x.student_name||"—")}</td><td>${x.n}</td><td class="small muted">${esc(det(x))}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">${CT("لا سجلات بعد.","No entries yet.")}</td></tr>`}\n      </tbody></table></div></div></section>`)
+h(head()+`<section class="section" style="padding-top:22px"><div class="wrap print-main">\n      <h2 style="margin:0 0 6px">${CT("سجل البيانات الحساسة","Sensitive data log")}</h2>\n      <p class="muted" style="margin:0 0 12px">${CT("كل اطّلاع على خطط الدعم أو بيانات المواطنة، وكل تعديل أو حذف، يُسجَّل هنا باسم صاحبه ووقته. الاطّلاع المتكرر من الشخص نفسه على البيانات نفسها خلال نصف ساعة يُسجَّل مرة واحدة. لا يرى السجل إلا إدارة المدرسة، ويُحذف ما مضى عليه سنتان. وعند حذف بيانات المدرسة تُحذف هذه البيانات وسجلها وصور أدلة القسم، ومنها نسخها الاحتياطية.","Every view of support plans or citizenship data, and every edit or deletion, is recorded here with the person and time. Repeated views of the same data by the same person within half an hour are recorded once. Only school leaders can see this log, and entries older than two years are removed. When a school's data is deleted, this data, its log and the department's evidence photos are deleted too, including their backups.")}</p>\n      <div class="kpis"><div><b>${days(30).filter(x=>x.action==="view").length}</b><span>${CT("مرات اطّلاع في 30 يومًا","Views in 30 days")}</span></div><div><b>${days(30).filter(x=>x.action!=="view").length}</b><span>${CT("تعديلات وحذف في 30 يومًا","Edits and deletions in 30 days")}</span></div><div><b>${who.size}</b><span>${CT("أشخاص اطّلعوا أو عدّلوا","People who viewed or edited")}</span></div></div>\n      <div class="chips no-print" style="margin:12px 0">${[[null,CT("الكل","All")],["support",KND.support],["citizen",KND.citizen],["birthday",KND.birthday]].map(([k,t])=>`<a class="chip" href="${qs(k?{kind:k}:{})}" aria-current="${k===kind}">${t}</a>`).join("")}\n        <button class="btn btn-ghost btn-small" id="dlPrint">🖨️ ${CT("اطبع / PDF","Print / PDF")}</button></div>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("الوقت","Time")}</th><th>${CT("الشخص","Person")}</th><th>${CT("الإجراء","Action")}</th><th>${CT("البيانات","Data")}</th><th>${CT("الطالب","Student")}</th><th>${CT("عدد الطلاب","Students")}</th><th>${CT("تفاصيل","Details")}</th></tr></thead><tbody>\n      ${L.map(x=>`<tr><td dir="ltr" class="small">${esc(new Date(x.at).toLocaleString(LANG==="en"?"en-GB":"ar-AE",{dateStyle:"short",timeStyle:"short"}))}</td><td>${esc(x.actor_name)}</td><td><span class="pill ${x.action==="view"?"":x.action==="delete"?"bad":"warn"}">${ACT[x.action]||esc(x.action)}</span></td><td>${KND[x.kind]||esc(x.kind)}</td><td>${esc(x.student_name||"—")}</td><td>${x.n}</td><td class="small muted">${esc(det(x))}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">${CT("لا سجلات بعد.","No entries yet.")}</td></tr>`}\n      </tbody></table></div></div></section>`)
 const pb=document.getElementById("dlPrint")
 if(pb)pb.onclick=()=>window.print()}async function dlImpact(params,school,head,qs){const{subs,subj}=dlSubjPick(params)
 const{data:D,error}=await sb.rpc("dept_impact",{p_school:school,p_subject:subj})
