@@ -236,7 +236,8 @@ const won=slips===0?3:slips<=2?2:1,C=["#F2C14E","#1F6F68","#E2829A","#5BA7C9","#
 const dk=o.mem+".done",D=mem(dk)||{},dc=D[o.id]||[]
 if(!dc.includes(game)){dc.push(game)
 D[o.id]=dc
-mem(dk,D)}const st=newSticker(o,L)
+mem(dk,D)
+push(o)}const st=newSticker(o,L)
 stage2(`<div class="kgp-end"><div class="kgp-won" role="img" aria-label="${won} / 3">${[0,1,2].map(i=>`<i class="${i<won?"on":""}" style="animation-delay:${i*.25}s">${lamp}</i>`).join("")}</div><div class="kgp-duo"><img alt="" src="${pose("cheer","salem")}">${st?`<button type="button" class="kgp-gift" aria-label="${T("افتح الهدية","Open the gift")}">${GIFT}</button>`:""}<img alt="" src="${pose("cheer","salama")}"></div><div class="kgp-acts"><button type="button" class="kgp-round w" data-menu aria-label="${T("كل الألعاب","All games")}">${ICON.home}</button>${next?`<button type="button" class="kgp-round kgp-next" data-next aria-label="${T("اللعبة التالية","Next game")}: ${SHORT[next][k]}">${ICON.play}</button>`:""}<button type="button" class="kgp-round ${next?"w":""}" data-again aria-label="${T("مرّة أخرى","Again")}">${ICON.again}</button></div><p class="arc-pts" aria-live="polite"></p></div>`)
 guide.hidden=true
 guide.style.display="none"
@@ -678,26 +679,46 @@ b.onpointerup=b.onpointercancel=()=>{if(!on)return
 on=false
 b.classList.remove("drag")
 fx.place()
-mem(o.mem+".stk",S)}
+s.t=Date.now()
+mem(o.mem+".stk",S)
+push(o)}
 b.onkeydown=e=>{const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key]
 if(!d)return
 e.preventDefault()
 s.x=Math.max(6,Math.min(94,s.x+d[0]))
 s.y=Math.max(9,Math.min(90,s.y+d[1]))
 pos()
-mem(o.mem+".stk",S)}})}}
+s.t=Date.now()
+mem(o.mem+".stk",S)
+push(o)}})}}
 fx.open()
 if(game==="album")return G.album()
 const spoken=game==="pop"?NAMES.listen:NAMES[game]
 if(game==="shade"||game==="puz")later(()=>G[game](),500)
 else{tell(spoken[k])
-later(()=>G[game](),game==="story"?2800:1700)}}const stickers=o=>mem(o.mem+".stk")||[]
+later(()=>G[game](),game==="story"?2800:1700)}}const okPic=p=>/^(art|resources\/kg\/art)\/[A-Za-z0-9_/-]{1,80}\.(webp|png)$/.test(p||"")
+const synced={}
+let pushT=0
+const sync=async o=>{const f=window.HiraKGStore
+if(!f||!o.pid)return
+const K=o.mem,sent=JSON.stringify([mem(K+".stk"),mem(K+".done")])
+const r=await f(o.pid,mem(K+".stk")||[],mem(K+".done")||{}).catch(()=>null)
+if(!r)return
+synced[K]=1
+if(JSON.stringify([mem(K+".stk"),mem(K+".done")])!==sent)return push(o)
+if(Array.isArray(r.stickers))mem(K+".stk",r.stickers.filter(x=>okPic(x.p)&&Array.isArray(x.n)))
+if(r.done)mem(K+".done",r.done)}
+const push=o=>{if(!window.HiraKGStore||!o.pid)return
+clearTimeout(pushT)
+pushT=setTimeout(()=>sync(o),document.querySelector(".kgp-canvas")?6e3:1500)}
+const stickers=o=>mem(o.mem+".stk")||[]
 const newSticker=(o,L)=>{const own=new Set(stickers(o).map(s=>s.p))
 if(own.size>=40)return null
 return shuffle((L.puz||[]).concat((L.shade||[]).filter(c=>/icons-v/.test(c.p)))).find(c=>!own.has(c.p))||null}
 const keepSticker=(o,c)=>{const S=stickers(o),n=S.length
-S.push({p:c.p,n:c.n,x:12+n*37%76,y:22+n*23%58})
-mem(o.mem+".stk",S)}
+S.push({p:c.p,n:c.n,x:12+n*37%76,y:22+n*23%58,t:Date.now()})
+mem(o.mem+".stk",S)
+push(o)}
 function preview(g,L){const c=x=>`<span class="c">${face1(x)}</span>`,P=(L.pairs||[]).length?L.pairs:L.sort?L.sort.i:L.listen[0].o
 if(g==="listen")return`<span class="ic">${ICON.listen}</span>${L.listen[0].o.filter(x=>!isLead(x.p)).concat(P).slice(0,2).map(c).join("")}`
 if(g==="pop")return L.listen[L.pop[0]].o.concat(P).slice(0,3).map(x=>`<span class="b">${face1(x)}</span>`).join("")
@@ -723,7 +744,8 @@ document.head.append(s)}const games=ORDER.filter(g=>has(L,g))
 if(!games.length)return false
 const k=o.en?1:0,sub=at[0].sub||"ie"
 o={...o,sub,id:(at[0].sub||"ie")+at.map(x=>x.key).join(),mem:"hiraa.kgp."+(o.pid||"guest")}
-const did=((mem(o.mem+".done")||{})[o.id]||[]).filter(g=>games.includes(g)),n=stickers(o).length
+if(!synced[o.mem]){await Promise.race([sync(o),new Promise(z=>setTimeout(z,1500))])
+if(!host.isConnected)return false}const did=((mem(o.mem+".done")||{})[o.id]||[]).filter(g=>games.includes(g)),n=stickers(o).length
 host.innerHTML=`<div class="kgp" dir="${o.en?"ltr":"rtl"}"><div class="kgp-hero">${scene(sub)}<div class="kgp-duo"><img alt="" src="art/salem/pose-welcome.webp"><img alt="" src="art/salama/pose-welcome.webp"></div><button type="button" class="kgp-play" aria-label="${o.en?"Play all the games":"العب الألعاب كلها"}">${ICON.play}</button><div class="kgp-path" role="img" aria-label="${did.length} / ${games.length}">${games.map(g=>`<i class="${did.includes(g)?"lit":""}">${lamp}</i>`).join("")}</div>${n?`<button type="button" class="kgp-alb" aria-label="${SHORT.album[k]}">${ICON.album}<b>${n}</b></button>`:""}</div>\n      <div class="kgp-menu">${games.map(g=>`<button type="button" class="kgp-pick ${g}" data-kg="${g}">${did.includes(g)?`<span class="dn">${lamp}</span>`:""}<span class="pv">${preview(g,L)}</span><b>${SHORT[g][k]}</b></button>`).join("")}</div></div>`
 host.querySelectorAll("[data-kg]").forEach(b=>b.onclick=()=>open(o,L,b.dataset.kg))
 host.querySelector(".kgp-play").onclick=()=>{const q=games.filter(g=>!did.includes(g)),a=q.length?q:games
