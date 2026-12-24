@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="08a7b8445712"
+window.__moreBuild="45ea6cc8a149"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -10042,7 +10042,7 @@ if(!forT.length)return resItems(forS)
 return`<h3 class="res-group">${tLabel} <span class="pill warn">لا تظهر للطلاب</span></h3>${resItems(forT)}\n        <h3 class="res-group">${sLabel}</h3>${forS.length?resItems(forS):'<p class="muted">لم تُضف مواد للطالب بعد.</p>'}`}
 const slidesPanel=()=>{if(lockedForMe)return lockedMsg
 const sl=res.filter(r=>r.kind==="slides")
-const ieDeck=subject==="islamic"||subject==="igcse"||/^(SS|SN|EH|AR-KG1|AR-KG2)-/.test(l.code||"")?sl.find(r=>r.audience==="teacher"&&/^resources\/(ie|ssd|kg)\/.+\.html$/i.test(r.url||"")):subject==="arabic"&&/^AR-Y\d+-[A-Z]+-T[123]-L\d\d$/.test(l.code||"")?{url:"resources/ar/"+l.code+"/teacher-deck.html"}:null
+const ieDeck=subject==="islamic"||subject==="igcse"||/^(SS|SN|EH|AR-KG1|AR-KG2)-/.test(l.code||"")?sl.find(r=>r.audience==="teacher"&&/^resources\/(ie|ssd|kg)\/.+\.html$/i.test(r.url||"")):subject==="arabic"&&/^AR-Y\d+-[A-Z]+-T[123]-L\d\d$/.test(l.code||"")?{url:"resources/ar/"+l.code+"/teacher-deck.html"}:subject==="arabic"?sl.find(r=>r.audience==="teacher"&&/^resources\/ar\/.+\.html$/i.test(r.url||""))||null:null
 const T=sl.filter(r=>r.audience==="teacher"&&r!==ieDeck),Sd=sl.filter(r=>r.audience!=="teacher")
 const tdBtn=ieDeck?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary ie-deck-open" data-src="${esc(slideEmbed(ieDeck.url))}" data-vid="${esc((()=>{const r0=res.find(r=>r.kind==="video"&&r.storage_path&&(!r.url||r._signed))
 if(!r0)return""
@@ -11057,7 +11057,7 @@ offB.disabled=true
 msg.textContent=" …"
 const ids=L.map(l=>l.id),list=[]
 if(u.subject_id===2)L.forEach(l=>{if(/^AR-Y\d+-[A-Z]+-T[123]-L\d\d$/.test(l.code||""))list.push({url:"resources/ar/"+l.code+"/teacher-deck.html",title:l.title_ar})})
-else if(ids.length){const{data:rs}=await sb.from("lesson_resources").select("lesson_id, url").in("lesson_id",ids).eq("kind","slides").eq("audience","teacher");(rs||[]).forEach(r=>{if(/^resources\/(ie|ssd|kg)\/.+\.html$/i.test(r.url||"")){const l=L.find(x=>x.id===r.lesson_id)
+if(ids.length){const{data:rs}=await sb.from("lesson_resources").select("lesson_id, url").in("lesson_id",ids).eq("kind","slides").eq("audience","teacher");(rs||[]).forEach(r=>{if(/^resources\/(ie|ssd|kg|ar)\/.+\.html$/i.test(r.url||"")&&!list.some(x=>x.url===r.url)){const l=L.find(x=>x.id===r.lesson_id)
 list.push({url:r.url,title:l?l.title_ar:r.url})}})}if(!list.length){msg.textContent=" "+T("لا عروض معلم في هذه الوحدة.","No teacher decks in this unit.")
 offB.disabled=false
 return}const r=await saveDecksOffline(list,(i,n)=>{msg.textContent=" ⏳ "+T("العرض ","Deck ")+i+" / "+n})
