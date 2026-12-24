@@ -1,6 +1,13 @@
 "use strict"
-window.__moreBuild="9a2a943b8d48"
+window.__moreBuild="9ec0225ac2ce"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
+var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
+var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
+return!en?"rtl":/[،؛؟]/.test(o)||/(^|\s)[وف](«|[A-Za-z])/.test(String(t))||/([\u0621-\u065F]{2,} +){2}[\u0621-\u065F]{2,}/.test(o)?"rtl":en>ar?"ltr":"rtl"}
+var mixHtml=t=>{t=String(t??"")
+if(!/[A-Za-z]/.test(t)||!/[\u0621-\u064A]/.test(t))return esc(t)
+const ltr=mixDir(t)==="ltr",re=ltr?/(﴿[^﴾]*﴾|«[^»]*[\u0621-\u064A][^»]*»|[\u0610-\u061A\u0621-\u065F\u0670-\u06D3]+(?:[ ][\u0610-\u061A\u0621-\u065F\u0670-\u06D3]+)*)/:/([A-Za-z][A-Za-z0-9'’-]*(?:,? [A-Za-z0-9'’-]+)*)/
+return latQ(t).split(re).map((x,k)=>k%2?`<bdi dir="${ltr?"rtl":"ltr"}">${esc(x)}</bdi>`:esc(x)).join("")}
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -4312,7 +4319,7 @@ if(p.every(Boolean)){const pc=p.map(x=>sc(x)/Math.max(1,x.max))
 return{mock:m,pct:(.4*pc[0]+.3*pc[1]+.3*pc[2])*100,parts:p.map(x=>sc(x)+" / "+x.max),confirmed:p.every(x=>x.teacher_marks)}}}return null}function arAlCombinedHtml(mine){const cb=arAlCombined(mine)
 if(!cb)return""
 const nx=qbNext("9AA0",cb.pct,100)
-return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}var arTxCards=q=>q==="gcse"?[["#/ar-words/gcse","🔤 كلمات الامتحان","عشر كلمات في جلسة قصيرة.","كلمات موضوعات 1AA0 الخمسة. تتعلّم عشرًا في الجلسة، ونذكّرك بها قبل أن تنساها."],["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/ar-speak/gcse","🗣 تدرّب على التحدّث","سجّل إجابتك وأرسلها إلى معلّمك.","تمثيل أدوار وصورة ومحادثة (الورقة 2، AO2): سجّل إجاباتك، واسمعها بجانب إجابة نموذجية، ثم أرسلها إلى معلّمك."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-words/alevel","🔤 كلمات الامتحان","عشر كلمات في جلسة قصيرة.","مفردات المحاور الأربعة ومقابلها الإنجليزي. تتعلّم عشرًا في الجلسة، ونذكّرك بها قبل أن تنساها."],["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#/ar-evidence/alevel","🎬 أيّ مشهد يدعم الفكرة؟","الاستشهاد من الأعمال الستة المقرّرة.","اختر المشهد الذي يخدم الفكرة المطلوبة في عمل مقرّر (AO4 في الورقة 2)، من مشاهد موثّقة في مخططات تصحيح Pearson."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
+return`<h3 style="margin:18px 0 6px">🎯 المجموع والدرجة التقديرية</h3><p class="muted" style="margin:0 0 8px">الدرجة في 9AA0 تُحسب من الأوراق الثلاث بأوزانها (40% و30% و30%) ثم تُقارَن بحدود Pearson في يونيو 2026. الحدود تتغيّر كل دورة، فهذا تقدير للتدريب.</p><div class="form-card" style="max-width:none;margin:0;background:#F6FBFA"><b>${esc(cb.mock.replace("AL-",""))}</b><p style="margin:6px 0">الورقة 1: ${cb.parts[0]} · الورقة 2: ${cb.parts[1]} · الورقة 3: ${cb.parts[2]}</p><p style="margin:0"><b>≈ ${Math.round(cb.pct)}% · الدرجة التقديرية ${nx?nx.cur:"—"}</b>${nx&&nx.next?` · ينقصك نحو ${nx.need} ${arMarksW(nx.need)} من 370 للدرجة ${nx.next}`:""}${cb.confirmed?"":` <small class="muted">(قبل اعتماد المعلم)</small>`}</p></div>`}var arTxCards=q=>q==="gcse"?[["#/ar-words/gcse","🔤 كلمات الامتحان","عشر كلمات في جلسة قصيرة.","كلمات موضوعات 1AA0 الخمسة. تتعلّم عشرًا في الجلسة، ونذكّرك بها قبل أن تنساها."],["#/ar-listen/gcse","🎧 تدرّب على الاستماع","ثمانية مقاطع قصيرة بأسئلتها.","جمل ومحادثات قصيرة (الورقة 1، AO1): اسمع كل مقطع مرتين كما في الامتحان، ثم أجب، ثم اقرأ النص وأعد السماع أبطأ."],["#/ar-sprint/gcse","⏱ سباق القراءة","أربعة أسئلة من الورقة 3 بزمنها.","أربعة أسئلة قراءة (AO3) تُصحَّح في الحال، والساعة تعدّ زمن الورقة الثالثة لكل درجة."],["#/ar-translate/gcse","🔁 تحدّي الترجمة","خمس جمل من الإنجليزية وإليها.","خمس جمل مترجمة (AO3 وAO4): تُحسب لك العناصر الصحيحة في كل جملة، وترى المطلوب."],["#/ar-paragraph/gcse","🧩 رتّب فقرة الكتابة","تنظيم المقال والرسالة والقصة.","رتّب ست جمل في مقال أو رسالة أو قصة، وأخرج العبارة الدخيلة (الورقة 4، AO4)."],["#/ar-speak/gcse","🗣 تدرّب على التحدّث","سجّل إجابتك وأرسلها إلى معلّمك.","تمثيل أدوار وصورة ومحادثة (الورقة 2، AO2): سجّل إجاباتك، واسمعها بجانب إجابة نموذجية، ثم أرسلها إلى معلّمك."],["#/lesson/AR-Y10-GC-T3-L03","🗣 اختبار المحادثة التجريبي","المحادثة (AO2) مع معلمك.","المحادثة 25% من درجة 1AA0 وتُقاس شفهيًّا، فاستعدّ لها بالدرس التجريبي."],["#aqCourse","📚 المنهج","دروس السنتين وورش الامتحان.","دروس الصفين 9 و10 وورش الأوراق الأربع."]]:[["#/ar-words/alevel","🔤 كلمات الامتحان","عشر كلمات في جلسة قصيرة.","مفردات المحاور الأربعة ومقابلها الإنجليزي. تتعلّم عشرًا في الجلسة، ونذكّرك بها قبل أن تنساها."],["#/ar-sprint/alevel","⏱ سباق القراءة","أسئلة قراءة من الورقة 1 و3.","أسئلة قراءة وفهم تُصحَّح في الحال، والساعة تعدّ زمن الورقة لكل درجة (AO2)."],["#/ar-translate/alevel","🔁 تحدّي الترجمة","جمل من الورقة 1 والورقة 2.","جمل من العربية وإليها (AO2 وAO3): تُحسب لك العناصر الصحيحة، وترى المطلوب."],["#/ar-paragraph/alevel","🧩 رتّب فقرة الجواب","فقرة بحثية أو نقدية منظّمة.","رتّب ست جمل في جواب بحثي أو فقرة نقدية، وأخرج العبارة الدخيلة (AO2 وAO4)."],["#/ar-evidence/alevel","🎬 أيّ مشهد يدعم الفكرة؟","الاستشهاد من الأعمال الستة المقرّرة.","اختر المشهد الذي يخدم الفكرة المطلوبة في عمل مقرّر (AO4 في الورقة 2)، من مشاهد موثّقة في مخططات تصحيح Pearson."],["#aqCourse","📚 المنهج","دروس السنتين وورش الأوراق.","دروس الصفين 11 و12 وورش الأوراق الثلاث."]]
 var arSchedule=q=>{const E=AR_EXAM[q]
 if(!E)return""
 return`<h3 style="margin:18px 0 6px">📅 مواعيد ${E.code} · مايو ويونيو 2027</h3><div style="overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th>الورقة</th><th>الموعد</th><th>الفترة</th><th>الزمن</th></tr></thead><tbody>${E.rows.map(r=>`<tr>${r.slice(0,4).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="muted small" style="margin:6px 0 0">الجدول النهائي لـ Pearson لصيف 2027. ${E.note?esc(E.note)+" ":""}تحقّق من جدول مدرستك قبل أي قرار.</p>`}
@@ -4831,6 +4838,112 @@ igSaveAct("ar_words",(q==="alevel"?"al:":"gc:")+(pack?pack.id:"mix"),first,total
 const M=W.filter(x=>missed.has(x.k))
 h(`<section class="section vw-run"><div class="wrap vw"><div class="vw-card vw-end"><small class="vw-tag">${CT("انتهت الجلسة","Session done")}</small><h1><bdi dir="ltr">${first} / ${total}</bdi></h1><p>${M.length?CT("سنعيد إليك هذه الكلمات غدًا:","These words will come back tomorrow:"):CT("أحسنت، عرفتها كلها من أول مرة.","Well done, all right first time.")}</p>${M.length?`<ul class="vw-miss">${M.map(x=>`<li><b lang="ar" dir="rtl">${esc(x.w[0])}</b><span dir="ltr">${esc(x.w[1])}</span></li>`).join("")}</ul>`:""}</div><p class="vw-acts"><button class="btn btn-primary" id="vwMore">${CT("عشر كلمات أخرى","Ten more")}</button><a class="btn btn-ghost" href="#/arq/${q}">${CT("رجوع إلى "+name,"Back to "+name)}</a></p></div></section>`)
 document.getElementById("vwMore").onclick=()=>run(L)
+window.scrollTo(0,0)}
+step()}
+home()}var alStop=()=>{alAu.tok++
+try{if(alAu.el)alAu.el.pause()}catch(e){}}
+function alPlay(files,rate,onEnd){alStop()
+try{if(mkAu)mkAu.pause()}catch(e){}const me=alAu.tok,base=location.href.split("#")[0],a=alAu.el||(alAu.el=new Audio)
+let i=0
+const fin=ok=>{if(me===alAu.tok){a.onended=a.onerror=null
+onEnd(ok)}}
+const go=()=>{if(me!==alAu.tok)return
+if(i>=files.length)return fin(true)
+a.src=new URL(files[i++],base).href
+a.preservesPitch=true
+a.onended=()=>setTimeout(go,i<files.length?450:0)
+a.onerror=()=>fin(false)
+a.play().then(()=>{},()=>fin(false))
+a.playbackRate=a.defaultPlaybackRate=rate||1}
+go()}function alSave(now){try{localStorage.setItem(alKey(),JSON.stringify(alP))}catch(e){}if(!(state.session&&isStudent()))return
+clearTimeout(alT)
+const go=()=>sb.from("vocab_progress").upsert({student_id:state.session.user.id,track:"gcse_listen",data:alP,updated_at:(new Date).toISOString()}).then(()=>{},()=>{})
+if(now)go()
+else alT=setTimeout(go,1500)}async function pageArListen(){const h=navH()
+setNav("grades")
+state.pageSubject="arabic"
+setTheme()
+loading()
+alStop()
+if(!pageArListen.on){pageArListen.on=1
+window.addEventListener("hashchange",()=>{if(!/^#\/ar-listen/.test(location.hash))alStop()})}try{if(!alD){const j=await fetch(new URL("resources/words/gcse-listen.json",location.href.split("#")[0]).href).then(r=>r.json())
+alD={themes:j.themes,L:j.s.map(([id,t,ar,en,m,g,k])=>({id,t,ar,en,m,g,k,f:[`resources/words/audio/${id}.mp3`]})).concat(j.x.map(([id,t,q,o,l])=>({id,t,q,o,l,d:id.split("-")[0],f:l.map(x=>"art/exam/speak/"+x[0])})))}}}catch(e){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>${CT("تعذّر تحميل التدريب","The practice could not be loaded")}</strong></div></div></section>`)
+return}alP={}
+try{alP=JSON.parse(localStorage.getItem(alKey())||"{}")||{}}catch(e){}if(state.session&&isStudent()){try{const{data}=await sb.from("vocab_progress").select("data").eq("track","gcse_listen").maybeSingle()
+Object.entries(data&&data.data||{}).forEach(([k,v])=>{if(!alP[k]||v[1]>alP[k][1])alP[k]=v})}catch(e){}}const bar=(a,b)=>`<span class="vw-bar" role="img" aria-label="${a} / ${b}"><i style="width:${Math.round(a/Math.max(1,b)*100)}%"></i></span>`,ok=L=>L.filter(x=>alP[x.id]&&alP[x.id][0]>=2).length
+const ic='<svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
+const home=()=>{alStop()
+const A=alD.L,n=ok(A),due=A.filter(x=>alP[x.id]&&alP[x.id][1]<=vwDay()).length
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/arq/gcse">${AR_TK.gcse.name}</a></div><h1>${CT("تدرّب على الاستماع","Listening practice")}</h1><p class="muted">${CT("الاستماع ربع درجة 1AA0. جمل ومحادثات قصيرة، وأسئلتها بالإنجليزية كما في الورقة 1.","Listening is a quarter of 1AA0. Short sentences and dialogues with questions in English, as in Paper 1.")}</p></div></section>\n        <section class="section" style="padding-top:8px"><div class="wrap vw"><div class="vw-start"><div><b>${due?CT(`${due} من المقاطع حان وقت مراجعتها`,`${due} clip${due===1?"":"s"} to review now`):CT("جلسة اليوم جاهزة","Today's session is ready")}</b><span>${CT("8 مقاطع · نحو 5 دقائق","8 clips · about 5 minutes")}</span></div><button class="btn btn-primary" id="alGo">${CT("ابدأ","Start")}</button><p>${bar(n,A.length)}<small>${CT(`أتقنت ${n} من ${A.length}`,`${n} of ${A.length} secure`)}</small></p></div>\n        <p class="muted" style="margin:22px 0 10px">${CT("أو اختر موضوعًا:","Or choose a theme:")}</p><div class="vw-packs">${alD.themes.map((t,i)=>{const L=A.filter(x=>x.t===i+1),k=ok(L)
+return`<button data-t="${i+1}"><b>${esc(CT(t[0],t[1]))}</b>${bar(k,L.length)}<span><bdi dir="ltr">${k} / ${L.length}</bdi></span></button>`}).join("")}</div></div></section>`)
+document.getElementById("alGo").onclick=()=>run(0)
+document.querySelectorAll("[data-t]").forEach(b=>{b.onclick=()=>run(+b.dataset.t)})
+window.scrollTo(0,0)}
+const pickSet=t=>{const P=alD.L.filter(x=>!t||x.t===t),S=P.filter(x=>!x.d),X=P.filter(x=>x.d),seen=x=>alP[x.id]?alP[x.id][0]:0,day=vwDay()
+const due=arShuf(S.filter(x=>alP[x.id]&&alP[x.id][1]<=day)).sort((a,b)=>seen(a)-seen(b)).slice(0,3),fresh=arShuf(S.filter(x=>!due.includes(x))).sort((a,b)=>(alP[a.id]?alP[a.id][1]:0)-(alP[b.id]?alP[b.id][1]:0)),five=due.concat(fresh).slice(0,5)
+let gaps=2
+const one=arShuf(five).map(x=>gaps&&x.g.length?(gaps--,{x,kind:"gap"}):{x,kind:"mean"}).sort((a,b)=>a.kind===b.kind?0:a.kind==="mean"?-1:1)
+const D={}
+X.forEach(x=>(D[x.d]=D[x.d]||[]).push(x))
+const need=L=>L.reduce((s,x)=>s+(alP[x.id]?alP[x.id][1]<=day?0:10+seen(x):0),0)/L.length,d=arShuf(Object.values(D)).sort((a,b)=>need(a)-need(b))[0]||[]
+const three=d.slice().sort((a,b)=>(alP[a.id]?alP[a.id][1]:0)-(alP[b.id]?alP[b.id][1]:0)).slice(0,3).sort((a,b)=>d.indexOf(a)-d.indexOf(b))
+return one.concat(three.map(x=>({x,kind:"talk"})))}
+const words=x=>x.ar.split(" "),text=x=>x.d?x.l.map(l=>`<p><small>${l[1]==="t"?CT("المعلّمة","Teacher"):CT("الطالب","Student")}</small> <span lang="ar" dir="rtl">${esc(l[2])}</span></p>`).join(""):`<p><b lang="ar" dir="rtl">${esc(x.ar)}</b></p><p dir="ltr">${esc(x.en)}</p>`
+const run=t=>{const Q=pickSet(t),miss=[]
+let i=0,got=0
+Q.forEach(q=>q.x.f.forEach(f=>{fetch(new URL(f,location.href.split("#")[0]).href).catch(()=>{})}))
+const step=()=>{const{x,kind}=Q[i],right=kind==="talk"?x.o[0]:kind==="gap"?x.g[0]:x.en,O=arShuf(kind==="talk"?x.o:kind==="gap"?x.g:[x.en,...x.m])
+let left=AL_MAX,done=false
+const ask=kind==="talk"?`<p class="al-q" dir="ltr" lang="en">${esc(x.q)}</p>`:kind==="gap"?`<p class="al-q" lang="ar" dir="rtl">${words(x).map((w,k)=>k===x.k?`<span class="al-gap" aria-label="${CT("فراغ","gap")}"></span>${(/[.؟!،]+$/.exec(w)||[""])[0]}`:esc(w)).join(" ")}</p>`:`<p class="al-q">${CT("ما معنى ما سمعت؟","What did you hear?")}</p>`
+h(`<section class="section vw-run"><div class="wrap vw"><div class="vw-top"><a href="#/ar-listen/gcse" class="vw-x" id="alX" aria-label="${CT("خروج","Exit")}">✕</a>${bar(i,Q.length)}<bdi dir="ltr">${i+1} / ${Q.length}</bdi></div>\n          <div class="vw-card"><small class="vw-tag">${kind==="talk"?CT("محادثة قصيرة","Short dialogue"):kind==="gap"?CT("ما الكلمة الناقصة؟","Which word is missing?"):CT("جملة","Sentence")}</small><button class="al-play" id="alPl" aria-label="${CT("استمع","Listen")}">${ic}</button><p class="muted al-left" id="alLf" aria-live="polite"></p>${ask}</div>\n          <div class="vw-opts${kind==="gap"?"":" al-one"}">${O.map((o,j)=>`<button data-j="${j}" ${kind==="gap"?'lang="ar" dir="rtl"':'lang="en" dir="ltr"'}>${esc(o)}</button>`).join("")}</div><div id="alFb" aria-live="polite"></div></div></section>`)
+const pl=document.getElementById("alPl"),lf=document.getElementById("alLf")
+document.getElementById("alX").onclick=e=>{e.preventDefault()
+alSave(1)
+home()}
+const show=m=>{if(!lf.isConnected)return
+lf.textContent=m||(done?"":left===2?CT("تسمعه مرتين كما في الامتحان","You hear it twice, as in the exam"):left===1?CT("بقيت مرة واحدة","One more play"):CT("سمعته مرتين. اختر الآن.","You have heard it twice. Now choose."))
+pl.disabled=!done&&!left}
+const play=rate=>{if(!done&&!left)return
+pl.classList.add("on")
+if(!done)left--
+show()
+alPlay(x.f,rate,okk=>{pl.classList.remove("on")
+if(!okk){if(!done)left++
+show(CT("لم يعمل الصوت. اضغط زر الاستماع.","The sound did not play. Press the listen button."))}else show()})}
+pl.onclick=()=>{if(!pl.classList.contains("on")||done)play(1)}
+show()
+window.scrollTo(0,0)
+play(1)
+const B=[...document.querySelectorAll(".vw-opts button")]
+B.forEach(b=>{b.onclick=()=>{if(done)return
+done=true
+alStop()
+pl.classList.remove("on")
+const good=O[+b.dataset.j]===right,c=alP[x.id],T=vwDay()
+B.forEach(y=>{y.disabled=true
+if(O[+y.dataset.j]===right)y.classList.add("ok")
+else if(y===b)y.classList.add("no")})
+if(good)got++
+else miss.push(x)
+const box=good?Math.min(6,(c?c[0]:0)+(c&&c[1]>T?0:1))||1:1
+alP[x.id]=[box,good&&c&&c[1]>T?c[1]:T+VW_GAP[box]]
+alSave()
+show()
+document.getElementById("alFb").innerHTML=`<div class="vw-fb al-fb ${good?"ok":"no"}"><p><b>${good?CT("صحيح","Correct"):CT("ليست هذه. اقرأ النص وأنت تسمعه.","Not this one. Read the text as you listen.")}</b></p>${text(x)}<div class="vw-acts"><button class="btn btn-ghost btn-small" id="alAg">${CT("استمع مرة أخرى","Listen again")}</button><button class="btn btn-ghost btn-small" id="alSl">${CT("أبطأ","Slower")}</button></div></div><button class="btn btn-primary vw-next" id="alN">${i+1<Q.length?CT("التالي","Next"):CT("النتيجة","Result")}</button>`
+document.getElementById("alAg").onclick=()=>play(1)
+document.getElementById("alSl").onclick=()=>play(.75)
+const n=document.getElementById("alN")
+n.onclick=()=>{alStop()
+i++
+if(i<Q.length)step()
+else end()}
+n.focus({preventScroll:true})
+if(n.scrollIntoView)n.scrollIntoView({block:"nearest"})}})}
+const end=()=>{alSave(1)
+arTxSave("ar_listen","gcse",t?"t"+t:"mix",got,Q.length)
+h(`<section class="section vw-run"><div class="wrap vw"><div class="vw-card vw-end"><small class="vw-tag">${CT("انتهت الجلسة","Session done")}</small><h1><bdi dir="ltr">${got} / ${Q.length}</bdi></h1><p>${miss.length?CT("اسمع ما أخطأت فيه مرة أخيرة. سيعود إليك غدًا:","Hear the ones you missed once more. They will come back tomorrow:"):CT("أحسنت، فهمتها كلها.","Well done, you understood them all.")}</p></div>${miss.length?`<ul class="al-miss">${miss.map((x,j)=>`<li><button class="vw-say" data-m="${j}" aria-label="${CT("استمع","Listen")}">${ic}</button><div>${text(x)}</div></li>`).join("")}</ul>`:""}<div class="vw-acts"><button class="btn btn-primary" id="alMo">${CT("جلسة أخرى","Another session")}</button><a class="btn btn-ghost" href="#/arq/gcse">${CT("العودة إلى المسار","Back to the course")}</a></div></div></section>`)
+document.querySelectorAll("[data-m]").forEach(b=>{b.onclick=()=>alPlay(miss[+b.dataset.m].f,1,()=>{})})
+document.getElementById("alMo").onclick=()=>run(t)
 window.scrollTo(0,0)}
 step()}
 home()}async function arTopicRows(q){const{data,error}=await sb.from("attempts").select("student_id, score, max_score, submitted_at, assessments!inner(kind, track, lesson_id, lessons(code, title_ar, unit_id))").eq("assessments.kind","lesson_quiz").eq("assessments.track",q).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(3e3)
@@ -7748,7 +7861,7 @@ if(i.value===R.right)l.classList.add("ok")
 else if(i.value===pick)l.classList.add("no")})
 head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
 const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${en?"ltr":"auto"}">${esc(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
 const fin=R.done||!!(hw&&R.hw&&R.hw.fin)
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${fin?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
 const nx=f.querySelector(".drl-a button")
@@ -7804,7 +7917,7 @@ const l=n.closest("label")
 if(n.value===R.right)l.classList.add("ok")
 else if(n.value===pick)l.classList.add("no")})
 if(R.res)out.push({x,res:R.res})
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${e?"ltr":"auto"}">${esc(R.why)}</p>`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}</div>`
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${i+1<N?X("السؤال التالي","Next question"):X("النتيجة","See the result")}</button>`
 const nx=f.querySelector(".drl-a button")
 nx.onclick=()=>{i++
@@ -12738,7 +12851,7 @@ const lessonNo={}
 L.forEach((l,i)=>{lessonNo[l.id]=i+1})
 const lvl={unistructural:1,multistructural:2,relational:3,extended_abstract:4}
 const sIds=[...new Set(qs.map(q=>q.stimulus_id).filter(Boolean))],ST={}
-if(sIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, audio_url").in("id",sIds);(st||[]).forEach(s=>{ST[s.id]=s})}box.innerHTML=`<ol class="uc-prev"${en&&!axEn?' dir="rtl"':""}>${qs.map((q,qi)=>`<li>${q.stimulus_id&&ST[q.stimulus_id]&&(!qi||qs[qi-1].stimulus_id!==q.stimulus_id)?stimCard(ST[q.stimulus_id],isSuper()):""}<p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul>${sIds.length&&KX[q.id]?`<p class="muted small">${T("الشرح:","Why:")} ${esc(KX[q.id])}</p>`:""}</li>`).join("")}</ol>${sIds.length&&isSuper()?`<p><a class="btn btn-ghost btn-small" href="#/form-review/${b.dataset.prev}">🎙️ ${T("سجّل نصوص الأسئلة بصوتك","Record the questions")}</a></p>`:""}`
+if(sIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, audio_url").in("id",sIds);(st||[]).forEach(s=>{ST[s.id]=s})}box.innerHTML=`<ol class="uc-prev"${en&&!axEn?' dir="rtl"':""}>${qs.map((q,qi)=>`<li>${q.stimulus_id&&ST[q.stimulus_id]&&(!qi||qs[qi-1].stimulus_id!==q.stimulus_id)?stimCard(ST[q.stimulus_id],isSuper()):""}<p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul>${sIds.length&&KX[q.id]?`<p class="muted small">${T("الشرح:","Why:")} <bdi dir="${mixDir(KX[q.id])}">${mixHtml(KX[q.id])}</bdi></p>`:""}</li>`).join("")}</ol>${sIds.length&&isSuper()?`<p><a class="btn btn-ghost btn-small" href="#/form-review/${b.dataset.prev}">🎙️ ${T("سجّل نصوص الأسئلة بصوتك","Record the questions")}</a></p>`:""}`
 wireSay(box,async(k,id,url)=>sb.from("bench_stimuli").update({audio_url:url}).eq("id",id))})
 document.querySelectorAll("[data-ut]").forEach(b=>b.onclick=async()=>{const on=b.dataset.on==="true"
 b.disabled=true
@@ -12838,7 +12951,7 @@ if(r3.error)throw r3.error
 const K={};(r3.data||[]).forEach(k=>{K[k.question_id]=k})
 if(qs.some(q=>!K[q.id]))throw new Error("keys")
 body=`<table class="kt"><thead><tr><th>${T("السؤال","Question")}</th><th>${T("الإجابة","Answer")}</th><th>${T("الشرح","Why")}</th></tr></thead><tbody>${qs.map((q,i)=>{const k=(q.options||[]).findIndex(o=>o.id===K[q.id].correct)
-return`<tr><td>${i+1}</td><td><b>${LET[k]||""}</b> ${qEsc((q.options[k]||{}).text||"")}</td><td>${qEsc(K[q.id].explanation_ar||"")}</td></tr>`}).join("")}</tbody></table>`}}const name={review:T("مراجعة الوحدة","Unit review"),exam:T("اختبار الوحدة","Unit test"),key:T("نموذج إجابة اختبار الوحدة","Unit test answer key")}[kind]
+return`<tr><td>${i+1}</td><td><b>${LET[k]||""}</b> ${qEsc((q.options[k]||{}).text||"")}</td><td dir="${mixDir(K[q.id].explanation_ar)}">${mixHtml(K[q.id].explanation_ar||"").replace(/﴿[^﴾]*﴾/g,m=>`<span class="qf">${m}</span>`)}</td></tr>`}).join("")}</tbody></table>`}}const name={review:T("مراجعة الوحدة","Unit review"),exam:T("اختبار الوحدة","Unit test"),key:T("نموذج إجابة اختبار الوحدة","Unit test answer key")}[kind]
 const line=x=>`<span>${x}: <i></i></span>`
 const f=document.createElement("iframe")
 f.className="unit-paper"
@@ -16514,7 +16627,7 @@ const wrap=main.querySelector(".mastery-list")
 if(rv&&wrap){const d=document.createElement("div")
 d.className="ut-rev"
 d.dir=nnR?"ltr":"rtl"
-d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted">${esc(x.why)}</p>`:""}</div>`).join("")}`:""
+d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted" dir="${mixDir(x.why)}">${mixHtml(x.why)}</p>`:""}</div>`).join("")}`:""
 wrap.after(d)}}if(a&&a.kind==="lesson_quiz"&&!viewing){let rv=null
 try{rv=(await sb.rpc("qual_quiz_review",{p_assessment:id})).data}catch(e){}const qual=QUAL_TRACKS.includes(a.track),enQ=qual?LANG==="en":nnR,TQ=(x,y)=>enQ?y:x
 const wrap=main.querySelector(".mastery-list")||main.querySelector("section:last-of-type .wrap")
@@ -16523,7 +16636,7 @@ d.className="ut-rev qz-rev"
 d.dir=enQ?"ltr":"rtl"
 const whyHtml=w=>{if(!w)return""
 const m=String(w).replace(/[\u064B-\u0652]/g,"").match(/^(?:صحيح|خطأ|من (?:نص|قصة) الدرس)[.\s]*\((ص\s*.+)\)\.?$/)
-return m?`<p class="muted">${TQ("تجدها في الكتاب:","Find it in the book:")} <bdi>${esc(enQ?m[1].replace(/ص\s*/g,"p. ").replace(/المجلد/g,"vol."):m[1])}</bdi></p>`:`<p class="qz-why"><b>${TQ("لماذا؟","Why?")}</b> <span dir="auto"${enQ?' style="display:block"':""}>${esc(w)}</span></p>`}
+return m?`<p class="muted">${TQ("تجدها في الكتاب:","Find it in the book:")} <bdi>${esc(enQ?m[1].replace(/ص\s*/g,"p. ").replace(/المجلد/g,"vol."):m[1])}</bdi></p>`:`<p class="qz-why"${mixDir(w)==="ltr"?' dir="ltr"':""}><b>${TQ("لماذا؟","Why?")}</b> <span dir="${mixDir(w)}"${enQ||mixDir(w)==="ltr"?' style="display:block"':""}>${mixHtml(w)}</span></p>`}
 const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p dir="auto"><b>${esc(enQ&&x.stem_en?x.stem_en:x.stem)}</b></p>${x.ok?"":`<p>${TQ("إجابتك:","Your answer:")} <bdi>${esc(x.mine||TQ("لم تُجب","No answer"))}</bdi></p>`}${x.held?x.ok?`<p class="muted">${TQ("إجابتك صحيحة.","Your answer is correct.")}</p>`:`<p class="muted">${TQ("راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.","Review this idea in the lesson, then try again.")}</p>`:`<p>${TQ("الإجابة الصحيحة:","Correct answer:")} <b><bdi>${esc(x.right||"")}</bdi></b></p>${whyHtml(x.why)}`}</div>`
 d.innerHTML=(bad.length?`<h2>${TQ("تعلّم من أخطائك","Learn from your mistakes")}</h2>${bad.map(it).join("")}`:`<h2>${TQ("أحسنت! كل إجاباتك صحيحة","Well done! All your answers are correct")}</h2>`)+(good.length?`<details class="aq-more"><summary>${TQ("إجاباتك الصحيحة","Your correct answers")} (${good.length})</summary>${good.map(it).join("")}</details>`:"")+(qual||bad.length?`<p><a class="btn btn-primary" href="#/test/${esc(id)}">${TQ("أعد المحاولة","Try again")}</a></p>`:"")
 wrap.after(d)}}const rc=document.getElementById("resCert")

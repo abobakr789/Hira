@@ -7682,6 +7682,12 @@ body.rd-imm .rd-page .rd-art.rd-img.rd-sq{width:min(100%,calc(100vh - 210px))}
 .vw-fb{margin:14px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}.vw-fb p{margin:0 0 4px}.vw-fb.ok p:first-child{color:#15803D}.vw-fb.no p:first-child{color:#C2410C}
 .vw-next{display:block;width:100%;margin:14px 0 0;min-height:52px}
 .vw-end h1{font-size:3rem;margin:6px 0}.vw-miss li{display:flex;justify-content:center;gap:16px;align-items:center;padding:6px 0}.vw-miss b{font-size:1.2rem}
+.vw-packs button{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;font:inherit;text-align:start;cursor:pointer}.vw-packs button:hover{border-color:var(--hira)}
+.al-play{width:88px;height:88px;border-radius:50%;border:0;background:var(--hira);color:#fff;display:grid;place-items:center;margin:14px auto 8px;cursor:pointer}.al-play:disabled{opacity:.4;cursor:default}.al-play.on{outline:6px solid color-mix(in srgb,var(--hira) 25%,transparent)}
+.al-left{margin:0;min-height:1.8em}.al-q{font-size:1.3rem;line-height:1.9;margin:10px 0 0;font-weight:600}.al-gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--hira);height:1.1em}
+.vw-opts.al-one button{text-align:start}.al-fb p{line-height:2}.al-fb p[dir=ltr]{text-align:left;color:var(--muted)}.al-fb small{color:var(--muted)}.al-fb .vw-acts{justify-content:flex-start;margin:8px 0 0}
+.al-miss{list-style:none;margin:16px 0 0;padding:0}.al-miss li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.al-miss p{margin:0;line-height:1.9}.al-miss p[dir=ltr]{text-align:right;color:var(--muted)}[dir=ltr] .al-miss p[dir=ltr]{text-align:left}.al-miss .vw-say svg{width:18px;height:18px}
+@media(max-width:560px){.vw-opts.al-one{grid-template-columns:1fr}.vw-opts.al-one button{min-height:54px}}
 .vw-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
 .ar-weak{margin:14px 0 24px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper)}
 .ar-weak a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ar-weak a:hover span{text-decoration:underline}.ar-weak>b{display:block;padding-bottom:8px}.ar-weak em{font-style:normal;color:var(--muted);white-space:nowrap}
@@ -16005,9 +16011,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=9a2a943b8d48";
+    var s=document.createElement("script");s.src="app-more.js?v=9ec0225ac2ce";
     s.onload=function(){
-      if(window.__moreBuild==="9a2a943b8d48")return ok();
+      if(window.__moreBuild==="9ec0225ac2ce")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16059,6 +16065,7 @@ function pageArIgGrammar(...a){return __lazy(()=>pageArIgGrammar(...a))}
 function pageArIgTechnique(...a){return __lazy(()=>pageArIgTechnique(...a))}
 function pageArIgSummary(...a){return __lazy(()=>pageArIgSummary(...a))}
 function pageArWords(...a){return __lazy(()=>pageArWords(...a))}
+function pageArListen(...a){return __lazy(()=>pageArListen(...a))}
 function pageArSprint(...a){return __lazy(()=>pageArSprint(...a))}
 function pageArTranslate(...a){return __lazy(()=>pageArTranslate(...a))}
 function pageArLit(...a){return __lazy(()=>pageArLit(...a))}
@@ -16275,6 +16282,9 @@ const fileBytes=async(f,type)=>new Blob([await f.arrayBuffer()],{type:type||f.ty
 ;
 const latQ=t=>t.includes("﴿")?t.replace(/﴿([^﴿﴾\u0600-\u06ff]*[A-Za-z]{2}[^﴿﴾\u0600-\u06ff]*)﴾/g,"“$1”"):t
 const esc=s=>latQ(String(s??"")).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+;
+;
+;
 ;
 const HIRA_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" class="hira-logo-word" role="img" aria-label="حراء" viewBox="33 82 365 213"><path d="M57.6 220.8V202.8Q57.6 191.2 61.5 182.3Q65.4 173.4 72.2 168.3Q79.0 163.2 87.8 163.2Q96.6 163.2 103.2 166.6Q109.8 170.0 113.8 176.4Q117.8 182.8 118.4 191.8Q113.4 186.6 107.5 184.0Q101.6 181.4 96.8 181.4Q91.6 181.4 88.7 184.6Q85.8 187.8 85.8 191.2Q85.8 194.0 87.3 196.5Q88.8 199.0 91.8 200.5Q94.8 202.0 99.6 202.0H110.2L110.4 220.8ZM35.0 230.0 51.6 202.0H129.0L112.4 230.0Z" fill="currentColor"/><g transform="translate(150.40 82.64) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" style="fill:var(--logo-acc,#0A7E86)"/><rect x="11" y="120" width="18" height="6" fill="currentColor"/></g><path d="M238.0 230.0V202.0H267.2V230.0ZM186.2 260.0Q195.0 262.4 200.7 261.8Q206.4 261.2 209.6 258.4Q212.8 255.6 214.0 251.3Q215.2 247.0 215.2 242.0V168.2L243.2 162.0V242.0Q243.2 252.6 238.7 259.3Q234.2 266.0 227.0 269.1Q219.8 272.2 211.9 272.0Q204.0 271.8 197.1 268.7Q190.2 265.6 186.2 260.0Z M259.2 230.0V202.0H288.8Q286.2 199.4 283.7 195.7Q281.2 192.0 278.4 187.2L291.6 161.6Q299.0 172.8 308.0 182.0Q317.0 191.2 325.6 196.6Q334.2 202.0 340.4 202.0H395.2L383.2 230.0Z" fill="currentColor"/><path d="M208.4 117.2 205.0 111.2 250.0 85.2 253.4 91.2Z M290.4 292.0 287.0 286.0 332.0 260.0 335.4 266.0Z" style="fill:var(--logo-acc,#0A7E86)"/></svg>`
 const NO_BRAND=".hira-word, script, style, textarea, input, option, select, title, [contenteditable], .no-brand, [class*=lesson], [class*=slide], [class*=deck], [class*=quiz], [class*=summar], [class*=evid], [class*=reading], [class*=mushaf], [class*=ayah], [class*=story]"
@@ -17252,7 +17262,7 @@ let mkAu=null
 const AR_PAPERS={}
 ;;;
 const AR_AO=[["AO1","القراءة والتلخيص",44,["short","explain","analysis","compare","summary"],"AR-Y9-IG-T1-L07"],["AO2","الكتابة",40,["essay"],"AR-Y9-IG-T3-L01"],["AO3","القواعد والنحو",16,["grammar"],"AR-Y9-IG-T2-L03"]]
-const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_analysis:"ترتيب إجابة التحليل",ar_beat:"تفوّق على الممتحن",ar_compare:"قارن بإحكام",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث",ar_words:"كلمات الامتحان"}
+const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_analysis:"ترتيب إجابة التحليل",ar_beat:"تفوّق على الممتحن",ar_compare:"قارن بإحكام",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث",ar_words:"كلمات الامتحان",ar_listen:"تدرّب على الاستماع"}
 ;
 ;
 ;;const AR_TSK={gcse:{L:["الاستماع · الورقة 1","AR-Y9-GC-T2-L06"],"R-A":["القراءة: أسئلة بالإنجليزية · الورقة 3","AR-Y9-GC-T3-L05"],"R-B":["القراءة: أسئلة بالعربية · الورقة 3","AR-Y9-GC-T3-L05"],"R-C":["الترجمة إلى الإنجليزية · الورقة 3","AR-Y9-GC-T3-L05"],"W-E":["الكتابة: المهامّ الأولى والثانية · الورقة 4","AR-Y10-GC-T1-L04"],"W-T":["الترجمة إلى العربية · الورقة 4","AR-Y10-GC-T1-L05"]},alevel:{"P1-A":["الترجمة إلى الإنجليزية · الورقة 1 (أ)","AR-Y11-AL-T1-L08"],"P1-B":["الفهم القرائي · الورقة 1 (ب)","AR-Y11-AL-T1-L09"],"P1-C":["السؤال البحثي · الورقة 1 (ج)","AR-Y11-AL-T3-L04"],"P2-A":["الترجمة إلى العربية · الورقة 2 (أ)","AR-Y12-AL-T1-L07"],"P2-B":["المقال النقدي عن عمل أدبي أو فيلم · الورقة 2","AR-Y12-AL-T2-L06"],"P3-A":["فهم الاستماع · الورقة 3 (أ)","AR-Y11-AL-T2-L07"],"P3-B":["الاستماع والقراءة والكتابة · الورقة 3 (ب)","AR-Y11-AL-T2-L08"]}}
@@ -17269,7 +17279,7 @@ const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: ا�
 const AQ_COURSE={},AQ_UNITS={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة: لاحظ ممتحنو Pearson (يونيو 2023) أن من اكتفى بالاقتباس نال درجة واحدة فقط. (Pearson: «Explain» للأسئلة ذات المستويات.)","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. (تقرير الممتحنين: السؤال عن كيف استخدم الكاتب العبارات وبنية اللغة.)","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
-;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
+;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_listen","#/ar-listen/gcse"],["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
 ;;;const AR_AI={}
 let arAiN=0
 ;
@@ -17458,7 +17468,11 @@ const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
 const VW={},VW_GAP=[0,1,2,4,8,16,30],vwDay=()=>Math.floor((Date.now()+144e5)/864e5)
 ;
 ;
-;;;;;;;
+;;;;let alD=null,alP={},alT=0
+const AL_MAX=2,alKey=()=>"hiraa.listen.gcse."+(state.session?state.session.user.id:"anon")
+const alAu={el:null,tok:0}
+;
+;;;;;;
 ;;;;const SP_K={role:["تمثيل الأدوار","Role play"],pic:["مهمّة الصورة","Picture task"],conv:["المحادثة","Conversation"]}
 const SP_M={role:null,pic:[["المحتوى والتواصل","Communication and content",16],["اللغة ودقّتها","Language and accuracy",8]],conv:[["المحتوى والتواصل","Communication and content",12],["التفاعل والتلقائية","Interaction and spontaneity",12],["اللغة ودقّتها","Language and accuracy",12]]}
 ;
@@ -25215,6 +25229,7 @@ if(p0==="ar-ig-paragraph")return pageArIgParagraph()
 if(p0==="ar-paragraph")return pageArIgParagraph(parts[1])
 if(p0==="ar-sprint")return pageArSprint(parts[1])
 if(p0==="ar-words")return pageArWords(parts[1],parts[2])
+if(p0==="ar-listen")return pageArListen()
 if(p0==="ar-evidence")return pageArLit()
 if(p0==="ar-speak")return pageArSpeak(parts[1])
 if(p0==="ar-translate")return pageArTranslate(parts[1])
