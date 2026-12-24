@@ -1,6 +1,13 @@
 "use strict"
-window.__moreBuild="da9d68fb29cf"
+window.__moreBuild="9bc59b27ab1b"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
+var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
+var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
+return!en?"rtl":/[،؛؟]/.test(o)||/(^|\s)[وف](«|[A-Za-z])/.test(String(t))||/([\u0621-\u065F]{2,} +){2}[\u0621-\u065F]{2,}/.test(o)?"rtl":en>ar?"ltr":"rtl"}
+var mixHtml=t=>{t=String(t??"")
+if(!/[A-Za-z]/.test(t)||!/[\u0621-\u064A]/.test(t))return esc(t)
+const ltr=mixDir(t)==="ltr",re=ltr?/(﴿[^﴾]*﴾|«[^»]*[\u0621-\u064A][^»]*»|[\u0610-\u061A\u0621-\u065F\u0670-\u06D3]+(?:[ ][\u0610-\u061A\u0621-\u065F\u0670-\u06D3]+)*)/:/([A-Za-z][A-Za-z0-9'’-]*(?:,? [A-Za-z0-9'’-]+)*)/
+return latQ(t).split(re).map((x,k)=>k%2?`<bdi dir="${ltr?"rtl":"ltr"}">${esc(x)}</bdi>`:esc(x)).join("")}
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -7713,7 +7720,7 @@ if(i.value===R.right)l.classList.add("ok")
 else if(i.value===pick)l.classList.add("no")})
 head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
 const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${en?"ltr":"auto"}">${esc(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
 const fin=R.done||!!(hw&&R.hw&&R.hw.fin)
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${fin?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
 const nx=f.querySelector(".drl-a button")
@@ -7769,7 +7776,7 @@ const l=n.closest("label")
 if(n.value===R.right)l.classList.add("ok")
 else if(n.value===pick)l.classList.add("no")})
 if(R.res)out.push({x,res:R.res})
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${e?"ltr":"auto"}">${esc(R.why)}</p>`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}</div>`
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${i+1<N?X("السؤال التالي","Next question"):X("النتيجة","See the result")}</button>`
 const nx=f.querySelector(".drl-a button")
 nx.onclick=()=>{i++
@@ -12703,7 +12710,7 @@ const lessonNo={}
 L.forEach((l,i)=>{lessonNo[l.id]=i+1})
 const lvl={unistructural:1,multistructural:2,relational:3,extended_abstract:4}
 const sIds=[...new Set(qs.map(q=>q.stimulus_id).filter(Boolean))],ST={}
-if(sIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, audio_url").in("id",sIds);(st||[]).forEach(s=>{ST[s.id]=s})}box.innerHTML=`<ol class="uc-prev"${en&&!axEn?' dir="rtl"':""}>${qs.map((q,qi)=>`<li>${q.stimulus_id&&ST[q.stimulus_id]&&(!qi||qs[qi-1].stimulus_id!==q.stimulus_id)?stimCard(ST[q.stimulus_id],isSuper()):""}<p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul>${sIds.length&&KX[q.id]?`<p class="muted small">${T("الشرح:","Why:")} ${esc(KX[q.id])}</p>`:""}</li>`).join("")}</ol>${sIds.length&&isSuper()?`<p><a class="btn btn-ghost btn-small" href="#/form-review/${b.dataset.prev}">🎙️ ${T("سجّل نصوص الأسئلة بصوتك","Record the questions")}</a></p>`:""}`
+if(sIds.length){const{data:st}=await sb.from("bench_stimuli").select("id, kind_ar, title_ar, paras, tbl, audio_url").in("id",sIds);(st||[]).forEach(s=>{ST[s.id]=s})}box.innerHTML=`<ol class="uc-prev"${en&&!axEn?' dir="rtl"':""}>${qs.map((q,qi)=>`<li>${q.stimulus_id&&ST[q.stimulus_id]&&(!qi||qs[qi-1].stimulus_id!==q.stimulus_id)?stimCard(ST[q.stimulus_id],isSuper()):""}<p><b>${esc(en&&q.stem_en?q.stem_en:q.stem_ar)}</b> ${q.lesson_id?`<small class="pill">${T("الدرس","Lesson")} ${lessonNo[q.lesson_id]||""}</small>`:""} ${soloIcon(lvl[q.thinking_level]||2,en,13)}</p>\n        <ul>${(q.options||[]).map(o=>`<li class="${K[q.id]===o.id?"ok":""}">${K[q.id]===o.id?"✓ ":""}${esc(o.text)}</li>`).join("")}</ul>${sIds.length&&KX[q.id]?`<p class="muted small">${T("الشرح:","Why:")} <bdi dir="${mixDir(KX[q.id])}">${mixHtml(KX[q.id])}</bdi></p>`:""}</li>`).join("")}</ol>${sIds.length&&isSuper()?`<p><a class="btn btn-ghost btn-small" href="#/form-review/${b.dataset.prev}">🎙️ ${T("سجّل نصوص الأسئلة بصوتك","Record the questions")}</a></p>`:""}`
 wireSay(box,async(k,id,url)=>sb.from("bench_stimuli").update({audio_url:url}).eq("id",id))})
 document.querySelectorAll("[data-ut]").forEach(b=>b.onclick=async()=>{const on=b.dataset.on==="true"
 b.disabled=true
@@ -12803,7 +12810,7 @@ if(r3.error)throw r3.error
 const K={};(r3.data||[]).forEach(k=>{K[k.question_id]=k})
 if(qs.some(q=>!K[q.id]))throw new Error("keys")
 body=`<table class="kt"><thead><tr><th>${T("السؤال","Question")}</th><th>${T("الإجابة","Answer")}</th><th>${T("الشرح","Why")}</th></tr></thead><tbody>${qs.map((q,i)=>{const k=(q.options||[]).findIndex(o=>o.id===K[q.id].correct)
-return`<tr><td>${i+1}</td><td><b>${LET[k]||""}</b> ${qEsc((q.options[k]||{}).text||"")}</td><td>${qEsc(K[q.id].explanation_ar||"")}</td></tr>`}).join("")}</tbody></table>`}}const name={review:T("مراجعة الوحدة","Unit review"),exam:T("اختبار الوحدة","Unit test"),key:T("نموذج إجابة اختبار الوحدة","Unit test answer key")}[kind]
+return`<tr><td>${i+1}</td><td><b>${LET[k]||""}</b> ${qEsc((q.options[k]||{}).text||"")}</td><td dir="${mixDir(K[q.id].explanation_ar)}">${mixHtml(K[q.id].explanation_ar||"").replace(/﴿[^﴾]*﴾/g,m=>`<span class="qf">${m}</span>`)}</td></tr>`}).join("")}</tbody></table>`}}const name={review:T("مراجعة الوحدة","Unit review"),exam:T("اختبار الوحدة","Unit test"),key:T("نموذج إجابة اختبار الوحدة","Unit test answer key")}[kind]
 const line=x=>`<span>${x}: <i></i></span>`
 const f=document.createElement("iframe")
 f.className="unit-paper"
@@ -16479,7 +16486,7 @@ const wrap=main.querySelector(".mastery-list")
 if(rv&&wrap){const d=document.createElement("div")
 d.className="ut-rev"
 d.dir=nnR?"ltr":"rtl"
-d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted">${esc(x.why)}</p>`:""}</div>`).join("")}`:""
+d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted" dir="${mixDir(x.why)}">${mixHtml(x.why)}</p>`:""}</div>`).join("")}`:""
 wrap.after(d)}}if(a&&a.kind==="lesson_quiz"&&!viewing){let rv=null
 try{rv=(await sb.rpc("qual_quiz_review",{p_assessment:id})).data}catch(e){}const qual=QUAL_TRACKS.includes(a.track),enQ=qual?LANG==="en":nnR,TQ=(x,y)=>enQ?y:x
 const wrap=main.querySelector(".mastery-list")||main.querySelector("section:last-of-type .wrap")
@@ -16488,7 +16495,7 @@ d.className="ut-rev qz-rev"
 d.dir=enQ?"ltr":"rtl"
 const whyHtml=w=>{if(!w)return""
 const m=String(w).replace(/[\u064B-\u0652]/g,"").match(/^(?:صحيح|خطأ|من (?:نص|قصة) الدرس)[.\s]*\((ص\s*.+)\)\.?$/)
-return m?`<p class="muted">${TQ("تجدها في الكتاب:","Find it in the book:")} <bdi>${esc(enQ?m[1].replace(/ص\s*/g,"p. ").replace(/المجلد/g,"vol."):m[1])}</bdi></p>`:`<p class="qz-why"><b>${TQ("لماذا؟","Why?")}</b> <span dir="auto"${enQ?' style="display:block"':""}>${esc(w)}</span></p>`}
+return m?`<p class="muted">${TQ("تجدها في الكتاب:","Find it in the book:")} <bdi>${esc(enQ?m[1].replace(/ص\s*/g,"p. ").replace(/المجلد/g,"vol."):m[1])}</bdi></p>`:`<p class="qz-why"${mixDir(w)==="ltr"?' dir="ltr"':""}><b>${TQ("لماذا؟","Why?")}</b> <span dir="${mixDir(w)}"${enQ||mixDir(w)==="ltr"?' style="display:block"':""}>${mixHtml(w)}</span></p>`}
 const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p dir="auto"><b>${esc(enQ&&x.stem_en?x.stem_en:x.stem)}</b></p>${x.ok?"":`<p>${TQ("إجابتك:","Your answer:")} <bdi>${esc(x.mine||TQ("لم تُجب","No answer"))}</bdi></p>`}${x.held?x.ok?`<p class="muted">${TQ("إجابتك صحيحة.","Your answer is correct.")}</p>`:`<p class="muted">${TQ("راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.","Review this idea in the lesson, then try again.")}</p>`:`<p>${TQ("الإجابة الصحيحة:","Correct answer:")} <b><bdi>${esc(x.right||"")}</bdi></b></p>${whyHtml(x.why)}`}</div>`
 d.innerHTML=(bad.length?`<h2>${TQ("تعلّم من أخطائك","Learn from your mistakes")}</h2>${bad.map(it).join("")}`:`<h2>${TQ("أحسنت! كل إجاباتك صحيحة","Well done! All your answers are correct")}</h2>`)+(good.length?`<details class="aq-more"><summary>${TQ("إجاباتك الصحيحة","Your correct answers")} (${good.length})</summary>${good.map(it).join("")}</details>`:"")+(qual||bad.length?`<p><a class="btn btn-primary" href="#/test/${esc(id)}">${TQ("أعد المحاولة","Try again")}</a></p>`:"")
 wrap.after(d)}}const rc=document.getElementById("resCert")
