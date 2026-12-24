@@ -3,7 +3,7 @@
  "qual": "1AA0",
  "title": "Mock 2 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
  "minutes": 45,
- "note": "امتحان استماع تجريبي (2) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). يُقرأ كل مقطع بصوت آلي. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
+ "note": "امتحان استماع تجريبي (2) من تأليف حراء، على بنية ورقة Pearson 1AA0/1H في مايو 2024 و2025: 10 سؤالًا، 50 درجة. تسمع كل مقطع مرتين. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
  "sections": [
   {
    "title": "القسم أ (الأسئلة بالعربية)",
@@ -118,7 +118,8 @@
        ],
        "c": 3
       }
-     ]
+     ],
+     "au": "GC-M2-P1H-q1"
     },
     {
      "n": 2,
@@ -198,7 +199,8 @@
        ],
        "c": 2
       }
-     ]
+     ],
+     "au": "GC-M2-P1H-q2"
     }
    ]
   },
@@ -208,102 +210,95 @@
    "qs": [
     {
      "n": 3,
-     "type": "short",
-     "q": "A conversation about moving house. (a) Where did the family live before? (b) Why did they move? (c) What does the girl like about the new house? (d) What does she miss? (e) What will she do at the weekend?",
-     "max": 5,
-     "pts": [
-      [
-       "dubai"
-      ],
-      [
-       "father",
-       "dad"
-      ],
-      [
-       "garden",
-       "bedroom",
-       "room"
-      ],
-      [
-       "friends",
-       "friend",
-       "school"
-      ],
-      [
-       "visit",
-       "see"
-      ]
+     "type": "mcq",
+     "q": "A tour guide in the old town. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "The old market is famous for its …",
+       "options": [
+        "spices and gold.",
+        "fruit and fish.",
+        "clothes and shoes.",
+        "books and paintings."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "The fort is about … years old.",
+       "options": [
+        "200",
+        "20",
+        "500",
+        "2,000"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "The museum closes at …",
+       "options": [
+        "six o'clock.",
+        "four o'clock.",
+        "ten o'clock.",
+        "noon."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Visitors should wear … shoes.",
+       "options": [
+        "comfortable",
+        "new",
+        "black",
+        "light"
+       ],
+       "c": 0
+      }
      ],
-     "model": "(a) Dubai (b) Her father's new job (c) The garden / her own room (d) Her old friends (e) Visit her old friends.",
+     "au": "GC-M2-P1H-q9",
      "audio": [
       {
-       "s": "f",
-       "t": "أين كنتم تسكنون قبل الانتقال؟"
+       "s": "m",
+       "t": "أهلًا بكم في البلدة القديمة. السوق القديم مشهور بالتوابل والذهب."
       },
       {
-       "s": "f",
-       "t": "كنا نسكن في دبي، ثم انتقلنا إلى العين بسبب عمل والدي الجديد."
+       "s": "m",
+       "t": "وهذا الحصن عمره نحو مئتي سنة."
       },
       {
-       "s": "f",
-       "t": "أحبّ في البيت الجديد الحديقة الكبيرة وغرفتي الخاصة."
+       "s": "m",
+       "t": "ويُغلق المتحف في السادسة مساءً."
       },
       {
-       "s": "f",
-       "t": "لكنّي أفتقد صديقاتي القديمات ومدرستي."
+       "s": "m",
+       "t": "أنصحكم بلبس أحذية مريحة لأنّ المشي طويل."
       },
       {
-       "s": "f",
-       "t": "في نهاية الأسبوع سأزور صديقاتي في دبي."
+       "s": "m",
+       "t": "شكرًا لكم."
       }
      ]
     },
     {
      "n": 4,
-     "type": "mcq",
-     "q": "Radio report on a school trip. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "Where did the students go?",
-       "options": [
-        "The desert",
-        "The sea",
-        "A farm",
-        "A factory"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "How did they travel?",
-       "options": [
-        "By coach",
-        "By train",
-        "By plane",
-        "On foot"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What did they do first?",
-       "options": [
-        "Rode camels",
-        "Played football",
-        "Visited a museum",
-        "Had lunch"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What was the problem?",
-       "options": [
-        "It was very hot",
-        "It rained",
-        "They were late",
-        "They got lost"
-       ],
-       "c": 0
-      }
+     "type": "pick",
+     "max": 3,
+     "q": "A radio report about a school trip. Put a cross next to each one of the THREE correct statements. ",
+     "ex": "The Year 8 students went to the desert.",
+     "opts": [
+      "The students rode camels before lunch.",
+      "The journey took an hour and a half.",
+      "Some students felt tired.",
+      "The students travelled by train.",
+      "They had lunch before riding the camels.",
+      "The weather was cold.",
+      "The students slept in the desert."
      ],
+     "c": [
+      0,
+      1,
+      2
+     ],
+     "au": "GC-M2-P1H-q4",
      "audio": [
       {
        "s": "m",
@@ -325,8 +320,60 @@
     },
     {
      "n": 5,
+     "type": "mcq",
+     "q": "A phone message from Hamad. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Hamad is sorry because he cannot go to the …",
+       "options": [
+        "match.",
+        "party.",
+        "library.",
+        "cinema."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "He has … exam.",
+       "options": [
+        "a maths",
+        "a science",
+        "an English",
+        "a history"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "The exam is on …",
+       "options": [
+        "Monday.",
+        "Sunday.",
+        "Tuesday.",
+        "Thursday."
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M2-P1H-q6",
+     "audio": [
+      {
+       "s": "m",
+       "t": "مرحبًا، أنا حمد. أنا آسف لأني لن أستطيع حضور المباراة."
+      },
+      {
+       "s": "m",
+       "t": "عندي امتحان في الرياضيات يوم الاثنين وأريد أن أدرس."
+      },
+      {
+       "s": "m",
+       "t": "سنتحدث لاحقًا."
+      }
+     ]
+    },
+    {
+     "n": 6,
      "type": "short",
-     "q": "Interview with a doctor about sleep. (a) How many hours should teenagers sleep? (b) Give TWO things that stop teenagers sleeping well. (c) What does the doctor advise? (d) What happens if you do not sleep enough?",
+     "q": "An interview with a doctor about sleep. Answer in English. (a) How many hours should a teenager sleep? (b) Mention TWO things that stop young people sleeping well. (c) Mention ONE piece of advice the doctor gives. (d) Mention ONE effect of not sleeping enough.",
      "max": 5,
      "pts": [
       [
@@ -335,7 +382,7 @@
       ],
       [
        "phone",
-       "phones"
+       "screen"
       ],
       [
        "caffeine",
@@ -344,19 +391,17 @@
       [
        "same time",
        "fixed time",
-       "regular time",
-       "routine",
-       "turn off",
-       "switch off",
-       "screens"
+       "regular",
+       "screen"
       ],
       [
        "tired",
-       "concentrate",
+       "concentrat",
        "focus"
       ]
      ],
-     "model": "(a) Nine hours (b) Phones and caffeine drinks (c) Go to bed at the same time and switch off screens (d) You feel tired and cannot concentrate.",
+     "model": "(a) Nine (b) Using the phone in bed and drinks with caffeine (c) Sleep at a fixed time / switch off screens an hour before bed (d) You feel tired / cannot concentrate",
+     "au": "GC-M2-P1H-q5",
      "audio": [
       {
        "s": "f",
@@ -385,258 +430,127 @@
      ]
     },
     {
-     "n": 6,
-     "type": "mcq",
-     "q": "A phone message from a friend. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "Who is calling?",
-       "options": [
-        "Hamad",
-        "Salem",
-        "Majid",
-        "Omar"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "Why can he not come to the match?",
-       "options": [
-        "He has to study",
-        "He is ill",
-        "He is travelling",
-        "He has no ticket"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "When is the exam?",
-       "options": [
-        "Monday",
-        "Sunday",
-        "Friday",
-        "Tuesday"
-       ],
-       "c": 0
-      }
-     ],
-     "audio": [
-      {
-       "s": "m",
-       "t": "مرحبًا، أنا حمد. أنا آسف لأني لن أستطيع حضور المباراة."
-      },
-      {
-       "s": "m",
-       "t": "عندي امتحان في الرياضيات يوم الاثنين وأريد أن أدرس."
-      },
-      {
-       "s": "m",
-       "t": "سنتحدث لاحقًا."
-      }
-     ]
-    },
-    {
      "n": 7,
      "type": "short",
-     "q": "Report about a library. (a) When was the library built? (b) How many books does it have? (c) Give TWO things children can do there on Saturdays.",
-     "max": 4,
+     "q": "A conversation about moving house. Answer in English. (a) Where did the family live before? (b) Why did they move? (c) Mention ONE thing the girl likes about the new house. (d) What does she miss? Mention ONE detail. (e) What will she do at the weekend?",
+     "max": 5,
      "pts": [
       [
-       "2015"
+       "dubai"
       ],
       [
-       "50,000",
-       "50000",
-       "50 000",
-       "fifty thousand"
+       "job",
+       "work"
       ],
       [
-       "story",
-       "stories"
+       "garden",
+       "own room",
+       "her room",
+       "bedroom"
       ],
       [
-       "draw",
-       "drawing",
-       "art",
-       "workshop",
-       "workshops"
+       "friend",
+       "school"
+      ],
+      [
+       "visit",
+       "see"
       ]
      ],
-     "model": "(a) In 2015 (b) Fifty thousand (c) Listen to stories / take part in workshops. (on Saturdays)",
+     "model": "(a) Dubai (b) Her father’s new job (c) The big garden / her own room (d) Her old friends / her school (e) Visit her friends",
+     "au": "GC-M2-P1H-q3",
      "audio": [
       {
        "s": "f",
-       "t": "بُنيت المكتبة العامة في المدينة عام ألفين وخمسة عشر."
+       "t": "أين كنتم تسكنون قبل الانتقال؟"
       },
       {
        "s": "f",
-       "t": "وفيها خمسون ألف كتاب بلغات مختلفة."
+       "t": "كنا نسكن في دبي، ثم انتقلنا إلى العين بسبب عمل والدي الجديد."
       },
       {
        "s": "f",
-       "t": "وفي أيام السبت يستمع الأطفال إلى القصص ويشاركون في ورش للرسم."
+       "t": "أحبّ في البيت الجديد الحديقة الكبيرة وغرفتي الخاصة."
+      },
+      {
+       "s": "f",
+       "t": "لكنّي أفتقد صديقاتي القديمات ومدرستي."
+      },
+      {
+       "s": "f",
+       "t": "في نهاية الأسبوع سأزور صديقاتي في دبي."
       }
      ]
     },
     {
      "n": 8,
      "type": "mcq",
-     "q": "Teenagers talk about money. Choose the correct answer.",
+     "q": "A talk about a village school. Choose the correct answer.",
      "items": [
       {
-       "prompt": "What does Rashid do with his pocket money?",
+       "prompt": "The village is in the …",
        "options": [
-        "Saves it",
-        "Buys games",
-        "Gives it away",
-        "Loses it"
+        "northern mountains.",
+        "western desert.",
+        "south, by the sea.",
+        "centre of the country."
+       ],
+       "c": 0,
+       "h": "Part (a)"
+      },
+      {
+       "prompt": "The school has … students.",
+       "options": [
+        "thirty",
+        "thirteen",
+        "three hundred",
+        "forty"
        ],
        "c": 0
       },
       {
-       "prompt": "What does Aisha want to buy?",
+       "prompt": "Most students go to school …",
        "options": [
-        "A laptop",
-        "A bike",
-        "A phone",
-        "A dress"
+        "on foot.",
+        "by bus.",
+        "by car.",
+        "by bike."
        ],
        "c": 0
       },
       {
-       "prompt": "How does Fahad earn extra money?",
+       "prompt": "The teacher is proud because his students …",
        "options": [
-        "Washing cars",
-        "Selling books",
-        "Tutoring",
-        "Cooking"
+        "win competitions.",
+        "never miss a day.",
+        "speak three languages.",
+        "help on the farms."
        ],
-       "c": 0
-      }
-     ],
-     "audio": [
-      {
-       "s": "m",
-       "t": "أنا راشد. أوفّر مصروفي كل أسبوع في حصّالتي."
+       "c": 0,
+       "h": "Part (b)"
       },
       {
-       "s": "f",
-       "t": "أنا عائشة. أوفّر لأشتري حاسوبًا محمولًا."
-      },
-      {
-       "s": "m",
-       "t": "وأنا فهد. أكسب مالًا إضافيًّا بغسل سيارات الجيران."
-      },
-      {
-       "s": "f",
-       "t": "وأنا نور، أحبّ الادّخار."
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "type": "mcq",
-     "q": "A tour guide in the old town. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "What is the old market famous for?",
+       "prompt": "The biggest problem is that there is no …",
        "options": [
-        "Spices and gold",
-        "Cars",
-        "Fruit",
-        "Clothes"
+        "internet.",
+        "electricity.",
+        "playground.",
+        "bus."
        ],
        "c": 0
       },
       {
-       "prompt": "How old is the fort?",
+       "prompt": "The teacher would like to have …",
        "options": [
-        "About 200 years",
-        "About 20 years",
-        "About 2,000 years",
-        "Brand new"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What time does the museum close?",
-       "options": [
-        "Six o'clock",
-        "Four o'clock",
-        "Ten o'clock",
-        "Noon"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What should visitors wear?",
-       "options": [
-        "Comfortable shoes",
-        "A coat",
-        "Sandals only",
-        "A hat only"
+        "a library and computers.",
+        "more teachers.",
+        "a sports hall.",
+        "a new building."
        ],
        "c": 0
       }
      ],
-     "audio": [
-      {
-       "s": "m",
-       "t": "أهلًا بكم في البلدة القديمة. السوق القديم مشهور بالتوابل والذهب."
-      },
-      {
-       "s": "m",
-       "t": "وهذا الحصن عمره نحو مئتي سنة."
-      },
-      {
-       "s": "m",
-       "t": "ويُغلق المتحف في السادسة مساءً."
-      },
-      {
-       "s": "m",
-       "t": "أنصحكم بلبس أحذية مريحة لأنّ المشي طويل."
-      },
-      {
-       "s": "m",
-       "t": "شكرًا لكم."
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "type": "short",
-     "q": "A talk about a village school. (a) Where is the village? (b) How many students are there? (c) How do students get to school? (d) Why is the teacher proud? (e) What is the school's biggest problem? (f) What would the teacher like to have?",
-     "max": 6,
-     "pts": [
-      [
-       "mountain",
-       "mountains",
-       "north"
-      ],
-      [
-       "thirty",
-       "30"
-      ],
-      [
-       "walk",
-       "on foot",
-       "walking"
-      ],
-      [
-       "win",
-       "competition",
-       "competitions"
-      ],
-      [
-       "internet"
-      ],
-      [
-       "library",
-       "computers",
-       "computer"
-      ]
-     ],
-     "model": "(a) In the mountains (b) Thirty (c) They walk (d) Students win competitions / work hard (e) No internet (f) A library / computers.",
+     "au": "GC-M2-P1H-q10",
      "audio": [
       {
        "s": "m",
@@ -661,17 +575,28 @@
      ]
     },
     {
-     "n": 11,
+     "n": 9,
      "type": "short",
-     "q": "Debate on school uniform. (a) What does Sara think? Give TWO reasons. (b) What does Hassan think? Give TWO reasons. (c) What is the final decision of the teacher?",
-     "max": 6,
+     "q": "A library and a debate. Answer in English. Part (a): (i) When was the library built? (ii) How many books does it have? (iii) What can children do there on Saturdays? Mention TWO details. Part (b): (i) Why does the girl like school uniform? Mention TWO reasons. (ii) Why is the boy against it? Mention TWO reasons. (iii) What will the students do about it, and when? Mention TWO details.",
+     "max": 10,
      "pts": [
       [
-       "agrees",
-       "in favour",
-       "likes",
-       "positive",
-       "good"
+       "2015"
+      ],
+      [
+       "fifty thousand",
+       "50,000",
+       "50000",
+       "50 000"
+      ],
+      [
+       "stor"
+      ],
+      [
+       "workshop",
+       "draw",
+       "art",
+       "paint"
       ],
       [
        "equal",
@@ -693,10 +618,26 @@
       [
        "vote",
        "voting"
+      ],
+      [
+       "next week"
       ]
      ],
-     "model": "(a) She likes it: everyone is equal and it saves time in the morning. (b) He is against it: students want to choose their own clothes and it is hot. (c) They will vote next week.",
+     "model": "(a)(i) 2015 (ii) Fifty thousand (iii) Listen to stories and join drawing workshops. (b)(i) It makes students equal and saves time in the morning (ii) He wants to choose his clothes / show his personality, and it is hot in summer (iii) They will vote, next week",
+     "au": "GC-M2-H9x",
      "audio": [
+      {
+       "s": "f",
+       "t": "بُنيت المكتبة العامة في المدينة عام ألفين وخمسة عشر."
+      },
+      {
+       "s": "f",
+       "t": "وفيها خمسون ألف كتاب بلغات مختلفة."
+      },
+      {
+       "s": "f",
+       "t": "وفي أيام السبت يستمع الأطفال إلى القصص ويشاركون في ورش للرسم."
+      },
       {
        "s": "f",
        "t": "أنا مع الزيّ المدرسي لأنه يجعل الطلاب متساوين، ويوفّر الوقت في الصباح."
@@ -710,6 +651,61 @@
        "t": "وسنصوّت على الموضوع الأسبوع القادم."
       }
      ]
+    },
+    {
+     "n": 10,
+     "type": "pick",
+     "max": 2,
+     "q": "Teenagers talk about money. What do Rashid and Aisha say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "Rashid saves his pocket money every week.",
+      "Aisha is saving for a laptop.",
+      "Rashid spends his money on games.",
+      "Aisha wants to buy a bike.",
+      "Rashid gets no pocket money."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "au": "GC-M2-P1H-q8",
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا راشد. أوفّر مصروفي كل أسبوع في حصّالتي."
+      },
+      {
+       "s": "f",
+       "t": "أنا عائشة. أوفّر لأشتري حاسوبًا محمولًا."
+      },
+      {
+       "s": "m",
+       "t": "وأنا فهد. أكسب مالًا إضافيًّا بغسل سيارات الجيران."
+      },
+      {
+       "s": "f",
+       "t": "وأنا نور، أحبّ الادّخار."
+      }
+     ],
+     "num": "10(i)"
+    },
+    {
+     "n": 11,
+     "type": "pick",
+     "max": 2,
+     "q": "The same recording. What do Fahad and Noor say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "Fahad washes his neighbours' cars.",
+      "Noor likes to save money.",
+      "Fahad sells his old books.",
+      "Noor works in a shop.",
+      "Fahad helps his father at work."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "num": "10(ii)"
     }
    ]
   }

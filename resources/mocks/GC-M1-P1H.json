@@ -1,729 +1,701 @@
 {
-  "id": "GC-M1-P1H",
-  "qual": "1AA0",
-  "title": "Mock 1 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
-  "minutes": 45,
-  "note": "امتحان استماع تجريبي من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). يُقرأ كل مقطع بصوت عربي آلي مرتين كحدّ أقصى. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة)، كما في ورقة Pearson. سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
-  "sections": [
+ "id": "GC-M1-P1H",
+ "qual": "1AA0",
+ "title": "Mock 1 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
+ "minutes": 45,
+ "note": "امتحان استماع تجريبي (1) من تأليف حراء، على بنية ورقة Pearson 1AA0/1H في مايو 2024 و2025: 10 سؤالًا، 50 درجة. تسمع كل مقطع مرتين. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
+ "sections": [
+  {
+   "title": "القسم أ (الأسئلة بالعربية)",
+   "intro": "استمع إلى كل تسجيل مرتين، ثم أكمل الجمل.",
+   "qs": [
     {
-      "title": "القسم أ (الأسئلة بالعربية)",
-      "intro": "استمع إلى كل تسجيل مرتين، ثم أكمل الجمل.",
-      "qs": [
-        {
-          "n": 1,
-          "type": "mcq",
-          "gap": true,
-          "q": "برنامج إذاعي عن القراءة. أكمل كل جملة بكلمة من الصندوق.",
-          "ex": "يتحدّث البرنامج عن القراءة.",
-          "audio": [
-            {
-              "s": "f",
-              "t": "تراجعت القراءة عند الشباب بسبب الهواتف الذكية."
-            },
-            {
-              "s": "f",
-              "t": "ويقترح الخبراء إنشاء نوادٍ للقراءة في المدارس،"
-            },
-            {
-              "s": "f",
-              "t": "تجمع الطلاب أسبوعيًّا لمناقشة الكتب."
-            },
-            {
-              "s": "f",
-              "t": "وتشير دراسة إلى أنّ ثلاثين في المئة فقط يقرؤون يوميًّا."
-            },
-            {
-              "s": "f",
-              "t": "وأنا أرى أنّ الأسرة يجب أن تكون القدوة."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "يقرأ الشباب أقلّ من قبل بسبب ____.",
-              "options": [
-                "مكتبات",
-                "الأفلام",
-                "أقلّية",
-                "الأسرة",
-                "الهواتف",
-                "المدرسة",
-                "نوادٍ",
-                "الألعاب",
-                "أغلبية",
-                "الكتب"
-              ],
-              "c": 4
-            },
-            {
-              "prompt": "يقترح الخبراء إنشاء ____ للقراءة.",
-              "options": [
-                "مكتبات",
-                "الأفلام",
-                "أقلّية",
-                "الأسرة",
-                "الهواتف",
-                "المدرسة",
-                "نوادٍ",
-                "الألعاب",
-                "أغلبية",
-                "الكتب"
-              ],
-              "c": 6
-            },
-            {
-              "prompt": "يلتقي الطلاب كل أسبوع ليتحدّثوا عن ____.",
-              "options": [
-                "مكتبات",
-                "الأفلام",
-                "أقلّية",
-                "الأسرة",
-                "الهواتف",
-                "المدرسة",
-                "نوادٍ",
-                "الألعاب",
-                "أغلبية",
-                "الكتب"
-              ],
-              "c": 9
-            },
-            {
-              "prompt": "الذين يقرؤون كل يوم هم ____ من الشباب.",
-              "options": [
-                "مكتبات",
-                "الأفلام",
-                "أقلّية",
-                "الأسرة",
-                "الهواتف",
-                "المدرسة",
-                "نوادٍ",
-                "الألعاب",
-                "أغلبية",
-                "الكتب"
-              ],
-              "c": 2
-            },
-            {
-              "prompt": "ترى المذيعة أنّ القدوة في القراءة هي ____.",
-              "options": [
-                "مكتبات",
-                "الأفلام",
-                "أقلّية",
-                "الأسرة",
-                "الهواتف",
-                "المدرسة",
-                "نوادٍ",
-                "الألعاب",
-                "أغلبية",
-                "الكتب"
-              ],
-              "c": 3
-            }
-          ]
-        },
-        {
-          "n": 2,
-          "type": "mcq",
-          "gap": true,
-          "q": "مقابلة مع مخترعة إماراتية شابّة. أكمل كل جملة بكلمة من الصندوق.",
-          "audio": [
-            {
-              "s": "f",
-              "t": "اخترعتُ جهازًا يوفّر الماء في ريّ الحدائق."
-            },
-            {
-              "s": "f",
-              "t": "جاءتني الفكرة من مزرعة جدّي في العين."
-            },
-            {
-              "s": "f",
-              "t": "يوفّر الجهاز نحو أربعين في المئة من الماء."
-            },
-            {
-              "s": "f",
-              "t": "نصيحتي للشباب: لا تستسلموا بعد أوّل فشل."
-            },
-            {
-              "s": "f",
-              "t": "ومشروعي القادم جهاز مثله للمنازل."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "يساعد الجهاز على توفير ____.",
-              "options": [
-                "الماء",
-                "المزرعة",
-                "البيوت",
-                "الفشل"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "بدأت الفكرة في ____.",
-              "options": [
-                "الماء",
-                "المزرعة",
-                "البيوت",
-                "الفشل"
-              ],
-              "c": 1
-            },
-            {
-              "prompt": "يقلّ استعمال ____ بنسبة 40% تقريبًا.",
-              "options": [
-                "الماء",
-                "المزرعة",
-                "البيوت",
-                "الفشل"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "تطلب من الشباب أن يستمرّوا بعد ____.",
-              "options": [
-                "الماء",
-                "المزرعة",
-                "البيوت",
-                "الفشل"
-              ],
-              "c": 3
-            },
-            {
-              "prompt": "الجهاز القادم سيُستعمل في ____.",
-              "options": [
-                "الماء",
-                "المزرعة",
-                "البيوت",
-                "الفشل"
-              ],
-              "c": 2
-            }
-          ]
-        }
-      ]
+     "n": 1,
+     "type": "mcq",
+     "gap": true,
+     "q": "برنامج إذاعي عن القراءة. أكمل كل جملة بكلمة من الصندوق.",
+     "ex": "يتحدّث البرنامج عن القراءة.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "تراجعت القراءة عند الشباب بسبب الهواتف الذكية."
+      },
+      {
+       "s": "f",
+       "t": "ويقترح الخبراء إنشاء نوادٍ للقراءة في المدارس،"
+      },
+      {
+       "s": "f",
+       "t": "تجمع الطلاب أسبوعيًّا لمناقشة الكتب."
+      },
+      {
+       "s": "f",
+       "t": "وتشير دراسة إلى أنّ ثلاثين في المئة فقط يقرؤون يوميًّا."
+      },
+      {
+       "s": "f",
+       "t": "وأنا أرى أنّ الأسرة يجب أن تكون القدوة."
+      }
+     ],
+     "items": [
+      {
+       "prompt": "يقرأ الشباب أقلّ من قبل بسبب ____.",
+       "options": [
+        "مكتبات",
+        "الأفلام",
+        "أقلّية",
+        "الأسرة",
+        "الهواتف",
+        "المدرسة",
+        "نوادٍ",
+        "الألعاب",
+        "أغلبية",
+        "الكتب"
+       ],
+       "c": 4
+      },
+      {
+       "prompt": "يقترح الخبراء إنشاء ____ للقراءة.",
+       "options": [
+        "مكتبات",
+        "الأفلام",
+        "أقلّية",
+        "الأسرة",
+        "الهواتف",
+        "المدرسة",
+        "نوادٍ",
+        "الألعاب",
+        "أغلبية",
+        "الكتب"
+       ],
+       "c": 6
+      },
+      {
+       "prompt": "يلتقي الطلاب كل أسبوع ليتحدّثوا عن ____.",
+       "options": [
+        "مكتبات",
+        "الأفلام",
+        "أقلّية",
+        "الأسرة",
+        "الهواتف",
+        "المدرسة",
+        "نوادٍ",
+        "الألعاب",
+        "أغلبية",
+        "الكتب"
+       ],
+       "c": 9
+      },
+      {
+       "prompt": "الذين يقرؤون كل يوم هم ____ من الشباب.",
+       "options": [
+        "مكتبات",
+        "الأفلام",
+        "أقلّية",
+        "الأسرة",
+        "الهواتف",
+        "المدرسة",
+        "نوادٍ",
+        "الألعاب",
+        "أغلبية",
+        "الكتب"
+       ],
+       "c": 2
+      },
+      {
+       "prompt": "ترى المذيعة أنّ القدوة في القراءة هي ____.",
+       "options": [
+        "مكتبات",
+        "الأفلام",
+        "أقلّية",
+        "الأسرة",
+        "الهواتف",
+        "المدرسة",
+        "نوادٍ",
+        "الألعاب",
+        "أغلبية",
+        "الكتب"
+       ],
+       "c": 3
+      }
+     ],
+     "au": "GC-M1-P1H-q1"
     },
     {
-      "title": "Section B (questions in English)",
-      "intro": "Listen to each recording twice, then answer in English.",
-      "qs": [
-        {
-          "n": 3,
-          "type": "short",
-          "q": "Two friends discuss social media. (a) Give ONE advantage Rami mentions. (b) What is Rami's problem? (c) What did Lina do before her exams? (d) How does she feel now? (e) Does Lina have a positive or negative view?",
-          "audio": [
-            {
-              "s": "m",
-              "t": "رامي: وسائل التواصل تساعدني على البقاء على اتصال بأبناء عمّي في الخارج."
-            },
-            {
-              "s": "m",
-              "t": "لكنّني أقضي ساعات طويلة عليها، وهذا يؤثّر في نومي."
-            },
-            {
-              "s": "f",
-              "t": "لينا: أنا حذفتُ التطبيقات قبل الامتحانات."
-            },
-            {
-              "s": "f",
-              "t": "والآن أشعر بهدوء أكبر، وأركّز أكثر في دراستي."
-            }
-          ],
-          "max": 5,
-          "pts": [
-            [
-              "cousins",
-              "relatives",
-              "in touch",
-              "contact"
-            ],
-            [
-              "hours",
-              "time",
-              "sleep"
-            ],
-            [
-              "deleted",
-              "removed",
-              "apps"
-            ],
-            [
-              "calm",
-              "calmer",
-              "relaxed",
-              "focus"
-            ],
-            [
-              "negative",
-              "both"
-            ]
-          ],
-          "model": "(a) Keeps in touch with cousins abroad (b) Spends too long, affects his sleep (c) Deleted the apps (d) Calmer and more focused (e) Mostly negative"
-        },
-        {
-          "n": 4,
-          "type": "mcq",
-          "q": "News report about a new park. Choose the correct answer.",
-          "audio": [
-            {
-              "s": "f",
-              "t": "تفتتح بلدية أبوظبي حديقة جديدة في الشهر القادم."
-            },
-            {
-              "s": "f",
-              "t": "تعمل أضواء الحديقة بالطاقة الشمسية، وفيها مسارات للدرّاجات."
-            },
-            {
-              "s": "f",
-              "t": "لكنّ بعض السكان يرون أنّ الحديقة بعيدة عن وسط المدينة."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "When will the park open?",
-              "options": [
-                "Next month",
-                "Next week",
-                "Next year",
-                "Today"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "How are the lights powered?",
-              "options": [
-                "Solar energy",
-                "Electricity from oil",
-                "Wind",
-                "Batteries"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What can people do there?",
-              "options": [
-                "Cycle",
-                "Swim",
-                "Ski",
-                "Fish"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the criticism?",
-              "options": [
-                "It is far from the city centre",
-                "It is expensive",
-                "It is small",
-                "It is noisy"
-              ],
-              "c": 0
-            }
-          ]
-        },
-        {
-          "n": 5,
-          "type": "short",
-          "q": "Youssef talks about his future. (a) What did he want to be as a child? (b) What does he want to be now? (c) Why? (d) Where does he volunteer? (e) What has volunteering taught him?",
-          "audio": [
-            {
-              "s": "m",
-              "t": "عندما كنتُ صغيرًا كنتُ أحلم بأن أكون طيّارًا."
-            },
-            {
-              "s": "m",
-              "t": "أمّا الآن فأريد أن أصبح مهندسًا لأنني ممتاز في الرياضيات."
-            },
-            {
-              "s": "m",
-              "t": "أتطوّع في المستشفى كل يوم جمعة،"
-            },
-            {
-              "s": "m",
-              "t": "وقد علّمني التطوّع الصبر."
-            }
-          ],
-          "max": 5,
-          "pts": [
-            [
-              "pilot"
-            ],
-            [
-              "engineer"
-            ],
-            [
-              "maths",
-              "math"
-            ],
-            [
-              "hospital"
-            ],
-            [
-              "patience",
-              "patient"
-            ]
-          ],
-          "model": "(a) A pilot (b) An engineer (c) Good at maths (d) At a hospital (e) Patience"
-        },
-        {
-          "n": 6,
-          "type": "mcq",
-          "q": "A hotel complaint. Choose the correct answer.",
-          "audio": [
-            {
-              "s": "f",
-              "t": "مساء الخير، غرفتي مزعجة جدًّا بسبب الشارع."
-            },
-            {
-              "s": "f",
-              "t": "والمكيّف لا يعمل."
-            },
-            {
-              "s": "f",
-              "t": "أريد أن أغيّر الغرفة من فضلك."
-            },
-            {
-              "s": "m",
-              "t": "نعتذر يا سيدتي، سننقلك إلى غرفة هادئة، والفطور مجّاني لك غدًا."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "What is the first problem?",
-              "options": [
-                "The room is noisy",
-                "The room is small",
-                "The room is dirty",
-                "The room is cold"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What else does not work?",
-              "options": [
-                "The air conditioning",
-                "The TV",
-                "The lift",
-                "The light"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What does the guest ask for?",
-              "options": [
-                "A different room",
-                "Her money back",
-                "A taxi",
-                "A doctor"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What does the manager offer?",
-              "options": [
-                "Free breakfast",
-                "A free night",
-                "A discount on lunch",
-                "A free taxi"
-              ],
-              "c": 0
-            }
-          ]
-        },
-        {
-          "n": 7,
-          "type": "short",
-          "q": "Eid then and now. (a) Where did the family celebrate Eid in the past? (b) What do many families do now? (c) Which does the speaker prefer? (d) Why?",
-          "audio": [
-            {
-              "s": "f",
-              "t": "في الماضي كنّا نحتفل بالعيد في بيت جدّي وجدّتي."
-            },
-            {
-              "s": "f",
-              "t": "أمّا اليوم فكثير من الأسر تسافر في العطلة."
-            },
-            {
-              "s": "f",
-              "t": "أنا أفضّل الطريقة القديمة،"
-            },
-            {
-              "s": "f",
-              "t": "لأنّ العائلة كلّها كانت تجتمع في مكان واحد."
-            }
-          ],
-          "max": 4,
-          "pts": [
-            [
-              "grandparents",
-              "grandfather",
-              "grandmother"
-            ],
-            [
-              "travel"
-            ],
-            [
-              "old",
-              "past",
-              "traditional"
-            ],
-            [
-              "together",
-              "whole family",
-              "gather",
-              "one place"
-            ]
-          ],
-          "model": "(a) At the grandparents' house (b) Travel (c) The old way (d) The whole family gathered in one place"
-        },
-        {
-          "n": 8,
-          "type": "mcq",
-          "q": "A school environment campaign. Choose the correct answer.",
-          "audio": [
-            {
-              "s": "m",
-              "t": "وضعنا صناديق لإعادة التدوير في كل صف."
-            },
-            {
-              "s": "m",
-              "t": "فانخفض استخدام البلاستيك في المدرسة إلى النصف."
-            },
-            {
-              "s": "m",
-              "t": "وخطّتنا القادمة تركيب ألواح شمسية على السطح."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "What did they put in each classroom?",
-              "options": [
-                "Recycling bins",
-                "Plants",
-                "Computers",
-                "Posters"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What was the result?",
-              "options": [
-                "Plastic use fell by half",
-                "Paper use doubled",
-                "Nothing changed",
-                "Plastic use rose"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the next plan?",
-              "options": [
-                "Solar panels on the roof",
-                "A new garden",
-                "A bike shed",
-                "A water fountain"
-              ],
-              "c": 0
-            }
-          ]
-        },
-        {
-          "n": 9,
-          "type": "mcq",
-          "q": "A discussion about school uniform. Choose the correct answer.",
-          "audio": [
-            {
-              "s": "m",
-              "t": "الزيّ المدرسي يحقّق المساواة بين الطلاب."
-            },
-            {
-              "s": "m",
-              "t": "ويوفّر الوقت في الصباح."
-            },
-            {
-              "s": "f",
-              "t": "لكنّه يمنع الطلاب من التعبير عن شخصياتهم."
-            },
-            {
-              "s": "f",
-              "t": "أقترح يومًا حرًّا في الأسبوع بلا زيّ."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "What is the first advantage of uniform?",
-              "options": [
-                "Equality between students",
-                "It looks smart",
-                "It is cheap",
-                "It is warm"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the second advantage?",
-              "options": [
-                "It saves time",
-                "It saves money",
-                "It is comfortable",
-                "It is clean"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the disadvantage, according to the female speaker?",
-              "options": [
-                "It stops students expressing their personality",
-                "It is expensive",
-                "It is hot",
-                "It is ugly"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What does she suggest?",
-              "options": [
-                "A free day each week without uniform",
-                "Getting rid of uniform",
-                "A new uniform",
-                "Different colours"
-              ],
-              "c": 0
-            }
-          ]
-        },
-        {
-          "n": 10,
-          "type": "mcq",
-          "q": "A report about tourism. Choose the correct answer.",
-          "audio": [
-            {
-              "s": "m",
-              "t": "يزداد عدد السيّاح في الإمارات كل عام."
-            },
-            {
-              "s": "m",
-              "t": "وتوفّر السياحة آلاف الوظائف للشباب."
-            },
-            {
-              "s": "m",
-              "t": "لكنّها تسبّب الازدحام في بعض المناطق،"
-            },
-            {
-              "s": "m",
-              "t": "وترفع الأسعار أحيانًا على السكان."
-            },
-            {
-              "s": "m",
-              "t": "ولذلك تعمل الحكومة على تنظيم المواقع السياحية."
-            }
-          ],
-          "items": [
-            {
-              "prompt": "How is the number of tourists changing?",
-              "options": [
-                "It is increasing",
-                "It is decreasing",
-                "It is stable",
-                "It changes every month"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is one benefit of tourism?",
-              "options": [
-                "Jobs",
-                "Peace and quiet",
-                "Lower prices",
-                "Less traffic"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the first problem?",
-              "options": [
-                "Crowding",
-                "Pollution",
-                "Noise",
-                "Cold weather"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the second problem?",
-              "options": [
-                "Higher prices",
-                "Too few hotels",
-                "The heat",
-                "Unemployment"
-              ],
-              "c": 0
-            },
-            {
-              "prompt": "What is the government doing?",
-              "options": [
-                "Organising tourist sites",
-                "Stopping tourists",
-                "Building an airport",
-                "Lowering prices"
-              ],
-              "c": 0
-            }
-          ]
-        },
-        {
-          "n": 11,
-          "type": "short",
-          "q": "The future of work. (a) What will change many jobs? (b) and (c) Give TWO skills young people need. (d) What does the speaker advise? (e) Why? (f) Is he optimistic?",
-          "audio": [
-            {
-              "s": "m",
-              "t": "سيغيّر الذكاء الاصطناعي كثيرًا من الوظائف."
-            },
-            {
-              "s": "m",
-              "t": "لذلك يحتاج الشباب إلى مهارات مثل الإبداع والتواصل."
-            },
-            {
-              "s": "m",
-              "t": "وأنصحهم بتعلّم اللغات،"
-            },
-            {
-              "s": "m",
-              "t": "لأنّ الشركات تبحث عن موظّفين يتحدّثون أكثر من لغة."
-            },
-            {
-              "s": "m",
-              "t": "أنا متفائل بالمستقبل إذا استعددنا له جيدًا."
-            }
-          ],
-          "max": 6,
-          "pts": [
-            [
-              "artificial intelligence",
-              "ai"
-            ],
-            [
-              "creativ"
-            ],
-            [
-              "communicat"
-            ],
-            [
-              "language"
-            ],
-            [
-              "compan",
-              "more than one language",
-              "employers"
-            ],
-            [
-              "yes",
-              "optimistic"
-            ]
-          ],
-          "model": "(a) Artificial intelligence (b)(c) Creativity and communication (d) Learn languages (e) Companies look for employees who speak more than one language (f) Yes, if we prepare well."
-        }
-      ]
+     "n": 2,
+     "type": "mcq",
+     "gap": true,
+     "q": "مقابلة مع مخترعة إماراتية شابّة. أكمل كل جملة بكلمة من الصندوق.",
+     "audio": [
+      {
+       "s": "f",
+       "t": "اخترعتُ جهازًا يوفّر الماء في ريّ الحدائق."
+      },
+      {
+       "s": "f",
+       "t": "جاءتني الفكرة من مزرعة جدّي في العين."
+      },
+      {
+       "s": "f",
+       "t": "يوفّر الجهاز نحو أربعين في المئة من الماء."
+      },
+      {
+       "s": "f",
+       "t": "نصيحتي للشباب: لا تستسلموا بعد أوّل فشل."
+      },
+      {
+       "s": "f",
+       "t": "ومشروعي القادم جهاز مثله للمنازل."
+      }
+     ],
+     "items": [
+      {
+       "prompt": "يساعد الجهاز على توفير ____.",
+       "options": [
+        "الماء",
+        "المزرعة",
+        "البيوت",
+        "الفشل"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "بدأت الفكرة في ____.",
+       "options": [
+        "الماء",
+        "المزرعة",
+        "البيوت",
+        "الفشل"
+       ],
+       "c": 1
+      },
+      {
+       "prompt": "يقلّ استعمال ____ بنسبة 40% تقريبًا.",
+       "options": [
+        "الماء",
+        "المزرعة",
+        "البيوت",
+        "الفشل"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "تطلب من الشباب أن يستمرّوا بعد ____.",
+       "options": [
+        "الماء",
+        "المزرعة",
+        "البيوت",
+        "الفشل"
+       ],
+       "c": 3
+      },
+      {
+       "prompt": "الجهاز القادم سيُستعمل في ____.",
+       "options": [
+        "الماء",
+        "المزرعة",
+        "البيوت",
+        "الفشل"
+       ],
+       "c": 2
+      }
+     ],
+     "au": "GC-M1-P1H-q2"
     }
-  ]
+   ]
+  },
+  {
+   "title": "Section B (questions in English)",
+   "intro": "Listen to each recording twice, then answer in English.",
+   "qs": [
+    {
+     "n": 3,
+     "type": "mcq",
+     "q": "A hotel complaint. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "The guest is unhappy because her room is …",
+       "options": [
+        "noisy.",
+        "small.",
+        "dirty.",
+        "cold."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "In the room, there is also a problem with the …",
+       "options": [
+        "air conditioning.",
+        "television.",
+        "shower.",
+        "light."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "The guest asks the manager for …",
+       "options": [
+        "a different room.",
+        "her money back.",
+        "a taxi.",
+        "a later checkout."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Tomorrow the hotel will give her a free …",
+       "options": [
+        "breakfast.",
+        "night.",
+        "lunch.",
+        "city tour."
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M1-P1H-q6",
+     "audio": [
+      {
+       "s": "f",
+       "t": "مساء الخير، غرفتي مزعجة جدًّا بسبب الشارع."
+      },
+      {
+       "s": "f",
+       "t": "والمكيّف لا يعمل."
+      },
+      {
+       "s": "f",
+       "t": "أريد أن أغيّر الغرفة من فضلك."
+      },
+      {
+       "s": "m",
+       "t": "نعتذر يا سيدتي، سننقلك إلى غرفة هادئة، والفطور مجّاني لك غدًا."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "type": "pick",
+     "max": 3,
+     "q": "A news report about a new park. Put a cross next to each one of the THREE correct statements. ",
+     "ex": "The park is in Abu Dhabi.",
+     "opts": [
+      "The lights use solar energy.",
+      "There are paths for cyclists.",
+      "Some residents think it is too far from the city centre.",
+      "It has a large swimming pool.",
+      "It will open next year.",
+      "Entry will be expensive.",
+      "Residents think it is too noisy."
+     ],
+     "c": [
+      0,
+      1,
+      2
+     ],
+     "au": "GC-M1-P1H-q4",
+     "audio": [
+      {
+       "s": "f",
+       "t": "تفتتح بلدية أبوظبي حديقة جديدة في الشهر القادم."
+      },
+      {
+       "s": "f",
+       "t": "تعمل أضواء الحديقة بالطاقة الشمسية، وفيها مسارات للدرّاجات."
+      },
+      {
+       "s": "f",
+       "t": "لكنّ بعض السكان يرون أنّ الحديقة بعيدة عن وسط المدينة."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "mcq",
+     "q": "A school environment campaign. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "In every classroom the students put …",
+       "options": [
+        "recycling bins.",
+        "plants.",
+        "posters.",
+        "water bottles."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "As a result, the school now uses …",
+       "options": [
+        "half as much plastic.",
+        "twice as much paper.",
+        "no plastic at all.",
+        "more electricity."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Next, the school will put … on the roof.",
+       "options": [
+        "solar panels",
+        "a garden",
+        "bird boxes",
+        "lights"
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M1-P1H-q8",
+     "audio": [
+      {
+       "s": "m",
+       "t": "وضعنا صناديق لإعادة التدوير في كل صف."
+      },
+      {
+       "s": "m",
+       "t": "فانخفض استخدام البلاستيك في المدرسة إلى النصف."
+      },
+      {
+       "s": "m",
+       "t": "وخطّتنا القادمة تركيب ألواح شمسية على السطح."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "type": "short",
+     "q": "Youssef talks about his future. Answer in English. (a) What did he want to be as a child? (b) What does he want to be now? (c) Why? (d) Where does he volunteer? (e) What has volunteering taught him?",
+     "max": 5,
+     "pts": [
+      [
+       "pilot"
+      ],
+      [
+       "engineer"
+      ],
+      [
+       "math"
+      ],
+      [
+       "hospital"
+      ],
+      [
+       "patien"
+      ]
+     ],
+     "model": "(a) A pilot (b) An engineer (c) He is very good at maths (d) At a hospital (e) Patience",
+     "au": "GC-M1-P1H-q5",
+     "audio": [
+      {
+       "s": "m",
+       "t": "عندما كنتُ صغيرًا كنتُ أحلم بأن أكون طيّارًا."
+      },
+      {
+       "s": "m",
+       "t": "أمّا الآن فأريد أن أصبح مهندسًا لأنني ممتاز في الرياضيات."
+      },
+      {
+       "s": "m",
+       "t": "أتطوّع في المستشفى كل يوم جمعة،"
+      },
+      {
+       "s": "m",
+       "t": "وقد علّمني التطوّع الصبر."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "q": "Rami and Lina discuss social media. Answer in English. (a) Give ONE advantage Rami mentions. (b) What is the effect of the long hours on Rami? (c) What did Lina do before her exams? (d) Mention TWO ways her life is better now.",
+     "max": 5,
+     "pts": [
+      [
+       "cousin",
+       "relative",
+       "in touch",
+       "contact"
+      ],
+      [
+       "sleep"
+      ],
+      [
+       "delet",
+       "remov"
+      ],
+      [
+       "calm",
+       "relax"
+      ],
+      [
+       "focus",
+       "concentrat"
+      ]
+     ],
+     "model": "(a) He keeps in touch with his cousins abroad (b) It affects his sleep (c) She deleted the apps (d) She is calmer and concentrates better",
+     "au": "GC-M1-P1H-q3",
+     "audio": [
+      {
+       "s": "m",
+       "t": "رامي: وسائل التواصل تساعدني على البقاء على اتصال بأبناء عمّي في الخارج."
+      },
+      {
+       "s": "m",
+       "t": "لكنّني أقضي ساعات طويلة عليها، وهذا يؤثّر في نومي."
+      },
+      {
+       "s": "f",
+       "t": "لينا: أنا حذفتُ التطبيقات قبل الامتحانات."
+      },
+      {
+       "s": "f",
+       "t": "والآن أشعر بهدوء أكبر، وأركّز أكثر في دراستي."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "type": "mcq",
+     "q": "A talk about the future of work. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Many jobs will be changed by …",
+       "options": [
+        "artificial intelligence.",
+        "new laws.",
+        "older workers.",
+        "higher salaries."
+       ],
+       "c": 0,
+       "h": "Part (a)"
+      },
+      {
+       "prompt": "Young people need to be creative and good at …",
+       "options": [
+        "communicating.",
+        "driving.",
+        "mathematics.",
+        "selling."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "The speaker advises young people to learn …",
+       "options": [
+        "languages.",
+        "cooking.",
+        "history.",
+        "first aid."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Companies are looking for staff who …",
+       "options": [
+        "speak more than one language.",
+        "have worked abroad.",
+        "can start early.",
+        "live near the office."
+       ],
+       "c": 0,
+       "h": "Part (b)"
+      },
+      {
+       "prompt": "The speaker feels … about the future.",
+       "options": [
+        "optimistic",
+        "worried",
+        "bored",
+        "angry"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "He says the future will be good if we …",
+       "options": [
+        "prepare for it well.",
+        "work longer hours.",
+        "change jobs often.",
+        "avoid technology."
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M1-P1H-q11",
+     "audio": [
+      {
+       "s": "m",
+       "t": "سيغيّر الذكاء الاصطناعي كثيرًا من الوظائف."
+      },
+      {
+       "s": "m",
+       "t": "لذلك يحتاج الشباب إلى مهارات مثل الإبداع والتواصل."
+      },
+      {
+       "s": "m",
+       "t": "وأنصحهم بتعلّم اللغات،"
+      },
+      {
+       "s": "m",
+       "t": "لأنّ الشركات تبحث عن موظّفين يتحدّثون أكثر من لغة."
+      },
+      {
+       "s": "m",
+       "t": "أنا متفائل بالمستقبل إذا استعددنا له جيدًا."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "type": "short",
+     "q": "Eid and tourism. Answer in English. Part (a): (i) Where did the family use to celebrate Eid? (ii) What do many families do now? (iii) Which way does the speaker prefer? (iv) Why? Part (b): (i) What happens to the number of tourists every year? (ii) What does tourism provide, and for whom? Mention TWO details. (iii) Mention TWO problems it causes. (iv) What is the government doing?",
+     "max": 10,
+     "pts": [
+      [
+       "grand"
+      ],
+      [
+       "travel"
+      ],
+      [
+       "old",
+       "past",
+       "traditional"
+      ],
+      [
+       "together",
+       "whole family",
+       "gather",
+       "one place"
+      ],
+      [
+       "increas",
+       "rise",
+       "rises",
+       "more",
+       "grow"
+      ],
+      [
+       "job",
+       "work"
+      ],
+      [
+       "young",
+       "youth"
+      ],
+      [
+       "crowd",
+       "busy",
+       "congestion"
+      ],
+      [
+       "price",
+       "expensive"
+      ],
+      [
+       "organi",
+       "manag",
+       "regulat"
+      ]
+     ],
+     "model": "(a)(i) At the grandparents’ house (ii) Travel (iii) The old way (iv) The whole family gathered in one place. (b)(i) It increases (ii) Jobs, for young people (iii) Crowding and higher prices (iv) Organising the tourist sites",
+     "au": "GC-M1-H9x",
+     "audio": [
+      {
+       "s": "f",
+       "t": "في الماضي كنّا نحتفل بالعيد في بيت جدّي وجدّتي."
+      },
+      {
+       "s": "f",
+       "t": "أمّا اليوم فكثير من الأسر تسافر في العطلة."
+      },
+      {
+       "s": "f",
+       "t": "أنا أفضّل الطريقة القديمة،"
+      },
+      {
+       "s": "f",
+       "t": "لأنّ العائلة كلّها كانت تجتمع في مكان واحد."
+      },
+      {
+       "s": "m",
+       "t": "يزداد عدد السيّاح في الإمارات كل عام."
+      },
+      {
+       "s": "m",
+       "t": "وتوفّر السياحة آلاف الوظائف للشباب."
+      },
+      {
+       "s": "m",
+       "t": "لكنّها تسبّب الازدحام في بعض المناطق،"
+      },
+      {
+       "s": "m",
+       "t": "وترفع الأسعار أحيانًا على السكان."
+      },
+      {
+       "s": "m",
+       "t": "ولذلك تعمل الحكومة على تنظيم المواقع السياحية."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "type": "pick",
+     "max": 2,
+     "q": "A discussion about school uniform. What does the boy say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "Uniform makes students equal.",
+      "Uniform saves time in the morning.",
+      "Uniform is cheap to buy.",
+      "Uniform is comfortable.",
+      "Students choose the colours."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "au": "GC-M1-P1H-q9",
+     "audio": [
+      {
+       "s": "m",
+       "t": "الزيّ المدرسي يحقّق المساواة بين الطلاب."
+      },
+      {
+       "s": "m",
+       "t": "ويوفّر الوقت في الصباح."
+      },
+      {
+       "s": "f",
+       "t": "لكنّه يمنع الطلاب من التعبير عن شخصياتهم."
+      },
+      {
+       "s": "f",
+       "t": "أقترح يومًا حرًّا في الأسبوع بلا زيّ."
+      }
+     ],
+     "num": "10(i)"
+    },
+    {
+     "n": 11,
+     "type": "pick",
+     "max": 2,
+     "q": "The same discussion. What does the girl say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "Uniform stops students showing their personality.",
+      "One day a week should be without uniform.",
+      "Uniform is too hot in summer.",
+      "Uniform should be banned.",
+      "The school should buy a new uniform."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "num": "10(ii)"
+    }
+   ]
+  }
+ ]
 }

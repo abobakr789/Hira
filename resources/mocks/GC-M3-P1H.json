@@ -3,7 +3,7 @@
  "qual": "1AA0",
  "title": "Mock 3 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
  "minutes": 45,
- "note": "امتحان استماع تجريبي (3) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
+ "note": "امتحان استماع تجريبي (3) من تأليف حراء، على بنية ورقة Pearson 1AA0/1H في مايو 2024 و2025: 10 سؤالًا، 50 درجة. تسمع كل مقطع مرتين. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
  "sections": [
   {
    "title": "القسم أ (الأسئلة بالعربية)",
@@ -118,7 +118,8 @@
        ],
        "c": 8
       }
-     ]
+     ],
+     "au": "GC-M3-P1H-q1"
     },
     {
      "n": 2,
@@ -198,7 +199,8 @@
        ],
        "c": 3
       }
-     ]
+     ],
+     "au": "GC-M3-P1H-q2"
     }
    ]
   },
@@ -208,37 +210,234 @@
    "qs": [
     {
      "n": 3,
+     "type": "mcq",
+     "q": "A guide at a desert camp. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Dinner is at …",
+       "options": [
+        "eight o'clock.",
+        "six o'clock.",
+        "ten o'clock.",
+        "seven o'clock."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Before dinner, guests can ride …",
+       "options": [
+        "camels.",
+        "horses.",
+        "bikes.",
+        "quad bikes."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "For children, there is …",
+       "options": [
+        "face painting.",
+        "a cinema.",
+        "a playground.",
+        "a storyteller."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "Guests need a jacket because …",
+       "options": [
+        "the night is cold.",
+        "it may rain.",
+        "the wind is strong.",
+        "the tents are open."
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M3-P1H-q9",
+     "audio": [
+      {
+       "s": "m",
+       "t": "أهلًا بكم في المخيّم الصحراوي. العشاء في الثامنة مساءً."
+      },
+      {
+       "s": "m",
+       "t": "ويمكنكم ركوب الجمال قبل العشاء."
+      },
+      {
+       "s": "m",
+       "t": "وللأطفال ركن للرسم على الوجوه."
+      },
+      {
+       "s": "m",
+       "t": "أحضروا معكم سترة لأنّ الليل بارد."
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "type": "pick",
+     "max": 3,
+     "q": "A radio report about heavy rain. Put a cross next to each one of the THREE correct statements. ",
+     "ex": "The rain fell this morning.",
+     "opts": [
+      "Some roads were closed.",
+      "Schools will be closed for one day.",
+      "People should stay at home.",
+      "It rained in the south.",
+      "Schools will close for a week.",
+      "People should leave their homes.",
+      "The airport was closed."
+     ],
+     "c": [
+      0,
+      1,
+      2
+     ],
+     "au": "GC-M3-P1H-q4",
+     "audio": [
+      {
+       "s": "f",
+       "t": "هطلت أمطار غزيرة في شمال البلاد صباح اليوم."
+      },
+      {
+       "s": "f",
+       "t": "وأُغلقت بعض الطرق بسبب السيول."
+      },
+      {
+       "s": "f",
+       "t": "وأعلنت المدارس تعطيل الدراسة ليوم واحد."
+      },
+      {
+       "s": "f",
+       "t": "وتنصح السلطات الناس بالبقاء في بيوتهم."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "type": "mcq",
+     "q": "A message from Layla. Choose the correct answer.",
+     "items": [
+      {
+       "prompt": "Layla has lost her …",
+       "options": [
+        "bag.",
+        "phone.",
+        "book.",
+        "keys."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "She thinks she left it in the …",
+       "options": [
+        "library.",
+        "classroom.",
+        "bus.",
+        "café."
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "She was there after …",
+       "options": [
+        "the lesson.",
+        "lunch.",
+        "the match.",
+        "breakfast."
+       ],
+       "c": 0
+      }
+     ],
+     "au": "GC-M3-P1H-q6",
+     "audio": [
+      {
+       "s": "f",
+       "t": "أهلًا، أنا ليلى. أنا في ورطة، فقد ضاعت حقيبتي."
+      },
+      {
+       "s": "f",
+       "t": "أظنّني تركتها في المكتبة بعد الدرس."
+      },
+      {
+       "s": "f",
+       "t": "اتصل بي إن رأيتها."
+      }
+     ]
+    },
+    {
+     "n": 6,
      "type": "short",
-     "q": "A conversation about a new school. (a) What is the boy's new school like? (b) What subject does he like best? (c) Why does he like it? (d) What does he not like? (e) What does he do after school?",
+     "q": "An interview with a young chef. Answer in English. (a) How old was she when she started to cook? (b) Who taught her? (c) Mention TWO things she cooks. (d) What is the hardest part of her job?",
+     "max": 5,
+     "pts": [
+      [
+       "ten",
+       "10"
+      ],
+      [
+       "grand"
+      ],
+      [
+       "fish",
+       "rice"
+      ],
+      [
+       "dessert",
+       "sweet"
+      ],
+      [
+       "long",
+       "hours"
+      ]
+     ],
+     "model": "(a) Ten (b) Her grandmother (c) Fish and rice, and oriental sweets (d) The long working hours",
+     "au": "GC-M3-P1H-q5",
+     "audio": [
+      {
+       "s": "f",
+       "t": "بدأت الطبخ وعمري عشر سنوات، وعلّمتني جدّتي."
+      },
+      {
+       "s": "f",
+       "t": "أطبخ السمك والأرز والحلويات الشرقية."
+      },
+      {
+       "s": "f",
+       "t": "أصعب ما في عملي ساعات العمل الطويلة."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "type": "short",
+     "q": "A conversation about Salem's new school. Answer in English. (a) What is the school like? Mention ONE detail. (b) What is his favourite subject? (c) Why does he like it? (d) Why does he not like the bus? (e) What does he do after school?",
      "max": 5,
      "pts": [
       [
        "big",
-       "large",
        "modern",
-       "lab",
-       "labs",
-       "laboratories"
+       "lab"
       ],
       [
        "science"
       ],
       [
        "experiment",
-       "experiments",
        "teacher"
       ],
       [
-       "bus",
-       "journey",
-       "far",
-       "long"
+       "long",
+       "far"
       ],
       [
-       "football"
+       "football",
+       "club"
       ]
      ],
-     "model": "(a) Big and modern (b) Science (c) The teacher does experiments / it is interesting (d) The long bus ride (e) Plays football at the club.",
+     "model": "(a) Big / modern / it has nice laboratories (b) Science (c) The teacher does enjoyable experiments (d) The journey is long (e) He plays football at the club",
+     "au": "GC-M3-P1H-q3",
      "audio": [
       {
        "s": "f",
@@ -263,355 +462,74 @@
      ]
     },
     {
-     "n": 4,
-     "type": "mcq",
-     "q": "Radio report on a flood. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "Where did the heavy rain fall?",
-       "options": [
-        "In the north of the country",
-        "In the south",
-        "In the desert",
-        "On the island"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What happened to the roads?",
-       "options": [
-        "Some were closed",
-        "All were open",
-        "They were repaired",
-        "They were new"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What did schools do?",
-       "options": [
-        "Closed for a day",
-        "Stayed open",
-        "Moved online for a month",
-        "Had a party"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What does the report advise?",
-       "options": [
-        "Stay at home",
-        "Go out and play",
-        "Drive fast",
-        "Go to the beach"
-       ],
-       "c": 0
-      }
-     ],
-     "audio": [
-      {
-       "s": "f",
-       "t": "هطلت أمطار غزيرة في شمال البلاد صباح اليوم."
-      },
-      {
-       "s": "f",
-       "t": "وأُغلقت بعض الطرق بسبب السيول."
-      },
-      {
-       "s": "f",
-       "t": "وأعلنت المدارس تعطيل الدراسة ليوم واحد."
-      },
-      {
-       "s": "f",
-       "t": "وتنصح السلطات الناس بالبقاء في بيوتهم."
-      }
-     ]
-    },
-    {
-     "n": 5,
-     "type": "short",
-     "q": "Interview with a young chef. (a) How old was she when she started cooking? (b) Who taught her? (c) Give TWO dishes she makes. (d) What is difficult about her job?",
-     "max": 5,
-     "pts": [
-      [
-       "ten",
-       "10"
-      ],
-      [
-       "grandmother",
-       "grandma"
-      ],
-      [
-       "fish",
-       "rice"
-      ],
-      [
-       "rice",
-       "fish",
-       "dessert",
-       "desserts",
-       "sweets"
-      ],
-      [
-       "long",
-       "hours"
-      ]
-     ],
-     "model": "(a) Ten (b) Her grandmother (c) Fish and rice / a dessert (d) The long working hours.",
-     "audio": [
-      {
-       "s": "f",
-       "t": "بدأت الطبخ وعمري عشر سنوات، وعلّمتني جدّتي."
-      },
-      {
-       "s": "f",
-       "t": "أطبخ السمك والأرز والحلويات الشرقية."
-      },
-      {
-       "s": "f",
-       "t": "أصعب ما في عملي ساعات العمل الطويلة."
-      }
-     ]
-    },
-    {
-     "n": 6,
-     "type": "mcq",
-     "q": "A message from a friend. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "Who is calling?",
-       "options": [
-        "Layla",
-        "Maha",
-        "Sara",
-        "Nada"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What is the problem?",
-       "options": [
-        "She lost her bag",
-        "She is ill",
-        "She missed the bus",
-        "She forgot homework"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "Where does she think she left it?",
-       "options": [
-        "At the library",
-        "At home",
-        "On the bus",
-        "At school"
-       ],
-       "c": 0
-      }
-     ],
-     "audio": [
-      {
-       "s": "f",
-       "t": "أهلًا، أنا ليلى. أنا في ورطة، فقد ضاعت حقيبتي."
-      },
-      {
-       "s": "f",
-       "t": "أظنّني تركتها في المكتبة بعد الدرس."
-      },
-      {
-       "s": "f",
-       "t": "اتصل بي إن رأيتها."
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "type": "short",
-     "q": "Report about a museum. (a) When did it open? (b) How many visitors a year? (c) What is special on Fridays? Give TWO details.",
-     "max": 4,
-     "pts": [
-      [
-       "2018"
-      ],
-      [
-       "100,000",
-       "100000",
-       "100 000",
-       "hundred thousand"
-      ],
-      [
-       "children",
-       "kids"
-      ],
-      [
-       "free"
-      ]
-     ],
-     "model": "(a) 2018 (b) A hundred thousand (c) Free entry for children. (on Fridays)",
-     "audio": [
-      {
-       "s": "m",
-       "t": "افتُتح المتحف عام ألفين وثمانية عشر."
-      },
-      {
-       "s": "m",
-       "t": "يزوره مئة ألف زائر في السنة."
-      },
-      {
-       "s": "m",
-       "t": "وفي أيام الجمعة يدخل الأطفال مجّانًا."
-      }
-     ]
-    },
-    {
      "n": 8,
      "type": "mcq",
-     "q": "Teenagers talk about hobbies. Choose the correct answer.",
+     "q": "A talk about a volunteering campaign. Choose the correct answer.",
      "items": [
       {
-       "prompt": "What does Khalid do?",
+       "prompt": "Last month, the students cleaned the …",
        "options": [
-        "Paints",
-        "Plays chess",
-        "Swims",
-        "Runs"
+        "beach.",
+        "park.",
+        "market.",
+        "school."
+       ],
+       "c": 0,
+       "h": "Part (a)"
+      },
+      {
+       "prompt": "The number of students who took part was …",
+       "options": [
+        "fifty.",
+        "fifteen.",
+        "five hundred.",
+        "forty."
        ],
        "c": 0
       },
       {
-       "prompt": "How often does Mariam practise the piano?",
+       "prompt": "The campaign was on …",
        "options": [
-        "Every day",
-        "Once a week",
-        "Never",
-        "On Fridays"
+        "Saturday morning.",
+        "Friday evening.",
+        "Sunday morning.",
+        "Saturday evening."
        ],
        "c": 0
       },
       {
-       "prompt": "Why does Omar like photography?",
+       "prompt": "At the end, the students felt …",
        "options": [
-        "He likes nature",
-        "He is paid",
-        "His friend does it",
-        "It is easy"
+        "proud but tired.",
+        "bored and hungry.",
+        "sad and cold.",
+        "calm and rested."
        ],
-       "c": 0
-      }
-     ],
-     "audio": [
-      {
-       "s": "m",
-       "t": "أنا خالد، هوايتي الرسم."
+       "c": 0,
+       "h": "Part (b)"
       },
       {
-       "s": "f",
-       "t": "أنا مريم، أتدرّب على البيانو كل يوم."
-      },
-      {
-       "s": "m",
-       "t": "وأنا عمر، أحبّ التصوير لأنني أحبّ الطبيعة."
-      }
-     ]
-    },
-    {
-     "n": 9,
-     "type": "mcq",
-     "q": "A guide at the desert camp. Choose the correct answer.",
-     "items": [
-      {
-       "prompt": "What time is dinner?",
+       "prompt": "The headteacher …",
        "options": [
-        "Eight o'clock",
-        "Six o'clock",
-        "Ten o'clock",
-        "Noon"
+        "thanked them.",
+        "gave them prizes.",
+        "cleaned with them.",
+        "called their parents."
        ],
        "c": 0
       },
       {
-       "prompt": "What will guests ride?",
+       "prompt": "Next month, the students will …",
        "options": [
-        "Camels",
-        "Horses",
-        "Bikes",
-        "Cars"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What is available for children?",
-       "options": [
-        "Face painting",
-        "A cinema",
-        "A swimming pool",
-        "A shop"
-       ],
-       "c": 0
-      },
-      {
-       "prompt": "What should visitors bring?",
-       "options": [
-        "A jacket",
-        "A swimsuit",
-        "Skis",
-        "Nothing"
+        "plant trees.",
+        "paint the school.",
+        "visit a hospital.",
+        "collect clothes."
        ],
        "c": 0
       }
      ],
-     "audio": [
-      {
-       "s": "m",
-       "t": "أهلًا بكم في المخيّم الصحراوي. العشاء في الثامنة مساءً."
-      },
-      {
-       "s": "m",
-       "t": "ويمكنكم ركوب الجمال قبل العشاء."
-      },
-      {
-       "s": "m",
-       "t": "وللأطفال ركن للرسم على الوجوه."
-      },
-      {
-       "s": "m",
-       "t": "أحضروا معكم سترة لأنّ الليل بارد."
-      }
-     ]
-    },
-    {
-     "n": 10,
-     "type": "short",
-     "q": "A talk about volunteering. (a) What did the students do last month? (b) How many took part? (c) Where did they go? (d) How did they feel? (e) What did the headteacher say? (f) What will they do next?",
-     "max": 6,
-     "pts": [
-      [
-       "clean",
-       "cleaned",
-       "cleaning"
-      ],
-      [
-       "fifty",
-       "50"
-      ],
-      [
-       "beach"
-      ],
-      [
-       "proud",
-       "tired"
-      ],
-      [
-       "thanked",
-       "thank",
-       "proud of"
-      ],
-      [
-       "plant",
-       "trees"
-      ]
-     ],
-     "model": "(a) Cleaned the beach (b) Fifty (c) The beach (d) Proud and tired (e) She thanked them / was proud (f) Plant trees.",
+     "au": "GC-M3-P1H-q10",
      "audio": [
       {
        "s": "f",
@@ -640,16 +558,26 @@
      ]
     },
     {
-     "n": 11,
+     "n": 9,
      "type": "short",
-     "q": "Debate on homework. (a) What does Fatima think? Give TWO reasons. (b) What does Zayed think? Give TWO reasons. (c) What does the teacher suggest?",
-     "max": 6,
+     "q": "A museum and a debate. Answer in English. Part (a): (i) When did the museum open? (ii) How many visitors does it have a year? (iii) What is special about Fridays? Mention TWO details. Part (b): (i) What is the effect of homework on Fatima? Mention TWO details. (ii) How does homework help Zayed? Mention TWO details. (iii) What is suggested, and when? Mention TWO details.",
+     "max": 10,
      "pts": [
       [
-       "against",
-       "negative",
-       "too much",
-       "dislikes"
+       "2018"
+      ],
+      [
+       "hundred thousand",
+       "100,000",
+       "100000",
+       "100 000"
+      ],
+      [
+       "child",
+       "kid"
+      ],
+      [
+       "free"
       ],
       [
        "tired",
@@ -658,24 +586,38 @@
       [
        "no time",
        "time",
-       "hobbies"
+       "hobb"
       ],
       [
-       "practise",
-       "practice"
+       "practi"
       ],
       [
-       "responsibility",
-       "responsible"
+       "responsib"
       ],
       [
        "less",
-       "reduce",
+       "reduc",
        "fewer"
+      ],
+      [
+       "weekend"
       ]
      ],
-     "model": "(a) Against it: tired and no time for hobbies (b) For it: practice and responsibility (c) Less homework at weekends.",
+     "model": "(a)(i) 2018 (ii) A hundred thousand (iii) Children get in free. (b)(i) She gets tired and has no time for her hobbies (ii) He practises and learns responsibility (iii) Less homework at the weekend",
+     "au": "GC-M3-H9x",
      "audio": [
+      {
+       "s": "m",
+       "t": "افتُتح المتحف عام ألفين وثمانية عشر."
+      },
+      {
+       "s": "m",
+       "t": "يزوره مئة ألف زائر في السنة."
+      },
+      {
+       "s": "m",
+       "t": "وفي أيام الجمعة يدخل الأطفال مجّانًا."
+      },
       {
        "s": "f",
        "t": "أنا ضدّ الواجبات الكثيرة، فهي تتعبني ولا يبقى لي وقت لهواياتي."
@@ -689,6 +631,57 @@
        "t": "أقترح تقليل الواجبات في عطلة نهاية الأسبوع."
       }
      ]
+    },
+    {
+     "n": 10,
+     "type": "pick",
+     "max": 2,
+     "q": "Teenagers talk about hobbies. What do Khalid and Mariam say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "Khalid likes drawing.",
+      "Mariam practises the piano every day.",
+      "Khalid plays chess.",
+      "Mariam has a piano lesson once a week.",
+      "Khalid likes the piano too."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "au": "GC-M3-P1H-q8",
+     "audio": [
+      {
+       "s": "m",
+       "t": "أنا خالد، هوايتي الرسم."
+      },
+      {
+       "s": "f",
+       "t": "أنا مريم، أتدرّب على البيانو كل يوم."
+      },
+      {
+       "s": "m",
+       "t": "وأنا عمر، أحبّ التصوير لأنني أحبّ الطبيعة."
+      }
+     ],
+     "num": "10(i)"
+    },
+    {
+     "n": 11,
+     "type": "pick",
+     "max": 2,
+     "q": "The same recording. What does Omar say? Put a cross in each of the TWO correct boxes.",
+     "opts": [
+      "His hobby is photography.",
+      "He loves nature.",
+      "He sells his pictures.",
+      "He paints with his friends.",
+      "He learned from his father."
+     ],
+     "c": [
+      0,
+      1
+     ],
+     "num": "10(ii)"
     }
    ]
   }
