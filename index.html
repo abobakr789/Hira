@@ -8061,6 +8061,20 @@ html:has(.rd-book){overflow-x:clip}
 .cal-dlg h2{margin:0 0 10px}.cal-dlg p{margin:0 0 8px;line-height:1.8}.cal-dlg .cal-k{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700}.cal-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cal-2>*{min-width:0}.cal-dlg :is(input:not([type=radio]),select,textarea){width:100%;box-sizing:border-box}.cal-dlg fieldset{border:0;margin:0 0 14px;padding:0}.cal-dlg legend{padding:0;margin-bottom:6px;font-weight:700}.cal-gr button{min-width:44px;min-height:44px;margin:0 0 6px;margin-inline-end:6px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.cal-gr [aria-pressed="true"]{background:#1266BB;border-color:#1266BB;color:#fff;font-weight:700}.cal-au label{display:flex;gap:10px;align-items:center;min-height:44px}.cal-au input{width:20px;height:20px;accent-color:#1266BB}.cal-wn{margin-bottom:12px;padding:12px 16px;border-radius:12px;background:#FFF0E2;color:#6B330A;line-height:1.8}:root[data-theme="dark"] .cal-wn{background:#442A17;color:#FFD9BC}.cal-wn ul{margin:4px 0 0;padding-inline-start:20px}.cal-dlg .form-error:empty{display:none}.cal-dlg #cfN{min-height:0;height:76px}.cal-dlg form .dialog-actions{position:sticky;bottom:0;margin:0 -4px;padding:12px 4px 14px;background:var(--paper);border-top:1px solid var(--line)}
 @media(max-width:760px){.cal-g{display:block;background:none;border:0;border-radius:0}.cal-h,.cal-d.none,.cal-d.out{display:none}.cal-d{min-height:0;margin-bottom:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.cal-w{display:inline}.cal-e small.cal-w,.cal-d em small.cal-w{display:block}.cal-d.co,.cal-d .co{display:none}.cal-2 .field:nth-child(n+3){grid-column:1/-1}.cal-d.now>b{padding:2px 12px}.cal-e{padding:10px 12px;font-size:1rem}.cal-nav{flex:1 1 100%;justify-content:space-between}.cal-nav h2{min-width:0;font-size:1.15rem}.cal-top>.btn{flex:1;justify-content:center}}
 
+.ob-sv{margin-top:14px;font-size:1rem}.ob-sv:empty{display:none}
+.ob-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:#E5F1FC;color:#0F4C8A;font:inherit;cursor:pointer}.ob-b:hover{background:#D5E8FA}.ob-b>*{position:relative}
+.ob-b.on{cursor:progress}.ob-b.on::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p,0%);background:#BBD9F5;transition:width .2s}
+.ob-ok{display:inline-flex;align-items:center;gap:6px;color:#17603A}.ob-ok i{font-style:normal;font-weight:700}.ob-sv a{display:inline-block;padding:10px;color:#0F4C8A}
+.lb-lks{display:flex;flex-wrap:wrap;gap:0 12px}
+.ob-off-n{background:#E5F1FC;color:#0F4C8A;border-radius:14px;padding:12px 18px;margin:0 0 14px}
+.ob-sum{margin:0 0 12px}.ob-pg .ob-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;overflow:visible}.ob-i{display:flex;flex-direction:column;gap:6px}
+.ob-x{align-self:center;min-height:40px;padding:4px 16px;border:0;border-radius:10px;background:none;color:#5B6B7A;font:inherit;font-size:.92rem;cursor:pointer}.ob-x:hover{background:#FBEAEA;color:#A12B2B}
+.ob-act{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}.ob-ios{max-width:60ch}
+.ob-off .site-header .main-nav,.ob-off .site-header .auth-slot,.ob-off .site-header .more,.ob-off #searchBtn,.ob-off #bellWrap,.ob-off .site-footer,.ob-off .nav-more-btn,.ob-off .site-header [aria-controls],.ob-off .site-header .nav-burger,.ob-off .site-header .menu-btn,.ob-off .site-header .nav-toggle{display:none!important}
+:root[data-theme="dark"] .ob-b,:root[data-theme="dark"] .ob-off-n{background:#1D2F44;color:#CFE4F8}:root[data-theme="dark"] .ob-b.on::before{background:#2B4C70}:root[data-theme="dark"] .ob-ok{color:#8FD6AC}:root[data-theme="dark"] .ob-sv a{color:#9CCBF3}:root[data-theme="dark"] .ob-x{color:#A9B6C3}
+@media (max-width:640px){.ob-pg .ob-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+@media print{.ob-sv{display:none}}
+
 .sd-line{padding:14px 0 0}.sd-line .wrap>p{margin:0 0 4px;line-height:1.9;overflow-wrap:anywhere}.sd-line .sd-t{color:var(--muted)}.sd-line .sd-n{font-size:.92rem;color:var(--muted)}
 .sd-dlg{width:min(440px,calc(100vw - 24px));box-sizing:border-box}.sd-dlg h2{margin:0 0 4px;font-size:1.25rem}.sd-dlg p{margin:0 0 10px;line-height:1.8}.sd-2{display:grid;grid-template-columns:1fr 1.6fr;gap:0 12px}.sd-2>*{min-width:0}.sd-2 select{width:100%;min-height:44px}.sd-e:empty{display:none}.sd-e{color:#a3261b;font-weight:700}.sd-dlg .btn{min-height:44px}
 
@@ -15790,9 +15804,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b65885340961";
+    var s=document.createElement("script");s.src="app-more.js?v=bbe481c844c8";
     s.onload=function(){
-      if(window.__moreBuild==="b65885340961")return ok();
+      if(window.__moreBuild==="bbe481c844c8")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -15826,6 +15840,8 @@ function pageArPortfolio(...a){return __lazy(()=>pageArPortfolio(...a))}
 function pageMyWords(...a){return __lazy(()=>pageMyWords(...a))}
 function pageReadAloud(...a){return __lazy(()=>pageReadAloud(...a))}
 function pageMyVoice(...a){return __lazy(()=>pageMyVoice(...a))}
+function pageObRead(...a){return __lazy(()=>pageObRead(...a))}
+function pageMyBooks(...a){return __lazy(()=>pageMyBooks(...a))}
 function pageMyReports(...a){return __lazy(()=>pageMyReports(...a))}
 function pageReports(...a){return __lazy(()=>pageReports(...a))}
 function pageInspection(...a){return __lazy(()=>pageInspection(...a))}
@@ -16465,8 +16481,10 @@ const rdPron=/^(ي|ك|ه|ها|نا|هم|كم)$/
 ;
 ;
 ;
-;
-;
+const rdImgUrl=f=>/^blob:/.test(String(f))?String(f):/^art\//.test(String(f))?String(f)+(/kg-books\//.test(f)?"?v=3":""):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
+const rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
+if(!f)return null
+return/^(https?|blob):/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeURIComponent).join("/")}
 ;
 ;
 let rdSndCur=null
@@ -16474,7 +16492,7 @@ let rdSndCur=null
 ;;;
 ;
 ;
-;
+const rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
 ;
 ;
 ;
@@ -16492,7 +16510,9 @@ const lxStackSvg=`<svg class="lx-stack" viewBox="0 0 200 170" aria-hidden="true"
 ;
 ;
 ;
-;;
+;const lxCoverSrc=(code,R)=>{if(R&&R._cv)return R._cv
+const ci=rdCoverImg(R)
+return ci?rdImgUrl(ci):LB_MAP&&LB_MAP[code]?"art/banner/"+LB_MAP[code]:HOOK_IX[code]?"art/hook/"+HOOK_IX[code]:BK_MAP[code]?"art/banner/"+BK_MAP[code]:""}
 ;
 ;;
 const rdImm={on:()=>document.body.classList.contains("rd-imm"),soft:false,set(v,real){if(!v)rdImm.soft=false
@@ -16747,7 +16767,142 @@ const HW_FDATA={}
 ;;
 ;;
 ;;;
-;;;;;function bkOpen(){const bt=state._bookTx
+;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
+return v==null?d:v}catch(e){return d}}function obW(k,v){try{localStorage.setItem(k,JSON.stringify(v))
+return true}catch(e){return false}}function obUid(){if(state.session&&state.session.user)return state.session.user.id
+try{return localStorage.getItem("hira-ob-uid")||""}catch(e){return""}}function obGet(u){const o=obJ("hira-ob:"+(u||obUid()),null)||{}
+o.items=o.items||{}
+return o}function obSet(u,o){return obW("hira-ob:"+u,o)};;function obKey(code){return new URL("__off/"+encodeURIComponent(code),location.origin+location.pathname).href}function obAbs(u){return new URL(u,location.href.split("#")[0]).href}function obOut(u){const q=obJ("hira-ob-out:"+u,[])
+return Array.isArray(q)?q:[]}async function obDown(){if(!navigator.onLine)return true
+const c=new AbortController,t=setTimeout(()=>c.abort(),6e3)
+try{await fetch(cfg.supabaseUrl+"/auth/v1/health",{headers:{apikey:cfg.supabaseKey},cache:"no-store",signal:c.signal})
+return false}catch(e){return true}finally{clearTimeout(t)}}function obSig(R){const s=JSON.stringify([R.title,R.cover,R.pages,R.words,R.questions,R.audio,R.timing,R.predict])
+let a=5381
+for(let i=0;i<s.length;i++)a=(a<<5)+a+s.charCodeAt(i)|0
+return a+":"+s.length};function obRemember(code,rr){const u=obUid(),o=obGet(u),it=o.items[code]
+if(!it||!rr)return
+it.rr={pages_seen:rr.pages_seen,total_pages:rr.total_pages,finished_at:rr.finished_at,quiz_at:rr.quiz_at,score:rr.score,max_score:rr.max_score}
+obSet(u,o)}let obNow=0,obBusy=false,obT=0
+;async function obFlush(){const u=state.session&&state.session.user&&state.session.user.id
+if(!u||obBusy||state.obOff||!navigator.onLine)return
+obBusy=true
+let n=0
+try{for(let g=0;g<400;g++){const x=obOut(u)[0]
+if(!x||obUid()!==u)break
+obNow=x.n
+let r
+if(x.k==="p")r=await sb.rpc("reader_progress",{p_lesson:x.l,p_seen:x.seen,p_total:x.total,p_seconds:x.s||0})
+else if(x.k==="w")r=await sb.rpc("reader_word_tap",{p_lesson:x.l,p_word:x.w})
+else{r=await sb.from("reader_reads").select("quiz_at").eq("lesson_id",x.l).eq("student_id",u).maybeSingle()
+if(!r.error&&!(r.data&&r.data.quiz_at&&Date.parse(r.data.quiz_at)>x.at))r=await sb.rpc("reader_submit",{p_lesson:x.l,p_answers:x.a})}if(r.error&&(isNetErr(r.error)||r.status>=500||r.status===401||r.status===429||/JWT|PGRST30/.test(r.error.message+r.error.code)))break
+if(!r.error&&x.k!=="w")n++
+obW("hira-ob-out:"+u,obOut(u).filter(y=>y.n!==x.n))}}catch(e){}finally{obNow=0
+obBusy=false}if(n){toast(CT("وصلت قراءتك إلى معلمك","Your reading reached your teacher"))
+const w=document.getElementById("obWait")
+if(w&&!obOut(u).length)w.remove()}}function obFiles(l,R){const S=new Set;(R.pages||[]).forEach(p=>p&&p.img&&S.add(obAbs(rdImgUrl(p.img))));(R.words||[]).forEach(w=>w&&w[2]&&S.add(obAbs(rdImgUrl(w[2]))))
+Object.keys(R.audio||{}).forEach(k=>{const s=rdSndSrc(R,k)
+if(s)S.add(obAbs(s))})
+const cv=lxCoverSrc(l.code,R)
+if(cv)S.add(obAbs(cv))
+return{L:[...S],cv:cv?obAbs(cv):""}}async function obShell(){try{if(!await navigator.serviceWorker.getRegistration())return false
+await navigator.serviceWorker.ready
+for(let i=0;i<30&&!navigator.serviceWorker.controller;i++)await new Promise(r=>setTimeout(r,100))
+if(!navigator.serviceWorker.controller)return false
+thmFonts()
+const U=new Set([location.origin+location.pathname,obAbs(THM_PACK_URL)])
+if(window.HIRA_PICS_URL)U.add(obAbs(window.HIRA_PICS_URL))
+document.querySelectorAll("script[src]").forEach(s=>U.add(s.src))
+document.querySelectorAll("link[rel=stylesheet]").forEach(s=>U.add(s.href))
+performance.getEntriesByType("resource").map(e=>e.name).concat(obJ("hira-ob-shell",[])).forEach(n=>{if(/^https:\/\/fonts\.gstatic\.com\//.test(n)||n.startsWith(location.origin)&&/\/art\/(?!banner|hook|kg-books|eca|madarij|tasmee)[^?]*\.(woff2|svg|png|webp|json)/.test(n))U.add(n)})
+const L=[...U].slice(0,120)
+obW("hira-ob-shell",L.filter(n=>/\/art\/|gstatic/.test(n)).slice(0,80))
+const keep=await caches.open("hira-fonts"),app=location.origin+location.pathname
+await Promise.all(L.map(n=>fetch(n,n.startsWith("https://fonts.googleapis")?{mode:"no-cors"}:{}).then(async r=>{if(r.ok&&n.startsWith(location.origin)&&n!==app&&!/app-more|index\.html/.test(n))await keep.put(n,r)
+else await r.blob()}).catch(()=>{})))
+return true}catch(e){return false}}async function obFetch(code){const{data:l,error}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
+if(error||!l)throw new Error("get")
+const{data:R,error:e2}=await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle()
+if(e2||!R)throw new Error("get")
+const u=l.units||{}
+if(u.track==="non_native"&&(R.words||[]).length){R._en={}
+const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.words.map(w=>w&&w[0]).filter(Boolean));(data||[]).forEach(r=>{R._en[r.word]=r.en})
+R._enHide=(u.year_group||1)>=3}return{l,u,R}}async function obSave(l,u,R,rr,step){const me=obUid()
+if(!me)throw new Error("user")
+await lbMap()
+const F=obFiles(l,R),c=await caches.open("hira-books")
+try{const e=await navigator.storage.estimate()
+if(e.quota&&e.quota-e.usage<25e6)throw new Error("space")}catch(e){if(e.message==="space")throw e}try{if(navigator.storage.persist)await navigator.storage.persist()}catch(e){}let done=0,size=0,bad=null
+const q=F.L.slice(),had=new Set((await c.keys()).map(r=>r.url)),put=[]
+step&&step(0,F.L.length)
+const work=async()=>{while(q.length&&!bad){const f=q.shift()
+try{const old=had.has(f)?await c.match(f):null
+if(old)size+=(await old.blob()).size
+else{const r=await fetch(f,{mode:"cors"})
+if(!r.ok)throw new Error("file")
+const b=await r.blob()
+await c.put(f,new Response(b,{headers:{"Content-Type":b.type||"application/octet-stream"}}))
+put.push(f)
+size+=b.size}done++
+step&&step(done,F.L.length)}catch(e){bad=/quota/i.test(e.name+e.message)?new Error("space"):e}}}
+await Promise.all([1,2,3,4].map(work))
+if(bad){for(const f of put)await c.delete(f)
+throw bad}const R1=Object.assign({},R)
+delete R1._off
+delete R1._cv
+delete R1.updated_by
+await c.put(obKey(l.code),new Response(JSON.stringify({l,u,R:R1,files:F.L,cv:F.cv}),{headers:{"Content-Type":"application/json"}}))
+const o=obGet(me)
+if(!Object.keys(o.items).length)o.ok=Date.now()
+o.items[l.code]={id:l.id,t:R.title,cv:F.cv,c:R.cover||"",size,at:Date.now(),sig:obSig(R),np:(R.pages||[]).length,nn:u.track==="non_native"?1:0}
+if(!obSet(me,o))throw new Error("space")
+try{localStorage.setItem("hira-ob-uid",me)}catch(e){}obRemember(l.code,rr)
+await obShell()
+await obPics(JSON.stringify([R.cover,R.pages,R.words,R.questions,R.predict]))
+return size}async function obPics(t){try{if(!window.__hgPics)return
+const c=await caches.open("hira-fonts"),L=(await window.__hgPics(t)).concat(obAbs("art/icon-registry.json"))
+await Promise.all(L.map(async f=>{if(/json$/.test(f)||!await c.match(f)){const r=await fetch(f)
+if(r.ok)await c.put(f,r)}}))}catch(e){}}async function obDel(code,u){u=u||obUid()
+const o=obGet(u)
+delete o.items[code]
+obSet(u,o)
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||""
+if(k.startsWith("hira-ob:")&&(obJ(k,{}).items||{})[code])return}try{const c=await caches.open("hira-books"),r=await c.match(obKey(code))
+if(r){const X=await r.json()
+for(const f of X.files||[])await c.delete(f)}await c.delete(obKey(code))}catch(e){}}let obUrls=[]
+;async function obCheck(){const u=obUid(),o=obGet(u),C=Object.keys(o.items)
+if(!C.length||!state.session||Date.now()-(o.chk||0)<864e5)return
+const{data,error}=await sb.from("lesson_readers").select("*").in("lesson_id",C.map(k=>o.items[k].id))
+if(error||!data)return
+const B={}
+data.forEach(r=>{B[r.lesson_id]=r})
+const o1=obGet(u)
+o1.ok=o1.chk=Date.now()
+obSet(u,o1)
+for(const k of C){const it=o.items[k],R=B[it.id]
+if(obUid()!==u)return
+if(!R){await obDel(k,u)
+continue}if(obSig(R)===it.sig)continue
+try{const X=await obFetch(k),c=await caches.open("hira-books"),z=await c.match(obKey(k)),old=z?(await z.json()).files||[]:[]
+await obSave(X.l,X.u,X.R,it.rr)
+const nw=new Set(obFiles(X.l,X.R).L)
+for(const f of old)if(!nw.has(f))await c.delete(f)}catch(e){}}}function obTick(){if(!state.session||!state.profile)return
+const u=state.session.user.id
+try{if(localStorage.getItem("hira-ob-uid")||Object.keys(obGet(u).items).length)localStorage.setItem("hira-ob-uid",u)}catch(e){}if(obOut(u).length)setTimeout(obFlush,1500)
+if(Object.keys(obGet(u).items).length)setTimeout(()=>{obCheck().catch(()=>{})
+obShell()},9e3)};;;;;;;function obOn(v){state.obOff=v
+document.documentElement.classList.toggle("ob-off",v)}async function obBoot(){let u=""
+try{u=localStorage.getItem("hira-ob-uid")||""}catch(e){}if(!u||!Object.keys(obGet(u).items).length||!await obDown())return false
+obOn(true)
+route()
+return true}async function obBack(){if(!state.obOff){obFlush()
+return}if(await obDown())return
+obOn(false)
+LB_MAP=null
+await loadProfile()
+obTick()
+if(!/^#\/read\//.test(location.hash))route()}window.addEventListener("online",()=>setTimeout(obBack,800))
+setInterval(()=>{if(state.obOff&&!document.hidden)obBack()},2e4)
+;function bkOpen(){const bt=state._bookTx
 if(!bt)return
 const host=document.fullscreenElement||document.body
 const old=document.getElementById("bkOv")
@@ -19285,7 +19440,7 @@ const RM_AU={}
 let rmAc=null,rmSrc=null
 ;;
 ;;;let LB_MAP=null,BK_MAP={}
-;;;;;;const homeHash=()=>isSuper()?"#/admin":isStaff()?"#/teacher":isStudent()||isParent()?"#/my":"#/"
+async function lbMap(){if(!LB_MAP){const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])}return LB_MAP};;;;;const homeHash=()=>isSuper()?"#/admin":isStaff()?"#/teacher":isStudent()||isParent()?"#/my":"#/"
 ;const TURNSTILE_SITEKEY=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"1x00000000000000000000AA":"0x4AAAAAAGbYIuekdwXTOcKG"
 let tsLoad=null,tsWidget=null,tsBox=null
 function tsScript(){if(window.turnstile)return Promise.resolve()
@@ -20956,11 +21111,12 @@ return m>=9&&m<=12?1:m>=1&&m<=3?2:3}
 ;;;;
 ;;;;;(function offlineChip(){const paint=()=>{let c=document.getElementById("offChip")
 const has=(()=>{try{return(JSON.parse(localStorage.getItem("hira-offline-decks")||"[]")||[]).length}catch(e){return 0}})()
-if(navigator.onLine||!has){if(c)c.remove()
+const bk=Object.keys(obGet().items).length
+if(navigator.onLine||state.obOff||!(has||bk)){if(c)c.remove()
 return}if(!c){c=document.createElement("a")
 c.id="offChip"
-c.href="#/offline"
-document.body.appendChild(c)}c.textContent="📴 "+CT("دون إنترنت · عروضك المحفوظة","Offline · your saved decks")}
+document.body.appendChild(c)}c.href=bk?"#/my-books":"#/offline"
+c.textContent=bk?CT("بلا إنترنت · كتبك المحفوظة","Offline · your saved books"):"📴 "+CT("دون إنترنت · عروضك المحفوظة","Offline · your saved decks")}
 window.addEventListener("online",paint)
 window.addEventListener("offline",paint)
 setTimeout(paint,1500)})()
@@ -21036,7 +21192,12 @@ const ITEM_INTL=[[2,"igcse","العربية IGCSE","Arabic IGCSE",[9,10]],[2,"gc
 ;
 ;
 ;;;;;const THM_PACK_URL="art/fonts/thm-pack.json?v=2eeb5cbe4b"
-;function setTheme(){const r=document.documentElement,k=state.pageSubject
+function thmFonts(){if(thmFonts.done||!window.FontFace||!document.fonts)return
+thmFonts.done=true
+fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(atob(THM_PACK.k),c=>c.charCodeAt(0))
+THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
+for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
+new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function setTheme(){const r=document.documentElement,k=state.pageSubject
 if(k&&(SUBJECTS[k]||k==="quran"))r.dataset.subj=k
 else delete r.dataset.subj
 const hs=location.hash||""
@@ -24517,7 +24678,8 @@ setTimeout(decoratePageHead,2500)
 document.querySelectorAll("dialog[open]").forEach(d=>d.close())
 const{parts,params}=parseHash()
 const p0=parts[0]||""
-try{maintBar()
+try{if(state.obOff)return p0==="read"&&parts[1]?pageObRead(decodeURIComponent(parts[1])):p0==="offline"?pageOfflineDecks():pageMyBooks()
+maintBar()
 if(p0==="maint"||state.maint&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact"].includes(p0))return pageMaint()
 if(isEditor()&&!["admin","lesson","read","fc-edit","year","login","mfa","security","reset","privacy","terms","contact"].includes(p0)){location.hash="#/admin"
 return}if(state.needMfa&&!["mfa","privacy","terms"].includes(p0)){location.hash="#/mfa"
@@ -24545,6 +24707,7 @@ if(p0==="levelcheck")return pageLevelCheck(params)
 if(p0==="maktaba"&&lxOn()&&state.session&&isStudent()&&!state.viewAs&&!params.get("t")&&!params.get("all"))return pageLibHome()
 if(p0==="levels"||p0==="maktaba")return pageLevels(params)
 if(p0==="read-aloud")return pageReadAloud(params)
+if(p0==="my-books")return pageMyBooks()
 if(p0==="my-voice")return pageMyVoice(params)
 if(p0==="read"&&parts[1])return pageRead(decodeURIComponent(parts[1]),params)
 if(p0==="fc-edit")return pageFcEdit(parts[1]?decodeURIComponent(parts[1]):"")
@@ -24999,7 +25162,7 @@ setTimeout(kioskBtn,1800)
 sb.auth.onAuthStateChange((evt,s)=>{if(evt==="PASSWORD_RECOVERY"){setRecovery(true)
 location.hash="#/reset"
 return}if(evt==="SIGNED_IN"&&(state.lpBusy||s&&s.user&&state.profile&&state.profile.id===s.user.id))return
-if(evt==="SIGNED_IN"||evt==="SIGNED_OUT")loadProfile()});(async()=>{if(BOOT_RECOVERY||BOOT_AUTH_ERROR){main.innerHTML='<div class="wrap loading">…</div>'
+if(evt==="SIGNED_OUT"&&!state.obOff){try{localStorage.removeItem("hira-ob-uid")}catch(e){}}if(evt==="SIGNED_IN"||evt==="SIGNED_OUT")loadProfile().then(obTick)});(async()=>{if(BOOT_RECOVERY||BOOT_AUTH_ERROR){main.innerHTML='<div class="wrap loading">…</div>'
 let s=null
 for(let i=0;i<25&&!s;i++){const{data}=await sb.auth.getSession()
 s=data.session
@@ -25016,7 +25179,9 @@ if(s&&state.profile&&first)localStorage.removeItem("hiraa.firstLesson")}catch(e)
 if(s&&state.profile&&first)toast(CT("تأكّد بريدك. أهلًا بك في حراء 🌟","Email confirmed. Welcome to Hiraa 🌟"))
 history.replaceState(null,"",appUrl()+target)
 route()
-return}loadProfile().finally(route)})();(function(){const P={masks:'<path d="M2 3c3.3 1.4 6.7 1.4 10 0v7.5a5 5 0 0 1-10 0z"/><path d="M5 7.5h.01M9 7.5h.01M5 11.5c1.2 1 2.8 1 4 0"/><path d="M12 8c3.3 1.4 6.7 1.4 10 0v7.5a5 5 0 0 1-10 0"/><path d="M15 12.5h.01M19 12.5h.01M15 17.3c1.2-1 2.8-1 4 0"/>',hero:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600"/><path d="M6.800 7.600h10.400l-1.700 10.800h-7zM8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path d="M12 10.600c1.500 1.600 1.900 2.400 1.900 3.300a1.900 1.900 0 0 1-3.800 0c0-.9.4-1.700 1.900-3.300z"/>',telescope:'<path d="M4 13l12-6 2 4-12 6z"/><path d="M16 7l3-1.5 2 4-3 1.5"/><path d="M10 16l-3 5M10 16l3 5"/><path d="M3 12.5l1 2"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',robot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5M2 12v3M22 12v3"/><circle cx="12" cy="3.5" r="1"/>',feather:'<path d="M20 4c-7 0-13 5-13 12v4"/><path d="M20 4c0 8-5 13-12 13"/><path d="M7 20l-3 1M10 13h5M12 9h5"/>',print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',write:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',repeat:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',check:'<path d="M20 6 9 17l-5-5"/>',phones:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>',screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M10 7l5 3-5 3z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>',medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/>',cards:'<rect x="2" y="6" width="13" height="16" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',star:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600"/><path d="M6.800 7.600h10.400l-1.700 10.800h-7zM8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path d="M12 10.600c1.500 1.600 1.900 2.400 1.900 3.300a1.900 1.900 0 0 1-3.800 0c0-.9.4-1.700 1.900-3.300z"/>',lanF:'<path d="M12 1.800v2.200M8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path fill="currentColor" fill-rule="evenodd" d="M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600h1.500l-1.700 10.800h-7L6.800 7.600zM12 9.600c1.900 2 2.300 3 2.300 4.100a2.300 2.300 0 0 1-4.600 0c0-1.100.4-2.100 2.300-4.100z"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',box:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',scale:'<path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',teach:'<rect x="9" y="3" width="13" height="9" rx="1"/><circle cx="5" cy="8" r="2.5"/><path d="M1.5 21v-3.5A3.5 3.5 0 0 1 5 14h1.5l3.5-3"/>',map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',puzzle:'<path d="M19.4 14.9a2.5 2.5 0 1 0 0-3.8V7h-4.1a2.5 2.5 0 1 0-3.8 0H7.4v4.1a2.5 2.5 0 1 1 0 3.8V19h4.1a2.5 2.5 0 1 1 3.8 0h4.1z"/>',sprout:'<path d="M12 22v-9"/><path d="M12 13C12 8 8 6 3 6c0 5 4 7 9 7zM12 11c0-4 3-6 8-6 0 4-3 6-8 6z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',mirror:'<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8M10 6.5a3 3 0 0 1 2-1"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',play:'<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><path d="M15 12h.01"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',mosque:'<path d="M12 3c-3 2-5 3.5-5 6.5h10C17 6.5 15 5 12 3z"/><path d="M5 21V12h14v9M10 21v-4a2 2 0 0 1 4 0v4M2 21h20M21 21V8M3 21V8"/>',ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'}
+return}if(await obBoot())return
+loadProfile().finally(()=>{route()
+obTick()})})();(function(){const P={masks:'<path d="M2 3c3.3 1.4 6.7 1.4 10 0v7.5a5 5 0 0 1-10 0z"/><path d="M5 7.5h.01M9 7.5h.01M5 11.5c1.2 1 2.8 1 4 0"/><path d="M12 8c3.3 1.4 6.7 1.4 10 0v7.5a5 5 0 0 1-10 0"/><path d="M15 12.5h.01M19 12.5h.01M15 17.3c1.2-1 2.8-1 4 0"/>',hero:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600"/><path d="M6.800 7.600h10.400l-1.700 10.800h-7zM8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path d="M12 10.600c1.500 1.600 1.900 2.400 1.900 3.300a1.900 1.900 0 0 1-3.800 0c0-.9.4-1.700 1.900-3.300z"/>',telescope:'<path d="M4 13l12-6 2 4-12 6z"/><path d="M16 7l3-1.5 2 4-3 1.5"/><path d="M10 16l-3 5M10 16l3 5"/><path d="M3 12.5l1 2"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',robot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5M2 12v3M22 12v3"/><circle cx="12" cy="3.5" r="1"/>',feather:'<path d="M20 4c-7 0-13 5-13 12v4"/><path d="M20 4c0 8-5 13-12 13"/><path d="M7 20l-3 1M10 13h5M12 9h5"/>',print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',write:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/>',down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',repeat:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',check:'<path d="M20 6 9 17l-5-5"/>',phones:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>',screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M10 7l5 3-5 3z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>',medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/>',cards:'<rect x="2" y="6" width="13" height="16" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',star:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600"/><path d="M6.800 7.600h10.400l-1.700 10.800h-7zM8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path d="M12 10.600c1.500 1.600 1.900 2.400 1.900 3.300a1.900 1.900 0 0 1-3.800 0c0-.9.4-1.700 1.900-3.300z"/>',lanF:'<path d="M12 1.800v2.200M8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path fill="currentColor" fill-rule="evenodd" d="M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600h1.500l-1.700 10.800h-7L6.800 7.600zM12 9.600c1.900 2 2.300 3 2.300 4.100a2.300 2.300 0 0 1-4.600 0c0-1.100.4-2.100 2.300-4.100z"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',pin:'<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',box:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',scale:'<path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',teach:'<rect x="9" y="3" width="13" height="9" rx="1"/><circle cx="5" cy="8" r="2.5"/><path d="M1.5 21v-3.5A3.5 3.5 0 0 1 5 14h1.5l3.5-3"/>',map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',puzzle:'<path d="M19.4 14.9a2.5 2.5 0 1 0 0-3.8V7h-4.1a2.5 2.5 0 1 0-3.8 0H7.4v4.1a2.5 2.5 0 1 1 0 3.8V19h4.1a2.5 2.5 0 1 1 3.8 0h4.1z"/>',sprout:'<path d="M12 22v-9"/><path d="M12 13C12 8 8 6 3 6c0 5 4 7 9 7zM12 11c0-4 3-6 8-6 0 4-3 6-8 6z"/>',hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',mirror:'<ellipse cx="12" cy="10" rx="6" ry="8"/><path d="M12 18v4M8 22h8M10 6.5a3 3 0 0 1 2-1"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',play:'<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><path d="M15 12h.01"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',mosque:'<path d="M12 3c-3 2-5 3.5-5 6.5h10C17 6.5 15 5 12 3z"/><path d="M5 21V12h14v9M10 21v-4a2 2 0 0 1 4 0v4M2 21h20M21 21V8M3 21V8"/>',ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'}
 const M={"🎬":"play","↗":"ext","🎒":"user","🪞":"mirror","⏰":"clock","▶":"play","🚪":"door","👦":"user","👧":"user","🧒":"user","🎖":"medal","👋":"hand","🖨":"print","✏":"edit","✎":"edit","📝":"write","✍":"write","🖋":"write","🗒":"write","📖":"book","📚":"book","📘":"book","📗":"book","💾":"save","📋":"clip","➕":"plus","📤":"up","⬇":"down","🗑":"trash","🔁":"repeat","🔄":"refresh","📊":"chart","📈":"chart","✅":"check","✔":"check","🎧":"phones","📽":"screen","📺":"screen","🎙":"mic","👨‍👩‍👧":"users","👥":"users","👪":"users","🏅":"medal","🏆":"medal","📅":"cal","📆":"cal","🗓":"cal","🧭":"compass","🔊":"vol","👁":"eye","👀":"eye","🎁":"gift","🔗":"link","📎":"link","🌍":"globe","🎯":"target","🎲":"shuffle","🔀":"shuffle","📄":"file","📑":"file","✉":"mail","📧":"mail","📬":"mail","📷":"cam","🔒":"lock","🗂":"box","🌙":"moon","🔓":"unlock","🎓":"cap","💭":"chat","🃏":"cards","🔑":"lock","🔔":"bell","💬":"chat","⭐":"star","✨":"star","★":"lanF","☆":"star","✦":"star","🏠":"home","🏡":"home","⚡":"bolt","🖼":"image","🛠":"tool","🔧":"tool","📌":"pin","📍":"pin","📦":"box","🗄":"box","📁":"box","🧳":"box","⚖":"scale","💡":"bulb","📲":"phone","🧑‍🏫":"teach","👩‍🏫":"teach","👨‍🏫":"teach","🗺":"map","🔤":"type","🧩":"puzzle","🌱":"sprout","🙋":"hand","🕌":"mosque","🌟":"star","📜":"file","📒":"book","🗣":"chat","📮":"mail","🛂":"file"}
 const keys=Object.keys(M).sort((a,b)=>b.length-a.length)
 window.__HIC={P,M}
@@ -25103,6 +25268,9 @@ return f&&el.closest(QS)?`<img src="${new URL("art/"+(/\.\w+$/.test(f)?f:"qpic/"
 const qSize=el=>{const o=el.closest(".q-opt"),st=!o&&el.closest(".q-stem"),has=x=>/[\p{L}\p{N}]/u.test([...x.childNodes].map(c=>c.nodeType===3||!c.querySelector||!c.matches("hg-i")?c.textContent:"").join("").replace(PRE,""))
 if(o&&!has(el.parentNode))el.style.setProperty("--hp","3.6em")
 else if(st&&!(el.previousSibling&&has({childNodes:[el.previousSibling]})))el.style.setProperty("--hp","2.5em")}
+window.__hgPics=t=>picLoad().then(()=>[...new Set((String(t).match(PRE)||[]).flatMap(e=>{const k=nk(e),g=k.replace(/\u200D[\u2640\u2642]/g,"")
+const f=REG&&(REG[k]||REG[g]||REG[SAME[g]])
+return f?[new URL("art/"+f+(/\.\w+$/.test(f)?"":".webp"),BASE).href]:[]}))])
 const drawn=e=>{const k=nk(e),g=k.replace(/\u200D[\u2640\u2642]/g,"")
 return draw1(k)||draw1(g)||SAME[g]&&draw1(SAME[g])||""}
 const fillPic=el=>{qSize(el)

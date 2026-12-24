@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b65885340961"
+window.__moreBuild="bbe481c844c8"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -198,10 +198,6 @@ var rdTokN=t=>{let k=0
 String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).forEach(ln=>ln.split(/[ \t]+/).filter(Boolean).forEach(w=>{if(w.split("**").join(""))k++}))
 return k}
 var rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
-var rdImgUrl=f=>/^art\//.test(String(f))?String(f)+(/kg-books\//.test(f)?"?v=3":""):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
-var rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
-if(!f)return null
-return/^https?:/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeURIComponent).join("/")}
 var rdSndAuto=()=>{try{return localStorage.getItem("rdSndAuto")!=="0"}catch(e){return true}}
 var rdSndSetAuto=v=>{try{localStorage.setItem("rdSndAuto",v?"1":"0")}catch(e){}}
 var rdSndStop=()=>{if(rdSndCur){try{rdSndCur.pause()}catch(e){}rdSndCur=null}}
@@ -315,7 +311,6 @@ return{n,c:C[(+m[1]-1)%12]}}
 var rdLevelChip=code=>{const v=/^AR-/.test(String(code||""))?rdLevel(code):null
 return v?`<span class="rd-lv" style="--lv:${v.c}">المستوى ${v.n}</span>`:""}
 var rdLibOf=code=>String(code||"").replace(/-T\d+-L\d+$/,"")
-var rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
 var lxChipsHtml=()=>`<div class="lx-chips" role="group" aria-label="تصفية الكتب">${[["","الكل"],["new","لم أقرأه"],["fin","قرأتُه"]].map(([k,t])=>`<button type="button" class="chip${k===""?" on":""}" data-f="${k}">${t}</button>`).join("")}</div>`
 var lxArrHtml=()=>`<span class="lx-arr"><button type="button" class="lx-all" aria-expanded="false">${CT("عرض الكل","Show all")}</button><button type="button" data-d="1" aria-label="${CT("السابق","Back")}">›</button><button type="button" data-d="-1" aria-label="${CT("التالي","Next")}">‹</button></span>`
 var lxNorm=t=>String(t||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase()
@@ -469,9 +464,7 @@ const album=B.map(b=>{const ci=rdCoverImg(b.R),on=me&&RR[b.id]&&RR[b.id].finishe
 return`<div class="rd-st-w" title="${esc(b.R.title)}"><span class="rd-st${on?" on":""}">${on&&ci?`<img src="${rdImgUrl(ci)}" alt="">`:on?`<i>${esc(b.R.cover||"📘")}</i>`:`<i>؟</i>`}</span><small>${on?esc(b.R.title):"…"}</small></div>`}).join("")
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/year/${yr}${ar?"?subject=arabic":""}">${yrT}</a></div>\n        <h1 class="lib-h1">📚 مكتبة حراء</h1><p class="muted">كتب حراء لدروس ${ar?"اللغة العربية":"التربية الإسلامية"} · ${yrT} · ${TR[trk]||trk}</p>\n        ${ar&&(trk==="N"||trk==="NN")?`<p><a class="chip rd-lib-chip rd-stories-chip no-brand" href="#/maktaba?t=${trk}">📖 قصص بمستواك: اقرأ من مستواك</a></p>`:""}\n        ${me?`<div class="bk-stats"><span>📖 قرأتُ <b>${done.length}</b> من <b>${B.length}</b> كتابًا</span><span>🦸 في ألبومي <b>${done.length}</b> بطلًا</span></div>`:""}</div></section>\n      <section class="wrap bk-lib lx-lib">${(()=>{const ip=me?B.filter(b=>RR[b.id]&&!RR[b.id].finished_at).slice(0,8):[]
 return ip.length||nextB?`<section class="lx-cont"><h2 class="bk-h">${ip.length?"▶ تابِعِ القراءة":"⭐ الكتاب التالي لك"}</h2><div class="lx-rail">${(ip.length?ip:[nextB]).map(card).join("")}</div></section>`:""})()}${me&&B.length?lxChipsHtml():""}${B.length?`<div class="lx-ug"><div class="bk-shelf lx-flat">${B.map(card).join("")}</div></div>`:`<div class="empty"><strong>لا توجد كتب متاحة لك هنا بعد.</strong></div>`}\n      ${B.length?`<h2 class="bk-h">🦸 ألبوم أبطالي</h2><p class="muted">كل كتاب تُنهيه يضيف بطله إلى ألبومك.</p><div class="rd-album">${album}</div>`:""}</section>`)
-lxWire(document.querySelector(".lx-lib"),".lx-ug")}var lxCoverSrc=(code,R)=>{const ci=rdCoverImg(R)
-return ci?rdImgUrl(ci):LB_MAP&&LB_MAP[code]?"art/banner/"+LB_MAP[code]:HOOK_IX[code]?"art/hook/"+HOOK_IX[code]:BK_MAP[code]?"art/banner/"+BK_MAP[code]:""}
-var lxLibModes=(cur,trk,cq)=>lxOn()?`<nav class="lx-modes" aria-label="طريقة الاستعراض"><a class="${cur==="lv"?"on":""}"${cur==="lv"?' aria-current="page"':""} href="#/maktaba?t=${trk||"N"}">حسب المستوى القرائي</a><a class="${cur==="cu"?"on":""}"${cur==="cu"?' aria-current="page"':""} href="#/maktaba?by=curriculum${cq||""}">حسب المنهج</a></nav>`:""
+lxWire(document.querySelector(".lx-lib"),".lx-ug")}var lxLibModes=(cur,trk,cq)=>lxOn()?`<nav class="lx-modes" aria-label="طريقة الاستعراض"><a class="${cur==="lv"?"on":""}"${cur==="lv"?' aria-current="page"':""} href="#/maktaba?t=${trk||"N"}">حسب المستوى القرائي</a><a class="${cur==="cu"?"on":""}"${cur==="cu"?' aria-current="page"':""} href="#/maktaba?by=curriculum${cq||""}">حسب المنهج</a></nav>`:""
 async function pageLessonShelf(params){const h=navH()
 setNav("lib")
 loading()
@@ -991,7 +984,7 @@ if(opt.voice&&!pgSrc){const s0=box.querySelector("#rdSnd")
 s0.hidden=false
 s0.innerHTML=`<small class="muted">${T2("لَمْ تُسَجَّلْ هذِهِ الصَّفْحَةُ بَعْدُ","This page isn't recorded yet")}</small>`
 if(autoNext)setTimeout(autoNext,3e3)}else if(mode!=="self")rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,wk>0&&!(wTm&&wTm.length)?false:mode==="listen"?"force":true,wk>=0?wTime:onTime,autoNext,{wait:flipMs&&flipMs+200,au:hand,from:()=>wk>0&&wTm&&wTm[wk*WP]||0})
-else rdRec(box.querySelector("#rdRec"),en,opt.lesson&&state.session&&isStudent()?{lesson:opt.lesson,page:i+1}:null)
+else rdRec(box.querySelector("#rdRec"),en,opt.lesson&&state.session&&isStudent()&&!R._off?{lesson:opt.lesson,page:i+1}:null)
 box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
 if(!w)return
 m.classList.add("rd-tap")
@@ -1004,7 +997,8 @@ pop.className="rd-pop"
 pop.innerHTML=`${w[2]?`<img src="${rdImgUrl(w[2])}" alt="">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span>${rdEnOf(R,w)}<button class="rd-pop-x" aria-label="${T2("إِغْلاقٌ","Close")}">✖</button>`
 box.querySelector(".rd-page").appendChild(pop)
 pop.querySelector(".rd-pop-x").onclick=()=>pop.remove()
-if(opt.lesson&&isStudent()&&!tapped.has(w[0])){tapped.add(w[0])
+if(opt.lesson&&R._off&&!tapped.has(w[0])){tapped.add(w[0])
+obPut({k:"w",l:opt.lesson,w:w[0]})}else if(opt.lesson&&isStudent()&&!tapped.has(w[0])){tapped.add(w[0])
 sb.rpc("reader_word_tap",{p_lesson:opt.lesson,p_word:w[0]}).then(({data})=>{if(data!=="added"||!pop.isConnected)return
 const n=document.createElement("a")
 n.className="rd-mw"
@@ -1186,7 +1180,7 @@ rd3d(box,1)
 if(old){rdFlip(bk,old,"fwd")}}
 const result=res=>{const ok=res.score,mx=res.max,star=ok===mx?"🌟🌟🌟":ok>=mx-1?"🌟🌟":ok>=2?"🌟":"💪"
 const pc=rdPicHtml(R,opt.code,"",0,true)
-turn(`<div class="rd-book"><div class="rd-page rd-res${pc.cls}" dir="rtl">${pc.html}<div class="rd-side"><div class="rd-star">${star}</div><h3>${T2("نَتيجَتي","My result")}: <b>${ok}</b> ${T2("مِنْ","of")} <b>${mx}</b></h3>\n        ${!opt.submit?`<p class="muted">${T2("مُعايَنَةُ الْمُعَلِّمِ: لا تُحْفَظُ النَّتيجَةُ.","Teacher preview: the result is not saved.")}</p>`:`<p class="muted">${T2("وَصَلَتْ نَتيجَتي إِلى مُعَلِّمي ✔️","My result reached my teacher ✔️")}</p>`}\n        <div class="rd-rev">${pick.map((q,k)=>{const a=res.answers[k]||{}
+turn(`<div class="rd-book"><div class="rd-page rd-res${pc.cls}" dir="rtl">${pc.html}<div class="rd-side"><div class="rd-star">${star}</div><h3>${T2("نَتيجَتي","My result")}: <b>${ok}</b> ${T2("مِنْ","of")} <b>${mx}</b></h3>\n        ${!opt.submit?`<p class="muted">${T2("مُعايَنَةُ الْمُعَلِّمِ: لا تُحْفَظُ النَّتيجَةُ.","Teacher preview: the result is not saved.")}</p>`:res.wait?`<p class="muted">${T2("نَتيجَتي مَحْفوظَةٌ عَلى جِهازي، وَتَصِلُ إِلى مُعَلِّمي حينَ يَعودُ الْإِنْتَرْنِت","My result is saved on my device and reaches my teacher when I am back online")}</p>`:`<p class="muted">${T2("وَصَلَتْ نَتيجَتي إِلى مُعَلِّمي ✔️","My result reached my teacher ✔️")}</p>`}\n        <div class="rd-rev">${pick.map((q,k)=>{const a=res.answers[k]||{}
 return`<div class="${a.ok?"ok":"no"}"><span>${a.ok?"✅":"❌"}</span><div><b>${esc(q.q)}</b>${a.ok?"":`<small>${T2("الْإِجابَةُ الصَّحيحَةُ","Correct answer")}: ${esc(q.o[q.a])}</small>`}</div></div>`}).join("")}</div>\n        <div class="rd-nav"><button class="btn btn-ghost" id="rdRe">📖 ${T2("أَقْرَأُ الْكِتابَ مَرَّةً أُخْرى","Read the book again")}</button><button class="btn btn-primary" id="rdBack">${T2("رُجوعٌ","Back")}</button></div></div></div></div>`)
 box.querySelector("#rdRe").onclick=()=>opt.reread()
 box.querySelector("#rdBack").onclick=()=>opt.back()}
@@ -1194,10 +1188,14 @@ const finish=async()=>{box.querySelectorAll(".rd-opt").forEach(b=>{b.disabled=tr
 const nn=box.querySelector(".rd-n")
 if(nn)nn.textContent=T2("جارٍ التَّصْحيحُ…","Marking…")
 const payload=ans.map(a=>({i:a.n,c:a.c}))
-if(opt.submit){const r=await sb.rpc("reader_submit",{p_lesson:opt.lesson,p_answers:payload})
-if(r.error){box.innerHTML=`<div class="empty"><strong>${T2("تَعَذَّرَ حِفْظُ الْإِجاباتِ، حاوِلْ مَرَّةً أُخْرى.","Couldn't save your answers. Try again.")}</strong></div>`
-return}result(r.data)}else{const res=payload.map(a=>({...a,ok:Number(R.questions[a.i].a)===Number(a.c)}))
-result({score:res.filter(x=>x.ok).length,max:res.length,answers:res})}}
+const loc=payload.map(a=>({...a,ok:Number(R.questions[a.i].a)===Number(a.c)})),mine={score:loc.filter(x=>x.ok).length,max:loc.length,answers:loc}
+const later=()=>{obPut({k:"q",l:opt.lesson,a:payload,sc:mine.score,mx:mine.max})
+result({...mine,wait:true})}
+if(opt.submit&&R._off){later()
+return}if(opt.submit){const r=await sb.rpc("reader_submit",{p_lesson:opt.lesson,p_answers:payload})
+if(r.error&&isNetErr(r.error)){later()
+return}if(r.error){box.innerHTML=`<div class="empty"><strong>${T2("تَعَذَّرَ حِفْظُ الْإِجاباتِ، حاوِلْ مَرَّةً أُخْرى.","Couldn't save your answers. Try again.")}</strong></div>`
+return}result(r.data)}else result(mine)}
 const draw=()=>{if(i>=pick.length){finish()
 return}const q=pick[i],pc=rdPicHtml(R,opt.code,q.q,i,false,used),dr=box.classList.contains("rd-ltr")?"ltr":"rtl"
 turn(`<div class="rd-book"><div class="rd-top"><span class="pill">❓ ${T2("أَسْئِلَةُ الْكِتابِ","Book questions")}</span><span class="rd-n"><bdi dir="ltr">${i+1} / ${pick.length}</bdi></span></div>\n        <div class="rd-bar"><i style="width:${Math.round(i*100/pick.length)}%"></i></div>\n        <div class="rd-page rd-qpg${pc.cls}" dir="rtl">${pc.html}<div class="rd-side"><h3 class="rd-qq" dir="${dr}">${bkHL(esc(q.q))}</h3>\n        <div class="rd-opts" dir="${dr}">${q.ord.map(k=>`<button class="rd-opt" data-k="${k}">${esc(q.o[k])}</button>`).join("")}</div></div><div class="rd-pn"><span>${i+1}</span></div></div></div>`)
@@ -1354,7 +1352,7 @@ wireImg()
 st.textContent="✓ أُزيلت."})
 draw()}async function readerRun(box,l,u,R,en,ro){box.classList.toggle("rd-ltr",rdLtr(R))
 const T2=(a,b)=>en?b:a
-rdSync.pull()
+if(!R||!R._off)rdSync.pull()
 if(R&&u&&u.track==="non_native"&&!R._en&&(R.words||[]).length){R._en={}
 try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.words.map(w=>w&&w[0]).filter(Boolean));(data||[]).forEach(r=>{R._en[r.word]=r.en})}catch(e){}R._enHide=(u.year_group||1)>=3}if(!R){box.innerHTML=`<div class="empty"><strong>📘 ${T2("لم يُكتب كتاب حراء لهذا الدرس بعد","No Hiraa book for this lesson yet")}</strong>${T2("كتاب قصير من تأليف حراء يقرؤه الطالب صفحة صفحة، ثم يجيب عن خمسة أسئلة، وتصلك النتيجة هنا.","A short Hiraa-written book the student reads page by page, then answers five questions; results reach you here.")}</div>`
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
@@ -1373,13 +1371,16 @@ rdSndCur=a
 b.classList.add("on")
 a.onended=a.onpause=()=>b.classList.remove("on")
 a.play().catch(()=>b.classList.remove("on"))}}
-if(isStudent()){const me=state.session.user.id
+if(isStudent()||R._off){const me=obUid()
 const home=async()=>{box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading…")}</div>`
-const{data:rr}=await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq("student_id",me).maybeSingle()
+const sv=obGet().items[l.code],rq=R._off?{}:await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq("student_id",me).maybeSingle()
+if(!R._off&&!rq.error)obRemember(l.code,rq.data)
+const rr=obMerge(R._off||rq.error?sv&&sv.rr:rq.data,l.id)
 const done=rr&&rr.finished_at,sc=rr&&rr.quiz_at
-box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${(R.questions||[]).length===3?T2("أُجيبُ عَنْ ثَلاثَةِ أَسْئِلَةٍ","I answer three questions"):T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div>`)}</div>`
+box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${(R.questions||[]).length===3?T2("أُجيبُ عَنْ ثَلاثَةِ أَسْئِلَةٍ","I answer three questions"):T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div><div class="ob-sv"></div>`)}</div>`
 coverSnd()
-sb.from("reader_recordings").select("page").eq("lesson_id",l.id).eq("student_id",me).then(({data:vp})=>{const nv=box.querySelector(".rd-cover .rd-nav")
+if(!R._off)obBtn(box.querySelector(".ob-sv"),l,u,R,en,rr)
+if(!R._off)sb.from("reader_recordings").select("page").eq("lesson_id",l.id).eq("student_id",me).then(({data:vp})=>{const nv=box.querySelector(".rd-cover .rd-nav")
 if(!nv||!(vp||[]).length)return
 const a=document.createElement("a")
 a.className="btn btn-ghost"
@@ -1394,7 +1395,7 @@ if(qz)qz.onclick=quiz
 const go1=window.__rdGo===l.code
 window.__rdGo=null
 if(go1&&!done&&rr)box.querySelector("#rdRead").click()}
-const save=(seen,all,s)=>sb.rpc("reader_progress",{p_lesson:l.id,p_seen:seen,p_total:all,p_seconds:s}).then(()=>{})
+const save=(seen,all,s)=>R._off?obPut({k:"p",l:l.id,seen,total:all,s}):sb.rpc("reader_progress",{p_lesson:l.id,p_seen:seen,p_total:all,p_seconds:s}).then(r=>{if(r.error&&isNetErr(r.error))obPut({k:"p",l:l.id,seen,total:all,s})})
 const read=(seen,mode,fresh)=>rdBook(box,R,en,{code:l.code,seen,cont:mode==="self"&&seen>0,save,back:home,done:quiz,mode,newSticker:!!fresh,lib,libHref:ro&&ro.href,lesson:l.id,pre:u&&u.track==="non_native"&&!seen,nn:u&&u.track==="non_native"})
 const quiz=()=>rdQuiz(box,R,en,{code:l.code,submit:true,lesson:l.id,back:home,reread:()=>read(0)})
 home()
@@ -3650,7 +3651,94 @@ const en=LANG==="en",nm=`<bdi>${esc(String(name||"").split(" ")[0])}</bdi>`,G=(m
 const min=n=>RA_N(n,en,"دقيقة","دقيقتان","دقائق","minute","minutes").replace(/^دقيقة$/,"دقيقة واحدة"),days=n=>RA_N(n,en,"يوم","يومان","أيام","day","days").replace(/^يوم$/,"يوم واحد").replace(/^(\d+) يوم$/,"$1 يومًا")
 if(!B.length&&!D.minutes){el.innerHTML=`<h2>${CT("القراءة هذا الأسبوع","Reading this week")}</h2><p class="muted">${G(`لم يفتح ${nm} كتابًا هذا الأسبوع. عشر دقائق معًا قبل النوم بداية جميلة.`,`لم تفتح ${nm} كتابًا هذا الأسبوع. عشر دقائق معًا قبل النوم بداية جميلة.`,`${nm} hasn't opened a book this week. Ten minutes together at bedtime is a lovely start.`)}</p>`
 return}const sub=b=>b.finished?b.max?CT(`الأسئلة ${b.score} من ${b.max}`,`Questions ${b.score} of ${b.max}`):G("أنهاه","أنهته","Finished"):CT(`وصل إلى الصفحة ${b.seen}`,`Reached page ${b.seen}`).replace("وصل",D.girl&&!en?"وصلت":"وصل")
-el.innerHTML=`<h2>${CT("القراءة هذا الأسبوع","Reading this week")}</h2>\n      <p class="rw-sum">${D.minutes?`${G("قرأ","قرأت",`${nm} read for`)} ${en?"":nm} <b>${min(D.minutes)}</b>${D.days?` ${CT("في","over")} <b>${days(D.days)}</b>`:""}`:`${G("قرأ","قرأت",`${nm} read`)} ${en?"":nm}`}${fin?`${D.minutes?CT("، ",", "):" "}${G(D.minutes?"وأنهى":"",D.minutes?"وأنهت":"",D.minutes?"and finished":"")} <b>${RA_N(fin,en,"كتابًا","كتابين","كتب","book","books").replace(/^كتابًا$/,"كتابًا واحدًا")}</b>`:""}.</p>\n      ${B.length?`<div class="lx-lib lb"><section class="lb-sh ra-sh"><div class="lx-rail">${B.map(b=>`<div class="lb-i">${lxCard({id:b.id,code:b.code,R:{title:b.title,cover:b.cover,pages:[]}},{href:`#/read/${encodeURIComponent(b.code)}?from=home`,src:b.img?rdImgUrl(b.img):lxCoverSrc(b.code,{cover:b.cover,pages:[]}),sub:""})}<small>${sub(b)}</small></div>`).join("")}</div></section></div>`:""}\n      ${D.note?`<p class="rw-note"><small>${CT("كتب المعلم عن قراءته","The teacher's note on the reading").replace("قراءته",D.girl&&!en?"قراءتها":"قراءته")}</small><bdi>${esc(D.note)}</bdi></p>`:""}\n      ${D.words&&D.words.length?`<h3>${CT("كلمات جديدة","New words")}</h3><dl class="rw-w">${D.words.map(w=>`<div><dt dir="auto">${esc(w.w)}</dt><dd dir="auto">${esc(rdNoEmo(String(w.m||"").replace(/^[\d#*]\uFE0F?\u20E3\s*/,"")))}</dd></div>`).join("")}</dl>`:""}\n      ${D.q?`<h3>${G("اسألوه عن الكتاب","اسألوها عن الكتاب","Ask about the book")}</h3><p class="rw-q" dir="auto">${esc(D.q.q)}</p><details class="rw-a"><summary>${CT("الجواب","Answer")}</summary><p dir="auto">${esc(D.q.a||"")}</p></details><p class="muted">${G("ثم اسألوه: ما أكثر شيء أعجبك في الكتاب؟ ولماذا؟","ثم اسألوها: ما أكثر شيء أعجبكِ في الكتاب؟ ولماذا؟","Then ask: what did you like most in the book, and why?")}</p>`:""}\n      ${D.voice?`<p><a class="ra-lk" href="#/my-voice${sid===(state.session.user||{}).id?"":"?student="+sid}"><b>${CT(`كتب بصوت ${nm}`,`Books in ${nm}'s voice`)}</b><small>${CT("صفحات سُجّلت هذا الأسبوع: ","Pages recorded this week: ")}${D.voice}</small></a></p>`:""}`}function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
+el.innerHTML=`<h2>${CT("القراءة هذا الأسبوع","Reading this week")}</h2>\n      <p class="rw-sum">${D.minutes?`${G("قرأ","قرأت",`${nm} read for`)} ${en?"":nm} <b>${min(D.minutes)}</b>${D.days?` ${CT("في","over")} <b>${days(D.days)}</b>`:""}`:`${G("قرأ","قرأت",`${nm} read`)} ${en?"":nm}`}${fin?`${D.minutes?CT("، ",", "):" "}${G(D.minutes?"وأنهى":"",D.minutes?"وأنهت":"",D.minutes?"and finished":"")} <b>${RA_N(fin,en,"كتابًا","كتابين","كتب","book","books").replace(/^كتابًا$/,"كتابًا واحدًا")}</b>`:""}.</p>\n      ${B.length?`<div class="lx-lib lb"><section class="lb-sh ra-sh"><div class="lx-rail">${B.map(b=>`<div class="lb-i">${lxCard({id:b.id,code:b.code,R:{title:b.title,cover:b.cover,pages:[]}},{href:`#/read/${encodeURIComponent(b.code)}?from=home`,src:b.img?rdImgUrl(b.img):lxCoverSrc(b.code,{cover:b.cover,pages:[]}),sub:""})}<small>${sub(b)}</small></div>`).join("")}</div></section></div>`:""}\n      ${D.note?`<p class="rw-note"><small>${CT("كتب المعلم عن قراءته","The teacher's note on the reading").replace("قراءته",D.girl&&!en?"قراءتها":"قراءته")}</small><bdi>${esc(D.note)}</bdi></p>`:""}\n      ${D.words&&D.words.length?`<h3>${CT("كلمات جديدة","New words")}</h3><dl class="rw-w">${D.words.map(w=>`<div><dt dir="auto">${esc(w.w)}</dt><dd dir="auto">${esc(rdNoEmo(String(w.m||"").replace(/^[\d#*]\uFE0F?\u20E3\s*/,"")))}</dd></div>`).join("")}</dl>`:""}\n      ${D.q?`<h3>${G("اسألوه عن الكتاب","اسألوها عن الكتاب","Ask about the book")}</h3><p class="rw-q" dir="auto">${esc(D.q.q)}</p><details class="rw-a"><summary>${CT("الجواب","Answer")}</summary><p dir="auto">${esc(D.q.a||"")}</p></details><p class="muted">${G("ثم اسألوه: ما أكثر شيء أعجبك في الكتاب؟ ولماذا؟","ثم اسألوها: ما أكثر شيء أعجبكِ في الكتاب؟ ولماذا؟","Then ask: what did you like most in the book, and why?")}</p>`:""}\n      ${D.voice?`<p><a class="ra-lk" href="#/my-voice${sid===(state.session.user||{}).id?"":"?student="+sid}"><b>${CT(`كتب بصوت ${nm}`,`Books in ${nm}'s voice`)}</b><small>${CT("صفحات سُجّلت هذا الأسبوع: ","Pages recorded this week: ")}${D.voice}</small></a></p>`:""}`}function obHas(code){return!!obGet().items[code]}function obCan(){return"caches"in window&&"serviceWorker"in navigator&&(location.protocol==="https:"||!!window.__obTest)}function obMerge(rr,id){const L=obOut(obUid()).filter(x=>x.l===id)
+if(!L.length)return rr
+const r=Object.assign({pages_seen:0,total_pages:0,seconds:0},rr||{})
+L.forEach(x=>{if(x.k==="p"){r.pages_seen=Math.max(r.pages_seen||0,x.seen)
+r.total_pages=x.total
+if(x.total>0&&x.seen>=x.total&&!r.finished_at)r.finished_at=new Date(x.at).toISOString()}else if(x.k==="q"){r.quiz_at=new Date(x.at).toISOString()
+r.score=x.sc
+r.max_score=x.mx}})
+return r}function obPut(x){const u=obUid()
+if(!u)return
+const q=obOut(u)
+x.at=Date.now()
+x.n=x.at+"-"+Math.random().toString(36).slice(2,7)
+const old=q.find(y=>y.k===x.k&&y.l===x.l&&y.n!==obNow&&(x.k!=="w"||y.w===x.w))
+if(old&&x.k==="p"){old.seen=Math.max(old.seen,x.seen)
+old.total=x.total
+old.s=Math.min(7200,(old.s||0)+(x.s||0))}else if(old&&x.k==="q")Object.assign(old,x)
+else if(!old)q.push(x)
+obW("hira-ob-out:"+u,q)
+clearTimeout(obT)
+if(navigator.onLine&&!state.obOff)obT=setTimeout(obFlush,4e3)}async function obOpen(code){const c=await caches.open("hira-books"),r=await c.match(obKey(code))
+if(!r)return null
+const X=await r.json(),M={}
+obUrls.forEach(u=>URL.revokeObjectURL(u))
+obUrls=[]
+await Promise.all((X.files||[]).map(async f=>{const z=await c.match(f)
+if(z){M[f]=URL.createObjectURL(await z.blob())
+obUrls.push(M[f])}}))
+const R=X.R,m=f=>M[obAbs(rdImgUrl(f))]||f;(R.pages||[]).forEach(p=>{if(p&&p.img)p.img=m(p.img)});(R.words||[]).forEach(w=>{if(w&&w[2])w[2]=m(w[2])})
+const A={}
+Object.keys(R.audio||{}).forEach(k=>{const s=rdSndSrc(R,k)
+A[k]=s&&M[obAbs(s)]||R.audio[k]})
+R.audio=A
+R._cv=M[X.cv]||""
+R._off={code}
+return X}function obMB(n){return`<bdi dir="ltr">${(n/1048576).toFixed(1)}</bdi> ${CT("ميجا","MB")}`}function obN(n){return LANG==="en"?`${n} book${n===1?"":"s"}`:n===1?"كتاب واحد":n===2?"كتابان":`${n} ${n%100>=3&&n%100<=10?"كتب":"كتابًا"}`}function obErr(e){return e&&e.message==="space"?CT("المساحة على جهازك لا تكفي. احذف كتابًا محفوظًا ثم حاول.","Not enough space on your device. Remove a saved book and try again."):CT("لم يكتمل الحفظ. تأكد من الاتصال ثم حاول.","The book was not saved. Check your connection and try again.")}function obBtn(el,l,u,R,en,rr){if(!el||!obCan())return
+const T2=(a,b)=>en?b:a,it=obGet().items[l.code]
+el.innerHTML=it?`<span class="ob-ok"><i aria-hidden="true">✓</i> ${T2("مَحْفوظٌ عَلى جِهازي","Saved on my device")}</span> <a href="#/my-books">${T2("كُتُبي الْمَحْفوظَةُ","My saved books")}</a>`:`<button type="button" class="ob-b"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>${T2("أَحْفَظُ الْكِتابَ لِأَقْرَأَهُ بِلا إِنْتَرْنِت","Save to read offline")}</span></button>`
+const b=el.querySelector(".ob-b")
+if(b)b.onclick=async()=>{b.disabled=true
+const s=b.querySelector("span")
+b.classList.add("on")
+try{await obSave(l,u,R,rr,(i,n)=>{s.innerHTML=`${T2("جارٍ الْحِفْظُ","Saving")} <bdi dir="ltr">${i}/${n}</bdi>`
+b.style.setProperty("--p",Math.round(i*100/Math.max(1,n))+"%")})
+if(el.isConnected)obBtn(el,l,u,R,en,rr)}catch(e){toast(obErr(e))
+if(el.isConnected)obBtn(el,l,u,R,en,rr)}}}function obStrip(el,next){if(!el||!obCan())return
+const u=obUid(),n=Object.keys(obGet(u).items).length
+obW("hira-ob-next:"+u,(next||[]).map(b=>b.code).filter((c,i,A)=>A.indexOf(c)===i).slice(0,12))
+el.innerHTML=`<a class="ra-lk ob-lk" href="#/my-books"><b>${CT("كتبي المحفوظة","My saved books")}</b><small>${n?CT(`${obN(n)} بلا إنترنت`,`${obN(n)} offline`):CT("اقرأ بلا إنترنت في السيارة والسفر","Read offline in the car or when travelling")}</small></a>`}async function pageObRead(code,params){const h=navH()
+setNav("lib")
+loading()
+const o=obGet(),it=o.items[code]
+if(it&&Date.now()-(o.ok||it.at)>30*864e5){h(`<section class="wrap"><div class="empty"><strong>${CT("اتصل بالإنترنت مرة واحدة لتجدد كتبك المحفوظة.","Go online once to renew your saved books.")}</strong><p>${CT("الكتب المحفوظة تحتاج إلى اتصال واحد كل 30 يومًا.","Saved books need one connection every 30 days.")}</p><p><a class="btn btn-ghost" href="#/my-books">${CT("كتبي المحفوظة","My saved books")}</a></p></div></section>`)
+return}const X=it&&await obOpen(code).catch(()=>null)
+if(!X){if(it)obDel(code)
+location.replace("#/my-books")
+return}thmFonts()
+state.pageSubject=SUBJECT_BY_ID[X.u.subject_id]||"islamic"
+setTheme()
+const en=X.u.track==="non_native"&&(X.u.year_group||1)<=2
+h(`<section class="wrap"><div class="crumbs lx-rd-crumbs" style="margin:14px 0"><a href="#/my-books">${CT("كتبي المحفوظة","My saved books")}</a></div><div id="rdBox"></div></section>`)
+readerRun(document.getElementById("rdBox"),X.l,X.u,X.R,en,{href:"#/my-books"})}async function pageMyBooks(){const h=navH()
+setNav("lib")
+const u=obUid(),off=!!state.obOff||!navigator.onLine
+if(!u){location.replace("#/login")
+return}const o=obGet(u),C=Object.keys(o.items).sort((a,b)=>o.items[b].at-o.items[a].at),wait=obOut(u).some(x=>x.k!=="w"),c=obCan()?await caches.open("hira-books"):null
+await hookIxP
+await lbMap()
+const cv={}
+if(c)await Promise.all(C.map(async k=>{try{const r=o.items[k].cv&&await c.match(o.items[k].cv)
+if(r)cv[k]=URL.createObjectURL(await r.blob())}catch(e){}}))
+const next=off?[]:obJ("hira-ob-next:"+u,[]).filter(k=>!o.items[k]).slice(0,5),tot=C.reduce((a,k)=>a+(o.items[k].size||0),0)
+const card=k=>{const it=o.items[k],r=obMerge(it.rr,it.id)
+return`<div class="lb-i ob-i">${lxCard({id:it.id,code:k,R:{title:it.t,cover:it.c,pages:[]}},{href:`#/read/${encodeURIComponent(k)}?from=saved`,src:cv[k]||"",fin:!!(r&&r.finished_at),ip:!!(r&&!r.finished_at&&r.pages_seen),n:lxStarN(r),sub:""})}<button type="button" class="ob-x" data-x="${esc(k)}" aria-label="${CT("احذف من جهازي","Remove from my device")}: ${esc(it.t)}">${CT("احذف","Remove")}</button></div>`}
+h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("كتبي المحفوظة","My saved books")}</h1></div></div></section>\n      <div class="wrap lx-lib lb ob-pg">${off?`<p class="ob-off-n" role="status">${CT("أنت الآن بلا إنترنت. اقرأ كتبك المحفوظة، وتصل قراءتك إلى معلمك حين يعود الاتصال.","You are offline. Read your saved books; your reading reaches your teacher when you are back online.")}</p>`:wait?`<p class="ob-off-n" id="obWait" role="status">${CT("نرسل ما قرأته بلا إنترنت إلى معلمك.","Sending your offline reading to your teacher.")}</p>`:""}\n      ${C.length?`<p class="muted ob-sum">${obN(C.length)} · ${obMB(tot)}</p><div class="bk-shelf ob-g">${C.map(card).join("")}</div>`:`<div class="empty"><strong>${CT("لم تحفظ كتابًا بعد","No saved books yet")}</strong>${CT("افتح أي كتاب واضغط «أحفظ الكتاب»، فتقرأه بصوره وصوته في السيارة أو الطائرة.","Open any book and choose “Save to read offline”. You get its pictures and audio in the car or on a plane.")}</div>`}\n      <div class="ob-act">${next.length&&obCan()?`<button type="button" class="btn btn-primary" id="obNx">${CT(next.length===1?"احفظ كتابي التالي":next.length===2?"احفظ كتابيّ التاليين":`احفظ ${next.length} كتب من كتبي التالية`,`Save my next ${obN(next.length)}`)}</button>`:""}${off?"":`<a class="btn btn-ghost" href="#/maktaba">${CT("مكتبة حراء","Hiraa Library")}</a>`}</div>\n      ${isIOS&&!isStandalone()?`<p class="muted ob-ios">${CT("على الآيفون والآيباد: أضف حراء إلى الشاشة الرئيسية وافتحها منها، ثم احفظ كتبك. من غير ذلك قد يحذفها الجهاز إن لم تفتح حراء أسبوعًا.","On iPhone and iPad: add Hiraa to your Home Screen, open it from there, then save your books. Otherwise the device may delete them after a week without opening Hiraa.")}</p>`:""}</div>`)
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const it=o.items[b.dataset.x]
+if(!confirm(CT(`أتحذف «${it.t}» من جهازك؟ تبقى قراءتك ونتيجتك في حسابك.`,`Remove “${it.t}” from your device? Your reading and score stay in your account.`)))return
+await obDel(b.dataset.x)
+pageMyBooks()})
+const nx=document.getElementById("obNx")
+if(nx)nx.onclick=async()=>{nx.disabled=true
+const sq=state.navSeq
+let ok=0,er=null
+for(let i=0;i<next.length&&!er;i++){nx.innerHTML=`${CT("جارٍ الحفظ","Saving")} <bdi dir="ltr">${i+1}/${next.length}</bdi>`
+try{const X=await obFetch(next[i]),{data:rr}=await sb.from("reader_reads").select("*").eq("lesson_id",X.l.id).eq("student_id",u).maybeSingle()
+await obSave(X.l,X.u,X.R,rr)
+ok++}catch(e){er=e}}toast(er?obErr(er):CT("حُفظت الكتب على جهازك","Your books are saved on this device"))
+if(state.navSeq===sq)pageMyBooks()}}function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
 if(!box)return
 const deck="lesson:"+l.code,me=state.session&&state.session.user&&state.session.user.id
 let q=cards0.slice(),i=0,known=0,flipped=false
@@ -10264,11 +10352,12 @@ const NM={islamic:CT("التربية الإسلامية","Islamic Education"),ar
 const shelf=(id,pic,title,sub,L,all,cls2)=>L.length?`<section class="lx-ug lb-sh ${cls2||""}" id="${id}"><header>${pic?`<span class="lb-pic"><img src="${pic}" alt="" loading="lazy"></span>`:""}<div><h2>${title}</h2>${sub?`<small>${sub}</small>`:""}</div>${all?`<a class="lb-all" href="${all}">${CT("عرض الكل","Show all")}</a>`:""}${lxArrHtml().replace(/<button type="button" class="lx-all".*?<\/button>/,"")}</header><div class="bk-shelf lx-rail">${L.map(b=>card(b)).join("")}</div><i class="lb-board" aria-hidden="true"></i></section>`:""
 const favShelf=()=>shelf("lbFavS","",CT("كتبي المفضلة","My favourites"),"",lbFav().map(id=>M.get(id)).filter(Boolean),"","lb-favs")
 const near=LV.filter(b=>b.lv===lv||b.lv===lv+1),lvL=near.filter(b=>!fin(b)).concat(near.filter(fin)).slice(0,12)
-h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <div id="lbVoice"></div><section class="lb-res" id="lbRes" hidden></section><div id="lbBody"><div id="lbTp"></div>\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
+h(`<section class="page-head lb-head"><div class="wrap"><div class="lb-hr"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1>${kid?"":lxSearchHtml("")}</div></div></section>\n      <div class="wrap lx-lib lb${kid?" lb-kid":""}">\n      ${main1?`<section class="lb-top"><div class="lb-now">${card(main1,true)}<div class="lb-nt"><small>${cur?CT("تقرأ الآن","You're reading"):today&&main1===today.b?CT("كتاب درس اليوم","Today's lesson book"):CT("ابدأ بهذا الكتاب","Start with this book")}</small><h2>${esc(main1.R.title)}</h2>${main1.lt&&main1.lt!==main1.R.title?`<p>${esc(main1.lt)}</p>`:""}${n1?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n1}" aria-valuenow="${k1}"><i style="width:${Math.max(4,Math.round(k1*100/n1))}%"></i></div><p>${CT(`الصفحة ${k1} من ${n1}`,`Page ${k1} of ${n1}`)}</p>`:""}<a class="btn btn-primary"${cur?` data-go="${esc(main1.code)}"`:""} href="${href(main1)}">${cur?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></div>\n        <div class="lb-side">${side.map(([t,b])=>`<div class="lb-s">${card(b,true)}<a href="${href(b)}"><small>${t}</small><b>${esc(b.R.title)}</b></a></div>`).join("")}<div id="lbGoal">${goalHtml()}</div></div></section>`:""}\n      <div class="lb-lks"><div id="lbVoice"></div><div id="lbOb"></div></div><section class="lb-res" id="lbRes" hidden></section><div id="lbBody"><div id="lbTp"></div>\n      ${shelf("lbPk","",CT("اختيار معلمك","Your teacher's choice"),"",P,"")}\n      ${G.map(x=>{const d=x.L.filter(fin).length
 return shelf("lb-"+x.k,subjPic(x.k,x.trk==="NN"?"non_native":"native"),NM[x.k],CT(`قرأتَ ${d} من ${x.L.length} كتابًا`,`${d} of ${x.L.length} books read`),lbWindow(x.L,RR,kid?8:12),lbAll(x.k,x.y,x.trk))}).join("")}\n      <div id="lbFavBox">${favShelf()}</div>\n      ${shelf("lbLv","",CT("قصص من مستواك","Stories at your level"),CT("تقدّم إلى المستوى التالي حين تتقن ثلاثة كتب","Move up when you master three books"),lvL,`#/maktaba?t=${atrk}`)}\n      ${shelf("lbTop","",CT("الأكثر قراءة في صفك","Most read in your class"),"",TOP,"")}</div></div>`)
 const root=document.querySelector(".lb")
 lxWire(root,".lb-sh")
 raLink(document.getElementById("lbVoice"),me)
+obStrip(document.getElementById("lbOb"),[main1,...side.map(x=>x[1]),...P,...G.flatMap(x=>lbWindow(x.L,RR,6)),...lvL].filter(b=>b&&!fin(b)))
 lbTopics(document.getElementById("lbTp"),M,LV,lv,RR,card).catch(()=>{})
 root.addEventListener("click",e=>{const f=e.target.closest(".lb-fav")
 if(f){const id=f.dataset.fav,L=lbFav(),had=L.includes(id),N=had?L.filter(x=>x!==id):[id,...L].slice(0,60)
@@ -10500,10 +10589,12 @@ if(rm)rm.onclick=async()=>{if(!confirm("إزالة صورة هذه البطاق�
 const r=await sb.rpc("fc_image_set",{p_code:code,p_key:x.key,p_kind:x.kind,p_file:""})
 if(r.error){st.textContent="⚠️ "+r.error.message
 return}done()}})}async function pageRead(code,params){const h=navH()
-const from=params&&params.get?params.get("from"):null
+const from=params&&params.get?params.get("from"):null,saved=obHas(code)
+if(saved&&(from==="saved"||state.obOff||!navigator.onLine))return pageObRead(code)
 setNav("lib")
 loading()
-const{data:l}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
+const{data:l,error:lE}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
+if(saved&&lE&&isNetErr(lE))return pageObRead(code)
 if(!l){h(`<div class="wrap loading">لم يُعثر على هذا الكتاب.</div>`)
 return}const{data:R}=state.session?await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle():{data:null}
 const u=l.units||{},trk=u.track==="non_native"?"NN":"N",en=u.track==="non_native"&&(u.year_group||1)<=2
@@ -11587,7 +11678,7 @@ recMarks((data||[]).filter(r=>r.status!=="submitted").map(r=>r.id)).then(M=>box.
 box.querySelectorAll("[data-fb]").forEach(b=>b.onclick=async()=>{const au=await recAudioEl(b.dataset.fb)
 if(au)b.replaceWith(au)
 else toast(nn?"Could not play the note":"تعذّر تشغيل الملاحظة")})}
-listMine()}async function lbMap(){if(!LB_MAP){const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])}return LB_MAP}async function lbBanner(code,alt){await lbMap()
+listMine()}async function lbBanner(code,alt){await lbMap()
 const f=LB_MAP&&LB_MAP[code]
 if(!f||!/^[a-z0-9-]+\.webp$/.test(f))return""
 return`<img class="lb-img" src="art/banner/${f}" alt="" aria-hidden="true" width="720" height="480" decoding="async">`}function todaySession(l,o){const en=!!o.en,L=(e,a)=>en?e:a,N=n=>String(n)
@@ -20195,12 +20286,7 @@ s.style.paddingTop="0"
 s.innerHTML=`<div class="wrap"><a class="gb-card" href="#/books?g=${y}"><span>📚</span><div><b>${CT("كتاب الفصل","Term book")} · ${CT("الصف "+(ORD_GRADE[y]||y),"Grade "+y)}</b><small>${isStaff()?CT("رشّح كتابًا لطلاب هذا الصف وتابع قراءتهم","Recommend a book for this grade and follow reading"):CT("الكتاب الذي رشّحه معلمك لهذا الفصل الدراسي","The book your teacher recommended this term")}</small></div><em>←</em></a></div>`
 const first=m.querySelector(".section")
 if(first)first.before(s)
-else m.appendChild(s)}function thmFonts(){if(thmFonts.done||!window.FontFace||!document.fonts)return
-thmFonts.done=true
-fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(atob(THM_PACK.k),c=>c.charCodeAt(0))
-THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
-for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
-new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function ageBand(g){g=+g||0
+else m.appendChild(s)}function ageBand(g){g=+g||0
 return!g?"":g<=3?"k":g<=8?"m":"s"}function printAppreciation(o){const en=!!o.en,name=esc(state.profile&&state.profile.full_name_ar||""),pct=o.max?Math.round(o.score/o.max*100):0
 const stars=pct>=80?3:pct>=50?2:1
 const praise=en?pct>=80?"Outstanding achievement!":pct>=50?"Great effort, keep going!":"A good start, keep practising!":pct>=80?"إنجاز متميّز، بارك الله فيك!":pct>=50?"جهد رائع، واصل تقدّمك!":"بداية طيبة، واصل التدريب!"
