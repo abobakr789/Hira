@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="d7d5506a4221"
+window.__moreBuild="363d41f21083"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -4186,15 +4186,12 @@ clearTimeout(S.t)
 const go=()=>sb.from("vocab_progress").upsert({student_id:state.session.user.id,track:q,data:S.p,updated_at:(new Date).toISOString()}).then(()=>{},()=>{})
 if(now)go()
 else S.t=setTimeout(go,1500)}function vwSay(q,w){const f=VW[q].a[vwKey(w)]
-if(f)return mkPlayRec(new URL("resources/words/"+f,location.href.split("#")[0]).href)
-if(!mkArVoice()){toast(CT("لا يوجد صوت عربي على جهازك. أضفه من إعدادات اللغة، أو افتح الصفحة في Chrome.","Your device has no Arabic voice. Add one in language settings, or open this page in Chrome."))
-return}mkSpeak([{t:w[0].replace(/\s*\/\s*/g,"، ")}])}async function pageArWords(q,pid){const h=navH()
+if(f)mkPlayRec(new URL("resources/words/"+f,location.href.split("#")[0]).href)}async function pageArWords(q,pid){const h=navH()
 q=q==="alevel"?"alevel":"gcse"
 setNav("grades")
 state.pageSubject="arabic"
 setTheme()
 loading()
-if(window.speechSynthesis)speechSynthesis.getVoices()
 let S
 try{S=await vwLoad(q)}catch(e){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>${CT("تعذّر تحميل الكلمات","The words could not be loaded")}</strong></div></div></section>`)
 return}const D=S.d,name=AR_TK[q].name,all=D.packs.flatMap(p=>p.words.map(w=>({w,p,k:vwKey(w)}))),pack=pid&&D.packs.find(p=>p.id===pid)
@@ -4205,7 +4202,7 @@ const head=(t,sub)=>`<section class="page-head"><div class="wrap">${crumb}<h1>${
 const bar=(a,b)=>`<span class="vw-bar" role="img" aria-label="${a} / ${b}"><i style="width:${Math.round(a/Math.max(1,b)*100)}%"></i></span>`
 const home=()=>{const L=pack?all.filter(x=>x.p===pack):all,du=due(L).length,fresh=L.filter(x=>!S.p[x.k]).length,kn=known(L)
 const cta=du?CT(`${du} كلمة حان وقت مراجعتها`,`${du} word${du===1?"":"s"} to review now`):fresh?CT("كلمات جديدة تنتظرك","New words are ready"):CT("راجعتَ كلّ شيء اليوم. يمكنك أن تتدرّب مرة أخرى.","All caught up today. You can still practise.")
-h(`${head(pack?`${esc(pack.ar)} <small dir="ltr" class="vw-en">${esc(pack.en)}</small>`:CT("كلمات الامتحان","Exam words"),pack?"":q==="gcse"?CT("الكلمات الأساسية لموضوعات 1AA0 الخمسة.","Core words for the five 1AA0 themes."):CT("مفردات محاور 9AA0 الأربعة ومقابلها الإنجليزي.","Vocabulary for the four 9AA0 themes."))}\n        <section class="section" style="padding-top:8px"><div class="wrap vw">\n        <div class="vw-start"><div><b>${cta}</b><span>${CT("10 كلمات · نحو 4 دقائق","10 words · about 4 minutes")}</span></div><button class="btn btn-primary" id="vwGo">${CT("ابدأ","Start")}</button><p>${bar(kn,L.length)}<small>${CT(`تعرف ${kn} من ${L.length}`,`You know ${kn} of ${L.length}`)}</small></p></div>\n        ${pack?`<ul class="vw-list">${pack.words.map((w,i)=>`<li><button class="vw-say" data-i="${i}" aria-label="${CT("استمع","Listen")}">${say}</button><b lang="ar" dir="rtl">${esc(w[0])}</b><span dir="ltr">${esc(w[1])}</span>${w[2]?`<small lang="ar" dir="rtl">${esc(w[2])}</small>`:""}</li>`).join("")}</ul>`:`<p class="muted" style="margin:22px 0 0">${CT("أو اختر موضوعًا:","Or choose a topic:")}</p>`+D.themes.map((t,i)=>{const P=D.packs.filter(p=>p.t===i+1)
+h(`${head(pack?`${esc(pack.ar)} <small dir="ltr" class="vw-en">${esc(pack.en)}</small>`:CT("كلمات الامتحان","Exam words"),pack?"":q==="gcse"?CT("الكلمات الأساسية لموضوعات 1AA0 الخمسة.","Core words for the five 1AA0 themes."):CT("مفردات محاور 9AA0 الأربعة ومقابلها الإنجليزي.","Vocabulary for the four 9AA0 themes."))}\n        <section class="section" style="padding-top:8px"><div class="wrap vw">\n        <div class="vw-start"><div><b>${cta}</b><span>${CT("10 كلمات · نحو 4 دقائق","10 words · about 4 minutes")}</span></div><button class="btn btn-primary" id="vwGo">${CT("ابدأ","Start")}</button><p>${bar(kn,L.length)}<small>${CT(`تعرف ${kn} من ${L.length}`,`You know ${kn} of ${L.length}`)}</small></p></div>\n        ${pack?`<ul class="vw-list">${pack.words.map((w,i)=>`<li>${S.a[vwKey(w)]?`<button class="vw-say" data-i="${i}" aria-label="${CT("استمع","Listen")}">${say}</button>`:""}<b lang="ar" dir="rtl">${esc(w[0])}</b><span dir="ltr">${esc(w[1])}</span>${w[2]?`<small lang="ar" dir="rtl">${esc(w[2])}</small>`:""}</li>`).join("")}</ul>`:`<p class="muted" style="margin:22px 0 0">${CT("أو اختر موضوعًا:","Or choose a topic:")}</p>`+D.themes.map((t,i)=>{const P=D.packs.filter(p=>p.t===i+1)
 return P.length?`<h2 class="vw-th">${esc(CT(t[0],t[1]))}</h2><div class="vw-packs">${P.map(p=>{const X=all.filter(x=>x.p===p),n=known(X),d=due(X).length
 return`<a href="#/ar-words/${q}/${p.id}"><b>${esc(p.ar)}</b><small dir="ltr">${esc(p.en)}</small>${bar(n,X.length)}<span><bdi dir="ltr">${n} / ${X.length}</bdi>${d?` · ${CT(`${d} للمراجعة`,`${d} to review`)}`:""}</span></a>`}).join("")}</div>`:""}).join("")}\n        </div></section>`)
 document.getElementById("vwGo").onclick=()=>run(L)
@@ -4234,9 +4231,10 @@ document.getElementById("vwX").onclick=e=>{e.preventDefault()
 vwSave(q,1)
 home()}
 window.scrollTo(0,0)}
-const step=()=>{const s=steps[i],x=s.x,w=x.w,box=S.p[x.k]?S.p[x.k][0]:0,big=`<div class="vw-word"><b lang="ar" dir="rtl">${esc(w[0])}</b><button class="vw-say" id="vwSay" aria-label="${CT("استمع","Listen")}">${say}</button></div>`
+const step=()=>{const s=steps[i],x=s.x,w=x.w,box=S.p[x.k]?S.p[x.k][0]:0,big=`<div class="vw-word"><b lang="ar" dir="rtl">${esc(w[0])}</b>${S.a[x.k]?`<button class="vw-say" id="vwSay" aria-label="${CT("استمع","Listen")}">${say}</button>`:""}</div>`
 if(s.teach){frame(`<div class="vw-card"><small class="vw-tag">${CT("كلمة جديدة","New word")}</small>${big}<p class="vw-mean" dir="ltr">${esc(w[1])}</p>${w[2]?`<p class="vw-ex" lang="ar" dir="rtl">${esc(w[2])}</p>`:""}</div><button class="btn btn-primary vw-next" id="vwN">${CT("التالي","Next")}</button>`)
-document.getElementById("vwSay").onclick=()=>vwSay(q,w)
+const sb0=document.getElementById("vwSay")
+if(sb0)sb0.onclick=()=>vwSay(q,w)
 const n=document.getElementById("vwN")
 n.onclick=next
 n.focus({preventScroll:true})
@@ -4410,10 +4408,11 @@ if(x)x.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`
 if(s>=120)spMicOff()}
 tk()
 r.tm=setInterval(tk,300)}
-draw()}function spReview(box,T){if(!box||!T)return
+draw()}var spaPlay=k=>{if(SPA[k])mkPlayRec(new URL("art/exam/speak/"+SPA[k],location.href.split("#")[0]).href)}
+function spReview(box,T){if(!box||!T)return
 const ks=Object.keys(T.clips),me=state.session&&isStudent()
-box.innerHTML=`<h3 style="margin:14px 0 6px">${ks.length?CT("اسمع نفسك وقارن","Listen and compare"):CT("إجابات نموذجية","Model answers")}</h3>${T.qs.map((q,i)=>`<div class="form-card sp-row"><b>${esc(spQ(q))}</b>${T.clips[i]?`<audio controls class="rec-audio" src="${T.clips[i].url}"></audio>`:""}<details><summary>${CT("إجابة نموذجية","Model answer")}</summary><p>${esc(q.m||"")}</p><button type="button" class="btn btn-ghost btn-small" data-say="${i}">🔊 ${CT("اسمعها","Listen")}</button></details></div>`).join("")}\n      ${ks.length?me?`<div class="sp-send"><button type="button" class="btn btn-primary" id="spSend">${CT("أرسل إلى معلّمي","Send to my teacher")}</button><p class="muted">${CT("يسمع التسجيل أنت ومعلّمك فقط، ويُحذف الصوت بعد 30 يومًا. تبقى الدرجة والملاحظة.","Only you and your teacher can hear it. The audio is deleted after 30 days. The mark and note stay.")}</p></div>`:`<p class="muted">${CT("لم يُحفظ صوتك. يختفي حين تغادر الصفحة.","Your voice was not saved. It goes when you leave this page.")}</p>`:""}`
-box.querySelectorAll("[data-say]").forEach(b=>{b.onclick=()=>mkSpeak([{t:T.qs[+b.dataset.say].m,s:"f"}])})
+box.innerHTML=`<h3 style="margin:14px 0 6px">${ks.length?CT("اسمع نفسك وقارن","Listen and compare"):CT("إجابات نموذجية","Model answers")}</h3>${T.qs.map((q,i)=>`<div class="form-card sp-row"><b>${esc(spQ(q))}</b>${T.clips[i]?`<audio controls class="rec-audio" src="${T.clips[i].url}"></audio>`:""}<details><summary>${CT("إجابة نموذجية","Model answer")}</summary><p>${esc(q.m||"")}</p>${SPA[`${T.item}-${i}-m`]?`<button type="button" class="btn btn-ghost btn-small" data-say="${i}">🔊 ${CT("اسمعها","Listen")}</button>`:""}</details></div>`).join("")}\n      ${ks.length?me?`<div class="sp-send"><button type="button" class="btn btn-primary" id="spSend">${CT("أرسل إلى معلّمي","Send to my teacher")}</button><p class="muted">${CT("يسمع التسجيل أنت ومعلّمك فقط، ويُحذف الصوت بعد 30 يومًا. تبقى الدرجة والملاحظة.","Only you and your teacher can hear it. The audio is deleted after 30 days. The mark and note stay.")}</p></div>`:`<p class="muted">${CT("لم يُحفظ صوتك. يختفي حين تغادر الصفحة.","Your voice was not saved. It goes when you leave this page.")}</p>`:""}`
+box.querySelectorAll("[data-say]").forEach(b=>{b.onclick=()=>spaPlay(`${T.item}-${b.dataset.say}-m`)})
 const sd=box.querySelector("#spSend")
 if(sd)sd.onclick=async()=>{sd.disabled=true
 const w=sd.textContent
@@ -4469,9 +4468,9 @@ toast(CT("حُفظ التقييم، ويراه الطالب الآن.","Saved. T
 setNav("grades")
 loading()
 let D=null
-try{D=await(await fetch(new URL("art/exam/ar-speak.json",location.href.split("#")[0]).href)).json()}catch(e){}const crumb=`<div class="crumbs"><a href="#/arq/gcse">GCSE العربية</a></div>`
+try{[D,SPA]=await Promise.all([fetch(new URL("art/exam/ar-speak.json",location.href.split("#")[0]).href).then(r=>r.json()),fetch(new URL("art/exam/speak/index.json",location.href.split("#")[0]).href,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))])}catch(e){}const crumb=`<div class="crumbs"><a href="#/arq/gcse">GCSE العربية</a></div>`
 if(!D){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل التمرين</strong></div></div></section>`)
-return}const pick=A=>A[Math.floor(Math.random()*A.length)],ask=t=>mkSpeak([{t,s:"f"}])
+return}const pick=A=>A[Math.floor(Math.random()*A.length)]
 const TL={pic:CT("أشرتُ إلى الصورة في إجابتي الأولى","I talked about the picture in my first answer"),pres:CT("استعملتُ المضارع (وفعلًا يجري الآن)","I used the present tense"),past:CT("استعملتُ الماضي بشكل صحيح","I used the past tense correctly"),fut:CT("استعملتُ المستقبل (سـ / سوف)","I used the future (سـ / سوف)"),op:CT("ذكرتُ رأيي مع سبب","I gave my opinion and a reason")}
 const CK=t=>[TL[t]||TL.op,CT("أجبتُ عن السؤال كلّه","I answered the whole question"),CT("قلتُ ثلاث جمل أو أكثر لا كلمة واحدة","I said three sentences or more, not one word"),CT("لم أخلط الأزمنة داخل الجملة الواحدة","I did not mix tenses in one sentence")]
 const el=()=>document.getElementById("spBox")
@@ -4501,8 +4500,10 @@ task("role",R.id,R.title,R.steps)
 prep("🎭 "+R.title,`<p>${esc(R.situ)}</p><ul style="line-height:2">${R.steps.map(s=>`<li>${s.q?"؟ ":s.u?"! ":""}${esc(s.hint)}</li>`).join("")}</ul>`,()=>{let i=0,tot=0
 const draw=()=>{if(i>=R.steps.length){done("role",tot,R.steps.length*2)
 return}const s=R.steps[i]
-el().innerHTML=`<p class="muted">${i+1} من ${R.steps.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.1rem">🗒 ${esc(s.hint)}</p><button class="btn btn-ghost" id="spEx">${s.q?"🎤 "+CT("سألتُ سؤالي: اسمع الردّ","I asked my question: hear the reply"):"🔊 "+CT("اسمع المعلّم","Hear the teacher")}</button><div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("تقييم جوابك (للتواصل فقط):","Score your answer (communication only):")}</b></p>${[[2,CT("واضح ومناسب ولا لبس فيه","Clear and suitable")],[1,CT("مفهوم لكن ناقص أو فيه لبس","Understood, but incomplete or unclear")],[0,CT("لم أجب أو لم يُفهم","No answer, or not understood")]].map(([v,t])=>`<label style="display:block;margin:4px 0"><input type="radio" name="sp" value="${v}"> ${v} · ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
-document.getElementById("spEx").onclick=()=>ask(s.q?s.reply:s.ex)
+el().innerHTML=`<p class="muted">${i+1} من ${R.steps.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.1rem">🗒 ${esc(s.hint)}</p><button class="btn btn-ghost" id="spEx">${SPA[`${R.id}-${i}-t`]?s.q?"🎤 "+CT("سألتُ سؤالي: اسمع الردّ","I asked my question: hear the reply"):"🔊 "+CT("اسمع المعلّم","Hear the teacher"):s.q?CT("سألتُ سؤالي: اقرأ الردّ","I asked my question: read the reply"):CT("اقرأ كلام المعلّم","Read what the teacher says")}</button><p id="spTx" aria-live="polite" lang="ar" dir="rtl" style="font-size:1.1rem;margin:8px 0 0"></p><div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("تقييم جوابك (للتواصل فقط):","Score your answer (communication only):")}</b></p>${[[2,CT("واضح ومناسب ولا لبس فيه","Clear and suitable")],[1,CT("مفهوم لكن ناقص أو فيه لبس","Understood, but incomplete or unclear")],[0,CT("لم أجب أو لم يُفهم","No answer, or not understood")]].map(([v,t])=>`<label style="display:block;margin:4px 0"><input type="radio" name="sp" value="${v}"> ${v} · ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
+document.getElementById("spEx").onclick=()=>{const k=`${R.id}-${i}-t`
+if(SPA[k])spaPlay(k)
+else document.getElementById("spTx").textContent=s.q?s.reply:s.ex}
 spRecorder(document.getElementById("spRec"),T.clips,i)
 document.getElementById("spNx").onclick=async()=>{const v=el().querySelector("input[name=sp]:checked")
 if(!v){toast(CT("اختر تقييم جوابك أولًا.","Score your answer first."))
@@ -4514,8 +4515,9 @@ draw()})}
 const runQs=(kind,Q,intro)=>{let i=0,tot=0,mx=0
 const draw=()=>{if(i>=Q.length){done(kind,tot,mx)
 return}const s=Q[i],C=CK(s.t)
-el().innerHTML=`<p class="muted">${i+1} من ${Q.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.15rem"><b>${esc(s.q)}</b></p><button class="btn btn-ghost" id="spEx">🔊 ${CT("اسمع المعلّم","Hear the teacher")}</button><div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("بعد أن تجيب، علّم ما فعلته:","After you answer, tick what you did:")}</b></p>${C.map(t=>`<label style="display:block;margin:4px 0"><input type="checkbox"> ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
-document.getElementById("spEx").onclick=()=>ask(s.q)
+el().innerHTML=`<p class="muted">${i+1} من ${Q.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.15rem"><b>${esc(s.q)}</b></p>${SPA[`${T.item}-${i}-t`]?`<button class="btn btn-ghost" id="spEx">🔊 ${CT("اسمع المعلّم","Hear the teacher")}</button>`:""}<div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("بعد أن تجيب، علّم ما فعلته:","After you answer, tick what you did:")}</b></p>${C.map(t=>`<label style="display:block;margin:4px 0"><input type="checkbox"> ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
+const ex=document.getElementById("spEx")
+if(ex)ex.onclick=()=>spaPlay(`${T.item}-${i}-t`)
 spRecorder(document.getElementById("spRec"),T.clips,i)
 document.getElementById("spNx").onclick=async()=>{await spMicOff()
 tot+=el().querySelectorAll("input:checked").length
