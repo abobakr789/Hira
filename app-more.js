@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3513b7972638"
+window.__moreBuild="bff407b4b662"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -4946,7 +4946,7 @@ return}const en=LANG==="en",title=en?S.en:S.ar
 const secNav=`<nav class="sec-back" aria-label="${en?"Breadcrumb":"مسار التنقل"}"><a href="${S.up?"#/section/"+S.up:"#/"}"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${S.up?en?"Back to Kindergarten":"العودة إلى الروضة":en?"Back to sections":"العودة إلى الأقسام"}</a></nav>`
 const ban=HERO_ART.has(id)&&id==="international"?SubjectHero({key:id,title,nav:secNav}):""
 h(`${ban}<section class="section sec-page" data-sec="${id}"><div class="wrap">\n        ${ban?"":secNav+`<div class="v2-sh"><h1 class="v2-ink">${esc(title)}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h1></div>`}\n        <div class="sec-grid n${S.items.length}">${S.items.map((it,i)=>{const L=it.lang==="en",d=L?"ltr":"rtl"
-return`<a class="v2-sc sec-card no-brand" data-subj="${it.c}" href="${it.href}" lang="${L?"en":"ar"}" style="--i:${i}"><span class="v2-sd"><img src="${subjPic(it.art)}" alt="" loading="eager"></span><b dir="${d}">${esc(it.ar)}</b><small dir="${d}"${it.code?' class="sec-code"':""}>${esc(it.sub)}</small>${it.who?`<span class="sec-who" dir="${en?"ltr":"rtl"}">${esc(en?it.whoEn:it.who)}</span>`:""}</a>`}).join("")}</div>\n      </div></section>`)
+return`<a class="v2-sc sec-card no-brand" data-subj="${it.c}" href="${it.href}" lang="${L?"en":"ar"}" style="--i:${i}"><span class="v2-sd"><img src="${subjPic(it.art)}" alt="" loading="eager"></span><b dir="${d}">${esc(it.ar)}</b><small dir="${d}"${it.code?' class="sec-code"':""}>${esc(it.sub)}</small>${it.whoEn?`<span class="sec-who" dir="ltr" lang="en">${esc(it.whoEn).replace(" · ","<br>")}</span>`:""}</a>`}).join("")}</div>\n      </div></section>`)
 document.title=(en?"Hiraa | ":"حراء | ")+title}async function pageGrades(params){const h=navH()
 setNav("grades")
 const subject=subjOf(params)
