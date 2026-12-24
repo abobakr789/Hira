@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="a6a53ab5be55"
+window.__moreBuild="04714cb30968"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -7403,7 +7403,7 @@ let n=2,open=null,busy=false
 const plan=s=>own[s.id]?own[s.id].map(o=>s.c.find(x=>x.o===o)||{o,k:"m"}):s.c.slice(0,n),on=()=>S.filter(s=>!off.has(s.id)&&plan(s).length)
 const nm=o=>{const g=G[o]||{}
 return swEn(g,D.track)?g.en:g.ar||""},at=o=>swEn(G[o]||{},D.track)?' dir="ltr" lang="en"':' dir="rtl" lang="ar"'
-h(`${head}<section class="section sw"><div class="wrap">${chips}<p class="sw-lead">${CT(`واجب واحد ترسله للفصل، ويصل إلى كل طالب ما يحتاج إليه هو. ينتهي كل ناتج بالإتقان، أو بعد ${swQ(D.cap)}.`,`You send one homework, and each student gets what they need. Each outcome ends with mastery or after ${D.cap} questions.`)}</p>\n      <div class="sw-set"><fieldset><legend>${CT("كم ناتجًا لكل طالب؟","Outcomes for each student")}</legend><div class="sw-seg">${[1,2,3].map(x=>`<button type="button" data-swn="${x}" aria-pressed="${x===n}">${CT(["ناتج","ناتجان","3 نواتج"][x-1],String(x))}</button>`).join("")}</div></fieldset>\n        <div><label for="swD">${CT("آخر موعد","Due date")}</label><input type="date" id="swD" min="${day(0)}" max="${day(60)}" value="${day(3)}"></div><div><label for="swI">${CT("رسالة للطلاب (اختياري)","Message to students (optional)")}</label><input id="swI" maxlength="300" placeholder="${CT("مثال: خذ وقتك في كل سؤال","Example: take your time on each question")}"></div></div>\n      <div id="swL"></div><div class="sw-go"><button type="button" class="btn btn-primary" id="swGo"></button><span id="swT"></span><p class="form-error" id="swE" role="alert"></p></div></div></section>`)
+h(`${head}<section class="section sw"><div class="wrap">${chips}<p class="sw-lead">${CT(`واجب واحد ترسله للفصل، ويصل إلى كل طالب ما يحتاج إليه هو. ينتهي كل ناتج بالإتقان، أو بعد ${swQ(D.cap)}.`,`You send one homework, and each student gets what they need. Each outcome ends with mastery or after ${D.cap} questions.`)}</p>\n      <div class="sw-set"><fieldset><legend>${CT("كم ناتجًا لكل طالب؟","Outcomes for each student")}</legend><div class="sw-seg">${[1,2,3].map(x=>`<button type="button" data-swn="${x}" aria-pressed="${x===n}">${CT(["ناتج","ناتجان","3 نواتج"][x-1],String(x))}</button>`).join("")}</div></fieldset>\n        <div><label for="swD">${CT("آخر موعد","Due date")}</label><input type="date" id="swD" min="${day(0)}" max="${day(60)}" value="${day(3)}"></div><div><label for="swI">${CT("رسالة للطلاب (اختياري)","Message to students (optional)")}</label><input id="swI" maxlength="300" placeholder="${CT("مثال: خذ وقتك في كل سؤال","Example: take your time on each question")}"></div></div>\n      <div id="swA"></div><div id="swL"></div><div class="sw-go"><button type="button" class="btn btn-primary" id="swGo"></button><span id="swT"></span><p class="form-error" id="swE" role="alert"></p></div></div></section>`)
 const box=document.getElementById("swL"),go=document.getElementById("swGo"),err=document.getElementById("swE")
 const draw=f=>{const A=on(),cnt={}
 A.forEach(s=>plan(s).forEach(x=>{if("dsl".includes(x.k))cnt[x.o]=(cnt[x.o]||0)+1}))
@@ -7443,10 +7443,108 @@ err.textContent=k?CT(...ERR[k]):CT("لم يُرسل الواجب. أعد الم�
 go.disabled=false
 return}toast(CT(`أُرسل الواجب إلى ${swTo(A.length)}`,`Homework sent to ${A.length}`))
 location.hash=`#/homework?class=${c.id}&a=${data}`}
+draw()
+swAuto(c,D.cap)}var swDate=d=>new Date(d+"T12:00:00").toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})
+async function swAuto(c,cap){const box=document.getElementById("swA")
+let r0
+try{r0=await sb.rpc("smart_hw_auto_get",{p_class:c.id})}catch(e){return}if(r0.error||!r0.data||!box.isConnected)return
+let A=r0.data,edit=false,n=A.n||2,dow=A.dow||1,busy=false
+const iso=k=>{const d=new Date(Date.now()+k*864e5)
+return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+const seg=(key,L,v)=>`<div class="sw-seg">${L.map(([k,t])=>`<button type="button" id="sw${key}${k}" data-${key}="${k}" aria-pressed="${k===v}">${t}</button>`).join("")}</div>`
+const LOG={manual:["أرسلتَ واجبًا بنفسك، فلم يتكرر","You sent one yourself, so it was not repeated"],none:["لم يُرسل: لا نواتج جاهزة","Not sent: no outcomes ready"]}
+const draw=f=>{const on=A.active
+box.innerHTML=edit?`<form class="sw-au" id="swAf"><h2>${CT("الواجب الأسبوعي","Weekly homework")}</h2><fieldset><legend>${CT("يوم الإرسال","Sent every")}</legend>${seg("dw",SW_DAYS.map((x,i)=>[i+1,CT(...x)]),dow)}</fieldset><fieldset><legend>${CT("كم ناتجًا لكل طالب؟","Outcomes for each student")}</legend>${seg("an",[[1,CT("ناتج","1")],[2,CT("ناتجان","2")],[3,CT("3 نواتج","3")]],n)}</fieldset>\n          <div class="sw-a2"><div><label for="swAd">${CT("المهلة","Time to finish")}</label><select id="swAd">${[[1,"يوم","1 day"],[2,"يومان","2 days"],[3,"3 أيام","3 days"],[4,"4 أيام","4 days"],[5,"5 أيام","5 days"],[6,"6 أيام","6 days"]].map(([k,a,e])=>`<option value="${k}" ${k===(A.days||3)?"selected":""}>${CT(a,e)}</option>`).join("")}</select></div><div><label for="swAu">${CT("يستمر حتى","Until")}</label><input type="date" id="swAu" min="${iso(7)}" max="${iso(200)}" value="${A.until&&A.until>=iso(7)?A.until:iso(84)}"></div><div><label for="swAn">${CT("رسالة للطلاب (اختياري)","Message to students (optional)")}</label><input id="swAn" maxlength="300" value="${esc(A.note||"")}"></div></div>\n          <p>${CT("يُرسل الساعة 3 عصرًا من الدروس التي فتحتها للفصل، ويصلك إشعار قبله بيوم. لا يُرسل في الإجازات. وإن أرسلتَ واجبًا ذكيًّا بنفسك في الأيام الثلاثة قبله، فلن يتكرر ذلك الأسبوع.","Sent at 3 pm from the lessons you have opened. You are told a day before. Nothing is sent on holidays, or if you sent a smart homework in the three days before.")}</p><div class="sw-ab"><button class="btn btn-primary" id="swAs">${CT("شغّله","Turn on")}</button><button type="button" class="btn btn-ghost" id="swAx">${CT("إلغاء","Cancel")}</button></div><p class="form-error" id="swAe" role="alert"></p></form>`:on?`<div class="sw-au on"><h2>${CT(`واجب كل يوم ${SW_DAYS[A.dow-1][0]}`,`Homework every ${SW_DAYS[A.dow-1][1]}`)}</h2><p>${A.next?CT(`القادم: ${swDate(A.next)}، الساعة 3 عصرًا.`,`Next: ${swDate(A.next)}, 3 pm.`):CT("لا موعد قادم قبل تاريخ النهاية.","No more dates before the end date.")} ${A.skip?CT(`تخطّيت ${swDate(A.skip)}.`,`You skipped ${swDate(A.skip)}.`):""}</p><div class="sw-ab">${A.skip?`<button type="button" class="btn btn-ghost btn-small" data-ax="unskip" id="swUs">${CT("ألغِ التخطي","Undo skip")}</button>`:A.next?`<button type="button" class="btn btn-ghost btn-small" data-ax="skip" id="swSk">${CT("تخطَّ القادم","Skip the next one")}</button>`:""}<button type="button" class="btn btn-ghost btn-small" id="swAo">${CT("عدّل","Edit")}</button><button type="button" class="btn btn-ghost btn-small" data-ax="stop" id="swSt">${CT("أوقفه","Turn off")}</button></div>${(A.log||[]).length?`<ul class="sw-lg">${A.log.map(x=>`<li><span>${swDate(x.d)}</span>${x.a?`<a href="#/homework?class=${esc(c.id)}&a=${esc(x.a)}">${CT(`أنجزه ${x.done} من ${x.of}`,`${x.done} of ${x.of} finished`)}</a>`:`<span>${CT(...LOG[x.r]||["حُذف الواجب","Homework deleted"])}</span>`}</li>`).join("")}</ul>`:""}<p class="form-error" id="swAe" role="alert"></p></div>`:`<div class="sw-au off"><div><h2>${CT("كرّره كل أسبوع","Repeat every week")}</h2><p>${A.stopped==="idle"?CT("توقّف الواجب الأسبوعي: لم يبدأ أكثر من نصف الطلاب آخر واجبين.","Weekly homework stopped: more than half the class did not start the last two."):A.stopped==="teacher"?CT("توقّف الواجب الأسبوعي بعد تغيّر معلم الفصل.","Weekly homework stopped after the class teacher changed."):CT("اختر يومًا، ويصل إلى كل طالب ما يحتاج إليه في كل أسبوع.","Choose a day, and every student gets what they need each week.")}</p></div><button type="button" class="btn btn-ghost" id="swAo">${CT("اختر اليوم","Choose a day")}</button></div>`
+const g=i=>document.getElementById(i),err=m=>{const e=g("swAe")
+if(e)e.textContent=m}
+if(g("swAo"))g("swAo").onclick=()=>{edit=true
+draw("swdw"+dow)}
+if(g("swAx"))g("swAx").onclick=()=>{edit=false
+n=A.n||2
+dow=A.dow||1
+draw("swAo")}
+const pick=(sel,set)=>box.querySelectorAll(sel).forEach(b=>b.onclick=()=>{set(b)
+b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))})
+pick("[data-dw]",b=>{dow=+b.dataset.dw})
+pick("[data-an]",b=>{n=+b.dataset.an})
+box.querySelectorAll("[data-ax]").forEach(b=>b.onclick=async()=>{if(busy)return
+busy=true
+b.disabled=true
+const{data,error}=await sb.rpc("smart_hw_auto_do",{p_class:c.id,p_what:b.dataset.ax})
+busy=false
+if(error||!data){b.disabled=false
+return err(CT("لم يُحفظ. أعد المحاولة.","Not saved. Try again."))}A=data
+draw(b.dataset.ax==="skip"?"swUs":b.dataset.ax==="unskip"?"swSk":"swAo")})
+if(g("swAf"))g("swAf").onsubmit=async e=>{e.preventDefault()
+if(busy)return
+busy=true
+g("swAs").disabled=true
+err("")
+const{data,error}=await sb.rpc("smart_hw_auto_set",{p_class:c.id,p_dow:dow,p_n:n,p_days:+g("swAd").value,p_until:g("swAu").value||null,p_note:g("swAn").value.trim()||null})
+busy=false
+if(error||!data){g("swAs").disabled=false
+const m=error&&error.message||""
+return err(m.includes("bad_until")?CT("اختر تاريخ نهاية بعد أسبوع من اليوم إلى 200 يوم.","Choose an end date from one week to 200 days ahead."):m.includes("no_teacher")?CT("لا معلم لهذا الفصل. أضف معلمًا إليه أولًا.","This class has no teacher. Add one first."):m.includes("bad_note")?CT("ابدأ الرسالة بكلمة أخرى.","Start the message with another word."):CT("لم يُحفظ. أعد المحاولة.","Not saved. Try again."))}A=data
+edit=false
+draw("swAo")}
+const e=f&&g(f)
+if(e)e.focus({preventScroll:true})}
+draw()}var swShort=(s,k)=>{s=String(s||"").replace(/[.\s]+$/,"")
+return s.length>k?s.slice(0,k).replace(/\s+\S*$/,"")+"…":s}
+function swMerit(L,tr){const W=L.filter(x=>x.won),en=tr!=="native"&&!(L[0]&&L[0].subj===2),T=(a,b)=>en?b:a,q=x=>{const s=swShort(swEn(x,tr)?x.en:x.ar,110)
+return en?`"${s}"`:`«${s}»`}
+if(!L.length)return null
+const n=L.reduce((a,x)=>a+x.n,0),idk=W.reduce((a,x)=>a+x.idk,0)
+if(W.length){const x=[...W].sort((a,b)=>b.idk+b.n-a.idk-a.n)[0],all=L.length>1&&W.length===L.length
+return{n,v:(all?100:0)+idk*5+n,t:x.idk?T(`طلب الشرح ثم إتقان: ${q(x)}`,`You asked for the explanation, then mastered: ${q(x)}`):x.n>=9?T(`مثابرة حتى الإتقان: ${q(x)}`,`You kept going until you mastered: ${q(x)}`):all?T(`إتقان كل ما في الواجب الذكي، ومنه: ${q(x)}`,`You mastered everything in your smart homework, including: ${q(x)}`):T(`إتقان: ${q(x)}`,`You mastered: ${q(x)}`),why:CT(`أتقن ${W.length===1?"ناتجًا":W.length===2?"ناتجين":"3 نواتج"}${L.length>W.length?` من ${L.length}`:""} في ${swQ(n)}${idk?`، وطلب الشرح ${idk===1?"مرة":idk===2?"مرتين":idk<=10?`${idk} مرات`:`${idk} مرة`}`:""}`,`Mastered ${W.length} of ${L.length} in ${n} questions${idk?`, asked for the explanation ${idk} time${idk===1?"":"s"}`:""}`)}}const x=L.find(z=>z.fin&&z.n&&z.secs/z.n>=8&&z.idk*2<z.n)
+return x&&L.every(z=>z.fin)?{n,v:0,t:T(`محاولة جادّة إلى آخر سؤال في: ${q(x)}`,`You worked carefully to the last question on: ${q(x)}`),why:CT(`أكمل ${swQ(n)} بتأنٍّ، ولم يصل إلى الإتقان بعد`,`Finished ${n} questions with care, not mastered yet`)}:null}async function swPraise(a,c,roster,prog){const box=document.getElementById("swP")
+if(!box)return
+let r0
+try{r0=await sb.rpc("smart_hw_praised",{p_assignment:a.id})}catch(e){return}if(r0.error||!box.isConnected)return
+const had=Object.fromEntries((r0.data||[]).map(x=>[x.s,x.note])),M=roster.map(r=>({...r,m:swMerit((prog[a.id+"|"+r.id]||{}).drill||[],c.track)})).filter(r=>r.m||had[r.id]!=null).sort((x,y)=>((y.m||{}).v||0)-((x.m||{}).v||0)),en=c.track==="non_native"&&c.subject_id!==2
+if(!M.length)return
+const txt=Object.fromEntries(M.map(r=>[r.id,had[r.id]||(r.m||{}).t||""])),undo={}
+let all=M.length<=6,busy=false,msg=""
+const draw=f=>{const V=all?M:M.slice(0,5),left=V.filter(r=>had[r.id]==null)
+box.innerHTML=`<div class="sw-ph"><h3>${CT("يستحقون الثناء","Worth praising")}</h3>${left.length>1?`<button type="button" class="btn btn-primary btn-small" id="swPa">${CT(`أثنِ على ${swTo(left.length)}`,`Praise ${left.length} students`)}</button>`:""}</div><p class="sw-pn">${CT("هذه الجملة يقرؤها الطالب وأهله، وتُضاف نقطة إلى نقاطه. عدّلها كما تشاء.","The student and family read this sentence, and it adds one point. Edit it as you like.")}</p>\n        <ul class="sw-p">${V.map((r,i)=>had[r.id]!=null?`<li class="ok"><div><b>${esc(r.name)}</b></div><p dir="auto">${esc(txt[r.id])}</p><span class="sw-dn">${CT("وصل الثناء","Praised")}${undo[r.id]?` <button type="button" class="linklike" id="swPu${i}" data-pu="${i}">${CT("تراجع","Undo")}</button>`:""}</span></li>`:`<li><div><b>${esc(r.name)}</b><small>${esc(r.m.why)}</small></div><textarea id="swPt${i}" data-pt="${i}" rows="2" maxlength="200" ${en?'dir="ltr" lang="en"':'dir="rtl" lang="ar"'} aria-label="${esc(CT(`الثناء على ${r.name}`,`Praise for ${r.name}`))}">${esc(txt[r.id])}</textarea><button type="button" class="btn btn-ghost btn-small" id="swPg${i}" data-pg="${i}">${CT("أثنِ","Praise")}</button></li>`).join("")}</ul>${all?"":`<button type="button" class="btn btn-ghost btn-small" id="swPm">${CT(`أظهر ${swTo(M.length-5)} غيرهم`,`Show ${M.length-5} more`)}</button>`}<p class="form-error" id="swPe" role="alert">${esc(msg)}</p>`
+const give=async(R,f2)=>{if(busy)return
+busy=true
+msg=""
+box.querySelectorAll("button").forEach(b=>b.disabled=true)
+const{data,error}=await sb.rpc("smart_hw_praise",{p_assignment:a.id,p_items:R.map(r=>({s:r.id,t:txt[r.id].trim()}))})
+busy=false
+if(error||!data){const k=Object.keys(PR_ERR).find(x=>(error&&error.message||"").includes(x))
+msg=k==="too_many"?CT("أحد الطلاب بلغ حدّ الثناء اليوم. أكمل غدًا.","A student has reached today's praise limit. Carry on tomorrow."):k?CT(...PR_ERR[k]):CT("لم يُحفظ الثناء. أعد المحاولة.","The praise was not saved. Try again.")
+return draw(f2)}R.forEach(r=>{had[r.id]=txt[r.id]
+if(R.length===1&&data.batches[0]){undo[r.id]=data.batches[0]
+setTimeout(()=>{delete undo[r.id]
+if(box.isConnected&&!busy){const b=box.querySelector(`[data-pu="${V.indexOf(r)}"]`)
+if(b)b.remove()}},17e4)}})
+draw(R.length===1?"swPu"+V.indexOf(R[0]):null)
+toast(CT(`وصل الثناء إلى ${swTo(R.length)}`,`Praise sent to ${R.length}`))}
+box.querySelectorAll("[data-pt]").forEach(x=>x.oninput=()=>{txt[V[+x.dataset.pt].id]=x.value})
+box.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>give([V[+b.dataset.pg]],b.id))
+const pa=document.getElementById("swPa")
+if(pa)pa.onclick=()=>give(left,"swPa")
+const pm=document.getElementById("swPm")
+if(pm)pm.onclick=()=>{all=true
+draw("swPt5")}
+box.querySelectorAll("[data-pu]").forEach(b=>b.onclick=async()=>{if(busy)return
+busy=true
+b.disabled=true
+const r=V[+b.dataset.pu],{error}=await sb.rpc("praise_undo",{p_batch:undo[r.id]})
+busy=false
+delete undo[r.id]
+if(error)msg=CT("مضت 3 دقائق، فلم يعد التراجع ممكنًا.","3 minutes have passed, so it can no longer be undone.")
+else{msg=""
+delete had[r.id]}draw("swPg"+b.dataset.pu)})
+const e=f&&document.getElementById(f)
+if(e)e.focus({preventScroll:true})}
 draw()}function swFollow(a,c,roster,prog){const R=roster.map(r=>({...r,L:(prog[a.id+"|"+r.id]||{}).drill||[]})),all=R.flatMap(r=>r.L),done=R.filter(r=>r.L.length&&r.L.every(x=>x.fin)).length,idle=R.filter(r=>r.L.every(x=>!x.n)),en=x=>swEn(x,c.track),at=x=>en(x)?' dir="ltr" lang="en"':' dir="rtl" lang="ar"',nm=x=>esc(en(x)?x.en:x.ar)
 const need=R.flatMap(r=>r.L.filter(x=>x.fin&&!x.won||!x.won&&x.idk>=3).map(x=>({r,x}))),T=k=>`${k===1?"مرة":k===2?"مرتين":k<=10?`${k} مرات`:`${k} مرة`}`
 const lab=x=>x.won?`<span class="ok">${CT(`متقن بعد ${swQ(x.n)}`,`Mastered after ${x.n}`)}</span>`:x.fin?`<span class="no">${CT(`غير متقن بعد ${swQ(x.n)}`,`Not mastered after ${x.n}`)}</span>`:x.n?`<span>${CT(`في الدرجة ${x.step} من 5`,`Step ${x.step} of 5`)}</span>`:`<span>${CT("بلا بداية بعد","Not started")}</span>`
-return`<div class="sw sw-f"><div class="sw-k"><p><b>${CT(`${done} من ${R.length}`,`${done} of ${R.length}`)}</b>${CT("أنجزوا الواجب","finished")}</p><p><b>${CT(`${all.filter(x=>x.won).length} من ${all.length}`,`${all.filter(x=>x.won).length} of ${all.length}`)}</b>${CT("ناتجًا أُتقن","outcomes mastered")}</p><p><b>${idle.length}</b>${CT("لم يبدؤوا","not started")}</p></div>\n      ${need.length?`<h3>${CT("يحتاج شرحك","Needs your help")}</h3><ul class="sw-n">${need.map(({r,x})=>`<li><div><b>${esc(r.name)}</b><span${at(x)}>${nm(x)}</span></div><small>${CT(`بعد ${swQ(x.n)}${x.idk?`، منها «لا أعرف» ${T(x.idk)}`:""}`,`After ${x.n} questions${x.idk?`, "I don't know" ${x.idk} times`:""}`)}</small></li>`).join("")}</ul>`:""}\n      ${idle.length?`<h3>${CT("لم يبدؤوا","Not started")}</h3><div class="sw-i"><span>${idle.map(r=>esc(r.name)).join(CT("، ",", "))}</span><button type="button" class="btn btn-primary btn-small" id="swRm">${CT(idle.length===1?"ذكّره":"ذكّرهم","Remind them")}</button></div>`:""}\n      <h3>${CT("كل الطلاب","All students")}</h3><ul class="sw-a">${R.map(r=>`<li><b>${esc(r.name)}</b><div>${r.L.map(x=>`<p><span${at(x)}>${nm(x)}</span>${lab(x)}</p>`).join("")}</div></li>`).join("")}</ul></div>`}function swWire(a,c,roster,prog){const b=document.getElementById("swRm")
+return`<div class="sw sw-f"><div class="sw-k"><p><b>${CT(`${done} من ${R.length}`,`${done} of ${R.length}`)}</b>${CT("أنجزوا الواجب","finished")}</p><p><b>${CT(`${all.filter(x=>x.won).length} من ${all.length}`,`${all.filter(x=>x.won).length} of ${all.length}`)}</b>${CT("ناتجًا أُتقن","outcomes mastered")}</p><p><b>${idle.length}</b>${CT("لم يبدؤوا","not started")}</p></div>\n      ${need.length?`<h3>${CT("يحتاج شرحك","Needs your help")}</h3><ul class="sw-n">${need.map(({r,x})=>`<li><div><b>${esc(r.name)}</b><span${at(x)}>${nm(x)}</span></div><small>${CT(`بعد ${swQ(x.n)}${x.idk?`، منها «لا أعرف» ${T(x.idk)}`:""}`,`After ${x.n} questions${x.idk?`, "I don't know" ${x.idk} times`:""}`)}</small></li>`).join("")}</ul>`:""}\n      <div id="swP"></div>${idle.length?`<h3>${CT("لم يبدؤوا","Not started")}</h3><div class="sw-i"><span>${idle.map(r=>esc(r.name)).join(CT("، ",", "))}</span><button type="button" class="btn btn-primary btn-small" id="swRm">${CT(idle.length===1?"ذكّره":"ذكّرهم","Remind them")}</button></div>`:""}\n      <h3>${CT("كل الطلاب","All students")}</h3><ul class="sw-a">${R.map(r=>`<li><b>${esc(r.name)}</b><div>${r.L.map(x=>`<p><span${at(x)}>${nm(x)}</span>${lab(x)}</p>`).join("")}</div></li>`).join("")}</ul></div>`}function swWire(a,c,roster,prog){swPraise(a,c,roster,prog)
+const b=document.getElementById("swRm")
 if(!b)return
 const ids=roster.filter(r=>((prog[a.id+"|"+r.id]||{}).drill||[]).every(x=>!x.n)).map(r=>r.id),e=c.track==="non_native"&&c.subject_id!==2
 b.onclick=async()=>{b.disabled=true

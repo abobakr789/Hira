@@ -7779,6 +7779,9 @@ html.v2 .page-head.ach-hero .ach-streak.kr-one{background:none;border:0;padding:
 .sw-k{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:18px}.sw-k p{margin:0}.sw-k b{display:block;font-size:2rem;line-height:1.35;color:var(--gd)}.sw-n>li,.sw-i{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:14px 20px}.sw-n :is(b,div>span){display:block;line-height:1.8}.sw-n div,.sw-i span{flex:1 1 300px}.sw-i .btn{min-height:44px}
 .sw-a>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 18px;padding:14px 20px}.sw-a p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;margin:0;line-height:1.9}.sw-a p>span:last-child{color:var(--muted);white-space:nowrap}.sw-a p>.ok.ok{color:var(--ok);font-weight:700}.sw-a p>.no.no{color:var(--no);font-weight:700}.drl-f .idk{background:var(--gs)}.drl-f .idk b{color:var(--gd)}
 @media(max-width:760px){.sw-set{grid-template-columns:minmax(0,1fr);padding:16px}.sw-st>li{grid-template-columns:minmax(0,1fr) auto;padding:14px}.sw-st>li>ul{grid-column:1/-1;grid-row:2}.sw .sw-ch,.sw-a>li{grid-template-columns:minmax(0,1fr)}.sw-g .drl-st{flex:1 1 130px}.sw-g li>div{flex-basis:100%}}
+.sw-au{margin-top:18px;padding:18px 22px;background:var(--gs);border-radius:16px}.sw .sw-au h2{margin:0 0 6px;font-size:1.15rem}.sw-au p{margin:0;max-width:72ch;line-height:1.9}.sw-au.off{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.sw-au.off>div{flex:1 1 320px}.sw-au fieldset{border:0;margin:14px 0 0;padding:0}.sw-au :is(legend,label){display:block;margin:0 0 6px;padding:0;font-weight:700}.sw-a2{display:grid;grid-template-columns:1fr 1.2fr 2fr;gap:14px 22px;margin:14px 0}.sw-a2>*{min-width:0}.sw-a2 :is(input,select){width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}.sw-ab{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.sw-au .btn{min-height:44px}.sw-au .btn-ghost{background:var(--paper)}.sw-lg{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--gl)}.sw-lg li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;padding:10px 0;border-bottom:1px solid var(--gl)}.sw-lg li:last-child{border:0;padding-bottom:0}.sw-lg a{color:var(--gd)}.sw-au .form-error:empty,#swP .form-error:empty{display:none}
+.sw-ph{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:30px 0 4px}.sw .sw-ph h3{margin:0}.sw .sw-pn{margin:0 0 12px;color:var(--muted);max-width:none}.sw-p{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px}.sw-p li{display:grid;grid-template-columns:240px minmax(0,1fr) 120px;gap:8px 18px;align-items:center;padding:14px 20px}.sw-p li+li{border-top:1px solid var(--line)}.sw-p textarea{width:100%;box-sizing:border-box;min-height:60px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;line-height:1.7;resize:vertical;field-sizing:content}.sw:has(#swAf) .sw-go{position:static}.sw-p p{margin:0;max-width:none;line-height:1.8}.sw-dn{color:var(--ok);font-weight:700}.sw-dn .linklike{display:block;min-height:36px}.sw-p .btn,.sw-ph .btn,#swPm{min-height:44px}.sw-p .btn{justify-content:center}#swPm{margin-top:12px}
+@media(max-width:760px){.sw-a2,.sw-p li{grid-template-columns:minmax(0,1fr)}.sw-au{padding:16px}.sw-p li{padding:14px}.sw-au [data-dw]{flex:1 1 30%}.sw-au .sw-seg{flex-wrap:wrap}}
 .sw .sw-tip,.sw .sw-a p{max-width:none}.sw-f+.btn{margin-top:18px}
 html[dir="rtl"] .sw [dir="ltr"],html[dir="rtl"] .sw-g [dir="ltr"]{text-align:left}html[dir="ltr"] :is(.sw,.sw-g) [dir="rtl"]{text-align:right}
 
@@ -15754,9 +15757,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=a6a53ab5be55";
+    var s=document.createElement("script");s.src="app-more.js?v=04714cb30968";
     s.onload=function(){
-      if(window.__moreBuild==="a6a53ab5be55")return ok();
+      if(window.__moreBuild==="04714cb30968")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18856,7 +18859,10 @@ const swGo=(a,x)=>`#/drill?o=${encodeURIComponent(x.code)}&hw=${a.id||a}`
 const SW_WHY={d:v=>CT(`نتيجة الاختبار ${v}%`,`Test result ${v}%`),s:()=>CT("3 أخطاء في آخر 5 إجابات في التدريب","3 mistakes in the last 5 practice answers"),l:()=>CT("إتقان سابق يحتاج إلى تجديد","Mastered before, needs refreshing"),n:()=>CT("لا نتائج بعد، فاختير من آخر الدروس","No results yet, so taken from recent lessons"),c:()=>CT("تحدٍّ: لا ضعف مسجّل","Challenge: no weakness on record"),m:()=>CT("اخترته أنت","Your choice")}
 const SW_SAY={d:["يحتاج منك إلى تقوية","This one needs more practice"],s:["أكمل ما توقّفت عنده","Carry on where you stopped"],l:["جدّد ما أتقنته","Refresh what you mastered"],n:["من دروسك الأخيرة","From your recent lessons"],c:["تحدٍّ جديد لك","A new challenge for you"],m:["اختاره لك معلمك","Chosen by your teacher"]}
 ;
-;;;const psPh={pub:undefined}
+;const SW_DAYS=[["الاثنين","Monday"],["الثلاثاء","Tuesday"],["الأربعاء","Wednesday"],["الخميس","Thursday"],["الجمعة","Friday"]]
+;
+;;
+;;;;const psPh={pub:undefined}
 const psOn=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window
 const psKey=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))
 const psB=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")
