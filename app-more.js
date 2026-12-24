@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="62783297ea1b"
+window.__moreBuild="e4f1df757350"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -4158,16 +4158,58 @@ setNav("grades")
 const q=params.get("q")||"igcse"
 let idx=[]
 try{idx=await(await fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){}const L=idx.filter(x=>x.qual===q)
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=arabic">اللغة العربية</a></div><h1>امتحانات تجريبية · ${q==="igcse"?"International GCSE (4AA1)":q==="alevel"?"A Level (9AA0)":"GCSE (1AA0)"}</h1>\n      <p class="muted">امتحانات بشكل امتحان Pearson. أجب، وخذ درجتك فورًا، ويراجع معلمك الأسئلة المقالية.</p></div></section>\n      <section class="section"><div class="wrap"><div class="card-grid">${L.length?L.map(x=>`<a class="card" href="#/ar-mock/${x.id}" style="padding:18px;text-decoration:none"><h3 style="margin:0 0 6px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.sub)}</p></a>`).join(""):`<div class="empty">قريبًا.</div>`}</div></div></section>`)}async function pageArMock(id){const h=navH()
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=arabic">اللغة العربية</a></div><h1>امتحانات تجريبية · ${q==="igcse"?"International GCSE (4AA1)":q==="alevel"?"A Level (9AA0)":"GCSE (1AA0)"}</h1>\n      <p class="muted">امتحانات بشكل امتحان Pearson. أجب، وخذ درجتك فورًا، ويراجع معلمك الأسئلة المقالية.</p></div></section>\n      <section class="section"><div class="wrap"><div class="card-grid">${L.length?L.map(x=>`<a class="card" href="#/ar-mock/${x.id}" style="padding:18px;text-decoration:none"><h3 style="margin:0 0 6px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.sub)}</p></a>`).join(""):`<div class="empty">قريبًا.</div>`}</div></div></section>`)}async function mkStLoad(q){let S={}
+try{S=JSON.parse(localStorage.getItem("hiraa.fix."+q+"."+state.session.user.id)||"{}")||{}}catch(e){}try{const{data}=await sb.from("vocab_progress").select("data").eq("track","fix_"+q).maybeSingle()
+Object.entries(data&&data.data||{}).forEach(([k,v])=>{if(!S[k]||v[2]>=S[k][2])S[k]=v})}catch(e){}return S}async function mkStSave(q,S){try{localStorage.setItem("hiraa.fix."+q+"."+state.session.user.id,JSON.stringify(S))}catch(e){}try{await sb.from("vocab_progress").upsert({student_id:state.session.user.id,track:"fix_"+q,data:S,updated_at:(new Date).toISOString()})}catch(e){}}async function mkFix(q,mine){const out={due:[],later:[],fixed:0,open:[],S:{}}
+if(!(state.session&&isStudent()))return out
+if(!mine){try{const{data}=await sb.from("ar_mock_attempts").select("id, paper, marks, total, max, teacher_marks, created_at").order("created_at",{ascending:false})
+mine=data||[]}catch(e){return out}}mine=mine.filter(a=>mkRe[q].test(a.paper)&&a.marks)
+if(!mine.length)return out
+await arPapers(mine.map(a=>a.paper))
+const S=out.S=await mkStLoad(q),today=vwDay(),seen=new Set
+mine.slice().sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).forEach(a=>{const P=AR_PAPERS[a.paper]
+if(!P)return
+const Q=P.sections.flatMap(x=>x.qs),tq=a.teacher_marks&&a.teacher_marks.q||{},day=Math.floor((new Date(a.created_at).getTime()+144e5)/864e5)
+Object.entries(a.marks).forEach(([n,m])=>{const k=a.paper+":"+n
+if(seen.has(k)||!m||!(+m.max>0))return
+seen.add(k)
+const x=Q.find(y=>String(y.n)===String(n)),lost=+m.max-(tq[n]!=null?+tq[n]:+m.got||0)
+if(!x||lost<=0)return
+const o={k,paper:a.paper,n,at:a.id,title:P.title,num:String(x.num||x.n),lost,max:+m.max,txt:String(x.q||""),au:!!x.audio}
+if(!MK_AUTO.includes(x.type)){out.open.push(o)
+return}const st=S[k]&&S[k][2]>=day?S[k]:[0,day+2,day]
+o.st=st
+if(st[0]>=2)out.fixed++
+else if(st[1]<=today)out.due.push(o)
+else{o.wait=st[1]-today
+out.later.push(o)}})})
+out.due.sort((a,b)=>b.lost-a.lost)
+out.later.sort((a,b)=>a.wait-b.wait)
+out.open.sort((a,b)=>b.lost-a.lost)
+return out}var mkName=id=>{const m=/-M(\d+)-P(\d)(F)?/.exec(id)||[],g=/^GC-/.test(id),t=g?{1:CT("الاستماع","Listening"),3:CT("القراءة","Reading"),4:CT("الكتابة","Writing")}[m[2]]:CT(`الورقة ${m[2]}`,`Paper ${m[2]}`)
+return`${CT(`الامتحان ${m[1]}`,`Mock ${m[1]}`)} · ${t}${g?m[3]?CT(" (الأساسي)"," (Foundation)"):CT(" (الأعلى)"," (Higher)"):""}`}
+var mkItemsHtml=(q,A,m)=>{if(!q.items||!m||!m.per)return""
+const a=A&&typeof A==="object"?A:{}
+return`<ol class="am-items">${q.items.map((it,i)=>{const ok=m.per[i],T=q.type==="trans",mc=q.type==="mcq",mine=mc?it.options[a[i]]:a[i],miss=T?it.pts.filter(p=>!mkHas(mkN(a[i]),p)).map(p=>p[0]):[],right=T?miss.map(mkSpell).join(" · "):mc?it.options[it.c]:mkSpell((it.accept||[""])[0])
+return`<li class="${ok?"ok":"no"}"><p dir="auto">${esc(T?it.src:q.type==="extract"?it.label:it.prompt+(it.base||it.tool?` (${it.base||it.tool})`:""))}</p><p dir="auto"><span class="muted">${CT("إجابتك","You")}:</span> <bdi>${esc(mine||CT("بلا إجابة","no answer"))}</bdi> ${ok?"✓":"✗"}</p>${ok||!right?"":`<p dir="auto" class="ar-model"><span class="muted">${T?CT("ينقصها","Missing"):CT("الصحيح","Correct")}:</span> <b><bdi>${esc(right)}</bdi></b></p>`}</li>`}).join("")}</ol>`}
+var mkRecHtml=(q,id,REC)=>{if(!q.audio)return""
+const f=q.au||`${id}-q${q.n}`
+return`<div class="am-rec">${REC.has(f)?`<audio controls preload="none" src="resources/mocks/audio/${esc(f)}.mp3"></audio>`:""}<details><summary style="cursor:pointer">📜 ${CT("نص التسجيل","Transcript")}</summary><div dir="rtl" lang="ar">${q.audio.map(l=>`<div>${l.s==="f"?"👩":"👨"} ${esc(l.t)}</div>`).join("")}</div></details></div>`}
+async function pageArMock(id,only){const h=navH()
 setNav("grades")
 loading()
 let P
 try{P=await(await fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر تحميل الامتحان</strong>${errLine("")}</div></div></section>`)
 return}const REC=await mkRecLoad()
 let EXAMM=false
-try{EXAMM=sessionStorage.getItem("hiraa.arExamMode")==="exam"&&+P.minutes>0}catch(e){}const key="hiraa.armock."+id
+try{EXAMM=sessionStorage.getItem("hiraa.arExamMode")==="exam"&&+P.minutes>0}catch(e){}const key="hiraa.armock."+(only?"fix.":"")+id+(only?"."+only:"")
 let ans={}
-try{ans=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}P.sections.forEach((sc,k)=>{if(P.choose&&!sc.choose&&k===0)sc.choose=P.choose})
+if(!only)try{ans=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}if(only){const sc=P.sections.find(x=>x.qs.some(y=>String(y.n)===String(only)))
+if(!sc){location.hash="#/arq/"+mkTrk(id)
+return}P.sections=[{...sc,choose:0,qs:sc.qs.filter(y=>String(y.n)===String(only))}]
+P.choose=0
+EXAMM=false}const SEED=only?P.id+":"+Date.now():P.id,fixBack=()=>{try{sessionStorage.setItem(mkTrk(id)==="igcse"?"hiraa.arigTab":"hiraa.artab."+mkTrk(id),"progress")}catch(e){}}
+P.sections.forEach((sc,k)=>{if(P.choose&&!sc.choose&&k===0)sc.choose=P.choose})
 let picks=ans._picks&&!Array.isArray(ans._picks)?ans._picks:{}
 if(Array.isArray(ans._picks))picks={0:ans._picks}
 const save=()=>{ans._picks=picks
@@ -4182,13 +4224,14 @@ if(["analysis","compare","summary","essay"].includes(q.type))return`<textarea di
 const A=a&&typeof a==="object"?a:{}
 if(q.gap){const W=q.items[0].options
 return`<div${q.en?' dir="ltr" lang="en"':""}><div class="gap-box"><b>${q.en?"Word box":"كلمات الصندوق"}</b>${W.map(w=>`<span>${esc(w)}</span>`).join("")}<small>${W.length>q.items.length?q.en?"There are words you do not need.":"في الصندوق كلمات لا تحتاج إليها.":"قد تحتاج إلى الكلمة أكثر من مرة."}</small></div>${q.ex?`<p class="muted" style="margin:6px 0"><b>مثال:</b> ${esc(q.ex)}</p>`:""}${q.items.map((it,i)=>{const[x,y]=it.prompt.split("____")
-return`<div class="gap-row"><b>${(q.en?["a","b","c"]:["أ","ب","ج","د","هـ"])[i]})</b> ${esc(x)}<select data-n="${q.n}" data-i="${i}" aria-label="${q.en?"Gap":"الفراغ"} ${i+1}"><option value="">${q.en?"Choose…":"اختر…"}</option>${W.map((w,j)=>`<option value="${j}" ${String(A[i])===String(j)?"selected":""}>${esc(w)}</option>`).join("")}</select>${esc(y)}</div>`}).join("")}</div>`}if(q.type==="pick")return`${q.ex?`<p class="muted" dir="ltr" style="margin:6px 0"><b>Example:</b> ${esc(q.ex)}</p>`:""}<div class="form-card" style="margin:8px 0">${mkOrder(P.id+q.n,q.opts.length).map(j=>`<label style="display:block;margin:6px 0"><input type="checkbox" data-opt="${q.n}" value="${j}" ${A[j]?"checked":""}> ${esc(q.opts[j])}</label>`).join("")}</div>`
+return`<div class="gap-row"><b>${(q.en?["a","b","c"]:["أ","ب","ج","د","هـ"])[i]})</b> ${esc(x)}<select data-n="${q.n}" data-i="${i}" aria-label="${q.en?"Gap":"الفراغ"} ${i+1}"><option value="">${q.en?"Choose…":"اختر…"}</option>${W.map((w,j)=>`<option value="${j}" ${String(A[i])===String(j)?"selected":""}>${esc(w)}</option>`).join("")}</select>${esc(y)}</div>`}).join("")}</div>`}if(q.type==="pick")return`${q.ex?`<p class="muted" dir="ltr" style="margin:6px 0"><b>Example:</b> ${esc(q.ex)}</p>`:""}<div class="form-card" style="margin:8px 0">${mkOrder(SEED+q.n,q.opts.length).map(j=>`<label style="display:block;margin:6px 0"><input type="checkbox" data-opt="${q.n}" value="${j}" ${A[j]?"checked":""}> ${esc(q.opts[j])}</label>`).join("")}</div>`
 if(q.type==="trans")return(q.para?`<div class="form-card" dir="${q.dir==="en"?"rtl":"ltr"}" style="max-width:none;background:#EFF6FC;font-size:1.1rem;line-height:2;margin:8px 0">${q.items.map(it=>esc(it.src)).join(" ")}</div><p class="muted" style="margin:6px 0">اقرأ الفقرة كاملة أولًا، ثم اكتب ترجمتها جزءًا بعد جزء.</p>`:"")+q.items.map((it,i)=>`<div style="margin:8px 0"><label ${q.dir==="en"?"":""}>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.src)}</label><input data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%" dir="${q.dir==="en"?"ltr":"rtl"}"></div>`).join("")
-return(q.ex?`<p class="muted" dir="ltr" style="margin:6px 0"><b>Example:</b> ${esc(q.ex)}</p>`:"")+q.items.map((it,i)=>q.type==="mcq"?`${it.h?`<h4 dir="ltr" style="margin:14px 0 4px">${esc(it.h)}</h4>`:""}<div class="form-card" style="margin:8px 0"><b>${(qEn(q)?["a","b","c","d","e","f","g","h","i","j"]:["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"])[i]}) ${esc(it.prompt)}</b>${mkOrder(P.id+q.n+"_"+i,it.options.length).map(j=>`<label style="display:block;margin:4px 0"><input type="radio" name="m${q.n}_${i}" data-n="${q.n}" data-i="${i}" value="${j}" ${String(A[i])===String(j)?"checked":""}> ${esc(it.options[j])}</label>`).join("")}</div>`:`<div style="margin:8px 0"><label>${q.type==="extract"?esc(it.label):esc(it.prompt)+(it.base?` <b>(${esc(it.base)})</b>`:"")+(it.tool?` <b>(${esc(it.tool)})</b>`:"")}</label><input dir="auto" data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%"></div>`).join("")}
+return(q.ex?`<p class="muted" dir="ltr" style="margin:6px 0"><b>Example:</b> ${esc(q.ex)}</p>`:"")+q.items.map((it,i)=>q.type==="mcq"?`${it.h?`<h4 dir="ltr" style="margin:14px 0 4px">${esc(it.h)}</h4>`:""}<div class="form-card" style="margin:8px 0"><b>${(qEn(q)?["a","b","c","d","e","f","g","h","i","j"]:["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"])[i]}) ${esc(it.prompt)}</b>${mkOrder(SEED+q.n+"_"+i,it.options.length).map(j=>`<label style="display:block;margin:4px 0"><input type="radio" name="m${q.n}_${i}" data-n="${q.n}" data-i="${i}" value="${j}" ${String(A[i])===String(j)?"checked":""}> ${esc(it.options[j])}</label>`).join("")}</div>`:`<div style="margin:8px 0"><label>${q.type==="extract"?esc(it.label):esc(it.prompt)+(it.base?` <b>(${esc(it.base)})</b>`:"")+(it.tool?` <b>(${esc(it.tool)})</b>`:"")}</label><input dir="auto" data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%"></div>`).join("")}
 const qEn=q=>/^[A-Za-z][^\u0600-\u06ff]{11}/.test(q.q||"")
 const qHtml=q=>`<article class="form-card am-q" style="margin:14px 0"${qEn(q)?' dir="ltr"':""} data-q="${q.n}"><h3 style="margin-top:0">${qEn(q)?"Question":"سؤال رقم"} ${esc(q.num||q.n)} <small class="muted">(${q.max||(q.items?q.type==="trans"?q.items.reduce((x,it)=>x+it.pts.length,0):q.items.length:0)} ${qEn(q)?"marks":q.type==="essay"?"درجة":"درجات"})</small></h3><p style="font-size:1.08rem">${esc(q.q)}</p>${q.audio?`<div class="form-card" style="max-width:none;margin:8px 0;background:#EEF6FF;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-small" data-play="${q.n}">▶ استمع</button><span class="muted" data-plays="${q.n}">الاستماع مرتان كحدّ أقصى</span>${isStaff()?`<details style="flex-basis:100%"><summary class="muted" style="cursor:pointer">📜 نص التسجيل (للمعلم)</summary>${q.audio.map(l=>`<div>${l.s==="f"?"👩":"👨"} ${esc(l.t)}</div>`).join("")}</details>`:""}</div>`:""}${q.bullets?`<ul>${q.bullets.map(b=>`<li>${esc(b.t)}</li>`).join("")}</ul>`:""}${inp(q)}${["analysis","compare","summary","essay","explain"].includes(q.type)?tutBtn({subject:"ar",item:`${P.id}:${q.n}`}):""}</article>`
-const render=()=>{h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(()=>{try{return localStorage.getItem("hiraa.mockBack")||"#/arq/"+(P.qual==="9AA0"?"alevel":P.qual==="4AA1"?"igcse":"gcse")}catch(e){return"#/grades?subject=arabic"}})()}">${P.qual==="4AA1"?"International GCSE":P.qual==="9AA0"?"A Level":"GCSE"} · الامتحانات التجريبية</a></div><h1>${esc(P.title)}</h1><p class="muted">${esc(P.note)}</p><div class="pill" id="amT">${EXAMM?`⏱ متبقٍّ ${P.minutes}:00`:`⏱ 0:00 / ${P.minutes} دقيقة`}</div>${EXAMM?`<p class="muted small" style="margin:6px 0 0">بظروف الامتحان: تُسلَّم الورقة تلقائيًّا عند انتهاء الوقت.</p>`:""}</div></section>\n        <section class="section" style="padding-top:12px"><div class="wrap" style="max-width:900px;margin-inline:auto">\n        ${P.sections.map((s,k)=>`<h2 style="margin-top:26px" dir="auto">${esc(s.title)}</h2>${s.intro?`<p class="muted" dir="auto" style="max-width:none">${esc(s.intro)}</p>`:""}${s.passage?`<div class="form-card" style="background:#EFF6FC;font-size:1.15rem;line-height:2.1">${esc(s.passage)}</div>`:""}\n          ${(()=>{const tx=[...new Set(s.qs.filter(q=>!s.choose||!secPicked(k).length||secPicked(k).includes(q.n)).map(q=>q.text).filter(Boolean))]
-return s.choose&&!secPicked(k).length?"":tx.map(textHtml).join("")})()}\n          ${s.choose?`<div class="form-card" style="max-width:none;margin:8px 0;background:#F6FBFA"><b>${s.choose===1?"اختر سؤالًا واحدًا:":`اختر ${s.choose} من ${s.qs.length}:`}</b> ${s.qs.map(q=>`<label style="display:inline-block;margin:4px 10px"><input type="checkbox" data-pick="${k}:${q.n}" ${secPicked(k).includes(q.n)?"checked":""}> ${esc(q.label||"سؤال "+q.n)}</label>`).join("")}</div>`:""}\n          ${s.qs.filter(q=>!s.choose||!secPicked(k).length||secPicked(k).includes(q.n)).map(qHtml).join("")}`).join("")}\n        <div style="text-align:center;margin:26px 0"><button class="btn btn-primary" id="amSend">تسليم وعرض الدرجة</button></div></div></section>`)
+const render=()=>{h((only?`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/arq/${mkTrk(id)}" data-fixback>${CT("أخطائي","My mistakes")}</a></div><h1>${CT("أصلح هذا السؤال","Fix this question")}</h1><p class="muted">${mkName(id)}</p></div></section>`:`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(()=>{try{return localStorage.getItem("hiraa.mockBack")||"#/arq/"+(P.qual==="9AA0"?"alevel":P.qual==="4AA1"?"igcse":"gcse")}catch(e){return"#/grades?subject=arabic"}})()}">${P.qual==="4AA1"?"International GCSE":P.qual==="9AA0"?"A Level":"GCSE"} · الامتحانات التجريبية</a></div><h1>${esc(P.title)}</h1><p class="muted">${esc(P.note)}</p><div class="pill" id="amT">${EXAMM?`⏱ متبقٍّ ${P.minutes}:00`:`⏱ 0:00 / ${P.minutes} دقيقة`}</div>${EXAMM?`<p class="muted small" style="margin:6px 0 0">بظروف الامتحان: تُسلَّم الورقة تلقائيًّا عند انتهاء الوقت.</p>`:""}</div></section>`)+`\n        <section class="section" style="padding-top:12px"><div class="wrap" style="max-width:900px;margin-inline:auto">\n        ${P.sections.map((s,k)=>`<h2 style="margin-top:26px" dir="auto">${esc(s.title)}</h2>${s.intro?`<p class="muted" dir="auto" style="max-width:none">${esc(s.intro)}</p>`:""}${s.passage?`<div class="form-card" style="background:#EFF6FC;font-size:1.15rem;line-height:2.1">${esc(s.passage)}</div>`:""}\n          ${(()=>{const tx=[...new Set(s.qs.filter(q=>!s.choose||!secPicked(k).length||secPicked(k).includes(q.n)).map(q=>q.text).filter(Boolean))]
+return s.choose&&!secPicked(k).length?"":tx.map(textHtml).join("")})()}\n          ${s.choose?`<div class="form-card" style="max-width:none;margin:8px 0;background:#F6FBFA"><b>${s.choose===1?"اختر سؤالًا واحدًا:":`اختر ${s.choose} من ${s.qs.length}:`}</b> ${s.qs.map(q=>`<label style="display:inline-block;margin:4px 10px"><input type="checkbox" data-pick="${k}:${q.n}" ${secPicked(k).includes(q.n)?"checked":""}> ${esc(q.label||"سؤال "+q.n)}</label>`).join("")}</div>`:""}\n          ${s.qs.filter(q=>!s.choose||!secPicked(k).length||secPicked(k).includes(q.n)).map(qHtml).join("")}`).join("")}\n        <div style="text-align:center;margin:26px 0"><button class="btn btn-primary" id="amSend">${only?CT("تحقّق من إجابتي","Check my answer"):"تسليم وعرض الدرجة"}</button></div></div></section>`)
+document.querySelectorAll("[data-fixback]").forEach(x=>{x.onclick=fixBack})
 document.querySelectorAll("[data-pick]").forEach(c=>c.onchange=()=>{const[k,n0]=c.dataset.pick.split(":")
 const n=+n0
 const lim=P.sections[+k].choose
@@ -4261,7 +4304,7 @@ return}for(const[k,sc]of P.sections.entries()){if(auto||sc.rule!=="works")contin
 const pq=sc.qs.filter(q=>secPicked(k).includes(q.n))
 if(new Set(pq.map(q=>q.work)).size<pq.length){toast("اختر سؤالين عن عملين مختلفين، لا عن العمل نفسه.")
 return}if(pq.filter(q=>q.grp==="C").length>1){toast("لا يجوز اختيار فيلمين: اختر نصّين أدبيين، أو نصًّا أدبيًّا وفيلمًا.")
-return}}if(!auto&&!confirm("تسليم إجاباتك؟"))return
+return}}if(!only&&!auto&&!confirm("تسليم إجاباتك؟"))return
 const Qs=P.sections.flatMap((sc,k)=>sc.qs.filter(q=>!sc.choose||secPicked(k).includes(q.n)))
 const marks={}
 let tot=0,mx=0
@@ -4269,10 +4312,22 @@ Qs.forEach(q=>{const m=mkMarkQ(P,q,ans[q.n])
 marks[q.n]=m
 tot+=m.got
 mx+=m.max})
-if(state.session&&isStudent()){try{await sb.from("ar_mock_attempts").insert({paper:P.id,answers:ans,marks,total:tot,max:mx})}catch(e){}}clearInterval(state._amTm)
+if(!only&&state.session&&isStudent()){try{await sb.from("ar_mock_attempts").insert({paper:P.id,answers:ans,marks,total:tot,max:mx})}catch(e){}}clearInterval(state._amTm)
 try{speechSynthesis.cancel()}catch(e){}const pct=Math.round(tot/Math.max(1,mx)*100)
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/ar-mock/${P.id}">${esc(P.title)}</a></div><h1>النتيجة: ${tot} / ${mx} (${pct}%)</h1><p class="muted">الدرجة المقدّرة (${P.qual==="9AA0"?"A*–E":"9–1"}): <b style="font-size:1.4rem">${mkGradeQ(P.qual,tot/Math.max(1,mx)*100,P.id)}</b> · تقدير بحدود درجات Pearson في يونيو 2026، والحدود تتغيّر كل دورة؛ والمعلم يراجع الأسئلة المقالية.</p></div></section>\n        <section class="section"><div class="wrap" style="max-width:900px;margin-inline:auto">${Qs.map(q=>{const m=marks[q.n]
-return`<article class="form-card" style="margin:12px 0"><h3 style="margin-top:0">سؤال ${esc(q.num||q.n)}: <span style="color:${m.got/m.max>=.7?"#16A34A":m.got/m.max>=.4?"#D97706":"#C2410C"}">${m.got} / ${m.max}</span></h3>\n          ${m.info?`<p class="muted">${esc(m.info)}</p>`:""}${m.per?`<p>${m.per.map((ok,i)=>`${ok?"✓":"✗"} ${(qEn(q)?["a","b","c","d","e","f","g","h","i","j"]:["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"])[i]}`).join(" · ")}</p>`:""}\n          ${m.fb.length?`<ul>${m.fb.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:"<p>✓ أحسنت.</p>"}${m.model?`<p class="ar-model"><b>إجابة نموذجية:</b> <span dir="auto" style="display:block">${esc(m.model)}</span></p>`:""}${arAiBox(`${P.id}:${q.n}`,ans[q.n],q,P)}${q.audio?`<details><summary style="cursor:pointer">📜 نص التسجيل</summary>${q.audio.map(l=>`<div>${l.s==="f"?"👩":"👨"} ${esc(l.t)}</div>`).join("")}</details>`:""}</article>`}).join("")}\n        <div style="text-align:center;margin:20px 0"><button class="btn btn-ghost" onclick="localStorage.removeItem('${key}');location.reload()">إعادة المحاولة من البداية</button></div></div></section>`)
+let head="",foot=""
+if(only){const tr=mkTrk(id),good=tot>=mx,k=id+":"+only
+let msg="",nx=null
+if(state.session&&isStudent()){const F=await mkFix(tr),T=vwDay(),o=F.due.find(x=>x.k===k)||F.later.find(x=>x.k===k)
+if(o){const early=o.st[1]>T
+if(!good)F.S[k]=[0,T+2,T]
+else if(!early)F.S[k]=[o.st[0]+1,T+5,T]
+const st=F.S[k]||o.st
+if(!good||!early)await mkStSave(tr,F.S)
+msg=st[0]>=2?CT("أصبته مرتين في يومين متباعدين. خرج من قائمة أخطائك.","Right twice, days apart. It is off your list."):good?CT(`أحسنت. سيعود إليك ${mkIn(Math.max(1,st[1]-T))} لتتأكّد أنك لم تنسَ.`,`Well done. It comes back ${mkIn(Math.max(1,st[1]-T))} to make sure it stays.`):CT("اقرأ التصحيح في الأسفل. سيعود إليك السؤال بعد يومين.","Read the correction below. This question comes back in two days.")}nx=F.due.find(x=>x.k!==k)}head=`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/arq/${tr}" data-fixback>${CT("أخطائي","My mistakes")}</a></div><h1>${good?CT("إجابة صحيحة","Correct"):`<bdi dir="ltr">${tot} / ${mx}</bdi>`}</h1>${msg?`<p>${msg}</p>`:""}</div></section>`
+foot=`<div class="vw-acts" style="margin:20px 0">${nx?`<a class="btn btn-primary" href="#/ar-fix/${esc(nx.paper)}/${esc(nx.n)}">${CT("السؤال التالي","Next question")}</a>`:""}<a class="btn ${nx?"btn-ghost":"btn-primary"}" href="#/arq/${tr}" data-fixback>${CT("العودة إلى أخطائي","Back to my mistakes")}</a></div>`}h((head||`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/ar-mock/${P.id}">${esc(P.title)}</a></div><h1>النتيجة: ${tot} / ${mx} (${pct}%)</h1><p class="muted">الدرجة المقدّرة (${P.qual==="9AA0"?"A*–E":"9–1"}): <b style="font-size:1.4rem">${mkGradeQ(P.qual,tot/Math.max(1,mx)*100,P.id)}</b> · تقدير بحدود درجات Pearson في يونيو 2026، والحدود تتغيّر كل دورة؛ والمعلم يراجع الأسئلة المقالية.</p></div></section>`)+`\n        <section class="section"><div class="wrap" style="max-width:900px;margin-inline:auto">${Qs.map(q=>{const m=marks[q.n]
+return`<article class="form-card" style="margin:12px 0"><h3 style="margin-top:0">سؤال ${esc(q.num||q.n)}: <span style="color:${m.got/m.max>=.7?"#16A34A":m.got/m.max>=.4?"#D97706":"#C2410C"}">${m.got} / ${m.max}</span></h3>\n          ${m.info?`<p class="muted">${esc(m.info)}</p>`:""}${only?`<p dir="auto"><b>${esc(q.q)}</b></p>`:""}${mkItemsHtml(q,ans[q.n],m)}\n          ${m.fb.length?`<ul>${m.fb.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:"<p>✓ أحسنت.</p>"}${m.model?`<p class="ar-model"><b>إجابة نموذجية:</b> <span dir="auto" style="display:block">${esc(m.model)}</span></p>`:""}${arAiBox(`${P.id}:${q.n}`,ans[q.n],q,P)}${mkRecHtml(q,P.id,REC)}</article>`}).join("")}\n        ${foot||`<div style="text-align:center;margin:20px 0"><button class="btn btn-ghost" onclick="localStorage.removeItem('${key}');location.reload()">إعادة المحاولة من البداية</button></div>`}</div></section>`)
+document.querySelectorAll("[data-fixback]").forEach(x=>{x.onclick=fixBack})
+if(only)window.scrollTo(0,0)
 hideModels(P.id,false)}
 render()}var arIgType=q=>["extract","fill","mcq","transform"].includes(q.type)?"grammar":AR_IG_TYPES[q.type]?q.type:null
 var arMarksW=n=>n===1?"درجة":n===2?"درجتان":n<=10?"درجات":"درجة"
@@ -4340,16 +4395,11 @@ while(w<=work&&rows.length<10){const f=focus[i%focus.length],to=Math.min(work,w+
 rows.push([to>w?`الأسبوعان ${w}–${to}`:`الأسبوع ${w}`,`<a href="${f.href}">${esc(f.label)}</a> · إتقانك الآن ${Math.round(f.got/f.max*100)}%`])
 w=to+1
 i++}}if(last)rows.push([W-last+1===W?`الأسبوع ${W}`:`الأسبوعان ${W-last+1}–${W}`,"ورقة كاملة بظروف الامتحان كل أسبوع، ثم راجع أخطاءك."])
-return`<h3 style="margin:18px 0 6px">🗓️ خطتي للمراجعة · ${W} ${W<=10?"أسابيع":"أسبوعًا"} حتى ${E.code}</h3><p class="muted" style="margin:0 0 8px">اقتراح من حراء مبنيّ على أضعف مهاراتك في امتحاناتك التجريبية. يتغيّر كلما حللتَ ورقة جديدة.</p>\n      <div style="overflow-x:auto"><table class="tbl" style="width:100%"><tbody>${rows.map(r=>`<tr><th style="white-space:nowrap">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>\n      <p class="muted small" style="margin:6px 0 0">كل أسبوع: نشاط واحد على الأقل من «تدرّب»، وورقة كاملة بظروف الامتحان كل أسبوعين.</p>`}function arMistakesHtml(mine,rx){const out=[]
-mine.filter(a=>rx.test(a.paper)&&a.marks&&AR_PAPERS[a.paper]).forEach(a=>{const P=AR_PAPERS[a.paper],Q=P.sections.flatMap(x=>x.qs),tq=a.teacher_marks&&a.teacher_marks.q||{}
-Object.entries(a.marks).forEach(([n,m])=>{if(!m||!(+m.max>0))return
-const got=tq[n]!=null?+tq[n]:+m.got||0,lost=+m.max-got
-if(lost<=0)return
-const q=Q.find(x=>String(x.n)===String(n))
-out.push({paper:a.paper,title:P.title,n:q?q.num||q.n:n,lost,max:+m.max,txt:q?String(q.q||""):"",at:a.created_at})})})
-if(!out.length)return""
-out.sort((x,y)=>y.lost-x.lost||String(y.at).localeCompare(String(x.at)))
-return`<h3 style="margin:18px 0 6px">↺ أخطائي</h3><p class="muted" style="margin:0 0 8px">الأسئلة التي خسرتَ فيها أكثر الدرجات. افتح الورقة وأعد المحاولة.</p>\n      <div style="display:grid;gap:8px">${out.slice(0,8).map(o=>`<a class="form-card" style="margin:0;text-decoration:none;color:inherit" href="#/ar-mock/${esc(o.paper)}"><b>${esc(o.title)} · سؤال ${esc(o.n)}</b> <small class="muted">خسرتَ ${o.lost} من ${o.max}</small>${o.txt?`<p class="muted" style="margin:4px 0 0">${esc(o.txt.length>90?o.txt.slice(0,90)+"…":o.txt)}</p>`:""}</a>`).join("")}</div>`}function arTxTabs(q,tx,mine){const has=mine.some(x=>tx.re.test(x.paper)),C=arTxCards(q),card=(c,long)=>`<a class="form-card" style="margin:0;text-decoration:none;color:inherit" href="${c[0]}"${c[0]==="#aqCourse"?' data-gotab="learn"':""}><b>${c[1]}</b><p class="muted" style="margin:6px 0 0">${long?c[3]:c[2]}</p></a>`
+return`<h3 style="margin:18px 0 6px">🗓️ خطتي للمراجعة · ${W} ${W<=10?"أسابيع":"أسبوعًا"} حتى ${E.code}</h3><p class="muted" style="margin:0 0 8px">اقتراح من حراء مبنيّ على أضعف مهاراتك في امتحاناتك التجريبية. يتغيّر كلما حللتَ ورقة جديدة.</p>\n      <div style="overflow-x:auto"><table class="tbl" style="width:100%"><tbody>${rows.map(r=>`<tr><th style="white-space:nowrap">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>\n      <p class="muted small" style="margin:6px 0 0">كل أسبوع: نشاط واحد على الأقل من «تدرّب»، وورقة كاملة بظروف الامتحان كل أسبوعين.</p>`}function arMistakesHtml(F){const n=F.due.length+F.later.length
+if(!n&&!F.open.length&&!F.fixed)return""
+const row=(o,w)=>`<a class="fix-row" href="${w==="open"?"#/ar-mock-attempt/"+esc(o.at):`#/ar-fix/${esc(o.paper)}/${esc(o.n)}`}"><span><b>${o.au?"🎧 ":""}${mkName(o.paper)} · ${CT("سؤال","Question")} ${esc(o.num)}</b>${o.txt?`<small dir="auto">${esc(o.txt.length>90?o.txt.slice(0,90)+"…":o.txt)}</small>`:""}</span><em>${w==="later"?mkIn(o.wait):CT(`خسرت ${o.lost} من ${o.max}`,`lost ${o.lost} of ${o.max}`)}</em></a>`
+const more=(L,w,t)=>L.length?`<details class="aq-more"><summary>${t}</summary><div class="fix-list">${L.map(o=>row(o,w)).join("")}</div></details>`:""
+return`<h3 style="margin:18px 0 6px">↺ ${CT("أخطائي","My mistakes")}</h3>${n||F.fixed?`<div class="vw-start"><div><b>${F.due.length?CT(`للإصلاح اليوم: ${mkQs(F.due.length)}`,`To fix today: ${mkQs(F.due.length)}`):n?CT(`أقرب سؤال يعود ${mkIn(F.later[0].wait)}`,`The next one comes back ${mkIn(F.later[0].wait)}`):CT("أصلحت أخطاءك كلها","All your mistakes are fixed")}</b><span>${CT("كل سؤال وحده، لا الورقة كلها.","One question at a time, not the whole paper.")}${F.fixed?" "+CT(`أصلحت حتى الآن: ${mkQs(F.fixed)}.`,`Fixed so far: ${mkQs(F.fixed)}.`):""}</span></div>${F.due.length?`<a class="btn btn-primary" href="#/ar-fix/${esc(F.due[0].paper)}/${esc(F.due[0].n)}">${CT("ابدأ","Start")}</a>`:""}</div>`:""}\n      ${F.due.length?`<div class="fix-list">${F.due.slice(0,5).map(o=>row(o)).join("")}</div>`:""}${more(F.due.slice(5),"",CT("بقية الأسئلة","The rest"))}${more(F.later,"later",CT(`تعود لاحقًا (${F.later.length})`,`Coming back later (${F.later.length})`))}${more(F.open,"open",CT(`أسئلة الكتابة (${F.open.length}): افتح التصحيح`,`Writing questions (${F.open.length}): open the marking`))}`}function arTxTabs(q,tx,mine){const has=mine.some(x=>tx.re.test(x.paper)),C=arTxCards(q),card=(c,long)=>`<a class="form-card" style="margin:0;text-decoration:none;color:inherit" href="${c[0]}"${c[0]==="#aqCourse"?' data-gotab="learn"':""}><b>${c[1]}</b><p class="muted" style="margin:6px 0 0">${long?c[3]:c[2]}</p></a>`
 const role=trkRole()
 return`${trkArNav(q,tx.qual)}\n      <div data-pane="overview">${trkTop(q,role!=="student"?trkPanel(role):`<div class="ig-nextstep"><div><small>خطوتك التالية</small><h2>${has?"تدرّب على أضعف مهاراتك":"ابدأ بامتحان تجريبي كامل"}</h2><p>${has?"افتح تبويب «تقدّمي» لترى مهاراتك، ثم تدرّب على الأضعف.":tx.first}</p></div><a class="btn btn-primary" href="#" data-tab="${has?"progress":"exam"}">${has?"مهاراتي":"الامتحانات"}</a></div>`,trkArInfo(tx.info))}</div>\n      <div data-pane="learn" style="display:none">${arLearnPane(q)}</div>\n      <div data-pane="practise" style="display:none"><p class="muted" style="margin:0 0 10px">تدرّب بأسئلة حراء نفسها، وتُحفظ نتائجك ليراها معلمك.</p><div class="aq-acts">${C.filter(c=>c[0]!=="#aqCourse").map(c=>card(c,false)).join("")}</div></div>`}function arTxProgress(q,tx,mine){const M=arSkMastery(mine,q),R=arSkRows(M,q)
 if(!R.length)return""
@@ -4435,7 +4485,10 @@ if((plz||msz)&&state.session&&isStudent()){const rx=tx?tx.re:/^IG-/
 await arPapers(mine.filter(x=>rx.test(x.paper)).map(x=>x.paper))
 const R=(tx?arSkRows(arSkMastery(mine,q),q):arIgRows(arIgMastery(mine))).filter(r=>r.max>=4).sort((a,b)=>a.got/a.max-b.got/b.max)
 if(plz)plz.innerHTML=arPlanHtml(q,R)
-if(msz)msz.innerHTML=arMistakesHtml(mine,rx)}const mz=document.getElementById("arIgMastery")
+if(msz){try{const F=await mkFix(q,mine)
+msz.innerHTML=arMistakesHtml(F)
+const pl=el.querySelector(".ig-today")
+if(F.due.length&&pl)pl.insertAdjacentHTML("beforeend",`<p class="ig-today-note">${CT(`من أخطائك في الامتحانات: ${mkQs(F.due.length)}.`,`From your mock mistakes: ${mkQs(F.due.length)}.`)} <a href="#/ar-fix/${esc(F.due[0].paper)}/${esc(F.due[0].n)}">${CT("ابدأ الإصلاح","Start fixing")}</a></p>`)}catch(e){}}}const mz=document.getElementById("arIgMastery")
 if(mz){await arPapers(mine.filter(x=>/^IG-/.test(x.paper)).map(x=>x.paper))
 const R=arIgRows(arIgMastery(mine)),cb=arIgCombined(mine),nx=cb?qbNext("4AA1",cb.t,125):null
 if(R.length){const wk=R.filter(r=>r.max>=4).sort((x,y)=>x.got/x.max-y.got/y.max)[0],AOR=arAO(arIgMastery(mine)),aw=arAoWeak(AOR)
@@ -4513,7 +4566,7 @@ const{data:a}=await sb.from("ar_mock_attempts").select("*").eq("id",id).maybeSin
 if(!a){location.hash="#/grades?subject=arabic"
 return}let P
 try{P=await(await fetch(new URL("resources/mocks/"+a.paper+".json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){}const allQ=P?P.sections.flatMap(s=>s.qs):[],T=a.teacher_marks,tq=T&&T.q||{}
-const GXA=await arGridsFor(P)
+const GXA=await arGridsFor(P),RECA=await mkRecLoad()
 const ansView=q=>{const v=(a.answers||{})[q.n]
 if(v==null)return"<i class='muted'>لم تُجب</i>"
 if(typeof v==="string")return`<div style="white-space:pre-wrap;background:#FFFDF7;border-radius:10px;padding:10px">${esc(v)}</div>`
@@ -4522,7 +4575,7 @@ return(q.items||[]).map((it,i)=>`<div>${["أ","ب","ج","د","هـ","و","ز","�
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(()=>{try{return localStorage.getItem("hiraa.mockBack")||"#/grades?subject=arabic"}catch(e){return"#/grades?subject=arabic"}})()}">الامتحانات التجريبية</a></div><h1>${esc(P?P.title:a.paper)}</h1>\n        <p>الدرجة الآلية: ${a.total} / ${a.max} · ${T?`<b>درجة المعلم: ${T.total} / ${a.max}</b> (${mkGradeQ(P?P.qual:"",T.total/a.max*100,a.paper)})`:`<span class="muted">لم يراجعها المعلم بعد.</span>`}</p>\n        ${T&&T.note?`<div class="form-card" style="max-width:none;background:#EFF6FC">💬 <b>ملاحظات المعلم:</b> ${esc(T.note)}</div>`:""}</div></section>\n      <section class="section"><div class="wrap" style="max-width:960px;margin-inline:auto">${allQ.filter(q=>(a.marks||{})[q.n]).map(q=>{const m=a.marks[q.n]
 return`<article class="form-card" style="max-width:none;margin:12px 0"><h3 style="margin-top:0">سؤال ${esc(q.num||q.n)} <small class="muted">· آلي: ${m.got} / ${m.max}${tq[q.n]!=null?` · <b>المعلم: ${tq[q.n]} / ${m.max}</b>`:""}</small></h3><p class="muted">${esc(q.q)}</p>${ansView(q)}${m.model?`<p class="ar-model"><b>إجابة نموذجية:</b> ${esc(m.model)}</p>`:""}${(()=>{const gv=(T&&T.g||{})[q.n]
 const gs=P&&P.qual==="9AA0"&&q.form==="literary"?AR_LIT_GR:GXA[q.n]
-return gv&&gs&&gv.length===gs.length?`<p class="form-card" style="max-width:none;background:#F6FBFA">🧑‍🏫 <b>تفصيل درجة المعلم:</b> ${gs.map((g,i)=>`${g.t.replace(/\s*\(.*$/,"")} ${gv[i]} / ${g.max}`).join(" · ")}</p>`:""})()}${arAiBox(`${a.paper}:${q.n}`,(a.answers||{})[q.n],q,P)}</article>`}).join("")}</div></section>`)
+return gv&&gs&&gv.length===gs.length?`<p class="form-card" style="max-width:none;background:#F6FBFA">🧑‍🏫 <b>تفصيل درجة المعلم:</b> ${gs.map((g,i)=>`${g.t.replace(/\s*\(.*$/,"")} ${gv[i]} / ${g.max}`).join(" · ")}</p>`:""})()}${mkRecHtml(q,a.paper,RECA)}${arAiBox(`${a.paper}:${q.n}`,(a.answers||{})[q.n],q,P)}</article>`}).join("")}</div></section>`)
 hideModels(a.paper,!!a.teacher_marks)}var trkRole=()=>isStaff()?"staff":isParent()?"parent":"student"
 var trkT=q=>q==="islamic"?(ar,en)=>en:CT
 function trkExam(q,more=""){const T=trkT(q),I=q==="islamic",E=I?{first:IG_EXAM.date,rows:[["One paper · 90 marks",IG_EXAM.label,"","2 hours 30 minutes"]]}:AR_EXAM[q]

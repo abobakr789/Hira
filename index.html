@@ -7683,6 +7683,9 @@ body.rd-imm .rd-page .rd-art.rd-img.rd-sq{width:min(100%,calc(100vh - 210px))}
 .vw-next{display:block;width:100%;margin:14px 0 0;min-height:52px}
 .vw-end h1{font-size:3rem;margin:6px 0}.vw-miss li{display:flex;justify-content:center;gap:16px;align-items:center;padding:6px 0}.vw-miss b{font-size:1.2rem}
 .vw-packs button{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;color:inherit;font:inherit;text-align:start;cursor:pointer}.vw-packs button:hover{border-color:var(--hira)}
+.am-rec{margin:10px 0 0}.am-rec audio{display:block;width:100%;max-width:460px;margin:0 0 8px}
+.am-items{list-style:none;margin:10px 0;padding:0}.am-items li{padding:10px 0;border-top:1px solid var(--line)}.am-items p{margin:0;line-height:1.9}.am-items p:first-child{font-weight:600}.am-items li.no p:nth-child(2) bdi{color:#C2410C}.am-items li.ok p:nth-child(2) bdi,.am-items .ar-model b{color:#15803D}
+.fix-list{display:grid;margin:10px 0 0}.fix-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.fix-row:hover b{color:var(--hira)}.fix-row b,.fix-row small{display:block}.fix-row small{color:var(--muted);line-height:1.8}.fix-row em{font-style:normal;color:var(--muted);white-space:nowrap}
 .al-play{width:88px;height:88px;border-radius:50%;border:0;background:var(--hira);color:#fff;display:grid;place-items:center;margin:14px auto 8px;cursor:pointer}.al-play:disabled{opacity:.4;cursor:default}.al-play.on{outline:6px solid color-mix(in srgb,var(--hira) 25%,transparent)}
 .al-left{margin:0;min-height:1.8em}.al-q{font-size:1.3rem;line-height:1.9;margin:10px 0 0;font-weight:600}.al-gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--hira);height:1.1em}
 .vw-opts.al-one button{text-align:start}.al-fb p{line-height:2}.al-fb p[dir=ltr]{text-align:left;color:var(--muted)}.al-fb small{color:var(--muted)}.al-fb .vw-acts{justify-content:flex-start;margin:8px 0 0}
@@ -16097,9 +16100,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=62783297ea1b";
+    var s=document.createElement("script");s.src="app-more.js?v=e4f1df757350";
     s.onload=function(){
-      if(window.__moreBuild==="62783297ea1b")return ok();
+      if(window.__moreBuild==="e4f1df757350")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17342,7 +17345,13 @@ const QB_GS={"4IS1":[9.2,25.2,37.4,58.5,72.6,81.8,89.9,94.4,96.4],"4AA1":[18.7,3
 ;
 let mkAu=null
 ;;;
-;;;;;;const AR_IG_TYPES={short:["الفهم المباشر (س1، س2، س5، س6)","AR-Y9-IG-T1-L02"],explain:["الشرح بالدليل (س3، س7)","AR-Y9-IG-T1-L03"],analysis:["تحليل اللغة والأسلوب (س4، س8)","AR-Y9-IG-T1-L07"],compare:["المقارنة بين النصين (س9)","AR-Y10-IG-T1-L04"],summary:["التلخيص (س10)","AR-Y9-IG-T2-L01"],grammar:["القواعد (س11–س14)","AR-Y9-IG-T2-L03"],essay:["الكتابة (الورقة 2)","AR-Y9-IG-T3-L01"]}
+;;;;;const MK_AUTO=["short","explain","mcq","pick","trans","extract","fill","transform"],mkTrk=id=>/^GC-/.test(id)?"gcse":/^AL-/.test(id)?"alevel":"igcse",mkRe={igcse:/^IG-/,gcse:/^GC-/,alevel:/^AL-/}
+const mkQs=n=>CT(n===1?"سؤال واحد":n===2?"سؤالان":n<=10?`${n} أسئلة`:`${n} سؤالًا`,`${n} question${n===1?"":"s"}`),mkIn=d=>CT(d<=1?"غدًا":d===2?"بعد يومين":`بعد ${d} أيام`,d<=1?"tomorrow":`in ${d} days`)
+;;;;
+const MK_SP=Object.fromEntries("البطاله البطالة|اصبحت أصبحت|اكبر أكبر|بدات بدأت|تدريبيه تدريبية|الاسره الأسرة|كثيرا كثيرًا|سنه سنة|الازواج الأزواج|التقليديه التقليدية|اخرون آخرون|اقوى أقوى|الحياه الحياة|العصريه العصرية|احد أحد|اجمل أجمل|الحضاره الحضارة|الاسلاميه الإسلامية|الكتابه الكتابة|اسرع أسرع|الثقافيه الثقافية|اختي أختي|المكتبه المكتبة|الاسبوع الأسبوع|غالي غاليًا|مسابقه مسابقة|اسكن أسكن|اخي أخي|ناكل نأكل|الجمعه الجمعة|غدا غدًا|سازور سأزور|لانها لأنها|عاده عادةً|امشي أمشي|اصدقائي أصدقائي|السنه السنة|القادمه القادمة|ساذهب سأذهب|كبيره كبيرة|امس أمس|سادرس سأدرس|احب أحب|الصحه الصحة|العب ألعب|مباراه مباراة|اسرتي أسرتي|امي أمي|بالسياره بالسيارة|اخرج أخرج|اقدر أقدر|الاجيال الأجيال|تراثيه تراثية|مفتوحا مفتوحًا|ان إنّ|مهتما مهتمًّا|يقرا يقرأ|اكثر أكثر|احسن أحسن|تشجيعه تشجيعه|قراءه قراءة|القصه القصة|مزدحمه مزدحمة|يتاخر يتأخر|اعجابا إعجابًا|جميله جميلة|انفع أنفع|ماهرا ماهرًا|الاواني الأواني|لكن لكنّ|الخياطه الخياطة".split("|").map(x=>x.split(" "))),mkSpell=t=>String(t).split(" ").map(w=>MK_SP[w]||w).join(" ")
+;
+;
+;const AR_IG_TYPES={short:["الفهم المباشر (س1، س2، س5، س6)","AR-Y9-IG-T1-L02"],explain:["الشرح بالدليل (س3، س7)","AR-Y9-IG-T1-L03"],analysis:["تحليل اللغة والأسلوب (س4، س8)","AR-Y9-IG-T1-L07"],compare:["المقارنة بين النصين (س9)","AR-Y10-IG-T1-L04"],summary:["التلخيص (س10)","AR-Y9-IG-T2-L01"],grammar:["القواعد (س11–س14)","AR-Y9-IG-T2-L03"],essay:["الكتابة (الورقة 2)","AR-Y9-IG-T3-L01"]}
 ;
 ;
 const AR_PAPERS={}
@@ -25327,6 +25336,7 @@ if(p0==="ar-evidence")return pageArLit()
 if(p0==="ar-speak")return pageArSpeak(parts[1])
 if(p0==="ar-translate")return pageArTranslate(parts[1])
 if(p0==="ar-mock")return pageArMock(parts[1])
+if(p0==="ar-fix"&&parts[2])return pageArMock(parts[1],parts[2])
 if(p0==="reports")return pageReports()
 if(p0==="my-reports")return pageMyReports()
 if(p0==="inspection")return pageInspection(params)
