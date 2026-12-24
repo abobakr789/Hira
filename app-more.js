@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="cca2d503bdfd"
+window.__moreBuild="d7d5506a4221"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -14918,13 +14918,17 @@ if(rv&&wrap){const d=document.createElement("div")
 d.className="ut-rev"
 d.dir=nnR?"ltr":"rtl"
 d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted">${esc(x.why)}</p>`:""}</div>`).join("")}`:""
-wrap.after(d)}}if(a&&a.kind==="lesson_quiz"&&!viewing&&QUAL_TRACKS.includes(a.track)){let rv=null
-try{rv=(await sb.rpc("qual_quiz_review",{p_assessment:id})).data}catch(e){}const wrap=main.querySelector(".mastery-list")||main.querySelector("section:last-of-type .wrap")
-if(Array.isArray(rv)&&rv.length&&wrap){const bad=rv.filter(x=>!x.ok),good=rv.filter(x=>x.ok),d=document.createElement("div")
+wrap.after(d)}}if(a&&a.kind==="lesson_quiz"&&!viewing){let rv=null
+try{rv=(await sb.rpc("qual_quiz_review",{p_assessment:id})).data}catch(e){}const qual=QUAL_TRACKS.includes(a.track),enQ=qual?LANG==="en":nnR,TQ=(x,y)=>enQ?y:x
+const wrap=main.querySelector(".mastery-list")||main.querySelector("section:last-of-type .wrap")
+if(Array.isArray(rv)&&rv.length&&wrap){const bad=rv.filter(x=>!x.ok),good=qual?rv.filter(x=>x.ok):[],d=document.createElement("div")
 d.className="ut-rev qz-rev"
-d.dir=LANG==="en"?"ltr":"rtl"
-const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b><bdi>${esc(x.stem)}</bdi></b></p>${x.ok?"":`<p>${CT("إجابتك:","Your answer:")} <bdi>${esc(x.mine||CT("لم تُجب","No answer"))}</bdi></p>`}${x.held?x.ok?"":`<p class="muted">${CT("راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.","Review this idea in the lesson, then try again.")}</p>`:`<p>${CT("الإجابة الصحيحة:","Correct answer:")} <b><bdi>${esc(x.right||"")}</bdi></b></p>${x.why?`<p class="qz-why"><b>${CT("لماذا؟","Why?")}</b> ${LANG==="en"?`<span dir="rtl" style="display:block">${esc(x.why)}</span>`:esc(x.why)}</p>`:""}`}</div>`
-d.innerHTML=(bad.length?`<h2>${CT("تعلّم من أخطائك","Learn from your mistakes")}</h2>${bad.map(it).join("")}`:`<h2>${CT("أحسنت! كل إجاباتك صحيحة","Well done! All your answers are correct")}</h2>`)+(good.length?`<details class="aq-more"><summary>${CT("إجاباتك الصحيحة","Your correct answers")} (${good.length})</summary>${good.map(it).join("")}</details>`:"")+`<p><a class="btn btn-primary" href="#/test/${esc(id)}">${CT("أعد المحاولة","Try again")}</a></p>`
+d.dir=enQ?"ltr":"rtl"
+const whyHtml=w=>{if(!w)return""
+const m=String(w).replace(/[\u064B-\u0652]/g,"").match(/^(?:صحيح|خطأ|من (?:نص|قصة) الدرس)[.\s]*\((ص\s*.+)\)\.?$/)
+return m?`<p class="muted">${TQ("تجدها في الكتاب:","Find it in the book:")} <bdi>${esc(enQ?m[1].replace(/ص\s*/g,"p. ").replace(/المجلد/g,"vol."):m[1])}</bdi></p>`:`<p class="qz-why"><b>${TQ("لماذا؟","Why?")}</b> <span dir="auto"${enQ?' style="display:block"':""}>${esc(w)}</span></p>`}
+const it=x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p dir="auto"><b><bdi>${esc(enQ&&x.stem_en?x.stem_en:x.stem)}</bdi></b></p>${x.ok?"":`<p>${TQ("إجابتك:","Your answer:")} <bdi>${esc(x.mine||TQ("لم تُجب","No answer"))}</bdi></p>`}${x.held?x.ok?"":`<p class="muted">${TQ("راجع هذه الفكرة في شرح الدرس، ثم أعد المحاولة.","Review this idea in the lesson, then try again.")}</p>`:`<p>${TQ("الإجابة الصحيحة:","Correct answer:")} <b><bdi>${esc(x.right||"")}</bdi></b></p>${whyHtml(x.why)}`}</div>`
+d.innerHTML=(bad.length?`<h2>${TQ("تعلّم من أخطائك","Learn from your mistakes")}</h2>${bad.map(it).join("")}`:`<h2>${TQ("أحسنت! كل إجاباتك صحيحة","Well done! All your answers are correct")}</h2>`)+(good.length?`<details class="aq-more"><summary>${TQ("إجاباتك الصحيحة","Your correct answers")} (${good.length})</summary>${good.map(it).join("")}</details>`:"")+(qual||bad.length?`<p><a class="btn btn-primary" href="#/test/${esc(id)}">${TQ("أعد المحاولة","Try again")}</a></p>`:"")
 wrap.after(d)}}const rc=document.getElementById("resCert")
 if(rc)rc.onclick=()=>printAppreciation({title:tTitle(a),score:att.score,max:att.max_score,en:nnR,kind:"test"})
 if(a&&a.subject_id===2&&["diagnostic","post"].includes(a.kind))termProdAppend(id,me,!!viewing)}async function termProdAppend(formId,sid,viewing){const main=document.getElementById("main")
