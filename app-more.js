@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="bbfa4ab8720f"
+window.__moreBuild="fd41aa17d20a"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -198,7 +198,7 @@ var rdTokN=t=>{let k=0
 String(t||"").replace(/\[\[([^\]]+?)\]\]/g,(m,x)=>"[["+x.replace(/\s+/g," ")+"]]").split(/\n+/).filter(Boolean).forEach(ln=>ln.split(/[ \t]+/).filter(Boolean).forEach(w=>{if(w.split("**").join(""))k++}))
 return k}
 var rdNoEmo=x=>String(x||"").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,"")
-var rdImgUrl=f=>/^art\//.test(String(f))?String(f)+(/kg-books\//.test(f)?"?v=2":""):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
+var rdImgUrl=f=>/^art\//.test(String(f))?String(f)+(/kg-books\//.test(f)?"?v=3":""):(window.HIRAA_CONFIG&&window.HIRAA_CONFIG.supabaseUrl||"")+"/storage/v1/object/public/reader-images/"+String(f).split("/").map(encodeURIComponent).join("/")
 var rdSndSrc=(R,key)=>{const f=R&&R.audio&&R.audio[key]
 if(!f)return null
 return/^https?:/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeURIComponent).join("/")}
@@ -747,7 +747,7 @@ if(x.includes("﴾"))inQ=false
 const h=`<span class="rd-w${q?" rd-q":""}" data-k="${k++}">${bkHL(esc(x))}</span>`
 return on?`<b>${h}</b>`:h}).filter(Boolean).join(" ")}</p>`}).join("")}
 const pageHtml=()=>{if(i<pages.length){const p=pages[i]||{}
-return`${p.img?`<div class="rd-art rd-img rd-kb${i%4}" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span>${rdEnOf(R,w)}</div>`).join("")}</div>`}
+return`${p.img?`<div class="rd-art rd-img rd-kb${i%4}" aria-hidden="true"><img src="${rdImgUrl(p.img)}" alt="" loading="lazy" onload="this.naturalWidth===this.naturalHeight&&this.parentNode.classList.add('rd-sq')"></div>`:`<div class="rd-art" aria-hidden="true">${esc(p.art||"")}</div>`}<div class="rd-txt">${rdWordsHtml(p.t)}</div>`}return`<h3 class="rd-wh">📝 ${T2("كَلِماتُ الْكِتابِ","Words from the book")}</h3><div class="rd-words${words.some(w=>w[2])?" rd-wpic":""}">${words.map(w=>`<div>${w[2]?`<img src="${rdImgUrl(w[2])}" alt="" loading="lazy">`:""}<b>${esc(w[0])}</b><span>${esc(w[2]?rdNoEmo(w[1]):w[1]||"")}</span>${rdEnOf(R,w)}</div>`).join("")}</div>`}
 const draw=()=>{seen=Math.max(seen,i+1)
 const cv0=!dir&&!box.querySelector(".rd-book")?box.querySelector(".rd-cover"):null
 const flipDir=dir||(cv0?"fwd":""),oldPg=dir?box.querySelector(".rd-book>.rd-page"):cv0?coverPg():null
