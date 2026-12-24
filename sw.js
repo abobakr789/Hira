@@ -1,4 +1,4 @@
-const VERSION="hira-v1292"
+const VERSION="hira-v1293"
 const DECKS="hira-decks"
 const BOOKS="hira-books"
 const FONTS="hira-fonts"
