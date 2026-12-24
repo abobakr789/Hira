@@ -16829,7 +16829,7 @@ s.src=new URL("hiraa/presenter/hbar.js?v=20261223p",location.href.split("#")[0])
 s.async=false
 d.head.appendChild(s)
 if(isStaff()){const g=d.createElement("script")
-g.src=new URL("hiraa/presenter/studio.js?v=20261223",location.href.split("#")[0]).href
+g.src=new URL("hiraa/presenter/studio.js?v=20261224",location.href.split("#")[0]).href
 d.head.appendChild(g)}}catch(e){}}
 waitDeep()})
 setTimeout(()=>{try{fr.focus()}catch(e){}},300)}async function deckGoals(code,fr){try{const{data:l}=await sb.from("lessons").select("objective_ar, objective_en, success_criteria(statement_ar, statement_en, sort_order)").eq("code",code).maybeSingle()
