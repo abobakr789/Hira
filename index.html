@@ -15221,9 +15221,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=37407442d4ff";
+    var s=document.createElement("script");s.src="app-more.js?v=c331c27f80ac";
     s.onload=function(){
-      if(window.__moreBuild==="37407442d4ff")return ok();
+      if(window.__moreBuild==="c331c27f80ac")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16664,6 +16664,7 @@ const renderPage=async(doc,n,canvas,width)=>{const page=await doc.getPage(n)
 const v1=page.getViewport({scale:1})
 const dpr=Math.min(window.devicePixelRatio||1,2)
 const vp=page.getViewport({scale:width/v1.width*dpr})
+canvas.dir="ltr"
 canvas.width=vp.width
 canvas.height=vp.height
 canvas.style.width=width+"px"
@@ -24059,7 +24060,7 @@ const RE=new RegExp("("+keys.map(esc).join("|")+")\\uFE0F?|"+EMO,"gu")
 const TEST=new RegExp("[\\u{1F1E6}-\\u{1F1FF}\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{231A}\\u{231B}\\u{23E9}-\\u{23FA}\\u{25B6}\\u{2605}]","u")
 const DOTS={"🔴":"#D64545","🟠":"#E8892B","🟡":"#E8B923","🟢":"#2E9E5B","🔵":"#2F6FD6","🟣":"#7A4FC2","⚪":"#D9DEE3","⚫":"#333","🟥":"#D64545","🟧":"#E8892B","🟨":"#E8B923","🟩":"#2E9E5B","🟦":"#2F6FD6"}
 const KEEP=new Set(["✓","✗","✕","☐","☑","✔"])
-const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .fc-card, .g-opt, .g-chip, .g-sentence, .em-keep, .rd-page .rd-art, .rd-page .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .emoji-pick, .lv-podium, .race-list, .lv-board"
+const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .fc-card, .g-opt, .g-chip, .g-sentence, .em-keep, .rd-page .rd-art, .rd-page .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .emoji-pick, .lv-podium, .race-list, .lv-board, "+".q-stem, .q-opt, .q-match, .q-order, .bs-body, .drl-q, .sm-words, .sm-mqs, .sm-mopts, .sm-q > p, .vc-stem, .vc-opts, .uc-prev, .prep-q, .lv-q, .lv-q-en, .lv-opt, .lv-pq, .lv-btns, .pv-stem, .pv-opts, .paper-stem, .paper-opts, .rc-q, .fr-h, .fr-opts, .pl-stem, .pl-opt, .kg-stem, .kg-opt, .dn-scene, .dn-stem, .dn-opt, .tk-list, .tk-bank, .rem-sheet ol, .pg .q"
 const svg=k=>`<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`
 const STARS=new Set(["⭐","🌟","★","☆","✨"]),skyNear=e=>{if(document.getElementById("main"))return false
 const T=x=>String(x&&x.textContent||""),own=T(e),up=T(e.parentElement)
