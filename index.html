@@ -10506,6 +10506,9 @@ html[lang=en] .wsq .wsq-tab,.wsq[dir=ltr] .wsq-tab{letter-spacing:0}
 .wsq .wsq-wird .wsq-btn{background:#fff;color:#0D4C8C;border-color:#fff;box-shadow:none}
 .wsq-kh a.wsq-btn{text-decoration:none}.wsq-kh .wsq-in{display:block}.wsq h2+.wsq-ads{margin-top:12px}
 .wsq-pt .wsq-pr.soon{background:#F6F9FC;border-style:dashed}.wsq-pt .wsq-pr.soon span,.wsq-pt .wsq-pr.soon small{color:#5B6B7F}.wsq .wsq-c.soon{background:#F6F9FC;border-style:dashed}
+.wsq-cty{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:2px 0 6px;padding:0;border:0;background:none;color:var(--muted);font-size:15px}.wsq-cty u{color:#0F5CA8;font-weight:600}
+.wsq-ct{border-color:#87BDF0;background:#F4FAFF}.wsq-ct .wsq-sub{margin:12px 0}.wsq-ct .wsq-hint{margin-bottom:0}
+.wsq-geo .wsq-field{margin-top:4px}.wsq-geo .wsq-in{min-height:46px;font-size:16px}.wsq-gres{display:grid;gap:6px;margin:8px 0;max-height:340px;overflow:auto}.wsq-gres button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:start}.wsq-gres small{color:var(--muted);flex:none;max-width:50%}
 
 
 
@@ -12569,9 +12572,67 @@ if(ADKIND<4){const d=S.days[dayKey(0)]||{a:[0,0,0,0]}
 const on=d.a[ADKIND]
 h+=`<button class="wsq-btn gold" data-act="ad" data-d="${dayKey(0)}" data-i="${ADKIND}" aria-pressed="${on?"true":"false"}">${on?"✓ ":""}${t("adhkarDone")}</button>`}h+=`</section>`
 if(later.length)h+=`<details class="wsq-card"><summary>${t("adhkarLater")} (${later.length})</summary>${later.map(adCard).join("")}</details>`
-return h+"</div>"}Object.assign(T,{prayTab:["المواقيت","Prayer times"],calTab:["التقويم","Calendar"],prN:[["الفجر","Fajr"],["الشروق","Sunrise"],["الظهر","Dhuhr"],["العصر","Asr"],["المغرب","Maghrib"],["العشاء","Isha"]],prNext:["الصلاة القادمة","Next prayer"],prSunNext:["الشروق القادم","Next: sunrise"],prIn:["بعد","in"],prMy:["استخدم موقعي","Use my location"],prCity:["المدينة","City"],prMeth:["طريقة الحساب","Method"],prNote:["المواقيت محسوبة فلكيًّا على جهازك وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي؛ للصلاة اعتمد تقويم بلدك.","Times are calculated on your device and may differ by a minute or two from your country’s official timetable; follow it for prayer."],prLocBad:["تعذّر تحديد موقعك. اختر مدينتك من القائمة.","Could not get your location. Pick a city from the list."],prMine:["موقعي","My location"],qbT:["اتجاه القبلة","Qibla direction"],qbDeg:["درجة من الشمال","° from north"],qbDist:["تبعد الكعبة","Distance to the Kaaba"],qbOn:["شغّل البوصلة","Start compass"],qbHint:["أدِر هاتفك حتى يستقر السهم في أعلى الدائرة.","Turn your phone until the arrow settles at the top."],qbDen:["لم يُسمح بالوصول إلى حساس الاتجاه؛ فعّله من إعدادات المتصفح، أو استخدم الدرجات من الشمال.","Compass access was denied; enable it in browser settings, or use the bearing from north."],qbNo:["البوصلة غير متاحة على هذا الجهاز؛ استخدم الاتجاه بالدرجات من الشمال.","No compass on this device; use the bearing from north."],qbOk:["أنت متجه نحو القبلة","You are facing the Qibla"],km:["كم","km"],calToday:["اليوم","Today"],calNext:["المناسبة القادمة","Next occasion"],calIn:["بعد","in"],calDays:["يوم","days"],calMon:["مناسبات هذا الشهر","This month"],calNone:["لا مناسبات ثابتة هذا الشهر.","No fixed occasions this month."],calWhite:["الأيام البيض","White days"],calNote:["التقويم هجري أمّ القرى؛ قد يختلف يومًا عن رؤية الهلال في بلدك.","Umm al-Qura calendar; it may differ by a day from moon-sighting in your country."],calTom:["غدًا","Tomorrow"],calTd:["اليوم","Today"]})
-const PCITY=[["أبوظبي","Abu Dhabi",24.4539,54.3773,"Asia/Dubai"],["دبي","Dubai",25.2048,55.2708,"Asia/Dubai"],["الشارقة","Sharjah",25.3463,55.4209,"Asia/Dubai"],["العين","Al Ain",24.2075,55.7447,"Asia/Dubai"],["مكة المكرمة","Makkah",21.4225,39.8262,"Asia/Riyadh"],["المدينة المنورة","Madinah",24.4672,39.6024,"Asia/Riyadh"],["الرياض","Riyadh",24.7136,46.6753,"Asia/Riyadh"],["الدوحة","Doha",25.2854,51.531,"Asia/Qatar"],["الكويت","Kuwait",29.3759,47.9774,"Asia/Kuwait"],["المنامة","Manama",26.2285,50.586,"Asia/Bahrain"],["مسقط","Muscat",23.588,58.3829,"Asia/Muscat"],["القاهرة","Cairo",30.0444,31.2357,"Africa/Cairo"],["عمّان","Amman",31.9454,35.9284,"Asia/Amman"],["بغداد","Baghdad",33.3152,44.3661,"Asia/Baghdad"],["الرباط","Rabat",34.0209,-6.8416,"Africa/Casablanca"],["لندن","London",51.5072,-.1276,"Europe/London"]]
-const PMETH=[["الإمارات (18.2°)","UAE (18.2°)",18.2,18.2,0],["رابطة العالم الإسلامي","Muslim World League",18,17,0],["أمّ القرى","Umm al-Qura",18.5,0,90],["الهيئة المصرية","Egyptian",19.5,17.5,0]]
+return h+"</div>"}Object.assign(T,{prayTab:["المواقيت","Prayer times"],calTab:["التقويم","Calendar"],prN:[["الفجر","Fajr"],["الشروق","Sunrise"],["الظهر","Dhuhr"],["العصر","Asr"],["المغرب","Maghrib"],["العشاء","Isha"]],ctQ:["في أي مدينة أنت؟","Which city are you in?"],ctH:["لتظهر لك مواقيت الصلاة الصحيحة. يمكنك تغييرها في أي وقت.","So your prayer times are right. You can change it any time."],ctOther:["مدينة أخرى في أي دولة","Another city, any country"],ctPh:["اكتب اسم المدينة أو الدولة","Type a city or country"],ctLoad:["نحمّل قائمة المدن…","Loading cities…"],ctFail:["تعذّر تحميل قائمة المدن. تحقّق من الاتصال، أو اضغط «استخدم موقعي».","Could not load the city list. Check your connection, or tap “Use my location”."],ctNone:["لم نجدها. اكتب أقرب مدينة كبيرة إليك، أو اضغط «استخدم موقعي».","Not found. Type the nearest larger city, or tap “Use my location”."],ctEst:["بعض المواقيت في مدينتك هذه الأيام تقديرية، لأن الشفق أو الشمس لا يغيبان. اتبع توقيت أقرب مسجد إليك.","Some prayer times in your city are estimates these days, because twilight or the sun does not fully set. Follow your nearest mosque’s timetable."],ctPriv:["يُحفظ اختيارك على هذا الجهاز وحده. أسماء المدن من GeoNames (CC BY 4.0).","Your choice is saved on this device only. City names: GeoNames (CC BY 4.0)."],ctOk:["المواقيت الآن حسب: {c}","Prayer times now for: {c}"],ctCh:["تغيير","Change"],prNext:["الصلاة القادمة","Next prayer"],prSunNext:["الشروق القادم","Next: sunrise"],prIn:["بعد","in"],prMy:["استخدم موقعي","Use my location"],prCity:["المدينة","City"],prMeth:["طريقة الحساب","Method"],prNote:["المواقيت محسوبة فلكيًّا على جهازك وقد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي؛ للصلاة اعتمد تقويم بلدك.","Times are calculated on your device and may differ by a minute or two from your country’s official timetable; follow it for prayer."],prLocBad:["تعذّر تحديد موقعك. اختر مدينتك من القائمة.","Could not get your location. Pick a city from the list."],prMine:["موقعي","My location"],qbT:["اتجاه القبلة","Qibla direction"],qbDeg:["درجة من الشمال","° from north"],qbDist:["تبعد الكعبة","Distance to the Kaaba"],qbOn:["شغّل البوصلة","Start compass"],qbHint:["أدِر هاتفك حتى يستقر السهم في أعلى الدائرة.","Turn your phone until the arrow settles at the top."],qbDen:["لم يُسمح بالوصول إلى حساس الاتجاه؛ فعّله من إعدادات المتصفح، أو استخدم الدرجات من الشمال.","Compass access was denied; enable it in browser settings, or use the bearing from north."],qbNo:["البوصلة غير متاحة على هذا الجهاز؛ استخدم الاتجاه بالدرجات من الشمال.","No compass on this device; use the bearing from north."],qbOk:["أنت متجه نحو القبلة","You are facing the Qibla"],km:["كم","km"],calToday:["اليوم","Today"],calNext:["المناسبة القادمة","Next occasion"],calIn:["بعد","in"],calDays:["يوم","days"],calMon:["مناسبات هذا الشهر","This month"],calNone:["لا مناسبات ثابتة هذا الشهر.","No fixed occasions this month."],calWhite:["الأيام البيض","White days"],calNote:["التقويم هجري أمّ القرى؛ قد يختلف يومًا عن رؤية الهلال في بلدك.","Umm al-Qura calendar; it may differ by a day from moon-sighting in your country."],calTom:["غدًا","Tomorrow"],calTd:["اليوم","Today"]})
+const PCITY=[["أبوظبي","Abu Dhabi",24.4539,54.3773,"Asia/Dubai"],["دبي","Dubai",25.2048,55.2708,"Asia/Dubai"],["الشارقة","Sharjah",25.3463,55.4209,"Asia/Dubai"],["العين","Al Ain",24.2075,55.7447,"Asia/Dubai"],["مكة المكرمة","Makkah",21.4225,39.8262,"Asia/Riyadh"],["المدينة المنورة","Madinah",24.4672,39.6024,"Asia/Riyadh"],["الرياض","Riyadh",24.7136,46.6753,"Asia/Riyadh"],["الدوحة","Doha",25.2854,51.531,"Asia/Qatar"],["الكويت","Kuwait",29.3759,47.9774,"Asia/Kuwait"],["المنامة","Manama",26.2285,50.586,"Asia/Bahrain"],["مسقط","Muscat",23.588,58.3829,"Asia/Muscat"],["القاهرة","Cairo",30.0444,31.2357,"Africa/Cairo"],["عمّان","Amman",31.9454,35.9284,"Asia/Amman"],["بغداد","Baghdad",33.3152,44.3661,"Asia/Baghdad"],["الرباط","Rabat",34.0209,-6.8416,"Africa/Casablanca"],["لندن","London",51.5072,-.1276,"Europe/London"],["عجمان","Ajman",25.4052,55.5136,"Asia/Dubai"],["أم القيوين","Umm Al Quwain",25.5647,55.5552,"Asia/Dubai"],["رأس الخيمة","Ras Al Khaimah",25.7895,55.9432,"Asia/Dubai"],["الفجيرة","Fujairah",25.1288,56.3265,"Asia/Dubai"]]
+const PCORD=PCITY.map((c,i)=>i).sort((a,b)=>(PCITY[a][4]==="Asia/Dubai"?0:1)-(PCITY[b][4]==="Asia/Dubai"?0:1)||a-b)
+const PMOF={"Asia/Dubai":0,"Asia/Riyadh":2,"Africa/Cairo":3,"Asia/Kuwait":6,"Asia/Qatar":7,"Africa/Casablanca":9,"Asia/Amman":10},PMCC={AE:0,SA:2,YE:2,EG:3,PK:4,IN:4,BD:4,AF:4,US:5,CA:5,KW:6,QA:7,SG:8,MY:8,ID:8,MA:9,JO:10},pmFor=tz=>PMOF[tz]===undefined?1:PMOF[tz]
+const devTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return""}}
+let CASK=false
+const plSet=()=>{try{return!!localStorage.getItem("hiraa-wsq-loc")}catch(e){return true}}
+const plName=()=>PL.c>=0&&PCITY[PL.c]?PCITY[PL.c][L()]:PL.n?(PL.c===-1?t("prMine")+" · ":"")+PL.n[L()]:t("prMine")
+let GEO=null,GEOP=null
+const gNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g,"").toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[ıł]/g,c=>c==="ı"?"i":"l").replace(/ø/g,"o").replace(/[‘’ʼʻ'`]/g,"").replace(/[-،,/.]+/g," ").replace(/\s+/g," ").trim()
+const gLand=(cc,ln)=>{if(!cc)return""
+try{gLand.d=gLand.d||[0,1].map(i=>new Intl.DisplayNames([i?"en":"ar"],{type:"region"}))
+return gLand.d[ln].of(cc)}catch(e){return cc}}
+function geoLoad(){if(GEOP)return GEOP
+GEOP=fetch("art/geo/cities.json").then(r=>{if(!r.ok)throw 0
+return r.json()}).then(j=>{const land={},LX={AE:"الامارات uae emirates",SA:"السعوديه ksa",PS:"فلسطين palestine",US:"امريكا usa america",GB:"بريطانيا انجلترا uk england britain",SY:"سوريا",KR:"كوريا korea",CZ:"التشيك",TR:"turkey تركيا"}
+GEO=j.rows.split("\n").map(r=>{const f=r.split("\t"),cc=f[3]
+if(land[cc]===undefined)land[cc]=cc?gNorm(gLand(cc,0)+" "+gLand(cc,1)+" "+(LX[cc]||"")):""
+const n=[gNorm(f[0]),gNorm(f[1])].concat(f[2]?f[2].split("|").map(gNorm):[]).filter(Boolean)
+return{en:f[0],ar:f[1],cc,lat:+f[4],lng:+f[5],tz:j.tz[+f[6]],st:f[7]||"",n,w:(" "+n.join(" ")+" "+land[cc]).replace(/ ال(?=\S)/g," ال ")}})
+return GEO}).catch(e=>{GEOP=null
+throw e})
+return GEOP}function geoFind(q){const s=gNorm(q),k=s.replace(/(^| )ال(?=\S)/g,"$1").split(" ").filter(Boolean)
+if(s.length<2)return[]
+const A=[[],[],[]]
+for(let i=0;i<GEO.length;i++){const g=GEO[i]
+if(!k.every(x=>g.w.includes(" "+x)))continue
+const r=g.n.includes(s)?0:g.n.some(x=>x.startsWith(s))?1:2
+if(A[r].length<12)A[r].push(i)}return A[0].concat(A[1],A[2]).slice(0,12)}const geoSearch=()=>`<div class="wsq-geo"><label class="wsq-field">${t("ctOther")}<input class="wsq-in" id="ctQi" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t("ctPh")}" aria-controls="ctRes"></label><div id="ctRes" class="wsq-gres" role="status"></div></div>`
+async function geoShow(q){const el=document.getElementById("ctRes")
+if(!el)return
+if(gNorm(q).length<2){el.innerHTML=""
+return}if(!GEO){el.innerHTML=`<p class="wsq-hint">${t("ctLoad")}</p>`
+try{await geoLoad()}catch(e){const x=document.getElementById("ctRes")
+if(x)x.innerHTML=`<p class="wsq-hint">${t("ctFail")}</p>`
+return}}const i=document.getElementById("ctQi"),x=document.getElementById("ctRes")
+if(!i||!x)return
+const ln=L(),R=geoFind(i.value)
+x.innerHTML=R.length?R.map(k=>{const g=GEO[k],c=(g.st?g.st+" · ":"")+gLand(g.cc,ln)
+return`<button type="button" data-act="ctW" data-v="${k}"><b>${esc(ln?g.en:g.ar||g.en)}</b>${c?`<small>${esc(c)}</small>`:""}</button>`}).join(""):gNorm(i.value).length<2?"":`<p class="wsq-hint">${t("ctNone")}</p>`}function plWorld(k){const g=GEO&&GEO[k]
+if(!g)return
+PL={c:-2,n:[g.ar||g.en,g.en],lat:g.lat,lng:g.lng,tz:g.tz,m:PMCC[g.cc]===undefined?1:PMCC[g.cc]}
+plSave()
+CASK=false
+toast(t("ctOk").replace("{c}",plName()))
+rerender()}function geoNear(lat,lng){let b=null,m=1e9
+const c=cosD(lat)
+GEO.forEach(g=>{const y=g.lat-lat,x=((g.lng-lng+540)%360-180)*c,d=x*x+y*y
+if(d<m){m=d
+b=g}})
+return b&&{g:b,km:Math.sqrt(m)*111}}function plPick(i){if(!PCITY[i])return
+PL={c:i,lat:PCITY[i][2],lng:PCITY[i][3],tz:PCITY[i][4],m:pmFor(PCITY[i][4])}
+plSave()
+CASK=false
+toast(t("ctOk").replace("{c}",plName()))
+rerender()}function cityCard(){if(plSet()&&!CASK)return""
+const ln=L(),tz=devTz()
+let q=PCORD.filter(i=>PCITY[i][4]===tz)
+if(!q.length)q=PCORD.filter(i=>PCITY[i][4]==="Asia/Dubai")
+const has=plSet()
+return`<section class="wsq-card wsq-ct"><h2>${t("ctQ")}</h2><p class="wsq-hint">${t("ctH")}</p><div class="wsq-sub" role="group" aria-label="${t("prCity")}">${q.map(i=>`<button type="button" class="${has&&PL.c===i?"on":""}" aria-pressed="${has&&PL.c===i}" data-act="ctPick" data-v="${i}">${PCITY[i][ln]}</button>`).join("")}</div>\n   ${geoSearch()}<div class="pr-row"><button class="wsq-btn ghost" data-act="prLoc">${t("prMy")}</button></div><p class="wsq-hint" id="prMsg" role="status">${t("ctPriv")}</p></section>`}const PMETH=[["الإمارات (18.2°)","UAE (18.2°)",18.2,18.2,0],["رابطة العالم الإسلامي","Muslim World League",18,17,0],["أمّ القرى","Umm al-Qura",18.5,0,90],["الهيئة المصرية","Egyptian",19.5,17.5,0],["كراتشي","Karachi",18,18,0],["أمريكا الشمالية (ISNA)","North America (ISNA)",15,15,0],["الكويت","Kuwait",18,17.5,0],["قطر","Qatar",18,0,90],["سنغافورة وماليزيا وإندونيسيا","Singapore, Malaysia, Indonesia",20,18,0],["المغرب","Morocco",19,17,0],["الأردن","Jordan",18,18,0]]
 let PL=(()=>{try{const v=JSON.parse(localStorage.getItem("hiraa-wsq-loc")||"null")
 if(v&&isFinite(v.lat)&&isFinite(v.lng)&&v.tz)return v}catch(e){}return{c:0,lat:PCITY[0][2],lng:PCITY[0][3],tz:PCITY[0][4],m:0}})()
 const plSave=()=>{try{localStorage.setItem("hiraa-wsq-loc",JSON.stringify(PL))}catch(e){}}
@@ -12601,8 +12662,20 @@ return[d.getFullYear(),d.getMonth()+1,d.getDate()]}}function hmIn(ms,tz){try{con
 return[+p.find(x=>x.type==="hour").value%24,+p.find(x=>x.type==="minute").value]}catch(e){const d=new Date(ms)
 return[d.getHours(),d.getMinutes()]}}function fmtT(ms){if(!isFinite(ms))return"—"
 const[h,mi]=hmIn(ms,PL.tz),ln=L(),ap=ln?h>=12?"PM":"AM":h>=12?"م":"ص",h12=h%12||12
-return h12+":"+String(mi).padStart(2,"0")+" "+ap}function ptDay(off){const[y,mo,d]=ymdIn(Date.now()+(off||0)*864e5,PL.tz)
-return ptCalc(y,mo,d,PL.lat,PL.lng,PL.m)}function ptNext(){const now=Date.now(),td=ptDay(0)
+return h12+":"+String(mi).padStart(2,"0")+" "+ap}function ptDay(off){const now=Date.now(),[y,mo,d]=ymdIn(now+(off||0)*864e5,PL.tz),q=ymdIn(now,PL.tz),h=hmIn(now,PL.tz)
+const lng=PL.lng+360*Math.round(((Date.UTC(q[0],q[1]-1,q[2],h[0],h[1])-now)/36e5-PL.lng/15)/24)
+const T=ptCalc(y,mo,d,PL.lat,lng,PL.m)
+ptDay.est=false
+if(T.every(isFinite))return T
+ptDay.est=true
+const R=ptCalc(y,mo,d,PL.lat<0?-45:45,lng,PL.m)
+if(!isFinite(T[1])||!isFinite(T[4])||!isFinite(T[3]))return R
+const nR=864e5-(R[4]-R[1]),nT=864e5-(T[4]-T[1])
+if(!isFinite(T[5]))T[5]=T[4]+(R[5]-R[4])/nR*nT
+if(!isFinite(T[0]))T[0]=T[1]-(R[1]-R[0])/nR*nT
+return T}const estNote=()=>{ptDay(0)
+return ptDay.est?`<p class="wsq-hint wsq-est">${t("ctEst")}</p>`:""}
+function ptNext(){const now=Date.now(),td=ptDay(0)
 let idx=td.findIndex((x,i)=>i!==1&&x>now)
 if(idx>=0)return{i:idx,at:td[idx],all:td}
 const tm=ptDay(1)
@@ -12649,8 +12722,8 @@ else{const m=document.getElementById("qbMsg")
 if(m)m.textContent=t("qbDen")}}).catch(()=>{const m=document.getElementById("qbMsg")
 if(m)m.textContent=t("qbDen")})}else go()}catch(e){go()}}function viewPray(){const ln=L(),n=ptNext(),q=qbCalc(),me=PMETH[PL.m]||PMETH[0]
 const rows=n.all.map((x,i)=>`<li class="pr-r${i===n.i?" now":""}${i===1?" sun":""}"><span>${T.prN[i][ln]}</span><b>${fmtT(x)}</b></li>`).join("")
-const sel=`<select id="prCity" class="pr-sel" aria-label="${t("prCity")}">${PL.c<0?`<option value="-1" selected>${t("prMine")}</option>`:""}${PCITY.map((c,i)=>`<option value="${i}"${PL.c===i?" selected":""}>${c[ln]}</option>`).join("")}</select>`
-return`<section class="wsq-card pr-hero"><small>${t("prNext")}</small><h2>${T.prN[n.i][ln]}</h2><div class="pr-big">${fmtT(n.at)}</div><div class="pr-cd" id="prCd">${t("prIn")} ${fmtLeft(n.at-Date.now())}</div>${prLog()}</section>\n  <section class="wsq-card"><ul class="pr-list">${rows}</ul></section>\n  <section class="wsq-card pr-set"><div class="pr-row">${sel}<button class="wsq-btn" data-act="prLoc">${t("prMy")}</button></div><div class="pr-lbl">${t("prMeth")}</div><div class="tsb-chips">${PMETH.map((x,i)=>`<button class="tsb-chip${PL.m===i?" on":""}" data-act="prMeth" data-v="${i}" aria-pressed="${PL.m===i}">${x[ln]}</button>`).join("")}</div><p class="wsq-hint" id="prMsg">${t("prNote")}</p></section>\n  <section class="wsq-card qb"><h3>${t("qbT")}</h3><div class="qb-n"><b>${Math.round(q.br)}</b>° <small>${ln?"from north":"من الشمال"}</small></div><small class="qb-d">${t("qbDist")} ${q.km.toLocaleString("en-US")} ${t("km")}</small>${qbSvg(q.br)}<p class="qb-msg" id="qbMsg">${QON&&QH==null?t("qbNo"):t("qbHint")}</p><button class="wsq-btn gold" data-act="qbOn">${t("qbOn")}</button></section>`}function prTick(){const cd=document.getElementById("prCd"),cm=document.getElementById("prCdM")
+const sel=`<select id="prCity" class="pr-sel" aria-label="${t("prCity")}">${PL.c<0?`<option value="-1" selected>${esc(plName())}</option>`:""}${PCORD.map(i=>`<option value="${i}"${PL.c===i?" selected":""}>${PCITY[i][ln]}</option>`).join("")}</select>`
+return`<section class="wsq-card pr-hero"><small>${t("prNext")}</small><h2>${T.prN[n.i][ln]}</h2><div class="pr-big">${fmtT(n.at)}</div><div class="pr-cd" id="prCd">${t("prIn")} ${fmtLeft(n.at-Date.now())}</div>${prLog()}</section>\n  <section class="wsq-card"><ul class="pr-list">${rows}</ul></section>\n  <section class="wsq-card pr-set"><div class="pr-row">${sel}<button class="wsq-btn" data-act="prLoc">${t("prMy")}</button></div>${geoSearch()}<div class="pr-lbl">${t("prMeth")}</div><div class="tsb-chips">${PMETH.map((x,i)=>`<button class="tsb-chip${PL.m===i?" on":""}" data-act="prMeth" data-v="${i}" aria-pressed="${PL.m===i}">${x[ln]}</button>`).join("")}</div>${estNote()}<p class="wsq-hint" id="prMsg">${t("prNote")}</p></section>\n  <section class="wsq-card qb"><h3>${t("qbT")}</h3><div class="qb-n"><b>${Math.round(q.br)}</b>° <small>${ln?"from north":"من الشمال"}</small></div><small class="qb-d">${t("qbDist")} ${q.km.toLocaleString("en-US")} ${t("km")}</small>${qbSvg(q.br)}<p class="qb-msg" id="qbMsg">${QON&&QH==null?t("qbNo"):t("qbHint")}</p><button class="wsq-btn gold" data-act="qbOn">${t("qbOn")}</button></section>`}function prTick(){const cd=document.getElementById("prCd"),cm=document.getElementById("prCdM")
 if(!cd&&!cm){if(!document.getElementById("wsq")){clearInterval(prTick.h)
 prTick.h=null}return}const n=ptNext(),txt=t("prIn")+" "+fmtLeft(n.at-Date.now())
 if(cd)cd.textContent=txt
@@ -12659,11 +12732,20 @@ if(prTick.i!==n.i){prTick.i=n.i
 if(TAB==="pray"||TAB==="today")rerender()}}function prStart(){prTick.i=ptNext().i
 if(!prTick.h)prTick.h=setInterval(prTick,2e4)}function prAct(a,b){if(a==="prLoc"){const msg=document.getElementById("prMsg")
 if(!navigator.geolocation){if(msg)msg.textContent=t("prLocBad")
-return true}navigator.geolocation.getCurrentPosition(p=>{let tz="Asia/Dubai"
-try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}PL={c:-1,lat:p.coords.latitude,lng:p.coords.longitude,tz,m:PL.m}
-plSave()
+return true}navigator.geolocation.getCurrentPosition(async p=>{let tz="Asia/Dubai"
+try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}PL={c:-1,lat:p.coords.latitude,lng:p.coords.longitude,tz,m:pmFor(tz)}
+try{await Promise.race([geoLoad(),new Promise((_,j)=>setTimeout(j,8e3))])
+const r=geoNear(PL.lat,PL.lng)
+if(r&&r.km<300){PL.m=PMCC[r.g.cc]===undefined?1:PMCC[r.g.cc]
+if(r.km<60)PL.n=[r.g.ar||r.g.en,r.g.en]}}catch(e){}plSave()
+CASK=false
+toast(t("ctOk").replace("{c}",plName()))
 rerender()},()=>{const m=document.getElementById("prMsg")
 if(m)m.textContent=t("prLocBad")},{timeout:1e4,maximumAge:36e5})
+return true}if(a==="ctPick"){plPick(+b.dataset.v)
+return true}if(a==="ctW"){plWorld(+b.dataset.v)
+return true}if(a==="ctAsk"){CASK=!CASK
+rerender()
 return true}if(a==="prMeth"){PL.m=+b.dataset.v
 plSave()
 rerender()
@@ -12674,9 +12756,7 @@ rerender()
 return true}if(a==="calToday"){CAL.first=null
 rerender()
 return true}return false}document.addEventListener("change",e=>{if(e.target&&e.target.id==="prCity"&&document.getElementById("wsq")){const i=+e.target.value
-if(i>=0&&PCITY[i]){PL={c:i,lat:PCITY[i][2],lng:PCITY[i][3],tz:PCITY[i][4],m:PL.m}
-plSave()
-rerender()}}})
+if(i>=0)plPick(i)}})
 const HMON=[["محرّم","Muharram"],["صفر","Safar"],["ربيع الأول","Rabi‘ I"],["ربيع الآخر","Rabi‘ II"],["جمادى الأولى","Jumada I"],["جمادى الآخرة","Jumada II"],["رجب","Rajab"],["شعبان","Sha‘ban"],["رمضان","Ramadan"],["شوال","Shawwal"],["ذو القعدة","Dhul-Qa‘dah"],["ذو الحجة","Dhul-Hijjah"]]
 const HOCC=[[1,1,["رأس السنة الهجرية","Islamic New Year"]],[1,10,["يوم عاشوراء","Day of Ashura"]],[9,1,["بداية شهر رمضان","Start of Ramadan"]],[9,21,["بداية العشر الأواخر من رمضان","Last ten nights of Ramadan"]],[10,1,["عيد الفطر","Eid al-Fitr"]],[12,1,["بداية عشر ذي الحجة","First ten days of Dhul-Hijjah"]],[12,9,["يوم عرفة","Day of Arafah"]],[12,10,["عيد الأضحى","Eid al-Adha"]],[12,11,["أيام التشريق","Days of Tashreeq"]]]
 const WD=[["سبت","Sat"],["أحد","Sun"],["اثنين","Mon"],["ثلاثاء","Tue"],["أربعاء","Wed"],["خميس","Thu"],["جمعة","Fri"]]
@@ -12720,8 +12800,8 @@ function hijriLine(){try{const ms=localNoon(0),h=g2h(ms)
 if(!h)return""
 const g=new Date(ms),ln=L()
 return`<p class="wsq-dt"><b>${DWN[g.getUTCDay()][ln]}</b> · <bdi>${h.d} ${HMON[h.m-1][ln]} ${h.y}${ln?" AH":" هـ"}</bdi> · <bdi>${g.getUTCDate()} ${GMN[g.getUTCMonth()][ln]} ${g.getUTCFullYear()}</bdi></p>`}catch(e){return""}}function prayToday(d,tk){const n=ptNext(),ln=L(),c=prCur(),td=n.all,now=Date.now()
-return`<section class="wsq-card wsq-pt"><div class="wsq-pth"><div><small>${t("prNext")}</small><b>${T.prN[n.i][ln]} <span class="pm-t">${fmtT(n.at)}</span></b></div><small id="prCdM">${t("prIn")} ${fmtLeft(n.at-now)}</small></div>\n   <div class="wsq-prs">${PR.map((p,i)=>{const v=d.p[i]||0,at=td[i?i+1:0],soon=prGate(tk,i)>0,cur=c.key===tk&&c.pi===i&&!v
-return`<button class="wsq-pr st${v}${cur?" cur":""}${soon?" soon":""}" ${prGate(tk,i)===2?'aria-disabled="true" ':""}data-act="pc" data-d="${tk}" data-i="${i}" aria-label="${p[ln]}: ${PST[v][ln]==="—"?ln?"not logged":"لم تُسجَّل":PST[v][ln]}"><span>${p[ln]}</span><b>${PSYM[v]||"·"}</b><small>${v?PST[v][ln]:cur?ln?"Log it":"سجّلها":fmtT(at)}</small></button>`}).join("")}</div>\n   ${c.key!==tk||c.ok?prLog():""}</section>`}function quranToday(){const ln=L(),ar=`<i aria-hidden="true">${ln?"→":"←"}</i>`
+return`<section class="wsq-card wsq-pt"><div class="wsq-pth"><div><small>${t("prNext")}</small><b>${T.prN[n.i][ln]} <span class="pm-t">${fmtT(n.at)}</span></b></div><small id="prCdM">${t("prIn")} ${fmtLeft(n.at-now)}</small></div>\n   <button class="wsq-cty" data-act="ctAsk" aria-expanded="${CASK}">${esc(plName())} <u>${t("ctCh")}</u></button>\n   <div class="wsq-prs">${PR.map((p,i)=>{const v=d.p[i]||0,at=td[i?i+1:0],soon=prGate(tk,i)>0,cur=c.key===tk&&c.pi===i&&!v
+return`<button class="wsq-pr st${v}${cur?" cur":""}${soon?" soon":""}" ${prGate(tk,i)===2?'aria-disabled="true" ':""}data-act="pc" data-d="${tk}" data-i="${i}" aria-label="${p[ln]}: ${PST[v][ln]==="—"?ln?"not logged":"لم تُسجَّل":PST[v][ln]}"><span>${p[ln]}</span><b>${PSYM[v]||"·"}</b><small>${v?PST[v][ln]:cur?ln?"Log it":"سجّلها":fmtT(at)}</small></button>`}).join("")}</div>\n   ${c.key!==tk||c.ok?prLog():""}${estNote()}</section>`}function quranToday(){const ln=L(),ar=`<i aria-hidden="true">${ln?"→":"←"}</i>`
 let h=""
 const row=(href,ic,b,s,go)=>`<li><a class="wsq-step" href="${href}"><span class="ic">${ic}</span><span><b>${b}</b><small>${s}</small></span><span class="wsq-go">${go} ${ar}</span></a></li>`
 if(HZ&&HZ.today){const x=HZ.today,P=[]
@@ -12753,7 +12833,7 @@ let h=hijriLine()
 if(!sess())h+=`<p class="wsq-note">${t("login")}</p>`
 if(sk.gap)h+=`<div class="wsq-back">🌿 ${t("welcomeBack")}</div>`
 else if(sk.n>=2)h+=`<div class="wsq-streak">🔥 <b>${sk.n}</b> ${t("streak")}</div>`
-h+=prayToday(d,tk)+wirdCard()+quranToday()
+h+=cityCard()+prayToday(d,tk)+wirdCard()+quranToday()
 if(CLS.length)h+=`<div class="wsq-mode"><b>${t("modeIs")}:</b> ${MODES[MODE][L()]}. ${MODES[MODE][2][L()]}</div>`
 const steps=[]
 due.filter(sn=>!hz(sn)).forEach(sn=>steps.push({sn,kind:"rev"}))
@@ -13145,7 +13225,9 @@ if(r&&r.error){toast(t("err"))
 return}await loadClass(SELCLS)
 drawTeacher()
 return}}function onInput(e){const el=e.target
-if(el.id==="wsqKhF"){KHF.f=Math.max(1,Math.min(MP,Math.round(+el.value)||1))
+if(el.id==="ctQi"){clearTimeout(geoShow.h)
+geoShow.h=setTimeout(()=>geoShow(el.value),180)
+return}if(el.id==="wsqKhF"){KHF.f=Math.max(1,Math.min(MP,Math.round(+el.value)||1))
 const x=document.querySelector("#wsqKhE b")
 if(x)x.textContent=khFinish(MP-KHF.f+1,KHF.d)
 return}if(el.id==="wsqQ"){PQ=el.value.trim()
