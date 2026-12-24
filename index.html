@@ -15468,9 +15468,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=363d41f21083";
+    var s=document.createElement("script");s.src="app-more.js?v=1dfeb221f71e";
     s.onload=function(){
-      if(window.__moreBuild==="363d41f21083")return ok();
+      if(window.__moreBuild==="1dfeb221f71e")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16808,6 +16808,232 @@ const extOf=p=>(String(p||"").split(".").pop()||"").toLowerCase()
 async function fileUrl(path){const{data,error}=await sb.storage.from(FILE_BUCKET).createSignedUrl(path,3600)
 if(error){toast("تعذّر فتح الملف")
 return null}return data.signedUrl}const officeView=u=>"https://view.officeapps.live.com/op/embed.aspx?src="+encodeURIComponent(u)
+const VP_CSS=`\n.vp{position:relative}.vp-st{position:relative}.vp-st video{display:block}\n.vp-go,.vp-in{position:absolute;inset:0;border-radius:var(--radius-s,12px);overflow:hidden;z-index:2}\n.vp-go{border:0;padding:0;width:100%;cursor:pointer;background:#071B3A center/cover no-repeat url(art/brand/video/intro.webp)}\n.vp-go i{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:#fff;color:#0A7E86;display:grid;place-items:center}.vp-go svg{width:34px;height:34px}\n.vp-in{background:#071B3A}.vp-in video{width:100%;height:100%;object-fit:cover}.vp-in button{position:absolute;bottom:10px;inset-inline-start:10px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:#102A4C;font:inherit;font-weight:700;cursor:pointer}\n.vp-cap{min-height:3.6em;display:grid;place-items:center;text-align:center;margin-top:8px;padding:8px 12px;background:#fff;border:1px solid #CFE3F2;border-radius:12px;color:#102A4C;font-family:var(--font-text,"HiraaSerif",serif);font-weight:700;font-size:clamp(1.25rem,4.6vw,1.75rem);line-height:1.8}\n.vp-cap span{padding:0 .08em;border-radius:6px}.vp-cap span.on{background:#BFECEE}\n.vp-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vp-row button{min-height:44px;padding:4px 14px;border:1px solid #CFE3F2;border-radius:8px;background:#fff;color:#102A4C;font:inherit;cursor:pointer}\n.vp-row button[aria-pressed=true]{background:#E3F5F6;border-color:#0A7E86}.vp-ch button[aria-current=true]{background:#102A4C;color:#fff}.vp-ch button{display:inline-flex;gap:10px;align-items:center;flex:none}.vp-ch small{opacity:.8}\n.vp .vchal{margin-top:10px}\n@media (max-width:640px){.vp-ch{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.vp .vchal{padding:16px}}\n.vp-lamps{display:flex;gap:10px;justify-content:center}.vp-lamps img{height:64px;width:auto}\n.vp-rev li{display:flex;gap:8px;align-items:center;margin:6px 0}.vp-rev ol{list-style:none;padding:0;margin:8px 0}.vp-rev input{width:84px}.vp-rev li span{flex:1}`
+const vpCss=()=>{if(!document.getElementById("vp-css")){const s=document.createElement("style")
+s.id="vp-css"
+s.textContent=VP_CSS
+document.head.appendChild(s)}}
+const vpT=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")
+const vpPref=(k,v)=>{try{if(v===undefined)return localStorage.getItem("hira-vp-"+k)!=="0"
+localStorage.setItem("hira-vp-"+k,v?"1":"0")}catch(e){}return true}
+const vpParse=txt=>{const lines=[],ch=[],qs=[]
+let q=null,from=0
+const end=()=>{if(!q)return
+if(q.options.length<2)throw new Error("السؤال «"+q.stem+"» يحتاج إجابتين على الأقل، كل إجابة في سطر يبدأ بـ + أو -")
+if(q.options.length>4)throw new Error("السؤال «"+q.stem+"»: أربع إجابات على الأكثر")
+if(q.correct<0)throw new Error("ضع علامة + قبل الإجابة الصحيحة في السؤال «"+q.stem+"»")
+qs.push(q)
+q=null}
+for(const raw of String(txt||"").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,"").split(/\r?\n/)){const s=raw.trim()
+if(!s)continue
+let m
+if(m=s.match(/^#+\s*(.+)$/)){end()
+ch.push([lines.length,m[1]])
+from=lines.length
+continue}if(m=s.match(/^(?:سؤال|Question|Q)\s*[:：]\s*(.+)$/i)){end()
+if(!lines.length)throw new Error("ضع السؤال بعد الجملة التي فيها جوابه، لا في أول النص")
+q={stem:m[1],options:[],correct:-1,l0:Math.min(from,lines.length-1),l1:lines.length-1}
+continue}if(q&&(m=s.match(/^([+\-–•*])\s*(.+)$/))){if(m[1]==="+"){if(q.correct>=0)throw new Error("للسؤال «"+q.stem+"» أكثر من إجابة صحيحة")
+q.correct=q.options.length}q.options.push(m[2])
+continue}end()
+lines.push(s.split(/\s+/))}end()
+if(qs.length>8)throw new Error("ثمانية أسئلة على الأكثر")
+return{lines,ch,qs}}
+const vpPcm=async buf=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext
+let a=null
+for(const sr of[16e3,44100]){try{a=await new C(1,1,sr).decodeAudioData(buf.slice(0))
+break}catch(e){}}if(!a)throw new Error("لم يُقرأ صوت الفيديو في هذا المتصفح")
+return{pcm:a.getChannelData(0),sr:a.sampleRate,dur:a.duration}}
+const vpAlign=(pcm,sr,lines)=>{const hop=Math.round(sr/100),n=Math.floor(pcm.length/hop),e=new Float32Array(n)
+for(let i=0;i<n;i++){let s=0
+for(let j=i*hop,k=j+hop;j<k;j++)s+=pcm[j]*pcm[j]
+e[i]=Math.sqrt(s/hop)}const srt=Float32Array.from(e).sort(),top=srt[Math.floor(n*.95)],low=srt[Math.floor(n*.1)],th=Math.max(top*.06,Math.min(low*2.5,top*.25))
+let seg=[],a=-1,q=0
+for(let i=0;i<=n;i++){const on=i<n&&e[i]>th
+if(on){if(a<0)a=i
+q=0}else if(a>=0&&(++q>=18||i===n)){const b=i-q+1
+if(b-a>=12)seg.push([a/100,b/100])
+a=-1
+q=0}}const W=[]
+lines.forEach((l,li)=>l.forEach((w,wi)=>{const t=w.normalize("NFC"),L=(t.match(/[\p{L}]/gu)||[]).length+.7*(t.match(/[\u0627\u0648\u064A\u0649\u0651]/g)||[]).length
+W.push({li,wi,w,d:Math.max(1.5,L),p:wi===l.length-1?2:/[.،؛:!؟?,;…]["»)]*$/.test(w)?1:0})}))
+if(!W.length||!seg.length)return null
+const P=[0]
+W.forEach((w,i)=>P.push(P[i]+w.d))
+const N=W.length,M=seg.length,run=(rate,lead)=>{const D=[new Float64Array(N+1).fill(1e9)],B=[]
+D[0][0]=0
+for(let m=1;m<=M;m++){const d=new Float64Array(N+1).fill(1e9),b=new Int32Array(N+1),len=seg[m-1][1]-seg[m-1][0],gap=m<M?seg[m][0]-seg[m-1][1]:9
+for(let k=0;k<=N;k++){const skip=D[m-1][k]+.8+.8*Math.min(len,5)
+d[k]=skip
+b[k]=k
+for(let j=k-1;j>=0&&k-j<=45;j--){if(D[m-1][j]>=1e9)continue
+const ex=(P[k]-P[j])*rate
+if(ex>len*3+1)break
+const r=(len-ex)/Math.sqrt(ex+.15)
+let c=D[m-1][j]+r*r*1.6
+const pn=W[k-1].p
+c+=pn===2?0:pn===1?.12:.45+Math.min(1,gap)
+for(let x=j;x<k-1;x++)if(W[x].p===2)c+=.35
+else if(W[x].p===1)c+=.1
+if(c<d[k]){d[k]=c
+b[k]=j}}}D.push(d)
+B.push(b)}const T=[]
+let k=N
+for(let m=M;m>=1;m--){const j=B[m-1][k]
+if(j<k)T.unshift([m-1,j,k])
+k=j}return{cost:D[M][N],T}}
+let best=null
+const tot=seg.reduce((s,x)=>s+x[1]-x[0],0)
+for(const f of[.55,.7,.8,.9,1,1.1,1.25]){let rate=tot/P[N]*f,r=null
+for(let z=0;z<3;z++){r=run(rate)
+if(r.cost>=1e9||!r.T.length){r=null
+break}const l=r.T.reduce((s,[m])=>s+seg[m][1]-seg[m][0],0)
+rate=l/P[N]}if(r&&(!best||r.cost<best.cost))best=r}if(!best)return null
+const out=lines.map(()=>[])
+best.T.forEach(([m,j,k])=>{const[s,t]=seg[m],z=P[k]-P[j]
+for(let x=j;x<k;x++){const w=W[x]
+out[w.li][w.wi]=[w.w,+(s+(P[x]-P[j])/z*(t-s)).toFixed(2),+(s+(P[x+1]-P[j])/z*(t-s)).toFixed(2)]}})
+return{lines:out,cost:best.cost/N,segs:M,used:best.T.length}}
+const vpBuild=async(text,buf)=>{const p=vpParse(text)
+if(!p.lines.length)throw new Error("لا جمل في نص الفيديو")
+const{pcm,sr,dur}=await vpPcm(buf),r=vpAlign(pcm,sr,p.lines)
+if(!r||r.lines.some(l=>!l.length||l.some(w=>!w)))throw new Error("لم يتطابق النص مع صوت الفيديو. تأكّد أنه نص هذا الفيديو نفسه.")
+const L=r.lines,a=i=>L[i][0][1],b=i=>L[i][L[i].length-1][2]
+const stop=i=>+Math.min(i+1<L.length?(b(i)+a(i+1))/2:dur-.3,b(i)+.6).toFixed(2)
+return{vp:{lines:L.map((l,i)=>[a(i),+Math.min(b(i)+1.2,i+1<L.length?a(i+1)-.03:dur).toFixed(2),l.map(w=>w[0]),l.map(w=>w[1])]),ch:p.ch.filter(c=>c[0]<L.length).map(c=>[+Math.max(0,a(c[0])-.25).toFixed(2),c[1]])},qs:p.qs.map(q=>({stem:q.stem,options:q.options,correct:q.correct,seek:[+Math.max(0,a(q.l0)-.25).toFixed(2),stop(q.l1)]}))}}
+const vpMeta=async(id,patch)=>{const g=await sb.from("lesson_resources").select("meta").eq("id",id).single()
+if(g.error)throw g.error
+const m=Object.assign({},g.data.meta||{})
+m.vp=Object.assign({},m.vp||{},patch)
+const u=await sb.from("lesson_resources").update({meta:m}).eq("id",id)
+if(u.error)throw u.error
+return m}
+const vpInit=v=>{if(v._vp)return v._vp
+vpCss()
+let meta={}
+try{meta=JSON.parse(v.dataset.vp||"{}")}catch(e){}const en=v.dataset.en==="1",X=(a,b)=>en?b:a,lines=meta.lines||[],ch=meta.ch||[],from=+meta.from||0
+const wrap=document.createElement("div")
+wrap.className="vp"
+wrap.dir=en?"ltr":"rtl"
+v.before(wrap)
+const st=document.createElement("div")
+st.className="vp-st"
+wrap.append(st)
+st.append(v)
+const api=v._vp={marks:[],onMark:null,wrap,last:0}
+const play=()=>v.play().catch(()=>{})
+if(meta.intro){const go=document.createElement("button")
+go.type="button"
+go.className="vp-go"
+go.setAttribute("aria-label",X("شغّل الفيديو","Play the video"))
+go.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i>'
+st.append(go)
+const begin=()=>{go.remove()
+if(v.currentTime<from)v.currentTime=api.last=from
+play()}
+go.onclick=()=>{v.muted=true
+const u=v.play()
+if(u)u.then(()=>{if(box.isConnected)v.pause()
+v.muted=false}).catch(()=>{v.muted=false})
+const box=document.createElement("div")
+box.className="vp-in"
+box.innerHTML=`<video src="art/brand/video/intro.mp4" playsinline></video><button type="button">${X("تخطَّ المقدمة","Skip intro")}</button>`
+st.append(box)
+const i=box.firstChild
+let done=false
+const fin=()=>{if(done)return
+done=true
+i.pause()
+box.remove()
+v.muted=false
+begin()}
+i.onended=i.onerror=fin
+box.lastChild.onclick=fin
+i.play().catch(fin)
+go.style.visibility="hidden"}
+v.addEventListener("seeked",()=>{if(go.isConnected&&!st.querySelector(".vp-in")&&v.currentTime>.5)go.remove()})}const cap=document.createElement("div"),row=document.createElement("div")
+row.className="vp-row"
+cap.className="vp-cap"
+let cur=-2,on=vpPref("cap")
+const btn=(t,f,pr)=>{const b=document.createElement("button")
+b.type="button"
+b.textContent=t
+if(pr!==undefined)b.setAttribute("aria-pressed",pr)
+b.onclick=()=>f(b)
+row.append(b)
+return b}
+if(lines.length){cap.hidden=!on
+wrap.append(cap)
+btn(X("النص","Captions"),b=>{on=!on
+vpPref("cap",on)
+cap.hidden=!on
+b.setAttribute("aria-pressed",on)},on)
+try{const tr=v.addTextTrack("captions",X("النص","Captions"),en?"en":"ar")
+lines.forEach(l=>tr.addCue(new VTTCue(l[0],Math.max(l[0]+.1,l[1]),l[2].join(" "))))
+tr.mode="hidden"
+const fs=()=>{tr.mode=on&&(document.fullscreenElement===v||v.webkitDisplayingFullscreen)?"showing":"hidden"}
+document.addEventListener("fullscreenchange",fs)
+v.addEventListener("webkitbeginfullscreen",fs)
+v.addEventListener("webkitendfullscreen",fs)}catch(e){}btn(X("أبطأ","Slower"),b=>{const s=v.playbackRate===1
+v.playbackRate=s?.8:1
+b.setAttribute("aria-pressed",s)},false)}api.stopOn=()=>vpPref("stop")
+api.addStop=()=>{if(!api._sb)api._sb=btn(X("قف عند الأسئلة","Stop at questions"),b=>{const s=!vpPref("stop")
+vpPref("stop",s)
+b.setAttribute("aria-pressed",s)},vpPref("stop"))}
+wrap.append(row)
+api.slot=b=>row.before(b)
+const cr=document.createElement("div")
+cr.className="vp-row vp-ch"
+if(ch.length){cr.setAttribute("role","group")
+cr.setAttribute("aria-label",X("فصول الفيديو","Video chapters"))
+wrap.append(cr)
+cr.innerHTML=ch.map(c=>`<button type="button"><bdi>${esc(c[1])}</bdi><small dir="ltr">${vpT(c[0])}</small></button>`).join("");[...cr.children].forEach((b,i)=>b.onclick=()=>{const g=st.querySelector(".vp-go")
+if(g)g.remove()
+v.currentTime=api.last=ch[i][0]
+play()})}let raf=0
+const paint=()=>{const t=v.currentTime
+if(!v.paused&&!v.seeking&&api.onMark&&api.stopOn()){const k=api.marks.filter(x=>!x.done&&api.last<x.t&&t>=x.t&&t-api.last<1.6)
+if(k.length){v.pause()
+v.currentTime=k[0].t
+api.last=k[0].t
+try{if(document.fullscreenElement)document.exitFullscreen()
+else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}api.onMark(k)}}if(!v.seeking)api.last=v.currentTime
+if(lines.length){const i=lines.findIndex(l=>t>=l[0]-.05&&t<l[1])
+if(i!==cur){cur=i
+cap.innerHTML=i<0?"":`<div dir="auto">${lines[i][2].map(w=>`<span>${esc(w)}</span>`).join(" ")}</div>`}if(i>=0){let k=-1
+lines[i][3].forEach((s,j)=>{if(t>=s-.04)k=j});[...cap.firstChild.children].forEach((s,j)=>{s.className=j===k?"on":""})}}if(ch.length){let c=-1
+ch.forEach((x,j)=>{if(t>=x[0]-.05)c=j});[...cr.children].forEach((b,j)=>b.setAttribute("aria-current",j===c))}raf=v.paused||!v.isConnected?0:requestAnimationFrame(paint)}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(paint)}
+v.addEventListener("play",kick)
+v.addEventListener("seeked",()=>{api.last=v.currentTime
+kick()})
+v.addEventListener("timeupdate",kick)
+return api}
+new MutationObserver(()=>document.querySelectorAll("video[data-vp]").forEach(vpInit)).observe(document.body,{childList:true,subtree:true})
+const VP_EG="# أسئلة التحدي\nالجملة الأولى كما تقولها في الفيديو.\nوالجملة الثانية في سطر وحدها.\n# القصة\nاللهُ يُنْزِلُ الْمَطَرَ، فَتَخْضَرُّ الْأَرْضُ.\nسؤال: مَنْ يُنْزِلُ الْمَطَرَ؟\n- السَّحابُ\n+ اللهُ\n- الرِّياحُ"
+;
+;
+document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest(".vp-rev button")
+if(!b||b.disabled||!kgvCtx)return
+const d=b.closest(".vp-rev"),row=kgvCtx.videos.find(x=>x.id===d.dataset.vid),inp=[...d.querySelectorAll("li input")]
+if(!row)return
+if(b.dataset.vpHear!==undefined){const v=document.getElementById("vid-"+row.id)
+if(!v)return
+const g=v.closest(".vp-st").querySelector(".vp-go")
+if(g)g.remove()
+v.currentTime=+inp[+b.dataset.vpHear].value||0
+v.play().catch(()=>{})
+return}const clear=b.hasAttribute("data-vp-clear")
+if(clear&&!confirm("حذف النص والفصول من هذا الفيديو؟ الأسئلة تبقى."))return
+b.disabled=true
+try{const L=row.meta.vp.lines.map((l,i)=>{const s=+inp[i].value,k=s-l[0]
+return[s,l[1]+k,l[2],l[3].map(x=>+(x+k).toFixed(2))]})
+if(!clear)for(let i=0;i<L.length;i++){if(!(L[i][0]>=0)||i&&L[i][0]<=L[i-1][0])throw new Error("بداية الجملة "+(i+1)+" يجب أن تكون بعد التي قبلها")
+if(i+1<L.length)L[i][1]=+Math.min(L[i][1],L[i+1][0]-.03).toFixed(2)}await vpMeta(row.id,clear?{lines:[],ch:[]}:{lines:L})
+toast(clear?"حُذف النص":"حُفظ التوقيت")
+pageLesson(kgvCtx.l.code)}catch(e){toast("تعذّر الحفظ: "+e.message)
+b.disabled=false}})
+;
 const VCH_CSS=`\n.vchal{margin-top:20px;border-radius:24px;background:linear-gradient(160deg,#ECF5FC,#F3F8FD);border:3px solid #9CCAF4;padding:22px;position:relative;overflow:hidden}\n.vchal h4{margin:0 0 6px;font-size:1.35rem;color:#102A4C;display:flex;align-items:center;gap:10px}\n.vchal .vc-sub{color:#5b6b80;margin:0 0 14px}\n.vchal .vc-lock{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;font-weight:700;color:#102A4C}\n.vchal .vc-bar{height:10px;background:#E9EEF5;border-radius:6px;overflow:hidden;margin:6px 0 16px}\n.vchal .vc-bar i{display:block;height:100%;background:#2F8FDB;border-radius:6px;transition:width .4s}\n.vchal .vc-stem{font-size:1.7rem;font-weight:700;line-height:1.9;color:#102A4C;text-align:center;margin:6px 0 16px}\n.vchal .vc-opts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}\n.vchal .vc-opt{min-width:130px;min-height:130px;padding:10px 20px;border-radius:24px;border:4px solid #102A4C;background:#fff;cursor:pointer;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;color:#102A4C;transition:transform .15s}\n.vchal .vc-opt:hover{transform:translateY(-3px)}\n.vchal .vc-opt b{font-size:4rem;line-height:1.25;font-family:'Amiri','Noto Naskh Arabic',serif}\n.vchal .vc-opt span{font-size:1.05rem;font-weight:700;margin-top:2px}\n.vchal .vc-opt.vc-long{flex:1 1 260px;min-height:0;padding:14px 18px;border-width:3px;border-radius:18px}\n.vchal .vc-opt.vc-long b{font-size:1.3rem;line-height:1.9;font-family:var(--font-text, "HiraaSerif", serif);font-weight:600;text-align:center}\n@media (max-width:640px){.vchal .vc-opt.vc-long{flex-basis:100%}.vchal .vc-opt.vc-long b{font-size:1.2rem}.vchal .vc-stem{font-size:1.4rem}}\n.vchal .vc-opt.ok{border-color:#21915F;background:#E8F7EF}\n.vchal .vc-opt.no{border-color:#D2453B;background:#FDECEA;animation:vcShake .4s}\n.vchal .vc-opt[disabled]{cursor:default}\n.vchal .vc-msg{text-align:center;font-weight:700;font-size:1.2rem;margin:16px 0 4px;min-height:1.6em}\n.vchal .vc-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}\n.vchal .vc-stars{font-size:2.6rem;text-align:center;letter-spacing:6px}\n.vchal canvas{display:block;margin:0 auto;background:#fff;border-radius:20px;border:3px dashed #2F8FDB;touch-action:none;max-width:100%}\n.vchal .vc-stat{margin-top:14px;padding-top:12px;border-top:1px dashed #9CCAF4;color:#5b6b80;font-size:.95rem}\n@keyframes vcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}\n@keyframes vcPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}\n.vchal .vc-pop{animation:vcPop .5s both}`
 const vcSound=good=>{try{const A=window.AudioContext||window.webkitAudioContext
 if(!A)return
@@ -16830,8 +17056,8 @@ document.head.appendChild(st)}let meta={}
 try{meta=JSON.parse(box.dataset.meta||"{}")}catch(e){}const video=document.getElementById(box.dataset.video)
 const kg=box.dataset.kg==="1",V=(ar,en)=>box.dataset.en==="1"?en:ar
 if(box.dataset.en==="1")box.dir="ltr"
-const head=`<h4>⭐ ${V("تحدّي الفيديو","Video challenge")}</h4><p class="vc-sub">${V("أجب عن أسئلة الفيديو، وإن أخطأت فحاول مرة أخرى.","Answer the questions about the video. If you miss one, try again.")}</p>`
-if(!state.session){box.innerHTML=head+`<div class="vc-lock">🔒 ${V("سجّل الدخول لتجيب عن أسئلة الفيديو.","Sign in to answer the video questions.")}</div>`
+const head=`<h4>${V("تحدّي الفيديو","Video challenge")}</h4><p class="vc-sub">${V("أجب عن أسئلة الفيديو، وإن أخطأت فحاول مرة أخرى.","Answer the questions about the video. If you miss one, try again.")}</p>`
+if(!state.session){box.innerHTML=head+`<div class="vc-lock">${V("سجّل الدخول لتجيب عن أسئلة الفيديو.","Sign in to answer the video questions.")}</div>`
 return}const{data:rows}=await sb.from("assessment_questions").select("sort_order, questions(id, stem_ar, options)").eq("assessment_id",meta.challenge).order("sort_order")
 const qs=(rows||[]).map(r=>r.questions).filter(Boolean)
 if(!qs.length){box.remove()
@@ -16845,8 +17071,14 @@ const list=Object.values(by)
 if(!list.length)return`<div class="vc-stat">لم يُجب أحد من طلابك بعد. النتائج تظهر هنا وفي لوحات الإتقان.</div>`
 const avg=list.reduce((s,a)=>s+(a.max_score?a.score/a.max_score:0),0)/list.length
 return`<div class="vc-stat">أجاب ${list.length} من طلابك · متوسط الإجابات الصحيحة من أول محاولة: ${Math.round(avg*100)}٪</div>`}catch(e){return""}}
+const vp=video?vpInit(video):null
+if(vp)vp.slot(box)
+let inline=null
+const resume=()=>{inline=null
+if(video)video.play().catch(()=>{})}
 const playPart=qid=>{const s=meta.seeks&&meta.seeks[qid]
 if(!video||!s)return
+if(vp)vp.last=s[0]
 video.scrollIntoView({behavior:"smooth",block:"center"})
 video.currentTime=s[0]
 video.play().catch(()=>{})
@@ -16854,11 +17086,14 @@ const stop=()=>{if(video.currentTime>=s[1]){video.pause()
 video.removeEventListener("timeupdate",stop)
 box.scrollIntoView({behavior:"smooth",block:"center"})}}
 video.addEventListener("timeupdate",stop)}
-const finish=async()=>{if(student&&att){await sb.rpc("submit_attempt",{p_attempt:att,p_answers:first})
-done=true}if(meta.trace)return trace()
+const finish=async later=>{if(student&&att){await sb.rpc("submit_attempt",{p_attempt:att,p_answers:first})
+done=true
+att=null}if(meta.trace&&later&&video){waitBox(V("أجبت عن الأسئلة كلها. أكمل الفيديو، ثم اكتب الحرف.","All questions answered. Finish the video, then trace the letter."))
+video.addEventListener("ended",trace,{once:true})
+return}if(meta.trace)return trace()
 result()}
 const result=async()=>{const n=qs.length
-box.innerHTML=head+`<div class="vc-stars vc-pop">${"⭐".repeat(right)}${"☆".repeat(n-right)}</div>\n        <div class="vc-msg">${right===n?V("أحسنت يا بطل حراء! أجبت عن الأسئلة كلها من أول مرة.","Well done! You got every question right first time."):V("أحسنت! أكملت التحدي، وتعلّمت من أخطائك.","Well done! You finished and learned from your tries.")}</div>\n        <div class="vc-acts"><button class="btn btn-ghost btn-small" data-vc="again">${V("أعد التحدي","Play again")}</button></div>${await stat()}`
+box.innerHTML=head+`<div class="vp-lamps vc-pop" role="img" aria-label="${right} / ${n}">${qs.map((_,k)=>`<img src="art/home/journey/lamp-${k<right?"done":"off"}.webp" alt="">`).join("")}</div>\n        <div class="vc-msg">${right===n?V("أحسنت يا بطل حراء! أجبت عن الأسئلة كلها من أول مرة.","Well done! You got every question right first time."):V("أحسنت! أكملت التحدي، وتعلّمت من أخطائك.","Well done! You finished and learned from your tries.")}</div>\n        <div class="vc-acts"><button class="btn btn-ghost btn-small" data-vc="again">${V("أعد التحدي","Play again")}</button></div>${await stat()}`
 box.querySelector('[data-vc="again"]').onclick=()=>start()}
 const trace=()=>{box.innerHTML=head+`<div class="vc-stem">اُكْتُبْ حَرْفَ «${esc(meta.trace)}» بِإِصْبَعِكَ</div><canvas width="420" height="420"></canvas>\n        <div class="vc-acts"><button class="btn btn-ghost btn-small" data-vc="clear">امسح</button><button class="btn btn-primary btn-small" data-vc="ok">انتهيت</button></div>`
 const cv=box.querySelector("canvas"),g=cv.getContext("2d")
@@ -16890,7 +17125,7 @@ box.querySelector('[data-vc="clear"]').onclick=guide
 box.querySelector('[data-vc="ok"]').onclick=()=>{vcSound(true)
 result()}}
 const ask=()=>{const q=qs[i],opts=q.options||[]
-box.innerHTML=head+`<div class="vc-bar"><i style="width:${i/qs.length*100}%"></i></div>\n        <div class="vc-stem" dir="auto">${esc(q.stem_ar)}</div>\n        ${kg&&window.speechSynthesis?`<div class="vc-acts"><button type="button" class="btn btn-ghost btn-small" data-vc="say">🔊 ${V("استمع إلى السؤال","Listen")}</button></div>`:""}\n        <div class="vc-opts">${opts.map(o=>`<button class="vc-opt${opts.some(x=>String(x.text||"").trim().replace(/[\u064B-\u0652\u0670]/g,"").length>4)?" vc-long":""}" data-id="${esc(o.id)}"><b dir="auto">${esc(o.text)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:""}</button>`).join("")}</div>\n        <div class="vc-msg"></div><div class="vc-acts"></div>`
+box.innerHTML=head+`<div class="vc-bar"><i style="width:${answered.size/qs.length*100}%"></i></div>\n        <div class="vc-stem" dir="auto">${esc(q.stem_ar)}</div>\n        ${kg&&window.speechSynthesis?`<div class="vc-acts"><button type="button" class="btn btn-ghost btn-small" data-vc="say">🔊 ${V("استمع إلى السؤال","Listen")}</button></div>`:""}\n        <div class="vc-opts">${opts.map(o=>`<button class="vc-opt${opts.some(x=>String(x.text||"").trim().replace(/[\u064B-\u0652\u0670]/g,"").length>4)?" vc-long":""}" data-id="${esc(o.id)}"><b dir="auto">${esc(o.text)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:""}</button>`).join("")}</div>\n        <div class="vc-msg"></div><div class="vc-acts"></div>`
 const msg=box.querySelector(".vc-msg"),acts=box.querySelector(".vc-msg + .vc-acts")
 const say=box.querySelector('[data-vc="say"]')
 if(say)say.onclick=()=>{speechSynthesis.cancel();[q.stem_ar,...opts.map(o=>o.text)].forEach(t=>{const x=new SpeechSynthesisUtterance(String(t||""))
@@ -16907,30 +17142,52 @@ if(isFirst)delete first[q.id]
 return}if(data.correct){if(isFirst)right++
 b.classList.add("ok")
 vcSound(true)
-msg.innerHTML=`<span style="color:#21915F">⭐ ${V("أحسنت!","Well done!")}</span> ${esc(data.explanation||"")}`
-acts.innerHTML=`<button class="btn btn-primary btn-small vc-pop" data-vc="next">${i+1<qs.length?V("السؤال التالي","Next question"):V("أكمل","Finish")}</button>`
-acts.querySelector('[data-vc="next"]').onclick=()=>{i++
-i<qs.length?ask():finish()}}else{b.classList.add("no")
+msg.innerHTML=`<span style="color:#21915F">${V("أحسنت!","Well done!")}</span> ${esc(data.explanation||"")}`
+answered.add(q.id)
+if(vp)vp.marks.forEach(m=>{if(m.id===q.id)m.done=true})
+const more=inline&&inline.find(id=>!answered.has(id)),left=qs.findIndex(x=>!answered.has(x.id))
+acts.innerHTML=`<button class="btn btn-primary btn-small vc-pop" data-vc="next">${inline?more?V("السؤال التالي","Next question"):V("أكمل الفيديو","Carry on watching"):left>=0?V("السؤال التالي","Next question"):V("أكمل","Finish")}</button>`
+acts.querySelector('[data-vc="next"]').onclick=()=>{if(more){i=qs.findIndex(x=>x.id===more)
+return ask()}if(inline){if(left<0)finish(true)
+else waitBox()
+return resume()}if(left>=0){i=left
+ask()}else finish()}}else{b.classList.add("no")
 vcSound(false)
 msg.innerHTML=`<span style="color:#D2453B">${V("حاول مرة أخرى!","Try again!")}</span>${meta.seeks&&meta.seeks[q.id]?V(" شاهد الجواب في الفيديو، ثم أجب."," Watch the part with the answer, then choose."):""}`
-acts.innerHTML=(meta.seeks&&meta.seeks[q.id]?`<button class="btn btn-dawn btn-small" data-vc="watch">▶️ ${V("شاهد الجواب","Watch")}</button>`:"")+`<button class="btn btn-ghost btn-small" data-vc="retry">${V("أجب مرة أخرى","Answer again")}</button>`
+acts.innerHTML=(meta.seeks&&meta.seeks[q.id]?`<button class="btn btn-dawn btn-small" data-vc="watch">${V("شاهد الجواب","Watch")}</button>`:"")+`<button class="btn btn-ghost btn-small" data-vc="retry">${V("أجب مرة أخرى","Answer again")}</button>`
 const w=acts.querySelector('[data-vc="watch"]')
 if(w)w.onclick=()=>playPart(q.id)
 acts.querySelector('[data-vc="retry"]').onclick=()=>{box.querySelectorAll(".vc-opt").forEach(x=>{x.disabled=x.classList.contains("no")})
 msg.textContent=""
 acts.innerHTML=""}}})}
-const start=async()=>{i=0
+const answered=new Set
+const begin=async()=>{if(student&&!att&&!done){const r=await sb.rpc("start_attempt",{p_assessment:meta.challenge})
+if(!r.error)att=r.data}}
+const start=async()=>{inline=null
+if(answered.size>=qs.length||done||!student){answered.clear()
 first={}
 right=0
-att=null
-if(student){const r=await sb.rpc("start_attempt",{p_assessment:meta.challenge})
-if(!r.error)att=r.data}ask()}
+att=null}await begin()
+i=Math.max(0,qs.findIndex(x=>!answered.has(x.id)))
+ask()}
+const waitBox=t=>{box.innerHTML=head+`<div class="vc-lock">${t||V("شاهد الفيديو. سيقف عند كل سؤال لتجيب عنه هنا.","Watch the video. It will stop at each question for you to answer here.")}</div>`}
 const intro=async()=>{box.innerHTML=head+`<div class="vc-acts"><button class="btn btn-primary vc-pop" data-vc="go">${V("ابدأ التحدي","Start")} (${qs.length===1?V("سؤال واحد","1 question"):qs.length===2?V("سؤالان","2 questions"):qs.length+V(" أسئلة"," questions")})</button></div>`+(staff?`<p class="vc-sub" style="margin-top:12px;text-align:center">وضع الصف: اعرض الأسئلة على السبورة، ودع الطلاب يجيبون على ألواحهم، ثم اختر الإجابة لكشفها.</p>${await stat()}`:"")
 box.querySelector('[data-vc="go"]').onclick=()=>start()}
-if(student&&!done&&video){box.innerHTML=head+`<div class="vc-lock">🎬 ${V("شاهد الفيديو حتى النهاية، ثم يُفتح التحدي هنا.","Watch the video to the end, then the questions open here.")}</div>`
-const open=()=>{if(video.duration&&video.currentTime>=video.duration-6){video.removeEventListener("timeupdate",open)
+const stops=!!(vp&&meta.vp&&meta.seeks)
+if(stops&&!done){vp.marks=qs.filter(q=>meta.seeks[q.id]).map(q=>({id:q.id,t:+meta.seeks[q.id][1]})).sort((a,b)=>a.t-b.t)
+if(vp.marks.length)vp.addStop()
+vp.onMark=async k=>{if(!box.isConnected)return
+inline=k.map(x=>x.id)
+await begin()
+i=qs.findIndex(q=>q.id===inline[0])
+ask()
+box.scrollIntoView({behavior:"smooth",block:"nearest"})}}if(student&&!done&&video){box.innerHTML=head+`<div class="vc-lock">${stops?V("شاهد الفيديو. سيقف عند كل سؤال لتجيب عنه هنا.","Watch the video. It will stop at each question for you to answer here."):V("شاهد الفيديو حتى النهاية، ثم يُفتح التحدي هنا.","Watch the video to the end, then the questions open here.")}</div>`
+const open=()=>{if(!video.duration||video.currentTime<video.duration-6||inline&&!video.ended&&!done)return
+video.removeEventListener("timeupdate",open)
 video.removeEventListener("ended",open)
-intro()}}
+inline=null
+if(!done){if(answered.size)start()
+else intro()}}
 video.addEventListener("timeupdate",open)
 video.addEventListener("ended",open)}else intro()}new MutationObserver(()=>document.querySelectorAll(".vchal:not([data-ready])").forEach(vcInit)).observe(document.body,{childList:true,subtree:true})
 document.addEventListener("click",async e=>{const a=e.target.closest('a[href^="resources/"]')
@@ -18591,7 +18848,8 @@ const id=must(await sb.from("questions").insert(Object.assign({outcome_id:lo?lo.
 made.q.push(id)
 must(await sb.from("question_keys").insert({question_id:id,correct:ids[q.correct]}))
 must(await sb.from("assessment_questions").insert({assessment_id:made.a,question_id:id,sort_order:i+1,points:1}))
-if(q.seek)seeks[id]=q.seek}must(await sb.from("lesson_resources").update({meta:{seeks,challenge:made.a}}).eq("id",vidId))}catch(e){try{if(made.a)await sb.from("assessment_questions").delete().eq("assessment_id",made.a)
+if(q.seek)seeks[id]=q.seek}const g=must(await sb.from("lesson_resources").select("meta").eq("id",vidId).single())
+must(await sb.from("lesson_resources").update({meta:Object.assign({},g.meta||{},{seeks,challenge:made.a})}).eq("id",vidId))}catch(e){try{if(made.a)await sb.from("assessment_questions").delete().eq("assessment_id",made.a)
 if(made.q.length){await sb.from("question_keys").delete().in("question_id",made.q)
 await sb.from("questions").delete().in("id",made.q)}if(made.a)await sb.from("assessments").delete().eq("id",made.a)}catch(e2){}throw e}}
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("[data-kgv-add], [data-kgv-del], [data-kgv-more]")
@@ -18619,19 +18877,32 @@ return}msg.textContent=""
 const file=box.querySelector("#kgvF").files[0],title=box.querySelector("#kgvT").value.trim()||"فيديو الدرس"
 let qs
 try{qs=kgvRead(box)}catch(e){return fail(e.message)}const sel=box.querySelector("#kgvV"),target=sel?sel.value:""
-if(!file&&!(target&&qs.length))return fail("اختر ملف الفيديو أولًا")
+const text=box.querySelector("#kgvX").value.trim(),intro=box.querySelector("#kgvI").checked,old=videos.find(x=>x.id===target)
+let parsed=null
+if(text){try{parsed=vpParse(text)
+if(!parsed.lines.length)throw new Error("لا جمل في نص الفيديو")}catch(e){return fail(e.message)}}if(parsed&&parsed.qs.length&&qs.length)return fail("الأسئلة مكتوبة في النص وفي الخانات معًا. اكتبها في مكان واحد.")
+if(!file&&!(target&&(qs.length||text)))return fail("اختر ملف الفيديو أولًا")
+if(!file&&old&&old.meta&&old.meta.challenge&&(qs.length||parsed&&parsed.qs.length))return fail("لهذا الفيديو أسئلة محفوظة، فلن أستبدلها. احذف الأسئلة من النص ثم احفظ.")
 if(file&&!/\.mp4$/i.test(file.name))return fail("الملف يجب أن يكون بصيغة mp4")
 if(file&&file.size>52428800)return fail("حجم الفيديو أكبر من 50 ميغابايت. صغّر دقته إلى 720p ثم ارفعه.")
 b.disabled=true
-let vidId=target
+let built=null
+if(text){msg.textContent="جارٍ توقيت النص على صوتك…"
+await new Promise(ok=>setTimeout(ok,60))
+try{let buf
+if(file)buf=await file.arrayBuffer()
+else{const rf=await fetch(old.url)
+if(!rf.ok)throw new Error("لم يُفتح الفيديو المرفوع")
+buf=await rf.arrayBuffer()}built=await vpBuild(text,buf)
+if(built.qs.length)qs=built.qs}catch(e){return fail(e.message)}}let vidId=target
 if(file){msg.textContent="جارٍ رفع الفيديو… لا تغلق الصفحة."
 const safe=file.name.toLowerCase().replace(/[^a-z0-9.\-_]/g,"-").replace(/-+/g,"-")
 const path=`${l.id}/${Date.now()}-${safe}`
 const up=await sb.storage.from(FILE_BUCKET).upload(path,await fileBytes(file,"video/mp4"),{contentType:"video/mp4",upsert:false})
 if(up.error)return fail("تعذّر رفع الفيديو: "+up.error.message)
-const ins=await sb.from("lesson_resources").insert({lesson_id:l.id,kind:"video",title_ar:title,url:null,storage_path:path,audience:"all",is_public:false,sort_order:3}).select("id").single()
+const ins=await sb.from("lesson_resources").insert({lesson_id:l.id,kind:"video",title_ar:title,url:null,storage_path:path,audience:"all",is_public:false,sort_order:3,meta:{vp:Object.assign(intro?{intro:1}:{},built?built.vp:{})}}).select("id").single()
 if(ins.error){await sb.storage.from(FILE_BUCKET).remove([path])
-return fail("تعذّر الحفظ: "+ins.error.message)}vidId=ins.data.id}if(qs.length){msg.textContent="جارٍ حفظ الأسئلة…"
+return fail("تعذّر الحفظ: "+ins.error.message)}vidId=ins.data.id}else{try{await vpMeta(vidId,Object.assign({intro:intro?1:0},built?built.vp:{}))}catch(e){return fail("تعذّر حفظ النص: "+e.message)}}if(qs.length){msg.textContent="جارٍ حفظ الأسئلة…"
 try{await kgvChallenge(l,u,vidId,qs)}catch(e){toast((file?"رُفع الفيديو، لكن تعذّر حفظ الأسئلة: ":"تعذّر حفظ الأسئلة: ")+e.message)
 if(file)return pageLesson(code)
 return fail("تعذّر حفظ الأسئلة: "+e.message)}}toast("تم الحفظ. افتح تبويب «الفيديو» لتراه.")
