@@ -7719,6 +7719,32 @@ html.v2 .page-head.ach-hero .ach-streak.kr-one{background:none;border:0;padding:
 
 .q-stem{--hp:2em}.q-opt,.drl-o,.sm-mopts,.vc-opts,.pl-opt,.lv-btns,.g-opt{--hp:1.9em}.sm-words,.rd-words,.sm-q{--hp:1.6em}.rd-art,.rd-cv-art{--hp:1.25em}.rd-conf{--hp:1.1em}
 
+.lsn{max-width:820px;margin-inline:auto;display:grid;gap:18px}
+.lsn-head{display:flex;gap:14px;align-items:center}.lsn-head h3{margin:0;font-size:1.45rem}.lsn-head p{margin:2px 0 0;color:var(--muted)}
+.lsn-i{flex:none;width:52px;height:52px;border-radius:16px;background:var(--hira-soft);color:var(--hira);display:grid;place-items:center}
+.lsn-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.lsn-steps li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:var(--stone);color:var(--muted);font-weight:600}
+[dir="rtl"] .lsn-steps li{padding:6px 8px 6px 14px}
+.lsn-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:.9rem}
+.lsn-steps .on{background:var(--hira);color:#fff}.lsn-steps .on i{color:var(--hira)}.lsn-steps .ok{background:var(--hira-soft);color:var(--hira-deep)}
+.lsn-au,.lsn-text,.lsn-words,.lsn-key{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.lsn-au{background:var(--hira-soft);border-color:transparent}.lsn-au audio{width:100%;display:block}.lsn-au p{margin:0}.lsn-au audio+p{margin-top:8px}
+.lsn h4{margin:0 0 10px;font-size:1.05rem}
+.lsn-words ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.lsn-words li{background:var(--stone);border-radius:12px;padding:6px 12px;display:grid}.lsn-words li b{font-size:1.1rem}.lsn-words li span{color:var(--muted);font-size:.9rem}
+.lsn-text p{font-size:1.2rem;line-height:2.1;margin:0 0 6px}.lsn-text .lsn-by{font-size:.85rem;line-height:1.5;color:var(--muted);margin-top:10px}
+.lsn-qs{display:grid;gap:16px}.lsn-q{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0;min-width:0;background:var(--paper)}
+.lsn-q legend{font-weight:700;font-size:1.12rem;line-height:1.8;padding:0 6px}.lsn-q.miss{border-color:var(--danger)}
+.lsn-o{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer;font-size:1.08rem;line-height:1.8}
+.lsn-o input{position:absolute;opacity:0;width:1px;height:1px}.lsn-l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--stone);display:grid;place-items:center;font-weight:700}
+.lsn-o:has(input:checked){border-color:var(--hira);background:var(--hira-soft)}.lsn-o:has(input:checked) .lsn-l{background:var(--hira);color:#fff}
+.lsn-o:has(input:focus-visible){outline:3px solid var(--dawn);outline-offset:2px}.lsn-o:has(input:disabled){cursor:default}
+.lsn .lsn-o.good{border-color:#21784F;background:#E8F5EE}.lsn .lsn-o.good .lsn-l{background:#21784F;color:#fff}.lsn .lsn-o.bad{border-color:var(--danger);background:#FCEDEC}.lsn .lsn-o.bad .lsn-l{background:var(--danger);color:#fff}
+.lsn-o em{margin-inline-start:auto;font-style:normal;font-weight:700;font-size:.9rem;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}.lsn-o.good em{color:#1B6340}.lsn-o.bad em{color:var(--danger)}
+.lsn-e{margin:10px 6px 0;color:var(--muted);line-height:1.9}.lsn-go{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lsn-res{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--hira-deep);color:#fff;border-radius:18px;padding:14px 20px}.lsn-res b{font-size:1.7rem}
+@media(max-width:640px){.lsn{padding-bottom:64px}}
+.lsn-key summary{cursor:pointer;font-weight:700}.lsn-key[open] summary{margin-bottom:14px}.lsn-st:empty{display:none}.lsn-st{margin:0;color:var(--muted)}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -15255,9 +15281,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=45ea6cc8a149";
+    var s=document.createElement("script");s.src="app-more.js?v=3513b7972638";
     s.onload=function(){
-      if(window.__moreBuild==="45ea6cc8a149")return ok();
+      if(window.__moreBuild==="3513b7972638")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17848,7 +17874,8 @@ hpDrill(sec,T)}const IB={wudu:{ic:"💧",t:["مختبر الوضوء","Wuḍū�
 const IB_ST=[["order","🧩",["رتّب","Order"]],["sort","⚖️",["فرض أم سنة","Sort"]],["cases","💬",["مواقف","Cases"]],["witness","👀",["أمام ولي الأمر","Seen at home"]]]
 ;
 ;;;;;;;
-;;;;;;const HS_LV=[10,25,45,70],HS_DAYS=40
+;;;;;;;;
+;const HS_LV=[10,25,45,70],HS_DAYS=40
 const HS_ICONS=["⭐","🙋","🌙","🧸","🍽️","🤲","🗣️","📵","🦷","📚","🤝","🕌","📖","🏫","👂"]
 const HS_FROM=[["بيزنّ على الحاجة","Nags for things","🙋","يطلب مرة واحدة وينتظر بهدوء","Asks once and waits calmly","شكرًا لأنك طلبت مرة وانتظرت بهدوء","Thank you for asking once and waiting calmly",1],["بيزعّق لما يزعل","Shouts when upset","🗣️","يتكلّم بصوت هادئ حين يغضب","Uses a calm voice when angry","أعجبني أنك تكلّمت بهدوء وأنت زعلان","I loved how you spoke calmly while upset",1],["بيضرب أخوه","Hits his sibling","🤝","يستعمل كلامه بدل يديه","Uses words, not hands","قلتَ لأخيك ما يضايقك بكلامك، هذا تصرّف الكبار","You used your words with your brother: that's grown-up",1],["بينام متأخر","Sleeps late","🌙","يذهب إلى فراشه في موعده","Goes to bed on time","ذهبتَ إلى فراشك في موعدك دون تذكير كثير","You went to bed on time without many reminders",1],["الألعاب في كل مكان","Toys everywhere","🧸","يرتّب ألعابه بعد اللعب","Tidies toys after playing","لمّيت ألعابك وحدك، الغرفة صارت جميلة","You tidied your toys by yourself: the room looks great",1],["مش راضي يقفل الشاشة","Won't turn the screen off","📵","يغلق الشاشة حين ينتهي الوقت دون جدال","Turns the screen off when time's up","أغلقت الشاشة في وقتها من غير نقاش، شكرًا","You switched off on time without arguing: thank you",1],["بيقوم من الأكل","Leaves the table","🍽️","يجلس على المائدة حتى ينتهي","Stays at the table until done","جلستَ معنا حتى انتهيت، وسمّيت الله","You stayed with us until you finished",1],["عنيد ومش بيسمع","Doesn't listen","👂","يستجيب من أول مرة نطلب فيها","Responds the first time we ask","استجبتَ من أول مرة، هذا يسعدني","You did it the first time I asked: that makes me happy",1],["بيأجّل الواجب","Puts off homework","📚","يبدأ واجبه في وقته المحدد","Starts homework at the set time","بدأت واجبك في وقته بنفسك","You started your homework on time by yourself",5],["بيتأخر عن الصلاة","Delays prayer","🕌","يصلّي الصلاة في وقتها","Prays on time","صلّيت في الوقت، تقبّل الله منك","You prayed on time: may Allah accept it",5],["ردوده جافة مع الكبار","Rude replies to elders","🤲","يردّ على الكبار بأدب","Answers elders politely","ردّك على جدّك كان مؤدبًا وجميلًا","Your reply to grandpa was polite and kind",5],["كثير الشكوى","Complains a lot","🤲","يقول الحمد لله ويذكر نعمة كل يوم","Names one blessing every day","ذكرتَ نعمة اليوم، الحمد لله على نعمه","You named a blessing today",5]]
 const HS_GIFTS=[["كراسة رسم","A drawing book"],["خروجة مع بابا","An outing with Dad"],["يختار عشاء الجمعة","Chooses Friday dinner"],["قصة إضافية قبل النوم","An extra bedtime story"],["لعبة يختارها مع الأسرة","A family game they choose"],["رحلة إلى الحديقة","A trip to the park"],["يطبخ مع ماما","Cooks with Mum"],["زيارة الجد والجدة","Visit to grandparents"]]
