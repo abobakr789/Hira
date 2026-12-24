@@ -2,7 +2,7 @@
 if(!G||document.getElementById("hg-css"))return
 var slides=[].slice.call(document.querySelectorAll("section.sl")),plain=function(s){return String(s||"").replace(/[\u064B-\u0652]/g,"")}
 var goal=slides.filter(function(s){var h=s.querySelector("h2")
-return h&&/معايير النجاح|أهداف درسنا|هدف الدرس/.test(plain(h.textContent))})[0]
+return h&&/معايير (ال)?نجاح|أهداف درسنا|هدف الدرس/.test(plain(h.textContent))})[0]
 var host=goal||document.getElementById("s2")||slides[1]
 if(!host)return
 var css=document.createElement("style")
