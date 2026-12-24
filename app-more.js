@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="af32d43199ce"
+window.__moreBuild="9f4a690eee13"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6914,7 +6914,7 @@ if(i.value===R.right)l.classList.add("ok")
 else if(i.value===pick)l.classList.add("no")})
 head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
 const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&/[ء-ي]/.test(R.why.replace(/﴿[^﴾]*﴾|ﷺ/g,"")))?`<p dir="${en?"ltr":"auto"}">${esc(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${en?"ltr":"auto"}">${esc(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
 const fin=R.done||!!(hw&&R.hw&&R.hw.fin)
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${fin?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
 const nx=f.querySelector(".drl-a button")
@@ -6970,7 +6970,7 @@ const l=n.closest("label")
 if(n.value===R.right)l.classList.add("ok")
 else if(n.value===pick)l.classList.add("no")})
 if(R.res)out.push({x,res:R.res})
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&/[ء-ي]/.test(R.why.replace(/﴿[^﴾]*﴾|ﷺ/g,"")))?`<p dir="${e?"ltr":"auto"}">${esc(R.why)}</p>`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":"no"}"><b>${R.ok?X("إجابة صحيحة","Correct"):X("ليست هذه","Not this one")}</b>${R.why&&!(e&&x.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${e?"ltr":"auto"}">${esc(R.why)}</p>`:""}</div>`
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${i+1<N?X("السؤال التالي","Next question"):X("النتيجة","See the result")}</button>`
 const nx=f.querySelector(".drl-a button")
 nx.onclick=()=>{i++
