@@ -7667,6 +7667,8 @@ body.rd-imm .rd-page .rd-art.rd-img.rd-sq{width:min(100%,calc(100vh - 210px))}
 .vw-list b{font-size:1.25rem;line-height:1.8}.vw-list small{grid-column:2/-1;color:var(--muted);font-size:1rem;line-height:1.9}
 .vw-say{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--hira);display:grid;place-items:center;cursor:pointer}
 .vw-say:hover{border-color:var(--hira)}
+.vw-sayx{display:inline-grid;vertical-align:middle;margin-inline-start:6px}
+.vw-sayx svg{width:18px;height:18px}
 .vw-run{padding-top:14px}
 .vw-top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:16px;color:var(--muted)}
 .vw-x{width:44px;height:44px;display:grid;place-items:center;color:inherit;text-decoration:none;font-size:1.1rem}
@@ -15931,9 +15933,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=a14a8b9d1384";
+    var s=document.createElement("script");s.src="app-more.js?v=fca58ba41d64";
     s.onload=function(){
-      if(window.__moreBuild==="a14a8b9d1384")return ok();
+      if(window.__moreBuild==="fca58ba41d64")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

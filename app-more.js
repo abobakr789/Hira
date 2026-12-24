@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="a14a8b9d1384"
+window.__moreBuild="fca58ba41d64"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -4756,7 +4756,7 @@ try{localStorage.setItem(vwLs(q),JSON.stringify(S.p))}catch(e){}if(!(state.sessi
 clearTimeout(S.t)
 const go=()=>sb.from("vocab_progress").upsert({student_id:state.session.user.id,track:q,data:S.p,updated_at:(new Date).toISOString()}).then(()=>{},()=>{})
 if(now)go()
-else S.t=setTimeout(go,1500)}function vwSay(q,w){const f=VW[q].a[vwKey(w)]
+else S.t=setTimeout(go,1500)}function vwSay(q,w,ex){const f=VW[q].a[(ex?"x:":"")+vwKey(w)]
 if(f)mkPlayRec(new URL("resources/words/"+f,location.href.split("#")[0]).href)}async function pageArWords(q,pid){const h=navH()
 q=q==="alevel"?"alevel":"gcse"
 setNav("grades")
@@ -4773,11 +4773,11 @@ const head=(t,sub)=>`<section class="page-head"><div class="wrap">${crumb}<h1>${
 const bar=(a,b)=>`<span class="vw-bar" role="img" aria-label="${a} / ${b}"><i style="width:${Math.round(a/Math.max(1,b)*100)}%"></i></span>`
 const home=()=>{const L=pack?all.filter(x=>x.p===pack):all,du=due(L).length,fresh=L.filter(x=>!S.p[x.k]).length,kn=known(L)
 const cta=du?CT(`${du} كلمة حان وقت مراجعتها`,`${du} word${du===1?"":"s"} to review now`):fresh?CT("كلمات جديدة تنتظرك","New words are ready"):CT("راجعتَ كلّ شيء اليوم. يمكنك أن تتدرّب مرة أخرى.","All caught up today. You can still practise.")
-h(`${head(pack?`${esc(pack.ar)} <small dir="ltr" class="vw-en">${esc(pack.en)}</small>`:CT("كلمات الامتحان","Exam words"),pack?"":q==="gcse"?CT("الكلمات الأساسية لموضوعات 1AA0 الخمسة.","Core words for the five 1AA0 themes."):CT("مفردات محاور 9AA0 الأربعة ومقابلها الإنجليزي.","Vocabulary for the four 9AA0 themes."))}\n        <section class="section" style="padding-top:8px"><div class="wrap vw">\n        <div class="vw-start"><div><b>${cta}</b><span>${CT("10 كلمات · نحو 4 دقائق","10 words · about 4 minutes")}</span></div><button class="btn btn-primary" id="vwGo">${CT("ابدأ","Start")}</button><p>${bar(kn,L.length)}<small>${CT(`تعرف ${kn} من ${L.length}`,`You know ${kn} of ${L.length}`)}</small></p></div>\n        ${pack?`<ul class="vw-list">${pack.words.map((w,i)=>`<li>${S.a[vwKey(w)]?`<button class="vw-say" data-i="${i}" aria-label="${CT("استمع","Listen")}">${say}</button>`:""}<b lang="ar" dir="rtl">${esc(w[0])}</b><span dir="ltr">${esc(w[1])}</span>${w[2]?`<small lang="ar" dir="rtl">${esc(w[2])}</small>`:""}</li>`).join("")}</ul>`:`<p class="muted" style="margin:22px 0 0">${CT("أو اختر موضوعًا:","Or choose a topic:")}</p>`+D.themes.map((t,i)=>{const P=D.packs.filter(p=>p.t===i+1)
+h(`${head(pack?`${esc(pack.ar)} <small dir="ltr" class="vw-en">${esc(pack.en)}</small>`:CT("كلمات الامتحان","Exam words"),pack?"":q==="gcse"?CT("الكلمات الأساسية لموضوعات 1AA0 الخمسة.","Core words for the five 1AA0 themes."):CT("مفردات محاور 9AA0 الأربعة ومقابلها الإنجليزي.","Vocabulary for the four 9AA0 themes."))}\n        <section class="section" style="padding-top:8px"><div class="wrap vw">\n        <div class="vw-start"><div><b>${cta}</b><span>${CT("10 كلمات · نحو 4 دقائق","10 words · about 4 minutes")}</span></div><button class="btn btn-primary" id="vwGo">${CT("ابدأ","Start")}</button><p>${bar(kn,L.length)}<small>${CT(`تعرف ${kn} من ${L.length}`,`You know ${kn} of ${L.length}`)}</small></p></div>\n        ${pack?`<ul class="vw-list">${pack.words.map((w,i)=>`<li>${S.a[vwKey(w)]?`<button class="vw-say" data-i="${i}" aria-label="${CT("استمع","Listen")}">${say}</button>`:""}<b lang="ar" dir="rtl">${esc(w[0])}</b><span dir="ltr">${esc(w[1])}</span>${w[2]?`<small lang="ar" dir="rtl">${esc(w[2])}${S.a["x:"+vwKey(w)]?` <button class="vw-say vw-sayx" data-x="${i}" aria-label="${CT("استمع إلى المثال","Listen to the example")}">${say}</button>`:""}</small>`:""}</li>`).join("")}</ul>`:`<p class="muted" style="margin:22px 0 0">${CT("أو اختر موضوعًا:","Or choose a topic:")}</p>`+D.themes.map((t,i)=>{const P=D.packs.filter(p=>p.t===i+1)
 return P.length?`<h2 class="vw-th">${esc(CT(t[0],t[1]))}</h2><div class="vw-packs">${P.map(p=>{const X=all.filter(x=>x.p===p),n=known(X),d=due(X).length
 return`<a href="#/ar-words/${q}/${p.id}"><b>${esc(p.ar)}</b><small dir="ltr">${esc(p.en)}</small>${bar(n,X.length)}<span><bdi dir="ltr">${n} / ${X.length}</bdi>${d?` · ${CT(`${d} للمراجعة`,`${d} to review`)}`:""}</span></a>`}).join("")}</div>`:""}).join("")}\n        </div></section>`)
 document.getElementById("vwGo").onclick=()=>run(L)
-document.querySelectorAll(".vw-list .vw-say").forEach(b=>{b.onclick=()=>vwSay(q,pack.words[+b.dataset.i])})}
+document.querySelectorAll(".vw-list .vw-say").forEach(b=>{b.onclick=()=>vwSay(q,pack.words[+(b.dataset.i||b.dataset.x)],!!b.dataset.x)})}
 const run=L=>{const T=vwDay(),d=arShuf(due(L)).sort((a,b)=>S.p[a.k][0]-S.p[b.k][0]).slice(0,10),nw=L.filter(x=>!S.p[x.k]).slice(0,Math.min(10-d.length,d.length>=5?4:10))
 let W=d.concat(nw)
 if(W.length<10)W=W.concat(arShuf(L.filter(x=>!W.includes(x))).slice(0,10-W.length))
@@ -4803,10 +4803,11 @@ vwSave(q,1)
 home()}
 window.scrollTo(0,0)}
 const step=()=>{const s=steps[i],x=s.x,w=x.w,box=S.p[x.k]?S.p[x.k][0]:0,big=`<div class="vw-word"><b lang="ar" dir="rtl">${esc(w[0])}</b>${S.a[x.k]?`<button class="vw-say" id="vwSay" aria-label="${CT("استمع","Listen")}">${say}</button>`:""}</div>`
-if(s.teach){frame(`<div class="vw-card"><small class="vw-tag">${CT("كلمة جديدة","New word")}</small>${big}<p class="vw-mean" dir="ltr">${esc(w[1])}</p>${w[2]?`<p class="vw-ex" lang="ar" dir="rtl">${esc(w[2])}</p>`:""}</div><button class="btn btn-primary vw-next" id="vwN">${CT("التالي","Next")}</button>`)
+if(s.teach){frame(`<div class="vw-card"><small class="vw-tag">${CT("كلمة جديدة","New word")}</small>${big}<p class="vw-mean" dir="ltr">${esc(w[1])}</p>${w[2]?`<p class="vw-ex" lang="ar" dir="rtl">${esc(w[2])}${S.a["x:"+x.k]?` <button class="vw-say vw-sayx" id="vwSayX" aria-label="${CT("استمع إلى المثال","Listen to the example")}">${say}</button>`:""}</p>`:""}</div><button class="btn btn-primary vw-next" id="vwN">${CT("التالي","Next")}</button>`)
 const sb0=document.getElementById("vwSay")
 if(sb0)sb0.onclick=()=>vwSay(q,w)
-const n=document.getElementById("vwN")
+const n=document.getElementById("vwN"),sbx=document.getElementById("vwSayX")
+if(sbx)sbx.onclick=()=>vwSay(q,w,1)
 n.onclick=next
 n.focus({preventScroll:true})
 return}const rev=box>=2&&!s.again,col=rev?0:1,pool=[...new Set(arShuf(x.p.words.filter(y=>y!==w)).map(y=>y[col]))].filter(y=>y!==w[col]).slice(0,3),O=arShuf([w[col],...pool])
@@ -4819,8 +4820,9 @@ B.forEach(y=>{y.disabled=true
 if(O[+y.dataset.j]===w[col])y.classList.add("ok")
 else if(y===b)y.classList.add("no")})
 grade(x,ok)
-document.getElementById("vwFb").innerHTML=`<div class="vw-fb ${ok?"ok":"no"}"><p><b>${ok?CT("صحيح","Correct"):CT("ستعود إليك هذه الكلمة","You will see this one again")}</b></p><p><b lang="ar" dir="rtl">${esc(w[0])}</b> = <span dir="ltr">${esc(w[1])}</span></p>${w[2]?`<p class="vw-ex" lang="ar" dir="rtl">${esc(w[2])}</p>`:""}</div><button class="btn btn-primary vw-next" id="vwN">${CT("التالي","Next")}</button>`
-const n=document.getElementById("vwN")
+document.getElementById("vwFb").innerHTML=`<div class="vw-fb ${ok?"ok":"no"}"><p><b>${ok?CT("صحيح","Correct"):CT("ستعود إليك هذه الكلمة","You will see this one again")}</b></p><p><b lang="ar" dir="rtl">${esc(w[0])}</b> = <span dir="ltr">${esc(w[1])}</span></p>${w[2]?`<p class="vw-ex" lang="ar" dir="rtl">${esc(w[2])}${S.a["x:"+x.k]?` <button class="vw-say vw-sayx" id="vwSayX" aria-label="${CT("استمع إلى المثال","Listen to the example")}">${say}</button>`:""}</p>`:""}</div><button class="btn btn-primary vw-next" id="vwN">${CT("التالي","Next")}</button>`
+const n=document.getElementById("vwN"),sbx=document.getElementById("vwSayX")
+if(sbx)sbx.onclick=()=>vwSay(q,w,1)
 n.onclick=next
 n.focus({preventScroll:true})
 if(n.scrollIntoView)n.scrollIntoView({block:"nearest"})}})}
@@ -5086,7 +5088,7 @@ draw()})}
 const runQs=(kind,Q,intro)=>{let i=0,tot=0,mx=0
 const draw=()=>{if(i>=Q.length){done(kind,tot,mx)
 return}const s=Q[i],C=CK(s.t)
-el().innerHTML=`<p class="muted">${i+1} من ${Q.length}${s.u?" · سؤال غير متوقّع":""}</p><div class="form-card" style="margin:8px 0"><p style="font-size:1.15rem"><b>${esc(s.q)}</b></p>${SPA[`${T.item}-${i}-t`]?`<button class="btn btn-ghost" id="spEx">🔊 ${CT("اسمع المعلّم","Hear the teacher")}</button>`:""}<div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("بعد أن تجيب، علّم ما فعلته:","After you answer, tick what you did:")}</b></p>${C.map(t=>`<label style="display:block;margin:4px 0"><input type="checkbox"> ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
+el().innerHTML=`<p class="muted">${i+1} من ${Q.length}${s.u?" · سؤال غير متوقّع":""}</p>${intro&&intro.img?`<img src="${esc(intro.img)}" alt="${esc(intro.title)}" width="1200" height="800" style="display:block;width:100%;max-width:640px;height:auto;margin:8px auto">`:""}<div class="form-card" style="margin:8px 0"><p style="font-size:1.15rem"><b>${esc(s.q)}</b></p>${SPA[`${T.item}-${i}-t`]?`<button class="btn btn-ghost" id="spEx">🔊 ${CT("اسمع المعلّم","Hear the teacher")}</button>`:""}<div id="spRec"></div></div>${note?`<details class="muted"><summary>ملاحظاتي</summary><pre style="white-space:pre-wrap">${esc(note)}</pre></details>`:""}\n        <p style="margin:10px 0 4px"><b>${CT("بعد أن تجيب، علّم ما فعلته:","After you answer, tick what you did:")}</b></p>${C.map(t=>`<label style="display:block;margin:4px 0"><input type="checkbox"> ${t}</label>`).join("")}<div style="text-align:center;margin-top:10px"><button class="btn btn-primary" id="spNx">التالي</button></div>`
 const ex=document.getElementById("spEx")
 if(ex)ex.onclick=()=>spaPlay(`${T.item}-${i}-t`)
 spRecorder(document.getElementById("spRec"),T.clips,i)
@@ -5098,7 +5100,7 @@ draw()}}
 draw()}
 const pic=()=>{const P=pick(D.pic)
 task("pic",P.id,P.title,P.qs)
-prep("🖼 "+P.title,P.img?`<img src="${esc(P.img)}" alt="${esc(P.title)}" style="width:100%;border-radius:14px;margin:8px 0">`:`<div class="form-card" style="margin:8px 0"><p style="line-height:2">${esc(P.scene)}</p></div><p class="muted">في الامتحان تُعطى صورة حقيقية. هنا تتخيّل المشهد من الوصف.</p>`,()=>runQs("pic",P.qs))}
+prep("🖼 "+P.title,P.img?`<img src="${esc(P.img)}" alt="${esc(P.title)}" width="1200" height="800" style="width:100%;height:auto;margin:8px 0">`:`<div class="form-card" style="margin:8px 0"><p style="line-height:2">${esc(P.scene)}</p></div><p class="muted">في الامتحان تُعطى صورة حقيقية. هنا تتخيّل المشهد من الوصف.</p>`,()=>runQs("pic",P.qs,P))}
 const conv=()=>{const C=pick(D.conv)
 task("conv",C.id,C.theme,C.qs)
 el().innerHTML=`<h2 style="margin:0 0 8px">💬 ${esc(C.theme)}</h2><p>${esc(C.topic)}</p><p class="muted">تحدّث دقيقة واحدة بلا توقّف، ثم تبدأ أسئلة المعلّم. التزم بالوقت: المقدّمة الطويلة تأخذ من وقت الأسئلة.</p><p><button class="btn btn-ghost" id="spTm">⏱ دقيقة المقدّمة</button> <span id="spClk" class="muted"></span></p><div style="text-align:center"><button class="btn btn-primary" id="spGo">ابدأ الأسئلة</button></div>`
