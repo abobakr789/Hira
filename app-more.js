@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="bbe481c844c8"
+window.__moreBuild="dc0a026df4df"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -7657,8 +7657,8 @@ var calErr=e=>{const m=e&&e.message||"",L={bad_title:["اكتب عنوانًا �
 return CT(...k?L[k]:["لم يُحفظ. أعد المحاولة.","Not saved. Try again."])}
 async function pageCalendar(params){setNav("teacher")
 if(!state.session){location.hash="#/login"
-return}if(!isStaff()){h(`<div class="wrap"><div class="empty"><strong>${CT("هذه الصفحة للمعلمين وإدارة المدرسة","This page is for school staff")}</strong><a class="btn btn-ghost" href="#/">${CT("الرئيسة","Home")}</a></div></div>`)
-return}loading()
+return}if(!isStaff())return pageCalFam()
+loading()
 const head=(t,x="")=>`<section class="page-head"><div class="wrap"><h1>${t}</h1>${x}</div></section>`,sch=params.get("school")||state.profile&&state.profile.school_id
 if(!sch){const{data:L}=await sb.from("schools").select("id, code, name_ar").order("name_ar")
 return h(`${head(CT("التقويم","Calendar"))}<section class="section"><div class="wrap"><p>${CT("اختر المدرسة:","Choose the school:")}</p><div class="chips">${(L||[]).filter(x=>!/^t\d{6}$/.test(x.code||"")).map(x=>`<a class="chip" href="#/calendar?school=${esc(x.id)}">${esc(x.name_ar)}</a>`).join("")}</div></div></section>`)}const today=ttToday(),M=/^\d{4}-(0[1-9]|1[0-2])$/.test(params.get("m")||"")?params.get("m"):today.slice(0,7),m1=M+"-01",nextM=k=>{const d=ttParse(m1)
@@ -7673,7 +7673,7 @@ for(let d=g0;d<=g1;d=ttAdd(d,1))days.push(d)
 const DN=[1,2,3,4,5].map(ttDay).concat(CT(["السبت","الأحد"],["Saturday","Sunday"])),holT=x=>`${esc(x.title||CT("إجازة","Holiday"))}${x.expected?CT(" (متوقع)"," (expected)"):""}`
 const co=(x,d)=>d>x.starts&&d!==m1,span=x=>x.starts===x.ends?"":`<small class="cal-w">${calR(x)}</small>`
 const chip=(x,i)=>`<button type="button" class="cal-e${co(x,i)?" co":""} ${CAL_S[x.subj||0][2]}${x.kind==="exam"?" ex":""}" data-ce="${esc(x.id)}" id="ce-${esc(x.id)}-${i}"><small>${esc(x.subj?calS(x.subj):CT("المدرسة","School"))} · ${CT(...CAL_K[x.kind])}</small><span dir="auto">${esc(x.title)}</span>${span(x)}</button>`
-h(`${head(CT(`تقويم ${esc(D.name||"المدرسة")}`,`${esc(D.name||"School")}: calendar`))}<section class="section cal"><div class="wrap">\n      <div class="cal-top"><div class="cal-nav"><a class="btn btn-ghost" href="${url(nextM(-1))}" id="calP">${CT("السابق","Previous")}</a><h2 aria-live="polite">${calF(m1,{month:"long",year:"numeric"})}</h2><a class="btn btn-ghost" href="${url(nextM(1))}" id="calN">${CT("التالي","Next")}</a>${M!==today.slice(0,7)?`<a class="cal-now" href="${url(today.slice(0,7))}">${CT("هذا الشهر","This month")}</a>`:""}</div>${can?`<button type="button" class="btn btn-primary" id="calAdd">${CT("أضف موعدًا","Add a date")}</button>`:""}</div>\n      <div class="cal-f" role="group" aria-label="${CT("ما يظهر في التقويم","Shown in the calendar")}">${subjs.map(k=>`<button type="button" class="${CAL_S[k][2]}" data-cf="${k}" aria-pressed="${!off.has(k)}">${esc(calS(k))}</button>`).join("")}</div>\n      <div id="calB"></div>${D.admin?`<p class="cal-n">${CT("الإجازات وحدها توقف الواجب الأسبوعي وفتح الدروس.","Only holidays stop weekly homework and lesson opening.")} <a href="#/dept-timetable?open=holidays${params.get("school")?`&school=${esc(sch)}`:""}">${CT("عدّل الإجازات","Edit holidays")}</a></p>`:""}</div></section>`)
+h(`${head(CT(`تقويم ${esc(D.name||"المدرسة")}`,`${esc(D.name||"School")}: calendar`))}<section class="section cal"><div class="wrap">\n      <div class="cal-top"><div class="cal-nav"><a class="btn btn-ghost" href="${url(nextM(-1))}" id="calP">${CT("السابق","Previous")}</a><h2 aria-live="polite">${calF(m1,{month:"long",year:"numeric"})}</h2><a class="btn btn-ghost" href="${url(nextM(1))}" id="calN">${CT("التالي","Next")}</a>${M!==today.slice(0,7)?`<a class="cal-now" href="${url(today.slice(0,7))}">${CT("هذا الشهر","This month")}</a>`:""}</div>${can?`<div class="cal-act"><button type="button" class="btn btn-primary" id="calAdd">${CT("أضف موعدًا","Add a date")}</button><button type="button" class="btn btn-ghost" id="calUp">${CT("ارفع من Excel","Upload from Excel")}</button></div>`:""}</div>\n      <div class="cal-f" role="group" aria-label="${CT("ما يظهر في التقويم","Shown in the calendar")}">${subjs.map(k=>`<button type="button" class="${CAL_S[k][2]}" data-cf="${k}" aria-pressed="${!off.has(k)}">${esc(calS(k))}</button>`).join("")}</div>\n      <div id="calB"></div>${D.admin?`<p class="cal-n">${CT("الإجازات وحدها توقف الواجب الأسبوعي وفتح الدروس.","Only holidays stop weekly homework and lesson opening.")} <a href="#/dept-timetable?open=holidays${params.get("school")?`&school=${esc(sch)}`:""}">${CT("عدّل الإجازات","Edit holidays")}</a></p>`:""}</div></section>`)
 const box=document.getElementById("calB"),draw=()=>{const cell=d=>{const L=on(d),x=hol(d),out=d.slice(0,7)!==M
 return`<div class="cal-d${out?" out":""}${x?" hol":""}${d===today?" now":""}${!L.length&&!x?" none":L.every(e=>co(e,d))&&(!x||co(x,d))?" co":""}" ${d===today?'aria-current="date"':""}><b><span class="cal-w">${calF(d,{weekday:"long"})} </span>${Number(d.slice(8))}<span class="cal-w"> ${calF(d,{month:"long"})}</span></b>${x?`<em class="${co(x,d)?"co":""}">${holT(x)}${span(x)}</em>`:""}${L.map(e=>chip(e,d)).join("")}</div>`}
 const any=days.some(d=>d.slice(0,7)===M&&(on(d).length||hol(d)))
@@ -7691,7 +7691,7 @@ return d},again=m=>{const u=url(m)
 if(location.hash===u){const p=new URLSearchParams(u.split("?")[1])
 pageCalendar(p)}else location.hash=u}
 const view=x=>{const d=dlg()
-d.innerHTML=`<p class="cal-k ${CAL_S[x.subj||0][2]}">${esc(calS(x.subj))} · ${CT(...CAL_K[x.kind])}</p><h2 dir="auto">${esc(x.title)}</h2><p>${calR(x)}</p><p>${calG(x.grades)}</p>${x.note?`<p dir="auto">${esc(x.note)}</p>`:""}${x.by?`<p class="muted small">${CT("أضافه","Added by")} <bdi>${esc(x.by)}</bdi></p>`:""}<p class="form-error" id="cvE" role="alert"></p><div class="dialog-actions">${x.edit?`<button type="button" class="btn btn-primary" id="cvEd">${CT("عدّل","Edit")}</button><button type="button" class="btn btn-ghost" id="cvDl">${CT("احذف","Delete")}</button>`:""}<button type="button" class="btn btn-ghost" id="cvX">${CT("إغلاق","Close")}</button></div>`
+d.innerHTML=`<p class="cal-k ${CAL_S[x.subj||0][2]}">${esc(calS(x.subj))} · ${CT(...CAL_K[x.kind])}</p><h2 dir="auto">${esc(x.title)}</h2><p>${calR(x)}</p><p>${calG(x.grades)}</p>${x.note?`<p dir="auto">${esc(x.note)}</p>`:""}<p class="muted small">${x.aud==="all"?CT("يراه الطلاب وأهلهم.","Students and families can see it."):CT("للمعلمين فقط.","Staff only.")}</p>${x.by?`<p class="muted small">${CT("أضافه","Added by")} <bdi>${esc(x.by)}</bdi></p>`:""}<p class="form-error" id="cvE" role="alert"></p><div class="dialog-actions">${x.edit?`<button type="button" class="btn btn-primary" id="cvEd">${CT("عدّل","Edit")}</button><button type="button" class="btn btn-ghost" id="cvDl">${CT("احذف","Delete")}</button>`:""}<button type="button" class="btn btn-ghost" id="cvX">${CT("إغلاق","Close")}</button></div>`
 const g=k=>d.querySelector("#"+k)
 g("cvX").onclick=()=>d.close()
 if(x.edit){g("cvEd").onclick=()=>{d.close()
@@ -7710,7 +7710,7 @@ again(M)}}d.showModal()}
 const form=x=>{const d=dlg(),layers=[...D.admin?[0]:[],...D.subs||[]],GL=D.grades||[],G=new Set(x&&x.grades||[])
 let okd="",busy=false
 const st=x&&x.starts||(M===today.slice(0,7)?today:m1),sub0=x?x.subj||0:layers[0]
-d.innerHTML=`<form id="cfF" novalidate><h2>${x?CT("تعديل موعد","Edit date"):CT("موعد جديد","New date")}</h2><div class="field"><label for="cfT">${CT("العنوان","Title")}</label><input id="cfT" maxlength="80" dir="auto" value="${esc(x?x.title:"")}"></div>\n        <div class="cal-2"><div class="field"><label for="cfS">${CT("تقويم","Calendar")}</label><select id="cfS">${layers.map(k=>`<option value="${k}" ${k===sub0?"selected":""}>${esc(calS(k))}</option>`).join("")}</select></div><div class="field"><label for="cfK">${CT("النوع","Type")}</label><select id="cfK">${Object.keys(CAL_K).map(k=>`<option value="${k}" ${k===(x?x.kind:"event")?"selected":""}>${CT(...CAL_K[k])}</option>`).join("")}</select></div><div class="field"><label for="cfA">${CT("من","From")}</label><input type="date" id="cfA" value="${st}"></div><div class="field"><label for="cfB">${CT("إلى","To")}</label><input type="date" id="cfB" value="${x?x.ends:st}"></div></div>\n        ${GL.length?`<fieldset class="cal-gr"><legend>${CT("الصفوف","Grades")}</legend><button type="button" data-cg="all" aria-pressed="${!G.size}">${CT("كل الصفوف","All grades")}</button>${GL.map(n=>`<button type="button" data-cg="${n}" aria-pressed="${G.has(n)}" aria-label="${esc(GR(n))}">${n<=0?`KG${n+2}`:n}</button>`).join("")}</fieldset>`:""}\n        <div class="field"><label for="cfN">${CT("تفاصيل (اختياري)","Details (optional)")}</label><textarea id="cfN" rows="2" maxlength="300" dir="auto">${esc(x&&x.note||"")}</textarea></div>\n        <fieldset class="cal-au"><legend>${CT("لمن؟","Who is it for?")}</legend><label><input type="radio" name="cfU" value="staff" ${!x||x.aud!=="all"?"checked":""}> ${CT("المعلمون فقط","Staff only")}</label><label><input type="radio" name="cfU" value="all" ${x&&x.aud==="all"?"checked":""}> ${CT("الطلاب وأهلهم أيضًا","Students and families too")}</label><p class="muted small">${CT("يظهر الآن للمعلمين وحدهم. الظهور للطلاب وأهلهم في التحديث القادم.","For now only staff see it. Students and families will see it in the next update.")}</p></fieldset>\n        <div id="cfW" role="status"></div><p class="form-error" id="cfE" role="alert"></p><div class="dialog-actions"><button class="btn btn-primary" id="cfGo">${CT("احفظ","Save")}</button><button type="button" class="btn btn-ghost" id="cfX">${CT("إلغاء","Cancel")}</button></div></form>`
+d.innerHTML=`<form id="cfF" novalidate><h2>${x?CT("تعديل موعد","Edit date"):CT("موعد جديد","New date")}</h2><div class="field"><label for="cfT">${CT("العنوان","Title")}</label><input id="cfT" maxlength="80" dir="auto" value="${esc(x?x.title:"")}"></div>\n        <div class="cal-2"><div class="field"><label for="cfS">${CT("تقويم","Calendar")}</label><select id="cfS">${layers.map(k=>`<option value="${k}" ${k===sub0?"selected":""}>${esc(calS(k))}</option>`).join("")}</select></div><div class="field"><label for="cfK">${CT("النوع","Type")}</label><select id="cfK">${Object.keys(CAL_K).map(k=>`<option value="${k}" ${k===(x?x.kind:"event")?"selected":""}>${CT(...CAL_K[k])}</option>`).join("")}</select></div><div class="field"><label for="cfA">${CT("من","From")}</label><input type="date" id="cfA" value="${st}"></div><div class="field"><label for="cfB">${CT("إلى","To")}</label><input type="date" id="cfB" value="${x?x.ends:st}"></div></div>\n        ${GL.length?`<fieldset class="cal-gr"><legend>${CT("الصفوف","Grades")}</legend><button type="button" data-cg="all" aria-pressed="${!G.size}">${CT("كل الصفوف","All grades")}</button>${GL.map(n=>`<button type="button" data-cg="${n}" aria-pressed="${G.has(n)}" aria-label="${esc(GR(n))}">${n<=0?`KG${n+2}`:n}</button>`).join("")}</fieldset>`:""}\n        <div class="field"><label for="cfN">${CT("تفاصيل (اختياري)","Details (optional)")}</label><textarea id="cfN" rows="2" maxlength="300" dir="auto">${esc(x&&x.note||"")}</textarea></div>\n        <fieldset class="cal-au"><legend>${CT("لمن؟","Who is it for?")}</legend><label><input type="radio" name="cfU" value="staff" ${!x||x.aud!=="all"?"checked":""}> ${CT("المعلمون فقط","Staff only")}</label><label><input type="radio" name="cfU" value="all" ${x&&x.aud==="all"?"checked":""}> ${CT("الطلاب وأهلهم أيضًا","Students and families too")}</label><p class="muted small">${CT("يظهر في صفحة الطالب ووليّ الأمر للصفوف المختارة. وموعد القسم يظهر لطلاب المادة.","It appears on the student and parent pages for the chosen grades. A department date appears to students of that subject.")}</p></fieldset>\n        <div id="cfW" role="status"></div><p class="form-error" id="cfE" role="alert"></p><div class="dialog-actions"><button class="btn btn-primary" id="cfGo">${CT("احفظ","Save")}</button><button type="button" class="btn btn-ghost" id="cfX">${CT("إلغاء","Cancel")}</button></div></form>`
 const g=k=>d.querySelector("#"+k),reset=()=>{okd=""
 g("cfW").innerHTML=""
 g("cfE").textContent=""
@@ -7757,8 +7757,8 @@ toast(CT("حُفظ الموعد","Date saved"))
 again(a.slice(0,7))}
 d.showModal()
 g("cfT").focus()}
-if(can)document.getElementById("calAdd").onclick=()=>form(null)
-draw()}function calBusy(C,a,b){const by={},wk={}
+if(can){document.getElementById("calAdd").onclick=()=>form(null)
+document.getElementById("calUp").onclick=()=>calUpload({sch,D,dlg,done:again})}draw()}function calBusy(C,a,b){const by={},wk={}
 C.forEach(t=>{const k=t.subj+"|"+t.title
 if(t.d>=a&&t.d<=b)((by[t.d]=by[t.d]||{})[k]=by[t.d][k]||{t,g:[]}).g.push(t.g)
 const w=ttWeekStart(t.d);((wk[w]=wk[w]||{})[t.g]=wk[w][t.g]||new Set).add(k)})
@@ -7767,7 +7767,158 @@ Object.keys(by).sort().forEach(d=>Object.values(by[d]).forEach(x=>out.push(CT(`$
 Object.keys(wk).sort().forEach(w=>{const n={}
 Object.entries(wk[w]).forEach(([g,s])=>{if(s.size>=2)(n[s.size+1]=n[s.size+1]||[]).push(+g)})
 Object.entries(n).forEach(([k,g])=>out.push(CT(`أسبوع ${calF(w,{day:"numeric",month:"long"})}: يصير فيه ${k} اختبارات، ${calG(g)}. الأفضل اختباران على الأكثر.`,`Week of ${calF(w,{day:"numeric",month:"long"})}: this makes ${k} tests, ${calG(g)}. Two at most is best.`)))})
-return out.length>8?[...out.slice(0,7),CT(`و${out.length-7} غيرها.`,`And ${out.length-7} more.`)]:out}function sdParse(v,mdy){if(v==null||v==="")return null
+return out.length>8?[...out.slice(0,7),CT(`و${out.length-7} غيرها.`,`And ${out.length-7} more.`)]:out}var CAL_HD=()=>LANG==="en"?["Title","Type","From","To","Grades","Calendar","For","Details"]:["العنوان","النوع","من","إلى","الصفوف","التقويم","لمن","تفاصيل"]
+var calNum=v=>String(v==null?"":v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\u200e\u200f]/g,"").replace(/\s+/g," ").trim()
+function calDate(v,mdy){const mk=(y,m,d)=>{const s=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`
+return y>=2e3&&y<2100&&sdOk(+d,+m)&&ttISO(ttParse(s))===s?s:null}
+if(typeof v==="number"){const c=v>366&&v<8e4&&window.XLSX&&XLSX.SSF.parse_date_code(Math.floor(v))
+return c?mk(c.y,c.m,c.d):null}const s=calNum(v).toLowerCase()
+let x=s.match(/^(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/)
+if(x)return mk(+x[1],+x[2],+x[3])
+x=s.match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{4})(?!\d)/)
+if(x)return mdy?mk(+x[3],+x[1],+x[2]):mk(+x[3],+x[2],+x[1])
+const y=s.match(/\d{4}/),d=y&&s.replace(y[0]," ").match(/(?:^|\D)(\d{1,2})(?!\d)/),w=s.replace(/[\d,،/.-]+/g," ").replace(/^\s*(?:الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|الأحد|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\s+/,"").trim(),k=SD_W.findIndex(re=>re.test(w))
+return y&&d&&k>=0?mk(+y[0],k+1,+d[1]):null}function calGrades(v,yr){const s=calNum(v).toLowerCase()
+if(!s||/^(كل|جميع|الكل|all)/.test(s))return[]
+const out=new Set
+let t=s.replace(/kg\s*([12])/g,(_,n)=>{out.add(+n-2)
+return" "})
+const y=yr||/\by(ear)?s?\s*\d/.test(t)
+t=t.replace(/(\d{1,2})\s*(?:-|–|إلى|الى|to)\s*(\d{1,2})/g,(_,a,b)=>{for(let i=Math.min(a,b);i<=Math.max(a,b);i++)out.add(y?i-1:i)
+return" "})
+t=t.replace(/\d+(\.\d+)?/g,n=>{out.add(y?n-1:+n)
+return" "})
+t=t.replace(/grades?|years?|الصفوف|الصف|صف|\b[gy]\b|and|و|[,،;/&+|-]/g," ").trim()
+const L=[...out].sort((a,b)=>a-b)
+return t||!L.length||L.some(n=>!Number.isInteger(n)||n<-1||n>12)?null:L}var calKind=v=>{const s=calNum(v).toLowerCase()
+if(!s)return"event"
+if(/[إا]جاز|عطل|holiday|break/.test(s))return"hol"
+return[["exam",/اختبار|امتحان|test|exam|quiz|assess/],["comp",/مسابق|competition|contest/],["trip",/رحل|زيار|trip|visit/],["parents",/لقاء|[أا]ولياء|اجتماع|parent/],["event",/فعالي|نشاط|يوم|event|activity|other/]].filter(x=>x[1].test(s)).map(x=>x[0])[0]||null}
+var calSub=v=>{const s=calNum(v).toLowerCase()
+if(!s)return-1
+const k=[[5,/سنع|sana/],[1,/[إا]سلامي|islam/],[2,/عربي|arabic/],[3,/اجتماعي|دراسات|social/],[0,/مدرس|عام|school|all/]].find(x=>x[1].test(s))
+return k?k[0]:null}
+function calRows(aoa,D){const hi=aoa.findIndex(r=>r.filter(c=>Object.values(CAL_COL).some(re=>re.test(calNum(c)))).length>=2)
+if(hi<0)return null
+const used=new Set,ix={}
+Object.entries(CAL_COL).forEach(([k,re])=>{const i=aoa[hi].findIndex((c,j)=>!used.has(j)&&re.test(calNum(c)))
+ix[k]=i
+if(i>=0)used.add(i)})
+if(ix.title<0||ix.a<0)return null
+const yr=ix.g>=0&&/^years?/i.test(calNum(aoa[hi][ix.g])),lay=[...D.admin?[0]:[],...D.subs||[]],B=aoa.slice(hi+1).map((r,i)=>({r,n:hi+2+i})).filter(x=>x.r.some(c=>calNum(c))),mdy=sdMdy(B.flatMap(x=>[x.r[ix.a],ix.b>=0?x.r[ix.b]:""])),at=(r,k)=>ix[k]>=0?r[ix[k]]:""
+return B.map(({r,n})=>{const E=[],title=calNum(at(r,"title")).slice(0,200),kind=calKind(at(r,"kind")),a=calDate(at(r,"a"),mdy),bv=at(r,"b"),b=calNum(bv)?calDate(bv,mdy):a,grades=calGrades(at(r,"g"),yr)
+let subj=calSub(at(r,"s"))
+const uu=calNum(at(r,"u")).toLowerCase(),aud=!uu||/معلم|staff|teacher/.test(uu)&&!/طلاب|طالب|student/.test(uu)?"staff":/طلاب|طالب|[أا]هل|[أا]ولياء|student|famil|parent|all|الكل|الجميع/.test(uu)?"all":null,note=calNum(at(r,"n")).slice(0,300)
+if(title.length<2||title.length>80)E.push(CT("العنوان من حرفين إلى 80 حرفًا","The title needs 2 to 80 characters"))
+if(kind==="hol")E.push(CT("الإجازات تُضاف من «عدّل الإجازات»، لأنها توقف الواجب","Holidays go in “Edit holidays”, because they stop homework"))
+else if(!kind)E.push(CT(`لم أعرف النوع «${esc(calNum(at(r,"kind")))}»`,`Unknown type “${esc(calNum(at(r,"kind")))}”`))
+if(!a)E.push(CT("راجع تاريخ «من»، ومعه السنة","Check the “From” date, with the year"))
+if(!b&&a)E.push(CT("راجع تاريخ «إلى»، ومعه السنة","Check the “To” date, with the year"))
+if(a&&b&&(b<a||b>ttAdd(a,60)))E.push(CT("«إلى» بعد «من»، والمدة حتى 60 يومًا","“To” follows “From”, up to 60 days"))
+if(a&&(a<ttAdd(ttToday(),-400)||a>ttAdd(ttToday(),500)))E.push(CT("التاريخ بعيد جدًّا، راجع السنة","The date is too far away; check the year"))
+if(!grades)E.push(CT("اكتب الصفوف مثل: 7، 8 أو اتركها فارغة للكل","Write grades like 7, 8 or leave empty for all"))
+if(!aud)E.push(CT("في «لمن» اكتب: المعلمون، أو الطلاب وأهلهم","In “For” write: Staff, or Students and families"))
+if(subj===-1){if(lay.length===1||D.admin)subj=lay[0]
+else E.push(CT("اكتب اسم التقويم، فأنت تدير أكثر من قسم","Write the calendar name; you lead more than one department"))}else if(subj==null)E.push(CT(`لم أعرف التقويم «${esc(calNum(at(r,"s")))}»`,`Unknown calendar “${esc(calNum(at(r,"s")))}”`))
+else if(!lay.includes(subj))E.push(CT(`لا تملك إضافة مواعيد إلى تقويم ${calS(subj)}`,`You cannot add dates to the ${calS(subj)} calendar`))
+return{n,title,kind,a,b,grades,subj,aud,note,E,W:[]}})}async function calReview(R,sch,D){const ok=R.filter(x=>!x.E.length)
+if(!ok.length)return null
+const key=x=>[x.subj||0,x.kind,x.starts||x.a,x.ends||x.b,x.title,[...x.grades||[]].sort((p,q)=>p-q).join()].join("|"),lo=ok.reduce((m,x)=>x.a<m?x.a:m,ok[0].a),hi=ok.reduce((m,x)=>x.b>m?x.b:m,ok[0].b),old=[],hol=[]
+for(let f=lo;f<=hi;f=ttAdd(f,401)){const{data,error}=await sb.rpc("cal_get",{p_school:sch,p_from:f,p_to:ttAdd(f,400)>hi?hi:ttAdd(f,400)})
+if(error)return error
+old.push(...data.items||[])
+hol.push(...data.holidays||[])}const seen=new Set(old.map(key))
+ok.forEach(x=>{const k=key(x)
+if(seen.has(k))x.dup=true
+seen.add(k)})
+const go=ok.filter(x=>!x.dup),GL=D.grades||[]
+go.forEach(x=>{const hx=hol.find(q=>q.starts<=x.b&&q.ends>=x.a)
+if(hx)x.W.push(CT(`في إجازة: ${esc(hx.title||"")}`,`In a holiday: ${esc(hx.title||"")}`))
+const no=x.grades.filter(g=>GL.length&&!GL.includes(g))
+if(no.length)x.W.push(CT(`لا فصول في المدرسة: ${calG(no)}`,`No classes in the school: ${calG(no)}`))})
+const ex=go.filter(x=>x.kind==="exam")
+if(!ex.length)return null
+const C=[],e0=ttWeekStart(ex.reduce((m,x)=>x.a<m?x.a:m,ex[0].a)),e1=ex.reduce((m,x)=>x.b>m?x.b:m,ex[0].b),P=[]
+for(let f=e0;f<=e1;f=ttAdd(f,56)){const t=ttAdd(f,55)
+if(ex.some(x=>ttWeekStart(x.a)<=t&&ttAdd(ttWeekStart(x.b),6)>=f))P.push(sb.rpc("cal_check",{p_school:sch,p_grades:[],p_from:f,p_to:t,p_skip:null}))}for(const{data,error}of await Promise.all(P)){if(error)return error
+C.push(...data||[])}const days=x=>{const o=[]
+for(let d=x.a;d<=x.b;d=ttAdd(d,1))if(ttParse(d).getUTCDay()%6)o.push(d)
+return o},gs=x=>x.grades.length?x.grades:GL,F=ex.map(x=>({x,t:gs(x).flatMap(g=>days(x).map(d=>({g,d,subj:x.subj,title:x.title})))}))
+ex.forEach(x=>{const G=new Set(gs(x)),w0=ttWeekStart(x.a),w1=ttAdd(ttWeekStart(x.b),6),L=[...C,...F.filter(q=>q.x!==x).flatMap(q=>q.t)].filter(t=>G.has(t.g)&&t.d>=w0&&t.d<=w1)
+x.W.push(...calBusy(L,x.a,x.b))})
+return null}function calUpload({sch,D,dlg,done}){const d=dlg(),g=k=>d.querySelector("#"+k),lay=[...D.admin?[0]:[],...D.subs||[]],load=async()=>{if(await loadXlsx())return true
+g("cuE").textContent=CT("تعذّر تحميل أداة Excel. تحقّق من الاتصال وحاول مرة أخرى.","Could not load the Excel tool. Check your connection and try again.")
+return false}
+let R=null,busy=false
+d.classList.add("wide")
+d.innerHTML=`<h2>${CT("ارفع المواعيد من Excel","Upload dates from Excel")}</h2><ol class="cal-st" id="cuS"><li>${CT("نزّل القالب واكتب موعدًا في كل سطر.","Download the template and write one date per row.")} <button type="button" class="btn btn-ghost btn-small" id="cuT">${CT("نزّل القالب","Download the template")}</button></li><li>${CT("ارفع الملف، وراجع ما قرأه حراء. لا يُحفظ شيء قبل موافقتك.","Upload the file and review what Hiraa read. Nothing is saved until you agree.")} <button type="button" class="btn btn-primary btn-small" id="cuP">${CT("اختر الملف","Choose the file")}</button><input type="file" id="cuF" accept=".xlsx,.xls,.csv" hidden></li></ol><p class="form-error" id="cuE" role="alert"></p><div id="cuR"></div><div class="dialog-actions"><button type="button" class="btn btn-primary" id="cuGo" hidden></button><button type="button" class="btn btn-ghost" id="cuP2" hidden>${CT("ملف آخر","Another file")}</button><button type="button" class="btn btn-ghost" id="cuX">${CT("إغلاق","Close")}</button></div>`
+g("cuX").onclick=()=>d.close()
+g("cuP").onclick=g("cuP2").onclick=()=>g("cuF").click()
+g("cuT").onclick=async()=>{if(!await load())return
+const en=LANG==="en",wb=XLSX.utils.book_new()
+wb.Workbook={Views:[{RTL:!en}]}
+const ws=XLSX.utils.aoa_to_sheet([CAL_HD()])
+ws["!cols"]=[34,16,14,14,14,20,20,34].map(wch=>({wch}))
+for(let r=1;r<=200;r++)ws[XLSX.utils.encode_cell({r,c:4})]={t:"s",v:"",z:"@"}
+ws["!ref"]="A1:H201"
+XLSX.utils.book_append_sheet(wb,ws,CT("المواعيد","Dates"))
+const H=CAL_HD(),x=[[CT("العمود","Column"),CT("ماذا تكتب","What to write"),CT("مثال","Example")],[H[0],CT("مطلوب، حتى 80 حرفًا","Required, up to 80 characters"),CT("مسابقة حفظ القرآن الكريم","Qur'an memorisation competition")],[H[1],Object.values(CAL_K).map(k=>CT(...k)).join(CT("، ",", ")),CT(...CAL_K.comp)],[H[2],CT("مطلوب: اليوم والشهر والسنة","Required: day, month and year"),"16/3/2027"],[H[3],CT("اتركه فارغًا إن كان يومًا واحدًا","Leave empty for a single day"),"18/3/2027"],[H[4],CT("فارغ = كل الصفوف","Empty = all grades"),CT("7، 8، 9","7, 8, 9")],[H[5],lay.map(k=>calS(k)).join(CT("، ",", ")),calS(lay[0])],[H[6],CT("المعلمون فقط، أو الطلاب وأهلهم. فارغ = المعلمون فقط","Staff only, or Students and families. Empty = staff only"),CT("الطلاب وأهلهم","Students and families")],[H[7],CT("اختياري","Optional"),CT("في قاعة المدرسة","In the school hall")]],w2=XLSX.utils.aoa_to_sheet(x)
+w2["!cols"]=[14,60,34].map(wch=>({wch}))
+XLSX.utils.book_append_sheet(wb,w2,CT("كيف أكتب","How to fill it"))
+XLSX.writeFile(wb,"Hiraa_Calendar_Template.xlsx")}
+g("cuF").onchange=async()=>{const f=g("cuF").files[0]
+if(!f||busy)return
+busy=true
+R=null
+g("cuE").textContent=""
+g("cuR").innerHTML=`<p class="muted">${CT("جارٍ القراءة…","Reading…")}</p>`
+g("cuGo").hidden=true
+const steps=on=>{g("cuS").hidden=!on
+g("cuP2").hidden=on},stop=m=>{steps(true)
+g("cuR").innerHTML=""
+g("cuE").textContent=m}
+try{if(!await load()){g("cuR").innerHTML=""
+return}const wb=XLSX.read(await f.arrayBuffer(),{type:"array"})
+let L=null
+for(const n of wb.SheetNames){const q=calRows(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:"",raw:true}),D)
+if(q){L=q
+if(q.length)break}}if(!L)return stop(CT("لم أجد عمودي «العنوان» و«من». نزّل القالب واكتب فيه.","I could not find the “Title” and “From” columns. Download the template and use it."))
+if(!L.length)return stop(CT("الملف بلا مواعيد.","The file has no dates."))
+if(L.length>200)return stop(CT(`في الملف ${L.length} موعدًا. ارفع 200 على الأكثر في المرة.`,`The file has ${L.length} dates. Upload up to 200 at a time.`))
+const e=await calReview(L,sch,D)
+if(e)return stop(CT("تعذّرت المراجعة. تحقّق من الاتصال وحاول مرة أخرى.","Could not review the file. Check your connection and try again."))
+R=L
+steps(false)
+show()}catch(e){stop(CT("تعذّرت قراءة الملف. تأكد أنه ملف Excel سليم.","Could not read the file. Make sure it is a valid Excel file."))}finally{busy=false
+g("cuF").value=""}}
+const pick=()=>R.filter(x=>!x.E.length&&!x.dup&&!x.off),N=n=>CT(n===1?"موعدًا واحدًا":n===2?"موعدين":`${n} ${arN(n,"مواعيد","موعدًا")}`,`${n} ${n===1?"date":"dates"}`),foot=()=>{const n=pick().length,b=g("cuGo")
+b.hidden=!n
+b.textContent=CT(`احفظ ${N(n)}`,`Save ${N(n)}`)}
+const show=()=>{const bad=R.filter(x=>x.E.length),dup=R.filter(x=>x.dup),good=R.filter(x=>!x.E.length&&!x.dup),S=[...bad,...good.filter(x=>x.W.length),...good.filter(x=>!x.W.length),...dup]
+g("cuR").innerHTML=`<p class="cal-sum">${[good.length?CT(`جاهز للحفظ: ${good.length}`,`Ready to save: ${good.length}`):"",bad.length?CT(`يحتاج تصحيحًا في الملف: ${bad.length}`,`Needs fixing in the file: ${bad.length}`):"",dup.length?CT(`مسجّل من قبل: ${dup.length}`,`Already saved: ${dup.length}`):""].filter(Boolean).join(" · ")}</p>${bad.length?`<p class="muted small">${CT("يمكنك حفظ الجاهز الآن، ثم تصحيح الباقي ورفع الملف نفسه: لا يتكرر المحفوظ.","You can save the ready ones now, then fix the rest and upload the same file: saved dates are not repeated.")}</p>`:""}\n        <ul class="cal-rv">${S.map(x=>`<li class="${x.E.length?"bad":x.dup?"dup":x.W.length?"wn":""}">${x.E.length||x.dup?"":`<input type="checkbox" checked data-ci="${x.n}" id="ci${x.n}">`}<label ${x.E.length||x.dup?"":`for="ci${x.n}"`}><b dir="auto">${esc(x.title||CT("بلا عنوان","No title"))}</b><span>${[x.a&&x.b?calR({starts:x.a,ends:x.b}):"",x.kind&&CAL_K[x.kind]?CT(...CAL_K[x.kind]):"",x.grades?calG(x.grades):"",x.subj!=null&&x.subj>=0?calS(x.subj):"",x.aud==="all"?CT("للطلاب وأهلهم","Students and families"):x.aud?CT("للمعلمين فقط","Staff only"):""].filter(Boolean).join(" · ")}</span>${x.E.length?`<em>${CT(`السطر ${x.n}: `,`Row ${x.n}: `)}${x.E.join(CT("، ","; "))}.</em>`:x.dup?`<em>${CT("مسجّل من قبل، فلن يتكرر.","Already saved; it will not be repeated.")}</em>`:x.W.length?`<em>${CT("انتبه: ","Note: ")}${x.W.map(w=>w.replace(/[.،]\s*$/,"")).join(CT("؛ ","; "))}.</em>`:""}</label></li>`).join("")}</ul>`
+g("cuR").querySelectorAll("[data-ci]").forEach(b=>b.onchange=()=>{R.find(x=>x.n===+b.dataset.ci).off=!b.checked
+foot()})
+foot()}
+g("cuGo").onclick=async()=>{const L=pick(),b=g("cuGo")
+if(busy||!L.length)return
+busy=true
+b.disabled=true
+g("cuE").textContent=""
+const{data,error}=await sb.rpc("cal_import",{p_school:sch,p_rows:L.map(x=>({subj:x.subj||null,kind:x.kind,starts:x.a,ends:x.b,title:x.title,note:x.note||null,grades:x.grades,aud:x.aud}))})
+busy=false
+b.disabled=false
+if(error){const m=(error.message||"").match(/row:(\d+):(\w+)/),r=m&&L[+m[1]-1]
+g("cuE").textContent=r?CT(`لم يُحفظ شيء. السطر ${r.n}: `,`Nothing was saved. Row ${r.n}: `)+calErr({message:m[2]}):CT("لم يُحفظ شيء. تحقّق من الاتصال وحاول مرة أخرى.","Nothing was saved. Check your connection and try again.")
+return}d.close()
+toast(CT(`حُفظ ${N(data.added)}`,`Saved ${N(data.added)}`))
+done(L.reduce((m,x)=>x.a<m?x.a:m,L[0].a).slice(0,7))}
+d.showModal()}async function pageCalFam(){loading()
+const F=await calFam(330),head=`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${isParent()?CT("أبنائي","My children"):CT("صفحتي","My page")}</a></div><h1>${CT("المواعيد القادمة","Coming up")}</h1></div></section>`
+if(!F)return h(`${head}<section class="section"><div class="wrap"><div class="empty"><strong>${CT("تعذّر فتح المواعيد","Could not open the dates")}</strong><button type="button" class="btn btn-ghost" onclick="location.reload()">${CT("أعد المحاولة","Try again")}</button></div></div></section>`)
+const by={}
+F.L.forEach(x=>{const m=(x.starts<F.t?F.t:x.starts).slice(0,7);(by[m]=by[m]||[]).push(x)})
+h(`${head}<section class="section cal-fm"><div class="wrap">${Object.keys(by).sort().map(m=>`<h2>${calF(m+"-01",{month:"long",year:"numeric"})}</h2><ul>${by[m].map(x=>{const w=calWho(x,F),nr=calNear(x,F.t)
+return`<li class="${x.kind==="hol"?"hol":CAL_S[x.subj||0][2]}"><time datetime="${x.starts}"><b>${Number(x.starts.slice(8))}</b><span>${calF(x.starts,{weekday:"long"})}</span></time><div><small>${esc(calKs(x))}${w?` · <bdi>${w}</bdi>`:""}</small><strong dir="auto">${esc(x.title)}</strong>${x.starts!==x.ends?`<span>${calR(x)}</span>`:""}${x.note?`<span dir="auto">${esc(x.note)}</span>`:""}</div>${nr?`<i>${nr}</i>`:""}</li>`}).join("")}</ul>`).join("")||`<div class="empty"><strong>${CT("لا مواعيد قادمة الآن","Nothing coming up yet")}</strong>${CT("حين تضيف المدرسة موعدًا يظهر هنا.","When the school adds a date, it appears here.")}</div>`}</div></section>`)}function sdParse(v,mdy){if(v==null||v==="")return null
 if(v instanceof Date)return isNaN(v)?null:{d:v.getDate(),m:v.getMonth()+1}
 if(typeof v==="number"){if(v<366||v>8e4||!window.XLSX)return null
 const c=XLSX.SSF.parse_date_code(Math.floor(v))
@@ -22586,9 +22737,22 @@ el.innerHTML=`<h2>${CT("مهارة الاستدلال بالقرآن الكري�
 return`<tr><td>${esc(it.lessons&&it.lessons.code||"")}</td><td>${esc(it.claim_ar||"")}</td><td>${esc(it.ref_ar||"")}</td><td>${esc(x.explain_ar)}</td></tr>`}).join("")}</tbody></table>`:""}\n        <p class="muted ev-note">${CT("المصدر: نشاط «استدلّ» في دروس حراء؛ يختار الطالب الدليل الذي تقوم عليه الفكرة ثم يكتب وجه الدلالة. النماذج بلا أسماء.","Source: the ‘Find the evidence’ activity in Hiraa lessons. Students pick the evidence an idea rests on, then explain how it proves it. Samples are anonymous.")}</p>`})()
 document.getElementById("evPrint").onclick=()=>{main.classList.add("print-area","ev-print")
 window.print()
-setTimeout(()=>main.classList.remove("print-area","ev-print"),500)}}function pageLegal(kind){setNav("")
+setTimeout(()=>main.classList.remove("print-area","ev-print"),500)}}var legalBody=b=>{let out="",li=[],tr=[]
+const flush=()=>{if(li.length)out+=`<ul>${li.join("")}</ul>`
+if(tr.length){const[hd,...rows]=tr
+out+=`<div class="table-wrap"><table class="legal-t"><thead><tr>${hd.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-h="${esc(hd[i])}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}li=[]
+tr=[]}
+b.split("\n").forEach(p=>{if(p.startsWith("• ")){if(tr.length)flush()
+const m=/^([^:.]{2,45}):\s(.+)$/.exec(p.slice(2))
+li.push(`<li>${m?`<b>${esc(m[1])}:</b> ${esc(m[2])}`:esc(p.slice(2))}</li>`)}else if(p.startsWith("| ")){if(li.length)flush()
+tr.push(p.slice(2).split(" | "))}else{flush()
+out+=`<p>${esc(p)}</p>`}})
+flush()
+return out}
+function pageLegal(kind){setNav("")
 const L=LEGAL[kind][LANG==="en"?"en":"ar"],other=kind==="privacy"?"terms":"privacy"
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a></div><h1>${L[0]}</h1>\n        <p class="muted">${CT("آخر تحديث","Last updated")}: ${LEGAL_VERSION} · <a href="#/${other}">${LEGAL[other][LANG==="en"?"en":"ar"][0]}</a></p></div></section>\n      <section class="section legal no-tr"><div class="wrap" style="max-width:820px">${L[1].map(([t,b],i)=>`<h2>${i+1}. ${esc(t)}</h2>${b.split("\n").map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")}\n        <p class="muted" style="margin-top:28px">${CT("لأي سؤال عن الخصوصية أو هذه الشروط:","Questions about privacy or these terms:")} <a href="#/contact">${CT("تواصل معنا","Contact us")}</a></p></div></section>`)}async function pageUnsub(){const h=navH()
+const day=new Date(LEGAL_VERSION.slice(0,10)+"T12:00:00").toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a></div><h1>${L[0]}</h1>\n        <p class="muted">${CT("آخر تحديث","Last updated")}: ${day} · <a href="#/${other}">${LEGAL[other][LANG==="en"?"en":"ar"][0]}</a></p></div></section>\n      <section class="section legal no-tr"><div class="wrap" style="max-width:820px">${L[2]?`<div class="legal-sum"><h2>${CT("باختصار","In short")}</h2><ul>${L[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${L[1].map(([t,b],i)=>`<h2>${i+1}. ${esc(t)}</h2>${legalBody(b)}`).join("")}\n        <p class="muted" style="margin-top:28px">${CT("لأي سؤال عن الخصوصية أو هذه الشروط:","Questions about privacy or these terms:")} <a href="#/contact">${CT("تواصل معنا","Contact us")}</a></p></div></section>`)}async function pageUnsub(){const h=navH()
 setNav("")
 if(!state.session){h(`<div class="wrap"><div class="form-card"><h1>${CT("إلغاء استقبال العروض","Unsubscribe")}</h1><p class="muted">${CT("سجّل الدخول أولًا، ثم ارجع إلى هذه الصفحة.","Sign in first, then come back to this page.")}</p><a class="btn btn-primary" href="#/login">${CT("تسجيل الدخول","Sign in")}</a></div></div>`)
 return}const{data}=await sb.from("marketing_contacts").select("unsubscribed_at").eq("user_id",state.session.user.id).maybeSingle()
@@ -22617,7 +22781,7 @@ const d=document.createElement("dialog")
 d.id="consentDlg"
 d.className="tour-dlg"
 document.body.appendChild(d)
-d.innerHTML=`<div class="tour-ic">🔒</div><h2>${CT("سياسة الخصوصية وشروط الاستخدام","Privacy Policy and Terms of Use")}</h2>\n      <p>${CT("نشرنا سياسة الخصوصية وشروط الاستخدام. فضلًا اطّلع عليهما ووافق للمتابعة.","We have published our Privacy Policy and Terms of Use. Please read them and agree to continue.")}</p>\n      <p><a href="#/privacy" target="_blank" rel="noopener noreferrer">${CT("سياسة الخصوصية","Privacy Policy")}</a> · <a href="#/terms" target="_blank" rel="noopener noreferrer">${CT("شروط الاستخدام","Terms of Use")}</a></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="cnOk">${CT("قرأتهما وأوافق","I have read and agree")}</button></div>`
+d.innerHTML=`<div class="tour-ic">🔒</div><h2>${CT("سياسة الخصوصية وشروط الاستخدام","Privacy Policy and Terms of Use")}</h2>\n      <p>${CT("حدّثنا سياسة الخصوصية وشروط الاستخدام. اطّلع عليهما ثم وافق للمتابعة.","We have updated our Privacy Policy and Terms of Use. Please read them, then agree to continue.")}</p>\n      <p><a href="#/privacy" target="_blank" rel="noopener noreferrer">${CT("سياسة الخصوصية","Privacy Policy")}</a> · <a href="#/terms" target="_blank" rel="noopener noreferrer">${CT("شروط الاستخدام","Terms of Use")}</a></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="cnOk">${CT("قرأتهما وأوافق","I have read and agree")}</button></div>`
 d.addEventListener("cancel",e=>e.preventDefault())
 d.querySelector("#cnOk").onclick=async()=>{const{error}=await sb.rpc("record_consent",{p_version:LEGAL_VERSION})
 if(error){toast(error.message)
