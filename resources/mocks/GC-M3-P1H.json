@@ -3,7 +3,7 @@
  "qual": "1AA0",
  "title": "Mock 3 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
  "minutes": 45,
- "note": "امتحان استماع تجريبي (3) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة).",
+ "note": "امتحان استماع تجريبي (3) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
  "sections": [
   {
    "title": "القسم أ (الأسئلة بالعربية)",
@@ -16,32 +16,24 @@
      "max": 5,
      "pts": [
       [
-       "المشي",
-       "الجري",
-       "السباحه"
+       "المشي"
       ],
       [
        "ثلاث",
-       "3",
-       "اربع"
+       "3"
       ],
       [
        "القلب",
-       "الصحه",
-       "الوزن",
-       "تقوي"
+       "التوتر"
       ],
       [
+       "السكريات",
        "السكر",
-       "الوجبات السريعه",
-       "الحلويات",
-       "السهر"
+       "الوجبات السريعه"
       ],
       [
-       "الماء",
        "النوم",
-       "الصبر",
-       "كل يوم"
+       "الماء"
       ]
      ],
      "model": "المشي؛ ثلاث مرات؛ لأنه يقوّي القلب؛ السكريات والوجبات السريعة؛ النوم الكافي وشرب الماء.",
@@ -70,45 +62,9 @@
     },
     {
      "n": 2,
-     "type": "short",
-     "q": "إعلان في المركز التجاري. أ) ما المناسبة؟ ب) متى تبدأ التخفيضات؟ ج) كم نسبة التخفيض؟ د) أين تُباع التذاكر؟ هـ) ماذا يحصل المشتري فوق المئتي درهم؟",
-     "max": 5,
-     "pts": [
-      [
-       "رمضان",
-       "العيد",
-       "الشتاء",
-       "المهرجان",
-       "الموسم",
-       "مهرجان"
-      ],
-      [
-       "الخميس",
-       "الجمعه",
-       "السبت",
-       "الاثنين"
-      ],
-      [
-       "خمسين",
-       "50",
-       "ثلاثين",
-       "30",
-       "خمسون"
-      ],
-      [
-       "المدخل",
-       "الاستقبال",
-       "الطابق",
-       "مكتب"
-      ],
-      [
-       "هديه",
-       "قسيمه",
-       "جائزه",
-       "سحب"
-      ]
-     ],
-     "model": "مهرجان التسوّق؛ يوم الخميس؛ خمسون في المئة؛ عند المدخل؛ هدية.",
+     "type": "mcq",
+     "gap": true,
+     "q": "إعلان في المركز التجاري. أكمل كل جملة بكلمة من الصندوق.",
      "audio": [
       {
        "s": "f",
@@ -130,6 +86,58 @@
        "s": "f",
        "t": "ومن يشتري بأكثر من مئتي درهم يحصل على هدية."
       }
+     ],
+     "items": [
+      {
+       "prompt": "مدّة التخفيضات ____.",
+       "options": [
+        "أسبوع",
+        "نصف",
+        "المدخل",
+        "هدية"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "قد تدفع ____ السعر الأصلي فقط.",
+       "options": [
+        "أسبوع",
+        "نصف",
+        "المدخل",
+        "هدية"
+       ],
+       "c": 1
+      },
+      {
+       "prompt": "تجد تذاكر السحب عند ____.",
+       "options": [
+        "أسبوع",
+        "نصف",
+        "المدخل",
+        "هدية"
+       ],
+       "c": 2
+      },
+      {
+       "prompt": "من يشترِ بثلاثمئة درهم يأخذ ____.",
+       "options": [
+        "أسبوع",
+        "نصف",
+        "المدخل",
+        "هدية"
+       ],
+       "c": 3
+      },
+      {
+       "prompt": "من يشترِ بمئة درهم لا يحصل على ____.",
+       "options": [
+        "أسبوع",
+        "نصف",
+        "المدخل",
+        "هدية"
+       ],
+       "c": 3
+      }
      ]
     }
    ]
@@ -148,35 +156,26 @@
        "big",
        "large",
        "modern",
-       "new"
+       "lab",
+       "labs",
+       "laboratories"
       ],
       [
-       "science",
-       "maths",
-       "math",
-       "art",
-       "english"
+       "science"
       ],
       [
-       "teacher",
        "experiment",
        "experiments",
-       "fun",
-       "interesting"
+       "teacher"
       ],
       [
-       "homework",
        "bus",
+       "journey",
        "far",
-       "long",
-       "uniform"
+       "long"
       ],
       [
-       "football",
-       "club",
-       "sport",
-       "play",
-       "study"
+       "football"
       ]
      ],
      "model": "(a) Big and modern (b) Science (c) The teacher does experiments / it is interesting (d) The long bus ride (e) Plays football at the club.",
@@ -276,41 +275,26 @@
      "pts": [
       [
        "ten",
-       "10",
-       "twelve",
-       "12"
+       "10"
       ],
       [
        "grandmother",
-       "grandma",
-       "mother"
+       "grandma"
+      ],
+      [
+       "fish",
+       "rice"
       ],
       [
        "rice",
        "fish",
-       "bread",
-       "salad",
-       "soup",
-       "cake",
-       "dessert"
-      ],
-      [
-       "rice",
-       "fish",
-       "bread",
-       "salad",
-       "soup",
-       "cake",
-       "dessert"
+       "dessert",
+       "desserts",
+       "sweets"
       ],
       [
        "long",
-       "hours",
-       "tired",
-       "hot",
-       "standing",
-       "stress",
-       "late"
+       "hours"
       ]
      ],
      "model": "(a) Ten (b) Her grandmother (c) Fish and rice / a dessert (d) The long working hours.",
@@ -383,30 +367,24 @@
     {
      "n": 7,
      "type": "short",
-     "q": "Report about a museum. (a) When did it open? (b) How many visitors a year? (c) What is special on Fridays?",
+     "q": "Report about a museum. (a) When did it open? (b) How many visitors a year? (c) What is special on Fridays? Give TWO details.",
      "max": 4,
      "pts": [
       [
-       "2018",
-       "two thousand eighteen",
        "2018"
       ],
       [
-       "hundred thousand",
        "100,000",
        "100000",
-       "thousand"
+       "100 000",
+       "hundred thousand"
       ],
       [
-       "free",
        "children",
-       "tour",
-       "workshop"
+       "kids"
       ],
       [
-       "friday",
-       "fridays",
-       "special"
+       "free"
       ]
      ],
      "model": "(a) 2018 (b) A hundred thousand (c) Free entry for children. (on Fridays)",
@@ -550,46 +528,27 @@
       [
        "clean",
        "cleaned",
-       "beach",
-       "collect",
-       "rubbish",
-       "plant"
+       "cleaning"
       ],
       [
        "fifty",
-       "50",
-       "forty",
-       "40",
-       "sixty",
-       "60"
+       "50"
       ],
       [
-       "beach",
-       "park",
-       "school",
-       "village",
-       "desert"
+       "beach"
       ],
       [
-       "happy",
        "proud",
-       "tired",
-       "pleased"
+       "tired"
       ],
       [
-       "thank",
        "thanked",
-       "proud",
-       "well done",
-       "praise"
+       "thank",
+       "proud of"
       ],
       [
-       "again",
        "plant",
-       "trees",
-       "visit",
-       "hospital",
-       "next"
+       "trees"
       ]
      ],
      "model": "(a) Cleaned the beach (b) Fifty (c) The beach (d) Proud and tired (e) She thanked them / was proud (f) Plant trees.",
@@ -628,48 +587,31 @@
      "pts": [
       [
        "against",
+       "negative",
        "too much",
-       "does not like",
-       "negative"
+       "dislikes"
       ],
       [
        "tired",
-       "stress",
+       "tiring"
+      ],
+      [
        "no time",
-       "family",
+       "time",
        "hobbies"
       ],
       [
-       "tired",
-       "stress",
-       "no time",
-       "family",
-       "hobbies"
+       "practise",
+       "practice"
       ],
       [
-       "for",
-       "useful",
-       "good",
-       "agrees"
-      ],
-      [
-       "practice",
-       "revise",
        "responsibility",
-       "learn"
-      ],
-      [
-       "practice",
-       "revise",
-       "responsibility",
-       "learn"
+       "responsible"
       ],
       [
        "less",
-       "shorter",
-       "weekend",
-       "limit",
-       "compromise"
+       "reduce",
+       "fewer"
       ]
      ],
      "model": "(a) Against it: tired and no time for hobbies (b) For it: practice and responsibility (c) Less homework at weekends.",

@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="a616f04b3daa"
+window.__moreBuild="290f2ea9c6a9"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -3366,7 +3366,10 @@ if(!v){try{v=localStorage.getItem("hubSubj")}catch(e){}}if(!OK.includes(v))v="is
 if(BASE.includes(v)){try{localStorage.setItem("hubSubj",v)}catch(e){}}return v}function hubTabs(route,cur,extra){return`<div class="hub-tabs" role="tablist">${(String(route).startsWith("bench")?HUB_SUBJ.concat(HUB_BENCH):HUB_SUBJ).map(([k,ic,ar,en])=>`<a role="tab" class="hub-tab ${k===cur?"on":""}" aria-selected="${k===cur}" href="#/${route}?subject=${k}${extra||""}">${LANG==="en"?en:ar}</a>`).join("")}</div>`}function hubSoon(ar,en){return`<div class="empty"><strong>${LANG==="en"?"Coming soon":"قريبًا"}</strong>${LANG==="en"?en:ar}</div>`}var clsBySubj=(q,sid)=>sid===6?q.in("subject_id",[1,2,3]):q.eq("subject_id",sid)
 var mkWords=s=>{const t=mkN(s)
 return t?t.split(" ").length:0}
-var mkHas=(t,alts)=>alts.some(a=>t.includes(mkN(a)))
+var mkHas=(t,alts)=>alts.some(a=>{const k=mkN(a)
+if(!/^[a-z0-9]/.test(k))return t.includes(k)
+for(let i=t.indexOf(k);i>=0;i=t.indexOf(k,i+1))if(!/[a-z0-9]/.test(t[i-1]||"")&&!(/\d$/.test(k)&&/\d/.test(t[i+k.length]||"")))return true
+return false})
 var mkCount=(t,list)=>list.filter(x=>t.includes(mkN(x))).length
 var mkGrams=(s,n)=>{const w=mkN(s).split(" ").filter(Boolean)
 const g=new Set
@@ -3417,7 +3420,7 @@ if(got<q.max)fb.push("تأكّد من تغطية كل النقاط الرئيس�
 return{got,max:q.max,fb,info:`كلمات: ${W}`}}if(["extract","fill","mcq","transform"].includes(q.type)){const AA=A||{}
 let got=0
 const per=q.items.map((it,i)=>{let ok
-if(q.type==="mcq")ok=Number(AA[i])===it.c
+if(q.type==="mcq")ok=AA[i]!==""&&AA[i]!=null&&Number(AA[i])===it.c
 else{const v=mkN(AA[i])
 ok=!!v&&it.accept.some(a=>q.type==="transform"?v===mkN(a):v===mkN(a)||v.split(" ").includes(mkN(a)))}if(ok)got++
 return ok})
@@ -3598,8 +3601,10 @@ return`<details class="form-card" open style="background:#EFF6FC;margin:10px 0">
 const inp=q=>{const a=ans[q.n]
 if(["short","explain"].includes(q.type))return`<textarea dir="auto" data-n="${q.n}" rows="${q.type==="short"?2:5}" style="width:100%">${esc(a||"")}</textarea>`
 if(["analysis","compare","summary","essay"].includes(q.type))return`<textarea dir="auto" data-n="${q.n}" rows="${q.type==="summary"?8:14}" style="width:100%">${esc(a||"")}</textarea><small class="muted" data-wc="${q.n}"></small>`
-const A=a||{}
-if(q.type==="trans")return q.items.map((it,i)=>`<div style="margin:8px 0"><label ${q.dir==="en"?"":""}>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.src)}</label><input data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%" dir="${q.dir==="en"?"ltr":"rtl"}"></div>`).join("")
+const A=a&&typeof a==="object"?a:{}
+if(q.gap){const W=q.items[0].options
+return`<div class="gap-box"><b>كلمات الصندوق</b>${W.map(w=>`<span>${esc(w)}</span>`).join("")}<small>قد تحتاج إلى الكلمة أكثر من مرة.</small></div>${q.items.map((it,i)=>{const[x,y]=it.prompt.split("____")
+return`<div class="gap-row"><b>${["أ","ب","ج","د","هـ"][i]})</b> ${esc(x)}<select data-n="${q.n}" data-i="${i}" aria-label="الفراغ ${i+1}"><option value="">اختر…</option>${W.map((w,j)=>`<option value="${j}" ${String(A[i])===String(j)?"selected":""}>${esc(w)}</option>`).join("")}</select>${esc(y)}</div>`}).join("")}`}if(q.type==="trans")return q.items.map((it,i)=>`<div style="margin:8px 0"><label ${q.dir==="en"?"":""}>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.src)}</label><input data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%" dir="${q.dir==="en"?"ltr":"rtl"}"></div>`).join("")
 return q.items.map((it,i)=>q.type==="mcq"?`<div class="form-card" style="margin:8px 0"><b>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.prompt)}</b>${mkOrder(P.id+q.n+"_"+i,it.options.length).map(j=>`<label style="display:block;margin:4px 0"><input type="radio" name="m${q.n}_${i}" data-n="${q.n}" data-i="${i}" value="${j}" ${String(A[i])===String(j)?"checked":""}> ${esc(it.options[j])}</label>`).join("")}</div>`:`<div style="margin:8px 0"><label>${q.type==="extract"?esc(it.label):esc(it.prompt)+(it.base?` <b>(${esc(it.base)})</b>`:"")+(it.tool?` <b>(${esc(it.tool)})</b>`:"")}</label><input dir="auto" data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%"></div>`).join("")}
 const qHtml=q=>`<article class="form-card" style="margin:14px 0" data-q="${q.n}"><h3 style="margin-top:0">سؤال رقم ${esc(q.num||q.n)} <small class="muted">(${q.max||(q.items?q.type==="trans"?q.items.reduce((x,it)=>x+it.pts.length,0):q.items.length:0)} ${q.type==="essay"?"درجة":"درجات"})</small></h3><p style="font-size:1.08rem">${esc(q.q)}</p>${q.audio?`<div class="form-card" style="max-width:none;margin:8px 0;background:#EEF6FF;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-small" data-play="${q.n}">▶ استمع</button><span class="muted" data-plays="${q.n}">الاستماع مرتان كحدّ أقصى</span>${isStaff()?`<details style="flex-basis:100%"><summary class="muted" style="cursor:pointer">📜 نص التسجيل (للمعلم)</summary>${q.audio.map(l=>`<div>${l.s==="f"?"👩":"👨"} ${esc(l.t)}</div>`).join("")}</details>`:""}</div>`:""}${q.bullets?`<ul>${q.bullets.map(b=>`<li>${esc(b.t)}</li>`).join("")}</ul>`:""}${inp(q)}${["analysis","compare","summary","essay","explain"].includes(q.type)?tutBtn({subject:"ar",item:`${P.id}:${q.n}`}):""}</article>`
 const render=()=>{h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="${(()=>{try{return localStorage.getItem("hiraa.mockBack")||"#/arq/"+(P.qual==="9AA0"?"alevel":P.qual==="4AA1"?"igcse":"gcse")}catch(e){return"#/grades?subject=arabic"}})()}">${P.qual==="4AA1"?"International GCSE":P.qual==="9AA0"?"A Level":"GCSE"} · الامتحانات التجريبية</a></div><h1>${esc(P.title)}</h1><p class="muted">${esc(P.note)}</p><div class="pill" id="amT">${EXAMM?`⏱ متبقٍّ ${P.minutes}:00`:`⏱ 0:00 / ${P.minutes} دقيقة`}</div>${EXAMM?`<p class="muted small" style="margin:6px 0 0">بظروف الامتحان: تُسلَّم الورقة تلقائيًّا عند انتهاء الوقت.</p>`:""}</div></section>\n        <section class="section" style="padding-top:12px"><div class="wrap" style="max-width:900px;margin-inline:auto">\n        ${P.sections.map((s,k)=>`<h2 style="margin-top:26px">${esc(s.title)}</h2>${s.intro?`<p class="muted">${esc(s.intro)}</p>`:""}${s.passage?`<div class="form-card" style="background:#EFF6FC;font-size:1.15rem;line-height:2.1">${esc(s.passage)}</div>`:""}\n          ${(()=>{const tx=[...new Set(s.qs.map(q=>q.text).filter(Boolean))]
@@ -3618,9 +3623,9 @@ up()
 t.oninput=()=>{ans[n]=t.value
 up()
 save()}})
-document.querySelectorAll("input[data-n]").forEach(el=>{const n=+el.dataset.n,i=+el.dataset.i
-const h2=()=>{ans[n]=ans[n]||{}
-ans[n][i]=el.type==="radio"?+el.value:el.value
+document.querySelectorAll("input[data-n], select[data-n]").forEach(el=>{const n=+el.dataset.n,i=+el.dataset.i
+const h2=()=>{if(!ans[n]||typeof ans[n]!=="object")ans[n]={}
+ans[n][i]=el.type==="radio"||el.tagName==="SELECT"&&el.value!==""?+el.value:el.value
 save()}
 el.oninput=h2
 el.onchange=h2})

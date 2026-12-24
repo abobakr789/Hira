@@ -3,7 +3,7 @@
  "qual": "1AA0",
  "title": "Mock 2 — Paper 1: Listening and understanding in Arabic (Higher) · 50 marks",
  "minutes": 45,
- "note": "امتحان استماع تجريبي (2) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). يُقرأ كل مقطع بصوت آلي. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة).",
+ "note": "امتحان استماع تجريبي (2) من تأليف حراء بشكل الورقة 1 في GCSE العربية (المستوى الأعلى). يُقرأ كل مقطع بصوت آلي. القسم أ: أسئلة بالعربية (10 درجات)، والقسم ب: أسئلة بالإنجليزية (40 درجة). سؤال الفراغات بصيغة امتحانات يونيو 2027: أربع كلمات لخمسة فراغات.",
  "sections": [
   {
    "title": "القسم أ (الأسئلة بالعربية)",
@@ -16,29 +16,34 @@
      "max": 5,
      "pts": [
       [
-       "السباحه"
+       "السباحه",
+       "سباحه"
       ],
       [
-       "الفجر",
-       "الصباح",
-       "السادسه"
+       "السادسه",
+       "6",
+       "قبل المدرسه",
+       "صباحا",
+       "الصباح"
       ],
       [
        "تقوي",
-       "تنشط",
-       "الصحه",
-       "ممتعه"
+       "تقويه",
+       "نشيط",
+       "النشاط"
       ],
       [
        "بطوله",
-       "مسابقه",
-       "يشارك"
+       "مسابقه"
       ],
       [
        "الصبر",
        "التدريب",
+       "تدربوا",
        "كل يوم",
-       "لا تستسلم"
+       "لا تستسلم",
+       "لا تستسلموا",
+       "يصبروا"
       ]
      ],
      "model": "السباحة؛ في الصباح الباكر؛ لأنها تقوّي الجسم؛ يشارك في بطولة؛ الصبر والتدريب كل يوم.",
@@ -67,35 +72,9 @@
     },
     {
      "n": 2,
-     "type": "short",
-     "q": "إعلان في المدرسة. أ) ما المناسبة؟ ب) أين تقام؟ ج) ماذا سيقدّم الطلاب؟ د) كم سعر التذكرة؟ هـ) أين تُشترى التذاكر؟",
-     "max": 5,
-     "pts": [
-      [
-       "اليوم الوطني",
-       "يوم وطني"
-      ],
-      [
-       "الساحه",
-       "ساحه المدرسه"
-      ],
-      [
-       "اناشيد",
-       "مسرحيه",
-       "عروض",
-       "اغاني"
-      ],
-      [
-       "عشره",
-       "10"
-      ],
-      [
-       "المكتبه",
-       "الاستقبال",
-       "المقصف"
-      ]
-     ],
-     "model": "اليوم الوطني؛ في ساحة المدرسة؛ أناشيد ومسرحية؛ عشرة دراهم؛ من المكتبة.",
+     "type": "mcq",
+     "gap": true,
+     "q": "إعلان في المدرسة. أكمل كل جملة بكلمة من الصندوق.",
      "audio": [
       {
        "s": "f",
@@ -117,6 +96,58 @@
        "s": "f",
        "t": "وتُشترى التذاكر من المكتبة."
       }
+     ],
+     "items": [
+      {
+       "prompt": "المناسبة ____.",
+       "options": [
+        "وطنية",
+        "الساحة",
+        "المكتبة",
+        "مسرحية"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "مكان الحفل هو ____.",
+       "options": [
+        "وطنية",
+        "الساحة",
+        "المكتبة",
+        "مسرحية"
+       ],
+       "c": 1
+      },
+      {
+       "prompt": "سيغنّي الطلاب أناشيد ____.",
+       "options": [
+        "وطنية",
+        "الساحة",
+        "المكتبة",
+        "مسرحية"
+       ],
+       "c": 0
+      },
+      {
+       "prompt": "سيشاهد الجمهور أيضًا ____ قصيرة.",
+       "options": [
+        "وطنية",
+        "الساحة",
+        "المكتبة",
+        "مسرحية"
+       ],
+       "c": 3
+      },
+      {
+       "prompt": "المكان الذي نشتري منه التذاكر هو ____.",
+       "options": [
+        "وطنية",
+        "الساحة",
+        "المكتبة",
+        "مسرحية"
+       ],
+       "c": 2
+      }
      ]
     }
    ]
@@ -136,12 +167,10 @@
       ],
       [
        "father",
-       "work",
-       "job"
+       "dad"
       ],
       [
        "garden",
-       "big",
        "bedroom",
        "room"
       ],
@@ -152,8 +181,7 @@
       ],
       [
        "visit",
-       "see",
-       "old"
+       "see"
       ]
      ],
      "model": "(a) Dubai (b) Her father's new job (c) The garden / her own room (d) Her old friends (e) Visit her old friends.",
@@ -253,36 +281,29 @@
      "pts": [
       [
        "nine",
-       "9",
-       "eight",
-       "8"
+       "9"
       ],
       [
        "phone",
-       "phones",
-       "screen",
-       "screens"
+       "phones"
       ],
       [
-       "coffee",
        "caffeine",
-       "drinks",
-       "homework",
-       "late"
+       "coffee"
       ],
       [
-       "early",
-       "routine",
        "same time",
+       "fixed time",
+       "regular time",
+       "routine",
        "turn off",
-       "no phone"
+       "switch off",
+       "screens"
       ],
       [
        "tired",
        "concentrate",
-       "mood",
-       "health",
-       "poor"
+       "focus"
       ]
      ],
      "model": "(a) Nine hours (b) Phones and caffeine drinks (c) Go to bed at the same time and switch off screens (d) You feel tired and cannot concentrate.",
@@ -367,32 +388,28 @@
     {
      "n": 7,
      "type": "short",
-     "q": "Report about a library. (a) When was the library built? (b) How many books does it have? (c) What can children do there on Saturdays?",
+     "q": "Report about a library. (a) When was the library built? (b) How many books does it have? (c) Give TWO things children can do there on Saturdays.",
      "max": 4,
      "pts": [
       [
-       "2015",
-       "two thousand fifteen",
        "2015"
       ],
       [
-       "50",
-       "fifty",
        "50,000",
-       "fifty thousand",
-       "000"
+       "50000",
+       "50 000",
+       "fifty thousand"
       ],
       [
        "story",
-       "stories",
-       "read",
-       "draw",
-       "workshop"
+       "stories"
       ],
       [
-       "saturday",
-       "saturdays",
-       "weekend"
+       "draw",
+       "drawing",
+       "art",
+       "workshop",
+       "workshops"
       ]
      ],
      "model": "(a) In 2015 (b) Fifty thousand (c) Listen to stories / take part in workshops. (on Saturdays)",
@@ -544,8 +561,7 @@
       [
        "mountain",
        "mountains",
-       "north",
-       "jabal"
+       "north"
       ],
       [
        "thirty",
@@ -553,29 +569,21 @@
       ],
       [
        "walk",
-       "walking",
-       "foot",
-       "bus"
+       "on foot",
+       "walking"
       ],
       [
-       "clever",
-       "hard-working",
-       "hardworking",
        "win",
        "competition",
-       "prize",
-       "study"
+       "competitions"
       ],
       [
-       "internet",
-       "computers",
-       "computer"
+       "internet"
       ],
       [
        "library",
-       "books",
-       "laptops",
-       "computers"
+       "computers",
+       "computer"
       ]
      ],
      "model": "(a) In the mountains (b) Thirty (c) They walk (d) Students win competitions / work hard (e) No internet (f) A library / computers.",
@@ -611,46 +619,30 @@
       [
        "agrees",
        "in favour",
-       "good",
-       "likes"
+       "likes",
+       "positive",
+       "good"
       ],
       [
        "equal",
-       "same",
-       "no difference",
-       "rich",
-       "poor"
+       "same"
       ],
       [
-       "quick",
-       "easy",
-       "morning",
-       "saves time"
+       "time",
+       "quick"
       ],
       [
-       "against",
-       "does not like",
-       "dislike",
-       "bad"
-      ],
-      [
-       "freedom",
        "choose",
-       "own clothes",
+       "express",
        "personality",
-       "express"
+       "own clothes"
       ],
       [
-       "comfortable",
-       "uncomfortable",
        "hot"
       ],
       [
        "vote",
-       "next week",
-       "discuss",
-       "parents",
-       "meeting"
+       "voting"
       ]
      ],
      "model": "(a) She likes it: everyone is equal and it saves time in the morning. (b) He is against it: students want to choose their own clothes and it is hot. (c) They will vote next week.",
