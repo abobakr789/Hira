@@ -16125,9 +16125,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=0f568f811757";
+    var s=document.createElement("script");s.src="app-more.js?v=c929f1b11884";
     s.onload=function(){
-      if(window.__moreBuild==="0f568f811757")return ok();
+      if(window.__moreBuild==="c929f1b11884")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18138,6 +18138,14 @@ if(!box||!box._go)return
 if(["ArrowLeft","PageDown"," "].includes(e.key)){e.preventDefault()
 box._go(1)}if(["ArrowRight","PageUp"].includes(e.key)){e.preventDefault()
 box._go(-1)}})
+document.addEventListener("load",e=>{const f=e.target
+if(!f||!f.matches||!f.matches("iframe.htmlv"))return
+try{const d=f.contentDocument
+if(!d||!d.querySelector(".page > .fit")||d.getElementById("hv-fit"))return
+const s=d.createElement("style")
+s.id="hv-fit"
+s.textContent="@media screen{.pb{display:none!important}}@media screen and (max-width:740px){html,body{overflow-x:hidden}.page{width:auto!important;height:auto!important;overflow:visible!important;margin:0 0 12px!important;padding:0 8px!important}.fit{zoom:1!important;transform:none!important;width:auto!important;padding-bottom:0!important}.hd{flex-wrap:wrap;gap:6px}.hd img{width:104px!important;height:42px!important}.strip{flex-wrap:wrap}.strip div{flex:1 1 40%!important}.nm{flex-wrap:wrap;gap:4px 14px}.self{position:static!important;flex-wrap:wrap;gap:4px 12px;padding:8px 0}table{max-width:100%}}"
+d.head.appendChild(s)}catch(er){}},true)
 document.addEventListener("click",e=>{const b=e.target.closest("[data-htmlv]")
 if(!b)return
 const f=b.closest(".htmlv-card")&&b.closest(".htmlv-card").querySelector("iframe.htmlv")
@@ -18181,7 +18189,7 @@ if(/^IE-Y([5-9]|1[0-2])-/.test(lc||"")){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=2",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261224",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261225",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()){const g=d.createElement("script")

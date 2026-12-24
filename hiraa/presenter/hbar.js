@@ -17,6 +17,7 @@ var DECK=location.pathname
 var nStu=function(n){return EN?n+" student"+(n===1?"":"s"):n===1?"طالب واحد":n===2?"طالبَين":n+(n>=3&&n<=10?" طلاب":" طالبًا")}
 var SL=[].slice.call(stage.querySelectorAll(":scope > .sl"))
 var N=SL.length
+var NV=W.__single50>0&&W.__single50<N?W.__single50:N
 var HX=W.__hiraa,LIVE=!!(HX&&HX.sb&&HX.staff&&HX.uid);(function(){if(!LIVE)return
 var RE=/^hb-(growth$|val$|lost-|mis-|notes-|goal-|lvl-|qlv-|sv-q-|fb-|act-jig-|teams-|groups-)/,TSK="hb-sync-ts",Q={},tm=0,ready=false
 var raw=function(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -100,7 +101,7 @@ r1.innerHTML='<div class="hb-brand"><div class="hb-logo">'+LOGO+'</div><div styl
 var r2=D.createElement("div")
 r2.className="hb-r hb-r2"
 r2.dir=RTL?"rtl":"ltr"
-r2.innerHTML='<div class="hb-g">'+B("hbSide","panel",T("الشرائح","Slides"))+B("hbFind","search",T("بحث في الشرائح","Search slides"))+"</div>"+'<span class="hb-sep"></span>'+'<div class="hb-g">'+B("hbFirst","first",T("الشريحة الأولى (Home)","First slide (Home)"),"","",RTL)+B("hbPrev","prev",T("السابق","Previous"),"","",RTL)+'<span class="hb-pg"><input id="hbNum" inputmode="numeric" aria-label="'+T("رقم الشريحة","Slide number")+'"><span>'+T("من","of")+' <span id="hbTot" style="font-weight:700">'+N+"</span></span></span>"+B("hbNext","next",T("التالي","Next"),"","",RTL)+B("hbLast","last",T("الشريحة الأخيرة (End)","Last slide (End)"),"","",RTL)+"</div>"+'<span class="hb-sp"></span>'+'<div class="hb-g">'+B("hbZo","zout",T("تصغير","Zoom out"))+B("hbZi","zin",T("تكبير (Ctrl + عجلة الفأرة)","Zoom in (Ctrl + wheel)"))+'<select class="hb-sel" id="hbZ" aria-label="'+T("التكبير","Zoom")+'"><option value="1">'+T("ملاءمة الشاشة","Fit to screen")+'</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></div>'+'<span class="hb-sp"></span>'+'<div class="hb-g">'+B("hbTpan","pan",T("تحريك الشريحة المكبَّرة","Pan (when zoomed)"))+B("hbTlaser","laser",T("مؤشر الليزر (L)","Laser pointer (L)"))+B("hbTpen","pen",T("قلم (P)","Pen (P)"))+B("hbThl","hl",T("قلم تظليل (H)","Highlighter (H)"))+B("hbTtext","text",T("كتابة نص","Text"))+B("hbTeraser","eraser",T("ممحاة","Eraser"))+'<button type="button" class="hb-b" id="hbCol" data-tip="'+T("اللون والسُّمك","Colour & size")+'" aria-label="'+T("اللون والسُّمك","Colour & size")+'"><span class="hb-sw" id="hbSw"></span></button>'+B("hbUndo","undo",T("تراجع (Ctrl+Z)","Undo (Ctrl+Z)"))+B("hbClr","trash",T("مسح كتابة الشريحة","Clear this slide's ink"))+B("hbSave","pdf",T("حفظ الشرح: كتابتك على الشرائح PDF","Save your annotated slides as PDF"))+"</div>"+'<span class="hb-sep"></span>'+'<div class="hb-g">'+B("hbSup","sup",T("دعم القراءة: اقرأ لي، والتشكيل، ومسطرة القراءة","Reading support: read aloud, vowel marks, reading ruler"))+B("hbSpot","spot",T("الكشّاف: يُظلم كل شيء إلا ما تشير إليه (S)","Spotlight (S)"))+B("hbCurt","curtain",T("الستارة: اكشف الشريحة تدريجيًّا","Curtain reveal"))+B("hbBoard","board",T("سبورة بيضاء (W)","Whiteboard (W)"))+B("hbPaper","paper",T("ورق السبورة: أربعة خطوط وسطور ومربعات","Board paper: four lines, ruled, grid"))+B("hbBlack","moon",T("شاشة سوداء (B)","Black screen (B)"))+B("hbDockT","dock",T("شريط السبورة السفلي: للسبورة الذكية واللمس","Bottom board bar: for smart boards and touch"))+B("hbKeys","keys",T("اختصارات لوحة المفاتيح","Keyboard shortcuts"))+"</div>"+'<div class="hb-pbar"><div class="hb-prog" id="hbProg"></div></div>'
+r2.innerHTML='<div class="hb-g">'+B("hbSide","panel",T("الشرائح","Slides"))+B("hbFind","search",T("بحث في الشرائح","Search slides"))+"</div>"+'<span class="hb-sep"></span>'+'<div class="hb-g">'+B("hbFirst","first",T("الشريحة الأولى (Home)","First slide (Home)"),"","",RTL)+B("hbPrev","prev",T("السابق","Previous"),"","",RTL)+'<span class="hb-pg"><input id="hbNum" inputmode="numeric" aria-label="'+T("رقم الشريحة","Slide number")+'"><span>'+T("من","of")+' <span id="'+(NV<N?"hbTotN":"hbTot")+'" style="font-weight:700">'+NV+"</span></span></span>"+B("hbNext","next",T("التالي","Next"),"","",RTL)+B("hbLast","last",T("الشريحة الأخيرة (End)","Last slide (End)"),"","",RTL)+"</div>"+'<span class="hb-sp"></span>'+'<div class="hb-g">'+B("hbZo","zout",T("تصغير","Zoom out"))+B("hbZi","zin",T("تكبير (Ctrl + عجلة الفأرة)","Zoom in (Ctrl + wheel)"))+'<select class="hb-sel" id="hbZ" aria-label="'+T("التكبير","Zoom")+'"><option value="1">'+T("ملاءمة الشاشة","Fit to screen")+'</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></div>'+'<span class="hb-sp"></span>'+'<div class="hb-g">'+B("hbTpan","pan",T("تحريك الشريحة المكبَّرة","Pan (when zoomed)"))+B("hbTlaser","laser",T("مؤشر الليزر (L)","Laser pointer (L)"))+B("hbTpen","pen",T("قلم (P)","Pen (P)"))+B("hbThl","hl",T("قلم تظليل (H)","Highlighter (H)"))+B("hbTtext","text",T("كتابة نص","Text"))+B("hbTeraser","eraser",T("ممحاة","Eraser"))+'<button type="button" class="hb-b" id="hbCol" data-tip="'+T("اللون والسُّمك","Colour & size")+'" aria-label="'+T("اللون والسُّمك","Colour & size")+'"><span class="hb-sw" id="hbSw"></span></button>'+B("hbUndo","undo",T("تراجع (Ctrl+Z)","Undo (Ctrl+Z)"))+B("hbClr","trash",T("مسح كتابة الشريحة","Clear this slide's ink"))+B("hbSave","pdf",T("حفظ الشرح: كتابتك على الشرائح PDF","Save your annotated slides as PDF"))+"</div>"+'<span class="hb-sep"></span>'+'<div class="hb-g">'+B("hbSup","sup",T("دعم القراءة: اقرأ لي، والتشكيل، ومسطرة القراءة","Reading support: read aloud, vowel marks, reading ruler"))+B("hbSpot","spot",T("الكشّاف: يُظلم كل شيء إلا ما تشير إليه (S)","Spotlight (S)"))+B("hbCurt","curtain",T("الستارة: اكشف الشريحة تدريجيًّا","Curtain reveal"))+B("hbBoard","board",T("سبورة بيضاء (W)","Whiteboard (W)"))+B("hbPaper","paper",T("ورق السبورة: أربعة خطوط وسطور ومربعات","Board paper: four lines, ruled, grid"))+B("hbBlack","moon",T("شاشة سوداء (B)","Black screen (B)"))+B("hbDockT","dock",T("شريط السبورة السفلي: للسبورة الذكية واللمس","Bottom board bar: for smart boards and touch"))+B("hbKeys","keys",T("اختصارات لوحة المفاتيح","Keyboard shortcuts"))+"</div>"+'<div class="hb-pbar"><div class="hb-prog" id="hbProg"></div></div>'
 tb.classList.add("hb")
 tb.appendChild(r1)
 tb.appendChild(r2)
@@ -179,7 +180,7 @@ var readCur=function(){var m=($("pg")?$("pg").textContent:"").match(/(\d+)\s*\/\
 if(m)return+m[1]-1
 var k=SL.findIndex(function(s){return s.classList.contains("on")})
 return k<0?0:k}
-var go=function(k,end){k=Math.max(0,Math.min(N-1,k))
+var go=function(k,end){k=Math.max(0,Math.min(NV-1,k))
 if(typeof W.show==="function")W.show(k,end)
 else ev("show("+k+(end?",true":"")+")")}
 var slideFx=[]
@@ -188,9 +189,9 @@ var changed=k!==cur
 cur=k
 var num=$("hbNum")
 if(D.activeElement!==num)num.value=k+1
-$("hbProg").style.width=(N>1?k/(N-1)*100:100)+"%"
+$("hbProg").style.width=(NV>1?Math.min(100,k/(NV-1)*100):100)+"%"
 $("hbFirst").disabled=$("hbPrev").disabled=k===0
-$("hbLast").disabled=k===N-1
+$("hbLast").disabled=k>=NV-1
 drawer.querySelectorAll(".hb-th").forEach(function(t,i){t.classList.toggle("cur",i===k)})
 if(changed){var c=drawer.querySelector(".hb-th.cur")
 if(c&&drawer.classList.contains("open"))c.scrollIntoView({block:"nearest",behavior:"smooth"})
@@ -262,7 +263,7 @@ fxOld.dispatchEvent(new Event("change",{bubbles:true}))
 fxOld.dispatchEvent(new Event("input",{bubbles:true}))
 say(T("تغيّر الانتقال بين الشرائح","Transition changed"))})
 stop($("hbFx"))}on("hbFirst",function(){go(0)})
-on("hbLast",function(){go(N-1,true)})
+on("hbLast",function(){go(NV-1,true)})
 on("hbPrev",function(){var b=$("nP")
 if(b)b.click()
 else go(cur-1)})
@@ -272,7 +273,7 @@ else go(cur+1)})
 var num=$("hbNum")
 stop(num)
 num.addEventListener("keydown",function(e){if(e.key==="Enter"){var v=parseInt(String(num.value).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}),10)
-if(v>=1&&v<=N)go(v-1)
+if(v>=1&&v<=NV)go(v-1)
 num.blur()}if(e.key==="Escape")num.blur()})
 num.addEventListener("focus",function(){num.select()})
 num.addEventListener("blur",function(){num.value=cur+1})
@@ -289,7 +290,7 @@ var built=false
 function buildThumbs(){if(built)return
 built=true
 var frag=D.createDocumentFragment()
-SL.forEach(function(s,i){var b=D.createElement("button")
+SL.slice(0,NV).forEach(function(s,i){var b=D.createElement("button")
 b.type="button"
 b.className="hb-th"
 var h=(s.querySelector("h1,h2,h3")||{}).textContent||""
@@ -645,7 +646,7 @@ sc.innerHTML='<option value="">'+T("اختر الفصل…","Choose the class…
 sg.disabled=!sc.value})
 sc.onchange=function(){sg.disabled=!sc.value}
 sg.onclick=function(){var mode=(savePop.querySelector("[name=hbSv]:checked")||{}).value||"all",ks=inkedKeys().filter(function(k){return k!=="wb"})
-var slides=mode==="ink"&&ks.length?ks.map(Number).sort(function(a,b){return a-b}):SL.map(function(_,i){return i})
+var slides=mode==="ink"&&ks.length?ks.map(Number).sort(function(a,b){return a-b}):SL.slice(0,NV).map(function(_,i){return i})
 var ink={}
 slides.forEach(function(k){if((INK[k]||[]).length)ink[k]=INK[k].map(function(it){var o={t:it.t,c:it.c,w:it.w}
 if(it.t==="x"){o.s=it.s
@@ -708,14 +709,14 @@ c.height=1080
 var x=c.getContext("2d")
 L.forEach(function(it){drawItem(it,x)})
 return c.toDataURL("image/png")}function exportPdf(mode,withNotes){var ks=inkedKeys()
-var list=mode==="ink"&&ks.length?ks.filter(function(k){return k!=="wb"}).map(Number).sort(function(a,b){return a-b}):SL.map(function(_,i){return i})
+var list=mode==="ink"&&ks.length?ks.filter(function(k){return k!=="wb"}).map(Number).sort(function(a,b){return a-b}):SL.slice(0,NV).map(function(_,i){return i})
 var wb=ks.indexOf("wb")>=0
 var pw2=W.open("","_blank")
 if(!pw2){say(T("اسمح للمتصفح بفتح نافذة جديدة لحفظ PDF","Allow pop-ups to save the PDF"))
 return}var pd=pw2.document,day=(new Date).toLocaleDateString(EN?"en-GB":"ar-AE",{year:"numeric",month:"long",day:"numeric"})
 var page=function(inner,cap,note){return'<section class="pg"><header><b>'+esc(title)+"</b><span>"+cap+'</span></header><div class="box">'+inner+"</div>"+(note?'<div class="nt">'+esc(note)+"</div>":"")+"<footer><span>🏮 "+T("منصة حراء","Hiraa")+"</span><span>"+day+"</span></footer></section>"}
 var html=list.map(function(k){var im=inkPng(String(k))
-return page('<div class="in" data-k="'+k+'"></div>'+(im?'<img class="ink" src="'+im+'">':""),T("الشريحة ","Slide ")+(k+1)+" / "+N+(stTitle(k)&&stTitle(k)!==title?" · "+esc(stTitle(k)):""),withNotes?notesOf(k):"")}).join("")
+return page('<div class="in" data-k="'+k+'"></div>'+(im?'<img class="ink" src="'+im+'">':""),T("الشريحة ","Slide ")+(k+1)+" / "+NV+(stTitle(k)&&stTitle(k)!==title?" · "+esc(stTitle(k)):""),withNotes?notesOf(k):"")}).join("")
 if(wb){var pc=paperCss(paper,1)
 html+=page('<div class="wbg" style="background-image:'+pc.img+";background-size:"+pc.size+'"></div><img class="ink" src="'+inkPng("wb")+'">',T("السبورة","Whiteboard"),"")}pd.open()
 pd.write('<!doctype html><html lang="'+(EN?"en":"ar")+'" dir="'+(RTL?"rtl":"ltr")+'"><head><meta charset="utf-8"><base href="'+location.href.replace(/#.*$/,"")+'"><title>'+esc(title)+" · "+T("شرح الحصة","Lesson notes")+"</title><style>"+deckCss()+"</style><style>"+"@page{size:A4 landscape;margin:0}html,body{margin:0;background:#E9EDF3;font-family:'Thmanyah Text','Cairo',Tahoma,sans-serif;overflow:auto!important;height:auto!important}"+".bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:#102A4C;color:#fff;font-weight:700}.bar span{flex:1}.bar button{font-weight:700;font-size:15px;font-family:inherit;border:0;border-radius:10px;padding:9px 18px;background:#D4AA55;color:#1B1405;cursor:pointer}"+".pg{position:relative;width:297mm;height:210mm;margin:16px auto;background:#fff;box-shadow:0 6px 24px rgba(16,42,76,.18);display:flex;flex-direction:column;align-items:center;padding:9mm 12mm 7mm;box-sizing:border-box;page-break-after:always;break-after:page;overflow:hidden}"+".pg header,.pg footer{width:100%;display:flex;justify-content:space-between;gap:16px;color:#102A4C;font-size:13px}.pg header{border-bottom:2px solid #D4AA55;padding-bottom:5px;margin-bottom:6mm}.pg header b{font-size:15px}.pg footer{margin-top:auto;color:#7A8698;font-size:11px}"+".box{position:relative;width:256mm;aspect-ratio:16/9;border:1px solid #DCE3EC;border-radius:6px;overflow:hidden;flex:none}.pg:has(.nt) .box{width:214mm}"+".box .in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}.box .ink{position:absolute;inset:0;width:100%;height:100%}.wbg{position:absolute;inset:0;background:#fff}"+".in .sl{opacity:1!important;transform:none!important;visibility:visible!important;display:block}.in *{animation:none!important;transition:none!important;view-transition-name:none!important}.in .hid{opacity:1!important;transform:none!important;visibility:visible!important}.in aside{display:none!important}"+".nt{width:100%;margin-top:4mm;padding:3mm 4mm;border-inline-start:3px solid #D4AA55;background:#FBF7EE;color:#2A3548;font-size:12.5px;line-height:1.7;white-space:pre-wrap;max-height:38mm;overflow:hidden}"+"@media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none}}"+'</style></head><body><div class="bar"><span>📄 '+list.length+(wb?" + 1":"")+T(" صفحة · اختر «حفظ بصيغة PDF» في نافذة الطباعة"," page(s) · choose “Save as PDF” in the print dialog")+'</span><button id="go">'+T("حفظ PDF / طباعة","Save PDF / Print")+"</button></div>"+html+"</body></html>")
@@ -3612,7 +3613,7 @@ var notesOf=function(k){var s=SL[k]
 if(!s)return""
 return[].map.call(s.querySelectorAll("aside"),function(a){return a.textContent.trim()}).join("\n\n")}
 var liveInfo=function(){return W.__hbLiveInfo?W.__hbLiveInfo():null}
-W.__hb={next:nextB,prev:prevB,go,cur:function(){return cur},N,title,stTitle,notes:notesOf,black:function(){toggleBlack()
+W.__hb={next:nextB,prev:prevB,go,cur:function(){return cur},N:NV,title,stTitle,notes:notesOf,black:function(){toggleBlack()
 return black.classList.contains("on")},isBlack:function(){return black.classList.contains("on")},live:liveInfo}
 var subs=[]
 var prevHook=W.__hbOnSlide
@@ -3631,7 +3632,7 @@ var fit2=function(box){var w=box.clientWidth
 var i=box.querySelector(".pv-in")
 if(i)i.style.transform="scale("+w/1920+")"}
 var put=function(box,k){box.innerHTML=""
-if(k>=N){box.innerHTML='<div class="pv-end">'+T("نهاية العرض","End of the presentation")+"</div>"
+if(k>=NV){box.innerHTML='<div class="pv-end">'+T("نهاية العرض","End of the presentation")+"</div>"
 return}var c=pd.importNode(SL[k],true)
 c.classList.add("on")
 c.querySelectorAll("video,audio,iframe,script").forEach(function(x){x.remove()})
@@ -3646,9 +3647,9 @@ var fsz=+LS.get("hb-pv-fs","19")
 var sync=function(k){if(pw.closed)return
 put($p("bc"),k)
 put($p("bn"),k+1)
-$p("ct").textContent=k+1+" / "+N
+$p("ct").textContent=k+1+" / "+NV
 $p("ctT").textContent=stTitle(k)
-$p("nxT").textContent=k+1<N?stTitle(k+1):""
+$p("nxT").textContent=k+1<NV?stTitle(k+1):""
 $p("nt").textContent=notesOf(k)
 $p("nt").style.fontSize=fsz+"px"
 $p("bk").classList.toggle("on",black.classList.contains("on"))}
@@ -3694,7 +3695,7 @@ if([" ","PageDown","ArrowDown","Enter"].indexOf(k)>=0||k===(RTL?"ArrowLeft":"Arr
 nextB()}else if(["PageUp","ArrowUp","Backspace"].indexOf(k)>=0||k===(RTL?"ArrowRight":"ArrowLeft")){e.preventDefault()
 prevB()}else if(k==="b"||k==="B"||k===".")$p("bk").click()
 else if(k==="Home")go(0)
-else if(k==="End")go(N-1,true)})
+else if(k==="End")go(NV-1,true)})
 pw.addEventListener("resize",function(){fit2($p("bc"))
 fit2($p("bn"))})
 sync(cur)
@@ -3809,7 +3810,7 @@ remPop.dir=RTL?"rtl":"ltr"
 stop(remPop)
 var rUrl=function(){return String(HX.joinUrl).replace(/#\/live$/,"")+"#/remote/"+rkey}
 var withTl=false,state=function(){var L=liveInfo()
-return{cur,n:N,title,st:stTitle(cur),nx:cur+1<N?stTitle(cur+1):"",nt:notesOf(cur).slice(0,2500),black:black.classList.contains("on"),live:L&&L.on?{p:L.players,a:L.answered,q:!!L.q}:null,rtl:RTL,bt:SL[cur]?SL[cur].querySelectorAll("[data-build-in]").length:0,bl:SL[cur]?SL[cur].querySelectorAll("[data-build-in].hid").length:0,id:cmdId,tm:tmActive()?{r:Math.round(tmLeft()),run:TM.run?1:0,t:Math.round(TM.t),d:TM.done?1:0,h:TM.half?1:0,q:TM.q?1:0}:null,md:mediaState(),ma:maState(),cu:curState(),hp:hpList(),ls:W.__hbLostCur?W.__hbLostCur()[0]:0,lsp:W.__hbLostCur?W.__hbLostCur()[1]:0,snd:sndOn?1:0,bz:W.__hbBuzz&&W.__hbBuzz.on()?W.__hbBuzz.get():null,tp:W.__hbTeams?W.__hbTeams.get():[],nn:notesGet().length,nl:notesGet().slice(-4).reverse().map(function(x){return{g:x.g,x:x.x,s:x.s}}),tl:withTl?SL.map(function(x,i){return stTitle(i).slice(0,48)}):undefined}}
+return{cur,n:NV,title,st:stTitle(cur),nx:cur+1<NV?stTitle(cur+1):"",nt:notesOf(cur).slice(0,2500),black:black.classList.contains("on"),live:L&&L.on?{p:L.players,a:L.answered,q:!!L.q}:null,rtl:RTL,bt:SL[cur]?SL[cur].querySelectorAll("[data-build-in]").length:0,bl:SL[cur]?SL[cur].querySelectorAll("[data-build-in].hid").length:0,id:cmdId,tm:tmActive()?{r:Math.round(tmLeft()),run:TM.run?1:0,t:Math.round(TM.t),d:TM.done?1:0,h:TM.half?1:0,q:TM.q?1:0}:null,md:mediaState(),ma:maState(),cu:curState(),hp:hpList(),ls:W.__hbLostCur?W.__hbLostCur()[0]:0,lsp:W.__hbLostCur?W.__hbLostCur()[1]:0,snd:sndOn?1:0,bz:W.__hbBuzz&&W.__hbBuzz.on()?W.__hbBuzz.get():null,tp:W.__hbTeams?W.__hbTeams.get():[],nn:notesGet().length,nl:notesGet().slice(-4).reverse().map(function(x){return{g:x.g,x:x.x,s:x.s}}),tl:withTl?SL.map(function(x,i){return stTitle(i).slice(0,48)}):undefined}}
 var notesKey="hb-notes-"+DECK
 var notesGet=function(){try{var a=JSON.parse(LS.get(notesKey,"[]"))
 return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -3985,7 +3986,7 @@ if(black.classList.contains("on")&&(c==="next"||c==="prev"||c==="skip"))toggleBl
 if(c==="next")nextB()
 else if(c==="prev")prevB()
 else if(c==="first")go(0)
-else if(c==="skip")go(Math.min(N-1,cur+1))
+else if(c==="skip")go(Math.min(NV-1,cur+1))
 else if(c==="go")go(+m.payload.k||0)
 else if(c==="black"){toggleBlack()
 push()}else if(c==="pick"){$("hbPick").click()
@@ -4101,7 +4102,7 @@ ann.className="hb-sr"
 ann.setAttribute("aria-live","polite")
 var stt=function(k){var s2=SL[k]
 return s2?((s2.querySelector("h1,h2,h3")||{}).textContent||"").replace(/\s+/g," ").trim():""}
-slideFx.push(function(k,ch){if(ch)ann.textContent=T("الشريحة ","Slide ")+(k+1)+T(" من "," of ")+N+(stt(k)?": "+stt(k):"")})
+slideFx.push(function(k,ch){if(ch)ann.textContent=T("الشريحة ","Slide ")+(k+1)+T(" من "," of ")+NV+(stt(k)?": "+stt(k):"")})
 var TOG=["hbTpan","hbTlaser","hbTpen","hbThl","hbTtext","hbTeraser","hbSpot","hbCurt","hbBoard","hbBlack","hbSup","hbClass","hbNo","hbE"]
 var aria=function(){TOG.forEach(function(id){var b=$(id)
 if(b)b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false")})}
