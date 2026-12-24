@@ -11248,6 +11248,163 @@ html[data-theme="dark"] .ttw-i { background: #13212F; border-color: #2A4560; col
 html[data-theme="dark"] :is(.ttw-n, .ttw-top, .ttw-c p) { color: #A9BED2; } html[data-theme="dark"] :is(.ttw-top b, .ttw-c .ttw-why, .ttw-i.low .ttw-p) { color: #7DC0FA; } html[data-theme="dark"] .ttw-c em { background: #1D4030; color: #A5E0BF; }
 
 
+html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
+.trk { --t1: #0D4C8C; --t2: #1266BB; --t3: #2E7FD0; --t4: #41698F; --tint: #E3F3FF; padding-top: 0 !important; }
+html[data-theme="dark"] .trk { --tint: #17395A; }
+.trk .btn { border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.trk .btn-small { min-height: 40px; }
+html:not([data-theme="dark"]) .trk .btn-primary, html:not([data-theme="dark"]) .trk .btn-dawn { background: #1266BB; border-color: #1266BB; color: #fff; }
+html:not([data-theme="dark"]) .trk :is(.btn-primary, .btn-dawn):hover { background: #0D4C8C; }
+
+
+.trk .ig-tabs { position: static; gap: 4px; margin: 0 0 26px; padding: 0; border: 0; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); overflow: visible; }
+.trk .ig-tabs a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 20px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; font-weight: 600; }
+.trk .ig-tabs a:hover { background: #F1F8FF; }
+html .trk .ig-tabs.ig-tabs a.on { background: #DDF0FF; color: #0D4C8C !important; border-bottom-color: #1266BB; }
+.trk .ig-tabs a:focus-visible { outline: 3px solid #1266BB; outline-offset: -3px; }
+
+
+.trk-top { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: stretch; margin: 0 0 20px; }
+.trk .ig-nextstep, .trk .ig-today, .trk-panel, .trk-exam { margin: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 24px 26px; }
+.trk-panel[aria-busy] { min-height: 260px; background: linear-gradient(var(--tint), var(--tint)) 26px 30px / 46% 24px no-repeat, linear-gradient(var(--tint), var(--tint)) 26px 78px / 74% 14px no-repeat, var(--paper); }
+[dir="rtl"] .trk-panel[aria-busy] { background-position: calc(100% - 26px) 30px, calc(100% - 26px) 78px, 0 0; }
+.trk .ig-nextstep { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; }
+.trk .ig-nextstep h2, .trk-panel > h2, .trk .ig-today h2, .trk-empty h2 { margin: 2px 0 6px; font-size: 1.6rem; line-height: 1.4; }
+.trk .ig-nextstep p, .trk-panel > p { margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 56ch; }
+.trk .ig-nextstep small, .trk .ig-today-top > div:first-child small { letter-spacing: 0; font-size: .95rem; }
+.trk .ig-nextstep .btn { padding-inline: 28px; }
+.trk .ig-days { display: none !important; }
+.trk .ig-today { display: flex; flex-direction: column; padding-bottom: 12px; } .trk .ig-today ol { flex: 1; display: grid; }
+.trk .ig-goal label { display: flex; align-items: center; gap: 10px; font-weight: 600; } .trk .ig-goal select { min-height: 40px; padding: 0 10px; border: 1px solid #9CCEF5; border-radius: 8px; background: var(--paper); color: inherit; font: inherit; }
+.trk .ig-today li { gap: 16px; padding: 15px 0; }
+.trk .ig-today li b { font-size: 1.08rem; } .trk .ig-today li .btn { min-width: 84px; }
+.trk .ig-today li.done b { color: var(--muted); font-weight: 500; }
+.trk .ig-today-n { width: 36px; height: 36px; border-width: 1.5px; }
+
+.trk-exam { display: flex; flex-direction: column; background: var(--tint); }
+.trk-count { display: flex; align-items: center; gap: 14px; margin: 0; }
+.trk-count > b { font-size: 3.4rem; line-height: 1; color: var(--hira-deep); font-variant-numeric: tabular-nums; }
+.trk-count span { font-weight: 700; font-size: 1.1rem; line-height: 1.45; } .trk-count small { display: block; font-weight: 500; font-size: .95rem; color: var(--muted); }
+.trk-exam h3 { margin: 20px 0 8px; font-size: 1rem; }
+.trk-w { display: flex; gap: 3px; }
+.trk-w div { min-width: 0; } .trk-w b { display: grid; place-items: center; height: 38px; background: var(--t1); color: #fff; font-size: .98rem; }
+.trk-w div:nth-child(2) b { background: var(--t2); } .trk-w div:nth-child(3) b { background: var(--t3); background: #2873BE; } .trk-w div:nth-child(4) b { background: var(--t4); }
+.trk-w div:first-child b { border-start-start-radius: 8px; border-end-start-radius: 8px; } .trk-w div:last-child b { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+.trk-w small { display: block; margin-top: 4px; text-align: center; font-size: .86rem; color: var(--ink); }
+.trk-dates { list-style: none; margin: 16px 0 0; padding: 0; }
+.trk-dates li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 9px 0; border-top: 1px solid #B9DAF5; font-size: .95rem; line-height: 1.6; }
+.trk-dates b { grid-column: 1 / -1; } .trk-dates :is(span, small) { color: var(--muted); font-size: .92rem; }
+.trk-note { margin: 10px 0 0; line-height: 1.7; } .trk-exam .trk-note { margin-top: 4px; font-size: .92rem; color: var(--muted); }
+.trk-more { margin-top: auto; border-top: 1px solid #B9DAF5; } .trk-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--hira-deep); }
+.trk-more summary::-webkit-details-marker, .trk .aq-more > summary::-webkit-details-marker { display: none; }
+.trk :is(.trk-more, .aq-more) > summary { list-style: none; justify-content: space-between; }
+.trk :is(.trk-more, .aq-more) > summary::after { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.trk :is(.trk-more, .aq-more)[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.trk-more p { margin: 0 0 6px; font-size: .95rem; line-height: 1.8; }
+.trk .aq-more > summary { display: flex; align-items: center; }
+
+
+.trk-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.trk-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.trk-list b, .trk-list small { display: block; } .trk-list small { color: var(--muted); line-height: 1.6; }
+.trk-list strong { flex: none; text-align: end; font-size: 1.15rem; line-height: 1.4; } .trk-list strong small { font-weight: 600; font-size: .92rem; }
+html[dir="ltr"] .trk-list :is(li, span)[dir="rtl"] { direction: ltr; }
+.trk-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .trk-acts #aqCtl:empty { display: none; }
+.trk-kid + .trk-kid { margin-top: 20px; } .trk-kid h3 { margin: 12px 0 0; font-size: 1.12rem; } .trk-kid .trk-list { margin-top: 6px; }
+.trk-panel .trk-small { margin-top: 6px; font-size: .92rem; }
+.trk-hh { margin: 20px 0 0; font-size: 1.05rem; }
+.trk-help { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 8px 0 0; padding: 0; } .trk-help :is(b, small) { display: block; } .trk-help small { color: var(--muted); line-height: 1.7; }
+.trk-empty { padding: 28px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); margin-bottom: 18px; } .trk-empty p { margin: 0 0 16px; color: var(--muted); }
+
+
+.trk-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 20px; }
+.trk-doors a { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: inherit; text-decoration: none; }
+.trk-doors a > span:last-child { min-width: 0; } .trk-doors :is(b, small) { display: block; } .trk-doors b { font-size: 1.12rem; line-height: 1.5; } .trk-doors small { color: var(--muted); line-height: 1.65; }
+.trk-doors .ico-lead, .trk .ig-tools .ico-lead { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--tint); color: var(--hira-deep); font-size: 1.4rem; line-height: 1; }
+.trk :is(.trk-doors, .ig-tools) .ico-lead :is(svg, .hi, .bi-w) { width: 24px; height: 24px; margin: 0; }
+.trk :is(.trk-doors a, .ig-tools a, .ig-topic, .aq-help a, .ig-paper, .aq-acts a, .trk-vid):hover { border-color: #1266BB; background: #F7FBFF; transform: none; box-shadow: none; }
+html[data-theme="dark"] .trk :is(.trk-doors a, .ig-tools a, .ig-topic, .aq-help a, .ig-paper, .aq-acts a, .trk-vid):hover { background: #17395A; }
+.trk a:focus-visible, .trk summary:focus-visible, .trk button:focus-visible, .trk select:focus-visible { outline: 3px solid #1266BB; outline-offset: 2px; }
+
+
+.trk-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; margin-bottom: 24px; }
+.trk .ig-find { margin: 0; padding: 18px 20px; }
+.trk-vid { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: inherit; text-decoration: none; }
+.trk-vid :is(b, small) { display: block; } .trk-vid b { font-size: 1.12rem; } .trk-vid small { color: var(--muted); line-height: 1.6; }
+.trk-play, .ig-vc-go i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #1266BB; }
+.trk-play::after, .ig-vc-go i::after { content: ""; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+
+
+.trk .ig-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
+.trk .ig-tools:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trk .ig-tools a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-content: start; padding: 16px 18px; }
+.trk .ig-tools a .ico-lead { grid-row: span 2; } .trk .ig-tools a small { line-height: 1.6; }
+.trk .ig-secs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .trk .ig-sec { padding: 18px; }
+.trk .ig-sec h3 { min-height: 3.2em; line-height: 1.5; }
+.trk .ig-topics { gap: 0; } .trk .ig-topic { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 11px 4px; min-height: 48px; }
+.trk .ig-tt { flex: 1; } html .trk .ig-sec .ig-tn { background: var(--tint); color: var(--hira-deep); }
+.trk .ig-cmd { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trk .ig-gh { margin: 0 0 10px; font-size: 1.25rem; }
+.trk .ig-paper { border-radius: 16px; } .trk .ig-paper .btn { align-self: flex-start; margin-top: auto; }
+.trk .aq-years { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 0; }
+.trk .aq-year { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 4px 20px; }
+.trk .aq-year > summary { min-height: 56px; align-items: center; }
+.trk .aq-year[open] { padding-bottom: 8px; } .trk .aq-year:not([open]) .aq-unit { display: none; }
+.trk .aq-unit { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; margin: 0; padding: 18px 0 14px; }
+.trk .aq-unit h4 { color: var(--ink); font-size: 1.12rem; } .trk .aq-term { color: var(--hira-deep); background: var(--tint); }
+.trk .aq-ls { columns: 2; column-gap: 36px; } .trk .aq-ls li { break-inside: avoid; border: 0 !important; }
+.trk .aq-ls a { border-radius: 8px; } .trk .aq-ls a:hover { background: var(--tint); } .trk .aq-n { background: var(--tint); color: var(--hira-deep); } .trk .aq-go { color: var(--hira); }
+.trk .aq-acts { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; } .trk .aq-acts .form-card { max-width: none; border-radius: 16px; padding: 18px !important; box-shadow: none; }
+.trk .aq-acts b { font-size: 1.1rem; }
+.trk [data-pane="exam"] > .aq-seg { display: inline-grid; width: calc(50% - 8px); max-width: none; vertical-align: top; margin: 0 0 16px; } .trk [data-pane="exam"] > .aq-seg + .aq-seg { margin-inline-start: 16px; }
+.trk .aq-seg button[aria-pressed="true"] { background: #1266BB; color: #fff; } .trk .aq-mocks { margin-top: 0; } .trk .aq-mocks section { padding: 18px 20px 6px; }
+.trk .aq-mocks em.go { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid #9CCEF5; border-radius: 8px; }
+.trk .aq-hub { padding-bottom: 28px; }
+
+
+.trk-vids { padding-top: 22px !important; }
+.ig-vbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 20px; }
+.ig-vk { display: flex; flex-wrap: wrap; gap: 8px; } .ig-vk button { min-height: 44px; padding: 0 18px; border: 1px solid #B9DAF5; border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ig-vk button small { color: var(--muted); margin-inline-start: 4px; } .ig-vk button:hover { border-color: #1266BB; }
+.ig-vk button[aria-pressed="true"] { background: #1266BB; border-color: #1266BB; color: #fff; } .ig-vk button[aria-pressed="true"] small { color: #fff; }
+.trk-vids .ig-vf { flex: 0 1 420px; min-width: 0; margin: 0; } .trk-vids .ig-vf select { width: 100%; }
+.ig-vcs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; align-items: stretch; }
+.ig-vc, .ig-vc.on { display: flex; flex-direction: column; grid-template-columns: none; border-color: #CFE3F5; }
+.ig-vc-play { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; aspect-ratio: 16 / 9; min-height: 0; padding: 16px 18px; background: #DDF0FF; color: #0B2F52; font: inherit; text-align: start; line-height: 1.4; }
+.ig-vc[data-p="b"] .ig-vc-play { background: #CDE7FC; } .ig-vc[data-p="c"] .ig-vc-play { background: #BFE0FB; } .ig-vc[data-p="d"] .ig-vc-play { background: #0D4C8C; color: #fff; }
+.ig-vc-play span { text-align: start; place-items: normal; width: auto; height: auto; border-radius: 0; background: none; display: block; } .ig-vc-play span::after { content: none !important; }
+.ig-vc-play .ig-vc-mk { font-size: .92rem; } .ig-vc-play strong { margin-top: 6px; font-family: ThmanyahDisplay, var(--font-ui); font-size: 1.6rem; line-height: 1.25; }
+.ig-vc-play .ig-vc-trap { margin-top: 8px; max-width: 30ch; } .ig-vc-trap small { display: block; margin: 0; padding: 0; font-size: .86rem; opacity: .9; } .ig-vc-trap s { font-weight: 600; text-decoration-thickness: 1.5px; text-decoration-color: #C2352B; } .ig-vc[data-p="d"] .ig-vc-trap s { text-decoration-color: #FFB4AB; }
+.ig-vc-play .ig-vc-go { display: flex; align-items: center; gap: 10px; align-self: stretch; margin-top: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ig-vc-go i { width: 42px; height: 42px; } .ig-vc-go i::after { border-width: 8px 0 8px 13px; } .ig-vc[data-p="d"] .ig-vc-go i { background: #fff; } .ig-vc[data-p="d"] .ig-vc-go i::after { border-left-color: #0D4C8C; }
+.ig-vc-go em { margin-inline-start: auto; font-style: normal; font-size: .88rem; font-weight: 600; }
+.ig-vc-play:hover span { filter: none; } .ig-vc-play:hover i { background: #0D4C8C; } .ig-vc[data-p="d"] .ig-vc-play:hover i { background: #DDF0FF; }
+.ig-vc-play:focus-visible { outline: 3px solid #1266BB; outline-offset: -5px; } .ig-vc[data-p="d"] .ig-vc-play:focus-visible { outline-color: #fff; }
+.ig-vc-b { padding: 14px 18px 12px; } .ig-vc-q { font-weight: 600; } .ig-vc-a { gap: 22px; } .ig-vc-a a { min-height: 44px; }
+
+@media (max-width: 1060px) {
+  .trk-top, .trk-two { grid-template-columns: minmax(0, 1fr); }
+  .trk-doors, .trk .ig-tools, .trk .ig-cmd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trk .ig-secs { grid-template-columns: minmax(0, 1fr); } .trk .ig-sec h3 { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .trk .ig-tabs { gap: 0; margin-bottom: 16px; } .trk .ig-tabs a { min-height: 52px; padding: 4px 2px; }
+  .trk-top { gap: 12px; margin-bottom: 12px; } .trk .ig-nextstep, .trk .ig-today, .trk-panel, .trk-exam { padding: 18px 16px; }
+  .trk .ig-nextstep h2, .trk-panel > h2, .trk .ig-today h2 { font-size: 1.35rem; } .trk .ig-nextstep { gap: 16px; } .trk .ig-nextstep .btn { align-self: stretch; }
+  .trk .ig-today li { gap: 12px; } .trk .ig-today li .btn { min-width: 68px; }
+  .trk-count > b { font-size: 2.6rem; } .trk-help { grid-template-columns: 1fr; gap: 10px; } .trk-acts .btn { flex: 1 1 100%; }
+  .trk-doors, .trk .ig-tools { gap: 10px; } .trk-doors a, .trk .ig-tools a { display: flex; flex-direction: column; gap: 6px; padding: 14px; } .trk .ig-tools a { gap: 2px; } .trk-doors small, .trk .ig-tools a small { font-size: .9rem; }
+  .trk-doors .ico-lead, .trk .ig-tools .ico-lead { width: 40px; height: 40px; }
+  .trk-two { gap: 12px; } .trk .ig-cmd { grid-template-columns: 1fr; } .trk .aq-ls { columns: 1; } .trk .aq-year { padding-inline: 14px; }
+  .trk .aq-acts { grid-template-columns: 1fr 1fr; gap: 10px; } .trk .aq-acts .form-card { padding: 14px !important; }
+  .trk [data-pane="exam"] > .aq-seg { display: grid; width: 100%; margin-bottom: 10px; } .trk [data-pane="exam"] > .aq-seg + .aq-seg { margin-inline-start: 0; margin-bottom: 14px; }
+  .trk-vids .ig-vbar { flex-direction: column; align-items: stretch; } .trk-vids .ig-vf { flex: none; } .ig-vk { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; width: 100%; } .ig-vk button { padding: 0 2px; font-size: .88rem; } .ig-vk button small { display: none; } .ig-vcs { gap: 14px; }
+}
+html[data-theme="dark"] .trk .ig-tabs a:hover { background: #1A2D40; } html[data-theme="dark"] .trk .ig-tabs.ig-tabs a.on { background: #17395A; color: #CFE6FB !important; border-bottom-color: #7DBBF5; }
+html[data-theme="dark"] .trk-exam { background: #15304A; } html[data-theme="dark"] :is(.trk-dates li, .trk-more) { border-color: #2B567F; }
+html[data-theme="dark"] .trk :is(.ico-lead, .aq-n, .aq-term, .ig-tn, .trk-count > b, .trk-more summary) { color: #CFE6FB !important; } html[data-theme="dark"] .ig-vc { border-color: #2B567F; }
+
+
 .ec-nw { white-space: nowrap; } .ec-nx small { font-size: 1rem; }
 .ec-art { width: 100%; height: auto; display: block; }
 .ec-h { font-size: 1.2rem; margin: 26px 0 12px; } .ec-h:first-child { margin-top: 0; }
@@ -15311,9 +15468,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=54aacfb3c935";
+    var s=document.createElement("script");s.src="app-more.js?v=cca2d503bdfd";
     s.onload=function(){
-      if(window.__moreBuild==="54aacfb3c935")return ok();
+      if(window.__moreBuild==="cca2d503bdfd")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -15711,7 +15868,7 @@ const flipArrows=root=>{if(LANG!=="en"||!root)return
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
 const ns=[]
 while(w.nextNode())ns.push(w.currentNode)
-ns.forEach(n=>{if(n.nodeValue.indexOf("←")>=0)n.nodeValue=n.nodeValue.replace(/←/g,"→")})}
+ns.forEach(n=>{if(n.nodeValue.indexOf("←")>=0&&!(n.parentElement&&n.parentElement.id==="pgBack"))n.nodeValue=n.nodeValue.replace(/←/g,"→")})}
 const INLINE=new Set(["SPAN","B","STRONG","SMALL","EM","I","A","CODE","BR","MARK","SUP","SUB"])
 const arabicDir=root=>{if(LANG!=="en"||!root)return
 root.querySelectorAll("p, li, td, th, h1, h2, h3, h4, label, small, span, a, button, strong, b, div, blockquote, summary, option").forEach(el=>{if(el.hasAttribute("dir"))return
@@ -16406,14 +16563,13 @@ const arActTrack=item=>/^gc:/.test(item||"")?"gcse":/^al:/.test(item||"")?"aleve
 ;
 ;;
 ;;;
-const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: القراءة والتلخيص والقواعد","الاثنين 10 مايو 2027","بعد الظهر","ساعتان وربع"],["الورقة 2: الكتابة","الخميس 20 مايو 2027","بعد الظهر","ساعة ونصف"]]},gcse:{first:"2027-05-24",code:"1AA0",rows:[["الورقة 1: الاستماع","الاثنين 24 مايو 2027","بعد الظهر","45 دقيقة (الأعلى) · 35 (الأساسي)"],["الورقة 3: القراءة","الاثنين 24 مايو 2027","بعد الظهر","65 دقيقة (الأعلى) · 50 (الأساسي)"],["الورقة 4: الكتابة","الاثنين 7 يونيو 2027","بعد الظهر","85 دقيقة (الأعلى) · 80 (الأساسي)"]],note:"المحادثة (الورقة 2) تحدّد مدرستك موعدها."},alevel:{first:"2027-05-18",code:"9AA0",rows:[["الورقة 1","الثلاثاء 18 مايو 2027","بعد الظهر","ساعتان ونصف"],["الورقة 2","الثلاثاء 25 مايو 2027","صباحًا","ساعتان و40 دقيقة"],["الورقة 3","الجمعة 11 يونيو 2027","صباحًا","ساعتان وربع"]]}}
-;
+const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: القراءة والتلخيص والقواعد","الاثنين 10 مايو 2027","بعد الظهر","ساعتان وربع"],["الورقة 2: الكتابة","الخميس 20 مايو 2027","بعد الظهر","ساعة ونصف"]]},gcse:{first:"2027-05-24",code:"1AA0",rows:[["الورقة 1: الاستماع","الاثنين 24 مايو 2027","بعد الظهر","45 دقيقة (الأعلى) · 35 (الأساسي)","45 min (Higher) · 35 (Foundation)"],["الورقة 3: القراءة","الاثنين 24 مايو 2027","بعد الظهر","65 دقيقة (الأعلى) · 50 (الأساسي)","65 min (Higher) · 50 (Foundation)"],["الورقة 4: الكتابة","الاثنين 7 يونيو 2027","بعد الظهر","85 دقيقة (الأعلى) · 80 (الأساسي)","85 min (Higher) · 80 (Foundation)"]],note:"المحادثة (الورقة 2) تحدّد مدرستك موعدها.",noteEn:"Your school sets the date of the speaking test (Paper 2)."},alevel:{first:"2027-05-18",code:"9AA0",rows:[["الورقة 1","الثلاثاء 18 مايو 2027","بعد الظهر","ساعتان ونصف"],["الورقة 2","الثلاثاء 25 مايو 2027","صباحًا","ساعتان و40 دقيقة"],["الورقة 3","الجمعة 11 يونيو 2027","صباحًا","ساعتان وربع"]]}}
 ;
 ;
 const AQ_COURSE={},AQ_UNITS={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة: لاحظ ممتحنو Pearson (يونيو 2023) أن من اكتفى بالاقتباس نال درجة واحدة فقط. (Pearson: «Explain» للأسئلة ذات المستويات.)","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. (تقرير الممتحنين: السؤال عن كيف استخدم الكاتب العبارات وبنية اللغة.)","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
-;;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
+;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
 ;;;const AR_AI={}
 let arAiN=0
 ;
@@ -16542,18 +16698,26 @@ delete(await igVids())[it]
 toast("Video removed")
 redo()}})}async function igVidList(){await igPP()
 const V=await igVids()
-try{igSetCache=igSetCache||await igSet()}catch(e){}return igItems().filter(x=>V[x.id]).map(x=>({...x,path:V[x.id]})).sort((a,b)=>b.P.year-a.P.year||a.q.n-b.q.n||a.p.localeCompare(b.p))}const igVidCard=x=>{const pt=x.q[x.p],mk=x.p==="c"?6:x.p==="d"?12:pt.o?1:pt.max
-return`<article class="ig-vc" data-t="${esc(x.topic)}" data-y="${esc(x.P.id)}"><button type="button" class="ig-vc-play" data-igplay="${esc(igVidUrl(x.path))}" aria-label="Play the video: ${esc(x.src)}"><span aria-hidden="true"></span></button>\n      <div class="ig-vc-b"><p class="ig-vc-q">${esc(pt.q)}</p><small>${esc(x.P.title.replace(" past paper",""))} · Q${x.q.n}(${x.p}) · ${mk} mark${mk===1?"":"s"}</small><small>Topic ${esc(x.topic)} ${esc(igTopicName(x.topic))}</small>\n      <div class="ig-vc-a"><a href="#/igcse-practice?t=${esc(x.topic)}">Practise</a><a href="#/igcse-topic/${esc(x.topic)}">Topic sheet</a></div></div></article>`}
+try{igSetCache=igSetCache||await igSet()}catch(e){}return igItems().filter(x=>V[x.id]).map(x=>({...x,path:V[x.id]})).sort((a,b)=>b.P.year-a.P.year||a.q.n-b.q.n||a.p.localeCompare(b.p))}const IG_VPOST={"PP2019_1_c-1797736912663":["Night of Power","Everything I know about the Night of Power","1:28"],"PP2019_1_d-1797736578955":["All the teachings?","A beautiful paragraph about the Qur'an","1:45"],"PP2019_2_c-1797736913743":["A peaceful society","Listing teachings, no link to peace","1:16"],"PP2019_3_b-1797736918836":["Al-Qadr","Confusing al-Qadr with Laylat al-Qadr","0:55"],"PP2020_2_d-1797736906419":["More important?","Arguing only one side","1:36"],"PP2020_3_d-1797736908480":["Decree and free will","Writing about obeying Allah","1:31"],"PP2020_4_b-1797736921107":["Scrolls of Abraham","Not knowing what the Scrolls are","0:50"],"PP2020_4_d-1797736910586":["More than any belief?","Explaining Akhirah, never comparing","1:35"],"PP2023_4_a-1797736924107":["The Ahkam ladder","Not knowing the five categories","0:45"],"PP2024_5_c-1797736915822":["The inner struggle","Writing about the lesser jihad","1:06"],"PP2025_1_c-1797736917550":["Mosques in Madinah","Writing about mosques today","0:57"],"PP2025_5_b-1797736922748":["Eid ul-Adha","Retelling the story of Ibrahim","0:52"]}
+const IG_VCMD={a:"Identify",b:"Describe",c:"Explain",d:"Assess"}
+const igVSeen=()=>{try{return JSON.parse(localStorage.getItem("hiraa.igvSeen")||"{}")}catch(e){return{}}}
+const igVidCard=x=>{const pt=x.q[x.p],mk=x.p==="c"?6:x.p==="d"?12:pt.o?1:pt.max,W=IG_VPOST[x.path.replace(/\.\w+$/,"")],seen=igVSeen()[x.path]
+return`<article class="ig-vc" data-t="${esc(x.topic)}" data-p="${x.p}" data-y="${esc(x.P.id)}"><button type="button" class="ig-vc-play" data-igplay="${esc(igVidUrl(x.path))}" data-igpath="${esc(x.path)}" aria-label="Play the video: ${esc(W?W[0]:x.src)}, ${esc(x.src)}">\n        <span class="ig-vc-mk"><b>${IG_VCMD[x.p]}</b> ${mk} mark${mk===1?"":"s"}</span><strong>${esc(W?W[0]:"Topic "+x.topic)}</strong>${W?`<span class="ig-vc-trap"><small>The common mistake</small><s>${esc(W[1])}</s></span>`:""}\n        <span class="ig-vc-go"><i aria-hidden="true"></i>${W?W[2]:"Play"}${seen?`<em>Watched</em>`:""}</span></button>\n      <div class="ig-vc-b"><p class="ig-vc-q">${esc(pt.q)}</p><small>${esc(x.P.title.replace(" past paper",""))} · Q${x.q.n}(${x.p}) · Topic ${esc(x.topic)} ${esc(igTopicName(x.topic))}</small>\n      <div class="ig-vc-a"><a href="#/igcse-practice?t=${esc(x.topic)}">Practise this topic</a><a href="#/igcse-topic/${esc(x.topic)}">Topic sheet</a></div></div></article>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-igplay]")
 if(!b)return
 document.querySelectorAll(".ig-vc video").forEach(v=>v.pause())
-const v=document.createElement("video")
+const v=document.createElement("video"),pt=b.dataset.igpath
 v.controls=true
 v.playsInline=true
 v.src=b.dataset.igplay
 v.className="ig-vc-v"
+v.setAttribute("aria-label",b.getAttribute("aria-label").replace("Play the video: ",""))
+v.onended=()=>{try{const S=igVSeen()
+S[pt]=1
+localStorage.setItem("hiraa.igvSeen",JSON.stringify(S))}catch(e2){}}
 b.closest(".ig-vc").classList.add("on")
 b.replaceWith(v)
+v.focus()
 v.play().catch(()=>{})})
 async function igVidBadges(root){const el=[...root.querySelectorAll("[data-igvt]:not([data-vdone]), [data-igvb]:not([data-vdone])")]
 if(!el.length)return
@@ -16566,7 +16730,19 @@ return}const n=L.filter(v=>v.topic===b||v.P.id===b||v.P.id+"-Q"+v.q.n===b).lengt
 if(n)x.innerHTML=`<span class="ig-vb" >${n===1?"video":n+" videos"}</span>`})};;const AR_LIT_GR=[{t:"التحليل النقدي (AO4)",max:20,bands:[[1,4,"حجج بسيطة وتبرير محدود وأدلة وصفية؛ تركيز ضعيف على السؤال","محدود"],[5,8,"محاولات تفسير مع التباس أحيانًا؛ أدلة وصفية في الغالب؛ استنتاج لا يرتبط تمامًا بالحجج","بدايات"],[9,12,"تحليل في جوانب معيّنة من السؤال وأدلة مناسبة أحيانًا؛ حجج منطقية في بعض الجوانب","مقبول"],[13,16,"تحليل متكرر وتفسيرات مقنعة وأدلة مناسبة في الغالب؛ حجج مفصّلة وفي الغالب مترابطة","جيد"],[17,20,"تحليل مقنع باستمرار وأدلة مختارة بعناية؛ حجج واستنتاجات مفصّلة مترابطة؛ ملاءمة للسؤال طوال المقال","متميز"]]},{t:"تنوّع البنى والمفردات (AO3)",max:15,bands:[[1,3,"بنى بسيطة مكرّرة ومفردات محدودة ومصطلحات نقد قليلة","محدود"],[4,6,"تنويع قليل وندرة البنى المركّبة؛ مفردات شائعة وتكرار؛ مصطلحات نادرة","أساسي"],[7,9,"بعض التنويع وبنى مركّبة متفرقة؛ أجزاء سلسة وأخرى متكلّفة؛ بعض المصطلحات","متوسط"],[10,12,"تنويع متكرر وبنى مركّبة متعددة؛ كتابة سلسة في معظم المقال؛ مصطلحات متكررة","جيد"],[13,15,"تنويع مستمر وبنى مركّبة؛ كتابة سلسة دائمًا؛ مصطلحات الأدب والسينما باستمرار","متميز"]]},{t:"دقّة اللغة (AO3)",max:10,bands:[[1,2,"تسلسلات سليمة قليلة؛ أخطاء تمنع المعنى غالبًا","ضعيف"],[3,4,"بعض التسلسلات السليمة؛ أخطاء تعيق الوضوح أحيانًا","مقبول"],[5,6,"تسلسلات سليمة متكررة؛ أخطاء تعيق الوضوح أحيانًا","متوسط"],[7,8,"لغة سليمة في معظم المقال؛ أخطاء نادرًا ما تعيق الوضوح","جيد"],[9,10,"لغة سليمة طوال المقال؛ أخطاء لا تعيق الوضوح","متميز"]]}]
 ;;const MK_GUIDE={alevel:{title:"A Level العربية (9AA0): كيف أجيب؟",facts:["📝 الورقة 1: ساعتان ونصف · ترجمة إلى الإنجليزية + قراءة + سؤال بحثي (80)","✍️ الورقة 2: ساعتان و40 دقيقة · ترجمة إلى العربية + مقالان عن العملين (110)","🎧 الورقة 3: ساعتان وربع · استماع وقراءة وكتابة (60)","🎯 سلّم A*–E"],items:[["الورقة 1 (أ) · الترجمة إلى الإنجليزية (20)","اقرأ الفقرة كاملة ← ترجم المعنى لا الكلمة ← انتبه لـ«كان + المضارع» والمبني للمجهول والنفي ← اقرأ الإنجليزية وحدها.","«Was the families sit together.»","«Families used to sit together every evening.»"],["الورقة 1 (ب) · الفهم القرائي (20)","أجب بالعربية بأسلوبك وبإيجاز ← الدرجة = عدد النقاط ← لا تنسخ الجمل.","نسخ الفقرة كاملة.","جملة موجزة تذكر النقطتين المطلوبتين بكلماتك."],["الورقة 1 (ج) · السؤال البحثي (40)","أطروحة تجيب عن السؤال ← معلومة من النص المعطى (اقتباس قصير) ← نتائج بحثك بأمثلة محدّدة ← تحليل وتقييم «إلى أيّ مدى» ← خاتمة.","وصف عام للموضوع دون الإشارة إلى النص أو البحث.","«يشير النص إلى أنّ «…»، وهذا ما وجدته في بحثي عن الإمارات؛ إذ… غير أنّ… لذلك أرى أنّ التأثير محدود لأنّ…»"],["الورقة 2 (أ) · الترجمة إلى العربية (20)","التركيب العربي لا الإنجليزي ← المطابقة (جمع غير العاقل مفرد مؤنث) ← الأعداد ← حروف الجر.","«المشاريع الجديدة ناجحون.»","«المشاريعُ الجديدةُ ناجحةٌ.»"],["الورقة 2 (ب/ج) · المقال النقدي (45)","حلّل السؤال ← أطروحة ← 3 فقرات (فكرة + اقتباس/مشهد + تحليل + ربط بالسؤال) ← مصطلحات التحليل ← حكم معلّل ← نحو 270–320 كلمة في 65 دقيقة.","تلخيص أحداث العمل.","«يكشف الحكيم غربة محسن حين يصف… «…»، فالعصفور هنا رمز للروح الشرقية الهشّة…»"]]},igcse:{title:"International GCSE العربية (4AA1): كيف أجيب؟",facts:["📝 الورقة 1: ساعتان وربع · قراءة نصّين + تلخيص + قواعد","✍️ الورقة 2: ساعة ونصف · كتابتان من ثلاث × 25 درجة","🎯 سلّم 9–1"],items:[["س1، س2، س5، س6 · الفهم المباشر (1–2 درجة)","اقرأ أداة الاستفهام ← حدّد الدرجة = عدد النقاط ← أجب بجملة قصيرة لكل نقطة.","«الضيافة مهمة عند العرب لأنها جميلة.» (عامة، لا تجيب عن المطلوب)","«وصفه بأنه مدرسة مفتوحة يتعلّم فيها الصغار.» (دقيقة وموجزة)"],["س3، س7 · الشرح بالدليل (4 درجات)","فكرة بأسلوبك + اقتباس قصير «…» + شرح كيف يدعمها. ثم نقطة جديدة مختلفة.","نسخ سطرين من النص دون تعليق.","«كان المجلس مدرسة في التكافل؛ ففيه «تُجمع التبرّعات لمن نزلت به حاجة»، وهذا يدلّ على أن الناس يتعاونون في الشدائد.»"],["س4، س8 · تحليل اللغة والأسلوب (10 درجات)","غاية الكاتب ← 3–4 أساليب بمصطلحها + شاهد + أثرها في المعنى والقارئ ← خاتمة تربط الأساليب بالغاية.","«في النص تشبيه واستعارة وطباق.» (تسمية بلا شاهد ولا أثر)","«شبّه الكاتب المجلس بـ«شجرة ضاربة جذورها في الأرض»، فأبرز رسوخه وامتداده عبر الأجيال، وجعل القارئ يشعر بأنه أصل ثابت لا يزول.»"],["س9 · المقارنة بين النصّين (15 درجة)","جدول مقارنة ← مقدمة ← فقرات تربط النصّين في كل مرة (بينما، في حين، كلا الكاتبين) ← شواهد من النصّين ← حكم معلّل.","فقرة عن النص الأول ثم فقرة عن الثاني دون ربط.","«يحتفي الكاتبان بالماضي، غير أنّ الأول يقدّمه بالحجة والاستفهام «ألم يكن ذلك كلّه مدرسة…؟»، في حين تستدعيه الكاتبة بالصورة والحنين «فيها رائحة أيام لن تعود».»"],["س10 · التلخيص (100–150 كلمة)","فكرة رئيسة من كل فقرة ← بأسلوبك ← أدوات ربط ← لا أمثلة ولا رأي ← عدّ الكلمات.","نسخ الجمل الأولى من كل فقرة.","«يقرأ الناس اليوم أكثر، لكنهم يقرؤون نصوصًا قصيرة متفرّقة تُضعف تركيزهم…»"],["س11–س14 · القواعد","حدّد النوع والحالة الإعرابية معًا · في التحويل غيّر كل ما يلزم في الجملة ثم اقرأها كاملة.","«لم يحافظُ الشبابُ» (نسي الجزم)","«لم يحافظِ الشبابُ على تراثهم.»"],["الورقة 2 · الكتابة (25 = 15 + 10)","حلّل السؤال: الشكل + الجمهور + النقاط ← خطة 7 دقائق ← فقرة لكل نقطة بحجة ومثال ← تنويع التراكيب وأدوات الربط ← مراجعة 5 دقائق.","كلام عام عن القيمة حين يطلب السؤال تجربتك الشخصية.","«أيها الزملاء الأعزاء، قبل عامين وقفتُ أمام قرار صعب…» (يخاطب الجمهور ويحكي تجربته)"]]},gcse:{title:"GCSE العربية (1AA0): كيف أجيب؟",facts:["🎧 الاستماع 25% · 🗣️ المحادثة 25% · 📖 القراءة 25% · ✍️ الكتابة 25%","🟢 المستوى الأساسي / 🔵 المستوى الأعلى","🎯 سلّم 9–1"],items:[["الاستماع · إكمال الفراغات (5 درجات)","اقرأ الجمل الخمس قبل التسجيل ← توقّع نوع الكلمة الناقصة ← اختر ما يوافق المعنى والتذكير والتأنيث ← قد تعود الكلمة نفسها مرتين. (من يونيو 2027: أربع كلمات لخمسة فراغات)","استبعد الطالب كلمة لأنه استعملها من قبل.","سمع «أشجار وأزهار» فاختار «الحديقة» في جملتين، لأن المعنى يطلبها مرتين."],["المحادثة · لعب الأدوار","اقرأ البطاقة في وقت التحضير ← جهّز جملة لكل نقطة ← جهّز سؤالًا (؟) ← توقّع غير المتوقّع (!).","«نعم.» «لا.»","«أريد تذكرتين إلى دبي من فضلك. متى يغادر القطار؟»"],["المحادثة · وصف الصورة","من؟ أين؟ ماذا يفعلون؟ ← «يبدو أنّ…» ← رأيك ← تجربتك في الماضي ← خطتك في المستقبل.","«في الصورة ناس.»","«أرى طلابًا في رحلة، ويبدو أنهم سعداء. في رأيي الرحلات مفيدة، وقد زرتُ المتحف العام الماضي.»"],["المحادثة · الحوار الحر","طوّر كل إجابة: رأي + سبب + مثال + زمن آخر.","«أحبّ المدرسة.»","«أحبّ مدرستي لأن المعلمين يساعدوننا، مثلًا… وفي المستقبل سأشارك في نادي الخطابة.»"],["القراءة والترجمة إلى الإنجليزية","انتبه للأزمنة والنفي · ترجم المعنى بإنجليزية طبيعية لا كلمة كلمة.","«Was I go to school» ","«I used to go to school by bus.»"],["الكتابة والترجمة إلى العربية","غطِّ كل النقاط ← استخدم الأزمنة الثلاثة ← رأي مبرّر ← أدوات ربط ← في الترجمة: لا / لم / لن والمطابقة.","«أنا أذهب أمس.»","«ذهبتُ أمس إلى السوق، وسأعود غدًا لأنّ الأسعار مناسبة.»"]]}}
 const AR_QUALS={igcse:{name:"International GCSE Arabic",code:"4AA1",years:[9,10],who:"للطلاب الناطقين بالعربية في الصفين 9 و10",desc:'قراءة وتلخيص وقواعد وكتابة، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">9–1</bdi>.'},gcse:{name:"GCSE Arabic",code:"1AA0",years:[9,10],who:"لمن يتعلّم العربية لغةً أجنبية في الصفين 9 و10",desc:"استماع وقراءة وكتابة ومحادثة، مع امتحانات تجريبية كاملة."},alevel:{name:"A Level Arabic",code:"9AA0",years:[11,12],who:"للصفين 11 و12",desc:'ترجمة وقراءة ومقال أدبي وبحث مستقل، وامتحانات تجريبية تُصحَّح بسلّم <bdi dir="ltr">A*–E</bdi>.'}}
-;;;;;const AR_PAST=[["2025-11","نوفمبر 2025"],["2025-05","مايو 2025"],["2024-10","أكتوبر 2024"],["2024-05","مايو 2024"],["2023-10","أكتوبر 2023"],["2023-06","يونيو 2023"],["2023-01","يناير 2023"],["2022-06","يونيو 2022"],["2021-11","نوفمبر 2021"],["2021-05","مايو 2021"],["2020-11","نوفمبر 2020"],["2020-03","مارس 2020"],["2019-06","يونيو 2019"]]
+;
+;
+const TRK_W={igcse:[["الورقة 1","Paper 1",60],["الورقة 2","Paper 2",40]],gcse:[["الاستماع","Listening",25],["المحادثة","Speaking",25],["القراءة","Reading",25],["الكتابة","Writing",25]],alevel:[["الورقة 1","Paper 1",40],["الورقة 2","Paper 2",30],["الورقة 3","Paper 3",30]],islamic:[["","Knowledge",33],["","Understanding",40],["","Analysis",27]]}
+const TRK_RE={igcse:/^IG-/,gcse:/^GC-/,alevel:/^AL-/},TRK_PRE={igcse:"IG-",gcse:"GC-",alevel:"AL-"}
+;;
+;
+;
+;;;;
+;;
+;
+;
+;
+;;;;;;const AR_PAST=[["2025-11","نوفمبر 2025"],["2025-05","مايو 2025"],["2024-10","أكتوبر 2024"],["2024-05","مايو 2024"],["2023-10","أكتوبر 2023"],["2023-06","يونيو 2023"],["2023-01","يناير 2023"],["2022-06","يونيو 2022"],["2021-11","نوفمبر 2021"],["2021-05","مايو 2021"],["2020-11","نوفمبر 2020"],["2020-03","مارس 2020"],["2019-06","يونيو 2019"]]
 const AR_PAST_NO={"2020-03":["MS"],"2021-05":["ER"]}
 ;
 const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
@@ -20435,7 +20611,8 @@ const b=document.createElement("button")
 b.id="pgBack"
 b.className="pg-back pg-back-in"
 b.type="button"
-b.textContent=LANG==="en"||main.getAttribute("dir")==="ltr"?"← Back":"→ رجوع"
+const bh=main.querySelector(".page-head")
+b.textContent=LANG==="en"||main.getAttribute("dir")==="ltr"||bh&&bh.closest('[dir="ltr"]')&&LANG!=="en"&&bh.getAttribute("dir")==="ltr"?"← Back":"→ رجوع"
 b.onclick=()=>{if(history.length>1)history.back()
 else location.hash="#/"}
 const crumbs=main.querySelector(".crumbs, .sec-back")
