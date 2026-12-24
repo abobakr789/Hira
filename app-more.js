@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b242b9a6e07a"
+window.__moreBuild="62783297ea1b"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -23527,7 +23527,7 @@ return S},add:async(segs,v)=>{for(const g of segs){const{error}=await sb.rpc("hi
 if(error){toast(/subscription/.test(error.message)?en?"Juz' Amma is open to everyone; tracking other surahs needs a subscription.":"متابعة جزء عمّ متاحة للجميع، وبقية السور ضمن اشتراك حراء.":(en?"Could not save: ":"تعذّر الحفظ: ")+error.message)
 return false}}toast(v?en?"Saved to your memorisation path":"سُجّل في مسار حفظك":en?"Marked for review":"سُجّل للمراجعة")
 return true}}:null
-TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",v:params.get("v")||"",fix:params.get("fix")==="1",hs:params.get("hs")==="1",les,en,rec,hw,hwNew,memo})}async function pageOverview(params){const h=navH()
+TIL.mushaf(document.getElementById("mfRoot"),{p:+(params.get("p")||0),s:+(params.get("s")||0),j:+(params.get("j")||0),k:params.get("k")||"",v:params.get("v")||"",fix:params.get("fix")==="1",hs:params.get("hs")==="1",kh:params.get("kh")||"",les,en,rec,hw,hwNew,memo})}async function pageOverview(params){const h=navH()
 setNav("manage")
 const hod=!isSchoolAdmin()&&isHodAny()
 if(!isSchoolAdmin()&&!hod){h(`<div class="wrap loading">${LANG==="en"?"This page is for school admins and heads of department.":"هذه الصفحة لإدارة المدرسة ورؤساء الأقسام."}</div>`)

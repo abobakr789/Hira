@@ -10482,6 +10482,22 @@ html.v2 .wsq-ph .ph-art{inset-inline-end:max(130px,calc(50% - 460px))}
 
 
 
+@media(max-width:560px){.wsq .wsq-tabs{gap:0}.wsq .wsq-tab{flex:1 1 0;padding:6px 2px;font-size:15.5px}
+ .wsq .wsq-grid{table-layout:fixed}.wsq .wsq-grid th{min-width:0;padding:0 1px;font-size:12px}.wsq .wsq-grid thead th:first-child{width:58px}.wsq .wsq-grid thead th span{font-size:11px}.wsq .wsq-grid .wsq-c{min-width:0;padding:0}}
+.wsq-sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.wsq-sub button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;min-height:42px;font-weight:600}.wsq-sub button.on{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}
+.wsq-pth{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}.wsq-pth b{display:block;font-size:20px;line-height:1.5}.wsq-pth .pm-t{color:#0F5CA8}.wsq-pth small{color:var(--muted)}
+.wsq-pt .wsq-pr.cur{border-color:#1266BB;box-shadow:0 0 0 3px rgba(47,143,219,.2);background:#EAF5FF}.wsq-pt .wsq-pr.cur small{color:#0D4C8C;font-weight:700}.wsq-pt .wsq-pr.soon{background:#FAFCFE}.wsq-pt .wsq-pr.soon span{font-weight:600}
+@media(max-width:560px){.wsq-pt .wsq-prs{gap:5px}.wsq-pt .wsq-pr{padding:8px 1px;min-width:0}.wsq-pt .wsq-pr span{font-size:14px}.wsq-pt .wsq-pr small{font-size:11.5px;white-space:nowrap}}
+.wsq-line{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin-top:10px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:start}.wsq-line small{color:var(--muted);flex:1}.wsq-line i{color:#0F5CA8;font-style:normal}.wsq-steps .wsq-line{margin-top:0}
+.wsq-okl{color:#14653A;font-weight:700;list-style:none}li.wsq-okl{padding:10px 14px;border-radius:14px;background:#E8F6EE}section.wsq-okl{padding-block:12px}
+.wsq-kh .wsq-sub{margin:12px 0}.wsq-kh .wsq-in{max-width:130px}.wsq-sum small{display:block;margin-top:6px;color:var(--muted)}
+.wsq-pt .wsq-pr small{display:block}
+html[lang=en] .wsq .wsq-tab,.wsq[dir=ltr] .wsq-tab{letter-spacing:0}
+@media(max-width:560px){.wsq[dir=ltr] .wsq-tab,[dir=ltr] .wsq .wsq-tab{font-size:13.5px}}
+.wsq .wsq-wird .wsq-btn{background:#fff;color:#0D4C8C;border-color:#fff;box-shadow:none}
+.wsq-kh a.wsq-btn{text-decoration:none}.wsq-kh .wsq-in{display:block}.wsq h2+.wsq-ads{margin-top:12px}
+
+
 
 
 html.v2 {
@@ -12133,6 +12149,7 @@ const JUZ_AMMA=78
 const SEG=10
 const RINT=[1,3,7,14,30,60]
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]
+const DAYS_S=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"]
 const DAYS_EN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
 const PR=[["الفجر","Fajr"],["الظهر","Dhuhr"],["العصر","Asr"],["المغرب","Maghrib"],["العشاء","Isha"]]
 const AD=[["أذكار الصباح","Morning adhkar"],["أذكار المساء","Evening adhkar"],["أذكار بعد الصلاة","After-prayer adhkar"],["النوم والاستيقاظ","Sleep & waking"]]
@@ -12140,7 +12157,7 @@ const PST=[["—","—"],["في جماعة","In congregation"],["وحدي","Alon
 const PSYM=["","✓","○","↺","–"]
 const ST=[{k:"rec",ic:"📖",n:["تلاوة","Recite"],d:["أقرأ السورة قراءة صحيحة، وأستمع لتلاوة الشيخ خليفة الطنيجي.","Read the surah correctly and listen to Sheikh Khalifa Al-Tunaiji."]},{k:"hif",ic:"🧠",n:["حفظ","Memorise"],d:["أحفظ السورة مقطعًا مقطعًا، وأختبر نفسي بإخفاء الآيات.","Memorise it part by part, testing myself with the text hidden."]},{k:"fix",ic:"🔁",n:["تثبيت","Retain"],d:["أراجع ما حفظت في أيام متباعدة حتى يثبت.","Review at spaced intervals until it sticks."]},{k:"und",ic:"💡",n:["فهم","Understand"],d:["أفهم معاني الآيات وأكتب بكلماتي ما فهمته.","Understand the meanings and write what I understood in my own words."]},{k:"tad",ic:"🌱",n:["تدبّر","Reflect"],d:["أتدبّر رسالة السورة وأنوي عملًا واحدًا.","Reflect on the message and commit to one action."]}]
 const MODES={independent:["مستقل","Independent",["أنا أضع أهدافي وأتابع نفسي، وأعدّ المرحلة منجزة بنفسي.","I set my own goals and confirm my own progress."]],guided:["موجَّه","Guided",["المعلم يحدّد السور والمدة، وأنا أنفّذ وأؤكد إنجازي. وللمعلم أن يعتمد.","The teacher sets the surahs and dates; I do the work and confirm it. The teacher may approve."]],followed:["متابَع","Followed",["لا تُحسب المرحلة منجزة حتى يعتمدها المعلم بعد سماعي.","A stage counts only once the teacher approves it after hearing me."]]}
-const T={adhkarTab:["أذكاري","My adhkar"],adhkarNote:["اقرأ ما تستطيع بتدرّج؛ والأهم المداومة.","Read what you can, step by step: consistency matters most."],adhkarDone:["سجّلتُ هذه الأذكار اليوم","I did these adhkar today"],adTest:["اختبر حفظك","Test yourself"],adShowTxt:["أظهر النص","Show text"],adPeek:["المس النص لتتحقّق","Tap the text to check"],adMemQ:["حفظتُه؟","Memorised?"],adMemd:["حفظتُه","Memorised"],adMemToast:["بارك الله فيك! أُضيف إلى محفوظك","Well done! Added to what you know by heart"],adMemCount:["حفظتَ {n} من {t} ذكرًا مناسبًا لصفّك","You know {n} of {t} adhkar for your year by heart"],adMemNote:["يرى معلمك ما حفظتَ ليشجّعك ويساعدك، أما ما تقوله كل يوم فبينك وبين الله.","Your teacher can see what you have memorised, to encourage and help you. What you say each day stays between you and Allah."],adMemT:["الأذكار المحفوظة","Adhkar memorised"],adOf:["{n} من {t}","{n} of {t}"],adRead:["قرأته","Done"],adReadQ:["قرأته؟","Did you say it?"],adMore:["أكمل بقية الأذكار ({n})","Show the rest ({n})"],adCoreOnly:["اكتفِ بالأذكار الأساسية","Show the essentials only"],adRingHint:["أتمّها لتُسجَّل في جدولك","Finish them to log today"],adAllDone:["أتممتَها، بارك الله فيك","All done. well done!"],adAutoDone:["سُجّلت أذكار اليوم في جدولك","Today’s adhkar logged in your week"],fadl:["فضله:","Why say it:"],cntTap:["اضغط للعدّ","Tap to count"],cntDone:["أتممتَ العدد","Done"],cntReset:["من جديد","Reset"],adtrShow:["إظهار النطق","Show pronunciation"],adtrHide:["إخفاء النطق","Hide pronunciation"],adhkarLater:["لاحقًا حين تكبر","For later, when you are older"],rdBtn:["اقرأ معي","Read with me"],rdNext:["التالي","Next"],rdPrev:["السابق","Back"],rdFin:["أتممتُ","I finished"],rdClose:["إغلاق","Close"],rdTap:["اضغط عند كل مرة","Tap each time"],rdSay:["قُل:","Say:"],title:["وسابقوا","Wa Sābiqū"],sub:["رحلتك مع القرآن والصلاة والأذكار: تسابق نفسك، لا غيرك.","Your journey with the Qur’an, prayer and adhkar, you race yourself, not others."],loading:["جارٍ التحميل…","Loading…"],today:["اليوم","Today"],week:["أسبوعي","My week"],surahs:["قرآني","My Quran"],me:["عني","Settings"],login:["سجّل الدخول لتُحفظ بياناتك وتتابعها من أي جهاز. الآن تُحفظ على هذا الجهاز فقط.","Sign in to save your progress across devices. For now it is saved on this device only."],modeIs:["وضع الفصل","Class mode"],dueRev:["مراجعات مستحقة","Reviews due"],review:["راجع","Review"],noRev:["لا مراجعات مستحقة اليوم.","No reviews due today."],next:["خطواتك التالية","Your next steps"],nothing:["أضف سورة من «قرآني» لتبدأ رحلتك.","Add a surah from “My Quran” to begin."],prayersToday:["صلواتي اليوم","Today’s prayers"],adhkarToday:["أذكاري اليوم","Today’s adhkar"],privateNote:["هذا السجل لمساعدتك أنت. لا يراه أحد إلا إذا اخترت مشاركته مع معلمك.","This log is for you. No one sees it unless you choose to share it with your teacher."],streak:["أيام متتالية","days in a row"],welcomeBack:["أهلًا بعودتك. المهم أن تبدأ من جديد اليوم، وكل رجوع إلى الخير يُحسب لك.","Welcome back. What matters is starting again today."],pickState:["اختر الحالة","Choose a state"],legend:["✓ في جماعة · ○ وحدي · ↺ قضاء · – عذر","✓ congregation · ○ alone · ↺ made up · – excused"],week7:["آخر 7 أيام","Last 7 days"],counts:["في جماعة هذا الأسبوع","In congregation this week"],add:["أضف سورة","Add a surah"],search:["ابحث عن سورة…","Search a surah…"],juz:["جزء عمّ","Juz’ ʿAmma"],all:["كل السور","All surahs"],mine:["المضافة","Added"],ayat:["آية","verses"],progress:["التقدّم","Progress"],open:["افتح","Open"],remove:["أزل","Remove"],noSurahs:["لم تُضف سورًا بعد.","No surahs yet."],assigned:["مكلَّف بها","Assigned"],due:["الموعد","Due"],start:["أبدأ","Start"],done:["أتممتها","I finished"],undo:["تراجع","Undo"],s0:["لم تبدأ","Not started"],s1:["جارية","In progress"],s2:["بانتظار اعتماد المعلم","Awaiting teacher"],s3:["منجزة","Done"],s4:["معتمدة","Approved"],s5:["يطلب المعلم إعادتها","Teacher asks to redo"],selfTest:["اختبر نفسك: إخفاء الآيات","Test yourself: hide verses"],showAll:["إظهار الآيات","Show verses"],tapReveal:["المس الآية لتظهر أو تختفي.","Tap a verse to reveal or hide it."],tr:["الترجمة","Translation"],part:["المقطع","Part"],revNext:["المراجعة القادمة","Next review"],revToday:["اليوم","today"],revIn:["بعد","in"],revDays:["أيام","days"],revDone:["راجعتها","I reviewed"],revHard:["تعثّرت","I struggled"],revInfo:["تبدأ مراجعات التثبيت بعد أن تُتمّ الحفظ، في أيام متباعدة: 1 ثم 3 ثم 7 ثم 14 ثم 30 ثم 60.","Reviews start once you finish memorising, at 1, 3, 7, 14, 30 and 60 days."],hzGo:["ابدأ جلسة حفظ","Start a session"],hzMore:["أكمل الحفظ","Carry on memorising"],hzKnow:["أحفظها كاملة","I already know it"],hzCnt:["حفظت","Memorised"],hzOf:["من","of"],hzRev:["راجع الآن","Review now"],hzAsk:["راجعتها، أعدها للاعتماد","Revised, send for approval"],hzKept:["هذه السورة في سجل حفظك، فتبقى في القائمة.","This surah is in your memorisation record, so it stays on the list."],hzPath:["مسار حفظي","My memorisation path"],hzOne:["ما تحفظه هنا وفي «مسار حفظي» سجل واحد.","What you memorise here and in your path is one record."],undWrite:["اكتب بكلماتك: ماذا فهمت من هذه السورة؟","In your own words: what did you understand?"],tadWrite:["ما الرسالة التي أخذتها؟ وما العمل الواحد الذي سأفعله هذا الأسبوع؟","What message did you take? What one action will you do this week?"],saveNote:["حفظ","Save"],saved:["حُفظ","Saved"],teacherNote:["ملاحظة المعلم","Teacher’s note"],shareT:["شارك سجل صلاتي وأذكاري مع معلمي","Share my prayer and adhkar log with my teacher"],shareH:["مغلقة افتراضيًا. إذا فتحتها يرى معلمك سجلك، وتستطيع إغلاقها في أي وقت. لا يراه غيره.","Off by default. If on, your teacher can see your log; you can turn it off any time. No one else sees it."],gradeL:["صفّي","My grade"],gradeAuto:["من فصلك","from your class"],report:["تقريري الأسبوعي","My weekly report"],reportH:["اكتب أسطرًا عن أسبوعك مع القرآن والصلاة: ما الذي نجح؟ وما الذي سأحسّنه؟","A few lines on your week with the Qur’an and prayer: what worked, what will you improve?"],back:["العودة","Back"],reciteH:["استمع لتلاوة الشيخ خليفة الطنيجي","Listen to Sheikh Khalifa Al-Tunaiji"],loadErr:["تعذّر تحميل الآيات. تحقّق من الاتصال.","Could not load the verses. Check your connection."],tTitle:["متابعة الفصل","Class follow-up"],cls:["الفصل","Class"],noCls:["لا فصول مرتبطة بحسابك.","No classes linked to your account."],mode:["وضع المتابعة","Follow-up mode"],modeSaved:["حُفظ وضع الفصل","Class mode saved"],assignT:["تكليف سور","Assign surahs"],assignBtn:["كلّف الفصل","Assign to class"],assignNote:["ملاحظة (اختيارية)","Note (optional)"],assignPick:["اختر سورة واحدة على الأقل.","Pick at least one surah."],assignList:["التكليفات الحالية","Current assignments"],noAssign:["لا تكليفات.","No assignments."],delQ:["حذف هذا التكليف؟","Delete this assignment?"],pending:["بانتظار اعتمادك","Waiting for your approval"],noPending:["لا شيء ينتظر الاعتماد.","Nothing awaiting approval."],approve:["اعتماد","Approve"],redo:["إعادة","Redo"],redoNote:["سبب الإعادة (اختياري):","Reason (optional):"],table:["جدول المتابعة","Follow-up table"],student:["الطالب","Student"],status:["الحالة","Status"],stalled:["متوقف","Stalled"],notStarted:["لم يبدأ","Not started"],active:["منتظم","On track"],noStudents:["لا طلاب في هذا الفصل.","No students in this class."],noAssigned:["كلّف الفصل بسورة ليظهر الجدول.","Assign a surah to show the table."],habitsT:["العبادة في الفصل (مجاميع فقط)","Worship in the class (totals only)"],habitsH:["لا تُعرض أسماء ولا تفاصيل. يظهر الملخص عندما يسجّل خمسة طلاب أو أكثر في الأسبوع.","No names or details. The summary shows once five or more students have logged this week."],habitsNone:["لم يسجّل عدد كافٍ من الطلاب هذا الأسبوع ليظهر الملخص.","Not enough students have logged this week to show a summary."],reporting:["سجّلوا هذا الأسبوع","logged this week"],jamaShare:["صلوات في جماعة","prayers in congregation"],aloneShare:["صلوات منفردة","prayers alone"],qadaShare:["قضاء","made up"],adhShare:["أذكار مُنجزة","adhkar done"],sharedT:["طلاب شاركوك سجلهم","Students who shared their log"],sharedNone:["لم يشارك أحد سجله معك.","No one has shared their log with you."],preview:["معاينة كطالب","Preview as student"],backT:["العودة إلى لوحة المعلم","Back to teacher view"],err:["حدث خطأ. حاول مرة أخرى.","Something went wrong. Try again."]}
+const T={adhkarTab:["أذكاري","My adhkar"],adhkarNote:["اقرأ ما تستطيع بتدرّج؛ والأهم المداومة.","Read what you can, step by step: consistency matters most."],adhkarDone:["سجّلتُ هذه الأذكار اليوم","I did these adhkar today"],adTest:["اختبر حفظك","Test yourself"],adShowTxt:["أظهر النص","Show text"],adPeek:["المس النص لتتحقّق","Tap the text to check"],adMemQ:["حفظتُه؟","Memorised?"],adMemd:["حفظتُه","Memorised"],adMemToast:["بارك الله فيك! أُضيف إلى محفوظك","Well done! Added to what you know by heart"],adMemCount:["حفظتَ {n} من {t} ذكرًا مناسبًا لصفّك","You know {n} of {t} adhkar for your year by heart"],adMemNote:["يرى معلمك ما حفظتَ ليشجّعك ويساعدك، أما ما تقوله كل يوم فبينك وبين الله.","Your teacher can see what you have memorised, to encourage and help you. What you say each day stays between you and Allah."],adMemT:["الأذكار المحفوظة","Adhkar memorised"],adOf:["{n} من {t}","{n} of {t}"],adRead:["قرأته","Done"],adReadQ:["قرأته؟","Did you say it?"],adMore:["أكمل بقية الأذكار ({n})","Show the rest ({n})"],adCoreOnly:["اكتفِ بالأذكار الأساسية","Show the essentials only"],adRingHint:["أتمّها لتُسجَّل في جدولك","Finish them to log today"],adAllDone:["أتممتَها، بارك الله فيك","All done. well done!"],adAutoDone:["سُجّلت أذكار اليوم في جدولك","Today’s adhkar logged in your week"],fadl:["فضله:","Why say it:"],cntTap:["اضغط للعدّ","Tap to count"],cntDone:["أتممتَ العدد","Done"],cntReset:["من جديد","Reset"],adtrShow:["إظهار النطق","Show pronunciation"],adtrHide:["إخفاء النطق","Hide pronunciation"],adhkarLater:["لاحقًا حين تكبر","For later, when you are older"],rdBtn:["اقرأ معي","Read with me"],rdNext:["التالي","Next"],rdPrev:["السابق","Back"],rdFin:["أتممتُ","I finished"],rdClose:["إغلاق","Close"],rdTap:["اضغط عند كل مرة","Tap each time"],rdSay:["قُل:","Say:"],title:["وسابقوا","Wa Sābiqū"],sub:["رحلتك مع القرآن والصلاة والأذكار: تسابق نفسك، لا غيرك.","Your journey with the Qur’an, prayer and adhkar, you race yourself, not others."],loading:["جارٍ التحميل…","Loading…"],today:["اليوم","Today"],week:["أسبوعي","My week"],surahs:["قرآني","My Quran"],me:["الإعدادات","Settings"],login:["سجّل الدخول لتُحفظ بياناتك وتتابعها من أي جهاز. الآن تُحفظ على هذا الجهاز فقط.","Sign in to save your progress across devices. For now it is saved on this device only."],modeIs:["وضع الفصل","Class mode"],dueRev:["مراجعات مستحقة","Reviews due"],review:["راجع","Review"],noRev:["لا مراجعات مستحقة اليوم.","No reviews due today."],next:["خطواتك التالية","Your next steps"],nothing:["أضف سورة من «قرآني» لتبدأ رحلتك.","Add a surah from “My Quran” to begin."],prayersToday:["صلواتي اليوم","Today’s prayers"],adhkarToday:["أذكاري اليوم","Today’s adhkar"],privateNote:["هذا السجل لمساعدتك أنت. لا يراه أحد إلا إذا اخترت مشاركته مع معلمك.","This log is for you. No one sees it unless you choose to share it with your teacher."],streak:["أيام متتالية","days in a row"],welcomeBack:["أهلًا بعودتك. المهم أن تبدأ من جديد اليوم، وكل رجوع إلى الخير يُحسب لك.","Welcome back. What matters is starting again today."],pickState:["اختر الحالة","Choose a state"],legend:["✓ في جماعة · ○ وحدي · ↺ قضاء · – عذر","✓ congregation · ○ alone · ↺ made up · – excused"],week7:["آخر 7 أيام","Last 7 days"],counts:["صلاة سجّلتها هذا الأسبوع","prayers logged this week"],countsJ:["منها في جماعة:","In congregation:"],add:["أضف سورة","Add a surah"],search:["ابحث عن سورة…","Search a surah…"],juz:["جزء عمّ","Juz’ ʿAmma"],all:["كل السور","All surahs"],mine:["المضافة","Added"],ayat:["آية","verses"],progress:["التقدّم","Progress"],open:["افتح","Open"],remove:["أزل","Remove"],noSurahs:["لم تُضف سورًا بعد.","No surahs yet."],assigned:["مكلَّف بها","Assigned"],due:["الموعد","Due"],start:["أبدأ","Start"],done:["أتممتها","I finished"],undo:["تراجع","Undo"],s0:["لم تبدأ","Not started"],s1:["جارية","In progress"],s2:["بانتظار اعتماد المعلم","Awaiting teacher"],s3:["منجزة","Done"],s4:["معتمدة","Approved"],s5:["يطلب المعلم إعادتها","Teacher asks to redo"],selfTest:["اختبر نفسك: إخفاء الآيات","Test yourself: hide verses"],showAll:["إظهار الآيات","Show verses"],tapReveal:["المس الآية لتظهر أو تختفي.","Tap a verse to reveal or hide it."],tr:["الترجمة","Translation"],part:["المقطع","Part"],revNext:["المراجعة القادمة","Next review"],revToday:["اليوم","today"],revIn:["بعد","in"],revDays:["أيام","days"],revDone:["راجعتها","I reviewed"],revHard:["تعثّرت","I struggled"],revInfo:["تبدأ مراجعات التثبيت بعد أن تُتمّ الحفظ، في أيام متباعدة: 1 ثم 3 ثم 7 ثم 14 ثم 30 ثم 60.","Reviews start once you finish memorising, at 1, 3, 7, 14, 30 and 60 days."],gPray:["الصلاة","Prayer"],gTimes:["المواقيت والقبلة","Times & Qibla"],gTable:["الجدول","Table"],gAd:["الأذكار","Adhkar"],qToday:["القرآن اليوم","Qur’an today"],qHifz:["جلسة الحفظ","Memorisation session"],qDone:["أتممت حفظ اليوم","Today’s memorising is done"],qPlan:["ضع خطة حفظ تناسبك","Set a memorisation plan"],qPlanS:["جزء عمّ متاح لك كاملًا.","Juz’ Amma is open to you in full."],khT:["ختمة القرآن","Reading the whole Qur’an"],khH:["اختر كم تقرأ كل يوم، وترى متى تختم بإذن الله. وإن فاتك يوم فلا يتراكم عليك شيء.","Choose how much to read each day and see when you will finish. Miss a day and nothing piles up."],khFrom:["ابدأ من صفحة","Start from page"],khGo:["ابدأ الختمة","Start"],khRead:["اقرأ","Read"],khOk:["أتممت الورد","I read it"],khMore:["زد وردًا","Read more"],khUndo:["تراجع","Undo"],khStop:["إنهاء الختمة","End this reading"],khStopQ:["إنهاء هذه الختمة؟ لا يُحذف ما حفظته.","End this reading? Your memorisation is not affected."],khEnd:["ختمت القرآن الكريم. تقبّل الله منك.","You finished the Qur’an. May Allah accept it."],khAgain:["ابدأ ختمة جديدة","Start again"],khDone:["أتممت ورد اليوم","Today’s reading is done"],adEnd:["أذكار اليوم والتسبيح","Adhkar and tasbih today"],tsbNone:["لم تبدأ اليوم","Not started today"],hzGo:["ابدأ جلسة حفظ","Start a session"],hzMore:["أكمل الحفظ","Carry on memorising"],hzKnow:["أحفظها كاملة","I already know it"],hzCnt:["حفظت","Memorised"],hzOf:["من","of"],hzRev:["راجع الآن","Review now"],hzAsk:["راجعتها، أعدها للاعتماد","Revised, send for approval"],hzKept:["هذه السورة في سجل حفظك، فتبقى في القائمة.","This surah is in your memorisation record, so it stays on the list."],hzPath:["مسار حفظي","My memorisation path"],hzOne:["ما تحفظه هنا وفي «مسار حفظي» سجل واحد.","What you memorise here and in your path is one record."],undWrite:["اكتب بكلماتك: ماذا فهمت من هذه السورة؟","In your own words: what did you understand?"],tadWrite:["ما الرسالة التي أخذتها؟ وما العمل الواحد الذي سأفعله هذا الأسبوع؟","What message did you take? What one action will you do this week?"],saveNote:["حفظ","Save"],saved:["حُفظ","Saved"],teacherNote:["ملاحظة المعلم","Teacher’s note"],shareT:["شارك سجل صلاتي وأذكاري مع معلمي","Share my prayer and adhkar log with my teacher"],shareH:["مغلقة افتراضيًا. إذا فتحتها يرى معلمك سجلك، وتستطيع إغلاقها في أي وقت. لا يراه غيره.","Off by default. If on, your teacher can see your log; you can turn it off any time. No one else sees it."],gradeL:["صفّي","My grade"],gradeAuto:["تلقائيًّا","automatic"],report:["تقريري الأسبوعي","My weekly report"],reportH:["اكتب أسطرًا عن أسبوعك مع القرآن والصلاة: ما الذي نجح؟ وما الذي سأحسّنه؟","A few lines on your week with the Qur’an and prayer: what worked, what will you improve?"],back:["العودة","Back"],reciteH:["استمع لتلاوة الشيخ خليفة الطنيجي","Listen to Sheikh Khalifa Al-Tunaiji"],loadErr:["تعذّر تحميل الآيات. تحقّق من الاتصال.","Could not load the verses. Check your connection."],tTitle:["متابعة الفصل","Class follow-up"],cls:["الفصل","Class"],noCls:["لا فصول مرتبطة بحسابك.","No classes linked to your account."],mode:["وضع المتابعة","Follow-up mode"],modeSaved:["حُفظ وضع الفصل","Class mode saved"],assignT:["تكليف سور","Assign surahs"],assignBtn:["كلّف الفصل","Assign to class"],assignNote:["ملاحظة (اختيارية)","Note (optional)"],assignPick:["اختر سورة واحدة على الأقل.","Pick at least one surah."],assignList:["التكليفات الحالية","Current assignments"],noAssign:["لا تكليفات.","No assignments."],delQ:["حذف هذا التكليف؟","Delete this assignment?"],pending:["بانتظار اعتمادك","Waiting for your approval"],noPending:["لا شيء ينتظر الاعتماد.","Nothing awaiting approval."],approve:["اعتماد","Approve"],redo:["إعادة","Redo"],redoNote:["سبب الإعادة (اختياري):","Reason (optional):"],table:["جدول المتابعة","Follow-up table"],student:["الطالب","Student"],status:["الحالة","Status"],stalled:["متوقف","Stalled"],notStarted:["لم يبدأ","Not started"],active:["منتظم","On track"],noStudents:["لا طلاب في هذا الفصل.","No students in this class."],noAssigned:["كلّف الفصل بسورة ليظهر الجدول.","Assign a surah to show the table."],habitsT:["العبادة في الفصل (مجاميع فقط)","Worship in the class (totals only)"],habitsH:["لا تُعرض أسماء ولا تفاصيل. يظهر الملخص عندما يسجّل خمسة طلاب أو أكثر في الأسبوع.","No names or details. The summary shows once five or more students have logged this week."],habitsNone:["لم يسجّل عدد كافٍ من الطلاب هذا الأسبوع ليظهر الملخص.","Not enough students have logged this week to show a summary."],reporting:["سجّلوا هذا الأسبوع","logged this week"],jamaShare:["صلوات في جماعة","prayers in congregation"],aloneShare:["صلوات منفردة","prayers alone"],qadaShare:["قضاء","made up"],adhShare:["أذكار مُنجزة","adhkar done"],sharedT:["طلاب شاركوك سجلهم","Students who shared their log"],sharedNone:["لم يشارك أحد سجله معك.","No one has shared their log with you."],preview:["معاينة كطالب","Preview as student"],backT:["العودة إلى لوحة المعلم","Back to teacher view"],err:["حدث خطأ. حاول مرة أخرى.","Something went wrong. Try again."]}
 let C=null,S=null,UID="anon",MODE="independent",ASSIGN=[],APPR={},CLS=[],AUTOGRADE=0,REMOTE_FOR=null,ROOT=null,TAB="today",PREVIEW=false,SYNC=null,SELCLS="",HIDE=false,TRN=false,SEGI=0,TSEL=new Set
 let HZ=null
 const hz=sn=>!!(HZ&&HZ.can(sn))
@@ -12149,6 +12166,9 @@ const BK=()=>L()?'<i class="wsq-mir" aria-hidden="true">→</i>':"→"
 const t=k=>{const v=T[k]
 return v?v[L()]||v[0]:k}
 const nm=sn=>NAMES[sn-1]
+const cn=(n,one,two,few,many)=>n===1?one:n===2?two:n%100>=3&&n%100<=10?n+" "+few:n+" "+many
+const ayN=n=>L()?"‎"+n+" verses":cn(n,"آية واحدة","آيتان","آيات","آية")
+const pgN=n=>L()?n+(n===1?" page":" pages"):cn(n,"صفحة واحدة","صفحتان","صفحات","صفحة")
 const esc=s=>C&&C.esc?C.esc(s):String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 const pad=n=>String(n).padStart(2,"0")
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())
@@ -12192,6 +12212,7 @@ if(r1&&r1.data){const rs=r1.data.surahs||{}
 for(const k in rs){const a=S.surahs[k],b=rs[k]
 if(b&&(!a||(b.t||0)>(a.t||0)))S.surahs[k]=b}const g=r1.data.goal||{}
 S.goal.act=[...new Set([...S.goal.act||[],...g.act||[]])].sort().slice(-120)
+if(g.kh&&(!S.goal.kh||(g.kh.t||0)>(S.goal.kh.t||0)))S.goal.kh=g.kh
 if(!S.goal.grade&&g.grade)S.goal.grade=g.grade
 S.goal.rep=Object.assign({},g.rep||{},S.goal.rep||{})
 const ra=g.adm||{},la=S.goal.adm||{}
@@ -12212,7 +12233,8 @@ const ids=CLS.map(c=>c.id)
 const m=await C.sb.from("wsq_class").select("class_id,mode").in("class_id",ids)
 const rank={independent:0,guided:1,followed:2};(m&&m.data||[]).forEach(r=>{if(rank[r.mode]>rank[MODE])MODE=r.mode})
 const a=await C.sb.from("wsq_assign").select("id,class_id,surahs,due_at,note").in("class_id",ids).order("due_at",{ascending:true,nullsFirst:false})
-ASSIGN=a&&a.data||[]}const ap=await C.sb.from("wsq_approvals").select("surah,stage,ok,note,at").eq("user_id",UID);(ap&&ap.data||[]).forEach(r=>{APPR[r.surah+":"+r.stage]=r})}catch(e){}}const grade=()=>S.goal.grade||AUTOGRADE||0
+ASSIGN=a&&a.data||[]}if(!AUTOGRADE){const pf=C.state&&C.state.profile
+AUTOGRADE=pf&&pf.role==="student"&&+pf.year_group||0}const ap=await C.sb.from("wsq_approvals").select("surah,stage,ok,note,at").eq("user_id",UID);(ap&&ap.data||[]).forEach(r=>{APPR[r.surah+":"+r.stage]=r})}catch(e){}}const grade=()=>S.goal.grade||AUTOGRADE||0
 const tier=()=>{const g=grade()
 return g&&g<=4?"young":g>=10?"senior":"mid"}
 function ent(sn,create){let e=S.surahs[sn]
@@ -12230,6 +12252,7 @@ if(a)return a.ok?4:5
 const e=S.surahs[sn]
 const c=e&&e.s[i]||0
 if(c===2)return MODE==="followed"?2:3
+if(i===0&&c===0&&MODE!=="followed"&&hz(sn)&&HZ.S[sn]&&HZ.S[sn].full)return 3
 return c}const isDone=v=>v===3||v===4
 function pct(sn){let n=0
 for(let i=0;i<5;i++)if(isDone(eff(sn,i)))n++
@@ -12274,7 +12297,7 @@ e.t=Date.now()
 ch=true}})
 if(ch)save()}function mySurahs(){const set=new Set(Object.keys(S.surahs).map(Number))
 ASSIGN.forEach(a=>(a.surahs||[]).forEach(n=>set.add(n)))
-return[...set].sort((a,b)=>a-b)}function firstOpenStage(sn){for(let i=0;i<5;i++)if(!isDone(eff(sn,i)))return i
+return[...set].sort((a,b)=>a-b)}function firstOpenStage(sn){for(let i=0;i<5;i++)if(!isDone(eff(sn,i))&&!(i===2&&hz(sn)&&HZ.S[sn]&&HZ.S[sn].full))return i
 return-1}function dayObj(key,create){let d=S.days[key]
 if(!d&&create)d=S.days[key]={p:[0,0,0,0,0],a:[0,0,0,0],t:Date.now()}
 return d}function setPrayer(key,i,v){const d=dayObj(key,true)
@@ -12331,8 +12354,7 @@ for(let o=-6;o<=0;o++)days.push(dayKey(o))
 const v=days.map(k=>ts.days[k]||0),mx=Math.max(1,...v)
 const nmD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ar=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"]
 return days.map((k,i)=>{const d=new Date(k+"T12:00:00")
-return`<div class="tsb-bar${i===6?" now":""}"><b>${v[i]||""}</b><i style="height:${Math.max(4,Math.round(v[i]/mx*54))}px"></i><small>${(L()?nmD:ar)[d.getDay()]}</small></div>`}).join("")}function tsbMini(){const ts=tsbLoad(),n=ts.days[dayKey(0)]||0
-return`<section class="wsq-card wsq-mini"><div><small>${t("tsbTab")}</small><b>${n?n:"—"}</b> <small>${t("tsbToday")}</small></div><button class="wsq-btn gold" data-act="tab" data-v="tsb">${L()?"Open":"افتح"}</button></section>`}function tsbPaint(){const ts=tsbLoad(),ln=L(),k=dayKey(0),n=ts.cnt[ts.p]||0
+return`<div class="tsb-bar${i===6?" now":""}"><b>${v[i]||""}</b><i style="height:${Math.max(4,Math.round(v[i]/mx*54))}px"></i><small>${(L()?nmD:ar)[d.getDay()]}</small></div>`}).join("")}function tsbPaint(){const ts=tsbLoad(),ln=L(),k=dayKey(0),n=ts.cnt[ts.p]||0
 const dig=v=>String(v)
 const q=id=>document.getElementById(id)
 if(!q("tsbN"))return
@@ -12373,13 +12395,18 @@ return true}if(a==="tsbWake"){if(TSWAKE){try{TSWAKE.release()}catch(e){}TSWAKE=n
 rerender()
 return true}try{navigator.wakeLock.request("screen").then(w=>{TSWAKE=w
 w.addEventListener("release",()=>{TSWAKE=null})
-if(TAB==="tsb")rerender()}).catch(()=>{})}catch(e){}return true}return false}function wirdKind(hh){try{const td=ptDay(0),n=Date.now()
-if(isFinite(td[0])&&isFinite(td[3]))return n>=td[3]||n<td[0]?1:0}catch(e){}return hh>=15||hh<4?1:0}function wirdCard(){const g=grade(),ln=L(),hh=(new Date).getHours(),kd=wirdKind(hh)
+if(TAB==="tsb")rerender()}).catch(()=>{})}catch(e){}return true}return false}function wirdKind(hh){let k=hh>=15||hh<4?1:0,night=hh>=20||hh<4,late=hh<4
+try{const td=ptDay(0),n=Date.now()
+if(isFinite(td[0])&&isFinite(td[3])&&isFinite(td[5])){k=n>=td[3]||n<td[0]?1:0
+night=n>=td[5]||n<td[0]
+late=n<td[0]}}catch(e){}if(k&&night){const d=S.days[dayKey(0)]
+if(late||d&&d.a&&d.a[1])return 3}return k}function wirdCard(){const g=grade(),ln=L(),hh=(new Date).getHours(),kd=wirdKind(hh)
 const list=ADK.filter(x=>x.kinds.includes(kd)&&(!g||x.min<=g))
-const vis=list.slice()
+const core=kd<2&&!ADFULL[kd]?list.filter(x=>x.core):[],vis=core.length>=3?core:list
 if(!vis.length)return""
 const dn=vis.filter(x=>(ADCNT[x.id+"@"+kd]||0)>=adTot(x)).length,d=S.days[dayKey(0)],fin=d&&d.a&&d.a[kd]
-return`<section class="wsq-card wsq-wird"><div><small>${t("wirdNow")}</small><h2>${kd?t("wirdE"):t("wirdM")}</h2><div class="wsq-bar"><i style="width:${Math.round(dn/vis.length*100)}%"></i></div><small>${fin?"✓ "+t("wirdDone"):t("adOf").replace("{n}",dn).replace("{t}",vis.length)}</small></div><button class="wsq-btn gold" data-act="wirdGo" data-v="${kd}">${t("wirdGo")} ${ln?"→":"←"}</button></section>`}const ADQ={},ADQE={},ADQT={}
+if(fin)return`<section class="wsq-card wsq-okl">✓ ${AD[kd][ln]}: ${t("wirdDone")}</section>`
+return`<section class="wsq-card wsq-wird"><div><small>${t("wirdNow")}</small><h2>${AD[kd][ln]}</h2><div class="wsq-bar"><i style="width:${Math.round(dn/vis.length*100)}%"></i></div><small>${fin?"✓ "+t("wirdDone"):t("adOf").replace("{n}",dn).replace("{t}",vis.length)}</small></div><button class="wsq-btn gold" data-act="wirdGo" data-v="${kd}">${t("wirdGo")} ${ln?"→":"←"}</button></section>`}const ADQ={},ADQE={},ADQT={}
 const ADCNT=(()=>{try{const o=JSON.parse(localStorage.getItem("hiraa-wsq-cnt")||"{}")
 return o.d===dayKey(0)?o.c:{}}catch(e){return{}}})()
 const ADHIDE=new Set
@@ -12581,8 +12608,7 @@ let key=dayKey(0)
 if(k<0){k=5
 key=dayKey(-1)}const pi=k===0?0:k-1,d=S.days[key],ok=!!(d&&d.p&&d.p[pi]>0)
 return{pi,key,ok,name:T.prN[k][L()]}}function prLog(){const c=prCur(),ln=L()
-return c.ok?`<div class="pr-log ok"><span>✓ ${c.name}</span><button class="wsq-btn" data-act="wirdGo" data-v="2">${ln?"Adhkar after prayer":"أذكار بعد الصلاة"}</button></div>`:`<div class="pr-log"><span>${c.name}</span><button class="wsq-btn gold" data-act="prLog" data-d="${c.key}" data-i="${c.pi}">${ln?"I prayed":"سجّلتُ صلاتي"}</button></div>`}function prayMini(){const n=ptNext(),ln=L()
-return`<section class="wsq-card wsq-pmini"><div><small>${t("prNext")}</small><b>${T.prN[n.i][ln]} <span class="pm-t">${fmtT(n.at)}</span></b><small id="prCdM">${t("prIn")} ${fmtLeft(n.at-Date.now())}</small></div><button class="wsq-btn gold" data-act="tab" data-v="pray">${ln?"Open":"افتح"}</button>${prLog()}</section>`}const KAABA=[21.4225,39.8262]
+return c.ok?`<div class="pr-log ok"><span>✓ ${c.name}</span><button class="wsq-btn" data-act="wirdGo" data-v="2">${ln?"Adhkar after prayer":"أذكار بعد الصلاة"}</button></div>`:`<div class="pr-log"><span>${c.name}</span><button class="wsq-btn gold" data-act="prLog" data-d="${c.key}" data-i="${c.pi}">${ln?"I prayed":"سجّلتُ صلاتي"}</button></div>`}const KAABA=[21.4225,39.8262]
 function qbCalc(){const f1=PL.lat,l1=PL.lng,f2=KAABA[0],l2=KAABA[1],dl=l2-l1
 const br=fixA(atan2D(sinD(dl)*cosD(f2),cosD(f1)*sinD(f2)-sinD(f1)*cosD(f2)*cosD(dl)))
 const a=Math.sin((f2-f1)*D2R/2)**2+Math.cos(f1*D2R)*Math.cos(f2*D2R)*Math.sin(dl*D2R/2)**2
@@ -12678,47 +12704,83 @@ if(nx){const dd=nx.days
 const when=dd===0?t("calTd"):dd===1?t("calTom"):t("calIn")+" "+dd+" "+t("calDays")
 nxt=`<section class="wsq-card cl-next"><div><small>${t("calNext")}</small><b>${nx.o[2][ln]}</b></div><span class="cl-chip">${when}</span></section>`}const lst=gm.filter(Boolean).map(([d,n])=>`<li><b>${d} ${HMON[fh.m-1][ln]}</b> ${n}</li>`).join("")
 const nav=(v,ic)=>`<button class="cl-nav" data-act="calNav" data-v="${v}" aria-label="${v>0?ln?"Next month":"الشهر التالي":ln?"Previous month":"الشهر السابق"}">${ic}</button>`
-return`${nxt}<section class="wsq-card cl"><div class="cl-h">${nav(-1,BK())}<div><h3>${HMON[fh.m-1][ln]} ${fh.y}${ln?" AH":" هـ"}</h3><small>${gl}</small></div>${nav(1,ln?"→":"←")}</div>\n  <div class="cl-w">${WD.map(w=>`<span>${w[ln]}</span>`).join("")}</div><div class="cl-g">${cells.join("")}</div>\n  ${fh.y===th.y&&fh.m===th.m?"":`<button class="wsq-btn" data-act="calToday" style="margin-top:10px">${t("calToday")}</button>`}\n  <h4 class="cl-lh">${t("calMon")}</h4>${lst?`<ul class="cl-l">${lst}</ul>`:`<p class="wsq-hint">${t("calNone")}</p>`}<p class="wsq-hint"><span class="cl-wd"></span> ${t("calWhite")}: 13 – 15</p><p class="wsq-hint">${t("calNote")}</p></section>`}function tabsBar(){const T2=[["today","today"],["week","week"],["surahs","surahs"],["adhkar","adhkarTab"],["tsb","tsbTab"],["pray","prayTab"],["cal","calTab"],["me","me"]]
-return`<nav class="wsq-tabs" role="tablist">${T2.map(([k,l])=>`<button role="tab" aria-selected="${TAB===k}" class="wsq-tab${TAB===k?" on":""}" data-act="tab" data-v="${k}">${t(l)}</button>`).join("")}</nav>`}const GMN=[["يناير","Jan"],["فبراير","Feb"],["مارس","Mar"],["أبريل","Apr"],["مايو","May"],["يونيو","Jun"],["يوليو","Jul"],["أغسطس","Aug"],["سبتمبر","Sep"],["أكتوبر","Oct"],["نوفمبر","Nov"],["ديسمبر","Dec"]],DWN=[["الأحد","Sunday"],["الاثنين","Monday"],["الثلاثاء","Tuesday"],["الأربعاء","Wednesday"],["الخميس","Thursday"],["الجمعة","Friday"],["السبت","Saturday"]]
+return`${nxt}<section class="wsq-card cl"><div class="cl-h">${nav(-1,BK())}<div><h3>${HMON[fh.m-1][ln]} ${fh.y}${ln?" AH":" هـ"}</h3><small>${gl}</small></div>${nav(1,ln?"→":"←")}</div>\n  <div class="cl-w">${WD.map(w=>`<span>${w[ln]}</span>`).join("")}</div><div class="cl-g">${cells.join("")}</div>\n  ${fh.y===th.y&&fh.m===th.m?"":`<button class="wsq-btn" data-act="calToday" style="margin-top:10px">${t("calToday")}</button>`}\n  <h4 class="cl-lh">${t("calMon")}</h4>${lst?`<ul class="cl-l">${lst}</ul>`:`<p class="wsq-hint">${t("calNone")}</p>`}<p class="wsq-hint"><span class="cl-wd"></span> ${t("calWhite")}: 13 – 15</p><p class="wsq-hint">${t("calNote")}</p></section>`}const GRP={today:["today"],surahs:["surahs"],adhkar:["adhkar","tsb"],pray:["pray","cal"],week:["week","me"]}
+const SUB={adhkar:"gAd",tsb:"tsbTab",pray:"gTimes",cal:"calTab",week:"gTable",me:"me"}
+function tabsBar(){const T2=[["today","today"],["surahs","surahs"],["adhkar","adhkarTab"],["pray","gPray"],["week","week"]],cur=Object.keys(GRP).find(k=>GRP[k].includes(TAB))||"today"
+return`<nav class="wsq-tabs" role="tablist">${T2.map(([k,l])=>`<button role="tab" aria-selected="${cur===k}" class="wsq-tab${cur===k?" on":""}" data-act="tab" data-v="${k}">${t(l)}</button>`).join("")}</nav>${GRP[cur].length>1?`<div class="wsq-sub" role="group">${GRP[cur].map(k=>`<button type="button" class="${TAB===k?"on":""}" aria-pressed="${TAB===k}" data-act="tab" data-v="${k}">${t(SUB[k])}</button>`).join("")}</div>`:""}`}const GMN=[["يناير","Jan"],["فبراير","Feb"],["مارس","Mar"],["أبريل","Apr"],["مايو","May"],["يونيو","Jun"],["يوليو","Jul"],["أغسطس","Aug"],["سبتمبر","Sep"],["أكتوبر","Oct"],["نوفمبر","Nov"],["ديسمبر","Dec"]],DWN=[["الأحد","Sunday"],["الاثنين","Monday"],["الثلاثاء","Tuesday"],["الأربعاء","Wednesday"],["الخميس","Thursday"],["الجمعة","Friday"],["السبت","Saturday"]]
 function hijriLine(){try{const ms=localNoon(0),h=g2h(ms)
 if(!h)return""
 const g=new Date(ms),ln=L()
-return`<p class="wsq-dt"><b>${DWN[g.getUTCDay()][ln]}</b> · <bdi>${h.d} ${HMON[h.m-1][ln]} ${h.y}${ln?" AH":" هـ"}</bdi> · <bdi>${g.getUTCDate()} ${GMN[g.getUTCMonth()][ln]} ${g.getUTCFullYear()}</bdi></p>`}catch(e){return""}}function viewToday(){const sk=streak(),due=dueList(),tk=dayKey(0),d=S.days[tk]||{p:[0,0,0,0,0],a:[0,0,0,0]}
+return`<p class="wsq-dt"><b>${DWN[g.getUTCDay()][ln]}</b> · <bdi>${h.d} ${HMON[h.m-1][ln]} ${h.y}${ln?" AH":" هـ"}</bdi> · <bdi>${g.getUTCDate()} ${GMN[g.getUTCMonth()][ln]} ${g.getUTCFullYear()}</bdi></p>`}catch(e){return""}}function prayToday(d,tk){const n=ptNext(),ln=L(),c=prCur(),td=n.all,now=Date.now()
+return`<section class="wsq-card wsq-pt"><div class="wsq-pth"><div><small>${t("prNext")}</small><b>${T.prN[n.i][ln]} <span class="pm-t">${fmtT(n.at)}</span></b></div><small id="prCdM">${t("prIn")} ${fmtLeft(n.at-now)}</small></div>\n   <div class="wsq-prs">${PR.map((p,i)=>{const v=d.p[i]||0,at=td[i?i+1:0],soon=at>now,cur=c.key===tk&&c.pi===i&&!v
+return`<button class="wsq-pr st${v}${cur?" cur":""}${soon&&!v?" soon":""}" data-act="pc" data-d="${tk}" data-i="${i}" aria-label="${p[ln]}: ${PST[v][ln]==="—"?ln?"not logged":"لم تُسجَّل":PST[v][ln]}"><span>${p[ln]}</span><b>${PSYM[v]||"·"}</b><small>${v?PST[v][ln]:cur?ln?"Log it":"سجّلها":fmtT(at)}</small></button>`}).join("")}</div>\n   ${c.key!==tk||c.ok?prLog():""}</section>`}function quranToday(){const ln=L(),ar=`<i aria-hidden="true">${ln?"→":"←"}</i>`
+let h=""
+const row=(href,ic,b,s,go)=>`<li><a class="wsq-step" href="${href}"><span class="ic">${ic}</span><span><b>${b}</b><small>${s}</small></span><span class="wsq-go">${go} ${ar}</span></a></li>`
+if(HZ&&HZ.today){const x=HZ.today,P=[]
+if(x.fresh)P.push(ln?x.fresh+" new verses":cn(x.fresh,"آية جديدة","آيتان جديدتان","آيات جديدة","آية جديدة"))
+if(x.due)P.push(ln?x.due+" to review":cn(x.due,"مراجعة واحدة","مراجعتان","مراجعات","مراجعة"))
+if(P.length)h+=row("#/hifz-path?session=1","🔁",t("qHifz"),P.join(ln?" and ":" و"),ln?"Start":"ابدأ")
+else if(x.plan)h+=`<li class="wsq-okl">✓ ${t("qDone")}</li>`
+else h+=row("#/hifz-path?edit=1","🌱",t("qPlan"),t("qPlanS"),ln?"Start":"ابدأ")}const K=khNow()
+if(K){if(K.end||K.today)h+=`<li class="wsq-okl">✓ ${K.end?t("khEnd"):t("khDone")}</li>`
+else h+=row(K.href,"📖",t("khT"),K.lab,t("khRead"))}else h+=`<li><button class="wsq-line" data-act="tab" data-v="surahs"><b>${t("khT")}</b><small>${ln?"Set a daily reading":"رتّب وِرد تلاوة يوميًّا"}</small>${ar}</button></li>`
+return`<section class="wsq-card"><h2>${t("qToday")}</h2><ul class="wsq-steps">${h}</ul></section>`}const MP=604
+let KHF={d:2,f:1}
+function khNow(){const k=S.goal&&S.goal.kh
+if(!k||k.off||!(k.d>0))return null
+const end=k.done>=MP,a=k.done+1,b=Math.min(MP,k.done+k.d),ln=L()
+return{k,end,a,b,today:k.last===dayKey(0),href:`#/mushaf?p=${a}&kh=${a}-${b}`,lab:a===b?ln?"Page "+a:"صفحة "+a:ln?`Pages ${a} to ${b}`:`من صفحة ${a} إلى ${b}`}}function khFinish(left,d,skip){const n=Math.ceil(left/d)-1+(skip?1:0),x=new Date
+x.setHours(12,0,0,0)
+x.setDate(x.getDate()+Math.max(0,n))
+return x.toLocaleDateString(L()?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}function khSet(o){S.goal.kh=Object.assign({},S.goal.kh||{},o,{t:Date.now()})
+touch()
+save()}function khMark(to){const K=khNow()
+if(!K||K.end)return false
+khSet({done:Math.max(K.k.done,Math.min(MP,to||K.b)),prev:[K.k.done,K.k.last||""],last:dayKey(0)})
+return true}function khCard(){const K=khNow(),ln=L(),opt=[1,2,4,10,20]
+if(!K){const left=MP-KHF.f+1
+return`<section class="wsq-card wsq-kh"><h2>${t("khT")}</h2><p class="wsq-hint">${t("khH")}</p><div class="wsq-sub" role="group">${opt.map(n=>`<button type="button" class="${KHF.d===n?"on":""}" aria-pressed="${KHF.d===n}" data-act="khD" data-v="${n}">${pgN(n)}</button>`).join("")}</div>\n    <label class="wsq-field">${t("khFrom")}<input class="wsq-in" id="wsqKhF" type="number" inputmode="numeric" min="1" max="${MP}" value="${KHF.f}"></label><p id="wsqKhE">${ln?"You would finish on":"تختم بإذن الله يوم"} <b>${khFinish(left,KHF.d)}</b></p><button class="wsq-btn gold" data-act="khGo">${t("khGo")}</button></section>`}const f=K.k.f||1,tot=MP-f+1,dn=K.k.done-f+1
+return`<section class="wsq-card wsq-kh"><h2>${t("khT")}</h2>${bar(dn,tot)}<p class="wsq-hint">${ln?`${dn} of ${tot} pages`:`${dn} من ${tot} صفحة`}${K.end?"":` · ${ln?"finishing on":"تختم بإذن الله يوم"} ${khFinish(MP-K.k.done,K.k.d,K.today)}`}</p>\n   ${K.end?`<p><b>${t("khEnd")}</b></p><div class="wsq-acts"><button class="wsq-btn gold" data-act="khNew">${t("khAgain")}</button></div>`:`<p>${K.today?`✓ ${t("khDone")}. ${ln?"Next:":"القادم:"} `:""}<b>${K.lab}</b></p><div class="wsq-acts"><a class="wsq-btn gold" href="${K.href}">${K.today?t("khMore"):t("khRead")}</a>${K.today?"":`<button class="wsq-btn ghost" data-act="khOk">${t("khOk")}</button>`}${K.today&&K.k.prev?`<button class="wsq-btn ghost" data-act="khUndo">${t("khUndo")}</button>`:""}<button class="wsq-btn ghost" data-act="khStop">${t("khStop")}</button></div>`}</section>`}function viewToday(){const sk=streak(),due=dueList(),tk=dayKey(0),d=S.days[tk]||{p:[0,0,0,0,0],a:[0,0,0,0]}
 let h=hijriLine()
 if(!sess())h+=`<p class="wsq-note">${t("login")}</p>`
 if(sk.gap)h+=`<div class="wsq-back">🌿 ${t("welcomeBack")}</div>`
 else if(sk.n>=2)h+=`<div class="wsq-streak">🔥 <b>${sk.n}</b> ${t("streak")}</div>`
-h+=prayMini()+wirdCard()+tsbMini()
-if(CLS.length)h+=`<div class="wsq-mode"><b>${t("modeIs")}:</b> ${MODES[MODE][L()]} — ${MODES[MODE][2][L()]}</div>`
+h+=prayToday(d,tk)+wirdCard()+quranToday()
+if(CLS.length)h+=`<div class="wsq-mode"><b>${t("modeIs")}:</b> ${MODES[MODE][L()]}. ${MODES[MODE][2][L()]}</div>`
 const steps=[]
-due.forEach(sn=>steps.push({sn,kind:"rev"}))
+due.filter(sn=>!hz(sn)).forEach(sn=>steps.push({sn,kind:"rev"}))
 ASSIGN.slice().sort((a,b)=>String(a.due_at||"9").localeCompare(String(b.due_at||"9"))).forEach(a=>(a.surahs||[]).forEach(sn=>{const i=firstOpenStage(sn)
 if(i>=0&&!steps.some(x=>x.sn===sn&&x.kind==="go"))steps.push({sn,kind:"go",i,due:a.due_at})}))
-Object.keys(S.surahs).map(Number).forEach(sn=>{const i=firstOpenStage(sn)
+Object.keys(S.surahs).map(Number).filter(sn=>{const e=S.surahs[sn]
+return!e.hz||e.s[0]||e.s[3]||e.s[4]}).forEach(sn=>{const i=firstOpenStage(sn)
 if(i>=0&&!steps.some(x=>x.sn===sn))steps.push({sn,kind:"go",i})})
-h+=`<section class="wsq-card"><h2>${t("next")}</h2>`+(steps.length?`<ul class="wsq-steps">${steps.slice(0,5).map(s=>s.kind==="rev"?`<li><a class="wsq-step rev" href="${hz(s.sn)?`#/hifz-path?session=1&review=1&s=${s.sn}`:`#/wasabiqu/surah/${s.sn}`}"><span class="ic">🔁</span><span><b>${t("review")} ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${t("dueRev")}</small></span><span class="wsq-go">${L()?"Review":"راجِع"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`:`<li><a class="wsq-step" href="#/wasabiqu/surah/${s.sn}"><span class="ic">${ST[s.i].ic}</span><span><b>${ST[s.i].n[L()]} — ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${s.due?t("due")+": "+esc(s.due):stLabel(eff(s.sn,s.i))}</small></span><span class="wsq-pg" style="--r:${Math.round(pct(s.sn)/5*100)}%" aria-hidden="true"></span><span class="wsq-go">${pct(s.sn)>0?L()?"Continue":"تابِع":L()?"Start":"ابدأ"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`).join("")}</ul>`:`<p class="wsq-hint">${t("nothing")}</p>`)+`</section>`
-h+=`<section class="wsq-card"><h2>${t("prayersToday")}</h2><div class="wsq-prs">${PR.map((p,i)=>`<button class="wsq-pr st${d.p[i]||0}" data-act="pc" data-d="${tk}" data-i="${i}"><span>${p[L()]}</span><b>${PSYM[d.p[i]||0]||"·"}</b><small>${PST[d.p[i]||0][L()]}</small></button>`).join("")}</div>\n    <h3>${t("adhkarToday")}</h3><div class="wsq-ads">${AD.map((a,i)=>`<button class="wsq-ad${d.a[i]?" on":""}" data-act="ad" data-d="${tk}" data-i="${i}" aria-pressed="${d.a[i]?"true":"false"}">${d.a[i]?"✓ ":""}${a[L()]}</button>`).join("")}</div>\n    <p class="wsq-hint">${t("privateNote")}</p></section>`
+if(steps.length)h+=`<section class="wsq-card"><h2>${t("next")}</h2><ul class="wsq-steps">${steps.slice(0,3).map(s=>s.kind==="rev"?`<li><a class="wsq-step rev" href="#/wasabiqu/surah/${s.sn}"><span class="ic">🔁</span><span><b>${t("review")} ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${t("dueRev")}</small></span><span class="wsq-go">${L()?"Review":"راجِع"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`:`<li><a class="wsq-step" href="${s.i===1&&hz(s.sn)?`#/hifz-path?session=1&s=${s.sn}`:`#/wasabiqu/surah/${s.sn}`}"><span class="ic">${ST[s.i].ic}</span><span><b>${ST[s.i].n[L()]}: ${L()?nm(s.sn):"سورة "+nm(s.sn)}</b><small>${s.due?t("due")+": "+esc(s.due):stLabel(eff(s.sn,s.i))}</small></span><span class="wsq-go">${pct(s.sn)>0?L()?"Continue":"تابِع":L()?"Start":"ابدأ"} <i aria-hidden="true">${L()?"→":"←"}</i></span></a></li>`).join("")}</ul></section>`
+const tn=(()=>{try{return tsbLoad().days[tk]||0}catch(e){return 0}})()
+h+=`<section class="wsq-card"><h2>${t("adEnd")}</h2><div class="wsq-ads">${AD.map((a,i)=>`<button class="wsq-ad${d.a[i]?" on":""}" data-act="ad" data-d="${tk}" data-i="${i}" aria-pressed="${d.a[i]?"true":"false"}">${d.a[i]?"✓ ":""}${a[L()]}</button>`).join("")}</div>\n    <button class="wsq-line" data-act="tab" data-v="tsb"><b>${t("tsbTab")}</b><small>${tn?L()?tn+" today":cn(tn,"تسبيحة واحدة","تسبيحتان","تسبيحات","تسبيحة")+" اليوم":t("tsbNone")}</small><i aria-hidden="true">${L()?"→":"←"}</i></button>\n    <p class="wsq-hint">${t("privateNote")}</p></section>`
 return h}function viewWeek(){const keys=[]
 for(let o=0;o>=-6;o--)keys.push(dayKey(o))
 const head1=keys.map(k=>{const d=new Date(k+"T12:00:00")
-return`<th scope="col" class="${k===dayKey(0)?"today":""}"><span>${(L()?DAYS_EN:DAYS)[d.getDay()]}</span><b>${d.getDate()}</b></th>`}).join("")
+return`<th scope="col" class="${k===dayKey(0)?"today":""}"><span>${(L()?DAYS_EN:DAYS_S)[d.getDay()]}</span><b>${d.getDate()}</b></th>`}).join("")
 const row=(label,kind,i)=>`<tr><th scope="row">${label}</th>${keys.map(k=>{const d=S.days[k]
 const v=d?kind==="p"?d.p[i]:d.a[i]:0
 return`<td><button class="wsq-c ${kind}${v?" st"+v:""}" data-act="${kind==="p"?"pc":"ad"}" data-d="${k}" data-i="${i}" aria-label="${label} — ${k}">${kind==="p"?PSYM[v]||"":v?"✓":""}</button></td>`}).join("")}</tr>`
-let jama=0,marks=0
+let jama=0,marks=0,pd=0
+const girl=(()=>{const x=C.state&&C.state.profile
+return!!(x&&/^f/i.test(x.gender||""))})()
 keys.forEach(k=>{const d=S.days[k]
 if(d)d.p.forEach(v=>{if(v===1)jama++
+if(v>=1&&v<=3)pd++
 if(v)marks++})})
-return`<section class="wsq-card"><h2>${t("week7")}</h2><div class="wsq-scroll"><table class="wsq-grid" dir="${L()?"ltr":"rtl"}"><thead><tr><th></th>${head1}</tr></thead><tbody>\n    ${PR.map((p,i)=>row(p[L()],"p",i)).join("")}<tr class="sep"><td colspan="8"></td></tr>${AD.map((a,i)=>row(a[L()],"a",i)).join("")}</tbody></table></div>\n    <p class="wsq-legend">${t("legend")}</p><div class="wsq-sum"><b>${jama}</b> ${t("counts")} <span>/ 35</span>${bar(jama,35)}</div><p class="wsq-hint">${t("privateNote")}</p></section>`}let PICK="juz",PQ=""
+return`<section class="wsq-card"><h2>${t("week7")}</h2><div class="wsq-scroll"><table class="wsq-grid" dir="${L()?"ltr":"rtl"}"><thead><tr><th></th>${head1}</tr></thead><tbody>\n    ${PR.map((p,i)=>row(p[L()],"p",i)).join("")}<tr class="sep"><td colspan="8"></td></tr>${AD.map((a,i)=>row(a[L()],"a",i)).join("")}</tbody></table></div>\n    <p class="wsq-legend">${t("legend")}</p><div class="wsq-sum"><b>${pd}</b> ${t("counts")}${bar(pd,35)}${!girl&&jama?`<small>${t("countsJ")} <b>${jama}</b></small>`:""}</div><p class="wsq-hint">${t("privateNote")}</p></section>`}let PICK="juz",PQ=""
 function viewSurahs(){const mine=mySurahs()
 let h=`<section class="wsq-card"><div class="wsq-row"><h2>${t("mine")}</h2><span class="sp"></span><button class="wsq-btn gold" data-act="picker">＋ ${t("add")}</button></div>`
 if(HZ)h+=`<p class="wsq-hint">${t("hzOne")} <a href="#/hifz-path">${t("hzPath")}</a></p>`
 if(!mine.length)h+=`<p class="wsq-hint">${t("noSurahs")}</p>`
 else h+=`<div class="wsq-scroll"><table class="wsq-tbl"><thead><tr><th>${t("surahs")}</th>${ST.map(s=>`<th><span class="ic">${s.ic}</span><small>${s.n[L()]}</small></th>`).join("")}</tr></thead><tbody>${mine.map(sn=>{const asg=ASSIGN.some(a=>(a.surahs||[]).includes(sn))
-return`<tr><th scope="row"><a href="#/wasabiqu/surah/${sn}">${L()?"":"سورة "}${nm(sn)}</a>${asg?`<em>${t("assigned")}</em>`:""}<small>${AY[sn-1]} ${t("ayat")}</small></th>${[0,1,2,3,4].map(i=>{const v=eff(sn,i)
+return`<tr><th scope="row"><a href="#/wasabiqu/surah/${sn}">${L()?"":"سورة "}${nm(sn)}</a>${asg?`<em>${t("assigned")}</em>`:""}<small>${ayN(AY[sn-1])}</small></th>${[0,1,2,3,4].map(i=>{const v=eff(sn,i)
 return`<td><a class="wsq-s s${v}" href="#/wasabiqu/surah/${sn}" title="${stLabel(v)}" aria-label="${ST[i].n[L()]}: ${stLabel(v)}">${v===0?"":v===1?"…":v===2?"⏳":v===3?"✓":v===4?"★":"↺"}</a></td>`}).join("")}</tr>`}).join("")}</tbody></table></div>\n    <p class="wsq-legend">… ${t("s1")} · ⏳ ${t("s2")} · ✓ ${t("s3")} · ★ ${t("s4")} · ↺ ${t("s5")}</p>`
 h+=`</section><div id="wsqPicker"></div>`
-return h}function pickerHtml(){const list=[]
+return khCard()+h}function pickerHtml(){const list=[]
 for(let n=1;n<=114;n++){if(PICK==="juz"&&n<JUZ_AMMA)continue
 if(PQ&&!nm(n).includes(PQ))continue
 list.push(n)}return`<section class="wsq-card wsq-pick"><div class="wsq-row"><h3>${t("add")}</h3><span class="sp"></span><button class="wsq-btn ghost" data-act="pickerClose">✕</button></div>\n   <div class="wsq-seg"><button class="${PICK==="juz"?"on":""}" data-act="pickTab" data-v="juz">${t("juz")}</button><button class="${PICK==="all"?"on":""}" data-act="pickTab" data-v="all">${t("all")}</button></div>\n   <input class="wsq-in" id="wsqQ" type="search" placeholder="${t("search")}" value="${esc(PQ)}" aria-label="${t("search")}">\n   <div class="wsq-chips">${list.map(n=>{const has=!!S.surahs[n]
@@ -12760,7 +12822,7 @@ return}const sg=segs(sn)
 if(SEGI>=sg.length)SEGI=0
 const[a1,a2]=sg[SEGI]
 const app=document.getElementById("wsqApp")
-app.innerHTML=`<div class="wsq-crumb"><a href="#/wasabiqu">${L()?BK():"←"} ${t("back")}</a></div>\n   <section class="wsq-card"><div class="wsq-row"><h2>${L()?"":"سورة "}${nm(sn)}</h2><span class="sp"></span>${pips(sn)}</div><p class="wsq-hint">${AY[sn-1]} ${t("ayat")} · ${pct(sn)}/5</p>\n   ${sg.length>1?`<div class="wsq-seg">${sg.map((x,k)=>`<button class="${k===SEGI?"on":""}" data-act="seg" data-v="${k}">${t("part")} ${k+1}<small>${x[0]}–${x[1]}</small></button>`).join("")}</div>`:""}\n   <div class="wsq-tools"><button class="wsq-btn ghost${HIDE?" on":""}" data-act="hide">${HIDE?t("showAll"):t("selfTest")}</button><button class="wsq-btn ghost${TRN?" on":""}" data-act="tr">${t("tr")}</button></div>\n   <div class="wsq-rec"><button class="wsq-recbtn" data-rec="${sn}:${a1}:${a2}">▶ ${t("reciteH")}</button></div>\n   <div id="wsqText" class="wsq-text" aria-live="polite">${t("loading")}</div>${HIDE?`<p class="wsq-hint">${t("tapReveal")}</p>`:""}</section>\n   <div id="wsqStages">${ST.map((_,i)=>stagePanel(sn,i)).join("")}</div>`
+app.innerHTML=`<div class="wsq-crumb"><a href="#/wasabiqu">${L()?BK():"←"} ${t("back")}</a></div>\n   <section class="wsq-card"><div class="wsq-row"><h2>${L()?"":"سورة "}${nm(sn)}</h2><span class="sp"></span>${pips(sn)}</div><p class="wsq-hint">${ayN(AY[sn-1])} · ${pct(sn)}/5</p>\n   ${sg.length>1?`<div class="wsq-seg">${sg.map((x,k)=>`<button class="${k===SEGI?"on":""}" data-act="seg" data-v="${k}">${t("part")} ${k+1}<small>${x[0]}–${x[1]}</small></button>`).join("")}</div>`:""}\n   <div class="wsq-tools"><button class="wsq-btn ghost${HIDE?" on":""}" data-act="hide">${HIDE?t("showAll"):t("selfTest")}</button><button class="wsq-btn ghost${TRN?" on":""}" data-act="tr">${t("tr")}</button></div>\n   <div class="wsq-rec"><button class="wsq-recbtn" data-rec="${sn}:${a1}:${a2}">▶ ${t("reciteH")}</button></div>\n   <div id="wsqText" class="wsq-text" aria-live="polite">${t("loading")}</div>${HIDE?`<p class="wsq-hint">${t("tapReveal")}</p>`:""}</section>\n   <div id="wsqStages">${ST.map((_,i)=>stagePanel(sn,i)).join("")}</div>`
 try{const rows=await ayahs(sn,a1,a2)
 const tx=document.getElementById("wsqText")
 if(!tx)return
@@ -12872,11 +12934,11 @@ return}if(a==="wirdGo"){const kd=+b.dataset.v
 ADKIND=kd
 TAB="adhkar"
 rerender()
-loadAdQ().then(()=>{const l=adOrdered().map(x=>x.id)
+loadAdQ().then(()=>{const l=adVisible(adOrdered()).map(x=>x.id)
 if(!l.length){rerender()
 return}RD={i:0,l}
 rdRender()})
-return}if(a==="rdOpen"){const l=adOrdered().map(x=>x.id)
+return}if(a==="rdOpen"){const l=adVisible(adOrdered()).map(x=>x.id)
 if(!l.length)return
 RD={i:0,l}
 rdRender()
@@ -12970,6 +13032,23 @@ save()
 rerender(true)
 return}if(a==="st"){setStage(+b.dataset.n,+b.dataset.i,+b.dataset.v)
 renderSurah(+b.dataset.n)
+return}if(a==="khD"){KHF.d=+b.dataset.v
+rerender(true)
+return}if(a==="khGo"){const f=Math.max(1,Math.min(MP,Math.round(+(document.getElementById("wsqKhF")||{}).value||1)))
+khSet({d:KHF.d,f,done:f-1,last:"",prev:null,off:0})
+rerender(true)
+return}if(a==="khOk"){khMark()
+toast(t("khDone"))
+rerender(true)
+return}if(a==="khUndo"){const k=S.goal.kh
+if(k&&k.prev)khSet({done:k.prev[0],last:k.prev[1],prev:null})
+rerender(true)
+return}if(a==="khStop"){if(!confirm(t("khStopQ")))return
+khSet({off:1})
+rerender(true)
+return}if(a==="khNew"){KHF.f=1
+khSet({off:1})
+rerender(true)
 return}if(a==="hzKnow"){const n=+b.dataset.n
 b.disabled=true
 if(!HZ||!await HZ.known([n])){b.disabled=false
@@ -13038,7 +13117,10 @@ if(r&&r.error){toast(t("err"))
 return}await loadClass(SELCLS)
 drawTeacher()
 return}}function onInput(e){const el=e.target
-if(el.id==="wsqQ"){PQ=el.value.trim()
+if(el.id==="wsqKhF"){KHF.f=Math.max(1,Math.min(MP,Math.round(+el.value)||1))
+const x=document.querySelector("#wsqKhE b")
+if(x)x.textContent=khFinish(MP-KHF.f+1,KHF.d)
+return}if(el.id==="wsqQ"){PQ=el.value.trim()
 const p=document.getElementById("wsqPicker")
 if(p){const pos=el.selectionStart
 p.innerHTML=pickerHtml()
@@ -13092,7 +13174,11 @@ document.addEventListener("click",docClick)
 const lim=p=>Promise.race([p,new Promise(r=>setTimeout(r,4e3))])
 try{await lim(loadRemote())}catch(e){console.warn("wsq remote",e)}try{await lim(loadContext())}catch(e){console.warn("wsq context",e)}try{await lim(loadHz())}catch(e){console.warn("wsq hifz",e)}if(!document.getElementById("wsq"))return
 if(ROOT)ROOT.className="wsq "+tier()
-try{if(parts[1]==="surah"&&parts[2]){SEGI=0
+try{const kh=+(ctx.params&&ctx.params.get("kh")||0)
+if(kh&&!staff()){const K=khNow()
+TAB="today"
+if(K&&kh===K.b){khMark(kh)
+toast(t("khDone"))}try{history.replaceState(history.state,"","#/wasabiqu")}catch(e){}}if(parts[1]==="surah"&&parts[2]){SEGI=0
 await renderSurah(+parts[2])
 return}rerender()}catch(e){console.error("wsq render",e)
 const ap=document.getElementById("wsqApp")
@@ -16011,9 +16097,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b242b9a6e07a";
+    var s=document.createElement("script");s.src="app-more.js?v=62783297ea1b";
     s.onload=function(){
-      if(window.__moreBuild==="b242b9a6e07a")return ok();
+      if(window.__moreBuild==="62783297ea1b")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19111,12 +19197,13 @@ return p}
 ;;;;const HZ_K="hiraa-hz"
 ;
 ;
-;async function hpWsq(uid){const[ok,r]=await Promise.all([hpSubOk(uid),hpLogs(uid)])
+;async function hpWsq(uid){const[ok,r,pt]=await Promise.all([hpSubOk(uid),hpLogs(uid),sb.from("hifz_paths").select("surahs, daily, days, status").eq("student_id",uid).maybeSingle()])
 if(!r.data)return null
-const logs=ok?r.data:r.data.filter(g=>hpFree(g.surah)),M=hpModel(null,logs),S={}
+const pl=pt.data&&pt.data.status!=="paused"?Object.assign({},pt.data,{surahs:ok?pt.data.surahs:pt.data.surahs.filter(hpFree)}):null
+const logs=ok?r.data:r.data.filter(g=>hpFree(g.surah)),M=hpModel(pl,logs),S={}
 Object.keys(M.learned).forEach(k=>{const U=M.units.filter(x=>x.s===+k),n=M.learned[k].size,N=TD_AYAHS[k-1],due=U.map(x=>x.due).sort()[0]
 S[k]={n,N,full:n>=N,due,now:M.due.some(x=>x.s===+k),fixed:n>=N&&U.every(x=>x.succ>=4),ts:Math.max(...logs.filter(g=>g.surah===+k&&(g.kind==="known"||g.kind==="new"&&g.rating>=1)).map(g=>+new Date(g.created_at)))}})
-return{can:s=>ok||hpFree(s),S,known:async list=>{const{error}=await sb.rpc("hifz_known_set",{p_student:uid,p_add:list,p_remove:[]})
+return{can:s=>ok||hpFree(s),S,today:{plan:!!(pt.data&&pt.data.surahs.length),fresh:M.next&&!M.newToday?M.next.a2-M.next.a1+1:0,due:M.due.length},known:async list=>{const{error}=await sb.rpc("hifz_known_set",{p_student:uid,p_add:list,p_remove:[]})
 return!error}}};;;;const hpDrill=(sec,T)=>drMine().then(L=>{if(!L.length||sec.querySelector('[href="#/drill"]'))return
 const n=L.filter(x=>x.done).length,a=document.createElement("a")
 a.className="hp-shl"
@@ -22707,8 +22794,9 @@ if(!p&&o.j>=1&&o.j<=30)p=L.juz.indexOf(o.j)+1
 let fl=null
 const km=String(o.k||"").match(/^(\d{1,3}):(\d{1,3})$/)
 if(km&&L.ap[+km[1]-1]&&L.ap[+km[1]-1][+km[2]-1]){p=L.ap[+km[1]-1][+km[2]-1]
-fl=+km[1]+":"+ +km[2]}if(!p)p=MS.pg||1
-root._mf={L,p:Math.max(1,Math.min(604,p)),en:!!o.en,auto:MS.auto!==false,tj:!!MS.tj,flash:fl,rec:o.rec||null,hide:0,hw:o.hw||null,hwNew:o.hwNew||null,memo:o.memo||null,mem:new Set}
+fl=+km[1]+":"+ +km[2]}const kh=String(o.kh||"").match(/^(\d{1,3})-(\d{1,3})$/)
+if(!p)p=MS.pg||1
+root._mf={L,p:Math.max(1,Math.min(604,p)),en:!!o.en,auto:MS.auto!==false,tj:!!MS.tj,flash:fl,rec:o.rec||null,hide:0,hw:o.hw||null,hwNew:o.hwNew||null,memo:o.memo||null,mem:new Set,kh:kh&&+kh[1]>=1&&+kh[1]<=+kh[2]&&+kh[2]<=604?[+kh[1],+kh[2]]:null}
 if(o.memo)o.memo.load().then(S=>{root._mf.mem=S
 if(root._mf.page)mfMarkMem(root)}).catch(()=>{})
 const H=o.hw&&o.hw.mushaf
@@ -22750,7 +22838,7 @@ a=1}if(s>114)break}return o}function mfDraw(root,play){const st=root._mf,L=st.L,
 MS.pg=p
 msave()
 try{const u=new URL(location.href)
-if(/^#\/mushaf/.test(u.hash)){u.hash="#/mushaf?p="+p
+if(/^#\/mushaf/.test(u.hash)){u.hash="#/mushaf?p="+p+(st.kh?"&kh="+st.kh.join("-"):"")+(st.hs?"&hs=1":"")+(st.fix?"&fix=1":"")
 history.replaceState(history.state,"",u.href)}}catch(e){}const tk=st.tk=(st.tk||0)+1
 const fp=st.tj?"t"+p:p,f1=st.tj?"t1":1
 if(st.rvP!==p){st.rv=new Set
@@ -22784,7 +22872,7 @@ for(let k=0;k<114;k++)if(L.sp[k]<=p)s=k+1
 return s})()
 const R=st.rng,HD=[T("🙈 تسميع","🙈 Recite"),T("🙈 تسميع: أوائل الأسطر","🙈 Recite: line starts"),T("🙈 تسميع: الصفحة مخفية","🙈 Recite: page hidden")]
 const view=root.querySelector(".mf-view")
-view.innerHTML=`<div class="mf-nav" dir="${st.en?"ltr":"rtl"}">\n            <label><span class="mf-lt">${T("السورة","Surah")}</span> <select class="mf-s">${opt(114,curS,k=>N(k)+". "+hx(nameOf(k)))}</select></label>\n            <label><span class="mf-lt">${T("الجزء","Juz")}</span> <select class="mf-j">${opt(30,L.juz[p-1],N)}</select></label>\n            <label><span class="mf-lt">${T("الصفحة","Page")}</span> <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>\n            ${st.rec&&!st.rec.other?`<button type="button" class="mus-b mf-vcb${st.v?" sel":""}" title="${T("الصفحة مخفية، وتظهر كلماتها مع صوتك","The page is hidden and its words appear as you recite")}">🎙️ ${T("سمّع بصوتك","Recite aloud")}</button>`:""}\n            <button type="button" class="mus-b mf-tlb" aria-expanded="false">🧰 ${T("أدوات","Tools")} ▾</button><span class="mf-tl">\n            <button type="button" class="mus-b mf-auto${st.auto?" sel":""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية","When the page ends, the recitation moves on to the next page")}">${st.auto?"✓ ":""}${T("تابع للصفحة التالية","Continue to next page")}</button>\n            <button type="button" class="mus-b mf-rgb${R?" sel":""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله","Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ","Passage")}</button>\n            <button type="button" class="mus-b mf-hdb${st.hide?" sel":""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه","Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide||0]}</button>\n            <button type="button" class="mus-b mf-tjb${st.tj?" sel":""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها","Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد","Tajweed colours")}</button>\n            ${st.memo?`<button type="button" class="mus-b mf-mmb" title="${T("سجّل المقطع (أو آيات الصفحة) في «مسار حفظي»: يعود إليك للمراجعة في موعده","Log the passage (or this page) in My memorisation path, with spaced reviews")}">✓ ${T("حفظته","Memorised")}</button>`:""}\n            ${st.hwNew?`<button type="button" class="mus-b mf-hwb" title="${T("أرسل المقطع المختار (أو آيات هذه الصفحة) واجبَ حفظ وتسميع لفصولك","Send the chosen passage (or this page) as memorisation homework")}">📤 ${T("واجب","Homework")}</button>`:""}</span>\n          </div>\n          ${st.les?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تسميع درس: ","Lesson recitation: ")}<b>${hx(st.les.title)}</b> <a href="#/lesson/${hx(st.les.code)}">${T("ارجع إلى الدرس","Back to the lesson")}</a></div>`:""}\n          ${st.fix?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تدريب على آية للتثبيت","Practising a verse to strengthen")} <a href="#/hifz-path?fix=1">${T("ارجع وقيّم حفظك","Go back and rate yourself")}</a></div>`:""}\n          ${st.hs?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تسميع جلسة الحفظ","Reciting your session passage")} <a href="#/hifz-path?session=1">${T("ارجع إلى الجلسة وقيّم حفظك","Back to the session to rate yourself")}</a></div>`:""}\n          ${st.hw?`<div class="mf-hwc" dir="${st.en?"ltr":"rtl"}">📝 ${T("واجب: ","Homework: ")}<b>${hx(st.hw.title_ar)}</b>${st.hw.due_at?` · ${T("آخر موعد ","due ")}${hx(new Date(st.hw.due_at).toLocaleDateString(st.en?"en-GB":"ar-AE",{day:"numeric",month:"short"}))}`:""}${st.hw.instructions_ar?`<div class="muted">${hx(hwInstr(st.hw.instructions_ar))}</div>`:""}<span class="mf-rec mf-rec-hw"></span></div>`:""}\n          ${R?`<div class="mf-chip" dir="${st.en?"ltr":"rtl"}">🔁 ${T("المقطع: ","Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية","ayat")}\n            <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع","Clear the passage")}">✕</button></div>`:""}\n          <div class="mf-rgp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          <div class="mf-rgp mf-mmp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          ${st.hide?`<div class="mf-hdp" dir="${st.en?"ltr":"rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي","Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة","Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد","Hide again")}</button>${st.rec&&!st.hw?`<span class="mf-rec"></span>`:""}</div>`:""}\n          ${st.tj?`<div class="mf-leg" dir="${st.en?"ltr":"rtl"}">${TJL.map(g=>`<span><i style="background:${g[0]}"></i>${st.en?g[2]:g[1]}</span>`).join("")}</div>`:""}\n          <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية","Next page")}" ${p>=604?"disabled":""}>‹</button>\n          <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide?" mf-hid"+(st.hide===1?" mf-hint":""):""}">${html}</div></div>\n          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة","Previous page")}" ${p<=1?"disabled":""}>›</button></div>`
+view.innerHTML=`<div class="mf-nav" dir="${st.en?"ltr":"rtl"}">\n            <label><span class="mf-lt">${T("السورة","Surah")}</span> <select class="mf-s">${opt(114,curS,k=>N(k)+". "+hx(nameOf(k)))}</select></label>\n            <label><span class="mf-lt">${T("الجزء","Juz")}</span> <select class="mf-j">${opt(30,L.juz[p-1],N)}</select></label>\n            <label><span class="mf-lt">${T("الصفحة","Page")}</span> <input class="mf-p" type="number" min="1" max="604" value="${p}" inputmode="numeric"></label>\n            ${st.rec&&!st.rec.other?`<button type="button" class="mus-b mf-vcb${st.v?" sel":""}" title="${T("الصفحة مخفية، وتظهر كلماتها مع صوتك","The page is hidden and its words appear as you recite")}">🎙️ ${T("سمّع بصوتك","Recite aloud")}</button>`:""}\n            <button type="button" class="mus-b mf-tlb" aria-expanded="false">🧰 ${T("أدوات","Tools")} ▾</button><span class="mf-tl">\n            <button type="button" class="mus-b mf-auto${st.auto?" sel":""}" title="${T("عند انتهاء تلاوة الصفحة تنتقل التلاوة إلى الصفحة التالية","When the page ends, the recitation moves on to the next page")}">${st.auto?"✓ ":""}${T("تابع للصفحة التالية","Continue to next page")}</button>\n            <button type="button" class="mus-b mf-rgb${R?" sel":""}" title="${T("احفظ مقطعًا من آية إلى آية ولو امتد على صفحات: التكرار والحفظ بالربط على المقطع كله","Memorise a passage from one ayah to another, across pages")}">🔁 ${T("مقطع للحفظ","Passage")}</button>\n            <button type="button" class="mus-b mf-hdb${st.hide?" sel":""}" title="${T("أخفِ الأسطر وسمّع من حفظك، واضغط على السطر لتكشفه","Hide the lines and recite from memory; tap a line to reveal it")}">${HD[st.hide||0]}</button>\n            <button type="button" class="mus-b mf-tjb${st.tj?" sel":""}" title="${T("ألوان أحكام التجويد على الصفحة؛ اضغط على أي كلمة لترى حكمها","Colour-coded tajweed; tap any word to see its rule")}">🎨 ${T("ألوان التجويد","Tajweed colours")}</button>\n            ${st.memo?`<button type="button" class="mus-b mf-mmb" title="${T("سجّل المقطع (أو آيات الصفحة) في «مسار حفظي»: يعود إليك للمراجعة في موعده","Log the passage (or this page) in My memorisation path, with spaced reviews")}">✓ ${T("حفظته","Memorised")}</button>`:""}\n            ${st.hwNew?`<button type="button" class="mus-b mf-hwb" title="${T("أرسل المقطع المختار (أو آيات هذه الصفحة) واجبَ حفظ وتسميع لفصولك","Send the chosen passage (or this page) as memorisation homework")}">📤 ${T("واجب","Homework")}</button>`:""}</span>\n          </div>\n          ${st.les?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تسميع درس: ","Lesson recitation: ")}<b>${hx(st.les.title)}</b> <a href="#/lesson/${hx(st.les.code)}">${T("ارجع إلى الدرس","Back to the lesson")}</a></div>`:""}\n          ${st.fix?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تدريب على آية للتثبيت","Practising a verse to strengthen")} <a href="#/hifz-path?fix=1">${T("ارجع وقيّم حفظك","Go back and rate yourself")}</a></div>`:""}\n          ${st.kh&&p>=st.kh[0]&&p<=st.kh[1]?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("وِرد الختمة: ","Today's reading: ")}<b>${T(`${p-st.kh[0]+1} من ${st.kh[1]-st.kh[0]+1}`,`${p-st.kh[0]+1} of ${st.kh[1]-st.kh[0]+1}`)}</b>${p===st.kh[1]?` <a href="#/wasabiqu?kh=${st.kh[1]}">${T("أتممت الورد، سجّله","Done, log it")}</a>`:""}</div>`:""}\n          ${st.hs?`<div class="mf-hwc mf-les" dir="${st.en?"ltr":"rtl"}">${T("تسميع جلسة الحفظ","Reciting your session passage")} <a href="#/hifz-path?session=1">${T("ارجع إلى الجلسة وقيّم حفظك","Back to the session to rate yourself")}</a></div>`:""}\n          ${st.hw?`<div class="mf-hwc" dir="${st.en?"ltr":"rtl"}">📝 ${T("واجب: ","Homework: ")}<b>${hx(st.hw.title_ar)}</b>${st.hw.due_at?` · ${T("آخر موعد ","due ")}${hx(new Date(st.hw.due_at).toLocaleDateString(st.en?"en-GB":"ar-AE",{day:"numeric",month:"short"}))}`:""}${st.hw.instructions_ar?`<div class="muted">${hx(hwInstr(st.hw.instructions_ar))}</div>`:""}<span class="mf-rec mf-rec-hw"></span></div>`:""}\n          ${R?`<div class="mf-chip" dir="${st.en?"ltr":"rtl"}">🔁 ${T("المقطع: ","Passage: ")}<b>${hx(nameOf(R.s1))} ${N(R.a1)}</b> — <b>${hx(nameOf(R.s2))} ${N(R.a2)}</b> · ${N(R.list.length)} ${T("آية","ayat")}\n            <button type="button" class="mus-b mf-rgx" title="${T("إلغاء المقطع","Clear the passage")}">✕</button></div>`:""}\n          <div class="mf-rgp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          <div class="mf-rgp mf-mmp" dir="${st.en?"ltr":"rtl"}" hidden></div>\n          ${st.hide?`<div class="mf-hdp" dir="${st.en?"ltr":"rtl"}"><button type="button" class="mus-b" data-h="next">👁 ${T("اكشف السطر التالي","Reveal next line")}</button><button type="button" class="mus-b" data-h="all">${T("اكشف الصفحة","Reveal page")}</button><button type="button" class="mus-b" data-h="again">↺ ${T("أخفِ من جديد","Hide again")}</button>${st.rec&&!st.hw?`<span class="mf-rec"></span>`:""}</div>`:""}\n          ${st.tj?`<div class="mf-leg" dir="${st.en?"ltr":"rtl"}">${TJL.map(g=>`<span><i style="background:${g[0]}"></i>${st.en?g[2]:g[1]}</span>`).join("")}</div>`:""}\n          <div class="mf-stage" dir="ltr"><button type="button" class="mf-arr mf-next" aria-label="${T("الصفحة التالية","Next page")}" ${p>=604?"disabled":""}>‹</button>\n          <div class="mf-sheet" dir="rtl"><div class="mf-page${st.hide?" mf-hid"+(st.hide===1?" mf-hint":""):""}">${html}</div></div>\n          <button type="button" class="mf-arr mf-prev" aria-label="${T("الصفحة السابقة","Previous page")}" ${p<=1?"disabled":""}>›</button></div>`
 const page=view.querySelector(".mf-page")
 const blist=R?R.list:list,at={}
 blist.forEach((k,i)=>at[kOf(k)]=i)
