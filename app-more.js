@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="8b7dd862612e"
+window.__moreBuild="9745009aab16"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -8052,7 +8052,30 @@ if(wd)wd.onclick=async()=>{const s=[...box.querySelectorAll(".wz-s")].map(i=>i.v
 if(!s[0]){toast(CT("اختر بداية الفصل الأول.","Pick the first term's start."))
 return}if(await plSave({starts:s}))plReload()}
 const ws=document.getElementById("wzSlots")
-if(ws)ws.onclick=async()=>{if(await plSave({ppw:Number(document.getElementById("wzPpw").value)||2}))plReload()}}async function pageWeek(params){const h=navH()
+if(ws)ws.onclick=async()=>{if(await plSave({ppw:Number(document.getElementById("wzPpw").value)||2}))plReload()}}async function kgWeek(h,sid,W){const{data:P}=await sb.from("profiles").select("gender, year_group, track").eq("id",sid).maybeSingle()
+const{data:C}=await sb.from("class_students").select("classes(year_group, track, archived)").eq("student_id",sid)
+const cl=(C||[]).map(x=>x.classes).filter(c=>c&&!c.archived),y=cl.length?Math.min(...cl.map(c=>+c.year_group)):P?P.year_group:null
+if(y==null||+y>0)return false
+const en=LANG==="en"||(cl[0]||P||{}).track==="non_native",T=(a,b)=>en?b:a,girl=/^f/i.test((P||{}).gender||""),V=(m,f)=>girl?f:m
+const since=new Date(Date.now()-7*864e5).toISOString(),LS="id, code, title_ar, title_en"
+const[{data:A},{data:S}]=await Promise.all([sb.from("attempts").select("score, max_score, submitted_at, assessments!inner(kind, lesson_id)").eq("student_id",sid).eq("assessments.kind","lesson_quiz").gte("submitted_at",since),sb.from("lesson_tabs_seen").select("lesson_id, tabs, updated_at").eq("student_id",sid).gte("updated_at",since).order("updated_at",{ascending:false})])
+const best={};(A||[]).forEach(a=>{const i=a.assessments.lesson_id
+if(i&&a.max_score>0)best[i]=Math.max(best[i]||0,a.score/a.max_score*100)})
+const ids=[...new Set([...Object.keys(best),...(S||[]).map(x=>x.lesson_id)])]
+const{data:LL}=ids.length?await sb.from("lessons").select(LS+", units!inner(year_group)").in("id",ids).lte("units.year_group",0):{data:[]}
+const by={};(LL||[]).forEach(l=>{by[l.id]=l})
+const got=Object.keys(best).filter(i=>by[i]&&best[i]>=MASTERED).map(i=>by[i]),help=Object.keys(best).filter(i=>by[i]&&best[i]<MASTERED).sort((a,b)=>best[a]-best[b]).map(i=>by[i])[0]
+const seen=(S||[]).filter(x=>by[x.lesson_id]),cnt=k=>seen.filter(x=>(x.tabs||[]).includes(k)).length
+const last=help||seen[0]&&by[seen[0].lesson_id]||got[0]
+let act=""
+if(last){const{data:M}=await sb.from("lesson_summaries").select("content").eq("lesson_id",last.id).maybeSingle()
+act=(M&&M.content&&M.content.do||[])[0]||""
+if(!act&&/^AR-KG1-/.test(last.code)){const ch=String(last.title_ar).replace(/^أُراجِعُ:\s*/,"").split(/\s+/).filter(x=>x.length===1)
+if(ch.length)act=T(`ابحثوا معًا في كتاب أو لافتة عن حرف «${ch[0]}»، ويتتبّعه ${V("الطفل بإصبعه","الطفلة بإصبعها")}.`,`Look together in a book or on a sign for the letter «${ch[0]}», and let your child trace it with a finger.`)}if(!act)act=T(`افتحوا كتاب الدرس معًا، ثم ${V("يحكيه لكم بكلماته","تحكيه لكم بكلماتها")}.`,"Open the lesson book together, then let your child retell it in their own words.")}const first=esc(String(W.name||"").split(" ")[0]),nm=l=>esc(en&&l.title_en?l.title_en:l.title_ar),pic=(l,n)=>`<img src="${kgCover(l.code)}" alt="" loading="lazy">`
+const plur=(n,one,two,few,e1,e2)=>T(n===1?one:n===2?two:n<=10?n+" "+few:n+" "+one,n+" "+(n===1?e1:e2))
+const facts=[[cnt("explained"),"تعلّم","تعلّمت","درسًا","درسين","دروس","lesson learned","lessons learned"],[cnt("games"),"لعب ألعاب","لعبت ألعاب","درس","درسين","دروس","lesson's games played","lessons' games played"],[cnt("kgbook"),"سمع","سمعت","كتابًا","كتابين","كتب","book heard","books heard"]].filter(x=>x[0])
+h(`<section class="kh kd kw"${en?' dir="ltr"':' dir="rtl"'}><div class="wrap">\n      <div class="kd-hi"><img src="art/${girl?"salama":"salem"}/pose-welcome.webp" alt=""><div><h1>${T("أسبوع "+first,first+"'s week")}</h1>${facts.length?`<p>${facts.map(x=>T(V(x[1],x[2])+" ","")+plur(x[0],x[3],x[4],x[5],x[6],x[7])).join(T("، و",", "))}.</p>`:""}</div></div>\n      ${!last?`<div class="kw-b kw-act"><h2>${T(V("لم يبدأ هذا الأسبوع","لم تبدأ هذا الأسبوع"),"No lessons this week yet")}</h2><p>${T("عشر دقائق في وقت ثابت تكفي: درس، ولعبة، وكتاب.","Ten minutes at a regular time is enough: a lesson, a game and a book.")}</p></div>`:`\n      ${got.length?`<div class="kw-b"><h2>${T(V("أتقن هذا الأسبوع","أتقنت هذا الأسبوع"),"Mastered this week")}</h2><div class="kw-got">${got.slice(0,4).map(l=>`<a href="#/lesson/${esc(l.code)}"><span class="kd-pic">${pic(l)}<i class="kd-b ok">${kgIc("ok")}</i></span><b>${nm(l)}</b></a>`).join("")}</div>${got.length>4?`<p class="muted">${T(`ومعها ${plur(got.length-4,"درس آخر","درسان آخران","دروس أخرى","","")}.`,`And ${got.length-4} more.`)}</p>`:""}</div>`:""}\n      ${help?`<div class="kw-b"><h2>${T(V("يحتاج إلى مساعدتكم","تحتاج إلى مساعدتكم"),"Needs your help")}</h2><div class="kw-help"><span class="kd-pic">${pic(help)}</span><div><b>${nm(help)}</b><p>${T(`العبوا ألعاب هذا الدرس معًا مرة واحدة، ثم ${V("يعيد","تعيد")} بطاقة الخروج.`,"Play this lesson's games together once, then try the exit ticket again.")}</p><a class="btn btn-primary" href="#/lesson/${esc(help.code)}?tab=games">${T("العبوا معًا","Play together")}</a></div></div></div>`:""}\n      <div class="kw-b kw-act"><h2>${T("نشاط واحد في البيت","One thing to do at home")}</h2><p class="kw-do">${esc(act)}</p><p class="muted">${T("جرّبوه معًا مرة هذا الأسبوع. من درس","Try it together once this week. From the lesson")}: ${nm(last)}</p></div>`}\n      ${(W.plans||[]).length||(W.hw||[]).length?`<div class="kw-b"><h2>${T("من المعلمة","From the teacher")}</h2><ul>${(W.plans||[]).map(p=>`<li><a href="#/plan/${esc(p.id)}">${esc(String(p.title||""))}</a></li>`).join("")}${(W.hw||[]).map(x=>`<li>${esc(x.title||"")} · <b>${plFmt(x.due,1)}</b></li>`).join("")}</ul></div>`:""}\n    </div></section>`)
+return true}async function pageWeek(params){const h=navH()
 setNav("")
 if(!state.session){location.hash="#/login"
 return}loading()
@@ -8063,6 +8086,7 @@ if((K||[]).length)sid=K[0].student_id}if(!sid){h(`<div class="wrap"><div class="
 return}const{data:W,error}=await sb.rpc("parent_week",{p_student:sid})
 if(error||!W){h(`<div class="wrap loading">${CT("تعذّر فتح الصفحة","Could not open the page")}</div>`)
 return}const en=LANG==="en",first=String(W.name||"").split(" ")[0],ok=await hpSubOk(sid)
+if(await kgWeek(h,sid,W).catch(()=>false))return
 const st=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`
 h(`<section class="page-head"><div class="wrap"><h1>${CT("أسبوع","The week of")} ${esc(first)}</h1><p class="muted">${CT("خطة هذا الأسبوع وما أنجزه في الأسبوع الماضي، ومعهما سؤال للمائدة.","This week's plan and last week's progress, with a question for the dinner table.")}</p></div></section>\n      <section class="section" style="padding-top:16px"><div class="wrap wkp-main">\n      <div class="wkp-card"><h2>${CT("خطة هذا الأسبوع","This week's plan")}</h2>\n        ${(W.plans||[]).length?`<ul class="wkp-plans">${W.plans.map(p=>`<li><a class="btn btn-primary btn-small" href="#/plan/${esc(p.id)}">${esc(plSubjName(p.subject))} · ${esc(String(p.title||"").replace(/^(الخطة الأسبوعية|Weekly plan):\s*/,""))}</a> <small class="muted">${esc(p.cls||"")}</small></li>`).join("")}</ul>`:`<p class="muted">${CT("لم يُرسل المعلم خطة لهذا الأسبوع بعد.","No plan has been sent for this week yet.")}</p>`}\n        ${(W.hw||[]).length?`<h3>📝 ${CT("واجبات واختبارات قادمة","Coming up")}</h3><ul>${W.hw.map(x=>`<li>${esc(x.title||"")} · <b>${plFmt(x.due,1)}</b></li>`).join("")}</ul>`:""}</div>\n      <div class="wkp-card"><h2>${CT("الأسبوع الماضي","Last week")}</h2><div class="kpis">${st(W.lessons,CT("دروس فتحها","lessons opened"))}${st(W.tests,CT("اختبارات","tests"))}${W.avg!=null?st(W.avg+"%",CT("متوسط درجاته","average score")):""}${st(W.pts,CT("النقاط","points"))}</div>\n        ${W.rec?`<p>🎙️ ${CT("آخر تسميع","Last recitation")}: <b>${esc(W.rec)}</b></p>`:""}\n        ${!W.lessons&&!W.tests?`<p class="muted">${CT(`لم يفتح ${esc(first)} دروسًا الأسبوع الماضي. شجّعوه على درس واحد في اليوم.`,"No lessons opened last week. Encourage one lesson a day.")}</p>`:""}</div>\n      <div class="wkp-card" id="wkpFt"></div><div class="wkp-card" id="wkpAr"></div><div class="wkp-card" id="wkpJr"></div>\n      ${ok?"":`<div class="wkp-card hp-gold"><h2>${CT("سؤال المائدة ورحلة الفصل الدراسي","Dinner question and term journey")}</h2><p>${CT("ضمن اشتراك حراء: سؤال أسبوعي من درس ابنكم تتحاورون فيه، وخريطة فصله الدراسي بما دُرّس وما هو قادم.","Part of the Hiraa subscription: a weekly question from your child's lesson, and a map of the term.")}</p><div class="hp-acts">${hpSubLink(isParent()?"parent":"self")}</div></div>`}\n      </div></section>`)
 arWeekBox(document.getElementById("wkpAr"),sid,W.name).then(()=>{const e=document.getElementById("wkpAr")
