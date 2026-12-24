@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="bff407b4b662"
+window.__moreBuild="3aaf055649c6"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -3386,7 +3386,7 @@ const hits=q.pts.filter(p=>mkHas(t,p)).length
 let got=Math.min(q.max,hits)
 if(q.type==="explain"){const qu=mkQuotes(A,mkTxt(P,q.text))+(/«[^»]{3,}»/.test(A||"")?2:0)
 if(got>=2&&qu<2){got-=1
-fb.push("استشهد بدليل قصير من النص بين علامتي التنصيص «…».")}}if(got<q.max)fb.push(hits?"إجابتك صحيحة جزئيًّا: راجع النقاط المطلوبة كلها.":"ارجع إلى الفقرة المناسبة في النص، وأجب عمّا يسأل عنه السؤال بالضبط.")
+fb.push("استشهد بدليل قصير من النص بين علامتي التنصيص «…».")}}if(got<q.max)fb.push(hits?"إجابتك صحيحة جزئيًّا: راجع النقاط المطلوبة كلها.":q.audio?"راجع نص التسجيل، وأجب عمّا يسأل عنه السؤال بالضبط.":"ارجع إلى الفقرة المناسبة في النص، وأجب عمّا يسأل عنه السؤال بالضبط.")
 return{got,max:q.max,fb,model:q.model}}if(q.type==="analysis"||q.type==="compare"){const t=mkN(A),W=mkWords(A),T=mkCount(t,MK_TERMS),E=mkCount(t,MK_EFF)
 if(q.type==="analysis"){const Q=mkQuotes(A,mkTxt(P,q.text))+((A||"").match(/«[^»]{3,}»/g)||[]).length
 let got=0
@@ -3424,7 +3424,7 @@ if(q.type==="mcq")ok=AA[i]!==""&&AA[i]!=null&&Number(AA[i])===it.c
 else{const v=mkN(AA[i])
 ok=!!v&&it.accept.some(a=>q.type==="transform"?v===mkN(a):v===mkN(a)||v.split(" ").includes(mkN(a)))}if(ok)got++
 return ok})
-return{got,max:q.items.length,fb:got<q.items.length?["راجع البنود المعلّمة بـ ✗ في القاعدة المناسبة."]:[],per}}if(q.type==="trans"){const AA=A||{}
+return{got,max:q.items.length,fb:got<q.items.length?[q.audio?"راجع البنود المعلّمة بـ ✗ في نص التسجيل.":"راجع البنود المعلّمة بـ ✗ في القاعدة المناسبة."]:[],per,...q.gap?{model:q.items.map((it,i)=>`${["أ","ب","ج","د","هـ"][i]}) ${it.options[it.c]}`).join("؛ ")}:{}}}if(q.type==="trans"){const AA=A||{}
 let got=0,mx=0
 const per=q.items.map((it,i)=>{const t=mkN(AA[i])
 const h=it.pts.filter(p=>mkHas(t,p)).length
@@ -3603,7 +3603,7 @@ if(["short","explain"].includes(q.type))return`<textarea dir="auto" data-n="${q.
 if(["analysis","compare","summary","essay"].includes(q.type))return`<textarea dir="auto" data-n="${q.n}" rows="${q.type==="summary"?8:14}" style="width:100%">${esc(a||"")}</textarea><small class="muted" data-wc="${q.n}"></small>`
 const A=a&&typeof a==="object"?a:{}
 if(q.gap){const W=q.items[0].options
-return`<div class="gap-box"><b>كلمات الصندوق</b>${W.map(w=>`<span>${esc(w)}</span>`).join("")}<small>قد تحتاج إلى الكلمة أكثر من مرة.</small></div>${q.items.map((it,i)=>{const[x,y]=it.prompt.split("____")
+return`<div class="gap-box"><b>كلمات الصندوق</b>${W.map(w=>`<span>${esc(w)}</span>`).join("")}<small>${W.length>q.items.length?"في الصندوق كلمات لا تحتاج إليها.":"قد تحتاج إلى الكلمة أكثر من مرة."}</small></div>${q.ex?`<p class="muted" style="margin:6px 0"><b>مثال:</b> ${esc(q.ex)}</p>`:""}${q.items.map((it,i)=>{const[x,y]=it.prompt.split("____")
 return`<div class="gap-row"><b>${["أ","ب","ج","د","هـ"][i]})</b> ${esc(x)}<select data-n="${q.n}" data-i="${i}" aria-label="الفراغ ${i+1}"><option value="">اختر…</option>${W.map((w,j)=>`<option value="${j}" ${String(A[i])===String(j)?"selected":""}>${esc(w)}</option>`).join("")}</select>${esc(y)}</div>`}).join("")}`}if(q.type==="trans")return q.items.map((it,i)=>`<div style="margin:8px 0"><label ${q.dir==="en"?"":""}>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.src)}</label><input data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%" dir="${q.dir==="en"?"ltr":"rtl"}"></div>`).join("")
 return q.items.map((it,i)=>q.type==="mcq"?`<div class="form-card" style="margin:8px 0"><b>${["أ","ب","ج","د","هـ","و","ز","ح","ط","ي"][i]}) ${esc(it.prompt)}</b>${mkOrder(P.id+q.n+"_"+i,it.options.length).map(j=>`<label style="display:block;margin:4px 0"><input type="radio" name="m${q.n}_${i}" data-n="${q.n}" data-i="${i}" value="${j}" ${String(A[i])===String(j)?"checked":""}> ${esc(it.options[j])}</label>`).join("")}</div>`:`<div style="margin:8px 0"><label>${q.type==="extract"?esc(it.label):esc(it.prompt)+(it.base?` <b>(${esc(it.base)})</b>`:"")+(it.tool?` <b>(${esc(it.tool)})</b>`:"")}</label><input dir="auto" data-n="${q.n}" data-i="${i}" value="${esc(A[i]||"")}" style="width:100%"></div>`).join("")}
 const qHtml=q=>`<article class="form-card" style="margin:14px 0" data-q="${q.n}"><h3 style="margin-top:0">سؤال رقم ${esc(q.num||q.n)} <small class="muted">(${q.max||(q.items?q.type==="trans"?q.items.reduce((x,it)=>x+it.pts.length,0):q.items.length:0)} ${q.type==="essay"?"درجة":"درجات"})</small></h3><p style="font-size:1.08rem">${esc(q.q)}</p>${q.audio?`<div class="form-card" style="max-width:none;margin:8px 0;background:#EEF6FF;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary btn-small" data-play="${q.n}">▶ استمع</button><span class="muted" data-plays="${q.n}">الاستماع مرتان كحدّ أقصى</span>${isStaff()?`<details style="flex-basis:100%"><summary class="muted" style="cursor:pointer">📜 نص التسجيل (للمعلم)</summary>${q.audio.map(l=>`<div>${l.s==="f"?"👩":"👨"} ${esc(l.t)}</div>`).join("")}</details>`:""}</div>`:""}${q.bullets?`<ul>${q.bullets.map(b=>`<li>${esc(b.t)}</li>`).join("")}</ul>`:""}${inp(q)}${["analysis","compare","summary","essay","explain"].includes(q.type)?tutBtn({subject:"ar",item:`${P.id}:${q.n}`}):""}</article>`
