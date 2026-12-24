@@ -8053,6 +8053,15 @@ html:has(.rd-book){overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.lb-tps button{transition:none}}
 
 
+.cal,.cal-dlg{--c0:#E1F0FE;--t0:#0D4C8C;--c1:#DDF3E6;--t1:#14532F;--c2:#FFEAD9;--t2:#7A3A0C;--c3:#EDE6FB;--t3:#4A2C85;--c5:#FBE3EA;--t5:#7E1F40}:root[data-theme="dark"] :is(.cal,.cal-dlg){--c0:#173450;--t0:#BFE0FB;--c1:#17392A;--t1:#B4E8CB;--c2:#442A17;--t2:#FFD3B0;--c3:#30264D;--t3:#D8C8FB;--c5:#452230;--t5:#F9C4D4}
+:is(.cal,.cal-dlg) .s0{background:var(--c0);color:var(--t0)}:is(.cal,.cal-dlg) .s1{background:var(--c1);color:var(--t1)}:is(.cal,.cal-dlg) .s2{background:var(--c2);color:var(--t2)}:is(.cal,.cal-dlg) .s3{background:var(--c3);color:var(--t3)}:is(.cal,.cal-dlg) .s5{background:var(--c5);color:var(--t5)}
+.cal-top,.cal-nav,.cal-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.cal-top{justify-content:space-between}.cal-nav h2{margin:0;min-width:150px;text-align:center;font-size:1.35rem}.cal-top .btn{min-height:44px}.cal-now{padding:10px 4px}.cal-f{gap:8px;margin:18px 0 14px}.cal-f button{min-height:44px;padding:0 16px;border:1.5px solid transparent;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}.cal-f [aria-pressed="false"]{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500;text-decoration:line-through}
+.cal-g{display:grid;grid-template-columns:repeat(5,minmax(0,1.25fr)) repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}.cal-h{display:contents}.cal-h span{padding:10px 8px;background:var(--paper);text-align:center;font-weight:700}.cal-d{min-height:104px;min-width:0;padding:8px;background:var(--paper);display:flex;flex-direction:column;gap:5px}.cal-d>b{font-weight:500}.cal-d.out>b{color:var(--muted)}.cal-d.out>*{opacity:.6}.cal-d.hol{background:var(--c0)}.cal-d em{font-style:normal;font-size:.92rem;line-height:1.6;color:var(--t0)}.cal-d.now>b{align-self:flex-start;min-width:30px;padding:0 7px;box-sizing:border-box;border-radius:999px;background:#1266BB;color:#fff;font-weight:700;text-align:center}.cal-w,.cal-e small.cal-w{display:none}
+.cal-e{display:block;width:100%;padding:6px 8px;border:0;border-radius:10px;font:inherit;font-size:.95rem;line-height:1.5;text-align:start;cursor:pointer;overflow-wrap:anywhere}.cal-e small{display:block;font-size:.82rem}.cal-e span{display:block;font-weight:700}.cal-e.ex{outline:1.5px solid currentColor;outline-offset:-1.5px}.cal-d.hol .cal-e.s0{background:var(--paper)}.cal-e:hover span{text-decoration:underline}.cal-e:focus-visible{outline:3px solid #1266BB;outline-offset:1px}.cal-n{margin-top:16px}.cal-0{margin-top:16px}
+.cal-dlg h2{margin:0 0 10px}.cal-dlg p{margin:0 0 8px;line-height:1.8}.cal-dlg .cal-k{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700}.cal-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cal-2>*{min-width:0}.cal-dlg :is(input:not([type=radio]),select,textarea){width:100%;box-sizing:border-box}.cal-dlg fieldset{border:0;margin:0 0 14px;padding:0}.cal-dlg legend{padding:0;margin-bottom:6px;font-weight:700}.cal-gr button{min-width:44px;min-height:44px;margin:0 0 6px;margin-inline-end:6px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.cal-gr [aria-pressed="true"]{background:#1266BB;border-color:#1266BB;color:#fff;font-weight:700}.cal-au label{display:flex;gap:10px;align-items:center;min-height:44px}.cal-au input{width:20px;height:20px;accent-color:#1266BB}.cal-wn{margin-bottom:12px;padding:12px 16px;border-radius:12px;background:#FFF0E2;color:#6B330A;line-height:1.8}:root[data-theme="dark"] .cal-wn{background:#442A17;color:#FFD9BC}.cal-wn ul{margin:4px 0 0;padding-inline-start:20px}.cal-dlg .form-error:empty{display:none}.cal-dlg #cfN{min-height:0;height:76px}.cal-dlg form .dialog-actions{position:sticky;bottom:0;margin:0 -4px;padding:12px 4px 14px;background:var(--paper);border-top:1px solid var(--line)}
+@media(max-width:760px){.cal-g{display:block;background:none;border:0;border-radius:0}.cal-h,.cal-d.none,.cal-d.out{display:none}.cal-d{min-height:0;margin-bottom:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.cal-w{display:inline}.cal-e small.cal-w,.cal-d em small.cal-w{display:block}.cal-d.co,.cal-d .co{display:none}.cal-2 .field:nth-child(n+3){grid-column:1/-1}.cal-d.now>b{padding:2px 12px}.cal-e{padding:10px 12px;font-size:1rem}.cal-nav{flex:1 1 100%;justify-content:space-between}.cal-nav h2{min-width:0;font-size:1.15rem}.cal-top>.btn{flex:1;justify-content:center}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -15778,9 +15787,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=d8bc74263e8c";
+    var s=document.createElement("script");s.src="app-more.js?v=a5c743236a97";
     s.onload=function(){
-      if(window.__moreBuild==="d8bc74263e8c")return ok();
+      if(window.__moreBuild==="a5c743236a97")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -15866,6 +15875,7 @@ function pageDrill(...a){return __lazy(()=>pageDrill(...a))}
 function pageDrillClass(...a){return __lazy(()=>pageDrillClass(...a))}
 function pageDrillLive(...a){return __lazy(()=>pageDrillLive(...a))}
 function pageSmartHw(...a){return __lazy(()=>pageSmartHw(...a))}
+function pageCalendar(...a){return __lazy(()=>pageCalendar(...a))}
 function pageIePortfolio(...a){return __lazy(()=>pageIePortfolio(...a))}
 function pageKgRecord(...a){return __lazy(()=>pageKgRecord(...a))}
 function pageRamadan(...a){return __lazy(()=>pageRamadan(...a))}
@@ -18884,7 +18894,13 @@ const SW_SAY={d:["يحتاج منك إلى تقوية","This one needs more prac
 ;const SW_DAYS=[["الاثنين","Monday"],["الثلاثاء","Tuesday"],["الأربعاء","Wednesday"],["الخميس","Thursday"],["الجمعة","Friday"]]
 ;
 ;;
-;;;;const psPh={pub:undefined}
+;;;;const CAL_K={exam:["اختبار","Test"],comp:["مسابقة","Competition"],event:["فعالية","Event"],trip:["رحلة","Trip"],parents:["لقاء أولياء الأمور","Parents' meeting"]}
+const CAL_S={0:["المدرسة","School","s0"],1:["التربية الإسلامية","Islamic Education","s1"],2:["اللغة العربية","Arabic","s2"],3:["الدراسات الاجتماعية","Social Studies","s3"],4:["الإسلامية IGCSE","Islamic IGCSE","s1"],5:["السنع","Sanaa","s5"]}
+const calS=x=>CT(...CAL_S[x||0].slice(0,2)),calF=(d,o)=>ttParse(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{timeZone:"UTC",...o})
+const calD=d=>calF(d,{weekday:"long",day:"numeric",month:"long"}),calR=x=>x.starts===x.ends?calD(x.starts):CT(`${calF(x.starts,{day:"numeric",month:"long"})} إلى ${calF(x.ends,{day:"numeric",month:"long"})}`,`${calF(x.starts,{day:"numeric",month:"long"})} to ${calF(x.ends,{day:"numeric",month:"long"})}`)
+;
+;
+;;const psPh={pub:undefined}
 const psOn=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window
 const psKey=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))
 const psB=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")
@@ -19609,6 +19625,7 @@ evs.filter(e=>e.status==="pending"&&e.me_observed).slice(0,1).forEach(e=>cards.p
 evs.filter(e=>e.status==="scheduled"&&(e.recur?e.day===ttDow(td)&&ttWkOk(e.week,ttWeekOf(td,ts))&&!ttHoliday(td,ts):e.date===td)).slice(0,2).forEach(e=>{const k=ttEvK(e.kind)
 cards.push(card(k[0],`${CT("اليوم","Today")} · ${CT(k[1],k[2])}`,`${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room?" · 🚪 "+esc(e.room):""}${e.kind==="observation"&&e.me_observed?" · "+CT("حصتك مُشاهَدة","your lesson is observed"):e.observed_name?" · 👁️ "+esc(e.observed_name):""}`,"#/teacher",CT("التفاصيل","Details")))})
 cards.push(card("🧭",CT("مُخطِّط حراء","Hiraa Planner"),CT("المدى والتتابع، والخطة الفصلية على التقويم، والخطة مقابل الواقع","Scope & sequence, a dated term plan, and plan vs reality"),"#/planner",CT("افتح","Open")))
+cards.push(card("📅",CT("تقويم المدرسة","School calendar"),CT("الإجازات، والاختبارات، وفعاليات الأقسام","Holidays, tests and department events"),"#/calendar",CT("افتح","Open")))
 if(hodSubs().length||isSchoolAdmin())cards.push(card("📊",CT("متابعة المخطِّط في القسم","Planner follow-up"),CT("من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا","Who runs their plan, who is on pace, who needs support"),"#/planner-dept",CT("افتح","Open")))
 if(hodSubs().length||isSchoolAdmin()){cards.push(card("🗓️",CT("جداول القسم","Department timetables"),CT("من يدرّس الآن ومن متفرّغ","Who is teaching and who is free now"),"#/dept-timetable",CT("افتح","Open")))
 cards.push(card("🧭",CT("عُدّة رئيس القسم","Head of department toolkit"),CT("ما يحتاجه قسمك هذا الأسبوع، وأدلة التفتيش","What your department needs this week, and inspection evidence"),"#/dept-lead",CT("افتح","Open")))}}catch(e){}const{count:pend}=await sb.from("enrich_work").select("id",{count:"exact",head:true}).eq("status","submitted")
@@ -24721,6 +24738,7 @@ if(p0==="reports")return pageReports()
 if(p0==="my-reports")return pageMyReports()
 if(p0==="inspection")return pageInspection(params)
 if(p0==="dept-timetable")return pageDeptTimetable(params)
+if(p0==="calendar")return pageCalendar(params)
 if(p0==="ar-mock-review")return pageArMockReview(parts[1])
 if(p0==="ar-mock-attempt"&&parts[1])return pageArMockAttempt(parts[1])
 if(p0==="ar-guide")return pageArGuide(parts[1])
