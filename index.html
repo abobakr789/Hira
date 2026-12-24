@@ -13394,7 +13394,8 @@ return out}function startQZ(sl,opt){QZ=Object.assign({sl,i:0,ans:[],pass:4,again
 QZ.items=sl.map(x=>x.q)
 quizQ()}function quiz(el){const i=CUR,A=bank(i),at=S.att[i],done=isPassed(i)
 let sl
-if(!at&&!done)sl=perm(A.length).map(k=>A[k])
+const ap=A.filter(x=>x.q.ap)
+if(!at&&!done)sl=ap.length?(z=>perm(z.length).map(k=>z[k]))([...pickN(A.filter(x=>!x.q.ap),3),...pickN(ap,2)]):perm(A.length).map(k=>A[k])
 else{const w=at&&at[2]||[],bad=A.filter(x=>w.includes(x.key)),rest=A.filter(x=>!w.includes(x.key)),G=pickN(genQ(i),2)
 sl=[...bad.slice(0,3),...G]
 sl=sl.concat(pickN(rest,Math.max(0,5-sl.length)))
