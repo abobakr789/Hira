@@ -11,10 +11,64 @@ Object.keys(M2).forEach(k=>{MAP[k.replace(/️/g,"")]=M2[k]})
 const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")
 const EMO="(?:[\\u{1F1E6}-\\u{1F1FF}]{2}|(?:[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{2712}\\u{2714}\\u{2716}-\\u{2756}\\u{2758}-\\u{27BF}\\u{2B50}\\u{2B55}\\u{231A}\\u{231B}\\u{23E9}-\\u{23FA}\\u{25B6}\\u{25C0}\\u{2934}\\u{2935}\\u{2B05}-\\u{2B07}]|\\u{2605})\\uFE0F?(?:\\u200D[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]\\uFE0F?)*)"
 const RE=new RegExp("("+keys.map(esc).join("|")+")\\uFE0F?|"+EMO,"gu")
-const TEST=new RegExp("[\\u{1F1E6}-\\u{1F1FF}\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{231A}\\u{231B}\\u{23E9}-\\u{23FA}\\u{25B6}\\u{2605}]","u")
+const TEST=new RegExp("[\\u{1F170}-\\u{1F19A}\\u{20E3}\\u{1F1E6}-\\u{1F1FF}\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{231A}\\u{231B}\\u{23E9}-\\u{23FA}\\u{25B6}\\u{2605}]","u")
 const DOTS={"🔴":"#D64545","🟠":"#E8892B","🟡":"#E8B923","🟢":"#2E9E5B","🔵":"#2F6FD6","🟣":"#7A4FC2","⚪":"#D9DEE3","⚫":"#333","🟥":"#D64545","🟧":"#E8892B","🟨":"#E8B923","🟩":"#2E9E5B","🟦":"#2F6FD6"}
 const KEEP=new Set(["✓","✗","✕","☐","☑","✔"])
-const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .fc-card, .g-opt, .g-chip, .g-sentence, .em-keep, .rd-page .rd-art, .rd-page .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .emoji-pick, .lv-podium, .race-list, .lv-board"
+const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .em-keep, .emoji-pick, hg-i"
+const PICC=".q-stem, .q-opt, .q-match, .q-order, .bs-body, .drl-q, .sm-words, .sm-mqs, .sm-mopts, .sm-q > p, .vc-stem, .vc-opts, .uc-prev, .prep-q, .lv-q, .lv-q-en, .lv-opt, .lv-pq, .lv-btns, .pv-stem, .pv-opts, .paper-stem, .paper-opts, .rc-q, .fr-h, .fr-opts, .pl-stem, .pl-opt, .kg-stem, .kg-opt, .dn-scene, .dn-stem, .dn-opt, .tk-list, .tk-bank, .rem-sheet ol, .pg .q, "+".rd-pre-e, .fc-card, .g-opt, .g-chip, .g-sentence, .rd-art, .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .lv-podium, .race-list, .lv-board, .ky-flip"
+const CS=document.currentScript,OWN=CS&&/hic\.js/.test(CS.src||""),BASE=OWN?CS.src.replace(/hic\.js.*$/,""):location.href.split("#")[0]
+const STUDENT=OWN&&!/teacher-deck|lesson-deck|teacher-guide/.test(location.pathname)
+const PRE=/(?:[0-9]\uFE0F?\u20E3|[\u{1F170}-\u{1F19A}]\uFE0F?|[\u{1F1E6}-\u{1F1FF}]{2}|[\u{1F300}-\u{1FAFF}\u231A\u231B\u23E9-\u23FA\u25B6\u25C0\u2600-\u27BF\u2B00-\u2BFF]\uFE0F?[\u{1F3FB}-\u{1F3FF}]?(?:\u200D[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?[\u{1F3FB}-\u{1F3FF}]?)*)/gu
+const SAME={"🗝":"🔑","🗨":"💬","🌆":"🏙","👭":"👫","🐏":"🐑","💙":"❤","🖤":"❤","🤎":"❤","💖":"❤","🔸":"🔹","🗃":"📦","⌛":"⏳","📨":"✉","📩":"✉","🤚":"✋","🚙":"🚗","🚕":"🚗","🚐":"🚌","🚍":"🚌","🗻":"⛰","🌺":"🌸","🛳":"🚢","👩‍🍳":"👨‍🍳","🔈":"🔊","📂":"📁","🚃":"🚂","🍏":"🍎","🥩":"🍖","🍜":"🍝","🥘":"🍲","🐣":"🐥","🌩":"⛈","👨‍💻":"💻","👩‍💻":"💻","🧑‍💻":"💻","🕗":"🕒","🕓":"🕒","🕑":"🕒","👩‍👧‍👦":"👨‍👩‍👧‍👦","👨‍👩‍👦‍👦":"👨‍👩‍👧‍👦","👨‍👧‍👦":"👨‍👩‍👧‍👦","👩‍👧":"👨‍👩‍👧","👩‍👦":"👨‍👩‍👧","🧑‍🦱":"🧑","👨‍💼":"🧑‍💼","👩‍🚀":"🧑‍🚀","👨‍🔧":"🧑‍🔧","👩‍⚖":"🧑‍⚖","🧑‍🦳":"👴","🥉":"🏅","🔕":"🔔","🟧":"🟠","📽":"🎬","🎦":"🎬","🌨":"❄","🌥":"⛅","🏐":"⚽","🐳":"🐋","🍀":"🌿","👜":"🎒","👝":"🎒","👚":"👕"}
+let REG=null,picP=null
+const nk=e=>String(e||"").replace(/[\uFE0E\uFE0F]|[\u{1F3FB}-\u{1F3FF}]/gu,"")
+const js=u=>new Promise((ok,no)=>{const el=document.createElement("script")
+el.src=u
+el.onload=ok
+el.onerror=()=>{el.remove()
+no(new Error(u))}
+document.head.append(el)})
+const picLoad=()=>picP||(picP=Promise.all([fetch(new URL("art/icon-registry.json",BASE).href).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{const pp=j&&j.pictures||{},o={}
+Object.keys(pp).forEach(k=>{o[nk(k)]=pp[k]})
+REG=o}),(OWN&&!window.HiraGI?js(new URL("pix.js",BASE).href):Promise.resolve()).then(()=>window.HiraGP||js(new URL(window.HIRA_PICS_URL||"gamepics.js",BASE).href)).catch(()=>{})]))
+const BADGE={"🅿":"P","🅰":"A","🅱":"B","🆎":"AB","🆘":"SOS","🆚":"VS","🆔":"ID","🆕":"NEW","🆓":"FREE","🆗":"OK"}
+const box48=b=>`<svg viewBox="0 0 48 48" fill="none" stroke="#2B2A26" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true" style="display:block;width:100%;height:100%">${b}</svg>`
+const STAR=box48('<path d="M24.300 5c1.800 4.600 3.300 8.400 5.200 12.300 4.500.6 8.700 1 13 1.900-3 3.400-6.300 6.300-9.700 9.200.9 4.500 2 8.700 2.700 13.300-4-2.300-7.600-4.400-11.300-6.900-3.900 2.300-7.500 4.700-11.500 6.700.9-4.500 1.800-8.700 3-13.100-3.400-3.100-6.800-6-9.700-9.500 4.400-.8 8.600-1.200 13-1.600 1.800-4 3.400-8 5.300-12.300z" fill="#F5C16B"/>')
+const draw1=k=>{const n=/^[0-9]\u20E3/.test(k)?k[0]:BADGE[k]
+if(n)return box48(`<path d="M8 6.500c11-1 21-1 32 0 1.300 11 1.300 23 0 34.500-11 1-21 1-32 0-1.300-11.500-1.300-23.500 0-34.500z" fill="#CAE3F5"/><text x="24" y="${n.length>2?29:33}" text-anchor="middle" font-size="${n.length>3?13:n.length>2?15:n.length>1?20:26}" font-weight="700" font-family="Thmanyah Sans,Arial,sans-serif" fill="#2B2A26" stroke="none">${n}</text>`)
+const f=REG&&REG[k]
+if(f)return`<img src="${new URL("art/"+f+(/\.\w+$/.test(f)?"":".webp"),BASE).href}" alt="" style="display:block;width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:0;box-shadow:none;background:none">`
+return window.HiraGI&&window.HiraGI.art(k)||""}
+const drawn=e=>{const k=nk(e),g=k.replace(/\u200D[\u2640\u2642]/g,"")
+return draw1(k)||draw1(g)||SAME[g]&&draw1(SAME[g])||""}
+const fillPic=el=>{const e=el.dataset.e,a=/^(⭐|🌟)/.test(e)&&!el.closest(".rd-conf, .lv-podium, .race-list, .lv-board")?STAR:drawn(e)
+if(a){el.firstChild.innerHTML=a
+const c=el.firstChild.firstElementChild
+if(c){c.style.cssText+=";display:block;width:100%;height:100%;margin:0"
+const v2=c.matches("svg, img")?null:c.querySelector("svg, img")
+if(v2)v2.style.cssText+=";display:block;width:100%;height:100%;margin:0"}return}if(el.closest(".rd-art, .rd-cv-art")&&window.HI){el.firstChild.innerHTML=window.HI.pic("kitab",{size:48})
+return}const k=MAP[nk(e)]
+if(k&&P[k])el.firstChild.innerHTML=svg(k).replace('class="bi"','style="display:block;width:100%;height:100%"')
+else el.style.display="none"}
+const picText=t=>{const v=t.nodeValue,D=t.ownerDocument,f=D.createDocumentFragment(),els=[]
+let m,last=0
+PRE.lastIndex=0
+while(m=PRE.exec(v)){if(KEEP.has(nk(m[0]))||/^[\u2713-\u2718]/.test(m[0]))continue
+const el=D.createElement("hg-i")
+el.className="hg-pic"
+el.dataset.e=m[0]
+el.style.cssText="display:inline-block;position:relative;width:var(--hp,1.5em);height:var(--hp,1.5em);vertical-align:middle;margin-inline:.12em;line-height:1"
+el.innerHTML='<i style="display:block;width:100%;height:100%"></i><b style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></b>'
+el.lastChild.textContent=m[0]
+f.append(v.slice(last,m.index),el)
+els.push(el)
+last=m.index+m[0].length}if(!els.length)return
+f.append(v.slice(last))
+t.replaceWith(f)
+if(REG&&window.HiraGP)els.forEach(fillPic)
+else picLoad().then(()=>els.forEach(fillPic))}
+const UIK=new Set(["✏","📝","✍","📖","💾","📋","➕","📤","⬇","🗑","🔁","🔄","✅","✔","🎧","🎙","🎤","🔊","🔈","🔇","👁","🔗","🔀","🔒","🔓","💬","⭐","🌟","✨","★","☆","✦","▶","⏳","⏱","❓","❔","❌","✖","⏸","⏹","⏭","⚠","⚙","🏅","🏆","🥇","🥈","🥉","💡","🎯","🔤","🏮"])
+const THING=new Set(["🧠","🔬","🧪","🐪","🌿","🌳","🌴","🕌","🕋","❤","💗","💚","🤍","🏫","💰","💵","👂","🎭","🔭","👑","🤖","🪶","📜","👩","👨","🧕","👴","👵","👦","👧","🧒","🎒","🪞","🎁","🚪","🧭","🌙","🏠","🏡","🌱","🔑","🧳","🌍","🗺","🇦🇪"])
 const svg=k=>`<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`
 const STARS=new Set(["⭐","🌟","★","☆","✨"]),skyNear=e=>{if(document.getElementById("main"))return false
 const T=x=>String(x&&x.textContent||""),own=T(e),up=T(e.parentElement)
@@ -23,7 +77,8 @@ const fixText=(t,pr=true)=>{const v=t.nodeValue
 if(!v||!TEST.test(v))return
 const par=t.parentElement
 if(!par||par.closest(SKIPC))return
-const D=t.ownerDocument
+if(par.closest(PICC)){picText(t)
+return}const D=t.ownerDocument
 const alone=pr&&!v.replace(RE,"").trim()&&!(par.textContent||"").replace(RE,"").trim()
 RE.lastIndex=0
 let m,last=0,changed=false
@@ -32,8 +87,8 @@ while(m=RE.exec(v)){const raw=m[0],base0=raw.replace(/️/g,""),base=STARS.has(b
 if(KEEP.has(base))continue
 const k=MAP[base]
 const dc=DOTS[base]
-if(alone&&!dc&&!(k&&P[k]))continue
-f.appendChild(D.createTextNode(v.slice(last,m.index)))
+if(alone&&!dc&&!(k&&P[k])||STUDENT&&(alone?!UIK.has(base0)&&!dc:THING.has(base0))){if(STUDENT||pr&&!OWN){picText(t)
+return}continue}f.appendChild(D.createTextNode(v.slice(last,m.index)))
 if(dc){const sp=D.createElement("span")
 sp.className="em-dot"
 sp.style.cssText=`background:${dc};display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-inline:.1em .35em`
@@ -71,6 +126,7 @@ else r.addedNodes.forEach(n=>pend.add(n))})
 if(!q&&pend.size){q=true
 requestAnimationFrame(flush)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})
 walk(document.body)
+if(!OWN)setTimeout(()=>{try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))picLoad()}catch(e){}},8e3)
 window.__hicLine=e=>{const k=MAP[String(e||"").replace(/\uFE0F/g,"")]
 return k&&P[k]?svg(k):""}
 window.__hicClean=d=>{try{if(!d||d===document)return
@@ -80,4 +136,6 @@ var faces=[[400,"Regular"],[500,"Medium"],[600,"Bold"],[700,"Bold"],[800,"Black"
 css+='.scene.verse .txt{font-family:"Uthmanic Hafs","Amiri Quran",serif!important}'+"#top .ttl b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}"
 var st=document.createElement("style")
 st.id="hjFont"
-st.textContent=css;(document.head||document.documentElement).appendChild(st)})()
+st.textContent=css;(document.head||document.documentElement).appendChild(st)})();(function(){if(!/student-journey\.html$/.test(location.pathname))return
+var st=document.createElement("style"),L="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#5E5540" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.500"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></svg>')
+st.textContent='.node.locked .lbl::before{content:""!important;display:inline-block;width:13px;height:13px;margin-inline-end:4px;vertical-align:-1px;background:url("'+L+'") center/contain no-repeat}';(document.head||document.documentElement).appendChild(st)})()
