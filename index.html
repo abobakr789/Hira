@@ -10607,7 +10607,7 @@ html[data-theme="dark"] .mj .hero{background:#17395A}
 .mj .mj-crumb[hidden]{display:none}
 @media(min-width:700px){.page-head .prep-terms{width:fit-content}}
 .ct-guest p{margin:0 0 4px}.ct-guest small{font-size:1rem;color:#3A536B;display:block}html[data-theme="dark"] .ct-guest small{color:#B9CBDC}
-html.v2 .v2-subj-row.v2-mj { flex-wrap: wrap; gap: 0 10px; justify-content: flex-start; } html.v2 .v2-mj span:first-child { font-weight: 600; }
+html.v2 .v2-subj-row.v2-mj { flex-wrap: wrap; gap: 0 10px; justify-content: flex-start; } html.v2 .v2-mj span:first-child { font-weight: 600; } html.v2 .v2-mj span { text-align: start; }
 
 .mt-sec{padding-block:56px 60px;text-align:center}.mt-sec h2{margin:0 0 8px;color:var(--hira-deep)}.mt-ab{max-width:64ch;margin:0 auto 30px;color:var(--muted);font-size:1.08rem;line-height:1.9;text-wrap:balance}
 .mt-subj,.mt-two{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}.mt-subj{gap:26px 30px}.mt-subj li{flex:0 1 192px}
@@ -15154,9 +15154,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=3c74430a4b18";
+    var s=document.createElement("script");s.src="app-more.js?v=bbfa4ab8720f";
     s.onload=function(){
-      if(window.__moreBuild==="3c74430a4b18")return ok();
+      if(window.__moreBuild==="bbfa4ab8720f")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18616,7 +18616,7 @@ const COMP_CONTENT={seerah:[["محاور مسابقة السيرة النبوي�
 const ENR_RUB4=["بداية","نامٍ","متمكّن","متميّز"]
 const ENRICH=[],ENRICH_AR=[],ENRICH_SS=[],ENRICH_AN=[]
 const ENR_URL="art/enrich/units.json?v=9159ef68f4"
-;
+const ENR_ALL=()=>[...ENRICH,...ENRICH_AR,...ENRICH_SS,...ENRICH_AN]
 let _enrP=null
 const enrReady=()=>_enrP||(_enrP=fetch(ENR_URL).then(r=>{if(!r.ok)throw new Error("enrich "+r.status)
 return r.json()}).then(j=>{ENRICH.push(...j.ie||[])
@@ -23297,6 +23297,8 @@ const SUBJ=[[/^AR-/,T2("اللغة العربية","Arabic")],[/^SS-/,T2("الد
 const subjOf=code=>(SUBJ.find(([re])=>re.test(code))||[,T2("أخرى","Other")])[1]
 const tt=a=>(a.assessments?LANG==="en"&&a.assessments.title_en?a.assessments.title_en:a.assessments.title_ar:"")||T2("اختبار","Test")
 const mjKids=window.HiraaMaarij&&HiraaMaarij.kids&&ids.length?HiraaMaarij.kids(sb,ids).catch(()=>({})):Promise.resolve({})
+const enrKids=!ids.length?Promise.resolve([]):sb.from("enrich_work").select("student_id, unit_key, status, updated_at").in("student_id",ids).order("updated_at",{ascending:false}).then(async({data})=>{if(data&&data.length)await enrReady().catch(()=>{})
+return data||[]},()=>[])
 cards.forEach(card=>{const kidId=card.querySelector("[data-kid-week]").dataset.kidWeek
 const k=(kids||[]).find(x=>x.id===kidId)||{}
 const name=k.full_name_ar||(card.querySelector(".kid-top h2")||{}).textContent||""
@@ -23343,6 +23345,17 @@ if(em)em.remove()
 let ul=sup.querySelector("ul")
 if(!ul){ul=document.createElement("ul")
 sup.appendChild(ul)}ul.insertAdjacentHTML("afterbegin",L.map(x=>`<li>🏮 <a href="#/lesson/${esc(x.lessons.code)}">${esc(LANG==="en"&&x.lessons.title_en?x.lessons.title_en:x.lessons.title_ar)}</a> <span class="muted">${T2(`${V("اختار","اختارت")} «أحتاج مساعدة» بعد الدرس`,"chose «I need help» after the lesson")}</span></li>`).join(""))},()=>{})
+enrKids.then(R=>{const r=R.filter(x=>x.student_id===kidId),box=grid.querySelector(".v2-prog")
+if(!r.length||!box)return
+const of=st=>r.filter(x=>x.status===st),D=of("assessed"),S=of("submitted"),W=of("progress"),nU=n=>n===1?"وحدة واحدة":n===2?"وحدتين":n%100>=3&&n%100<=10?`${n} وحدات`:`${n} وحدة`,eU=n=>`${n} unit${n===1?"":"s"}`
+const bits=[],u=ENR_ALL().find(x=>x.k===(D[0]||S[0]||W[0]).unit_key)
+if(D.length)bits.push(T2(`${V("أتمّ","أتمّت")} ${nU(D.length)}`,`completed ${eU(D.length)}`))
+if(S.length)bits.push(T2(`${V("سلّم","سلّمت")} ${nU(S.length)} للتقييم`,`submitted ${eU(S.length)} for marking`))
+if(W.length)bits.push(T2(`${V("يعمل","تعمل")} على ${nU(W.length)}`,`working on ${eU(W.length)}`))
+if(u){const one=(D.length||S.length||W.length)===1
+bits[0]+=`${one?T2(": ",": "):T2("، آخرها ",", latest: ")}<a href="#/enrich/${esc(u.k)}">${esc(LANG==="en"&&u.en?u.en:u.title)}</a>`}const em=box.querySelector(".v2-empty")
+if(em)em.remove()
+box.insertAdjacentHTML("beforeend",`<div class="v2-subj-row v2-mj v2-enr"><span>${T2("المنهج الإثرائي","Enrichment")}</span><span>${bits.join(" · ")}</span></div>`)})
 mjKids.then(M=>{const m=M[kidId]
 if(!m)return
 const mS=n=>n===1?"درجة واحدة":n===2?"درجتين":n%100>=3&&n%100<=10?`${n} درجات`:`${n} درجة`,eS=n=>`${n} step${n===1?"":"s"}`,times=n=>n===2?"مرتين":n<=10?`${n} مرات`:`${n} مرة`

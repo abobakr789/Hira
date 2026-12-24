@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3c74430a4b18"
+window.__moreBuild="bbfa4ab8720f"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -14716,8 +14716,7 @@ return`<div class="cc-box"><h3>🪶 ${CT("القصائد المعتمدة (كت�
 return`<div class="cc-box"><h3>🕌 ${CT("محاور مسابقة السيرة النبوية","Seerah competition topics")}</h3><p class="muted">${CT("اضغط أي محور لتدخل مسابقته: أسئلة الفصل كاملة مع الشرح والنتيجة.","Tap any topic to enter its challenge: all the chapter's questions with explanations and a score.")}</p>\n        <div class="cc-axes">${SB_CH.map((t,ch)=>`<a class="cc-axis" href="#/seerah-practice?ch=${ch}"><span>${ch+1}</span><b>${esc(en?t[1]:t[0])}</b><em>${CT("ادخل المسابقة","Enter")} ←</em></a>`).join("")}</div>\n        <div class="cc-axes-foot"><a class="btn btn-dawn" href="#/seerah-practice?ch=all">🎲 ${CT("مسابقة شاملة من كل المحاور (20 سؤالًا)","Mixed challenge from all topics (20 questions)")}</a> <a class="btn btn-ghost" href="#/seerah-practice">🎯 ${CT("ساحة التدريب","Practice arena")}</a></div></div>`}const L=COMP_CONTENT[c.category]
 if(!L)return""
 const head={speech:CT("🎤 بنك المواضيع","🎤 Topic bank"),reading:CT("📚 قائمة قراءة مقترحة","📚 Suggested reading list"),writing:CT("✍️ موضوعات الكتابة","✍️ Writing prompts"),identity:CT("🇦🇪 دليل الاستعداد","🇦🇪 Study guide"),arabic:CT("ض دليل الاستعداد","Study guide")}[c.category]
-return`<div class="cc-box"><h3>${head}</h3>${L.map(([t,items])=>`<details class="cc-grade"><summary><b>${esc(t)}</b> <small class="muted">(${items.length})</small></summary><ol class="cc-list">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}\n      ${c.category==="reading"?`<p class="muted small">${CT("القائمة مقترحة، ويختار الطالب كتبه بإشراف المعلم بما يناسب عمره.","Suggestions only; students choose books with their teacher's guidance.")}</p>`:""}</div>`}var ENR_ALL=()=>[...ENRICH,...ENRICH_AR,...ENRICH_SS,...ENRICH_AN]
-var enrNNof=params=>{const t=params&&params.get?params.get("tr"):null
+return`<div class="cc-box"><h3>${head}</h3>${L.map(([t,items])=>`<details class="cc-grade"><summary><b>${esc(t)}</b> <small class="muted">(${items.length})</small></summary><ol class="cc-list">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("")}\n      ${c.category==="reading"?`<p class="muted small">${CT("القائمة مقترحة، ويختار الطالب كتبه بإشراف المعلم بما يناسب عمره.","Suggestions only; students choose books with their teacher's guidance.")}</p>`:""}</div>`}var enrNNof=params=>{const t=params&&params.get?params.get("tr"):null
 return t==="nn"||t!=="nat"&&!!state.session&&isStudent()&&state.myTrack==="non_native"}
 var ET=(ar,en)=>enrEN()&&en?en:ar
 var enrStageOf=g=>g>=9?3:g>=5?2:1
