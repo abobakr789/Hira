@@ -145,3 +145,106 @@ html body.subject-v4 .institution-icon [fill="#83c5bc"] { fill: #80C8FC; }
 html body.subject-v4 .institution-icon [fill="#d9ebe4"] { fill: #EFF8FF; }
 html body.subject-v4 .school-call .ibtn { background: #fff !important; color: #0D4C8C !important; }
 html body.subject-v4 .institution-footer p { color: #44617E !important; opacity: 1; }
+
+/* 24 Dec 2026 (teacher: «الصفحات دي مش نفس هوية حراء»): /schools/, /maeyar/ and their siblings take the home page's sky.
+   body.sky + sky-<scene> are added by _tools/seo/sky_skin.py; nothing in the text, titles or links depends on this block. */
+html body.sky { background: #fff !important; --hp-c: #0D4C8C; --hp-cd: #0D4C8C; --hp-ink: #0B2F52; --hp-muted: #44617E; --i-teal: #1266BB; --i-gold: #80C8FC; --i-line: #CFE1F2; --i-muted: #44617E; --i-paper: #EFF8FF; --i-white: #fff; }
+body.sky-islamic { --sky: url("/art/home/sky/islamic.webp"); --skyS: url("/art/home/sky/islamic-s.webp"); }
+body.sky-arabic { --sky: url("/art/home/sky/arabic.webp"); --skyS: url("/art/home/sky/arabic-s.webp"); }
+body.sky-social { --sky: url("/art/home/sky/social.webp"); --skyS: url("/art/home/sky/social-s.webp"); }
+body.sky-sanaa { --sky: url("/art/home/sky/sanaa.webp"); --skyS: url("/art/home/sky/sanaa-s.webp"); }
+body.sky-international { --sky: url("/art/home/sky/international.webp"); --skyS: url("/art/home/sky/international-s.webp"); }
+html body.sky .institution-hero { position: relative; box-sizing: border-box; display: flex; flex-direction: column; min-height: min(51.75vw, 850px); padding: 14px 0 clamp(120px, 15vw, 230px) !important; border: 0; background: #16AAFA var(--sky) 50% 100% / cover no-repeat !important; text-align: center; }
+html body.sky .institution-hero::after { content: none !important; }
+html body.sky .institution-hero::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; background: radial-gradient(ellipse 46% 44% at 50% 36%, rgba(255,255,255,.86), rgba(255,255,255,.6) 45%, rgba(255,255,255,0) 100%); }
+html body.sky .institution-hero > .iwrap { position: relative; margin-block: 0; width: 100%; box-sizing: border-box; }
+html body.sky .institution-hero-grid { display: block; }
+html body.sky .breadcrumb { margin: 0 0 clamp(14px, 2.4vw, 38px); font-size: 14px; }
+html body.sky :is(.breadcrumb, .breadcrumb a, .breadcrumb span) { color: #041B30 !important; }
+html body.sky .overline { display: none; }
+html body.sky .intro-copy { max-width: 760px; margin-inline: auto; }
+html body.sky .intro-copy h1 { font-size: clamp(1.9rem, 3.5vw, 3.35rem) !important; line-height: 1.42; margin: 0 0 12px; color: #0A2647 !important; text-wrap: balance; }
+html body.sky .intro-copy h1 em { color: #0B57A8 !important; }
+html body.sky .intro-lead { max-width: 60ch; margin-inline: auto; font-size: clamp(1rem, 1.22vw, 1.15rem); line-height: 1.85; color: #123456 !important; text-wrap: pretty; }
+html body.sky .institution-hero .iactions { justify-content: center; gap: 12px; margin-top: 20px; }
+html body.sky .institution-hero .ibtn { min-height: 50px; padding: 10px 26px !important; font-size: 1.05rem !important; }
+html body.sky .ibtn.primary { background: #0D4C8C !important; }
+html body.sky .ibtn.primary:hover { background: #0A3A6C !important; }
+html body.sky .institution-hero .ibtn.secondary { border-color: #fff !important; color: #0D4C8C !important; }
+html body.sky .institution-hero .under-action { max-width: 58ch; margin: 14px auto 0; font-size: 15px; line-height: 1.75; color: #123456; text-wrap: balance; }
+/* bands */
+html body.sky .principles { background: #E3F3FF !important; border: 0; }
+html body.sky .principles .iwrap > div { border-color: #B9DAF5; }
+html body.sky :is(.principles span, .section-kicker) { display: none; }
+html body.sky .principles b { color: #0D4C8C; font-size: 1.1rem; text-align: center; }
+html body.sky .isection { padding: 64px 0; border: 0; }
+html body.sky :is(.process-section, .benchmark-feature, .closing-section) { background: #EFF8FF !important; border: 0; }
+html body.sky .section-intro { display: block; max-width: 760px; margin: 0 auto 30px; text-align: center; }
+html body.sky :is(.section-intro h2, .benchmark-feature h2, .closing-section h2) { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.5; color: #0B2F52 !important; }
+html body.sky .section-intro h2 br, html body.sky .closing-section h2 br { display: none; }
+html body.sky :is(.section-intro, .closing-section) h2 br + em::before { content: " "; white-space: pre; }
+/* a section whose only heading is its kicker */
+html body.sky .section-kicker:has(+ .editorial-features) { display: block; margin: 0 0 24px; text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; line-height: 1.5; color: #0B2F52; }
+html body.sky .section-kicker:has(+ .editorial-features) span { display: none; }
+html body.sky .isection .under-action { font-size: 15px; text-align: center; }
+html body.sky :is(.section-intro h2, .closing-section h2, .benchmark-feature h2) em { color: #1266BB; }
+html body.sky .section-intro p { margin-top: 8px; font-size: 1.05rem; }
+html body.sky :is(.editorial-features, .process-list) { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)) !important; gap: 16px; border: 0; }
+html body.sky :is(.editorial-features, .process-list) article { padding: 22px !important; border: 1px solid #CFE1F2 !important; }
+html body.sky :is(.editorial-features, .process-list) h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.6; color: #0D4C8C !important; }
+html body.sky :is(.editorial-features, .process-list) svg + h3 { margin-top: 12px; }
+html body.sky :is(.editorial-features, .process-list) p { font-size: 1rem; line-height: 1.85; }
+html body.sky .editorial-features h3 a { color: #0D4C8C; text-decoration: underline; text-underline-offset: 4px; }
+html body.sky .process-list article { background: #fff !important; }
+html body.sky .process-list .step-no { inset-inline: auto 18px; left: auto; top: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1266BB; color: #fff; font-size: 15px; letter-spacing: 0; }
+html[dir="rtl"] body.sky .process-list .step-no { inset-inline-end: 18px; }
+html body.sky .institution-icon { stroke: #0D4C8C; }
+html body.sky .institution-icon :is([fill="#f6e5bd"], [fill="#f5e5bf"], [fill="#f3dba8"]) { fill: #DDF0FF; }
+html body.sky .institution-icon :is([fill="#83c5bc"], [fill="#8abeb6"]) { fill: #80C8FC; }
+html body.sky .institution-icon :is([fill="#d9ebe4"], [fill="#d9e9df"], [fill="#fffdf8"]) { fill: #EFF8FF; }
+/* subject circles, as on the home page */
+html body.sky .subject-editorial { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 34px; }
+html body.sky .subject-editorial a { flex: 0 1 232px; flex-direction: column; gap: 0; padding: 0; border: 0; text-align: center; }
+html body.sky .subject-editorial img { width: 184px; height: 184px; margin: 12px 0 22px; border-radius: 50%; object-fit: cover; mix-blend-mode: normal; box-shadow: 0 0 0 4px #fff, 0 0 0 12px #80C8FC; transition: transform .2s; }
+html body.sky .subject-editorial a:hover img { transform: translateY(-4px); }
+html body.sky .subject-editorial h3 { margin: 0 0 4px; color: #0F5CA8 !important; font-size: 1.2rem; }
+html body.sky .subject-editorial p { font-size: .98rem; line-height: 1.75; }
+html body.sky .inline-link { color: #1266BB; font-size: 1rem; font-weight: 600; }
+/* the report sheet */
+html body.sky .report-figure { max-width: 520px; padding: 0; }
+html body.sky .report-sheet { background: #fff; border: 1px solid #CFE1F2; box-shadow: 0 18px 40px rgba(13, 76, 140, .14) !important; }
+html body.sky .sheet-head { border-color: #CFE1F2; }
+html body.sky :is(.sheet-head small, .sheet-kicker, .sheet-meta, .sheet-footer, .sheet-rows small, .report-figure figcaption) { color: #44617E; font-size: 14px; letter-spacing: 0; }
+html body.sky .sheet-meta b { color: #0B2F52; }
+html body.sky .report-section-label { background: #E3F3FF; color: #0D4C8C; border-radius: 8px; font-size: 14px; }
+html body.sky .sheet-rows > div { border-color: #DCEBF8; }
+html body.sky .sheet-tick { color: #1266BB; font-size: 18px; }
+html body.sky .benchmark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+html body.sky .benchmark-feature .ibtn { margin-top: 22px; }
+/* closing band: Salem and Salama wave, as at the end of the platform's own pages */
+html body.sky .closing-section { background: #0D4C8C !important; padding: 0; overflow: hidden; }
+html body.sky .closing-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding-top: 48px; }
+html body.sky .closing-grid > div:first-child { padding-bottom: 48px; }
+html body.sky .closing-section :is(h2, h2 em) { color: #fff !important; }
+html body.sky .closing-section p { color: #DCEBFA !important; max-width: 60ch; }
+html body.sky .closing-section .ibtn { background: #fff !important; color: #0D4C8C !important; }
+html body.sky .closing-section .ibtn.secondary { background: transparent !important; color: #fff !important; border-color: rgba(255, 255, 255, .6) !important; }
+html body.sky .closing-section .inline-link { color: #fff; }
+html body.sky .closing-duo { display: flex; align-items: flex-end; margin-bottom: -26px; }
+html body.sky .closing-duo img { height: 262px; width: auto; display: block; }
+html body.sky .closing-section > .iwrap:not(.closing-grid) { padding-block: 44px; }
+html body.sky .institution-footer .iwrap { padding-block: 6px; }
+html body.sky .institution-footer p { color: #44617E !important; opacity: 1; }
+@media (max-width: 1100px) { html body.sky .institution-hero { min-height: 0; background-position: 14% 100% !important; } html body.sky .benchmark-grid { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 700px) {
+  html body.sky .iwrap { padding-inline: 20px; }
+  html body.sky .institution-hero { padding-bottom: 250px !important; background: var(--skyS) 0 100% / 790px auto no-repeat, linear-gradient(#16AAFA 30%, #3CB9FC 62%) !important; }
+  html body.sky .institution-hero::before { background: radial-gradient(ellipse 90% 44% at 50% 38%, rgba(255,255,255,.84), rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 100%); }
+  html body.sky .institution-hero .iactions { flex-direction: column; align-items: stretch; }
+  html body.sky .isection { padding: 44px 0; }
+  html body.sky .principles .iwrap { grid-template-columns: 1fr; gap: 10px; padding-block: 20px; } html body.sky .principles .iwrap > div { border: 0; padding: 0; }
+  html body.sky .subject-editorial { gap: 24px 12px; } html body.sky .subject-editorial a { flex: 0 1 calc(50% - 6px); } html body.sky .subject-editorial img { width: 124px; height: 124px; box-shadow: 0 0 0 3px #fff, 0 0 0 9px #80C8FC; }
+  html body.sky .subject-editorial h3 { font-size: 1.05rem; }
+  html body.sky .closing-grid { grid-template-columns: 1fr; gap: 0; } html body.sky .closing-grid > div:first-child { padding-bottom: 26px; } html body.sky .closing-duo { justify-content: center; } html body.sky .closing-duo img { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { html body.sky .subject-editorial img { transition: none; } }
