@@ -8178,6 +8178,7 @@ html:has(.rd-book){overflow-x:clip}
 .mv-priv{margin:18px 0 4px;color:#4C6178}
 .mv-side{display:flex;flex-direction:column;gap:22px}.mv-side h2,.mv-side legend,.mv-logo h2{margin:0 0 4px;padding:0;font-size:1.2rem;font-weight:700;color:var(--hira)}
 .mv-side ul{list-style:none;margin:0;padding:0}.mv-side li{padding:9px 0;border-bottom:1px solid var(--line)}
+.mv-gen{display:flex;gap:4px 28px;margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}.mv-gen[hidden]{display:none}
 .mv-job{display:block;margin:10px 0 4px;font-weight:500}.mv input:not([type=radio]):not([type=checkbox]):not([type=file]),.vi-ask textarea{width:100%;box-sizing:border-box}
 #mvJ,.vi-ask textarea{min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;font:inherit}
 .mv-hint{margin:0 0 8px;padding-inline-start:32px;font-size:.96rem}.mv-ok{margin-top:12px}
@@ -15930,9 +15931,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b5d96c6d03c6";
+    var s=document.createElement("script");s.src="app-more.js?v=8a8dda014993";
     s.onload=function(){
-      if(window.__moreBuild==="b5d96c6d03c6")return ok();
+      if(window.__moreBuild==="8a8dda014993")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
