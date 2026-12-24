@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="290f2ea9c6a9"
+window.__moreBuild="048442048b9d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
@@ -6722,7 +6722,129 @@ if(!c)return bad(CT("لا فصول تربية إسلامية بعد","No Islamic
 const{data:D,error}=await sb.rpc("ie_portfolio_class",{p_class:c.id,p_term:params.get("term")||null})
 if(error||!D)return bad(CT("تعذّر التحميل. حدّث الصفحة.","Could not load. Refresh the page."))
 const S=D.students||[],left=S.filter(s=>!s.note).length
-h(`<div class="ip"><section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${esc(c.id)}">${CT("لوحة الفصل","Class page")}</a></div><h1>${CT("ملفات إنجاز الفصل","Class portfolios")}</h1></div></section><section class="section"><div class="wrap"><div class="chips">${clsChipsHtml(L,c.id,z=>`#/ie-portfolio?class=${z.id}&term=${D.key}`)}</div>${ipTabs(D.key,D.now,k=>`#/ie-portfolio?class=${encodeURIComponent(c.id)}&term=${k}`,CT)}\n      ${S.length?`<p>${left?CT(`بقيت ملاحظة الفصل ل${left===1?"طالب واحد":left===2?"طالبين":left%100>=3&&left%100<=10?`${left} طلاب`:`${left} طالبًا`}.`,`${left} still need a term note.`):CT("كتبت ملاحظة الفصل لكل الطلاب.","Every student has a term note.")}</p>\n      <ul class="ip-cl">${S.map(s=>`<li><a href="#/ie-portfolio?student=${esc(s.id)}&term=${D.key}"><b>${esc(LANG==="en"&&s.name_en||s.name||"")}</b><span>${s.note?CT("كُتبت الملاحظة","Note written"):CT("بلا ملاحظة","No note yet")}${s.mine?CT("، وكتب الطالب صفحته",", student page written"):""}</span></a></li>`).join("")}</ul>`:`<div class="empty"><strong>${CT("لا طلاب في الفصل بعد","No students in this class yet")}</strong></div>`}</div></section></div>`)}var pageRamadan=params=>pageSeason(SZ.ramadan,params)
+h(`<div class="ip"><section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${esc(c.id)}">${CT("لوحة الفصل","Class page")}</a></div><h1>${CT("ملفات إنجاز الفصل","Class portfolios")}</h1></div></section><section class="section"><div class="wrap"><div class="chips">${clsChipsHtml(L,c.id,z=>`#/ie-portfolio?class=${z.id}&term=${D.key}`)}</div>${ipTabs(D.key,D.now,k=>`#/ie-portfolio?class=${encodeURIComponent(c.id)}&term=${k}`,CT)}\n      ${S.length?`<p>${left?CT(`بقيت ملاحظة الفصل ل${left===1?"طالب واحد":left===2?"طالبين":left%100>=3&&left%100<=10?`${left} طلاب`:`${left} طالبًا`}.`,`${left} still need a term note.`):CT("كتبت ملاحظة الفصل لكل الطلاب.","Every student has a term note.")}</p>\n      <ul class="ip-cl">${S.map(s=>`<li><a href="#/ie-portfolio?student=${esc(s.id)}&term=${D.key}"><b>${esc(LANG==="en"&&s.name_en||s.name||"")}</b><span>${s.note?CT("كُتبت الملاحظة","Note written"):CT("بلا ملاحظة","No note yet")}${s.mine?CT("، وكتب الطالب صفحته",", student page written"):""}</span></a></li>`).join("")}</ul>`:`<div class="empty"><strong>${CT("لا طلاب في الفصل بعد","No students in this class yet")}</strong></div>`}</div></section></div>`)}async function pageKgRecord(params){const h=navH()
+setNav("teacher")
+if(!state.session){try{sessionStorage.setItem("hiraa.after",location.hash)}catch(e){}location.hash="#/login"
+return}const stop=(m,s)=>h(`<section class="section"><div class="wrap"><div class="empty"><strong>${m}</strong>${s||""}</div></div></section>`)
+if(!isStaff())return stop(CT("هذه الصفحة للمعلمين.","This page is for teachers."))
+loading()
+const[{data:u},REC]=await Promise.all([sb.from("units").select("id, year_group, track, subject_id, term, title_ar, title_en, lessons(id, code, title_ar, title_en)").eq("id",params.get("unit")||"").maybeSingle(),fetch("art/kgp/record.json?v=1").then(r=>r.ok?r.json():null).catch(()=>null)])
+if(!u||u.year_group>0)return stop(CT("لم نجد هذه الوحدة.","Unit not found."))
+if(!REC)return stop(CT("تعذّر فتح السجل. تحقّق من الإنترنت ثم حدّث الصفحة.","Could not open the record. Check the internet, then refresh."))
+state.pageSubject=SUBJECT_BY_ID[u.subject_id]||null
+setTheme()
+const en=LANG==="en"||u.track==="non_native",T=(a,b)=>en?b:a,nm=x=>esc(en&&x.title_en||x.title_ar)
+const key=c=>c.replace(/-T\d-L(\d+)$/,"-$1"),LS=(u.lessons||[]).filter(l=>REC[key(l.code)]).sort((a,b)=>a.code.localeCompare(b.code))
+if(!LS.length)return stop(T("لا دروس في هذه الوحدة بعد.","No lessons in this unit yet."))
+const B=Object.fromEntries(LS.map(l=>[l.id,kgBridge(l,u)]))
+let cls
+try{cls=await B[LS[0].id].classes()}catch(e){return stop(T("تعذّر تحميل فصولك.","Could not load your classes."),`<p><button class="btn btn-primary btn-small" onclick="location.reload()">${T("حاول مرة أخرى","Try again")}</button></p>`)}const{data:sib}=await sb.from("units").select("id, term, title_ar, title_en, sort_order").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("term").order("sort_order")
+const local=!cls.length
+let cid=local?null:(cls.find(c=>c.id===params.get("class"))||cls[0]).id
+let cur=params.get("lesson")==="all"?"all":(LS.find(l=>l.code===params.get("lesson"))||LS[0]).code
+let kids=[],M={}
+const get=(lid,sid)=>(M[lid]||(M[lid]={}))[sid]||(M[lid][sid]=[null,null,null])
+const lk=l=>"kgplay-record-"+key(l.code),rd=l=>{try{return JSON.parse(localStorage.getItem(lk(l))||"[]")}catch(e){return[]}},wr=(l,v)=>localStorage.setItem(lk(l),JSON.stringify(v))
+const load=async()=>{M={}
+if(local){const names=[]
+LS.forEach(l=>rd(l).forEach(k=>{if(!names.includes(k.n))names.push(k.n)
+get(l.id,k.n).splice(0,3,...[0,1,2].map(i=>k.lv&&k.lv[i]!=null?k.lv[i]+1:null))}))
+kids=names.map(n=>({id:n,n}))
+return}const[cs,mk]=await Promise.all([sb.from("class_students").select("profiles(id, full_name_ar, full_name_en)").eq("class_id",cid),sb.from("skill_rubric_marks").select("lesson_id, student_id, marks").in("lesson_id",LS.map(l=>l.id)).eq("class_id",cid).eq("kind","kg_obs")])
+if(cs.error||mk.error)throw cs.error||mk.error
+kids=(cs.data||[]).map(x=>x.profiles).filter(Boolean).map(p=>({id:p.id,n:(en?p.full_name_en||p.full_name_ar:p.full_name_ar||p.full_name_en)||"—"})).sort((a,b)=>a.n.localeCompare(b.n,"ar"));(mk.data||[]).forEach(r=>get(r.lesson_id,r.student_id).splice(0,3,...[0,1,2].map(i=>(r.marks||[])[i]||null)))}
+const Q={},bad={}
+let undo=null
+const status=()=>{const e=document.getElementById("kgrSt")
+if(!e)return
+const names=[...new Set(Object.values(bad).map(x=>x.n))]
+e.classList.toggle("err",!!names.length)
+e.innerHTML=names.length?`${T("لم يُحفظ:","Not saved:")} ${names.map(esc).join(T("، ",", "))} <button type="button" class="btn btn-ghost btn-small" id="kgrRe">${T("أعد الحفظ","Save again")}</button>`:Object.values(Q).some(x=>x.busy)?T("جارٍ الحفظ…","Saving…"):undo?`${T("حُفظ.","Saved.")} <button type="button" class="btn btn-ghost btn-small" id="kgrUn">${T("تراجع عن الملء","Undo the fill")}</button>`:T("حُفظ","Saved")
+const r=document.getElementById("kgrRe"),n=document.getElementById("kgrUn")
+if(r)r.onclick=()=>Object.values(bad).forEach(x=>save(x.lid,x.sid,x.n))
+if(n)n.onclick=()=>{const z=undo
+undo=null
+z.forEach(([lid,sid,i])=>{get(lid,sid)[i]=null
+save(lid,sid)})
+paint()
+status()}}
+const save=async(lid,sid,name)=>{const k=lid+sid,q=Q[k]||(Q[k]={}),n=name||(kids.find(x=>x.id===sid)||{}).n,at=cid
+q.dirty=true
+if(q.busy)return
+q.busy=true
+status()
+try{while(q.dirty){q.dirty=false
+const v=get(lid,sid).slice()
+if(local){const l=LS.find(x=>x.id===lid),a=rd(l)
+let e=a.find(x=>x.n===sid)
+if(!e)a.push(e={n:sid,lv:[]})
+e.lv=v.map(x=>x?x-1:null)
+wr(l,a)}else await B[lid].mark(at,sid,v)}delete bad[k]}catch(e){bad[k]={lid,sid,n}}q.busy=false
+status()}
+const LV=[T("يحتاج مساعدة","Needs help"),T("مع تذكير","With a reminder"),T("وحده","On their own")]
+const lamp=v=>`<svg viewBox="0 0 30 40" aria-hidden="true" class="kgr-lamp l${v||0}"><path d="M15 2v5M8 13q7-9 14 0z"/><path class="g" d="M8 13h14l3 11-5 10H10L5 24z"/>${v===2?'<path class="f" d="M5.400 25h19.200L20 34H10z"/>':v===3?'<path class="f" d="M8 13h14l3 11-5 10H10L5 24z"/>':""}<path d="M8 13h14l3 11-5 10H10L5 24zM10 34h10v4H10z"/></svg>`
+const R=l=>REC[key(l.code)],num=l=>LS.indexOf(l)+1
+const lessonView=l=>{const sc=R(l).sc,r=R(l)
+const help=sc.map((c,i)=>[c,kids.filter(k=>get(l.id,k.id)[i]===1),kids.filter(k=>get(l.id,k.id)[i]===2)]).filter(x=>x[1].length||x[2].length)
+return`${r.pre||r.watch?`<div class="kgr-tip">${r.pre?`<p><b>${T("اسأل قبل الدرس، ثم أعد السؤال بعده:","Ask before the lesson, then again after it:")}</b> ${esc(r.pre)}</p>`:""}${r.watch?`<p><b>${T("ماذا تلاحظ:","What to watch for:")}</b> ${esc(r.watch)}</p>`:""}</div>`:""}\n      <table class="kgr-t"><thead><tr><th scope="col">${T("الطفل","Child")}</th>${sc.map((c,i)=>`<th scope="col"><span>${esc(c)}</span><button type="button" class="kgr-fill" data-fill="${i}">${T("الباقون: وحدهم","The rest: on their own")}</button></th>`).join("")}</tr></thead>\n      <tbody>${kids.map((k,x)=>`<tr><th scope="row"><span class="kgr-n">${esc(k.n)}</span>${local?`<button type="button" class="kgr-x" data-del="${x}" aria-label="${T("حذف","Remove")} ${esc(k.n)}">×</button>`:""}</th>${sc.map((c,i)=>{const v=get(l.id,k.id)[i]
+return`<td data-l="${esc(c)}"><div class="kgr-lv" role="group" aria-label="${esc(k.n+": "+c)}">${[1,2,3].map(n=>`<button type="button" data-k="${x}" data-i="${i}" data-v="${n}" aria-pressed="${v===n}" title="${LV[n-1]}" aria-label="${LV[n-1]}">${lamp(n)}</button>`).join("")}</div></td>`}).join("")}</tr>`).join("")}</tbody></table>\n      <div class="kgr-help" ${help.length?"":"hidden"}><h2>${T("من أعمل معهم في الركن القادم؟","Who do I work with next?")}</h2>${help.map(([c,a,b])=>`<p><b>${esc(c)}</b>${a.length?`<span>${LV[0]}: ${a.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}${b.length?`<span>${LV[1]}: ${b.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}</p>`).join("")}</div>`}
+const unitView=()=>`<table class="kgr-t all"><thead><tr><th scope="col">${T("الطفل","Child")}</th>${LS.map(l=>`<th scope="col"><button type="button" data-go="${esc(l.code)}"><b>${num(l)}</b>${nm(l)}</button></th>`).join("")}</tr></thead><tbody>${kids.map(k=>`<tr><th scope="row"><span class="kgr-n">${esc(k.n)}</span></th>${LS.map(l=>{const v=get(l.id,k.id)
+return`<td data-l="${num(l)}. ${nm(l)}"><button type="button" class="kgr-3" data-go="${esc(l.code)}" aria-label="${v.map(x=>x?LV[x-1]:T("لم يُسجَّل","Not marked")).join(T("، ",", "))}">${v.map(lamp).join("")}</button></td>`}).join("")}</tr>`).join("")}</tbody></table>`
+const url=()=>"#/kg-record?unit="+u.id+"&lesson="+cur+(cid?"&class="+cid:"")
+const paint=()=>{const box=document.getElementById("kgr")
+if(!box)return
+const l=LS.find(x=>x.code===cur)
+document.querySelectorAll(".kgr-tabs [data-go]").forEach(b=>{const on=b.dataset.go===cur
+b.setAttribute("aria-pressed",on)
+if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})
+document.getElementById("kgrT").innerHTML=l?`${num(l)}. ${nm(l)}`:T("الوحدة كلها","Whole unit")
+box.innerHTML=kids.length?l?lessonView(l):unitView():`<div class="empty"><strong>${local?T("اكتب أسماء الأطفال لتبدأ.","Add the children's names to start."):T("لا أطفال في هذا الفصل بعد.","No children in this class yet.")}</strong>${local?"":`<a href="#/teacher?class=${esc(cid)}">${T("أضفهم من صفحة الفصل","Add them from the class page")}</a>`}</div>`}
+const go=code=>{cur=code
+undo=null
+try{history.replaceState(null,"",url())}catch(e){}paint()}
+h(`<div class="kgr-page" dir="${en?"ltr":"rtl"}"><section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/lesson/${esc((LS.find(x=>x.code===cur)||LS[0]).code)}">${T("الدرس","Lesson")}</a></div><h1>${T("سجل الملاحظة","Observation record")}</h1><p class="muted">${GR(u.year_group)} · ${nm(u)}</p></div></section>\n      <section class="section"><div class="wrap">\n        <div class="kgr-bar">${local?"":`<label>${T("الفصل","Class")}<select id="kgrC">${cls.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>`}\n          <label>${T("الوحدة","Unit")}<select id="kgrU">${(sib||[u]).map(x=>`<option value="${x.id}" ${x.id===u.id?"selected":""}>${T("ف","T")}${x.term} · ${nm(x)}</option>`).join("")}</select></label>\n          <span id="kgrSt" role="status"></span><button type="button" class="btn btn-ghost btn-small" id="kgrP">${T("طباعة","Print")}</button></div>\n        <div class="kgr-tabs" role="group" aria-label="${T("دروس الوحدة","Lessons in the unit")}"><button type="button" data-go="all">${T("الوحدة كلها","Whole unit")}</button>${LS.map(l=>`<button type="button" data-go="${esc(l.code)}" title="${nm(l)}">${num(l)}<span>${nm(l)}</span></button>`).join("")}</div>\n        <h2 id="kgrT"></h2>\n        ${local?`<p class="kgr-local">${T("لا يوجد فصل روضة مرتبط بحسابك لهذا المسار، فالسجل محفوظ في هذا الجهاز وحده. عند ربط فصل تظهر أسماء أطفاله هنا ويُحفظ السجل في حسابك.","No KG class of this track is linked to your account, so this record stays on this device only. Once a class is linked, its children appear here and the record is saved to your account.")}</p><form id="kgrA" class="kgr-add"><input maxlength="60" placeholder="${T("اسم الطفل","Child's name")}" aria-label="${T("اسم الطفل","Child's name")}"><button class="btn btn-primary btn-small">${T("أضف","Add")}</button></form>`:""}\n        <p class="kgr-key">${[1,2,3].map(n=>`<span>${lamp(n)} ${LV[n-1]}</span>`).join("")}</p>\n        <div id="kgr"><p class="muted">${T("جارٍ التحميل…","Loading…")}</p></div>\n        <p class="muted kgr-note">${T("لا درجات هنا ولا مقارنة بين الأطفال. لمسة ثانية على القنديل تمسح العلامة.","No marks and no comparing children. Tap a lantern again to clear it.")}${local?"":" "+T("يراه من يدير الفصل فقط.","Only the staff who manage this class see it.")}</p>\n      </div></section></div>`)
+const page=document.querySelector(".kgr-page"),$id=x=>document.getElementById(x)
+const open=async()=>{const at=cid
+try{await load()
+if(at===cid)paint()}catch(e){$id("kgr").innerHTML=`<div class="empty"><strong>${T("تعذّر تحميل السجل.","Could not load the record.")}</strong><button type="button" class="btn btn-primary btn-small" id="kgrL">${T("حاول مرة أخرى","Try again")}</button></div>`
+$id("kgrL").onclick=open}}
+page.onclick=e=>{const b=e.target.closest("button")
+if(!b)return
+const l=LS.find(x=>x.code===cur)
+if(b.dataset.go)return go(b.dataset.go)
+if(b.dataset.v){const k=kids[+b.dataset.k],i=+b.dataset.i,v=+b.dataset.v,m=get(l.id,k.id)
+m[i]=m[i]===v?null:v
+undo=null
+save(l.id,k.id)
+const s=`[data-k="${b.dataset.k}"][data-i="${i}"][data-v="${v}"]`
+paint()
+const f=page.querySelector(s)
+if(f)f.focus({preventScroll:true})
+return}if(b.dataset.fill){const i=+b.dataset.fill,z=kids.filter(k=>!get(l.id,k.id)[i]).map(k=>[l.id,k.id,i])
+if(!z.length)return
+undo=z
+z.forEach(([a,s])=>{get(a,s)[i]=3
+save(a,s)})
+paint()
+return}if(b.dataset.del){const k=kids[+b.dataset.del]
+if(!confirm(T(`حذف ${k.n} من سجل هذه الوحدة؟`,`Remove ${k.n} from this unit's record?`)))return
+LS.forEach(x=>{const a=rd(x)
+if(a.some(y=>y.n===k.n))wr(x,a.filter(y=>y.n!==k.n))})
+return void open()}}
+if($id("kgrC"))$id("kgrC").onchange=e=>{cid=e.target.value
+undo=null
+try{history.replaceState(null,"",url())}catch(e2){}open()}
+$id("kgrU").onchange=e=>{location.hash="#/kg-record?unit="+e.target.value+(cid?"&class="+cid:"")}
+$id("kgrP").onclick=()=>window.print()
+if($id("kgrA"))$id("kgrA").onsubmit=e=>{e.preventDefault()
+const f=e.target.firstChild,n=f.value.trim()
+if(!n)return
+if(!kids.some(k=>k.n===n)){const l=LS[0],a=rd(l)
+a.push({n,lv:[]})
+try{wr(l,a)}catch(e2){return toast(T("تعذّر الحفظ في هذا الجهاز.","Could not save on this device."))}}f.value=""
+f.focus()
+open()}
+await open()}var pageRamadan=params=>pageSeason(SZ.ramadan,params)
 var pageAshr=params=>pageSeason(SZ.ashr,params)
 async function pageSeason(C,params){const h=navH()
 setNav("")
@@ -9689,7 +9811,7 @@ const T=sl.filter(r=>r.audience==="teacher"&&r!==ieDeck),Sd=sl.filter(r=>r.audie
 const tdBtn=ieDeck?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary ie-deck-open" data-src="${esc(slideEmbed(ieDeck.url))}" data-vid="${esc((()=>{const r0=res.find(r=>r.kind==="video"&&r.storage_path&&(!r.url||r._signed))
 if(!r0)return""
 VALID_SP.add(r0.storage_path)
-return r0.storage_path})())}">📽️ ${CT("عرض المعلم","Teacher presentation")}</button>${/^Y1-N-(T1-L0[25]|T2-L0[18]|T3-L0[29])$|^Y2-N-(T1-L0[24]|T2-L0[48]|T3-L0[47])$|^Y4-N-(T2-L0[46]|T1-L0[28]|T3-L0[16])$|^Y3-N-(T1-L(04|12)|T2-L0[59]|T3-L0[15])$|^Y5-N-(T[123]-L0[16])$|^Y6-N-(T[13]-L0[17]|T2-L0[16])$|^Y7-N-(T1-L0[17]|T[23]-L0[16])$|^Y8-N-(T1-L0[17]|T[23]-L0[16])$|^Y9-N-(T1-L0[16]|T2-L0[78]|T3-L0[17])$|^Y10-N-(T1-L0[16]|T2-L0[16]|T3-L0[15])$|^Y11-N-(T1-L0[16]|T2-L0[15]|T3-L0[17])$|^Y12-N-(T1-L0[16]|T2-L0[15]|T3-L0[16])$|^Y1-NN-(T1-L0[28]|T2-L0[18]|T3-(L06|L10))$|^Y2-NN-(T1-L0[24]|T2-L0[48]|T3-L0[47])$|^Y3-NN-(T1-L0[48]|T2-L0[35]|T3-L0[58])$|^Y4-NN-(T1-L0[28]|T2-L0[46]|T3-L0[16])$|^Y5-NN-(T1-L0[16]|T2-L0[16]|T3-L0[16])$|^Y6-NN-(T1-L0[17]|T2-L0[16]|T3-L0[17])$|^Y7-NN-(T1-L0[17]|T2-L0[16]|T3-L0[16])$|^Y8-NN-(T1-L0[17]|T2-L0[16]|T3-L0[16])$|^Y9-NN-(T1-L0[16]|T2-L0[78]|T3-L0[17])$|^Y10-NN-(T1-L0[16]|T2-L0[16]|T3-L0[15])$|^Y11-NN-(T1-L0[16]|T2-L0[15]|T3-L0[17])$|^Y12-NN-(T1-L0[16]|T2-L0[15]|T3-L0[16])$/.test(l.code||"")?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ie/IE-"+l.code+"/tilawa-lesson.html"))}">🎙️ حصة التلاوة · 50 د</button>`:""}${/^AR-Y1-N-(T1-L1[06]|T2-L1[17]|T3-L0[24])$|^AR-Y(1[0-2]|[2-9])-N-T[123]-L(04|10)$|^AR-Y1-NN-(T1-L0[59]|T2-(L07|L10)|T3-L0[47])$|^AR-Y2-NN-(T1-L(01|10)|T2-L0[26]|T3-L0[15])$|^AR-Y3-NN-(T1-L0[17]|T2-L0[14]|T3-L0[15])$|^AR-Y4-NN-(T1-L0[24]|T2-L0[12]|T3-L0[34])$|^AR-Y5-NN-(T1-L0[58]|T2-L0[14]|T3-L0[16])$|^AR-Y6-NN-(T1-L0[16]|T2-L0[46]|T3-L0[26])$|^AR-Y7-NN-(T1-L0[24]|T2-L0[15]|T3-L0[26])$|^AR-Y8-NN-(T1-L0[18]|T2-L0[26]|T3-L0[45])$|^AR-Y9-NN-(T1-L0[26]|T2-L0[26]|T3-L0[46])$|^AR-Y10-NN-(T1-L0[26]|T2-L0[14]|T3-L0[25])$/.test(l.code||"")?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ar/"+l.code+"/literacy-lesson.html"))}">📖 حصة القرائية · 50 د</button>`:""}${l.code==="IG-NN-T2-L04"?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ie/"+l.code+"/exam-lesson.html"))}">⏱ Exam lesson · 45 min</button>`:""}${(subject==="islamic"||/^(AR|SS)-KG[12]-/.test(l.code||""))&&(u.year_group===-1||u.year_group===0)?`<a class="btn btn-ghost kg-record" target="_blank" rel="noopener" href="resources/kg/record/${/^SS-/.test(l.code||"")?`ss-kg${u.year_group+2}-unit${u.term}`:/^AR-/.test(l.code||"")?(u.year_group===0?"ar-kg2-unit":"ar-kg1-unit")+(Math.ceil(+(l.code||"").slice(-2)/(u.year_group===0?8:5))||1):(u.year_group===0?"kg2-":"")+"unit"+(Math.ceil(+(l.code||"").slice(-2)/6)||1)}${u.track==="non_native"?"-en":""}.pdf">📋 ${CT("سجل الملاحظة للوحدة","Unit observation record")}</a>`:""}${/^AR-KG[12]-/.test(l.code||"")?`<a class="btn btn-ghost kg-record" target="_blank" rel="noopener" href="resources/kg/sight${u.year_group===0?2:1}/index${u.track==="non_native"?"-en":""}.html">🔤 ${CT("كلماتي البصرية","Sight words")}</a>`:""}${/^AR-KG[12]-/.test(l.code||"")?`<a class="btn btn-ghost kg-record" target="_blank" rel="noopener" href="resources/kg/cards/ar-kg${u.year_group===0?2:1}${u.track==="non_native"?"-en":""}.pdf">✂️ ${CT("بطاقات الحروف للطباعة","Printable letter cards")}</a>`:""}${rubLink(l)}</div><small class="muted">${CT("تعرضه على شاشة الصف، وفيه مؤقت وقياس للتقدّم ومكان لملاحظاتك.","Show it on the classroom screen. It has a timer, a progress check and room for your notes.")}${rubFor(l.code,l.title_ar)?CT(" وفيه أيضًا قائمة تقييم تملؤها في أثناء العرض أو بعده، فتُحفظ في سجل الطالب."," It also has a rubric you fill in during or after the lesson, saved to the student's record."):""}</small></div>`:summary&&NEWAR?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary td-open" data-part="0">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>${rubLink(l)}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small></div>`:summary?`<div class="td-cta"><div class="td-cta-b">${(l.periods||1)>1?`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("الحصة الأولى","Lesson 1")}</button><button class="btn btn-primary td-open" data-part="2">📽️ ${CT("الحصة الثانية","Lesson 2")}</button>`:`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>`}${rubLink(l)}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small>\n        <div class="td-papers"${u.year_group<=0?" hidden":""}><b>${window.HI?HI.pic("worksheets",{size:28}):""} ${CT("أوراق الحصة للطباعة والتعديل","Lesson papers to print and edit")}</b><div class="td-cta-b">\n          <button class="btn btn-ghost btn-small pp-open" data-kind="ws">📝 ${CT("ورقة العمل","Worksheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات · الحصة الأولى","Group tasks · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="2">👥 ${CT("مهام المجموعات · الحصة الثانية","Group tasks · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات","Group tasks")}</button>`}\n          <button class="btn btn-ghost btn-small pp-open" data-kind="src">📚 ${CT("ورقة المصادر","Source sheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("قياس التقدّم · الحصة الأولى","Progress measure · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="2">📈 ${CT("قياس التقدّم · الحصة الثانية","Progress measure · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("ورقة قياس التقدّم","Progress measure sheet")}</button>`}\n          <a class="btn btn-ghost btn-small" href="#/progress-report?lesson=${l.id}">📊 ${CT("تقارير قياس التقدّم المباشر","Live progress measure reports")}</a><a class="btn btn-ghost btn-small" href="#/exit-results?code=${esc(l.code||"")}">📋 ${CT("نتائج بطاقة الخروج","Exit ticket results")}</a></div></div></div>`:""
+return r0.storage_path})())}">📽️ ${CT("عرض المعلم","Teacher presentation")}</button>${/^Y1-N-(T1-L0[25]|T2-L0[18]|T3-L0[29])$|^Y2-N-(T1-L0[24]|T2-L0[48]|T3-L0[47])$|^Y4-N-(T2-L0[46]|T1-L0[28]|T3-L0[16])$|^Y3-N-(T1-L(04|12)|T2-L0[59]|T3-L0[15])$|^Y5-N-(T[123]-L0[16])$|^Y6-N-(T[13]-L0[17]|T2-L0[16])$|^Y7-N-(T1-L0[17]|T[23]-L0[16])$|^Y8-N-(T1-L0[17]|T[23]-L0[16])$|^Y9-N-(T1-L0[16]|T2-L0[78]|T3-L0[17])$|^Y10-N-(T1-L0[16]|T2-L0[16]|T3-L0[15])$|^Y11-N-(T1-L0[16]|T2-L0[15]|T3-L0[17])$|^Y12-N-(T1-L0[16]|T2-L0[15]|T3-L0[16])$|^Y1-NN-(T1-L0[28]|T2-L0[18]|T3-(L06|L10))$|^Y2-NN-(T1-L0[24]|T2-L0[48]|T3-L0[47])$|^Y3-NN-(T1-L0[48]|T2-L0[35]|T3-L0[58])$|^Y4-NN-(T1-L0[28]|T2-L0[46]|T3-L0[16])$|^Y5-NN-(T1-L0[16]|T2-L0[16]|T3-L0[16])$|^Y6-NN-(T1-L0[17]|T2-L0[16]|T3-L0[17])$|^Y7-NN-(T1-L0[17]|T2-L0[16]|T3-L0[16])$|^Y8-NN-(T1-L0[17]|T2-L0[16]|T3-L0[16])$|^Y9-NN-(T1-L0[16]|T2-L0[78]|T3-L0[17])$|^Y10-NN-(T1-L0[16]|T2-L0[16]|T3-L0[15])$|^Y11-NN-(T1-L0[16]|T2-L0[15]|T3-L0[17])$|^Y12-NN-(T1-L0[16]|T2-L0[15]|T3-L0[16])$/.test(l.code||"")?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ie/IE-"+l.code+"/tilawa-lesson.html"))}">🎙️ حصة التلاوة · 50 د</button>`:""}${/^AR-Y1-N-(T1-L1[06]|T2-L1[17]|T3-L0[24])$|^AR-Y(1[0-2]|[2-9])-N-T[123]-L(04|10)$|^AR-Y1-NN-(T1-L0[59]|T2-(L07|L10)|T3-L0[47])$|^AR-Y2-NN-(T1-L(01|10)|T2-L0[26]|T3-L0[15])$|^AR-Y3-NN-(T1-L0[17]|T2-L0[14]|T3-L0[15])$|^AR-Y4-NN-(T1-L0[24]|T2-L0[12]|T3-L0[34])$|^AR-Y5-NN-(T1-L0[58]|T2-L0[14]|T3-L0[16])$|^AR-Y6-NN-(T1-L0[16]|T2-L0[46]|T3-L0[26])$|^AR-Y7-NN-(T1-L0[24]|T2-L0[15]|T3-L0[26])$|^AR-Y8-NN-(T1-L0[18]|T2-L0[26]|T3-L0[45])$|^AR-Y9-NN-(T1-L0[26]|T2-L0[26]|T3-L0[46])$|^AR-Y10-NN-(T1-L0[26]|T2-L0[14]|T3-L0[25])$/.test(l.code||"")?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ar/"+l.code+"/literacy-lesson.html"))}">📖 حصة القرائية · 50 د</button>`:""}${l.code==="IG-NN-T2-L04"?`<button class="btn btn-ghost ie-deck-open" data-src="${esc(slideEmbed("resources/ie/"+l.code+"/exam-lesson.html"))}">⏱ Exam lesson · 45 min</button>`:""}${(subject==="islamic"||/^(AR|SS)-KG[12]-/.test(l.code||""))&&(u.year_group===-1||u.year_group===0)?`<a class="btn btn-ghost kg-record" href="#/kg-record?unit=${esc(l.unit_id||u.id||"")}&lesson=${esc(l.code)}">📋 ${CT("سجل الملاحظة","Observation record")}</a>`:""}${/^AR-KG[12]-/.test(l.code||"")?`<a class="btn btn-ghost kg-record" target="_blank" rel="noopener" href="resources/kg/sight${u.year_group===0?2:1}/index${u.track==="non_native"?"-en":""}.html">🔤 ${CT("كلماتي البصرية","Sight words")}</a>`:""}${/^AR-KG[12]-/.test(l.code||"")?`<a class="btn btn-ghost kg-record" target="_blank" rel="noopener" href="resources/kg/cards/ar-kg${u.year_group===0?2:1}${u.track==="non_native"?"-en":""}.pdf">✂️ ${CT("بطاقات الحروف للطباعة","Printable letter cards")}</a>`:""}${rubLink(l)}</div><small class="muted">${CT("تعرضه على شاشة الصف، وفيه مؤقت وقياس للتقدّم ومكان لملاحظاتك.","Show it on the classroom screen. It has a timer, a progress check and room for your notes.")}${rubFor(l.code,l.title_ar)?CT(" وفيه أيضًا قائمة تقييم تملؤها في أثناء العرض أو بعده، فتُحفظ في سجل الطالب."," It also has a rubric you fill in during or after the lesson, saved to the student's record."):""}</small></div>`:summary&&NEWAR?`<div class="td-cta"><div class="td-cta-b"><button class="btn btn-primary td-open" data-part="0">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>${rubLink(l)}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small></div>`:summary?`<div class="td-cta"><div class="td-cta-b">${(l.periods||1)>1?`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("الحصة الأولى","Lesson 1")}</button><button class="btn btn-primary td-open" data-part="2">📽️ ${CT("الحصة الثانية","Lesson 2")}</button>`:`<button class="btn btn-primary td-open" data-part="1">📽️ ${CT("عرض المعلم الجاهز","Ready teacher presentation")}</button>`}${rubLink(l)}</div><small class="muted">${CT("اعرضه في الصف أو عدّله بما يناسب فصلك: نصوص وصور ومؤقت ومؤثرات. تُحفظ نسختك لك وحدك.","Present it in class or edit it for your class: text, images, timer and effects. Your copy is saved for you only.")}</small>\n        <div class="td-papers"${u.year_group<=0?" hidden":""}><b>${window.HI?HI.pic("worksheets",{size:28}):""} ${CT("أوراق الحصة للطباعة والتعديل","Lesson papers to print and edit")}</b><div class="td-cta-b">\n          <button class="btn btn-ghost btn-small pp-open" data-kind="ws">📝 ${CT("ورقة العمل","Worksheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات · الحصة الأولى","Group tasks · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="2">👥 ${CT("مهام المجموعات · الحصة الثانية","Group tasks · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="gt" data-part="1">👥 ${CT("مهام المجموعات","Group tasks")}</button>`}\n          <button class="btn btn-ghost btn-small pp-open" data-kind="src">📚 ${CT("ورقة المصادر","Source sheet")}</button>\n          ${(l.periods||1)>1?`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("قياس التقدّم · الحصة الأولى","Progress measure · Lesson 1")}</button><button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="2">📈 ${CT("قياس التقدّم · الحصة الثانية","Progress measure · Lesson 2")}</button>`:`<button class="btn btn-ghost btn-small pp-open" data-kind="pm" data-part="1">📈 ${CT("ورقة قياس التقدّم","Progress measure sheet")}</button>`}\n          <a class="btn btn-ghost btn-small" href="#/progress-report?lesson=${l.id}">📊 ${CT("تقارير قياس التقدّم المباشر","Live progress measure reports")}</a><a class="btn btn-ghost btn-small" href="#/exit-results?code=${esc(l.code||"")}">📋 ${CT("نتائج بطاقة الخروج","Exit ticket results")}</a></div></div></div>`:""
 const box=(cls,ic,title,sub,items,empty)=>`<div class="sl-box ${cls}"><div class="sl-h"><span class="sl-ic">${ic}</span><div><strong>${title}</strong><small>${sub}</small></div></div>\n        ${cls==="tch"?tdBtn:""}${items.length?(cls==="tch"&&tdBtn?`<h4 class="td-up">${CT("ملفات مرفوعة","Uploaded files")}</h4>`:"")+resItems(items):empty?`<p class="muted sl-empty">${empty}</p>`:""}</div>`
 const kgm=/^(?:AR-|SS-)?KG([12])-(N|NN)-T\d-L(\d\d)$/.exec(l.code||""),kgAr=/^AR-/.test(l.code||""),kgSs=/^SS-/.test(l.code||"")
 const kgPlay=kgm&&+kgm[3]<=(kgAr&&kgm[1]==="1"?50:48)?`<iframe class="kg-play" src="resources/kg/${kgSs?"ss":kgAr?"ar":"kg"}${kgm[1]}-${kgm[3]}/play${kgm[2]==="NN"?"-en":""}.html${isStaff()?"?staff=1":""}" title="${CT("نشاط الطفل","Child activity")}" allow="microphone" style="display:block;width:100%;height:900px;border:0;border-radius:18px;margin-top:16px"></iframe>`:""
@@ -10641,12 +10763,12 @@ const box=document.getElementById("kgRev"),codes=L.map(l=>l.code)
 const none=()=>{box.innerHTML=`<p class="muted">${T("تعذّر فتح الألعاب. تحقّق من الإنترنت، ثم أعد فتح الصفحة.","The games did not open. Check the internet, then open the page again.")}</p>`}
 const menu=async()=>{if(!box.isConnected)return
 box.innerHTML='<div class="arc-menu"><div></div></div>'
-if(!await HiraKG.strip(box.querySelector(".arc-menu > div"),{root:box,codes,en,back:menu}))none()}
+if(!await HiraKG.strip(box.querySelector(".arc-menu > div"),{root:box,codes,en,pid:state.session?state.session.user.id:"",back:menu}))none()}
 if(window.HiraKG)return menu()
 let js=document.getElementById("kgpJs")
 if(!js){js=document.createElement("script")
 js.id="kgpJs"
-js.src="art/kgp/kgplay.js?v=7"
+js.src="art/kgp/kgplay.js?v=8"
 js.onerror=()=>{js.remove()
 none()}
 document.head.appendChild(js)}js.addEventListener("load",menu)
