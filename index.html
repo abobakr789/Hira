@@ -15304,9 +15304,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=d8c7b28d9c24";
+    var s=document.createElement("script");s.src="app-more.js?v=6a81dcab2388";
     s.onload=function(){
-      if(window.__moreBuild==="d8c7b28d9c24")return ok();
+      if(window.__moreBuild==="6a81dcab2388")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16768,8 +16768,8 @@ return}const ext=extOf(f.dataset.file)
 if(f.dataset.mode==="present"){present(["ppt","pptx","doc","docx","xlsx"].includes(ext)?officeView(u):u,f.dataset.title||"")}else if(w){w.location=["ppt","pptx","doc","docx","xlsx"].includes(ext)?officeView(u).replace("/embed.aspx","/view.aspx"):u}})
 let PDFJS=null
 const loadPdfJs=()=>PDFJS||(PDFJS=new Promise((ok,no)=>{const sc=document.createElement("script")
-sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
-sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+sc.src=artUrl("art/lib/pdf.min.js")
+sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=new URL(artUrl("art/lib/pdf.worker.min.js"),location.href).href
 ok(window.pdfjsLib)}
 sc.onerror=()=>{PDFJS=null
 no(new Error("pdfjs"))}
@@ -16898,7 +16898,7 @@ if(/^IE-Y([5-9]|1[0-2])-/.test(lc||"")){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=2",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261223p",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261224",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()){const g=d.createElement("script")
@@ -17049,7 +17049,11 @@ return}const N=Math.max(1,Math.min(99,+d.N||0)),R=Math.max(0,Math.min(N,+d.R||0)
 const items=(Array.isArray(d.items)?d.items:[]).slice(0,12).map(x=>({q:String(x.q||"").slice(0,300),c:Math.max(0,Math.min(R,+x.c||0))}))
 const r=await sb.from("exit_results").insert({class_id:cid,lesson_code:String(d.code||"").replace(/^IE-/,"").slice(0,40),lesson_title:String(d.title||"").slice(0,200),enrolled:N,responded:R,items})
 reply({hiraa:"exit-saved",ok:!r.error,err:r.error?"تعذّر الحفظ":""})})
-;window.addEventListener("message",e=>{if(e.data&&e.data.hiraa==="deck-close"){const o=document.getElementById("ieDeckOv")
+;window.addEventListener("hashchange",()=>{const o=document.getElementById("ieDeckOv")
+if(o){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+o.remove()
+document.body.style.overflow=""}})
+window.addEventListener("message",e=>{if(e.data&&e.data.hiraa==="deck-close"){const o=document.getElementById("ieDeckOv")
 if(o){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
 o.remove()
 document.body.style.overflow=""}}})
@@ -17552,7 +17556,7 @@ arabicDir(sec)
 play()},()=>{})}const LOGO_BASE="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/partners/"
 function okLogo(u){u=u||""
 return/^(https:\/\/hiraa\.ae\/|art\/partners\/)[A-Za-z0-9._\/-]+\.(png|svg|webp|jpg)$/.test(u)||u.startsWith(LOGO_BASE)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(LOGO_BASE.length))};;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"msc-sky",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",whoEn:"Taught in English",art:"ig-islamic-sky",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",whoEn:"For Arabic speakers · Grades 9–10",art:"arabic-ig-sky",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",whoEn:"For learners of Arabic · Grades 9–10",art:"arabic-gc-sky",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",whoEn:"Grades 11–12",art:"arabic-al-sky",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
-const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky"}[k]||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
+const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky",igcse:"ig-islamic-sky"}[k]||{igcse:"arabic-ig-sky",gcse:"arabic-gc-sky",alevel:"arabic-al-sky"}[k==="arabic"?track:""]||(k==="igcse"?"ig-islamic-sky":"")||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
 ;
@@ -19035,7 +19039,7 @@ const F=SC_FILL(en,title)
 if(/^KG[12]-/.test(code||""))F[4]=en?"Suggest something I can do at home with what I learned":"أقترح عملًا أقوم به في البيت ممّا تعلّمته";[1,2,3,4].forEach(k=>{if(!have.has(k))list.push({t:F[k],[key]:k,auto:true})})
 return list.sort((a,b)=>a[key]-b[key])}
 function tdObjSC(l,sm,rows,en){const title=en&&l.title_en?l.title_en:l.title_ar
-const obj=(en?l.objective_en:l.objective_ar)||(en?`To explain the key ideas of «${title}» with evidence, and apply them to a real-life situation.`:`أن أوضّح المفاهيم الرئيسة في درس «${title}» بالأدلة، وأطبّقها في موقف من حياتي.`)
+const obj=(en?l.objective_en||l.objective_ar:l.objective_ar)||(en?`To explain the key ideas of «${title}» with evidence, and apply them to a real-life situation.`:`أن أوضّح المفاهيم الرئيسة في درس «${title}» بالأدلة، وأطبّقها في موقف من حياتي.`)
 let list=(rows||[]).slice().sort((a,b)=>a.sort_order-b.sort_order).map(x=>({t:hiNoCan((x.solo?en?x.statement_en||x.statement_ar:x.statement_ar:tdMeasurable(en?x.statement_en||x.statement_ar:x.statement_ar,en)).replace(/[.。]$/,"")),lv:x.solo||null,part0:x.part,book:true}))
 if(!list.length)list=(en?[["Identify the key ideas of the lesson",1],["Explain the evidence from the Qur'an and Sunnah used in the lesson",2],["Infer the values the lesson teaches",3],["Apply what I have learned to a situation in my daily life",4]]:[["أحدّد المفاهيم الرئيسة في الدرس",1],["أوضّح الأدلة من القرآن والسنة الواردة في الدرس",2],["أستنتج القيم التي يعلّمها الدرس",3],["أطبّق ما تعلّمته في موقف من حياتي اليومية",4]]).map(([t,lv])=>({t,lv,book:false}))
 list.forEach(x=>{if(!x.lv)x.lv=soloOf(x.t)})

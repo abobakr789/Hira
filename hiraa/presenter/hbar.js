@@ -2719,7 +2719,7 @@ var joinUrl=function(){return HX.joinUrl+"?code="+(S?S.code:"")}
 var shortUrl=function(){return String(HX.joinUrl).replace(/^https?:\/\//,"").replace(/\/?#\/live$/,"")}
 var code3=function(c){return String(c).slice(0,3)+" "+String(c).slice(3)}
 var loadQr=function(){return W.QRCode?Promise.resolve(W.QRCode):new Promise(function(res,rej){var sc=D.createElement("script")
-sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+sc.src=new URL("../../art/lib/qrcode.min.js",(D.querySelector('script[src*="presenter/hbar.js"]')||{}).src||D.baseURI).href
 sc.onload=function(){res(W.QRCode)}
 sc.onerror=rej
 D.head.appendChild(sc)})}
@@ -4014,7 +4014,7 @@ LS.set("hb-snd",sndOn?"1":"0")
 if(sndOn){audio()
 tone([[660,0,.18]])}}pushSoon()
 setTimeout(push,500)}).subscribe(function(s){if(s==="SUBSCRIBED")pushTl()})}function qrRem(el){(W.QRCode?Promise.resolve(W.QRCode):new Promise(function(res,rej){var sc=D.createElement("script")
-sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+sc.src=new URL("../../art/lib/qrcode.min.js",(D.querySelector('script[src*="presenter/hbar.js"]')||{}).src||D.baseURI).href
 sc.onload=function(){res(W.QRCode)}
 sc.onerror=rej
 D.head.appendChild(sc)})).then(function(Q){el.innerHTML=""
