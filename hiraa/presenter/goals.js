@@ -30,13 +30,14 @@ return w}
 var panel=el("div","hg-p"),bar=el("div","hg-bar"),lang=el("button","hg-lang","English"),x=el("button","","✕"),ar=block(G.ar,false),en=block(G.en,true)
 lang.type=x.type="button"
 x.setAttribute("aria-label","إغلاق")
-en.hidden=true
+if(G.first==="en"){ar.hidden=true
+lang.textContent="العربية"}else en.hidden=true
 bar.appendChild(lang)
 bar.appendChild(x)
 panel.appendChild(bar)
 panel.appendChild(ar)
 panel.appendChild(en)
-var open=el("button","hg-open","🎯 الأهداف · English")
+var open=el("button","hg-open",G.first==="en"?"🎯 Goals · العربية":"🎯 الأهداف · English")
 open.type="button";["click","pointerup","touchend"].forEach(function(ev){panel.addEventListener(ev,function(e){e.stopPropagation()})
 open.addEventListener(ev,function(e){e.stopPropagation()})})
 lang.addEventListener("click",function(){var to=en.hidden
