@@ -5,9 +5,9 @@ W.__hbTools=1
 const S=[].slice.call(D.querySelectorAll(".sl"))
 if(!S.length)return
 const EN=(D.documentElement.lang||"").toLowerCase()==="en"
-const CODE=W.__hiraa&&W.__hiraa.lesson||(location.pathname.match(/IE-Y\d+-N+-T\d-L\d+/)||["IE"])[0]
-const gr=(CODE.match(/-Y(\d+)/)||[])[1]
-const GRADE=EN?"Year "+(gr||""):{5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"}[gr]||""
+const CODE=W.__hiraa&&W.__hiraa.lesson||(location.pathname.match(/IE-Y\d+-N+-T\d-L\d+/)||location.pathname.match(/\/([A-Z]{2}-[A-Z0-9-]+)\/[^/]*$/)||[0,"IE"]).slice(-1)[0]
+const gr=(CODE.match(/-Y(\d+)/)||[])[1],IE=/^IE-/.test(CODE),SUB=CODE.slice(0,2)
+const GRADE=SUB==="IG"?"IGCSE":EN?"Year "+(gr||""):{1:"الصف الأول",2:"الصف الثاني",3:"الصف الثالث",4:"الصف الرابع",5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"}[gr]||""
 const clean=s=>String(s||"").replace(/\s+/g," ").trim()
 const coverH=S[0].querySelector("h1,h2")
 const TITLE=clean(coverH?coverH.innerHTML.replace(/<br[^>]*>/g," ").replace(/<[^>]+>/g,""):D.title)
@@ -21,7 +21,7 @@ let n
 const a=[]
 while(n=w.nextNode())a.push(n)
 a.forEach(fn)}
-S.forEach(s=>{let hit=false
+if(IE)S.forEach(s=>{let hit=false
 s.querySelectorAll(".prs .fc>span:first-child, .leg>span>span:first-child").forEach(sp=>{const n=+sp.textContent.trim()
 if(n>=1&&n<=3&&!sp.querySelector("svg")){sp.replaceWith(lampEl(n,sp.closest(".leg")?46:62))
 hit=true}})
@@ -59,8 +59,41 @@ s.querySelectorAll(".pcmp").forEach(el=>{const fix=()=>{const t=el.textContent
 if(t.indexOf("🟢")>-1)el.textContent=t.replace(/🟢\s*(\d+)\s*←\s*(\d+)/,(m,a,b)=>EN?"before "+a+" → now "+b:"قبل "+a+" ← الآن "+b)}
 new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true})
 fix()})})
-if(D.getElementById("bGrp")||D.getElementById("hGrpBg"))return
-const TR={"صورة عمل المجموعة":"Group work photo","عمل المجموعة":"Group work","عمل معروض":"Displayed work","كلمة أو دليل مختصر...":"A short word or piece of evidence...","إخفاء من العرض":"Remove from display","فتح مساحة العمل":"Open workspace",مجموعة:"Group","%) — مستوى متميّز؛ اقترح تحدّيًا إثرائيًا في الحصة القادمة.":"%) — excellent; plan an enrichment challenge next lesson.","%) — يُنصح بتدخّل علاجي قصير (5 د) وتجميع الطلاب المحتاجين للدعم (":"%) — a short 5-minute catch-up is advised; group the students who need support (","(بعد اعتماد المعلم فقط)":"(teacher-approved only)","(ملاحظة: فُصلت المقارنة لأن العيّنة غير متطابقة).":"(Note: not compared because the two samples differ.)","1 · فكّر (30ث)":"1 · Think (30s)","2 · زاوج (60ث)":"2 · Pair (60s)","3 · شارك (30ث)":"3 · Share (30s)",اعتماد:"Approve","اعتماد وعرض للصف":"Approve and show the class","طلب تعديل":"Request changes","· نمو التعلّم":" · learning gain","أؤكّد أن بيانات القبلي والبعدي لنفس عيّنة الطلاب في هذه الحصة":"The before and after figures are for the same students in this lesson","أتقنوا الفردي":"Secure in individual task","أدخل عدد الحضور ونتائج القبلي والبعدي لرؤية تحليل التقدّم والتوصية التربوية الفورية (ADEK / KHDA).":"Enter attendance and before/after results to see progress and a next-step suggestion (ADEK / KHDA).","أضف نصًا أو صورة قبل التسليم للمعلم.":"Add text or a photo before submitting.","أُلغي طلب المساعدة.":"Help request cancelled.","إزالة الصورة":"Remove photo",إغلاق:"Close",إلغاء:"Cancel","إلغاء طلب المساعدة":"Cancel help request","إيقاف أو تشغيل الحركة":"Motion on or off","اختر صورة PNG أو JPEG أو WebP لا تتجاوز 12 ميغابايت.":"Choose a PNG, JPEG or WebP photo under 12 MB.","استوديو المجموعات":"Group studio","استوديو تسليم أعمال المجموعات ومراجعة واعتماد المعلم":"Submit, review and approve group work","اكتبوا إجابتكم هنا أو صوّروا الورقة...":"Type your answer here or photograph your sheet...","الأعمال المعروضة الآن:":"Work on display:","الإتقان الفردي":"Individual mastery",الاستدلال:"Evidence","الاستدلال بدليل مناسب":"Uses suitable evidence","التعاون وتبادل الأدوار":"Cooperation and roles",الحركة:"Motion",الحضور:"Attendance","الخطوة القادمة":"Next step",الدرس:"Lesson","الربط بالحياة":"Real life","الربط بالحياة والقيم":"Links to life and values",الصف:"Year","العودة للمجموعات":"Back to groups",القيم:"Values",المجموعات:"Groups","المرحلة التالية":"Next stage","الناتج:":"Product:","الهوية الوطنية":"UAE identity","انتهى نشاط فكّر–زاوج–شارك":"Think–pair–share finished","بانتظار مراجعة المعلم":"Waiting for teacher review","بلا أسماء ولا وجوه":"no names, no faces","بوصلة التفكير (اختياري)":"Thinking compass (optional)",تأكيد:"Confirm","تحقّقت عتبة الإتقان (":"Mastery threshold reached (","تحليل الحصة: بعديًا":"Lesson analysis: after","تشغيل الحركة":"Turn motion on","تصدير CSV (Excel)":"Export CSV (Excel)","تصوير الورقة بالكاميرا أو إرفاق صورة الحل (تُضغط تلقائيًا)":"Photograph the sheet or attach a picture (compressed automatically)","تعذّر النسخ التلقائي":"Could not copy","تعذّر ضغط الصورة؛ جرّب صورة أصغر.":"Could not process the photo; try a smaller one.","تقرير أدلة التعلّم والتفتيش":"Learning evidence report","تقرير التفتيش":"Inspection report","تم إرسال طلب التعديل للمجموعة.":"Change request sent to the group.","تم إرسال طلب المساعدة للمعلم.":"Help request sent to the teacher.","تم إرفاق الصورة بنجاح. اضغط «سلّم للمعلم» عند الانتهاء.":"Photo attached. Press “Submit to teacher” when ready.","تم اعتماد العمل وعرضه في «معرض الأعمال».":"Work approved and shown in the gallery.","تم اعتماد العمل.":"Work approved.","تم التسليم للمعلم؛ سيظهر بعد مراجعته واعتماده.":"Submitted; it appears after the teacher approves it.","تم تسجيل الحضور (":"Attendance recorded (","تم تسليم":"Submitted:","تم تصدير تقرير التفتيش (CSV متوافق مع Excel)":"Report exported (CSV)","تم مسح بيانات الحصة بنجاح.":"Lesson data cleared.","تم نسخ ملخص ولي الأمر للحافظة":"Parent summary copied","تنبيه الخصوصية:":"Privacy:","توجيه المعلم الخاص للمجموعة":"Teacher feedback for this group","توجيه المعلم:":"Teacher feedback:","جارٍ ضغط الصورة وتجهيزها...":"Preparing the photo...","حفظ التوجيه":"Save feedback","حُفظ التوجيه داخل مساحة المجموعة.":"Feedback saved in the group workspace.","خطوة المعالجة / الحصة القادمة":"Next step / next lesson","خلاصة عمل مجموعتنا":"Our group's answer","دون عتبة الإتقان (":"Below the mastery threshold (","دوّن أي مفهوم خاطئ ظهر خلال الحصة وكيف تم تصحيحه...":"Note any misconception and how it was corrected...","دوّن خطوة التعزيز أو التدخل العلاجي للحصة القادمة...":"Note the follow-up or support for next lesson...","سجل الأدلة وتقرير التفتيش الجاهز للطباعة":"Printable learning evidence report","سلّم النجوم (1–3)":"Star rubric (1–3)","سلّم للمعلم":"Submit to teacher","سيتم مسح جميع أعمال المجموعات وملاحظات هذه الحصة من هذا الجهاز. هل تريد المتابعة؟":"All group work and notes for this lesson will be cleared from this device. Continue?","صوِّر الورقة فقط —":"Photograph the sheet only —","طالبًا). أكمل عدد المتقنين بعديًا لحساب نمو التعلّم ومقارنته بعتبة الإتقان (":" students). Add the after-lesson number to calculate the gain against the threshold (","طباعة / حفظ PDF (A4)":"Print / save PDF (A4)","طلب مساعدة":"Ask for help","عتبة الإتقان":"Mastery threshold","عرض فردي":"Single view","فكّر–زاوج–شارك":"Think–pair–share","فهم أفكار الدرس":"Understands the lesson ideas","كيف نطبّق قيمة هذا الدرس يوميًا؟":"How can we live this lesson's value every day?","كيف نعتزّ بهذه القيمة في مجتمع الإمارات؟":"How is this value honoured in UAE society?",لا:"No","لا يوجد عمل معروض للطلاب بعد. افتح تبويب «مراجعة واعتماد المعلم» لاعتماد عمل مجموعة وعرضه هنا.":"Nothing on display yet. Open “Teacher review” to approve a group's work.","لا يوجد نص مُسلّم بعد.":"No text submitted yet.","مؤقت فكّر–زاوج–شارك":"Think–pair–share timer","مؤقت فكّر–زاوج–شارك التلقائي (30/60/30 ثانية)":"Think–pair–share timer (30/60/30 s)","ما الدليل من القرآن أو الحديث على إجابتكم؟":"What evidence from the Qur'an or hadith supports your answer?","ماذا لاحظتم وكيف تحقّقتم من الحل؟":"What did you notice and how did you check your answer?","متقنون بعديًا":"Secure after","متقنون قبليًا":"Secure before","متى نطبّق ما تعلّمناه اليوم في البيت والمدرسة؟":"When will we use today's learning at home and school?","مراجعة واعتماد المعلم":"Teacher review","مساحات المجموعات":"Group spaces","مسح الكل":"Clear all","مسح بيانات الحصة":"Clear lesson data","مسودة فارغة":"Empty draft","مسودة محفوظة":"Draft saved","مطلوب تعديل":"Changes requested","معتمد (جاهز للعرض)":"Approved (ready to show)","معرض الأعمال والمقارنة":"Gallery and compare","معروض للصف":"On display","مفهوم خاطئ":"Misconception","مفهوم خاطئ مرصود (إن وُجد)":"Misconception noticed (if any)","مقارنة عملَين جنبًا إلى جنب":"Compare two side by side","من 4 مجموعات · لا يُعرض أي عمل للطلاب إلا بعد اعتماد المعلم.":"of 4 groups · work is shown to students only after teacher approval.",موافق:"OK","نسبة البعدي":"After","نسبة القبلي":"Before","نسبة بعدي":"After %","نسبة قبلي":"Before %","نسخ ملخص الدقيقة الواحدة لولي الأمر":"Copy the one-minute parent summary",نعم:"Yes","نفس العينة":"Same students","نقطة قوة + خطوة تحسين واضحة...":"One strength + one clear next step...","نقطة مئوية":"percentage points","نمو التعلّم":"Learning gain","وضوح العرض والتنظيم":"Clear, organised presentation","ولي الأمر":"Parent","يحتاجون دعمًا":"Need support"}
+const SUBJ={AR:["اللغة العربية","Arabic"],SS:["الدراسات الاجتماعية","Social Studies"],EH:["الدراسات الاجتماعية","Social Studies"],SN:["السنع الإماراتي","Emirati Sanaa"]}[SUB]||["التربية الإسلامية","Islamic Education"]
+let DB=null
+try{const H=W.__hiraa
+if(H&&H.sb&&!IE)H.sb.from("lessons").select("title_ar,title_en,objective_ar,objective_en,success_criteria(statement_ar,statement_en,sort_order)").eq("code",CODE).maybeSingle().then(r=>{if(r&&r.data)DB=r.data},()=>{})}catch(e){}const bare=t=>clean(t).replace(/[\u064B-\u0652\u0640]/g,"")
+if(!D.getElementById("phaseStrip")){const inf=S.map(s=>({id:s.id||"",t:bare([...s.querySelectorAll("h1,h2,h3")].map(x=>x.textContent).join(" | ")||s.textContent.slice(0,80))}))
+const find=(from,ids,re)=>{for(let i=from;i<inf.length;i++)if(ids.test(inf[i].id)||re.test(inf[i].t))return i
+return-1}
+const goal=find(1,/^(goal|objectives)$/,/هدف|معايير|وجهتنا|[إا]لى [أا]ين نمضي|مسار التعلم|objective|success criteria|learning goal/i)
+const grp=find(Math.max(goal,1)+1,/^(groups|groupmap|g1)$/,/العمل الجماعي|المجموعة 1|[أا]ربع مجموعات|كل مجموعة|مهام المجموعات|تحدي المجموعات|[أا]نشطة متمايزة|المهمة المشتركة|group (work|task|challenge)|our groups|group 1/i)
+const solo=grp<0?-1:find(grp+1,/^solo$/,/وحدي|فردي|[أا]نت تفعل|independent|individual|on my own|by myself|my turn/i)
+const end=find(Math.max(grp,solo,Math.floor(inf.length/2))+1,/^(quick|progress2|exit)$/,/الخروج|الختامي|نختم|exit (ticket|card|question)|exit$/i)
+const P=[[0,"التهيئة","Starter","#6B7BA7"],[goal,"الهدف والتعلّم","Goal and learning","#1266BB"],[grp,"العمل التعاوني","Group work","#3E9E5B"],[solo,"التطبيق الفردي","Independent work","#8C5D27"],[end,"التقويم والختام","Check and close","#417EAA"]].filter(p=>p[0]>=0)
+const okP=P.every((p,i)=>!i||p[0]>P[i-1][0])&&P.length>=3
+if(okP){const nav=D.createElement("nav")
+nav.id="phaseStrip"
+nav.style.display="none"
+nav.dir=EN?"ltr":"rtl"
+nav.setAttribute("aria-label",EN?"Lesson phases":"مراحل الحصة")
+const c=D.createElement("style")
+c.textContent='#phaseStrip{background:#0B2F52;font-family:"Thmanyah Text",Tahoma,sans-serif}#phaseStrip button{border:0;border-radius:13px;background:rgba(255,255,255,.1);color:#E3EEF8;font:600 15px "Thmanyah Text",Tahoma,sans-serif;cursor:pointer;padding:0 12px}#phaseStrip button:hover{background:rgba(255,255,255,.2);color:#fff}#phaseStrip button.active{background:var(--pc);color:#fff;font-weight:700}'
+D.head.appendChild(c)
+const paint=()=>{const k=Math.max(0,S.findIndex(s=>s.classList.contains("on")))
+let a=0
+P.forEach((p,i)=>{if(p[0]<=k)a=i});[...nav.children].forEach((b,i)=>b.classList.toggle("active",i===a))}
+P.forEach((p,i)=>{const b=D.createElement("button")
+b.type="button"
+b.style.setProperty("--pc",p[3])
+b.textContent=i+1+" · "+(EN?p[2]:p[1])
+b.onclick=()=>{if(typeof W.show==="function")W.show(p[0])}
+nav.appendChild(b)})
+D.body.appendChild(nav)
+paint()
+const stg=D.getElementById("stage")||S[0].parentNode
+new MutationObserver(paint).observe(stg,{subtree:true,attributes:true,attributeFilter:["class"]})}}if(D.getElementById("bGrp")||D.getElementById("hGrpBg"))return
+const TR={"ما الدليل من النص على إجابتكم؟":"What evidence from the text supports your answer?","ما الدليل من الكتاب أو الخريطة أو الصورة على إجابتكم؟":"What evidence from the book, map or picture supports your answer?","ما الدليل من الدرس على إجابتكم؟":"What evidence from the lesson supports your answer?",اللغة:"Language","هل راجعنا الإملاء والتراكيب وعلامات الترقيم؟":"Did we check spelling, structures and punctuation?","كيف يرتبط درسنا بهويتنا وثقافتنا في الإمارات؟":"How does our lesson link to identity and culture in the UAE?","سلامة اللغة والتعبير":"Accurate language and expression","صورة عمل المجموعة":"Group work photo","عمل المجموعة":"Group work","عمل معروض":"Displayed work","كلمة أو دليل مختصر...":"A short word or piece of evidence...","إخفاء من العرض":"Remove from display","فتح مساحة العمل":"Open workspace",مجموعة:"Group","%) — مستوى متميّز؛ اقترح تحدّيًا إثرائيًا في الحصة القادمة.":"%) — excellent; plan an enrichment challenge next lesson.","%) — يُنصح بتدخّل علاجي قصير (5 د) وتجميع الطلاب المحتاجين للدعم (":"%) — a short 5-minute catch-up is advised; group the students who need support (","(بعد اعتماد المعلم فقط)":"(teacher-approved only)","(ملاحظة: فُصلت المقارنة لأن العيّنة غير متطابقة).":"(Note: not compared because the two samples differ.)","1 · فكّر (30ث)":"1 · Think (30s)","2 · زاوج (60ث)":"2 · Pair (60s)","3 · شارك (30ث)":"3 · Share (30s)",اعتماد:"Approve","اعتماد وعرض للصف":"Approve and show the class","طلب تعديل":"Request changes","· نمو التعلّم":" · learning gain","أؤكّد أن بيانات القبلي والبعدي لنفس عيّنة الطلاب في هذه الحصة":"The before and after figures are for the same students in this lesson","أتقنوا الفردي":"Secure in individual task","أدخل عدد الحضور ونتائج القبلي والبعدي لرؤية تحليل التقدّم والتوصية التربوية الفورية (ADEK / KHDA).":"Enter attendance and before/after results to see progress and a next-step suggestion (ADEK / KHDA).","أضف نصًا أو صورة قبل التسليم للمعلم.":"Add text or a photo before submitting.","أُلغي طلب المساعدة.":"Help request cancelled.","إزالة الصورة":"Remove photo",إغلاق:"Close",إلغاء:"Cancel","إلغاء طلب المساعدة":"Cancel help request","إيقاف أو تشغيل الحركة":"Motion on or off","اختر صورة PNG أو JPEG أو WebP لا تتجاوز 12 ميغابايت.":"Choose a PNG, JPEG or WebP photo under 12 MB.","استوديو المجموعات":"Group studio","استوديو تسليم أعمال المجموعات ومراجعة واعتماد المعلم":"Submit, review and approve group work","اكتبوا إجابتكم هنا أو صوّروا الورقة...":"Type your answer here or photograph your sheet...","الأعمال المعروضة الآن:":"Work on display:","الإتقان الفردي":"Individual mastery",الاستدلال:"Evidence","الاستدلال بدليل مناسب":"Uses suitable evidence","التعاون وتبادل الأدوار":"Cooperation and roles",الحركة:"Motion",الحضور:"Attendance","الخطوة القادمة":"Next step",الدرس:"Lesson","الربط بالحياة":"Real life","الربط بالحياة والقيم":"Links to life and values",الصف:"Year","العودة للمجموعات":"Back to groups",القيم:"Values",المجموعات:"Groups","المرحلة التالية":"Next stage","الناتج:":"Product:","الهوية الوطنية":"UAE identity","انتهى نشاط فكّر–زاوج–شارك":"Think–pair–share finished","بانتظار مراجعة المعلم":"Waiting for teacher review","بلا أسماء ولا وجوه":"no names, no faces","بوصلة التفكير (اختياري)":"Thinking compass (optional)",تأكيد:"Confirm","تحقّقت عتبة الإتقان (":"Mastery threshold reached (","تحليل الحصة: بعديًا":"Lesson analysis: after","تشغيل الحركة":"Turn motion on","تصدير CSV (Excel)":"Export CSV (Excel)","تصوير الورقة بالكاميرا أو إرفاق صورة الحل (تُضغط تلقائيًا)":"Photograph the sheet or attach a picture (compressed automatically)","تعذّر النسخ التلقائي":"Could not copy","تعذّر ضغط الصورة؛ جرّب صورة أصغر.":"Could not process the photo; try a smaller one.","تقرير أدلة التعلّم والتفتيش":"Learning evidence report","تقرير التفتيش":"Inspection report","تم إرسال طلب التعديل للمجموعة.":"Change request sent to the group.","تم إرسال طلب المساعدة للمعلم.":"Help request sent to the teacher.","تم إرفاق الصورة بنجاح. اضغط «سلّم للمعلم» عند الانتهاء.":"Photo attached. Press “Submit to teacher” when ready.","تم اعتماد العمل وعرضه في «معرض الأعمال».":"Work approved and shown in the gallery.","تم اعتماد العمل.":"Work approved.","تم التسليم للمعلم؛ سيظهر بعد مراجعته واعتماده.":"Submitted; it appears after the teacher approves it.","تم تسجيل الحضور (":"Attendance recorded (","تم تسليم":"Submitted:","تم تصدير تقرير التفتيش (CSV متوافق مع Excel)":"Report exported (CSV)","تم مسح بيانات الحصة بنجاح.":"Lesson data cleared.","تم نسخ ملخص ولي الأمر للحافظة":"Parent summary copied","تنبيه الخصوصية:":"Privacy:","توجيه المعلم الخاص للمجموعة":"Teacher feedback for this group","توجيه المعلم:":"Teacher feedback:","جارٍ ضغط الصورة وتجهيزها...":"Preparing the photo...","حفظ التوجيه":"Save feedback","حُفظ التوجيه داخل مساحة المجموعة.":"Feedback saved in the group workspace.","خطوة المعالجة / الحصة القادمة":"Next step / next lesson","خلاصة عمل مجموعتنا":"Our group's answer","دون عتبة الإتقان (":"Below the mastery threshold (","دوّن أي مفهوم خاطئ ظهر خلال الحصة وكيف تم تصحيحه...":"Note any misconception and how it was corrected...","دوّن خطوة التعزيز أو التدخل العلاجي للحصة القادمة...":"Note the follow-up or support for next lesson...","سجل الأدلة وتقرير التفتيش الجاهز للطباعة":"Printable learning evidence report","سلّم النجوم (1–3)":"Star rubric (1–3)","سلّم للمعلم":"Submit to teacher","سيتم مسح جميع أعمال المجموعات وملاحظات هذه الحصة من هذا الجهاز. هل تريد المتابعة؟":"All group work and notes for this lesson will be cleared from this device. Continue?","صوِّر الورقة فقط —":"Photograph the sheet only —","طالبًا). أكمل عدد المتقنين بعديًا لحساب نمو التعلّم ومقارنته بعتبة الإتقان (":" students). Add the after-lesson number to calculate the gain against the threshold (","طباعة / حفظ PDF (A4)":"Print / save PDF (A4)","طلب مساعدة":"Ask for help","عتبة الإتقان":"Mastery threshold","عرض فردي":"Single view","فكّر–زاوج–شارك":"Think–pair–share","فهم أفكار الدرس":"Understands the lesson ideas","كيف نطبّق قيمة هذا الدرس يوميًا؟":"How can we live this lesson's value every day?","كيف نعتزّ بهذه القيمة في مجتمع الإمارات؟":"How is this value honoured in UAE society?",لا:"No","لا يوجد عمل معروض للطلاب بعد. افتح تبويب «مراجعة واعتماد المعلم» لاعتماد عمل مجموعة وعرضه هنا.":"Nothing on display yet. Open “Teacher review” to approve a group's work.","لا يوجد نص مُسلّم بعد.":"No text submitted yet.","مؤقت فكّر–زاوج–شارك":"Think–pair–share timer","مؤقت فكّر–زاوج–شارك التلقائي (30/60/30 ثانية)":"Think–pair–share timer (30/60/30 s)","ما الدليل من القرآن أو الحديث على إجابتكم؟":"What evidence from the Qur'an or hadith supports your answer?","ماذا لاحظتم وكيف تحقّقتم من الحل؟":"What did you notice and how did you check your answer?","متقنون بعديًا":"Secure after","متقنون قبليًا":"Secure before","متى نطبّق ما تعلّمناه اليوم في البيت والمدرسة؟":"When will we use today's learning at home and school?","مراجعة واعتماد المعلم":"Teacher review","مساحات المجموعات":"Group spaces","مسح الكل":"Clear all","مسح بيانات الحصة":"Clear lesson data","مسودة فارغة":"Empty draft","مسودة محفوظة":"Draft saved","مطلوب تعديل":"Changes requested","معتمد (جاهز للعرض)":"Approved (ready to show)","معرض الأعمال والمقارنة":"Gallery and compare","معروض للصف":"On display","مفهوم خاطئ":"Misconception","مفهوم خاطئ مرصود (إن وُجد)":"Misconception noticed (if any)","مقارنة عملَين جنبًا إلى جنب":"Compare two side by side","من 4 مجموعات · لا يُعرض أي عمل للطلاب إلا بعد اعتماد المعلم.":"of 4 groups · work is shown to students only after teacher approval.",موافق:"OK","نسبة البعدي":"After","نسبة القبلي":"Before","نسبة بعدي":"After %","نسبة قبلي":"Before %","نسخ ملخص الدقيقة الواحدة لولي الأمر":"Copy the one-minute parent summary",نعم:"Yes","نفس العينة":"Same students","نقطة قوة + خطوة تحسين واضحة...":"One strength + one clear next step...","نقطة مئوية":"percentage points","نمو التعلّم":"Learning gain","وضوح العرض والتنظيم":"Clear, organised presentation","ولي الأمر":"Parent","يحتاجون دعمًا":"Need support"}
 const tr=s=>{if(!EN||s==null)return s
 let o=String(s).replace(/الناتج:/g,"Product:")
 if(TR[o.trim()])return o.replace(o.trim(),TR[o.trim()])
@@ -79,7 +112,8 @@ t.textContent=tr(m)
 t.style.display="block"
 clearTimeout(t._h)
 t._h=setTimeout(()=>{t.style.display="none"},2200)}
-function teams(){const col=["#035C58","#0F6E75","#1D5B8A","#6B54C6"],out=[]
+function teams(){if(!IE){const o=teamsAny()
+if(o)return o}const col=["#035C58","#0F6E75","#1D5B8A","#6B54C6"],out=[]
 for(let i=1;i<=4;i++){const re=new RegExp("^\\s*(الْمَجْموعَةُ|المجموعة|Expert group|Group)\\s*"+i+"(\\s*[:·]\\s*(.*))?\\s*$","i")
 let slide=null,head=""
 for(const s of S){const h=[...s.querySelectorAll("h1,h2,h3")].find(x=>re.test(x.textContent))
@@ -93,7 +127,64 @@ const pr=all.find(t=>/^(الْمُنْتَجُ|المنتج|Product)\s*:/i.test(
 if(pr)outp=clean(pr.replace(/^[^:]*:/,""))
 const big=[...slide.querySelectorAll(".body h3,.body .t-lg,.body p,h3,p")].map(x=>clean(x.textContent)).find(t=>t.length>18&&t.length<140&&!/^(\d|الْمُنْتَج|Product|المنتج)/.test(t))
 crit=head||big||""
-if(/Talk it through|تكلم مع|تحدث مع/.test(crit.replace(/[\u064B-\u0652]/g,"")))crit=""}out.push({name:(EN?"Group ":"المجموعة ")+i+(crit?" · "+crit:""),task:task||(EN?"Complete your group task from the slide.":"أنجزوا مهمة مجموعتكم من الشريحة."),out:outp||"—",color:col[i-1]})}return out}function parentText(){const g=S.find(s=>s.querySelector(".prs"))||S.find(s=>s.id==="objectives")
+if(/Talk it through|تكلم مع|تحدث مع/.test(crit.replace(/[\u064B-\u0652]/g,"")))crit=""}out.push({name:(EN?"Group ":"المجموعة ")+i+(crit?" · "+crit:""),task:task||(EN?"Complete your group task from the slide.":"أنجزوا مهمة مجموعتكم من الشريحة."),out:outp||"—",color:col[i-1]})}return out}function teamsAny(){const col=["#035C58","#0F6E75","#1D5B8A","#6B54C6"],G=EN?"Group ":"المجموعة "
+const X="aside,.ansp,.rv,.mdl,.ft,button,svg"
+const lines=r=>[...r.querySelectorAll("p,li,td,h3,span")].filter(e=>!e.closest(X)&&!e.querySelector("p,li,h3")&&!(e.tagName==="SPAN"&&e.parentElement.closest("p,li,h3,td"))).map(e=>clean(e.textContent)).filter(t=>t.length>1)
+const cut=t=>t.length>260?t.slice(0,t.lastIndexOf(" ",258))+"…":t
+const mk=(i,name,task,out)=>({name:G+(i+1)+(name?" · "+clean(name.replace(/[^\p{L}\p{M}\p{N}\s.,،:؛;«»()؟?!'’“”"&\/–—·-]/gu,"")):""),task:cut(clean(task))||(EN?"Complete your group task from the slide.":"أنجزوا مهمة مجموعتكم من الشريحة."),out:out||"—",color:col[i]})
+const GR=/(?:المجموعة|تحدي المجموعات|Expert group|Group|Task)\s*\(?([1-4])(?!\d)/gi,nums=t=>new Set([...bare(t).matchAll(GR)].map(m=>m[1]))
+const NO=/^(goal|objectives|models|feedback|home|exit)/
+const own=i=>{let best=null
+for(const s of S){if(NO.test(s.id)||s.querySelector(".prs"))continue
+const c=[...s.querySelectorAll("h1,h2,h3,p,span")].filter(e=>!e.closest(X)&&e.textContent.length<140)
+const n=new Set
+c.forEach(e=>nums(e.textContent).forEach(x=>n.add(x)))
+if(n.size!==1||!n.has(String(i+1)))continue
+const h=clean((s.querySelector("h1,h2")||{}).textContent),hb=bare(h),isG=nums(h).size>0
+let st=[...s.querySelectorAll(".gsteps p")].map(e=>{const k=e.cloneNode(true)
+const f=k.firstElementChild
+if(f&&/^\d$/.test(clean(f.textContent)))f.remove()
+return clean(k.textContent)})
+if(!st.length)st=[...s.querySelectorAll(".c.tx p")].filter(e=>!e.closest(X)).map(e=>clean(e.textContent))
+if(!st.length)st=[...s.querySelectorAll("p")].filter(e=>!e.closest(X)&&e.previousElementSibling&&/^\d$/.test(clean(e.previousElementSibling.textContent))).map(e=>clean(e.textContent))
+if(!st.length)st=lines(s).filter(t=>/^\d\s*[.)]\s/.test(t)).map(t=>t.replace(/^\d\s*[.)]\s*/,""))
+const L=lines(s)
+if(!st.length&&/^g\d/.test(s.id)){const t=L.slice(L.indexOf(h)+1).find(t=>t.length>9&&!/^\s*[★⭐⏱👥]/u.test(t)&&!/^(عمل جماعي|معيار)/.test(bare(t)))
+if(t)st=[t]}const pr=L.find(t=>/^\W*(المنتج|الناتج|Product)\s*:/i.test(bare(t)))
+let nm=isG?clean(h.replace(/^.*?\d\s*\)?\s*[:·]?\s*/,"")):h
+if(!nm){const t=L.find(t=>/^[^:]{3,40}:\s/.test(t)&&t!==pr&&!/^(Support|دعم)/.test(bare(t)))
+nm=t?t.split(":")[0]:""}st=st.filter(t=>t&&!/^(الدرجات|Marks)/i.test(bare(t)))
+const c1={nm,task:st.slice(0,3).join(" "),out:pr?clean(pr.replace(/^[^:]*:/,"")):"",w:(st.length?2:0)+(isG||/^g\d/.test(s.id)?1:0)}
+if(!best||c1.w>best.w)best=c1}return best&&best.w>=2?best:null}
+const card=i=>{for(const s of S){if(NO.test(s.id)||nums(s.textContent).size<3)continue
+const e=[...s.querySelectorAll("h3,h4,p,b,span")].filter(e=>!e.closest(X)&&e.textContent.length<90&&nums(e.textContent).has(String(i+1))&&nums(e.textContent).size===1).pop()
+if(!e)continue
+let r=e
+while(r.parentElement&&r.parentElement!==s&&nums(r.parentElement.textContent).size===1)r=r.parentElement
+const ht=clean(e.textContent),L=lines(r).filter(t=>t!==ht&&/\p{L}{2}/u.test(t)&&!/^(معيار|criterion|الدرجات|Marks)/i.test(bare(t)))
+let nm=clean(ht.replace(/^.*?[1-4]\s*[:·]?\s*/,"").replace(/^(المجموعة|الْمَجْموعَةُ|Group|Task)\s*\d\s*[:·]?\s*/i,""))
+if(!L.length&&nm)return{nm:"",task:nm,out:""}
+if(L.length)return{nm:nm||(L.length>1?L[0]:""),task:nm||L.length<2?L[0]:L[1],out:""}}return null}
+const A=[0,1,2,3].map(i=>{const o=own(i),c=o&&o.task&&o.nm?null:card(i)
+return o?{nm:o.nm||c&&(c.nm||c.task)||"",task:o.task||c&&c.task||"",out:o.out}:c})
+if(A.filter(Boolean).length>=3)return A.map((a,i)=>{const z=a||(i===3?A[2]:null)
+if(z&&!z.task&&z.nm){z.task=z.nm}return z?mk(i,z.nm.length>90||z.nm===z.task?"":z.nm,z.task,z.out):mk(i,"","","")})
+for(const s of S){const T0=bare((s.querySelector("h1,h2")||{}).textContent)
+if(!/المهمة المشتركة|كل مجموعة في مستواها|[أا]نشطة متمايزة/.test(T0))continue
+const L=lines(s),B=L.map(bare)
+const at=[/^برونزي$/,/^فضي$/,/^ذهبي$/,/^تحد/].map(r=>B.findIndex(t=>r.test(t)&&t.length<9))
+if(at.slice(0,3).every(k=>k>=0))return at.map((k,i)=>k<0?mk(i,"","",""):mk(i,L[k],L[k+1]||"",""))
+const mt=[/^مبتد[ئأ]/,/^متطور/,/^متمكن/,/^(تحد|مبدع|موهوب|متفوق|إثراء)/].map((r,q)=>B.findIndex((t,x)=>r.test(t)&&t.length<45&&(q<3||x>B.findIndex(y=>/^متمكن/.test(y)))))
+if(mt.slice(0,3).every(k=>k>=0))return mt.map((k,i)=>{const j=k<0?mt[2]:k
+return mk(i,L[j].split(/[:：]/)[0],L[j+1]||"","")})
+const lv=[/دعم [أا]كبر/,/دعم متوسط/,/استقلالية [أا]كثر/].map(r=>B.findIndex(t=>r.test(t)&&t.length<30))
+if(lv.every(k=>k>=0)){const g=clean((L.find(t=>/^🎯/u.test(t))||"").replace(/^🎯/u,""))
+return[0,1,2,2].map((j,i)=>mk(i,L[lv[j]].replace(/^[★\s]+/,""),(g?g+" ":"")+(L[lv[j]+1]||""),""))}}return null}function parentText(){const nnp=!EN&&/-(NN|GC|LA)-/.test(CODE)&&DB&&DB.objective_en,E2=EN||nnp
+if(!IE){const sc=DB?(DB.success_criteria||[]).slice().sort((a,b)=>a.sort_order-b.sort_order).map(x=>E2?x.statement_en:x.statement_ar).filter(Boolean):[]
+let it=sc.length?sc:[DB&&(E2?DB.objective_en:DB.objective_ar)||""].filter(Boolean)
+if(!it.length){const g=S.find(s=>/^(goal|objectives)$/.test(s.id))||S.find(s=>/هدف|معايير|وجهتنا|objective/i.test(bare((s.querySelector("h1,h2,h3")||{}).textContent)))
+if(g)it=[...g.querySelectorAll("p,li,span")].filter(x=>!x.closest("aside")&&!x.querySelector("p,li,span")).map(x=>clean(x.textContent)).filter(t=>t.length>12&&t.length<160&&(EN?/^(I can|To )/i:/^(أ|ن)/).test(t))}const tt=DB&&(E2?DB.title_en:DB.title_ar)||TITLE
+return(E2?[SUBJ[1]+" lesson summary — Hiraa",(SUB==="IG"?"IGCSE":"Year "+(gr||""))+" · "+tt,"","Today we worked on:"]:["ملخص درس "+SUBJ[0]+" — منصة حراء",GRADE+" · "+tt,"","عملنا اليوم على:"]).concat([...new Set(it)].slice(0,6).map(x=>"• "+x),E2?["","At home:","• Ask your child to explain one thing they learned today and how they will use it."]:["","في البيت:","• اسألوا ابنكم أو ابنتكم عن شيء تعلّمه اليوم وكيف سيستفيد منه."]).join("\n")}const g=S.find(s=>s.querySelector(".prs"))||S.find(s=>s.id==="objectives")
 let items=[]
 if(g){items=[...g.querySelectorAll(".pr")].map(r=>clean([r.querySelector(".vb"),r.querySelector("p")].map(x=>x?x.textContent:"").join(" ")))
 if(!items.length)items=[...g.querySelectorAll("p")].map(x=>clean(x.textContent)).filter(t=>/^(أَ|أس|أو|أب|أح|أذ)/.test(t))}return(EN?["Islamic Education lesson summary — Hiraa",GRADE+" · "+TITLE,"","Today we worked on:"]:["ملخص درس التربية الإسلامية — منصة حراء",GRADE+" · "+TITLE,"","عملنا اليوم على أن:"]).concat(items.map(x=>"• "+x),EN?["","At home:","• Ask your child to explain one thing they learned today and how they will apply it."]:["","في البيت:","• اسألوا ابنكم أو ابنتكم عن شيء تعلّمه اليوم وكيف سيطبّقه."]).join("\n")}const st=D.createElement("style")
@@ -189,8 +280,10 @@ setTimeout(()=>URL.revokeObjectURL(a.href),1e3)
 toast("تم تصدير تقرير التفتيش (CSV متوافق مع Excel)")}
 const GKEY="hiraa-groups-"+CODE
 const G_TEAMS=teams()
-const G_LENSES=[["الاستدلال","ما الدليل من القرآن أو الحديث على إجابتكم؟","#0FA4AF"],["القيم",tr("كيف نطبّق قيمة هذا الدرس يوميًا؟"),"#8C5D27"],["HPL","ماذا لاحظتم وكيف تحقّقتم من الحل؟","#6B54C6"],["الهوية الوطنية","كيف نعتزّ بهذه القيمة في مجتمع الإمارات؟","#3E9E5B"],["الربط بالحياة","متى نطبّق ما تعلّمناه اليوم في البيت والمدرسة؟","#3F8FCF"]]
-const G_RUBRIC=["فهم أفكار الدرس","الاستدلال بدليل مناسب","التعاون وتبادل الأدوار","وضوح العرض والتنظيم","الربط بالحياة والقيم"]
+if(!W.__studioTasks)W.__studioTasks=G_TEAMS.map(t=>/من الشريحة\.$|from the slide\.$/.test(t.task)?"":t.task.slice(0,300))
+W.__hbToolsApi={teams:G_TEAMS,parent:parentText}
+const G_LENSES=[["الاستدلال",SUB==="AR"?"ما الدليل من النص على إجابتكم؟":SUB==="SS"||SUB==="EH"?"ما الدليل من الكتاب أو الخريطة أو الصورة على إجابتكم؟":SUB==="SN"?"ما الدليل من الدرس على إجابتكم؟":"ما الدليل من القرآن أو الحديث على إجابتكم؟","#0FA4AF"],SUB==="AR"?["اللغة","هل راجعنا الإملاء والتراكيب وعلامات الترقيم؟","#8C5D27"]:["القيم",tr("كيف نطبّق قيمة هذا الدرس يوميًا؟"),"#8C5D27"],["HPL","ماذا لاحظتم وكيف تحقّقتم من الحل؟","#6B54C6"],["الهوية الوطنية",SUB==="IE"||SUB==="IG"||SUB==="SN"?"كيف نعتزّ بهذه القيمة في مجتمع الإمارات؟":"كيف يرتبط درسنا بهويتنا وثقافتنا في الإمارات؟","#3E9E5B"],["الربط بالحياة","متى نطبّق ما تعلّمناه اليوم في البيت والمدرسة؟","#3F8FCF"]]
+const G_RUBRIC=["فهم أفكار الدرس","الاستدلال بدليل مناسب","التعاون وتبادل الأدوار","وضوح العرض والتنظيم",SUB==="AR"?"سلامة اللغة والتعبير":"الربط بالحياة والقيم"]
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 const gConfirm=(msg,title,okTxt)=>new Promise(res=>{const bg=document.getElementById("hConfirmBg"),yes=document.getElementById("hConfirmYes"),no=document.getElementById("hConfirmNo")
 if(!bg||!yes||!no){res(false)
