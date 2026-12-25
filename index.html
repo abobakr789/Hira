@@ -26035,7 +26035,9 @@ sec.innerHTML=`<div class="wrap"><h2>مستواي في اللغة العربية
 const ph=m.querySelector(".page-head")
 if(ph)ph.after(sec)
 else m.prepend(sec)
-translateTree(sec)}function maintBar(){document.body.classList.toggle("maint-on",!!state.maint&&!isRealSuper()&&!isEditor())
+translateTree(sec)}function cardTest(p0,id){if(!id||!["test","darna-done"].includes(p0))return false
+try{const x=JSON.parse(localStorage.getItem("hiraa.px")||"null")||{}
+return!!(x.k&&x.aid===id)}catch(e){return false}}function maintBar(){document.body.classList.toggle("maint-on",!!state.maint&&!isRealSuper()&&!isEditor())
 {const fs=document.querySelector("[data-schools]")
 if(fs)fs.setAttribute("href",document.body.classList.contains("maint-on")?LANG==="en"?"/en/schools/":"/schools/":"#/schools")}let b=document.getElementById("maintBar")
 if(!(state.maint&&isRealSuper())){if(b)b.remove()
@@ -27359,7 +27361,7 @@ const{parts,params}=parseHash()
 const p0=parts[0]||""
 try{if(state.obOff)return p0==="read"&&parts[1]?pageObRead(decodeURIComponent(parts[1])):p0==="offline"?pageOfflineDecks():pageMyBooks()
 maintBar()
-if(p0==="maint"||state.maint&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact"].includes(p0))return pageMaint()
+if(p0==="maint"||state.maint&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact","pass","proctor"].includes(p0)&&!cardTest(p0,parts[1]))return pageMaint()
 if(isEditor()&&!["admin","lesson","read","fc-edit","year","login","mfa","security","reset","privacy","terms","contact"].includes(p0)){location.hash="#/admin"
 return}if(state.needMfa&&!["mfa","privacy","terms"].includes(p0)){location.hash="#/mfa"
 return}if(state.mfaRequired&&!["security","privacy","terms"].includes(p0)){location.hash="#/security"
