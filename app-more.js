@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="1ff9c215c4bb"
+window.__moreBuild="0571df89968d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -3983,7 +3983,7 @@ el.innerHTML=""
 el.appendChild(d)
 d.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=D[+b.dataset.i]
 wslOpen({lid:r.lesson_id,code:r.lessons.code,sid:r.student_id,name:staff?names[r.student_id]:state.profile.full_name_ar,title:en&&r.lessons.title_en||r.lessons.title_ar,staff,done:()=>wslHome(el,ids,names)})})}var tpLogo=()=>`<img class="brand-l" src="art/brand/hiraa-lockup-light.svg" alt="حراء" width="120" height="48"><img class="brand-d" src="art/brand/hiraa-lockup-dark.svg" alt="" width="120" height="48">`
-function termPaper(X){const{id,a,qs,answers,persist,finish,T,nn,stimHtml,reciteCard,clock,paintSave}=X,dir=nn?"ltr":"rtl",no={},P=[]
+function termPaper(X){const{id,a,qs,answers,persist,finish,T,nn,stimHtml,stimTitle,reciteCard,clock,paintSave}=X,dir=nn?"ltr":"rtl",no={},P=[]
 const small=a.year_group<=3
 qs.forEach(q=>{const last=P[P.length-1],k=q.qtype==="recite"?"r":q.stimulus_id||"s"
 if(last&&last.k===k&&(k!=="s"||last.q.length<5))last.q.push(q)
@@ -3993,10 +3993,16 @@ const ok=q=>q.qtype==="matching"?(q.options.left||[]).every((_,i)=>(answers[q.id
 const body=q=>{const v=answers[q.id]
 if(q.qtype==="recite")return`<div data-rc="${q.id}">${reciteCard(q).replace('id="xRecBox"',"data-rec")}</div>`
 if(q.qtype==="matching"){const L=q.options.left||[],R=q.rightSh||[],c=Array.isArray(v)?v:[]
-return`<table class="tpq-m"><tbody>${L.map((l,i)=>`<tr><td>${esc(l)}</td><td><select data-mi="${i}" aria-label="${esc(l)}"><option value="">${T("اختر…","Choose…")}</option>${R.map(r=>`<option ${c[i]===r?"selected":""}>${esc(r)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`}return`<div class="tpq-o" role="group" aria-label="${T("الخيارات","Options")}">${q.opts.map(o=>`<button type="button" data-o="${esc(o.id)}" aria-pressed="${v===o.id}"><i aria-hidden="true"></i><bdi>${esc(o.text)}</bdi></button>`).join("")}</div>`}
+return`<table class="tpq-m"><tbody>${L.map((l,i)=>`<tr><td>${esc(l)}</td><td><select data-mi="${i}" aria-label="${esc(l)}"><option value="">${T("اختر…","Choose…")}</option>${R.map(r=>`<option ${c[i]===r?"selected":""}>${esc(r)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`}if(q.qtype==="ordering"){const c=Array.isArray(v)&&v.length?v:answers[q.id]=shuffle(q.options&&q.options.items||[])
+return`<ol class="tpq-r">${c.map((x,i)=>`<li><span>${esc(x)}</span><button type="button" data-mv="${i}" data-d="-1" ${i?"":"disabled"} aria-label="${T("إلى أعلى","Move up")}">▲</button><button type="button" data-mv="${i}" data-d="1" ${i<c.length-1?"":"disabled"} aria-label="${T("إلى أسفل","Move down")}">▼</button></li>`).join("")}</ol>`}if(q.qtype==="fill_blank")return`<input class="tpq-w" data-w value="${esc(v||"")}" aria-label="${T("إجابتي","My answer")}" placeholder="${T("أكتب الكلمة المناسبة","Type the missing word")}">`
+if(q.qtype==="short")return`<textarea class="tpq-w ln" data-w rows="4" aria-label="${T("إجابتي","My answer")}" placeholder="${T("أكتب إجابتي بأسلوبي","Write my answer")}">${esc(v||"")}</textarea>`
+return`<div class="tpq-o" role="group" aria-label="${T("الخيارات","Options")}">${q.opts.map(o=>`<button type="button" data-o="${esc(o.id)}" aria-pressed="${v===o.id}"><i aria-hidden="true"></i><bdi>${esc(o.text)}</bdi></button>`).join("")}</div>`}
 const pName=(p,i)=>p.k==="r"?T("التلاوة","Recitation"):`${T("الصفحة","Page")} ${i+1}`
-const kind=a.kind==="post"?T("اختبار بعدي","Post-test"):T("اختبار تشخيصي","Diagnostic test"),sN=SUBJECTS[SUBJECT_BY_ID[a.subject_id]]||{},subj=nn?sN.en||sN.name||"":sN.name||""
-h(`<section class="tpx ${small?"kid":""}" dir="${dir}" data-no-tilawa>\n      <div class="tpx-bar"><div class="tpx-in"><div class="tpx-t"><strong>${esc(tTitle(a))}</strong><span><span id="tpN" aria-live="polite"></span> · <span id="xSave" class="x-save ok"></span></span></div>\n        <span id="xTime" class="x-time">${clock()}</span><button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم","Done, hand in")}</button></div>\n        <nav class="tpx-nav" aria-label="${T("صفحات الورقة","Pages")}">${P.map((p,i)=>`<button type="button" data-p="${i}">${pName(p,i)}</button>`).join("")}</nav></div>\n      <div class="tpx-sheet"><header class="tpx-h"><div><h1>${esc(kind)}${subj?": "+esc(subj):""}</h1><p>${nn&&a.year_group>0?"Grade "+a.year_group:GR(a.year_group)} · ${T(TERMS[a.term]||"","Term "+(a.term||1))} · ${all.length} ${T(arN(all.length,"أسئلة","سؤالًا"),"questions")}</p></div>${tpLogo()}</header>\n        <p class="tpx-nm"><span>${T("الاسم","Name")}: <b>${esc(nn&&state.profile.full_name_en||state.profile.full_name_ar||"")}</b></span><span>${T("التاريخ","Date")}: <b>${(new Date).toLocaleDateString(nn?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</b></span></p>\n        ${a.kind==="diagnostic"?`<p class="tpx-goal">${T("هذا الاختبار ليعرف معلمك ما تعرفه الآن. أجب بما تراه صوابًا.","This shows your teacher what you already know. Choose what you think is right.")}</p>`:""}\n        ${P.map((p,i)=>`<section class="tpx-p" id="tpP${i}">${p.k!=="s"&&p.k!=="r"?`<p class="tpx-rd">${T("أقرأ ثم أجيب","Read, then answer")}</p>${stimHtml(p.q[0])}`:""}\n          ${p.q.map(q=>`<article class="tpq" data-q="${q.id}"><div class="tpq-h"><b class="tpq-n">${no[q.id]}</b><h2>${emphNeg(esc(nn&&q.stem_en?q.stem_en:q.stem_ar))}</h2>${q.audio_url?`<button type="button" class="speak-btn small has-audio" data-sp aria-label="${T("استمع للسؤال","Read aloud")}">${spk}</button>`:""}</div>${body(q)}</article>`).join("")}</section>`).join("")}\n        <footer class="tpx-f"><div id="tpMiss" aria-live="polite"></div><button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم الورقة لمعلمي","Done, send it to my teacher")}</button></footer></div></section>`)
+const term=["diagnostic","post"].includes(a.kind),kind=a.kind==="post"?T("اختبار بعدي","Post-test"):term?T("اختبار تشخيصي","Diagnostic test"):a.kind==="unit_test"?T("اختبار الوحدة","Unit test"):T("اختبار","Test"),sN=SUBJECTS[SUBJECT_BY_ID[a.subject_id]]||{},subj=nn?sN.en||sN.name||"":sN.name||""
+const head=term?`${kind}${subj?": "+subj:""}`:nn&&a.title_en||tTitle(a)
+const sub=`${subj&&!term?esc(subj)+" · ":""}${nn&&a.year_group>0?"Grade "+a.year_group:GR(a.year_group)}${a.term&&a.kind!=="teacher_test"?" · "+T(TERMS[a.term]||"","Term "+a.term):""} · ${all.length} ${T(arN(all.length,"أسئلة","سؤالًا"),all.length===1?"question":"questions")}`
+h(`<section class="tpx ${small?"kid":""}" dir="${dir}" data-no-tilawa>\n      <div class="tpx-bar"><div class="tpx-in"><div class="tpx-t"><strong><bdi>${esc(nn&&a.title_en||tTitle(a))}</bdi></strong><span><span id="tpN" aria-live="polite"></span> · <span id="xSave" class="x-save ok"></span></span></div>\n        <span id="xTime" class="x-time">${clock()}</span><button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم","Done, hand in")}</button></div>\n        <nav class="tpx-nav" aria-label="${T("صفحات الورقة","Pages")}">${P.map((p,i)=>`<button type="button" data-p="${i}">${pName(p,i)}</button>`).join("")}</nav></div>\n      ${P.map((p,i)=>{const tl=p.k!=="s"&&p.k!=="r"&&stimTitle?String(stimTitle(p.q[0])||"").replace(/^[\s–—-]+$/,""):""
+return`<section class="tpx-sheet tpx-p" id="tpP${i}" data-c="${i%4}">\n        <header class="tpx-h"><div>${i?`<b>${esc(head)}</b>`:`<h1>${esc(head)}</h1>`}${i?"":`<p>${sub}</p>`}</div><span class="tpx-pg">${P.length>1?`${pName(p,i)}${p.k==="r"?"":T(` من ${P.length}`,` of ${P.length}`)}`:T("ورقة واحدة","One page")}</span>${tpLogo()}</header>\n        ${i?"":`<p class="tpx-nm"><span>${T("الاسم","Name")}: <b>${esc(nn&&state.profile.full_name_en||state.profile.full_name_ar||"")}</b></span><span>${T("التاريخ","Date")}: <b>${(new Date).toLocaleDateString(nn?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</b></span></p>\n        ${a.kind==="diagnostic"?`<p class="tpx-goal">${T("هذا الاختبار ليعرف معلمك ما تعرفه الآن. أجب بما تراه صوابًا.","This shows your teacher what you already know. Choose what you think is right.")}</p>`:""}`}\n        ${tl?`<h2 class="tpx-ti"><bdi>${esc(tl)}</bdi></h2>`:""}${p.k!=="s"&&p.k!=="r"?stimHtml(p.q[0]):""}\n        ${p.q.map(q=>`<article class="tpq" data-q="${q.id}"><div class="tpq-h"><b class="tpq-n">${no[q.id]}</b><h2>${emphNeg(esc(nn&&q.stem_en?q.stem_en:q.stem_ar))}</h2>${q.audio_url?`<button type="button" class="speak-btn small has-audio" data-sp aria-label="${T("استمع للسؤال","Read aloud")}">${spk}</button>`:""}</div>${body(q)}</article>`).join("")}\n        ${i===P.length-1?`<footer class="tpx-f"><div id="tpMiss" aria-live="polite"></div><button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم الورقة لمعلمي","Done, send it to my teacher")}</button></footer>`:""}</section>`}).join("")}</section>`)
 const root=main.querySelector(".tpx"),$=s=>root.querySelector(s),byId=Object.fromEntries(qs.map(q=>[q.id,q]))
 {const hd=document.querySelector(".site-header")
 root.style.setProperty("--tpx-top",(hd?hd.offsetHeight:0)+"px")
@@ -4022,8 +4028,16 @@ el.outerHTML=body(q)
 recs()
 count()
 return null})})
+root.querySelectorAll(".bench-stim>summary").forEach(el=>{const k=el.querySelector(".bs-kind"),kt=k?k.textContent.trim():""
+el.innerHTML=`<span class="tpx-rd">${T("أقرأ النص","Read the text")}</span>${kt&&!(/^(Table|جدول)$/.test(kt)&&!el.parentNode.querySelector("table"))?` <span class="bs-kind">${esc(kt)}</span>`:""}`})
+qs.forEach(q=>{if(q.qtype==="ordering"&&Array.isArray(answers[q.id]))persist(q.id)})
 recs()
 wireSay(root,null)
+root.addEventListener("input",e=>{const w=e.target.closest("[data-w]")
+if(!w)return
+const q=byId[w.closest(".tpq").dataset.q]
+answers[q.id]=w.value
+changed(q)})
 root.addEventListener("change",e=>{const s=e.target.closest("[data-mi]")
 if(!s)return
 const q=byId[s.closest(".tpq").dataset.q],c=Array.isArray(answers[q.id])?answers[q.id].slice():new Array((q.options.left||[]).length).fill("")
@@ -4036,6 +4050,12 @@ if(b.dataset.o!=null){const q=byId[b.closest(".tpq").dataset.q]
 answers[q.id]=b.dataset.o
 b.parentNode.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed",x===b))
 changed(q)
+return}if(b.dataset.mv!=null){const q=byId[b.closest(".tpq").dataset.q],c=answers[q.id].slice(),k=+b.dataset.mv,d=+b.dataset.d;[c[k],c[k+d]]=[c[k+d],c[k]]
+answers[q.id]=c
+b.closest("ol").outerHTML=body(q)
+changed(q)
+const f=root.querySelector(`[data-q="${q.id}"] [data-mv="${k+d}"][data-d="${d}"]`)
+if(f&&!f.disabled)f.focus()
 return}if(b.dataset.p!=null)return go(document.getElementById("tpP"+b.dataset.p))
 if(b.dataset.go)return go(root.querySelector(`[data-q="${b.dataset.go}"]`))
 if("sp"in b.dataset){const q=byId[b.closest(".tpq").dataset.q]
@@ -13792,7 +13812,11 @@ const img=f.contentDocument.querySelector("img"),wait=(p,ms)=>Promise.race([p,ne
 if(!img.complete)await wait(new Promise(k=>{img.onload=img.onerror=k}),4e3)
 await new Promise(k=>setTimeout(k,500))
 try{await wait(f.contentDocument.fonts.ready,3e3)}catch(e){}f.contentWindow.print()
-setTimeout(()=>f.remove(),6e4)}var stimCard=(s,rec)=>{const paras=Array.isArray(s.paras)?s.paras:[]
+setTimeout(()=>f.remove(),6e4)}var stimCard=(s,rec)=>{const numAy=p=>String(p).replace(/(﴿[^﴾]*﴾)(\s*\[[^\]\d]*(\d+)\s*[–-]\s*(\d+)\])/g,(m,ay,ref,f,l)=>{const n=(ay.match(/\u06dd(?![\u0660-\u0669])/g)||[]).length
+if(!n||n!==l-f&&n!==l-f+1)return m
+let k=+f
+return ay.replace(/\u06dd(?![\u0660-\u0669])/g,()=>"۝"+String(k++).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]))+ref})
+const paras=Array.isArray(s.paras)?s.paras.map(numAy):[]
 const t=s.tbl
 const sd=/[\u0600-\u06FF]/.test(s.title_ar||paras.join(""))?"rtl":"ltr"
 const tv=/^TV-/.test(s.id||""),chat=tv&&t&&t.rows&&t.head&&/^(المتحدث|Speaker)$/.test(t.head[0])
@@ -17622,7 +17646,7 @@ let saveTimer=null
 const paintSave=()=>{const el=document.getElementById("xSave")
 if(!el)return
 el.className="x-save "+xam.state
-el.textContent=xam.state==="off"?T("⚠ لا اتصال: إجاباتك محفوظة على الجهاز وستُرسل عند عودته","⚠ Offline: answers kept on this device, sent when back"):xam.state==="busy"?T("يحفظ…","Saving…"):T("✓ محفوظ","✓ Saved")}
+el.textContent=xam.state==="off"?T("⚠ لا اتصال: إجاباتك محفوظة على الجهاز وستُرسل عند عودته","⚠ Offline: answers kept on this device, sent when back"):xam.state==="busy"?T("يحفظ…","Saving…"):xam.on?T("✓ محفوظ","✓ Saved"):T("✓ محفوظ على جهازك","✓ Saved on this device")}
 const flush=async()=>{if(!xam.on||xam.done||!xam.pending.size)return
 const keys=[...xam.pending].filter(k=>!k.startsWith("__")),part={}
 xam.pending.forEach(k=>{if(k.startsWith("__"))xam.pending.delete(k)})
@@ -17732,7 +17756,7 @@ fn.disabled=true
 await flush()
 if(!await finishNow(false))fn.disabled=false}}
 if(!qs.length){h('<div class="wrap loading">لا توجد أسئلة في هذا الاختبار بعد.</div>')
-return}if(["diagnostic","post"].includes(a.kind)){termPaper({id,a,qs,answers,persist,T,nn,stimHtml,reciteCard,paintSave,clock:()=>xam.deadline?"⏱ "+mmss(left()):"",finish:async()=>{await flush()
+return}if(["diagnostic","post","unit_test","teacher_test"].includes(a.kind)){termPaper({id,a,qs,answers,persist,T,nn,stimHtml,stimTitle:q=>STIM[q.stimulus_id]&&!STIM[q.stimulus_id].is_audio?STIM[q.stimulus_id].title_ar:"",reciteCard,paintSave,clock:()=>xam.deadline?"⏱ "+mmss(left()):"",finish:async()=>{await flush()
 return finishNow(false)}})
 return}draw()}async function pageResult(id,params){const h=navH()
 setNav("")
