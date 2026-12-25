@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="70370f841e2e"
+window.__moreBuild="dd4d264dc96a"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -17819,7 +17819,12 @@ const en=LANG==="en"||a.track==="non_native"&&a.subject_id!==2,T=(x,y)=>en?y:x,n
 const L=a.source_id?[...new Map((aq||[]).filter(x=>x.lessons).map(x=>[x.lessons.code,x.lessons])).values()]:[]
 await new Promise(go=>{h(`<section class="section"><div class="wrap form-card ttg" ${en?'dir="ltr"':""}><h1>${esc(tTitle(a))}</h1>\n        ${L.length?`<p>${T("راجع الدرس أولًا، ثم أجب عن أسئلة جديدة على الفكرة نفسها.","Review the lesson first, then answer new questions on the same idea.")}</p>\n          <div class="ttg-l">${L.map(l=>`<a class="btn btn-ghost" href="#/lesson/${esc(l.code)}">${esc(en&&l.title_en?l.title_en:l.title_ar)}</a>`).join("")}</div>`:""}\n        <p class="ttg-n">${n===1?T("<b>سؤال واحد</b>","<b>1</b> question"):n===2?T("<b>سؤالان</b>","<b>2</b> questions"):`<b>${n}</b> ${T(arN(n,"أسئلة","سؤالًا"),"questions")}`}${m?` · <b>${m}</b> ${T(arN(m,"دقائق","دقيقة"),"minutes")}`:""}</p>\n        ${m?`<p class="muted">${T("يبدأ الوقت عندما تضغط «ابدأ الاختبار»، ولا يتوقف إن خرجت من الصفحة. تُحفظ إجاباتك أولًا بأول، وتُرسل وحدها عند انتهاء الوقت.","The clock starts when you press «Start the test» and keeps running if you leave the page. Your answers are saved as you go and sent when time is up.")}</p>`:""}\n        <div class="row-actions"><button class="btn btn-dawn" id="ttgGo">${a.source_id?T("راجعت الدرس، أبدأ الأسئلة","I have reviewed it, start"):T("ابدأ الاختبار","Start the test")}</button></div></div></section>`)
 document.getElementById("ttgGo").onclick=()=>{loading()
-go()}})}async function pageTest(id){const h=navH()
+go()}})}var intlEnTest=a=>{if(!a||state.intlEn||LANG==="en"||!(a.track==="gcse"||a.subject_id===4||a.track==="launch"&&/^(diagnostic|post)$/.test(a.kind)))return
+state.intlEn=true
+LANG="en"
+main.dir="ltr"
+main.lang="en"}
+async function pageTest(id){const h=navH()
 setNav("")
 pxLive=pxOn(id)
 if(pxLive)return pxTest(id)
@@ -17842,6 +17847,7 @@ return}if(/window closed/.test(error.message)){h(`<div class="wrap loading">${LA
 return}if(/pass required/.test(error.message)){h(`<div class="wrap"><div class="form-card empty"><strong>🎫 ${CT("ادخل ببطاقة الدخول","Sign in with your entry card")}</strong>${CT("هذا الاختبار الخارجي لا يُفتح إلا ببطاقة الدخول التي تسلّمها لك المدرسة يوم الاختبار. امسح رمز QR أو اكتب الرمزين المطبوعين عليها.","This external test opens only with the entry card your school gives you on test day. Scan its QR code or type the two codes printed on it.")}<p><a class="btn btn-primary btn-small" href="#/pass">${CT("الدخول بالبطاقة","Use my card")}</a></p></div></div>`)
 return}h(`<div class="wrap loading">${state.viewAs?CT("أنت في وضع المعاينة كطالب، ولا يمكن أداء الاختبارات في هذا الوضع. سجّل الدخول بحساب طالب لتجربته.","You are previewing as a student; tests cannot be taken in preview. Sign in with a student account to try it."):CT("لا يمكن بدء الاختبار الآن.","The test cannot start now.")}</div>`)
 return}const[{data:a},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, year_group, track, kind, subject_id, term").eq("id",id).single(),sb.from("assessment_questions").select("sort_order, points, questions(id, stem_ar, stem_en, options, audio_url, qtype, stimulus_id, bench_domain)").eq("assessment_id",id).order("sort_order")])
+intlEnTest(a)
 if(a&&[8,9,10].includes(a.subject_id)&&+a.year_group===0)return kgSelf(id,att)
 if(a&&[7,8,9,10].includes(a.subject_id))return darnaTake(id,att,a,aq)
 const stimIds=[...new Set((aq||[]).map(x=>x.questions&&x.questions.stimulus_id).filter(Boolean))]
@@ -18052,6 +18058,7 @@ const me=viewing||state.session.user.id
 {const{data:a7}=await sb.from("assessments").select("subject_id").eq("id",id).maybeSingle()
 if(a7&&[7,8,9,10].includes(a7.subject_id)&&!isStaff()){location.hash="#/darna-done/"+id
 return}}const[{data:a},{data:atts},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, kind, term, year_group, subject_id, track").eq("id",id).single(),sb.from("attempts").select("id, score, max_score, submitted_at, pending_marks").eq("assessment_id",id).eq("student_id",me).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1),sb.from("assessment_questions").select("questions(id, outcome_id, bench_domain, learning_outcomes(id, code, statement_ar, statement_en, sort_order, assess_mode))").eq("assessment_id",id)])
+intlEnTest(a)
 const att=(atts||[])[0]
 if(!att){if(viewing){h('<div class="wrap loading">لم يؤدِّ الطالب هذا الاختبار بعد.</div>')
 return}if((await heldTests()).some(x=>x.assessment_id===id)){const e=LANG==="en"||a&&a.track==="non_native"&&(a.subject_id!==2||+a.year_group<=0)
