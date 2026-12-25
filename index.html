@@ -16588,9 +16588,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=3900a1e4b047";
+    var s=document.createElement("script");s.src="app-more.js?v=16a88c45e4fa";
     s.onload=function(){
-      if(window.__moreBuild==="3900a1e4b047")return ok();
+      if(window.__moreBuild==="16a88c45e4fa")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17596,14 +17596,14 @@ const WS_COLS="sheet, lesson_id, unit_id, student_id, status, round, score, subm
 ;;
 ;
 const fbTitle=s=>String(s||"").replace(/^\s*(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)[\u064B-\u0652]*ا?[\u064B-\u0652]*\s*[:：]\s*/,"").replace(/^\s*([^:]{4,40}):\s*/,(m,a)=>/^الرؤية \S+(?: عشرة)?$/.test(fbNorm(a).trim())?"":m)
-const FB_SUBJ=[1,2,3,5],fbDom=(d,x)=>(+d===5?DOMS_SN:+d===3?DOMS_ST:+d===2?DOMS_AR:DOMS)[x],fbProf=d=>FB_SUBJ.includes(+d.subject)&&!!d.goal&&!!d.base&&!(+d.subject===3&&d.dom&&!d.dom.length)&&!(+d.subject===2&&d.track&&d.track!=="native"),FB_FEW=4
+const FB_SUBJ=[1,2,3,5],fbDom=(d,x)=>(+d===5?DOMS_SN:+d===3?DOMS_ST:+d===2?DOMS_AR:DOMS)[x],fbProf=d=>FB_SUBJ.includes(+d.subject)&&!!d.goal&&!!d.base&&!(+d.subject===3&&d.dom&&!d.dom.length)&&!(+d.subject===2&&d.track&&!["native","non_native"].includes(d.track)),FB_FEW=4
 const fbLv=s=>s.ok/s.n>=.8?0:s.ok/s.n>=.5?1:2
 ;
 const fbNorm=t=>t.replace(/[\u064B-\u0652]/g,"")
 const SN_CAN={"يحرص على التمسك بسنع الشيخ زايد – رحمه الله.":"أوضّح كيف أتمسك بسنع الشيخ زايد رحمه الله","يحترم المعلمين والعاملين في المدرسة.":"أوضّح كيف أحترم المعلمين والعاملين في المدرسة","يحافظ على الممتلكات والمرافق العامة.":"أوضّح كيف أحافظ على الممتلكات والمرافق العامة","يذكر المعلم ويطبق آداب الطالب معه.":"أبيّن آداب الطالب مع معلمه","يذكر الالتزام بالزي الوطني ويتعرف عادات السنع المتعلقة به.":"أتعرّف عادات السنع المتعلقة بالزي الوطني","يوضّح السنع الإماراتي في السفر ويقدّم صورة إيجابية عن الوطن.":"أوضّح السنع الإماراتي في السفر","يحلل موضوعات الشعر النبطي في إبراز قيم السنع دون استظهار أبياته نصًّا.":"أحلّل موضوعات الشعر النبطي في إبراز قيم السنع"}
 ;const SS_V=new Set("أتتبع أتخلص أتعامل أتعرف أتعلم أتوقع أتخذ أجمع أحترم أختار أدخر أذكر أربط أستخرج أستخلص أستشرف أستعرض أستكشف أستنتج أستدل أشرح أصف أصنع أعرض أعرف أفتخر أفخر أفرز أفهم أقترح أقرأ أكتسب أكتشف ألتزم أعتز أعد أبين أبرز أتقن أثمن أجيب أحافظ أحدد أحلل أرتب أردد أسجل أشارك أصمم أصنف أطبق أعامل أعدد أفسر أقارن أقدر أقدم أقسم أقوم أقيم أكون ألخص أميز أناقش أوازن أوزع أوضح أستخدم أبدي أحمي أؤدي أسمي أبني أقتدي أشتري أدعم".split(" "))
 ;
-;;const fbFew=s=>!!s.sk&&s.n<FB_FEW,fbNext=S=>S.filter(s=>fbLv(s)>0&&!fbFew(s))[0],fbRev=(s,en)=>fbTitle(s.rt||(en?s.en||s.ar:s.ar))
+;;const fbFew=s=>!!s.sk&&s.n<FB_FEW,fbNext=S=>S.filter(s=>fbLv(s)>0&&!fbFew(s))[0],fbRev=(s,en)=>fbTitle(en&&s.re||s.rt||(en?s.en||s.ar:s.ar))
 ;;;;;;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
 return v==null?d:v}catch(e){return d}}function obW(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function obUid(){if(state.session&&state.session.user)return state.session.user.id
