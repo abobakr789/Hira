@@ -6,31 +6,28 @@ const load=who=>cache[who]||(cache[who]=Promise.all([fetch(`art/kgp/puppet/${who
 return r.json()}),new Promise((ok,no)=>{const i=new Image
 i.onload=()=>ok(i)
 i.onerror=no
-i.src=`art/kgp/puppet/${who}.webp?v=1`})]).catch(e=>{delete cache[who]
+i.src=`art/kgp/puppet/${who}.webp?v=2`})]).catch(e=>{delete cache[who]
 throw e}))
-const SP={a1:[130,.72],a2:[150,.62],b1:[110,.75],b2:[130,.64],ar:[170,.5],br:[170,.5],tilt:[70,.62],nod:[120,.6],turn:[70,.85],lean:[50,.7],sq:[260,.42],x:[40,.9],gx:[1100,1],gy:[1100,1],happy:[190,.95],lid:[200,1],brL:[150,.7],brR:[150,.7],brT:[150,.8],open:[420,.85],smile:[140,.9],round:[200,.9],blush:[40,1],sho:[160,.7]}
+const SP={a1:[130,.72],a2:[150,.62],b1:[110,.75],b2:[130,.64],ar:[170,.5],br:[170,.5],tilt:[46,1],nod:[70,1],turn:[50,1],lean:[40,1],sq:[260,.42],x:[40,.9],gx:[420,1],gy:[420,1],happy:[190,.95],lid:[200,1],brL:[150,.7],brR:[150,.7],brT:[150,.8],open:[420,.85],smile:[140,.9],round:[200,.9],blush:[40,1],sho:[160,.7]}
 const REST={a1:17,a2:7,b1:15,b2:6,ar:0,br:0,tilt:0,nod:0,turn:0,lean:0,sq:0,x:0,gx:0,gy:.05,happy:0,lid:0,brL:0,brR:0,brT:0,open:0,smile:.75,round:0,blush:0,sho:0,ah:"rest",bh:"rest"}
 const STAND=[{},{},{b1:50,b2:-48,bh:"fist",br:30,lean:2},{a1:14,a2:-58,b1:14,b2:-58,ar:-12,br:-12},{lean:-2.5,tilt:3}]
 const env=(t,a,b,f=.18)=>smooth((t-a)/f)*(1-smooth((t-b)/f))
 const hop=(t,a,d,h)=>{const u=(t-a)/d
 return u>0&&u<1?4*h*u*(1-u):0}
-const CLIP={jump(t,P,O){P.happy=t>.08?1:0
+const joy=(t,P,O,H)=>{const L=H[H.length-1],end=L[0]+L[1]+.55,up=t>H[0][0]-.06&&t<end
+O.calm=1
+O.y=0
 P.smile=1
-P.open=t<1.5?.85:.3
-P.blush=1
-P.brL=P.brR=5
-if(t<.2){P.sq=-.13
-P.a1=P.b1=38
-P.a2=P.b2=22
-P.nod=7}else if(t<1.45){P.a1=146+10*Math.sin(t*17)
-P.b1=142-10*Math.sin(t*17)
-P.a2=168
-P.b2=166
-P.ah=P.bh="fist"
-P.nod=-5
-P.tilt=4*Math.sin(t*8)}if(t>.7&&t<.8||t>1.18&&t<1.27)P.sq=-.12
-O.y=hop(t,.2,.5,92)+hop(t,.78,.4,46)
-return t<1.9},clap(t,P,O){const e=env(t,.12,1.75),c=Math.sin(t*24)
+P.happy=t>.12&&t<end+.15?1:0
+P.open=up?.8:.15
+P.blush=.9
+P.ah=P.bh=up||t<H[0][0]?"fist":"rest"
+if(up){P.a1=P.b1=148
+P.a2=P.b2=170
+P.nod=-4}else if(t<H[0][0]){P.a1=P.b1=26
+P.a2=P.b2=120}for(const[a,d,h]of H){O.y+=hop(t,a,d,h)
+if(t>a-.2&&t<a-.02||t>a+d-.05&&t<a+d+.13)P.sq=-.15}return t<end+.7}
+const CLIP={jump(t,P,O){return joy(t,P,O,[[.26,.56,92]])},clap(t,P,O){const e=env(t,.12,1.75),c=Math.sin(t*24)
 P.happy=t<1.8?1:0
 P.smile=1
 P.open=.55
@@ -39,8 +36,8 @@ if(t<1.85){P.a1=P.b1=30
 P.a2=P.b2=-92
 P.ah=P.bh="open"
 P.ar=P.br=-58
-P.tilt=5*Math.sin(t*6)}O.a2=O.b2=e*(9+13*c)
-O.y=e*Math.abs(Math.sin(t*9))*13
+P.tilt=3}O.a2=O.b2=e*(9+13*c)
+O.y=e*Math.sin(t*7)**2*9
 return t<2.1},thumb(t,P,O){P.smile=1
 P.blush=.7
 if(t<1.7){P.a1=42
@@ -71,32 +68,7 @@ P.bh="fist"
 P.sq=dn?-.075:.03
 P.nod=dn?9:-5
 P.lean=dn?-3:3}O.y=hop(t,.1,.24,18)+hop(t,.54,.24,24)
-return t<1.7},dance(t,P,O){const b=Math.sin(t*7.2)
-P.happy=1
-P.smile=1
-P.open=.5+.2*b
-P.blush=1
-P.a1=86+40*b
-P.a2=142+26*b
-P.b1=86-40*b
-P.b2=142-26*b
-P.ah=P.bh="open"
-P.lean=7*b
-P.tilt=-8*b
-O.y=Math.abs(Math.cos(t*7.2))*17
-P.x=9*b
-return t<2.6},big(t,P,O){if(t>1.05){const r=CLIP.dance(t-1.05,P,O)
-return r&&t<3.1}P.happy=1
-P.smile=P.open=P.blush=1
-if(t<.24){P.sq=-.17
-P.a1=P.b1=42
-P.a2=P.b2=25
-P.nod=8}else{P.a1=P.b1=150
-P.a2=P.b2=172
-P.ah=P.bh="fist"}O.y=hop(t,.24,.66,104)
-O.spin=smooth((t-.32)/.46)
-if(t>.9)P.sq=-.13
-return true},think(t,P,O){if(t<1.25){P.a1=26
+return t<1.7},dance(t,P,O){return joy(t,P,O,[[.26,.54,78],[1.06,.54,78]])},big(t,P,O){return joy(t,P,O,[[.28,.62,112],[1.2,.56,84]])},think(t,P,O){if(t<1.25){P.a1=26
 P.a2=-140
 P.ah="fist"
 P.ar=-20
@@ -158,9 +130,9 @@ P.open=.6
 P.blush=1
 P.a1=P.b1=22
 P.a2=P.b2=-64
-P.tilt=8
-P.sho=.6
-O.y=env(t,0,1.1,.1)*Math.abs(Math.sin(t*15))*7
+P.tilt=4
+P.sho=.5
+O.y=env(t,0,1.1,.1)*Math.sin(t*7)**2*6
 return t<1.4},look(t,P){P.turn=.8
 P.gx=.8
 if(t>.9){P.turn=-.8
@@ -189,10 +161,10 @@ cv.className="kgp-pup"
 cv.setAttribute("aria-hidden","true")
 host.append(cv)
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,other={L:"R",R:"L"}
-let A,im,on=true,raf=0,last=0,acc=0,T=rnd(0,9),clip=null,t0=0,prev="",stand={},nextStand=0,nextFid=rnd(5,9),blink=-1,nextBlink=rnd(.6,2),dart=[0,.05],nextDart=0,tgt=null,tgtTill=0,gest=null,gestT=0,level=0,drape=0,drapeV=0,hem=0,hemV=0,quietT=0
+let A,im,on=true,raf=0,last=0,T=rnd(0,9),clip=null,t0=0,prev="",stand={},nextStand=0,nextFid=rnd(5,9),blink=-1,nextBlink=rnd(.6,2),dart=[0,.05],nextDart=0,tgt=null,tgtTill=0,gest=null,gestT=0,level=0,drape=0,drapeV=0,hem=0,hemV=0,quietT=0
 const S={},V={},hand={a:"rest",b:"rest"},flip={a:1,b:1}
 for(const k in SP){S[k]=REST[k]
-V[k]=0}let O={},zz=1,slow=false,heavy=0,skip=false
+V[k]=0}let O={},zz=1,slow=false,heavy=0,skip=false,soft=0
 const start=n=>{clip=n
 t0=T
 prev=n}
@@ -216,40 +188,43 @@ cancelAnimationFrame(raf)
 cv.remove()}}
 function think(dt){T+=dt
 const P={...REST,...stand}
-O={y:0,a2:0,b2:0,ar:0,br:0,wink:0,spin:0}
+O={y:0,a2:0,b2:0,ar:0,br:0,wink:0}
 const v=o.voice?clamp(o.voice()):0
-level+=(v-level)*(v>level?.55:.3)
+level+=(v-level)*(1-Math.exp(-dt*(v>level?34:20)))
+soft+=(level-soft)*(1-Math.exp(-dt*3.2))
 if(v>.04)quietT=T
 const talking=T-quietT<.28
 if(clip){if(!CLIP[clip](T-t0,P,O)){clip=null
 nextFid=T+rnd(5,9)
 gestT=0}}else if(talking){if(T>gestT){gest=pick([{a1:30,a2:106,ah:"palm"},{a1:24,a2:142,ah:"point",ar:4},{a1:26,a2:84,ah:"palm",b1:26,b2:84,bh:"palm"},{}])
 gestT=T+rnd(1.3,2.4)}Object.assign(P,gest)
-if(gest.a2)O.a2=13*level
-if(gest.b2)O.b2=11*level
-P.nod=level*4.5
-P.brL=P.brR=2+level*4
-P.tilt=4*Math.sin(T*1.3)
+if(gest.a2)O.a2=13*soft
+if(gest.b2)O.b2=11*soft
+P.nod=soft*4
+P.brL=P.brR=2+soft*3
+P.tilt=2.2*Math.sin(T*.9)
 nextFid=T+rnd(5,9)}else{if(T>nextStand){stand=pick(STAND)
 nextStand=T+rnd(4,8)}if(T>nextFid){start(pick(SETS.fidget))}}if(talking){P.open=Math.max(clip?P.open*.4:0,.06+level*.82)
-P.round=.35+.35*Math.sin(T*5.3)
+P.round=.35+.25*Math.sin(T*3.1)
 if(!clip)P.smile=.7}if(tgt&&T<tgtTill){const r=cv.getBoundingClientRect(),hx=r.left+r.width/2,hy=r.top+r.height*.34,d=Math.max(90,Math.hypot(tgt[0]-hx,tgt[1]-hy)),f=o.flip?-1:1
 const gx=clamp((tgt[0]-hx)/d*1.15,-1,1)*f,gy=clamp((tgt[1]-hy)/d*1.1,-1,1)
 P.gx=gx
 P.gy=gy
 P.turn=gx*.9
 P.nod+=gy*5
-P.tilt+=gx*2.5}else if(!clip){if(T>nextDart){dart=Math.random()<.55?[0,.05]:[rnd(-.7,.7),rnd(-.4,.35)]
-nextDart=T+rnd(.7,2.6)}P.gx=dart[0]
-P.gy=dart[1]
-P.turn+=dart[0]*.45}if(T>nextBlink){blink=T
-nextBlink=T+(Math.random()<.18?.32:rnd(1.8,4.8))}P.lean+=1.3*Math.sin(T*.83)+.7*Math.sin(T*.37+1)
-P.tilt+=1.6*Math.sin(T*.61+2)
-P.a1+=1.5*Math.sin(T*1.7)
-P.b1+=1.5*Math.sin(T*1.7+.6)
-if(C.up)for(const k of["a","b"])if(P[k+"1"]>100){P[k+"1"]-=C.up
+P.tilt+=gx*2.5}else if(!clip){if(T>nextDart){dart=Math.random()<.6?[0,.05]:[rnd(-.55,.55),rnd(-.25,.25)]
+nextDart=T+rnd(2.2,5)}P.gx=dart[0]
+P.gy=dart[1]}if(T>nextBlink){blink=T
+nextBlink=T+(Math.random()<.18?.32:rnd(1.8,4.8))}if(!O.calm){P.lean+=.8*Math.sin(T*.6)
+P.tilt+=.8*Math.sin(T*.45+2)
+P.a1+=1.2*Math.sin(T*1.7)
+P.b1+=1.2*Math.sin(T*1.7+.6)}for(const k of["a","b"]){const u=k+"1",f=k+"2"
+if(P[u]>110&&S[u]<75){P[f]=Math.max(P[f],150)
+if(S[f]<100)P[u]=30}else if(P[u]<70&&S[u]>62&&S[f]>90){P[f]=152
+P[k+"h"]="fist"}}if(C.up)for(const k of["a","b"])if(P[k+"1"]>100){P[k+"1"]-=C.up
 P[k+"2"]-=C.up}for(const k in SP){const[K,z]=SP[k]
-V[k]+=((P[k]-S[k])*K-2*z*Math.sqrt(K)*V[k])*dt
+const zc=O.calm?Math.max(z,1):z
+V[k]+=((P[k]-S[k])*K-2*zc*Math.sqrt(K)*V[k])*dt
 S[k]+=V[k]*dt}for(const s of["a","b"]){const w=P[s+"h"]
 if(w!==hand[s]){flip[s]-=dt*12
 if(flip[s]<.42)hand[s]=w}else flip[s]=Math.min(1,flip[s]+dt*8)}const pull=-V.tilt*.05-V.lean*.16-V.x*.03
@@ -264,7 +239,7 @@ g.rotate(C.tail?th*(1-k*(1-C.tail))+drape*D*k*1.6:th*(1-k)+drape*D*Math.sin(k*3.
 g.translate(-px,-py)}
 const r0=Math.round(C.rigid-oy)
 const step=Math.max(3,1.4/zz)
-for(let r=r0;r<h;r+=step){const k=smooth((r-r0)/C.soft),n=Math.min(step+2/zz,h-r)
+for(let r=r0;r<h;r+=step){const k=smooth((r-r0)/C.soft),n=Math.min(step*3,h-r)
 g.save()
 at(k)
 g.drawImage(im,x,y+r,w,n,ox,oy+r,w,n)
@@ -456,12 +431,14 @@ g.scale(-1,1)}g.fillStyle=`rgba(13,60,110,${.2*(1-clamp(air/190))})`
 g.beginPath()
 g.ellipse(W/2+S.x,GY+1,104*(1-air/320),13*(1-air/320),0,0,7)
 g.fill()
-const sp=Math.cos((O.spin||0)*2*Math.PI),st=1+S.sq+br*.0035
+const sq=S.sq<0?S.sq*.34:S.sq*.7,dip=24*Math.tanh(Math.max(0,-S.sq)*6.5),st=1+sq+br*.0035
 g.translate(W/2+S.x,GY-air)
 g.transform(1,0,-Math.tan(S.lean*D),1,0,0)
-g.scale((Math.abs(sp)<.12?.12*Math.sign(sp||1):sp)*(1-S.sq*.62),st)
+g.scale(1-sq*.6,st)
 g.translate(-C.base,-600)
-for(const p of C.order){if(p==="head")head(br)
+for(const p of C.order){g.save()
+if(p!=="feet")g.translate(0,dip)
+if(p==="head")head(br)
 else if(p==="torso")torso()
 else if(p==="feet")for(const[n,d]of[["footL",1],["footR",-1]]){const f=A[n],a=clamp(air/60)*d*.3
 g.save()
@@ -471,15 +448,16 @@ g.translate(-f[4]-f[6],-f[5]-f[7]+30+clamp(air/60)*9)
 part(n)
 g.restore()}else if(p==="arms0"){arm(other[C.g],"under")
 arm(C.g,"under")}else if(p==="arms"){arm(other[C.g],"over")
-arm(C.g,"over")}else if(p==="fore"&&O.front)arm(C.g,"fore")}}function frame(t){if(!on)return
+arm(C.g,"over")}else if(p==="fore"&&O.front)arm(C.g,"fore")
+g.restore()}}function frame(t){if(!on)return
 if(!cv.isConnected){on=false
 return}raf=requestAnimationFrame(frame)
 if(document.hidden){last=0
 return}const dt=last?Math.min(.1,(t-last)/1e3):1/60
 last=t
-acc+=dt
-while(acc>=1/120){think(1/120)
-acc-=1/120}if(dt>.03)heavy++
+const ns=Math.max(1,Math.ceil(dt*120))
+for(let i=0;i<ns;i++)think(dt/ns)
+if(dt>.03)heavy++
 else heavy=Math.max(0,heavy-.5)
 if(heavy>45)slow=true
 skip=slow&&!skip
@@ -502,6 +480,8 @@ nextDart=1e9
 dart=[0,.05]
 clip=null
 tgt=null
+T=0
+level=soft=drape=drapeV=hem=hemV=0
 if(n)start(n)
 for(let i=0;i<t*120;i++)think(1/120)
 draw()}

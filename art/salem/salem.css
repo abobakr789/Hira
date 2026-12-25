@@ -28,7 +28,7 @@
 @keyframes sfBreathe{0%,100%{translate:0 0;scale:1 1}45%{translate:0 -3px;scale:1.008 1.014}70%{translate:0 -1px;scale:1.004 1.006}}
 @keyframes sfDrift{0%,100%{rotate:0deg}22%{rotate:-1.1deg}48%{rotate:.7deg}73%{rotate:-.4deg}}
 @keyframes sfEnter{0%{opacity:0;translate:0 40px;scale:.86 .92}60%{opacity:1;translate:0 -6px;scale:1.02 .99}100%{opacity:1;translate:0 0;scale:1}}
-@keyframes sfHop{0%,52%,100%{translate:0 0;rotate:0deg;scale:1}6%{translate:0 2px;scale:1.07 .91}16%{translate:0 -15px;rotate:-3deg;scale:.95 1.07}24%{translate:0 -18px;rotate:-1deg;scale:1}33%{translate:0 0;rotate:1.5deg;scale:1.06 .93}40%{translate:0 -3px;rotate:0deg;scale:.99 1.02}46%{translate:0 0;scale:1}}
+@keyframes sfHop{0%,52%,100%{translate:0 0;rotate:0deg;scale:1}6%{translate:0 2px;scale:1.03 .96}16%{translate:0 -15px;rotate:-3deg;scale:.99 1.02}24%{translate:0 -18px;rotate:-1deg;scale:1}33%{translate:0 0;rotate:1.5deg;scale:1.025 .97}40%{translate:0 -3px;rotate:0deg;scale:.99 1.02}46%{translate:0 0;scale:1}}
 @keyframes sfWave{0%,100%{rotate:0deg;translate:0 0;scale:1}12%{scale:1.05 .93}28%{translate:0 -14px;rotate:-5deg;scale:.97 1.05}44%{translate:0 -6px;rotate:4deg}60%{translate:0 0;rotate:-2.5deg;scale:1.03 .97}76%{rotate:1.2deg;scale:1}88%{rotate:-.4deg}}
 @keyframes sfNod{0%,100%{rotate:0deg;translate:0 0}30%{rotate:-1.6deg;translate:0 -3px}65%{rotate:1deg;translate:0 -1px}}
 @keyframes sfFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}

@@ -121,7 +121,7 @@ return p}
 let pupP
 const needPuppet=()=>pupP||(pupP=new Promise(ok=>{if(window.HiraPuppet)return ok()
 const s=document.createElement("script")
-s.src="art/kgp/puppet.js?v=2"
+s.src="art/kgp/puppet.js?v=4"
 s.onload=ok
 s.onerror=()=>{s.remove()
 pupP=null
@@ -497,7 +497,8 @@ fx.lamp()
 spark(sea.appendChild(Object.assign(document.createElement("i"),{style:`position:absolute;left:${at(b)[0]}px;top:${at(b)[1]}px;width:0;height:0;z-index:4`})))
 blast(b)
 swoop(true)}
-B.push(b)}let t0=0
+B.push(b)}const gr=guide.getBoundingClientRect(),br=box.getBoundingClientRect(),gl=gr.left+gr.width/2<br.left+W/2,gw=gl?gr.right-br.left-gr.width*.14:br.right-gr.left-gr.width*.14,gx=!still&&W-gw>s*3.4?gl?gw:W-gw:0,gy=gr.top-br.top+10
+let t0=0
 const move=t=>{if(!alive()||!sea.isConnected)return
 W=box.clientWidth
 H=box.clientHeight
@@ -515,12 +516,14 @@ q.p+=d*1.5
 q.vx*=1-2.4*d
 q.vy*=1-2.4*d
 q.x=Math.max(4,Math.min(W-q.s-4,q.x+(q.vx+Math.sin(q.p)*13)*d))
-q.y+=(q.vy-q.v)*d
+if(gx&&q.y+q.s>gy){const o2=gl?gx-q.x:q.x+q.s-gx
+if(o2>0)q.x+=(gl?1:-1)*Math.min(o2,Math.max(60,o2*3)*d)}q.y+=(q.vy-q.v)*d
 if(q.y<top-6){if(b.classList.contains("bonus")){b._gone=true
 b.remove()
 return}q.y=H+12
 q.vx=q.vy=0
-q.x=4+Math.random()*(W-q.s-8)}})}B.forEach(b=>{if(b._gone)return
+q.x=4+Math.random()*(W-q.s-8)
+if(gx&&(gl?q.x<gx:q.x+q.s>gx))q.x=gl?gx+Math.random()*(W-gx-q.s-4):4+Math.random()*(gx-q.s-8)}})}B.forEach(b=>{if(b._gone)return
 const q=b._,e=still?1:Math.max(.05,Math.min(1,(q.y-top+8)/(s*.45)))
 b.style.opacity=Math.min(1,e*1.4)
 b.style.transform=`translate(${q.x}px,${q.y}px) scale(${.55+.45*e}) scale(${1+.018*Math.sin(q.p*2.1)},${1-.018*Math.sin(q.p*2.1)})`})
