@@ -16740,9 +16740,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=774db42e1296";
+    var s=document.createElement("script");s.src="app-more.js?v=cd3dd297ba38";
     s.onload=function(){
-      if(window.__moreBuild==="774db42e1296")return ok();
+      if(window.__moreBuild==="cd3dd297ba38")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18843,8 +18843,9 @@ o.innerHTML=`<iframe src="${esc(src)}" title="عرض المعلم" allow="fullsc
 document.body.appendChild(o)
 document.body.style.overflow="hidden"
 const fr=o.querySelector("iframe")
-if(/\/IE-Y\d+-/.test(String(src))){o.style.background="#BFE6FF"
-deckIdentity(fr)}fr.addEventListener("load",()=>{let tries=0
+o.style.background="#BFE6FF"
+deckIdentity(fr)
+fr.addEventListener("load",()=>{let tries=0
 const waitDeep=()=>{let pend=false
 try{const w0=fr.contentWindow
 pend=!!(w0&&w0.HIRAA_DEEP&&!w0.__booted)}catch(e){}if(pend&&tries++<60)return setTimeout(waitDeep,200)
@@ -18890,7 +18891,7 @@ return show()}if(!d||d===old||d.readyState==="loading"||!d.body||!d.body.firstEl
 clearInterval(iv)
 if(!d.getElementById("stage"))return show()
 const x=d.createElement("script")
-x.src=new URL("hiraa/presenter/identity.js?v=1",location.href.split("#")[0]).href
+x.src=new URL("hiraa/presenter/identity.js?v=3",location.href.split("#")[0]).href
 x.onload=()=>setTimeout(show,90)
 x.onerror=show
 d.head.appendChild(x)},40)}document.addEventListener("click",e=>{const b=e.target.closest(".ie-deck-open")

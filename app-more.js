@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="774db42e1296"
+window.__moreBuild="cd3dd297ba38"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -21420,7 +21420,7 @@ if(!on)return
 const fr=document.getElementById("dpFr")
 if(fr.dataset.src!==L.deck){fr.dataset.src=L.deck
 fr.src=String(L.deck).split("?")[0]
-if(/\/IE-Y\d+-/.test(String(L.deck)))deckIdentity(fr)
+deckIdentity(fr)
 fr.onload=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
 w.__followPending=L.pos
 const s=d.createElement("script")
