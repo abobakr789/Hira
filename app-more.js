@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b4b23f3b2d5e"
+window.__moreBuild="70370f841e2e"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -23658,7 +23658,9 @@ for(let offset=0;;offset+=500){if(state.session?.user?.id!==playerId)return null
 const{data,error}=await sb.from("game_plays").select("mode,score,max_score").eq("lesson_id",l.id).eq("user_id",playerId).order("played_at",{ascending:false}).range(offset,offset+499)
 if(error||!data||state.session?.user?.id!==playerId)return null
 rows.push(...data)
-if(data.length<500)return rows}}catch{return null}}const cfg={lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
+if(data.length<500)return rows}}catch{return null}}const gap=window.HiraGap&&l.code?await window.HiraGap.load(l.code):null
+if(!document.body.contains(box))return
+const cfg={gap,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
 document.getElementById("arcBack").onclick=()=>window.HiraArcade.mount(box,cfg)
 runGame(l,gameItems,(promise,el,score,max)=>{pendingResult=promise
 celebrateStamp(el,score,max,promise)
@@ -23833,7 +23835,7 @@ const body=rep.querySelector(".arc-rep-body")
 const cnt=(n,one,two,few,many,enOne,enMany)=>en?`${n} ${n===1?enOne:enMany}`:n===1?`${one} واحد`:n===2?two:`${n} ${n<=10?few:many}`
 const stN=n=>cnt(n,"طالب","طالبان","طلاب","طالبًا","student","students")
 const rdN=n=>en?cnt(n,"","","","","round","rounds"):n===1?"جولة واحدة":n===2?"جولتان":`${n} ${n<=10?"جولات":"جولة"}`
-const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?"),links:T("الروابط الخفية","Hidden links")}
+const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?"),links:T("الروابط الخفية","Hidden links"),tajweed:T("صائد الأحكام","Tajweed Hunter"),infer:T("ما بين السطور","Between the lines"),chain:T("من الأرض إلى الرزق","Land to livelihood")}
 const load=async cid=>{body.innerHTML=`<p class="muted">${T("جارٍ التحميل…","Loading…")}</p>`
 const{data:st}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cid)
 const ids=(st||[]).map(s=>s.student_id)

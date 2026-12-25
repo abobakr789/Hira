@@ -12084,6 +12084,55 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 .jr-pole{width:5px;background:linear-gradient(90deg,#8396A8,#fff 40%,#5C6E80)}.jr-pole i{left:-9px;width:23px;height:17px;border:0;border-radius:12px 12px 5px 5px;background:linear-gradient(#0B2F52 0 6px,#FFF6D8 6px,#FFE9A8);box-shadow:0 2px 8px #FFF3C4}
 
 
+@font-face{font-family:"HiraaGapQuran";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
+.gg{background:linear-gradient(#DDF0FF,#F4FAFF 260px);border-radius:20px;padding:clamp(12px,2.4vw,26px);color:#0B2F52}
+.gg button{font:inherit;color:inherit;cursor:pointer}.gg button:disabled{cursor:default}
+.gg button:focus-visible,.gg-map:focus-visible{outline:3px solid #1266BB;outline-offset:3px}
+.gg-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.gg-steps{display:flex;gap:6px;flex:1 1 180px}.gg-steps i{flex:1;height:9px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px #A5D0F3}
+.gg-steps .now{background:#8CC4F2}.gg-steps .won{background:#1266BB}.gg-steps .part{background:linear-gradient(90deg,#1266BB 50%,#fff 50%)}
+.gg-count{margin:0;display:flex;gap:18px;font-weight:600}
+.gg-box{max-width:1040px;margin:auto}
+.gg-rule,.gg-claim{text-align:center;max-width:44rem;margin:0 auto 16px}
+.gg-rule small,.gg-claim small{color:#0D4C8C;font-weight:700}
+.gg h3{margin:2px 0 6px;font-size:clamp(1.35rem,3vw,1.95rem);line-height:1.6;color:#0B2F52;text-wrap:balance}.gg-rule p,.gg-claim p{margin:0;line-height:1.9;color:#1B4468}
+.gg-ayah{background:#fff;border-radius:18px;padding:clamp(16px,3vw,34px) clamp(10px,3vw,34px);margin:0;text-align:center;font-family:"HiraaMushaf","HiraaGapQuran","HiraaQuran",serif;font-size:clamp(1.75rem,4.6vw,2.75rem);line-height:2.25;box-shadow:0 3px 14px #0B2F521A}
+.gg-ayah button{border:0;background:none;padding:0 .14em;border-radius:12px;line-height:1.75;transition:background .2s}
+@media(hover:hover){.gg-ayah button:enabled:hover{background:#E4F2FE}}
+.gg-ayah .hit{background:#CDEBDB;color:#0B5A3A}.gg-ayah .late{background:#FFE7C7;color:#6B3E00}.gg-ayah .miss{background:#FBE0DB;color:#8E2415}
+.gg-ref{display:block;font:600 1rem/1.8 Qomra,Thmanyah,Arial,sans-serif;color:#3C5F80;margin-top:8px}
+.gg-catch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 0;font-weight:600;flex-wrap:wrap}
+.gg-ghost,.gg-none{border:1.5px solid #1266BB!important;background:#fff;color:#0D4C8C!important;border-radius:12px;padding:9px 18px;font-weight:700;min-height:44px}
+.gg-fb{margin-top:14px;line-height:1.9}.gg-fb:empty{display:none}.gg-fb.ok,.gg-fb.no{background:#fff;border-radius:14px;padding:12px 18px}.gg-fb p{margin:2px 0 0}
+.gg-fb.ok b{color:#0B6B45}.gg-fb.no b{color:#A12B2B}
+.gg .gg-go{display:block;margin:12px 0 0;border:0;border-radius:12px;background:#1266BB;color:#fff;font-weight:700;padding:11px 30px;min-height:46px}.gg .gg-go:disabled{opacity:.45}.gg .gg-go[hidden]{display:none}
+.gg-text{background:#fff;border-radius:18px;padding:clamp(10px,2vw,22px);box-shadow:0 3px 14px #0B2F521A;max-width:46rem;margin:auto}
+.gg-text button{display:block;width:100%;text-align:start;border:0;background:none;border-radius:12px;padding:9px 14px;font-size:clamp(1.08rem,2.2vw,1.3rem);line-height:2;min-height:44px}
+.gg-text button+button{border-top:1px solid #E4EFF9}
+@media(hover:hover){.gg-text button:enabled:hover,.gg-opt:enabled:hover,.gg-chip:enabled:hover{background:#E4F2FE}}
+.gg-text .hit,.gg-none.hit{background:#CDEBDB;color:#0B5A3A!important}.gg-text .miss,.gg-none.miss{background:#FBE0DB;color:#8E2415!important}
+.gg-none{display:block;margin:12px auto 0}
+.gg-infer .gg-why,.gg-infer .gg-fb{max-width:46rem;margin-inline:auto}
+.gg-why{margin-top:18px}.gg-why[hidden]{display:none}.gg-why h4{margin:0 0 10px;font-size:1.15rem;line-height:1.8;color:#0B2F52}
+.gg-why>div{display:grid;gap:9px}
+.gg-opt{border:1.5px solid #A5D0F3;background:#fff;border-radius:13px;padding:11px 16px;text-align:start;line-height:1.85;min-height:46px}
+.gg-opt.ok{background:#CDEBDB;border-color:#1F8A5B;color:#0B5A3A}.gg-opt.no{background:#FBE0DB;border-color:#C8553D;color:#8E2415}
+.gg-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.gg-map{position:relative;border-radius:16px;overflow:hidden;background:#C6E8F9;box-shadow:0 3px 14px #0B2F5226;touch-action:manipulation}.gg-map.live{cursor:crosshair}
+.gg-map img{display:block;width:100%;height:auto}.gg-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gg-map circle{fill:#1266BB}.gg-map g{opacity:.36}.gg-map .cur{fill:none;opacity:1;stroke:#0B2F52;stroke-width:8}.gg-map .pin{fill:#1266BB;stroke:#fff;stroke-width:5}.gg-map .pin.bad{fill:#C8553D}
+.gg-links{list-style:none;margin:0;padding:0;display:grid;gap:24px}.gg-links li{position:relative}
+.gg-links li+li:before{content:"";position:absolute;inset-inline-start:28px;top:-21px;width:14px;height:14px;border:solid #1266BB;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.gg-links small{display:block;color:#0D4C8C;font-weight:700;margin:0 6px 3px}
+.gg-links button{width:100%;min-height:50px;border:2px dashed #7DB8EA;background:#ffffff99;border-radius:13px;padding:8px 14px;line-height:1.8;text-align:start}
+.gg-links .full button{border-style:solid;background:#fff}.gg-links .ok button{border-color:#1F8A5B;background:#E3F5EB}.gg-links .no button{border-color:#C8553D;background:#fff}
+.gg-links s{display:block;color:#8E2415;font-size:.92em}.gg-links .no b{color:#0B5A3A}
+.gg-tray{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.gg-tray[hidden]{display:none}
+.gg-chip{border:0;background:#fff;border-radius:12px;padding:9px 15px;min-height:46px;line-height:1.7;box-shadow:0 2px 5px #0B2F5233}.gg-chip:disabled{opacity:.3;box-shadow:none}
+@media(max-width:760px){.gg-split{grid-template-columns:minmax(0,1fr)}.gg-links{gap:20px}.gg-links li+li:before{top:-17px;width:11px;height:11px}}
+@media(prefers-reduced-motion:reduce){.gg *{transition:none!important}}
+
+
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
 .trk { --t1: #0D4C8C; --t2: #1266BB; --t3: #2E7FD0; --t4: #41698F; --tint: #E3F3FF; padding-top: 0 !important; }
 html[data-theme="dark"] .trk { --tint: #17395A; }
@@ -12785,7 +12834,203 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
 
 </script>
   <script>
-window.HIRA_PICS_URL="gamepics.js?v=029d0adbbd";(function(g){"use strict"
+window.HIRA_PICS_URL="gamepics.js?v=029d0adbbd"
+window.HiraGap=function(){"use strict"
+let IDX=null
+const get=async u=>{const r=await fetch(u)
+if(!r.ok)throw new Error(u)
+return r.json()}
+async function load(code){const job=(async()=>{IDX=IDX||await get("art/gap/index.json")
+const out={}
+await Promise.all([["tj","tajweed"],["infer","infer"],["chain","chain"]].map(async([dir,k])=>{if(IDX[dir].includes(code))out[k]=await get(`art/gap/${dir}/${code}.json`)}))
+return Object.keys(out).length?out:null})().catch(()=>null)
+return Promise.race([job,new Promise(ok=>setTimeout(()=>ok(null),4e3))])}const RULE={gh:["الغنّة في النون والميم المشدّدتين","Ghunnah","نون أو ميم عليها شدّة، نُظهر معها صوتًا من الأنف مقدار حركتين.","A nūn or mīm with a shaddah: hold the nasal sound for two counts."],ls:["اللام الشمسية","Lām shamsiyyah","لام «أل» لا تُنطق، ويأتي الحرف بعدها مشدّدًا، مثل: الشّمس.","The lām of «al» is silent and the next letter is doubled, as in ash-shams."],qq:["القلقلة","Qalqalah","أحد حروف «قطب جد» ساكنًا، أو في آخر الآية عند الوقف.","One of ق ط ب ج د with sukūn, or at the end of the āyah when you stop."],iz:["الإظهار الحلقي","Iẓhār","نون ساكنة أو تنوين، بعدهما: ء هـ ع ح غ خ. ننطق النون واضحة.","Nūn sākinah or tanwīn before ء هـ ع ح غ خ: say the nūn clearly."],ig:["الإدغام بغنّة","Idghām with ghunnah","نون ساكنة أو تنوين في آخر الكلمة، والكلمة التالية تبدأ بحرف من «ينمو».","Nūn sākinah or tanwīn, and the next word starts with ي ن م و."],iw:["الإدغام بغير غنّة","Idghām without ghunnah","نون ساكنة أو تنوين في آخر الكلمة، والكلمة التالية تبدأ بلام أو راء.","Nūn sākinah or tanwīn, and the next word starts with ل or ر."],iq:["الإقلاب","Iqlāb","نون ساكنة أو تنوين بعدهما باء. نقلب النون ميمًا مع الغنّة.","Nūn sākinah or tanwīn before ب: it becomes a hidden mīm with ghunnah."],ik:["الإخفاء الحقيقي","Ikhfāʾ","نون ساكنة أو تنوين بعدهما أحد حروف الإخفاء الخمسة عشر، مثل: ت ث ج د س ف ق ك.","Nūn sākinah or tanwīn before one of the 15 ikhfāʾ letters, such as ت ث ج د س ف ق ك."],is:["الإخفاء الشفوي","Ikhfāʾ shafawī","ميم ساكنة بعدها باء، مع الغنّة.","Mīm sākinah before ب, with ghunnah."],ds:["الإدغام الشفوي","Idghām shafawī","ميم ساكنة بعدها ميم، مع الغنّة.","Mīm sākinah before another م, with ghunnah."],mt:["المدّ المتّصل","Madd muttaṣil","حرف مدّ بعده همزة في الكلمة نفسها. نمدّه 4 حركات أو 5.","A madd letter with a hamzah after it in the same word: 4 or 5 counts."],mf:["المدّ المنفصل","Madd munfaṣil","حرف مدّ في آخر الكلمة، والكلمة التالية تبدأ بهمزة. نمدّه 4 حركات أو 5.","A madd letter ending a word, with a hamzah starting the next: 4 or 5 counts."],ml:["المدّ اللازم","Madd lāzim","حرف مدّ بعده سكون ثابت أو شدّة. نمدّه 6 حركات.","A madd letter before a permanent sukūn or shaddah: 6 counts."],mp:["المدّ العارض للسكون","Madd ʿāriḍ","حرف مدّ قبل الحرف الأخير الذي نقف عليه. نمدّه 2 أو 4 أو 6.","A madd letter just before the last letter you stop on: 2, 4 or 6 counts."]}
+const SURAH={1:"الفاتحة",2:"البقرة",3:"آل عمران",7:"الأعراف",16:"النحل",18:"الكهف",24:"النور",32:"السجدة",33:"الأحزاب",36:"يس",37:"الصافات",49:"الحجرات",50:"ق",51:"الذاريات",55:"الرحمن",56:"الواقعة",67:"الملك",73:"المزمل",78:"النبأ",79:"النازعات",80:"عبس",81:"التكوير",82:"الانفطار",83:"المطففين",84:"الانشقاق",85:"البروج",86:"الطارق",87:"الأعلى",88:"الغاشية",89:"الفجر",90:"البلد",91:"الشمس",92:"الليل",93:"الضحى",94:"الشرح",95:"التين",96:"العلق",97:"القدر",98:"البينة",99:"الزلزلة",100:"العاديات",101:"القارعة",102:"التكاثر",103:"العصر",104:"الهمزة",105:"الفيل",106:"قريش",107:"الماعون",108:"الكوثر",109:"الكافرون",110:"النصر",111:"المسد",112:"الإخلاص",113:"الفلق",114:"الناس"}
+function cards(d,T){const c=[]
+if(d.tajweed)c.push(["tajweed",T("صائد الأحكام","Tajweed Hunter"),T("آيات من سور درسك، وفي كلّ آية حكم مختبئ. المس كلّ كلمة فيها الحكم.","Āyahs from your lesson, each hiding a tajweed rule. Tap every word that has it."),T("التلاوة والتجويد","Recitation · tajweed"),`${Math.min(5,d.tajweed.length)} ${T("آيات","āyahs")}`])
+if(d.infer)c.push(["infer",T("ما بين السطور","Between the lines"),T("النص لا يقول كلّ شيء. المس السطر الذي يثبت الاستنتاج، ثم فسّر السبب.","The text does not say everything. Tap the line that proves the idea."),T("الاستنتاج من النص","Inference"),`${d.infer.items.length} ${T("استنتاجات","ideas")}`])
+if(d.chain)c.push(["chain",T("من الأرض إلى الرزق","Land to livelihood"),T("ابدأ من مكان على خريطة الإمارات، واكتشف كيف يصنع عمل الناس واقتصاد البلاد.","Start from a place on the UAE map and find how it shapes work and the economy."),T("الجغرافيا والاقتصاد","Geography · economy"),`${Math.min(5,d.chain.items.length)} ${T("محطات","stops")}`])
+return c}function play(kind,d,X){const{root,T,en,hud,bindHud,finish,SND,esc,shuffle,menu}=X,alive=el=>root.contains(el)
+const frame=(title,total,unit)=>{root.innerHTML=`${hud(title)}<div class="gg gg-${kind}"><div class="gg-top"><div class="gg-steps" aria-hidden="true">${"<i></i>".repeat(total)}</div><p class="gg-count"><span>${unit} <b data-i>1</b> ${T("من","of")} ${total}</span><span>${T("النقاط","Points")} <b data-p>0</b></span></p></div><div class="gg-box"></div></div>`
+bindHud()
+return root.querySelector(".gg-box")}
+const step=(i,pts,state)=>{const s=root.querySelectorAll(".gg-steps i")
+s.forEach((e,k)=>e.classList.toggle("now",k===i))
+if(state)s[i].classList.add(state)
+root.querySelector("[data-i]").textContent=i+1
+root.querySelector("[data-p]").textContent=pts}
+const next=(box,last,fn)=>{const b=document.createElement("button")
+b.type="button"
+b.className="gg-go"
+b.textContent=last?T("النتيجة","Result"):T("التالي","Next")
+b.onclick=()=>{if(alive(b))fn()}
+box.querySelector(".gg-fb").append(b)
+b.focus({preventScroll:true})
+b.scrollIntoView({block:"nearest"})}
+const say=(box,ok,h)=>{const f=box.querySelector(".gg-fb")
+f.className="gg-fb "+(ok?"ok":"no")
+f.innerHTML=h}
+const choose=(host,opts,done)=>{const list=shuffle(opts.map((t,k)=>({t,ok:k===0})))
+host.innerHTML=list.map((o,k)=>`<button type="button" class="gg-opt" data-o="${k}" dir="auto">${esc(o.t)}</button>`).join("")
+host.querySelectorAll("button").forEach(b=>b.onclick=()=>{host.querySelectorAll("button").forEach((x,k)=>{x.disabled=true
+if(list[k].ok)x.classList.add("ok")})
+const ok=list[+b.dataset.o].ok
+if(!ok)b.classList.add("no")
+SND.p(ok?"ok":"no")
+done(ok)})}
+const mcq=(p,opts,lid)=>({key:("g:"+p).slice(0,180),q:{t:"mcq",p,o:shuffle(opts.map((t,k)=>({t,i:"",ok:k===0}))),s:opts[0]}})
+function tajweed(){const by={}
+shuffle(d.tajweed).forEach(q=>(by[q.r]=by[q.r]||[]).push(q))
+const R=[]
+while(R.length<5&&Object.values(by).some(a=>a.length))for(const k of shuffle(Object.keys(by))){if(R.length<5&&by[k].length){const q=by[k].shift()
+if(!R.some(x=>x.s===q.s&&x.a===q.a)||!by[k].length)R.push(q)}}const n=R.length,max=R.reduce((s,q)=>s+q.h.length,0),missed=[]
+let i=0,pts=0
+const box=frame(T("صائد الأحكام","Tajweed Hunter"),n,T("الآية","Āyah"))
+const draw=()=>{const q=R[i],r=RULE[q.r],need=q.h.length,found=new Set
+let wrong=0,over=false
+step(i,pts)
+box.innerHTML=`<div class="gg-rule"><small>${T("ابحث عن","Hunt for")}</small><h3>${en?`${r[1]} <bdi lang="ar">${r[0]}</bdi>`:r[0]}</h3><p>${en?r[3]:r[2]}</p></div>\n          <p class="gg-ayah" dir="rtl" lang="ar">${q.w.map((w,k)=>`<button type="button" data-w="${k}">${esc(w)}</button>`).join(" ")} <span class="gg-ref">${T("سورة","Sūrah")} ${SURAH[q.s]||q.s} · ${q.a}</span></p>\n          <div class="gg-catch"><span role="status">${T("وجدت","Found")} <b data-f>0</b> ${T("من","of")} ${need}</span><button type="button" class="gg-ghost" data-show>${T("أظهر الباقي","Show the rest")}</button></div><div class="gg-fb" aria-live="polite"></div>`
+const btn=k=>box.querySelector(`[data-w="${k}"]`)
+const end=()=>{over=true
+const gain=Math.max(0,found.size-wrong)
+pts+=gain
+box.querySelector("[data-show]").hidden=true
+q.h.forEach((g,k)=>{if(!found.has(k))g.forEach(x=>btn(x).classList.add("late"))})
+box.querySelectorAll("[data-w]").forEach(b=>{b.disabled=true})
+const all=gain===need
+step(i,pts,all?"won":"part")
+SND.p(all?"coin":"tick")
+if(!all)missed.push({prompt:`${T("مواضع","Places of")} ${en?r[1]:r[0]}: ${T("سورة","Sūrah")} ${SURAH[q.s]||q.s} ${q.a}`,solution:T("راجع الحكم ثم اقرأ الآية من المصحف","Review the rule, then read the āyah from the Mushaf"),rq:mcq(T(`كيف أعرف «${r[0]}»؟`,`How do I recognise ${r[1]}?`),[r[en?3:2],...shuffle(Object.keys(RULE).filter(k=>k!==q.r)).slice(0,2).map(k=>RULE[k][en?3:2])])})
+say(box,all,`<b>${all?T("أحسنت، وجدت كلّ المواضع.","Well done, you found them all."):wrong&&found.size===need?T("وجدت المواضع كلّها، وأنقصت المحاولات الخاطئة من نقاطك.","You found them all, but wrong taps cost points."):T("المواضع الباقية ملوّنة الآن في الآية.","The remaining places are now marked.")}</b><p>${T("اقرأ الآية الآن بصوتك، وطبّق الحكم في كلّ موضع ملوّن.","Now read the āyah aloud and apply the rule at each marked place.")}</p>`)
+next(box,i===n-1,()=>{i++
+if(i<n)draw()
+else finish("tajweed",pts,max,{title:T("صائد الأحكام","Tajweed Hunter"),sub:T("عدد مواضع الأحكام التي اصطدتها.","Tajweed places you caught."),missed})})}
+box.querySelector("[data-show]").onclick=end
+box.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{if(over)return
+const k=+b.dataset.w,g=q.h.findIndex(x=>x.includes(k))
+if(g>=0){if(found.has(g))return
+found.add(g)
+q.h[g].forEach(x=>btn(x).classList.add("hit"))
+SND.p("ok")
+box.querySelector("[data-f]").textContent=found.size
+if(found.size===need)end()
+else say(box,true,`<b>${T("صحيح. ابحث عن موضع آخر.","Correct. Look for another.")}</b>`)
+return}if(q.n.includes(k)){say(box,true,`<b>${T("اقتربت. هذه الكلمة تشبه الحكم أو يتغيّر حكمها بالوقف، فلم نحسبها عليك.","Close. This word looks similar or changes when you stop, so it costs nothing.")}</b>`)
+SND.p("tick")
+return}if(b.classList.contains("miss"))return
+wrong++
+b.classList.add("miss")
+SND.p("no")
+say(box,false,`<b>${T("ليس هنا. تذكّر العلامة:","Not here. Remember:")}</b> ${en?r[3]:r[2]}`)})}
+draw()}function infer(){const Q=d.infer.items,n=Q.length,max=2*n,missed=[]
+let i=0,pts=0
+const box=frame("ما بين السطور",n,"الاستنتاج")
+const draw=()=>{const q=Q[i]
+step(i,pts)
+let got=0
+box.innerHTML=`<div class="gg-claim"><small>${esc(d.infer.title)}</small><h3>${esc(q.c)}</h3><p>هل في النص سطر يدلّ على هذا؟ المس السطر، أو اختر «لا دليل في النص».</p></div>\n          <div class="gg-text">${q.L.map((t,k)=>`<button type="button" data-l="${k}">${esc(t)}</button>`).join("")}</div><button type="button" class="gg-none" data-l="-1">لا دليل في النص</button>\n          <div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite"></div>`
+box.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const k=+b.dataset.l,none=!q.ev.length,ok=none?k<0:q.ev.includes(k)
+if(ok){got++
+pts++}box.querySelectorAll("[data-l]").forEach(x=>{x.disabled=true
+const y=+x.dataset.l
+if(none?y<0:q.ev.includes(y))x.classList.add("hit")})
+if(!ok)b.classList.add("miss")
+SND.p(ok?"ok":"no")
+say(box,ok,`<b>${none?ok?"أحسنت. هذا الاستنتاج لا يسنده النص.":"ليس في النص ما يدلّ على هذا الاستنتاج.":ok?"أحسنت، هذا هو الدليل.":"الدليل هو السطر الملوّن."}</b>`)
+const w=box.querySelector(".gg-why")
+w.hidden=false
+w.querySelector("h4").textContent=none?"لماذا لا يصحّ هذا الاستنتاج؟":"كيف يدلّ هذا السطر على الاستنتاج؟"
+root.querySelector("[data-p]").textContent=pts
+w.scrollIntoView({block:"nearest",behavior:"smooth"})
+choose(w.querySelector("div"),q.why,yes=>{if(yes){got++
+pts++}step(i,pts,got===2?"won":"part")
+if(got<2)missed.push({prompt:q.c,solution:q.why[0],rq:mcq(`${q.c} — ${none?"لماذا لا يصحّ هذا الاستنتاج؟":"ما الذي يدلّ عليه في النص؟"}`,q.why)})
+say(box,yes,`<b>${yes?"تفسير صحيح يربط الدليل بالاستنتاج.":"التفسير الصحيح ملوّن بالأخضر."}</b>`)
+next(box,i===n-1,()=>{i++
+if(i<n)draw()
+else finish("infer",pts,max,{title:"ما بين السطور",sub:"نقطة لكلّ دليل، ونقطة لكلّ تفسير.",missed})})})})}
+draw()}function chain(){const Q=shuffle(d.chain.items).slice(0,5),n=Q.length,max=Q.reduce((s,q)=>s+4+(q.z.length?1:0),0),missed=[]
+let i=0,pts=0
+const H=["ماذا في هذا المكان؟","ماذا يعمل الناس؟","كيف استفادت بلادي؟"],box=frame("من الأرض إلى الرزق",n,"المحطة")
+const draw=()=>{const q=Q[i],full=4+(q.z.length?1:0)
+let got=0
+step(i,pts)
+box.innerHTML=`<div class="gg-claim"><h3>${esc(q.n)}</h3><p data-ask></p></div><div class="gg-split"><div class="gg-map${q.z.length?"":" all"}"><img src="resources/ss/mapread/y8-uae-surface.webp" alt="خريطة مظاهر السطح في دولة الإمارات العربية المتحدة" width="1400" height="1040"><svg viewBox="0 0 1400 1040" aria-hidden="true"></svg></div>\n          <div class="gg-side"><ol class="gg-links">${H.map((h,k)=>`<li data-s="${k}"><small>${h}</small><button type="button" disabled></button></li>`).join("")}</ol><div class="gg-tray" hidden></div><button type="button" class="gg-go" data-check hidden disabled>تحقّق من السلسلة</button><div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite"></div></div></div>`
+const ask=box.querySelector("[data-ask]"),map=box.querySelector(".gg-map"),svg=map.querySelector("svg"),tray=box.querySelector(".gg-tray"),chk=box.querySelector("[data-check]"),slots=[null,null,null]
+const zone=()=>{svg.innerHTML=`<g>${q.z.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`}
+const deck=shuffle([...q.l,...q.d])
+const paint=()=>{box.querySelectorAll(".gg-links li").forEach((li,k)=>{const b=li.querySelector("button")
+b.textContent=slots[k]||""
+b.disabled=!slots[k]
+li.classList.toggle("full",!!slots[k])})
+tray.innerHTML=deck.map((t,k)=>`<button type="button" class="gg-chip" data-k="${k}" ${slots.includes(t)?"disabled":""}>${esc(t)}</button>`).join("")
+chk.disabled=slots.includes(null)
+tray.querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=slots.indexOf(null)
+if(s<0)return
+slots[s]=deck[+b.dataset.k]
+SND.p("tick")
+paint()})}
+const build=()=>{ask.textContent="ابنِ السلسلة بالترتيب: المكان، ثم عمل الناس، ثم أثره في بلادي. في البطاقات اثنتان لا مكان لهما."
+tray.hidden=chk.hidden=false
+paint()
+box.querySelectorAll(".gg-links button").forEach((b,k)=>b.onclick=()=>{if(chk.hidden)return
+slots[k]=null
+SND.p("flip")
+paint()})}
+const think=()=>{const w=box.querySelector(".gg-why")
+w.hidden=false
+w.querySelector("h4").textContent=q.q
+w.scrollIntoView({block:"nearest",behavior:"smooth"})
+choose(w.querySelector("div"),q.o,yes=>{if(yes){got++
+pts++}step(i,pts,got===full?"won":"part")
+if(got<full)missed.push({prompt:q.q,solution:q.o[0],rq:mcq(q.q,q.o)})
+say(box,yes,`<b>${yes?"تفكير صحيح.":"الجواب الأدقّ ملوّن بالأخضر."}</b>`)
+next(box,i===n-1,()=>{i++
+if(i<n)draw()
+else finish("chain",pts,max,{title:"من الأرض إلى الرزق",sub:"نقاط قراءة الخريطة، وبناء السلسلة، والتفكير.",missed})})})}
+chk.onclick=()=>{const ok=slots.map((t,k)=>t===q.l[k]),c=ok.filter(Boolean).length
+got+=c
+pts+=c
+chk.hidden=tray.hidden=true
+root.querySelector("[data-p]").textContent=pts
+box.querySelectorAll(".gg-links li").forEach((li,k)=>{li.classList.add(ok[k]?"ok":"no")
+const b=li.querySelector("button")
+b.disabled=true
+if(!ok[k])b.innerHTML=`<s>${esc(slots[k])}</s><b>${esc(q.l[k])}</b>`})
+SND.p(c===3?"coin":"no")
+ask.textContent=c===3?"سلسلة كاملة. بقي سؤال التفكير.":"اقرأ السلسلة الصحيحة، ثم أجب عن سؤال التفكير."
+think()}
+if(!q.z.length)return build()
+ask.textContent="المس هذا المكان على الخريطة."
+if(/الْأَمْطار/.test(q.n))ask.textContent="أين تقع جبال بلادي؟ المس مكانها على الخريطة."
+let tries=0
+map.classList.add("live")
+map.tabIndex=0
+const tap=(x,y)=>{if(!map.classList.contains("live"))return
+const hit=q.z.some(([a,b,r])=>Math.hypot(a-x,b-y)<=r)
+svg.innerHTML=`<path class="pin ${hit?"":"bad"}" d="M${x} ${y}c-14-34-34-44-34-70a34 34 0 0 1 68 0c0 26-20 36-34 70z"/>`
+tries++
+if(hit||tries===2){map.classList.remove("live")
+if(hit&&tries===1){got++
+pts++
+root.querySelector("[data-p]").textContent=pts}const pin=svg.innerHTML
+zone()
+if(hit)svg.innerHTML+=pin
+SND.p(hit?"ok":"no")
+say(box,hit,`<b>${hit?"صحيح، هذا هو المكان.":"المكان مظلّل الآن على الخريطة."}</b>`)
+build()}else{SND.p("no")
+say(box,false,"<b>انظر إلى ألوان الخريطة ومفتاحها، ثم حاول مرّة أخرى.</b>")}}
+map.onclick=e=>{const r=map.querySelector("img").getBoundingClientRect()
+tap(Math.round((e.clientX-r.left)/r.width*1400),Math.round((e.clientY-r.top)/r.height*1040))}
+let cx=700,cy=520
+map.onkeydown=e=>{const m={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key]
+if(!map.classList.contains("live"))return
+if(m){e.preventDefault()
+cx=Math.max(0,Math.min(1400,cx+m[0]))
+cy=Math.max(0,Math.min(1040,cy+m[1]))
+svg.innerHTML=`<circle class="cur" cx="${cx}" cy="${cy}" r="26"/>`}else if(e.key==="Enter"||e.key===" "){e.preventDefault()
+tap(cx,cy)}}}
+draw()}({tajweed,infer,chain}[kind]||menu)()}return{load,cards,play,RULE}}();(function(g){"use strict"
 const O="#2B2A26"
 const c={paper:"#FFFEFA",cream:"#F6E0BC",sand:"#F7D093",gold:"#F5C16B",dgold:"#ECB11E",wood:"#B48254",clay:"#CDAA83",pale:"#CAE3F5",sky:"#92D8F9",green:"#519520",leaf:"#A1CA18",pen:"#1E7A46",pink:"#ED83A2",teal:"#0B6F78"}
 const ln=w=>`stroke="${O}" stroke-width="${w||2.25}" stroke-linecap="round" stroke-linejoin="round"`
@@ -15080,7 +15325,9 @@ root.classList.toggle("arc-senior",senior)
 const kgO={drafts:!!cfg.drafts,kg:typeof cfg.year==="number"&&cfg.year<=0&&!cfg.review},poolL=buildPool([focus],kgO),poolU=all.length===1?poolL:buildPool(all,kgO)
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
-const GAMES=()=>({memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
+const gap=window.HiraGap&&!cfg.review&&!cfg.worldsOnly&&cfg.gap||null
+const gapPlay=k=>()=>window.HiraGap.play(k,gap,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,menu})
+const GAMES=()=>({...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#1C6EC0",T("سلّة","Baskets")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#0F559B",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#1161B3",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#105BA8",T("تجربة","Experiments")],wazn:[T("ميزان الكلمات","Word Balance"),T("زِن الكلمات","Find the word pattern"),"#0F58A1",T("كفّة","Balances")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#1467BC",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -15550,11 +15797,12 @@ const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:`<span class="arc-art arc-photo"><img src="/art/games/${k}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
-if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
+{const g=root.querySelector(".arc-grid")
+if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
 menu()})
@@ -16869,9 +17117,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b4b23f3b2d5e";
+    var s=document.createElement("script");s.src="app-more.js?v=70370f841e2e";
     s.onload=function(){
-      if(window.__moreBuild==="b4b23f3b2d5e")return ok();
+      if(window.__moreBuild==="70370f841e2e")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
