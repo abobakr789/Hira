@@ -12925,6 +12925,65 @@ a,button,summary,:is(a,button,summary) *{text-decoration:none!important}
 html[data-theme="dark"] :is(#tabx,.term-tab[aria-selected="true"],.lesson-tab[aria-selected="true"],.hx-tab[aria-selected="true"],.wd-tab[aria-selected="true"],.wsq-tab.on,.mk-tabs button[aria-pressed="true"],.vi-tabs button[aria-pressed="true"],.rw-tabs a[aria-current],.pq-t a[aria-current],.hub-tabs a.on,.memo-tabs a.on,.trk .ig-tabs a.on){background:#17395A!important;color:#CFE6FB!important}
 :is(.mk-tabs,.vi-tabs){gap:6px!important}:is(.mk-tabs,.vi-tabs) button{padding:8px 16px!important}:is(.hx-tabs,.mk-tabs,.vi-tabs,.rw-tabs){padding-bottom:8px}.memo-tabs a{padding-inline:14px}.lx-cat.on b::after{display:none}
 
+
+.ef-end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px)!important;mask-image:linear-gradient(90deg,transparent,#000 44px)!important}
+.ef-end:dir(ltr){-webkit-mask-image:linear-gradient(270deg,transparent,#000 44px)!important;mask-image:linear-gradient(270deg,transparent,#000 44px)!important}
+.ef-start:not(.ef-end){-webkit-mask-image:linear-gradient(270deg,transparent,#000 44px)!important;mask-image:linear-gradient(270deg,transparent,#000 44px)!important}
+.ef-start:not(.ef-end):dir(ltr){-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px)!important;mask-image:linear-gradient(90deg,transparent,#000 44px)!important}
+.ef-start.ef-end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)!important}
+
+html[data-subj]:where(:not([data-theme="dark"])) .btn-dawn{background:#1266BB;border-color:#1266BB;color:#fff}html[data-subj]:where(:not([data-theme="dark"])) .btn-dawn:hover{background:#0D4C8C;color:#fff}
+
+html.v2.v2-year .unit-head .n{display:grid!important;place-items:center;flex:none;min-width:38px;height:38px!important;padding:0!important;border:0!important;border-radius:11px!important;background:var(--paper)!important;font-size:1.3rem!important}
+html.v2.v2-year .unit-head.named .n{display:none!important}
+html.v2.v2-year .unit-head h2{flex:1 1 auto;text-align:start}
+html.v2.v2-year .unit-head .um-t{flex:none;margin-inline-start:auto;padding:3px 12px;border-radius:999px;background:var(--paper);font-size:.92rem;font-weight:600;color:var(--muted)}
+html.v2.v2-year .unit-head .um-t.full{color:var(--v-emer)}
+
+html.v2 .v2-unav{gap:8px}html.v2 .v2-unav button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 14px;border-radius:999px;font-size:.95rem;line-height:1.5}html.v2 .v2-unav button b{margin:0}
+html.v2.v2-year .lesson-row.unit-review{border-inline-start:0!important}
+html.v2.v2-year .lesson-row .t{unicode-bidi:plaintext}
+
+#gxL .stage-title,html.v2.v2-subj #ladder .stage-title{border-bottom:0;padding-bottom:0}
+html.v2 .v2-kid-grid .v2-empty,html.v2 .v2-kid-status{text-align:start}
+#main select.sel{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:600}
+@media (max-width:640px){
+  html.v2.v2-year .unit-head:has(.um-t){flex-wrap:nowrap;align-items:flex-start;gap:10px;padding:14px 16px!important}
+  html.v2.v2-year .unit-head h2{font-size:1.08rem;line-height:1.7}
+  html.v2.v2-year .unit-head .um-t{flex-basis:auto;max-width:42%;font-size:.86rem;line-height:1.5}
+  html.v2.v2-year .grade-bar~.section{padding-top:18px!important}
+  html.v2 .v2-unav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:2px 20px}html.v2 .v2-unav>*{flex:none!important}html.v2 .v2-unav button{white-space:nowrap}
+  html.v2 .v2-unav .v2-unav-b{align-self:center;margin:0!important}
+  
+  .lesson-row.um-row:has(.um-v){grid-template-columns:42px minmax(0,1fr) auto}.lesson-row.um-row:has(.um-v) .um-l{grid-row:1}.lesson-row.um-row:has(.um-v):not(:has(.um-go,.lock-pill)) .meta{grid-column:3;grid-row:1}
+  .lesson-row.um-row:has(.um-v):has(.um-go,.lock-pill) .meta{grid-column:2/-1}.lesson-row.um-row:has(.um-v):has(.um-go,.lock-pill) .um-l{grid-row:1/span 2}
+  .um-row .um-v{flex-direction:column;gap:2px;font-size:.84rem;text-align:center;white-space:normal;max-width:92px;line-height:1.4}.um-row .um-v .um-ring{order:-1;width:44px;height:44px}
+  .lesson-row.unit-review .meta{display:none!important}
+  .grade-bar .subj-more .btn{font-size:.82rem}
+  
+  html.v2 .page-head.page-head:not(.subject-hero,.grade-hero,.lesson-hero)>.wrap>.hub-tabs:not(:has(>:nth-child(5))){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible}
+  html.v2 .page-head.page-head:not(.subject-hero,.grade-hero,.lesson-hero)>.wrap>.hub-tabs>a{justify-content:center;padding:5px 4px;font-size:.92rem;line-height:1.45;text-align:center;white-space:normal;gap:4px}
+  html.v2 .page-head.page-head:not(.subject-hero,.grade-hero,.lesson-hero)>.wrap>.hub-tabs>a :is(svg,.bi-w){display:none!important}
+  
+  .cal-act{width:100%}.cal-act .btn{white-space:nowrap;padding-inline:10px;justify-content:center}.cal-nav{width:100%;justify-content:space-between}.cal-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.cal-f button{flex:none;min-height:42px;padding:0 14px;font-size:.95rem}
+  .mt-stats b{font-size:1.2rem;line-height:1.5}.mt-stats div{display:grid;align-content:center}
+  #gxL .st-kg .grade-tile{justify-content:center;gap:8px;padding:10px 8px;text-align:center}#gxL .st-kg .v2-num{display:none}#gxL .stage:not(.st-kg) .g{font-size:.84rem}
+}
+.um-row .meta:not(:has(*)){display:none}.lesson-row.um-row:not(:has(.meta *)) .um-l{grid-row:1}
+.admin-table td:last-child:has(.btn+.btn),.admin-table td:last-child:has(a+a){white-space:nowrap}
+@media (max-width:640px){.bh-tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bh-tools .btn{white-space:normal;justify-content:center;text-align:center;min-height:52px;margin:0!important;line-height:1.5}}
+@media (max-width:640px){html.v2 .page-head.page-head:not(.subject-hero,.grade-hero,.lesson-hero)>.wrap>.hub-tabs:has(>:nth-child(5)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+.lesson-row .lock-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font-size:.86rem;font-weight:600}
+
+.wrap.kids>.kid-fm{grid-column:1/-1;margin:0}.wrap.kids>.kid-card{justify-items:stretch;align-content:start}.wrap.kids>.kid-card:not(:has(~.kid-card)):not(.kid-card~.kid-card){grid-column:1/-1}.wrap.kids>.kid-card>.v2-kid-status{max-width:none;margin:0}
+.pn-box>.pn-sw{margin-inline:0;width:auto;max-width:none}.v2-next:has(li) .v2-empty{display:none}
+
+.admin-table td>.btn{vertical-align:middle}
+#gxL .grade-tile{min-height:88px}
+
+:where(#main) :where(select:not([class])){min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;max-width:100%}
+.page-head p>.btn{vertical-align:middle}@media(min-width:1000px){#pnBox.pn-box{padding-inline:0}}#pnBox .pn-sw{margin-inline:0;max-width:none}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -17302,9 +17361,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=cf0af8de37b0";
+    var s=document.createElement("script");s.src="app-more.js?v=9affd64a2e10";
     s.onload=function(){
-      if(window.__moreBuild==="cf0af8de37b0")return ok();
+      if(window.__moreBuild==="9affd64a2e10")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20153,7 +20212,11 @@ const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
 const HERO_SYMBOL={islamic:'<path class="gh-cov" d="M-17 -8.5C-11 -11.5 -5 -11 0 -7.5C5 -11 11 -11.5 17 -8.5V8C11 5.5 5 6 0 9.5C-5 6 -11 5.5 -17 8Z"/><path class="gh-pg" d="M-14.5 -8.5C-9.5 -10.5 -4.5 -9.5 0 -6V6.8C-4.5 3.8 -9.5 3.2 -14.5 5Z"/><path class="gh-pg" d="M14.5 -8.5C9.5 -10.5 4.5 -9.5 0 -6V6.8C4.5 3.8 9.5 3.2 14.5 5Z"/><path class="gh-ln" d="M-11.5 -5C-8.5 -5.8 -5.5 -5.2 -3 -3.6M-11.5 -.8C-8.5 -1.6 -5.5 -1 -3 .6M11.5 -5C8.5 -5.8 5.5 -5.2 3 -3.6M11.5 -.8C8.5 -1.6 5.5 -1 3 .6"/><path class="gh-st" d="M-10 15L0 9.5L10 15"/>',arabic:'<text class="gh-tx" text-anchor="middle" y="7">ض</text>',social:'<circle class="gh-pg gh-o" r="16"/><path class="gh-ln" d="M0 -13V-10M0 13V10M-13 0H-10M13 0H10"/><path class="gh-cov" d="M7.5 -9L2.8 2.8L-2.8 -2.8Z"/><path class="gh-fd" d="M-7.5 9L2.8 2.8L-2.8 -2.8Z"/>',sanaa:'<path class="gh-cov" d="M-1.5 -15.5h3v3h-3zM-6 -9.5C-6 -12.5 6 -12.5 6 -9.5ZM-5.5 -8H5.5L3.5 -2.5C9 1 9.5 8 6 14.5H-6C-9.5 8 -9 1 -3.5 -2.5Z"/><path class="gh-st" d="M-5 -6C-15 -8 -16 4 -8 7M5 1C10 1 11 -6 16.5 -8"/>',international:'<path class="gh-cov" d="M0 -11L19 -3L0 5L-19 -3Z"/><path class="gh-cov" d="M-10.5 2.5L0 7L10.5 2.5V9C6 13 -6 13 -10.5 9Z"/><path class="gh-st gh-thin" d="M15.5 -1.5V8.5"/><circle class="gh-cov" cx="15.5" cy="10.5" r="2.2"/>'}
 const heroPlane=sym=>`<svg class="grade-hero-art" viewBox="0 0 440 150" aria-hidden="true"><path class="gh-path" d="M4 112C50 136 110 134 165 104S262 66 322 92"/><circle class="gh-bub" cx="165" cy="104" r="27"/><g transform="translate(165 102)">${sym||""}</g>\n        <path class="gh-w1" d="M300 48L435 22L333 61Z"/><path class="gh-w2" d="M333 61L435 22L327.4 90Z"/><path class="gh-w3" d="M327.4 90L348.4 68.2L435 22Z"/><path class="gh-w1" d="M348.4 68.2L435 22L373.5 89Z"/></svg>`
 ;
-;;;;;const SV_MARK='<svg class="sv-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 3.8h11v16.4L12 16l-5.5 4.2z"/></svg>'
+;;;;const UNIT_PRE=/^\s*(?:unit\s*\d+|ا?لو?حدة\s+ال[^\s:]+(?:\s+عشرة?)?)\s*[:：.\-–—]\s*/i,unitBare=t=>{const x=String(t||""),m=x.replace(/[\u064B-\u0652\u0670]/g,"").match(UNIT_PRE)
+if(!m)return x
+const i=x.search(/[:：.\-–—]/)
+return i<0?x:x.slice(i+1).trim()},unitNamed=t=>unitBare(t)!==String(t||"")
+;const SV_MARK='<svg class="sv-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 3.8h11v16.4L12 16l-5.5 4.2z"/></svg>'
 ;
 ;;const MASTERED=80,NEARLY=60
 ;
@@ -20746,7 +20809,18 @@ else m.prepend(s)}const shTools=()=>/^#\/my\?(.*&)?tools=1/.test(location.hash)
 const shEn=()=>state.myTrack==="non_native"||LANG==="en"
 ;
 ;
-;function shBar(){document.documentElement.classList.toggle("st-tools",shTools())
+;const EF_SEL=".tch-tools,.table-wrap,.memo-tabs,.term-tabs,.chips,.v2-unav,.hw-tabs,.lesson-tabs,.cal-f"
+const efOne=e=>{const o=e.scrollWidth-e.clientWidth>6&&/auto|scroll/.test(getComputedStyle(e).overflowX),x=Math.abs(e.scrollLeft)
+e.classList.toggle("ef-end",o&&x<e.scrollWidth-e.clientWidth-6)
+e.classList.toggle("ef-start",o&&x>6)}
+let efT=0
+const efScan=()=>{clearTimeout(efT)
+efT=setTimeout(()=>document.querySelectorAll(EF_SEL.split(",").map(x=>"#main "+x).join(",")).forEach(efOne),120)}
+document.addEventListener("scroll",e=>{const t=e.target
+if(t&&t.matches&&t.matches(EF_SEL))efOne(t)},true)
+window.addEventListener("resize",efScan)
+{const mm=document.getElementById("main")
+if(mm&&window.MutationObserver)new MutationObserver(efScan).observe(mm,{childList:true,subtree:true})}function shBar(){document.documentElement.classList.toggle("st-tools",shTools())
 let b=document.getElementById("shBar")
 const g=myGradeNow(),k=location.hash.split("?")[0],tch=!!state.session&&isStaff()&&!isSuper()&&(!isSchoolAdmin()||!!state.teacherSchool),on=!!state.session&&(tch||isStudent()&&g>=5)&&!/^#\/(lesson|test\/|test$|read|rl|live|mushaf|login|mfa|security|preview|drill-live)/.test(k)
 document.body.classList.toggle("has-shbar",on)
@@ -20949,7 +21023,7 @@ const calD=d=>calF(d,{weekday:"long",day:"numeric",month:"long"}),calR=x=>x.star
 ;
 ;;;const calTw=x=>{if(!x.tw)return x
 const w=x.tw,t=d=>new Date(d).toLocaleTimeString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Dubai"}).replace(/\s/g," ")
-return{...x,title:`${w.kind==="post"?CT("الاختبار البعدي","Post-test"):CT("الاختبار التشخيصي","Diagnostic test")}${CT("، الفصل الدراسي ",", term ")}${w.term}`,note:CT(`يُفتح ${t(w.o)} ويُقفل ${t(w.c)}.`,`Opens ${t(w.o)}, closes ${t(w.c)}.`)+(w.cls?` ${CT("الفصول","Classes")}: ${w.cls}.`:"")}}
+return{...x,title:`${w.kind==="post"?CT("الاختبار البعدي","Post-test"):CT("الاختبار التشخيصي","Diagnostic test")}${CT(`، ${TERMS[w.term]||""}`,`, term ${w.term}`)}`,note:CT(`يُفتح ${t(w.o)} ويُقفل ${t(w.c)}.`,`Opens ${t(w.o)}, closes ${t(w.c)}.`)+(w.cls?` ${CT("الفصول","Classes")}: ${w.cls}.`:"")}}
 const calFam=async n=>{const t=ttToday(),{data,error}=await sb.rpc("cal_my",{p_from:t,p_to:ttAdd(t,n)})
 if(error||!data)return null
 const L=[...(data.items||[]).map(calTw),...(data.holidays||[]).map(x=>({...x,kind:"hol",title:(x.title||CT("إجازة","Holiday"))+(x.expected?CT(" (متوقع)"," (expected)"):"")}))].sort((a,b)=>a.starts<b.starts?-1:a.starts>b.starts?1:a.kind==="hol"?-1:0)
@@ -26461,7 +26535,7 @@ const n=(u.querySelector(".unit-head .n")||{}).textContent||i+1
 const t=(u.querySelector(".unit-head h2, .unit-head h3")||{}).textContent||""
 const a=document.createElement("button")
 a.type="button"
-a.innerHTML=`<b>${esc(String(n).trim())}</b>${esc(t.replace(String(n).trim(),"").trim().slice(0,42))}`
+a.innerHTML=`<b>${esc(String(n).trim())}</b><span dir="auto">${esc(unitBare(t).trim())}</span>`
 a.onclick=e=>{e.preventDefault()
 u.scrollIntoView({behavior:"smooth",block:"start"})
 const f=u.querySelector("a")
@@ -26827,7 +26901,7 @@ if(el)to.appendChild(el)
 return el}
 mv(".kid-hw",nextBox)
 mv(".kid-week",nextBox)
-if(!nextBox.querySelector(".kid-hw, .kid-week")||!nextBox.textContent.trim().replace(/الواجبات والتقييمات القادمة|Homework and upcoming assessments/,""))nextBox.insertAdjacentHTML("beforeend",`<p class="v2-empty">${T2("لا واجبات أو تقييمات مسجّلة الآن.","No homework or assessments scheduled now.")}</p>`)
+if(!nextBox.querySelector(".kid-hw, .kid-week, li")||!nextBox.textContent.trim().replace(/الواجبات والتقييمات القادمة|Homework and upcoming assessments/,""))nextBox.insertAdjacentHTML("beforeend",`<p class="v2-empty">${T2("لا واجبات أو تقييمات مسجّلة الآن.","No homework or assessments scheduled now.")}</p>`)
 mv(".kid-pr",homeBox)
 mv(".kid-hs",homeBox)
 mv(".kid-ft",homeBox)
@@ -26848,7 +26922,7 @@ if(main.querySelector(".v2-subjects"))return
 const keys=["islamic","arabic","social","international"],en=LANG==="en"
 const sec=document.createElement("section")
 sec.className="section v2-subjects"
-sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}<svg class="v2-ink-u" viewBox="0 0 220 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10.5c24-4.5 52-6.8 84-5.6 30 1.1 52 4.6 82 3.8 15-.4 29-2 46-4.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 13.2c28-2.2 62-2.6 98-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg></h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="${subjPic(k)}" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
+sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}</h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="${subjPic(k)}" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
 facts.after(sec)}document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest('a[data-goto="sections"]')
 if(!g)return
 const sec=main.querySelector(".v2-subjects")
@@ -26879,6 +26953,9 @@ kick()})
 try{if(new URLSearchParams(location.search).get("v2read")==="sans")document.documentElement.classList.add("v2-sans-read")}catch(e){}return{run}})()
 const intlEnPage=(parts,params)=>{const p=parts[0]||"",a=decodeURIComponent(parts[1]||"")
 if(/^igcse(-|$)/.test(p)||p==="lesson"&&/^(IG-|AR-Y\d+-GC-)/.test(a)||/^(arq|ar-guide|ar-examiners)$/.test(p)&&a==="gcse"||/^ar-(mock|mock-review|mock-attempt|fix)$/.test(p)&&/^gc/i.test(a)||p==="ar-mocks"&&/^gcse$/.test(params.get("q")||params.get("track")||"")||p==="year"&&(params.get("subject")==="igcse"||params.get("track")==="gcse"))return true
+const tq=params&&params.get("track"),fam=!!state.session&&(isStudent()||isParent())
+if(p==="year"&&(tq||isStudent()&&state.myTrack)==="non_native"&&(fam||["social","sanaa"].includes(params.get("subject"))))return true
+if(p==="my"&&isStudent()&&state.myTrack==="non_native")return true
 return!!state.intlEn&&(p==="test"||p==="result")}
 {const sm0=HTMLDialogElement.prototype.showModal
 HTMLDialogElement.prototype.showModal=function(){if(state.intlEn&&!this.hasAttribute("dir")){this.dir="ltr"
