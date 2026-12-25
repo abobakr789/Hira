@@ -8190,6 +8190,13 @@ html:has(.rd-book){overflow-x:clip}
 .drl-w{margin:0 0 16px;padding:18px 22px;border-radius:16px;background:var(--gs)}.drl-w b{color:var(--gd);font-size:1.12rem}.drl-w p{margin:6px 0 0;line-height:2}.drl-end+.drl-w,.drl-end+.drl-a{margin-top:14px}.drl-end~.drl-a{justify-content:center}
 .fbt .row-actions{gap:10px}
 
+.tpar-letter h3{margin:18px 0 6px}
+.fbp section{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px;background:var(--paper)}.fbp h3{margin:0 0 8px;font-size:1.05rem}.fbp-cls{border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px;background:var(--paper)}.fbp-cls h2{margin:0 0 10px;font-size:1.25rem}.fbp-g{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fbp-g section{margin:0}@media(max-width:800px){.fbp-g{grid-template-columns:minmax(0,1fr)}}
+.fbp-goal p{margin:0}.fbp-big{font-size:2.1rem;line-height:1.2;color:var(--hira)}.fbp-tr{position:relative;height:20px;border-radius:10px;background:var(--hira-soft);margin:36px 0 8px}.fbp-tr i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:10px;background:color-mix(in srgb,var(--hira) 45%,var(--paper))}.fbp-tr i.nw,.fbp-tr i:only-of-type{background:var(--hira)}.fbp-tr s{position:absolute;top:-6px;height:32px;border-inline-start:3px dashed var(--ink)}.fbp-tr b{position:absolute;top:-32px;transform:translateX(50%);white-space:nowrap;font-size:.9rem}[dir="ltr"] .fbp-tr b{transform:translateX(-50%)}
+.fbp-t{flex:none;border-radius:999px;padding:2px 12px;font-size:.88rem;font-weight:700;white-space:nowrap}.fbp-t.ok{background:#E2F5EA;color:#1B6B43}.fbp-t.mid{background:#FFF1D0;color:#7A4F00}.fbp-t.low{background:#FDE7E5;color:#A32424}[data-theme="dark"] .fbp-t.ok{background:#17382A;color:#8FD3B6}[data-theme="dark"] .fbp-t.mid{background:#3B2F14;color:#F0C674}[data-theme="dark"] .fbp-t.low{background:#432324;color:#F3A0A0}
+.fbp-c,.fbp-ql{list-style:none;margin:0;padding:0}.fbp-c li,.fbp-ql li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;margin:0;border-top:1px solid var(--line)}.fbp-c li:first-child{border:0}.fbp-c li>span:first-child,.fbp-ql li>span:first-child{flex:1;min-width:0}.fbp-c li>span>span{display:block;font-size:.95rem;color:var(--muted);line-height:1.7}.fbp-ql{counter-reset:q}.fbp-ql li>span:first-child::before{counter-increment:q;content:counter(q) ". ";font-weight:700}.fbp-ql small{display:block;color:var(--muted)}
+.fbp-al{max-width:none!important;background:#FFF1D0;color:#3D2A00;border-radius:14px;padding:10px 14px;margin:0 0 12px}[data-theme="dark"] .fbp-al{max-width:none!important;background:#3B2F14;color:#F7E3B8}.fbp-q>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}@media print{.fbp-tr,.fbp-tr i,.fbp-t{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 
 .bs-plain,.bs-chat,.bs-note,.bs-letter{background:var(--hira-soft);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px}
 .bs-plain summary,.bs-chat summary,.bs-note summary,.bs-letter summary{font-family:var(--font-display,var(--font-text));font-size:1.4rem;line-height:1.5}
@@ -16573,9 +16580,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=0571df89968d";
+    var s=document.createElement("script");s.src="app-more.js?v=fb2512dbdd0f";
     s.onload=function(){
-      if(window.__moreBuild==="0571df89968d")return ok();
+      if(window.__moreBuild==="fb2512dbdd0f")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17571,7 +17578,11 @@ const WS_COLS="lesson_id, student_id, status, round, score, submitted_at, review
 ;;
 ;
 ;
-;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
+const fbProf=d=>+d.subject===1&&!!d.goal&&!!d.base,FB_FEW=4
+;
+;
+;
+;;;;;;;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
 return v==null?d:v}catch(e){return d}}function obW(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function obUid(){if(state.session&&state.session.user)return state.session.user.id
 try{return localStorage.getItem("hira-ob-uid")||""}catch(e){return""}}function obGet(u){const o=obJ("hira-ob:"+(u||obUid()),null)||{}
@@ -19390,7 +19401,7 @@ const TT_SID={arabic:2,islamic:1,social:3,sanaa:5,ittihad:6}
 ;
 ;
 ;
-;;;;;;;const RT_SK={tilawa:["تلاوة","Recitation"],hifz:["حفظ وتسميع","Memorisation"],tafsir:["تفسير وفهم","Meaning"]}
+;;;;;;;;const RT_SK={tilawa:["تلاوة","Recitation"],hifz:["حفظ وتسميع","Memorisation"],tafsir:["تفسير وفهم","Meaning"]}
 const RT_RUB={tilawa:["مخارج الحروف","أحكام التجويد","الطلاقة","الوقف والابتداء","ضبط الحركات"],hifz:["حفظ متقن","تردد يسير","أخطاء في الكلمات","يحتاج إلى مراجعة","ترتيب الآيات"],tafsir:["معاني المفردات","المعنى الإجمالي","الدروس المستفادة","الربط بالواقع"]}
 const RT_PLAN={"مخارج الحروف":"تدريب قصير على مخارج الحروف التي أخطأ فيها: الاستماع لقارئ متقن، ثم النطق الفردي حرفًا في كلمات من المقطع.","أحكام التجويد":"مراجعة الحكم الذي تكرّر الخطأ فيه بأمثلة من المقطع نفسه، ثم قراءة فردية يتابعها المعلم أو زميل متقن.",الطلاقة:"قراءة متكررة للمقطع نفسه (3 مرات) مع زميل، والاستماع لتسجيل متقن قبل كل قراءة.","الوقف والابتداء":"تمرين على علامات الوقف في المصحف: يقف الطالب ويبتدئ في المواضع الصحيحة من المقطع.","ضبط الحركات":"قراءة بطيئة مع تتبّع الحركات بالإصبع، ثم تصحيح الكلمات التي تكرّر فيها الخطأ.","تردد يسير":"مراجعة يومية قصيرة للمقطع، وتسميعه لزميل قبل إعادة التقييم.","أخطاء في الكلمات":"كتابة الكلمات التي أخطأ فيها ومراجعة معانيها، ثم تسميع المقطع مرتين.","يحتاج إلى مراجعة":"جدول مراجعة لثلاثة أيام متتالية، ثم إعادة التسميع.","ترتيب الآيات":"ربط أوائل الآيات بأواخرها، وتسميع المقطع آيةً آية ثم متصلًا.","معاني المفردات":"مراجعة بطاقات المفردات في الدرس، واستعمال كل كلمة في جملة.","المعنى الإجمالي":"تلخيص المقطع بجملة واحدة بلغة الطالب، ثم مقارنتها بالمعنى في الكتاب.","الدروس المستفادة":"استخراج درس واحد من كل آية في جدول قصير.","الربط بالواقع":"نشاط «موقف وقرار» في الدرس، ثم ذكر موقف من حياة الطالب يطبّق فيه المعنى."}
 const rtTermNow=()=>{const m=(new Date).getMonth()
