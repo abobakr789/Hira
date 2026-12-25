@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="0756fcb47bda"
+window.__moreBuild="3900a1e4b047"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -3749,6 +3749,7 @@ if(!B.length&&!D.minutes){el.innerHTML=`<h2>${CT("القراءة هذا الأس
 return}const sub=b=>b.finished?b.max?CT(`الأسئلة ${b.score} من ${b.max}`,`Questions ${b.score} of ${b.max}`):G("أنهاه","أنهته","Finished"):CT(`وصل إلى الصفحة ${b.seen}`,`Reached page ${b.seen}`).replace("وصل",D.girl&&!en?"وصلت":"وصل")
 el.innerHTML=`<h2>${CT("القراءة هذا الأسبوع","Reading this week")}</h2>\n      <p class="rw-sum">${D.minutes?`${G("قرأ","قرأت",`${nm} read for`)} ${en?"":nm} <b>${min(D.minutes)}</b>${D.days?` ${CT("في","over")} <b>${days(D.days)}</b>`:""}`:`${G("قرأ","قرأت",`${nm} read`)} ${en?"":nm}`}${fin?`${D.minutes?CT("، ",", "):" "}${G(D.minutes?"وأنهى":"",D.minutes?"وأنهت":"",D.minutes?"and finished":"")} <b>${RA_N(fin,en,"كتابًا","كتابين","كتب","book","books").replace(/^كتابًا$/,"كتابًا واحدًا")}</b>`:""}.</p>\n      ${B.length?`<div class="lx-lib lb"><section class="lb-sh ra-sh"><div class="lx-rail">${B.map(b=>`<div class="lb-i">${lxCard({id:b.id,code:b.code,R:{title:b.title,cover:b.cover,pages:[]}},{href:`#/read/${encodeURIComponent(b.code)}?from=home`,src:b.img?rdImgUrl(b.img):lxCoverSrc(b.code,{cover:b.cover,pages:[]}),sub:""})}<small>${sub(b)}</small></div>`).join("")}</div></section></div>`:""}\n      ${D.note?`<p class="rw-note"><small>${CT("كتب المعلم عن قراءته","The teacher's note on the reading").replace("قراءته",D.girl&&!en?"قراءتها":"قراءته")}</small><bdi>${esc(D.note)}</bdi></p>`:""}\n      ${D.words&&D.words.length?`<h3>${CT("كلمات جديدة","New words")}</h3><dl class="rw-w">${D.words.map(w=>`<div><dt dir="auto">${esc(w.w)}</dt><dd dir="auto">${esc(rdNoEmo(String(w.m||"").replace(/^[\d#*]\uFE0F?\u20E3\s*/,"")))}</dd></div>`).join("")}</dl>`:""}\n      ${D.q?`<h3>${G("اسألوه عن الكتاب","اسألوها عن الكتاب","Ask about the book")}</h3><p class="rw-q" dir="auto">${esc(D.q.q)}</p><details class="rw-a"><summary>${CT("الجواب","Answer")}</summary><p dir="auto">${esc(D.q.a||"")}</p></details><p class="muted">${G("ثم اسألوه: ما أكثر شيء أعجبك في الكتاب؟ ولماذا؟","ثم اسألوها: ما أكثر شيء أعجبكِ في الكتاب؟ ولماذا؟","Then ask: what did you like most in the book, and why?")}</p>`:""}\n      ${D.voice?`<p><a class="ra-lk" href="#/my-voice${sid===(state.session.user||{}).id?"":"?student="+sid}"><b>${CT(`كتب بصوت ${nm}`,`Books in ${nm}'s voice`)}</b><small>${CT("صفحات سُجّلت هذا الأسبوع: ","Pages recorded this week: ")}${D.voice}</small></a></p>`:""}`}var wsOk=url=>!WS_OFF.test(url||"")&&/resources\/(ie\/(IE-Y\d+-NN?|IG-NN)-T\d-L\d+|ssd\/((SS|SN|EH)-Y\d+-(NN-)?T\d-L\d+))\/worksheets-A4\.(html|pdf)$/.test(url||"")
 var wsUrl=code=>new URL(`resources/${/^(SS|SN|EH)-/.test(code)?"ssd/"+code:/^IG-/.test(code)?"ie/"+code:"ie/IE-"+code}/worksheets-A4.html`,location.href.split("#")[0]).href
+var wsUnit=code=>/-U\d+$/.test(code||"")
 var wsEn=code=>isStaff()?LANG==="en":/-NN-/.test(code)||LANG==="en"
 var wsSubj=(cls,les)=>cls===les||les===5&&cls===3||les===4&&cls===1
 var wsDate=(d,en)=>d?new Date(d).toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"}):""
@@ -3761,43 +3762,69 @@ var wsPill=(r,en)=>{const s=wsState(r,en)
 return`<span class="wsl-pill ${s[0]}">${s[1]}</span>`}
 async function wslMount(box){if(box.dataset.on)return
 box.dataset.on="1"
-const code=box.dataset.code,lid=box.dataset.lid,en=wsEn(code),t=(a,e)=>en?e:a
+const code=box.dataset.code,lid=box.dataset.lid,url=box.dataset.url||"",uw=wsUnit(code),en=wsEn(code),t=(a,e)=>en?e:a
 if(!state.session)return
 box.dir=en?"ltr":"rtl"
-if(isStudent()){const draw=async()=>{const{data:r}=await sb.from("ws_work").select(WS_COLS).eq("lesson_id",lid).eq("student_id",state.session.user.id).maybeSingle()
-const st=r?r.status:"",M={"":[t("أجب عن ورقة العمل هنا وسلّمها لمعلمك، وسيكتب لك ملاحظاته لتحسّن إجابتك.","Answer the worksheet here and send it to your teacher. You will get feedback to improve your answers."),t("أجيب على الورقة","Answer the worksheet")],draft:[t("إجاباتك محفوظة، ولم تسلّم الورقة بعد.","Your answers are saved. You have not sent the worksheet yet."),t("أكمل ورقتي","Continue")],submitted:[t("ورقتك عند معلمك، وسيصلك إشعار حين يكتب ملاحظاته.","Your teacher has your worksheet. You will be notified when feedback is ready."),t("أعرض ما سلّمته","View what I sent")],returned:[t("كتب لك معلمك ملاحظات: اقرأها، وردّ عليها، وحسّن إجابتك.","Your teacher wrote feedback. Read it, reply, and improve your answers."),t("أقرأ الملاحظات وأحسّن إجابتي","Read feedback and improve")],done:[t("اعتمد معلمك ورقتك","Your teacher approved your worksheet")+(r&&r.score!=null?` · ${r.score}%`:"")+".",t("أقرأ الملاحظات وأردّ عليها","Read feedback and reply")]}[st]
-box.innerHTML=`<div class="wsl"><div><b>${t("ورقتي على المنصة","My worksheet online")}</b>${r?wsPill(r,en).replace(t("سلّم، بانتظار التصحيح","Sent, to be marked"),t("سلّمتها","Sent")):""}<p>${M[0]}</p></div><button class="btn btn-primary" type="button">${M[1]}</button></div>`
-box.querySelector("button").onclick=()=>wslOpen({lid,code,sid:state.session.user.id,name:state.profile.full_name_ar,title:box.dataset.title,done:draw})}
-return draw()}if(isParent()){const{data}=await sb.from("ws_work").select(WS_COLS+", profiles!ws_work_student_id_fkey(full_name_ar)").eq("lesson_id",lid).neq("status","draft")
-if(data&&data.length){box.innerHTML=data.map((r,i)=>`<div class="wsl"><div><b>${esc(r.profiles&&r.profiles.full_name_ar||"")}</b>${wsPill(r,en)}<p>${t("سلّم ورقة عمل هذا الدرس على المنصة.","Sent this worksheet online.")}</p></div><button class="btn btn-ghost" type="button" data-i="${i}">${t("أعرض الورقة والملاحظات","View worksheet and feedback")}</button></div>`).join("")
+if(isStudent()){const draw=async()=>{const{data:r}=await sb.from("ws_work").select(WS_COLS).eq("sheet",lid).eq("student_id",state.session.user.id).maybeSingle()
+const st=r?r.status:"",M={"":[uw?t("راجع الوحدة هنا قبل اختبارها: أجب وسلّم لمعلمك، وسيكتب لك ملاحظاته لتحسّن إجابتك.","Review the unit here before its test. Answer and send to your teacher, and you will get feedback to improve."):t("أجب عن ورقة العمل هنا وسلّمها لمعلمك، وسيكتب لك ملاحظاته لتحسّن إجابتك.","Answer the worksheet here and send it to your teacher. You will get feedback to improve your answers."),t("أجيب على الورقة","Answer the worksheet")],draft:[t("إجاباتك محفوظة، ولم تسلّم الورقة بعد.","Your answers are saved. You have not sent the worksheet yet."),t("أكمل ورقتي","Continue")],submitted:[t("ورقتك عند معلمك، وسيصلك إشعار حين يكتب ملاحظاته.","Your teacher has your worksheet. You will be notified when feedback is ready."),t("أعرض ما سلّمته","View what I sent")],returned:[t("كتب لك معلمك ملاحظات: اقرأها، وردّ عليها، وحسّن إجابتك.","Your teacher wrote feedback. Read it, reply, and improve your answers."),t("أقرأ الملاحظات وأحسّن إجابتي","Read feedback and improve")],done:[t("اعتمد معلمك ورقتك","Your teacher approved your worksheet")+(r&&r.score!=null?` · ${r.score}%`:"")+".",t("أقرأ الملاحظات وأردّ عليها","Read feedback and reply")]}[st]
+box.innerHTML=`<div class="wsl"><div><b>${uw?t("ورقة مراجعة الوحدة","Unit review sheet"):t("ورقتي على المنصة","My worksheet online")}</b>${r?wsPill(r,en).replace(t("سلّم، بانتظار التصحيح","Sent, to be marked"),t("سلّمتها","Sent")):""}<p>${M[0]}</p></div><button class="btn btn-primary" type="button">${M[1]}</button></div>`
+box.querySelector("button").onclick=()=>wslOpen({lid,code,url,sid:state.session.user.id,name:state.profile.full_name_ar,title:box.dataset.title,done:draw})}
+return draw()}if(isParent()){const{data}=await sb.from("ws_work").select(WS_COLS+", profiles!ws_work_student_id_fkey(full_name_ar)").eq("sheet",lid).neq("status","draft")
+if(data&&data.length){box.innerHTML=data.map((r,i)=>`<div class="wsl"><div><b>${esc(r.profiles&&r.profiles.full_name_ar||"")}</b>${wsPill(r,en)}<p>${uw?t("سلّم ورقة مراجعة هذه الوحدة على المنصة.","Sent this review sheet online."):t("سلّم ورقة عمل هذا الدرس على المنصة.","Sent this worksheet online.")}</p></div><button class="btn btn-ghost" type="button" data-i="${i}">${t("أعرض الورقة والملاحظات","View worksheet and feedback")}</button></div>`).join("")
 box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=data[+b.dataset.i]
-wslOpen({lid,code,sid:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"",title:box.dataset.title})})}return}if(isStaff())return wslTeacher(box,{lid,code,title:box.dataset.title,year:+box.dataset.y,track:box.dataset.tr,subject:+box.dataset.sj})}async function wslTeacher(box,L){const en=LANG==="en",t=(a,e)=>en?e:a
+wslOpen({lid,code,url,sid:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"",title:box.dataset.title})})}return}if(isStaff())return wslTeacher(box,{lid,code,url,title:box.dataset.title,year:+box.dataset.y,track:box.dataset.tr,subject:+box.dataset.sj})}function wslLessons(nav,api,doc,R,t){const CF=[t("واثق","Confident"),t("متردد","Not sure"),t("أحتاج إلى مراجعة","Need to review")],A=(R.answers||{})["0.0"]||[],M=R.marks||{}
+const rows=[...doc.querySelectorAll(".page")].map((p,i)=>({i,code:p.dataset.ls,name:p.dataset.tab})).filter(x=>x.code).map((x,j)=>{const v=api.order.filter(k=>api.q(k).page===x.i&&M[k]&&M[k].m!=null).map(k=>M[k].m),pc=v.length?Math.round(100*v.reduce((a,b)=>a+b,0)/(2*v.length)):null,c=A[j]==null?null:+A[j]
+return{...x,pc,c,say:pc==null||c==null?"":c===0&&pc<60?t("ثقتك أعلى من نتيجتك، فراجعه جيدًا.","You were more confident than your result. Review it well."):c===2&&pc>=80?t("نتيجتك أفضل مما توقعت.","You did better than you expected."):""}})
+if(!rows.some(x=>x.pc!=null))return
+const d=document.createElement("details")
+d.className="wsl-les"
+d.open=innerWidth>760
+const low=rows.filter(x=>x.pc!=null&&x.pc<80).length
+d.innerHTML=`<summary><b>${t("نتيجتي في كل درس","My result in each lesson")}</b> <span>${low?t(`${low} للمراجعة`,`${low} to review`):t("كلها متقنة","All secure")}</span></summary><ul>${rows.map(x=>`<li><b>${esc(x.name)}</b><span class="pc ${x.pc==null?"":x.pc>=80?"ok":"lo"}">${x.pc==null?"—":x.pc+"%"}</span><span>${x.c==null?"":t("ثقتي قبل البدء: ","My confidence before: ")+CF[x.c]+"."} ${x.say}</span>${x.pc!=null&&x.pc<80?`<a class="btn btn-ghost btn-small" href="#/remedy/${encodeURIComponent(x.code)}">${t("ورقتي العلاجية","My support sheet")}</a>`:"<i></i>"}</li>`).join("")}</ul>`
+nav.before(d)}async function wslTeacher(box,L){const en=LANG==="en",t=(a,e)=>en?e:a,PP=L.paper||null,TB=PP?"ws_unit_work":"ws_work",IDC=PP?"paper_id":"sheet",COLS=PP?WS_COLS.replace("sheet, lesson_id, unit_id","paper_id"):WS_COLS,isT=!!(PP&&PP.kind==="test")
 const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, archived)").eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived&&c.year_group===L.year&&c.track===L.track&&wsSubj(c.subject_id,L.subject))
 if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("year_group",L.year).eq("track",L.track).in("subject_id",L.subject===5?[5,3]:L.subject===4?[4,1]:[L.subject]).limit(20)
-cls=data||[]}if(!cls.length){box.innerHTML=""
-return}let cur=cls[0].id
+cls=data||[]}const seeB=PP?`<div class="wsl-see"><button type="button" class="btn btn-ghost btn-small" data-see>${isT?t("أعرض الاختبار","View the test"):t("أعرض المراجعة","View the review")}</button><button type="button" class="btn btn-ghost btn-small" data-seek>${t("نموذج الإجابة","Answer key")}</button>${PP.pub?"":`<span class="wsl-pill">${t("مسودة لا يراها غيرك","Draft, only you can see it")}</span>`}</div>`:""
+const wireSee=()=>{const a=box.querySelector("[data-see]"),b=box.querySelector("[data-seek]")
+if(a)a.onclick=()=>wspSheet(PP,false,a)
+if(b)b.onclick=()=>wspSheet(PP,true,b)}
+if(!cls.length){box.innerHTML=PP?`<div class="wsl"><div><b>${esc(PP.title)}</b>${seeB}</div></div>`:""
+wireSee()
+return}let cur=cls[0].id,OP=new Set
+const opn=async()=>{if(!isT)return
+const{data}=await sb.from("ws_paper_open").select("class_id").eq("paper_id",PP.id)
+OP=new Set((data||[]).map(x=>x.class_id))}
+await opn()
 const draw=async()=>{const{data:ro}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
 const SS=(ro||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||""})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
-const{data}=SS.length?await sb.from("ws_work").select(WS_COLS).eq("lesson_id",L.lid).in("student_id",SS.map(s=>s.id)):{data:[]}
+const{data}=SS.length?await sb.from(TB).select(COLS).eq(IDC,L.lid).in("student_id",SS.map(s=>s.id)):{data:[]}
 const R={};(data||[]).forEach(r=>{R[r.student_id]=r})
 const need=SS.filter(s=>R[s.id]&&(R[s.id].status==="submitted"||wsHasReply(R[s.id]))),sent=SS.filter(s=>R[s.id]&&R[s.id].status!=="draft")
 const ord=s=>need.includes(s)?0:R[s.id]&&R[s.id].status==="returned"?1:R[s.id]&&R[s.id].status==="done"?2:R[s.id]?3:4,LS=SS.slice().sort((a,b)=>ord(a)-ord(b))
-box.innerHTML=`<details class="wsl-t" ${need.length||box.dataset.open?"open":""}><summary><b>${t("إجابات طلابي على هذه الورقة","My students' answers")}</b><span class="muted">${t(`سلّم ${sent.length} من ${SS.length}`,`${sent.length} of ${SS.length} sent`)}</span>${need.length?`<span class="wsl-pill sub">${t(`${need.length} تنتظرك`,`${need.length} to mark`)}</span>`:""}</summary>\n        ${cls.length>1?`<div class="wsl-cls">${cls.map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id===cur}">${esc(c.name)}</button>`).join("")}</div>`:""}\n        <ul class="wsl-list">${LS.map(s=>{const r=R[s.id]
-return`<li><span>${esc(s.name)}</span>${wsPill(r,en)}<span class="muted">${r&&r.score!=null?r.score+"%":""}</span>${r&&r.status!=="draft"?`<button type="button" class="btn btn-small ${need.includes(s)?"btn-primary":"btn-ghost"}" data-s="${s.id}">${r.status==="submitted"?t("أصحّح","Mark"):t("أعرض","View")}</button>`:"<span></span>"}</li>`}).join("")}</ul>\n        ${sent.length?`<button type="button" class="btn btn-ghost btn-small" data-rep>${t("تقرير الملاحظات وردود الطلاب (للطباعة)","Feedback and response report (print)")}</button>`:`<p class="muted">${t("يظهر لكل طالب فوق الورقة زر «أجيب على الورقة». ويمكنك تكليفهم بها من «كلّف بواجب».","Each student sees “Answer the worksheet” above the sheet. You can also assign it as homework.")}</p>`}</details>`
+box.innerHTML=`<details class="wsl-t" ${need.length||box.dataset.open||PP?"open":""}><summary><b>${PP?esc(PP.title):t("إجابات طلابي على هذه الورقة","My students' answers")}</b><span class="muted">${t(`سلّم ${sent.length} من ${SS.length}`,`${sent.length} of ${SS.length} sent`)}</span>${need.length?`<span class="wsl-pill sub">${t(`${need.length} تنتظرك`,`${need.length} to mark`)}</span>`:""}</summary>${seeB}\n        ${cls.length>1?`<div class="wsl-cls">${cls.map(c=>`<button type="button" class="chip" data-c="${c.id}" aria-pressed="${c.id===cur}">${esc(c.name)}</button>`).join("")}</div>`:""}\n        ${isT?`<p class="wsl-op"><span>${OP.has(cur)?t("الاختبار مفتوح لهذا الفصل.","The test is open for this class."):t("الاختبار مغلق. لا يراه الطلاب قبل أن تفتحه.","The test is closed. Students cannot see it until you open it.")}</span><button type="button" class="btn btn-small ${OP.has(cur)?"btn-ghost":"btn-primary"}" data-op="${OP.has(cur)?0:1}">${OP.has(cur)?t("أغلق الاختبار","Close the test"):t("أفتح الاختبار","Open the test")}</button></p>`:""}\n        <ul class="wsl-list">${LS.map(s=>{const r=R[s.id]
+return`<li><span>${esc(s.name)}</span>${wsPill(r,en)}<span class="muted">${r&&r.score!=null?r.score+"%":""}</span>${r&&r.status!=="draft"?`<button type="button" class="btn btn-small ${need.includes(s)?"btn-primary":"btn-ghost"}" data-s="${s.id}">${r.status==="submitted"?t("أصحّح","Mark"):t("أعرض","View")}</button>`:"<span></span>"}</li>`}).join("")}</ul>\n        ${sent.length?`<button type="button" class="btn btn-ghost btn-small" data-rep>${t("تقرير الملاحظات وردود الطلاب (للطباعة)","Feedback and response report (print)")}</button>`:PP?"":`<p class="muted">${t("يظهر لكل طالب فوق الورقة زر «أجيب على الورقة». ويمكنك تكليفهم بها من «كلّف بواجب».","Each student sees “Answer the worksheet” above the sheet. You can also assign it as homework.")}</p>`}</details>`
 box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cur=b.dataset.c
 box.dataset.open="1"
 draw()})
+wireSee()
+const ob=box.querySelector("[data-op]")
+if(ob)ob.onclick=async()=>{ob.disabled=true
+const on=ob.dataset.op==="1",{error}=await sb.rpc("wsp_open",{p_paper:PP.id,p_class:cur,p_on:on})
+if(error)toast(error.message)
+else toast(on?t("فُتح الاختبار لطلاب الفصل","Test opened for the class"):t("أُغلق الاختبار","Test closed"))
+await opn()
+draw()}
 const list=LS.filter(s=>R[s.id]&&R[s.id].status!=="draft"),open=s=>{box.dataset.open="1"
 const nx=need.filter(x=>x.id!==s.id)[0]
-wslOpen({lid:L.lid,code:L.code,sid:s.id,name:s.name,title:L.title,staff:true,next:nx?()=>{need.splice(need.indexOf(s),1)
+wslOpen({paper:PP,lid:L.lid,code:L.code,url:L.url,sid:s.id,name:s.name,title:L.title,staff:true,next:nx?()=>{need.splice(need.indexOf(s),1)
 open(nx)}:null,done:draw})}
 box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>open(list.find(s=>s.id===b.dataset.s)))
 const rp=box.querySelector("[data-rep]")
 if(rp)rp.onclick=async()=>{rp.disabled=true
-const{data:F}=await sb.from("ws_work").select("*").eq("lesson_id",L.lid).in("student_id",list.map(s=>s.id))
+const{data:F}=await sb.from(TB).select("*").eq(IDC,L.lid).in("student_id",list.map(s=>s.id))
 rp.disabled=false
-wslReport({code:L.code,title:L.title,cls:(cls.find(c=>c.id===cur)||{}).name,total:SS.length,rows:list.map(s=>({name:s.name,r:(F||[]).find(x=>x.student_id===s.id)})).filter(x=>x.r)})}}
+wslReport({paper:PP,code:L.code,title:L.title,cls:(cls.find(c=>c.id===cur)||{}).name,total:SS.length,rows:list.map(s=>({name:s.name,r:(F||[]).find(x=>x.student_id===s.id)})).filter(x=>x.r)})}}
 await draw()}var wsMk=(m,en)=>m==null?"":(en?["Needs another look","Partly right","Correct"]:["تحتاج مراجعة","صحيحة جزئيًّا","صحيحة"])[m]
 function wsTrail(r){const H=(r.history||[]).slice()
 const live=r.status==="submitted"?{tx:r.tx,re:r.replies}:{re:r.replies,tx:null},keys=[],seen={}
@@ -3808,17 +3835,22 @@ return x[0]-y[0]||x[1]-y[1]})
 return keys.map(k=>({q:(r.qs||{})[k]||"",steps:H.map((h,i)=>{const n=H[i+1]||live,m=(h.marks||{})[k]||{}
 return{a:(h.tx||{})[k]||"",m:m.m,c:m.c,re:(n.re||{})[k]||"",b:n.tx?n.tx[k]||"":null}}).filter(s=>s.c||s.m!=null)})).filter(x=>x.steps.length)}function wsTrailHtml(r,en){const t=(a,e)=>en?e:a,T=wsTrail(r),H=r.history||[],last=H[H.length-1]
 return`<table><thead><tr><th style="width:21%">${t("السؤال","Question")}</th><th style="width:20%">${t("إجابة الطالب","Student's answer")}</th><th style="width:21%">${t("ملاحظة المعلم","Teacher feedback")}</th><th style="width:18%">${t("ردّ الطالب","Student's response")}</th><th style="width:20%">${t("الإجابة بعد التحسين","Improved answer")}</th></tr></thead><tbody>${T.map(x=>x.steps.map((s,i)=>`<tr><td>${i?"":esc(x.q)}</td><td>${esc(s.a)||"—"}</td><td>${s.m!=null?`<b>${wsMk(s.m,en)}</b><br>`:""}${esc(s.c||"")}</td><td>${esc(s.re)||"—"}</td><td>${s.b!=null&&s.b!==s.a?esc(s.b):"—"}</td></tr>`).join("")).join("")||`<tr><td colspan="5">${t("لا ملاحظات مسجلة بعد.","No feedback recorded yet.")}</td></tr>`}</tbody></table>\n      ${H.filter(h=>h.note).map(h=>`<p class="n"><b>${t("ملاحظة عامة","Overall comment")} (${wsDate(h.rat,en)}${h.by?" · "+esc(h.by):""}):</b> ${esc(h.note)}</p>`).join("")}${(()=>{const g=H.map(h=>(h.re||{})._).concat([(r.replies||{})._]).filter(Boolean)
-return g.map(x=>`<p class="n"><b>${t("ردّ الطالب العام","Student's overall response")}:</b> ${esc(x)}</p>`).join("")})()}\n      <p class="n">${H.length?`${t("عدد جولات الملاحظات","Feedback rounds")}: ${H.length} · ${t("النتيجة","Score")}: ${H.map(h=>h.score==null?"—":h.score+"%").join(en?" → ":" ← ")}`:""}${last&&last.ok?" · "+t("اعتمدها المعلم","Approved"):""}</p>`}function wslReport(o){const en=o.rows.length===1&&!isStaff()?wsEn(o.code):LANG==="en",t=(a,e)=>en?e:a,n=o.rows.length,fb=o.rows.filter(x=>(x.r.history||[]).length),rep=fb.filter(x=>(x.r.history||[]).some(h=>Object.keys(h.re||{}).length)||Object.keys(x.r.replies||{}).length),imp=fb.filter(x=>{const H=x.r.history,a=H[0].score,b=H[H.length-1].score
+return g.map(x=>`<p class="n"><b>${t("ردّ الطالب العام","Student's overall response")}:</b> ${esc(x)}</p>`).join("")})()}\n      <p class="n">${H.length?`${t("عدد جولات الملاحظات","Feedback rounds")}: ${H.length} · ${t("النتيجة","Score")}: ${H.map(h=>h.score==null?"—":h.score+"%").join(en?" → ":" ← ")}`:""}${last&&last.ok?" · "+t("اعتمدها المعلم","Approved"):""}</p>`}function wslReport(o){const en=o.rows.length===1&&!isStaff()?o.paper?!!o.paper.en:wsEn(o.code):LANG==="en",t=(a,e)=>en?e:a,n=o.rows.length,fb=o.rows.filter(x=>(x.r.history||[]).length),rep=fb.filter(x=>(x.r.history||[]).some(h=>Object.keys(h.re||{}).length)||Object.keys(x.r.replies||{}).length),imp=fb.filter(x=>{const H=x.r.history,a=H[0].score,b=H[H.length-1].score
 return H.length>1&&a!=null&&b!=null&&b>a})
 const w=window.open("","_blank")
 if(!w){toast(t("اسمح بفتح النوافذ لطباعة التقرير","Allow pop-ups to print the report"))
-return}w.document.write(`<!doctype html><html lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}"><head><meta charset="utf-8"><title>${t("تقرير الملاحظات وردود الطلاب","Feedback and response report")} · ${esc(o.title)}</title><style>@font-face{font-family:Q;src:url("${new URL("art/fonts/qomra-Medium.woff2",location.href.split("#")[0]).href}")}@page{size:A4 landscape;margin:11mm}body{font-family:${en?"":"Q,"}Arial,sans-serif;color:#14304D;font-size:11.5pt;line-height:1.6;margin:18px}h1{font-size:19pt;margin:0;color:#0B2F52}h2{font-size:14pt;margin:18px 0 6px;color:#0D4C8C}.top{background:#E1F0FE;border-radius:12px;padding:12px 18px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.k{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #9CC7EE;padding:5px 8px;text-align:start;vertical-align:top;overflow-wrap:anywhere}th{background:#E1F0FE;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}.st{break-before:page}.st:first-of-type{break-before:auto}.n{margin:5px 0}@media print{.np{display:none}}</style></head><body>\n      <p class="np"><button onclick="print()" style="font:inherit;padding:8px 24px">${t("طباعة أو حفظ PDF","Print or save as PDF")}</button></p>\n      <div class="top"><h1>${t("تقرير الملاحظات وردود الطلاب","Feedback and response report")}</h1><div>${t("ورقة عمل درس","Worksheet")}: ${esc(o.title)}${o.cls?" · "+esc(o.cls):""} · ${wsDate(new Date,en)}</div>\n      ${o.total?`<div class="k"><span>${t("سلّموا","Sent")}: <b>${n} / ${o.total}</b></span><span>${t("كُتبت لهم ملاحظات","Received feedback")}: <b>${fb.length}</b></span><span>${t("ردّوا على الملاحظات","Responded to feedback")}: <b>${rep.length}</b></span><span>${t("تحسّنت نتيجتهم","Improved their score")}: <b>${imp.length}</b></span></div>`:""}</div>\n      ${o.rows.map(x=>`<section class="st"><h2>${esc(x.name)}</h2>${wsTrailHtml(x.r,en)}</section>`).join("")}</body></html>`)
+return}w.document.write(`<!doctype html><html lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}"><head><meta charset="utf-8"><title>${t("تقرير الملاحظات وردود الطلاب","Feedback and response report")} · ${esc(o.title)}</title><style>@font-face{font-family:Q;src:url("${new URL("art/fonts/qomra-Medium.woff2",location.href.split("#")[0]).href}")}@page{size:A4 landscape;margin:11mm}body{font-family:${en?"":"Q,"}Arial,sans-serif;color:#14304D;font-size:11.5pt;line-height:1.6;margin:18px}h1{font-size:19pt;margin:0;color:#0B2F52}h2{font-size:14pt;margin:18px 0 6px;color:#0D4C8C}.top{background:#E1F0FE;border-radius:12px;padding:12px 18px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.k{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #9CC7EE;padding:5px 8px;text-align:start;vertical-align:top;overflow-wrap:anywhere}th{background:#E1F0FE;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}.st{break-before:page}.st:first-of-type{break-before:auto}.n{margin:5px 0}@media print{.np{display:none}}</style></head><body>\n      <p class="np"><button onclick="print()" style="font:inherit;padding:8px 24px">${t("طباعة أو حفظ PDF","Print or save as PDF")}</button></p>\n      <div class="top"><h1>${t("تقرير الملاحظات وردود الطلاب","Feedback and response report")}</h1><div>${o.paper||wsUnit(o.code)?"":t("ورقة عمل درس","Worksheet")+": "}${esc(o.title)}${o.cls?" · "+esc(o.cls):""} · ${wsDate(new Date,en)}</div>\n      ${o.total?`<div class="k"><span>${t("سلّموا","Sent")}: <b>${n} / ${o.total}</b></span><span>${t("كُتبت لهم ملاحظات","Received feedback")}: <b>${fb.length}</b></span><span>${t("ردّوا على الملاحظات","Responded to feedback")}: <b>${rep.length}</b></span><span>${t("تحسّنت نتيجتهم","Improved their score")}: <b>${imp.length}</b></span></div>`:""}</div>\n      ${o.rows.map(x=>`<section class="st"><h2>${esc(x.name)}</h2>${wsTrailHtml(x.r,en)}</section>`).join("")}</body></html>`)
 w.document.close()}async function wslOpen(o){const old=document.getElementById("wslOv")
 if(old)old.remove()
-const en=wsEn(o.code),t=(a,e)=>en?e:a,mine=isStudent()&&o.sid===state.session.user.id,staff=!!o.staff,LK="hiraa-ws-"+o.sid+"-"+o.lid+(staff?"-t":"")
-const{data:row,error}=await sb.from("ws_work").select("*").eq("lesson_id",o.lid).eq("student_id",o.sid).maybeSingle()
+const PP=o.paper||null,TB=PP?"ws_unit_work":"ws_work",IDC=PP?"paper_id":"sheet",WD=(a,e)=>PP?[PP.kind==="test"?"الاختبار":"المراجعة",PP.kind==="test"?"test":"review"]:[a,e]
+const en=PP?isStaff()?LANG==="en":!!PP.en:wsEn(o.code),t=(a,e)=>en?e:a,mine=isStudent()&&o.sid===state.session.user.id,staff=!!o.staff,LK="hiraa-ws-"+o.sid+"-"+o.lid+(staff?"-t":"")
+const{data:row,error}=await sb.from(TB).select("*").eq(IDC,o.lid).eq("student_id",o.sid).maybeSingle()
 if(error&&staff){toast(error.message)
-return}let R=row||{status:"draft",round:0,answers:{},replies:{},history:[]}
+return}let doc=null
+if(PP){const g=await sb.rpc("wsp_get",{p_paper:o.lid,p_student:o.sid})
+if(g.error){toast(g.error.message)
+if(o.done)o.done()
+return}doc=g.data}let R=row||{status:"draft",round:0,answers:{},replies:{},history:[]}
 const st=R.status,H=R.history||[],edit=mine&&(st==="draft"||st==="returned"),canReply=mine&&(st==="returned"||st==="done"),grade=staff&&st!=="draft"
 let local=null
 try{local=JSON.parse(localStorage.getItem(LK)||"null")}catch(e){}const ov=document.createElement("div")
@@ -3827,12 +3859,14 @@ ov.className="wsl-ov"
 ov.dir=en?"ltr":"rtl"
 ov.setAttribute("role","dialog")
 ov.setAttribute("aria-modal","true")
-ov.setAttribute("aria-label",t("ورقة العمل","Worksheet"))
-ov.innerHTML=`<header><button type="button" class="wsl-x" aria-label="${t("إغلاق","Close")}">✕</button><div class="wsl-h"><b>${esc(o.title||"")}</b><small>${staff||!mine?esc(o.name||"")+" · ":""}<span id="wslN"></span><span id="wslS" role="status"></span></small></div>\n        <div class="wsl-a">${H.length?`<button type="button" class="btn btn-ghost btn-small" id="wslR">${t("تقرير الورقة","Report")}</button>`:""}${staff?`<a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="${esc(wsUrl(o.code).replace(/worksheets-A4\.html$/,/^Y9-/.test(o.code)?"answer-key.pdf":"answer-key.html"))}">${t("مفتاح الإجابة","Answer key")}</a>`:""}${edit?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${st==="returned"?t("أسلّم النسخة المحسّنة","Send improved copy"):t("أسلّم لمعلمي","Send to my teacher")}</button>`:mine&&st==="done"?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${t("أرسل ردّي","Send my reply")}</button>`:""}</div></header>\n      ${(canReply||!staff&&H.length)&&(R.note||R.score!=null)?`<div class="wsl-note"><b>${t("ملاحظة معلمي","My teacher's comment")}${R.score!=null?` · ${R.score}%`:""}</b><p>${esc(R.note||"")}</p>${canReply?`<textarea id="wslRe" rows="1" maxlength="1500" dir="auto" placeholder="${t("ردّي على معلمي (اختياري)","My reply to my teacher (optional)")}">${esc((R.replies||{})._||"")}</textarea>`:""}</div>`:""}\n      <nav class="wsl-pg" id="wslP" aria-label="${t("صفحات الورقة","Worksheet pages")}"></nav>\n      <iframe class="htmlv wsl-fr" title="${t("ورقة العمل","Worksheet")}" src="${esc(wsUrl(o.code))}"></iframe>\n      ${grade?`<footer><p class="wsl-g" id="wslG" role="status"></p><div class="wsl-q">${(en?["Well done, a precise answer.","Add evidence for your answer.","Explain more, with an example.","Read the lesson again, then improve this."]:["أحسنت، إجابتك دقيقة.","اذكر الدليل على إجابتك.","وضّح أكثر بمثال.","ارجع إلى الدرس ثم حسّن إجابتك."]).map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>\n        ${(R.replies||{})._?`<p class="wsl-re"><b>${t("ردّ الطالب:","Student's reply:")}</b> ${esc(R.replies._)}</p>`:""}\n        <div class="wsl-f"><textarea id="wslT" rows="2" maxlength="3000" dir="auto" placeholder="${t("ملاحظة عامة للطالب: ما أحسن فيه، وخطوته القادمة","Overall comment: what went well, and the next step")}"></textarea><label>${t("النتيجة","Score")} <input type="number" id="wslM" min="0" max="100" inputmode="numeric"> %</label>\n        <button type="button" class="btn btn-ghost" data-ok="0">${t("أعيدها ليحسّنها","Return to improve")}</button><button type="button" class="btn btn-primary" data-ok="1">${t("أعتمد الورقة","Approve")}</button></div></footer>`:""}`
+ov.setAttribute("aria-label",t(...WD("ورقة العمل","Worksheet")))
+ov.innerHTML=`<header><button type="button" class="wsl-x" aria-label="${t("إغلاق","Close")}">✕</button><div class="wsl-h"><b>${esc(o.title||"")}</b><small>${staff||!mine?esc(o.name||"")+" · ":""}<span id="wslN"></span><span id="wslS" role="status"></span></small></div>\n        <div class="wsl-a">${H.length?`<button type="button" class="btn btn-ghost btn-small" id="wslR">${t("تقرير الورقة","Report")}</button>`:""}${staff&&!PP&&!wsUnit(o.code)?`<a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="${esc(wsUrl(o.code).replace(/worksheets-A4\.html$/,/^Y9-/.test(o.code)?"answer-key.pdf":"answer-key.html"))}">${t("مفتاح الإجابة","Answer key")}</a>`:""}${edit?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${st==="returned"?t("أسلّم النسخة المحسّنة","Send improved copy"):t("أسلّم لمعلمي","Send to my teacher")}</button>`:mine&&st==="done"?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${t("أرسل ردّي","Send my reply")}</button>`:""}</div></header>\n      ${(canReply||!staff&&H.length)&&(R.note||R.score!=null)?`<div class="wsl-note"><b>${t("ملاحظة معلمي","My teacher's comment")}${R.score!=null?` · ${R.score}%`:""}</b><p>${esc(R.note||"")}</p>${canReply?`<textarea id="wslRe" rows="1" maxlength="1500" dir="auto" placeholder="${t("ردّي على معلمي (اختياري)","My reply to my teacher (optional)")}">${esc((R.replies||{})._||"")}</textarea>`:""}</div>`:""}\n      <nav class="wsl-pg" id="wslP" aria-label="${t("صفحات الورقة","Worksheet pages")}"></nav>\n      <iframe class="htmlv wsl-fr" title="${t(...WD("ورقة العمل","Worksheet"))}" ${PP?"":`src="${esc(o.url?new URL(o.url,location.href.split("#")[0]).href:wsUrl(o.code))}"`}></iframe>\n      ${grade?`<footer><p class="wsl-g" id="wslG" role="status"></p><div class="wsl-q">${(en?["Well done, a precise answer.","Add evidence for your answer.","Explain more, with an example.","Read the lesson again, then improve this."]:["أحسنت، إجابتك دقيقة.","اذكر الدليل على إجابتك.","وضّح أكثر بمثال.","ارجع إلى الدرس ثم حسّن إجابتك."]).map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>\n        ${(R.replies||{})._?`<p class="wsl-re"><b>${t("ردّ الطالب:","Student's reply:")}</b> ${esc(R.replies._)}</p>`:""}\n        <div class="wsl-f"><textarea id="wslT" rows="2" maxlength="3000" dir="auto" placeholder="${t("ملاحظة عامة للطالب: ما أحسن فيه، وخطوته القادمة","Overall comment: what went well, and the next step")}"></textarea><label>${t("النتيجة","Score")} <input type="number" id="wslM" min="0" max="100" inputmode="numeric"> %</label>\n        <button type="button" class="btn btn-ghost" data-ok="0">${t("أعيدها ليحسّنها","Return to improve")}</button><button type="button" class="btn btn-primary" data-ok="1">${t("أعتمد الورقة","Approve")}</button></div></footer>`:""}`
 document.body.appendChild(ov)
 const ovf=document.body.style.overflow
 document.body.style.overflow="hidden"
-const $=q=>ov.querySelector(q),fr=$("iframe"),say=s=>{const e=$("#wslS")
+const $=q=>ov.querySelector(q),fr=$("iframe")
+if(PP)fr.srcdoc=doc.html
+const say=s=>{const e=$("#wslS")
 if(e)e.textContent=s?" · "+s:""}
 let api=null,dirty=false,tm=null,busy=false,closed=false
 const reps=()=>{const x=canReply&&api?api.fb():{},g=$("#wslRe")
@@ -3845,7 +3879,7 @@ clearTimeout(tm)
 const was=dirty
 dirty=false
 say(t("يُحفظ…","Saving…"))
-const{data,error:er}=await sb.rpc("wsw_save",{p_lesson:o.lid,p_answers:st==="done"?R.answers:api.get(),p_replies:canReply?reps():{},p_submit:!!submit,p_qs:submit?api.texts():null,p_tx:submit?api.says():null})
+const{data,error:er}=await sb.rpc(PP?"wsp_save":"wsw_save",{[PP?"p_paper":"p_lesson"]:o.lid,p_answers:st==="done"?R.answers:api.get(),p_replies:canReply?reps():{},p_submit:!!submit,p_qs:submit?api.texts():null,p_tx:submit?api.says():null})
 busy=false
 if(er){dirty=was||dirty
 const net=!navigator.onLine||/fetch|network|load failed/i.test(er.message)
@@ -3886,27 +3920,28 @@ n.onclick=()=>d.remove()
 y.onclick=()=>{d.remove()
 fn()}}
 const rb=$("#wslR")
-if(rb)rb.onclick=()=>wslReport({code:o.code,title:o.title,rows:[{name:o.name,r:R}]})
+if(rb)rb.onclick=()=>wslReport({paper:PP,code:o.code,title:o.title,rows:[{name:o.name,r:R}]})
 const boot=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
 if(!d||!d.querySelector(".page,.pg")){say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 return}if(w.__ws)return
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/wsfill.js?v=3",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/wsfill.js?v=4",location.href.split("#")[0]).href
 s.onload=ready
 s.onerror=()=>say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 d.head.appendChild(s)}catch(e){say(e.message)}}
 const ready=async()=>{api=fr.contentWindow.__ws
 let keys=null
 if(grade){say(t("تُفتح الورقة…","Opening…"))
-try{const{data}=await sb.rpc("wsw_key",{p_lesson:o.lid})
-keys=data}catch(e){}say("")
+try{if(PP)keys=doc.key
+else{const{data}=await sb.rpc("wsw_key",{p_lesson:o.lid})
+keys=data}}catch(e){}say("")
 if(closed)return}const fresh=local&&!staff&&edit&&local.r===R.round&&(!row||local.at>new Date(R.updated_at).getTime()-1e3)
 api.set(fresh?local.a:R.answers)
 if(fresh){R.replies=local.re||R.replies
 const g=$("#wslRe")
 if(g)g.value=(R.replies||{})._||""}const last=H[H.length-1],prev=st==="submitted"?last:H[H.length-2]
-if(grade){const D=local&&local.r===R.round?local:null,mk=D?D.m:st==="submitted"?{}:R.marks||{},sc=$("#wslM"),auto=()=>{const v=Object.values(api.fb()).filter(x=>x.m!=null)
-if(!sc.dataset.own)sc.value=v.length?Math.round(100*v.reduce((a,x)=>a+x.m,0)/(2*v.length)):""}
+if(grade){const D=local&&local.r===R.round?local:null,mk=D?D.m:st==="submitted"?{}:R.marks||{},sc=$("#wslM"),auto=()=>{const wt=PP&&doc.weights||{},v=Object.entries(api.fb()).filter(x=>x[1].m!=null),g=k=>wt[k]||1
+if(!sc.dataset.own)sc.value=v.length?Math.round(100*v.reduce((a,x)=>a+x[1].m*g(x[0]),0)/(2*v.reduce((a,x)=>a+g(x[0]),0))):""}
 api.bars({mode:"review",keys,marks:mk,prev:prev&&st==="submitted"?prev.marks:null,was:prev&&st==="submitted"?prev.tx||{}:null,re:st==="submitted"?R.replies:wsHasReply(R)||st!=="submitted"?R.replies:null,onMark:()=>{auto()
 keep()}})
 $("#wslT").value=D?D.n:st==="submitted"?"":R.note||""
@@ -3926,6 +3961,7 @@ done()
 const open=api.order.filter(k=>{const e=K[k]
 return e&&!e.x&&!have[k]&&!api.auto(k,e,R.round)&&api.check(k,e).open})
 if(!open.length){sg.textContent=t("الملاحظات مقترحة من مفتاح الإجابة. راجعها ثم أرسل.","Comments suggested from the answer key. Check them, then send.")
+return}if(PP){sg.textContent=t(`صُحّحت الأسئلة المغلقة من المفتاح، وبقي ${open.length} من الأسئلة الكتابية لتقديرك. النتيجة محسوبة مما صُحّح.`,`Closed questions are marked from the key. ${open.length} written answers are left for you. The score covers what is marked so far.`)
 return}sg.innerHTML=`<span class="wsl-w"></span>${t("صُحّحت الأسئلة المغلقة، وتُكتب الآن ملاحظات الأسئلة الكتابية…","Closed questions are marked. Writing comments on the written answers…")}`
 let x=null,er=""
 try{const{data:sd}=await sb.auth.getSession(),q=await fetch(cfg.supabaseUrl+"/functions/v1/ws-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+(sd.session&&sd.session.access_token||"")},body:JSON.stringify({lesson:o.lid,student:o.sid})})
@@ -3954,7 +3990,7 @@ ov.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const M=api.fb()
 if(!Object.keys(M).length&&!note){toast(t("اكتب ملاحظة واحدة على الأقل، أو قدّر سؤالًا","Write at least one comment, or mark a question"))
 return}const go=async()=>{ov.querySelectorAll("[data-ok]").forEach(x=>x.disabled=true)
 const v=sc.value===""?null:Math.max(0,Math.min(100,Math.round(+sc.value)))
-const{error:er}=await sb.rpc("wsw_review",{p_lesson:o.lid,p_student:o.sid,p_round:R.round,p_marks:M,p_note:note||null,p_score:v,p_done:ok})
+const{error:er}=await sb.rpc(PP?"wsp_review":"wsw_review",{[PP?"p_paper":"p_lesson"]:o.lid,p_student:o.sid,p_round:R.round,p_marks:M,p_note:note||null,p_score:v,p_done:ok})
 if(er){toast(er.message)
 ov.querySelectorAll("[data-ok]").forEach(x=>x.disabled=false)
 return}try{localStorage.removeItem(LK)}catch(e){}toast(ok?t("اعتُمدت الورقة ووصلت ملاحظاتك للطالب","Approved. The student can see your feedback"):t("أُعيدت الورقة للطالب ليحسّنها","Returned to the student to improve"))
@@ -3966,9 +4002,13 @@ api.on(()=>{if(mine)touch()})
 const g=$("#wslRe")
 if(g)g.oninput=touch
 count()
+if(wsUnit(o.code)&&H.length&&st!=="submitted")wslLessons($(".wsl-pg"),api,fr.contentDocument,R,t)
 const pages=[...new Set(api.order.map(k=>api.q(k).page))],P=$("#wslP")
+const pl=PP?pages.map(p=>{const q=fr.contentDocument.querySelectorAll(".page,.pg")[p].querySelector(".pill")
+return q?q.textContent.trim():""}):[],uq=pl.length&&pl.every(x=>x)&&new Set(pl).size===pl.length
 P.innerHTML=pages.map((p,i)=>{const q=fr.contentDocument.querySelectorAll(".page,.pg")[p],c=q&&q.querySelector(".goal,.crit")
-return`<button type="button" class="chip" title="${esc(c?c.textContent.replace(/[^\p{L}\p{N}\p{M}\s.,،:؛()«»?؟'’-]/gu,"").trim():"")}">${/^(SS|SN|EH)-/.test(o.code)&&i<4?t("المستوى ","Level ")+(/-NN-/.test(o.code)&&i===3?"3+":i+1):c&&i<4&&!/^IG-/.test(o.code)?t("المعيار ","Criterion ")+(i+1):t("الصفحة ","Page ")+(i+1)}</button>`}).join("")
+if(PP)return`<button type="button" class="chip">${uq?esc(pl[i]):t("الصفحة ","Page ")+(i+1)}</button>`
+return`<button type="button" class="chip" title="${esc(c?c.textContent.replace(/[^\p{L}\p{N}\p{M}\s.,،:؛()«»?؟'’-]/gu,"").trim():"")}">${q&&q.dataset.tab?esc(q.dataset.tab):/^(SS|SN|EH)-/.test(o.code)&&i<4?t("المستوى ","Level ")+(/-NN-/.test(o.code)&&i===3?"3+":i+1):c&&i<4&&!/^IG-/.test(o.code)?t("المعيار ","Criterion ")+(i+1):t("الصفحة ","Page ")+(i+1)}</button>`}).join("")
 P.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>fr.contentDocument.querySelectorAll(".page,.pg")[pages[i]].scrollIntoView({behavior:"smooth",block:"start"}))
 if(fresh){dirty=true
 tm=setTimeout(()=>save(false),1200)}if(canReply&&st==="returned"){const k=api.order.find(x=>(R.marks||{})[x])
@@ -3979,7 +4019,7 @@ return}return save(true).then(x=>{if(x){toast(t("وصل ردّك إلى معلم
 close()}})}if(!c[0]){toast(t("أجب عن سؤال واحد على الأقل","Answer at least one question"))
 return}if(st==="returned"&&!Object.keys(re).length&&!chg&&!dirty){const l0=(H[H.length-1]||{}).tx||{},n0=api.says()
 if(JSON.stringify(l0)===JSON.stringify(n0)){toast(t("ردّ على ملاحظة أو حسّن إجابة قبل التسليم","Reply to a comment or improve an answer before sending"))
-return}}ask(c[0]<c[1]?t(`بقي ${c[1]-c[0]} من الأسئلة بلا إجابة. تسلّم الورقة الآن؟`,`${c[1]-c[0]} questions have no answer yet. Send the worksheet now?`):t("تسلّم الورقة لمعلمك الآن؟ لن تستطيع تغييرها حتى يكتب ملاحظاته.","Send the worksheet to your teacher now? You cannot change it until feedback is ready."),t("نعم، أسلّمها","Yes, send it"),async()=>{while(busy)await new Promise(k=>setTimeout(k,120))
+return}}ask(c[0]<c[1]?t(`بقي ${c[1]-c[0]} من الأسئلة بلا إجابة. تسلّم الورقة الآن؟`,`${c[1]-c[0]} questions have no answer yet. Send the worksheet now?`):PP&&PP.kind==="test"&&st==="draft"?t("تسلّم الاختبار لمعلمك الآن؟ راجع إجاباتك، فلن تستطيع تغييرها بعد التسليم.","Send the test to your teacher now? Check your answers first; you cannot change them after sending."):t("تسلّم الورقة لمعلمك الآن؟ لن تستطيع تغييرها حتى يكتب ملاحظاته.","Send the worksheet to your teacher now? You cannot change it until feedback is ready."),t("نعم، أسلّمها","Yes, send it"),async()=>{while(busy)await new Promise(k=>setTimeout(k,120))
 gb.disabled=true
 const x=await save(true)
 gb.disabled=false
@@ -3988,8 +4028,10 @@ toast(t("سلّمت ورقتك. سيصلك إشعار بملاحظات معلم�
 close()}})}}
 if(fr.contentDocument&&fr.contentDocument.readyState==="complete"&&fr.contentDocument.querySelector(".page,.pg"))boot()
 fr.addEventListener("load",boot)}async function wslHome(el,ids,names){if(!el||!ids.length)return
-const staff=isStaff(),{data}=await sb.from("ws_work").select(WS_COLS+", lessons(title_ar, title_en, code)").in("student_id",ids).neq("status",staff?"draft":"x").order("updated_at",{ascending:false}).limit(200)
-const D=(data||[]).filter(r=>r.lessons&&(!staff||r.status==="submitted"||wsHasReply(r))).slice(0,40)
+const staff=isStaff(),{data}=await sb.from("ws_work").select(WS_COLS+", lessons(title_ar, title_en, code), units(title_ar, title_en, unit_sheets(code, url))").in("student_id",ids).neq("status",staff?"draft":"x").order("updated_at",{ascending:false}).limit(200);(data||[]).forEach(r=>{const s=r.units&&[].concat(r.units.unit_sheets||[])[0]
+if(s)r.lessons={code:s.code,url:s.url,title_ar:"مراجعة الوحدة: "+r.units.title_ar,title_en:"Unit review: "+(r.units.title_en||r.units.title_ar)}})
+const{data:up}=await sb.from("ws_unit_work").select(WS_COLS.replace("sheet, lesson_id, unit_id","paper_id")+", ws_papers(id, unit_id, kind, title_ar, en)").in("student_id",ids).neq("status",staff?"draft":"x").order("updated_at",{ascending:false}).limit(200)
+const D=(data||[]).concat((up||[]).filter(r=>r.ws_papers).map(r=>({...r,paper:{...r.ws_papers,title:r.ws_papers.title_ar},lessons:{title_ar:r.ws_papers.title_ar}}))).sort((a,b)=>a.updated_at<b.updated_at?1:-1).filter(r=>r.lessons&&(!staff||r.status==="submitted"||wsHasReply(r))).slice(0,40)
 if(!D.length)return
 const en=LANG==="en"||!staff&&state.myTrack==="non_native",t=(a,e)=>en?e:a
 const d=document.createElement("div")
@@ -3998,7 +4040,51 @@ d.innerHTML=`<b>${staff?t("أوراق عمل تنتظر تصحيحك","Worksheet
 el.innerHTML=""
 el.appendChild(d)
 d.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=D[+b.dataset.i]
-wslOpen({lid:r.lesson_id,code:r.lessons.code,sid:r.student_id,name:staff?names[r.student_id]:state.profile.full_name_ar,title:en&&r.lessons.title_en||r.lessons.title_ar,staff,done:()=>wslHome(el,ids,names)})})}var tpLogo=()=>`<img class="brand-l" src="art/brand/hiraa-lockup-light.svg" alt="حراء" width="120" height="48"><img class="brand-d" src="art/brand/hiraa-lockup-dark.svg" alt="" width="120" height="48">`
+wslOpen({paper:r.paper,lid:r.paper?r.paper.id:r.sheet,code:r.lessons.code||"",url:r.lessons.url,sid:r.student_id,name:staff?names[r.student_id]:state.profile.full_name_ar,title:en&&r.lessons.title_en||r.lessons.title_ar,staff,done:()=>wslHome(el,ids,names)})})}async function wspSheet(p,withKey,btn){const w=window.open("","_blank")
+if(!w){toast(LANG==="en"?"Allow pop-ups to open the paper":"اسمح بفتح النوافذ لعرض الورقة")
+return}btn.disabled=true
+const{data,error}=await sb.rpc("wsp_get",{p_paper:p.id})
+btn.disabled=false
+if(error){w.close()
+toast(error.message)
+return}const d=(new DOMParser).parseFromString(data.html,"text/html"),b=d.createElement("base")
+b.href=location.href.split("#")[0]
+d.head.prepend(b)
+let k=0
+if(withKey)d.querySelectorAll(".page,.pg").forEach((pg,i)=>pg.querySelectorAll(".q").forEach((q,j)=>{const e=data.key[i+"."+j],ok=e&&e.a&&Array.isArray(e.a[0])?e.a[0][0]:null
+if(!e)return
+k++
+q.querySelectorAll(".opts span").forEach(o=>{if(o.textContent.trim()===ok)o.style.cssText="background:#E3F5EA;border-color:#1E7A4C;font-weight:700"})
+q.querySelectorAll(".ln,.trace").forEach(x=>x.remove())
+const n=d.createElement("p")
+n.style.cssText="margin:6px 0 0;color:#14603A;font-weight:700"
+n.textContent=e.m||""
+q.appendChild(n)}))
+const bar=d.createElement("p")
+bar.className="np"
+bar.style.cssText="text-align:center;margin:12px"
+bar.innerHTML=`<button onclick="print()" style="font:inherit;padding:8px 26px">${LANG==="en"?"Print or save as PDF":"طباعة أو حفظ PDF"}</button><style>@media print{.np{display:none}}</style>`
+d.body.prepend(bar)
+w.document.write("<!DOCTYPE html>"+d.documentElement.outerHTML)
+w.document.close()}async function wspMount(host,u,P){if(!host||!P.length||!state.session)return
+if(isStaff()){for(const p of P){const b=document.createElement("div")
+b.className="wsl-box"
+host.appendChild(b)
+await wslTeacher(b,{paper:p,lid:p.id,code:"",title:p.title,year:u.year_group,track:u.track,subject:u.subject_id})}return}const ids=P.map(p=>p.id),COLS=WS_COLS.replace("sheet, lesson_id, unit_id","paper_id")
+if(isParent()){const{data}=await sb.from("ws_unit_work").select(COLS+", profiles!ws_unit_work_student_id_fkey(full_name_ar)").in("paper_id",ids).neq("status","draft")
+const en=LANG==="en",t=(a,e)=>en?e:a
+host.innerHTML=(data||[]).map((r,i)=>`<div class="wsl"><div><b>${esc(r.profiles&&r.profiles.full_name_ar||"")}</b>${wsPill(r,en)}<p>${esc((P.find(p=>p.id===r.paper_id)||{}).title||"")}${r.score!=null?` · ${r.score}%`:""}</p></div><button class="btn btn-ghost" type="button" data-i="${i}">${t("أعرض الورقة والملاحظات","View paper and feedback")}</button></div>`).join("")
+host.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const r=data[+b.dataset.i],p=P.find(x=>x.id===r.paper_id)
+wslOpen({paper:p,lid:p.id,code:"",sid:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"",title:p.title})})
+return}if(!isStudent())return
+const draw=async()=>{const{data}=await sb.from("ws_unit_work").select(COLS).in("paper_id",ids).eq("student_id",state.session.user.id),R={};(data||[]).forEach(r=>{R[r.paper_id]=r})
+host.innerHTML=P.map(p=>{const r=R[p.id],en=!!p.en,t=(a,e)=>en?e:a,T=p.kind==="test",st=r?r.status:"",shut=T&&!p.open&&(!r||st==="draft")
+const M=shut?[t("سيظهر الاختبار هنا حين يفتحه معلمك.","The test will appear here when your teacher opens it."),""]:{"":[T?t("اكتب إجاباتك على الورقة، ثم سلّمها لمعلمك ليصححها.","Write your answers on the paper, then send it to your teacher to mark."):t("أجب عن الورقة لتستعدّ للاختبار، وسيكتب لك معلمك ملاحظاته.","Answer the paper to get ready for the test. Your teacher will write feedback."),T?t("أبدأ الاختبار","Start the test"):t("أبدأ المراجعة","Start the review")],draft:[t("إجاباتك محفوظة، ولم تسلّم الورقة بعد.","Your answers are saved. You have not sent the paper yet."),t("أكمل ورقتي","Continue")],submitted:[t("ورقتك عند معلمك، وسيصلك إشعار حين يصححها.","Your teacher has your paper. You will be notified when it is marked."),t("أعرض ما سلّمته","View what I sent")],returned:[t("كتب لك معلمك ملاحظات: اقرأها، وردّ عليها، وحسّن إجابتك.","Your teacher wrote feedback. Read it, reply, and improve your answers."),t("أقرأ الملاحظات وأحسّن إجابتي","Read feedback and improve")],done:[t("اعتمد معلمك ورقتك","Your teacher approved your paper")+(r&&r.score!=null?` · ${r.score}%`:"")+".",t("أقرأ الملاحظات","Read feedback")]}[st]
+return`<div class="wsl" dir="${en?"ltr":"rtl"}"><div><b>${esc(p.title)}</b>${r?wsPill(r,en).replace(t("سلّم، بانتظار التصحيح","Sent, to be marked"),t("سلّمتها","Sent")):""}<p>${M[0]}</p></div>${M[1]?`<button class="btn btn-primary" type="button" data-p="${p.id}">${M[1]}</button>`:""}</div>`}).join("")
+host.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=P.find(x=>x.id===b.dataset.p)
+b.disabled=true
+wslOpen({paper:p,lid:p.id,code:"",sid:state.session.user.id,name:state.profile.full_name_ar,title:p.title,done:draw}).finally(()=>{b.disabled=false})})}
+await draw()}var tpLogo=()=>`<img class="brand-l" src="art/brand/hiraa-lockup-light.svg" alt="حراء" width="120" height="48"><img class="brand-d" src="art/brand/hiraa-lockup-dark.svg" alt="" width="120" height="48">`
 function termPaper(X){const{id,a,qs,answers,persist,finish,T,nn,stimHtml,stimTitle,reciteCard,clock,paintSave}=X,dir=nn?"ltr":"rtl",no={},P=[]
 const small=a.year_group<=3
 qs.forEach(q=>{const last=P[P.length-1],k=q.qtype==="recite"?"r":q.stimulus_id||"s"
@@ -13637,7 +13723,29 @@ on.disabled=false}}}var cupUnitUrl=(u,codes)=>{const en=u.track==="non_native"||
 return`resources/cup/index.html?g=${u.year_group}&u=${encodeURIComponent(codes.join(","))}&un=${encodeURIComponent(en&&u.title_en?u.title_en:u.title_ar)}${isStudent()?"":"&tr="+u.track}${en?"&lang=en":""}`}
 var cupUnitOk=(u,codes)=>!!state.session&&u.year_group>0&&["native","non_native"].includes(u.track)&&["islamic","arabic","social","sanaa"].includes(SUBJECT_BY_ID[u.subject_id])&&codes.length>0
 var cupUnitRow=(u,codes)=>!cupUnitOk(u,codes)?"":`<a class="unit-race" href="${esc(cupUnitUrl(u,codes))}" target="_blank" rel="noopener"><img src="${artUrl("art/cup/unit-race.webp")}" alt="" width="900" height="510" loading="lazy"><span class="ur-b"><strong>${CT("سباق الوحدة","Unit race")}</strong><span>${CT("أسئلة من دروس الوحدة كلها: سباق من 10 أو 20 أو 30 سؤالًا، تنافس فيه حتى خط النهاية.","Questions from every lesson in the unit. Choose 10, 20 or 30 and race your rival to the finish.")}</span></span><span class="btn btn-primary">${CT("ابدأ السباق","Start the race")}</span></a>`
-async function pageUnit(id,params){const h=navH()
+var UTR=en=>({how:en?["I answered the unit review sheet","I tested myself without the book","I read the lessons again","I studied with a friend or family","I did not prepare"]:["حللت ورقة مراجعة الوحدة","اختبرت نفسي دون الكتاب","أعدت قراءة الدروس","راجعت مع زميل أو مع أسرتي","لم أستعد"],err:en?["I forgot the information","I did not understand the lesson","I did not read the question well","I ran short of time","I did not find mistakes"]:["نسيت المعلومة","لم أفهم الدرس جيدًا","لم أقرأ السؤال بدقة","ضاق الوقت","لم أجد أخطاء"]})
+async function utReflect(after,aid,en){if(!after)return
+const t=(a,e)=>en?e:a,O=UTR(en),{data:r,error}=await sb.from("unit_reflections").select("how, err, plan").eq("assessment_id",aid).eq("student_id",state.session.user.id).maybeSingle()
+if(error)return
+const f=document.createElement("form")
+f.className="utr"
+f.dir=en?"ltr":"rtl"
+const grp=(k,q)=>`<fieldset><legend>${q}</legend><div class="op">${O[k].map((x,i)=>`<label><input type="checkbox" name="${k}" value="${i}" ${r&&(r[k]||[]).includes(i)?"checked":""}>${x}</label>`).join("")}</div></fieldset>`
+f.innerHTML=`<h2>${t("بعد الاختبار: أفكر في طريقتي","After the test: my reflection")}</h2><p class="muted">${t("دقيقتان، بلا درجة. يرى معلمك إجابتك ليساعدك.","Two minutes, no marks. Your teacher sees it to help you.")}</p>${grp("how",t("كيف راجعت لهذا الاختبار؟","How did you prepare?"))}${grp("err",t("ما سبب أخطائي؟","Why did I make mistakes?"))}\n      <label class="pl" for="utrP">${t("ماذا سأفعل قبل الاختبار القادم؟","What will I do before the next test?")}</label><textarea id="utrP" rows="2" maxlength="600">${esc(r&&r.plan||"")}</textarea><p><button class="btn btn-primary" type="submit">${r?t("أحدّث إجابتي","Update"):t("أحفظ","Save")}</button> <span role="status" class="muted"></span></p>`
+after.after(f)
+f.onsubmit=async e=>{e.preventDefault()
+const v=k=>[...f.querySelectorAll(`[name=${k}]:checked`)].map(x=>+x.value),s=f.querySelector("[role=status]"),b=f.querySelector("button"),pl=f.querySelector("textarea").value.trim()
+if(!v("how").length&&!v("err").length&&!pl){s.textContent=t("اختر إجابة واحدة على الأقل.","Choose at least one answer.")
+return}b.disabled=true
+const{error:er}=await sb.rpc("unit_reflect_save",{p_assessment:aid,p_how:v("how"),p_err:v("err"),p_plan:pl})
+b.disabled=false
+s.textContent=er?t("لم تُحفظ. حاول من جديد.","Not saved. Please try again."):t("حُفظت، ويراها معلمك.","Saved. Your teacher can see it.")}}async function utReflectList(bx,aid,en){const t=(a,e)=>en?e:a,O=UTR(en),{data}=await sb.from("unit_reflections").select("how, err, plan, student_id, profiles(full_name_ar, full_name_en)").eq("assessment_id",aid).limit(400)
+if(!data||!data.length)return
+const top=k=>O[k].map((x,i)=>[x,data.filter(r=>(r[k]||[]).includes(i)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>`<li>${x[0]}: ${x[1]}</li>`).join("")
+const d=document.createElement("details")
+d.className="utr"
+d.innerHTML=`<summary><b>${t("بعد اختبار الوحدة: ماذا قال الطلاب؟","After the unit test: student reflections")}</b> (${data.length})</summary><p><b>${t("كيف راجعوا؟","How they prepared")}</b></p><ul>${top("how")}</ul><p><b>${t("سبب الأخطاء","Reasons for mistakes")}</b></p><ul>${top("err")}</ul><p><b>${t("خططهم","Their plans")}</b></p><ul>${data.filter(r=>r.plan).map(r=>`<li><b>${esc(en&&r.profiles&&r.profiles.full_name_en||r.profiles&&r.profiles.full_name_ar||"")}:</b> ${esc(r.plan)}</li>`).join("")}</ul>`
+bx.appendChild(d)}async function pageUnit(id,params){const h=navH()
 setNav("grades")
 loading()
 const{data:u}=await sb.from("units").select("id, title_ar, title_en, year_group, term, track, subject_id, lessons(id, code, title_ar, title_en, sort_order, lesson_summaries(content), success_criteria(statement_ar, statement_en, sort_order, solo, part), evidences(kind, text_ar, translation_en, source, sort_order))").eq("id",id).maybeSingle()
@@ -13666,6 +13774,7 @@ let nQ=40
 if(test){const{count}=await sb.from("assessment_questions").select("question_id",{count:"exact",head:true}).eq("assessment_id",test.id)
 if(count)nQ=count}const nMin=test&&test.time_limit_min||nQ,nPrac=u.year_group<=3?10:20
 const staff=isStaff(),key=staff&&params.get("key")==="1"
+const{data:ppr}=state.session?await sb.rpc("wsp_list",{p_unit:u.id}):{data:null},papers=Array.isArray(ppr)?ppr:[],paperTest=papers.some(x=>x.kind==="test"&&x.pub)
 let side=""
 if(state.session&&isStudent()){const ids=(tests||[]).map(t=>t.id)
 const[{data:atts},{data:cs}]=await Promise.all([ids.length?sb.from("attempts").select("assessment_id, score, max_score, submitted_at").eq("student_id",state.session.user.id).in("assessment_id",ids):{data:[]},sb.from("class_students").select("classes(class_assessments(assessment_id))").eq("student_id",state.session.user.id)])
@@ -13675,9 +13784,9 @@ const ready=!rd||rd.ready
 const todo=rd?[...(rd.tickets||[]).map(x=>`<li>🎫 <a href="#/lesson/${esc(x.code)}">${T("بطاقة الخروج: ","Exit ticket: ")}${esc(en&&x.title_en?x.title_en:x.title)}</a></li>`),...(rd.homework||[]).map(x=>`<li>📚 <a href="#/my">${T("واجب: ","Homework: ")}${esc(x.title)}</a>${x.due?` <small class="muted">${T("آخر موعد","Due")} ${new Date(x.due).toLocaleDateString(en?"en-GB":"ar-AE",{day:"numeric",month:"long"})}</small>`:""}</li>`)]:[]
 const pa=(atts||[]).filter(x=>prac&&x.assessment_id===prac.id&&x.submitted_at),best=pa.length?Math.max(...pa.map(x=>Math.round(x.score/x.max_score*100))):null
 const ta=(atts||[]).find(x=>test&&x.assessment_id===test.id&&x.submitted_at)
-side=`<div class="unit-cards">\n        ${prac?`<div class="unit-card"><span class="uc-ic">🏋️</span><b>${T("تدريب الوحدة","Unit practice")}</b><small>${T(`${nPrac} أسئلة مختلفة في كل مرة، ومحاولات غير محدودة`,`${nPrac} different questions each time, unlimited tries`)}</small>\n          ${best!=null?`<small>${T("أفضل نتيجة","Best score")}: <b>${best}%</b> · ${T("المحاولات","Tries")}: ${pa.length}</small>`:""}\n          ${ready?`<a class="btn btn-primary btn-small" href="#/test/${prac.id}">${T("ابدأ التدريب","Start practice")}</a>`:`<button class="btn btn-ghost btn-small" id="ucLocked">🔒 ${T("ابدأ التدريب","Start practice")}</button>\n          <div class="uc-todo" id="ucTodo" hidden><b>✋ ${T("أكمل واجبات الوحدة أولًا","Finish this unit's tasks first")}</b><p>${T(`يُفتح التدريب بعد أن تنهي ${todo.length} ${todo.length===1?"مهمة":"مهام"}:`,`Practice opens when you finish ${todo.length} task${todo.length===1?"":"s"}:`)}</p><ul>${todo.join("")}</ul></div>`}</div>`:""}\n        ${!test?`<div class="unit-card"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة","Unit test")}</b><small>${T("قيد الإعداد، وسيظهر هنا قريبًا.","Being prepared; it will appear here soon.")}</small></div>`:""}\n        ${test?`<div class="unit-card"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة","Unit test")}</b><small>${T(`${nQ} سؤالًا · ${nMin} دقيقة · محاولة واحدة`,`${nQ} questions · ${nMin} minutes · one attempt`)}</small>\n          ${ta?`<a class="btn btn-ghost btn-small" href="#/result/${test.id}">${T("نتيجتي","My result")}: ${Math.round(ta.score/ta.max_score*100)}%</a>`:opened.has(test.id)?`<a class="btn btn-dawn btn-small" href="#/test/${test.id}">${T("ابدأ الاختبار","Start the test")}</a>`:`<span class="pill">${T("سيفتحه معلمك","Your teacher will open it")}</span>`}</div>`:""}</div>`}else if(staff&&!test){side=`<div class="unit-cards"><div class="unit-card wide"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة الرسمي","Official unit test")}</b><small>${T("أسئلة هذه الوحدة قيد الإعداد. ورقة المراجعة والتدريب جاهزان.","This unit's test questions are being prepared. The review sheet and practice are ready.")}</small></div></div>`}else if(staff&&test){const{data:all}=await sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)").eq("year_group",u.year_group).eq("track",u.track)
+side=`<div class="unit-cards">\n        ${prac?`<div class="unit-card"><span class="uc-ic">🏋️</span><b>${T("تدريب الوحدة","Unit practice")}</b><small>${T(`${nPrac} أسئلة مختلفة في كل مرة، ومحاولات غير محدودة`,`${nPrac} different questions each time, unlimited tries`)}</small>\n          ${best!=null?`<small>${T("أفضل نتيجة","Best score")}: <b>${best}%</b> · ${T("المحاولات","Tries")}: ${pa.length}</small>`:""}\n          ${ready?`<a class="btn btn-primary btn-small" href="#/test/${prac.id}">${T("ابدأ التدريب","Start practice")}</a>`:`<button class="btn btn-ghost btn-small" id="ucLocked">🔒 ${T("ابدأ التدريب","Start practice")}</button>\n          <div class="uc-todo" id="ucTodo" hidden><b>✋ ${T("أكمل واجبات الوحدة أولًا","Finish this unit's tasks first")}</b><p>${T(`يُفتح التدريب بعد أن تنهي ${todo.length} ${todo.length===1?"مهمة":"مهام"}:`,`Practice opens when you finish ${todo.length} task${todo.length===1?"":"s"}:`)}</p><ul>${todo.join("")}</ul></div>`}</div>`:""}\n        ${!test&&!paperTest?`<div class="unit-card"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة","Unit test")}</b><small>${T("قيد الإعداد، وسيظهر هنا قريبًا.","Being prepared; it will appear here soon.")}</small></div>`:""}\n        ${test&&(!paperTest||ta||opened.has(test.id))?`<div class="unit-card"><span class="uc-ic">📝</span><b>${paperTest?T("اختبار قصير بالاختيار","Short multiple-choice test"):T("اختبار الوحدة","Unit test")}</b><small>${T(`${nQ} سؤالًا · ${nMin} دقيقة · محاولة واحدة`,`${nQ} questions · ${nMin} minutes · one attempt`)}</small>\n          ${ta?`<a class="btn btn-ghost btn-small" href="#/result/${test.id}">${T("نتيجتي","My result")}: ${Math.round(ta.score/ta.max_score*100)}%</a>`:opened.has(test.id)?`<a class="btn btn-dawn btn-small" href="#/test/${test.id}">${T("ابدأ الاختبار","Start the test")}</a>`:`<span class="pill">${T("سيفتحه معلمك","Your teacher will open it")}</span>`}</div>`:""}</div>`}else if(staff&&!test){side=`<div class="unit-cards"><div class="unit-card wide"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة الرسمي","Official unit test")}</b><small>${T("أسئلة هذه الوحدة قيد الإعداد. ورقة المراجعة والتدريب جاهزان.","This unit's test questions are being prepared. The review sheet and practice are ready.")}</small></div></div>`}else if(staff&&test){const{data:all}=await sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id), class_assessments(assessment_id)").eq("year_group",u.year_group).eq("track",u.track)
 const me=state.session.user.id,mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
-side=`<div class="unit-cards"><div class="unit-card wide"><span class="uc-ic">📝</span><b>${T("اختبار الوحدة الرسمي","Official unit test")}</b><small>${T(`${nQ} سؤالًا جديدة لا يراها الطلاب في التدريب. افتحه لفصلك وقت الاختبار.`,`${nQ} new questions not seen in practice. Open it for your class at test time.`)}</small>\n        ${mine.length?mine.map(c=>{const on=(c.class_assessments||[]).some(x=>x.assessment_id===test.id)
+side=`<div class="unit-cards"><div class="unit-card wide"><span class="uc-ic">📝</span><b>${paperTest?T("اختبار قصير بالاختيار (اختياري)","Short multiple-choice test (optional)"):T("اختبار الوحدة الرسمي","Official unit test")}</b><small>${T(`${nQ} سؤالًا جديدة لا يراها الطلاب في التدريب. افتحه لفصلك وقت الاختبار.`,`${nQ} new questions not seen in practice. Open it for your class at test time.`)}</small>\n        ${mine.length?mine.map(c=>{const on=(c.class_assessments||[]).some(x=>x.assessment_id===test.id)
 return`<div class="uc-row"><b>${esc(c.name)}</b><button class="btn btn-small ${on?"btn-ghost":"btn-primary"}" data-ut="${c.id}" data-on="${on}">${on?"🔒 "+T("إغلاق الاختبار","Close test"):"🔓 "+T("فتح الاختبار","Open test")}</button>\n            <a class="btn btn-ghost btn-small" href="#/results?class=${c.id}&test=${test.id}">📊 ${T("النتائج","Results")}</a>${prac?`<a class="btn btn-ghost btn-small" href="#/results?class=${c.id}&test=${prac.id}">🏋️ ${T("التدريب","Practice")}</a>`:""}</div>`}).join(""):`<small class="muted">${T("لا فصول لك في هذا الصف والمسار.","You have no class for this grade and track.")}</small>`}\n        <div class="uc-row"><button class="btn btn-ghost btn-small" data-prev="${test.id}">👁 ${T(`معاينة أسئلة الاختبار (${nQ}) مع الإجابات`,`Preview the ${nQ} test questions with answers`)}</button>${prac?`<button class="btn btn-ghost btn-small" data-prev="${prac.id}">👁 ${T("معاينة بنك التدريب","Preview the practice bank")}</button>`:""}</div>\n        <div id="ucPrev"></div></div></div>`}const lv=s=>soloIcon(s||2,en,13)
 const{data:planRow}=await sb.from("unit_plans").select("axes").eq("unit_id",u.id).maybeSingle()
 const axes=planRow&&Array.isArray(planRow.axes)&&planRow.axes.length?planRow.axes:null
@@ -13699,11 +13808,20 @@ let hkDone={}
 try{hkDone=JSON.parse(localStorage.getItem(hkK)||"{}")||{}}catch(e){hkDone={}}const axEn=en&&!(axes&&u.subject_id===2),axT=axEn?T:x=>en?x:T(x)
 const sheet=axes?((en,T)=>`<div class="hk" dir="${en?"ltr":"rtl"}" id="urSheet">\n      <h2 class="hk-h">${T("هيكل الوحدة","Unit structure")}</h2>\n      <div class="hk-map">${axes.map((a,i)=>`<button type="button" class="hk-row" data-hkgo="${i}"><span class="n">${qr(a)}</span><span class="tx"><b>${qEsc(a.t)}</b><small>${qEsc(a.o||"")}</small><small class="m">${(a.les||[]).length>1?T("الدروس","Lessons"):T("الدرس","Lesson")} ${(a.les||[]).map(n=>qEsc(String(n))).join(T("، ",", "))} · ${qEsc(a.kind||"")}</small></span><span class="dn${hkDone[i]?" on":""}" data-hkdn="${i}">${hkDone[i]?"✓":""}</span></button>`).join("")}</div>\n      <p class="hk-n">${u.year_group<=2?T("هيكل مبسّط من إعداد حراء، على شكل هياكل الاختبارات.","A simplified structure prepared by Hiraa, in the style of the exam structures."):T("هيكل من إعداد حراء، على شكل هياكل الاختبارات.","A structure prepared by Hiraa, in the style of the exam structures.")}</p>\n      <h2 class="hk-h">${T("أراجع وأجرّب","Review and try")}</h2>\n      ${axes.map((a,i)=>{const t=a.try
 return`<section class="hk-ax" id="hkAx${i}"><h3><span>${qr(a)}</span>${qEsc(a.t)}</h3>${sayBtn(a.au)}${staff&&isSuper()?recBtn("axis",i,a.au):""}<ul>${(a.pts||[]).map(p=>`<li>${qEsc(p)}</li>`).join("")}</ul>${t?`<div class="hk-try"><p>${qEsc(t[0])}</p><div class="hk-op">${t[1].map((o,k)=>`<button type="button" data-hk="${i}" data-k="${k}"${key&&k===t[2]?' class="ok"':""}>${qEsc(o)}</button>`).join("")}</div><p class="hk-fb" id="hkFb${i}" aria-live="polite"></p></div>`:""}</section>`}).join("")}</div>`)(axEn,axT):`<div class="ur-sheet" dir="${en?"ltr":"rtl"}" id="urSheet">\n      <div class="ur-head"><div><h1>${T("ورقة مراجعة الوحدة","Unit review sheet")}</h1><h2>${esc(en&&u.title_en?u.title_en:u.title_ar)}</h2></div><div class="ur-meta">${u.year_group<=0?T(u.year_group===0?"الروضة الثانية":"الروضة الأولى",u.year_group===0?"KG2":"KG1"):T("الصف "+(ORD_GRADE[u.year_group]||u.year_group),"Grade "+u.year_group)} · ${T("الفصل الدراسي","Term")} ${u.term}<br>${T("الاسم","Name")}: ................</div></div>\n      <h3>🗺️ ${T("خريطة الوحدة","Unit map")}</h3><table class="ur-t"><tbody>${rows.map(r=>`<tr><th>${r.i+1}. ${esc(r.t)}</th><td>${esc(r.c.idea||"")}</td></tr>`).join("")}</tbody></table>\n      <h3>🎯 ${T("ما يجب أن أتقنه","What I must master")}</h3><table class="ur-t sc"><thead><tr><th>${T("أستطيع أن…","I can…")}</th><th>😀</th><th>🙂</th><th>😟</th></tr></thead><tbody>${rows.map(r=>(r.l.success_criteria||[]).sort((x,y)=>x.sort_order-y.sort_order).map(s=>`<tr><td>${lv(s.solo)} ${esc(en?s.statement_en||s.statement_ar:s.statement_ar)} <small>(${r.i+1})</small></td><td>○</td><td>○</td><td>○</td></tr>`).join("")).join("")}</tbody></table>\n      ${evs.length?`<h3>📖 ${T("أدلة الوحدة","Evidence in this unit")}</h3>${evs.map(x=>`<div class="ur-ev"><p class="ar" dir="rtl">${esc(x.e.text_ar)}</p>${en&&x.e.translation_en?`<p class="tr">${esc(x.e.translation_en)}</p>`:""}<small>${esc(x.e.source||"")} · ${T("الدرس","Lesson")} ${x.i}</small></div>`).join("")}`:""}\n      ${allWords.length?`<h3>🔤 ${T("مفردات الوحدة","Key words")}</h3><table class="ur-t words"><tbody>${allWords.map(w=>`<tr><th>${esc(w[0])}</th><td>${key?esc(w[1]):"........................................"}</td></tr>`).join("")}</tbody></table>`:""}\n      <h3>✍️ ${T("تدريبات","Practice")}</h3>\n      <p><b>${T("أ. ضع ✓ أو ✗، وصحّح الخطأ:","A. Tick ✓ or cross ✗, and correct the false ones:")}</b></p><ol class="ur-ol">${tf.map(x=>`<li>${esc(x.s)} <span class="ur-box">${key?x.ok?"✓":"✗":"( &nbsp; )"}</span></li>`).join("")}</ol>\n      <p><b>${T("ب. أكمل:","B. Complete:")}</b></p><ol class="ur-ol">${fill.map(x=>`<li>${esc(x.q)} <span class="ur-line">${key?esc(x.a):""}</span></li>`).join("")}</ol>\n      ${think.length?`<p><b>${T("ج. فكّر وأجب:","C. Think and answer:")}</b></p><ol class="ur-ol">${think.map(x=>`<li>${esc(x.q)}<div class="ur-write"></div></li>`).join("")}</ol>`:""}\n      ${key?`<p class="ur-key">🔑 ${T("نسخة المعلم: مع الإجابات","Teacher copy: with answers")}</p>`:""}</div>`
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/year/${u.year_group}?subject=${u.subject_id}&track=${u.track}&term=${u.term}">${GR(u.year_group)}</a></div>\n        <h1>${T("مراجعة الوحدة واختبارها","Unit review and test")}</h1><p class="muted">${qEsc(en&&u.title_en?u.title_en:u.title_ar)} · ${L.length} ${T("دروس","lessons")}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap"${en?' dir="ltr"':""}>${side}\n        <div class="ur-bar">${axes?`<button class="btn btn-ghost btn-small" data-upp="review">🖨️ ${T("اطبع المراجعة","Print the review")}</button>${staff&&test?`<button class="btn btn-ghost btn-small" data-upp="exam">🖨️ ${T("اطبع الاختبار","Print the test")}</button><button class="btn btn-ghost btn-small" data-upp="key">🔑 ${T("اطبع نموذج الإجابة","Print the answer key")}</button>`:""}`:`<button class="btn btn-dawn btn-small" id="urPrint">🖨️ ${T("طباعة ورقة المراجعة","Print the review sheet")}</button>`}\n          ${staff?`<a class="btn btn-ghost btn-small" href="#/unit/${u.id}${key?"":"?key=1"}">${key?T("نسخة الطالب","Student copy"):"🔑 "+T("نسخة المعلم مع الإجابات","Teacher copy with answers")}</a>`:""}\n          ${staff&&"caches"in window?`<button class="btn btn-ghost btn-small" id="urOff">📴 ${T("احفظ عروض الوحدة للعمل دون إنترنت","Save this unit's decks for offline use")}</button><small class="muted" id="urOffM"></small>`:""}</div>\n        ${sheet}<div class="lesson-list" style="margin-top:20px">${cupUnitRow(u,L.map(l=>l.code))}</div></div></section>`)
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/year/${u.year_group}?subject=${u.subject_id}&track=${u.track}&term=${u.term}">${GR(u.year_group)}</a></div>\n        <h1>${T("مراجعة الوحدة واختبارها","Unit review and test")}</h1><p class="muted">${qEsc(en&&u.title_en?u.title_en:u.title_ar)} · ${L.length} ${T("دروس","lessons")}</p></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap"${en?' dir="ltr"':""}><div id="wspBox"></div>${side}\n        <div class="ur-bar">${axes?`<button class="btn btn-ghost btn-small" data-upp="review">🖨️ ${T("اطبع المراجعة","Print the review")}</button>${staff&&test?`<button class="btn btn-ghost btn-small" data-upp="exam">🖨️ ${T("اطبع الاختبار","Print the test")}</button><button class="btn btn-ghost btn-small" data-upp="key">🔑 ${T("اطبع نموذج الإجابة","Print the answer key")}</button>`:""}`:`<button class="btn btn-dawn btn-small" id="urPrint">🖨️ ${T("طباعة ورقة المراجعة","Print the review sheet")}</button>`}\n          ${staff?`<a class="btn btn-ghost btn-small" href="#/unit/${u.id}${key?"":"?key=1"}">${key?T("نسخة الطالب","Student copy"):"🔑 "+T("نسخة المعلم مع الإجابات","Teacher copy with answers")}</a>`:""}\n          ${staff&&"caches"in window?`<button class="btn btn-ghost btn-small" id="urOff">📴 ${T("احفظ عروض الوحدة للعمل دون إنترنت","Save this unit's decks for offline use")}</button><small class="muted" id="urOffM"></small>`:""}</div>\n        <div id="urWork"></div>${sheet}<div class="lesson-list" style="margin-top:20px">${cupUnitRow(u,L.map(l=>l.code))}</div></div></section>`)
+wspMount(document.getElementById("wspBox"),u,papers.slice().sort((x,y)=>(x.kind==="review"?0:1)-(y.kind==="review"?0:1))).catch(()=>{})
 if(!document.getElementById("urCss")){const st=document.createElement("style")
 st.id="urCss"
 st.textContent=UR_CSS
-document.head.appendChild(st)}const offB=document.getElementById("urOff")
+document.head.appendChild(st)}if(state.session)sb.from("unit_sheets").select("code, url").eq("unit_id",u.id).maybeSingle().then(({data:us})=>{const bx=document.getElementById("urWork")
+if(!us||!bx)return
+const ttl=T("مراجعة الوحدة: ","Unit review: ")+(en&&u.title_en?u.title_en:u.title_ar),nn=/-NN-/.test(us.code)
+bx.innerHTML=`<div class="wsl-box" data-lid="${u.id}" data-code="${esc(us.code)}" data-url="${esc(us.url)}" data-title="${esc(ttl)}" data-y="${u.year_group}" data-tr="${esc(u.track)}" data-sj="${u.subject_id}"></div>\n        <details class="wsl-t ur-sh"><summary><b>${T("أعرض ورقة المراجعة أو أطبعها","View or print the review sheet")}</b></summary><div class="pdfv-card htmlv-card"><div class="pdfv-head"><span><strong>${T("ورقة مراجعة الوحدة","Unit review sheet")}</strong></span><span class="pdfv-tools"><button class="btn btn-ghost btn-small fs-ic" data-htmlv="full">${T("ملء الشاشة","Full screen")}</button><button class="btn btn-ghost btn-small" data-htmlv="print">${T("طباعة","Print")}</button></span></div><iframe class="htmlv" loading="lazy" dir="${nn?"ltr":"rtl"}" title="${T("ورقة مراجعة الوحدة","Unit review sheet")}"></iframe></div></details>`
+bx.querySelector("details").addEventListener("toggle",e=>{const f=bx.querySelector("iframe")
+if(e.target.open&&!f.src)f.src=new URL(us.url,location.href.split("#")[0]).href})
+if(isStaff()){const ut=(tests||[]).find(x=>x.kind==="unit_test")
+if(ut)utReflectList(bx,ut.id,en).catch(()=>{})}wslMount(bx.querySelector(".wsl-box")).then(()=>{if(params&&params.get("tab")==="work")bx.scrollIntoView({block:"start"})}).catch(()=>{})}).catch(()=>{})
+const offB=document.getElementById("urOff")
 if(offB)offB.onclick=async()=>{const msg=document.getElementById("urOffM")
 offB.disabled=true
 msg.textContent=" …"
@@ -17886,7 +18004,8 @@ if(rv&&wrap){const d=document.createElement("div")
 d.className="ut-rev"
 d.dir=nnR?"ltr":"rtl"
 d.innerHTML=rv.closed===false?`<p class="muted">${nnR?"The answers appear here after your teacher closes the test.":"تظهر الإجابات وشرحها هنا بعد أن يغلق معلمك الاختبار."}</p>`:(rv.items||[]).length?`<h2>${nnR?"Review my answers":"أراجع إجاباتي"}</h2>${rv.items.map(x=>`<div class="ut-it ${x.ok?"ok":"no"}"><p><b>${x.n}. ${esc(x.stem)}</b></p>${x.ok?"":`<p>${nnR?"My answer":"إجابتي"}: ${esc(x.mine||"—")}</p>`}<p>${nnR?"Correct answer":"الإجابة الصحيحة"}: <b>${esc(x.right||"")}</b></p>${x.why?`<p class="muted" dir="${mixDir(x.why)}">${mixHtml(x.why)}</p>`:""}</div>`).join("")}`:""
-wrap.after(d)}}if(a&&["lesson_quiz","teacher_test"].includes(a.kind)&&!viewing){let rv=null
+wrap.after(d)}}if(a&&a.kind==="unit_test"&&!viewing&&a.subject_id===1&&isStudent())utReflect(main.querySelector(".ut-rev")||main.querySelector(".mastery-list"),id,nnR).catch(()=>{})
+if(a&&["lesson_quiz","teacher_test"].includes(a.kind)&&!viewing){let rv=null
 const tt=a.kind==="teacher_test"
 try{rv=(await sb.rpc(tt?"teacher_test_review":"qual_quiz_review",{p_assessment:id})).data}catch(e){}if(tt&&rv&&rv.open===false){const w=main.querySelector(".mastery-list"),d=document.createElement("p")
 d.className="muted tt-wait"

@@ -311,7 +311,7 @@ more=txt(cq).replace(/[.…_]{3,}/g," … ").replace(/\s+/g," ").trim()
 if(more.length<8)more=""}build(k,q,F)
 if(more&&F.some(function(f){return!f.m||f.m.t==="cell"}))t+=" "+more
 if(F.length){Q[k]={box:q,F,t:t.slice(0,400),page:i}
-if(F.self)Q[k].self=1
+if(F.self||q.hasAttribute("data-self"))Q[k].self=1
 ORDER.push(k)}})
 $(".self",p).forEach(function(s){var k=i+".s",it=[].slice.call(s.children).slice(1)
 if(it.length<2)return
