@@ -11959,6 +11959,25 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 .duel-race div{--lane:#1266BB}.duel-race div:last-child{--lane:#0B2F52}.duel-race em:after{box-shadow:none}
 .duel-card small,.league-list small{color:#4B6075}
 
+.pr-face{visibility:hidden;transition:transform .42s,visibility 0s .2s}.pr-back{transition:transform .42s,visibility 0s .2s}
+.shown .pr-face{visibility:visible}.shown .pr-back{visibility:hidden}
+
+.arc .rail-engine{width:clamp(128px,20%,215px);margin-bottom:-1px;filter:drop-shadow(0 3px 2px #0B2F5238)}
+.arc .rail-car,.arc .rail-car:not(.loaded),.arc .rail-car.loaded{background:none;box-shadow:none;border-style:solid;border-color:transparent;border-width:10px 8px 13px;border-radius:0;border-image:url(/art/games/car.webp) 26 24 44 24 fill stretch;padding:3px 9px;text-shadow:0 1px 1px #06264A}
+.arc .rail-car.loaded{border-image-source:url(/art/games/car-full.webp);text-shadow:none;color:#0B2F52}
+.arc .rail-car:after,.arc .rail-car:before,.rolling .rail-car:after,.rolling .rail-car:before{background:url(/art/games/car-wheel.webp) center/100% 100% no-repeat;width:20px;height:20px;bottom:-25px}
+.rail-car:before{left:4px}.rail-car:after{right:4px}
+.rolling .rail-engine{width:clamp(112px,19vw,205px)}
+@media(max-width:720px){.arc .rail-engine{width:112px}.arc .rail-car,.arc .rail-car:not(.loaded),.arc .rail-car.loaded{border-width:8px 6px 10px;padding:1px 5px}.arc .rail-car:after,.arc .rail-car:before,.rolling .rail-car:after,.rolling .rail-car:before{width:15px;height:15px;bottom:-22px}.rail-car:before{left:1px}.rail-car:after{right:1px}}
+.arc .rail-car{font-family:Qomra,Thmanyah,Arial,sans-serif}
+.rail-train{background:linear-gradient(transparent 40px,#CBBFB2 105px)}
+.rail-train:after,.jr-rail{box-sizing:border-box;height:13px;border-block:0;background:linear-gradient(#F3F8FC 0 1px,#A9B8C6 1px 3px,#4A5B6B 3px 5px,transparent 5px),repeating-linear-gradient(90deg,#7A6655 0 14px,#A89A8B 14px 27px)}
+.rail-train:after{bottom:15px}
+.rail-scenery{background-color:#CBBFB2}
+.jr-stop{width:clamp(150px,34%,320px)}.jr-stop strong{position:relative;z-index:1;margin-bottom:-4px}.jr-roof,.jr-house i{display:none}
+.jr-house{width:100%;height:auto;aspect-ratio:560/284;border:0;background:url(/art/games/station.webp) center bottom/100% 100% no-repeat}
+.jr-pole{width:5px;background:linear-gradient(90deg,#8396A8,#fff 40%,#5C6E80)}.jr-pole i{left:-9px;width:23px;height:17px;border:0;border-radius:12px 12px 5px 5px;background:linear-gradient(#0B2F52 0 6px,#FFF6D8 6px,#FFE9A8);box-shadow:0 2px 8px #FFF3C4}
+
 
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
 .trk { --t1: #0D4C8C; --t2: #1266BB; --t3: #2E7FD0; --t4: #41698F; --tint: #E3F3FF; padding-top: 0 !important; }
@@ -16049,7 +16068,9 @@ sync()}root.innerHTML=hud(title)+'<div class="rail-wrap"></div>'
 bindHud()
 brand()
 const box=root.querySelector(".rail-wrap")
-const engine=`<svg class="rail-engine" viewBox="0 0 160 92" aria-hidden="true">\n        <defs><linearGradient id="rail-blue" x2="0" y2="1"><stop stop-color="#6DB2F0"/><stop offset=".3" stop-color="#1E78D0"/><stop offset="1" stop-color="#0A3F7C"/></linearGradient><linearGradient id="rail-steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#B9CDDF"/><stop offset="1" stop-color="#6F8CA8"/></linearGradient></defs>\n        <path fill="#0B2F52" d="M0 60H130L156 81H10Z"/>\n        <path fill="url(#rail-blue)" d="M5 7H61V63H5Z"/><path fill="#0B2F52" d="M0 10Q0 1 11 1H55Q65 1 66 10Z"/>\n        <rect x="15" y="17" width="35" height="28" rx="5" fill="#123A60" stroke="url(#rail-steel)" stroke-width="4"/><path fill="#BFE6FF" d="M18 20H46L18 41Z"/>\n        <path fill="#0B2F52" d="M101 37L95 11H123L117 37Z"/><path stroke="url(#rail-steel)" stroke-width="5" d="M93 11.010H125"/>\n        <rect x="69" y="19" width="20" height="24" rx="10" fill="url(#rail-steel)"/>\n        <path fill="url(#rail-blue)" d="M58 32H117Q135 34 135 53V66H58Z"/>\n        <path fill="url(#rail-steel)" d="M67 32h4v32h-4zM112 32h4v32h-4zM3 61H133v4H3z"/><path stroke="#fff" stroke-width="3" opacity=".55" d="M76 38H110"/>\n        <circle fill="#F4FAFF" stroke="#8FA9C2" stroke-width="4" cx="134" cy="48" r="7"/><path d="M123 66H141L157 83H135Z" fill="#123A60"/>\n        ${[28,68,108].map(x=>`<g class="rail-wheel"><circle cx="${x}" cy="73" r="16" fill="#1B3550" stroke="#0A1F33" stroke-width="3"/><circle cx="${x}" cy="73" r="10" fill="url(#rail-steel)"/><path d="M${x-9} 73h18m-9 -9v18" stroke="#33506C" stroke-width="3"/></g>`).join("")}\n        <path stroke="#C9DDEE" stroke-width="4" stroke-linecap="round" d="M28 73H108"/></svg>`
+const art=(f,x,y,w,h=w)=>`<image href="/art/games/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`
+const wheel=(x,y,r,f)=>`<g class="rail-wheel" data-r="${r}">${art(f,x-r,y-r,2*r)}</g>`
+const engine=`<svg class="rail-engine" viewBox="0 0 160 92" aria-hidden="true">${wheel(130,81,6.4,"car-wheel")}${wheel(20,81,6.4,"car-wheel")}${art("loco",0,0,160,92)}${[42,69,96].map(x=>wheel(x,75.5,12,"loco-wheel")).join("")}<g class="rail-rod">${art("loco-rod",39,76.5,60,8)}</g></svg>`
 const stops=T(["الواحة","النخيل","الوادي","القلعة","الساحل","ميناء الفجيرة"],["Oasis","Palms","Valley","Fort","Coast","Fujairah Port"]).slice(0,n).concat(T("ميناء الفجيرة","Fujairah Port"))
 function ride(dir,fb,arrive){const scene=box.querySelector(".rail-scenery"),train=scene.querySelector(".rail-train")
 const sign=scene.querySelector(".rail-sign"),progress=scene.querySelector(".rail-progress")
@@ -16062,7 +16083,7 @@ scene.style.height=height+"px"
 scene.style.boxSizing="border-box"
 scene.classList.add("rolling")
 scene.insertAdjacentHTML("afterbegin",`<div class="jr-world" aria-hidden="true"><div class="jr-sky"></div><div class="jr-sky"></div><div class="jr-sky"></div></div>\n        <div class="jr-lines"></div><div class="jr-rail"></div>\n        <div class="jr-stop"><strong>${stops[i+1]}</strong><div class="jr-roof"></div><div class="jr-house"><i></i><i></i><i></i></div></div>\n        <div class="jr-pole"><i></i></div><div class="jr-pole"><i></i></div>`)
-const world=scene.querySelector(".jr-world"),sleeper=scene.querySelector(".jr-rail"),station=scene.querySelector(".jr-stop"),poles=scene.querySelectorAll(".jr-pole"),wheels=train.querySelectorAll(".rail-wheel")
+const world=scene.querySelector(".jr-world"),sleeper=scene.querySelector(".jr-rail"),station=scene.querySelector(".jr-stop"),poles=scene.querySelectorAll(".jr-pole"),wheels=train.querySelectorAll(".rail-wheel"),rod=train.querySelector(".rail-rod")
 const cars=[...train.querySelectorAll(".rail-car")]
 const natural=train.scrollWidth
 const width=scene.clientWidth
@@ -16082,7 +16103,9 @@ const start=reverse?delta*.94:delta*.06
 train.style.transform=`translateX(${start+d*delta*.88*p}px) scale(${scale})`
 world.style.transform=`translateX(${-width*(reverse?1-p:p)}px)`
 sleeper.style.backgroundPositionX=-d*travel+"px"
-wheels.forEach(w=>w.style.transform="rotate("+d*travel/16+"rad)")
+wheels.forEach(w=>w.style.transform="rotate("+travel/w.dataset.r+"rad)")
+const turn=travel/12
+rod.style.transform=`translate(${-5*Math.sin(turn)}px,${5*(Math.cos(turn)-1)}px)`
 cars.forEach(c=>c.style.setProperty("--spin",d*travel/10+"rad"))
 station.style.transform=`translateX(${width*(reverse?.21:.79)+d*(1-p)*width*2.6}px) translateX(-50%)`
 poles.forEach((el,k)=>el.style.transform=`translateX(${width*(.5+d*(1.15+k*1.13-3.6*p))}px)`)
