@@ -5635,13 +5635,9 @@ html.rd.st-home .grade-row>.today-card:not(.rv-home):not(.dive-home){order:0;gri
 html.rd.st-home .grade-row>.today-card:not(.rv-home):not(.dive-home) strong{font-size:1.1rem}
 html.rd.st-home .grade-row>.rv-home,html.rd.st-home .grade-row>.dive-home{order:2;grid-column:span 2;margin:0}
 html.rd.st-home .grade-row>.grade-tile{order:1;margin:0}
-html.rd.st-home .hp-short .wrap,html.rd.st-home .hp-short>.wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-html.rd.st-home .hp-short .wrap::before{content:"أدوات حراء";grid-column:1/-1;font-weight:700;font-size:1.15rem;margin:6px 0 0}
-html.rd.st-home .hp-short .hp-shl{margin:0}
 @media (max-width:600px){html.rd.st-home .grade-row>.rv-home,html.rd.st-home .grade-row>.dive-home{grid-column:auto}}
 @media (max-width:600px){html.rd.st-home .grade-row{grid-template-columns:repeat(2,minmax(0,1fr))}html.rd.st-home .grade-row>.today-card{grid-column:1/-1!important}html.rd.st-home .grade-row>.grade-tile{padding:10px 12px;min-height:0}html.rd.st-home .grade-row>.grade-tile strong,html.rd.st-home .grade-row>.grade-tile b{font-size:1rem}}
 html.rd.st-home[lang="en"] .grade-row::before{content:"Today's lessons"}
-html.rd.st-home[lang="en"] .hp-short .wrap::before{content:"Hiraa tools"}
 
 
 
@@ -5697,13 +5693,6 @@ html.rd.st-home .grade-row>.tc2{order:0}
 html.rd .rv-home .today-tag,html.rd .dive-home .today-tag{font-family:var(--font-brand);font-size:1.25rem;font-weight:700;color:inherit;letter-spacing:0;opacity:1;background:none;padding:0;text-transform:none}
 html.rd .rv-home>strong,html.rd .dive-home>strong{font-family:var(--font-ui);font-size:1rem;font-weight:500}
 
-html.rd.st-home .hp-short .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:0}
-html.rd.st-home .hp-short .hp-shl{display:flex;align-items:baseline;gap:12px;padding:12px 2px;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0 !important;background:none!important;box-shadow:none!important}
-html.rd.st-home .hp-short .hp-shl>span:first-child{display:none}
-html.rd.st-home .hp-short .hp-shl b{font-size:1.05rem!important}
-html.rd.st-home .hp-short .hp-shl>span:last-child,html.rd.st-home .hp-short .hp-shl .chev,html.rd.st-home .hp-short .hp-shl svg{display:none}
-html.rd.st-home .hp-short .hp-shl small,html.rd.st-home .hp-short .hp-shl .muted{display:block;font-size:.85rem}
-@media (max-width:600px){html.rd.st-home .hp-short .wrap{grid-template-columns:1fr}}
 html.rd .rv-home,html.rd .dive-home{background:var(--paper,#fff)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 html.rd .rv-home .today-tag,html.rd .dive-home .today-tag,html.rd .rv-home>strong,html.rd .dive-home>strong{color:var(--ink)!important}
 html.rd .rv-home .muted,html.rd .dive-home .muted{color:var(--muted)!important;opacity:1}
@@ -12125,6 +12114,210 @@ button.twp-c { cursor: pointer; } :is(button, a).twp-c:hover { border-color: hsl
 .ms-r { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 0 0 14px; } .ms-r dt { color: var(--muted); } .ms-r dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; } .ms-r small { display: block; font-weight: 400; } .ms-m { white-space: pre-wrap; padding: 14px 16px; border-radius: 14px; background: var(--hira-soft); color: var(--ink); margin: 0 0 14px; line-height: 1.8; }
 .ms-log { list-style: none; margin: 0; padding: 0; } .ms-log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ms-log small { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; } .ms-st { font-size: .84rem; font-weight: 700; padding: 0 10px; border-radius: 8px; align-self: start; background: #E2F5EA; color: #0B5434; } .ms-st:is(.failed, .unknown, .sending) { background: #FFF0DC; color: #6F4200; }
 
+
+:root{--hs-sky:#E1F0FE;--hs-deep:#0D4C8C;--hs-ln:#CFE4F7}:root[data-theme="dark"]{--hs-sky:#152C44;--hs-deep:#9CCFF9;--hs-ln:#2B4865}
+
+
+.hp-short>.wrap{display:grid;gap:18px}
+.ht-h{margin:0;font-size:1.35rem}
+.ht-g h3{margin:0 0 10px;font-size:1rem;font-weight:600;color:var(--hs-deep)}
+.ht-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.hp-short .hp-shl{display:flex;align-items:flex-start;gap:12px;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);min-width:0}
+.hp-short .hp-shl:hover{border-color:var(--hira)}
+.ht-i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--hs-sky)}
+:root[data-theme="dark"] .ht-i{background:#DCEBFA}
+.ht-t{min-width:0;display:block}.ht-t b{display:block;font-size:1.05rem;line-height:1.4}.ht-t small{display:block;font-size:.86rem;line-height:1.5}
+.hp-short .rm-my:empty{display:none}
+
+
+html.rd.st-home #main>section.section,html.rd.st-home #main>.hp-short{padding-block:0!important;margin-block:30px 0}
+html.rd.st-home #main>section.section>.wrap{padding-block:0!important}
+html.rd.st-home #main>.st-end{order:6;margin-bottom:40px}
+html.rd.st-home #main>.page-head>.wrap{position:relative}
+.st-face{display:none}
+html.rd.st-home #indepHome h2,html.rd.st-home .grade-row:has(.sb1)::before,html.rd.st-home #myExtras>h2{font-size:1.35rem;margin:0}
+html.rd.st-home #myExtras{gap:14px;margin-top:26px}
+html.rd.st-home #myExtras:empty{display:none}
+html.rd.st-home #myExtras>h2:first-child{margin-top:0}
+html.rd.st-home #myExtras .td-strip{margin:0}
+html.rd.st-home #myExtras .td-item{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;border-width:1px;border-radius:16px;padding:12px 14px}
+html.rd.st-home #myExtras .td-item>span:first-child{grid-row:1/3}
+html.rd.st-home #myExtras .my-stats.kr{margin:0;padding:16px 10px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+
+html.rd.st-home section:has(#indepHome)>.wrap>#indepHome{order:1}
+html.rd.st-home section:has(#indepHome)>.wrap>.grade-row{order:2;margin-top:20px}
+html.rd.st-home section:has(#indepHome) .grade-row::before{content:none}
+html.rd.st-home section:has(#indepHome) .grade-row:not(:has(>:not(.rv-home)))>.rv-home{grid-column:1/-1}
+#main.nx-on.nx-rv section:has(#indepHome) .grade-row:not(:has(>:not(.rv-home))){display:none}
+#main.nx-on #indepHome>.today-card{display:none}
+html.rd.st-home .today-card{background:var(--hs-sky);color:var(--ink);border:0;border-radius:18px}
+html.rd.st-home .today-card .today-tag{color:var(--hs-deep);background:none;padding:0}
+html.rd.st-home .today-card .muted{color:var(--muted)}
+.sj-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.sj{display:grid;justify-items:center;align-content:start;gap:4px;padding:18px 10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);text-decoration:none;text-align:center}
+.sj:hover,.sj-x a:hover{border-color:var(--hira)}
+.sj-p{width:104px;height:104px;border-radius:50%;overflow:hidden;background:var(--hs-sky);margin-bottom:6px}.sj-p img{width:100%;height:100%;object-fit:cover;display:block}
+.sj b{font-size:1.12rem;line-height:1.35}.sj small{font-size:.88rem}.sj .mini-bar{width:70%;margin-top:4px}
+.sj-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.sj-x a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none}
+.sj-x svg{flex:none}.sj-x b,.sj-x small{display:block}.sj-x small{font-size:.86rem;line-height:1.45}
+.myt-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:28px}.myt-h a{font-weight:600;color:var(--hs-deep)}
+.myt-p{margin:4px 0 12px;font-size:.95rem}
+.myt{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
+.myt-t+.myt-t{border-top:1px solid var(--line)}
+.myt-t>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
+.myt-t>summary::-webkit-details-marker{display:none}
+.myt-t>summary small{margin-inline-start:auto}
+.myt-t>summary::after,.t-unit>summary::after,.v2-tr>summary::after,.dl-grp>summary::after,.rd-nevs>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--hs-deep);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.myt-t[open]>summary::after,.t-unit[open]>summary::after,.v2-tr[open]>summary::after,.dl-grp[open]>summary::after,.rd-nevs[open]>summary::after{transform:rotate(225deg)}
+.myt-now{background:var(--hs-sky);color:var(--hs-deep);border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600}
+.myt-r{display:flex;align-items:center;gap:10px;margin:0 16px;padding:10px 0;border-top:1px solid var(--line)}
+.myt-r strong{flex:1;font-weight:500}
+#main:has(.myt) .st-end a[href="#/my-tests"]{display:none}
+@media (max-width:700px){
+  html.rd.st-home #main>section.section,html.rd.st-home #main>.hp-short{margin-top:26px}
+  .st-face{display:block;position:absolute;bottom:0;inset-inline-end:4px;height:92px;width:auto;pointer-events:none}
+  html.rd.st-home #main>.page-head{overflow:hidden}
+  html.rd.st-home #main>.page-head h1,html.rd.st-home #main>.page-head .dt-strip{max-width:calc(100% - 96px)}
+  .ht-r{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hp-short .hp-shl{flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;text-align:center;position:relative}
+  .hp-short .hp-shl .ht-t b{font-size:.95rem;line-height:1.35}
+  .hp-short .hp-shl .ht-t small{display:none}
+  .hp-short .hp-shl.ht-lk::after{content:"🔒";position:absolute;top:6px;inset-inline-start:8px;font-size:.72rem;opacity:.75}
+  .hp-short .hp-shl.live{grid-column:1/-1;flex-direction:row;text-align:start;padding:12px 14px;gap:12px;background:var(--hs-sky);border-color:transparent}
+  .hp-short .hp-shl.live .ht-i{background:var(--paper)}.hp-short .hp-shl.live .ht-t small{display:block}
+  .sj-r{gap:8px}.sj{padding:12px 4px 12px;border-radius:16px}.sj-p{width:76px;height:76px}.sj b{font-size:.96rem}.sj small{font-size:.8rem}
+  .sj-x{gap:8px}.sj-x a{padding:10px;gap:8px}.sj-x svg{width:30px;height:30px}.sj-x small{font-size:.8rem}
+  html.rd.st-home #myExtras .td-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html.rd.st-home #myExtras .td-item{padding:10px;column-gap:8px}
+  html.rd.st-home #myExtras .my-stats.kr{padding:14px 6px}
+  html.rd.st-home #myExtras .my-stats.kr .kr-b{width:62px;height:62px}
+}
+
+
+.t-les>h2{font-size:1.35rem}
+details.t-unit{border:1px solid var(--line);border-radius:16px;background:var(--paper);margin:0 0 10px;padding:0;overflow:hidden}
+details.t-unit>summary.unit-head{display:flex;align-items:center;gap:12px;margin:0;padding:13px 16px;border:0;cursor:pointer;list-style:none}
+details.t-unit>summary::-webkit-details-marker{display:none}
+details.t-unit>summary h2{font-size:1.08rem;margin:0;flex:1;min-width:0}
+details.t-unit[open]>summary{background:var(--hs-sky)}
+details.t-unit>.lesson-row{padding-inline:16px}
+.v2-tr{border-top:1px solid var(--line)}
+.v2-tr>summary,.rd-nevs>summary{display:flex;align-items:center;gap:8px;padding:12px 2px 4px;cursor:pointer;list-style:none;color:var(--hs-deep);font-weight:600}
+.v2-tr>summary::after,.rd-nevs>summary::after{margin-inline-start:auto}
+.v2-tr>summary::-webkit-details-marker,.rd-nevs>summary::-webkit-details-marker{display:none}
+html.v2 .v2-flow h3 i.v2-gi{background:none;width:30px;height:30px;border-radius:0}
+html.v2 .v2-flow a.v2-l[style]{display:flex!important;border:0!important;padding:6px!important;border-radius:8px!important;background:none!important}
+html.v2 .v2-flow a.v2-l[style] small,html.v2 .v2-flow a.v2-l[style] br,html.v2 .v2-flow a.v2-l[style]>span:not(:nth-child(2)){display:none}
+html.v2 .v2-flow a.v2-l[style] b{font:inherit!important}
+@media (max-width:900px){
+  html.rd .rd-tbody{display:contents}
+  html.rd .rd-tbody>.t-les{order:2;margin-top:8px}
+  html.rd .rd-tlay{align-items:stretch}
+  html.rd .rd-tlay>*,html.rd .rd-tbody>*,html.rd .rd-tside>*{min-width:0;max-width:100%}
+  html.v2.v2-teacher .page-head .tch-tools{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;width:100%;margin:0!important;padding-bottom:2px}
+  html.v2.v2-teacher .page-head .tch-tools .btn{flex:none}
+  html.v2.v2-teacher .page-head .v2-th{gap:8px}
+  html.v2.v2-teacher .page-head .v2-th-act{width:100%}
+  html.rd .rd-tside .v2-flow{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:dense;gap:8px}
+  html.rd .rd-tside .v2-flow>section{padding:0;border-radius:16px}
+  html.rd .rd-tside .v2-flow h3{flex-direction:column;gap:4px;justify-content:center;margin:0;padding:12px 4px 10px;cursor:pointer;font-size:.95rem;position:relative}
+  html.rd .rd-tside .v2-flow>section:not(.open)>:not(h3){display:none!important}
+  html.rd .rd-tside .v2-flow>section:has(.v2-badge) h3::after{content:"";position:absolute;top:10px;inset-inline-end:12px;width:10px;height:10px;border-radius:50%;background:#B3261E}
+  html.rd .rd-tside .v2-flow>section.open{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:0 10px 10px}
+  html.rd .rd-tside .v2-flow>section.open h3{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;margin:0 -10px 6px;padding:10px 14px;background:var(--hs-sky);border-radius:15px 15px 0 0}
+  html.rd .rd-tside .v2-flow>section.open a.v2-l,html.rd .rd-tside .v2-flow>section.open button.v2-l{min-height:42px;font-size:.95rem}
+  html.v2 .v2-tests .dt-row{gap:8px}
+  html.v2 .v2-tests .dt-row>[data-topen]{margin-inline-start:auto}
+  html.v2 .v2-tests .dt-row>a.btn{flex:1 1 0;justify-content:center;padding-inline:4px!important;font-size:.88rem;border-color:transparent;background:var(--hs-sky);color:var(--hs-deep)}
+}
+@media (max-width:640px){
+  details.t-unit>summary.unit-head{flex-wrap:wrap;row-gap:0;position:relative;padding-inline-end:38px}
+  details.t-unit>summary h2{flex-basis:100%}
+  details.t-unit>summary::after{position:absolute;inset-inline-end:16px;top:50%}
+  html.v2 .v2-tests .dt-row>[data-topen]{flex:1 0 calc(100% - 172px);justify-content:center}
+  .t-unit .t-row{padding-block:12px}
+  .t-unit .t-meta{flex-wrap:nowrap;justify-content:flex-start;gap:6px;min-width:0}
+  .t-unit .t-meta .btn{padding-inline:8px;font-size:.86rem;white-space:nowrap;flex:none}
+  .t-unit .t-meta:has([data-withslot],a.btn){flex-wrap:wrap}
+  .t-unit .t-meta .sched{min-width:0;flex:0 1 128px}.t-unit .t-meta .sched input{box-sizing:border-box;width:100%;min-width:0;padding:6px 8px}
+  .t-unit .t-meta [data-toggle]{margin-inline-start:auto}
+}
+
+
+.dl-groups{align-items:stretch}
+details.dl-grp{position:relative;padding:0}
+.dl-grp>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;min-height:46px;box-sizing:border-box}
+.dl-grp>summary::-webkit-details-marker{display:none}
+.dl-grp>summary b{font-weight:600}.dl-grp>summary small{color:var(--hs-deep)}
+.dl-grp.on{border-color:var(--hira)}
+.dl-groups .dl-grp-t a[aria-current="true"]{background:#1266BB;color:#fff}
+.dl-one{display:flex;align-items:center;padding:4px 5px}.dl-one .dl-grp-t a{padding:7px 12px;border-radius:11px;font-size:1rem;font-weight:600}
+html.v2 #main .page-head.page-head:has(.dl-groups),html.v2 #main .page-head.page-head:has(.dl-groups)>.wrap{overflow:visible!important}html.v2 #main .page-head.page-head:has(.dl-groups){position:relative;z-index:20}
+@media (min-width:701px){
+  details.dl-grp>.dl-grp-t{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:30;display:grid;min-width:250px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 10px 30px rgba(13,60,110,.16)}
+  details.dl-grp>.dl-grp-t a{padding:9px 12px;font-size:.98rem}
+}
+.dl-own-t td select,.dl-own-t td input[type=date]{background:var(--paper);color:var(--ink)}
+@media (max-width:700px){
+  .dl-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:8px}
+  .dl-groups>.dl-one,.dl-groups>details[open]{grid-column:1/-1}
+  .dl-one .dl-grp-t,.dl-one .dl-grp-t a{width:100%;box-sizing:border-box;text-align:center}
+  .dl-grp>summary{flex-wrap:wrap;row-gap:0;padding:9px 30px 9px 12px;position:relative}html[dir="rtl"] .dl-grp>summary{padding:9px 12px 9px 30px}
+  .dl-grp>summary small{flex-basis:100%;font-size:.8rem}
+  .dl-grp>summary::after{position:absolute;inset-inline-end:14px;top:50%}
+  details.dl-grp>.dl-grp-t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px 8px 10px}
+  details.dl-grp>.dl-grp-t a{white-space:normal;padding:9px 8px;font-size:.95rem;line-height:1.35}
+}
+@media (max-width:760px){
+  .dl-own-t{border:0;background:none;border-radius:0}.dl-own-t tbody{display:grid;gap:8px}
+  .dl-own-t tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;padding:12px;border:1px solid var(--line)!important;border-radius:16px;background:var(--paper);align-items:center}
+  .dl-own-t td{padding:0}.dl-own-t td:nth-child(1){grid-column:1/-1;order:-2}.dl-own-t td:nth-child(2){order:-1;line-height:1.55}
+  .dl-own-t td select,.dl-own-t td input[type=date]{width:100%;max-width:none;box-sizing:border-box;padding:7px 8px;font-size:.9rem}
+  .dl-own-t .dl-ok{display:flex;gap:6px;align-items:center;white-space:nowrap}
+}
+
+
+.mg-link{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.mg-link a[dir="ltr"]{overflow-wrap:anywhere}
+.rd-nevs{margin:28px 0 0;padding:2px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.rd-nevs>.rd-nev:last-child{border:0}
+html.v2.v2-admin .rd-guide .guide-steps li.ok,html.v2.v2-admin .rd-guide .guide-steps li.ok .rd-txt{opacity:1;color:var(--muted)}
+html.rd .rd-depts h2{font-size:1.2rem}
+@media (max-width:900px){
+  html.v2 .v2-adm{grid-template-columns:minmax(0,1fr);gap:16px}
+  html.v2 .v2-adm .term-tabs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;border-radius:14px;padding:6px!important;margin:0}
+  html.v2 .v2-adm .term-tab{flex:none}
+}
+@media (max-width:700px){
+  html.v2 .v2-kpis>div{padding:12px 14px;min-width:0}html.v2 .v2-kpis .v2-kpi b{font-size:1.7rem}
+  html.rd .rd-dgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  html.rd .rd-dcard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px}
+  html.rd .rd-dcard h3{margin:0}html.rd .rd-dcard .rd-dgo{grid-column:2;grid-row:1;margin:0;text-align:end;align-self:center}
+  html.rd .rd-dcard .rd-dk{display:block;font-size:.88rem;line-height:1.5}html.rd .rd-dcard .rd-dk b{display:block;font-size:1.02rem}html.rd .rd-dcard .rd-dk>span{display:inline}html.rd .rd-dcard .rd-dk details:not([open]),html.rd .rd-dcard .rd-dk details:not([open])>summary{display:inline}
+  .rd-ct{overflow:visible!important;border:0!important;background:none!important}
+  .rd-ct table,.rd-ct tbody{display:block;min-width:0!important;width:100%;background:none;border:0}
+  .rd-ct thead{display:none}
+  .rd-ct tr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px 14px;margin-bottom:8px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+  .rd-ct td{display:block;padding:0!important;border:0!important;font-size:.95rem;min-width:0}
+  .rd-ct td:nth-child(1){grid-column:1/3;font-size:1.05rem}.rd-ct td:nth-child(2){text-align:end;color:var(--muted)}
+  .rd-ct td:nth-child(n+3):nth-child(-n+5)::before{display:block;font-size:.8rem;color:var(--muted)}
+  .rd-ct td:nth-child(3)::before{content:"الطلاب"}.rd-ct td:nth-child(4)::before{content:"دخلوا المنصة"}.rd-ct td:nth-child(5)::before{content:"أولياء الأمور"}
+  html[lang="en"] .rd-ct td:nth-child(3)::before{content:"Students"}html[lang="en"] .rd-ct td:nth-child(4)::before{content:"Signed in"}html[lang="en"] .rd-ct td:nth-child(5)::before{content:"Parents"}
+  .rd-ct td .rd-bar{width:80%;display:block;margin:4px 0}
+  .rd-ct td:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+}
+
+
+html.rd.st-home .grade-row>.rv-home.rv-home{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 16px;border:1px solid var(--line);background:var(--paper);border-radius:16px;grid-column:1/-1}
+html.rd.st-home .grade-row>.rv-home.rv-home>*{grid-column:1!important;grid-row:auto!important;margin:0!important}
+html.rd.st-home .grade-row>.rv-home.rv-home>.btn{grid-column:2!important;grid-row:1/4!important}
+html.rd.st-home .grade-row>.rv-home.rv-home strong{font-size:1rem;font-weight:500}
+@media (max-width:700px){html.rd.st-home .grade-row>.rv-home.rv-home>.muted{display:none}}
+:root[data-theme="dark"].v2.v2-admin .admin-table .btn-dawn{color:#CFE4F7!important}
+@media (min-width:701px) and (max-width:900px){.st-face{display:block;position:absolute;bottom:0;inset-inline-end:10px;height:100px;width:auto;pointer-events:none}}
+html.v2.v2-admin .rd-guide .guide-steps li.ok small{color:var(--muted)!important}
+@media (max-width:900px){html.v2.v2-teacher .page-head>.wrap>p:has(>a.btn){display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0!important}html.v2.v2-teacher .page-head>.wrap>p:has(>a.btn)>.btn{flex:none}}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16302,9 +16495,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=70f0f41cc9f3";
+    var s=document.createElement("script");s.src="app-more.js?v=06099ebdc4e2";
     s.onload=function(){
-      if(window.__moreBuild==="70f0f41cc9f3")return ok();
+      if(window.__moreBuild==="06099ebdc4e2")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17244,8 +17437,9 @@ const AR_TALK=["What happened in the story today? Tell me in any language.","Who
 ;const AD_DAYS=[["📢","اقرأ بصوتك","Read aloud","اقرأ عشر دقائق بصوت مسموع أمام أحد أفراد أسرتك.","Read aloud for ten minutes to someone in your family.",null,"#/read-daily"],["✍️","أسماؤنا جميلة","Our beautiful names","اكتب اسمك وأسماء أفراد أسرتك بأجمل خطّك، وزيّن الورقة وعلّقها في البيت.","Write your name and your family's names in your best handwriting, decorate the page and hang it up.",null,null],["🍽️","عشاء بالفصحى","Fusha dinner","تحدّثوا على العشاء خمس دقائق بالعربية الفصحى.","Speak Standard Arabic for five minutes at dinner.","اكتب جملة قلتها أو سمعتها","Write one sentence you said or heard"],["🏷️","بيتي يتكلم العربية","My home speaks Arabic","اكتب أسماء خمسة أشياء في البيت على بطاقات بالعربية وألصقها عليها.","Label five things at home with their Arabic names.","ما الأشياء الخمسة؟","Which five things?"],["🔎","كلمة جديدة","A new word","ابحث في معجم أو كتاب عن كلمة جديدة، واستعملها في جملة ثلاث مرات اليوم.","Find a new word in a dictionary or book and use it three times today.","الكلمة وجملتها","The word and your sentence"],["✏️","إملاء الأسرة","Family dictation","أملِ على أحد أفراد أسرتك عشر كلمات، أو اطلب منه أن يمليها عليك، ثم صحّحا معًا.","Dictate ten words to a family member, or have them dictate to you, then check together.",null,"#/spell"],["👴","حكمة الكبار","Wisdom of the elders","اسأل جدّك أو جدّتك أو أحد الكبار عن مثلٍ عربي يحبه، واكتبه واشرح معناه.","Ask a grandparent or an older relative for an Arabic proverb they love; write it and explain it.","المثل ومعناه","The proverb and its meaning"],["💌","شكرًا بالعربية","Thank you in Arabic","اكتب بطاقة شكر بالعربية لمعلّم أو صديق أو أحد العاملين في مدرستك.","Write a thank-you card in Arabic to a teacher, a friend or a school staff member.","لمن كتبت؟ وماذا كتبت؟","Who was it for, and what did you write?"],["📚","احكِ لي","Tell me a story","احكِ قصة قرأتها لأحد أفراد أسرتك في دقيقتين بالعربية.","Retell a story you read to a family member in two minutes, in Arabic.",null,null],["💚","أحبّ العربية لأن…","I love Arabic because…","في اليوم العالمي للغة العربية: اكتب ثلاث جمل تبدأ بـ«أحبّ العربية لأنّ…».",'On World Arabic Language Day, write three sentences starting "I love Arabic because…".',"جملك الثلاث","Your three sentences"]]
 ;
 ;
-const adWindow=()=>{const t=rdDay(0)
-return t.slice(5)>="12-01"&&t.slice(5)<="12-25"}
+const adOpen=()=>{const t=rdDay(0).slice(5)
+return t>="12-01"&&t<="12-18"}
+;
 ;;;;const WR_BANK={وصف:{c:["أبدأ بمقدمة تعرّف بما أصفه","أستعمل حواسي: ما أراه وأسمعه وأشمّه وألمسه","أستعمل صفات وتشبيهًا واحدًا على الأقل","أختم بجملة تعبّر عن شعوري","أراعي علامات الترقيم"],s:["يقع … في …","أرى … وأسمع …","كأنّ …","أشعر حين أكون هنا بـ …"]},"سرد قصة":{c:["بداية تعرّف بالشخصيات والمكان والزمان","حدث أو مشكلة تشدّ القارئ","نهاية واضحة تحلّ المشكلة","أستعمل أدوات ربط: ثمّ، بعد ذلك، فجأةً، وأخيرًا","أراعي علامات الترقيم والحوار"],s:["في يومٍ من الأيام …","وفجأةً …","ثمّ قرّر …","وفي النهاية …"]},رسالة:{c:["تحية ومقدمة مناسبة للمرسَل إليه","غرض واضح من الرسالة","تفاصيل تخدم الغرض","خاتمة وتوقيع","لغة مهذّبة مناسبة"],s:["عزيزي …، تحية طيبة وبعد،","أكتب إليك لأنّ …","أرجو أن …","مع خالص الودّ،"]},رأي:{c:["أذكر رأيي بوضوح في البداية","أدعمه بسببين على الأقل","أضرب مثالًا من الواقع","أردّ على رأي مخالف","أختم بجملة تؤكد رأيي"],s:["أرى أنّ …","والسبب الأول …","فمثلًا …","قد يرى بعضهم … لكنّ …","لذلك …"]},"تعبير حر":{c:["فكرة واضحة","فقرات مرتّبة","مفردات متنوّعة","علامات الترقيم"],s:[]}}
 const WR_LV=[["✗","لم يتحقق","Not yet"],["◐","جزئيًا","Partly"],["✓","تحقّق","Achieved"]]
 ;
@@ -19473,9 +19667,7 @@ return!error}}};;;;const hpDrill=(sec,T)=>drMine().then(L=>{if(!L.length||sec.qu
 const n=L.filter(x=>x.done).length,a=document.createElement("a")
 a.className="hp-shl"
 a.href="#/drill"
-a.style.marginBottom="10px"
-a.innerHTML=`<span style="font-size:2rem">🎯</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("تدرّب حتى تتقن","Practise to mastery")}</b><br><small class="muted">${n?T(`أتقنت ${n} من ${L.length}. أكمل من حيث وقفت.`,`${n} of ${L.length} mastered. Carry on where you stopped.`):T("أسئلة تناسب مستواك، وتصعب كلما تقدّمت.","Questions at your level that get harder as you improve.")}</small></span><span aria-hidden="true">‹</span>`
-sec.querySelector(".wrap").prepend(a)})
+a.innerHTML=`<span class="ht-i" aria-hidden="true">${window.HI?HI.pic("practice",{size:40}):""}</span><span class="ht-t"><b>${T("تدرّب حتى تتقن","Practise to mastery")}</b><small class="muted">${n?T(`أتقنت ${n} من ${L.length}. أكمل من حيث وقفت.`,`${n} of ${L.length} mastered. Carry on where you stopped.`):T("أسئلة تناسب مستواك، وتصعب كلما تقدّمت.","Questions at your level that get harder as you improve.")}</small></span>`;(sec.querySelector('[data-g="me"] .ht-r')||sec.querySelector(".wrap")).prepend(a)})
 async function hpShortcut(){if(!state.session||!isStudent())return
 const m=document.getElementById("main")
 if(!m||m.querySelector(".hp-short"))return
@@ -19488,7 +19680,10 @@ line=M.newToday?"✓ "+T("أنجزت وِرد اليوم","Today's wird done")+(
 if(M.streak)line+=` · 🔥 ${M.streak}`}if(D.fix&&D.fix.due.length)line=T(`آيات للتثبيت: ${D.fix.due.length}`,`Verses to strengthen: ${D.fix.due.length}`)+" · "+line
 const sec=document.createElement("section")
 sec.className="section hp-short"
-sec.innerHTML=`<div class="wrap"><a href="#/hifz-path${D.fix&&D.fix.due.length&&!D.path?"?fix=1":""}" class="hp-shl"><span style="font-size:2rem">🌱</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مسار حفظي","My memorisation path")}</b><br><small class="muted">${esc(line)}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/ibada" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧪</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("مختبر العبادات","Worship Lab")}</b><br><small class="muted">${ok?T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.","Practise wuḍū’ and prayer, then show your parent to earn the medal."):"🔒 "+T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.","Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/ie-portfolio" class="hp-shl" style="margin-top:10px"><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("ملف إنجازي","My portfolio")}</b><br><small class="muted">${ok?T("تلاوتك ونتائجك وما كتبته هذا الفصل، في ملف واحد.","Your recitation, results and writing this term, in one place."):T("ضمن اشتراك حراء.","Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/journey" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🗺️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("رحلة الفصل الدراسي","My term journey")}</b><br><small class="muted">${ok?T("ما تعلّمته، وأين أنت الآن، وما القادم.","What you have learnt, where you are, what comes next."):"🔒 "+T("ضمن اشتراك حراء.","Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/home-steps" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🏡</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("خطوات البيت","Home steps")}</b><br><small class="muted">${ok?T("قناديلك اليوم، والهدية القادمة التي اتفقت عليها مع أهلك.","Today's lanterns and the next gift you agreed with your family."):"🔒 "+T("ضمن اشتراك حراء.","Part of the Hiraa subscription.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/read-daily" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📖</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("قراءتي اليومية","My daily reading")}</b><br><small class="muted">${T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.","Ten minutes a day in a book you choose, with a streak and badges.")}</small></span><span aria-hidden="true">‹</span></a>\n      ${adWindow()?`<a href="#/arabic-day" class="hp-shl ad-shl" style="margin-top:10px"><span style="font-size:2rem">ض</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("أسبوع لغة الضاد","Arabic Language Week")}</b><br><small class="muted">${T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».","Ten family challenges until 18 December, and an ambassador certificate.")}</small></span><span aria-hidden="true">‹</span></a>`:""}\n      <a href="#/write" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">📝</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("الكتابة الأسبوعية","Weekly writing")}</b><br><small class="muted">${T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.","A weekly task: write, self-assess, get teacher feedback.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/hand" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🖋️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("خطّي","My handwriting")}</b><br><small class="muted">${T("سطر كل أسبوع بالنسخ أو الرقعة: اطبع وتدرّب وأرسل.","A weekly line in Naskh or Ruq'a.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/my-words" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">🧠</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("كلماتي","My words")}</b><br><small class="muted">${T("راجع كلماتك الصعبة في موعدها حتى تتقنها.","Review tricky words on schedule.")}</small></span><span aria-hidden="true">‹</span></a>\n      <a href="#/spell" class="hp-shl" style="margin-top:10px"><span style="font-size:2rem">✏️</span><span style="flex:1"><b style="font-family:var(--font-brand);font-size:1.15rem">${T("إملاء الأسبوع","Weekly spelling")}</b><br><small class="muted">${T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.","Your Arabic teacher's words: test yourself or practise with family.")}</small></span><span aria-hidden="true">‹</span></a><div class="rm-my"></div></div>`
+const lk="🔒 "+T("ضمن اشتراك حراء.","Part of the Hiraa subscription."),tile=(u,ic,t,d,c)=>`<a href="${u}" class="hp-shl${c?" "+c:""}"><span class="ht-i" aria-hidden="true">${window.HI?HI.pic(ic,{size:40}):""}</span><span class="ht-t"><b>${t}</b><small class="muted">${d}</small></span></a>`
+let wd=0
+try{wd=window.HiraaWasabiquMini?(HiraaWasabiquMini(sid)||{}).due||0:0}catch(e){}const grp=(k,t,L)=>`<section class="ht-g" data-g="${k}"><h3>${t}</h3><div class="ht-r">${L.join("")}</div></section>`
+sec.innerHTML=`<div class="wrap"><h2 class="ht-h">${T("أدوات حراء","Hiraa tools")}</h2>${grp("worship",T("أحفظ وأتعبّد","Memorise and worship"),[tile(`#/hifz-path${D.fix&&D.fix.due.length&&!D.path?"?fix=1":""}`,"learn",T("مسار حفظي","My memorisation path"),esc(line),D.path||D.fix&&D.fix.due.length?"live":""),tile("#/wasabiqu","e-sun",T("وسابقوا","Wa Sabiqu"),T("صلاتي وقرآني وأذكاري: أسبق نفسي بالأمس","My prayer, Quran and adhkar: beating yesterday's me")+(wd?` · <b>${wd}</b> ${T("مراجعة مستحقّة اليوم","reviews due today")}`:"")),tile("#/ibada","e-mosque",T("مختبر العبادات","Worship Lab"),ok?T("تدرّب على الوضوء والصلاة، ثم أرِ ولي أمرك لتنال الوسام.","Practise wuḍū’ and prayer, then show your parent to earn the medal."):"🔒 "+T("ضمن اشتراك حراء: الوضوء والصلاة خطوة خطوة.","Part of the Hiraa subscription."),ok?"":"ht-lk")])}${grp("read",T("أقرأ وأكتب","Read and write"),[tile("#/read-daily","e-books",T("قراءتي اليومية","My daily reading"),T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.","Ten minutes a day in a book you choose, with a streak and badges.")),...adOpen()?[tile("#/arabic-day","e-star",T("أسبوع لغة الضاد","Arabic Language Week"),T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».","Ten family challenges until 18 December, and an ambassador certificate."),"ad-shl")]:[],tile("#/write","e-notebook",T("الكتابة الأسبوعية","Weekly writing"),T("موضوع كل أسبوع: اكتب وقيّم نفسك، ويقيّمك معلمك.","A weekly task: write, self-assess, get teacher feedback.")),tile("#/hand","e-pen",T("خطّي","My handwriting"),T("سطر كل أسبوع بالنسخ أو الرقعة: اطبع وتدرّب وأرسل.","A weekly line in Naskh or Ruq'a.")),tile("#/my-words","words",T("كلماتي","My words"),T("راجع كلماتك الصعبة في موعدها حتى تتقنها.","Review tricky words on schedule.")),tile("#/spell","e-mic",T("إملاء الأسبوع","Weekly spelling"),T("كلمات معلم العربية: اختبر نفسك أو أملِها مع أسرتك.","Your Arabic teacher's words: test yourself or practise with family."))])}${grp("me",T("تقدّمي وأسرتي","My progress and family"),[tile("#/journey","e-map",T("رحلة الفصل الدراسي","My term journey"),ok?T("ما تعلّمته، وأين أنت الآن، وما القادم.","What you have learnt, where you are, what comes next."):lk,ok?"":"ht-lk"),tile("#/ie-portfolio","e-medal",T("ملف إنجازي","My portfolio"),ok?T("تلاوتك ونتائجك وما كتبته هذا الفصل، في ملف واحد.","Your recitation, results and writing this term, in one place."):lk,ok?"":"ht-lk"),tile("#/home-steps","e-house",T("خطوات البيت","Home steps"),ok?T("قناديلك اليوم، والهدية القادمة التي اتفقت عليها مع أهلك.","Today's lanterns and the next gift you agreed with your family."):lk,ok?"":"ht-lk")])}<div class="rm-my"></div></div>`
 const ph=m.querySelector(".page-head")
 if(ph)ph.after(sec)
 else m.prepend(sec)
@@ -20504,7 +20699,9 @@ sec.innerHTML=`<div class="wrap"><h2>${CT("ماذا أفعل الآن؟","What s
 const ph=main.querySelector(".page-head")
 if(ph)ph.after(sec)
 else main.prepend(sec)};;;;;;const HIRAA_NEWS=[["2026-12-13","ضع حراء على شاشة جوالك، ودرس اليوم يفتح حتى دون إنترنت.","Put Hiraa on your phone’s home screen; today’s lesson opens even without internet."],["2026-12-13","«قوِّ ما لم تتقنه بعد»: بعد كل اختبار يرى الطالب ما لم يتقنه، فيراجع الدرس ثم يعيد القياس.","“Strengthen what you haven’t mastered”: after each test the student reviews the lesson, then re-checks."],["2026-12-13","يوم التعلّم عن بُعد بضغطة واحدة: الدرس والواجب ورابط الحصة يصل للطلاب وأولياء أمورهم.","A remote learning day in one click: the lesson, homework and live-lesson link reach students and parents."],["2026-12-13","تقرير الأثر لرئيس القسم: الطلاب أنفسهم قبل التعلّم وبعده، حسب الصف والفئة والفصل.","Impact report for heads of department: the same students before and after, by grade, group and class."],["2026-12-09","الاختبارات التشخيصية والبعدية في صفحة واحدة لكل المواد، و«دارنا» صار منها: تشخيصي في بداية العام وبعديّان في منتصفه وآخره.","Diagnostic and post-tests now live on one page for every subject, and Darna joins them: a diagnostic at the start of the year and post-tests mid-year and at the end."],["2026-12-07","سالم وسلامة بحلّة جديدة، بأسلوب مسطّح يناسب ألوان حراء.","Salem and Salama have a new flat look in Hiraa’s colours."]]
-;;;;;;;const EMIRATES=[["abudhabi","أبوظبي"],["dubai","دبي"],["sharjah","الشارقة"],["ajman","عجمان"],["uaq","أم القيوين"],["rak","رأس الخيمة"],["fujairah","الفجيرة"]]
+;;;;;document.addEventListener("toggle",e=>{const d=e.target
+if(d.matches&&d.matches("details.t-unit"))(state._tu=state._tu||{})[d.dataset.u]=d.open},true)
+;;const EMIRATES=[["abudhabi","أبوظبي"],["dubai","دبي"],["sharjah","الشارقة"],["ajman","عجمان"],["uaq","أم القيوين"],["rak","رأس الخيمة"],["fujairah","الفجيرة"]]
 ;
 ;;let ttsWarned=false
 ;try{speechSynthesis.getVoices()
@@ -24132,6 +24329,7 @@ const LEGAL={privacy:{ar:["سياسة الخصوصية",[["من نحن","حرا�
 ;;;;;const DL_SUGGEST={2:{native:{2:240,3:240,4:240,5:240,6:240,7:240,8:180,9:180,10:180},non_native:{1:200,2:160,3:160,4:160,5:160,6:160,7:160,8:160,9:160,10:160}},1:{native:{1:120,2:120,3:120,4:120,5:120,6:120,7:120,8:120,9:120,10:120},non_native:{1:120,2:120,3:120,4:120,5:120,6:120,7:120,8:120,9:120,10:120}},3:{native:{2:60,3:60,4:60,5:60,6:60,7:60,8:60,9:60,10:60,11:60,12:60}}}
 const DL_TABS=[["home","🏠","هذا الأسبوع",""],["time","⏱️","الزمن الأسبوعي","المنهج والزمن"],["curr","🗺️","خريطة المنهج والتغطية","المنهج والزمن"],["walks","🚶","الجولات وفحص الأعمال","التدريس والتقييم"],["moder","⚖️","معايرة التصحيح","التدريس والتقييم"],["data","📈","الدرجات مقابل البعدي","التدريس والتقييم"],["trends","📊","اتجاهات النتائج","التدريس والتقييم"],["support","🤝","خطط الدعم","التدريس والتقييم"],["roles","🎖️","الأدوار القيادية","القيادة والفريق"],["staff","🎓","التطوير المهني والموافقات","القيادة والفريق"],["survey","🗳️","الاستبيانات","القيادة والفريق"],["deleg","🧩","المنسقون وصلاحياتهم","القيادة والفريق"],["sef","🪞","التقييم الذاتي وخطة التطوير","الأدلة والتقارير"],["nid","🇦🇪","الهوية الوطنية","الأدلة والتقارير"],["impact","📣","تقرير الأثر","الأدلة والتقارير"],["praise","🏅","تقرير التقدير","الأدلة والتقارير"],["pack","🧳","حقيبة التفتيش","الأدلة والتقارير"],["audit","🔐","سجل البيانات الحساسة","الأدلة والتقارير"]]
 ;
+document.addEventListener("click",e=>{document.querySelectorAll("details.dl-grp[open]").forEach(d=>{if(!d.contains(e.target))d.open=false})})
 ;;
 ;
 const DELEG_P={classes:["متابعة فصول صفوفه","Follow the classes of his grades"],curr:["خريطة المنهج والتغطية","Curriculum map and coverage"],tt:["الجداول والمشاهدات","Timetables and observations"],kit:["عُدّة القسم كاملة لصفوفه","The whole kit for his grades"]}
@@ -24197,7 +24395,7 @@ const ph=m.querySelector(".page-head")
 if(ph)ph.after(sec)
 else m.prepend(sec)}function wsqShortcut(staff){if(!state.session)return
 const m=document.getElementById("main")
-if(!m||m.querySelector(".wsq-short"))return
+if(!m||m.querySelector(".wsq-short")||!staff)return
 let extra=""
 if(!staff&&window.HiraaWasabiquMini){try{const mi=window.HiraaWasabiquMini(state.session.user.id)||{}
 if(mi.due)extra=`<b>${mi.due}</b> ${CT("مراجعة مستحقّة اليوم","reviews due today")}`}catch(e){}}const sec=document.createElement("section")
@@ -25090,7 +25288,7 @@ const todayTitle=todayA?todayA.textContent.trim():""
 const start=dash.querySelector("[data-today]")
 const none=`<b class="v2-none">${T2("لا بيانات بعد","No data yet")}</b>`
 const kpi=(label,val,key)=>`<div class="v2-kpi"><small>${label}</small><span data-k="${key}">${val===""||val==null?none:`<b>${esc(val)}</b>`}</span></div>`
-const nTests=/لا توجد|No /.test(testsTxt)?"0":(testsTxt.match(/\d+/)||[""])[0]
+const tBtn=[...dash.querySelectorAll("[data-topen]")],nTests=tBtn.length?String(tBtn.filter(b=>b.dataset.on==="true").length):/لا توجد|No /.test(testsTxt)?"0":(testsTxt.match(/\d+/)||[""])[0]
 const strip=document.createElement("div")
 strip.className="v2-today"
 strip.innerHTML=`<div class="v2-now"><div><small>${T2("درس اليوم","Today's lesson")}${curName?" · "+esc(curName):""}</small><b>${esc(todayTitle||todayTxt||T2("لم يُحدَّد بعد","Not set yet"))}</b>${todayTitle&&todayTxt?`<small>${esc(todayTxt)}</small>`:""}</div></div>`+kpi(T2("طلاب الفصل","Students in class"),nStu,"stu")+kpi(T2("الاختبارات المفتوحة","Open tests"),nTests,"tests")+kpi(T2("ينتظر تقييمك","Awaiting your marking"),"","wait")
@@ -25127,8 +25325,33 @@ let testsCard=null
 if(dTests){testsCard=document.createElement("div")
 testsCard.className="v2-tests"
 testsCard.innerHTML=`<h2>${T2("اختبارات الفصل","Class tests")}</h2>`
-testsCard.appendChild(dTests)}wrap.prepend(strip,attn,...testsCard?[testsCard]:[],...ttRow?[ttRow]:[],flow)
+testsCard.appendChild(dTests)
+const tn=String(rtTermNow()),rest=[...dTests.children].filter(r=>{const m=r.firstElementChild&&r.firstElementChild.textContent.match(/(\d)\s*$/),b=r.querySelector("[data-topen]")
+return m&&m[1]!==tn&&b&&b.dataset.on!=="true"})
+if(rest.length&&rest.length<dTests.children.length){const d=document.createElement("details")
+d.className="v2-tr"
+d.innerHTML=`<summary>${T2("اختبارات الفصلين الآخرين","Other terms' tests")} <small class="muted">(${rest.length})</small></summary>`
+rest.forEach(r=>d.appendChild(r))
+dTests.appendChild(d)}}wrap.prepend(strip,attn,...testsCard?[testsCard]:[],...ttRow?[ttRow]:[],flow)
 chips.remove();[...dash.querySelectorAll("a, button")].filter(x=>!x.matches("a.dash-big")&&!x.closest(".dt-row")).forEach(x=>flow.querySelector('[data-g="more"]').appendChild(linkify(x)))
+ph.querySelectorAll(":scope > p a.btn").forEach(a=>{const u=a.getAttribute("href")||""
+if(/^#\/(dept-|houses)/.test(u))return
+if(u==="#/inspection"&&flow.querySelector('a[href^="#/inspection?"]')){a.remove()
+return}flow.querySelector('[data-g="more"]').appendChild(linkify(a))})
+ph.querySelectorAll(":scope > p").forEach(x=>{if(!x.querySelector("a, button")&&!x.textContent.trim())x.remove()})
+flow.querySelectorAll("section").forEach(x=>{const h3=x.querySelector("h3"),ic={plan:"e-map",teach:"e-hand",assess:"worksheets",analyse:"e-magnifier",follow:"e-house",more:"e-briefcase"}[x.dataset.g]
+if(window.HI)h3.querySelector("i").outerHTML=`<i class="v2-gi" aria-hidden="true">${HI.pic(ic,{size:30})}</i>`
+const tg=()=>{if(!matchMedia("(max-width: 900px)").matches)return
+const o=!x.classList.contains("open")
+flow.querySelectorAll("section.open").forEach(y=>{y.classList.remove("open")
+y.querySelector("h3").setAttribute("aria-expanded","false")})
+x.classList.toggle("open",o)
+h3.setAttribute("aria-expanded",o)}
+if(matchMedia("(max-width: 900px)").matches){h3.tabIndex=0
+h3.setAttribute("role","button")
+h3.setAttribute("aria-expanded","false")}h3.onclick=tg
+h3.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault()
+tg()}}})
 placeNow()
 if(document.documentElement.classList.contains("rd"))rdTeacher(wrap,bar,strip,flow,todayA,todayCode,todayTxt)}function rdTeacher(wrap,bar,strip,flow,todayA,code,seen){if(wrap.querySelector(".rd-tlay"))return
 const lay=document.createElement("div")
@@ -25228,7 +25451,8 @@ const k=document.createElement("div")
 k.className="v2-kpis"
 k.innerHTML=`<div class="v2-kpi"><small>${T2("الفصول","Classes")}</small>${val(rows.length)}<small>${noT?T2(`${noT} بلا معلم`,`${noT} without a teacher`):T2("لكلٍّ منها معلم","All have a teacher")}</small>${info(T2("فصول المدرسة المسجّلة في حراء.","The school's classes on Hiraa."),T2("عدد صفوف جدول الفصول أدناه.","Rows in the classes table below."),now)}</div>\n        <div class="v2-kpi"><small>${T2("الطلاب","Students")}</small>${val(n||null)}${info(T2("الطلاب المسجّلون في فصول المدرسة.","Students enrolled in the school's classes."),T2("مجموع عمود «الطلاب» في جدول الفصول.","Sum of the Students column."),now)}</div>\n        <div class="v2-kpi"><small>${T2("دخلوا المنصة","Have signed in")}</small>${val(pct(s),"%")}${bar(pct(s))}${info(T2("نسبة الطلاب الذين دخلوا حراء مرة واحدة على الأقل.","Share of students who have signed in at least once."),T2("من دخلوا ÷ كل طلاب الفصول × 100.","Signed in ÷ all students × 100."),T2("منذ إنشاء الحسابات حتى الآن","Since accounts were created"))}</div>\n        <div class="v2-kpi"><small>${T2("أولياء أمور مرتبطون","Parents linked")}</small>${val(pct(l),"%")}${bar(pct(l))}${info(T2("نسبة الطلاب الذين ربط وليّ أمرهم حسابه بحسابهم.","Share of students with a linked parent account."),T2("الطلاب المرتبطون ÷ كل طلاب الفصول × 100.","Linked students ÷ all students × 100."),T2("حتى الآن","To date"))}</div>`
 body.prepend(k)
-if(document.documentElement.classList.contains("rd"))rdDeptCards(k).catch(()=>{})}async function rdDeptCards(after){if(main.querySelector(".rd-depts"))return
+const gd=body.querySelector(".rd-guide"),left=gd&&gd.querySelectorAll(".guide-steps li:not(.ok)").length
+if(document.documentElement.classList.contains("rd"))rdDeptCards(left?gd:k).catch(()=>{})}async function rdDeptCards(after){if(main.querySelector(".rd-depts"))return
 const school=new URLSearchParams(location.hash.split("?")[1]||"").get("school")||state.profile.school_id
 const R=async(fn,a)=>{try{const{data,error}=await sb.rpc(fn,a)
 return error?null:data}catch(e){return null}}
