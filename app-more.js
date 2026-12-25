@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="5bdd6e026ae2"
+window.__moreBuild="f79788fd1b19"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -13739,7 +13739,7 @@ else pageSecurity()}}catch(e){toast(CT("تعذّر التفعيل: ","Could not 
 on.disabled=false}}}var cupUnitUrl=(u,codes)=>{const en=u.track==="non_native"||LANG==="en"
 return`resources/cup/index.html?g=${u.year_group}&u=${encodeURIComponent(codes.join(","))}&un=${encodeURIComponent(en&&u.title_en?u.title_en:u.title_ar)}${isStudent()?"":"&tr="+u.track}${en?"&lang=en":""}`}
 var cupUnitOk=(u,codes)=>!!state.session&&u.year_group>0&&["native","non_native"].includes(u.track)&&["islamic","arabic","social","sanaa"].includes(SUBJECT_BY_ID[u.subject_id])&&codes.length>0
-var cupUnitRow=(u,codes)=>!cupUnitOk(u,codes)?"":`<a class="unit-race" href="${esc(cupUnitUrl(u,codes))}" target="_blank" rel="noopener"><img src="${artUrl("art/cup/unit-race.webp")}" alt="" width="900" height="510" loading="lazy"><span class="ur-b"><strong>${CT("سباق الوحدة","Unit race")}</strong><span>${CT("أسئلة من دروس الوحدة كلها: سباق من 10 أو 20 أو 30 سؤالًا، تنافس فيه حتى خط النهاية.","Questions from every lesson in the unit. Choose 10, 20 or 30 and race your rival to the finish.")}</span></span><span class="btn btn-primary">${CT("ابدأ السباق","Start the race")}</span></a>`
+var cupUnitRow=(u,codes)=>!cupUnitOk(u,codes)?"":`<a class="unit-race" href="${esc(cupUnitUrl(u,codes))}" target="_blank" rel="noopener"><img src="${artUrl(`art/cup/marathon-${/^f/i.test((state.profile||{}).gender||"")?"girl":"boy"}.webp`)}" alt="" width="900" height="510" loading="lazy"><span class="ur-b"><strong>${CT("ماراثون الوحدة","Unit marathon")}</strong><span>${CT("أسئلة من دروس الوحدة كلها، بلا منافس ولا وقت. كل إجابة صحيحة 100 متر، والأبعد مسافة في لوحة المتقدّمين.","Questions from every lesson in the unit, with no rival and no timer. Every right answer is 100 metres, and the longest distances go on the leaderboard.")}</span></span><span class="btn btn-primary">${CT("ابدأ الجري","Start running")}</span></a>`
 var UTR=en=>({how:en?["I answered the unit review sheet","I tested myself without the book","I read the lessons again","I studied with a friend or family","I did not prepare"]:["حللت ورقة مراجعة الوحدة","اختبرت نفسي دون الكتاب","أعدت قراءة الدروس","راجعت مع زميل أو مع أسرتي","لم أستعد"],err:en?["I forgot the information","I did not understand the lesson","I did not read the question well","I ran short of time","I did not find mistakes"]:["نسيت المعلومة","لم أفهم الدرس جيدًا","لم أقرأ السؤال بدقة","ضاق الوقت","لم أجد أخطاء"]})
 async function utWritten(aid,cid,en,redo){const t=(a,e)=>en?e:a,{data:W,error}=await sb.rpc("unit_written",{p_test:aid,p_class:cid}),wrap=document.querySelector("#main > .section .wrap, #main .section .wrap")
 if(error||!W||!W.length||!wrap)return
@@ -23669,8 +23669,8 @@ return}loading()
 const me=state.session.user.id,role=state.profile.role
 const{data:allClasses}=await sb.from("classes").select("id, name, year_group, class_teachers(teacher_id)").order("year_group").order("name")
 const classes=role==="teacher"?(allClasses||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):allClasses||[]
-const gName=game==="cup"?en?"Hiraa Championship":"بطولة حراء":en?"Daily Dive":"الغوص اليومي"
-const tabs=`<div class="lv-tabs" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${[["dive",en?"Daily Dive":"الغوص اليومي"],["cup",en?"Hiraa Championship":"بطولة حراء"]].map(([k,t])=>`<a class="chip no-brand${k===game?" on":""}" href="#/dive-report?game=${k}${params.get("class")?"&class="+encodeURIComponent(params.get("class")):""}"${k===game?' aria-current="page"':""}>${t}</a>`).join("")}</div>`
+const gName=game==="cup"?en?"Hiraa Marathon":"ماراثون حراء":en?"Daily Dive":"الغوص اليومي"
+const tabs=`<div class="lv-tabs" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${[["dive",en?"Daily Dive":"الغوص اليومي"],["cup",en?"Hiraa Marathon":"ماراثون حراء"]].map(([k,t])=>`<a class="chip no-brand${k===game?" on":""}" href="#/dive-report?game=${k}${params.get("class")?"&class="+encodeURIComponent(params.get("class")):""}"${k===game?' aria-current="page"':""}>${t}</a>`).join("")}</div>`
 const head=`<section class="page-head"><div class="wrap"><h1>${en?"Games report":"تقرير الألعاب"}</h1><p class="muted">${en?"Which questions and lessons your students get wrong most in "+gName+".":"أكثر الأسئلة والدروس التي يخطئ فيها طلابك في "+gName+"."}</p>${tabs}</div></section>`
 if(!classes.length){h(head+`<section class="section"><div class="wrap"><div class="form-card empty">${en?"You have no classes yet.":"لا صفوف لك بعد."}</div></div></section>`)
 return}const clsId=classes.some(c=>c.id===params.get("class"))?params.get("class"):classes[0].id
