@@ -12226,6 +12226,33 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 @media(prefers-reduced-motion:reduce){.gg *{transition:none!important}}
 
 
+.mj-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start;max-width:1180px;margin:auto}
+.mj-map{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#BFE3F8;box-shadow:0 3px 14px #0B2F5226;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mj-map.live{cursor:crosshair}.mj-map:focus-visible{outline:3px solid #1266BB;outline-offset:3px}
+.mj-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mj-map path{vector-effect:non-scaling-stroke}
+.mj .c{fill:#F3EBD8;stroke:#B49C6E;stroke-width:1px;stroke-linejoin:round}.mj .e{fill:#FFF6DF;stroke:#A3854C;stroke-width:1.3px;stroke-linejoin:round}
+.mj .on{fill:#9FD8BC;stroke:#1F8A5B;stroke-width:1.8px}
+.mj [data-l="line"],.mj [data-l="lab"],.mj [data-l="pin"]{pointer-events:none}
+.mj .mj-trail,.mj .mj-lead,.mj .mj-x{vector-effect:none}
+.mj-trail{fill:none;stroke:#1266BB;stroke-linecap:round}.mj-dot{fill:#1266BB;stroke:#fff}
+.mj-lab{fill:#0B2F52;font-family:Qomra,Thmanyah,Arial,sans-serif;font-weight:700;stroke:#fff;paint-order:stroke;stroke-linejoin:round}.mj-lab.big{fill:#0B5A3A}
+.mj-lead{fill:none;stroke:#0B2F52}.mj-ld{fill:#0B2F52}
+.mj-ring{fill:#1266BB;stroke:#fff}.mj-tip{fill:#1266BB}.mj-head{fill:#fff;stroke:#1266BB}.mj-x{fill:none;stroke:#B3392B;stroke-linecap:round}.mj-cur{fill:#ffffff55;stroke:#0B2F52}
+.mj-n{position:absolute;top:10px;inset-inline-end:10px;display:grid;justify-items:center;align-content:center;width:56px;height:76px;border-radius:16px;background:#ffffffe8;pointer-events:none;color:#0B2F52;line-height:1.3}.mj-n b{font-size:1rem;line-height:1.2}.mj-n .mj-ic{width:42px;height:42px}
+.mj-ask{background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 3px 14px #0B2F521A}
+.mj-ask small{display:inline-block;color:#0D4C8C;font-weight:700}.mj-ask small.x{color:#4A6178}
+.mj-ask h3{margin:0;font-size:clamp(1.45rem,2.6vw,2rem)}.mj-ask p{margin:4px 0 0;line-height:1.9;color:#1B4468}
+.mj-src{margin-top:14px;padding:2px 4px;line-height:1.95;color:#1B4468}.mj-src b{color:#0D4C8C}.mj-src p{margin:0}
+.mj .gg-why{margin-top:14px}.mj .gg-why .two{grid-template-columns:1fr 1fr}.mj .two .gg-opt{text-align:center;font-weight:700}.mj-tf{color:#0D4C8C;font-weight:700}
+@media(max-width:820px){.mj-main{grid-template-columns:minmax(0,1fr);gap:12px}.mj-side{display:contents}.mj-ask{order:0;padding:10px 14px;text-align:center}.mj-map{order:1;aspect-ratio:1/1;max-height:62vh;width:100%}.mj-src{order:3;margin:0}.mj .gg-why{order:4;margin:0}.mj .gg-fb{order:2;margin:0}
+ .mj .gg-fb.end{order:5}}
+
+.mj .gg-opt:has(.mj-ic){display:flex;align-items:center;gap:14px}.mj .gg-opt .mj-ic{width:46px;height:46px}.mj .gg-opt .mj-ic+span:empty{display:none}
+.mj-ask h3{display:flex;align-items:center;gap:14px}.mj-ask h3 .mj-ic{width:54px;height:54px}
+@media(max-width:820px){.mj-ask h3{justify-content:center;gap:10px}.mj-ask h3 .mj-ic{width:42px;height:42px}}
+
+
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
 .trk { --t1: #0D4C8C; --t2: #1266BB; --t3: #2E7FD0; --t4: #41698F; --tint: #E3F3FF; padding-top: 0 !important; }
 html[data-theme="dark"] .trk { --tint: #17395A; }
@@ -12984,6 +13011,18 @@ html.v2 .v2-kid-grid .v2-empty,html.v2 .v2-kid-status{text-align:start}
 :where(#main) :where(select:not([class])){min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;max-width:100%}
 .page-head p>.btn{vertical-align:middle}@media(min-width:1000px){#pnBox.pn-box{padding-inline:0}}#pnBox .pn-sw{margin-inline:0;max-width:none}
 
+
+html.v2 .v2-attn:not(.all) li:nth-child(n+4){display:none}
+html.v2 .v2-attn li{margin:4px 0;line-height:1.8}html.v2 .v2-attn li>a{font-weight:700}
+.v2-attn-m{margin-top:4px;min-height:42px;padding:6px 0;border:0;background:none;color:var(--hira-deep);font:inherit;font-weight:700;cursor:pointer}
+.tt-box.tt-none>summary .muted{font-weight:500}.tt-box.tt-none .tt-body>p{display:none}.tt-box.tt-none .tt-actions{margin-top:10px}
+html.v2.v2-year .unit.um-fold>:not(.unit-head){display:none!important}html.v2.v2-year .unit.um-fold .unit-head{border-bottom:0!important}
+.um-x{flex:none;min-height:42px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--hira-deep);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.unit-run .idx{overflow:visible}.unit-run .idx img{display:block;width:38px;min-width:38px;max-width:none;height:38px;margin-inline:auto;border-radius:11px;object-fit:cover;object-position:50% 35%}.lesson-row.unit-run .meta{display:none!important}
+@media (max-width:640px){html.v2.v2-year .unit-head:has(.um-x){flex-wrap:wrap!important}html.v2.v2-year .unit-head:has(.um-x) h2{flex:1 1 40%}.um-x{flex:1 1 100%}}
+.yr-more .subj-more{display:flex!important;flex-wrap:wrap;gap:8px}.yr-more .subj-more .btn{margin:0;min-height:42px}.out-fold{margin-bottom:16px}
+.unit-run .idx+span{padding-inline-start:8px}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -13078,7 +13117,223 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
 
 </script>
   <script>
-window.HIRA_PICS_URL="gamepics.js?v=029d0adbbd"
+window.HIRA_PICS_URL="gamepics.js?v=b00ba72d01"
+window.HiraMapJ=function(){"use strict"
+const V="1",C={}
+const get=n=>C[n]=C[n]||fetch(`art/mapj/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
+return r.json()}).catch(e=>{delete C[n]
+throw e})
+async function load(code,year,native){if(!/^SS-/.test(code||""))return null
+const job=Promise.all([get((native?"N":"E")+year),get("places")]).then(([a,P])=>a[code]?{...a[code],P,year}:null).catch(()=>null)
+return Promise.race([job,new Promise(ok=>setTimeout(()=>ok(null),4e3))])}const real=d=>d.p.length
+function card(d,T){return["mapj",T("رحلة الخريطة","Map journey"),real(d)>=3?T("سافر مع سالم إلى أماكن درسك: المس كلّ مكان على الخريطة، ثم أجب عن سؤاله.","Travel with Salem to the places in your lesson: tap each one on the map, then answer its question."):T("سافر مع سالم على الخريطة: المس كلّ محطة، وأجب عن سؤال من درسك لتكمل الطريق.","Travel the map with Salem: tap each stop, then answer a question from your lesson."),T("مهارة الخريطة · الدراسات الاجتماعية","Map skills · Social Studies"),T("5 محطات","5 stops")]}const RAD=Math.PI/180,X=lo=>lo*20,Y=la=>-Math.log(Math.tan(Math.PI/4+la*RAD/2))/RAD*20
+const LO=x=>x/20,LA=y=>(2*Math.atan(Math.exp(-y/20*RAD))-Math.PI/2)/RAD
+const VIEW={u:[51.2,22.4,57.1,26.6],g:[33.5,11.5,61.5,32],l:[25,22.5,62,42],a:[-18,1,62,42],s:[48,-9,147,56],e:[-12,33,44,64],f:[-20,-36,53,38],n:[-128,8,-58,56],w:[-150,-48,172,74]}
+const LEV=["IRQ","SYR","JOR","LBN","PAL","IRN","TUR","baghdad","basra","babel","mesop","sham","damascus","jerusalem","petra","suez","cairo","alex"]
+const viewOf=(id,P)=>LEV.includes(id)?"l":P[id][6]
+const SEA={gulf:[[47.4,23.8,56.3,30.6]],omsea:[[56.2,22.2,61.6,26]],redsea:[[32.3,12.8,43.4,30]],arabsea:[[51.5,5,73,22.2]],medsea:[[-5.5,30,36.4,40.8],[2,40,16,44.6]],indoc:[[36,-48,98,22],[98,-48,116,-9]],atloc:[[-76,-48,14,8],[-82,8,-8,66]],pacoc:[[-150,-48,-80,66],[122,-8,172,62],[150,-48,172,0]]}
+const NILE=[[31.2,30.6],[31.2,30],[30.8,28.2],[32.7,26],[32.9,24.1],[31.4,21.9],[30.4,19.4],[33.9,18.6],[32.5,15.6]]
+const CONT={asia:/Asia/,africa:/Africa/,europe:/Europe/,namer:/North America/,samer:/South America/}
+const km=(a,b,c,d)=>{const p=(d-b)*RAD,q=(c-a)*RAD,h=Math.sin(p/2)**2+Math.cos(b*RAD)*Math.cos(d*RAD)*Math.sin(q/2)**2
+return 12742*Math.asin(Math.sqrt(h))}
+const LAB={auh:[53.7,23.35],dxb:[54.35,25.06,55.18,25.12],shj:[54.6,25.39,55.42,25.33],ajm:[54.8,25.72,55.47,25.42],uaq:[54.95,26.05,55.6,25.57],rak:[55.3,26.4,55.93,25.8],fuj:[56.75,25,56.3,25.12]}
+const drawn=t=>{const a=t&&window.HiraGI&&window.HiraGI.art(t)
+return a?`<hg-i class="mj-ic" aria-hidden="true">${a}</hg-i>`:""}
+const pics=()=>new Promise(ok=>{const t0=Date.now(),f=()=>window.HiraGP||!window.HIRA_PICS_URL||Date.now()-t0>4e3?ok():setTimeout(f,60)
+f()})
+const SIGN={ain:"🌴",liwa:"🌴",hatta:"⛰",jais:"⛰",hafeet:"⛰",faya:"⛰",hajar:"⛰",hejaz:"⛰",asir:"⛰",himal:"🏔",dalma:"🏝",sirby:"🏝",tunbg:"🏝",tunbs:"🏝",bumusa:"🏝",khorf:"⚓",kalba:"⚓",dibba:"⚓",jali:"⚓",aden:"⚓",dhaid:"🌾",mleiha:"🏺",umnar:"🏺",babel:"🏺",petra:"🏺",mesop:"🏺",barakah:"⚡",dhafra:"🏜",rubkhali:"🏜",arabia:"🐪",makkah:"🕋",madinah:"🕌",jerusalem:"🕌",hormuz:"🚢",mandeb:"🚢",suez:"🚢",marib:"🧱",nile:"⛵",sham:"🌿",andalus:"🏰",cordoba:"🏰",granada:"🏰",ARE:"🇦🇪"}
+const sign=(id,P)=>drawn(SIGN[id]||(SEA[id]?"🌊":{E:"🇦🇪",K:"🌍",C:"🗺",P:"🏙"}[P[id][0]]||"📍"))
+function play(d,X_){const{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool,pairQ,tfQ,mcqQ}=X_,P=d.P,year=d.year,young=year<=3
+const alive=el=>root.contains(el),calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches
+const nm=id=>en?P[id][2]:P[id][1]
+root.innerHTML=`${hud(T("رحلة الخريطة","Map journey"))}<div class="gg mj"><p class="arc-sub">${T("نفتح الخريطة…","Opening the map…")}</p></div>`
+bindHud()
+Promise.all([get("geo"),pics()]).then(([G])=>{if(alive(root.querySelector(".mj")))start(G)}).catch(()=>{const e=root.querySelector(".mj")
+if(e)e.innerHTML=`<p class="arc-sub">${T("تعذّر فتح الخريطة. تحقّق من الاتصال، ثم حاول مرّة أخرى.","The map could not open. Check your connection and try again.")}</p>`})
+function questions(ids){const plain=s=>String(s||"").replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[إأآٱ]/g,"ا").toLowerCase()
+const Q=[];(d.q||[]).forEach(([p,o,s])=>Q.push({type:"mcq",key:("m:"+p).slice(0,180),prompt:p,options:shuffle(o.map((t,k)=>({t,ok:k===0}))),solution:o[0],src:s}))
+pool.mcq.forEach(m=>Q.push(mcqQ(m)))
+pool.tf.forEach(t=>Q.push(tfQ(t,T)))
+if(Q.length<5)shuffle(pool.pairs.filter(p=>p.b||young)).slice(0,6).forEach(p=>{const q=pairQ(pool,p,"ab",3,T)||pairQ(pool,p,"ba",3,T)
+if(q&&!q.options.every(o=>o.t||drawn(o.icon)))return
+if(q){const m=q.prompt.match(/^ما معنى (.+)؟$/)
+if(m)q.prompt=`اختر ما يناسب ${m[1]}`
+Q.push(q)}})
+const left=shuffle(Q)
+return ids.map(id=>{const key=plain(nm(id)).replace(/^(?:ال|the )/,""),has=s=>plain(s).includes(key)
+const ok=q=>q.type==="tf"||!has(q.solution)
+const rank=left.map((q,k)=>({k,v:ok(q)?(has(q.prompt)?3:0)+(q.type==="mcq"?1:0):-1})).sort((a,b)=>b.v-a.v)[0]
+return rank&&rank.v>=0?left.splice(rank.k,1)[0]:null})}function start(G){const mine=shuffle(d.p).slice(0,5).map(([id,s])=>({id,s,mine:true}))
+shuffle(d.f||[]).slice(0,5-mine.length).forEach(id=>mine.push({id}))
+const ord=["u","g","l","a","e","f","s","n","w"],S=mine.sort((a,b)=>ord.indexOf(viewOf(a.id,P))-ord.indexOf(viewOf(b.id,P))),n=S.length
+const qs=questions(S.map(s=>s.id)),max=S.reduce((m,s,k)=>m+2+(qs[k]?1:0),0),missed=[]
+let i=0,pts=0
+const land=(o,cls)=>Object.entries(o).map(([k,v])=>`<path data-id="${k}" class="${cls}" d="${Array.isArray(v)?v[2]:v}"/>`).join("")
+root.querySelector(".mj").innerHTML=`<div class="gg-top"><div class="gg-steps" aria-hidden="true">${"<i></i>".repeat(n)}</div><p class="gg-count"><span>${T("المحطة","Stop")} <b data-i>1</b> ${T("من","of")} ${n}</span><span>${T("النقاط","Points")} <b data-p>0</b></span></p></div>\n        <div class="mj-main"><div class="mj-side"></div><div class="mj-map" tabindex="0" role="application" aria-label="${T("الخريطة. حرّك المؤشر بالأسهم، واضغط Enter لتختار.","Map. Move the pointer with the arrow keys and press Enter to choose.")}"><svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g data-l="w">${land(G.w,"c")}</g><g data-l="g">${land(G.g,"c")}</g><g data-l="u">${land(G.nb,"c")}${land(G.u,"e")}</g><g data-l="line"></g><g data-l="lab"></g><g data-l="pin"></g></svg>\n        <span class="mj-n" aria-hidden="true"><b>${T("ش","N")}</b>${drawn("🧭")}</span></div></div>`
+const map=root.querySelector(".mj-map"),svg=map.querySelector("svg"),side=root.querySelector(".mj-side"),lay=k=>svg.querySelector(`[data-l="${k}"]`)
+let vb=null,vk="",anim=0
+const trail=[]
+const px=()=>vb[2]/Math.max(1,map.clientWidth)
+const setVB=b=>{vb=b
+svg.setAttribute("viewBox",b.map(v=>+v.toFixed(3)).join(" "))
+paint()}
+const fit=([w,s,e,nn])=>{let x=X(w),y=Y(nn),W=X(e)-x,H=Y(s)-y
+const r=map.clientWidth/Math.max(1,map.clientHeight)
+if(W/H<r){x-=(H*r-W)/2
+W=H*r}else{y-=(W/r-H)/2
+H=W/r}return[x,y,W,H]}
+let cur=null
+const go=(box,done)=>{cur=box
+const to=fit(box)
+cancelAnimationFrame(anim)
+if(!vb||calm){setVB(to)
+return done&&done()}const from=vb.slice(),t0=performance.now(),D=750
+const f=t=>{if(!alive(map))return
+const k=Math.min(1,(t-t0)/D),z=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2
+setVB(from.map((v,j)=>v+(to[j]-v)*z))
+if(k<1)anim=requestAnimationFrame(f)
+else done&&done()}
+anim=requestAnimationFrame(f)}
+const layers=v=>{lay("w").style.display=v==="u"||v==="g"?"none":""
+lay("g").style.display=v==="g"||v==="l"?"":"none"
+lay("u").style.display=v==="u"?"":"none"}
+let labels=[],pin=null,cursor=null
+const text=(lo,la,t,cls,o)=>`<text data-lab="${o||""}" class="${cls}" x="${X(lo)}" y="${Y(la)}" font-size="${(map.clientWidth<520?14:17)*px()}" stroke-width="${4*px()}" text-anchor="middle" dominant-baseline="middle">${esc(t)}</text>`
+function paint(){const u=px()
+lay("line").innerHTML=trail.length?`<path class="mj-trail" d="M${trail.map(s=>X(P[s.id][3]).toFixed(2)+" "+Y(P[s.id][4]).toFixed(2)).join("L")}" stroke-width="${3*u}" stroke-dasharray="${2*u} ${7*u}"/>`+trail.map(s=>`<circle class="mj-dot" cx="${X(P[s.id][3])}" cy="${Y(P[s.id][4])}" r="${5.5*u}" stroke-width="${2.5*u}"/>`).join(""):""
+lay("lab").innerHTML=labels.map(([lo,la,t,a,b,cls,o])=>(a!=null?`<path class="mj-lead" d="M${X(lo)} ${Y(la)}L${X(a)} ${Y(b)}" stroke-width="${1.4*u}"/><circle class="mj-ld" cx="${X(a)}" cy="${Y(b)}" r="${2.6*u}"/>`:"")+text(lo,la,t,cls||"mj-lab",o)).join("")
+lay("pin").innerHTML=(pin?pin.bad?`<path class="mj-x" d="M${X(pin.lo)-8*u} ${Y(pin.la)-8*u}l${16*u} ${16*u}m0 ${-16*u}l${-16*u} ${16*u}" stroke-width="${5*u}"/>`:`<circle class="mj-ring" cx="${X(pin.lo)}" cy="${Y(pin.la)}" r="${7*u}" stroke-width="${3*u}"/><path class="mj-tip" d="M${X(pin.lo)-9*u} ${Y(pin.la)-15*u}h${18*u}L${X(pin.lo)} ${Y(pin.la)-3*u}z"/><circle class="mj-head" cx="${X(pin.lo)}" cy="${Y(pin.la)-38*u}" r="${27*u}" stroke-width="${3.5*u}"/><image href="art/salem/head.webp" x="${X(pin.lo)-24*u}" y="${Y(pin.la)-62*u}" width="${48*u}" height="${48*u}"/>`:"")+(cursor?`<circle class="mj-cur" cx="${X(cursor[0])}" cy="${Y(cursor[1])}" r="${13*u}" stroke-width="${3*u}"/>`:"")}const ro=window.ResizeObserver&&new ResizeObserver(()=>{if(!alive(map))return ro.disconnect()
+if(cur){cancelAnimationFrame(anim)
+setVB(fit(cur))}})
+if(ro)ro.observe(map)
+const say=(ok,h,end)=>{const f=side.querySelector(".gg-fb")
+f.className="gg-fb "+(ok?"ok":"no")+(end?" end":"")
+f.innerHTML=h}
+const step=st=>{const s=root.querySelectorAll(".gg-steps i")
+s.forEach((e,k)=>e.classList.toggle("now",k===i))
+if(st)s[i].classList.add(st)
+root.querySelector("[data-i]").textContent=i+1
+root.querySelector("[data-p]").textContent=pts}
+const at=(cx,cy)=>{const e=document.elementFromPoint(cx,cy)
+return e&&svg.contains(e)&&e.dataset?e.dataset.id||"":""}
+const near=(cx,cy,r,f)=>{if(f(at(cx,cy)))return true
+for(const q of[r/2,r])for(let a=0;a<8;a++)if(f(at(cx+q*Math.cos(a*Math.PI/4),cy+q*Math.sin(a*Math.PI/4))))return true
+return false}
+function hit(id,cx,cy,lo,la){const[k,,,a,b,r]=P[id],tol=Math.max(r,20*px()/20*111*Math.cos(la*RAD))
+if(SEA[id])return!at(cx,cy)&&SEA[id].some(([w,s,e,n])=>lo>=w&&lo<=e&&la>=s&&la<=n)
+if(k==="K")return CONT[id].test((G.w[at(cx,cy)]||[])[1]||"")
+if(k==="L")return NILE.slice(1).some((q,j)=>{const p=NILE[j]
+for(let z=0;z<=1;z+=.1)if(km(lo,la,p[0]+(q[0]-p[0])*z,p[1]+(q[1]-p[1])*z)<=Math.max(70,tol))return true
+return false})
+if(k==="E"||k==="C"){const same=id==="MAR"?["MAR","SAH"]:[id]
+return near(cx,cy,k==="E"?9:11,x=>same.includes(x))||r>0&&km(lo,la,a,b)<=r}return km(lo,la,a,b)<=tol}const nameAt=(cx,cy)=>{const x=at(cx,cy)
+return!x||x==="nz"?"":P[x]?nm(x):!en&&G.w[x]?G.w[x][0]:""}
+const DIR=en?["east","north-east","north","north-west","west","south-west","south","south-east"]:["الشرق","الشمال الشرقي","الشمال","الشمال الغربي","الغرب","الجنوب الغربي","الجنوب","الجنوب الشرقي"]
+const dir=(lo,la,id)=>DIR[Math.round(Math.atan2(-(Y(P[id][4])-Y(la)),X(P[id][3])-X(lo))/Math.PI*4+8)%8]
+const light=id=>{svg.querySelectorAll(".on").forEach(e=>e.classList.remove("on"))
+if(!id)return
+const k=P[id][0]
+if(k==="K")svg.querySelectorAll('[data-l="w"] path').forEach(e=>{if(CONT[id].test((G.w[e.dataset.id]||[])[1]||""))e.classList.add("on")})
+else if(k==="E"||k==="C")svg.querySelectorAll(`[data-id="${id}"]`).forEach(e=>e.classList.add("on"))}
+const draw=()=>{const s=S[i],id=s.id,v=viewOf(id,P),full=2+(qs[i]?1:0)
+let got=0,tries=0
+step()
+pin=null
+cursor=null
+light(null)
+if(v!==vk){trail.length=0
+vk=v
+layers(v)}if(young){const k=P[id][0]
+if(v==="u"&&k==="E")labels=Object.entries(LAB).map(([e,[x,y,a,b]])=>[x,y,nm(e),a,b,"",e])
+else labels=[id,...shuffle(Object.keys(P).filter(o=>o!==id&&P[o][0]===k&&viewOf(o,P)===v&&!(k==="P"&&v==="u"&&km(P[o][3],P[o][4],P[id][3],P[id][4])<60))).filter((o,j,A)=>A.slice(0,j).every(z=>km(P[o][3],P[o][4],P[z][3],P[z][4])>(v==="w"?2500:v==="u"?60:500))).filter(o=>km(P[o][3],P[o][4],P[id][3],P[id][4])>(v==="w"?2500:v==="u"?60:500)).slice(0,3)].map(o=>[P[o][3],P[o][4],nm(o),null,null,"",o])}else labels=[]
+side.innerHTML=`<div class="mj-ask"><small class="${s.mine?"":"x"}">${s.mine?T("مكان من درسك","A place in your lesson"):T("محطة إضافية","Bonus stop")}</small><h3>${sign(id,P)}<span>${esc(nm(id))}</span></h3><p data-ask>${young?T("ابحث عن الاسم على الخريطة، ثم المسه.","Find the name on the map, then tap it."):T("أين يقع هذا المكان؟ المسه على الخريطة.","Where is this place? Tap it on the map.")}</p></div><div class="mj-src" hidden></div><div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite"></div>`
+go(VIEW[v])
+map.classList.add("live")
+const solved=ok=>{map.classList.remove("live")
+cursor=null
+light(id)
+const[,,,a,b]=P[id]
+pin={lo:a,la:b}
+labels=labels.filter(l=>l[2]!==nm(id)&&young)
+labels.push([a,b-0,nm(id),null,null,"mj-lab big"])
+labels[labels.length-1][1]=LA(Y(b)+24*px())
+trail.push(s)
+const g=ok?tries===1?2:1:0
+got+=g
+pts+=g
+if(!ok)missed.push({prompt:T(`أين يقع هذا المكان على الخريطة: ${nm(id)}؟`,`Where is this on the map: ${nm(id)}?`),solution:s.s||T("انظر إلى موقعه على الخريطة مرّة أخرى.","Look at its position on the map again.")})
+root.querySelector("[data-p]").textContent=pts
+SND.p(ok?"coin":"no")
+if(cur!==VIEW[v])go(VIEW[v],()=>{labels[labels.length-1][1]=LA(Y(b)+24*px())
+paint()})
+else paint()
+say(ok,`<b>${ok?tries===1?T("وصلت من أوّل محاولة.","Found it first time."):T("أحسنت، وصلت.","Well done, you found it."):T("هذا مكانه على الخريطة. تأمّله جيّدًا.","This is where it is. Take a good look.")}</b>`)
+side.querySelector("[data-ask]").hidden=true
+if(s.s){const e=side.querySelector(".mj-src")
+e.hidden=false
+e.innerHTML=`<b>${T("من درسك","From your lesson")}</b><p dir="auto">${esc(s.s)}</p>`}ask()}
+const next=()=>{const b=document.createElement("button")
+b.type="button"
+b.className="gg-go"
+b.textContent=i===n-1?T("النتيجة","Result"):T("المحطة التالية","Next stop")
+step(got===full?"won":"part")
+b.onclick=()=>{if(!alive(b))return
+i++
+if(i<n){draw()
+if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:"start"})}else finish("mapj",pts,max,{title:T("رحلة الخريطة","Map journey"),sub:T("نقطتان لكلّ مكان من أوّل محاولة، ونقطة لكلّ سؤال.","Two points for each place found first time, one for each question."),missed})}
+side.querySelector(".gg-fb").append(b)
+b.focus({preventScroll:true})
+if(map.clientWidth>side.clientWidth*.9)b.scrollIntoView({block:"nearest"})}
+const ask=()=>{const q=qs[i]
+if(!q)return next()
+const w=side.querySelector(".gg-why")
+w.hidden=false
+const h=w.querySelector("h4"),host=w.querySelector("div")
+h.textContent=q.prompt
+h.dir="auto"
+const O=q.type==="tf"?[{t:T("صحيح","True"),ok:q.answer},{t:T("خطأ","False"),ok:!q.answer}]:q.options
+host.className=q.type==="tf"?"two":""
+if(q.type==="tf")h.insertAdjacentHTML("beforebegin",`<small class="mj-tf">${T("هل هذه العبارة صحيحة؟","Is this statement true?")}</small>`)
+host.innerHTML=O.map((o,k)=>`<button type="button" class="gg-opt" data-o="${k}" dir="auto">${o.icon?drawn(o.icon):""}<span>${esc(o.t||"")}</span></button>`).join("")
+if(map.clientWidth>side.clientWidth*.9)w.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})
+host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=O[+b.dataset.o].ok
+host.querySelectorAll("button").forEach((x,k)=>{x.disabled=true
+if(O[k].ok)x.classList.add("ok")})
+if(!ok){b.classList.add("no")
+missed.push(q)}else{got++
+pts++}SND.p(ok?"ok":"no")
+root.querySelector("[data-p]").textContent=pts
+say(ok,`<b>${ok?T("إجابة صحيحة.","Correct."):T("الجواب الصحيح ملوّن بالأخضر.","The right answer is marked in green.")}</b>${q.src&&!ok?`<p dir="auto">${esc(q.src)}</p>`:""}`,true)
+next()})}
+const tap=(cx,cy)=>{if(!map.classList.contains("live"))return
+cancelAnimationFrame(anim)
+if(cur)setVB(fit(cur))
+const r=svg.getBoundingClientRect(),lo=LO(vb[0]+(cx-r.left)/r.width*vb[2]),la=LA(vb[1]+(cy-r.top)/r.height*vb[3])
+tries++
+const lab=[...svg.querySelectorAll("[data-lab]")].find(t=>{const q=t.getBoundingClientRect()
+return t.dataset.lab&&cx>=q.left-3&&cx<=q.right+3&&cy>=q.top&&cy<=q.bottom}),on=lab&&lab.dataset.lab
+if(on?on===id:hit(id,cx,cy,lo,la))return solved(true)
+if(tries===2)return solved(false)
+const was=on?nm(on):nameAt(cx,cy)
+pin={lo,la,bad:true}
+paint()
+SND.p("no")
+say(false,`<b>${was&&was!==nm(id)?T(`هذا المكان هو: ${esc(was)}.`,`That is ${esc(was)}.`):T("ليس هنا.","Not here.")}</b><p>${km(lo,la,P[id][3],P[id][4])>25&&!SEA[id]?T(`اتّجه من نقطتك نحو ${dir(lo,la,id)}. قرّبنا لك الخريطة، فحاول مرّة أخرى.`,`Go ${dir(lo,la,id)} from your point. The map is closer now. Try again.`):T("قرّبنا لك الخريطة، فحاول مرّة أخرى.","The map is closer now. Try again.")}</p>`)
+const[w,s0,e,nn]=VIEW[v],k=v==="w"?.7:.62,W=(e-w)*k,H=(nn-s0)*k,z=(c,a,b,L)=>Math.max(a,Math.min(b-L,c-L*(.3+Math.random()*.4)))
+const x0=z(P[id][3],w,e,W),y0=z(P[id][4],s0,nn,H)
+setTimeout(()=>{if(alive(map)&&S[i]===s&&map.classList.contains("live")){pin=null
+go([x0,y0,x0+W,y0+H])}},calm?0:900)}
+map.onclick=e=>tap(e.clientX,e.clientY)
+map.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+if(!map.classList.contains("live"))return
+const c=cursor?[X(cursor[0]),Y(cursor[1])]:[vb[0]+vb[2]/2,vb[1]+vb[3]/2]
+if(m){e.preventDefault()
+const q=vb[2]/40
+cursor=[LO(Math.max(vb[0],Math.min(vb[0]+vb[2],c[0]+m[0]*q))),LA(Math.max(vb[1],Math.min(vb[1]+vb[3],c[1]+m[1]*q)))]
+paint()}else if(e.key==="Enter"||e.key===" "){e.preventDefault()
+const r=svg.getBoundingClientRect()
+tap(r.left+(c[0]-vb[0])/vb[2]*r.width,r.top+(c[1]-vb[1])/vb[3]*r.height)}}}
+draw()}}return{load,card,play}}()
 window.HiraGap=function(){"use strict"
 let IDX=null
 const get=async u=>{const r=await fetch(u)
@@ -15571,7 +15826,8 @@ const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sort
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
 const gap=window.HiraGap&&!cfg.review&&!cfg.worldsOnly&&cfg.gap||null
 const gapPlay=k=>()=>window.HiraGap.play(k,gap,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,menu})
-const GAMES=()=>({...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
+const mapj=window.HiraMapJ&&!cfg.review&&!cfg.worldsOnly&&cfg.mapj||null
+const GAMES=()=>({...mapj?{mapj:()=>window.HiraMapJ.play(mapj,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool:poolL,pairQ,tfQ,mcqQ})}:{},...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#1C6EC0",T("سلّة","Baskets")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#0F559B",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#1161B3",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#105BA8",T("تجربة","Experiments")],wazn:[T("ميزان الكلمات","Word Balance"),T("زِن الكلمات","Find the word pattern"),"#0F58A1",T("كفّة","Balances")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#1467BC",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -16041,12 +16297,12 @@ const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:`<span class="arc-art arc-photo"><img src="/art/games/${k}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${mapj&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraMapJ.card(mapj,T)):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
 {const g=root.querySelector(".arc-grid")
-if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
+if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
 menu()})
@@ -17361,9 +17617,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=9affd64a2e10";
+    var s=document.createElement("script");s.src="app-more.js?v=bda1f553faa9";
     s.onload=function(){
-      if(window.__moreBuild==="9affd64a2e10")return ok();
+      if(window.__moreBuild==="bda1f553faa9")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19530,7 +19786,7 @@ x.onerror=show
 d.head.appendChild(x)},40)}document.addEventListener("click",e=>{const b=e.target.closest(".ie-deck-open")
 if(b)openIeDeck(b.dataset.src,b.dataset.vid)})
 const JOURNEYS=new Set([...[5,6,7,8].flatMap(g=>[["T1",7],["T2",7],["T3",7]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SN-Y"+g+"-"+t+"-L"+String(i+1).padStart(2,"0")))),...[9,10,11,12].flatMap(g=>[["T1",25],["T2",19],["T3",11]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SN-Y"+g+"-"+t+"-L"+String(i+1).padStart(2,"0")))),...[1,2,3,4].flatMap(g=>[["T1",11],["T2",9],["T3",9]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SN-Y"+g+"-"+t+"-L"+String(i+1).padStart(2,"0")))),..."SS-Y10-T1-L1 SS-Y10-T1-L10 SS-Y10-T1-L11 SS-Y10-T1-L12 SS-Y10-T1-L13 SS-Y10-T1-L14 SS-Y10-T1-L15 SS-Y10-T1-L16 SS-Y10-T1-L17 SS-Y10-T1-L18 SS-Y10-T1-L19 SS-Y10-T1-L2 SS-Y10-T1-L20 SS-Y10-T1-L21 SS-Y10-T1-L22 SS-Y10-T1-L3 SS-Y10-T1-L4 SS-Y10-T1-L5 SS-Y10-T1-L6 SS-Y10-T1-L7 SS-Y10-T1-L8 SS-Y10-T1-L9 SS-Y10-T2-L1 SS-Y10-T2-L10 SS-Y10-T2-L11 SS-Y10-T2-L12 SS-Y10-T2-L13 SS-Y10-T2-L14 SS-Y10-T2-L2 SS-Y10-T2-L3 SS-Y10-T2-L4 SS-Y10-T2-L5 SS-Y10-T2-L6 SS-Y10-T2-L7 SS-Y10-T2-L8 SS-Y10-T2-L9 SS-Y10-T3-L1 SS-Y10-T3-L10 SS-Y10-T3-L11 SS-Y10-T3-L12 SS-Y10-T3-L13 SS-Y10-T3-L14 SS-Y10-T3-L15 SS-Y10-T3-L16 SS-Y10-T3-L17 SS-Y10-T3-L18 SS-Y10-T3-L19 SS-Y10-T3-L2 SS-Y10-T3-L20 SS-Y10-T3-L3 SS-Y10-T3-L4 SS-Y10-T3-L5 SS-Y10-T3-L6 SS-Y10-T3-L7 SS-Y10-T3-L8 SS-Y10-T3-L9 SS-Y11-T1-L1 SS-Y11-T1-L10 SS-Y11-T1-L11 SS-Y11-T1-L12 SS-Y11-T1-L13 SS-Y11-T1-L14 SS-Y11-T1-L15 SS-Y11-T1-L16 SS-Y11-T1-L2 SS-Y11-T1-L3 SS-Y11-T1-L4 SS-Y11-T1-L5 SS-Y11-T1-L6 SS-Y11-T1-L7 SS-Y11-T1-L8 SS-Y11-T1-L9 SS-Y11-T2-L1 SS-Y11-T2-L10 SS-Y11-T2-L11 SS-Y11-T2-L12 SS-Y11-T2-L13 SS-Y11-T2-L14 SS-Y11-T2-L15 SS-Y11-T2-L2 SS-Y11-T2-L3 SS-Y11-T2-L4 SS-Y11-T2-L5 SS-Y11-T2-L6 SS-Y11-T2-L7 SS-Y11-T2-L8 SS-Y11-T2-L9 SS-Y11-T3-L1 SS-Y11-T3-L10 SS-Y11-T3-L11 SS-Y11-T3-L12 SS-Y11-T3-L13 SS-Y11-T3-L14 SS-Y11-T3-L15 SS-Y11-T3-L16 SS-Y11-T3-L17 SS-Y11-T3-L18 SS-Y11-T3-L19 SS-Y11-T3-L2 SS-Y11-T3-L20 SS-Y11-T3-L21 SS-Y11-T3-L22 SS-Y11-T3-L23 SS-Y11-T3-L24 SS-Y11-T3-L25 SS-Y11-T3-L26 SS-Y11-T3-L27 SS-Y11-T3-L28 SS-Y11-T3-L29 SS-Y11-T3-L3 SS-Y11-T3-L30 SS-Y11-T3-L31 SS-Y11-T3-L32 SS-Y11-T3-L33 SS-Y11-T3-L4 SS-Y11-T3-L5 SS-Y11-T3-L6 SS-Y11-T3-L7 SS-Y11-T3-L8 SS-Y11-T3-L9 SS-Y12-T1-L1 SS-Y12-T1-L2 SS-Y12-T1-L3 SS-Y12-T1-L4 SS-Y12-T1-L5 SS-Y12-T1-L6 SS-Y12-T1-L7 SS-Y12-T1-L8 SS-Y12-T1-L9 SS-Y12-T2-L1 SS-Y12-T2-L2 SS-Y12-T2-L3 SS-Y12-T2-L4 SS-Y12-T2-L5 SS-Y12-T2-L6 SS-Y12-T2-L7 SS-Y12-T3-L1 SS-Y12-T3-L10 SS-Y12-T3-L2 SS-Y12-T3-L3 SS-Y12-T3-L4 SS-Y12-T3-L5 SS-Y12-T3-L6 SS-Y12-T3-L7 SS-Y12-T3-L8 SS-Y12-T3-L9 SS-Y4-T1-L01 SS-Y4-T1-L02 SS-Y4-T1-L03 SS-Y4-T1-L04 SS-Y4-T1-L05 SS-Y4-T1-L06 SS-Y4-T1-L07 SS-Y4-T1-L08 SS-Y4-T1-L09 SS-Y4-T1-L10 SS-Y4-T1-L11 SS-Y4-T1-L12 SS-Y4-T1-L13 SS-Y4-T1-L14 SS-Y4-T1-L15 SS-Y4-T1-L16 SS-Y4-T1-L17 SS-Y4-T1-L18 SS-Y4-T1-L19 SS-Y4-T1-L20 SS-Y4-T1-L21 SS-Y4-T1-L22 SS-Y4-T1-L23 SS-Y4-T1-L24 SS-Y4-T2-L01 SS-Y4-T2-L02 SS-Y4-T2-L03 SS-Y4-T2-L04 SS-Y4-T2-L05 SS-Y4-T2-L06 SS-Y4-T2-L07 SS-Y4-T2-L08 SS-Y4-T2-L09 SS-Y4-T2-L10 SS-Y4-T2-L11 SS-Y4-T2-L12 SS-Y4-T2-L13 SS-Y4-T2-L14 SS-Y4-T2-L15 SS-Y4-T2-L16 SS-Y4-T2-L17 SS-Y4-T2-L18 SS-Y4-T3-L01 SS-Y4-T3-L02 SS-Y4-T3-L03 SS-Y4-T3-L04 SS-Y4-T3-L05 SS-Y4-T3-L06 SS-Y4-T3-L07 SS-Y4-T3-L08 SS-Y4-T3-L09 SS-Y4-T3-L10 SS-Y4-T3-L11 SS-Y4-T3-L12 SS-Y4-T3-L13 SS-Y4-T3-L14 SS-Y4-T3-L15 SS-Y4-T3-L16 SS-Y4-T3-L17 SS-Y4-T3-L18 SS-Y5-T1-L01 SS-Y5-T1-L02 SS-Y5-T1-L03 SS-Y5-T1-L04 SS-Y5-T1-L05 SS-Y5-T1-L06 SS-Y5-T1-L07 SS-Y5-T1-L08 SS-Y5-T1-L09 SS-Y5-T1-L10 SS-Y5-T1-L11 SS-Y5-T1-L12 SS-Y5-T1-L13 SS-Y5-T1-L14 SS-Y5-T1-L15 SS-Y5-T1-L16 SS-Y5-T1-L17 SS-Y5-T1-L18 SS-Y5-T2-L01 SS-Y5-T2-L02 SS-Y5-T2-L03 SS-Y5-T2-L04 SS-Y5-T2-L05 SS-Y5-T2-L06 SS-Y5-T2-L07 SS-Y5-T2-L08 SS-Y5-T3-L01 SS-Y5-T3-L02 SS-Y5-T3-L03 SS-Y5-T3-L04 SS-Y5-T3-L05 SS-Y5-T3-L06 SS-Y6-T1-L01 SS-Y6-T1-L02 SS-Y6-T1-L03 SS-Y6-T1-L04 SS-Y6-T1-L05 SS-Y6-T1-L06 SS-Y6-T1-L07 SS-Y6-T1-L08 SS-Y6-T1-L09 SS-Y6-T2-L01 SS-Y6-T2-L02 SS-Y6-T2-L03 SS-Y6-T2-L04 SS-Y6-T2-L05 SS-Y6-T2-L06 SS-Y6-T2-L07 SS-Y6-T3-L01 SS-Y6-T3-L02 SS-Y6-T3-L03 SS-Y6-T3-L04 SS-Y6-T3-L05 SS-Y6-T3-L06 SS-Y6-T3-L07 SS-Y7-T1-L01 SS-Y7-T1-L02 SS-Y7-T1-L03 SS-Y7-T1-L04 SS-Y7-T1-L05 SS-Y7-T1-L06 SS-Y7-T1-L07 SS-Y7-T1-L08 SS-Y7-T1-L09 SS-Y7-T1-L10 SS-Y7-T1-L11 SS-Y7-T2-L12 SS-Y7-T2-L13 SS-Y7-T2-L14 SS-Y7-T2-L15 SS-Y7-T2-L16 SS-Y7-T2-L17 SS-Y7-T2-L18 SS-Y7-T2-L19 SS-Y7-T2-L20 SS-Y7-T2-L21 SS-Y7-T3-L22 SS-Y7-T3-L23 SS-Y7-T3-L24 SS-Y7-T3-L25 SS-Y7-T3-L26 SS-Y7-T3-L27 SS-Y8-T1-L1 SS-Y8-T1-L2 SS-Y8-T1-L3 SS-Y8-T1-L4 SS-Y8-T1-L5 SS-Y8-T1-L6 SS-Y8-T1-L7 SS-Y8-T1-L8 SS-Y8-T2-L1 SS-Y8-T2-L2 SS-Y8-T2-L3 SS-Y8-T2-L4 SS-Y8-T2-L5 SS-Y8-T2-L6 SS-Y8-T2-L7 SS-Y8-T3-L1 SS-Y8-T3-L2 SS-Y8-T3-L3 SS-Y8-T3-L4 SS-Y8-T3-L5 SS-Y8-T3-L6 SS-Y8-T3-L7 SS-Y9-T1-L1 SS-Y9-T1-L10 SS-Y9-T1-L11 SS-Y9-T1-L2 SS-Y9-T1-L3 SS-Y9-T1-L4 SS-Y9-T1-L5 SS-Y9-T1-L6 SS-Y9-T1-L7 SS-Y9-T1-L8 SS-Y9-T1-L9 SS-Y9-T2-L1 SS-Y9-T2-L2 SS-Y9-T2-L3 SS-Y9-T2-L4 SS-Y9-T2-L5 SS-Y9-T2-L6 SS-Y9-T2-L7 SS-Y9-T2-L8 SS-Y9-T2-L9 SS-Y9-T3-L1 SS-Y9-T3-L2 SS-Y9-T3-L3 SS-Y9-T3-L4 SS-Y9-T3-L5 SS-Y9-T3-L6 SS-Y9-T3-L7".split(" "),...[["T1",19],["T2",17],["T3",18]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y1-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",17],["T2",16],["T3",7]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y1-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",18],["T2",18],["T3",18]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y2-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",18],["T2",18],["T3",18]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y3-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",18],["T2",17],["T3",5]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y2-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",17],["T2",15],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y3-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",16],["T2",15],["T3",8]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y4-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",15],["T2",17],["T3",8]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y5-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",15],["T2",17],["T3",5]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y6-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",16],["T2",17],["T3",13]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y7-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",15],["T2",16],["T3",11]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y8-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",15],["T2",18],["T3",13]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y9-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",17],["T2",19],["T3",15]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y10-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",17],["T2",21],["T3",19]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y11-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",18],["T2",13],["T3",14]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"SS-Y12-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...Array.from({length:16},(_,i)=>"AR-Y1-N-T3-L"+String(i+1).padStart(2,"0")),...[["T1",19],["T2",22]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y1-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",10],["T3",10]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y1-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y2-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y2-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y3-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",9],["T2",9],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-LA-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y10-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",26],["T2",20],["T3",21]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y11-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",23],["T2",26],["T3",26]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y12-N-"+t+"-L"+String(i+1).padStart(2,"0"))),..."G01 G02 G03 G04 G05 G06 G07 G07B G08 G09 G10 G11 G11B".split(" ").map(g=>"AR-Y12-N-T1-"+g),...Array.from({length:12},(_,i)=>"AR-Y10-N-T3-L"+String(i+16)),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y3-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",16],["T3",16]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y4-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",24],["T2",17],["T3",17]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y5-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...Array.from({length:12},(_,i)=>"Y1-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y1-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y1-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y2-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y3-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y4-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y5-N-T1-L"+String(i+3).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 08 09 11 12".split(" ").map(n=>"Y6-N-T1-L"+n),...Array.from({length:10},(_,i)=>"Y6-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y6-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y7-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y7-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y7-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y8-N-T3-L"+String(i+1).padStart(2,"0")),..."01 02 03 04 05 06 07 09 10".split(" ").map(n=>"Y9-N-T1-L"+n),...Array.from({length:11},(_,i)=>"Y9-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y9-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y10-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y11-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-N-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-N-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:8},(_,i)=>"Y12-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y12-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y11-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y11-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y10-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:9},(_,i)=>"Y10-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y9-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y9-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y9-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y8-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y8-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y7-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y7-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y7-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y6-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y6-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y6-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y5-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y4-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y4-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y3-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y3-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y2-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y2-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:11},(_,i)=>"Y2-NN-T3-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y1-NN-T2-L"+String(i+1).padStart(2,"0")),...Array.from({length:12},(_,i)=>"Y1-NN-T1-L"+String(i+1).padStart(2,"0")),...Array.from({length:10},(_,i)=>"Y1-NN-T3-L"+String(i+1).padStart(2,"0")),"Y5-N-T1-L02","Y9-N-T1-L08","Y5-N-T1-L01","Y6-N-T1-L10",...[["T1",25],["T2",28],["T3",20]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y6-N-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y7-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),...[["T1",10],["T2",6],["T3",6]].flatMap(([t,n])=>Array.from({length:n},(_,i)=>"AR-Y8-NN-"+t+"-L"+String(i+1).padStart(2,"0"))),..."AR-Y9-NN-T1-L01 AR-Y9-NN-T1-L02 AR-Y9-NN-T1-L03 AR-Y9-NN-T1-L04 AR-Y9-NN-T1-L05 AR-Y9-NN-T1-L06 AR-Y9-NN-T1-L07 AR-Y9-NN-T1-L08 AR-Y9-NN-T1-L09 AR-Y9-NN-T1-L10 AR-Y9-NN-T2-L01 AR-Y9-NN-T2-L02 AR-Y9-NN-T2-L03 AR-Y9-NN-T2-L04 AR-Y9-NN-T2-L05 AR-Y9-NN-T2-L06 AR-Y9-NN-T3-L01 AR-Y9-NN-T3-L02 AR-Y9-NN-T3-L03 AR-Y9-NN-T3-L04 AR-Y9-NN-T3-L05 AR-Y9-NN-T3-L06".split(" "),..."AR-Y9-N-T1-L01 AR-Y9-N-T1-L02 AR-Y9-N-T1-L03 AR-Y9-N-T1-L04 AR-Y9-N-T1-L05 AR-Y9-N-T1-L06 AR-Y9-N-T1-L07 AR-Y9-N-T1-L08 AR-Y9-N-T1-L09 AR-Y9-N-T1-L13 AR-Y9-N-T1-L14 AR-Y9-N-T1-L15 AR-Y9-N-T1-L16 AR-Y9-N-T1-L17 AR-Y9-N-T1-L18 AR-Y9-N-T1-L19 AR-Y9-N-T1-L20 AR-Y9-N-T1-L21 AR-Y9-N-T2-L01 AR-Y9-N-T2-L02 AR-Y9-N-T2-L03 AR-Y9-N-T2-L04 AR-Y9-N-T2-L05 AR-Y9-N-T2-L06 AR-Y9-N-T2-L07 AR-Y9-N-T2-L08 AR-Y9-N-T2-L09 AR-Y9-N-T2-L13 AR-Y9-N-T2-L14 AR-Y9-N-T2-L15 AR-Y9-N-T2-L16 AR-Y9-N-T2-L17 AR-Y9-N-T2-L18 AR-Y9-N-T2-L19 AR-Y9-N-T2-L20 AR-Y9-N-T2-L21 AR-Y9-N-T2-L22 AR-Y9-N-T2-L23 AR-Y9-N-T3-L01 AR-Y9-N-T3-L02 AR-Y9-N-T3-L04 AR-Y9-N-T3-L05 AR-Y9-N-T3-L06 AR-Y9-N-T3-L07 AR-Y9-N-T3-L08 AR-Y9-N-T3-L09 AR-Y9-N-T3-L10 AR-Y9-N-T3-L11 AR-Y9-N-T3-L12 AR-Y9-N-T3-L13 AR-Y9-N-T3-L14 AR-Y9-N-T3-L15 AR-Y9-N-T3-L16 AR-Y9-N-T3-L17".split(" "),..."AR-Y10-N-T1-L01 AR-Y10-N-T1-L02 AR-Y10-N-T1-L03 AR-Y10-N-T1-L04 AR-Y10-N-T1-L05 AR-Y10-N-T1-L06 AR-Y10-N-T1-L07 AR-Y10-N-T1-L08 AR-Y10-N-T1-L09 AR-Y10-N-T1-L10 AR-Y10-N-T1-L13 AR-Y10-N-T1-L14 AR-Y10-N-T1-L15 AR-Y10-N-T1-L16 AR-Y10-N-T1-L17 AR-Y10-N-T1-L18 AR-Y10-N-T1-L19".split(" "),..."AR-Y10-N-T2-L01 AR-Y10-N-T2-L02 AR-Y10-N-T2-L03 AR-Y10-N-T2-L04 AR-Y10-N-T2-L05 AR-Y10-N-T2-L06 AR-Y10-N-T2-L07 AR-Y10-N-T2-L08 AR-Y10-N-T2-L09 AR-Y10-N-T2-L10 AR-Y10-N-T2-L13 AR-Y10-N-T2-L14 AR-Y10-N-T2-L15 AR-Y10-N-T2-L16 AR-Y10-N-T2-L17 AR-Y10-N-T2-L18 AR-Y10-N-T2-L19 AR-Y10-N-T2-L20 AR-Y10-N-T2-L21".split(" "),..."AR-Y10-N-T3-L01 AR-Y10-N-T3-L02 AR-Y10-N-T3-L03 AR-Y10-N-T3-L04 AR-Y10-N-T3-L05 AR-Y10-N-T3-L06 AR-Y10-N-T3-L07 AR-Y10-N-T3-L08 AR-Y10-N-T3-L09 AR-Y10-N-T3-L11 AR-Y10-N-T3-L12 AR-Y10-N-T3-L13 AR-Y10-N-T3-L14 AR-Y10-N-T3-L15".split(" "),"AR-Y8-N-T3-L07","AR-Y8-N-T3-L08","AR-Y8-N-T3-L09","AR-Y8-N-T2-L06","AR-Y8-N-T2-L07","AR-Y8-N-T2-L08","AR-Y8-N-T2-L14","AR-Y8-N-T2-L15","AR-Y8-N-T2-L16","AR-Y8-N-T2-L22","AR-Y8-N-T2-L23","AR-Y8-N-T2-L24",..."AR-Y8-N-T1-L08 AR-Y8-N-T1-L09 AR-Y8-N-T1-L10 AR-Y8-N-T1-L11 AR-Y8-N-T1-L18 AR-Y8-N-T1-L19 AR-Y8-N-T1-L20 AR-Y8-N-T1-L27 AR-Y8-N-T1-L28 AR-Y8-N-T1-L29 AR-Y8-N-T3-L12 AR-Y8-N-T3-L13 AR-Y8-N-T3-L14 AR-Y8-N-T3-L15 AR-Y8-N-T3-L16 AR-Y8-N-T3-L17 AR-Y8-N-T3-L18 AR-Y8-N-T3-L19 AR-Y8-N-T3-L20 AR-Y8-N-T3-L21 AR-Y8-N-T3-L22 AR-Y8-N-T3-L23 AR-Y8-N-T1-L01 AR-Y8-N-T1-L02 AR-Y8-N-T1-L03 AR-Y8-N-T1-L04 AR-Y8-N-T1-L05 AR-Y8-N-T1-L06 AR-Y8-N-T1-L07 AR-Y8-N-T1-L12 AR-Y8-N-T1-L13 AR-Y8-N-T1-L14 AR-Y8-N-T1-L15 AR-Y8-N-T1-L16 AR-Y8-N-T1-L17 AR-Y8-N-T1-L21 AR-Y8-N-T1-L22 AR-Y8-N-T1-L23 AR-Y8-N-T1-L24 AR-Y8-N-T1-L25 AR-Y8-N-T1-L26 AR-Y8-N-T2-L02 AR-Y8-N-T2-L03 AR-Y8-N-T2-L04 AR-Y8-N-T2-L05 AR-Y8-N-T2-L09 AR-Y8-N-T2-L10 AR-Y8-N-T2-L11 AR-Y8-N-T2-L12 AR-Y8-N-T2-L13 AR-Y8-N-T2-L01 AR-Y8-N-T2-L17 AR-Y8-N-T2-L18 AR-Y8-N-T2-L19 AR-Y8-N-T2-L20 AR-Y8-N-T2-L21 AR-Y8-N-T3-L01 AR-Y8-N-T3-L02 AR-Y8-N-T3-L03 AR-Y8-N-T3-L04 AR-Y8-N-T3-L05 AR-Y8-N-T3-L06 AR-Y8-N-T3-L10 AR-Y8-N-T3-L11 AR-Y7-N-T1-L02 AR-Y7-N-T1-L03 AR-Y7-N-T1-L04 AR-Y7-N-T1-L05 AR-Y7-N-T1-L09 AR-Y7-N-T1-L10 AR-Y7-N-T1-L11 AR-Y7-N-T1-L12 AR-Y7-N-T1-L16 AR-Y7-N-T1-L17 AR-Y7-N-T1-L18 AR-Y7-N-T1-L19 AR-Y7-N-T1-L20 AR-Y7-N-T1-L21 AR-Y7-N-T1-L01 AR-Y7-N-T2-L01 AR-Y7-N-T2-L02 AR-Y7-N-T2-L03 AR-Y7-N-T2-L04 AR-Y7-N-T2-L05 AR-Y7-N-T2-L06 AR-Y7-N-T2-L10 AR-Y7-N-T2-L13 AR-Y7-N-T2-L14 AR-Y7-N-T2-L22 AR-Y7-N-T2-L19 AR-Y7-N-T2-L18 AR-Y7-N-T2-L11 AR-Y7-N-T2-L12 AR-Y7-N-T2-L20 AR-Y7-N-T2-L21 AR-Y7-N-T3-L01 AR-Y7-N-T3-L02 AR-Y7-N-T3-L03 AR-Y7-N-T3-L09 AR-Y7-N-T3-L10 AR-Y7-N-T3-L11 AR-Y7-N-T3-L12 AR-Y7-N-T3-L13 AR-Y7-N-T3-L14 AR-Y7-N-T3-L15 AR-Y7-N-T3-L16 AR-Y7-N-T3-L17 AR-Y7-N-T3-L18 AR-Y7-N-T3-L19 AR-Y7-N-T3-L20 AR-Y7-N-T1-L07 AR-Y7-N-T1-L08 AR-Y7-N-T1-L14 AR-Y7-N-T1-L15 AR-Y7-N-T1-L24 AR-Y7-N-T1-L25 AR-Y7-N-T2-L08 AR-Y7-N-T2-L09 AR-Y7-N-T1-L06 AR-Y7-N-T1-L13 AR-Y7-N-T1-L22 AR-Y7-N-T1-L23 AR-Y7-N-T2-L16 AR-Y7-N-T2-L17 AR-Y7-N-T2-L07 AR-Y7-N-T2-L15 AR-Y7-N-T2-L25 AR-Y7-N-T2-L26 AR-Y7-N-T2-L23 AR-Y7-N-T2-L24 AR-Y7-N-T3-L04 AR-Y7-N-T3-L05 AR-Y7-N-T3-L06 AR-Y7-N-T3-L07 AR-Y7-N-T3-L08".split(" ")])
-const MAPJ_UNIT={"SS-Y4-T1-L01":"g4ll","SS-Y4-T1-L04":"g4loc","SS-Y4-T1-L07":"g4mtn","SS-Y4-T1-L08":"g4plain","SS-Y4-T1-L10":"g4isl","SS-Y4-T1-L13":"g4clim","SS-Y4-T3-L07":"g4proj","SS-Y5-T1-L04":"dm5","SS-Y5-T2-L01":"gcc5","SS-Y5-T2-L04":"g5zayed","SS-Y5-T2-L05":"g5res","SS-Y5-T2-L06":"g5energy","SS-Y5-T3-L02":"g5astro","SS-Y5-T3-L03":"g5plant","SS-Y5-T3-L04":"g5ships","SS-Y5-T3-L06":"g5cities","SS-Y6-T1-L02":"g6rev","SS-Y6-T1-L03":"g6fig","SS-Y6-T1-L04":"g6citiz","SS-Y6-T1-L06":"g6shuhada","SS-Y6-T1-L09":"g6field","SS-Y6-T2-L01":"g6asia","SS-Y6-T2-L02":"g6india","SS-Y6-T2-L03":"g6china","SS-Y6-T2-L04":"g6korea","SS-Y6-T2-L05":"g6zayed2","SS-Y6-T2-L07":"g6school","SS-Y6-T3-L01":"g6plants","SS-Y6-T3-L02":"g6japan","SS-Y6-T3-L03":"g6africa","SS-Y6-T3-L04":"g6horn","SS-Y6-T3-L05":"g6desert","SS-Y6-T3-L06":"g6greece","SS-Y6-T3-L07":"g6orient","SS-Y7-T1-L01":"g7loc","SS-Y7-T1-L02":"g7terrain","SS-Y7-T1-L04":"g7pop","SS-Y7-T1-L05":"g7econ","SS-Y7-T1-L06":"g7money","AR-Y3-N-T3-L04":"g3bread","AR-Y5-N-T1-L02":"g5arsp"}
+const MAPJ_UNIT={"AR-Y3-N-T3-L04":"g3bread","AR-Y5-N-T1-L02":"g5arsp"}
 ;
 ;
 const JR_TOTAL=9
@@ -21814,11 +22070,12 @@ const TT_OBS_CRIT=[["progress","1.2","تقدّم الطلاب في الحصة","
 ;
 const TT_SUBJ_SHORT={1:["إسلامية","IE"],2:["عربي","AR"],3:["اجتماعية","SS"],4:["IGCSE","IGCSE"],5:["سنع","SN"]}
 ;
-;;;async function injectNow(){try{await enrReady()}catch(e){}if(!state.session||!state.profile)return
+;;;async function injectNow(){const at0=location.hash.split("?")[0]
+try{await enrReady()}catch(e){}if(!state.session||!state.profile)return
 const main=document.getElementById("main")
 if(!main||main.querySelector(".now-sec"))return
 const me=state.session.user.id,cards=[]
-const card=(ic,h,b,href,cta)=>`<a class="now-card" href="${href}"${rdOn()?` title="${esc(String(h).replace(/<[^>]+>/g,""))}"`:""}><span class="now-ic">${ic}</span><div>${rdOn()?"":`<small>${h}</small>`}<b>${b}</b></div><span class="now-cta">${cta} ←</span></a>`
+const card=(ic,h,b,href,cta)=>`<a class="now-card" href="${href}"${rdOn()?` title="${esc(String(h).replace(/<[^>]+>/g,""))}"`:""}><span class="now-ic">${ic}</span><div>${rdOn()?"":`<small>${h}</small>`}<b>${b}</b></div><span class="now-cta">${cta} ←</span></a>`,act=(...a)=>card(...a).replace('class="now-card"','class="now-card act"')
 try{if(isStudent()){return await nxHome()}else if(isParent()){const{data:kl}=await sb.from("parent_links").select("student_id").eq("parent_id",me)
 const kidIds=(kl||[]).map(x=>x.student_id)
 const{data:kp}=kidIds.length?await sb.from("profiles").select("id, full_name_ar").in("id",kidIds):{data:[]}
@@ -21831,24 +22088,24 @@ let ls=wp&&wp[0]&&wp[0].lessons
 if(!ls){try{ls=JSON.parse(localStorage.getItem("tdLast")||"null")}catch(e){}}if(ls)cards.push(card("▶️",CT("حصة الأسبوع","This week's lesson"),esc(ls.title_ar||ls.t||""),"#/lesson/"+ls.code,CT("افتح الدرس والعرض","Open lesson & deck")))
 try{const{data:tn}=await sb.rpc("tt_now")
 const cur=tn&&tn.now,nxt=tn&&tn.next
-if(cur)cards.push(card("⏰",CT("حصتك الآن","Your lesson now"),esc(cur.class_name||cur.label)+(cur.room?` · 🚪 ${esc(cur.room)}`:"")+` · ${esc(cur.starts)}–${esc(cur.ends)}`,cur.class_id?"#/teacher?class="+cur.class_id:"#/teacher",CT("افتح الفصل","Open class")))
+if(cur)cards.push(act("⏰",CT("حصتك الآن","Your lesson now"),esc(cur.class_name||cur.label)+(cur.room?` · 🚪 ${esc(cur.room)}`:"")+` · ${esc(cur.starts)}–${esc(cur.ends)}`,cur.class_id?"#/teacher?class="+cur.class_id:"#/teacher",CT("افتح الفصل","Open class")))
 else if(nxt)cards.push(card("⏰",CT("حصتك القادمة اليوم","Your next lesson today"),esc(nxt.class_name||nxt.label)+(nxt.room?` · 🚪 ${esc(nxt.room)}`:"")+` · ${esc(nxt.starts)}`,nxt.class_id?"#/teacher?class="+nxt.class_id:"#/teacher",CT("جهّز الدرس","Prepare")))
-const{data:mc}=await sb.rpc("tt_my_covers");(Array.isArray(mc)?mc:[]).slice(0,2).forEach(c=>cards.push(card("🔁",CT("حصة بديلة","Cover lesson"),`${esc(c.date)} · ${CT("ح","P")}${c.period}${c.starts?" · "+esc(c.starts):""} · ${esc(c.class_name||"")}${c.room?" · 🚪 "+esc(c.room):""} ${CT("عن","for")} ${esc(c.absent_name||"")}${c.lesson_title?" · 📖 "+esc(c.lesson_title):""}${c.note?" · "+esc(c.note):""}`,"#/cover/"+c.id,CT("حقيبة الحصة","Cover pack"))))
+const{data:mc}=await sb.rpc("tt_my_covers");(Array.isArray(mc)?mc:[]).slice(0,2).forEach(c=>cards.push(act("🔁",CT("حصة بديلة","Cover lesson"),`${esc(c.date)} · ${CT("الحصة ","Period ")}${c.period}${c.starts?" · "+esc(c.starts):""} · ${esc(c.class_name||"")}${c.room?CT(" · قاعة "," · room ")+esc(c.room):""} ${CT("عن","for")} ${esc(c.absent_name||"")}${c.lesson_title?" · 📖 "+esc(c.lesson_title):""}${c.note?" · "+esc(c.note):""}`,"#/cover/"+c.id,CT("حقيبة الحصة","Cover pack"))))
 const{data:me2}=await sb.rpc("tt_my_events")
 const evs=Array.isArray(me2)?me2:[],td=ttToday(),ts=state._ttSet||{}
 try{const{data:LD}=await sb.rpc("lead_list",{p_school:null})
 const mine=(LD&&LD.roles||[]).filter(r=>r.teacher===LD.me&&r.status==="active")
 try{const{data:RL}=await sb.rpc("reflect_list")
 const due=RL&&RL.due||[]
-cards.push(card("🪞",CT("تأمّل بعد الحصة","Post-lesson reflection"),due.length?CT(`${due.length} ${due.length===1?"حصة دُرّست":"حصص دُرّست"} هذا الأسبوع بلا تأمّل · ${esc(due[0].title)}`,`${due.length} taught this week without a reflection · ${esc(due[0].title)}`):CT("سجلّ تأمّلاتك، يعود إليك عند الدرس نفسه العام القادم","Your reflection log, back to you at the same lesson next year"),"#/reflections",due.length?CT("تأمّل الآن","Reflect now"):CT("افتح","Open")))}catch(e){}cards.push(card("🗺️",CT("تغطية منهج فصولي","My curriculum coverage"),CT("سجّل ما درّسته من دروس الكتاب","Record which textbook lessons you have taught"),"#/my-coverage",CT("افتح","Open")))
+cards.push((due.length?act:card)("🪞",CT("تأمّل بعد الحصة","Post-lesson reflection"),due.length?CT(`${due.length===1?"حصة دُرّست":due.length===2?"حصتان دُرّستا":`${due.length} ${due.length<=10?"حصص":"حصة"} دُرّست`} هذا الأسبوع بلا تأمّل · ${esc(due[0].title)}`,`${due.length} taught this week without a reflection · ${esc(due[0].title)}`):CT("سجلّ تأمّلاتك، يعود إليك عند الدرس نفسه العام القادم","Your reflection log, back to you at the same lesson next year"),"#/reflections",due.length?CT("تأمّل الآن","Reflect now"):CT("افتح","Open")))}catch(e){}cards.push(card("🗺️",CT("تغطية منهج فصولي","My curriculum coverage"),CT("سجّل ما درّسته من دروس الكتاب","Record which textbook lessons you have taught"),"#/my-coverage",CT("افتح","Open")))
 if(mine.length){const late=mine.flatMap(r=>r.actions).filter(leadLate).length
-cards.push(card("🎖️",CT("أدواري القيادية","My leadership roles"),`${mine.length} · ${esc(mine[0].title)}${late?` · ⚠️ ${late} ${CT("متأخر","overdue")}`:""}`,"#/my-lead",CT("افتح","Open")))}}catch(e){}const{data:tks}=await sb.rpc("tt_my_tasks")
+cards.push((late?act:card)("🎖️",CT("أدواري القيادية","My leadership roles"),`${mine.length} · ${esc(mine[0].title)}${late?` · ⚠️ ${late} ${CT("متأخر","overdue")}`:""}`,"#/my-lead",CT("افتح","Open")))}}catch(e){}const{data:tks}=await sb.rpc("tt_my_tasks")
 const ot=(Array.isArray(tks)?tks:[]).filter(t=>!t.done)
-if(ot.length)cards.push(card("🎯",CT("مهام من الاجتماعات","Tasks from meetings"),`${ot.length} · ${esc(ot[0].title)}${ot[0].due?` · ${CT("الموعد","due")} ${esc(ot[0].due)}`:""}`,"#/teacher",CT("افتح","Open")))
-evs.filter(e=>e.review_due).slice(0,1).forEach(e=>cards.push(card("📝",CT("اكتب تقرير المشاهدة","Write the observation report"),`${esc(e.observed_name||"")} · ${esc(e.date)}${e.period?` · ${CT("ح","P")}${e.period}`:""}`,"#/teacher",CT("اكتب","Write"))))
-evs.filter(e=>e.status==="pending"&&e.me_observed).slice(0,1).forEach(e=>cards.push(card("👁️",CT("اختر حصة المشاهدة","Choose your observed lesson"),`${esc(e.title)} · ${CT("بين","between")} ${esc(e.from)} ${CT("و","and")} ${esc(e.to)}`,"#/teacher",CT("اختر","Choose"))))
+if(ot.length)cards.push(act("🎯",CT("مهام من الاجتماعات","Tasks from meetings"),`${ot.length} · ${esc(ot[0].title)}${ot[0].due?` · ${CT("الموعد","due")} ${esc(ot[0].due)}`:""}`,"#/teacher",CT("افتح","Open")))
+evs.filter(e=>e.review_due).slice(0,1).forEach(e=>cards.push(act("📝",CT("اكتب تقرير المشاهدة","Write the observation report"),`${esc(e.observed_name||"")} · ${esc(e.date)}${e.period?` · ${CT("ح","P")}${e.period}`:""}`,"#/teacher",CT("اكتب","Write"))))
+evs.filter(e=>e.status==="pending"&&e.me_observed).slice(0,1).forEach(e=>cards.push(act("👁️",CT("اختر حصة المشاهدة","Choose your observed lesson"),`${esc(e.title)} · ${CT("بين","between")} ${esc(e.from)} ${CT("و","and")} ${esc(e.to)}`,"#/teacher",CT("اختر","Choose"))))
 evs.filter(e=>e.status==="scheduled"&&(e.recur?e.day===ttDow(td)&&ttWkOk(e.week,ttWeekOf(td,ts))&&!ttHoliday(td,ts):e.date===td)).slice(0,2).forEach(e=>{const k=ttEvK(e.kind)
-cards.push(card(k[0],`${CT("اليوم","Today")} · ${CT(k[1],k[2])}`,`${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room?" · 🚪 "+esc(e.room):""}${e.kind==="observation"&&e.me_observed?" · "+CT("حصتك مُشاهَدة","your lesson is observed"):e.observed_name?" · 👁️ "+esc(e.observed_name):""}`,"#/teacher",CT("التفاصيل","Details")))})
+cards.push(act(k[0],`${CT("اليوم","Today")} · ${CT(k[1],k[2])}`,`${esc(e.title)} · ${esc(e.starts)}–${esc(e.ends)}${e.room?" · 🚪 "+esc(e.room):""}${e.kind==="observation"&&e.me_observed?" · "+CT("حصتك مُشاهَدة","your lesson is observed"):e.observed_name?" · 👁️ "+esc(e.observed_name):""}`,"#/teacher",CT("التفاصيل","Details")))})
 cards.push(card("🧭",CT("مُخطِّط حراء","Hiraa Planner"),CT("المدى والتتابع، والخطة الفصلية على التقويم، والخطة مقابل الواقع","Scope & sequence, a dated term plan, and plan vs reality"),"#/planner",CT("افتح","Open")))
 cards.push(card("📅",CT("تقويم المدرسة","School calendar"),CT("الإجازات، والاختبارات، وفعاليات الأقسام","Holidays, tests and department events"),"#/calendar",CT("افتح","Open")))
 if(hodSubs().length||isSchoolAdmin())cards.push(card("📊",CT("متابعة المخطِّط في القسم","Planner follow-up"),CT("من شغّل خطته، ومن يتقدّم بحسب الوقت، ومن يحتاج دعمًا","Who runs their plan, who is on pace, who needs support"),"#/planner-dept",CT("افتح","Open")))
@@ -21856,7 +22113,7 @@ if(hodSubs().length||isSchoolAdmin()){cards.push(card("🗓️",CT("جداول �
 cards.push(card("🧭",CT("عُدّة رئيس القسم","Head of department toolkit"),CT("ما يحتاجه قسمك هذا الأسبوع، وأدلة التفتيش","What your department needs this week, and inspection evidence"),"#/dept-lead",CT("افتح","Open")))}}catch(e){}const{count:pend}=await sb.from("enrich_work").select("id",{count:"exact",head:true}).eq("status","submitted")
 cards.push(card("📊",CT("ينتظر تقييمك","Awaiting your marking"),CT(`${pend||0} منتجًا إثرائيًّا`,`${pend||0} enrichment products`),"#/enrich-mark",CT("قيّم","Assess")))
 if(ls&&ls.id){const{data:r}=await sb.rpc("exit_summary",{p_lesson:ls.id,p_hours:168})
-if(r)cards.push(card("🚪",CT("بطاقة الخروج","Exit ticket"),r.n?CT(`أجاب ${r.n} · الإتقان ${r.avg??0}%`,`${r.n} answered · mastery ${r.avg??0}%`)+((r.support||[]).length?CT(` · ${r.support.length} يحتاجون دعمًا`,` · ${r.support.length} need support`):""):CT("لم يحلّها أحد بعد","No answers yet"),"#/lesson/"+ls.code,CT("التفاصيل","Details")))}}}catch(e){}if(!cards.length||!document.getElementById("main")||main.querySelector(".now-sec"))return
+if(r)cards.push(card("🚪",CT("بطاقة الخروج","Exit ticket"),r.n?CT(`أجاب ${r.n} · الإتقان ${r.avg??0}%`,`${r.n} answered · mastery ${r.avg??0}%`)+((r.support||[]).length?CT(` · ${r.support.length} يحتاجون دعمًا`,` · ${r.support.length} need support`):""):CT("لم يحلّها أحد بعد","No answers yet"),"#/lesson/"+ls.code,CT("التفاصيل","Details")))}}}catch(e){}if(!cards.length||!document.getElementById("main")||location.hash.split("?")[0]!==at0||main.querySelector(".now-sec"))return
 const sec=document.createElement("section")
 sec.className="now-sec"
 sec.innerHTML=`<div class="wrap"><h2>${CT("ماذا أفعل الآن؟","What should I do now?")}</h2><div class="now-grid">${cards.join("")}</div></div>`
@@ -26537,7 +26794,8 @@ const a=document.createElement("button")
 a.type="button"
 a.innerHTML=`<b>${esc(String(n).trim())}</b><span dir="auto">${esc(unitBare(t).trim())}</span>`
 a.onclick=e=>{e.preventDefault()
-u.scrollIntoView({behavior:"smooth",block:"start"})
+{const fb=u.classList.contains("um-fold")&&u.querySelector("[data-ufold]")
+if(fb)fb.click()}u.scrollIntoView({behavior:"smooth",block:"start"})
 const f=u.querySelector("a")
 if(f)f.focus({preventScroll:true})}
 const bk=u.previousElementSibling
@@ -26578,21 +26836,46 @@ el=a}el.classList.remove("btn","btn-ghost","btn-small","btn-primary","btn-dawn")
 el.classList.add("v2-l")
 if(primary)el.classList.add("v2-primary")
 return el}
-function placeNow(){const flow=main.querySelector(".v2-flow")
+function attnAdd(html,top){const at=main.querySelector(".v2-attn")
+if(!at)return
+let ul=at.querySelector("ul")
+if(!ul){const p=at.querySelector("p")
+if(p)p.remove()
+ul=document.createElement("ul")
+at.appendChild(ul)}if(html)ul.insertAdjacentHTML(top?"afterbegin":"beforeend",html)
+at.classList.remove("v2-calm")
+attnCap(at)}function attnCap(at){const n=at.querySelectorAll("li").length
+let b=at.querySelector(".v2-attn-m")
+if(n<=3){if(b)b.remove()
+return}if(at.classList.contains("all"))return
+if(!b){b=document.createElement("button")
+b.type="button"
+b.className="v2-attn-m"
+b.onclick=()=>{at.classList.add("all")
+b.remove()}
+at.appendChild(b)}b.textContent=T2(`اعرض الكل (${n})`,`Show all (${n})`)}function placeNow(){const flow=main.querySelector(".v2-flow")
 if(!flow)return
 main.querySelectorAll(".now-sec:not([data-v2])").forEach(now=>{now.dataset.v2=1
 now.querySelectorAll(".now-card").forEach(c=>{const href=c.getAttribute("href")||"",txt=c.textContent+" "+(c.getAttribute("title")||"")
+if(c.classList.contains("act")){const sm=c.querySelector("small"),b=c.querySelector("b"),lb=sm?sm.textContent:c.getAttribute("title")||""
+attnAdd(`<li><a href="${esc(href)}"${href==="#/teacher"?" data-tt":""}>${esc(lb)}</a>: <span class="muted">${esc(b?b.textContent.replace(/\d{4}-\d\d-\d\d/g,d=>new Date(d+"T00:00:00Z").toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"})):"")}</span></li>`)
+return}if(flow.querySelector(`a.v2-l[href="${href}"]`))return
 if(/ينتظر تقييمك|awaiting/i.test(txt)||/^#\/enrich-mark/.test(href)){const n0=(((c.querySelector("b")||{}).textContent||"").match(/\d+/)||[""])[0],rec=+(main.dataset.v2Rec||0)
 const n=n0===""&&!rec?"":String((+n0||0)+rec)
 const k=main.querySelector('.v2-today [data-k="wait"]')
 if(k&&n!=="")k.innerHTML=`<b>${esc(n)}</b>`
 const a=linkify(c)
 if(n&&+n>0){a.insertAdjacentHTML("beforeend",`<span class="v2-badge">${esc(n)}</span>`)
-const at=main.querySelector(".v2-attn")
-if(at){at.classList.remove("v2-calm")
-at.innerHTML=`<h2>${T2("يحتاج تدخّلك","Needs you")}</h2><ul><li><a href="${esc(href)}">${T2(`${n} منتجات إثرائية تنتظر تقييمك`,`${n} enrichment products to mark`)}</a></li></ul>`}}flow.querySelector('[data-g="assess"]').appendChild(a)}else if(/planner|my-coverage/.test(href))flow.querySelector('[data-g="plan"]').appendChild(linkify(c))
+if(+n0>0)attnAdd(`<li><a href="${esc(href)}">${T2(+n0===1?"منتج إثرائي ينتظر تقييمك":+n0===2?"منتجان إثرائيان ينتظران تقييمك":+n0<=10?`${n0} منتجات إثرائية تنتظر تقييمك`:`${n0} منتجًا إثرائيًّا تنتظر تقييمك`,`${n0} enrichment ${+n0===1?"product":"products"} to mark`)}</a></li>`)}flow.querySelector('[data-g="assess"]').appendChild(a)}else if(/planner|my-coverage/.test(href))flow.querySelector('[data-g="plan"]').appendChild(linkify(c))
 else if(/reflections/.test(href))flow.querySelector('[data-g="follow"]').appendChild(linkify(c))
 else flow.querySelector('[data-g="more"]').appendChild(linkify(c))})})
+main.querySelectorAll(".v2-attn [data-tt]").forEach(a=>{a.onclick=e=>{const t=main.querySelector("#ttBox")
+if(!t||!t.firstElementChild)return
+e.preventDefault()
+t.classList.remove("v2-hide")
+const d=t.querySelector("details.tt-box")
+if(d)d.open=true
+t.scrollIntoView({behavior:"smooth",block:"start"})}})
 flow.querySelectorAll("section").forEach(s=>s.classList.toggle("v2-hide",s.querySelectorAll(".v2-l").length===0))}function teacherPage(){if(main.querySelector(".v2-today")){placeNow()
 return}const dash=main.querySelector(".dash"),chips=main.querySelector(".chips")
 if(!dash||!chips)return
@@ -26673,9 +26956,13 @@ rest.forEach(r=>d.appendChild(r))
 dTests.appendChild(d)}}wrap.prepend(strip,attn,...testsCard?[testsCard]:[],...ttRow?[ttRow]:[],flow)
 chips.remove();[...dash.querySelectorAll("a, button")].filter(x=>!x.matches("a.dash-big")&&!x.closest(".dt-row")).forEach(x=>flow.querySelector('[data-g="more"]').appendChild(linkify(x)))
 ph.querySelectorAll(":scope > p a.btn").forEach(a=>{const u=a.getAttribute("href")||""
-if(/^#\/(dept-|houses)/.test(u))return
-if(u==="#/inspection"&&flow.querySelector('a[href^="#/inspection?"]')){a.remove()
+if(/^#\/dept-lead/.test(u)){if(act)act.append(" ",a)
+return}if(u==="#/inspection"&&flow.querySelector('a[href^="#/inspection?"]')){a.remove()
 return}flow.querySelector('[data-g="more"]').appendChild(linkify(a))})
+if(act)act.querySelectorAll("a.btn").forEach(a=>{const u=a.getAttribute("href")||""
+if(u==="#/dept-lead")return
+if(flow.querySelector(`a.v2-l[href="${u}"]`)){a.remove()
+return}flow.querySelector(`[data-g="${/^#\/(live|points)/.test(u)?"teach":/^#\/tests/.test(u)?"assess":/^#\/dive-report/.test(u)?"analyse":"more"}"]`).appendChild(linkify(a))})
 ph.querySelectorAll(":scope > p").forEach(x=>{if(!x.querySelector("a, button")&&!x.textContent.trim())x.remove()})
 flow.querySelectorAll("section").forEach(x=>{const h3=x.querySelector("h3"),ic={plan:"e-map",teach:"e-hand",assess:"worksheets",analyse:"e-magnifier",follow:"e-house",more:"e-briefcase"}[x.dataset.g]
 if(window.HI)h3.querySelector("i").outerHTML=`<i class="v2-gi" aria-hidden="true">${HI.pic(ic,{size:30})}</i>`
@@ -26737,7 +27024,7 @@ if(pp)pp.remove()
 ul=document.createElement("ul")
 at.appendChild(ul)}ul.insertAdjacentHTML("beforeend",M.map(m=>{const lbl=m.label||String(m.key).split("|").slice(1).join("|").replace(/#/g,"…")
 return`<li>📌 ${esc(lbl)} <span class="muted">· ${T2("أسنده إليك","Assigned by")} ${esc(m.by||"")}${m.due?" · "+T2("الموعد","due")+" "+esc(new Date(m.due).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})):""}</span></li>`}).join(""))
-at.classList.remove("v2-calm")},()=>{})
+attnAdd("")},()=>{})
 const curChip=bar.querySelector('[aria-current="true"]')
 const clsId=curChip?((curChip.getAttribute("href")||"").match(/class=([\w-]+)/)||[])[1]||"":""
 const fol=flow.querySelector('[data-g="follow"]')
@@ -26754,7 +27041,8 @@ let ul=at.querySelector("ul")
 if(!ul){at.querySelector("p")&&at.querySelector("p").remove()
 ul=document.createElement("ul")
 at.appendChild(ul)}ul.insertAdjacentHTML("beforeend",line)
-if(help.length)at.classList.remove("v2-calm")})().catch(()=>{})
+if(help.length)at.classList.remove("v2-calm")
+attnCap(at)})().catch(()=>{})
 const now=strip.querySelector(".v2-now")
 if(now&&todayA){const head=now.firstElementChild
 const img=code&&typeof HOOK_IX==="object"&&HOOK_IX[code]?`<img class="rd-thook" src="art/hook/${esc(HOOK_IX[code])}" alt="" width="88" height="88">`:""
