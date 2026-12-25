@@ -12251,6 +12251,8 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 .mj .gg-opt:has(.mj-ic){display:flex;align-items:center;gap:14px}.mj .gg-opt .mj-ic{width:46px;height:46px}.mj .gg-opt .mj-ic+span:empty{display:none}
 .mj-ask h3{display:flex;align-items:center;gap:14px}.mj-ask h3 .mj-ic{width:54px;height:54px}
 @media(max-width:820px){.mj-ask h3{justify-content:center;gap:10px}.mj-ask h3 .mj-ic{width:42px;height:42px}}
+.mj{scroll-margin-top:72px}
+@media(min-width:561px) and (max-width:820px){.mj-map{aspect-ratio:3/2;max-height:46vh}}
 
 
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
@@ -13297,7 +13299,7 @@ step(got===full?"won":"part")
 b.onclick=()=>{if(!alive(b))return
 i++
 if(i<n){draw()
-if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:"start"})}else finish("mapj",pts,max,{title:T("رحلة الخريطة","Map journey"),sub:T("نقطتان لكلّ مكان من أوّل محاولة، ونقطة لكلّ سؤال.","Two points for each place found first time, one for each question."),missed})}
+show()}else finish("mapj",pts,max,{title:T("رحلة الخريطة","Map journey"),sub:T("نقطتان لكلّ مكان من أوّل محاولة، ونقطة لكلّ سؤال.","Two points for each place found first time, one for each question."),missed})}
 side.querySelector(".gg-fb").append(b)
 b.focus({preventScroll:true})
 if(map.clientWidth>side.clientWidth*.9)b.scrollIntoView({block:"nearest"})}
@@ -13350,7 +13352,10 @@ cursor=[LO(Math.max(vb[0],Math.min(vb[0]+vb[2],c[0]+m[0]*q))),LA(Math.max(vb[1],
 paint()}else if(e.key==="Enter"||e.key===" "){e.preventDefault()
 const r=svg.getBoundingClientRect()
 tap(r.left+(c[0]-vb[0])/vb[2]*r.width,r.top+(c[1]-vb[1])/vb[3]*r.height)}}}
-draw()}}return{load,card,play}}()
+const show=()=>{const a=side.querySelector(".mj-ask").getBoundingClientRect(),m=map.getBoundingClientRect()
+if(a.top<60||m.bottom>innerHeight)root.querySelector(".mj").scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}
+draw()
+show()}}return{load,card,play}}()
 window.HiraGap=function(){"use strict"
 let IDX=null
 const get=async u=>{const r=await fetch(u)
