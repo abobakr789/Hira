@@ -12361,6 +12361,9 @@ html[data-gap] #main :is(p,li,.q-stem,.opt,legend,.drl-o span,h2,h3,strong,small
 .sa-d button{font:inherit;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}.sa-d button.ok{background:var(--hs-sky);border-color:transparent;font-weight:700}.sa-d button[aria-current]{outline:2px solid #1266BB;outline-offset:2px}
 .sup-c>h2{margin:0;font-size:1.25rem;line-height:1.7}.sa-o{margin:0;padding-inline-start:22px;display:grid;gap:6px}.sup-c .sup-h{margin:0}.sa-p{display:grid;gap:6px}.sa-p audio{width:100%}.sa-n2{display:flex;justify-content:space-between;gap:10px}
 
+.vs-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.vs-f a{min-width:44px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);text-decoration:none}.vs-y a{padding:0}.vs-f a[aria-current]{background:#1266BB;border-color:#1266BB;color:#fff;font-weight:700}
+.vs progress{width:100%;height:10px;accent-color:#1266BB}.sa-e{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16538,9 +16541,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=14d5faf3c055";
+    var s=document.createElement("script");s.src="app-more.js?v=547877336156";
     s.onload=function(){
-      if(window.__moreBuild==="14d5faf3c055")return ok();
+      if(window.__moreBuild==="547877336156")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16695,6 +16698,7 @@ function pageIgcseMark(...a){return __lazy(()=>pageIgcseMark(...a))}
 function pageIgcsePaper(...a){return __lazy(()=>pageIgcsePaper(...a))}
 function pageSupports(...a){return __lazy(()=>pageSupports(...a))}
 function pageSupportAudio(...a){return __lazy(()=>pageSupportAudio(...a))}
+function pageVoiceStudio(...a){return __lazy(()=>pageVoiceStudio(...a))}
 function pageDeptTimetable(...a){return __lazy(()=>pageDeptTimetable(...a))}
 function pageAdmin(...a){return __lazy(()=>pageAdmin(...a))}
 function pageGuide(...a){return __lazy(()=>pageGuide(...a))}
@@ -20693,7 +20697,7 @@ try{if(data)localStorage.setItem(SP_KEY(u),JSON.stringify(data))
 else localStorage.removeItem(SP_KEY(u))}catch(e){}supApply(data)};
 ;
 ;;
-;;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
+;;;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
 const TT_DERR={other_department:["هذه الحصة لمادة خارج قسمك","This lesson belongs to another department"],not_allowed:["ليست لديك صلاحية على هذا","You don't have permission for this"],class_not_teachers:["هذا الفصل غير مسند لهذا المعلم","This class is not assigned to this teacher"],class_not_yours:["هذا الفصل غير مسند لك","This class is not assigned to you"],no_slot:["لا توجد حصة في هذا اليوم والحصة (مع مراعاة أسبوع A/B)","No lesson at this day and period (A/B week considered)"],weekend:["اليوم ليس يوم دراسة","Not a school day"],past_date:["التاريخ مضى","This date has passed"],holiday:["هذا اليوم إجازة","This day is a holiday"],max_covers:["وصل المعلم إلى سقف الحصص البديلة هذا الأسبوع","This teacher reached the weekly cover limit"],week_overlap:["تتداخل حصة «كل الأسابيع» مع حصة أسبوع A أو B في الخانة نفسها","An “every week” lesson overlaps an A/B lesson in the same slot"],anchor_required:["حدّد إثنين أسبوع A","Set the Monday of week A"],lesson_not_for_class:["هذا الدرس ليس لصف هذا الفصل","This lesson is not for this class's grade"],bad_rows:["بيانات غير صالحة","Invalid data"],bad_time:["اكتب وقتًا صحيحًا: النهاية بعد البداية","Enter a valid time: end after start"],bad_window:["راجع الفترة: «إلى» بعد «من» ولم تمضِ","Check the window: “to” after “from” and not past"],outside_window:["اختر يومًا داخل الفترة المطلوبة","Choose a day inside the requested window"],too_early:["يُكتب التقرير يوم المشاهدة أو بعده","The report is written on or after the observation day"],locked:["ردّ المعلم على التقرير، فلا يُعدَّل بعد ذلك","The teacher has replied, so the report can no longer be edited"],not_free:["لديك حصة أو موعد في هذا الوقت","You have a lesson or event at that time"],too_many:["لديك 5 طلبات تنتظر الموافقة","You already have 5 requests awaiting approval"],not_found:["لم يُعثر عليه، أو اختيرت حصته من قبل","Not found, or its lesson was already chosen"]}
 const TT_EVK={meeting:["👥","اجتماع","Meeting","اجتماع القسم","Department meeting"],observation:["👁️","مشاهدة صفية","Observation","مشاهدة صفية","Lesson observation"],training:["🎓","تدريب","Training","تدريب مهني","Professional training"],other:["📌","موعد","Event","",""]}
 const ttEvK=k=>TT_EVK[k]||TT_EVK.other
@@ -25721,6 +25725,7 @@ if(p0==="my-books")return pageMyBooks()
 if(p0==="read-goal")return pageReadGoal(params)
 if(p0==="supports")return pageSupports(params)
 if(p0==="support-audio")return pageSupportAudio(params)
+if(p0==="voice-studio")return pageVoiceStudio(params)
 if(p0==="my-voice")return pageMyVoice(params)
 if(p0==="read"&&parts[1])return pageRead(decodeURIComponent(parts[1]),params)
 if(p0==="fc-edit")return pageFcEdit(parts[1]?decodeURIComponent(parts[1]):"")
