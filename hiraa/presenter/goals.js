@@ -1,5 +1,5 @@
 (function(){var G=window.__hiraaGoals
-if(!G||document.getElementById("hg-css"))return
+if(!G||document.getElementById("hg-css")||document.getElementById("c1css"))return
 var slides=[].slice.call(document.querySelectorAll("section.sl")),plain=function(s){return String(s||"").replace(/[\u064B-\u0652]/g,"")}
 var goal=slides.filter(function(s){var h=s.querySelector("h2")
 return h&&/معايير (ال)?نجاح|أهداف درسنا|هدف الدرس/.test(plain(h.textContent))})[0]
