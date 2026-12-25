@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="16a88c45e4fa"
+window.__moreBuild="ed55ed46d076"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -13766,7 +13766,7 @@ if(window.HiraKG)return menu()
 let js=document.getElementById("kgpJs")
 if(!js){js=document.createElement("script")
 js.id="kgpJs"
-js.src="art/kgp/kgplay.js?v=9"
+js.src="art/kgp/kgplay.js?v=11"
 js.onerror=()=>{js.remove()
 none()}
 document.head.appendChild(js)}js.addEventListener("load",menu)
