@@ -12390,6 +12390,9 @@ html[data-theme=dark] .pq-s.back{color:#F2B27C}
   .sb-tools .hp-shl:only-child{grid-column:1/-1;flex-direction:row;text-align:start;padding:12px 14px;gap:12px}
   .ht-g[data-g="habit"] .ht-r:not(:has(.live)):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.cc-f{display:grid;gap:10px}.cc-f p{margin:0}.cc-f label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer}.cc-f label:has(:checked){background:var(--hs-sky);border-color:#1266BB}.cc-f label:has(:disabled){opacity:.55;cursor:default}
+.cc-f input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#1266BB}.cc-f b,.cc-f small{display:block}.cc-f b{font-weight:600}.cc-f small{color:var(--muted);line-height:1.7}.cc-n{position:sticky;top:64px;z-index:2;padding:10px 14px;border-radius:12px;background:var(--hs-sky);font-weight:600}
+.cc-e{text-align:center}.cc-e p{margin:0}.cc-s{font-size:2.2rem;font-weight:700;color:var(--hs-deep)}
 
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
@@ -16568,9 +16571,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=fcf2ac3b7e20";
+    var s=document.createElement("script");s.src="app-more.js?v=1ff9c215c4bb";
     s.onload=function(){
-      if(window.__moreBuild==="fcf2ac3b7e20")return ok();
+      if(window.__moreBuild==="1ff9c215c4bb")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16727,6 +16730,7 @@ function pageSupports(...a){return __lazy(()=>pageSupports(...a))}
 function pageSupportAudio(...a){return __lazy(()=>pageSupportAudio(...a))}
 function pageVoiceStudio(...a){return __lazy(()=>pageVoiceStudio(...a))}
 function pageFamilyNotes(...a){return __lazy(()=>pageFamilyNotes(...a))}
+function pageClassChallenge(...a){return __lazy(()=>pageClassChallenge(...a))}
 function pageDeptTimetable(...a){return __lazy(()=>pageDeptTimetable(...a))}
 function pageAdmin(...a){return __lazy(()=>pageAdmin(...a))}
 function pageGuide(...a){return __lazy(()=>pageGuide(...a))}
@@ -19786,7 +19790,7 @@ sec.className="section hp-short"
 const lk="🔒 "+T("ضمن اشتراك حراء.","Part of the Hiraa subscription."),tile=(u,ic,t,d,c)=>`<a href="${u}" class="hp-shl${c?" "+c:""}"><span class="ht-i" aria-hidden="true">${window.HI?HI.pic(ic,{size:40}):""}</span><span class="ht-t"><b>${t}</b><small class="muted">${d}</small></span></a>`
 let wd=0
 try{wd=window.HiraaWasabiquMini?(HiraaWasabiquMini(sid)||{}).due||0:0}catch(e){}const grp=(k,t,L)=>`<section class="ht-g" data-g="${k}"><h3>${t}</h3><div class="ht-r">${L.join("")}</div></section>`
-sec.innerHTML=`<div class="wrap"><h2 class="ht-h">${T("أدوات حراء","Hiraa tools")}</h2>${grp("habit",T("عاداتي اليومية","My daily habits"),[tile(`#/hifz-path${D.fix&&D.fix.due.length&&!D.path?"?fix=1":""}`,"learn",T("مسار حفظي","My memorisation path"),esc(line),D.path||D.fix&&D.fix.due.length?"live":""),tile("#/wasabiqu","e-sun",T("وسابقوا","Wa Sabiqu"),T("صلاتي وقرآني وأذكاري: أسبق نفسي بالأمس","My prayer, Quran and adhkar: beating yesterday's me")+(wd?` · <b>${wd}</b> ${T("مراجعة مستحقّة اليوم","reviews due today")}`:"")),tile("#/read-daily","e-books",T("قراءتي اليومية","My daily reading"),T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.","Ten minutes a day in a book you choose, with a streak and badges.")),tile("#/my-words","words",T("كلماتي","My words"),T("راجع كلماتك الصعبة في موعدها حتى تتقنها.","Review tricky words on schedule.")),...adOpen()?[tile("#/arabic-day","e-star",T("أسبوع لغة الضاد","Arabic Language Week"),T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».","Ten family challenges until 18 December, and an ambassador certificate."),"ad-shl")]:[]])}${grp("me",T("تقدّمي وأسرتي","My progress and family"),[tile("#/journey","e-map",T("رحلة الفصل الدراسي","My term journey"),ok?T("ما تعلّمته، وأين أنت الآن، وما القادم.","What you have learnt, where you are, what comes next."):lk,ok?"":"ht-lk"),tile("#/ie-portfolio","e-medal",T("ملف إنجازي","My portfolio"),ok?T("تلاوتك ونتائجك وما كتبته هذا الفصل، في ملف واحد.","Your recitation, results and writing this term, in one place."):lk,ok?"":"ht-lk"),tile("#/home-steps","e-house",T("خطوات البيت","Home steps"),ok?T("قناديلك اليوم، والهدية القادمة التي اتفقت عليها مع أهلك.","Today's lanterns and the next gift you agreed with your family."):lk,ok?"":"ht-lk")])}<div class="rm-my"></div></div>`
+sec.innerHTML=`<div class="wrap"><h2 class="ht-h">${T("أدوات حراء","Hiraa tools")}</h2>${grp("habit",T("عاداتي اليومية","My daily habits"),[tile(`#/hifz-path${D.fix&&D.fix.due.length&&!D.path?"?fix=1":""}`,"learn",T("مسار حفظي","My memorisation path"),esc(line),D.path||D.fix&&D.fix.due.length?"live":""),tile("#/wasabiqu","e-sun",T("وسابقوا","Wa Sabiqu"),T("صلاتي وقرآني وأذكاري: أسبق نفسي بالأمس","My prayer, Quran and adhkar: beating yesterday's me")+(wd?` · <b>${wd}</b> ${T("مراجعة مستحقّة اليوم","reviews due today")}`:"")),tile("#/read-daily","e-books",T("قراءتي اليومية","My daily reading"),T("عشر دقائق كل يوم في كتاب تختاره، وسلسلة أيام وأوسمة.","Ten minutes a day in a book you choose, with a streak and badges.")),tile("#/my-words","words",T("كلماتي","My words"),T("راجع كلماتك الصعبة في موعدها حتى تتقنها.","Review tricky words on schedule.")),...adOpen()?[tile("#/arabic-day","e-star",T("أسبوع لغة الضاد","Arabic Language Week"),T("عشرة تحديات مع أسرتك حتى 18 ديسمبر، وشهادة «سفير لغة الضاد».","Ten family challenges until 18 December, and an ambassador certificate."),"ad-shl")]:[]])}${grp("me",T("تقدّمي وأسرتي","My progress and family"),[tile("#/journey","e-map",T("رحلة الفصل الدراسي","My term journey"),ok?T("ما تعلّمته، وأين أنت الآن، وما القادم.","What you have learnt, where you are, what comes next."):lk,ok?"":"ht-lk"),tile("#/ie-portfolio","e-medal",T("ملف إنجازي","My portfolio"),ok?T("تلاوتك ونتائجك وما كتبته هذا الفصل، في ملف واحد.","Your recitation, results and writing this term, in one place."):lk,ok?"":"ht-lk"),...state.profile&&state.profile.school_id&&!state.independent?[tile("#/class-challenge","e-star",T("تحدي الفصل","Class challenge"),T("اختر خمسة أسئلة صعبة، وتحدَّ بها زملاءك.","Pick five tricky questions and challenge your classmates."))]:[],tile("#/home-steps","e-house",T("خطوات البيت","Home steps"),ok?T("قناديلك اليوم، والهدية القادمة التي اتفقت عليها مع أهلك.","Today's lanterns and the next gift you agreed with your family."):lk,ok?"":"ht-lk")])}<div class="rm-my"></div></div>`
 const ph=m.querySelector(".page-head")
 if(ph)ph.after(sec)
 else m.prepend(sec)
@@ -20762,9 +20766,7 @@ else localStorage.removeItem(SP_KEY(u))}catch(e){}supApply(data)};
 if(!A.length)return
 const{data:n}=await sb.rpc("fn_unread")
 if(n>0)A.forEach(a=>{if(!a.querySelector(".fm-u"))a.insertAdjacentHTML("beforeend",` <i class="fm-u">${n}</i>`)})};
-;
-;
-;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
+;;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
 const TT_DERR={other_department:["هذه الحصة لمادة خارج قسمك","This lesson belongs to another department"],not_allowed:["ليست لديك صلاحية على هذا","You don't have permission for this"],class_not_teachers:["هذا الفصل غير مسند لهذا المعلم","This class is not assigned to this teacher"],class_not_yours:["هذا الفصل غير مسند لك","This class is not assigned to you"],no_slot:["لا توجد حصة في هذا اليوم والحصة (مع مراعاة أسبوع A/B)","No lesson at this day and period (A/B week considered)"],weekend:["اليوم ليس يوم دراسة","Not a school day"],past_date:["التاريخ مضى","This date has passed"],holiday:["هذا اليوم إجازة","This day is a holiday"],max_covers:["وصل المعلم إلى سقف الحصص البديلة هذا الأسبوع","This teacher reached the weekly cover limit"],week_overlap:["تتداخل حصة «كل الأسابيع» مع حصة أسبوع A أو B في الخانة نفسها","An “every week” lesson overlaps an A/B lesson in the same slot"],anchor_required:["حدّد إثنين أسبوع A","Set the Monday of week A"],lesson_not_for_class:["هذا الدرس ليس لصف هذا الفصل","This lesson is not for this class's grade"],bad_rows:["بيانات غير صالحة","Invalid data"],bad_time:["اكتب وقتًا صحيحًا: النهاية بعد البداية","Enter a valid time: end after start"],bad_window:["راجع الفترة: «إلى» بعد «من» ولم تمضِ","Check the window: “to” after “from” and not past"],outside_window:["اختر يومًا داخل الفترة المطلوبة","Choose a day inside the requested window"],too_early:["يُكتب التقرير يوم المشاهدة أو بعده","The report is written on or after the observation day"],locked:["ردّ المعلم على التقرير، فلا يُعدَّل بعد ذلك","The teacher has replied, so the report can no longer be edited"],not_free:["لديك حصة أو موعد في هذا الوقت","You have a lesson or event at that time"],too_many:["لديك 5 طلبات تنتظر الموافقة","You already have 5 requests awaiting approval"],not_found:["لم يُعثر عليه، أو اختيرت حصته من قبل","Not found, or its lesson was already chosen"]}
 const TT_EVK={meeting:["👥","اجتماع","Meeting","اجتماع القسم","Department meeting"],observation:["👁️","مشاهدة صفية","Observation","مشاهدة صفية","Lesson observation"],training:["🎓","تدريب","Training","تدريب مهني","Professional training"],other:["📌","موعد","Event","",""]}
 const ttEvK=k=>TT_EVK[k]||TT_EVK.other
@@ -25529,7 +25531,7 @@ if(recit&&/\d/.test(recit.textContent)&&!/لا /.test(recit.textContent))items.p
 attn.className="v2-attn"+(items.length?"":" v2-calm")
 attn.innerHTML=`<h2>${T2("يحتاج تدخّلك","Needs you")}</h2>${items.length?`<ul>${items.join("")}</ul>`:`<p class="muted" style="margin:0">${T2("لا شيء ينتظرك الآن.","Nothing is waiting for you right now.")}</p>`}`
 const pick=sel=>dash.querySelector(sel)
-const groups=[["plan",T2("التخطيط","Plan"),[pick('a[href^="#/planner?"]'),pick('a[href^="#/homework"]')]],["teach",T2("التدريس","Teach"),[pick('a[href^="#/supports"]'),pick('a[href^="#/praise"]'),pick('a[href^="#/stars"], a[href^="#/rewards"]'),pick('a[href^="#/recite-sheet"]'),pick('a[href^="#/recite-turn"]')]],["assess",T2("التقييم","Assess"),[pick('a[href^="#/recitations"]')]],["analyse",T2("التحليل","Analyse"),[pick('a[href^="#/gradebook"]'),pick('a[href^="#/drill-class"]'),pick('a[href^="#/evidence"]'),pick('a[href^="#/visit-day"]'),pick('a[href^="#/inspection?"]')]],["follow",T2("المتابعة","Follow up"),[pick('a[href^="#/family-notes"]'),pick('a[href^="#/home-steps-class"]'),wsq?wsq.querySelector("a"):null,pick('a[href^="#/access"]')]],["more",T2("أخرى","More"),[]]]
+const groups=[["plan",T2("التخطيط","Plan"),[pick('a[href^="#/planner?"]'),pick('a[href^="#/homework"]')]],["teach",T2("التدريس","Teach"),[pick('a[href^="#/supports"]'),pick('a[href^="#/praise"]'),pick('a[href^="#/stars"], a[href^="#/rewards"]'),pick('a[href^="#/recite-sheet"]'),pick('a[href^="#/recite-turn"]')]],["assess",T2("التقييم","Assess"),[pick('a[href^="#/recitations"]')]],["analyse",T2("التحليل","Analyse"),[pick('a[href^="#/gradebook"]'),pick('a[href^="#/drill-class"]'),pick('a[href^="#/class-challenge"]'),pick('a[href^="#/evidence"]'),pick('a[href^="#/visit-day"]'),pick('a[href^="#/inspection?"]')]],["follow",T2("المتابعة","Follow up"),[pick('a[href^="#/family-notes"]'),pick('a[href^="#/home-steps-class"]'),wsq?wsq.querySelector("a"):null,pick('a[href^="#/access"]')]],["more",T2("أخرى","More"),[]]]
 const flow=document.createElement("div")
 flow.className="v2-flow"
 flow.setAttribute("aria-label",T2("أدوات الفصل حسب العمل اليومي","Class tools by daily flow"))
@@ -25883,8 +25885,8 @@ if(p0==="my-books")return pageMyBooks()
 if(p0==="read-goal")return pageReadGoal(params)
 if(p0==="supports")return pageSupports(params)
 if(p0==="family-notes")return pageFamilyNotes(params)
-if(p0==="peer-questions"){location.hash=homeHash()
-return}if(p0==="support-audio")return pageSupportAudio(params)
+if(p0==="class-challenge")return pageClassChallenge(parts[1],params)
+if(p0==="support-audio")return pageSupportAudio(params)
 if(p0==="voice-studio")return pageVoiceStudio(params)
 if(p0==="my-voice")return pageMyVoice(params)
 if(p0==="read"&&parts[1])return pageRead(decodeURIComponent(parts[1]),params)
