@@ -8195,6 +8195,8 @@ html:has(.rd-book){overflow-x:clip}
 .fbt-top{background:var(--hira-soft);border-radius:16px;padding:14px 18px;margin-bottom:14px}.fbt-top p{margin:0 0 10px}.fbt-par{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.fbt-par input{width:22px;height:22px;flex:none}.fbt-s{border:1.5px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px;background:var(--paper)}.fbt-s[open]{padding-bottom:14px}.fbt-s summary{padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:54px;cursor:pointer}.fbt-s summary b{flex:1;min-width:9em}.fbt-sc{color:var(--muted)}.fbt-l{display:block;font-weight:600;margin:12px 0 10px}.fbt-l textarea{box-sizing:border-box;font:inherit;font-weight:400;display:block;width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);line-height:1.8}
 .tpx .x-time{color:#12263A}[data-theme="dark"] .tpx .x-save.ok{color:#8FD3B6}[data-theme="dark"] .tpx-rd{color:#8FD3B6}
 
+.drl-w{margin:0 0 16px;padding:18px 22px;border-radius:16px;background:var(--gs)}.drl-w b{color:var(--gd);font-size:1.12rem}.drl-w p{margin:6px 0 0;line-height:2}.drl-end+.drl-w,.drl-end+.drl-a{margin-top:14px}.drl-end~.drl-a{justify-content:center}
+
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -16299,9 +16301,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b0a03f649c16";
+    var s=document.createElement("script");s.src="app-more.js?v=f10f0e4af369";
     s.onload=function(){
-      if(window.__moreBuild==="b0a03f649c16")return ok();
+      if(window.__moreBuild==="f10f0e4af369")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b0a03f649c16"
+window.__moreBuild="f10f0e4af369"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -8475,10 +8475,11 @@ if(document.hidden)seen+=Date.now()-t0
 t0=Date.now()}
 document.addEventListener("visibilitychange",vis)
 h(`<section class="drl drl-run" ${en?'dir="ltr" lang="en"':""}><div class="wrap"><header><a class="drl-x" href="${back}">${backT}</a><h1>${esc(en&&D.en?D.en:D.ar)}</h1><div class="drl-top"><div id="drS"></div><span id="drT" aria-live="polite"></span></div></header><div id="drB"></div></div></section>`)
-const B=document.getElementById("drB"),head=msg=>{document.getElementById("drS").innerHTML=drSteps(st,en)
+const B=document.getElementById("drB"),clr=()=>{while(B.nextElementSibling)B.nextElementSibling.remove()},head=msg=>{document.getElementById("drS").innerHTML=drSteps(st,en)
 document.getElementById("drT").textContent=msg||drL(en)[drLv(st)]}
 const lessonBtn=c=>les?`<a class="btn ${c}" href="#/lesson/${esc(les.code)}">${T("راجع الدرس","Review the lesson")}: ${esc(en&&les.en?les.en:les.ar)}</a>`:""
 const ask=()=>{head()
+clr()
 t0=Date.now()
 seen=0
 const O=q.o||[]
@@ -8506,28 +8507,80 @@ if(i.value===R.right)l.classList.add("ok")
 else if(i.value===pick)l.classList.add("no")})
 head(R.done?T("أتقنته","Mastered"):up>0?T("السؤال القادم أصعب","The next one is harder"):up<0?T("السؤال القادم أسهل","The next one is easier"):"")
 const right=O.find(o=>o.id===R.right),txt=right?en&&(right.text_en||right.en)||right.text:""
-f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
+f.querySelector(".drl-f").innerHTML=`<div class="${R.ok?"ok":idk?"idk":"no"}"><b>${R.ok?T("إجابة صحيحة","Correct"):idk?R.why||!q.tf?T("شكرًا لصدقك. تعلّمها الآن:","Thank you for being honest. Learn it now:"):T("شكرًا لصدقك.","Thank you for being honest."):T("ليست هذه","Not this one")}</b>${!R.ok&&!q.tf?`<p>${/خاطئة|غير صحيح|غير الصحيح/.test(q.ar||"")&&!en?"العبارة الخاطئة هي":T("الإجابة المطلوبة","The answer is")}: <bdi>${esc(txt)}</bdi></p>`:""}${R.why&&!(en&&D.subj!==2&&!/[A-Za-z]/.test(R.why))?`<p dir="${mixDir(R.why)}">${mixHtml(R.why)}</p>`:""}${idk&&!R.why&&!R.stuck?lessonBtn("btn-ghost btn-small"):""}${!R.ok&&!R.stuck?`<p class="s">${T("قد يعود إليك هذا السؤال بعد قليل.","This question may come back in a while.")}</p>`:""}${R.stuck&&R.root&&!(hw&&R.hw&&R.hw.fin)?`<p>${T(`قد يكون السبب مهارة تسبق هذه: ${esc(R.root.ar)}. راجعها في ثلاثة أسئلة، ثم أكمل من حيث وقفت.`,`The cause may be an earlier skill: ${esc(R.root.en)}. Review it in three questions, then carry on from here.`)}</p>`:R.stuck?`<p class="s">${T("توقّف دقيقة وراجع الدرس، ثم أكمل من حيث وقفت.","Take a minute to review the lesson, then carry on from here.")}</p>${lessonBtn("btn-ghost btn-small")}`:""}</div>`
 const fin=R.done||!!(hw&&R.hw&&R.hw.fin)
 f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${fin?T("النتيجة","See the result"):T("السؤال التالي","Next question")}</button>`
-const nx=f.querySelector(".drl-a button")
-nx.onclick=()=>{if(R.done)return end(R)
-if(fin)return cap()
-q=R.q
+let nx=f.querySelector(".drl-a button")
+const go=()=>{q=R.q
 ask()
 B.querySelector("legend").focus({preventScroll:true})
 scrollTo({top:0,behavior:"auto"})}
-nx.focus({preventScroll:true})
+nx.onclick=()=>{if(R.done)return end(R)
+if(fin)return cap()
+go()}
+if(R.stuck&&R.root&&!fin){nx.className="btn btn-ghost"
+nx.insertAdjacentHTML("beforebegin",`<button type="button" class="btn btn-primary" id="drR">${T("راجعها الآن","Review it now")}</button>`)
+nx=document.getElementById("drR")
+nx.onclick=()=>root(go)}nx.focus({preventScroll:true})
 if(innerWidth<700)nx.scrollIntoView({block:"nearest"})}}
+const root=async go=>{const b0=document.getElementById("drR")
+b0.disabled=true
+const{data:X,error:er}=await sb.rpc("drill_root_open",{p_code:code})
+if(er||!X)return go()
+let k=0,x=X.q,wait=false
+const nm=en?X.en:X.ar,bar=n=>{document.getElementById("drS").innerHTML=`<ol class="drl-st" aria-hidden="true">${[0,1,2].map(i=>`<li class="${i<n?"on":i===n?"now":""}"></li>`).join("")}</ol>`
+document.getElementById("drT").textContent=T("مراجعة سريعة","Quick review")},top=()=>scrollTo({top:0,behavior:"auto"})
+const card=extra=>`<div class="drl-w"><b>${T(`مراجعة سريعة: ${esc(nm)}`,`Quick review: ${esc(nm)}`)}</b><p dir="${mixDir(en?X.why_en:X.why_ar)}">${mixHtml(en?X.why_en:X.why_ar)}</p>${extra||""}</div>`
+const one=()=>{bar(k)
+clr()
+const O=x.o||[]
+B.innerHTML=`${k?"":card()}<form class="drl-q"><fieldset><legend tabindex="-1" dir="auto">${esc(en&&x.en?x.en:x.ar||x.en)}</legend><div class="drl-o ${x.tf?"two":""}">${O.map(o=>`<label><input type="radio" name="a" value="${esc(o.id)}"><span dir="auto">${esc(en&&(o.text_en||o.en)||(x.tf&&en?o.id==="t"?"True":"False":o.text))}</span></label>`).join("")}</div></fieldset><div class="drl-f" role="status"></div><div class="drl-a"><button type="submit" class="btn btn-primary" disabled>${T("تحقّق","Check")}</button></div></form>`
+const f=B.querySelector("form"),b=f.querySelector("[type=submit]")
+f.onchange=()=>{b.disabled=false}
+f.onsubmit=async e=>{e.preventDefault()
+if(wait||!f.a.value)return
+wait=b.disabled=true
+const pick=f.a.value,{data:A,error:e2}=await sb.rpc("drill_root_answer",{p_id:X.id,p_q:x.id,p_a:pick})
+wait=false
+if(e2||!A){if(e2&&/stale/.test(e2.message||""))return go()
+b.disabled=false
+f.querySelector(".drl-f").innerHTML=`<p class="no">${T("لم تُحفظ إجابتك. تحقّق من الإنترنت وأعد المحاولة.","Your answer was not saved. Check your connection and try again.")}</p>`
+return}f.querySelectorAll("input").forEach(i=>{i.disabled=true
+const l=i.closest("label")
+if(i.value===A.right)l.classList.add("ok")
+else if(i.value===pick)l.classList.add("no")})
+f.querySelector(".drl-f").innerHTML=`<div class="${A.ok?"ok":"no"}"><b>${A.ok?T("إجابة صحيحة","Correct"):T("ليست هذه","Not this one")}</b>${A.why&&!(en&&!/[A-Za-z]/.test(A.why))?`<p dir="${mixDir(A.why)}">${mixHtml(A.why)}</p>`:""}</div>`
+k++
+bar(k)
+f.querySelector(".drl-a").innerHTML=`<button type="button" class="btn btn-primary">${A.done?T("تابع","Continue"):T("السؤال التالي","Next question")}</button>`
+const n=f.querySelector(".drl-a button")
+n.onclick=()=>{if(A.done)return fin(A.good)
+x=A.q
+one()
+B.querySelector("legend").focus({preventScroll:true})
+top()}
+n.focus({preventScroll:true})
+if(innerWidth<700)n.scrollIntoView({block:"nearest"})}}
+const fin=g=>{clr()
+const ok=g>=2
+B.innerHTML=`<div class="drl-end"><h2 tabindex="-1">${ok?T("هذه المهارة واضحة عندك","You have this skill"):T("هذه المهارة تحتاج وقتًا أكثر","This skill needs a little more time")}</h2><p>${ok?T("استعن بها الآن في درسك، وأكمل من حيث وقفت.","Use it now in your lesson, and carry on from where you stopped."):T("اقرأ الشرح مرة أخرى، واسأل معلمك عما لم يتضح.","Read the explanation again, and ask your teacher about anything unclear.")}</p></div>${ok?"":card()}<div class="drl-a"><button type="button" class="btn btn-primary" id="drG">${T("أكمل التدريب","Carry on")}</button>${ok?lessonBtn("btn-ghost"):""}</div>`
+document.getElementById("drG").onclick=go
+B.querySelector("h2").focus({preventScroll:true})
+top()}
+one();(B.querySelector(".drl-w")||B).scrollIntoView({block:"nearest"})
+top()}
 const after=()=>hw?`<a class="btn btn-primary" href="#/homework">${T("واجباتي","My homework")}</a>`:`<a class="btn btn-primary" href="#/drill">${T("اختر ناتجًا آخر","Choose another outcome")}</a><a class="btn btn-ghost" href="#/my">${T("صفحتي","My page")}</a>`
 const nextHw=async()=>{state._hw=null
 const L=await swProgress([hw]).catch(()=>[]),x=L.find(z=>!z.fin&&z.code!==code),a=B.querySelector(".drl-end .drl-a")
 if(!x||!a)return
 a.innerHTML=`<a class="btn btn-primary" href="${swGo(hw,x)}">${T("الناتج التالي","Next outcome")}</a><a class="btn btn-ghost" href="#/homework">${T("واجباتي","My homework")}</a>`}
-const cap=()=>{B.innerHTML=`<div class="drl-end"><h2 tabindex="-1">${T("أنهيت المطلوب منك","You have done what was asked")}</h2><p>${T("بذلت جهدك في هذا الناتج. سيرى معلمك أين توقّفت ليساعدك.","You worked hard on this outcome. Your teacher will see where you stopped and help you.")}</p><div class="drl-a">${after()}</div></div>`
+const cap=()=>{clr()
+B.innerHTML=`<div class="drl-end"><h2 tabindex="-1">${T("أنهيت المطلوب منك","You have done what was asked")}</h2><p>${T("بذلت جهدك في هذا الناتج. سيرى معلمك أين توقّفت ليساعدك.","You worked hard on this outcome. Your teacher will see where you stopped and help you.")}</p><div class="drl-a">${after()}</div></div>`
 nextHw()
 B.querySelector("h2").focus({preventScroll:true})
 scrollTo({top:0,behavior:"auto"})}
-const end=R=>{const n=R.answered-start
+const end=R=>{clr()
+const n=R.answered-start
 B.innerHTML=`<div class="drl-end"><img src="art/salem/great.webp" alt="" width="180" height="180"><h2>${T("أتقنت هذا الناتج","You mastered this outcome")}</h2><p>${T(`وصلت إلى الدرجة الخامسة بعد ${n===1?"سؤال واحد":n===2?"سؤالين":n%100>=3&&n%100<=10?`${n} أسئلة`:`${n} سؤالًا`}${R.first?"، ونلت 10 نقاط":""}.`,`You reached step five in ${n} question${n===1?"":"s"}${R.first?" and earned 10 points":""}.`)}</p><div class="drl-a">${after()}</div></div>`
 head(T("أتقنته","Mastered"))
 if(hw)nextHw()
