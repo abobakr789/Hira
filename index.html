@@ -11745,6 +11745,38 @@ html[data-theme="dark"] .ttw-i { background: #13212F; border-color: #2A4560; col
 html[data-theme="dark"] :is(.ttw-n, .ttw-top, .ttw-c p) { color: #A9BED2; } html[data-theme="dark"] :is(.ttw-top b, .ttw-c .ttw-why, .ttw-i.low .ttw-p) { color: #7DC0FA; } html[data-theme="dark"] .ttw-c em { background: #1D4030; color: #A5E0BF; }
 
 
+html.v2.v2-lesson .sm-hookart.sm-banner, html.v2[data-band] .sm-hookart.sm-banner { width: 100% !important; max-width: 340px; height: auto !important; aspect-ratio: 3 / 2; background: #fff; }
+html.v2.v2-lesson .sm-hookart.sm-banner img { width: 100% !important; height: 100% !important; object-fit: contain; border-radius: inherit; box-shadow: none; filter: none; }
+.sm-hookart.sm-banner::after { display: none; }
+html.v2.v2-lesson .sm-top:has(.sm-banner), html.v2[data-band] .sm-top:has(.sm-banner) { grid-template-columns: minmax(0, 340px) minmax(0, 1fr) !important; }
+.cls-tag { unicode-bidi: isolate; font-weight: 500; font-size: .8em; opacity: .85; }
+@media (max-width: 760px) {
+  html.v2.v2-lesson .sm-top:has(.sm-banner), html.v2[data-band] .sm-top:has(.sm-banner) { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+  html.v2.v2-lesson .sm-hookart.sm-banner, html.v2[data-band] .sm-hookart.sm-banner { max-width: 440px; }
+}
+
+@media (max-width: 640px) {
+  html.v2 .page-head.lesson-hero > .wrap { min-height: 0; padding-block: 14px !important; }
+  .lh-meta { gap: 4px 14px; margin-top: 6px; }
+  .lh-goal ~ #panel .sl-box { border-width: 1px !important; border-color: #B9DAF5; border-radius: 14px; padding: 14px; }
+  .lh-goal ~ #panel .sl-box .td-cta-b > .btn { width: 100%; justify-content: center; }
+  html.v2.v2-lesson .lh-goal ~ #panel .sl-box .sm-card { padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+  .lh-goal ~ #panel .rel-box { padding: 12px 14px; }
+  .lh-goal ~ #panel .rel-rows { display: grid; width: 100%; }
+  .lh-goal ~ #panel .rel-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; }
+  
+  .va-bar:not(.open) { inset-inline: auto 8px !important; }
+  .salem.tuck.open { transform: none !important; opacity: 1; }
+  
+  html.v2.v2-year .unit-head:has(.unit-lk) { flex-wrap: wrap; gap: 8px 12px; }
+  html.v2.v2-year .unit-head:has(.unit-lk) h2 { flex: 1 1 calc(100% - 70px); }
+  html.v2.v2-year .unit-head .unit-lk { margin-inline-start: 0; }
+  .ctl-actions > .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+}
+
+html[data-theme="dark"].v2.v2-lesson :is(.sm-scene, .sm-idea, .sm-learn .sm-pt) { background: var(--paper) !important; }
+
+
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
 .trk { --t1: #0D4C8C; --t2: #1266BB; --t3: #2E7FD0; --t4: #41698F; --tint: #E3F3FF; padding-top: 0 !important; }
 html[data-theme="dark"] .trk { --tint: #17395A; }
@@ -16261,9 +16293,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=faed54f76c25";
+    var s=document.createElement("script");s.src="app-more.js?v=86ed757e3e8a";
     s.onload=function(){
-      if(window.__moreBuild==="faed54f76c25")return ok();
+      if(window.__moreBuild==="86ed757e3e8a")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20072,7 +20104,13 @@ const RM_AU={}
 let rmAc=null,rmSrc=null
 ;;
 ;;;let LB_MAP=null,BK_MAP={}
-async function lbMap(){if(!LB_MAP){const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])}return LB_MAP};;;;;const homeHash=()=>isSuper()?"#/admin":isStaff()?"#/teacher":isStudent()||isParent()?"#/my":"#/"
+let lbMapP=null
+async function lbMap(){if(!LB_MAP){if(lbMapP){await lbMapP
+return LB_MAP}let done
+lbMapP=new Promise(ok=>done=ok)
+const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])
+done()
+lbMapP=null}return LB_MAP};;;;;const homeHash=()=>isSuper()?"#/admin":isStaff()?"#/teacher":isStudent()||isParent()?"#/my":"#/"
 ;const TURNSTILE_SITEKEY=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"1x00000000000000000000AA":"0x4AAAAAAGbYIuekdwXTOcKG"
 let tsLoad=null,tsWidget=null,tsBox=null
 function tsScript(){if(window.turnstile)return Promise.resolve()
@@ -23633,7 +23671,7 @@ if(hasC())loadSaved().then(()=>BARS.forEach(paint))
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>hook(document))
 else hook(document)
 return{strip,tune,hideWords,tafsir:(c,s)=>getT(c,s),bar,start,stop,ready,musHtml,refOf,ayahHl,VC,mushaf,prefs,find:t=>IX?find(t,{s:new Set,n:0,prev:null}):null,keys:()=>IX&&IX.keys,skel}})()
-;const LX_DEFAULT=true
+;;const LX_DEFAULT=true
 function lxOn(){try{const v=localStorage.getItem("hira-lx")
 if(v==="0")return false
 if(v==="1")return true}catch(e){}return LX_DEFAULT};;;;;async function tdPaperCtx(l,u,summary,evs,extra){const en=u.track==="non_native"
