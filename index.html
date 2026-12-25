@@ -8287,6 +8287,13 @@ ol.kj-path>.kj-st{width:62%;flex:none}ol.kj-path>.kj-st:nth-child(odd){align-sel
 html.kc:not(.kc-adult) .v2-unav{display:none!important}
 
 
+.kgp[dir="ltr"] .kgp-play svg,.kgp[dir="ltr"] .kgp-next svg{transform:none}
+html.kc .ticket-box .btn-dawn{min-height:72px;min-width:200px;font-size:1.4rem;border-radius:36px;justify-content:center}
+html.kc .test-wrap .q-opt{min-height:76px;font-size:1.4rem}html.kc .test-wrap .q-stem{font-size:1.6rem}
+.kj .kd-done{margin-bottom:34px}
+a.kj-next{text-decoration:none}
+
+
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -16862,9 +16869,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=7d72036e0b20";
+    var s=document.createElement("script");s.src="app-more.js?v=d2e0955cd370";
     s.onload=function(){
-      if(window.__moreBuild==="7d72036e0b20")return ok();
+      if(window.__moreBuild==="d2e0955cd370")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -26288,7 +26295,8 @@ setTimeout(()=>toast(`🔒 فعّل التحقق بخطوتين لحساب ال�
 return}if(p0==="complete")return pageComplete()
 if(p0==="mfa")return pageMfa()
 if(p0==="security")return pageSecurity()
-if(p0==="")return pageHome()
+if(p0===""&&kcOn()&&!state.viewAs){location.replace("#/my")
+return}if(p0==="")return pageHome()
 if(p0==="section"&&parts[1])return pageSection(decodeURIComponent(parts[1]))
 if(p0==="grades"&&!params.get("subject")&&!params.get("track")){location.replace("#/")
 let n=0
