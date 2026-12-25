@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="86ed757e3e8a"
+window.__moreBuild="c6792f73b7ce"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -3809,7 +3809,7 @@ ov.dir=en?"ltr":"rtl"
 ov.setAttribute("role","dialog")
 ov.setAttribute("aria-modal","true")
 ov.setAttribute("aria-label",t("ورقة العمل","Worksheet"))
-ov.innerHTML=`<header><button type="button" class="wsl-x" aria-label="${t("إغلاق","Close")}">✕</button><div class="wsl-h"><b>${esc(o.title||"")}</b><small>${staff||!mine?esc(o.name||"")+" · ":""}<span id="wslN"></span><span id="wslS" role="status"></span></small></div>\n        <div class="wsl-a">${H.length?`<button type="button" class="btn btn-ghost btn-small" id="wslR">${t("تقرير الورقة","Report")}</button>`:""}${staff?`<a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="${esc(wsUrl(o.code).replace(/worksheets-A4\.html$/,/^Y9-/.test(o.code)?"answer-key.pdf":"answer-key.html"))}">${t("مفتاح الإجابة","Answer key")}</a>`:""}${edit?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${st==="returned"?t("أسلّم النسخة المحسّنة","Send improved copy"):t("أسلّم لمعلمي","Send to my teacher")}</button>`:mine&&st==="done"?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${t("أرسل ردّي","Send my reply")}</button>`:""}</div></header>\n      ${(canReply||!staff&&H.length)&&(R.note||R.score!=null)?`<div class="wsl-note"><b>${t("ملاحظة معلمي","My teacher's comment")}${R.score!=null?` · ${R.score}%`:""}</b><p>${esc(R.note||"")}</p>${canReply?`<textarea id="wslRe" rows="1" maxlength="1500" dir="auto" placeholder="${t("ردّي على معلمي (اختياري)","My reply to my teacher (optional)")}">${esc((R.replies||{})._||"")}</textarea>`:""}</div>`:""}\n      <nav class="wsl-pg" id="wslP" aria-label="${t("صفحات الورقة","Worksheet pages")}"></nav>\n      <iframe class="htmlv wsl-fr" title="${t("ورقة العمل","Worksheet")}" src="${esc(wsUrl(o.code))}"></iframe>\n      ${grade?`<footer><div class="wsl-q">${(en?["Well done, a precise answer.","Add evidence for your answer.","Explain more, with an example.","Read the lesson again, then improve this."]:["أحسنت، إجابتك دقيقة.","اذكر الدليل على إجابتك.","وضّح أكثر بمثال.","ارجع إلى الدرس ثم حسّن إجابتك."]).map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>\n        ${(R.replies||{})._?`<p class="wsl-re"><b>${t("ردّ الطالب:","Student's reply:")}</b> ${esc(R.replies._)}</p>`:""}\n        <div class="wsl-f"><textarea id="wslT" rows="2" maxlength="3000" dir="auto" placeholder="${t("ملاحظة عامة للطالب: ما أحسن فيه، وخطوته القادمة","Overall comment: what went well, and the next step")}"></textarea><label>${t("النتيجة","Score")} <input type="number" id="wslM" min="0" max="100" inputmode="numeric"> %</label>\n        <button type="button" class="btn btn-ghost" data-ok="0">${t("أعيدها ليحسّنها","Return to improve")}</button><button type="button" class="btn btn-primary" data-ok="1">${t("أعتمد الورقة","Approve")}</button></div></footer>`:""}`
+ov.innerHTML=`<header><button type="button" class="wsl-x" aria-label="${t("إغلاق","Close")}">✕</button><div class="wsl-h"><b>${esc(o.title||"")}</b><small>${staff||!mine?esc(o.name||"")+" · ":""}<span id="wslN"></span><span id="wslS" role="status"></span></small></div>\n        <div class="wsl-a">${H.length?`<button type="button" class="btn btn-ghost btn-small" id="wslR">${t("تقرير الورقة","Report")}</button>`:""}${staff?`<a class="btn btn-ghost btn-small" target="_blank" rel="noopener" href="${esc(wsUrl(o.code).replace(/worksheets-A4\.html$/,/^Y9-/.test(o.code)?"answer-key.pdf":"answer-key.html"))}">${t("مفتاح الإجابة","Answer key")}</a>`:""}${edit?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${st==="returned"?t("أسلّم النسخة المحسّنة","Send improved copy"):t("أسلّم لمعلمي","Send to my teacher")}</button>`:mine&&st==="done"?`<button type="button" class="btn btn-primary btn-small" id="wslGo">${t("أرسل ردّي","Send my reply")}</button>`:""}</div></header>\n      ${(canReply||!staff&&H.length)&&(R.note||R.score!=null)?`<div class="wsl-note"><b>${t("ملاحظة معلمي","My teacher's comment")}${R.score!=null?` · ${R.score}%`:""}</b><p>${esc(R.note||"")}</p>${canReply?`<textarea id="wslRe" rows="1" maxlength="1500" dir="auto" placeholder="${t("ردّي على معلمي (اختياري)","My reply to my teacher (optional)")}">${esc((R.replies||{})._||"")}</textarea>`:""}</div>`:""}\n      <nav class="wsl-pg" id="wslP" aria-label="${t("صفحات الورقة","Worksheet pages")}"></nav>\n      <iframe class="htmlv wsl-fr" title="${t("ورقة العمل","Worksheet")}" src="${esc(wsUrl(o.code))}"></iframe>\n      ${grade?`<footer><p class="wsl-g" id="wslG" role="status"></p><div class="wsl-q">${(en?["Well done, a precise answer.","Add evidence for your answer.","Explain more, with an example.","Read the lesson again, then improve this."]:["أحسنت، إجابتك دقيقة.","اذكر الدليل على إجابتك.","وضّح أكثر بمثال.","ارجع إلى الدرس ثم حسّن إجابتك."]).map(x=>`<button type="button" class="chip">${x}</button>`).join("")}</div>\n        ${(R.replies||{})._?`<p class="wsl-re"><b>${t("ردّ الطالب:","Student's reply:")}</b> ${esc(R.replies._)}</p>`:""}\n        <div class="wsl-f"><textarea id="wslT" rows="2" maxlength="3000" dir="auto" placeholder="${t("ملاحظة عامة للطالب: ما أحسن فيه، وخطوته القادمة","Overall comment: what went well, and the next step")}"></textarea><label>${t("النتيجة","Score")} <input type="number" id="wslM" min="0" max="100" inputmode="numeric"> %</label>\n        <button type="button" class="btn btn-ghost" data-ok="0">${t("أعيدها ليحسّنها","Return to improve")}</button><button type="button" class="btn btn-primary" data-ok="1">${t("أعتمد الورقة","Approve")}</button></div></footer>`:""}`
 document.body.appendChild(ov)
 const ovf=document.body.style.overflow
 document.body.style.overflow="hidden"
@@ -3872,19 +3872,23 @@ const boot=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
 if(!d||!d.querySelector(".page")){say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 return}if(w.__ws)return
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/wsfill.js?v=1",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/wsfill.js?v=2",location.href.split("#")[0]).href
 s.onload=ready
 s.onerror=()=>say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 d.head.appendChild(s)}catch(e){say(e.message)}}
-const ready=()=>{api=fr.contentWindow.__ws
-const fresh=local&&!staff&&edit&&local.r===R.round&&(!row||local.at>new Date(R.updated_at).getTime()-1e3)
+const ready=async()=>{api=fr.contentWindow.__ws
+let keys=null
+if(grade){say(t("تُفتح الورقة…","Opening…"))
+try{const{data}=await sb.rpc("wsw_key",{p_lesson:o.lid})
+keys=data}catch(e){}say("")
+if(closed)return}const fresh=local&&!staff&&edit&&local.r===R.round&&(!row||local.at>new Date(R.updated_at).getTime()-1e3)
 api.set(fresh?local.a:R.answers)
 if(fresh){R.replies=local.re||R.replies
 const g=$("#wslRe")
 if(g)g.value=(R.replies||{})._||""}const last=H[H.length-1],prev=st==="submitted"?last:H[H.length-2]
 if(grade){const D=local&&local.r===R.round?local:null,mk=D?D.m:st==="submitted"?{}:R.marks||{},sc=$("#wslM"),auto=()=>{const v=Object.values(api.fb()).filter(x=>x.m!=null)
 if(!sc.dataset.own)sc.value=v.length?Math.round(100*v.reduce((a,x)=>a+x.m,0)/(2*v.length)):""}
-api.bars({mode:"review",marks:mk,prev:prev&&st==="submitted"?prev.marks:null,was:prev&&st==="submitted"?prev.tx||{}:null,re:st==="submitted"?R.replies:wsHasReply(R)||st!=="submitted"?R.replies:null,onMark:()=>{auto()
+api.bars({mode:"review",keys,marks:mk,prev:prev&&st==="submitted"?prev.marks:null,was:prev&&st==="submitted"?prev.tx||{}:null,re:st==="submitted"?R.replies:wsHasReply(R)||st!=="submitted"?R.replies:null,onMark:()=>{auto()
 keep()}})
 $("#wslT").value=D?D.n:st==="submitted"?"":R.note||""
 if(D?D.s:st!=="submitted"&&R.score!=null){sc.value=D?D.s:R.score
@@ -3892,6 +3896,35 @@ sc.dataset.own="1"}else auto()
 sc.oninput=()=>{sc.dataset.own=sc.value===""?"":"1"
 keep()}
 $("#wslT").oninput=keep
+const sg=$("#wslG"),K=keys||{},done=()=>{const fb=api.fb()
+auto()
+keep()
+return Object.values(fb).filter(x=>x.m!=null).length}
+const suggest=async()=>{if(st!=="submitted"||!keys)return
+const have=D?D.m||{}:{}
+api.order.forEach(k=>{if(!have[k])api.set1(k,api.auto(k,K[k],R.round))})
+done()
+const open=api.order.filter(k=>{const e=K[k]
+return e&&!e.x&&!have[k]&&!api.auto(k,e,R.round)&&api.check(k,e).open})
+if(!open.length){sg.textContent=t("الملاحظات مقترحة من مفتاح الإجابة. راجعها ثم أرسل.","Comments suggested from the answer key. Check them, then send.")
+return}sg.innerHTML=`<span class="wsl-w"></span>${t("صُحّحت الأسئلة المغلقة، وتُكتب الآن ملاحظات الأسئلة الكتابية…","Closed questions are marked. Writing comments on the written answers…")}`
+let x=null,er=""
+try{const{data:sd}=await sb.auth.getSession(),q=await fetch(cfg.supabaseUrl+"/functions/v1/ws-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+(sd.session&&sd.session.access_token||"")},body:JSON.stringify({lesson:o.lid,student:o.sid})})
+x=await q.json()
+if(!q.ok||x.error){er=x.error||"x"
+x=null}}catch(e){er="net"}if(closed)return
+if(!x){sg.innerHTML=`${er==="limit"?t("بلغت حد الملاحظات المقترحة لهذا اليوم. اكتب ملاحظات الأسئلة الكتابية بنفسك.","You have reached today's limit for suggested comments. Please write the rest yourself."):t("تعذّرت ملاحظات الأسئلة الكتابية، وصُحّحت الأسئلة المغلقة.","Comments on written answers are not available now. Closed questions are marked.")} ${er==="limit"?"":`<button type="button" class="btn btn-ghost btn-small">${t("أحاول من جديد","Try again")}</button>`}`
+const rb=sg.querySelector("button")
+if(rb)rb.onclick=suggest
+return}let look=0
+open.forEach(k=>{const m=(x.marks||{})[k]
+if(m){api.set1(k,m)
+if(m.look)look++}})
+const T1=$("#wslT")
+if(!T1.value.trim()&&x.overall)T1.value=x.overall
+const n=done(),left=api.order.filter(k=>!api.q(k).self&&K[k]&&!K[k].x&&api.fb()[k]==null).length
+sg.textContent=t("الملاحظات مقترحة: راجعها وعدّل ما تريد، ثم أرسل.","Suggested comments: check them, edit what you like, then send.")+(look?" "+t(`${look} تحتاج قراءتك أنت.`,`${look} need your own reading.`):"")+(left?" "+t(`${left} بلا تقدير.`,`${left} not marked.`):"")}
+suggest()
 let foc=$("#wslT")
 $("#wslT").addEventListener("focus",()=>{foc=$("#wslT")})
 fr.contentDocument.addEventListener("focusin",e=>{if(e.target.matches(".wsfb textarea"))foc=e.target})

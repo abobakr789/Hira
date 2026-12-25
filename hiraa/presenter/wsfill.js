@@ -9,11 +9,14 @@ if(h!=null)x.innerHTML=h
 return x}
 var txt=function(e){return(e?e.textContent:"").replace(/\s+/g," ").trim()}
 var blank=function(e){return!txt(e).replace(/[.…_\s]/g,"")&&!e.querySelector("img,svg,input,textarea")}
+var pic=function(e){return"svg:"+[].map.call(e.querySelectorAll("svg,img"),function(g){return g.tagName==="IMG"?(g.getAttribute("src")||"").slice(-60):g.innerHTML.replace(/\s+/g,"")}).join("|")}
+var lab1=function(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll("svg"),function(g){g.remove()})
+return txt(c)||pic(e)}
 var ring=function(e){return/^[◯○☐□]$/.test(txt(e))}
 var Q={},ORDER=[],locked=false,mode="fill",onChange=function(){}
 var css=el("style")
 css.id="wsf-css"
-css.textContent=["@media screen{html,body{background:#EFF8FF}.page{height:auto!important;min-height:0!important;overflow:visible!important}.fit{zoom:1!important;transform:none!important}.nm,.pb{display:none!important}.self{position:static!important;margin-top:14px;flex-wrap:wrap;gap:8px 16px}.self .wo{padding:4px 12px}}",".wf{font:inherit;color:#0D4C8C;background:#F3FAFF;border:1.6px solid #9CC7EE;border-radius:8px;box-sizing:border-box}",".wf:focus{outline:3px solid #BFE0FF;border-color:#1266BB}","textarea.wf{display:block;width:100%;padding:8px 12px;line-height:1.7;resize:vertical;margin:5px 0}td>textarea.wf{margin:0;min-height:60px}","input.wf{padding:3px 10px;min-height:34px;max-width:100%}select.wf{padding:3px 6px;min-height:36px;min-width:58px}",".wo{cursor:pointer;border-radius:8px}.wo:hover{background:#EAF5FF}.wo:focus-visible{outline:3px solid #2F9BF0;outline-offset:1px}",".wo.on{background:#1266BB!important;color:#fff!important;border-color:#1266BB!important}.wo.on *{color:#fff!important}.wo.pic.on,.wo.wp.on{background:#DCEEFF!important;box-shadow:0 0 0 3px #1266BB}.wo.pic.on *,.wo.wp.on *{color:inherit!important}",".wtk{cursor:pointer;text-align:center!important;font-size:19px;font-weight:700;color:#1266BB}.wtk:hover{background:#EAF5FF}",".wn{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;background:#1266BB;color:#fff;font-size:12px;margin-inline-end:7px}",".wmt{position:relative}.wmt .dot{cursor:pointer}.wmt .c>div{cursor:pointer;border-radius:10px}.wmt .c>div.sel{box-shadow:0 0 0 3px #2F9BF0}.wmt>svg.wl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",".wdr{position:relative;touch-action:none}.wdr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:inherit}.wdt{display:flex;gap:7px;align-items:center;margin:5px 0;flex-wrap:wrap}.wdt button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #9CC7EE;cursor:pointer;padding:0}.wdt button.on{box-shadow:0 0 0 3px #1266BB}.wdt button.tx{width:auto;border-radius:16px;padding:0 14px;background:#fff;color:#0D4C8C;font:inherit;font-size:13px;border-width:0}",".wsfb{margin:10px 0 4px;border:1.6px solid #9CC7EE;border-radius:12px;background:#F3FAFF;padding:10px 14px;font-size:14px;line-height:1.7;color:#14304D;break-inside:avoid}.wsfb b.h{color:#0D4C8C}",".wsfb .mk{display:inline-flex;gap:6px;flex-wrap:wrap;margin-inline-end:8px;font-size:inherit}.wsfb .mk button{font:inherit;font-size:13px;padding:5px 13px;border-radius:18px;border:1.6px solid #CFE1F2;background:#fff;color:#14304D;cursor:pointer}.wsfb .mk button.on[data-m='2']{background:#1E7A4C;border-color:#1E7A4C;color:#fff}.wsfb .mk button.on[data-m='1']{background:#B26A00;border-color:#B26A00;color:#fff}.wsfb .mk button.on[data-m='0']{background:#B3261E;border-color:#B3261E;color:#fff}",".wsfb .tag{display:inline-block;padding:2px 12px;border-radius:14px;color:#fff;font-size:13px}.wsfb .m2{background:#1E7A4C}.wsfb .m1{background:#B26A00}.wsfb .m0{background:#B3261E}",".wsfb .was{border-inline-start:4px solid #9CC7EE;padding:2px 12px;margin:6px 0;color:#4C6178}.wsfb .re{background:#fff;border:1.4px solid #CFE1F2;border-radius:10px;padding:5px 12px;margin:6px 0}","body.wlock .wo,body.wlock .wtk,body.wlock .wmt .c>div{cursor:default}body.wlock .wdt{display:none}body.wlock .wf:disabled{opacity:1;color:#0D4C8C;-webkit-text-fill-color:#0D4C8C}","@media screen and (max-width:740px){.wf{font-size:16px!important}.q table{display:block;overflow-x:auto}.o4,.opts{grid-template-columns:1fr!important}.wo{min-height:40px}}"].join("\n")
+css.textContent=["@media screen{html,body{background:#EFF8FF}.page{height:auto!important;min-height:0!important;overflow:visible!important}.fit{zoom:1!important;transform:none!important}.nm,.pb{display:none!important}.self{position:static!important;margin-top:14px;flex-wrap:wrap;gap:8px 16px}.self .wo{padding:4px 12px}}",".wf{font:inherit;color:#0D4C8C;background:#F3FAFF;border:1.6px solid #9CC7EE;border-radius:8px;box-sizing:border-box}",".wf:focus{outline:3px solid #BFE0FF;border-color:#1266BB}","textarea.wf{display:block;width:100%;padding:8px 12px;line-height:1.7;resize:vertical;margin:5px 0}td>textarea.wf{margin:0;min-height:60px}","input.wf{padding:3px 10px;min-height:34px;max-width:100%}select.wf{padding:3px 6px;min-height:36px;min-width:58px}",".wo{cursor:pointer;border-radius:8px}.wo:hover{background:#EAF5FF}.wo:focus-visible{outline:3px solid #2F9BF0;outline-offset:1px}",".wo.on{background:#1266BB!important;color:#fff!important;border-color:#1266BB!important}.wo.on *{color:#fff!important}.wo.pic.on,.wo.wp.on{background:#DCEEFF!important;box-shadow:0 0 0 3px #1266BB}.wo.pic.on *,.wo.wp.on *{color:inherit!important}",".wtk{cursor:pointer;text-align:center!important;font-size:19px;font-weight:700;color:#1266BB}.wtk:hover{background:#EAF5FF}",".wn{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;background:#1266BB;color:#fff;font-size:12px;margin-inline-end:7px}",".wmt{position:relative}.wmt .dot{cursor:pointer}.wmt .c>div{cursor:pointer;border-radius:10px}.wmt .c>div.sel{box-shadow:0 0 0 3px #2F9BF0}.wmt>svg.wl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}",".wdr{position:relative;touch-action:none}.wdr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;border-radius:inherit}.wdt{display:flex;gap:7px;align-items:center;margin:5px 0;flex-wrap:wrap}.wdt button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #9CC7EE;cursor:pointer;padding:0}.wdt button.on{box-shadow:0 0 0 3px #1266BB}.wdt button.tx{width:auto;border-radius:16px;padding:0 14px;background:#fff;color:#0D4C8C;font:inherit;font-size:13px;border-width:0}",".wsfb{margin:10px 0 4px;border:1.6px solid #9CC7EE;border-radius:12px;background:#F3FAFF;padding:10px 14px;font-size:14px;line-height:1.7;color:#14304D;break-inside:avoid}.wsfb b.h{color:#0D4C8C}",".wsfb .mk{display:inline-flex;gap:6px;flex-wrap:wrap;margin-inline-end:8px;font-size:inherit}.wsfb .mk button{font:inherit;font-size:13px;padding:5px 13px;border-radius:18px;border:1.6px solid #CFE1F2;background:#fff;color:#14304D;cursor:pointer}.wsfb .mk button.on[data-m='2']{background:#1E7A4C;border-color:#1E7A4C;color:#fff}.wsfb .mk button.on[data-m='1']{background:#B26A00;border-color:#B26A00;color:#fff}.wsfb .mk button.on[data-m='0']{background:#B3261E;border-color:#B3261E;color:#fff}",".wsfb .tag{display:inline-block;padding:2px 12px;border-radius:14px;color:#fff;font-size:13px}.wsfb .m2{background:#1E7A4C}.wsfb .m1{background:#B26A00}.wsfb .m0{background:#B3261E}",".wsfb .sg{display:inline-block;color:#4C6178;font-size:12.5px}.wsfb .sg[hidden]{display:none}.wsfb .sg.lk{background:#FFF3DC;color:#7A4A00;border-radius:10px;padding:1px 10px}.wsfb .ky{margin-top:4px;color:#4C6178}.wsfb .ky summary{cursor:pointer;font-size:13px}.wsfb .was{border-inline-start:4px solid #9CC7EE;padding:2px 12px;margin:6px 0;color:#4C6178}.wsfb .re{background:#fff;border:1.4px solid #CFE1F2;border-radius:10px;padding:5px 12px;margin:6px 0}","body.wlock .wo,body.wlock .wtk,body.wlock .wmt .c>div{cursor:default}body.wlock .wdt{display:none}body.wlock .wf:disabled{opacity:1;color:#0D4C8C;-webkit-text-fill-color:#0D4C8C}","@media screen and (max-width:740px){.wf{font-size:16px!important}.q table{display:block;overflow-x:auto}.o4,.opts{grid-template-columns:1fr!important}.wo{min-height:40px}}"].join("\n")
 D.head.appendChild(css)
 var changed=function(k){if(!locked)onChange(k)}
 var press=function(e,fn){e.tabIndex=0
@@ -32,8 +35,10 @@ else{on.push(i)
 if(on.length>many)on.shift()}}else on=p>=0?[]:[i]
 paint()
 changed(k)})})
-return{get:function(){return on.length?on.slice():null},set:function(v){on=Array.isArray(v)?v.filter(function(i){return i>=0&&i<items.length}):[]
-paint()},say:function(v){return(v||[]).map(function(i){return label(items[i],i)}).join("، ")}}}
+var O=items.map(function(x){return lab1(x)}),val=function(i){return/^svg:/.test(O[i])?i:O[i]},idx=function(v){return typeof v==="number"?v:O.indexOf(v)}
+return{m:{t:"choice",many:many||0,o:O},get:function(){return on.length?on.map(val):null},set:function(v){on=Array.isArray(v)?v.map(idx).filter(function(i){return i>=0&&i<items.length}):[]
+paint()},say:function(v){return(v||[]).map(function(x){var i=idx(x)
+return i<0?String(x):label(items[i],i)}).join("، ")}}}
 var input=function(k,e){e.classList.add("wf")
 e.addEventListener("input",function(){changed(k)})
 return{get:function(){return e.value.trim()?e.value:null},set:function(v){e.value=v==null?"":v
@@ -108,7 +113,7 @@ cl.onclick=function(){L=[]
 paint()
 changed(k)}
 if(W.ResizeObserver)new ResizeObserver(paint).observe(box)
-return{get:function(){return L.length?L:null},set:function(v){L=Array.isArray(v)?v.slice():[]
+return{m:{t:"draw"},get:function(){return L.length?L:null},set:function(v){L=Array.isArray(v)?v.slice():[]
 paint()},say:function(v){return v&&v.length?T("(رسم)","(drawing)"):""}}}
 var match=function(k,m){var C=$(".c",m),A=[].slice.call(C[0].children),B=[].slice.call(C[1].children),P={},sel=null
 m.classList.add("wmt")
@@ -133,10 +138,10 @@ A.forEach(function(x,i){press(x,tap(0,i,x))})
 B.forEach(function(x,i){press(x,tap(1,i,x))})
 if(W.ResizeObserver)new ResizeObserver(paint).observe(m)
 W.addEventListener("load",paint)
-return{get:function(){return Object.keys(P).length?Object.assign({},P):null},set:function(v){P=Object.assign({},v||{})
+return{m:{t:"mt",a:A.map(function(x){return lab1(x)}),b:B.map(function(x){return lab1(x)})},get:function(){return Object.keys(P).length?Object.assign({},P):null},set:function(v){P=Object.assign({},v||{})
 sel=null
 paint()},say:function(v){return Object.keys(v||{}).map(function(a){return(txt(A[a])||T("الصورة ","Picture ")+(+a+1))+" ← "+(txt(B[v[a]])||T("الصورة ","Picture ")+(+v[a]+1))}).join("؛ ")}}}
-var TF=/صح\b|صح |صواب ?[\/|]|خطأ|✓|True|False/i,NUM=/الترتيب|^Order|الرقم/
+var TF=/صح ?[\/|·أ]|صواب ?[\/|·أ]|صحيح ?[\/|] ?خطأ|✓|True|False|^صح$|^صواب$/i,NUM=/الترتيب|^Order|الرقم/
 var table=function(k,t,qt,F){var rows=[].slice.call(t.rows),H=rows[0]&&$("th",rows[0]).length?[].slice.call(rows[0].cells):null,body=H?rows.slice(1):rows
 var name=function(r,i){var a=i?txt(r.cells[0]).slice(0,90):"",h=H&&txt(H[i]).replace(/[:：؟?]+$/,"")
 return a&&h?a+" ("+h+")":a||h||""}
@@ -149,6 +154,7 @@ r.cells[1].appendChild(s)
 var f=input(k,s)
 s.addEventListener("change",function(){changed(k)})
 f.say=function(v){return v?lab[i]+" ← "+(mean[v-1]||""):""}
+f.m={t:"match",l:lab[i],o:mean}
 F.push(f)})
 return}body.forEach(function(r){var C=[].slice.call(r.cells),em=C.filter(function(c){return blank(c)||ring(c)})
 if(!em.length)return
@@ -163,7 +169,7 @@ ticks.forEach(function(c,i){press(c,function(){on=on===i?-1:i
 P()
 changed(k)})})
 var lead=txt(C.filter(function(c){return ticks.indexOf(c)<0&&txt(c)})[0])
-F.push({get:function(){return on<0?null:on},set:function(v){on=v==null?-1:+v
+F.push({m:{t:"tick",l:lead,o:ticks.map(function(c,i){return H?txt(H[c.cellIndex]):String(i+1)})},get:function(){return on<0?null:on},set:function(v){on=v==null?-1:+v
 P()},say:function(v){return v==null?"":lead+": "+(H?txt(H[ticks[v]?ticks[v].cellIndex:0]):v+1)}})
 em=em.filter(function(c){return ticks.indexOf(c)<0})}em.forEach(function(c){var i=c.cellIndex,h=H?txt(H[i]):"",nm=name(r,i),f,x
 if(H&&TF.test(h)||!H&&narrow(c)<=90&&TF.test(qt)){x=pick(["✓","✗"],nm)
@@ -171,16 +177,19 @@ c.style.textAlign="center"
 c.innerHTML=""
 c.appendChild(x)
 f=input(k,x)
+f.m={t:"tf",l:nm}
 x.addEventListener("change",function(){changed(k)})}else if(NUM.test(h)||narrow(c)<=90){x=line("64px",nm)
 c.style.textAlign="center"
 c.innerHTML=""
 c.appendChild(x)
-f=input(k,x)}else{x=area(2,nm)
+f=input(k,x)
+f.m={t:"num",l:nm}}else{x=area(2,nm)
 c.innerHTML=""
 c.appendChild(x)
-f=input(k,x)}f.say=function(v){return v?(nm?nm+": ":"")+v:""}
+f=input(k,x)
+f.m={t:"cell",l:nm}}f.say=function(v){return v?(nm?nm+": ":"")+v:""}
 F.push(f)})})}
-var build=function(k,box,F){var qh=box.querySelector(".qh"),qt=txt(qh||box),many=/(اثنين|اثنتين|إجابتين|two answers|choose two|tick two)/i.test(qt)?2:/(كل ما|جميع ما|all that)/i.test(qt)?9:0
+var build=function(k,box,F){var qh=box.querySelector(".qh"),qt=txt(qh||box),many=/(إجابتين|(أختار|اختر|أحدد|حدد) (اثنين|اثنتين)|two answers|choose two|tick two)/i.test(qt)?2:/(كل ما|جميع ما|all that)/i.test(qt)?9:0
 var seen=[],inside=function(e){return seen.some(function(s){return s.contains(e)})},afterTrace=false
 $(".opts,.o4,.pics,.th,.mt,.box,.tree,.trace,.ln,table,.gap",box).forEach(function(e){if(inside(e))return
 var c=e.classList
@@ -198,8 +207,11 @@ $("span",e).filter(blank).forEach(function(s){s.innerHTML=""
 var x=line("120px")
 s.appendChild(x)
 F.push(input(k,x))})}else if(c.contains("trace")){afterTrace=true}else if(c.contains("gap")){var g=line("130px",T("الفراغ","Gap"))
+var gt=txt(e.parentNode).slice(0,200)
 e.replaceWith(g)
-F.push(input(k,g))}else if(c.contains("ln")){var g2=[e],n=e.nextElementSibling
+var gf=input(k,g)
+gf.m={t:"gap",l:gt}
+F.push(gf)}else if(c.contains("ln")){var g2=[e],n=e.nextElementSibling
 while(n&&n.classList.contains("ln")){g2.push(n)
 n=n.nextElementSibling}seen=seen.concat(g2)
 if(afterTrace){var b=el("div","box")
@@ -215,12 +227,13 @@ var f=input(k,a)
 f.say=function(v){return v?(pl?pl+" ":"")+v:""}
 F.push(f)}})
 var tw=D.createTreeWalker(box,NodeFilter.SHOW_TEXT),L=[],n
-while(n=tw.nextNode())if(/\.{4,}|…{2,}|_{3,}/.test(n.data)&&!(n.parentNode.closest&&n.parentNode.closest("textarea,select,.wf,.wo,.nm")))L.push(n)
+while(n=tw.nextNode())if(/\.{4,}|…{2,}|_{3,}/.test(n.data)&&!(qh&&qh.contains(n)&&F.some(function(f){return f.m&&f.m.t==="choice"}))&&!(n.parentNode.closest&&n.parentNode.closest("textarea,select,.wf,.wo,.nm")))L.push(n)
 L.forEach(function(n){var fr=D.createDocumentFragment(),P=n.data.split(/(\.{4,}|…{2,}|_{3,})/),whole=txt(n.parentNode).slice(0,90)
 P.forEach(function(s,i){if(i%2){var x=line(Math.min(260,Math.max(110,s.length*8))+"px",whole)
 fr.appendChild(x)
 var f=input(k,x)
 f.say=function(v){return v?String(v):""}
+f.m={t:"gap",l:whole}
 F.push(f)}else if(s)fr.appendChild(D.createTextNode(s))})
 n.replaceWith(fr)})
 if(!F.length&&!box.classList.contains("self")){var z=area(2,qt.slice(0,80))
@@ -237,23 +250,76 @@ if(it.length<2)return
 Q[k]={box:s,F:[choice(k,it,0,function(x){return x?txt(x):""})],t:T("أقيّم نفسي","How do I feel?"),page:i,self:1}
 ORDER.push(k)})})
 var MK=[T("تحتاج مراجعة","Needs another look"),T("صحيحة جزئيًّا","Partly right"),T("صحيحة","Correct")],esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var FB={},bars=function(o){$(".wsfb").forEach(function(x){x.remove()})
+var nz=function(x){return String(x==null?"":x).replace(/[\u064b-\u065f\u0670\u0640\u06d6-\u06ed\u200b-\u200f]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ة/g,"ه").replace(/ﷺ|صلى الله عليه وسلم/g," ").toLowerCase().replace(/[^0-9a-zء-ي]+/g," ").replace(/^ (?=.)|(.) $/g,"$1").trim()}
+var near=function(a,b){a=nz(a).replace(/^(ال|the |a )/,"")
+b=nz(b).replace(/^(ال|the |a )/,"")
+if(!a)return false
+if(a===b)return true
+if(b.length<4||Math.abs(a.length-b.length)>1)return false
+for(var i=0;i<Math.min(a.length,b.length)&&a[i]===b[i];)i++
+var x=a.slice(i),y=b.slice(i)
+return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y}
+var check=function(k,e){var q=Q[k],R={n:0,ok:0,blank:0,bad:[],right:[],open:0,seen:0}
+q.F.forEach(function(f,i){var a=e&&e.a?e.a[i]:null,v=f.get(),m=f.m||{},one=function(good,name,right){R.n++
+if(good)R.ok++
+else{if(v==null)R.blank++
+if(name)R.bad.push(name)
+if(right)R.right.push(right)}}
+if(a==null){if(m.t!=="draw"&&v!=null)R.open++
+if(m.t==="draw"&&v!=null)R.seen++
+if(m.t!=="draw")R.need=1
+return}if(m.t==="choice"){var L=m.o||[],t=function(j){return typeof j==="number"?/^svg:/.test(L[j])?"":L[j]:j}
+one(JSON.stringify((v||[]).slice().sort())===JSON.stringify(a.slice().sort()),"",a.map(t).filter(Boolean).join(T("، ",", ")))}else if(m.t==="mt")Object.keys(a).forEach(function(x){var nm=/^svg:/.test(m.a[x])?"":m.a[x],rt=/^svg:/.test(m.b[a[x]])?"":m.b[a[x]]
+one(!!v&&v[x]===a[x],nm,nm&&rt?nm+" ← "+rt:"")})
+else if(m.t==="match")one(String(v)===String(a),m.l,m.l+" ← "+(m.o[a-1]||""))
+else if(m.t==="tick")one(v!=null&&+v===+a,m.l,m.l+": "+(m.o[a]||""))
+else if(m.t==="tf")one(v===a,String(m.l||"").replace(/ \([^)]*\)$/,""),String(m.l||"").replace(/ \([^)]*\)$/,"")+" "+a)
+else if(m.t==="gap")one(near(v,a)||/[،,]| and /.test(a)&&String(a).split(/[،,]| and /).some(function(z){return near(v,z)}),"",String(a))})
+return R}
+var auto=function(k,e,round){if(!e||e.x)return null
+var r=check(k,e)
+if(r.need&&r.open)return null
+if(!r.n)return r.need&&!r.open?{m:0,c:T("لم تُجب عن هذا السؤال. أجب عنه ثم سلّم من جديد.","You have not answered this question yet. Answer it, then send again.")}:null
+if(r.need){if(r.blank===r.n)return{m:0,c:T("لم تُجب عن هذا السؤال. أجب عنه ثم سلّم من جديد.","You have not answered this question yet. Answer it, then send again.")}
+return{m:r.ok?1:0,c:T("أكمل الجزء المكتوب من السؤال.","Complete the written part of this question.")+(r.ok<r.n?" "+T("وراجع بقية الإجابة.","Check the rest of your answer too."):"")}}if(r.ok===r.n)return{m:2,c:""}
+if(r.blank===r.n)return{m:0,c:T("لم تُجب عن هذا السؤال. أجب عنه ثم سلّم من جديد.","You have not answered this question yet. Answer it, then send again.")}
+var bad=r.bad.slice(0,3).map(function(x){return EN?"“"+x+"”":"«"+String(x).replace(/[«»]/g,"")+"»"}).join(T("، ",", ")),c
+if(round>1&&r.right.length)c=T("الصواب: ","Correct answer: ")+r.right.slice(0,4).join(T("؛ ","; "))+"."
+else if(r.n===1)c=T("هذه الإجابة غير صحيحة. ارجع إلى الدرس ثم اختر من جديد.","This is not the right answer. Go back to the lesson, then try again.")
+else c=T("أصبت في "+r.ok+" من "+r.n+". ","You got "+r.ok+" of "+r.n+" right. ")+(bad?T("راجع: ","Check: ")+bad+".":T("ارجع إلى الدرس وراجع الباقي.","Go back to the lesson and check the rest."))
+return{m:r.ok?1:0,c}}
+var SET={},FB={},bars=function(o){$(".wsfb").forEach(function(x){x.remove()})
 FB={}
+SET={}
 ORDER.forEach(function(k){if(Q[k].self)return
 var m=(o.marks||{})[k]||{},was=(o.was||{})[k],re=(o.re||{})[k],now=say(k)
 if(o.mode!=="review"&&m.m==null&&!m.c)return
 var b=el("div","wsfb"),h=""
-if(o.mode==="review"){h=(was!=null&&was!==now?'<div class="was"><b class="h">'+T("إجابته قبل الملاحظة:","Answer before feedback:")+"</b> "+esc(was||"—")+"</div>":"")+(o.prev&&o.prev[k]&&o.prev[k].c?'<div class="was"><b class="h">'+T("ملاحظتي السابقة:","My last comment:")+"</b> "+esc(o.prev[k].c)+"</div>":"")+(re?'<div class="re"><b class="h">'+T("ردّ الطالب:","Student's reply:")+"</b> "+esc(re)+"</div>":"")+'<span class="mk" role="group" aria-label="'+T("تقدير السؤال","Mark")+'">'+[2,1,0].map(function(i){return'<button type="button" data-m="'+i+'">'+MK[i]+"</button>"}).join("")+'</span><textarea class="wf" rows="1" maxlength="1000" dir="auto" placeholder="'+T("ملاحظتي على هذا السؤال","My comment on this question")+'"></textarea>'
+if(o.mode==="review"){h=(was!=null&&was!==now?'<div class="was"><b class="h">'+T("إجابته قبل الملاحظة:","Answer before feedback:")+"</b> "+esc(was||"—")+"</div>":"")+(o.prev&&o.prev[k]&&o.prev[k].c?'<div class="was"><b class="h">'+T("ملاحظتي السابقة:","My last comment:")+"</b> "+esc(o.prev[k].c)+"</div>":"")+(re?'<div class="re"><b class="h">'+T("ردّ الطالب:","Student's reply:")+"</b> "+esc(re)+"</div>":"")+'<span class="mk" role="group" aria-label="'+T("تقدير السؤال","Mark")+'">'+[2,1,0].map(function(i){return'<button type="button" data-m="'+i+'">'+MK[i]+"</button>"}).join("")+'</span><textarea class="wf" rows="1" maxlength="1000" dir="auto" placeholder="'+T("ملاحظتي على هذا السؤال","My comment on this question")+'"></textarea><small class="sg" hidden></small>'+(o.keys&&o.keys[k]&&o.keys[k].m&&!o.keys[k].x?'<details class="ky"><summary>'+T("نموذج الإجابة","Model answer")+'</summary><div dir="auto">'+esc(o.keys[k].m)+"</div></details>":"")
 b.innerHTML=h
 var st={m:m.m==null?null:m.m},ta=b.querySelector("textarea"),pt=function(){$(".mk button",b).forEach(function(x){var y=+x.dataset.m===st.m
 x.classList.toggle("on",y)
 x.setAttribute("aria-pressed",String(y))})}
 ta.value=m.c||""
-$(".mk button",b).forEach(function(x){x.onclick=function(){st.m=st.m===+x.dataset.m?null:+x.dataset.m
+$(".mk button",b).forEach(function(x){x.onclick=function(){st.t=1
+sg.hidden=true
+st.m=st.m===+x.dataset.m?null:+x.dataset.m
 pt()
 o.onMark&&o.onMark()}})
-ta.oninput=function(){o.onMark&&o.onMark()}
+ta.oninput=function(){st.t=1
+sg.hidden=true
+o.onMark&&o.onMark()}
 pt()
+var sg=b.querySelector(".sg")
+SET[k]=function(x){if(st.t||!x)return
+st.m=x.m==null?null:x.m
+ta.value=x.c||""
+pt()
+sg.hidden=false
+sg.textContent=x.look?T("تحتاج قراءتك أنت","Please read this one yourself"):T("مقترحة","Suggested")
+sg.classList.toggle("lk",!!x.look)
+ta.style.height="auto"
+ta.style.height=Math.max(40,ta.scrollHeight+4)+"px"}
 FB[k]=function(){var c=ta.value.trim()
 return st.m==null&&!c?null:{m:st.m,c}}}else{h=(m.m!=null?'<span class="tag m'+m.m+'">'+MK[m.m]+"</span> ":"")+(m.c?'<div><b class="h">'+T("ملاحظة معلمي:","My teacher's comment:")+"</b> "+esc(m.c)+"</div>":"")+(o.mode==="reply"&&(m.c||m.m!==2)?'<textarea class="wf" rows="1" maxlength="1000" dir="auto" placeholder="'+T("ردّي على الملاحظة: ماذا فهمت؟ وماذا سأحسّن؟","My reply: what did I understand, and what will I improve?")+'"></textarea>':re?'<div class="re"><b class="h">'+T("ردّ الطالب:","Student's reply:")+"</b> "+esc(re)+"</div>":"")
 b.innerHTML=h
@@ -264,7 +330,7 @@ FB[k]=function(){return t2.value.trim()||null}}}Q[k].box.appendChild(b)})}
 var say=function(k,vals){var q=Q[k]
 return q.F.map(function(f,i){var v=vals?vals[i]:f.get()
 try{return v==null?"":f.say(v)}catch(e){return""}}).filter(Boolean).join(" · ")}
-var api=W.__ws={en:EN,order:ORDER,q:function(k){return Q[k]},on:function(f){onChange=f},bars,say,get:function(){var o={}
+var api=W.__ws={en:EN,order:ORDER,check,auto,set1:function(k,x){SET[k]&&SET[k](x)},q:function(k){return Q[k]},on:function(f){onChange=f},bars,say,get:function(){var o={}
 ORDER.forEach(function(k){var v=Q[k].F.map(function(f){return f.get()})
 if(v.some(function(x){return x!=null}))o[k]=v})
 return o},set:function(o){ORDER.forEach(function(k){var v=(o||{})[k]||[]
