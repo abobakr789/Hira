@@ -11385,6 +11385,7 @@ html[data-theme="dark"] #gxL { --k0: #C8E6FC; --k1: #C2E2FF; --k2: #9DD3FB; --k3
 .kgr-x{float:inline-end;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:1.300rem;cursor:pointer}
 .kgr-t.all thead button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;width:100%}.kgr-t.all thead b{display:block}.kgr-3{display:inline-flex;gap:3px;min-height:44px;align-items:center;background:none;border:0;cursor:pointer;padding:4px}.kgr-3 .kgr-lamp{width:18px;height:24px}
 .kgr-help{margin-top:18px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.kgr-help h2{margin:0 0 6px;font-size:1.150rem}.kgr-help p{margin:10px 0}.kgr-help p span{display:block}
+.kgr-w{display:inline-block;border-radius:10px;padding:2px 12px 4px;font-weight:700;background:#EDF2F6;color:#33475B}.kgr-w.w3{background:#DDF3E0;color:#17602D}.kgr-w.w2{background:#FFF0CC;color:#6B4700}.kgr-w.w1{background:#FFE0D6;color:#8A2A0B}.kgr-t.trip small{display:block;margin-top:3px}#kgrTrip{margin-top:26px}.kgr-ch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kgr-ch button{width:52px;height:48px;border:1.500px solid #7FA9D3;border-radius:12px;background:#fff;color:#0D4C8C;font:inherit;font-weight:800;font-size:1.300rem;cursor:pointer}.kgr-ch [aria-pressed=true]{background:#1266BB;color:#fff}
 html[data-theme=dark] .kgr-lamp{stroke:#D8E4F2}html[data-theme=dark] .kgr-lamp .g{fill:none}html[data-theme=dark] .kgr-lv [aria-pressed=true]{background:#17406B}
 @media(max-width:760px){.kgr-t thead{display:none}.kgr-t,.kgr-t tbody,.kgr-t tr,.kgr-t td,.kgr-t tbody th{display:block;width:auto!important}.kgr-t{border:0;background:none}.kgr-t tr{background:var(--paper,#fff);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:6px 4px}.kgr-t th,.kgr-t td{border:0;text-align:start;padding:6px 12px}.kgr-t td{display:flex;align-items:center;justify-content:space-between;gap:10px}.kgr-t td::before{content:attr(data-l);flex:1;font-size:.95rem;line-height:1.500}.kgr-lv{gap:2px}.kgr-lv button{width:46px;height:46px}.kgr-n{font-size:1.100rem}.kgr-t tr:last-child>*{border-bottom:0}}
 @media print{@page kgr{size:A4 landscape;margin:10mm}.kgr-page{page:kgr}html:root body:has(.kgr-page){color-scheme:light;background:#fff!important;color:#142033;--ink:#142033;--paper:#fff;--muted:#4F5B69;--line:#C9D3DE}body:has(.kgr-page)>main{display:block!important}.kgr-page .page-head{background:none!important}.kgr-page .page-head::after,.kgr-page .page-head svg,.kgr-page .page-head img{display:none!important}body:has(.kgr-page) :is(.kgr-bar,.kgr-tabs,.kgr-add,.kgr-local,.kgr-fill,.kgr-x,.crumbs,.pg-back,.site-header,.site-footer){display:none!important}.kgr-page .section,.kgr-page .page-head{padding:0!important}.kgr-lv{gap:0}.kgr-lv button{width:auto;height:auto;border:0;background:none!important}.kgr-lv button[aria-pressed=false]{display:none}.kgr-t{-webkit-print-color-adjust:exact;print-color-adjust:exact}.kgr-t thead th{position:static}.kgr-t tr{break-inside:avoid}.kgr-t th,.kgr-t td{padding:4px 8px}}
@@ -15968,7 +15969,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=14"
+t.src="art/kgp/kgplay.js?v=17"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
@@ -17259,9 +17260,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=ab0e339fcb85";
+    var s=document.createElement("script");s.src="app-more.js?v=b0e9c50c51da";
     s.onload=function(){
-      if(window.__moreBuild==="ab0e339fcb85")return ok();
+      if(window.__moreBuild==="b0e9c50c51da")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21460,6 +21461,9 @@ window.addEventListener("hashchange",()=>{kgRun++
 try{if(kgAu)kgAu.pause()}catch(e){}})
 window.HiraKGStore=async(pid,stickers,done)=>{if(!(state.session&&isStudent()&&!state.viewAs&&state.session.user.id===pid))return null
 const{data,error}=await sb.rpc("kg_board_sync",{p_stickers:stickers,p_done:done})
+return error?null:data}
+window.HiraKGLetterStore=async(pid,p)=>{if(!(state.session&&isStudent()&&!state.viewAs&&state.session.user.id===pid))return null
+const{data,error}=await sb.rpc("kg_letters_sync",{p})
 return error?null:data}
 const kcOn=()=>{const g=myGradeNow()
 return!!state.session&&isStudent()&&g!=null&&Number(g)<=0}

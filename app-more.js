@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="ab0e339fcb85"
+window.__moreBuild="b0e9c50c51da"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -9708,9 +9708,36 @@ const R=l=>REC[key(l.code)],num=l=>LS.indexOf(l)+1
 const lessonView=l=>{const sc=R(l).sc,r=R(l)
 const help=sc.map((c,i)=>[c,kids.filter(k=>get(l.id,k.id)[i]===1),kids.filter(k=>get(l.id,k.id)[i]===2)]).filter(x=>x[1].length||x[2].length)
 return`${r.pre||r.watch?`<div class="kgr-tip">${r.pre?`<p><b>${T("اسأل قبل الدرس، ثم أعد السؤال بعده:","Ask before the lesson, then again after it:")}</b> ${esc(r.pre)}</p>`:""}${r.watch?`<p><b>${T("ماذا تلاحظ:","What to watch for:")}</b> ${esc(r.watch)}</p>`:""}</div>`:""}\n      <table class="kgr-t"><thead><tr><th scope="col">${T("الطفل","Child")}</th>${sc.map((c,i)=>`<th scope="col"><span>${esc(c)}</span><button type="button" class="kgr-fill" data-fill="${i}">${T("الباقون: وحدهم","The rest: on their own")}</button></th>`).join("")}</tr></thead>\n      <tbody>${kids.map((k,x)=>`<tr><th scope="row"><span class="kgr-n">${esc(k.n)}</span>${local?`<button type="button" class="kgr-x" data-del="${x}" aria-label="${T("حذف","Remove")} ${esc(k.n)}">×</button>`:""}</th>${sc.map((c,i)=>{const v=get(l.id,k.id)[i]
-return`<td data-l="${esc(c)}"><div class="kgr-lv" role="group" aria-label="${esc(k.n+": "+c)}">${[1,2,3].map(n=>`<button type="button" data-k="${x}" data-i="${i}" data-v="${n}" aria-pressed="${v===n}" title="${LV[n-1]}" aria-label="${LV[n-1]}">${lamp(n)}</button>`).join("")}</div></td>`}).join("")}</tr>`).join("")}</tbody></table>\n      <div class="kgr-help" ${help.length?"":"hidden"}><h2>${T("من أعمل معهم في الركن القادم؟","Who do I work with next?")}</h2>${help.map(([c,a,b])=>`<p><b>${esc(c)}</b>${a.length?`<span>${LV[0]}: ${a.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}${b.length?`<span>${LV[1]}: ${b.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}</p>`).join("")}</div>`}
+return`<td data-l="${esc(c)}"><div class="kgr-lv" role="group" aria-label="${esc(k.n+": "+c)}">${[1,2,3].map(n=>`<button type="button" data-k="${x}" data-i="${i}" data-v="${n}" aria-pressed="${v===n}" title="${LV[n-1]}" aria-label="${LV[n-1]}">${lamp(n)}</button>`).join("")}</div></td>`}).join("")}</tr>`).join("")}</tbody></table>\n      <div class="kgr-help" ${help.length?"":"hidden"}><h2>${T("من أعمل معهم في الركن القادم؟","Who do I work with next?")}</h2>${help.map(([c,a,b])=>`<p><b>${esc(c)}</b>${a.length?`<span>${LV[0]}: ${a.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}${b.length?`<span>${LV[1]}: ${b.map(k=>esc(k.n)).join(T("، ",", "))}</span>`:""}</p>`).join("")}</div><div id="kgrTrip"></div>`}
 const unitView=()=>`<table class="kgr-t all"><thead><tr><th scope="col">${T("الطفل","Child")}</th>${LS.map(l=>`<th scope="col"><button type="button" data-go="${esc(l.code)}"><b>${num(l)}</b>${nm(l)}</button></th>`).join("")}</tr></thead><tbody>${kids.map(k=>`<tr><th scope="row"><span class="kgr-n">${esc(k.n)}</span></th>${LS.map(l=>{const v=get(l.id,k.id)
 return`<td data-l="${num(l)}. ${nm(l)}"><button type="button" class="kgr-3" data-go="${esc(l.code)}" aria-label="${v.map(x=>x?LV[x-1]:T("لم يُسجَّل","Not marked")).join(T("، ",", "))}">${v.map(lamp).join("")}</button></td>`}).join("")}</tr>`).join("")}</tbody></table>`
+const TRIP={},SKN={find:T("يميّزه وسط الحروف","Spots it among letters"),hear:T("يفرّقه بالسمع","Tells it apart by ear"),first:T("الحرف الأول","First letter of a word"),word:T("مكانه في الكلمة","Finds it in a word"),shape:T("أشكاله المتصلة","Its joined shapes"),write:T("يكتبه","Writes it")}
+const tripJs=()=>window.HiraKG?Promise.resolve():new Promise((ok,no)=>{let s=document.getElementById("kgpJs")
+if(!s){s=document.createElement("script")
+s.id="kgpJs"
+s.src="art/kgp/kgplay.js?v=17"
+document.head.appendChild(s)}s.addEventListener("load",ok)
+s.addEventListener("error",()=>{s.remove()
+no()})})
+const trip=async(l,letter)=>{const box=document.getElementById("kgrTrip")
+if(!box||local||!kids.length||!/^AR-KG[12]-N-/.test(l.code))return
+const at=cid
+try{await tripJs()
+const Z=HiraKG.letters(l.code)
+if(!Z)return
+const ch=letter||TRIP[l.id]&&TRIP[l.id].ch||Z[0],k=cid+ch
+if(!TRIP[k]){await HiraKG.needLetter()
+const ids=await(await fetch("art/kgp/letters.json?v=1")).json(),[D,r]=await Promise.all([fetch(`art/kgp/letter-${ids[ch]}.json?v=1`).then(x=>x.json()),sb.from("kg_letters").select("student_id, lv, stations, card, updated_at").eq("letter",ch).in("student_id",kids.map(x=>x.id))])
+if(r.error)return
+TRIP[k]={D,rows:Object.fromEntries((r.data||[]).map(x=>[x.student_id,x]))}}TRIP[l.id]={ch}
+if(at!==cid||cur!==l.code||!box.isConnected)return
+const{D,rows}=TRIP[k],G=HiraKGLetter.LV,big=Object.values(rows).some(x=>x.lv==="b"),ks=Object.keys(SKN).filter(s=>big||s==="find"||s==="write")
+const W=[T("لم يُقَس بعد","Not measured yet"),T("يحتاج دعمًا","Needs support"),T("يتدرّب","Practising"),T("أتقن","Mastered")]
+const cell=(x,s)=>{if(!x)return`<span class="kgr-w w0">${T("لم يلعب بعد","Has not played")}</span>`
+const r=HiraKGLetter.skills(D,HiraKGLetter.toLog(x.stations),G[x.lv].g).find(z=>z.s===s)
+if(!r)return"—"
+return`<span class="kgr-w w${r.st}">${W[r.st]}</span>${r.why&&!en?`<small>${esc(r.why)}</small>`:""}`}
+box.innerHTML=`<h2>${T("رحلة الحرف","Letter journey")} «${ch}»</h2>${Z.length>1?`<p class="kgr-ch" role="group" aria-label="${T("الحرف","Letter")}">${Z.map(z=>`<button type="button" data-trip="${z}" aria-pressed="${z===ch}">${z}</button>`).join("")}</p>`:""}<table class="kgr-t trip"><thead><tr><th scope="col">${T("الطفل","Child")}</th>${ks.map(s=>`<th scope="col">${SKN[s]}</th>`).join("")}</tr></thead><tbody>${kids.map(c=>`<tr><th scope="row"><span class="kgr-n">${esc(c.n)}</span></th>${ks.map(s=>`<td data-l="${SKN[s]}">${cell(rows[c.id],s)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="muted kgr-note">${T("من لعب الطفل وحده: أول محاولة في كل سؤال، بلا تلميح. «أتقن» من 80%، و«يتدرّب» من 60%. وقد يساعده أحد في البيت، فالملاحظة في الصف أولًا.","From the child's own play: the first try at each question, without hints. Mastered is 80% or more, practising 60% or more. Someone may have helped at home, so trust your own observation first.")}</p>`}catch(e){}}
 const url=()=>"#/kg-record?unit="+u.id+"&lesson="+cur+(cid?"&class="+cid:"")
 const paint=()=>{const box=document.getElementById("kgr")
 if(!box)return
@@ -9719,7 +9746,8 @@ document.querySelectorAll(".kgr-tabs [data-go]").forEach(b=>{const on=b.dataset.
 b.setAttribute("aria-pressed",on)
 if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})})
 document.getElementById("kgrT").innerHTML=l?`${num(l)}. ${nm(l)}`:T("الوحدة كلها","Whole unit")
-box.innerHTML=kids.length?l?lessonView(l):unitView():`<div class="empty"><strong>${local?T("اكتب أسماء الأطفال لتبدأ.","Add the children's names to start."):T("لا أطفال في هذا الفصل بعد.","No children in this class yet.")}</strong>${local?"":`<a href="#/teacher?class=${esc(cid)}">${T("أضفهم من صفحة الفصل","Add them from the class page")}</a>`}</div>`}
+box.innerHTML=kids.length?l?lessonView(l):unitView():`<div class="empty"><strong>${local?T("اكتب أسماء الأطفال لتبدأ.","Add the children's names to start."):T("لا أطفال في هذا الفصل بعد.","No children in this class yet.")}</strong>${local?"":`<a href="#/teacher?class=${esc(cid)}">${T("أضفهم من صفحة الفصل","Add them from the class page")}</a>`}</div>`
+if(l)trip(l)}
 const go=code=>{cur=code
 undo=null
 try{history.replaceState(null,"",url())}catch(e){}paint()}
@@ -9733,6 +9761,7 @@ page.onclick=e=>{const b=e.target.closest("button")
 if(!b)return
 const l=LS.find(x=>x.code===cur)
 if(b.dataset.go)return go(b.dataset.go)
+if(b.dataset.trip)return void trip(l,b.dataset.trip)
 if(b.dataset.v){const k=kids[+b.dataset.k],i=+b.dataset.i,v=+b.dataset.v,m=get(l.id,k.id)
 m[i]=m[i]===v?null:v
 undo=null
@@ -13912,7 +13941,7 @@ if(window.HiraKG)return menu()
 let js=document.getElementById("kgpJs")
 if(!js){js=document.createElement("script")
 js.id="kgpJs"
-js.src="art/kgp/kgplay.js?v=14"
+js.src="art/kgp/kgplay.js?v=17"
 js.onerror=()=>{js.remove()
 none()}
 document.head.appendChild(js)}js.addEventListener("load",menu)
