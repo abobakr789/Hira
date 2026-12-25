@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="accf1d705c36"
+window.__moreBuild="9ba7738f0bd4"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -26605,40 +26605,24 @@ toast((t.sent?CT(`أُرسل الاختبار (${t.sent})`,`Test sent (${t.sent}
 setNav("")
 if(!state.session){location.hash="#/login"
 return}loading()
-const me=state.session.user.id
-const[{data:items},{data:mine}]=await Promise.all([sb.from("arabic_placement_items").select("id, level, passage, stem, options, sort_order").eq("skill","r").order("level").order("sort_order"),sb.from("arabic_levels").select("start_year, lvl_r").eq("student_id",me).maybeSingle(),arStandards()])
-const byL={};(items||[]).forEach(it=>{(byL[it.level]=byL[it.level]||[]).push(it)})
-if(!items||!items.length){h(`<div class="wrap loading">${LANG==="en"?"This test is not available right now.":"الاختبار غير متاح حاليًا."}</div>`)
-return}const intro=`<section class="page-head"><div class="wrap"><h1>اختبار تحديد مستوى القراءة</h1>\n      <p class="muted">اقرأ كل نص وأجب عن السؤال. لا تقلق، نريد فقط أن نعرف مستواك لنعطيك ما يناسبك.</p></div></section>`
-const exp=arExp(state.profile&&state.profile.year_group,mine&&mine.start_year)
-let lvl=Math.min(9,Math.max(1,exp||3)),best=0,n=0
-const res={},used={},passed=new Set,failed=new Set
-const finish=async level=>{level=Math.max(1,level)
-const staff=isStaff(),{error}=staff?{}:await sb.rpc("arabic_test_save",{p_skill:"r",p_level:level})
-const x=arStd("r",level),nx=arStd("r",level+1)
-h(intro+`<section class="section"><div class="wrap"><div class="arp-card arp-done">\n        <span class="arp-badge">${level}</span><h2>${staff?"نتيجة التجربة":"مستواك في القراءة"}: ${level} من 9</h2>\n        ${x?`<p>${esc(x.statement_ar)}</p>`:""}\n        ${nx?`<p class="arp-next"><b>هدفك التالي:</b> ${esc(nx.statement_ar)}</p>`:""}\n        ${error?`<p class="form-error">لم يُحفظ الناتج: ${esc(error.message)}</p>`:`<p class="muted">${staff?"هذه تجربة للمعلم، ولا تُحفظ نتيجتها.":"حُفظ مستواك، ويستطيع معلمك مراجعته."}</p>`}\n        <a class="btn btn-dawn" href="${staff?"#/ar-levels":"#/my"}">${staff?"العودة إلى المستويات":"العودة إلى صفحتي"}</a></div></div></section>`)}
-const ask=()=>{const pool=byL[lvl]||[],k=used[lvl]||0,it=pool[k]
-if(!it){return passed.has(lvl)?finish(lvl):finish(lvl-1)}used[lvl]=k+1
-n++
-h(intro+`<section class="section"><div class="wrap"><div class="arp-card">\n        <p class="arp-n">السؤال ${n}</p>\n        ${it.passage?`<div class="arp-text">${esc(it.passage).replace(/\n/g,"<br>")}</div>`:""}\n        <h2 class="arp-q">${esc(it.stem)}</h2>\n        <div class="arp-opts">${(it.options||[]).map((o,i)=>`<button class="arp-opt" type="button" data-i="${i}">${esc(o)}</button>`).join("")}</div>\n      </div></div></section>`)
+const staff=isStaff(),two=(ar,en)=>LANG==="en"?en:ar+(staff?"":`<br><span dir="ltr" lang="en">${en}</span>`)
+const[{data:mine}]=await Promise.all([sb.from("arabic_levels").select("lvl_r").eq("student_id",state.session.user.id).maybeSingle(),arStandards()])
+const intro=`<section class="page-head"><div class="wrap"><h1>${CT("اختبار تحديد مستوى القراءة","Reading level test")}</h1></div></section>`
+const card=x=>h(intro+`<section class="section"><div class="wrap"><div class="arp-card">${x}</div></div></section>`)
+const ERR={wait:two("أدّيت الاختبار اليوم. يمكنك إعادته غدًا، أو عندما يرسله معلمك من جديد.","You have already taken this test today. You can take it again tomorrow, or when your teacher sends it again."),expired:two("انتهى وقت هذه المحاولة. ابدأ من جديد.","This attempt has expired. Please start again."),students_only:two("هذا الاختبار للطلاب.","This test is for students.")}
+const back=`<a class="btn btn-dawn" href="${staff?"#/ar-levels":"#/my"}">${staff?CT("العودة إلى المستويات","Back to levels"):CT("العودة إلى صفحتي","Back to my page")}</a>`
+const fail=e=>card(`<p>${ERR[e.message]||two("تعذّر الاتصال. إجاباتك محفوظة، فحاول مرة أخرى.","Connection problem. Your answers are saved, so please try again.")}</p><p>${ERR[e.message]?"":`<button class="btn btn-dawn" type="button" id="arpGo">${CT("حاول مرة أخرى","Try again")}</button> `}${back}</p>`)||document.getElementById("arpGo")&&(document.getElementById("arpGo").onclick=start)
+const done=level=>{const x=arStd("r",level),nx=arStd("r",level+1)
+card(`<div class="arp-done"><span class="arp-badge">${level}</span><h2>${staff?CT("نتيجة التجربة","Trial result"):CT("مستواك في القراءة","Your reading level")}: ${CT(`${level} من 9`,`${level} of 9`)}</h2>\n        ${x?`<p lang="ar" dir="rtl">${esc(x.statement_ar)}</p>`:""}${nx?`<p class="arp-next"><b>${CT("الهدف التالي","Next goal")}:</b> <span lang="ar" dir="rtl">${esc(nx.statement_ar)}</span></p>`:""}\n        <p class="muted">${staff?CT("هذه تجربة للمعلم، ولا تُحفظ نتيجتها.","This is a teacher trial. The result is not saved."):two("حُفظ مستواك، ويستطيع معلمك مراجعته.","Your level is saved. Your teacher can review it.")}</p>${back}</div>`)}
+const show=v=>{if(!v)return fail({})
+if(v.done)return done(v.level)
+card(`<p class="arp-n">${CT(`السؤال ${v.n}`,`Question ${v.n}`)}</p>\n        ${v.passage?`<div class="arp-text" lang="ar" dir="rtl">${esc(v.passage).replace(/\n/g,"<br>")}</div>`:""}\n        <h2 class="arp-q" dir="auto">${esc(v.stem)}</h2>\n        <div class="arp-opts">${(v.options||[]).map((o,i)=>`<button class="arp-opt" type="button" dir="auto" data-i="${i}">${esc(o)}</button>`).join("")}</div>`)
 main.querySelectorAll(".arp-opt").forEach(b=>b.onclick=async()=>{main.querySelectorAll(".arp-opt").forEach(x=>x.disabled=true)
 b.classList.add("picked")
-const{data:ok}=await sb.rpc("arabic_place_check",{p_item:it.id,p_choice:+b.dataset.i})
-const r=res[lvl]=res[lvl]||{c:0,n:0}
-r.n++
-if(ok)r.c++
-let verdict=null
-if(r.n===2&&r.c===2)verdict=true
-else if(r.n===2&&r.c===0)verdict=false
-else if(r.n===3)verdict=r.c>=2
-if(verdict===null)return ask()
-if(verdict){passed.add(lvl)
-best=Math.max(best,lvl)
-if(lvl===9||failed.has(lvl+1))return finish(best)
-lvl++
-return ask()}failed.add(lvl)
-if(lvl===1||passed.has(lvl-1))return finish(Math.max(1,lvl-1))
-lvl--
-return ask()})}
-h(intro+`<section class="section"><div class="wrap"><div class="arp-card">\n      <p>${mine&&mine.lvl_r?`مستواك الحالي في القراءة: <b>${mine.lvl_r}</b>. يمكنك إعادة الاختبار.`:"يستغرق الاختبار نحو عشر دقائق، ويتغير عدد أسئلته بحسب إجاباتك."}</p>\n      <button class="btn btn-dawn" id="arpGo" type="button">ابدأ الاختبار</button></div></div></section>`)
-document.getElementById("arpGo").onclick=ask}
+const{data,error}=await sb.rpc("arabic_place_answer",{p_session:v.session,p_item:v.id,p_choice:+b.dataset.i})
+error?fail(error):show(data)})
+window.scrollTo(0,0)}
+async function start(){loading()
+const{data,error}=await sb.rpc("arabic_place_start",{p_skill:"r"})
+error?fail(error):show(data)}card(`<p>${mine&&mine.lvl_r?CT(`مستواك الحالي في القراءة: <b>${mine.lvl_r}</b>`,`Your current reading level: <b>${mine.lvl_r}</b>`)+"</p><p>":""}${two("اقرأ كل نص وأجب عن السؤال. نريد أن نعرف مستواك لنعطيك ما يناسبك. يستغرق الاختبار نحو عشر دقائق، ويتغير عدد أسئلته بحسب إجاباتك.","Read each text and answer the question. We want to find your level so we can give you work that fits you. The test takes about ten minutes, and the number of questions depends on your answers.")}</p>\n      <button class="btn btn-dawn" id="arpGo" type="button">${CT("ابدأ الاختبار","Start the test")}${LANG==="en"||staff?"":" · Start"}</button>`)
+document.getElementById("arpGo").onclick=start}

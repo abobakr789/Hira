@@ -2077,7 +2077,8 @@ h1 { line-height: 1.35; } h2 { line-height: 1.4; }
 .arp-text { font-size: 1.2rem; line-height: 2.1; background: var(--stone); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
 .arp-q { font-size: 1.25rem; margin: 0 0 14px; }
 .arp-opts { display: grid; gap: 10px; }
-.arp-opt { font: inherit; font-size: 1.1rem; text-align: start; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.arp-card .btn { white-space: normal; }
+.arp-opt { min-height: 48px; font: inherit; font-size: 1.1rem; text-align: start; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .arp-opt:hover:not(:disabled) { border-color: var(--hira); }
 .arp-opt.picked { border-color: var(--hira); background: var(--hira-soft, #e6f4f4); }
 .arp-done { text-align: center; }
@@ -16790,9 +16791,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=accf1d705c36";
+    var s=document.createElement("script");s.src="app-more.js?v=9ba7738f0bd4";
     s.onload=function(){
-      if(window.__moreBuild==="accf1d705c36")return ok();
+      if(window.__moreBuild==="9ba7738f0bd4")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
