@@ -11167,6 +11167,14 @@ html[dir="ltr"] .unit-race{grid-template-columns:264px minmax(0,1fr) auto;paddin
 @media(max-width:700px){.pr-aud a{padding:8px 12px}.sb2-tt,.sb2-s li{flex-wrap:wrap}}
 @media screen and (max-width:700px){.ev-doc :is(.ev-meta,.ev-t){display:block;overflow-x:auto}}
 
+@media(max-width:700px){.hs-facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:385px){.hf{--u:.7}}@media(max-width:345px){.hf{--u:.6}}
+
+.jd-map{container-type:inline-size}
+.jd .jd-st{box-sizing:border-box;width:24.2%;height:7.6cqw;padding:0 1.1cqw;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.jd .jd-st b,.jd[dir="ltr"] .jd-st b{font-size:2.02cqw;line-height:1.5;white-space:nowrap}.jd .jd-st small{font-size:1.72cqw;line-height:1.45;white-space:nowrap}
+@media(max-width:600px){.jd .jd-st{height:36px;padding:0 4px}.jd .jd-st b,html[dir="ltr"] .jd[dir="ltr"] .jd-st b{font-size:10.5px;line-height:1.4;white-space:normal;text-wrap:balance}}
+
 
 .kgr-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}.kgr-bar label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}.kgr-bar select{min-height:44px;max-width:min(320px,86vw)}#kgrSt{flex:1;min-width:120px;align-self:center;color:var(--muted)}#kgrSt.err{color:#A3271B;font-weight:700}
 .kgr-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}.kgr-tabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1.500px solid var(--line);border-radius:12px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.kgr-tabs span{font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kgr-tabs [aria-pressed=true]{background:#1266BB;border-color:#1266BB;color:#fff}
@@ -25201,9 +25209,9 @@ if(!folio||!img||!fig.isConnected)return
 loadImgs().then(imgs=>{if(fig.isConnected)start(folio,fig,img,imgs)}).catch(()=>{delete fig.dataset.lv})}
 if(document.readyState==="complete"){if("requestIdleCallback"in window)requestIdleCallback(go,{timeout:2500})
 else setTimeout(go,800)}else addEventListener("load",()=>setTimeout(go,400),{once:true})}return{mount}})()
-const JOURNEY_DEMO=(()=>{const W=740,H=490,dur=15,BASE="art/home/journey/",JT=(ar,en)=>LANG==="en"?en:ar
+const JOURNEY_DEMO=(()=>{const W=740,H=490,LEG=3.2,WALK=2.25,dur=.9+6*LEG,STRIDE=58,TALL=76,BASE="art/home/journey/",JT=(ar,en)=>LANG==="en"?en:ar
 const stages=[{x:370,y:76,name:JT("أتهيّأ","Get ready"),sub:JT("أتعلّم من هذا الدرس","What I will learn"),lx:172,ly:54},{x:525,y:123,name:JT("أبادر لأتعلّم","Take the lead"),sub:JT("أحلّل وأحدّد","Analyse and identify"),lx:562,ly:105},{x:217,y:185,name:JT("أتلو وأحفظ","Recite, memorise"),sub:JT("سورة الانفطار","Surat Al-Infitar"),lx:20,ly:166},{x:525,y:247,name:JT("من علامات يوم القيامة","Signs of the Last Day"),sub:JT("الآيات 1–5","Verses 1–5"),lx:562,ly:227},{x:217,y:310,name:JT("أفكّر وأستنتج","Think and infer"),sub:JT("أحاسب نفسي","I check myself"),lx:20,ly:291},{x:525,y:373,name:JT("فضل الله تعالى على الإنسان","Allah’s favour on us"),sub:JT("الآيات 6–12","Verses 6–12"),lx:562,ly:353},{x:217,y:435,name:JT("أتحقّق","Check yourself"),sub:JT("القنديل الأخير","The last lantern"),lx:20,ly:417}]
-const html=()=>`<div class="jd no-tr" id="jDemo" lang="${JT("ar","en")}" dir="${JT("rtl","ltr")}"><div class="jd-bar"><div class="jd-ttl"><b>${JT("سورة الانفطار","Surat Al-Infitar")}</b><small>${JT("التربية الإسلامية · الصف الخامس","Islamic Education · Grade 5")}</small></div><span class="jd-cnt"><span dir="ltr">0 / 7</span> ${JT("محطات","stations")}</span></div>\n      <div class="jd-map"><canvas width="1480" height="980" role="button" tabindex="0" aria-label="${JT("سالم يمشي في رحلة القنديل ويضيء محطاتها. اضغط للإيقاف أو المتابعة","Salem walks the Lantern Journey and lights its stations. Press to pause or play")}"></canvas></div></div>`
+const html=()=>`<div class="jd no-tr" id="jDemo" lang="${JT("ar","en")}" dir="${JT("rtl","ltr")}"><div class="jd-bar"><div class="jd-ttl"><b>${JT("سورة الانفطار","Surat Al-Infitar")}</b><small>${JT("التربية الإسلامية · الصف الخامس","Islamic Education · Grade 5")}</small></div><span class="jd-cnt">${JT("القناديل المضاءة:","Lanterns lit:")} <span>0 ${JT("من","of")} 7</span></span></div>\n      <div class="jd-map"><canvas width="1480" height="980" role="button" tabindex="0" aria-label="${JT("سالم يمشي في رحلة القنديل ويضيء محطاتها. اضغط للإيقاف أو المتابعة","Salem walks the Lantern Journey and lights its stations. Press to pause or play")}"></canvas></div></div>`
 function start(box,images,paintedAssets){const canvas=box.querySelector("canvas"),g=canvas.getContext("2d"),map=box.querySelector(".jd-map"),cnt=box.querySelector(".jd-cnt span")
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,step=matchMedia("(max-width:600px)").matches?36:29,ready=true,HOLD=3.5
 let playing=!reduced,time=reduced?dur:0,held=0,last=performance.now(),lastPaint=0,activeKey="",visible=true,io=null
@@ -25216,11 +25224,14 @@ for(let k=1;k<=80;k++){let u=k/80,p=point(i,u)
 d+=Math.hypot(p.x-prev.x,p.y-prev.y)
 lookup.push({u,d})
 prev=p}pathLengths.push({d,lookup})
-cumulative.push(cumulative[i]+d)}function pathParameter(i,progress){const o=pathLengths[i],d=o.d*clamp(progress)
+cumulative.push(cumulative[i]+d)}const pace=x=>{const a=.14,v=1/(1-a)
+x=clamp(x)
+return x<a?v*x*x/(2*a):x>1-a?1-v*(1-x)*(1-x)/(2*a):v*(x-a/2)}
+function pathParameter(i,progress){const o=pathLengths[i],d=o.d*clamp(progress)
 let q=o.lookup.findIndex(v=>v.d>=d)
 if(q<=0)return 0
 const a=o.lookup[q-1],b=o.lookup[q]
-return a.u+(b.u-a.u)*(d-a.d)/(b.d-a.d)}const arrival=i=>i===0?.9:.9+(i-1)*2.12+1.696
+return a.u+(b.u-a.u)*(d-a.d)/(b.d-a.d)}const arrival=i=>i===0?.9:.9+(i-1)*LEG+WALK
 function gradient(x0,y0,x1,y1,stops){const gr=g.createLinearGradient(x0,y0,x1,y1)
 stops.forEach(([a,c])=>gr.addColorStop(a,c))
 return gr}const background=()=>{}
@@ -25233,7 +25244,7 @@ g.lineTo(p.x,p.y)}}function route(progress,t){g.lineCap="round"
 g.lineJoin="round"
 for(let i=0;i<6;i++){pathSegment(i)
 g.strokeStyle="#BCD8F1"
-g.lineWidth=11
+g.lineWidth=14
 g.stroke()
 g.strokeStyle="#F6FBFF"
 g.lineWidth=2.4
@@ -25243,10 +25254,10 @@ g.setLineDash([])}for(let i=0;i<6;i++){const p=clamp(progress-i)
 if(p<=0)continue
 pathSegment(i,p)
 g.strokeStyle="#8CC3F3"
-g.lineWidth=12
+g.lineWidth=15
 g.stroke()
 g.strokeStyle="#1266BB"
-g.lineWidth=8
+g.lineWidth=11
 g.stroke()
 g.strokeStyle="#EAF5FF"
 g.setLineDash([1.2,9])
@@ -25267,7 +25278,13 @@ g.fillStyle="rgba(33,65,71,.10)"
 g.beginPath()
 g.ellipse(0,2,16,3.2,0,0,Math.PI*2)
 g.fill()
-const h=48
+if(done){const on=ease(age/.5),flash=age>=0&&age<1.1?Math.sin(Math.PI*age/1.1):0,R=30+flash*20,gl=g.createRadialGradient(0,-20,2,0,-20,R)
+gl.addColorStop(0,`rgba(255,214,110,${(.62+flash*.3)*on})`)
+gl.addColorStop(1,"rgba(255,214,110,0)")
+g.fillStyle=gl
+g.beginPath()
+g.arc(0,-20,R,0,Math.PI*2)
+g.fill()}const h=48
 function paint(index,alpha=1){const im=paintedAssets[index]
 if(!ready)return
 const w=h*im.width/im.height
@@ -25295,32 +25312,33 @@ g.stroke()}else{g.font="bold 11px ThmanyahSans, Arial, sans-serif"
 g.fillStyle="#fff"
 g.textAlign="center"
 g.textBaseline="middle"
-g.fillText(String(i+1),19,-38)}g.restore()}function timeline(t){if(t<.9)return{progress:0,reached:-1,target:0,x:stages[0].x+48,y:stages[0].y,dir:1,move:false,u:0,distance:0,turn:1,celebrate:false}
-const p=(t-.9)/2.12,i=Math.min(5,Math.floor(p)),fraction=clamp((p-i)/.8)
-const travelled=ease(fraction),u=pathParameter(i,travelled),s=point(i,u),done=fraction>=1
+g.fillText(String(i+1),19,-38)}g.restore()}function timeline(t){if(t<.9)return{progress:0,reached:-1,target:0,x:stages[0].x+52,y:stages[0].y,dir:1,move:false,u:0,distance:0,pose:0,celebrate:false,lift:0,end:0}
+const p=(t-.9)/LEG,i=Math.min(5,Math.floor(p)),fraction=clamp((p-i)*LEG/WALK)
+const travelled=pace(fraction),u=pathParameter(i,travelled),s=point(i,u),done=fraction>=1
 const dir=Math.sign(stages[i+1].x-stages[i].x)
-const startOffset=i===0?48:dir*31
-const finishOffset=i===5?52:-dir*31
+const startOffset=i===0?52:dir*36
+const finishOffset=i===5?56:-dir*36
 const x=s.x+startOffset*(1-ease(u/(i===0?.7:.19)))+finishOffset*ease((u-.83)/.17)
-const reached=done?i+1:i,hold=clamp((p-i-.8)/.2),onEnd=done&&i===5
-let facing=dir,turn=1
-if(done&&!onEnd){facing=hold>.55?-dir:dir
-turn=1-.37*Math.exp(-((hold-.55)**2)/.027)}return{progress:i+u,reached,target:Math.min(6,done?i+2:i+1),x,y:s.y,dir:facing,move:!done,u,distance:cumulative[i]+pathLengths[i].d*travelled,turn,celebrate:onEnd&&t>=13.52}}function drawSalem(st,t){if(!ready)return
-const walking=st.move,frame=walking?Math.floor(st.distance/11.1)%8:1
-const sprite=st.celebrate?paintedAssets[3]:images[frame]
-const h=66,w=h*sprite.width/sprite.height
-const bounce=st.celebrate?Math.sin(Math.PI*clamp((t-13.52)/.54))*4:walking?Math.abs(Math.sin(st.distance*.14))*.65:0
+const reached=done?i+1:i,since=done?(p-i)*LEG-WALK:0,onEnd=done&&i===5
+let facing=dir,pose=0
+if(done&&!onEnd){const k=since-.5
+pose=since<.07?1:k<0?3:k<.08?1:k<.16?2:k<.24?2:k<.32?1:0
+facing=k<.16?dir:-dir}return{progress:i+u,reached,target:Math.min(6,done?i+2:i+1),x,y:s.y,dir:facing,move:!done,u,distance:cumulative[i]+pathLengths[i].d*travelled,pose,celebrate:onEnd&&since>.12,lift:pose===3?Math.sin(Math.PI*clamp((since-.07)/.43)):0,end:since}}function drawSalem(st,t){if(!ready)return
+const walking=st.move,frame=walking?Math.floor(st.distance/(STRIDE/8))%8:1
+const sprite=st.celebrate?paintedAssets[3]:st.pose?paintedAssets[3+st.pose]:images[frame]
+const h=TALL,w=h*sprite.width/sprite.height
+const bounce=st.celebrate?Math.sin(Math.PI*clamp((st.end-.12)/.54))*6:walking?Math.abs(Math.sin(st.distance*Math.PI*2/STRIDE))*1.3:st.lift*3
 const x=st.x,y=st.y
 g.save()
 g.fillStyle="rgba(35,65,74,.11)"
 g.beginPath()
-g.ellipse(x,y+1,w*.33,2.9,0,0,Math.PI*2)
+g.ellipse(x,y+1,TALL*.18,2.9,0,0,Math.PI*2)
 g.fill()
 g.translate(x,y-bounce)
-g.scale((st.celebrate?1:st.dir)*st.turn,1)
-g.drawImage(sprite,-w/2,-h,w,h)
+g.scale(st.celebrate?1:st.pose?-st.dir:st.dir,1)
+g.drawImage(sprite,st.pose===3?-w*.683:-w/2,-h,w,h)
 g.restore()}const seekStage=i=>{held=0
-time=i===0?.9:.9+(i-1)*2.12+1.7
+time=i===0?.9:arrival(i)+.02
 draw(time)}
 const labels=stages.map((s,i)=>{const b=document.createElement("button")
 b.type="button"
@@ -25340,7 +25358,7 @@ stages.forEach((s,i)=>lantern(s.x,s.y,i<=st.reached?"done":i===st.target?"active
 drawSalem(st,t)
 const key=st.reached+":"+st.target
 if(key!==activeKey){labels.forEach((b,i)=>{b.dataset.state=i<=st.reached?"done":i===st.target?"active":"locked"})
-cnt.textContent=Math.max(0,st.reached+1)+" / 7"
+cnt.textContent=Math.max(0,st.reached+1)+JT(" من "," of ")+"7"
 activeKey=key}}const toggle=()=>{playing=!playing
 if(playing&&time>=dur){time=0
 held=0}last=performance.now()
@@ -25367,7 +25385,7 @@ const get=n=>new Promise((ok,no)=>{const im=new Image
 im.onload=()=>ok(im)
 im.onerror=no
 im.src=BASE+n+".webp"})
-const go=()=>Promise.all([0,1,2,3,4,5,6,7].map(i=>get("walk-"+i)).concat(["lamp-off","lamp-on","lamp-done","salem-cheer"].map(get))).then(a=>{if(box.isConnected)start(box,a.slice(0,8),a.slice(8))}).catch(()=>{if(box.isConnected)box.outerHTML=fallback})
+const go=()=>Promise.all([0,1,2,3,4,5,6,7].map(i=>get("walk-"+i)).concat(["lamp-off","lamp-on","lamp-done","salem-cheer","turn-1","turn-2","turn-3"].map(get))).then(a=>{if(box.isConnected)start(box,a.slice(0,8),a.slice(8))}).catch(()=>{if(box.isConnected)box.outerHTML=fallback})
 if(!("IntersectionObserver"in window)){go()
 return}const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect()
 go()}},{rootMargin:"700px 0px"})
