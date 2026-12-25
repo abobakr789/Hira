@@ -898,7 +898,7 @@ s.t=Date.now()
 mem(o.mem+".stk",S)
 push(o)}})}}
 const MORE={L,o,box,stage,guide,stage2,swap,later,alive,tell,praise,setLamps,light,good,bad,word,grid,tile,drag,hit,show,guideWith,act,eye,burst,spark,fx,imgs,lamp,layout,shuffle,calm,done,rec,missing,ICON,area:()=>area,setFit:f=>{onFit=f
-f()},noHelp:()=>{help=null}};[window.HiraKGLetter,window.HiraKGAct].forEach(m=>m&&Object.assign(G,m.games(MORE)))
+f()},noHelp:()=>{help=null}};[window.HiraKGLetter,window.HiraKGAct,window.HiraKGMap].forEach(m=>m&&Object.assign(G,m.games(MORE)))
 if(game!=="album")layout()
 fx.open()
 if(game==="album")return G.album()

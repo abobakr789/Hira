@@ -934,7 +934,7 @@ s.onload=y
 s.onerror=()=>{s.remove()
 no()}
 document.head.append(s)})
-const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=2",()=>window.HiraKGL)])
+const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=3",()=>window.HiraKGL)])
 function letterTile(host,o,Z){const b=document.createElement("button"),one=Z.length===1
 b.type="button"
 b.className="kgp-trip"
@@ -954,22 +954,25 @@ b.querySelector("small").textContent="لم تُفتح الرحلة. تحقّق �
 host.querySelector(".kgp-hero").after(b)}const ACTS="1-07 1-08 1-09 1-10 1-11 1-12 1-14 1-22 1-23 1-24 2-07 2-08 2-09 2-10 2-11 2-12 2-14 2-23 2-24".split(" ")
 const actKey=code=>{const m=/^KG([12])-N-T1-L(\d+)$/.exec(code||""),k=m&&m[1]+"-"+m[2]
 return ACTS.includes(k)?k:null}
-const needAct=()=>js("art/kgp/act.js?v=1",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=2",()=>window.HiraKGL))
-function actTile(host,o,key){const b=document.createElement("button"),mk="hiraa.kga."+(o.pid||"guest"),won=(mem(mk)||[]).includes(key)
+const needAct=()=>js("art/kgp/act.js?v=1",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=3",()=>window.HiraKGL))
+const ACT={m:"hiraa.kga.",i:"؟",t:"ماذا تفعل؟",s:"مواقف نختار فيها التصرّف الحسن",sub:"ie",g:"do",get:k=>needAct().then(()=>window.HiraKGAct.load("ie-"+k))}
+const MAP={m:"hiraa.kgm.",i:'<img alt="" src="art/icons-v13/map.webp" style="width:62px;margin-top:8px">',t:"أين تقع إمارتي؟",s:"نطير فوق خريطة الوطن، ونجد إماراتنا السبع",sub:"ss",g:"map",get:k=>needMap().then(()=>window.HiraKGMap.load(k))}
+function actTile(host,o,key,Q){const b=document.createElement("button"),mk=Q.m+(o.pid||"guest"),won=(mem(mk)||[]).includes(key)
 b.type="button"
 b.className="kgp-trip"
-b.innerHTML=`<i>${won?lamp:"؟"}</i><span><b>ماذا تفعل؟</b><small>مواقف نختار فيها التصرّف الحسن</small></span>`
+b.innerHTML=`<i>${won?lamp:Q.i}</i><span><b>${Q.t}</b><small>${Q.s}</small></span>`
 b.onclick=async()=>{b.disabled=true
 unlock()
-try{await Promise.all([needAct(),needPuppet()])
-const L=await window.HiraKGAct.load("ie-"+key)
+try{const[L]=await Promise.all([Q.get(key),needPuppet()])
 if(!host.isConnected)return
 b.disabled=false
-await window.HiraKGL.play({code:o.code,sub:"ie",pid:o.pid,root:o.root||document.body,back:o.back||(()=>{}),onFinish:async()=>{const d=mem(mk)||[]
+await window.HiraKGL.play({code:o.code,sub:Q.sub,pid:o.pid,root:o.root||document.body,back:o.back||(()=>{}),onFinish:async()=>{const d=mem(mk)||[]
 if(!d.includes(key))mem(mk,[...d,key])
-return""}},L,"do",[])}catch(e){b.disabled=false
+return""}},L,Q.g,[])}catch(e){b.disabled=false
 b.querySelector("small").textContent="لم تُفتح اللعبة. تحقّق من الإنترنت ثم أعد المحاولة."}}
-host.querySelector(".kgp-hero").after(b)}async function strip(host,o){const at=(o.codes||[o.code]).map(keyOf).filter(Boolean)
+host.querySelector(".kgp-hero").after(b)}const mapKey=code=>({"SS-KG1-N-T2-L05":"1-05","SS-KG2-N-T2-L05":"2-05"}[code]||null)
+const needMap=()=>js("art/kgp/map.js?v=1",()=>window.HiraKGMap).then(()=>js("art/kgp/lplay.js?v=3",()=>window.HiraKGL))
+async function strip(host,o){const at=(o.codes||[o.code]).map(keyOf).filter(Boolean)
 if(!at.length)return false
 let d
 try{[d]=await Promise.all([load(at[0].sub),needPuppet()])}catch(e){return false}const Ls=at.map(x=>d[x.key]).filter(Boolean),L=o.codes?Ls.length&&mix(Ls):Ls[0]
@@ -1000,8 +1003,10 @@ if(al)al.onclick=()=>open(o,L,"album")
 const Z=letters(o.code)
 if(Z)letterTile(host,o,Z)
 const ak=!o.en&&!o.codes&&actKey(o.code)
-if(ak)actTile(host,o,ak)
+if(ak)actTile(host,o,ak,ACT)
+const mk=!o.en&&!o.codes&&mapKey(o.code)
+if(mk)actTile(host,o,mk,MAP)
 return true}window.addEventListener("hashchange",()=>{run++
 stop()
 document.querySelectorAll(".kgp-dlg").forEach(d=>d.remove())})
-return{strip,keyOf,letters,needLetter,actKey}}()
+return{strip,keyOf,letters,needLetter,actKey,mapKey}}()
