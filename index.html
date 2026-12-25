@@ -8196,6 +8196,7 @@ html:has(.rd-book){overflow-x:clip}
 .tpx .x-time{color:#12263A}[data-theme="dark"] .tpx .x-save.ok{color:#8FD3B6}[data-theme="dark"] .tpx-rd{color:#8FD3B6}
 
 .drl-w{margin:0 0 16px;padding:18px 22px;border-radius:16px;background:var(--gs)}.drl-w b{color:var(--gd);font-size:1.12rem}.drl-w p{margin:6px 0 0;line-height:2}.drl-end+.drl-w,.drl-end+.drl-a{margin-top:14px}.drl-end~.drl-a{justify-content:center}
+.fbt .row-actions{gap:10px}
 
 
 .arc { --arc-r: 18px; --arc-gold: #D4AA55; --arc-frame: #2F8FDB; --arc-green: #14A37F; --arc-coral: #E8833A; --arc-bad: #C0392B; font-family: var(--font-ui); color: var(--ink); }
@@ -16301,9 +16302,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=f10f0e4af369";
+    var s=document.createElement("script");s.src="app-more.js?v=87635e20b71d";
     s.onload=function(){
-      if(window.__moreBuild==="f10f0e4af369")return ok();
+      if(window.__moreBuild==="87635e20b71d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17283,6 +17284,7 @@ const WS_COLS="lesson_id, student_id, status, round, score, submitted_at, review
 ;;;
 ;;;;;;
 ;;
+;
 ;
 ;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
 return v==null?d:v}catch(e){return d}}function obW(k,v){try{localStorage.setItem(k,JSON.stringify(v))
