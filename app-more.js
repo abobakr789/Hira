@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fbb330176835"
+window.__moreBuild="808050afeb75"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -19734,9 +19734,9 @@ const{data:ls}=await sb.from("lessons").select("id, code, title_ar, title_en, ob
 const L=codes.map(c=>(ls||[]).find(l=>l.code===c)).filter(Boolean)
 if(!L.length){h(`<div class="wrap empty">${CT("لم أجد الدرس.","Lesson not found.")}</div>`)
 return}const rev=L.filter(l=>l.units&&l.units.subject_id===1&&l.units.year_group>=1)
-const oth=L.filter(l=>!rev.includes(l)&&!(l.units&&l.units.track==="alevel")),ql=L.filter(l=>!rev.includes(l)&&!oth.includes(l))
-const[rq,tq,oq]=await Promise.all([rev.length?sb.rpc("remedy_questions",{p_codes:rev.map(l=>l.code)}):{data:[]},oth.length?sb.rpc("remedy_questions_other",{p_codes:oth.map(l=>l.code)}):{data:[]},ql.length?sb.from("questions").select("id, lesson_id, qtype, stem_ar, stem_en, options, difficulty").in("lesson_id",ql.map(l=>l.id)).eq("is_active",true).in("qtype",["mcq","true_false","matching"]).or("bank.is.null,bank.neq.benchmark"):{data:[]}])
-const qs=[...rq.data||[],...tq.data||[],...oq.data||[]]
+const oth=L.filter(l=>!rev.includes(l))
+const[rq,tq]=await Promise.all([rev.length?sb.rpc("remedy_questions",{p_codes:rev.map(l=>l.code)}):{data:[]},oth.length?sb.rpc("remedy_questions_other",{p_codes:oth.map(l=>l.code)}):{data:[]}])
+const qs=[...rq.data||[],...tq.data||[]]
 const staff=isStaff()
 const{data:ks}=staff&&(qs||[]).length?await sb.from("question_keys").select("question_id, correct").in("question_id",qs.map(q=>q.id)):{data:[]}
 const K={};(ks||[]).forEach(k=>{K[k.question_id]=k.correct})
