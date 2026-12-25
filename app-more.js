@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b0e9c50c51da"
+window.__moreBuild="dc3eaad47c5d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -6816,17 +6816,17 @@ const terms=`<div class="tt-terms">${[1,2,3].map(t=>`<div class="tt-term ${t===n
 if(!state.session){h(`${head}<section class="section"><div class="wrap">${terms}${paywallBox()}</div></section>`)
 return}loading()
 if(isStudent()){const me=state.session.user.id,g=myGradeNow()
-const[{data:cs},{data:forms},{data:att}]=await Promise.all([sb.from("class_students").select("classes(subject_id, track, class_assessments(assessment_id))").eq("student_id",me),sb.from("assessments").select("id, kind, term, year_group, track").eq("subject_id",sid).in("kind",["diagnostic","post"]).eq("year_group",g||0).order("term"),sb.from("attempts").select("assessment_id, score, max_score").eq("student_id",me).not("submitted_at","is",null)])
+const[{data:cs},{data:forms},{data:att}]=await Promise.all([sb.from("class_students").select("class_id, classes(subject_id, track, class_assessments(assessment_id))").eq("student_id",me),sb.from("assessments").select("id, kind, term, year_group, track").eq("subject_id",sid).in("kind",["diagnostic","post"]).eq("year_group",g||0).order("term"),sb.from("attempts").select("assessment_id, score, max_score").eq("student_id",me).not("submitted_at","is",null)])
 const open=new Set
 let tr=null;(cs||[]).forEach(r=>{if(r.classes&&(r.classes.subject_id===sid||sid===6&&[1,2,3].includes(r.classes.subject_id))){tr=r.classes.track;(r.classes.class_assessments||[]).forEach(x=>open.add(x.assessment_id))}})
 const done={};[...att||[],...await heldTests()].forEach(a=>{done[a.assessment_id]=a})
-const F=(forms||[]).filter(f=>!tr||f.track===tr)
-h(`${head}<section class="section"><div class="wrap">${terms}<div class="tt-mylist">${F.map(f=>`<div class="tp-card ${f.kind}"><div class="tp-head"><strong>${f.kind==="post"?T("الاختبار البعدي","Post-test"):T("الاختبار التشخيصي","Diagnostic")} · ${TERMS[f.term]}</strong></div>\n        ${done[f.id]?done[f.id].held?`<div class="tp-status done">✓ ${HELD()}</div>`:`<div class="tp-status done">✓ ${T("أنجزته","Done")} · <b>${done[f.id].score}/${done[f.id].max_score}</b></div><a class="btn btn-ghost btn-small" href="#/result/${f.id}">${T("خريطة إتقاني","My mastery map")}</a>`:open.has(f.id)?`<a class="btn btn-dawn btn-small" href="#/test/${f.id}">${T("ابدأ الاختبار","Start")}</a>`:`<div class="tp-status locked">${lockIcon} ${T("يفتحه معلمك عندما يحين وقته","Your teacher opens it")}</div>`}</div>`).join("")||`<p class="muted">${T("لا اختبارات لصفك في هذه المادة.","No tests for your grade in this subject.")}</p>`}</div></div></section>`)
+const F=(forms||[]).filter(f=>!tr||f.track===tr),WS=await twLoad((cs||[]).map(r=>r.class_id)),wOf=id=>Object.values(WS).filter(w=>w.assessment_id===id).map(twStudent).find(Boolean)
+h(`${head}<section class="section"><div class="wrap">${terms}<div class="tt-mylist">${F.map(f=>`<div class="tp-card ${f.kind}"><div class="tp-head"><strong>${f.kind==="post"?T("الاختبار البعدي","Post-test"):T("الاختبار التشخيصي","Diagnostic")} · ${TERMS[f.term]}</strong></div>\n        ${done[f.id]?done[f.id].held?`<div class="tp-status done">✓ ${HELD()}</div>`:`<div class="tp-status done">✓ ${T("أنجزته","Done")} · <b>${done[f.id].score}/${done[f.id].max_score}</b></div><a class="btn btn-ghost btn-small" href="#/result/${f.id}">${T("خريطة إتقاني","My mastery map")}</a>`:open.has(f.id)?`<a class="btn btn-dawn btn-small" href="#/test/${f.id}">${T("ابدأ الاختبار","Start")}</a>`:`<div class="tp-status locked">${lockIcon} ${wOf(f.id)||T("يفتحه معلمك عندما يحين وقته","Your teacher opens it")}</div>`}</div>`).join("")||`<p class="muted">${T("لا اختبارات لصفك في هذه المادة.","No tests for your grade in this subject.")}</p>`}</div></div></section>`)
 return}const me=state.session.user.id
 const{data:all}=await clsBySubj(sb.from("classes").select("id, name, year_group, track, class_teachers(teacher_id), class_assessments(assessment_id)"),sid).order("year_group").order("name")
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
-const ygs=[...new Set(mine.map(c=>c.year_group))]
-const[{data:forms},{data:ros}]=await Promise.all([ygs.length?sb.from("assessments").select("id, kind, term, year_group, track").eq("subject_id",sid).in("kind",["diagnostic","post"]).in("year_group",ygs):{data:[]},mine.length?sb.from("class_students").select("class_id, student_id").in("class_id",mine.map(c=>c.id)):{data:[]}])
+const mgr=state.profile.role!=="teacher"||hodSubs().includes(sid)?all||[]:mine,ygs=[...new Set(mgr.map(c=>c.year_group))],W=await twLoad(mgr.map(c=>c.id)),{data:HD}=state.profile.school_id?await sb.from("school_holidays").select("starts, ends").eq("school_id",state.profile.school_id):{data:[]}
+const[{data:forms},{data:ros}]=await Promise.all([ygs.length?sb.from("assessments").select("id, kind, term, year_group, track").eq("subject_id",sid).in("kind",["diagnostic","post"]).in("year_group",ygs):{data:[]},mgr.length?sb.from("class_students").select("class_id, student_id").in("class_id",mgr.map(c=>c.id)):{data:[]}])
 const fids=(forms||[]).map(f=>f.id)
 const{data:att}=fids.length?await sb.from("attempts").select("assessment_id, student_id, score, max_score").in("assessment_id",fids).not("submitted_at","is",null):{data:[]}
 const R={};(ros||[]).forEach(r=>{(R[r.class_id]=R[r.class_id]||new Set).add(r.student_id)})
@@ -6835,10 +6835,14 @@ const formOf=(c,kind,t)=>(forms||[]).find(f=>f.kind===kind&&f.term===t&&f.year_g
 const cell=(c,f)=>{if(!f)return'<span class="muted small">—</span>'
 const on=(c.class_assessments||[]).some(x=>x.assessment_id===f.id),S=[...R[c.id]||[]],dn=S.filter(x=>A[f.id+"|"+x])
 const avg=dn.length?Math.round(dn.reduce((a,x)=>a+A[f.id+"|"+x].score/(A[f.id+"|"+x].max_score||1)*100,0)/dn.length):null
-return`<div class="tt-cell ${on?"on":""}"><div class="tt-ch"><b>${f.kind==="post"?T("البعدي","Post"):T("التشخيصي","Diagnostic")}</b><button class="tp-lock ${on?"on":""}" data-cl="${c.id}" data-t="${f.id}" data-on="${on}">${on?unlockIcon+" "+T("مفتوح","Open"):lockIcon+" "+T("مقفل","Locked")}</button></div>\n        <small>${T("أدّاه","Done")} ${dn.length}/${S.length}${avg!=null?` · ${T("المتوسط","Avg")} ${avg}%`:""}</small>\n        <div class="tt-acts"><a href="#/bench-passes/${f.id}?class=${c.id}">🎫 ${T("بطاقات الدخول","Entry cards")}</a>${on?`<a href="#/bench-live/${f.id}?class=${c.id}">📡 ${T("متابعة","Live")}</a>`:""}<a href="#/results?class=${c.id}&test=${f.id}">${T("النتائج","Results")}</a><a href="#/preview/${f.id}?class=${c.id}">${T("معاينة","Preview")}</a><a href="#/form-review/${f.id}">${T("مراجعة","Review")}</a></div></div>`}
+return`<div class="tt-cell ${on?"on":""}"><div class="tt-ch"><b>${f.kind==="post"?T("البعدي","Post"):T("التشخيصي","Diagnostic")}</b><button class="tp-lock ${on?"on":""}" data-cl="${c.id}" data-t="${f.id}" data-on="${on}">${on?unlockIcon+" "+T("مفتوح","Open"):lockIcon+" "+T("مقفل","Locked")}</button></div>\n        <small>${T("أدّاه","Done")} ${dn.length}/${S.length}${avg!=null?` · ${T("المتوسط","Avg")} ${avg}%`:""}</small>${(x=>`<button type="button" class="tw-b${x?"":" no"}" data-tw="${c.id}" data-f="${f.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>${x||T("حدّد موعدًا","Set a date")}</span></button>`)(twTxt(W[c.id+"|"+f.id],on))}\n        <div class="tt-acts"><a href="#/bench-passes/${f.id}?class=${c.id}">🎫 ${T("بطاقات الدخول","Entry cards")}</a>${on?`<a href="#/bench-live/${f.id}?class=${c.id}">📡 ${T("متابعة","Live")}</a>`:""}<a href="#/results?class=${c.id}&test=${f.id}">${T("النتائج","Results")}</a><a href="#/preview/${f.id}?class=${c.id}">${T("معاينة","Preview")}</a><a href="#/form-review/${f.id}">${T("مراجعة","Review")}</a></div></div>`}
 const pk={islamic:"islamic",arabic:"arabic",social:"social",ittihad:"ittihad"}[subj]
-const table=mine.length?`<div class="table-wrap"><table class="admin-table tt-table"><thead><tr><th>${T("الفصل","Class")}</th>${[1,2,3].map(t=>`<th class="${t===nowT?"now":""}">${TERMS[t]}${t===nowT?` <span class="pill">${T("الحالي","Current")}</span>`:""}</th>`).join("")}</tr></thead><tbody>\n      ${mine.map(c=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${T("الصف","Grade")} ${c.year_group} · ${c.track==="non_native"?T("غير الناطقين","NN"):T("الناطقون","Native")}</small></td>${[1,2,3].map(t=>`<td class="${t===nowT?"now":""}">${cell(c,formOf(c,"diagnostic",t))}${cell(c,formOf(c,"post",t))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="muted">${T("لا فصول لك في هذه المادة. أضف فصولك من «فصولي».","You have no classes in this subject.")}</p>`
-h(`${head}<section class="section"><div class="wrap">${terms}\n      <h2>${T("إدارة الاختبارات في فصولي","Running the tests in my classes")}</h2>\n      <p class="muted">${T("يبقى كل اختبار مقفلًا حتى تفتحه لفصلك في الحصة التي تحددها. بعد التشخيصي: مجموعات التدريس والأوراق العلاجية في صفحة النتائج، وبعد البعدي: تقرير التقدّم.","Each test stays locked until you open it for your class. After the diagnostic: teaching groups and support sheets on the results page; after the post-test: the progress report.")}</p>\n      <div class="bh-tools">${pk?`<a class="btn btn-dawn btn-small" href="#/term-progress?subject=${pk}&term=${nowT}">📊 ${state.profile.role==="teacher"?T("ملخّص فصولي بلغة التقييم المدرسي","My classes, school evaluation summary"):T("ملخّص المدرسة بلغة التقييم المدرسي","School evaluation summary")}</a>`:""}<a class="btn btn-ghost btn-small" href="#/term-parents?subject=${subj}&term=${nowT}">👪 ${T("تقارير أولياء الأمور وإتاحتها","Parent reports and release")}</a><a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 ${T("المقارنة بالاختبار الخارجي (ABT · CAT4)","Compare with an external test (ABT · CAT4)")}</a>${subj==="islamic"||subj==="arabic"?`<a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ ${subj==="islamic"?T("التقييم الثاني المستقل (التلاوة)","Independent second marking (recitation)"):T("التقييم الثاني المستقل (القراءة والكتابة)","Independent second marking (reading & writing)")}</a><a class="btn btn-ghost btn-small" href="#/mod-minutes?subject=${subj}">📄 ${T("محضر المعايرة","Moderation record")} <span id="mmBadge"></span></a>`:""}</div>\n      ${table}</div></section>`)
+const table=mine.length?`<div class="table-wrap"><table class="admin-table tt-table"><thead><tr><th>${T("الفصل","Class")}</th>${[1,2,3].map(t=>`<th class="${t===nowT?"now":""}">${TERMS[t]}${t===nowT?` <span class="pill">${T("الحالي","Current")}</span>`:""}</th>`).join("")}</tr></thead><tbody>\n      ${mine.map(c=>`<tr><td><b>${esc(c.name)}</b><br><small class="muted">${T("الصف","Grade")} ${c.year_group} · ${c.track==="non_native"?T("غير الناطقين","NN"):T("الناطقون","Native")}</small></td>${[1,2,3].map(t=>`<td class="${t===nowT?"now":""}" data-l="${TERMS[t]}">${cell(c,formOf(c,"diagnostic",t))}${cell(c,formOf(c,"post",t))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="muted">${T("لا فصول لك في هذه المادة. أضف فصولك من «فصولي».","You have no classes in this subject.")}</p>`
+h(`${head}<section class="section tw-s"><div class="wrap">${terms}\n      <h2>${T("إدارة الاختبارات في فصولي","Running the tests in my classes")}</h2>\n      <p class="muted">${T("يبقى كل اختبار مقفلًا حتى تفتحه لفصلك، أو تحدد له موعدًا يُفتح ويُقفل فيه وحده. بعد التشخيصي: مجموعات التدريس والأوراق العلاجية في صفحة النتائج، وبعد البعدي: تقرير التقدّم.","Each test stays locked until you open it for your class, or set a date and it opens and locks by itself. After the diagnostic: teaching groups and support sheets on the results page; after the post-test: the progress report.")}</p>\n      ${mgr.length?`<p class="tw-new"><button type="button" class="btn btn-primary" data-tw>${T("حدّد موعد اختبار","Set a test date")}</button></p>`:""}<div class="bh-tools">${pk?`<a class="btn btn-dawn btn-small" href="#/term-progress?subject=${pk}&term=${nowT}">📊 ${state.profile.role==="teacher"?T("ملخّص فصولي بلغة التقييم المدرسي","My classes, school evaluation summary"):T("ملخّص المدرسة بلغة التقييم المدرسي","School evaluation summary")}</a>`:""}<a class="btn btn-ghost btn-small" href="#/term-parents?subject=${subj}&term=${nowT}">👪 ${T("تقارير أولياء الأمور وإتاحتها","Parent reports and release")}</a><a class="btn btn-ghost btn-small" href="#/bench-external?subject=${subj}">🔗 ${T("المقارنة بالاختبار الخارجي (ABT · CAT4)","Compare with an external test (ABT · CAT4)")}</a>${subj==="islamic"||subj==="arabic"?`<a class="btn btn-ghost btn-small" href="#/bench-moderation?subject=${subj}">⚖️ ${subj==="islamic"?T("التقييم الثاني المستقل (التلاوة)","Independent second marking (recitation)"):T("التقييم الثاني المستقل (القراءة والكتابة)","Independent second marking (reading & writing)")}</a><a class="btn btn-ghost btn-small" href="#/mod-minutes?subject=${subj}">📄 ${T("محضر المعايرة","Moderation record")} <span id="mmBadge"></span></a>`:""}</div>\n      ${twListHtml(mgr,forms||[],W)}${mine.length?`<button type="button" class="btn btn-ghost tw-tg">${T("اعرض كل الفصول الدراسية","Show all terms")}</button>`:""}${table}</div></section>`)
+{const g=main.querySelector(".tw-tg")
+if(g)g.onclick=()=>{const x=main.querySelector(".tt-table").classList.toggle("all")
+g.textContent=x?T("اعرض الفصل الحالي فقط","Show this term only"):T("اعرض كل الفصول الدراسية","Show all terms")}}main.querySelectorAll("[data-tw]").forEach(b=>b.onclick=()=>twDlg({sid,C:mgr,forms:forms||[],W,hol:HD||[],cls:b.dataset.tw||null,form:(forms||[]).find(x=>x.id===b.dataset.f)||null,done:()=>pageTermTests(params),taken:(c,t)=>{const d=formOf(c,"diagnostic",ttDiagTerm(sid,t))
+return!d||[...R[c.id]||[]].some(x=>A[d.id+"|"+x])}}))
 main.querySelectorAll(".tt-table .tp-lock").forEach(b=>b.addEventListener("click",async()=>{const on=b.dataset.on==="true"
 if(!on){const f=(forms||[]).find(x=>x.id===b.dataset.t),c=mine.find(x=>x.id===b.dataset.cl)
 if(f&&f.kind==="post"&&c){const d=formOf(c,"diagnostic",ttDiagTerm(sid,f.term))
@@ -9235,7 +9239,91 @@ toast(CT("لم يُرسل التذكير. أعد المحاولة.","The reminde
 return}b.textContent=CT(`وصل التذكير إلى ${swTo(n)}`,`Reminder sent to ${n}`)}}var hwClassPick=(L,id)=>{let k=null
 try{k=sessionStorage.getItem("hira-hwcls")}catch(e){}const c=L.find(x=>x.id===id)||L.find(x=>x.id===k)||L[0]
 if(c)try{sessionStorage.setItem("hira-hwcls",c.id)}catch(e){}return c||null}
-var calG=g=>!g||!g.length?CT("كل الصفوف","All grades"):g.length===1?GR(g[0]):CT("الصفوف ","Grades ")+g.map(n=>n<=0?`KG${n+2}`:n).join(CT("، ",", "))
+async function twLoad(ids){const M={}
+if(!ids.length)return M
+const{data}=await sb.from("class_test_windows").select("class_id, assessment_id, opens_at, closes_at, opened_at, closed_at").in("class_id",ids);(data||[]).forEach(w=>{M[w.class_id+"|"+w.assessment_id]=w})
+return M}var twAt=d=>{const x=new Date(d),en=LANG==="en"
+return`${x.toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})} ${x.toLocaleTimeString(en?"en-GB":"ar-AE-u-nu-latn",{hour:"numeric",minute:"2-digit",hour12:true})}`}
+var twTxt=(w,on)=>{if(!w)return""
+const now=Date.now(),o=new Date(w.opens_at),c=new Date(w.closes_at)
+return c<=now?on?"":CT(`انتهى ${twAt(c)}`,`Closed ${twAt(c)}`):o>now?CT(`يُفتح ${twAt(o)}`,`Opens ${twAt(o)}`):on?CT(`يُقفل ${twAt(c)}`,`Closes ${twAt(c)}`):CT("قُفل قبل موعده","Locked early")}
+var twStudent=w=>w&&new Date(w.opens_at)>Date.now()?CT(`يُفتح ${twAt(w.opens_at)}`,`Opens ${twAt(w.opens_at)}`):""
+var twName=f=>`${f.kind==="post"?CT("البعدي","Post-test"):CT("التشخيصي","Diagnostic")} · ${CT("الفصل "+f.term,"Term "+f.term)}`
+var twListHtml=(C,forms,W)=>{const now=Date.now(),G={}
+C.forEach(c=>forms.forEach(f=>{const w=W[c.id+"|"+f.id]
+if(!w||new Date(w.closes_at)<=now)return
+const k=[f.kind,f.term,w.opens_at,w.closes_at].join("|");(G[k]=G[k]||{f,w,L:[]}).L.push(c)}))
+const A=Object.values(G).sort((a,b)=>new Date(a.w.opens_at)-new Date(b.w.opens_at))
+if(!A.length)return""
+return`<section class="tw-l"><h2>${CT("مواعيد الاختبارات","Test dates")}</h2><ul>${A.map(g=>`<li><b>${twName(g.f)}</b><span>${CT("من","From")} ${twAt(g.w.opens_at)}<br>${CT("إلى","to")} ${twAt(g.w.closes_at)}</span><span class="tw-c">${g.L.map(c=>`<bdi>${esc(c.name)}</bdi>`).join(" ")}</span></li>`).join("")}</ul></section>`}
+function twDlg(o){let d=document.getElementById("twDlg")
+if(!d){d=document.createElement("dialog")
+d.id="twDlg"
+d.className="wide-dlg nh"
+d.setAttribute("aria-labelledby","twT")
+document.body.append(d)}const p2=n=>String(n).padStart(2,"0"),dv=x=>`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}`,tv=x=>`${p2(x.getHours())}:${p2(x.getMinutes())}`,off=v=>(o.hol||[]).some(z=>v>=z.starts&&v<=z.ends),sch=n=>{const x=new Date
+x.setDate(x.getDate()+n)
+let i=0
+while(i++<120&&([0,6].includes(x.getDay())||off(dv(x))))x.setDate(x.getDate()+1)
+return x}
+const w0=o.cls&&o.form&&o.W[o.cls+"|"+o.form.id],live=w0&&new Date(w0.closes_at)>Date.now()?w0:null,has=(k,t)=>o.forms.some(f=>f.kind===k&&f.term===t)
+const S={kind:o.form?o.form.kind:"diagnostic",term:o.form?o.form.term:rtTermNow(),cls:new Set(o.cls?[o.cls]:[])},A=live?new Date(live.opens_at):sch(1),Z=live?new Date(live.closes_at):(()=>{const x=new Date(A)
+x.setDate(x.getDate()+4)
+return x})()
+if(!o.form&&!has(S.kind,S.term)){const f=o.forms[0]
+if(f){S.kind=f.kind
+S.term=f.term}}const F=c=>o.forms.find(f=>f.kind===S.kind&&f.term===S.term&&f.year_group===c.year_group&&f.track===c.track),tag=classTags(o.C),$=s=>d.querySelector(s)
+d.innerHTML=`<h2 id="twT" tabindex="-1">${CT("موعد الاختبار","Test date")}</h2><p class="muted">${CT("يُفتح الاختبار لطلاب الفصول المختارة في موعده، ويُقفل وحده. ومن بدأ قبل القفل يكمل وقته.","The test opens for the chosen classes at the set time and locks by itself. Students who have started keep their full time.")}</p>\n      <h3>${CT("الاختبار","Test")}</h3><div class="nh-w" role="group" aria-label="${CT("نوع الاختبار","Test type")}">${[["diagnostic",CT("التشخيصي","Diagnostic")],["post",CT("البعدي","Post-test")]].map(([k,t])=>`<button type="button" data-kd="${k}">${t}</button>`).join("")}</div>\n      <div class="nh-w" role="group" aria-label="${CT("الفصل الدراسي","Term")}">${[1,2,3].map(t=>`<button type="button" data-tm="${t}">${CT("الفصل "+t,"Term "+t)}</button>`).join("")}</div>\n      <h3>${CT("الفصول","Classes")}</h3><div class="nh-c" id="twC"></div>${o.C.length>1?`<button type="button" class="tw-all" id="twAll"></button>`:""}<p class="muted nh-h" id="twN" hidden></p>\n      <div class="tw-d" id="twD"><fieldset><legend>${CT("يُفتح","Opens")}</legend><input type="date" id="twA" aria-label="${CT("يوم الفتح","Opening day")}" value="${dv(A)}"><input type="time" id="twAt" aria-label="${CT("ساعة الفتح","Opening time")}" value="${live?tv(A):"07:30"}"></fieldset><fieldset><legend>${CT("يُقفل","Closes")}</legend><input type="date" id="twZ" aria-label="${CT("يوم القفل","Closing day")}" value="${dv(Z)}"><input type="time" id="twZt" aria-label="${CT("ساعة القفل","Closing time")}" value="${live?tv(Z):"15:00"}"></fieldset></div>\n      <p class="muted nh-h" id="twH" hidden>${CT("يوم الفتح في إجازة المدرسة.","The opening day is in the school holiday.")}</p><p class="form-error" id="twE" role="alert"></p><div class="dialog-actions"><button type="button" class="btn btn-primary" id="twS">${CT("احفظ الموعد","Save")}</button>${live?`<button type="button" class="btn btn-ghost" id="twX">${CT("ألغِ الموعد","Remove date")}</button>`:""}<button type="button" class="btn btn-ghost" id="twQ">${CT("إغلاق","Close")}</button></div>`
+const ok=()=>o.C.filter(F),pick=()=>ok().filter(c=>S.cls.has(c.id))
+const draw=()=>{d.querySelectorAll("[data-kd]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kd===S.kind)))
+d.querySelectorAll("[data-tm]").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.tm===S.term))
+b.disabled=!has(S.kind,+b.dataset.tm)})
+$("#twC").innerHTML=ok().map(c=>{const w=o.W[c.id+"|"+F(c).id],t=w&&new Date(w.closes_at)>Date.now()?CT("له موعد","Has a date"):""
+return`<button type="button" data-c="${c.id}" aria-pressed="${S.cls.has(c.id)}"><b>${tag(c)}</b><small>${GR(c.year_group)}${c.track==="non_native"?" · "+CT("غير الناطقين","Non-Arabs"):""}${t?" · "+t:""}</small></button>`}).join("")||`<p>${CT("لا فصل له هذا الاختبار.","No class has this test.")}</p>`
+$("#twC").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{if(S.cls.has(b.dataset.c))S.cls.delete(b.dataset.c)
+else S.cls.add(b.dataset.c)
+draw()
+const f=$(`[data-c="${b.dataset.c}"]`)
+if(f)f.focus({preventScroll:true})})
+const al=$("#twAll"),full=ok().length>0&&pick().length===ok().length
+if(al){al.hidden=ok().length<2
+al.textContent=full?CT("ألغِ اختيار الكل","Clear all"):CT("اختر كل الفصول","Select all")
+al.onclick=()=>{ok().forEach(c=>full?S.cls.delete(c.id):S.cls.add(c.id))
+draw()}}const no=S.kind==="post"?pick().filter(c=>!o.taken(c,S.term)):[],N=$("#twN")
+N.hidden=!no.length
+N.innerHTML=no.length?CT(`لم تؤدِّ التشخيصي بعد، فلن يظهر تقدّمها: ${no.map(c=>`<bdi>${esc(c.name)}</bdi>`).join("، ")}`,`No diagnostic results yet, so progress will not show: ${no.map(c=>`<bdi>${esc(c.name)}</bdi>`).join(", ")}`):""}
+d.querySelectorAll("[data-kd]").forEach(b=>b.onclick=()=>{S.kind=b.dataset.kd
+if(!has(S.kind,S.term)){const f=o.forms.find(x=>x.kind===S.kind)
+if(f)S.term=f.term}draw()})
+d.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{S.term=+b.dataset.tm
+draw()})
+$("#twA").onchange=()=>{if($("#twZ").value<$("#twA").value)$("#twZ").value=$("#twA").value
+$("#twH").hidden=!off($("#twA").value)}
+$("#twH").hidden=!off($("#twA").value)
+$("#twQ").onclick=()=>d.close()
+if($("#twX"))$("#twX").onclick=async e=>{e.target.disabled=true
+const{error}=await sb.rpc("test_window_clear",{p_class:o.cls,p_test:o.form.id})
+if(error){$("#twE").textContent=CT("لم يُلغَ الموعد. أعد المحاولة.","The date was not removed. Try again.")
+e.target.disabled=false
+return}d.close()
+toast(new Date(live.opens_at)<=Date.now()?CT("أُلغي الموعد. إن كان الاختبار مفتوحًا فاقفله بيدك.","Date removed. If the test is open, lock it yourself."):CT("أُلغي الموعد، والاختبار مقفل","Date removed. The test stays locked."))
+o.done()}
+$("#twS").onclick=async e=>{const er=$("#twE"),L=pick(),a=new Date(`${$("#twA").value}T${$("#twAt").value}`),z=new Date(`${$("#twZ").value}T${$("#twZt").value}`),bad=m=>{er.textContent=m}
+if(!L.length)return bad(CT("اختر فصلًا واحدًا على الأقل.","Pick at least one class."))
+if(isNaN(a)||isNaN(z))return bad(CT("أكمل اليوم والساعة.","Fill in the day and time."))
+if(z-a<9e5)return bad(CT("اجعل القفل بعد الفتح بربع ساعة على الأقل.","Closing must be at least 15 minutes after opening."))
+if(z<=Date.now())return bad(CT("وقت القفل مضى. اختر وقتًا قادمًا.","The closing time has passed. Pick a later one."))
+er.textContent=""
+e.target.disabled=true
+const{data,error}=await sb.rpc("test_window_set",{p_classes:L.map(c=>c.id),p_subject:o.sid,p_kind:S.kind,p_term:S.term,p_opens:a.toISOString(),p_closes:z.toISOString()}).then(r=>r,x=>({error:x}))
+if(error||!data){e.target.disabled=false
+return bad(CT("لم يُحفظ الموعد. تحقق من الاتصال وأعد المحاولة.","The date was not saved. Check your connection and try again."))}d.close()
+toast(a<=Date.now()?CT("فُتح الاختبار الآن، ويُقفل في موعده","The test is open now and will lock on time"):CT("حُفظ الموعد","Date saved"))
+o.done()}
+draw()
+d.showModal()
+d.scrollTop=0
+$("#twT").focus({preventScroll:true})}var calG=g=>!g||!g.length?CT("كل الصفوف","All grades"):g.length===1?GR(g[0]):CT("الصفوف ","Grades ")+g.map(n=>n<=0?`KG${n+2}`:n).join(CT("، ",", "))
 var calErr=e=>{const m=e&&e.message||"",L={bad_title:["اكتب عنوانًا من حرفين إلى 80 حرفًا.","Write a title of 2 to 80 characters."],bad_date:["راجع التاريخ: «إلى» بعد «من»، والمدة حتى 60 يومًا.","Check the dates: the end follows the start, up to 60 days."],not_allowed:["لا تملك صلاحية هذا الموعد.","You cannot change this date."],gone:["حُذف هذا الموعد. حدّث الصفحة.","This date was deleted. Refresh the page."]},k=Object.keys(L).find(x=>m.includes(x))
 return CT(...k?L[k]:["لم يُحفظ. أعد المحاولة.","Not saved. Try again."])}
 async function pageCalendar(params){setNav("teacher")

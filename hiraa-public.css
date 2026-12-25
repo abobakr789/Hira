@@ -61,7 +61,7 @@ html body :is(.hero, .institution-hero)::after { content: "" !important; positio
 html body :is(.hero, .institution-hero) h1, html body .intro-copy h1 { color: var(--hp-c) !important; }
 html body .hero :is(.lead, p), html body .intro-lead { color: var(--hp-muted) !important; opacity: 1 !important; }
 html body :is(.hero .crumbs, .breadcrumb) { color: var(--hp-muted) !important; opacity: 1 !important; }
-html body :is(.hero .crumbs, .breadcrumb) a { color: var(--hp-cd) !important; text-decoration: underline; text-underline-offset: 3px; }
+html body :is(.hero .crumbs, .breadcrumb) a { color: var(--hp-cd) !important; text-decoration:none; }
 html body .hero a:not(.pill) { color: var(--hp-cd) !important; }
 html body .hero :is(.stat, .facts > div) { background: #fff !important; border: 1px solid var(--hp-line) !important; border-radius: 16px !important; color: var(--hp-ink) !important; box-shadow: none !important; }
 html body .hero :is(.stat, .facts > div) b { color: var(--hp-cd) !important; }
@@ -196,7 +196,7 @@ html body.sky :is(.editorial-features, .process-list) article { padding: 22px !i
 html body.sky :is(.editorial-features, .process-list) h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.6; color: #0D4C8C !important; }
 html body.sky :is(.editorial-features, .process-list) svg + h3 { margin-top: 12px; }
 html body.sky :is(.editorial-features, .process-list) p { font-size: 1rem; line-height: 1.85; }
-html body.sky .editorial-features h3 a { color: #0D4C8C; text-decoration: underline; text-underline-offset: 4px; }
+html body.sky .editorial-features h3 a { color: #0D4C8C; text-decoration:none; }
 html body.sky .process-list article { background: #fff !important; }
 html body.sky .process-list .step-no { inset-inline: auto 18px; left: auto; top: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1266BB; color: #fff; font-size: 15px; letter-spacing: 0; }
 html[dir="rtl"] body.sky .process-list .step-no { inset-inline-end: 18px; }
@@ -345,9 +345,9 @@ html body .rx-btn:hover { background: #E1F0FE; } html body .rx-btn.line { backgr
 html body footer.rx-foot { margin: 0; padding: 44px 0 26px; background: #E4F1FC !important; border: 0; border-top: 1px solid #CFE2F4; color: #22384F; font-size: 1rem; } footer.rx-foot::before { content: none !important; }
 .rx-ft { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr); gap: 56px; } .rx-fb img { display: block; height: 52px; width: auto; margin: 0 0 10px; margin-inline-start: -11px; } html body .rx-fb p { max-width: 30ch; margin: 0 0 8px; line-height: 1.9; color: #22384F !important; }
 html body .rx-foot nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; font-size: 1rem; color: inherit; } .rx-foot nav > div { display: flex; flex-direction: column; align-items: flex-start; } html body .rx-foot nav h2 { margin: 0 0 8px; font-size: 1rem !important; line-height: 1.6; color: #0A2647 !important; }
-html body .rx-foot a { color: #3F5873 !important; text-decoration: none; padding: 4px 0; font-weight: 400; } html body .rx-foot a:hover { color: #0D4C8C !important; text-decoration: underline; text-underline-offset: 4px; }
+html body .rx-foot a { color: #3F5873 !important; text-decoration: none; padding: 4px 0; font-weight: 400; } html body .rx-foot a:hover { color: #0D4C8C !important; text-decoration:none; }
 .rx-lg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; margin-top: 30px; padding-top: 16px; font-size: .93rem; color: #4A617A; background: linear-gradient(#C6DCF1, #C6DCF1) 50% 0/calc(100% - 48px) 1px no-repeat; } .rx-lg span:last-child { display: flex; gap: 24px; }
-html body .rx-note { margin: 26px 0 0; font-size: .93rem; line-height: 1.8; color: #4A617A !important; } html body .rx-note a { text-decoration: underline; }
+html body .rx-note { margin: 26px 0 0; font-size: .93rem; line-height: 1.8; color: #4A617A !important; } html body .rx-note a { text-decoration:none; }
 /* subject pages: stage cards */
 html body.subject-v4 .grade-cycles .cycle { overflow: hidden; border: 1px solid #CFE1F2; border-radius: 16px; background: #fff; padding: 0 0 18px; }
 html body.subject-v4 .grade-cycles .cycle h3 { margin: 0 0 14px; padding: 13px 18px; background: #DDF0FF; border: 0; color: #0B2F52 !important; font-size: 1.18rem; }
@@ -457,3 +457,9 @@ html body.subject-v4 .grade-links a .arr { display: none; } html body.subject-v4
 @media (max-width: 700px) { html body.subject-v4 .grade-cycles .grade-links { padding: 0 10px; } .kg-band a { padding: 8px 10px; gap: 6px; } .kg-band b { font-size: .95rem; white-space: nowrap; } .kg-band span { font-size: 1.05rem; } }
 @media (min-width: 1101px) and (max-width: 1320px) { html body.subject-v4 .grade-links a { padding-inline: 10px; gap: 7px; } html body.subject-v4 .grade-links a b { font-size: .98rem; } }
 @media (min-width: 701px) and (max-width: 1240px) { html body.subject-v4 .grade-cycles { grid-template-columns: 1fr; } html body.subject-v4 .grade-cycles .grade-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* لا خط تحت الكلام في الموقع (قرار المعلم، 26 Dec 2026): الرابط داخل النص عريض أزرق وخلفيته تظهر عند المرور والتركيز */
+a,button,summary,:is(a,button,summary) *{text-decoration:none!important}
+html body :where(p,small,li,td,dd,figcaption,.muted)>a:not([class]):not(:has(*)){font-weight:700}
+:where(.linklike,.link-btn,.linkish,.rep-link,.tlink,.ra-link,.ec-leave){font-weight:700}
+@media (hover:hover){:where(p,small,li,td,dd,figcaption,.muted)>a:not([class]):not(:has(*)):hover,:is(.linklike,.link-btn,.linkish,.rep-link,.ra-link):hover{background:rgba(47,155,240,.16);border-radius:6px}}
