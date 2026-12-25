@@ -4061,6 +4061,7 @@ p.err { color: #a0221b; }
   .rem-print .rem-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .rem-learn { margin: 6px 0 0; padding-inline-start: 20px; line-height: 1.8; }
+.rem-sheet.ltr .rem-learn { padding-inline: 20px; }
 .rem-lines { height: 64px; background: repeating-linear-gradient(to bottom, transparent 0 30px, #c9d0da 30px 31px); margin-bottom: 8px; }
 .rem-do { line-height: 1.9; }
 
@@ -16791,9 +16792,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=9ba7738f0bd4";
+    var s=document.createElement("script");s.src="app-more.js?v=105b23ae384b";
     s.onload=function(){
-      if(window.__moreBuild==="9ba7738f0bd4")return ok();
+      if(window.__moreBuild==="105b23ae384b")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
