@@ -18707,10 +18707,11 @@ if(isStaff()){const g=d.createElement("script")
 g.src=new URL("hiraa/presenter/studio.js?v=20261224",location.href.split("#")[0]).href
 d.head.appendChild(g)}}
 if(lc&&/^AR-Y\d+-GC-/.test(lc)){const j=n=>fetch(new URL("art/gcse-deck/"+n+".json",location.href.split("#")[0]).href,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)
-Promise.all([j("common"),j(lc)]).then(([common,lesson])=>{if(!lesson)return rest()
-fr.contentWindow.__hiraaBi={common,lesson}
+Promise.all([j("common"),j(lc)]).then(async([common,lesson])=>{if(!lesson)return rest()
+const[workshop,exam]=lesson["@w"]?await Promise.all([j("workshop"),j("../gcse-exam-en")]):[]
+fr.contentWindow.__hiraaBi={common,lesson,workshop,exam}
 const x=d.createElement("script")
-x.src=new URL("hiraa/presenter/bilingual.js?v=1",location.href.split("#")[0]).href
+x.src=new URL("hiraa/presenter/bilingual.js?v=2",location.href.split("#")[0]).href
 x.onload=x.onerror=rest
 d.head.appendChild(x)})}else rest()}catch(e){}}
 waitDeep()})

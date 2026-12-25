@@ -482,5 +482,149 @@
 "نتحقق": [
 "b",
 "Check"
+],
+"التوازن": [
+"r",
+"Balance"
+],
+"مثال ومستقبل": [
+"r",
+"Example and future"
+],
+"مثال وزمنان": [
+"r",
+"Example and two tenses"
+],
+"مثال وزمن آخر": [
+"r",
+"Example and another tense"
+],
+"الحلّ": [
+"r",
+"The solution"
+],
+"الرأي والسبب": [
+"r",
+"Opinion and reason"
+],
+"المستقبل": [
+"r",
+"Future"
+],
+"would like = أودّ أن + المضارع.": [
+"r",
+"would like = أودّ أن + present verb."
+],
+"س2 رسمي، 130–150 كلمة، 28 درجة.": [
+"r",
+"Q2 is formal, 130–150 words, 28 marks."
+],
+"س1 غير رسمي، 80–90 كلمة، 20 درجة.": [
+"r",
+"Q1 is informal, 80–90 words, 20 marks."
+],
+"؟ اسأل عن السعر": [
+"g",
+"ask about the price"
+],
+"للتدريب فقط: لعب الأدوار في الامتحان من المحاور 1 إلى 4": [
+"r",
+"For practice only: exam role plays come from Themes 1 to 4"
+],
+"احفظ الكلمات الثماني.": [
+"g",
+"Learn the eight words."
+],
+"المحور 4: الطموحات المستقبلية والدراسة والعمل": [
+"g",
+"Theme 4: Future aspirations, study and work"
+],
+"المحور 5: البعد الدولي والعالمي": [
+"g",
+"Theme 5: International and global dimension"
+],
+"المحور 2: المنطقة المحلية والعطلات والسفر": [
+"g",
+"Theme 2: Local area, holiday and travel"
+],
+"المحور 3: المدرسة": [
+"g",
+"Theme 3: School"
+],
+"المراجعة النهائية: السنة الثانية": [
+"g",
+"Final revision: year two"
+],
+"@titles": {
+"عندما كنت صغيرا": "When I was younger",
+"القراءة والموسيقى والرياضة والأفلام": "Reading, music, sport and films",
+"من أنا؟ العلاقات والأسرة": "Who am I? Family and relationships",
+"مدخل إلى GCSE العربية (1AA0)": "Introduction to GCSE Arabic (1AA0)",
+"التسوق ووسائل التواصل والتكنولوجيا": "Shopping, social media and technology",
+"الحياة الثقافية: الأعياد والمهرجانات": "Cultural life: celebrations and festivals",
+"الصديق الجيد والقدوة": "A good friend and role models",
+"الحياة اليومية: العادات والطعام": "Daily life: routines and food",
+"طلب المساعدة وحل المشكلات": "Asking for help and solving problems",
+"العطلات: التفضيلات والتجارب": "Holidays: preferences and experiences",
+"السفر والإقامة": "Travel and accommodation",
+"لعب الأدوار (الورقة 2: المهمة 1)": "Role play (Paper 2: Task 1)",
+"الاتجاهات والطعام في المطعم": "Directions and eating out",
+"مهارة الاستماع (الورقة 1)": "Listening skills (Paper 1)",
+"مدينتي: الطقس والأماكن والأنشطة": "My town: weather, places and activities",
+"القراءة والترجمة إلى الإنجليزية (الورقة 3)": "Reading and translation into English (Paper 3)",
+"وصف الصورة (الورقة 2: المهمة 2)": "Describing a picture (Paper 2: Task 2)",
+"المدرسة: أنواعها ويومها وموادها": "School: types, day and subjects",
+"قواعد المدرسة وضغوطها": "School rules and pressures",
+"الاحتفال بالنجاح": "Celebrating success",
+"الرحلات والفعاليات والتبادل المدرسي": "School trips, events and exchanges",
+"مهارة الكتابة (الورقة 4)": "Writing skills (Paper 4)",
+"الترجمة إلى العربية (الورقة 4)": "Translation into Arabic (Paper 4)",
+"الوظائف والمهن": "Jobs and careers",
+"اللغات خارج الصف": "Languages beyond the classroom",
+"الطموحات: الدراسة والتطوع والتدريب": "Ambitions: study, volunteering and training",
+"المحادثة (الورقة 2: المهمة 3)": "Conversation (Paper 2: Task 3)",
+"القواعد للمستوى الأعلى: الأزمنة والتراكيب": "Higher tier grammar: tenses and structures",
+"الأحداث الرياضية والموسيقية العالمية": "International sporting and music events",
+"الحملات والقضايا الإنسانية": "Campaigns and good causes",
+"الموارد الطبيعية": "Natural resources",
+"أن أكون صديقا للبيئة": "Being green",
+"الورقة 4 تحت الوقت": "Paper 4 under timed conditions",
+"اختبار المحادثة التجريبي": "Mock speaking test",
+"مراجعة نهائية وخطة": "Final revision and study plan",
+"الورقتان 1 و3 تحت الوقت": "Papers 1 and 3 under timed conditions",
+"استعمال اللغات خارج الصف": "Using languages outside class",
+"الطموحات: الدراسة الإضافية والتطوع والتدريب": "Ambitions: further study, volunteering and training",
+"مهارة الكتابة (الورقة 4): ورشة امتحان": "Writing skills (Paper 4): exam practice",
+"القواعد للمستوى الأعلى (ورشة امتحان)": "Higher tier grammar (exam practice)",
+"من أنا؟ العلاقات مع الأسرة والأصدقاء": "Who am I? Relationships with family and friends",
+"القراءة والموسيقى والرياضة والأفلام (ورشة الكتابة)": "Reading, music, sport and films (writing practice)",
+"طلب المساعدة وحل المشكلات في السفر": "Asking for help and solving problems while travelling",
+"مهارة الاستماع (الورقة 1): ورشة امتحان": "Listening skills (Paper 1): exam practice",
+"الاحتفال بالنجاح في المدرسة": "Celebrating success at school",
+"القراءة والترجمة إلى الإنجليزية (الورقة 3): ورشة امتحان": "Reading and translation into English (Paper 3): exam practice"
+},
+"احفظ الكلمات.": [
+"g",
+"Learn the words."
+],
+"السابق": [
+"r",
+"Previous"
+],
+"التالي": [
+"r",
+"Next"
+],
+"الورقة 4 · س2: كتابة رسمية (130–150 كلمة)": [
+"r",
+"Paper 4 · Q2: formal writing (130–150 words)"
+],
+"تراكيب مركّبة": [
+"r",
+"Complex structures"
+],
+"أسلوب رسمي": [
+"r",
+"A formal style"
 ]
 }

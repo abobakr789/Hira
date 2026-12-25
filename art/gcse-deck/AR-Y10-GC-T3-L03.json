@@ -1,0 +1,538 @@
+{
+"خريطة الورقة": [
+"g",
+"Paper map"
+],
+"اسأل: أين أكثر الدرجات؟ وأين أكثر الوقت؟": [
+"r",
+"Ask: where are most of the marks, and where does most of the time go?"
+],
+"ماذا يُطلب في كلّ سؤال؟": [
+"g",
+"What does each question ask for?"
+],
+"اسأل عن كلّ نوع: ما أوّل شيء تفعله؟": [
+"r",
+"Ask about each type: what is the first thing you do?"
+],
+"شاهدني أخطّط (1)": [
+"g",
+"Watch me plan (1)"
+],
+"استراتيجية كلّ قسم": [
+"g",
+"A strategy for each section"
+],
+"نمذج بصوت مسموع: ماذا أفعل في أوّل دقيقتين من كلّ قسم؟": [
+"r",
+"Think aloud: what do I do in the first two minutes of each section?"
+],
+"شاهدني أخطّط (2)": [
+"g",
+"Watch me plan (2)"
+],
+"ما فعلته الإجابات القوية": [
+"g",
+"What strong answers did"
+],
+"ضع علامة أمام ما تفعله أنت الآن.": [
+"r",
+"Tick what you already do."
+],
+"ما أضعف الإجابات": [
+"g",
+"What weakened answers"
+],
+"ناقش: أيّ خطأ منها وقعتَ فيه في آخر ورقة؟": [
+"r",
+"Discuss: which of these mistakes did you make in your last paper?"
+],
+"المعيار الذي نصحّح به": [
+"g",
+"The mark scheme we use"
+],
+"يستعمل الطلاب هذه المعايير لتصحيح إجاباتهم.": [
+"r",
+"Students use these criteria to mark their own answers."
+],
+"التدريب الكامل": [
+"g",
+"The full practice"
+],
+"قبل الحصّة وفي أثنائها وبعدها": [
+"g",
+"Before, during and after the lesson"
+],
+"قبل": [
+"g",
+"Before"
+],
+"أثناء": [
+"g",
+"During"
+],
+"بعد": [
+"g",
+"After"
+],
+"ثم": [
+"g",
+"Then"
+],
+"سجلّ أخطاء وخطّة علاج": [
+"r",
+"An error log and a plan to fix mistakes"
+],
+"أحلّل الخطأ (1)": [
+"g",
+"I analyse the mistake (1)"
+],
+"اقترح السبب والعلاج قبل كشفهما": [
+"g",
+"Suggest the cause and the fix before you reveal them"
+],
+"لماذا وقع هذا الخطأ؟": [
+"g",
+"Why did this mistake happen?"
+],
+"ما العلاج الذي يمنع تكراره؟": [
+"g",
+"What fix stops it from happening again?"
+],
+"السبب والعلاج": [
+"r",
+"Cause and fix"
+],
+"أحلّل الخطأ (2)": [
+"g",
+"I analyse the mistake (2)"
+],
+"أحلّل الخطأ (3)": [
+"g",
+"I analyse the mistake (3)"
+],
+"أكتب سجلّي": [
+"g",
+"I write my log"
+],
+"خمسة أخطاء من آخر ورقة حللتها": [
+"g",
+"Five mistakes from the last paper you did"
+],
+"السؤال": [
+"r",
+"Question"
+],
+"ما حدث": [
+"r",
+"What happened"
+],
+"السبب": [
+"r",
+"Cause"
+],
+"العلاج": [
+"r",
+"Fix"
+],
+"الخطأ الذي يتكرّر مرّتين يصبح أولوية المراجعة.": [
+"r",
+"A mistake that happens twice becomes a revision priority."
+],
+"من أخطأ يسجّل السؤال في سجلّ الأخطاء مع سببه.": [
+"r",
+"Students who got it wrong write the question in their error log with its cause."
+],
+"أين أتدرّب في حراء؟": [
+"g",
+"Where do I practise in Hiraa?"
+],
+"اختر ورشة واحدة تعالج أضعف نقطة في سجلّك": [
+"g",
+"Choose one workshop that fixes the weakest point in your log"
+],
+"في الورش نماذج وإجابات تظهر بعد المحاولة.": [
+"r",
+"The workshops have models and answers that appear after you try."
+],
+"أكمل سجلّ أخطائك (5 صفوف).": [
+"g",
+"Complete your error log (5 rows)."
+],
+"ورشة السنة الثانية · الفصل 2 · الدرس 5": [
+"r",
+"Year two workshop · Term 2 · Lesson 5"
+],
+"كم كلمة للسؤال 2؟": [
+"g",
+"How many words for Question 2?"
+],
+"130 إلى 150 كلمة": [
+"r",
+"130 to 150 words"
+],
+"كم دقيقة تقترح الورقة للترجمة؟": [
+"g",
+"How many minutes does the paper suggest for the translation?"
+],
+"نحو 15 دقيقة": [
+"r",
+"About 15 minutes"
+],
+"ما الخطأ الذي يحدّ من المستوى مباشرة؟": [
+"g",
+"Which mistake limits the band straight away?"
+],
+"إغفال نقطة إرشادية": [
+"r",
+"Missing a bullet point"
+],
+"اختبار المحادثة التجريبي": [
+"g",
+"Mock speaking test"
+],
+"أؤدّي اختبار المحادثة كاملًا بشروطه الحقيقية، وأقيّم أدائي بجداول التصحيح، وأحدّد ما أطوّره قبل الامتحان.": [
+"r",
+"I do a full speaking test under real conditions, judge my performance with the mark grids, and decide what to improve before the exam."
+],
+"أذكر خطوات المهام الثلاث.": [
+"r",
+"I can name the steps of the three tasks."
+],
+"أؤدّي المهام الثلاث بالترتيب.": [
+"r",
+"I can do the three tasks in order."
+],
+"أقيّم أدائي وأربطه بمعايير المحادثة.": [
+"r",
+"I can judge my performance against the speaking criteria."
+],
+"أتصرّف في موقف غير متوقّع وأضع هدفا للتحسين.": [
+"r",
+"I can handle an unexpected situation and set a goal for improvement."
+],
+"الورقة 2H: ثلاث مهام · 70 درجة · 25% من المؤهّل": [
+"r",
+"Paper 2H: three tasks · 70 marks · 25% of the qualification"
+],
+"المهمة 1": [
+"r",
+"Task 1"
+],
+"5 نقاط × 2 = 10": [
+"r",
+"5 bullets × 2 = 10"
+],
+"المهمة 2": [
+"r",
+"Task 2"
+],
+"وصف الصورة": [
+"r",
+"Describing a picture"
+],
+"المهمة 3": [
+"r",
+"Task 3"
+],
+"المحادثة": [
+"g",
+"Conversation"
+],
+"أكثر من نصف الدرجات في المحادثة: ثلاثة جداول (المحتوى، والتفاعل والتلقائية، واللغة)، لكلٍّ منها 12 درجة.": [
+"r",
+"More than half of the marks are for the conversation: three grids (content, interaction and spontaneity, language) with 12 marks each."
+],
+"وقت تحضير قبل الاختبار للمهمتين 1 و2، وملاحظات على وجه صفحة واحدة لا تُقرأ منها جمل كاملة. نظّم التدريب التجريبي: تحضير ← المهام الثلاث بالترتيب ← تقييم.": [
+"r",
+"There is preparation time before the test for Tasks 1 and 2, with notes on one side of the page; no full sentences may be read from them. Run the mock test like this: preparation → the three tasks in order → marking."
+],
+"1 · لعب الأدوار": [
+"r",
+"1 · Role play"
+],
+"خمس نقاط، فيها «!» و«؟»": [
+"r",
+"Five bullets, including «!» and «؟»"
+],
+"«؟» يعني أن تسأل أنت؛ والخبر لا يكفي.": [
+"r",
+"«؟» means that you ask; a statement is not enough."
+],
+"2 · الصورة": [
+"r",
+"2 · The picture"
+],
+"وصف الصورة وأسئلة عنها": [
+"r",
+"Describe the picture and answer questions about it"
+],
+"لا يعيد المعلم صياغة السؤال؛ ويكرّره مرتين على الأكثر.": [
+"r",
+"The teacher does not reword the question, and repeats it twice at most."
+],
+"3 · المحادثة": [
+"r",
+"3 · Conversation"
+],
+"أسئلة في موضوعين": [
+"r",
+"Questions on two topics"
+],
+"طوّر الإجابة: رأي، وسبب، ومثال، وأزمنة.": [
+"r",
+"Develop your answer: opinion, reason, example and tenses."
+],
+"في التحضير: جملة واحدة واضحة لكل نقطة، وحضّر سؤال «؟» كاملًا، وتوقّع «!».": [
+"r",
+"In the preparation time: one clear sentence for each bullet, a full question ready for «؟», and be ready for «!»."
+],
+"ابدأ بـ: في الصورة… ثم: مَن؟ أين؟ ماذا يفعلون؟ ثم رأيك وزمنًا آخر.": [
+"r",
+"Start with في الصورة… (in the picture), then: who? where? what are they doing? Then your opinion and another tense."
+],
+"كل إجابة 3–4 جمل: إجابة ← سبب ← مثال بالماضي ← خطة بالمستقبل.": [
+"r",
+"Each answer is 3–4 sentences: answer → reason → example in the past → plan in the future."
+],
+"في أثناء الاختبار": [
+"r",
+"During the test"
+],
+"بادر ولا تنتظر التلقين، واطلب الإعادة بالعربية: «هل يمكن أن تعيد السؤال؟»": [
+"r",
+"Take the lead and do not wait for prompting. Ask for repetition in Arabic: «هل يمكن أن تعيد السؤال؟»"
+],
+"المهمة 3: ما يرفع درجة التفاعل وما يخفضها": [
+"r",
+"Task 3: what raises the interaction mark and what lowers it"
+],
+"تفاعل طبيعي يبادر ويطوّر الإجابة.": [
+"r",
+"Natural interaction that takes the lead and develops the answer."
+],
+"تراكيب متنوّعة غير مكرّرة.": [
+"r",
+"Varied structures that are not repeated."
+],
+"إشارات ناجحة إلى الماضي والمستقبل.": [
+"r",
+"Successful references to the past and the future."
+],
+"في الموقف الرسمي: لغة رسمية بلا عامية.": [
+"r",
+"In a formal situation: formal language with no dialect."
+],
+"إجابات محفوظة متكلّفة تخفض درجة التفاعل.": [
+"r",
+"Stilted, memorised answers lower the interaction mark."
+],
+"انتظار التلقين المنتظم يبقيك في المستوى الأدنى.": [
+"r",
+"Waiting for regular prompting keeps you in the lowest band."
+],
+"تكرار التراكيب نفسها يحدّ من درجة اللغة.": [
+"r",
+"Repeating the same structures limits the language mark."
+],
+"في لعب الأدوار: خبر بدل سؤال عند «؟»، أو تناول عنصر واحد من نقطة لها عنصران.": [
+"r",
+"In role play: a statement instead of a question for «؟», or covering only one part of a two-part bullet."
+],
+"جداول المحادثة (المهمة 3 · 36 درجة)": [
+"r",
+"The conversation grids (Task 3 · 36 marks)"
+],
+"المحتوى والتواصل": [
+"r",
+"Communication and content"
+],
+"إجابات ممتدّة واضحة، وآراء معلّلة، ومعلومات مفصّلة.": [
+"r",
+"Clear, extended answers, justified opinions and detailed information."
+],
+"التفاعل والتلقائية": [
+"r",
+"Interaction and spontaneity"
+],
+"مبادرة وتطوير طبيعي، بلا انتظار للتلقين ولا إجابات محفوظة.": [
+"r",
+"Taking the lead and developing naturally, without waiting for prompting and without memorised answers."
+],
+"اللغة ودقّتها": [
+"r",
+"Linguistic knowledge and accuracy"
+],
+"تراكيب متنوّعة، وأزمنة ناجحة، ودقّة لا تُربك المعنى.": [
+"r",
+"Varied structures, successful tenses, and accuracy that keeps the meaning clear."
+],
+"وقت تحضير وملاحظات صفحة واحدة": [
+"r",
+"Preparation time and one page of notes"
+],
+"المهام الثلاث بالترتيب وبلا توقّف": [
+"r",
+"The three tasks in order, without stopping"
+],
+"تسجيل صوتي يُستمع إليه": [
+"r",
+"A voice recording to listen back to"
+],
+"اقتراح حراء: سجّل الاختبار التجريبي بصوتك (بإذن الطالب) ليستمع إليه ويقيّم نفسه بجداول التصحيح في هذا العرض. وللتدريب على المهام الثلاث: ورش الامتحان في حراء.": [
+"r",
+"Hiraa suggests: record the mock test (with the student's permission) so that students can listen and mark themselves with the grids in this presentation. To practise the three tasks, use the exam workshops in Hiraa."
+],
+"من سجلّ طالب: 1 · «؟»": [
+"r",
+"From a student's log: 1 · «؟»"
+],
+"قلتُ «السعر غالٍ»": [
+"r",
+"I said «السعر غالٍ» (it is expensive)"
+],
+"السبب: لم أصُغ سؤالًا": [
+"r",
+"Cause: I did not form a question"
+],
+"العلاج: أبدأ بأداة استفهام: كم؟ متى؟ هل؟": [
+"r",
+"Fix: I start with a question word: كم؟ متى؟ هل؟"
+],
+"من سجلّ طالب: 2 · الصورة": [
+"r",
+"From a student's log: 2 · The picture"
+],
+"إجابة من كلمتين": [
+"r",
+"A two-word answer"
+],
+"السبب: لم أطوّر": [
+"r",
+"Cause: I did not develop it"
+],
+"العلاج: في الصورة… + لأنّ… + أظنّ أنّ…": [
+"r",
+"Fix: في الصورة… + لأنّ… + أظنّ أنّ…"
+],
+"من سجلّ طالب: 3 · المحادثة": [
+"r",
+"From a student's log: 3 · Conversation"
+],
+"كل الإجابات بالمضارع": [
+"r",
+"Every answer in the present tense"
+],
+"السبب: نسيتُ الأزمنة": [
+"r",
+"Cause: I forgot the tenses"
+],
+"العلاج: أختار الزمن الذي يقتضيه السؤال؛ وأتدرّب على تنويع الأزمنة حين يناسب المعنى.": [
+"r",
+"Fix: I choose the tense the question needs, and practise varying tenses when it suits the meaning."
+],
+"محادثة وتقييم": [
+"g",
+"Conversation and marking"
+],
+"سؤال لم أتوقّعه": [
+"g",
+"A question I did not expect"
+],
+"أدِّ لعب الأدوار مع زميل، وقيّم كل نقطة من 2.": [
+"g",
+"Do the role play with a partner, and give each bullet a mark out of 2."
+],
+"2: تواصل واضح مناسب · 1: واضح جزئيًّا أو ملتبس · 0: لا تواصل": [
+"r",
+"2: clear and suitable · 1: partly clear or ambiguous · 0: no communication"
+],
+"صف صورة لمدة دقيقة: مَن؟ أين؟ ماذا؟ رأيك؟ زمن آخر؟": [
+"g",
+"Describe a picture for one minute: who? where? what? your opinion? another tense?"
+],
+"حاور زميلك 4 دقائق، وقيّمه بالجداول الثلاثة مع مثال لكل درجة.": [
+"g",
+"Talk with your partner for 4 minutes, and mark them with the three grids, with an example for each mark."
+],
+"المحتوى 9: آراء معلّلة · التفاعل 7: انتظر التلقين مرتين · اللغة 8: الماضي ناجح والمستقبل غائب": [
+"r",
+"Content 9: justified opinions · Interaction 7: waited for prompting twice · Language 8: the past works, the future is missing"
+],
+"يطرح كلّ طالب على زميله سؤالًا مفاجئًا في موضوع المحادثة.": [
+"g",
+"Each student asks a partner a surprise question on the conversation topic."
+],
+"استعملوا واحدة من ثلاث طرق: اطلب الإعادة، أو اكسب وقتًا بعبارة، أو أجب بما تعرف ثمّ وسّع.": [
+"g",
+"Use one of three ways: ask for repetition, gain time with a phrase, or answer with what you know and then develop it."
+],
+"ثمّ ضعوا هدفًا للمرّة القادمة.": [
+"g",
+"Then set a goal for next time."
+],
+"الهدف: لا أصمت أكثر من ثلاث ثوانٍ، وأضيف سببًا إلى كلّ إجابة.": [
+"r",
+"Goal: I do not stay silent for more than three seconds, and I add a reason to every answer."
+],
+"لعب الأدوار (المهمة 1)": [
+"g",
+"Role play (Task 1)"
+],
+"ورشة السنة الأولى · الفصل 2 · الدرس 7": [
+"r",
+"Year one workshop · Term 2 · Lesson 7"
+],
+"وصف الصورة (المهمة 2)": [
+"g",
+"Describing a picture (Task 2)"
+],
+"ورشة السنة الأولى · الفصل 3 · الدرس 6": [
+"r",
+"Year one workshop · Term 3 · Lesson 6"
+],
+"المحادثة (المهمة 3)": [
+"g",
+"Conversation (Task 3)"
+],
+"ورشة السنة الثانية · الفصل 1 · الدرس 6": [
+"r",
+"Year two workshop · Term 1 · Lesson 6"
+],
+"الأزمنة والتراكيب": [
+"g",
+"Tenses and structures"
+],
+"كم درجة للمحادثة (المهمة 3)؟": [
+"g",
+"How many marks is the conversation (Task 3)?"
+],
+"36 درجة (12 × 3)": [
+"r",
+"36 marks (12 × 3)"
+],
+"ماذا تفعل عند «؟» في لعب الأدوار؟": [
+"g",
+"What do you do when you see «؟» in the role play?"
+],
+"تطرح سؤالًا أنت": [
+"r",
+"You ask a question"
+],
+"ما الذي يخفض درجة التفاعل والتلقائية؟": [
+"g",
+"What lowers the interaction and spontaneity mark?"
+],
+"الإجابات المحفوظة وانتظار التلقين": [
+"r",
+"Memorised answers and waiting for prompting"
+],
+"سجّل إجابات ممتدّة عن 5 أسئلة محادثة.": [
+"g",
+"Record extended answers to 5 conversation questions."
+],
+"حضّر سؤالًا لكل موقف من مواقف لعب الأدوار.": [
+"g",
+"Prepare a question for each role play situation."
+]
+}

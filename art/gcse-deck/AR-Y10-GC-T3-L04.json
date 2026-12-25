@@ -1,0 +1,566 @@
+{
+"خريطة الورقة": [
+"g",
+"Paper map"
+],
+"اسأل: أين أكثر الدرجات؟ وأين أكثر الوقت؟": [
+"r",
+"Ask: where are most of the marks, and where does most of the time go?"
+],
+"ماذا يُطلب في كلّ سؤال؟": [
+"g",
+"What does each question ask for?"
+],
+"اسأل عن كلّ نوع: ما أوّل شيء تفعله؟": [
+"r",
+"Ask about each type: what is the first thing you do?"
+],
+"شاهدني أخطّط (1)": [
+"g",
+"Watch me plan (1)"
+],
+"استراتيجية كلّ قسم": [
+"g",
+"A strategy for each section"
+],
+"نمذج بصوت مسموع: ماذا أفعل في أوّل دقيقتين من كلّ قسم؟": [
+"r",
+"Think aloud: what do I do in the first two minutes of each section?"
+],
+"شاهدني أخطّط (2)": [
+"g",
+"Watch me plan (2)"
+],
+"ما فعلته الإجابات القوية": [
+"g",
+"What strong answers did"
+],
+"ضع علامة أمام ما تفعله أنت الآن.": [
+"r",
+"Tick what you already do."
+],
+"ما أضعف الإجابات": [
+"g",
+"What weakened answers"
+],
+"ناقش: أيّ خطأ منها وقعتَ فيه في آخر ورقة؟": [
+"r",
+"Discuss: which of these mistakes did you make in your last paper?"
+],
+"المعيار الذي نصحّح به": [
+"g",
+"The mark scheme we use"
+],
+"يستعمل الطلاب هذه المعايير لتصحيح إجاباتهم.": [
+"r",
+"Students use these criteria to mark their own answers."
+],
+"التدريب الكامل": [
+"g",
+"The full practice"
+],
+"قبل الحصّة وفي أثنائها وبعدها": [
+"g",
+"Before, during and after the lesson"
+],
+"التدريب الكامل: «الامتحانات التجريبية» في صفحة GCSE على حراء، بشكل أوراق Pearson نفسه، مع تصحيح فوري. القاموس غير مسموح في الأوراق كلها.": [
+"r",
+"Full practice: «Mock exams» on the GCSE page in Hiraa, in the same format as Pearson's papers, with instant marking. Dictionaries are not allowed in any paper."
+],
+"أحلّل الخطأ (1)": [
+"g",
+"I analyse the mistake (1)"
+],
+"اقترح السبب والعلاج قبل كشفهما": [
+"g",
+"Suggest the cause and the fix before you reveal them"
+],
+"لماذا وقع هذا الخطأ؟": [
+"g",
+"Why did this mistake happen?"
+],
+"ما العلاج الذي يمنع تكراره؟": [
+"g",
+"What fix stops it from happening again?"
+],
+"السبب والعلاج": [
+"r",
+"Cause and fix"
+],
+"أحلّل الخطأ (2)": [
+"g",
+"I analyse the mistake (2)"
+],
+"أحلّل الخطأ (3)": [
+"g",
+"I analyse the mistake (3)"
+],
+"أكتب سجلّي": [
+"g",
+"I write my log"
+],
+"خمسة أخطاء من آخر ورقة حللتها": [
+"g",
+"Five mistakes from the last paper you did"
+],
+"السؤال": [
+"r",
+"Question"
+],
+"ما حدث": [
+"r",
+"What happened"
+],
+"السبب": [
+"r",
+"Cause"
+],
+"العلاج": [
+"r",
+"Fix"
+],
+"الخطأ الذي يتكرّر مرّتين يصبح أولوية المراجعة.": [
+"r",
+"A mistake that happens twice becomes a revision priority."
+],
+"من أخطأ يسجّل السؤال في سجلّ الأخطاء مع سببه.": [
+"r",
+"Students who got it wrong write the question in their error log with its cause."
+],
+"أين أتدرّب في حراء؟": [
+"g",
+"Where do I practise in Hiraa?"
+],
+"اختر ورشة واحدة تعالج أضعف نقطة في سجلّك": [
+"g",
+"Choose one workshop that fixes the weakest point in your log"
+],
+"مدخل إلى الامتحان": [
+"g",
+"Introduction to the exam"
+],
+"في الورش نماذج وإجابات تظهر بعد المحاولة.": [
+"r",
+"The workshops have models and answers that appear after you try."
+],
+"المحادثة": [
+"g",
+"Conversation"
+],
+"كم درجة للمحادثة (المهمة 3)؟": [
+"g",
+"How many marks is the conversation (Task 3)?"
+],
+"36 درجة (12 × 3)": [
+"r",
+"36 marks (12 × 3)"
+],
+"ماذا تفعل عند «؟» في لعب الأدوار؟": [
+"g",
+"What do you do when you see «؟» in the role play?"
+],
+"تطرح سؤالًا أنت": [
+"r",
+"You ask a question"
+],
+"ما الذي يخفض درجة التفاعل والتلقائية؟": [
+"g",
+"What lowers the interaction and spontaneity mark?"
+],
+"الإجابات المحفوظة وانتظار التلقين": [
+"r",
+"Memorised answers and waiting for prompting"
+],
+"مراجعة نهائية وخطة": [
+"g",
+"Final revision and a plan"
+],
+"المصادر: أوراق 3H و4H (2024) ومعاييرها؛ تقرير الممتحنين 4H (2025)؛ المواد التقييمية النموذجية.": [
+"r",
+"Sources: Papers 3H and 4H (2024) and their mark schemes; the examiners' report on 4H (2025); sample assessment materials."
+],
+"أراجع خريطة الأوراق الأربع وأخطائي المتكرّرة، وأبني خطّة مراجعة أسبوعية من سجلّات أخطائي حتى الامتحان.": [
+"r",
+"I review the map of the four papers and my repeated mistakes, and build a weekly revision plan from my error logs until the exam."
+],
+"أحدّد نقاط قوّتي ونقاط ضعفي.": [
+"r",
+"I can name my strengths and my weaknesses."
+],
+"أراجع المهارات الأربع بتدريبات مناسبة.": [
+"r",
+"I can revise the four skills with suitable practice."
+],
+"أربط أخطائي بأولويات المراجعة.": [
+"r",
+"I can link my mistakes to revision priorities."
+],
+"أضع خطة نهائية وأحدّد كيف أقيس نجاحها.": [
+"r",
+"I can make a final plan and decide how to measure its success."
+],
+"المؤهّل: أربع أوراق · 25% لكل مهارة": [
+"r",
+"The qualification: four papers · 25% for each skill"
+],
+"الاستماع": [
+"g",
+"Listening"
+],
+"50 درجة": [
+"r",
+"50 marks"
+],
+"70 درجة": [
+"r",
+"70 marks"
+],
+"القراءة": [
+"g",
+"Reading"
+],
+"الكتابة": [
+"g",
+"Writing"
+],
+"60 درجة": [
+"r",
+"60 marks"
+],
+"الأوراق الأربع متساوية الوزن، فلا تُهمل مهارة؛ وابدأ بالمهارة التي تكرّرت أخطاؤها في سجلّك.": [
+"r",
+"The four papers have equal weight, so do not neglect any skill. Start with the skill whose mistakes keep coming back in your log."
+],
+"الأوقات: الورقة 1 نحو 40 دقيقة (و5 دقائق للقراءة) · الورقة 3 ساعة و5 دقائق · الورقة 4 ساعة و25 دقيقة. القاموس غير مسموح.": [
+"r",
+"Times: Paper 1 about 40 minutes (plus 5 minutes' reading) · Paper 3 1 hour 5 minutes · Paper 4 1 hour 25 minutes. Dictionaries are not allowed."
+],
+"الاستماع والقراءة": [
+"r",
+"Listening and reading"
+],
+"إجابات بالإنجليزية وبالعربية": [
+"r",
+"Answers in English and in Arabic"
+],
+"لغة الإجابة بحسب القسم.": [
+"r",
+"The answer language depends on the section."
+],
+"الترجمتان": [
+"r",
+"The two translations"
+],
+"إلى الإنجليزية (7) وإلى العربية (12)": [
+"r",
+"Into English (7) and into Arabic (12)"
+],
+"الزمن، ولا حذف.": [
+"r",
+"The tense, and leave nothing out."
+],
+"غير رسمي 80–90 · رسمي 130–150": [
+"r",
+"Informal 80–90 · formal 130–150"
+],
+"النقاط الأربع، والنبرة، والأزمنة.": [
+"r",
+"Four bullets, tone and tenses."
+],
+"لعب أدوار · صورة · محادثة": [
+"r",
+"Role play · picture · conversation"
+],
+"طوّر، وبادر، واسأل عند «؟».": [
+"r",
+"Develop, take the lead, and ask when you see «؟»."
+],
+"أسبوعيًّا": [
+"r",
+"Every week"
+],
+"ورقة كاملة واحدة بالتوقيت، وتصحيح بالمعيار، وتحديث سجلّ الأخطاء.": [
+"r",
+"One full timed paper, marked with the criteria, and an updated error log."
+],
+"يوميًّا": [
+"r",
+"Every day"
+],
+"15 دقيقة: مفردات المحاور الخمسة، ومقطع استماع، وسؤال محادثة بصوت مسموع.": [
+"r",
+"15 minutes: words from the five themes, a listening recording, and a conversation question aloud."
+],
+"قبل الامتحان بأسبوع": [
+"r",
+"A week before the exam"
+],
+"لا جديد: بطاقات الأخطاء، والتحيات والخواتم، والأزمنة الثلاثة.": [
+"r",
+"Nothing new: error cards, greetings and endings, and the three tenses."
+],
+"يوم الامتحان": [
+"r",
+"Exam day"
+],
+"دقائق القراءة في الاستماع، ودقائق المراجعة في الكتابة.": [
+"r",
+"Use the reading time in Listening and the checking time in Writing."
+],
+"أهمّ النصائح المشتركة": [
+"g",
+"The most important shared advice"
+],
+"تتناول المطلوب نفسه والنقاط كلها.": [
+"r",
+"They cover exactly what is asked, and every bullet."
+],
+"تلتزم بلغة الإجابة المطلوبة.": [
+"r",
+"They keep to the answer language."
+],
+"تستعمل الماضي والحاضر والمستقبل بنجاح.": [
+"r",
+"They use past, present and future successfully."
+],
+"تترك وقتًا للمراجعة في النهاية.": [
+"r",
+"They leave time to check at the end."
+],
+"تبتعد عن السؤال إلى موضوع عام.": [
+"r",
+"They drift from the question to a general topic."
+],
+"تستعمل العامية أو كلمات إنجليزية.": [
+"r",
+"They use dialect or English words."
+],
+"تحذف من الترجمة أو تخطئ الزمن.": [
+"r",
+"They leave words out of the translation or get the tense wrong."
+],
+"تحفظ إجابات متكلّفة في المحادثة.": [
+"r",
+"They memorise stilted answers for the conversation."
+],
+"أين الدرجات الكبرى؟": [
+"g",
+"Where are the biggest marks?"
+],
+"المهمة 3 وحدها 36 درجة: أكبر مهمة في المؤهّل.": [
+"r",
+"Task 3 alone is worth 36 marks: the biggest task in the qualification."
+],
+"الكتابة الرسمية": [
+"r",
+"Formal writing"
+],
+"السؤال 2 في الورقة 4: نبرة رسمية والنقاط الأربع.": [
+"r",
+"Question 2 in Paper 4: a formal tone and four bullets."
+],
+"القراءة · القسم أ": [
+"r",
+"Reading · Section A"
+],
+"إجابات بالإنجليزية: دقّة المعلومة لا طول الجملة.": [
+"r",
+"Answers in English: accurate information, not long sentences."
+],
+"الأسبوع 1": [
+"r",
+"Week 1"
+],
+"الأسبوع 2": [
+"r",
+"Week 2"
+],
+"الكتابة والترجمتان": [
+"r",
+"Writing and the two translations"
+],
+"الأسبوع 3": [
+"r",
+"Week 3"
+],
+"المحادثة المهام الثلاث": [
+"r",
+"Speaking: the three tasks"
+],
+"الأسبوع 4": [
+"r",
+"Week 4"
+],
+"اختبار تجريبي شامل": [
+"r",
+"A full mock test"
+],
+"من سجلّ طالب: الكتابة": [
+"r",
+"From a student's log: Writing"
+],
+"نقطة مفقودة مرتين": [
+"r",
+"A bullet missed twice"
+],
+"السبب: لا أشطب النقاط": [
+"r",
+"Cause: I do not cross out the bullets"
+],
+"العلاج: عادة ثابتة: أشطب بعد الكتابة": [
+"r",
+"Fix: a fixed habit: I cross out after writing"
+],
+"من سجلّ طالب: الترجمة": [
+"r",
+"From a student's log: Translation"
+],
+"زمن خاطئ في 3 جمل": [
+"r",
+"The wrong tense in 3 sentences"
+],
+"السبب: أترجم بسرعة": [
+"r",
+"Cause: I translate too quickly"
+],
+"العلاج: أحدّد الزمن قبل الكتابة": [
+"r",
+"Fix: I decide the tense before I write"
+],
+"من سجلّ طالب: المحادثة": [
+"r",
+"From a student's log: Speaking"
+],
+"إجابات قصيرة": [
+"r",
+"Short answers"
+],
+"السبب: لا أطوّر": [
+"r",
+"Cause: I do not develop"
+],
+"العلاج: قاعدة: إجابة + سبب + مثال + خطة": [
+"r",
+"Fix: a rule: answer + reason + example + plan"
+],
+"أخطائي المتكرّرة": [
+"g",
+"My repeated mistakes"
+],
+"خطة أربعة أسابيع": [
+"g",
+"A four-week plan"
+],
+"اختبار مصغّر": [
+"g",
+"A mini test"
+],
+"كيف أعرف أنّي نجحت؟": [
+"g",
+"How do I know I have succeeded?"
+],
+"رتّب أخطاءك العشرة الأكثر تكرارًا من سجلّاتك.": [
+"g",
+"Rank your ten most frequent mistakes from your logs."
+],
+"مثال: 1) الزمن في الترجمة 2) النقطة المفقودة 3) العامية…": [
+"r",
+"Example: 1) tense in translation 2) the missing bullet 3) dialect…"
+],
+"ضع خطّة أربعة أسابيع: مهارة لكل أسبوع، ونشاط يومي.": [
+"g",
+"Make a four-week plan: one skill for each week, and a daily activity."
+],
+"الأسبوع 1: استماع وقراءة · يوميًّا: 15 دقيقة مفردات + مقطع استماع": [
+"r",
+"Week 1: listening and reading · every day: 15 minutes of vocabulary + a listening recording"
+],
+"صمّم اختبارًا تجريبيًّا مصغّرًا لزميلك من الأوراق الأربع، مع معيار تصحيح.": [
+"g",
+"Design a mini mock test for your partner from the four papers, with a mark scheme."
+],
+"سؤال استماع + سؤال قراءة + كتابة 80 كلمة + سؤالا محادثة، ولكل سؤال معياره": [
+"r",
+"A listening question + a reading question + 80 words of writing + two conversation questions, each with its criteria"
+],
+"لكلّ مهارة من المهارات الأربع اكتبوا علامة نجاح يمكن قياسها.": [
+"g",
+"For each of the four skills, write a sign of success that you can measure."
+],
+"استبدلوا كلّ عبارة غامضة مثل «أتحسّن في الكتابة» بعبارة لها رقم أو موعد.": [
+"g",
+"Replace every vague phrase, such as «I will get better at writing», with one that has a number or a date."
+],
+"الاستماع: أجيب عن 8 من 10 في مقطعين متتاليين.": [
+"r",
+"Listening: I answer 8 out of 10 in two recordings in a row."
+],
+"المحادثة: أتكلّم دقيقة كاملة بثلاثة أزمنة.": [
+"r",
+"Speaking: I talk for a full minute in three tenses."
+],
+"القراءة: أنهي القسم أ في وقته.": [
+"r",
+"Reading: I finish Section A in time."
+],
+"الكتابة: 90 كلمة فيها النقاط الأربع بلا كلمة عامية.": [
+"r",
+"Writing: 90 words with four bullets and no dialect."
+],
+"ورشة السنة الأولى · الفصل 1 · الدرس 1": [
+"r",
+"Year one workshop · Term 1 · Lesson 1"
+],
+"السنة الأولى · الفصل 2 · الدرس 6 · الفصل 3 · الدرس 5": [
+"r",
+"Year one · Term 2 · Lesson 6 · Term 3 · Lesson 5"
+],
+"الكتابة والترجمة": [
+"g",
+"Writing and translation"
+],
+"السنة الثانية · الفصل 1 · الدرسان 4 و5": [
+"r",
+"Year two · Term 1 · Lessons 4 and 5"
+],
+"السنة الأولى · الفصل 2 · الدرس 7 · الفصل 3 · الدرس 6 · السنة الثانية · الفصل 1 · الدرس 6": [
+"r",
+"Year one · Term 2 · Lesson 7 · Term 3 · Lesson 6 · Year two · Term 1 · Lesson 6"
+],
+"ما وزن كل ورقة من المؤهّل؟": [
+"g",
+"How much of the qualification is each paper worth?"
+],
+"ما أكبر مهمة درجةً؟": [
+"g",
+"Which task has the most marks?"
+],
+"المحادثة (36 درجة)": [
+"r",
+"The conversation (36 marks)"
+],
+"ما النصيحة المشتركة في الكتابة؟": [
+"g",
+"What advice is shared by all the writing tasks?"
+],
+"النقاط الأربع، والبقاء في السؤال، والمراجعة": [
+"r",
+"Four bullets, staying on the question, and checking"
+],
+"خطّة مراجعة لأربعة أسابيع من سجلّاتك.": [
+"g",
+"A four-week revision plan from your logs."
+],
+"ورقة كاملة بالتوقيت كل أسبوع.": [
+"g",
+"A full timed paper every week."
+],
+"بطاقات أخيرة: مفردات، وتحيات، وأزمنة.": [
+"g",
+"Final cards: vocabulary, greetings and tenses."
+],
+"الدرس القادم: الامتحان الرسمي · بالتوفيق!": [
+"g",
+"Next lesson: the official exam · Good luck!"
+]
+}

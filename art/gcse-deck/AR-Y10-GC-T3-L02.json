@@ -1,0 +1,574 @@
+{
+"أضع خطة تحسين وأتوقّع أثرها.": [
+"r",
+"I can make an improvement plan and predict its effect."
+],
+"خريطة الورقة": [
+"g",
+"Paper map"
+],
+"اسأل: أين أكثر الدرجات؟ وأين أكثر الوقت؟": [
+"r",
+"Ask: where are most of the marks, and where does most of the time go?"
+],
+"ماذا يُطلب في كلّ سؤال؟": [
+"g",
+"What does each question ask for?"
+],
+"اسأل عن كلّ نوع: ما أوّل شيء تفعله؟": [
+"r",
+"Ask about each type: what is the first thing you do?"
+],
+"شاهدني أخطّط (1)": [
+"g",
+"Watch me plan (1)"
+],
+"استراتيجية كلّ قسم": [
+"g",
+"A strategy for each section"
+],
+"نمذج بصوت مسموع: ماذا أفعل في أوّل دقيقتين من كلّ قسم؟": [
+"r",
+"Think aloud: what do I do in the first two minutes of each section?"
+],
+"شاهدني أخطّط (2)": [
+"g",
+"Watch me plan (2)"
+],
+"ما فعلته الإجابات القوية": [
+"g",
+"What strong answers did"
+],
+"ضع علامة أمام ما تفعله أنت الآن.": [
+"r",
+"Tick what you already do."
+],
+"ما أضعف الإجابات": [
+"g",
+"What weakened answers"
+],
+"ناقش: أيّ خطأ منها وقعتَ فيه في آخر ورقة؟": [
+"r",
+"Discuss: which of these mistakes did you make in your last paper?"
+],
+"المعيار الذي نصحّح به": [
+"g",
+"The mark scheme we use"
+],
+"يستعمل الطلاب هذه المعايير لتصحيح إجاباتهم.": [
+"r",
+"Students use these criteria to mark their own answers."
+],
+"التدريب الكامل": [
+"g",
+"The full practice"
+],
+"قبل الحصّة وفي أثنائها وبعدها": [
+"g",
+"Before, during and after the lesson"
+],
+"قبل": [
+"g",
+"Before"
+],
+"ورقة كاملة بلا قاموس": [
+"r",
+"A full paper without a dictionary"
+],
+"أثناء": [
+"g",
+"During"
+],
+"توقيت صارم كالامتحان": [
+"r",
+"Strict timing, as in the exam"
+],
+"بعد": [
+"g",
+"After"
+],
+"تصحيح بمعيار التصحيح الرسمي": [
+"r",
+"Marking with the official mark scheme"
+],
+"ثم": [
+"g",
+"Then"
+],
+"سجلّ أخطاء وخطّة علاج": [
+"r",
+"An error log and a plan to fix mistakes"
+],
+"التدريب الكامل: «الامتحانات التجريبية» في صفحة GCSE على حراء، بشكل أوراق Pearson نفسه، مع تصحيح فوري. القاموس غير مسموح في الأوراق كلها.": [
+"r",
+"Full practice: «Mock exams» on the GCSE page in Hiraa, in the same format as Pearson's papers, with instant marking. Dictionaries are not allowed in any paper."
+],
+"أحلّل الخطأ (1)": [
+"g",
+"I analyse the mistake (1)"
+],
+"اقترح السبب والعلاج قبل كشفهما": [
+"g",
+"Suggest the cause and the fix before you reveal them"
+],
+"لماذا وقع هذا الخطأ؟": [
+"g",
+"Why did this mistake happen?"
+],
+"ما العلاج الذي يمنع تكراره؟": [
+"g",
+"What fix stops it from happening again?"
+],
+"السبب والعلاج": [
+"r",
+"Cause and fix"
+],
+"أحلّل الخطأ (2)": [
+"g",
+"I analyse the mistake (2)"
+],
+"أحلّل الخطأ (3)": [
+"g",
+"I analyse the mistake (3)"
+],
+"أكتب سجلّي": [
+"g",
+"I write my log"
+],
+"خمسة أخطاء من آخر ورقة حللتها": [
+"g",
+"Five mistakes from the last paper you did"
+],
+"السؤال": [
+"r",
+"Question"
+],
+"ما حدث": [
+"r",
+"What happened"
+],
+"السبب": [
+"r",
+"Cause"
+],
+"العلاج": [
+"r",
+"Fix"
+],
+"الخطأ الذي يتكرّر مرّتين يصبح أولوية المراجعة.": [
+"r",
+"A mistake that happens twice becomes a revision priority."
+],
+"خطة وأثرها": [
+"g",
+"A plan and its effect"
+],
+"من أخطأ يسجّل السؤال في سجلّ الأخطاء مع سببه.": [
+"r",
+"Students who got it wrong write the question in their error log with its cause."
+],
+"أين أتدرّب في حراء؟": [
+"g",
+"Where do I practise in Hiraa?"
+],
+"اختر ورشة واحدة تعالج أضعف نقطة في سجلّك": [
+"g",
+"Choose one workshop that fixes the weakest point in your log"
+],
+"القواعد للمستوى الأعلى": [
+"g",
+"Higher tier grammar"
+],
+"في الورش نماذج وإجابات تظهر بعد المحاولة.": [
+"r",
+"The workshops have models and answers that appear after you try."
+],
+"بأيّ لغة تجيب في القسم ب من الورقة 3H؟": [
+"g",
+"Which language do you answer in for Section B of Paper 3H?"
+],
+"كم مرة يُسمع كل مقطع في الورقة 1؟": [
+"g",
+"How many times do you hear each recording in Paper 1?"
+],
+"ما الخطأان الأشهر في الترجمة إلى الإنجليزية؟": [
+"g",
+"What are the two most common mistakes in translation into English?"
+],
+"بالعربية": [
+"r",
+"In Arabic"
+],
+"مرتين": [
+"r",
+"Twice"
+],
+"الزمن الخاطئ والحذف": [
+"r",
+"The wrong tense and missing words"
+],
+"أكمل سجلّ أخطائك (5 صفوف).": [
+"g",
+"Complete your error log (5 rows)."
+],
+"الورقة 4 تحت الوقت": [
+"g",
+"Paper 4 under timed conditions"
+],
+"المصادر: ورقة 4H (24 مايو 2024) ومعيار تصحيحها؛ تقرير الممتحنين للورقة 4H (2025).": [
+"r",
+"Sources: Paper 4H (24 May 2024) and its mark scheme; the examiners' report on Paper 4H (2025)."
+],
+"أتدرّب على ورقة الكتابة كاملة بالتوقيت، وأصحّح النصين والترجمة بجداول التصحيح، وأبني سجلّ أخطاء وخطّة علاج.": [
+"r",
+"I practise a full Writing paper under timed conditions, mark both texts and the translation with the mark grids, and build an error log and a plan to fix my mistakes."
+],
+"أحدّد وقت كل مهمة في الورقة 4.": [
+"r",
+"I can set the time for each task in Paper 4."
+],
+"أكتب وأترجم في الوقت المحدّد.": [
+"r",
+"I can write and translate in the time given."
+],
+"أقيّم إجابتي بالمعايير وأصنّف أخطائي.": [
+"r",
+"I can judge my answer against the criteria and sort my mistakes."
+],
+"الورقة 4H: ساعة و25 دقيقة · 60 درجة · 25% من المؤهّل": [
+"r",
+"Paper 4H: 1 hour 25 minutes · 60 marks · 25% of the qualification"
+],
+"السؤال 1": [
+"r",
+"Question 1"
+],
+"غير رسمي: (أ) أو (ب)": [
+"r",
+"Informal: (A) or (B)"
+],
+"80–90 كلمة · 20 درجة": [
+"r",
+"80–90 words · 20 marks"
+],
+"السؤال 2": [
+"r",
+"Question 2"
+],
+"رسمي: (أ) أو (ب)": [
+"r",
+"Formal: (A) or (B)"
+],
+"130–150 كلمة · 28 درجة": [
+"r",
+"130–150 words · 28 marks"
+],
+"السؤال 3": [
+"r",
+"Question 3"
+],
+"ترجمة إلى العربية": [
+"r",
+"Translation into Arabic"
+],
+"12 درجة": [
+"r",
+"12 marks"
+],
+"تختار سؤالًا واحدًا من 1 ومن 2، وتجيب عن 3. وفي السؤالين 1 و2 أربع نقاط إرشادية يجب تناولها كلها.": [
+"r",
+"You choose one task in Question 1 and one in Question 2, and you answer Question 3. Questions 1 and 2 have four bullet points, and you must cover them all."
+],
+"الورقة نفسها تقترح نحو 15 دقيقة للسؤال 3. اقتراح حراء للباقي: السؤال 1 نحو 20 دقيقة · السؤال 2 نحو 40 دقيقة · مراجعة 10 دقائق (نصيحة تقرير 2025).": [
+"r",
+"The paper itself suggests about 15 minutes for Question 3. Hiraa suggests for the rest: Question 1 about 20 minutes · Question 2 about 40 minutes · checking 10 minutes (advice from the 2025 report)."
+],
+"س1 · غير رسمي": [
+"r",
+"Q1 · informal"
+],
+"إعلان أو رسالة أو بريد لصديق": [
+"r",
+"An advert, a message or an email to a friend"
+],
+"النقاط الأربع كلها، ونبرة ودّية، والأزمنة الثلاثة.": [
+"r",
+"All four bullets, a friendly tone and three tenses."
+],
+"س2 · رسمي": [
+"r",
+"Q2 · formal"
+],
+"رسالة أو مقال لجهة رسمية": [
+"r",
+"A letter or article for a formal reader"
+],
+"نبرة رسمية من التحية إلى الخاتمة، والتزم بالسؤال نفسه.": [
+"r",
+"A formal tone from greeting to ending, and stay on the exact question."
+],
+"س3 · ترجمة": [
+"r",
+"Q3 · translation"
+],
+"فقرة إنجليزية قصيرة إلى العربية": [
+"r",
+"A short English paragraph into Arabic"
+],
+"الفصول ومفردات السياحة والأزمنة: أكثر ما ميّز الإجابات.": [
+"r",
+"Seasons, tourism words and tenses: what set the best answers apart."
+],
+"س1 · التخطيط": [
+"r",
+"Q1 · planning"
+],
+"دقيقتان: جملة أو جملتان لكل نقطة، وحدّد زمن كل نقطة.": [
+"r",
+"Two minutes: one or two sentences for each bullet, and decide the tense of each one."
+],
+"س2 · التخطيط": [
+"r",
+"Q2 · planning"
+],
+"3 دقائق: التحية الرسمية ← النقاط الأربع بالترتيب ← رأي معلّل ← خاتمة رسمية.": [
+"r",
+"3 minutes: a formal greeting → the four bullets in order → a justified opinion → a formal ending."
+],
+"س3 · الترجمة": [
+"r",
+"Q3 · translation"
+],
+"حدّد الزمن والمفرد والجمع والمذكر والمؤنث قبل أن تكتب، ولا تترك كلمة.": [
+"r",
+"Decide the tense, singular or plural, and masculine or feminine before you write, and leave no word out."
+],
+"المراجعة": [
+"r",
+"Checking"
+],
+"10 دقائق: النقاط الأربع؟ الأزمنة؟ كلمات إنجليزية أو عامية؟ عدد الكلمات؟": [
+"r",
+"10 minutes: four bullets? Tenses? English words or dialect? Word count?"
+],
+"الورقة 4H: صيف 2025": [
+"r",
+"Paper 4H: summer 2025"
+],
+"تناولت النقاط الأربع كلها.": [
+"r",
+"They covered all four bullets."
+],
+"التزمت بالسؤال نفسه لا بالموضوع العام.": [
+"r",
+"They kept to the exact question, not the general topic."
+],
+"ترجمت مفردات السياحة بدقة (holiday destination · tourist attractions).": [
+"r",
+"They translated the tourism words accurately (holiday destination · tourist attractions)."
+],
+"جاءت ممن تدرّبوا على جمل وموضوعات متنوّعة.": [
+"r",
+"They came from students who had practised varied sentences and topics."
+],
+"أغفلت نقطة إرشادية.": [
+"r",
+"They missed a bullet point."
+],
+"كتبت عن «الرياضة والحياة الصحية» عامةً بدل الرياضة في المدرسة.": [
+"r",
+"They wrote about «sport and healthy living» in general instead of sport at school."
+],
+"استعملت العامية أو كلمات إنجليزية.": [
+"r",
+"They used dialect or English words."
+],
+"أخطاء أساسية في الأزمنة، وخلط في الفصول (spring = ربيع).": [
+"r",
+"Basic tense mistakes and mixed-up seasons (spring = ربيع)."
+],
+"جداول التصحيح (معيار 2024)": [
+"g",
+"The mark grids (2024 mark scheme)"
+],
+"السؤال 1 (20)": [
+"r",
+"Question 1 (20)"
+],
+"المحتوى والتواصل 12 · اللغة ودقّتها 8. والنقطة المفقودة تحدّ من المستوى.": [
+"r",
+"Communication and content 12 · linguistic knowledge and accuracy 8. A missing bullet limits the band."
+],
+"السؤال 2 (28)": [
+"r",
+"Question 2 (28)"
+],
+"المحتوى والتواصل 16 · اللغة ودقّتها 12. والنبرة الرسمية شرط.": [
+"r",
+"Communication and content 16 · linguistic knowledge and accuracy 12. A formal tone is required."
+],
+"السؤال 3 (12)": [
+"r",
+"Question 3 (12)"
+],
+"تُقدَّر الترجمة بمستويات على الفقرة كلها: نقل المعنى ودقّة اللغة.": [
+"r",
+"The translation is marked in bands for the whole passage: conveying the meaning and accuracy of language."
+],
+"من سجلّ طالب: س1": [
+"r",
+"From a student's log: Q1"
+],
+"نسيتُ النقطة الرابعة": [
+"r",
+"I forgot the fourth bullet"
+],
+"السبب: لم أشطب النقاط بعد كتابتها": [
+"r",
+"Cause: I did not cross out the bullets after writing them"
+],
+"العلاج: أشطب كل نقطة بعد أن أكتبها": [
+"r",
+"Fix: I cross out each bullet once I have written it"
+],
+"من سجلّ طالب: س2": [
+"r",
+"From a student's log: Q2"
+],
+"كتبتُ «هاي» في رسالة رسمية": [
+"r",
+"I wrote «هاي» (hi) in a formal letter"
+],
+"السبب: خلطتُ النبرة": [
+"r",
+"Cause: I mixed up the tone"
+],
+"العلاج: تحية وخاتمة رسميتان محفوظتان": [
+"r",
+"Fix: a formal greeting and ending that I know by heart"
+],
+"من سجلّ طالب: س3": [
+"r",
+"From a student's log: Q3"
+],
+"ترجمتُ spring «صيف»": [
+"r",
+"I translated spring as «صيف» (summer)"
+],
+"السبب: لم أراجع الفصول": [
+"r",
+"Cause: I did not revise the seasons"
+],
+"العلاج: بطاقة: الفصول والشهور والأيام": [
+"r",
+"Fix: a card with the seasons, months and days"
+],
+"خطّة في دقيقتين": [
+"g",
+"A plan in two minutes"
+],
+"من ودّي إلى رسمي": [
+"g",
+"From friendly to formal"
+],
+"أصحّح بالجدولين": [
+"g",
+"I mark with the two grids"
+],
+"خطّط إجابة السؤال 1 في دقيقتين: نقطة ← جملة ← زمن.": [
+"g",
+"Plan an answer to Question 1 in two minutes: bullet → sentence → tense."
+],
+"مثال: النقطة 1 ← «في الصيف الماضي زرتُ…» (ماضٍ) · النقطة 4 ← «سأزور…» (مستقبل)": [
+"r",
+"Example: bullet 1 → «في الصيف الماضي زرتُ…» (past) · bullet 4 → «سأزور…» (future)"
+],
+"حوّل رسالة غير رسمية إلى رسمية: التحية، والضمائر، والخاتمة.": [
+"g",
+"Turn an informal message into a formal one: the greeting, the pronouns and the ending."
+],
+"صحّح إجابة السؤال 2 بالجدولين، وأعطِ درجة لكل جدول مع تعليل.": [
+"g",
+"Mark the answer to Question 2 with the two grids, and give a mark for each grid with a reason."
+],
+"مثال: المحتوى 12 من 16 (النقطة 3 قصيرة) · اللغة 9 من 12 (خطآن في الزمن)": [
+"r",
+"Example: content 12 out of 16 (bullet 3 is short) · language 9 out of 12 (two tense mistakes)"
+],
+"من سجلّ أخطائكم اختاروا خطأ واحدًا يتكرّر في الورقة 4. ضعوا له علاجًا وموعدًا وطريقة قياس.": [
+"g",
+"From your error logs, choose one mistake that keeps coming back in Paper 4. Give it a fix, a date and a way to measure it."
+],
+"توقّعوا أثره في الدرجة.": [
+"g",
+"Predict its effect on the mark."
+],
+"مثال: الخطأ: نسيان النقطة الرابعة.": [
+"r",
+"Example: the mistake is forgetting the fourth bullet."
+],
+"العلاج: أشطب كلّ نقطة بعد كتابتها. الموعد: في كلّ تدريب قبل الامتحان. القياس: ثلاث إجابات متتالية فيها النقاط الأربع.": [
+"r",
+"Fix: I cross out each bullet after writing it. Date: in every practice before the exam. Measure: three answers in a row with all four bullets."
+],
+"الأثر: النقطة المفقودة تحدّ من مستوى المحتوى، فعلاجها يرفع سقف الدرجة.": [
+"r",
+"Effect: a missing bullet limits the content band, so fixing it raises the highest mark you can reach."
+],
+"ورشة السنة الثانية · الفصل 1 · الدرس 4": [
+"r",
+"Year two workshop · Term 1 · Lesson 4"
+],
+"الترجمة إلى العربية": [
+"g",
+"Translation into Arabic"
+],
+"ورشة السنة الثانية · الفصل 1 · الدرس 5": [
+"r",
+"Year two workshop · Term 1 · Lesson 5"
+],
+"ورشة السنة الثانية · الفصل 2 · الدرس 5": [
+"r",
+"Year two workshop · Term 2 · Lesson 5"
+],
+"الكتابة غير الرسمية": [
+"g",
+"Informal writing"
+],
+"ورشة السنة الأولى · الفصل 1 · الدرس 8": [
+"r",
+"Year one workshop · Term 1 · Lesson 8"
+],
+"كم كلمة للسؤال 2؟": [
+"g",
+"How many words for Question 2?"
+],
+"130 إلى 150 كلمة": [
+"r",
+"130 to 150 words"
+],
+"كم دقيقة تقترح الورقة للترجمة؟": [
+"g",
+"How many minutes does the paper suggest for the translation?"
+],
+"نحو 15 دقيقة": [
+"r",
+"About 15 minutes"
+],
+"ما الخطأ الذي يحدّ من المستوى مباشرة؟": [
+"g",
+"Which mistake limits the band straight away?"
+],
+"إغفال نقطة إرشادية": [
+"r",
+"Missing a bullet point"
+],
+"أعد كتابة إجابتك الأضعف بعد التصحيح.": [
+"g",
+"Rewrite your weakest answer after marking it."
+],
+"ترجم فقرة قصيرة كل يومين.": [
+"g",
+"Translate a short paragraph every two days."
+]
+}
