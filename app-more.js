@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="06099ebdc4e2"
+window.__moreBuild="1e1e6abeeac2"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -13749,7 +13749,13 @@ try{await wait(f.contentDocument.fonts.ready,3e3)}catch(e){}f.contentWindow.prin
 setTimeout(()=>f.remove(),6e4)}var stimCard=(s,rec)=>{const paras=Array.isArray(s.paras)?s.paras:[]
 const t=s.tbl
 const sd=/[\u0600-\u06FF]/.test((s.title_ar||"")+paras.join(""))?"rtl":"ltr"
-return`<details class="bench-stim" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${qEsc(s.title_ar)}</summary>\n        <div class="bs-body">${sayBtn(s.audio_url)}${rec?recBtn("stim",s.id,s.audio_url):""}${paras.map((p,k)=>`<p>${qEsc(p)}${paras.length>1||!/^UT-/.test(s.id||"")?` <sup>${k+1}</sup>`:""}</p>`).join("")}\n        ${t&&Array.isArray(t.imgs)?t.imgs.filter(m=>m&&/^art\/[\w\/-]+\.(webp|png|jpe?g)$/.test(m.src)).map(m=>`<img class="bs-img" src="${m.src}" alt="${esc(m.alt||"")}">`).join(""):""}\n        ${t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${qEsc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${qEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}\n        ${t&&Array.isArray(t.bars)?`<div class="bs-bars">${t.caption?`<p class="muted">${esc(t.caption)}</p>`:""}${t.bars.map(b=>`<div class="bs-bar"><span>${esc(b[0])}</span><i><em style="width:${barPct(t,b)}%"></em></i><b>${esc(String(b[1]))}${esc(t.unit==null?"%":t.unit)}</b></div>`).join("")}</div>`:""}</div></details>`}
+const tv=/^TV-/.test(s.id||""),chat=tv&&t&&t.rows&&t.head&&t.head[0]==="المتحدث"
+const skin=!tv?"":chat?" bs-chat":/دفتر/.test(s.kind_ar||"")?" bs-note":/رسالة/.test(s.kind_ar||"")?" bs-letter":" bs-plain"
+const who={}
+if(chat)t.rows.forEach(r=>{if(!(r[0]in who))who[r[0]]=Object.keys(who).length%2})
+const tvP=p=>{const m=/^((?:وقال|قال) تعالى: )?(﴿[^﴾]+﴾)\s*(\[[^\]]+\])?$/.exec(p)
+return m?`<p class="bs-ay">${qEsc(m[2])}${m[3]?`<small>${esc(m[3].slice(1,-1))}</small>`:""}</p>`:`<p${/^(وقال|قال) ﷺ/.test(p)?' class="bs-hd"':""}>${qEsc(p)}</p>`}
+return`<details class="bench-stim${skin}" dir="${sd}" open><summary><span class="bs-kind">${esc(s.kind_ar||"")}</span> ${qEsc(s.title_ar)}</summary>\n        <div class="bs-body">${sayBtn(s.audio_url)}${rec?recBtn("stim",s.id,s.audio_url):""}${tv?paras.map(tvP).join(""):paras.map((p,k)=>`<p>${qEsc(p)}${paras.length>1||!/^UT-/.test(s.id||"")?` <sup>${k+1}</sup>`:""}</p>`).join("")}\n        ${t&&Array.isArray(t.imgs)?t.imgs.filter(m=>m&&/^art\/[\w\/-]+\.(webp|png|jpe?g)$/.test(m.src)).map(m=>`<img class="bs-img" src="${m.src}" alt="${esc(m.alt||"")}">`).join(""):""}\n        ${chat?`<div class="bs-talk">${t.rows.map(r=>`<div class="bs-say${who[r[0]]?" b":""}"><b>${esc(r[0])}</b>${qEsc(r[1])}</div>`).join("")}</div>`:t&&t.rows?`<table class="bs-tbl"><caption>${esc(t.caption||"")}</caption>${t.head?`<thead><tr>${t.head.map(c=>`<th>${qEsc(c)}</th>`).join("")}</tr></thead>`:""}<tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${qEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}\n        ${t&&Array.isArray(t.bars)?`<div class="bs-bars">${t.caption?`<p class="muted">${esc(t.caption)}</p>`:""}${t.bars.map(b=>`<div class="bs-bar"><span>${esc(b[0])}</span><i><em style="width:${barPct(t,b)}%"></em></i><b>${esc(String(b[1]))}${esc(t.unit==null?"%":t.unit)}</b></div>`).join("")}</div>`:""}</div></details>`}
 async function pageReset(){const h=navH()
 setNav("")
 if(!state.session){for(let i=0;i<15&&!state.session;i++){const{data}=await sb.auth.getSession()
