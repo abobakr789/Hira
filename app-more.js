@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="d2e0955cd370"
+window.__moreBuild="b4b23f3b2d5e"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -13124,7 +13124,8 @@ const src=panel.querySelector(".lx-src")
 if(src)src.addEventListener("toggle",()=>{if(src.open){lxSeen(x.parts[1])
 lsPaint()}})
 lsPaint()}const lsKey="hira-ls-"+l.code
-const lsSeen=(()=>{try{return new Set(JSON.parse(localStorage.getItem(lsKey)||"[]"))}catch(e){return new Set}})()
+const lsSeen=(()=>{if(kgVa())return new Set((kgVaRows().find(x=>x.lesson_id===l.id)||{}).tabs)
+try{return new Set(JSON.parse(localStorage.getItem(lsKey)||"[]"))}catch(e){return new Set}})()
 const lsGroupOf=k=>{if(LX){const x=LXT.find(t=>t.parts.includes(k))
 return x?x.st:"learn"}const b=document.getElementById("tab-"+k)
 return b?b.dataset.g:"learn"}
@@ -13134,7 +13135,8 @@ const lsFlush=()=>{lsTimer=null
 if(!lsCloud||!lsPend.size)return
 const batch=[...lsPend]
 lsPend=new Set
-sb.rpc("save_lesson_tabs",{p_lesson:l.id,p_tabs:batch}).then(({error})=>{if(error)batch.forEach(k=>lsPend.add(k))
+if(kgVa()){kgVaMark(l.id,batch)
+return}sb.rpc("save_lesson_tabs",{p_lesson:l.id,p_tabs:batch}).then(({error})=>{if(error)batch.forEach(k=>lsPend.add(k))
 else if(batch.includes("explained"))seqBar().catch(()=>{})},()=>batch.forEach(k=>lsPend.add(k)))}
 const lsSave=k=>{if(!lsCloud)return
 lsPend.add(k)
@@ -14225,8 +14227,16 @@ const{error}=await sb.rpc("set_self_check",{p_lesson:v.lesson_id,p_level:n})
 if(error){toast("تعذّر الحفظ. حاول مرة أخرى.")
 return}box.innerHTML=`<h2>${n===1?"شكرًا لأنك أخبرتنا. سيساعدك معلمك.":"أحسنت! حُفظ قنديلك."}</h2>`})}var kgCover=code=>rdImgUrl(`art/kg-books/${String(code).replace(/-(N|NN)-/,"-")}/p1.webp`)
 var kgDay=d=>new Date(d).toLocaleDateString("en-CA",{timeZone:"Asia/Dubai"})
-var kgMark=(id,k)=>sb.rpc("save_lesson_tabs",{p_lesson:id,p_tabs:[k]}).then(()=>{},()=>{})
-var kgMarkSoon=(id,k)=>{if(!(state.session&&isStudent()&&!state.viewAs))return
+var kgVa=()=>!!state.viewAs&&kcOn()
+var kgVaRows=()=>{try{return JSON.parse(sessionStorage.getItem("hira-kgva")||"[]")}catch(e){return[]}}
+var kgVaMark=(id,ks)=>{const L=kgVaRows()
+let r=L.find(x=>x.lesson_id===id)
+if(!r)L.push(r={lesson_id:id,tabs:[]})
+r.tabs=[...new Set([...r.tabs,...ks])]
+r.updated_at=(new Date).toISOString()
+try{sessionStorage.setItem("hira-kgva",JSON.stringify(L))}catch(e){}}
+var kgMark=(id,k)=>kgVa()?kgVaMark(id,[k]):sb.rpc("save_lesson_tabs",{p_lesson:id,p_tabs:[k]}).then(()=>{},()=>{})
+var kgMarkSoon=(id,k)=>{if(!(state.session&&isStudent()&&(!state.viewAs||kgVa())))return
 const at=location.hash
 setTimeout(()=>{if(location.hash===at&&document.visibilityState==="visible")kgMark(id,k)},2e4)}
 var kgIc=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${KG_IC[k]}</svg>`
@@ -14286,7 +14296,8 @@ const mine=await stuSubjs().catch(()=>null),subs=["islamic","arabic","social"].f
 const[KV,uR,tR,locks,msts,acc,asg]=await Promise.all([kgVoices(),sb.from("units").select("id, term, sort_order, subject_id, lessons(id, code, title_ar, title_en, sort_order)").eq("year_group",g).eq("track",tr).in("subject_id",subs.map(k=>SUBJECTS[k].id)).order("term").order("sort_order"),sb.from("lesson_tabs_seen").select("lesson_id, tabs, updated_at").eq("student_id",me),studentLocks().catch(()=>[]),Promise.all(subs.map(k=>lessonMastery(g,SUBJECTS[k].id).catch(()=>null))),gradeAccess(g).catch(()=>"none"),cls.length?sb.from("assignments").select("id, title_ar, lesson_id, tasks, due_at, created_at, class_id, teacher_id, targeted").in("class_id",cls.map(c=>c.id)).order("due_at",{ascending:true}).then(r=>r.data||[]):Promise.resolve([])])
 if(uR.error||!(uR.data||[]).length){root.classList.remove("kh-mode")
 window.removeEventListener("hashchange",off)
-return false}const today=kgDay(Date.now()),seen={};(tR.data||[]).forEach(r=>{seen[r.lesson_id]={t:new Set(r.tabs||[]),d:kgDay(r.updated_at)}})
+return false}if(kgVa())tR.data=kgVaRows()
+const today=kgDay(Date.now()),seen={};(tR.data||[]).forEach(r=>{seen[r.lesson_id]={t:new Set(r.tabs||[]),d:kgDay(r.updated_at)}})
 const mst=Object.assign({},...msts.map(m=>m||{})),ok=id=>mst[id]>=MASTERED
 const S=id=>(seen[id]||{t:new Set}).t,dOf=id=>(seen[id]||{}).d
 const lsn=l=>S(l.id).has("explained")||mst[l.id]!=null,gm=l=>S(l.id).has("games"),bk=l=>S(l.id).has("kgbook")

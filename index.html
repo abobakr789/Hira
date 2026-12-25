@@ -16869,9 +16869,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=d2e0955cd370";
+    var s=document.createElement("script");s.src="app-more.js?v=b4b23f3b2d5e";
     s.onload=function(){
-      if(window.__moreBuild==="d2e0955cd370")return ok();
+      if(window.__moreBuild==="b4b23f3b2d5e")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19234,7 +19234,7 @@ try{local=localStorage.getItem("hiraa-tilawa")||localStorage.getItem("hiraa-mush
 try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"null")}catch(e){}if(!isRealSuper()||!v||!v.role||v.role==="super_admin"){state.viewAs=null
 renderViewAs()
 return}state.viewAs=v.role
-if(v.role==="student"||v.role==="parent"){state.myGrades=[v.grade||7]
+if(v.role==="student"||v.role==="parent"){state.myGrades=[v.role==="parent"?Math.max(1,v.grade??7):v.grade??7]
 state.myTrack=v.track||"native"}state.vaSchool=v.role==="school_admin"?v.school||null:null
 state.vaSubs=v.role==="hod"?[v.subj||1]:null
 state.vaDeleg=v.role==="coord"?{subject_id:v.subj||1,grades:VA_STAGES[v.stage||"p1"][2],perms:v.kit?["classes","curr","tt","kit"]:["classes","curr","tt"],by:"معاينة"}:null
@@ -19259,7 +19259,7 @@ bar.setAttribute("aria-label",en?"View as":"عرض الموقع كـ")
 let open=false
 try{open=sessionStorage.getItem("hira-va-open")==="1"}catch(e){}bar.classList.toggle("open",open)
 const cur=R.find(x=>x[0]===role)||R[0]
-bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${(v.grade||7)===i+1?"selected":""}>${GR(i+1)}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
+bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"عرض الموقع كـ"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"عرض الموقع كـ"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade" aria-label="${en?"Grade":"الصف"}">${Array.from({length:role==="student"?14:12},(_,i)=>role==="student"?i-1:i+1).map(y=>`<option value="${y}" ${state.myGrades[0]===y?"selected":""}>${y>0?GR(y):y?en?"KG1":"الروضة الأولى":en?"KG2":"الروضة الثانية"}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
 vaMaintChip(bar)
 if(!bar.querySelector(".va-x")){const x=document.createElement("button")
 x.type="button"
@@ -19273,7 +19273,7 @@ bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade||7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null})
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null})
 if(r==="hod")location.hash="#/dept-lead"
 else if(r==="coord")location.hash="#/teacher"
 else if(r==="teacher")location.hash="#/teacher"
@@ -19288,9 +19288,12 @@ if(!state.vaSchools&&!state.vaSchoolsLoading){state.vaSchoolsLoading=true
 sb.rpc("darna_schools_list").then(({data})=>{state.vaSchools=data||[]
 state.vaSchoolsLoading=false
 if(state.viewAs==="school_admin")renderViewAs()},()=>{state.vaSchoolsLoading=false})}}const g=bar.querySelector("#vaGrade"),t=bar.querySelector("#vaTrack")
-const upd=()=>setViewAs({role,grade:+g.value,track:t.value})
+const upd=()=>{const kg=role==="student"&&+g.value<=0
+if(kg&&location.hash!=="#/my")history.replaceState(null,"","#/my")
+setViewAs({role,grade:+g.value,track:t.value})}
 if(g)g.onchange=upd
-if(t)t.onchange=upd}let bellTimer=null
+if(t)t.onchange=upd
+if(g&&bar.classList.contains("open"))bar.scrollLeft+=g.getBoundingClientRect().left-bar.getBoundingClientRect().left-90}let bellTimer=null
 async function refreshBell(){const wrap=document.getElementById("bellWrap")
 if(!wrap)return
 if(!state.session){wrap.hidden=true
@@ -20896,6 +20899,9 @@ let khAudio=null
 ;
 ;
 ;;;
+;
+;
+;
 ;
 ;
 ;
@@ -26295,7 +26301,7 @@ setTimeout(()=>toast(`🔒 فعّل التحقق بخطوتين لحساب ال�
 return}if(p0==="complete")return pageComplete()
 if(p0==="mfa")return pageMfa()
 if(p0==="security")return pageSecurity()
-if(p0===""&&kcOn()&&!state.viewAs){location.replace("#/my")
+if(p0===""&&kcOn()){location.replace("#/my")
 return}if(p0==="")return pageHome()
 if(p0==="section"&&parts[1])return pageSection(decodeURIComponent(parts[1]))
 if(p0==="grades"&&!params.get("subject")&&!params.get("track")){location.replace("#/")
