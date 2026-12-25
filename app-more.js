@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="f943bccd76f5"
+window.__moreBuild="ac9572ed57ff"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -4186,7 +4186,9 @@ return{k,w,v:ssVerb(w),r:b.slice(w.length)}}).filter(c=>!/^(?:أفتخر|أفخ�
 return L.map((c,i)=>{const vo=/[\u064B-\u0650\u0652]/.test(c.w+c.r)
 let w=c.v==="أثمن"||c.v==="أقدر"?vo?"أُبَيِّنُ":"أبيّن":c.w
 if(own&&c.v&&vo)w=/ي$/.test(w)?w.replace(/[\u064E\u0650]?ي$/,"ِيَ"):w.replace(/\u064F(\u0651?)(ها|هُما|هُ|ه)?$/,"َ$1$2")
-return(i?(c.k?"،":"")+(vo?" وَ":" و"):"")+w+(own?c.r.replace("وَلا أُسْرِفُ","وَلا أُسْرِفَ"):c.r)}).join("")}function fbCan(s,en,own){if(!en&&/^\s*(?:🎯|أ[\u064B-\u0652])/.test(s.oa||""))return ssCan(s.oa,own)
+return(i?(c.k?"،":"")+(vo?" وَ":" و"):"")+w+(own?c.r.replace("وَلا أُسْرِفُ","وَلا أُسْرِفَ"):c.r)}).join("")}function mscCan(s){const t=String(s.oe||"").trim(),m=MSC_CAN[String(s.code||"").replace(/^SS-/,"").replace("-NN-","-")]
+return m&&m[0]===t.length?m[1]:t.replace(/^I can\s+/,"").replace(/\.\s*$/,"")}function fbCan(s,en,own){if(/^\s*I can\s/.test(s.oe||""))return en?mscCan(s):""
+if(!en&&/^\s*(?:🎯|أ[\u064B-\u0652])/.test(s.oa||""))return ssCan(s.oa,own)
 if(!en&&/^\s*ي/.test(s.oa||""))return snCan(s.oa)
 if(!en){const P=String(s.oa||"").replace(/^أن\s+/,"").replace(/\.\s*$/,"").split(/،\s*و(?=[أ])/),bad=c=>{const t=fbNorm(c)
 return/^(أتلو|أسمع|أحفظ|أردد|أؤدي|أتوضأ|أحافظ|أقتدي)(\s|$)/.test(t)||/^أطبق\S*\s.*(التلاوة|عمليا|تطبيقا صحيحا|في حياتي)/.test(t)||/^أعبر بجملة/.test(t)}
@@ -4253,7 +4255,7 @@ el._on=false
 return}const ok={}
 r.forEach(x=>{ok[x.question_id]=x.is_correct})
 const qe=en&&+a.subject_id!==2
-bx.innerHTML=`<ol class="fbp-ql">${q.map(({questions:x})=>{const l=x.lessons||{},c=+a.subject_id===2?"":fbCan({oa:l.objective_ar,oe:l.objective_en},en)||fbTitle(en?l.title_en||l.title_ar:l.title_ar),st=ok[x.id],tl=(S.find(y=>y.id===sid).fb.qt||{})[x.id]||x.thinking_level
+bx.innerHTML=`<ol class="fbp-ql">${q.map(({questions:x})=>{const l=x.lessons||{},c=+a.subject_id===2?"":fbCan({code:l.code,oa:l.objective_ar,oe:l.objective_en},en)||fbTitle(en?l.title_en||l.title_ar:l.title_ar),st=ok[x.id],tl=(S.find(y=>y.id===sid).fb.qt||{})[x.id]||x.thinking_level
 return`<li><span ${en&&x.stem_en?'dir="ltr"':""}>${qEsc(en?x.stem_en||x.stem_ar:x.stem_ar)}<small>${c?esc(c)+" · ":""}${esc((fbDom(a.subject_id,x.bench_domain)||["",""])[qe?1:0])} · ${/relational|extended/.test(tl||"")?qe?"Reasoning":"تفكير وتطبيق":qe?"Knowing":"معرفة وفهم"}</small></span><span class="fbp-t ${st?"ok":"low"}">${st?"صحيح":st===false?"خطأ":"بلا إجابة"}</span></li>`}).join("")}</ol>`}))
 const pc=document.getElementById("fbPar")
 if(pc)pc.onchange=()=>{par=pc.checked}
