@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="2c2d7e97f9e9"
+window.__moreBuild="0f3692e7480a"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -14015,12 +14015,12 @@ if(r1.error)throw r1.error
 const qs=(r1.data||[]).map(x=>x.questions&&{...x.questions,pts:+x.points||1}).filter(Boolean)
 if(!qs.length)throw new Error("empty")
 total=qs.reduce((n,q)=>n+q.pts,0)
-const wr=qs.some(q=>q.qtype==="short")
+const wn=qs.filter(q=>q.qtype==="short").length,wr=wn>0
 if(kind==="exam"){const ids=[...new Set(qs.map(q=>q.stimulus_id).filter(Boolean))],ST={}
 if(ids.length){const r2=await sb.from("bench_stimuli").select("id, title_ar, paras, tbl").in("id",ids)
 if(r2.error||(r2.data||[]).length!==ids.length)throw r2.error||new Error("stimuli")
-r2.data.forEach(s=>{ST[s.id]=s})}const one=(q,i)=>`<div class="q"><p><b class="n">${i+1}.</b> ${qEsc(en&&q.stem_en?q.stem_en:q.stem_ar)}${q.qtype==="short"?` <b>(${marksTx(q.pts,en)})</b>`:""}</p>${q.qtype==="short"?`<div class="wl">${"<i></i>".repeat(q.pts>2?6:4)}</div>`:opts((q.options||[]).map(o=>o.text))}</div>`
-body=`<p class="ins">${wr?T("أضع دائرة حول حرف الإجابة الصحيحة، ولكل سؤال منها درجة واحدة.","Circle the letter of the correct answer. Each of these questions is worth one mark."):T("أقرأ النص أو الجدول أو الرسم، ثم أضع دائرة حول حرف الإجابة الصحيحة. لكل سؤال درجة واحدة.","Read the text, table or chart, then circle the letter of the correct answer. Each question is worth one mark.")}${wr?" "+T("وأجيب كتابةً عن السؤالين الأخيرين.","Write your answers to the last two questions."):""}</p>`+qs.map((q,i)=>{const nw=q.stimulus_id&&ST[q.stimulus_id]&&(!i||qs[i-1].stimulus_id!==q.stimulus_id)
+r2.data.forEach(s=>{ST[s.id]=s})}const one=(q,i)=>`<div class="q"><p><b class="n">${i+1}.</b> ${qEsc(en&&q.stem_en?q.stem_en:q.stem_ar)}${q.qtype==="short"?` <b>(${marksTx(q.pts,en)})</b>`:""}</p>${q.qtype==="short"?`<div class="wl">${"<i></i>".repeat(q.pts>2?6:q.pts>1?4:2)}</div>`:opts((q.options||[]).map(o=>o.text))}</div>`
+body=`<p class="ins">${wr&&!ids.length?T("أضع دائرة حول حرف الإجابة الصحيحة، ولكل سؤال منها درجة واحدة.","Circle the letter of the correct answer. Each of these questions is worth one mark."):T("أقرأ النص أو الجدول أو الرسم، ثم أضع دائرة حول حرف الإجابة الصحيحة. لكل سؤال درجة واحدة.","Read the text, table or chart, then circle the letter of the correct answer. Each question is worth one mark.")}${wr?" "+(wn===1?T("وأجيب كتابةً عن السؤال الأخير.","Write your answer to the last question."):wn===2?T("وأجيب كتابةً عن السؤالين الأخيرين.","Write your answers to the last two questions."):T(`وأجيب كتابةً عن الأسئلة الأخيرة، وعددها ${wn}.`,`Write your answers to the last ${wn} questions.`)):""}</p>`+qs.map((q,i)=>{const nw=q.stimulus_id&&ST[q.stimulus_id]&&(!i||qs[i-1].stimulus_id!==q.stimulus_id)
 return nw?`<div class="keep">${stim(ST[q.stimulus_id])}${one(q,i)}</div>`:one(q,i)}).join("")}else{const r3=await sb.from("question_keys").select("question_id, correct, explanation_ar").in("question_id",qs.map(q=>q.id))
 if(r3.error)throw r3.error
 const K={};(r3.data||[]).forEach(k=>{K[k.question_id]=k})
