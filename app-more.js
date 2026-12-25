@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3bc2ffd98d62"
+window.__moreBuild="accf1d705c36"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -26517,7 +26517,7 @@ const me=state.session.user.id
 const[{data:allCls,error}]=await Promise.all([sb.from("classes").select("id, name, year_group, track, subject_id, class_teachers(teacher_id)").eq("track","non_native").order("year_group").order("name"),arStandards()])
 if(error){h(`<div class="wrap loading">${esc(error.message)}</div>`)
 return}const classes=effRole()==="teacher"?(allCls||[]).filter(c=>(c.class_teachers||[]).some(t=>t.teacher_id===me)):allCls||[]
-const head=`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher">فصولي</a></div>\n        <h1>مستويات العربية لغير الناطقين</h1>\n        <p class="muted">نحسب مستوى الطالب من عدد سنوات دراسته للعربية، ثم يؤكده اختبار القراءة أو المعلم.</p>\n      </div></section>`
+const head=`<section class="page-head"><div class="wrap">\n        <div class="crumbs"><a href="#/teacher">فصولي</a></div>\n        <h1>مستويات العربية لغير الناطقين</h1>\n        <p class="muted">مستوى كل طالب في المهارات الأربع، مقارنًا بالمتوقع لسنوات دراسته للعربية.</p>\n      </div></section>`
 if(!classes.length){h(head+`<div class="wrap"><div class="empty"><strong>لا توجد فصول لغير الناطقين</strong>تظهر هنا فصولك ذات مسار «غير الناطقين».</div></div>`)
 return}const cls=classes.find(c=>c.id===params.get("class"))||classes[0]
 const{data:cs}=await sb.from("class_students").select("student_id").eq("class_id",cls.id)
@@ -26525,39 +26525,83 @@ const ids=(cs||[]).map(x=>x.student_id)
 const[{data:profs},{data:lv}]=ids.length?await Promise.all([sb.from("profiles").select("id, full_name_ar, year_group").in("id",ids).order("full_name_ar"),sb.from("arabic_levels").select("*").in("student_id",ids)]):[{data:[]},{data:[]}]
 const L={};(lv||[]).forEach(r=>{L[r.student_id]=r})
 const studs=(profs||[]).map(p=>({...p,yg:p.year_group||cls.year_group,r:L[p.id]||{}}))
-const sum={}
-AR_SK.forEach(([k])=>{sum[k]={below:0,at:0,above:0,none:0}})
-studs.forEach(s=>{const e=arExp(s.yg,s.r.start_year)
-AR_SK.forEach(([k])=>{const c=arCmp(s.r["lvl_"+k],e)
-sum[k][c||"none"]++})})
-const yOpts=sel=>`<option value="">—</option>`+rng(1,13).map(y=>`<option value="${y}" ${+sel===y?"selected":""}>${gradeName(y)}</option>`).join("")
-const lOpts=sel=>`<option value="">—</option>`+rng(1,9).map(v=>`<option value="${v}" ${+sel===v?"selected":""}>${v}</option>`).join("")
-const rows=studs.map(s=>{const e=arExp(s.yg,s.r.start_year),src=s.r.source||{}
-return`<tr data-sid="${s.id}">\n        <th scope="row">${esc(s.full_name_ar||"—")}<small class="muted">${gradeName(s.yg)}</small></th>\n        <td><select class="arl-sy" aria-label="سنة بدء دراسة العربية">${yOpts(s.r.start_year)}</select></td>\n        <td class="arl-exp">${e?`<b>${e}</b>`:'<span class="muted">—</span>'}</td>\n        ${AR_SK.map(([k,ar])=>`<td><span class="arl-cell ${arCmp(s.r["lvl_"+k],e)}"><select data-k="${k}" aria-label="${ar}">${lOpts(s.r["lvl_"+k])}</select>${src[k]==="test"?'<i title="من اختبار تحديد المستوى">🧪</i>':""}</span></td>`).join("")}\n        <td><button class="btn btn-ghost btn-small arl-save" type="button">حفظ</button></td></tr>`}).join("")
+const byId=id=>studs.find(x=>x.id===id),expOf=s=>arExp(s.yg,s.r.start_year)
+const day=t=>new Date(t).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long"})
+const yOpts=(sel,max)=>`<option value="">${CT("اختر","Choose")}</option>`+rng(1,Math.max(max||13,+sel||0)).map(y=>`<option value="${y}" ${+sel===y?"selected":""}>${gradeName(y)}</option>`).join("")
+const cell=(s,[k,ar,en])=>{const v=s.r["lvl_"+k],c=arCmp(v,expOf(s)),src=(s.r.source||{})[k]
+return`<button type="button" class="arl-lv ${v?c||"nox":"no"}" data-lv="${k}" aria-label="${CT(ar,en)}: ${v?CT(`المستوى ${v} من 9`,`Level ${v} of 9`)+(c?"، "+CT(...AR_CMP[c]):""):CT("لم يُقَس بعد","Not measured yet")}">\n        ${v?`<b>${v}</b><small>${c?CT(...{below:["دون المتوقع","Below"],at:["في المتوقع","At expected"],above:["فوق المتوقع","Above"]}[c]):CT("حدّد سنة البدء","Set start grade")}</small><i>${src==="test"?CT("من الاختبار","From the test"):CT("من المعلم","From teacher")}</i>`:`<b>+</b><small>${k==="r"&&s.r.r_sent_at?CT("أُرسل الاختبار","Test sent"):CT("لم يُقَس بعد","Not measured")}</small>`}</button>`}
+const sumHtml=()=>AR_SK.map(([k,ar,en,ic])=>{const n={below:0,at:0,above:0}
+let has=0
+studs.forEach(s=>{const v=s.r["lvl_"+k]
+if(v)has++
+const c=arCmp(v,expOf(s))
+if(c)n[c]++})
+const seg=["below","at","above"].filter(c=>n[c])
+return`<div class="arl-sum-c"><span>${ic} ${CT(ar,en)}</span>\n        <div class="arl-bar" aria-hidden="true">${seg.map(c=>`<i class="${c}" style="flex:${n[c]}"></i>`).join("")}${studs.length>n.below+n.at+n.above?`<i style="flex:${studs.length-n.below-n.at-n.above}"></i>`:""}</div>\n        <p>${seg.length?seg.map(c=>`<em class="${c}">${n[c]} ${CT(...{below:["دون المتوقع","below"],at:["في المتوقع","at expected"],above:["فوق المتوقع","above"]}[c])}</em>`).join(""):has?"":CT("لم يُقَس بعد","Not measured yet")}${has?`<small>${CT(`قيس ${has} من ${studs.length}`,`${has} of ${studs.length} measured`)}</small>`:""}</p></div>`}).join("")
 const guide=k=>rng(1,9).map(v=>{const x=arStd(k,v)
 return x?`<li><b>${v}</b> ${esc(x.statement_ar)}</li>`:""}).join("")
-h(head+`<section class="section"><div class="wrap">\n      <div class="arl-top">\n        <label>الفصل <select id="arlCls">${classes.map(c=>`<option value="${c.id}" ${c.id===cls.id?"selected":""}>${esc(c.name)} · ${gradeName(c.year_group)}</option>`).join("")}</select></label>\n        <a class="btn btn-dawn btn-small" href="#/ar-place" title="يفتحه الطالب من حسابه">رابط اختبار القراءة للطلاب</a>\n      </div>\n      <div class="arl-sum">${AR_SK.map(([k,ar,en,ic])=>`<div class="arl-sum-c"><span>${ic} ${ar}</span>\n        <b class="below">${sum[k].below}</b><b class="at">${sum[k].at}</b><b class="above">${sum[k].above}</b>${sum[k].none?`<em>${sum[k].none} بلا تحديد</em>`:""}</div>`).join("")}\n        <p class="arl-legend"><b class="below">دون المتوقع</b> <b class="at">في المتوقع</b> <b class="above">فوق المتوقع</b></p></div>\n      ${studs.length?`<div class="arl-scroll"><table class="arl-t"><thead><tr><th>الطالب</th><th>بدأ العربية في</th><th>المتوقع</th>${AR_SK.map(([k,ar,en,ic])=>`<th>${ic} ${ar}</th>`).join("")}<th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty"><strong>لا يوجد طلاب في هذا الفصل بعد</strong></div>`}\n      <details class="arl-guide"><summary><strong>دليل المستويات للحكم على المهارة</strong> <span class="muted">المُخرَج العام لكل مستوى من إطار الوزارة</span></summary>\n        <div class="seg" role="group" aria-label="المهارة">${AR_SK.map(([k,ar],i)=>`<a href="javascript:void 0" data-g="${k}" aria-current="${i===0}">${ar}</a>`).join("")}</div>\n        <ol class="arl-gl" id="arlGuide">${guide("l")}</ol>\n        <p class="muted">الاستماع والتحدث والكتابة يحددها المعلم بالملاحظة والمهمة الأدائية مقارنةً بهذه الأوصاف، والقراءة يحددها اختبار تحديد المستوى ويمكن للمعلم تعديلها.</p>\n      </details>\n    </div></section>`)
+const noYear=()=>studs.filter(s=>!s.r.start_year).length
+h(head+`<section class="section"><div class="wrap">\n      <div class="arl-top">\n        <label>${CT("الفصل","Class")} <select id="arlCls">${classes.map(c=>`<option value="${c.id}" ${c.id===cls.id?"selected":""}>${esc(c.name)} · ${gradeName(c.year_group)}</option>`).join("")}</select></label>\n        <div class="arl-acts"><a class="btn btn-ghost btn-small" href="#/ar-place">${CT("جرّب الاختبار","Try the test")}</a>\n        ${studs.length?`<button class="btn btn-dawn btn-small" type="button" id="arlSend">${CT("أرسل اختبار القراءة","Send the reading test")}</button>`:""}</div>\n      </div>\n      ${studs.length?`<div class="arl-sum" id="arlSum">${sumHtml()}</div>\n      <div class="arl-year" id="arlYear" ${noYear()?"":"hidden"}><p><b>${CT("متى بدأ الطلاب دراسة العربية؟","When did students start Arabic?")}</b> ${CT("نحتاجها لحساب المستوى المتوقع.","We need this to work out the expected level.")}</p>\n        <label>${CT("لكل من لم تُحدَّد سنته","For everyone not set")} <select id="arlAll">${yOpts(null,cls.year_group)}</select></label></div>\n      <div class="arl-scroll"><table class="arl-t"><thead><tr><th>${CT("الطالب","Student")}</th><th>${CT("بدأ العربية في","Started Arabic in")}</th><th>${CT("المتوقع","Expected")}</th>${AR_SK.map(([k,ar,en,ic])=>`<th>${ic} ${CT(ar,en)}</th>`).join("")}</tr></thead><tbody>${studs.map(s=>`<tr data-sid="${s.id}">\n        <th scope="row">${esc(s.full_name_ar||"—")}<small class="muted">${s.r.r_tested_at?CT("اختُبر في القراءة ","Reading tested ")+day(s.r.r_tested_at):s.r.r_sent_at?CT("أُرسل الاختبار ","Test sent ")+day(s.r.r_sent_at):gradeName(s.yg)}</small></th>\n        <td data-l="${CT("بدأ العربية في","Started Arabic in")}"><select class="arl-sy" aria-label="${CT("سنة بدء دراسة العربية","Grade when Arabic started")}">${yOpts(s.r.start_year,s.yg)}</select></td>\n        <td class="arl-exp" data-l="${CT("المتوقع","Expected")}"></td>\n        ${AR_SK.map(x=>`<td class="arl-c" data-l="${CT(x[1],x[2])}" data-c="${x[0]}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>\n      <p class="muted arl-note">${CT("اضغط على أي مهارة لتحديد مستواها أو تعديله. يُحفظ كل تغيير تلقائيًّا.","Tap any skill to set or change its level. Every change saves automatically.")}</p>`:`<div class="empty"><strong>لا يوجد طلاب في هذا الفصل بعد</strong></div>`}\n      <details class="arl-guide"><summary><strong>دليل المستويات للحكم على المهارة</strong> <span class="muted">المُخرَج العام لكل مستوى من إطار الوزارة</span></summary>\n        <div class="seg" role="group" aria-label="المهارة">${AR_SK.map(([k,ar],i)=>`<a href="javascript:void 0" data-g="${k}" aria-current="${i===0}">${ar}</a>`).join("")}</div>\n        <ol class="arl-gl" id="arlGuide">${guide("l")}</ol>\n      </details>\n    </div></section>`)
 document.getElementById("arlCls").onchange=e=>{location.hash="#/ar-levels?class="+e.target.value}
 main.querySelectorAll("[data-g]").forEach(a=>a.onclick=()=>{main.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-current",b===a))
 document.getElementById("arlGuide").innerHTML=guide(a.dataset.g)})
-const recolor=tr=>{const s=studs.find(x=>x.id===tr.dataset.sid),e=arExp(s.yg,+tr.querySelector(".arl-sy").value||null)
+if(!studs.length)return
+const drawRow=s=>{const tr=main.querySelector(`tr[data-sid="${s.id}"]`)
+if(!tr)return
+const e=expOf(s)
 tr.querySelector(".arl-exp").innerHTML=e?`<b>${e}</b>`:'<span class="muted">—</span>'
-tr.querySelectorAll("[data-k]").forEach(sel=>{sel.parentElement.className="arl-cell "+arCmp(+sel.value||null,e)})}
-main.querySelectorAll(".arl-t tbody tr").forEach(tr=>{tr.querySelectorAll("select").forEach(sel=>sel.onchange=()=>{recolor(tr)
-tr.querySelector(".arl-save").classList.add("btn-dawn")})
-tr.querySelector(".arl-save").onclick=async ev=>{const s=studs.find(x=>x.id===tr.dataset.sid),src={...s.r.source||{}}
-const row={student_id:s.id,start_year:+tr.querySelector(".arl-sy").value||null,assessed_by:me,updated_at:(new Date).toISOString()}
-tr.querySelectorAll("[data-k]").forEach(sel=>{const k=sel.dataset.k,v=+sel.value||null
-if(v!==(s.r["lvl_"+k]||null))src[k]="teacher"
-row["lvl_"+k]=v})
-row.source=src
-ev.target.disabled=true
-const{error:e2}=await sb.from("arabic_levels").upsert(row)
-ev.target.disabled=false
-if(e2){toast("تعذّر الحفظ: "+e2.message)
-return}s.r={...s.r,...row}
-ev.target.classList.remove("btn-dawn")
-toast("حُفظ مستوى "+(s.full_name_ar||"الطالب"))}})}async function pageArPlace(){const h=navH()
+tr.querySelector(".arl-sy").value=s.r.start_year||""
+AR_SK.forEach(x=>{const td=tr.querySelector(`[data-c="${x[0]}"]`)
+td.innerHTML=cell(s,x)
+td.firstElementChild.onclick=()=>pick(s,x)})}
+const drawTop=()=>{document.getElementById("arlSum").innerHTML=sumHtml()
+document.getElementById("arlYear").hidden=!noYear()}
+const save=async(list,patch)=>{const{error:e2}=await sb.from("arabic_levels").upsert(list.map(s=>({student_id:s.id,...patch(s),assessed_by:me,updated_at:(new Date).toISOString()})))
+if(e2)toast(CT("تعذّر الحفظ: ","Could not save: ")+e2.message)
+else list.forEach(s=>{s.r={...s.r,...patch(s)}})
+list.forEach(drawRow)
+drawTop()
+return!e2}
+const dlg=html=>{let d=document.getElementById("arlDlg")
+if(!d){d=document.createElement("dialog")
+d.id="arlDlg"
+d.className="wide-dlg arl-dlg"
+document.body.appendChild(d)}d.innerHTML=html
+d.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>d.close())
+d.showModal()
+d.scrollTop=0
+return d}
+const pick=(s,[k,ar,en])=>{const e=expOf(s),v=s.r["lvl_"+k]
+const d=dlg(`<h2>${CT(ar,en)}: ${esc(s.full_name_ar||"")}</h2><p class="muted">${CT("اختر الوصف الأقرب إلى أداء الطالب.","Choose the description closest to the student's work.")}</p>\n        <div class="arl-pick">${rng(1,9).map(n=>{const x=arStd(k,n)
+return`<button type="button" data-n="${n}" aria-pressed="${v===n}"><b>${n}</b><span>${x?esc(x.statement_ar):""}</span>${e===n?`<em>${CT("المتوقع","Expected")}</em>`:""}</button>`}).join("")}</div>\n        <div class="dialog-actions">${v?`<button class="btn btn-ghost" type="button" data-n="">${CT("أزل المستوى","Remove level")}</button>`:""}<button class="btn btn-ghost" type="button" data-x>${CT("إغلاق","Close")}</button></div>`)
+d.querySelectorAll("[data-n]").forEach(b=>b.onclick=async()=>{const n=+b.dataset.n||null
+d.close()
+if(n===(v||null))return
+const src={...s.r.source||{}}
+if(n)src[k]="teacher"
+else delete src[k]
+if(await save([s],()=>({["lvl_"+k]:n,source:src})))toast(CT("حُفظ","Saved"))})}
+studs.forEach(drawRow)
+main.querySelectorAll(".arl-sy").forEach(sel=>sel.onchange=async()=>{const s=byId(sel.closest("tr").dataset.sid)
+if(await save([s],()=>({start_year:+sel.value||null})))toast(CT("حُفظ","Saved"))})
+document.getElementById("arlAll").onchange=async ev=>{const y=+ev.target.value,list=studs.filter(s=>!s.r.start_year&&y<=s.yg)
+ev.target.value=""
+if(!y||!list.length)return
+if(await save(list,()=>({start_year:y})))toast(CT(`حُفظت سنة البدء (${list.length})`,`Start grade saved (${list.length})`))}
+document.getElementById("arlSend").onclick=()=>{const d=dlg(`<h2>${CT("أرسل اختبار القراءة","Send the reading test")}</h2>\n        <p class="muted">${CT("يصل إلى كل طالب تختاره تنبيه يفتح الاختبار من حسابه، ومدته نحو 10 دقائق. تظهر النتيجة في هذه الصفحة.","Each student you choose gets a notification that opens the test in their account. It takes about 10 minutes, and the result appears on this page.")}</p>\n        <div class="arl-who">${studs.map(s=>`<label class="check"><input type="checkbox" value="${s.id}" ${s.r.lvl_r?"":"checked"}> ${esc(s.full_name_ar||"—")}${s.r.lvl_r?` <small class="muted">${CT("مستواه","Level")} ${s.r.lvl_r}</small>`:""}</label>`).join("")}</div>\n        <p class="form-error" role="alert"></p>\n        <div class="dialog-actions"><button class="btn btn-primary" type="button" id="arlGo">${CT("إرسال","Send")}</button><button class="btn btn-ghost" type="button" data-x>${CT("إلغاء","Cancel")}</button></div>`)
+const go=d.querySelector("#arlGo"),er=d.querySelector(".form-error")
+go.onclick=async()=>{const who=[...d.querySelectorAll("input:checked")].map(x=>x.value)
+if(!who.length){er.textContent=CT("اختر طالبًا واحدًا على الأقل.","Choose at least one student.")
+return}go.disabled=true
+const{data:r,error:e3}=await sb.rpc("arabic_place_send",{p_class:cls.id,p_students:who})
+go.disabled=false
+if(e3){er.textContent=CT("تعذّر الإرسال: ","Could not send: ")+e3.message
+return}d.close()
+const t=r||{}
+if(t.sent)who.forEach(id=>{const s=byId(id)
+s.r={...s.r,r_sent_at:s.r.r_sent_at&&Date.now()-new Date(s.r.r_sent_at)<432e5?s.r.r_sent_at:(new Date).toISOString()}
+drawRow(s)})
+toast((t.sent?CT(`أُرسل الاختبار (${t.sent})`,`Test sent (${t.sent})`):CT("لم يُرسل تنبيه جديد","No new notification sent"))+(t.skipped?CT(` · وصل من قبل خلال 12 ساعة (${t.skipped})`,` · already sent in the last 12 hours (${t.skipped})`):""))}}}async function pageArPlace(){const h=navH()
 setNav("")
 if(!state.session){location.hash="#/login"
 return}loading()
@@ -26570,9 +26614,9 @@ const exp=arExp(state.profile&&state.profile.year_group,mine&&mine.start_year)
 let lvl=Math.min(9,Math.max(1,exp||3)),best=0,n=0
 const res={},used={},passed=new Set,failed=new Set
 const finish=async level=>{level=Math.max(1,level)
-const{error}=await sb.rpc("arabic_test_save",{p_skill:"r",p_level:level})
+const staff=isStaff(),{error}=staff?{}:await sb.rpc("arabic_test_save",{p_skill:"r",p_level:level})
 const x=arStd("r",level),nx=arStd("r",level+1)
-h(intro+`<section class="section"><div class="wrap"><div class="arp-card arp-done">\n        <span class="arp-badge">${level}</span><h2>مستواك في القراءة: ${level} من 9</h2>\n        ${x?`<p>${esc(x.statement_ar)}</p>`:""}\n        ${nx?`<p class="arp-next"><b>هدفك التالي:</b> ${esc(nx.statement_ar)}</p>`:""}\n        ${error?`<p class="form-error">لم يُحفظ الناتج: ${esc(error.message)}</p>`:`<p class="muted">حُفظ مستواك، ويستطيع معلمك مراجعته.</p>`}\n        <a class="btn btn-dawn" href="#/my">العودة إلى صفحتي</a></div></div></section>`)}
+h(intro+`<section class="section"><div class="wrap"><div class="arp-card arp-done">\n        <span class="arp-badge">${level}</span><h2>${staff?"نتيجة التجربة":"مستواك في القراءة"}: ${level} من 9</h2>\n        ${x?`<p>${esc(x.statement_ar)}</p>`:""}\n        ${nx?`<p class="arp-next"><b>هدفك التالي:</b> ${esc(nx.statement_ar)}</p>`:""}\n        ${error?`<p class="form-error">لم يُحفظ الناتج: ${esc(error.message)}</p>`:`<p class="muted">${staff?"هذه تجربة للمعلم، ولا تُحفظ نتيجتها.":"حُفظ مستواك، ويستطيع معلمك مراجعته."}</p>`}\n        <a class="btn btn-dawn" href="${staff?"#/ar-levels":"#/my"}">${staff?"العودة إلى المستويات":"العودة إلى صفحتي"}</a></div></div></section>`)}
 const ask=()=>{const pool=byL[lvl]||[],k=used[lvl]||0,it=pool[k]
 if(!it){return passed.has(lvl)?finish(lvl):finish(lvl-1)}used[lvl]=k+1
 n++
