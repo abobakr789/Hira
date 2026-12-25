@@ -12634,6 +12634,17 @@ dialog.nh{padding-bottom:0}.nh h2{font-size:1.4rem;margin:0 0 14px;outline:0}.nh
 .tw-tg{display:none}@media (max-width:640px){.tw-tg{display:inline-flex}.tw-s .tt-table td[data-l]::before{content:attr(data-l);display:block;margin-top:10px;color:var(--muted,#4C6178)}}
 
 
+.hw-c{margin-top:18px}.hw-gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 10px}.hw-gh h3{margin:0;font-size:1.15rem;margin-inline-end:auto}.hw-gh h3 span{display:inline-block;min-width:28px;padding:0 8px;border-radius:9px;background:#E1F0FE;color:#0D4C8C;text-align:center}.hw-all{padding:14px 18px;border-radius:12px;background:#E6F4EA;color:#1B6B3A;font-weight:700}
+.hw-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.hw-l>li{display:grid;align-content:start;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper,#fff)}.hw-n{display:flex;align-items:center;justify-content:space-between;gap:10px}.hw-n b{line-height:1.7}.hw-c h4{margin:14px 0 8px;font-size:1.05rem}.hw-z{list-style:none;margin:0;padding:6px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper,#fff);columns:260px;column-gap:28px}.hw-z li{padding:7px 0;line-height:1.7;break-inside:avoid}
+.hw-k{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}.hw-k li{display:inline-flex;align-items:center;gap:6px;color:var(--muted,#4C6178)}.hw-k i{display:grid;place-items:center;width:20px;height:20px;border:1.5px dashed #9DB4C9;border-radius:50%;font-style:normal;font-size:.85rem;font-weight:800;line-height:1}.hw-k .ok{color:var(--ink)}.hw-k .ok i{background:#1B7A45;border:0;color:#fff}.hw-k bdi{font-weight:700}
+.hw-l .hw-ans{margin:0;max-width:none;padding:8px 12px;border-radius:10px;background:var(--stone,#EFF8FF);font-size:1rem;line-height:1.8;overflow-wrap:anywhere}.hw-l .hw-grade{display:flex;flex-wrap:wrap;gap:8px 12px}.hw-st{display:inline-flex}.hw-l .star{min-width:40px;min-height:44px}.hw-l .hw-note{flex:1 1 170px;max-width:none;min-height:44px;padding:6px 12px}
+@media (max-width:640px){.hw-l{grid-template-columns:minmax(0,1fr)}.hw-gh h3{flex:1 0 100%}}:root[data-theme="dark"] .hw-gh h3 span{background:#24405A;color:#CFE6FB}:root[data-theme="dark"] .hw-all{background:#17382A;color:#A9E0BF}
+.hw-k .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hw-k li{position:relative}
+.hw-c>.muted{margin-top:16px}@media (max-width:640px){.hw-z{columns:132px;column-gap:16px}}
+
+.cal-x{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}.cal-nx .cal-x{color:var(--ink)}.cal-x+.cal-x{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.cal-x small{flex:1 1 100%}.kh .cal-nx{margin:14px 0 18px}.kh .cal-nx a{background:var(--paper,#fff);border:1px solid var(--line);font-size:1.05rem}.kh .cal-nx u{padding-top:4px}
+
+
 :root{--hs-sky:#E1F0FE;--hs-deep:#0D4C8C;--hs-ln:#CFE4F7}:root[data-theme="dark"]{--hs-sky:#152C44;--hs-deep:#9CCFF9;--hs-ln:#2B4865}
 
 
@@ -17291,9 +17302,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=15a8c1ad9bc7";
+    var s=document.createElement("script");s.src="app-more.js?v=0aab135cc19e";
     s.onload=function(){
-      if(window.__moreBuild==="15a8c1ad9bc7")return ok();
+      if(window.__moreBuild==="0aab135cc19e")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20918,7 +20929,9 @@ d.close()
 toast(lk?CT("أُرسل الواجب، ولم يُفتح الدرس. افتحه من لوحة الفصل.","Homework sent, but the lesson did not open. Open it from the class page."):CT(`أُرسل الواجب إلى ${to}`,`Homework sent to ${to}`))
 try{sessionStorage.setItem("hira-hwcls",S.cls[0])}catch(x){}const go=`#/homework?class=${S.cls[0]}`
 if(location.hash===go)pageHomework(new URLSearchParams("class="+S.cls[0]))
-else if(/^#\/homework/.test(location.hash))location.hash=go}}draw()};;
+else if(/^#\/homework/.test(location.hash))location.hash=go}}draw()};
+const hwRemKey=a=>`hira-hwrem-${a.id}-${(new Date).toISOString().slice(0,10)}`,hwRemDone=a=>{try{return!!localStorage.getItem(hwRemKey(a))}catch(e){return false}}
+;;;;
 ;
 ;
 ;
@@ -20934,9 +20947,12 @@ const calD=d=>calF(d,{weekday:"long",day:"numeric",month:"long"}),calR=x=>x.star
 ;
 ;;;
 ;
-;;;const calFam=async n=>{const t=ttToday(),{data,error}=await sb.rpc("cal_my",{p_from:t,p_to:ttAdd(t,n)})
+;;;const calTw=x=>{if(!x.tw)return x
+const w=x.tw,t=d=>new Date(d).toLocaleTimeString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Dubai"}).replace(/\s/g," ")
+return{...x,title:`${w.kind==="post"?CT("الاختبار البعدي","Post-test"):CT("الاختبار التشخيصي","Diagnostic test")}${CT("، الفصل الدراسي ",", term ")}${w.term}`,note:CT(`يُفتح ${t(w.o)} ويُقفل ${t(w.c)}.`,`Opens ${t(w.o)}, closes ${t(w.c)}.`)+(w.cls?` ${CT("الفصول","Classes")}: ${w.cls}.`:"")}}
+const calFam=async n=>{const t=ttToday(),{data,error}=await sb.rpc("cal_my",{p_from:t,p_to:ttAdd(t,n)})
 if(error||!data)return null
-const L=[...data.items||[],...(data.holidays||[]).map(x=>({...x,kind:"hol",title:(x.title||CT("إجازة","Holiday"))+(x.expected?CT(" (متوقع)"," (expected)"):"")}))].sort((a,b)=>a.starts<b.starts?-1:a.starts>b.starts?1:a.kind==="hol"?-1:0)
+const L=[...(data.items||[]).map(calTw),...(data.holidays||[]).map(x=>({...x,kind:"hol",title:(x.title||CT("إجازة","Holiday"))+(x.expected?CT(" (متوقع)"," (expected)"):"")}))].sort((a,b)=>a.starts<b.starts?-1:a.starts>b.starts?1:a.kind==="hol"?-1:0)
 return{L,kids:data.kids||[],t}}
 const calNear=(x,t)=>{if(x.starts<=t)return x.ends>t?CT("الآن","Now"):CT("اليوم","Today")
 const n=Math.round((ttParse(x.starts)-ttParse(t))/864e5)
@@ -20946,13 +20962,15 @@ const calKs=x=>x.kind==="hol"?CT("إجازة","Holiday"):CT(...CAL_K[x.kind])+(x
 if(!state.session||isStaff()||document.getElementById("calNx"))return
 const F=await calFam(120)
 if(!F||!F.L.length||location.hash.split("?")[0]!==at0||document.getElementById("calNx"))return
-const ph=document.querySelector("#main .now-sec")||document.querySelector("#main .page-head")
+const m=document.getElementById("main"),k=m&&m.querySelector(".kh"),ph=k?k.querySelector(".sh-day")||k.querySelector(".sh-hi")||k.querySelector(".kd-h"):m&&(m.querySelector(".now-sec")||m.querySelector(".page-head"))
 if(!ph)return
-const x=F.L[0],w=calWho(x,F),nr=calNear(x,F.t),s=document.createElement("section")
+const te=F.L.find(x=>x.kind==="exam"&&x.starts<=ttAdd(F.t,30)),X=[F.L[0],...te&&te!==F.L[0]?[te]:[]],s=document.createElement("section")
 s.id="calNx"
 s.className="cal-nx"
-s.innerHTML=`<div class="wrap"><a href="#/calendar"><small>${CT("الموعد القادم","Next date")}${nr?` · ${nr}`:""}</small><strong><bdi>${esc(x.title)}</bdi></strong><span>${[calR(x),w&&`<bdi>${w}</bdi>`].filter(Boolean).join(" · ")}</span><u>${CT("كل المواعيد","All dates")}</u></a></div>`
-ph.after(s)}const SD_M=()=>Array.from({length:12},(_,i)=>ttParse(`2028-${String(i+1).padStart(2,"0")}-01`).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{timeZone:"UTC",month:"long"}))
+const hi=ph.classList.contains("sh-hi")
+s.innerHTML=`<div class="${k&&!hi?"":"wrap"}"><a href="#/calendar">${X.map(x=>{const w=calWho(x,F),nr=calNear(x,F.t)
+return`<span class="cal-x"><small>${x.kind==="exam"?CT("اختبار قادم","Coming test"):CT("الموعد القادم","Next date")}${x.kind==="exam"&&x.subj?` · ${esc(calS(x.subj))}`:""}${nr?` · ${nr}`:""}</small><strong><bdi>${esc(x.title)}</bdi></strong><span>${[calR(x),x.tw&&esc(x.note),w&&`<bdi>${w}</bdi>`].filter(Boolean).join(" · ")}</span></span>`}).join("")}<u>${CT("كل المواعيد","All dates")}</u></a></div>`
+ph.classList.contains("kd-h")?ph.before(s):ph.after(s)}const SD_M=()=>Array.from({length:12},(_,i)=>ttParse(`2028-${String(i+1).padStart(2,"0")}-01`).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE-u-nu-latn",{timeZone:"UTC",month:"long"}))
 const SD_N=[31,29,31,30,31,30,31,31,30,31,30,31],sdOk=(d,m)=>m>=1&&m<=12&&d>=1&&d<=SD_N[m-1],sdT=x=>x?`${x.d} ${SD_M()[x.m-1]}`:""
 const SD_W=[/^(jan|يناير|كانون الثاني)/,/^(feb|فبراير|شباط)/,/^(mar|مارس|[اآ]ذار)/,/^(apr|[اأإ]بريل|نيسان)/,/^(may|مايو|[اأ]يار)/,/^(jun|يونيو|يونيه|حزيران)/,/^(jul|يوليو|يوليه|تموز)/,/^(aug|[اأ]غسطس|[اآ]ب)/,/^(sep|سبتمبر|[اأ]يلول)/,/^(oct|[اأ]كتوبر|تشرين الأول)/,/^(nov|نوفمبر|تشرين الثاني)/,/^(dec|ديسمبر|كانون الأول)/]
 ;;
