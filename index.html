@@ -16361,13 +16361,25 @@ if(senior)seniorMenu()
 worldMenu()
 {const g=root.querySelector(".arc-grid")
 if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
+if(/^(SN-Y[12]-T2-L0[235]|SS-Y2-T3-L1[0-2]|AR-Y1-NN?-T\d-L\d+|Y[12]-NN?-T\d-L\d+)$/.test(focus.code||""))guestGame()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
 menu()})
 root.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{SND.p("tick")
 const g=b.dataset.g
 if(g==="classic"){root.innerHTML=""
-cfg.classic()}else run(g==="sort"?"sorter":g)})}function kgGames(){const m=root.querySelector(".arc-menu")
+cfg.classic()}else run(g==="sort"?"sorter":g)})}function guestGame(){const g=root.querySelector(".arc-menu .arc-grid")
+if(!g)return
+const host=document.createElement("div")
+g.before(host)
+const go=()=>{if(window.HiraKG&&host.isConnected)window.HiraKG.tile(host,{root,code:focus.code,en,pid:cfg.playerId,back:menu})}
+if(window.HiraKG)return go()
+let t=document.getElementById("kgpJs")
+if(!t){t=document.createElement("script")
+t.id="kgpJs"
+t.src="art/kgp/kgplay.js?v=22"
+t.onerror=()=>t.remove()
+document.head.appendChild(t)}t.addEventListener("load",go)}function kgGames(){const m=root.querySelector(".arc-menu")
 if(!m)return
 m.querySelectorAll('[data-g="tower"],[data-g="ladder"]').forEach(b=>b.remove())
 const host=document.createElement("div")
@@ -16384,7 +16396,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=20"
+t.src="art/kgp/kgplay.js?v=22"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
@@ -17675,9 +17687,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=50b6d0e97b51";
+    var s=document.createElement("script");s.src="app-more.js?v=fca7e026f567";
     s.onload=function(){
-      if(window.__moreBuild==="50b6d0e97b51")return ok();
+      if(window.__moreBuild==="fca7e026f567")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

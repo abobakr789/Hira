@@ -923,7 +923,10 @@ return a[0]&&a[0][g]},listen=[],pop=[]
 Ls.forEach(x=>shuffle((x.listen||[]).map((r,i)=>[r,(x.pop||[]).includes(i)])).slice(0,3).forEach(([r,p])=>{if(p)pop.push(listen.length)
 listen.push(r)}))
 return{listen,pop:pop.length>=3?pop:null,pairs:Ls.flatMap(x=>x.pairs||[]).filter(c=>!seen.has(c.p)&&seen.add(c.p)),story:pick("story"),sort:pick("sort"),shade:pick("shade"),puz:shuffle(Ls.flatMap(x=>x.puz||[])).slice(0,8),go:shuffle(Ls.filter(x=>x.go)).map(x=>x.go)[0]}}const ABC=[..."أبتثجحخدذرزسشصضطظعغفقكلمنهوي"],FAM=["بتثني","جحخ","سشصض","طظعغ","فقك","لمه","أدذرزو"]
-const letters=code=>{const m=/^AR-KG([12])-N-T(\d)-L(\d+)/.exec(code||""),n=m?+m[3]:0
+const Y1L={N:{1:{1:"أ",2:"ب",3:"ت",4:"ث",6:"أبتث",7:"ج",8:"ح",9:"خ",10:"جحخ",11:"د",12:"ذ",14:"ر",15:"ز",16:"دذرز",17:"س",18:"ش"},2:{1:"ص",2:"ض",3:"ط",4:"ظ",6:"صضطظ",7:"ع",8:"غ",9:"ف",10:"ق",11:"عغفق",12:"ك",13:"ل",15:"م",16:"ن",17:"كلمن",18:"ه",19:"و",20:"ي",22:"هوي"}},NN:{2:{1:"أ",2:"ب",3:"ت",4:"ث",5:"ج",6:"ح",7:"خ",8:"دذ",9:"رز",10:"سش"},3:{1:"ص",2:"ض",3:"طظ",4:"عغ",5:"فق",6:"كل",7:"من",8:"هو",9:"ي"}}}
+const letters=code=>{const y=/^AR-Y1-(NN?)-T(\d)-L(\d+)$/.exec(code||"")
+if(y){const z=(Y1L[y[1]][y[2]]||{})[+y[3]]
+return z?[...z]:null}const m=/^AR-KG([12])-NN?-T(\d)-L(\d+)/.exec(code||""),n=m?+m[3]:0
 if(!m)return null
 if(m[1]==="2")return m[2]==="1"&&FAM[n-1]?[...FAM[n-1]]:null
 const at=n%5?ABC[n-1-Math.floor(n/5)]:null
@@ -934,11 +937,11 @@ s.onload=y
 s.onerror=()=>{s.remove()
 no()}
 document.head.append(s)})
-const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=3",()=>window.HiraKGL)])
+const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=5",()=>window.HiraKGL)])
 function letterTile(host,o,Z){const b=document.createElement("button"),one=Z.length===1
 b.type="button"
 b.className="kgp-trip"
-b.innerHTML=`<i>${one?Z[0]:lamp}</i><span><b>${one?`رحلة حرف «${Z[0]}»`:"رحلة الحروف"}</b><small>${one?"نتعرّفه، ثم نجده، ثم نكتبه":Z.join(" ")}</small></span>`
+b.innerHTML=`<i>${one?Z[0]:lamp}</i><span><b>${one?o.en?`Letter journey: ${Z[0]}`:`رحلة حرف «${Z[0]}»`:o.en?"Letters journey":"رحلة الحروف"}</b><small>${one?o.en?"Meet it, find it, then write it":"نتعرّفه، ثم نجده، ثم نكتبه":Z.join(" ")}</small></span>`
 b.onclick=async()=>{const root=o.root||host
 b.disabled=true
 unlock()
@@ -950,29 +953,59 @@ const old=[...root.childNodes]
 root.replaceChildren(el)
 const back=o.back||(()=>root.replaceChildren(...old))
 await window.HiraKGLetter.journey(el,{pid:o.pid,level:/KG1/.test(o.code)?"a":"b",letters:Z,back}).catch(back)}catch(e){b.disabled=false
-b.querySelector("small").textContent="لم تُفتح الرحلة. تحقّق من الإنترنت ثم أعد المحاولة."}}
+b.querySelector("small").textContent=o.en?"Could not open. Check the internet and try again.":"لم تُفتح الرحلة. تحقّق من الإنترنت ثم أعد المحاولة."}}
 host.querySelector(".kgp-hero").after(b)}const ACTS="1-07 1-08 1-09 1-10 1-11 1-12 1-14 1-22 1-23 1-24 2-07 2-08 2-09 2-10 2-11 2-12 2-14 2-23 2-24".split(" ")
 const actKey=code=>{const m=/^KG([12])-N-T1-L(\d+)$/.exec(code||""),k=m&&m[1]+"-"+m[2]
 return ACTS.includes(k)?k:null}
-const needAct=()=>js("art/kgp/act.js?v=1",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=3",()=>window.HiraKGL))
+const needAct=()=>js("art/kgp/act.js?v=3",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=5",()=>window.HiraKGL))
 const ACT={m:"hiraa.kga.",i:"؟",t:"ماذا تفعل؟",s:"مواقف نختار فيها التصرّف الحسن",sub:"ie",g:"do",get:k=>needAct().then(()=>window.HiraKGAct.load("ie-"+k))}
+const GUEST={...ACT,m:"hiraa.kgg.",i:'<img alt="" src="art/icons-v13/coffee.webp" style="width:60px;margin-top:8px">',t:"ضيف في مجلسنا",s:"نستقبل ضيفنا بسنع أهلنا",sub:"ss",get:k=>needAct().then(()=>window.HiraKGAct.load(k))}
 const MAP={m:"hiraa.kgm.",i:'<img alt="" src="art/icons-v13/map.webp" style="width:62px;margin-top:8px">',t:"أين تقع إمارتي؟",s:"نطير فوق خريطة الوطن، ونجد إماراتنا السبع",sub:"ss",g:"map",get:k=>needMap().then(()=>window.HiraKGMap.load(k))}
+const THEN={...ACT,m:"hiraa.kgh.",i:`<img alt="" src="art/icons-v13/clock.webp" style="width:62px;margin-top:8px">`,t:"قديمًا والآن",s:"نمسح الصورة القديمة، فنرى ما نستعمله الآن",sub:"ss",get:k=>needAct().then(()=>window.HiraKGAct.load(k))}
+const need2=(f,ok)=>js(`art/kgp/${f}.js?v=1`,ok).then(()=>js("art/kgp/lplay.js?v=5",()=>window.HiraKGL))
+const SURAH={m:"hiraa.kgs.",i:`<img alt="" src="art/icons-v13/open-book.webp" style="width:62px;margin-top:8px">`,t:"أرتّب السورة",s:"نستمع إلى السورة، ثم نرتّب آياتها",te:"Order the surah",se:"Listen, then put the ayahs in order",sub:"ie",g:"surah",get:k=>need2("surah",()=>window.HiraKGSurah).then(()=>window.HiraKGSurah.load(k))}
+const READ={m:"hiraa.kgr.",i:`<img alt="" src="art/icons-v13/pencil.webp" style="width:58px;margin-top:8px">`,t:"أركّب وأقرأ",s:"نركّب الكلمة من مقاطعها، ثم نقرؤها",te:"Build and read",se:"Build the word from its parts, then read it",sub:"ar",g:"mk",q:["rd"],get:k=>need2("read",()=>window.HiraKGRead).then(()=>window.HiraKGRead.load(k))}
+const VOX={...READ,m:"hiraa.kgv.",i:`<img alt="" src="art/icons-v13/speaking.webp" style="width:62px;margin-top:8px">`,t:"أقرأ بصوتي",s:"أقرأ وأسمع صوتي. لا يُحفظ التسجيل ولا يُرسل",te:"Read in my voice",se:"Read, then hear yourself. Nothing is saved or sent",g:"vo",q:[]}
+const SR={"Y1-N":{"1-02":1,"1-05":112,"1-08":105,"2-01":113,"2-08":114,"2-11":106,"3-02":108,"3-09":110},"Y1-NN":{"1-02":1,"1-05":105,"1-08":113,"2-01":112,"2-08":114,"2-12":107,"3-02":111,"3-06":108,"3-10":110},"Y2-N":{"1-04":103,"1-07":94,"2-08":97},"Y2-NN":{"1-02":103,"1-04":109,"1-07":94,"2-04":106,"2-08":97}}
+const cards=(code,en)=>{const C=[],m=/^(.*)-T(\d)-L(\d+)$/.exec(code||"")
+if(!m)return C
+const[,a,t,l]=m,n=+l,ie=actKey(code),mp=mapKey(code),g=guestKey(code),sr=(SR[a]||{})[t+"-"+l]
+if(sr)C.push([SURAH,String(sr)])
+if(/^AR-KG2-NN?$/.test(a)){const k="2-"+l
+if(n>=9&&n<=24)C.push([VOX,k])
+if(n>=9&&n<=19||n===24||n===40)C.push([READ,k])}if(a==="AR-Y1-N"&&t==="3"&&n<=6)C.push([VOX,"y1-"+n],[READ,"y1-"+n])
+if(!en){if(ie)C.push([ACT,ie])
+if(mp)C.push([MAP,mp])
+if(g)C.push([GUEST,g])
+if(code==="SS-KG2-N-T2-L08")C.push([THEN,"ss-08"])
+if(a==="SS-Y2"&&t==="3"&&n>=10&&n<=12)C.push([THEN,n===10?"ss-10":"ss-12"])}return C}
 function actTile(host,o,key,Q){const b=document.createElement("button"),mk=Q.m+(o.pid||"guest"),won=(mem(mk)||[]).includes(key)
 b.type="button"
 b.className="kgp-trip"
-b.innerHTML=`<i>${won?lamp:Q.i}</i><span><b>${Q.t}</b><small>${Q.s}</small></span>`
+b.innerHTML=`<i>${won?lamp:Q.i}</i><span><b>${o.en&&Q.te?Q.te:Q.t}</b><small>${o.en&&Q.se?Q.se:Q.s}</small></span>`
 b.onclick=async()=>{b.disabled=true
 unlock()
 try{const[L]=await Promise.all([Q.get(key),needPuppet()])
 if(!host.isConnected)return
 b.disabled=false
-await window.HiraKGL.play({code:o.code,sub:Q.sub,pid:o.pid,root:o.root||document.body,back:o.back||(()=>{}),onFinish:async()=>{const d=mem(mk)||[]
+await window.HiraKGL.play({code:o.code,sub:Q.sub,en:o.en,pid:o.pid,root:o.root||document.body,back:o.back||(()=>{}),onFinish:async g=>{if(Q.q&&Q.q.length&&g&&!String(g).endsWith(Q.q[Q.q.length-1]))return""
+const d=mem(mk)||[]
 if(!d.includes(key))mem(mk,[...d,key])
-return""}},L,Q.g,[])}catch(e){b.disabled=false
-b.querySelector("small").textContent="لم تُفتح اللعبة. تحقّق من الإنترنت ثم أعد المحاولة."}}
+return""}},L,Q.g,Q.q||[])}catch(e){b.disabled=false
+b.querySelector("small").textContent=o.en?"Could not open. Check the internet and try again.":"لم تُفتح اللعبة. تحقّق من الإنترنت ثم أعد المحاولة."}}
 host.querySelector(".kgp-hero").after(b)}const mapKey=code=>({"SS-KG1-N-T2-L05":"1-05","SS-KG2-N-T2-L05":"2-05"}[code]||null)
-const needMap=()=>js("art/kgp/map.js?v=1",()=>window.HiraKGMap).then(()=>js("art/kgp/lplay.js?v=3",()=>window.HiraKGL))
-async function strip(host,o){const at=(o.codes||[o.code]).map(keyOf).filter(Boolean)
+const needMap=()=>js("art/kgp/map.js?v=1",()=>window.HiraKGMap).then(()=>js("art/kgp/lplay.js?v=5",()=>window.HiraKGL))
+const guestKey=code=>{const m=/^SN-Y[12]-T2-L0([235])$/.exec(code||"")
+return m?"sn-0"+m[1]:null}
+function tile(host,o){const C=cards(o.code,o.en),Z=letters(o.code)
+if(!C.length&&!Z)return false
+if(!document.getElementById("kgpCss")){const s=document.createElement("style")
+s.id="kgpCss"
+s.textContent=CSS
+document.head.append(s)}host.innerHTML=`<div class="kgp" dir="${o.en?"ltr":"rtl"}"><i class="kgp-hero" style="display:none"></i></div>`
+C.forEach(([Q,k])=>actTile(host,o,k,Q))
+if(Z)letterTile(host,o,Z)
+return true}async function strip(host,o){const at=(o.codes||[o.code]).map(keyOf).filter(Boolean)
 if(!at.length)return false
 let d
 try{[d]=await Promise.all([load(at[0].sub),needPuppet()])}catch(e){return false}const Ls=at.map(x=>d[x.key]).filter(Boolean),L=o.codes?Ls.length&&mix(Ls):Ls[0]
@@ -1001,12 +1034,9 @@ open(o,L,a[0],a.slice(1))}
 const al=host.querySelector(".kgp-alb")
 if(al)al.onclick=()=>open(o,L,"album")
 const Z=letters(o.code)
+if(!o.codes)cards(o.code,o.en).forEach(([Q,k])=>actTile(host,o,k,Q))
 if(Z)letterTile(host,o,Z)
-const ak=!o.en&&!o.codes&&actKey(o.code)
-if(ak)actTile(host,o,ak,ACT)
-const mk=!o.en&&!o.codes&&mapKey(o.code)
-if(mk)actTile(host,o,mk,MAP)
 return true}window.addEventListener("hashchange",()=>{run++
 stop()
 document.querySelectorAll(".kgp-dlg").forEach(d=>d.remove())})
-return{strip,keyOf,letters,needLetter,actKey,mapKey}}()
+return{strip,keyOf,letters,needLetter,actKey,mapKey,guestKey,cards,tile}}()
