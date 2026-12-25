@@ -53,3 +53,25 @@ details.kid summary{display:flex;justify-content:space-between;align-items:cente
 .aya{flex-wrap:nowrap;align-items:center}.aya b{font-size:25px;line-height:1.9;text-align:start}.aya .q{font:28px/2 Q}.aya i{font:16px X;color:#52606d;white-space:nowrap}.aya small{font:15px/1.5 X;text-align:left}
 .arab{display:block;font-size:24px}.scene img{width:48px;height:56px}.sort>div{flex-wrap:wrap}.sort.scene[dir]{direction:inherit}
 .sort .bin small{display:block;font-size:12px;line-height:1.3}.oral{padding:6px 0}
+
+/* هوية حراء (25-12-2026): قمرة وأزرق حراء بدل الكحلي والبيج. الآيات تبقى بخط المصحف */
+@font-face{font-family:TS;font-weight:400;src:url(../../../art/fonts/thmanyahsans-Medium.woff2)}@font-face{font-family:TS;font-weight:700;src:url(../../../art/fonts/thmanyahsans-Bold.woff2)}@font-face{font-family:QM;font-weight:400;src:url(../../../art/fonts/qomra-Medium.woff2);unicode-range:U+0000-002F,U+003A-0040,U+005B-0060,U+007B-00BF,U+0250-10FFFF}@font-face{font-family:QM;font-weight:700;src:url(../../../art/fonts/qomra-Bold.woff2);unicode-range:U+0000-002F,U+003A-0040,U+005B-0060,U+007B-00BF,U+0250-10FFFF}
+body{background:#EFF8FF;color:#0B2F57;font-family:QM,TS,Tahoma}h1,h2,nav button,.pick,.btn,.kid b,.voice b,#party p,.let,.sort b,.ask,.built,.num,.scene b,.flip span,.aya b{font-family:QM,TS,Tahoma}h1,h2,.ask,#party p{font-weight:700}.note,.pick small,.sort small,.flip small,input{font-family:QM,TS,Tahoma}.aya .q{font-family:Q}
+.box{border:2px solid #CFE3F5}.pick,.flip span,.built,.pad canvas:first-child{background:#F4FAFF}.pick,.flip span,.built i{border-color:#BBDCF5}.flip span:last-child{background:#DDF1FF}
+.btn{border-color:#1769C2;color:#0F4F96}nav button[aria-selected=true],.lv button[aria-pressed=true],.let[aria-pressed=true]{background:#1769C2;border-color:#1769C2;color:#fff}.say{border-color:#1769C2;color:#1769C2}.sort,.scene,.kid,.voice{border-top-color:#DCEBF8}
+.pick.ok,.let.got,.built.ok{background:#E3F6EC;border-color:#1E8E5A}.sort.ok{background:#EDF9F2}
+/* الطفل: مهمة واحدة في الشاشة */
+.kid1 .box>h2 .lamp{display:none}.kid1 .box[hidden]{display:none}.kid1 .box{border:0;border-radius:32px;padding:22px 18px 26px;min-height:380px}.kid1 h2{justify-content:center;font-size:28px;text-align:center}
+.kid1 nav{justify-content:center}.kid1 nav button{min-height:56px;padding:8px 26px;border-radius:28px;font-size:22px;border-color:#BBDCF5}
+.lamps{display:flex;justify-content:center;gap:4px;margin:2px 0 12px;flex-wrap:wrap}.lamps button{border:0;background:none;padding:4px 8px;min-width:52px;cursor:pointer;border-radius:18px}.lamps img{height:58px;width:auto;display:block;margin:auto}.lamps [aria-current]{background:#D3ECFF}
+.go{display:flex;justify-content:space-between;margin:0 6px 14px}.go button{width:88px;height:88px;border-radius:50%;border:5px solid #fff;background:#8FC4EC;color:#fff;cursor:pointer;display:grid;place-items:center}.go svg{width:46px;height:46px;fill:currentColor}.go.ok .nx{background:#1769C2;animation:pop .6s}.go .bk{width:68px;height:68px;background:#fff;color:#1769C2;align-self:center}
+[dir=rtl] .go .nx svg,[dir=ltr] .go .bk svg{transform:scaleX(-1)}
+.one{position:relative;text-align:center}.one>img{height:min(210px,34vh);max-width:80%;object-fit:contain}.one b{display:block;font:700 34px/1.6 QM,TS}.one b small{display:block;font-size:17px}.one .say{width:56px;height:56px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:14px}.bins .pick{min-height:92px;font-size:30px}
+.kid1 .pick{min-height:96px}.kid1 .pick img{height:140px}.kid1 .ask{font-size:28px}.kid1 .scene img{width:84px;height:92px}.kid1 .scene b{font-size:26px}.kid1 .scene{padding:14px 8px}.kid1 .say{width:52px;height:52px}
+@media(max-width:520px){.kid1 .pick img{height:104px}.kid1 h2{font-size:24px}.lamps img{height:48px}.kid1 .scene b{font-size:21px}.kid1 .scene img{width:64px;height:74px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kid1 nav,.kid1 #again,.kid1 .box>.note:first-of-type:not([role]){display:none}.lamps button{flex:0 1 52px;min-width:0;padding:4px 2px}.kid1 .aya .q{font-size:34px}.kid1 .aya{padding:18px 4px}.kid1 .aya .let{min-width:72px;min-height:72px}.kid1 .btn{min-height:60px;font-size:22px;border-radius:20px;padding:8px 26px}
+.lamps{flex-wrap:nowrap}.lamps button{flex:0 1 56px}.lamps img{max-width:100%;object-fit:contain}.talk{display:block;height:230px;margin:6px auto 0}
+.kid1 .aya button:not(.let){min-width:72px!important;min-height:72px!important;border-radius:50%!important;background:#1769C2!important}
+.kid1 .til-bar{justify-content:center}.kid1 .til-b{width:84px!important;height:84px!important;border-radius:50%!important;background:#1769C2!important;color:#fff!important}.kid1 .til-b svg{width:42px;height:42px}

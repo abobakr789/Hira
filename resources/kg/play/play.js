@@ -1,4 +1,5 @@
 const EN=D.en,U=(a,e)=>EN?e:a,STAFF=new URLSearchParams(location.search).has("staff")
+const CHILD=(()=>{try{return!STAFF&&!!window.frameElement&&parent.document.documentElement.classList.contains("kc")}catch(e){return false}})()
 const $=h=>{const t=document.createElement("template")
 t.innerHTML=h.trim()
 return t.content.firstChild}
@@ -138,7 +139,7 @@ trace(s,done);[s,done]=section(U(`أَلْمِسُ ما يَبْدَأُ بِح�
 const W=mix(D.words)
 choices(s,W,W.filter(w=>w.d).length,done)
 const[s3,done3]=section(U(`أَقولُ كَلِمَةً جَديدَةً تَبْدَأُ بِحَرْفِ «${D.ch}»`,`I say a new word that starts with ${D.ch}`))
-const r=$(`<div class="row"><button class="btn">${U("المعلمة: سمعتُ كلمةً صحيحة ✓","Teacher: I heard a correct word ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
+const r=$(`<div class="row"><button class="btn">${CHILD?U("قُلْتُها ✓","I said it ✓"):U("المعلمة: سمعتُ كلمةً صحيحة ✓","Teacher: I heard a correct word ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
 let n=0
 r.firstChild.onclick=()=>{c.textContent=U("عدد الكلمات: ","Words: ")+ ++n
 done3()}
@@ -352,7 +353,19 @@ b.onclick=()=>{if(won)return
 if(o.ok){won=true
 b.classList.add("ok")
 ok()}else shake(b)}
-g.append(cell(b,o.v||""))})},done),sort:(s,x,done)=>{let n=0
+g.append(cell(b,o.v||""))})},done),sort:(s,x,done)=>{if(CHILD)return rounds(s,mix(x.items),(box,w,ok)=>{const c=$(`<div class="one">${w.img?`<img src="${w.img}" alt="">`:""}<b dir="${DIR}">${w.t}${small(w.e)}</b></div>`)
+c.append(speaker(w.v||""))
+box.append(c)
+const g=$('<div class="bins"></div>')
+let won=false
+x.bins.forEach((t,i)=>{const b=$(`<button type="button" class="pick">${t}</button>`)
+b.onclick=()=>{if(won)return
+if(i===w.b){won=true
+b.classList.add("ok")
+ok()}else shake(b)}
+g.append(b)})
+box.append(g)},done)
+let n=0
 mix(x.items).forEach(w=>{const r=$(`<div class="sort">${w.img?`<img src="${w.img}" alt="">`:""}<b dir="${DIR}">${w.t}${small(w.e)}</b><div></div></div>`)
 x.bins.forEach((t,i)=>{const b=$(`<button type="button" class="btn let bin">${t}</button>`)
 b.onclick=()=>{if(r.dataset.ok)return
@@ -414,8 +427,9 @@ if(p.k===i){r.dataset.ok=1
 r.classList.add("ok")
 r.querySelector(".num").textContent=++i
 if(i===x.panels.length)done()}else shake(r)}
-s.append(r)})},say:(s,x,done)=>{if(x.show)s.append($(`<div class="built" dir="${DIR}">${x.show.map(t=>`<i>${t}</i>`).join("")}</div>`))
-const r=$(`<div class="row"><button type="button" class="btn">${U("المعلمة: أجاب الطفل ✓","Teacher: the child did it ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
+s.append(r)})},say:(s,x,done)=>{if(CHILD&&!x.show)s.append($('<img class="talk" src="../../../art/salama/pose-raise.webp" alt="">'))
+if(x.show)s.append($(`<div class="built" dir="${DIR}">${x.show.map(t=>`<i>${t}</i>`).join("")}</div>`))
+const r=$(`<div class="row"><button type="button" class="btn">${CHILD?U("قُلْتُها ✓","I said it ✓"):U("المعلمة: أجاب الطفل ✓","Teacher: the child did it ✓")}</button></div>`),c=$('<p class="note" style="text-align:center"></p>')
 let n=0
 r.firstChild.onclick=()=>{c.textContent=U("عدد المرات: ","Times: ")+ ++n
 done()}
@@ -446,7 +460,29 @@ panel.append($(`<p class="note">${U("للمعلمة: اقرئي السؤال و�
 m.append(panel)
 v()
 return panel})
-function show(){panels.forEach((p,i)=>p.hidden=i!==tab);[...document.getElementById("nav").children].forEach((b,i)=>b.setAttribute("aria-selected",i===tab))}TABS.forEach((t,i)=>{const b=$(`<button role="tab">${t}</button>`)
+function steps(p){const B=[...p.querySelectorAll(":scope>.box")]
+if(B.length<2)return
+let at=0
+const bar=$('<div class="lamps"></div>'),nav=$(`<div class="go"><button type="button" class="bk" aria-label="${U("السابق","Back")}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button><button type="button" class="nx" aria-label="${U("التالي","Next")}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>`)
+B.forEach((x,i)=>{const b=$(`<button type="button" aria-label="${i+1}"><img src="../../../art/home/journey/lamp-off.webp" alt=""></button>`)
+b.onclick=()=>go(i)
+bar.append(b)
+new MutationObserver(()=>{paint()
+if(i===at&&x.querySelector(".lamp").classList.contains("on"))nav.classList.add("ok")}).observe(x.querySelector(".lamp"),{attributes:true,attributeFilter:["class"]})})
+const paint=()=>[...bar.children].forEach((b,i)=>{const on=B[i].querySelector(".lamp").classList.contains("on")
+b.firstChild.src=`../../../art/home/journey/lamp-${on?"done":i===at?"on":"off"}.webp`
+b.toggleAttribute("aria-current",i===at)})
+const go=i=>{at=Math.max(0,Math.min(B.length-1,i))
+B.forEach((x,k)=>x.hidden=k!==at)
+nav.classList.toggle("ok",B[at].querySelector(".lamp").classList.contains("on"))
+nav.firstChild.style.visibility=at?"":"hidden"
+nav.lastChild.style.visibility=at<B.length-1?"":"hidden"
+paint()}
+p.prepend(bar)
+p.append(nav)
+go(0)}function kidPath(){panels[0].append(...panels[1].children)
+steps(panels[0])}if(CHILD){document.body.classList.add("kid1")
+kidPath()}function show(){panels.forEach((p,i)=>p.hidden=i!==tab);[...document.getElementById("nav").children].forEach((b,i)=>b.setAttribute("aria-selected",i===tab))}if(!CHILD)TABS.forEach((t,i)=>{const b=$(`<button role="tab">${t}</button>`)
 b.onclick=()=>{tab=i
 show()}
 document.getElementById("nav").append(b)})
@@ -455,6 +491,7 @@ document.getElementById("again").onclick=()=>{panels.slice(0,3).forEach((p,i)=>{
 delete p.dataset.done
 panel=p
 views[i]()})
+if(CHILD)kidPath()
 tab=0
 show()
 scrollTo(0,0)}
