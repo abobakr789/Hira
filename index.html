@@ -13023,6 +13023,23 @@ html.v2.v2-year .unit.um-fold>:not(.unit-head){display:none!important}html.v2.v2
 .yr-more .subj-more{display:flex!important;flex-wrap:wrap;gap:8px}.yr-more .subj-more .btn{margin:0;min-height:42px}.out-fold{margin-bottom:16px}
 .unit-run .idx+span{padding-inline-start:8px}
 
+
+html.v2 .v2-kid-grid{display:flex;flex-wrap:wrap}html.v2 .v2-kid-grid>section{flex:1 1 300px;border-inline-end:0!important}
+html.v2 .v2-kid-grid>section:not(.v2-home):has(>.v2-empty:not(.v2-ok)):not(:has(li,.v2-subj-row,.kid-hw>*,.kid-week>*)){display:none}
+details.fam-link>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--hira-deep);list-style:none}details.fam-link>summary::-webkit-details-marker{display:none}
+section:has(>#pnBox){display:flex;flex-direction:column}section:has(>#pnBox)>#pnBox{order:2;width:100%;box-sizing:border-box;margin-top:18px}section:has(>#pnBox)>:not(#pnBox):not(.kids){order:3}
+
+.bench-hero .tt-long{display:none}
+.tt-more{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:0 18px}.tt-more>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;font-size:1.05rem;color:var(--hira-deep);list-style:none}.tt-more>summary::-webkit-details-marker{display:none}.tt-more>summary::after,details.fam-link>summary::after{content:"";width:9px;height:9px;margin-inline-start:auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.tt-more[open]>summary::after,details.fam-link[open]>summary::after{transform:rotate(-135deg)}.tt-more[open]{padding-bottom:10px}
+
+.ft-ct{display:none!important}
+@media (max-width:800px){html.in-acc .site-footer{padding:16px 0 12px;margin-top:20px}html.in-acc .ft-top{display:none}html.in-acc .ft-ct{display:inline-flex!important}html.in-acc .footer-legal{border-top:0;margin-top:0;padding-top:0;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:.88rem}html.in-acc .footer-legal nav{gap:4px 16px}}
+@media (max-width:800px){html.in-acc .footer-legal::before{display:none}}
+html.v2 .v2-kid-grid ul{text-align:start}html.v2 .v2-kid-grid li{text-align:start}html.v2 .v2-kid-grid ul>li{width:auto;max-width:none;margin-inline:0}
+@media (min-width:900px){.wrap.kids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section.section:has(>.wrap>details.fam-link){padding-bottom:20px}
+@media (max-width:800px){html.in-acc .footer-legal>span{display:none}}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -13102,7 +13119,7 @@ html.v2.v2-year .unit.um-fold>:not(.unit-head){display:none!important}html.v2.v2
         </div>
       </nav>
     </div>
-    <div class="wrap footer-legal no-brand"><span>© 2026 حراء</span><nav aria-label="روابط قانونية"><a href="#/privacy">سياسة الخصوصية</a><a href="#/terms">شروط الاستخدام</a></nav></div>
+    <div class="wrap footer-legal no-brand"><span>© 2026 حراء</span><nav aria-label="روابط قانونية"><a class="ft-ct" href="#/contact">تواصل معنا</a><a href="#/privacy">سياسة الخصوصية</a><a href="#/terms">شروط الاستخدام</a></nav></div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -17617,9 +17634,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=9de6c09b368d";
+    var s=document.createElement("script");s.src="app-more.js?v=7d14f0063a00";
     s.onload=function(){
-      if(window.__moreBuild==="9de6c09b368d")return ok();
+      if(window.__moreBuild==="7d14f0063a00")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20080,7 +20097,8 @@ panel.hidden=true}
 pushRow(panel).catch(()=>{})}document.addEventListener("click",e=>{if(e.target.closest("#bellBtn")){openBell()
 return}const p=document.getElementById("bellPanel")
 if(p&&!p.hidden&&!e.target.closest("#bellPanel"))p.hidden=true})
-function renderAuthSlot(){refreshBell()
+function renderAuthSlot(){document.documentElement.classList.toggle("in-acc",!!state.session)
+refreshBell()
 if(!bellTimer)bellTimer=setInterval(()=>{if(!document.hidden)refreshBell()},6e4)
 const slot=document.getElementById("authSlot")
 document.querySelector(".admin-link").hidden=!(isSuper()||isEditor())
@@ -22076,7 +22094,8 @@ const main=document.getElementById("main")
 if(!main||main.querySelector(".now-sec"))return
 const me=state.session.user.id,cards=[]
 const card=(ic,h,b,href,cta)=>`<a class="now-card" href="${href}"${rdOn()?` title="${esc(String(h).replace(/<[^>]+>/g,""))}"`:""}><span class="now-ic">${ic}</span><div>${rdOn()?"":`<small>${h}</small>`}<b>${b}</b></div><span class="now-cta">${cta} ←</span></a>`,act=(...a)=>card(...a).replace('class="now-card"','class="now-card act"')
-try{if(isStudent()){return await nxHome()}else if(isParent()){const{data:kl}=await sb.from("parent_links").select("student_id").eq("parent_id",me)
+try{if(isStudent()){return await nxHome()}else if(isParent()){if(main.querySelector(".kids .kid-card"))return
+const{data:kl}=await sb.from("parent_links").select("student_id").eq("parent_id",me)
 const kidIds=(kl||[]).map(x=>x.student_id)
 const{data:kp}=kidIds.length?await sb.from("profiles").select("id, full_name_ar").in("id",kidIds):{data:[]}
 const kids=kidIds.map(id=>({student_id:id,profiles:(kp||[]).find(x=>x.id===id)}))
@@ -27128,7 +27147,8 @@ const go=card.querySelector(".kid-go")
 if(go)head.appendChild(go)
 const status=document.createElement("p")
 status.className="v2-kid-status"
-status.textContent=kv.length?T2(`${V("فتح","فتحت")} ${first} ${nL(kv.length)} في آخر أسبوعين.`,`${first} opened ${kv.length} lessons in the last two weeks.`):T2(`لم ${V("يفتح","تفتح")} ${first} دروسًا في آخر أسبوعين. درس قصير معًا هذا الأسبوع بداية جيدة.`,`${first} hasn't opened lessons in the last two weeks. A short lesson together is a good start.`)
+status.textContent=kv.length?T2(`${V("فتح","فتحت")} ${first} ${nL(kv.length)} في آخر أسبوعين.`,`${first} opened ${kv.length} lesson${kv.length===1?"":"s"} in the last two weeks.`):T2(`لم ${V("يفتح","تفتح")} ${first} دروسًا في آخر أسبوعين. درس قصير معًا هذا الأسبوع بداية جيدة.`,`${first} hasn't opened lessons in the last two weeks. A short lesson together is a good start.`)
+if(ka[0])status.textContent+=" "+T2(`آخر نتيجة: ${Math.round(ka[0].score/ka[0].max_score*100)}% في «${tt(ka[0])}».`,`Last result: ${Math.round(ka[0].score/ka[0].max_score*100)}% in “${tt(ka[0])}”.`)
 const pvKey="hira-pv-"+kidId,nowIso=(new Date).toISOString()
 let pv=null,nb=null
 try{pv=sessionStorage.getItem(pvKey)||localStorage.getItem(pvKey)
@@ -27149,7 +27169,7 @@ const strong=ka.filter(a=>a.score/a.max_score>=.8).slice(0,3),weak=ka.filter(a=>
 const grid=document.createElement("div")
 grid.className="v2-kid-grid"
 const sect=(cls,title,html)=>`<section class="${cls}"><h3><span class="v2-dot"></span>${title}</h3>${html}</section>`
-grid.innerHTML=sect("v2-prog",T2("التقدّم في المواد","Progress by subject"),Object.keys(bySubj).length?Object.entries(bySubj).map(([s,n])=>`<div class="v2-subj-row"><span>${s}</span><span>${T2(nL(n),`${n} lessons`)}</span></div>`).join(""):`<p class="v2-empty">${T2("يظهر هنا ما يفتحه من دروس في كل مادة.","Lessons opened in each subject will show here.")}</p>`)+sect("v2-strong",T2("نقاط القوة","Strengths"),strong.length?`<ul>${strong.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty">${T2(`تظهر بعد أول اختبار ${V("يتقنه","تتقنه")}.`,"Shows after the first test they do well in.")}</p>`)+sect("v2-support",T2("يحتاج دعمًا في","Could use support with"),weak.length?`<ul>${weak.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty">${ka.length?T2("لا شيء يقلق في نتائجه الأخيرة.","Nothing worrying in recent results."):T2("يظهر بعد أول اختبار.","Shows after the first test.")}</p>`)+sect("v2-next",T2("الواجبات والتقييمات القادمة","Homework and upcoming assessments"),"")+sect("v2-home",T2("كيف تساعد في البيت","How to help at home"),"")
+grid.innerHTML=sect("v2-prog",T2("التقدّم في المواد","Progress by subject"),Object.keys(bySubj).length?Object.entries(bySubj).map(([s,n])=>`<div class="v2-subj-row"><span>${s}</span><span>${T2(n===1?"درس واحد":n===2?"درسان":nL(n),`${n} lesson${n===1?"":"s"}`)}</span></div>`).join(""):`<p class="v2-empty">${T2("يظهر هنا ما يفتحه من دروس في كل مادة.","Lessons opened in each subject will show here.")}</p>`)+sect("v2-strong",T2("نقاط القوة","Strengths"),strong.length?`<ul>${strong.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty">${T2(`تظهر بعد أول اختبار ${V("يتقنه","تتقنه")}.`,"Shows after the first test they do well in.")}</p>`)+sect("v2-support",T2("يحتاج دعمًا في","Could use support with"),weak.length?`<ul>${weak.map(a=>`<li>${esc(tt(a))} <span class="muted">(${a.score}/${a.max_score})</span></li>`).join("")}</ul>`:`<p class="v2-empty${ka.length?" v2-ok":""}">${ka.length?T2("لا شيء يقلق في نتائجه الأخيرة.","Nothing worrying in recent results."):T2("يظهر بعد أول اختبار.","Shows after the first test.")}</p>`)+sect("v2-next",T2("الواجبات والتقييمات القادمة","Homework and upcoming assessments"),"")+sect("v2-home",T2("كيف تساعد في البيت","How to help at home"),"")
 const nextBox=grid.querySelector(".v2-next"),homeBox=grid.querySelector(".v2-home")
 if(document.documentElement.classList.contains("rd"))sb.from("lesson_self_checks").select("updated_at, lessons(code, title_ar, title_en)").eq("student_id",kidId).eq("level",1).gte("updated_at",since).then(({data})=>{const L=(data||[]).filter(x=>x.lessons)
 if(!L.length)return
