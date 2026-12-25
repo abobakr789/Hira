@@ -5597,7 +5597,7 @@ html.rd .ls-step .ls-n{flex:none}
 .ls-lamp-o button span{display:flex;gap:2px}
 .ls-lamp small{display:block;margin-top:8px;color:var(--muted)}
 
-html.kh-mode .main-nav{display:none}
+html.kh-mode:not(.sh-big) .main-nav{display:none}
 .kh-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .kh-nav a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:8px 10px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-size:1.1rem}
 .kh-nav a[aria-current="page"]{border-color:#1266BB;background:#E8F6F6}
@@ -12478,6 +12478,45 @@ button.twp-c { cursor: pointer; } :is(button, a).twp-c:hover { border-color: hsl
 .ms-log { list-style: none; margin: 0; padding: 0; } .ms-log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ms-log small { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; } .ms-st { font-size: .84rem; font-weight: 700; padding: 0 10px; border-radius: 8px; align-self: start; background: #E2F5EA; color: #0B5434; } .ms-st:is(.failed, .unknown, .sending) { background: #FFF0DC; color: #6F4200; }
 
 
+.sh-k .kj-cap em{display:block;font-style:normal;font-size:.92rem;color:#1266BB}.sh-k .kj-cap small{font-size:1.02rem;font-weight:600}
+.sh-subs a>span,.sh-ms a>span{display:block;flex:1;min-width:0}.kj .sh-subs a{font-size:1.15rem;border-width:2px}.sh-k .sh-subs small,.sh-ms small{display:block;color:var(--muted,#4C6178);font-size:.95rem}
+.sh-subs u,.sh-ms u{display:block;height:10px;border-radius:5px;background:#D8EAFA;overflow:hidden;text-decoration:none;margin:6px 0 4px}.sh-subs s,.sh-ms s{display:block;height:100%;border-radius:5px;background:#1266BB}
+.sh-free{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.sh-free a{display:grid;justify-items:center;gap:6px;padding:14px 8px 16px;border-radius:24px;background:#D9F0FF;color:#0B2F57;text-decoration:none;text-align:center;font-size:1.2rem}.sh-free img{height:120px;width:100%;object-fit:contain}.sh-free a:focus-visible,.sh a:focus-visible,#shBar :focus-visible{outline:3px solid #0B2F57;outline-offset:2px}
+.sh-more{text-align:center;margin:28px 0 0;font-size:1.1rem}.sh-more a{display:inline-block;padding:12px 20px}
+.sh{padding-bottom:40px}.sh-hi{background:#BFE6FF;padding:20px 0}.sh-hi .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sh-hi h1{margin:0;font-size:clamp(1.5rem,4vw,2rem);color:#0B2F57}.sh-hi p{margin:0;color:#36546F;font-size:1rem}
+.sh-chips{display:flex;gap:8px;text-decoration:none}.sh-chips span{padding:8px 14px;border-radius:12px;background:#fff;color:#36546F}.sh-chips b{color:#0B2F57;font-size:1.15rem}
+.sh-day{margin-top:26px}.sh-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.sh h2{margin:0;font-size:1.35rem}.sh-lamps{display:flex;gap:8px}.sh-lamps .kj-lamp{width:26px}
+.sh-cur{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-radius:22px;overflow:hidden;background:var(--paper,#fff);border:2px solid #1266BB;color:inherit;text-decoration:none}.sh-cur>img{width:100%;height:100%;min-height:210px;max-height:300px;object-fit:cover}.sh-cur.sh-ok>img{object-fit:contain;background:#D9F0FF;padding:16px}.sh-cur>span{padding:22px 24px;align-self:center}.sh-cur small{color:#1266BB;font-weight:700;font-size:1rem}.sh-cur strong{display:block;font-size:1.5rem;line-height:1.6}.sh-cur p{margin:4px 0 14px;color:var(--muted,#4C6178)}
+.sh-next{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.sh-next a{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px;border-radius:16px;background:var(--paper,#fff);border:1px solid var(--line);color:inherit;text-decoration:none}.sh-next img{width:76px;height:56px;border-radius:10px;object-fit:cover;flex:none}.sh-next span{min-width:0}.sh-next b{display:block;line-height:1.6}.sh-next small{color:var(--muted,#4C6178);font-size:.95rem}
+.sh-two{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:26px}.sh-box{padding:18px 20px;border-radius:18px;background:var(--paper,#fff);border:1px solid var(--line)}
+.sh-ms{list-style:none;margin:10px 0 0;padding:0}.sh-ms li+li{border-top:1px solid var(--line)}.sh-ms a{display:flex;align-items:center;gap:14px;padding:12px 0;min-height:56px;color:inherit;text-decoration:none}.sh-ms img{width:56px;height:56px;border-radius:50%;object-fit:cover}.sh-ms i{font-style:normal;font-weight:700;color:#1266BB;direction:ltr}
+.sh-wk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.sh-wk li{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-radius:12px;background:#EAF5FF}.sh-wk b{font-size:1.5rem;color:#0D4C8C}
+.sh-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}.sh-links a{position:relative;display:grid;justify-items:center;gap:4px;padding:14px 6px;border-radius:16px;background:var(--paper,#fff);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:center}.sh-links i{position:absolute;top:8px;inset-inline-end:10px;min-width:24px;padding:0 6px;border-radius:12px;background:#1266BB;color:#fff;font-style:normal;font-size:.95rem}
+.sh-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:18px;margin-top:24px;align-items:start}.sh-cols aside{display:grid;gap:18px}.sh-main h2 em{font-style:normal;font-size:1rem;padding:1px 10px;border-radius:10px;background:#E1F0FE;color:#0D4C8C}.sh-main h3{margin:18px 0 4px;font-size:1.05rem;color:var(--muted,#4C6178)}.sh-main h3.w0{color:#A8321F}
+.sh-ls{list-style:none;margin:0;padding:0}.sh-ls li{border-top:1px solid var(--line)}.sh-ls a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 4px;color:inherit;text-decoration:none}.sh-ls a>span{flex:1;min-width:0}.sh-ls b{display:block;line-height:1.65}.sh-ls small,.sh-ls time{color:var(--muted,#4C6178);font-size:.95rem}.sh-ls time{flex:none}.sh-ls i{font-style:normal;flex:none}.sh-ls .sh-go{color:#1266BB;font-weight:700}.sh-none,.sh-did{color:var(--muted,#4C6178);margin:12px 0 0}
+#shBar{display:none}
+@media (max-width:760px){
+.sh-k .kj-path .kj-cap{padding:7px 12px 9px}.kj .sh-subs{grid-template-columns:1fr}.kj .sh-subs a{flex-direction:row;text-align:start;font-size:1.15rem;padding:12px 14px;gap:14px}.kj .sh-subs img{width:68px;height:68px}.sh-free{gap:8px}.sh-free a{font-size:1.02rem}.sh-free img{height:96px}
+.sh-cur{grid-template-columns:1fr}.sh-cur>img{min-height:0;height:150px}.sh-cur>span{padding:16px 18px 18px}.sh-cur strong{font-size:1.3rem}.sh-cur .btn{display:flex;justify-content:center;min-height:52px;align-items:center}
+.sh-two,.sh-cols{grid-template-columns:minmax(0,1fr)}.sh-links{grid-template-columns:repeat(3,1fr)}.sh-wk{grid-template-columns:repeat(3,1fr);gap:8px}.sh-wk li{display:grid;justify-items:center;text-align:center;gap:0;padding:10px 4px;font-size:.95rem}
+.sh-ls a{flex-wrap:wrap;column-gap:12px;row-gap:2px}.sh-ls a>span{flex:1 0 100%}.sh-ls time{flex:1}
+#shBar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--paper,#fff);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}#shBar>*{display:grid;justify-items:center;align-content:center;gap:1px;min-height:58px;border:0;background:none;font:inherit;font-size:.86rem;color:var(--muted,#4C6178);text-decoration:none;cursor:pointer}#shBar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#shBar [aria-current]{color:#1266BB;font-weight:700}
+body.has-shbar{padding-bottom:calc(60px + env(safe-area-inset-bottom))}body.has-shbar .va-bar{bottom:calc(72px + var(--maint-h,0px))!important}}
+@media print{#shBar{display:none!important}}
+:root[data-theme="dark"] .sh-hi{background:#152C44}:root[data-theme="dark"] .sh-hi :is(h1,p){color:#E3EEF8}:root[data-theme="dark"] :is(.sh-chips span,.sh-wk li,.sh-free a){background:#1B3249;color:#DCE9F5}:root[data-theme="dark"] :is(.sh-chips b,.sh-wk b,.sh-ms i,.sh-cur small,.sh-ls .sh-go){color:#8CC8F5}:root[data-theme="dark"] :is(.sh-subs,.sh-ms) u{background:#24405A}:root[data-theme="dark"] #shBar [aria-current]{color:#8CC8F5}
+
+html.st-tools #main .grade-row,html.st-tools #main .now-sec{display:none!important}
+
+@media (max-width:900px){.duel-fab{position:static;margin:22px auto 30px;min-height:52px;padding:12px 24px;font-size:1.05rem}}
+@media (max-width:640px){body.has-salem #buddyFab:not(.open){transition:opacity .2s;}body.has-salem:not(.salem-end) #buddyFab:not(.open){opacity:0!important;pointer-events:none!important;visibility:hidden}}
+a.kj-n{text-decoration:none}html.kh-mode #main{padding-top:0;margin-top:0}.kh.sh{padding-top:0}.sh-cur>img,.sh-next img{object-position:50% 22%}
+.sh-tests{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}.sh-tests li{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:18px;background:#0F4F96;color:#fff}.sh-tests span{flex:1;min-width:0}.sh-tests small{display:block;color:#CFE6F8;font-size:.95rem}.sh-tests b{font-size:1.2rem;line-height:1.6}.sh-tests time{color:#fff}.sh-tests .btn{background:#fff;color:#0F4F96;border-color:#fff}
+.yr-more{padding-block:10px 4px}
+@media (max-width:760px){.sh-tests li{flex-wrap:wrap;row-gap:8px}.sh-tests span{flex:1 0 100%}.sh-tests time{flex:1}.sh-links .sh-inbar{display:none}}
+.bk-pend{display:none}@media (max-width:640px){.bk-pend{display:flex;justify-content:center;margin:14px 0 4px}.bk-pend .btn{min-height:52px;padding-inline:28px}.bk-last .bk-pend,.bk-all .bk-pend{display:none}}@media print{.bk-pend{display:none!important}}
+@media (min-width:761px) and (max-width:1050px){.sh-k ol.kj-path{padding-inline-start:0;gap:10px}.sh-k .kj-me{display:none}.sh-k .kj-end{flex:0 0 84px}.sh-k .kj-cap{padding:6px 10px 8px}.sh-k .kj-cap b{font-size:1.12rem}.sh-k .kj-pic{width:min(100%,140px)}}
+
+
 :root{--hs-sky:#E1F0FE;--hs-deep:#0D4C8C;--hs-ln:#CFE4F7}:root[data-theme="dark"]{--hs-sky:#152C44;--hs-deep:#9CCFF9;--hs-ln:#2B4865}
 
 
@@ -17117,9 +17156,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=1e50ab0303c0";
+    var s=document.createElement("script");s.src="app-more.js?v=07472feb9cfb";
     s.onload=function(){
-      if(window.__moreBuild==="1e50ab0303c0")return ok();
+      if(window.__moreBuild==="07472feb9cfb")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18301,7 +18340,7 @@ ev.preventDefault()
 if(t==="click")bkOpen()},true))
 const bkHL=html=>String(html).replace(/\[\[([^\]]+?)\]\]/g,'<mark class="bk-key">$1</mark>')
 const bkPlain=t=>String(t||"").replace(/\[\[|\]\]/g,"")
-const BK_LONG=4200,BK_PART=1700
+let BK_LONG=4200,BK_PART=1700
 function bkSplit(body){const blocks=String(body||"").split(/\n[ \t]*\n+/).map(p=>p.split(/\n+/).map(x=>x.trim()).filter(Boolean)).filter(a=>a.length)
 const units=[]
 for(const u of blocks.length>1?blocks:[].concat(...blocks.map(b=>b.map(x=>[x])))){if(u.length>1&&u.join(" ").length>BK_PART)u.forEach(x=>units.push([x]))
@@ -18328,11 +18367,14 @@ body=hadTx(body)
 const sty=o.poem?' style="text-align:center;font-weight:600"':"",dir=o.dir?' dir="rtl"':"",pm=o.poem?' data-poem="1"':""
 const line=x=>`<p${!o.poem&&/^[^A-Za-z\u0600-\u06FF]*[A-Za-z]/.test(x)?' dir="ltr" style="text-align:left"':""}>${o.qf===false?bkHL(esc(x)):bkHL(esc(x)).replace(/﴿[^﴾]*﴾/g,m=>`<span class="qf">${m}</span>`)}</p>`
 const all=String(body||"").split(/\n+/).map(x=>x.trim()).filter(Boolean)
-if(String(body||"").length<=BK_LONG)return`<div${dir} class="bk-read"${pm}${sty}>${all.map(line).join("")}</div>`
-const parts=bkSplit(body)
-if(parts.length<2)return`<div${dir} class="bk-read"${pm}${sty}>${all.map(line).join("")}</div>`
+{const ph=!o.poem&&innerWidth<=640
+BK_LONG=ph?1300:4200
+BK_PART=ph?850:1700}if(String(body||"").length<=BK_LONG)return`<div${dir} class="bk-read"${pm}${sty}>${all.map(line).join("")}</div>`
+const parts=bkSplit(body).map(p=>p.slice())
+{const bare=x=>String(x).replace(/[\u064B-\u0652\u0670]/g,"").trim(),hd=x=>x.length<90&&(/^(سورة|Surah|Surat)\s/i.test(x)||/[:：]$/.test(x))
+for(let i=0;i<parts.length-1;i++)while(parts[i].length>1&&hd(bare(parts[i][parts[i].length-1])))parts[i+1].unshift(parts[i].pop())}if(parts.length<2)return`<div${dir} class="bk-read"${pm}${sty}>${all.map(line).join("")}</div>`
 const en=o.en
-return`<div class="bk-parts" data-bki="0" data-bkn="${parts.length}">\n      <div class="bk-pnav"><button type="button" class="btn btn-ghost btn-small" data-bkp="prev">${en?"◀ Back":"◀ السّابِقُ"}</button>\n        <span class="bk-pi">${en?`Part 1 of ${parts.length}`:`الْجُزْءُ ${1} مِنْ ${parts.length}`}</span>\n        <button type="button" class="btn btn-ghost btn-small" data-bkp="next">${en?"Next ▶":"التّالي ▶"}</button>\n        <button type="button" class="btn btn-ghost btn-small" data-bkp="all">${en?"Whole text":"النَّصُّ كامِلًا"}</button></div>\n      ${parts.map((p,i)=>`<div${dir} class="bk-read bk-part${i?"":" on"}"${pm}${sty}>${p.map(line).join("")}</div>`).join("")}</div>`}document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-bkp]")
+return`<div class="bk-parts" data-bki="0" data-bkn="${parts.length}">\n      <div class="bk-pnav"><button type="button" class="btn btn-ghost btn-small" data-bkp="prev">${en?"◀ Back":"◀ السّابِقُ"}</button>\n        <span class="bk-pi">${en?`Part 1 of ${parts.length}`:`الْجُزْءُ ${1} مِنْ ${parts.length}`}</span>\n        <button type="button" class="btn btn-ghost btn-small" data-bkp="next">${en?"Next ▶":"التّالي ▶"}</button>\n        <button type="button" class="btn btn-ghost btn-small" data-bkp="all">${en?"Whole text":"النَّصُّ كامِلًا"}</button></div>\n      ${parts.map((p,i)=>`<div${dir} class="bk-read bk-part${i?"":" on"}"${pm}${sty}>${p.map(line).join("")}</div>`).join("")}\n      <div class="bk-pend"><button type="button" class="btn btn-primary" data-bkp="next">${en?"Next part":"الْجُزْءُ التّالي"}</button></div></div>`}document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-bkp]")
 if(!b)return
 const box=b.closest(".bk-parts")
 if(!box)return
@@ -18348,6 +18390,7 @@ const ab=box.querySelector('[data-bkp="all"]')
 if(ab)ab.textContent=en?"Whole text":"النَّصُّ كامِلًا"}let i=Math.min(Math.max(+box.dataset.bki||0,0),n-1)
 i=act==="prev"?i?i-1:0:Math.min(i+1,n-1)
 box.dataset.bki=i
+box.classList.toggle("bk-last",i===n-1)
 ps.forEach((p,k)=>p.classList.toggle("on",k===i))
 if(pi)pi.textContent=en?`Part ${i+1} of ${n}`:`الْجُزْءُ ${i+1} مِنْ ${n}`
 const top=box.getBoundingClientRect().top
@@ -20469,13 +20512,13 @@ const seen=new Set;(op||[]).forEach(x=>{const a=x.assessments
 if(!a||a.is_published===false||seen.has(a.id)||done.has(a.id)||!["diagnostic","post","teacher_test","unit_test"].includes(a.kind)||a.due_at&&new Date(a.due_at)<new Date)return
 seen.add(a.id)
 const go=run.has(a.id),d=a.due_at?nxDays(a.due_at):99
-add(go?100:90-Math.min(d,4)/10,"test",{k:a.id,h:en&&a.title_en?a.title_en:a.title_ar,s:a.subject_id,u:"#/test/"+a.id,w:go?T("بدأت هذا الاختبار ولم تسلّمه بعد.","You started this test and have not handed it in yet."):a.due_at?T("فتحه لك معلمك. ","Your teacher opened it for you. ")+dueTxt(a.due_at)+".":T("فتحه لك معلمك، وهو في انتظارك.","Your teacher opened it for you."),c:go?T("أكمل الاختبار","Finish the test"):T("ابدأ الاختبار","Start the test")})})},async()=>{const{A,prog}=await myHw(cls)
+add(go?100:90-Math.min(d,4)/10,"test",{due:a.due_at,k:a.id,h:en&&a.title_en?a.title_en:a.title_ar,s:a.subject_id,u:"#/test/"+a.id,w:go?T("بدأت هذا الاختبار ولم تسلّمه بعد.","You started this test and have not handed it in yet."):a.due_at?T("فتحه لك معلمك. ","Your teacher opened it for you. ")+dueTxt(a.due_at)+".":T("فتحه لك معلمك، وهو في انتظارك.","Your teacher opened it for you."),c:go?T("أكمل الاختبار","Finish the test"):T("ابدأ الاختبار","Start the test")})})},async()=>{const{A,prog}=await myHw(cls)
 A.forEach(a=>{const p=prog[a.id+"|"+me]||{t:{}}
 if(p.done)return
 const k=(a.tasks||[]).find(x=>!p.t[x]),d=a.due_at?nxDays(a.due_at):99,past=a.due_at&&new Date(a.due_at)<new Date
 if(!k||past&&d<-14)return
 const left=(a.tasks||[]).filter(x=>!p.t[x]).length,c=cBy[a.class_id]
-add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"hw",{k:a.id,h:hwTitle(a,en),s:c&&c.subject_id,u:k==="drill"?swGo(a,(p.drill||[]).find(x=>!x.fin)||{code:""}):hwHref(a,k),hw:a.id,w:`${a.targeted&&!isSw(a)?T("فرصة ثانية من معلمك","A second chance from your teacher"):T("واجب","Homework")}: ${CT(HW_TASKS[k][0],HW_TASKS[k][1])}${left>1?T(`، وبعدها ${left===2?"مهمة أخرى":left===3?"مهمتان":`${left-1} مهام`}`,`, then ${left-1} more`):""}. ${past?T("فات موعده، ويمكنك إكماله الآن.","It is overdue, but you can still finish it."):a.due_at?dueTxt(a.due_at)+".":""}`,c:T("أكمل الواجب","Do the homework")})})},async()=>{const c=await rvCounts()
+add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"hw",{due:a.due_at,k:a.id,h:hwTitle(a,en),s:c&&c.subject_id,u:k==="drill"?swGo(a,(p.drill||[]).find(x=>!x.fin)||{code:""}):hwHref(a,k),hw:a.id,w:`${a.targeted&&!isSw(a)?T("فرصة ثانية من معلمك","A second chance from your teacher"):T("واجب","Homework")}: ${T(HW_TASKS[k][0],HW_TASKS[k][1])}${left>1?T(`، وبعدها ${left===2?"مهمة أخرى":left===3?"مهمتان":`${left-1} مهام`}`,`, then ${left-1} more`):""}. ${past?T("فات موعده، ويمكنك إكماله الآن.","It is overdue, but you can still finish it."):a.due_at?dueTxt(a.due_at)+".":""}`,c:T("أكمل الواجب","Do the homework")})})},async()=>{const c=await rvCounts()
 if(c.due)add(65,"review",{k:"day",h:T(`راجع ${nxCards(c.due)}`,`Review ${c.due} ${c.due===1?"card":"cards"}`),u:"#/review",w:T("أسئلة أخطأت فيها من قبل، وحان وقتها اليوم حتى تثبت.","Questions you missed before. Today is the right time to see them again."),c:T("ابدأ المراجعة","Start the review")})},async()=>{const{data:F}=await sb.rpc("my_fix_plan")
 if(!F)return
 const tt=x=>x.tr==="non_native"&&x.subj!==2&&x.t_en?x.t_en:x.t_ar;(F.outs||[]).filter(o=>o.lesson||o.form).forEach((o,i)=>{const e=o.tr==="non_native"&&o.subj!==2,st=e&&o.st_en?o.st_en:o.st_ar
@@ -20500,7 +20543,7 @@ for(const c of cls.filter(x=>x.subject_id===4||QUAL_TRACKS.includes(x.track))){c
 if(!x)continue
 const e=c.subject_id===4,nm=dcName(x.D,{code:x.k})
 add(61,"keep",{k:c.id,h:e?`Keep it fresh: ${nm}`:`ثبّت: ${nm}`,s:c.subject_id,u:dcGo(x.D,{code:x.k}),w:e?`You did well on this ${x.ago} days ago. A short practice keeps it fresh.`:`أحسنت فيه ${nxAgo(x.ago)}. جولة قصيرة تثبّته.`,c:e?"Practise":"ابدأ"})}},async()=>{const x=await mjDueNow();(x.asg||[]).slice(0,3).forEach(a=>{const d=a.due?nxDays(a.due):99,past=d<0
-add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"mjhw",{k:a.id+"-"+a.i,h:T(`الدرجة ${a.i} من «${a.t[0]}»`,`${a.t[1]}: step ${a.i}`),u:`#/maarij/${a.cid}/step-${a.i}`,w:`${T("كلّفك بها معلمك في معارج","Your teacher assigned this in Maarij")}${a.left>1?T(`، وبقي لك ${mjSteps(a.left)}`,`, ${a.left} steps left`):""}. ${past?T("فات موعدها، ويمكنك إكمالها الآن.","It is overdue, but you can still finish it."):a.due?dueTxt(a.due+"T19:59:00Z")+".":""}`,c:T("ابدأ الدرجة","Start the step")})})
+add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"mjhw",{due:a.due?a.due+"T19:59:00Z":null,k:a.id+"-"+a.i,h:T(`الدرجة ${a.i} من «${a.t[0]}»`,`${a.t[1]}: step ${a.i}`),u:`#/maarij/${a.cid}/step-${a.i}`,w:`${T("كلّفك بها معلمك في معارج","Your teacher assigned this in Maarij")}${a.left>1?T(`، وبقي لك ${mjSteps(a.left)}`,`, ${a.left} steps left`):""}. ${past?T("فات موعدها، ويمكنك إكمالها الآن.","It is overdue, but you can still finish it."):a.due?dueTxt(a.due+"T19:59:00Z")+".":""}`,c:T("ابدأ الدرجة","Start the step")})})
 if(!x.n)return
 const c=x.one&&x.one[en?1:0]
 add(63,"maarij",{k:"day",h:T(`راجع ${mjSteps(x.n)} في معارج`,`Review ${x.n} Maarij ${x.n===1?"step":"steps"}`),u:"#/maarij/review",w:`${c?T(`من دورة «${c}». `,`From “${c}”. `):""}${T(x.n===1?"اجتزتها من قبل، وسؤالان يكفيان لتثبيتها.":"اجتزتها من قبل، وسؤالان عن كل درجة يكفيان لتثبيتها.","You passed this before. Two questions a step keep it fresh.")}`,c:T("ابدأ المراجعة","Start the review")})},async()=>{if(!cls.some(c=>c.subject_id===2))return
@@ -20525,7 +20568,8 @@ let I=P&&P.d===d&&Array.isArray(P.i)?P.i.filter(x=>now[id(x)]||sure):[]
 const had=new Set(I.map(id))
 out.filter(x=>!had.has(id(x))&&!(x.l&&today.has(x.l))).forEach(x=>{if(I.length<4||x.r>=84)I.push({t:x.t,k:x.k,h:x.h,s:x.s,l:x.l})})
 try{localStorage.setItem(key,JSON.stringify({d,i:I}))}catch(e){}const done=I.filter(fin),left=I.filter(x=>!fin(x)).map(x=>now[id(x)]).filter(Boolean).sort((a,b)=>b.r-a.r)
-return{done,left}}async function nxHome(){const{out,today,en,T,sName,ok,sure}=await nxSteps(),m=document.getElementById("main")
+return{done,left}}async function nxHome(){if(shTools()||document.documentElement.classList.contains("kh-mode"))return
+const{out,today,en,T,sName,ok,sure}=await nxSteps(),m=document.getElementById("main")
 if(!ok||!m||!/^#\/my(\?|$)/.test(location.hash)||m.querySelector(".now-sec"))return
 const must=out.filter(x=>x.t!=="enrich"),ex=out.find(x=>x.t==="enrich"),{done,left}=nxPlan(must,today,sure)
 if(!left.length&&!sure)return
@@ -20546,7 +20590,23 @@ m.classList.add("nx-on")
 m.classList.toggle("nx-rv",left.some(x=>x.t==="review"))
 const ph=m.querySelector(".page-head")
 if(ph)ph.after(s)
-else m.prepend(s)}const DR_N=5,drL=en=>en?["Easy","Medium","Hard"]:["سهل","متوسط","صعب"]
+else m.prepend(s)}const shTools=()=>/^#\/my\?(.*&)?tools=1/.test(location.hash)
+const shEn=()=>state.myTrack==="non_native"||LANG==="en"
+;
+;
+;function shBar(){document.documentElement.classList.toggle("st-tools",shTools())
+let b=document.getElementById("shBar")
+const g=myGradeNow(),k=location.hash.split("?")[0],on=!!state.session&&isStudent()&&g>=5&&!/^#\/(lesson|test|read|rl|live|mushaf|login|mfa|security|preview)/.test(k)
+document.body.classList.toggle("has-shbar",on)
+if(!on){if(b)b.remove()
+return}const en=shEn(),T=(x,y)=>en?y:x,I=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,cl=((state._my||{}).cls||[])[0],sj=cl?SUBJECT_BY_ID[cl.subject_id]:"islamic",tr=cl?cl.track:state.myTrack||"native"
+const L=[["#/my",T("صفحتي","Home"),"M4 11l8-7 8 7M6 10v9h12v-9"],[`#/year/${g}?subject=${sj}&track=${tr}`,T("دروسي","Lessons"),"M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"],["#/homework",T("واجباتي","Homework"),"M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"],["#/maktaba",T("المكتبة","Library"),"M5 4h4v16H5zM10 4h4v16h-4zM15.500 5l3.500-1 3 15-3.500 1z"]]
+if(!b){b=document.createElement("nav")
+b.id="shBar"
+document.body.append(b)}b.setAttribute("aria-label",T("التنقّل","Navigation"))
+b.dir=en?"ltr":"rtl"
+b.innerHTML=L.map(([u,t,d])=>`<a href="${u}"${u.split("?")[0]===k&&!shTools()?' aria-current="page"':""}>${I(d)}<span>${t}</span></a>`).join("")+`<button type="button">${I("M4 7h16M4 12h16M4 17h16")}<span>${T("المزيد","More")}</span></button>`
+b.querySelector("button").onclick=()=>openMobileMenu()}const DR_N=5,drL=en=>en?["Easy","Medium","Hard"]:["سهل","متوسط","صعب"]
 ;
 const drMine=()=>{const me=state.session&&state.session.user.id,c=state._drl
 if(c&&c.me===me&&Date.now()-c.t<15e3)return c.p
@@ -26522,6 +26582,8 @@ this.dataset.intl="1"}else if(!state.intlEn&&this.dataset.intl){this.removeAttri
 this.removeAttribute("lang")
 delete this.dataset.intl}return sm0.apply(this,arguments)}}async function route(){kcSet()
 setTimeout(()=>kcSet(1),1200)
+shBar()
+setTimeout(shBar,1200)
 state.navPath=navPath()
 state.navSeq=(state.navSeq||0)+1
 main.removeAttribute("dir")

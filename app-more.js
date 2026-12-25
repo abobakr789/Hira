@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="1e50ab0303c0"
+window.__moreBuild="07472feb9cfb"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -6730,7 +6730,12 @@ if(kgY){main.querySelectorAll(".kj-map").forEach(kgSnake)
 main.querySelectorAll(".kj-map [data-kd]").forEach(b=>{b.onclick=()=>kgPlaySeq(b)})}lessonSearch(units,{nn,year,sid,locks,gradeClosed,ctl,ctlOpen,href})
 seqWire(seq,year,sid,track,nn||LANG==="en")
 subjectTools(subject,track,Number(year),subjLocked,nn||LANG==="en")
-if(testsView)renderTestsPane(Number(year),sid,track)
+if(isStudent()&&!kgY&&!testsView&&!mdrMode){const sec=(main.querySelector(".layout-2")||{}).parentElement,more=main.querySelector(".grade-bar .subj-more"),tl=main.querySelector("#sbTools"),sr=main.querySelector(".lsrch-bar")
+if(sec){[more&&Object.assign(document.createElement("section"),{className:"wrap yr-more"}),tl,sr].filter(Boolean).reverse().forEach(e=>sec.after(e))
+const y=main.querySelector(".yr-more")
+if(y)y.append(more)
+const first=sec.querySelector(".unit"),pre=first?[...sec.querySelectorAll(".chips,.um-note")].filter(e=>e.compareDocumentPosition(first)&4):[]
+pre.forEach(e=>(sec.querySelector(".layout-2>div")||sec).append(e))}}if(testsView)renderTestsPane(Number(year),sid,track)
 else if(lxOn()&&/^(islamic|arabic|social)$/.test(subject))lbYearShelf(subject,Number(year),track).catch(()=>{})
 if(!ctl)return
 const meId=state.session.user.id,again=()=>pageYear(year,params)
@@ -8683,7 +8688,59 @@ document.getElementById("ptN").hidden=!!n}}async function ptSchool(params){const
 if(error||!D)return ptFail("school",en)
 const N={week:T("هذا الأسبوع","This week"),month:T("هذا الشهر","This month"),year:T("هذا العام","This year")},bars=L=>{const m=Math.max(1,...L.map(x=>x.v))
 return`<ol class="pnt-bars">${L.map(x=>`<li><span>${esc(x.n)}</span><i><u style="width:${Math.max(2,100*x.v/m)}%"></u></i><b>${ptNum(x.v)}</b></li>`).join("")}</ol>`}
-h(`<section class="pnt" ${en?'dir="ltr" lang="en"':""}><div class="wrap print-main">${ptNav("school",en)}<div class="pnt-hd"><h1>${T("نقاط المدرسة","School points")}</h1><div class="pnt-seg no-print">${Object.keys(N).map(k=>`<a href="#/points?tab=school&p=${k}" ${k===per?'aria-current="true"':""}>${N[k]}</a>`).join("")}</div></div>\n      ${+D.total?`<p class="pnt-lead">${T(`<b>${prPts(+D.total)}</b> نالها ${prStuN(+D.students)}.`,`<b>${ptNum(D.total)}</b> ${+D.total===1?"point":"points"} earned by ${ptNum(D.students)} ${+D.students===1?"student":"students"}.`)}</p><div class="pnt-2"><section><h2>${T("على ماذا مُنحت؟","Points given for")}</h2>${ptPie(ptBy(D.by,en),en)}</section><section><h2>${T("لأي صف؟","Points given to")}</h2>${ptPie(ptYears(D.years,en),en,true)}</section></div>\n      <div class="pnt-2"><section><h2>${T("المواد","Subjects")}</h2>${bars(D.subs.map(x=>({n:ptSub(x.s,en),v:+x.pts})))}</section><section><h2>${T("أعلى الفصول","Top classes")}</h2>${bars(D.classes.map(x=>({n:`${x.name} · ${ptSub(x.sub,en)}`,v:+x.pts})))}</section></div>`:`<div class="empty"><strong>${T("لا نقاط في هذه الفترة بعد","No points in this period yet")}</strong></div>`}</div></section>`)}var drLv=st=>st<=1?0:st<=3?1:2
+h(`<section class="pnt" ${en?'dir="ltr" lang="en"':""}><div class="wrap print-main">${ptNav("school",en)}<div class="pnt-hd"><h1>${T("نقاط المدرسة","School points")}</h1><div class="pnt-seg no-print">${Object.keys(N).map(k=>`<a href="#/points?tab=school&p=${k}" ${k===per?'aria-current="true"':""}>${N[k]}</a>`).join("")}</div></div>\n      ${+D.total?`<p class="pnt-lead">${T(`<b>${prPts(+D.total)}</b> نالها ${prStuN(+D.students)}.`,`<b>${ptNum(D.total)}</b> ${+D.total===1?"point":"points"} earned by ${ptNum(D.students)} ${+D.students===1?"student":"students"}.`)}</p><div class="pnt-2"><section><h2>${T("على ماذا مُنحت؟","Points given for")}</h2>${ptPie(ptBy(D.by,en),en)}</section><section><h2>${T("لأي صف؟","Points given to")}</h2>${ptPie(ptYears(D.years,en),en,true)}</section></div>\n      <div class="pnt-2"><section><h2>${T("المواد","Subjects")}</h2>${bars(D.subs.map(x=>({n:ptSub(x.s,en),v:+x.pts})))}</section><section><h2>${T("أعلى الفصول","Top classes")}</h2>${bars(D.classes.map(x=>({n:`${x.name} · ${ptSub(x.sub,en)}`,v:+x.pts})))}</section></div>`:`<div class="empty"><strong>${T("لا نقاط في هذه الفترة بعد","No points in this period yet")}</strong></div>`}</div></section>`)}var shPic=(code,s,tr)=>code&&lxCoverSrc(code)||subjPic(SUBJECT_BY_ID[s]||"islamic",tr)
+var shCode=x=>(/#\/(?:lesson|rl)\/([^?]+)/.exec(x.u||"")||[])[1]||""
+async function stageHome(p,cls,g,tr){const root=document.documentElement,me=state.session.user.id,en=tr==="non_native"||LANG==="en",T=(a,b)=>en?b:a,h=navH(),band=g<=4?"k":g<=8?"m":"s"
+root.classList.add("kh-mode")
+root.classList.toggle("sh-big",band!=="k")
+const off=()=>{if(!/^#\/my(\?|$)/.test(location.hash)||shTools()){root.classList.remove("kh-mode","sh-big")
+window.removeEventListener("hashchange",off)}}
+window.addEventListener("hashchange",off)
+const back=()=>{root.classList.remove("kh-mode","sh-big")
+window.removeEventListener("hashchange",off)
+return false}
+const mine=await stuSubjs().catch(()=>null),sub=[...new Set(cls.length?cls.map(c=>SUBJECT_BY_ID[c.subject_id]):["islamic","arabic","social"].filter(k=>!mine||mine.includes(k)))].filter(k=>SUBJECTS[k])
+if(!sub.length)return back()
+const trOf=k=>(cls.find(c=>SUBJECT_BY_ID[c.subject_id]===k)||{}).track||tr,week=new Date(Date.now()-7*864e5).toISOString()
+const[N,st,uR,msts,hw,vw,V,acc]=await Promise.all([nxSteps().catch(()=>null),sb.rpc("my_game_stats",{p_user:null}).then(r=>r.data||{}).catch(()=>({})),sb.from("units").select("subject_id, track, lessons(id, code, title_ar, title_en)").eq("year_group",g).in("subject_id",sub.map(k=>SUBJECTS[k].id)),Promise.all(sub.map(k=>lessonMastery(g,SUBJECTS[k].id).catch(()=>null))),myHw(cls).catch(()=>({A:[],prog:{}})),sb.from("lesson_views").select("lesson_id").eq("student_id",me).gte("last_seen",week).then(r=>r.data||[]).catch(()=>[]),band==="k"?kgVoices():null,cls.length?"class":gradeAccess(g).catch(()=>"none"),hookIxP,lbMap()])
+if(!N||!N.ok)return back()
+const must=N.out.filter(x=>x.t!=="enrich"),{done,left}=nxPlan(must,N.today,N.sure),byId={},M={}
+sub.forEach((k,i)=>{const L=(uR.data||[]).filter(u=>u.subject_id===SUBJECTS[k].id&&u.track===trOf(k)).flatMap(u=>u.lessons||[]),m=msts[i]||{}
+L.forEach(l=>{byId[l.id]=l})
+M[k]={n:L.length,ok:L.filter(l=>m[l.id]>=MASTERED).length}})
+for(let i=sub.length;i--;)if(!M[sub[i]].n)sub.splice(i,1)
+if(!sub.length)return back()
+const nm=k=>esc(subjName(k,trOf(k),en)),yr=k=>`#/year/${g}?subject=${k}&track=${trOf(k)}`,first=esc((en&&p.full_name_en||p.full_name_ar||"").trim().split(/\s+/)[0]||""),girl=/^f/i.test(p.gender||"")
+const KIND={test:T("اختبار","Test"),hw:T("واجب","Homework"),lesson:T("درس","Lesson"),review:T("مراجعة","Review"),keep:T("تثبيت","Keep it"),maarij:T("مراجعة","Review"),mjhw:T("واجب","Homework"),fix:T("تقوية","Strengthen"),lamp:T("تقوية","Strengthen"),club:T("نادٍ","Club"),arw:T("مهمة الأسبوع","This week")}
+const go=x=>esc(x.u||"#/homework"),title=x=>esc(x.t==="hw"?String(x.h).replace(/^(واجب|Homework):\s*/,""):x.h),subj=x=>x.s&&SUBJECT_BY_ID[x.s]?nm(SUBJECT_BY_ID[x.s]):""
+const gate=["grant","class","staff"].includes(acc)?"":`<div class="wrap"><div class="grade-gate">${accessBox(acc,g).replace('class="empty locked-box access-box"','class="gate-in"')}</div></div>`
+const pct=k=>M[k].n?Math.round(100*M[k].ok/M[k].n):0,dir=en?' dir="ltr" lang="en"':"",hwOpen=hw.A.filter(a=>!(hw.prog[a.id+"|"+me]||{}).done).length
+const link=(u,ic,t,n)=>`<a href="${u}"${/homework|maktaba/.test(u)?' class="sh-inbar"':""}><span aria-hidden="true">${window.HI?HI.pic(ic,{size:34}):""}</span><b>${t}</b>${n?`<i>${n}</i>`:""}</a>`
+const links=`<nav class="sh-links" aria-label="${T("روابط سريعة","Quick links")}">${link("#/homework","practice",T("واجباتي","My homework"),hwOpen)}${link("#/my-tests","verify",T("اختباراتي","My tests"))}${link("#/maktaba","e-books",T("المكتبة","Library"))}${link("#/achievements","e-medal",T("إنجازاتي","Achievements"))}${link("#/my?tools=1","e-map",T("كل الأدوات","All tools"))}</nav>`
+if(band==="k"){const sky={islamic:"ie",arabic:"ar",social:"ss"},cur0=left[0],me_=girl?"salama":"salem",VB={test:T("أختبر نفسي","My test"),hw:T("واجبي","My homework"),lesson:T("أتعلّم","Learn"),review:T("أراجع","Review"),keep:T("أراجع","Review"),maarij:T("أراجع","Review"),mjhw:T("واجبي","My homework"),fix:T("أقوّي","Practise"),lamp:T("أقوّي","Practise"),club:T("ناديّ","My club"),arw:T("مهمتي","My task")}
+const D=done.slice(-2).map(x=>{const l=byId[x.l]
+return{...x,ok:1,u:l?"#/lesson/"+l.code:"",h:l?en&&l.title_en?l.title_en:l.title_ar:x.h}}),S=[...D,...left.slice(0,4-D.length)]
+const fig={review:"pose-book",keep:"pose-book",maarij:"pose-book",test:"pose-raise",arw:"pose-book",club:"pose-cheer"}
+const clips=x=>{const k=SUBJECT_BY_ID[x.s],a={lesson:"st:lesson",review:"st:rev",keep:"st:rev",maarij:"st:rev"}[x.t]
+return a?[kgClip(V,en,a),...k&&x.t==="lesson"?[kgClip(V,en,"st:"+k)]:[]]:[]}
+const stn=(x,i)=>{const nx=!x.ok&&x===cur0,f=fig[x.t],cd=shCode(x),tag=x.u||!x.ok?"a":"div"
+return`<li class="kj-st${x.ok?" ok":""}${nx?" nx":""}"${nx?' aria-current="step"':""}><${tag}${tag==="a"?` href="${go(x)}"`:""}><span class="kj-pic${f?" fig":""}"><img src="${f?`art/${i%2?"salama":"salem"}/${f}.webp`:shPic(cd,x.s,tr)}" alt="">${kgLamp(x.ok?"done":nx?"on":"off")}${nx?`<i class="kj-go">${kgIc("play")}</i>`:""}</span><span class="kj-cap"><b>${VB[x.t]||KIND[x.t]||""}</b><small>${title(x)}</small>${subj(x)?`<em>${subj(x)}</em>`:""}</span></${tag}>${kgSayBtn(clips(x),en,T("استمع","Listen"))}${nx?`<img class="kj-me" src="art/${me_}/pose-${i?"walk":"point"}.webp" alt="">`:""}</li>`}
+h(`<section class="kh kd kj sh-k"${dir}><div class="kj-sky" style="--sky:url('art/kgp/sky/${sky[SUBJECT_BY_ID[(cur0||{}).s]]||"ie"}.webp')"><div class="wrap">\n        <div class="kj-hi"><div><p>${T("أهلًا يا "+first,"Hello, "+first)}</p><h1 class="kj-t">${T("يومي في حراء","My day in Hiraa")}<span class="kj-sr"> ${T(`أتممت ${done.length} من ${done.length+left.length}`,`${done.length} of ${done.length+left.length} done`)}</span></h1></div><a class="kj-n" href="#/achievements" aria-label="${T("نقاطي","My points")}: ${+st.total||0}">${kgLamp("on")}<b>${+st.total||0}</b></a></div>\n        ${left.length?"":`<div class="kd-done" role="status"><img src="art/salama/full.webp" alt=""><h2>${done.length?T("أحسنت! أتممت يومك","Well done! Your day is complete"):T("لا مهام اليوم. اختر كتابًا تحبه","Nothing due today. Pick a book you like")}</h2>${done.length?kgSayBtn([kgClip(V,en,"st:done")],en,"","in"):""}</div>`}\n        ${S.length?`<ol class="kj-path sh-${S.length}">${S.map(stn).join("")}<li class="kj-end${left.length?"":" ok"}" aria-hidden="true">${KG_PLANE}</li></ol>`:""}</div></div>${gate}\n        <div class="wrap"><div id="khLamp"></div><div id="khPraise"></div>\n        <h2 class="kd-h">${T("موادي","My subjects")}${kgSayBtn([...sub.map(k=>kgClip(V,en,"st:"+k))],en,T("استمع إلى أسماء المواد","Listen to the subjects"),"in")}</h2>\n        <div class="kd-subs sh-subs">${sub.map(k=>`<a href="${yr(k)}"><img src="${subjPic(k,trOf(k))}" alt="" loading="lazy"><span><b>${nm(k)}</b><u aria-hidden="true"><s style="width:${pct(k)}%"></s></u><small>${T(`أتقنت ${M[k].ok} من ${M[k].n}`,`${M[k].ok} of ${M[k].n} mastered`)}</small></span></a>`).join("")}</div>\n        <h2 class="kd-h">${T("وقتي الحر","My free time")}</h2><div class="sh-free">${[["#/maktaba","pose-book",T("أقرأ قصة","Read a story")],[cur0&&shCode(cur0)?`#/lesson/${esc(shCode(cur0))}?tab=games`:"#/review","pose-cheer",cur0&&shCode(cur0)?T("ألعب","Play"):T("أراجع","Review")],["#/achievements","pose-thumb",T("إنجازاتي","My achievements")]].map(([u,f,t],i)=>`<a href="${u}"><img src="art/${i%2?"salama":"salem"}/${f}.webp" alt="" loading="lazy"><b>${t}</b></a>`).join("")}</div>\n        <p class="sh-more"><a href="#/my?tools=1">${T("كل أدوات حراء","All Hiraa tools")}</a></p></div></section>`)
+const m=document.getElementById("main")
+m.querySelectorAll(".kj-path").forEach(kgTrail)
+m.querySelectorAll("[data-kd]").forEach(b=>{b.onclick=()=>kgPlaySeq(b,b.closest(".kd-h")?[...m.querySelectorAll(".kd-subs a")]:null)})
+if(!en){khLampCard(me,Object.values((state._my||{}).today||{})[0]).catch(()=>{})
+prKids(document.getElementById("khPraise")).catch(()=>{})}}else{const today=(new Date).toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn",{weekday:"long",day:"numeric",month:"long"}),hi=extra=>`<header class="sh-hi"><div class="wrap"><div><h1>${T("أهلًا يا "+first,"Hello, "+first)}</h1><p>${today}</p></div>${extra}</div></header>`
+const chips=`<a class="sh-chips" href="#/achievements"><span><b>${+st.total||0}</b> ${T("نقطة","points")}</span><span><b>${+st.streak||0}</b> ${T("أيام متتالية","days in a row")}</span></a>`
+const empty=done.length?T("أنهيت ما عليك اليوم، أحسنت!","You finished today's work. Well done!"):T("لا شيء مطلوب منك الآن.","Nothing is due right now.")
+const subs=`<section class="sh-box"><h2>${T(band==="s"?"مستواي في المواد":"موادي",band==="s"?"My mastery":"My subjects")}</h2><ul class="sh-ms">${sub.map(k=>`<li><a href="${yr(k)}">${band==="m"?`<img src="${subjPic(k,trOf(k))}" alt="" loading="lazy">`:""}<span><b>${nm(k)}</b><u aria-hidden="true"><s style="width:${pct(k)}%"></s></u><small>${T(`أتقنت ${M[k].ok} من ${M[k].n}`,`${M[k].ok} of ${M[k].n} mastered`)}</small></span>${band==="s"?`<i>${pct(k)}%</i>`:""}</a></li>`).join("")}</ul></section>`
+if(band==="m"){const cur=left[0],rest=left.slice(1,4),A=hw.A.length,hd=A-hwOpen,seenN=new Set(vw.map(x=>x.lesson_id)).size
+h(`<div class="kh sh sh-m"${dir}>${hi(chips)}${gate}<div class="wrap"><section class="sh-day"><div class="sh-dh"><h2>${T("رحلة اليوم","Today's journey")}</h2><span class="sh-lamps" role="img" aria-label="${T(`أنجزت ${done.length} من ${done.length+left.length}`,`${done.length} of ${done.length+left.length} done`)}">${[...done.map(()=>"done"),...left.map((_,i)=>i?"off":"on")].slice(0,6).map(x=>kgLamp(x)).join("")}</span></div>\n          ${cur?`<a class="sh-cur" href="${go(cur)}"><img src="${shPic(shCode(cur),cur.s,tr)}" alt=""><span><small>${[subj(cur),KIND[cur.t]].filter(Boolean).join(" · ")}</small><strong>${title(cur)}</strong><p>${esc(cur.w)}</p><b class="btn btn-primary">${cur.c}</b></span></a>`:`<div class="sh-cur sh-ok"><img src="art/home/journey/salem-cheer.webp" alt=""><span><strong>${empty}</strong><p>${T("بقي لديك وقت؟ اقرأ من المكتبة أو تدرّب على ما تحب.","Time left? Read from the library or practise what you like.")}</p><a class="btn btn-primary" href="#/maktaba">${T("افتح المكتبة","Open the library")}</a></span></div>`}\n          ${rest.length?`<ol class="sh-next">${rest.map(x=>`<li><a href="${go(x)}"><img src="${shPic(shCode(x),x.s,tr)}" alt=""><span><b>${title(x)}</b><small>${[subj(x),KIND[x.t]].filter(Boolean).join(" · ")}</small></span></a></li>`).join("")}</ol>`:""}</section>\n          <div class="sh-two">${subs}<section class="sh-box"><h2>${T("أسبوعي","My week")}</h2><ul class="sh-wk"><li><b>${seenN}</b><span>${T("دروس فتحتها","lessons opened")}</span></li><li><b>${A?`<bdi dir="ltr">${hd}/${A}</bdi>`:"0"}</b><span>${T("واجبات سلّمتها","homework done")}</span></li><li><b>${+st.streak||0}</b><span>${T("أيام متتالية","days in a row")}</span></li></ul></section></div>${links}</div></div>`)}else{const wh=x=>!x.due?3:new Date(x.due)<new Date?0:nxDays(x.due)<=1?1:nxDays(x.due)<=7?2:3,G=[[],[],[],[]],tests=left.concat(must).filter((x,i,a)=>x.t==="test"&&a.findIndex(y=>y.k===x.k&&y.t==="test")===i)
+const work=left.filter(x=>x.t!=="test")
+work.slice(0,8).forEach(x=>G[wh(x)].push(x))
+const lead=G.flat()[0],H=[T("فات موعده","Overdue"),T("اليوم وغدًا","Today and tomorrow"),T("هذا الأسبوع","This week"),T("بلا موعد","No due date")]
+const row=x=>`<li${x===lead?' class="on"':""}><a href="${go(x)}"><span><b>${title(x)}</b><small>${[subj(x),KIND[x.t]].filter(Boolean).join(" · ")}</small></span>${x.due?`<time>${esc(dueTxt(x.due))}</time>`:""}<i class="${x===lead?"btn btn-primary btn-small":"sh-go"}">${x===lead?x.c:T("افتح","Open")}</i></a></li>`
+h(`<div class="kh sh sh-s"${dir}>${hi(chips)}${gate}${tests.length?`<div class="wrap"><ul class="sh-tests" aria-label="${T("اختبارات قريبة","Upcoming tests")}">${tests.slice(0,3).map(x=>`<li><span><small>${[KIND.test,subj(x)].filter(Boolean).join(" · ")}</small><b>${title(x)}</b></span>${x.due?`<time>${esc(dueTxt(x.due))}</time>`:""}<a class="btn btn-primary" href="${go(x)}">${x.c}</a></li>`).join("")}</ul></div>`:""}<div class="wrap sh-cols"><section class="sh-box sh-main"><h2>${T("المطلوب منك","Your work")} ${work.length?`<em>${work.length}</em>`:""}</h2>${work.length?G.map((L,i)=>L.length?`<h3 class="w${i}">${H[i]}</h3><ul class="sh-ls">${L.map(row).join("")}</ul>`:"").join(""):`<p class="sh-none">${empty}</p>`}${done.length?`<p class="sh-did">${T(`أنجزت اليوم: ${done.length}`,`Done today: ${done.length}`)}</p>`:""}</section>\n          <aside>${subs}</aside></div><div class="wrap">${links}</div></div>`)}}return true}var drLv=st=>st<=1?0:st<=3?1:2
 var drEn=x=>x.tr==="non_native"&&x.subj!==2||["non_native","launch"].includes(x.tr)&&x.subj===2&&!!x.en
 var drSteps=(st,en)=>`<ol class="drl-st" role="img" aria-label="${en?`Step ${st} of ${DR_N}`:`الدرجة ${st} من ${DR_N}`}">${Array.from({length:DR_N},(_,i)=>`<li class="${i<st?"on":i===st?"now":""}"></li>`).join("")}</ol>`
 async function pageDrill(params){setNav("my")
@@ -14361,14 +14418,16 @@ const offRun=()=>{const go=()=>offlineToday(Object.values(todayBy).filter(Boolea
 "requestIdleCallback"in window?requestIdleCallback(go,{timeout:4e3}):setTimeout(go,2500)}
 {const kg=cls.length?Math.min(...cls.map(c=>+c.year_group)):myGradeNow()
 if(kg!=null&&kg<=0&&cls.every(c=>+c.year_group<=0)&&await kgHome(p,cls,kg,cls.length?cls[0].track:state.myTrack||"native")){offRun()
-return}}if(cls.length&&kidsOn(cls)){await kidsHome(p,cls,todayBy,testsBy)
+return}}{const g=cls.length?Math.min(...cls.map(c=>+c.year_group)):+myGradeNow(),tr=cls.length?cls.every(c=>c.track==="non_native")?"non_native":"native":state.myTrack||"native"
+if(g>=1&&g<=12&&!shTools()&&/^(native|non_native)$/.test(tr)&&cls.every(c=>/^(native|non_native)$/.test(c.track)&&c.subject_id!==4)&&await stageHome(p,cls,g,tr)){offRun()
+return}}if(cls.length&&!shTools()&&kidsOn(cls)){await kidsHome(p,cls,todayBy,testsBy)
 offRun()
 return}if(rdOn()){const root=document.documentElement
 root.classList.add("st-home")
 await hookIxP
 const off=()=>{if(!/^#\/my(\?|$)/.test(location.hash)){root.classList.remove("st-home")
 window.removeEventListener("hashchange",off)}}
-window.addEventListener("hashchange",off)}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>أهلًا ${esc(LANG==="en"&&p.full_name_en||p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p>${rdOn()?`<img class="st-face" src="${artUrl(`art/${p.gender==="f"?"salama":"salem"}/pose-welcome.webp`)}" alt="" onerror="this.remove()">`:""}</div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${rdOn()?cls.map(c=>{const t=todayBy[c.id],nn=c.track==="non_native"||LANG==="en",k=SUBJECT_BY_ID[c.subject_id],all=`#/year/${c.year_group}?subject=${k}&track=${c.track}`,nm=nn?SUBJECTS[k].en||SUBJECTS[k].name:SUBJECTS[k].name
+window.addEventListener("hashchange",off)}h(`<section class="page-head"><div class="wrap" style="padding-bottom:30px">\n        <h1>${shTools()?shEn()?"All Hiraa tools":"كل أدوات حراء":"أهلًا "+esc(LANG==="en"&&p.full_name_en||p.full_name_ar||"")}</h1><p class="muted">اختر مادتك لتبدأ.</p>${rdOn()?`<img class="st-face" src="${artUrl(`art/${p.gender==="f"?"salama":"salem"}/pose-welcome.webp`)}" alt="" onerror="this.remove()">`:""}</div></section>\n      <section class="section" style="padding-top:34px"><div class="wrap"><div class="grade-row">\n        ${rdOn()?cls.map(c=>{const t=todayBy[c.id],nn=c.track==="non_native"||LANG==="en",k=SUBJECT_BY_ID[c.subject_id],all=`#/year/${c.year_group}?subject=${k}&track=${c.track}`,nm=nn?SUBJECTS[k].en||SUBJECTS[k].name:SUBJECTS[k].name
 const pic=t&&HOOK_IX[t.code]?"art/hook/"+HOOK_IX[t.code]:subjPic(k,c.track)
 return`<article class="sb1" data-gs="${k}" ${nn?'dir="ltr"':""}><a class="sb1-a" href="${t?"#/lesson/"+esc(t.code):all}"><img src="${pic}" alt="" loading="lazy" width="96" height="96"><span><small>${esc(nm)}</small><strong>${esc(t?nn&&t.title_en?t.title_en:t.title_ar:c.name)}</strong><span class="sb1-go">${t?t.seen?nn?"Open again":"افتحه مرة أخرى":nn?"Start the lesson":"ابدأ الدرس":nn?"Open the lessons":"افتح الدروس"} ${nn?"→":"←"}</span></span></a>${t?`<a class="sb1-all" href="${all}">${nn?"All lessons":"كل الدروس"} · ${esc(c.name)}</a>`:""}</article>`}).join(""):cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`${rdOn()?"":`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>`}\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.held?t.track==="non_native"?"your teacher will send your feedback":"ملاحظات معلمك في الطريق":`${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}`}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 lbStrip().catch(()=>{})
@@ -21867,9 +21926,13 @@ salemTuck()}).catch(()=>{})}function salemTuck(){document.body.classList.add("ha
 const phone=()=>window.matchMedia("(max-width:640px)").matches
 setTimeout(()=>{const f=document.getElementById("buddyFab")
 if(f&&phone()&&!f.classList.contains("open"))f.classList.add("tuck")},2500)
+const end=()=>{const e=document.getElementById("panel")
+document.body.classList.toggle("salem-end",!e||e.getBoundingClientRect().bottom<innerHeight*.8)}
+end()
 if(window.__salemTuck)return
 window.__salemTuck=1
 let tm=0
+window.addEventListener("scroll",end,{passive:true})
 window.addEventListener("scroll",()=>{const f=document.getElementById("buddyFab")
 if(!f){document.body.classList.remove("has-salem")
 return}if(f.classList.contains("open"))return
@@ -21884,8 +21947,9 @@ const b=document.createElement("button")
 b.id="duelFab"
 b.className="ask-fab duel-fab"
 b.innerHTML=`⚔️ <span>${nn?"Challenge a friend":"تحدَّ صديقًا"}</span>`
-document.body.appendChild(b)
-const off=()=>{if(!location.hash.startsWith("#/lesson/")){b.remove()
+{const at=document.getElementById("panel")
+if(at)at.after(b)
+else document.body.appendChild(b)}const off=()=>{if(!location.hash.startsWith("#/lesson/")){b.remove()
 window.removeEventListener("hashchange",off)}}
 window.addEventListener("hashchange",off)
 b.onclick=async()=>{b.disabled=true
