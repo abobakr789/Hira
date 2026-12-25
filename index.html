@@ -4012,6 +4012,7 @@ p.err { color: #a0221b; }
 .rem-sheet h1 { font-size: 1.35rem; margin: 6px 0 10px; }
 .rem-sheet h2 { font-size: 1.05rem; margin: 14px 0 6px; }
 .rem-obj { margin: 0 0 10px; }
+.rem-book { margin: 0 0 8px; color: var(--muted); }
 .rem-box { background: #f5f8f7; border-inline-start: 4px solid var(--hira, #0f5e57); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
 .rem-box p { margin: 4px 0 0; line-height: 1.8; }
 .rem-qs { padding-inline-start: 22px; margin: 0; }
@@ -16764,9 +16765,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=808050afeb75";
+    var s=document.createElement("script");s.src="app-more.js?v=3bc2ffd98d62";
     s.onload=function(){
-      if(window.__moreBuild==="808050afeb75")return ok();
+      if(window.__moreBuild==="3bc2ffd98d62")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
