@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="7b80bc6a30b6"
+window.__moreBuild="41eafdb4fbd4"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -10751,7 +10751,165 @@ b.disabled=false
 if(!d.isConnected)return
 if(!S.to){const p=L.find(x=>x.status==="sent")
 if(p)S.to=p.to.join(", ")}form()
-d.showModal()}}function darnaParse(aq){const units=[];(aq||[]).filter(x=>x.questions).sort((x,y)=>x.sort_order-y.sort_order).forEach(x=>{const q=x.questions,pos=Math.floor(x.sort_order/10),tier=x.sort_order%10||1
+d.showModal()}}var pcUrl=t=>appUrl()+"#/proctor?t="+encodeURIComponent(t)
+async function pageProctor(params){const h=navH()
+setNav("")
+const KEY="hiraa.proctor",rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")||{}}catch(e){return{}}},wr=o=>{try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}}
+let S=rd()
+const t=params&&params.get("t")
+if(t){if(S.t!==t)S={t,pend:{}}
+wr(S)
+history.replaceState(null,"",location.pathname+location.search+"#/proctor")}if(!S.t){h(`<div class="wrap loading">${CT("امسح رمز كشف الحضور من ورقة المراقب.","Scan the attendance code on the proctor sheet.")}</div>`)
+return}S.pend=S.pend||{}
+const my=pageProctor.run=(pageProctor.run||0)+1,here=()=>my===pageProctor.run&&location.hash.startsWith("#/proctor")
+let en=S.en==null?LANG==="en":S.en,D=null,off=false,busy=false
+const T=(a,b)=>en?b:a
+const eff=r=>{const p=S.pend[r.id],m=p?p.s:r.mark||"",on=r.at==="live"||r.at==="done"
+return on&&(!m||m==="absent")?"present":m||(r.at?"present":"")}
+const nt=r=>(S.pend[r.id]?S.pend[r.id].n:r.note)||""
+const nm=r=>String((en?r.name_en||r.name:r.name)||"")
+const gone=()=>{wr(null)
+h(`<div class="wrap"><div class="form-card empty"><strong>${T("هذا الرابط لم يعد صالحًا","This link is no longer valid")}</strong>${T("اطلب من مدرستك ورقة المراقب الجديدة.","Ask your school for the new proctor sheet.")}</div></div>`)}
+const paint=()=>{if(!here()||!D)return
+const sub=PC_SUB[D.subject_id]||["",""],hd=`<div class="pc-hd">${hbName(en)}<button class="btn btn-ghost btn-small" id="pcL">${en?"العربية":"English"}</button></div><h1>${T("كشف الحضور","Attendance")}</h1>\n        <p class="pc-sub"><b>${esc(T(sub[0],sub[1]))}</b> · ${+D.year_group===0?T("الروضة الثانية","KG2"):T("الصف ","Grade ")+D.year_group}${T("، الشعبة ",", Class ")}<bdi>${esc(D.class)}</bdi><br>${esc(T(D.school.name_ar||"",D.school.name_en||D.school.name_ar||""))} · ${esc(T(D.window_ar||"",D.window_en||D.window_ar||""))}${D.minutes?` · ${D.minutes} ${T("دقيقة","minutes")}`:""}</p>`
+const box=x=>h(`<section class="section pc"><div class="wrap" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}">${x}</div></section>`)
+const lang=()=>{document.getElementById("pcL").onclick=()=>{en=S.en=!en
+wr(S)
+paint()}}
+if(D.submitted_at){const c=D.counts||{}
+box(hd+`<div class="pc-ok"><b>${T("وصل الكشف إلى فريق حراء","The Hiraa team has received the attendance")}</b><p>${T(`حضر ${(c.present||0)+(c.late||0)} من ${c.n||0}، وغاب ${c.absent||0}.`,`${(c.present||0)+(c.late||0)} of ${c.n||0} attended, ${c.absent||0} absent.`)}</p><p>${T("شكرًا لك. يمكنك إغلاق الصفحة.","Thank you. You can close this page.")}</p></div>`)
+lang()
+return}const R=D.rows||[],n={present:0,late:0,absent:0,"":0}
+R.forEach(r=>n[eff(r)]++)
+const keep={nm:(document.getElementById("pcN")||{}).value??S.nm??D.me??"",nt:(document.getElementById("pcT")||{}).value??S.nt??""}
+box(hd+`<div class="pc-cnt" aria-live="polite">${Object.keys(PC_ST).map(k=>`<span class="${k}"><b>${n[k]}</b>${T(PC_ST[k][0],PC_ST[k][1])}</span>`).join("")}<span class="none"><b>${n[""]}</b>${T("لم يُحدَّد","Not marked")}</span></div>\n        <p class="pc-net${off?" off":""}" id="pcNet">${off?T("لا اتصال. ما سجّلته محفوظ على هذا الجهاز ويُرسل عند عودة الشبكة.","Offline. Your marks are saved on this device and will be sent when the connection returns."):T("من يدخل اختباره يُسجَّل حاضرًا تلقائيًّا. سجّل المتأخر والغائب.","Students who sign in are marked present automatically. Mark late and absent students.")}</p>\n        <ul class="pc-l">${R.map((r,i)=>{const e=eff(r),on=r.at==="live"||r.at==="done",x=nt(r)
+return`<li data-s="${r.id}" class="${e}"><div class="pc-nm"><i>${i+1}</i><div><b dir="auto">${esc(nm(r))}</b>${r.at?`<small class="pc-at ${r.at}">${T(PC_AT[r.at][0],PC_AT[r.at][1])}</small>`:""}${r.extra?`<small>${T(`وقت إضافي ${r.extra}%`,`${r.extra}% extra time`)}</small>`:""}${r.reader?`<small>${T("يقرأ له شخص","Has a reader")}</small>`:""}</div></div>\n          <div class="pc-b" role="group" aria-label="${esc(nm(r))}">${Object.keys(PC_ST).map(k=>`<button type="button" data-k="${k}" aria-pressed="${e===k}"${k==="absent"&&on?" disabled":""}>${T(PC_ST[k][0],PC_ST[k][1])}</button>`).join("")}<button type="button" class="pc-nb" data-note="1" aria-expanded="${!!x}">${T("ملاحظة","Note")}</button></div>\n          <input class="pc-ni" maxlength="200" value="${esc(x)}" aria-label="${T("ملاحظة","Note")}" placeholder="${T("مثل: خرج بإذن، مشكلة في الجهاز","e.g. left with permission, device problem")}"${x?"":" hidden"}></li>`}).join("")}</ul>\n        ${n[""]?`<p><button type="button" class="btn btn-ghost" id="pcRest">${T(`سجّل الباقين غائبين (${n[""]})`,`Mark the rest absent (${n[""]})`)}</button></p>`:""}\n        <div class="pc-send"><label>${T("اسم المراقب","Proctor's name")}<input id="pcN" maxlength="80" autocomplete="name" value="${esc(keep.nm)}"></label>\n          <label>${T("ملاحظات على الجلسة (اختياري)","Session notes (optional)")}<textarea id="pcT" rows="2" maxlength="1000">${esc(keep.nt)}</textarea></label>\n          <button type="button" class="btn btn-primary" id="pcGo">${T("أرسل الكشف","Send attendance")}</button><p class="err" id="pcE" role="alert"></p></div>`)
+lang()
+const E=m=>{document.getElementById("pcE").textContent=m}
+const set=(id,s,x)=>{const r=R.find(q=>q.id===id)
+S.pend[id]={s:s==null?S.pend[id]?S.pend[id].s:r.mark||"":s,n:x==null?nt(r):x}
+wr(S)}
+main.querySelectorAll(".pc-l li").forEach(li=>{const id=li.dataset.s,ni=li.querySelector(".pc-ni")
+li.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{set(id,b.dataset.k)
+paint()
+const q=main.querySelector(`li[data-s="${id}"] [data-k="${b.dataset.k}"]`)
+if(q)q.focus({preventScroll:true})
+flush()})
+li.querySelector("[data-note]").onclick=()=>{ni.hidden=!ni.hidden
+if(!ni.hidden)ni.focus()}
+ni.onchange=()=>{set(id,null,ni.value.trim())
+flush()}});["pcN","pcT"].forEach(k=>document.getElementById(k).oninput=e=>{S[k==="pcN"?"nm":"nt"]=e.target.value
+wr(S)})
+const rs=document.getElementById("pcRest")
+if(rs)rs.onclick=()=>{R.filter(r=>!eff(r)).forEach(r=>set(r.id,"absent"))
+paint()
+flush()}
+document.getElementById("pcGo").onclick=async ev=>{const b=ev.currentTarget,name=document.getElementById("pcN").value.trim()
+if(n[""])return E(T(`بقي ${n[""]} لم تحدّد حالتهم.`,`${n[""]} students are not marked yet.`))
+if(name.length<3){E(T("اكتب اسم المراقب.","Write the proctor's name."))
+document.getElementById("pcN").focus()
+return}const lv=R.filter(r=>r.at==="live"||r.at==="in").length
+if(!confirm(lv?T(`${lv} لم يسلّموا اختبارهم بعد. يمكنهم إكماله، لكن لن تستطيع تعديل الكشف بعد إرساله. أترسله الآن؟`,`${lv} students have not submitted yet. They can carry on, but you cannot change the attendance after sending. Send now?`):T("لن تستطيع تعديل الكشف بعد إرساله. أترسله؟","You cannot change the attendance after sending. Send it?")))return
+b.disabled=true
+await flush()
+if(Object.keys(S.pend).length){const e1=document.getElementById("pcE")
+if(e1)E(T("لا اتصال بالشبكة. لم يُرسل الكشف، وما سجّلته محفوظ. حاول مرة أخرى.","No connection. Not sent; your marks are saved. Try again."))
+b.disabled=false
+return}const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"submit",p_args:{name,note:document.getElementById("pcT").value}})
+if(error||!data){b.disabled=false
+if(!error)return gone()
+E(/unmarked/.test(error.message)?T("بقي طلاب لم تحدّد حالتهم.","Some students are not marked yet."):T("لم يُرسل الكشف. تأكّد من الشبكة وحاول مرة أخرى.","Not sent. Check the connection and try again."))
+return}D=data
+wr({done:1,en})
+S.pend={}
+paint()}}
+const flush=async()=>{if(busy){while(busy)await new Promise(r=>setTimeout(r,120))
+if(!Object.keys(S.pend).length)return}busy=true
+try{for(const id of Object.keys(S.pend)){const v=JSON.stringify(S.pend[id]),{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"mark",p_args:{sid:id,...S.pend[id]}})
+if(error){if(/not allowed|bad mark/.test(error.message)){delete S.pend[id]
+wr(S)
+continue}off=true
+break}off=false
+if(!data){gone()
+D=null
+return}if(JSON.stringify(S.pend[id])===v)delete S.pend[id]
+D=data
+wr(S)
+if(data.submitted_at){S.pend={}
+break}}}finally{busy=false}if(D&&!typing())paint()}
+const typing=()=>{const a=document.activeElement
+return!!(a&&/INPUT|TEXTAREA/.test(a.tagName)&&main.contains(a))}
+const load=async()=>{if(busy)return
+const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t})
+if(!here())return
+if(error){if(!D){h(`<div class="wrap loading">${netMsg()}</div>`)}else if(!off){off=true
+if(!typing())paint()}return}off=false
+if(!data)return gone()
+D=data
+if(D.submitted_at)S.pend={}
+if(!typing())paint()}
+loading()
+await load()
+const iv=setInterval(async()=>{if(!here())return clearInterval(iv)
+if(D&&D.submitted_at)return clearInterval(iv)
+if(Object.keys(S.pend).length)await flush()
+else await load()},1e4)}async function pageMaeyarAttend(id){const h=navH()
+if(mxStaffBlocked())return
+setNav("teacher")
+if(!state.session){location.hash="#/login"
+return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
+return}loading()
+const my=pageMaeyarAttend.run=(pageMaeyarAttend.run||0)+1,here=()=>my===pageMaeyarAttend.run&&location.hash.startsWith("#/maeyar-attend"+(id?"/"+id:""))
+const tm=x=>x?new Date(x).toLocaleString("ar-AE-u-nu-latn",{timeZone:"Asia/Dubai",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):"—",hr=x=>x?new Date(x).toLocaleTimeString("ar-AE-u-nu-latn",{timeZone:"Asia/Dubai",hour:"numeric",minute:"2-digit"}):"—"
+const ttl=x=>`${(PC_SUB[x.subject_id]||[""])[0]} · ${+x.year_group===0?"الروضة الثانية":"الصف "+x.year_group}، الشعبة ${x.class}`,st=x=>x.submitted_at?["ok","وصل"]:x.opened_at?["warn","قيد التسجيل"]:["","لم يُفتح بعد"],att=c=>(c.present||0)+(c.late||0)
+let flt="",last=""
+const go=async()=>{const{data,error}=await sb.rpc("mx_proctor_admin",id?{p_fn:"get",p_id:id}:{})
+if(!here())return
+if(error){if(!last)h(`<div class="wrap"><div class="empty err"><strong>تعذّر تحميل الكشوف</strong>${errLine(error)}</div></div>`)
+return}const sig=JSON.stringify(data)+flt
+if(sig===last)return
+last=sig
+const L=data||[]
+const head=(t,p,x)=>`<section class="page-head bench-hero slim no-print"><div class="wrap"><div class="crumbs"><a href="#/darna">إدارة الجلسات</a>${id?' / <a href="#/maeyar-attend">كشوف الحضور</a>':""}</div><h1>${t}</h1><p>${p}</p>${x||""}</div></section>`
+if(id){const x=L[0]
+if(!x){h(head("كشف الحضور","")+'<section class="section"><div class="wrap"><div class="empty"><strong>لم أجد هذا الكشف</strong></div></div></section>')
+return}const c=x.counts,s=st(x),R=x.rows||[]
+h(head("كشف الحضور",esc(x.school),`<div class="bh-actions"><button class="btn btn-ghost btn-small" onclick="window.print()">اطبع الكشف</button> <button class="btn btn-ghost btn-small" id="paX">Excel</button>${x.submitted_at?' <button class="btn btn-ghost btn-small" id="paR">أعد فتحه للمراقب</button>':""}</div>`)+`<section class="section" style="padding-top:22px"><div class="wrap print-main pa-one"><h2>${esc(ttl(x))}</h2>\n          <p>${esc(x.school)} · ${esc(x.window||"")} · <span class="pill ${s[0]}">${s[1]}</span></p>\n          <div class="pc-cnt"><span class="present"><b>${c.present}</b>حاضر</span><span class="late"><b>${c.late}</b>متأخر</span><span class="absent"><b>${c.absent}</b>غائب</span>${c.none?`<span class="none"><b>${c.none}</b>لم يُحدَّد</span>`:""}<span><b>${c.n?Math.round(att(c)/c.n*100):0}%</b>نسبة الحضور</span></div>\n          ${x.submitted_at?`<p><b>المراقب:</b> ${esc(x.proctor||"")}${x.account?" (من حسابه)":""} · <b>أُرسل:</b> ${tm(x.submitted_at)}</p>`:'<p class="muted">الكشف لم يُرسل بعد. تتحدّث الصفحة كل 10 ثوانٍ.</p>'}${x.note?`<p><b>ملاحظات الجلسة:</b> ${esc(x.note)}</p>`:""}\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الطالب</th><th>الحضور</th><th>الاختبار</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name||"")}${r.name_en?`<br><small class="muted"><bdi>${esc(r.name_en)}</bdi></small>`:""}</td><td><span class="pc-tag ${r.final}">${r.final?PC_ST[r.final][0]:"—"}</span></td><td>${r.at?PC_AT[r.at][0]:"لم يبدأ"}</td><td>${hr(r.started_at)}</td><td>${hr(r.submitted_at)}</td><td>${r.flag?'<b class="pc-tag absent">استُعملت بطاقته بعد تسجيله غائبًا</b> ':""}${r.opens>3?`<b class="pc-tag late">فُتحت بطاقته ${r.opens} مرات</b> `:""}${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div></div></section>`)
+document.getElementById("paX").onclick=()=>xl([x])
+const rb=document.getElementById("paR")
+if(rb)rb.onclick=async()=>{if(!confirm("سيستطيع المراقب تعديل الكشف من الرابط نفسه ثم إرساله مرة أخرى. متابعة؟"))return
+const{error:e}=await sb.rpc("mx_proctor_admin",{p_fn:"reopen",p_id:id})
+if(e){toast("تعذّر: "+e.message)
+return}toast("أُعيد فتح الكشف")
+last=""
+go()}
+return}const sch=[...new Map(L.map(x=>[x.school_id,x.school])).entries()],V=flt?L.filter(x=>x.school_id===flt):L,wait=V.filter(x=>!x.submitted_at).length,sum=k=>V.reduce((a,x)=>a+(x.counts[k]||0),0)
+h(head("كشوف الحضور","تصل هنا كشوف المراقبين فور إرسالها، وترى ما لم يصل بعد.")+`<section class="section" style="padding-top:22px"><div class="wrap">${!L.length?'<div class="empty"><strong>لا كشوف بعد</strong>أصدر بطاقات شعبة من إدارة الجلسات، فتُطبع معها ورقة المراقب وفيها رمز الكشف.</div>':`\n        <div class="pc-cnt"><span><b>${V.length-wait}/${V.length}</b>كشوف وصلت</span><span class="present"><b>${sum("present")+sum("late")}</b>حضروا</span><span class="absent"><b>${sum("absent")}</b>غابوا</span></div>\n        <p class="pa-tools">${sch.length>1?`<label>المدرسة <select id="paS"><option value="">كل المدارس</option>${sch.map(([k,v])=>`<option value="${k}"${k===flt?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`:""}<button class="btn btn-ghost btn-small" id="paX">نزّل الكشوف (Excel)</button></p>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الشعبة</th><th>الحالة</th><th>حضر</th><th>غاب</th><th>المراقب</th><th>وصل</th><th></th></tr></thead><tbody>${V.map(x=>{const s=st(x)
+return`<tr><td><a href="#/maeyar-attend/${x.id}"><b>${esc(ttl(x))}</b></a><br><small class="muted">${esc(x.school)} · ${esc(x.window||"")}</small></td><td><span class="pill ${s[0]}">${s[1]}</span></td><td>${x.opened_at||att(x.counts)?`${att(x.counts)} من ${x.counts.n}`:"—"}</td><td>${x.counts.absent||(x.submitted_at?0:"—")}</td><td>${esc(x.proctor||"—")}</td><td>${tm(x.submitted_at)}</td><td>${x.submitted_at||Date.parse(x.expires_at)<Date.now()?"":`<button class="btn btn-ghost btn-small" data-new="${x.id}">انسخ رابطًا جديدًا</button>`}</td></tr>`}).join("")}</tbody></table></div>`}</div></section>`)
+const se=document.getElementById("paS")
+if(se)se.onchange=()=>{flt=se.value
+go()}
+const xb=document.getElementById("paX")
+if(xb)xb.onclick=async()=>{const A=[]
+for(const x of V){const{data:d}=await sb.rpc("mx_proctor_admin",{p_fn:"get",p_id:x.id})
+if(d&&d[0])A.push(d[0])}xl(A)}
+main.querySelectorAll("[data-new]").forEach(b=>b.onclick=async()=>{const x=L.find(q=>q.id===b.dataset.new)
+if(!confirm("سيتوقف الرابط المطبوع في ورقة المراقب، ويعمل الرابط الجديد وحده. ما سُجّل يبقى. متابعة؟"))return
+const{data:r,error:e}=await sb.rpc("mx_proctor_issue",{p_class:x.class_id,p_assessment:x.assessment_id})
+if(e){toast("تعذّر: "+e.message)
+return}const u=pcUrl(r.token)
+try{await navigator.clipboard.writeText(u)
+toast("نُسخ الرابط. أرسله إلى المدرسة.")}catch(e2){prompt("انسخ الرابط وأرسله إلى المدرسة:",u)}})}
+const xl=async A=>{if(!await mxXl())return
+const rows=A.flatMap(x=>(x.rows||[]).map(r=>({المدرسة:x.school,الاختبار:(PC_SUB[x.subject_id]||[""])[0],الفترة:x.window||"",الصف:+x.year_group===0?"الروضة الثانية":x.year_group,الشعبة:x.class,الطالب:r.name||"","الاسم بالإنجليزية":r.name_en||"",الحضور:r.final?PC_ST[r.final][0]:"","الاختبار الآن":r.at?PC_AT[r.at][0]:"لم يبدأ",بدأ:tm(r.started_at),سلّم:tm(r.submitted_at),ملاحظة:r.note||"",المراقب:x.proctor||"","وصل الكشف":tm(x.submitted_at)})))
+if(!rows.length){toast("لا بيانات للتصدير")
+return}const wb=XLSX.utils.book_new()
+wb.Workbook={Views:[{RTL:true}]}
+XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"الحضور")
+XLSX.writeFile(wb,`Hiraa_Benchmark_attendance_${(new Date).toISOString().slice(0,10)}.xlsx`)}
+await go()
+const iv=setInterval(()=>{if(!here())return clearInterval(iv)
+if(!document.activeElement||document.activeElement.id!=="paS")go()},1e4)}function darnaParse(aq){const units=[];(aq||[]).filter(x=>x.questions).sort((x,y)=>x.sort_order-y.sort_order).forEach(x=>{const q=x.questions,pos=Math.floor(x.sort_order/10),tier=x.sort_order%10||1
 let s=String(q.stem_ar||""),scene=null
 if(s.startsWith("⟦ط2⟧"))s=s.slice(4).trim()
 else{const m=s.match(/^⟦([\s\S]*?)⟧\n?/)
@@ -11179,7 +11337,7 @@ const TST=mxTest(params),MYA=TST!=="darna",AR=TST==="maeyar_ar"
 const NM=MX_NAME[TST],SN=MYA?"الاختبار":"دارنا",QT=mxQ(TST)
 const have=MX_TESTS.filter(t=>t==="darna"||D&&(D.forms||[]).some(f=>f.test===t))
 const tabs=have.length>1?`<div class="seg" style="margin-top:10px">${have.map(t=>`<a role="button" href="#/darna${mxQ(t,1)}" aria-pressed="${t===TST}">${MX_SHORT[t]}</a>`).join("")}</div>`:""
-const head=sub=>`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button> <a class="btn btn-ghost btn-small" href="#/placement">🧭 اختبار تحديد المستوى للطالب الجديد</a></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a> <a class="btn btn-ghost btn-small" href="#/maeyar-inspect${mxQ(TST,1)}${isSuper()&&params.get("school")?(mxQ(TST,1)?"&":"?")+"school="+params.get("school"):""}">🏛️ صفحة التفتيش</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/maeyar-ops">⚙️ تشغيل معيار حراء</a> <a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':TST==="maeyar_ar"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite?task=speaking">تقدير التحدث</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
+const head=sub=>`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a></div>\n      <h1>${NM} · إدارة الجلسات</h1><p>${sub||""}</p><div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/bench-external?mx=${TST}">📈 المقارنة باختبار خارجي أو بدرجات المدرسة</a> <button class="btn btn-ghost btn-small" id="mxXl">⬇️ تصدير النتائج (Excel / eSIS)</button> <a class="btn btn-ghost btn-small" href="#/placement">🧭 اختبار تحديد المستوى للطالب الجديد</a></div>${isSuper()||isSchoolAdmin()||isHodAny()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/darna-report${mxQ(TST,1)}">📄 تقرير المدرسة</a> <a class="btn btn-ghost btn-small" href="#/maeyar-inspect${mxQ(TST,1)}${isSuper()&&params.get("school")?(mxQ(TST,1)?"&":"?")+"school="+params.get("school"):""}">🏛️ صفحة التفتيش</a></div>`:""}${isSuper()?`<div class="bh-actions"><a class="btn btn-ghost btn-small" href="#/maeyar-ops">⚙️ تشغيل معيار حراء</a> <a class="btn btn-ghost btn-small" href="#/maeyar-attend">📋 كشوف الحضور</a> <a class="btn btn-ghost btn-small" href="#/darna-review">مراجعة الفقرات</a> <a class="btn btn-ghost btn-small" href="#/darna-analysis${mxQ(TST,1)}">تحليل البنود</a>${TST==="maeyar_ie"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite">تقدير التلاوات</a>':TST==="maeyar_ar"?' <a class="btn btn-ghost btn-small" href="#/maeyar-recite?task=speaking">تقدير التحدث</a>':""} <a class="btn btn-ghost btn-small" href="#/maeyar-media">استوديو الوسائط</a> <a class="btn btn-ghost btn-small" href="#/maeyar-angoff">درجات القطع</a> <a class="btn btn-ghost btn-small" href="#/maeyar-scale">المعايرة والدرجات المقيّسة</a></div>`:""}${tabs}</div></section>`
 if(error||!D){h(head("اختبار الهوية الوطنية")+`<section class="section"><div class="wrap"><div class="empty"><strong>دارنا متاحة للمدارس المشاركة</strong>\n      ${error?errLine(error):'مدرستك ليست مسجلة في «معيار حراء» بعد. للمشاركة في التجربة اكتب إلى <a href="mailto:info@hiraa.ae">info@hiraa.ae</a>.'}</div></div></section>`)
 return}const F=(D.forms||[]).filter(f=>(f.test||"darna")===TST),W=(D.windows||{})[TST]||D.window||{},admin=!!D.admin,me=state.session.user.id
 const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
@@ -11804,18 +11962,37 @@ return`<tr><td>${esc(t.name_ar||"")}</td><td>${t.n}</td><td>${p0(t.pct)}</td><td
 return`<td${v!=null&&v<50?' class="mx-low"':""}>${p0(v)}</td>`}).join("")}<td>${s.done?s.sure_wrong:""}</td>\n        <td class="no-print">${s.done?`<a href="#/maeyar-student/${s.id}?${q.slice(1)||"test=darna"}">التقرير</a>`:""}</td></tr>`).join("")}\n      </tbody></table></div>\n      <p class="muted small">الخطأ الواثق: عدد الإجابات الخاطئة التي قال الطالب إنه متأكد منها. ارتفاعه يدل على مفهوم خاطئ راسخ يحتاج إعادة تدريس.${SSC?" الدرجة المقيّسة: 100 متوسط طلاب المعايرة لهذه المرحلة، والانحراف المعياري 15، و± الخطأ المعياري للقياس. تُقارن بين النموذجين وبين الفترات لأن البنود على مقياس واحد.":""}</p>\n      <p class="no-print"><button class="btn btn-ghost btn-small" onclick="window.print()">🖨️ اطبع التقرير</button>${msBtn()}${done.length?` <button class="btn btn-ghost btn-small" id="mxCert">🎓 شهادات الطلاب (${done.length})</button>`:""}</p>\n    </div></section>`)
 msWire({kind:"class",test:TST,lang:"ar",cls:cid,cname:C.name,win:(R.window||{}).name_ar})
 const cb=document.getElementById("mxCert")
-if(cb)cb.onclick=()=>mxCertificates(TST,R,done,EL)}async function mxCertificates(TST,R,done,EL){const C=R.class||{},W=R.window||{}
-const{data:K}=await sb.from("classes").select("schools(name_ar, name_en, logo_url)").eq("id",C.id||"").maybeSingle()
-const S=K&&K.schools||{},EN=C.track==="non_native"&&TST!=="maeyar_ar",NM=MX_NAME[TST].replace(/^معيار حراء · /,""),NME=MX_NAME_EN[TST].replace(/^Hiraa Benchmark · /,"")
-const grade=yg=>+yg===0?EN?"KG2":"الروضة الثانية":EN?"Grade "+yg:GR(yg)
-const best=s=>{const E2=Object.entries(s.el||{}).filter(([,v])=>v!=null).sort((a,b)=>b[1]-a[1])
-return E2.length&&E2[0][1]>=50?EL[E2[0][0]]:""}
+if(cb)cb.onclick=()=>mxCertificates(TST,R,done,cid)}function mxcFrame(col){const x0=10,y0=10,w=277,h=190,R=9,q=Math.PI*R/2,a=w-2*R,b=h-2*R,L=2*(a+b)+4*q,seg=[[a,x0+R,y0,1,0],[q,x0+w-R,y0+R,-90],[b,x0+w,y0+R,0,1],[q,x0+w-R,y0+h-R,0],[a,x0+w-R,y0+h,-1,0],[q,x0+R,y0+h-R,90],[b,x0,y0+h-R,0,-1],[q,x0+R,y0+R,180]]
+const at=s=>{for(const g of seg){if(s<=g[0]){if(g.length===5)return[g[1]+g[3]*s,g[2]+g[4]*s,g[4],-g[3]]
+const t=(g[3]+s/g[0]*90)*Math.PI/180
+return[g[1]+R*Math.cos(t),g[2]+R*Math.sin(t),Math.cos(t),Math.sin(t)]}s-=g[0]}return at(0)}
+let p=""
+const N=1500,K=60
+for(let j=0;j<6;j++){let d=""
+for(let i=0;i<N;i++){const[x,y,nx,ny]=at(L*i/N),o=3.2*Math.sin(2*Math.PI*K*i/N+j*Math.PI/3)*(.72+.28*Math.cos(2*Math.PI*(K/5)*i/N))
+d+=(i?"L":"M")+(x+nx*o).toFixed(2)+" "+(y+ny*o).toFixed(2)}p+=`<path d="${d}z"/>`}return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210"><g fill="none" stroke="${col}" stroke-width=".22">${p}</g><g fill="none" stroke="${col}"><rect x="5.6" y="5.6" width="285.8" height="198.8" rx="12.5" stroke-width=".7"/><rect x="14.6" y="14.6" width="267.8" height="180.8" rx="5" stroke-width=".35"/></g></svg>`}function mxcRose(col,fill){let p=""
+for(let j=0;j<10;j++){let d=""
+for(let i=0;i<480;i++){const t=2*Math.PI*i/480,r=41+6*Math.sin(12*t+j*Math.PI/5)
+d+=(i?"L":"M")+(50+r*Math.cos(t)).toFixed(2)+" "+(50+r*Math.sin(t)).toFixed(2)}p+=`<path d="${d}z"/>`}return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="none" stroke="${col}" stroke-width=".5">${p}</g><circle cx="50" cy="50" r="33" fill="${fill}"/><circle cx="50" cy="50" r="30.5" fill="none" stroke="#fff" stroke-width=".7"/></svg>`}async function mxCertificates(TST,R,done,cid){const C=R.class||{},W=R.window||{}
+const[{data:K},{data:P}]=await Promise.all([sb.from("classes").select("schools(name_ar, name_en, logo_url)").eq("id",cid).maybeSingle(),sb.from("profiles").select("id, full_name_en").in("id",done.map(s=>s.id))])
+const enN=Object.fromEntries((P||[]).map(x=>[x.id,x.full_name_en]))
+const S=K&&K.schools||{},EN=C.track==="non_native"&&TST!=="maeyar_ar",X=(a,b)=>EN?b:a,EL=EN?MX_EL_EN[TST]:mxEl(TST)
+const NM=X(MX_NAME[TST].replace(/^معيار حراء · /,""),MX_NAME_EN[TST].replace(/^Hiraa Benchmark · /,""))
+const grade=+C.year_group===0?X("الروضة الثانية","KG2"):X(GR(C.year_group),"Grade "+C.year_group),sch=X(S.name_ar||"",S.name_en||S.name_ar||""),win=X(W.name_ar||"",W.name_en||W.name_ar||"")
+const when=new Date(W.closes_at||Date.now()),date=when.toLocaleDateString(EN?"en-GB":"ar-AE-u-nu-latn",{year:"numeric",month:"long"}),ym=String(when.getFullYear()).slice(2)+String(when.getMonth()+1).padStart(2,"0")
+const best=s=>Object.entries(s.el||{}).filter(([e,v])=>v!=null&&v>=50&&EL[e]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([e])=>EL[e])
 let area=document.getElementById("printArea")
 if(!area){area=document.createElement("div")
 area.id="printArea"
 area.className="print-area"
-document.body.appendChild(area)}area.innerHTML=`<div class="mxc-sheet">${done.map(s=>{const b=(s.band==="meets"||s.band==="exceeds")&&MX_BAND[s.band],bs=best(s)
-return`<div class="mxc" dir="${EN?"ltr":"rtl"}"><div class="mxc-in">\n        <div class="mxc-top">${S.logo_url?`<img src="${esc(S.logo_url)}" alt="">`:""}<span>${esc(EN?S.name_en||S.name_ar||"":S.name_ar||"")}</span><b>${EN?"Hiraa Benchmark":"معيار حراء"}</b></div>\n        <p class="mxc-k">${EN?"Certificate of Achievement":"شهادة إنجاز"}</p>\n        <p class="mxc-t">${EN?"Awarded to":"تُمنح إلى"}</p>\n        <h2 class="mxc-n">${esc(EN?s.name_en||s.name||"":s.name||"")}</h2>\n        <p class="mxc-t">${EN?`for completing the <b>${esc(NME)}</b> benchmark test, ${esc(grade(C.year_group))}, ${esc(W.name_en||W.name_ar||"")}.`:`لإتمام اختبار <b>${esc(NM)}</b> المعياري، ${esc(grade(C.year_group))}، في ${esc(W.name_ar||"")}.`}</p>\n        ${b?`<p class="mxc-band">${EN?b[1]:b[0]}</p>`:""}\n        ${bs?`<p class="mxc-t">${EN?"Strongest area:":"مجال الإجادة:"} <b>${esc(bs)}</b></p>`:""}\n        ${s.rl?`<p class="mxc-t">${EN?"Reading level":"مستوى القراءة"}: <b>${esc(String(s.rl.level))}</b> ${EN?"on the Hiraa library scale (1–36)":"على سلّم مكتبة حراء (1–36)"}</p>`:""}\n        <div class="mxc-foot"><span>${new Date(W.closes_at||Date.now()).toLocaleDateString(EN?"en-GB":"ar-AE",{year:"numeric",month:"long"})}</span><span dir="ltr">No. HB-${esc(TST.replace("maeyar_","").toUpperCase())}-${esc(String(s.id||"").slice(0,8).toUpperCase())}</span></div>\n      </div></div>`}).join("")}</div>`
+document.body.appendChild(area)}area.innerHTML=`<div class="mxc-sheet">${done.map(s=>{const top=s.band==="exceeds",b=(top||s.band==="meets")&&MX_BAND[s.band],bs=best(s),nm=String(X(s.name||"",enN[s.id]||s.name||""))
+const facts=[b?[X("المستوى","Level"),X(b[0],b[1])]:null,bs.length?[X(bs.length>1?"مجالا الإجادة":"مجال الإجادة",bs.length>1?"Strongest areas":"Strongest area"),bs.join(X("، ",", "))]:null,s.rl?[X("مستوى القراءة","Reading level"),X(`${s.rl.level} من 36`,`${s.rl.level} of 36`)]:null].filter(Boolean)
+return`<div class="mxc${top?" top":""}" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="mxc-in">\n          <div class="mxc-top">${hbName(EN)}<div class="mxc-sch"><span>${esc(sch)}</span>${S.logo_url?`<img src="${esc(S.logo_url)}" alt="">`:""}</div></div>\n          <p class="mxc-k">${top?X("شهادة تميّز","Certificate of Distinction"):X("شهادة إنجاز","Certificate of Achievement")}</p>\n          <p class="mxc-t">${X("تُمنح إلى","Awarded to")}</p>\n          <h2 class="mxc-n${nm.length>28?" long":""}">${esc(nm)}</h2>\n          <p class="mxc-t">${top?X(`تقديرًا للأداء المتميّز في اختبار <b>${esc(NM)}</b>`,`for outstanding performance in the <b>${esc(NM)}</b> test`):X(`لإتمام اختبار <b>${esc(NM)}</b> المعياري`,`for completing the <b>${esc(NM)}</b> benchmark test`)}</p>\n          <p class="mxc-t s">${esc(grade)} · ${esc(win)}</p>\n          ${facts.length?`<dl class="mxc-facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}\n          <div class="mxc-foot"><div><b>${date}</b><small dir="ltr">HB-${esc(TST.replace("maeyar_","").toUpperCase())}-${ym}-${esc(String(s.id||"").slice(0,8).toUpperCase())}</small></div><div class="mxc-seal">${HB_EMBLEM}</div><div class="mxc-sig">${X("مدير المدرسة","Principal")}</div></div>\n        </div></div>`}).join("")}</div>`
+{const sh=area.querySelector(".mxc-sheet"),U=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`
+sh.style.setProperty("--g1",U(mxcFrame("#7FB6E6")))
+sh.style.setProperty("--g2",U(mxcFrame("#0D4C8C")))
+sh.style.setProperty("--s1",U(mxcRose("#2F8FDB","#1F6FB2")))
+sh.style.setProperty("--s2",U(mxcRose("#0D4C8C","#0D4C8C")))}await Promise.all([...area.querySelectorAll("img")].slice(0,1).map(i=>i.decode().catch(()=>{})))
 document.body.classList.add("printing-bp")
 setTimeout(()=>{window.print()
 setTimeout(()=>{document.body.classList.remove("printing-bp")
@@ -19831,7 +20008,15 @@ if(error){const m=/part not available/.test(error.message)?"هذا الجزء غ
 document.getElementById("bpOut").innerHTML=`<p class="muted">تعذّر الإصدار: ${esc(m)}</p>`
 return}if(!r||!(r.passes||[]).length){document.getElementById("bpOut").innerHTML='<p class="muted">لا طلاب في هذا الفصل.</p>'
 return}document.getElementById("bpOut").innerHTML=`<p>✓ أُصدرت ${r.passes.length} بطاقة. تُفتح نافذة الطباعة الآن.</p>`
-await printBenchPasses(r)}}async function printBenchPasses(r0){if(Array.isArray(r0)){const L=r0.filter(x=>x&&(x.passes||[]).length)
+await printBenchPasses(r)}}var hbName=en=>en?`<b class="hb-n" dir="ltr">${HB_WORD}<span>Benchmark</span></b>`:`<b class="hb-n" dir="rtl"><span>معيار</span>${HB_WORD}</b>`
+function hbQr(QR,text){const box=document.createElement("div"),m=new QR(box,{text,width:64,height:64,correctLevel:QR.CorrectLevel.H})._oQRCode,n=m.getModuleCount(),c=n/2
+const eye=(y,x)=>y<7&&x<7||y<7&&x>=n-7||y>=n-7&&x<7,core=(y,x)=>Math.abs(x+.5-c)<4.1&&Math.abs(y+.5-c)<6.6
+const on=(y,x)=>y>=0&&x>=0&&y<n&&x<n&&!eye(y,x)&&!core(y,x)&&m.isDark(y,x),r=.5
+let d=""
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(!on(y,x))continue
+const u=on(y-1,x),b=on(y+1,x),l=on(y,x-1),g=on(y,x+1),A=(k,dx,dy,ex,ey)=>k?`l${dx} ${dy}l${ex} ${ey}`:`a${r} ${r} 0 0 1 ${dx+ex} ${dy+ey}`
+d+=`M${x} ${y+r}${A(u||l,0,-r,r,0)}${A(u||g,r,0,0,r)}${A(b||g,0,r,-r,0)}${A(b||l,-r,0,0,-r)}z`}const E=(x,y,sx,sy)=>`<g transform="translate(${x+3.5} ${y+3.5}) scale(${sx} ${sy})"><path fill-rule="evenodd" d="M3.5 3.5H-1.2A2.3 2.3 0 0 1 -3.5 1.2V-1.2A2.3 2.3 0 0 1 -1.2 -3.5H1.2A2.3 2.3 0 0 1 3.5 -1.2zM2.5 2.5V-1.1A1.4 1.4 0 0 0 1.1 -2.5H-1.1A1.4 1.4 0 0 0 -2.5 -1.1V1.1A1.4 1.4 0 0 0 -1.1 2.5z"/><path d="M1.5 1.5H-.5A1 1 0 0 1 -1.5 .5V-.5A1 1 0 0 1 -.5 -1.5H.5A1 1 0 0 1 1.5 -.5z"/></g>`
+return`<svg viewBox="0 0 ${n} ${n}" class="hb-qr" fill="currentColor" role="img" aria-label="QR"><path d="${d}"/>${E(0,0,1,1)}${E(n-7,0,-1,1)}${E(0,n-7,1,-1)}${HB_EMBLEM.replace("<svg ",`<svg x="${c-2.9}" y="${c-5.85}" width="5.8" height="11.7" `)}</svg>`}async function printBenchPasses(r0){if(Array.isArray(r0)){const L=r0.filter(x=>x&&(x.passes||[]).length)
 for(let k=0;k<L.length;k++)await printBenchPasses(Object.assign({},L[k],{_k:k,_last:k===L.length-1}))
 return}const r=r0,K=r._k==null?"":r._k+"_",APP=r._k>0
 const QR=await loadQr()
@@ -19841,16 +20026,20 @@ const MXS={7:["الهوية الوطنية (دارنا)","National Identity"],8:
 const subj=mxForm?MXS[r.form.subject_id]||[r.form.title_ar||"",r.form.title_en||r.form.title_ar||""]:{1:["التربية الإسلامية","Islamic Education"],2:["اللغة العربية","Arabic"],3:["الدراسات الاجتماعية","Social Studies"]}[r.class.subject_id]||["",""]
 const fmtCode=c=>String(c).slice(0,4)+"-"+String(c).slice(4)
 const dur=r.part==="test"?r.form.time_limit_min?`${r.form.time_limit_min} دقيقة`:"":r.task_mins?`${r.task_mins} دقيقة`:""
-const exp=r.expires_at?new Date(r.expires_at).toLocaleDateString("ar-AE"):""
 let area=document.getElementById("printArea")
 if(!area){area=document.createElement("div")
 area.id="printArea"
 area.className="print-area"
-document.body.appendChild(area)}const roster=`<div class="bp-roster"><h2>كشف الحضور والمراقبة — ${esc(r.class.name)} · ${esc(subj[0])} · ${esc(r.window.name_ar||"")} · ${esc(part[0])}</h2>\n      <p>${esc(r.school.name_ar||"")} · عدد الطلاب ${r.passes.length}${dur?` · المدة ${dur}`:""}${r.part==="test"?` · ${r.n_items} سؤالًا`:""}</p>\n      <table><thead><tr><th>#</th><th>الطالب</th><th>ترتيبات خاصة (للمراقب فقط)</th><th>حاضر</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>\n      ${r.passes.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.name||"")}${s.name_en?`<br><small dir="ltr">${esc(s.name_en)}</small>`:""}</td><td>${esc(groupsTxt(s.groups))}</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table></div>`
-{const html=roster+`<div class="bp-sheet">${r.passes.map((s,i)=>`<div class="bp-card">\n        <div class="bp-head">${r.school.logo_url?`<img src="${esc(r.school.logo_url)}" alt="">`:""}<div><strong>${esc(r.school.name_ar||"")}</strong>${r.school.name_en?`<small dir="ltr">${esc(r.school.name_en)}</small>`:""}</div><span class="bp-brand">${mxForm?"معيار حراء":"الاختبار المرحلي"}</span></div>\n        <div class="bp-body"><div class="bp-qr" id="bpq${K}${i}"></div><div class="bp-info">\n          <div class="bp-name">${esc(s.name||"")}</div>${s.name_en?`<div class="bp-name-en" dir="ltr">${esc(s.name_en)}</div>`:""}\n          <div>${+r.class.year_group===0?"الروضة الثانية":"الصف "+r.class.year_group} · الشعبة ${esc(r.class.name)}${s.nationality?" · الجنسية: "+esc(s.nationality):s.emirati===true?" · الجنسية: إماراتي":s.emirati===false?" · الجنسية: غير إماراتي":""}</div>\n          <div>المادة: <b>${esc(subj[0])}</b> · ${nn?"غير الناطقين":"الناطقون"}</div>\n          <div>${esc(r.window.name_ar||"")} · ${esc(part[0])}</div>\n          ${dur||r.part==="test"?`<div>${r.part==="test"?`${r.n_items} سؤالًا`:""}${dur?` · ${dur}`:""}</div>`:""}\n          <div class="bp-codes"><span>اسم المستخدم <b dir="ltr">${esc(s.username||"")}</b></span><span>كلمة المرور <b dir="ltr">${esc(fmtCode(s.code))}</b></span></div>\n          ${nn?`<div class="bp-en" dir="ltr">${esc(subj[1])} · ${esc(part[1])} · scan the QR, or open ${esc(appUrl())}#/pass and type your username and password</div>`:""}\n          <small class="muted">صالحة حتى ${esc(exp)} · لا تشارك بطاقتك</small></div></div></div>`).join("")}</div>`
+document.body.appendChild(area)}let pc=null
+if(mxForm&&r.part==="test"&&r.form.id){try{const x=await sb.rpc("mx_proctor_issue",{p_class:r.class.id,p_assessment:r.form.id})
+pc=x.error?null:x.data}catch(e){}if(!pc)toast("تعذّر إصدار رمز الكشف الإلكتروني، فطُبع الكشف الورقي.")}const LI=(a,b)=>`<li>${a}<small dir="ltr">${b}</small></li>`,url0=appUrl().replace(/^https?:\/\//,"")
+const roster=pc?`<div class="bp-roster px-pro"><div class="px-pt">${hbName(false)}<span>${esc(r.school.name_ar||"")}</span></div><h2>ورقة المراقب <small dir="ltr">Proctor sheet</small></h2>\n      <p class="px-pm"><b>${esc(subj[0])}</b> · ${+r.class.year_group===0?"الروضة الثانية":"الصف "+r.class.year_group}، الشعبة <bdi>${esc(r.class.name)}</bdi> · ${esc(r.window.name_ar||"")}<br>${r.passes.length} بطاقة${r.n_items?` · ${r.n_items} سؤالًا`:""}${dur?` · ${dur}`:""}</p>\n      <div class="px-pq">${hbQr(QR,pcUrl(pc.token))}<b>امسح الرمز لتفتح كشف الحضور<br><span dir="ltr">Scan to open the attendance sheet</span></b></div>\n      <ol>${LI("وزّع البطاقات، ويمسح كل طالب رمز بطاقته.","Hand out the cards. Each student scans their own.")}${LI(`من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(url0)}#/pass</bdi> ويكتب ما على بطاقته.`,`No camera? Open ${esc(url0)}#/pass and type the card details.`)}${LI("من يدخل يُسجَّل حاضرًا تلقائيًّا. سجّل أنت المتأخر والغائب.","Sign-ins are marked present. Mark late and absent students.")}${LI("في النهاية اكتب اسمك وأرسل الكشف.","At the end, write your name and send the sheet.")}</ol>\n      <p class="px-pw">في الكشف أسماء الطلاب، فلا تصوّر هذه الورقة ولا تتركها في القاعة. <small dir="ltr">This code opens student names. Do not photograph or leave this sheet.</small></p></div>`:`<div class="bp-roster"><h2>كشف الحضور والمراقبة — ${esc(r.class.name)} · ${esc(subj[0])} · ${esc(r.window.name_ar||"")} · ${esc(part[0])}</h2>\n      <p>${esc(r.school.name_ar||"")} · عدد الطلاب ${r.passes.length}${dur?` · المدة ${dur}`:""}${r.part==="test"?` · ${r.n_items} سؤالًا`:""}${r.expires_at?` · البطاقات صالحة حتى ${new Date(r.expires_at).toLocaleDateString("ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}`:""}</p>\n      <p>من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(appUrl().replace(/^https?:\/\//,""))}#/pass</bdi> ويكتب اسم المستخدم وكلمة المرور من بطاقته.</p>\n      <table><thead><tr><th>#</th><th>الطالب</th><th>ترتيبات خاصة (للمراقب فقط)</th><th>حاضر</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>\n      ${r.passes.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.name||"")}${s.name_en?`<br><small dir="ltr">${esc(s.name_en)}</small>`:""}</td><td>${esc(groupsTxt(s.groups))}</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table></div>`
+const EN=!!nn,C2=(a,b)=>EN?b:a,yg=+r.class.year_group,tone=mxForm?r.form.subject_id:0
+const nat=s=>s.nationality||(s.emirati===true?C2("إماراتي","Emirati"):s.emirati===false?C2("غير إماراتي","Non-Emirati"):"")
+{const html=roster+`<div class="bp-sheet">${r.passes.map(s=>{const nm=String((EN?s.name_en||s.name:s.name||s.name_en)||""),na=nat(s)
+return`<div class="px-card px-t${tone}" dir="${EN?"ltr":"rtl"}" lang="${EN?"en":"ar"}">\n        <div class="px-top">${mxForm?hbName(EN):`<b class="hb-n">${C2("الاختبار المرحلي","Interim test")}</b>`}<span>${esc(C2(subj[0],subj[1]))}${r.part==="test"?"":" · "+esc(C2(part[0],part[1]))}</span></div>\n        <div class="px-mid"><div class="px-who">\n          <div class="px-name${nm.length>38?" long xl":nm.length>24?" long":""}">${esc(nm)}</div>\n          <div class="px-line">${yg===0?C2("الروضة الثانية","KG2"):C2("الصف ","Grade ")+yg}${C2("، الشعبة ",", Class ")}<bdi>${esc(r.class.name)}</bdi></div>\n          ${na?`<div class="px-line"><bdi>${esc(na)}</bdi></div>`:""}\n          <dl class="px-codes"><dt>${C2("اسم المستخدم","Username")}</dt><dd dir="ltr">${esc(s.username||"")}</dd><dt>${C2("كلمة المرور","Password")}</dt><dd dir="ltr">${esc(fmtCode(s.code))}</dd></dl></div>\n          <div class="px-qr">${hbQr(QR,appUrl()+"#/pass?t="+encodeURIComponent(s.token))}</div></div></div>`}).join("")}</div>`
 if(APP)area.insertAdjacentHTML("beforeend",html)
-else area.innerHTML=html}r.passes.forEach((s,i)=>{try{new QR(document.getElementById("bpq"+K+i),{text:appUrl()+"#/pass?t="+encodeURIComponent(s.token),width:120,height:120,correctLevel:QR.CorrectLevel.M})}catch(e){}})
-if(r._k!=null&&!r._last)return
+else area.innerHTML=html}if(r._k!=null&&!r._last)return
 document.body.classList.add("printing-bp")
 setTimeout(()=>{window.print()
 setTimeout(()=>{document.body.classList.remove("printing-bp")
@@ -19860,7 +20049,9 @@ try{localStorage.setItem("hiraa.px",JSON.stringify(PX))}catch(e){}}
 var RPC=(fn,args)=>pxLive?sb.rpc("px",{p_k:PX.k,p_fn:fn,p_args:args||{}}):sb.rpc(fn,args)
 async function pagePass(params){const h=navH()
 setNav("")
-const goPx=async(args,legacy)=>{const sig=JSON.stringify(args)
+let pcOn=false
+try{pcOn=!!(JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}).t}catch(e){}if(pcOn){h('<div class="wrap loading">على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب. <a href="#/proctor">ارجع إلى الكشف</a><br><span dir="ltr">This device is running the attendance sheet, so student cards cannot be opened on it.</span></div>')
+return}const goPx=async(args,legacy)=>{const sig=JSON.stringify(args)
 if(pagePass.busy===sig)return
 pagePass.busy=sig
 setTimeout(()=>{if(pagePass.busy===sig)pagePass.busy=null},8e3)
@@ -19876,7 +20067,9 @@ fail("تعذّر الاتصال. تأكد من الشبكة ثم حاول مرة
 return}if(!o){pagePass.busy=null
 fail("اسم المستخدم أو كلمة المرور غير صحيحين، أو انتهت صلاحية البطاقة.")
 return}if(o.legacy)return legacy()
-if(o.blocked==="consent"){pagePass.busy=null
+if(o.blocked==="staff"){pagePass.busy=null
+fail("هذه بطاقة طالب، ولا تُفتح من حساب معلم أو إداري. يفتحها الطالب من جهازه. · This is a student card. It cannot be opened from a staff account.")
+return}if(o.blocked==="consent"){pagePass.busy=null
 fail("لم يوافق وليّ أمرك على هذا الاختبار، فلا يُفتح لك. أخبر المراقب. · Your parent has not consented to this test. Tell the invigilator.")
 return}pxSet(o)
 try{await sb.auth.signOut({scope:"local"})}catch(e2){}try{localStorage.setItem("hiraa.benchKiosk","1")}catch(e2){}toast("أهلًا "+String(o.name||"").split(" ")[0]+"، بالتوفيق 🌟")
