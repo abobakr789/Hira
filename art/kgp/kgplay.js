@@ -934,7 +934,7 @@ s.onload=y
 s.onerror=()=>{s.remove()
 no()}
 document.head.append(s)})
-const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=1",()=>window.HiraKGL)])
+const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=1",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=2",()=>window.HiraKGL)])
 function letterTile(host,o,Z){const b=document.createElement("button"),one=Z.length===1
 b.type="button"
 b.className="kgp-trip"
@@ -951,6 +951,24 @@ root.replaceChildren(el)
 const back=o.back||(()=>root.replaceChildren(...old))
 await window.HiraKGLetter.journey(el,{pid:o.pid,level:/KG1/.test(o.code)?"a":"b",letters:Z,back}).catch(back)}catch(e){b.disabled=false
 b.querySelector("small").textContent="لم تُفتح الرحلة. تحقّق من الإنترنت ثم أعد المحاولة."}}
+host.querySelector(".kgp-hero").after(b)}const ACTS="1-07 1-08 1-09 1-10 1-11 1-12 1-14 1-22 1-23 1-24 2-07 2-08 2-09 2-10 2-11 2-12 2-14 2-23 2-24".split(" ")
+const actKey=code=>{const m=/^KG([12])-N-T1-L(\d+)$/.exec(code||""),k=m&&m[1]+"-"+m[2]
+return ACTS.includes(k)?k:null}
+const needAct=()=>js("art/kgp/act.js?v=1",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=2",()=>window.HiraKGL))
+function actTile(host,o,key){const b=document.createElement("button"),mk="hiraa.kga."+(o.pid||"guest"),won=(mem(mk)||[]).includes(key)
+b.type="button"
+b.className="kgp-trip"
+b.innerHTML=`<i>${won?lamp:"؟"}</i><span><b>ماذا تفعل؟</b><small>مواقف نختار فيها التصرّف الحسن</small></span>`
+b.onclick=async()=>{b.disabled=true
+unlock()
+try{await Promise.all([needAct(),needPuppet()])
+const L=await window.HiraKGAct.load("ie-"+key)
+if(!host.isConnected)return
+b.disabled=false
+await window.HiraKGL.play({code:o.code,sub:"ie",pid:o.pid,root:o.root||document.body,back:o.back||(()=>{}),onFinish:async()=>{const d=mem(mk)||[]
+if(!d.includes(key))mem(mk,[...d,key])
+return""}},L,"do",[])}catch(e){b.disabled=false
+b.querySelector("small").textContent="لم تُفتح اللعبة. تحقّق من الإنترنت ثم أعد المحاولة."}}
 host.querySelector(".kgp-hero").after(b)}async function strip(host,o){const at=(o.codes||[o.code]).map(keyOf).filter(Boolean)
 if(!at.length)return false
 let d
@@ -981,7 +999,9 @@ const al=host.querySelector(".kgp-alb")
 if(al)al.onclick=()=>open(o,L,"album")
 const Z=letters(o.code)
 if(Z)letterTile(host,o,Z)
+const ak=!o.en&&!o.codes&&actKey(o.code)
+if(ak)actTile(host,o,ak)
 return true}window.addEventListener("hashchange",()=>{run++
 stop()
 document.querySelectorAll(".kgp-dlg").forEach(d=>d.remove())})
-return{strip,keyOf,letters,needLetter}}()
+return{strip,keyOf,letters,needLetter,actKey}}()

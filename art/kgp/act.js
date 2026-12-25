@@ -1,0 +1,90 @@
+window.HiraKGAct=function(){let TXT={},BR={}
+const X=t=>{const g=TXT[t]
+return g?`<svg class="kga-t" viewBox="0 ${-g.t} ${g.w} ${g.t+g.b}" style="aspect-ratio:${g.w}/${g.t+g.b};width:${g.w/1e3}em" role="img" aria-label="${t}"><path d="${g.d}"/></svg>`:t}
+const Y=t=>BR[t]?BR[t].map(X).join(""):X(t)
+const CSS=`.kga{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,calc(var(--sh)*.03),24px);width:100%;height:var(--sh)}\n.kga-t{display:block;max-width:100%;overflow:visible}.kga-t path{fill:currentColor}\n.kga-s{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:calc(var(--sh)*.44);aspect-ratio:1.25;max-width:100%;background:#fff;border-radius:34px;box-shadow:0 8px 0 #A5D0F3;transition:background .6s}.kga-s>img{height:80%;width:62%;object-fit:contain;margin-inline-start:22%;transition:transform .5s,filter .5s}\n.kga-s.sad>img{transform:translateY(5%) scale(.9) rotate(-3deg);filter:saturate(.45)}.kga-s.glad{background:#E8F7EA}.kga-s.glad>img{animation:kga-hop .5s ease-in-out 4 alternate;filter:none}@keyframes kga-hop{to{transform:translateY(-9%) scale(1.05)}}\n.kga-n{position:absolute;inset-inline-start:5%;top:7%;width:34%;aspect-ratio:1.12;display:grid;place-items:center;background:#DDF1FF;border:4px solid #A5D0F3;border-radius:50%;animation:kga-bob 2.4s ease-in-out infinite}.kga-n img{width:58%;height:58%;object-fit:contain}.kga-n:before,.kga-n:after{content:"";position:absolute;background:#A5D0F3;border-radius:50%;width:16%;aspect-ratio:1;inset-inline-end:2%;bottom:-8%}.kga-n:after{width:9%;inset-inline-end:-12%;bottom:-22%}@keyframes kga-bob{50%{transform:translateY(-5px)}}\n.kga-s.want>img{transform:translateY(4%) scale(.93) rotate(-2deg);filter:saturate(.7)}.kga-s.solo>img{margin:0}.kga-n.near{top:auto;bottom:6%;background:none;border:0;animation:none;width:27%}.kga-n.near img{width:100%;height:100%}.kga-n.near:before,.kga-n.near:after{display:none}.kga-n.off{opacity:0;transform:scale(.3);transition:.5s;animation:none}\n.kga-q{min-height:2.7em;max-width:100%;display:grid;justify-items:center;align-content:center;gap:2px;color:#0B2F52;background:#fffffff0;border-radius:22px;padding:6px 20px 8px;font-weight:700;font-size:clamp(19px,calc(var(--sh)*.045),32px)}.kga-q>*+*{color:#1266BB}\n.kga-c{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);width:100%}.kgp .kga-b{flex:0 1 230px;min-width:0;height:calc(var(--sh)*.33);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;border:4px solid #fff;border-radius:28px;box-shadow:0 7px 0 #A5D0F3;padding:10px 8px;color:#0B2F52;font-weight:700;font-size:clamp(17px,calc(var(--sh)*.036),25px);transition:opacity .4s,transform .3s}.kga-b>span{display:grid;justify-items:center;min-height:2.5em;align-content:center;max-width:100%}.kga-b img{flex:1 1 0;min-height:0;width:100%;object-fit:contain}\n.kga-b.done{opacity:.38}.kga-b.pick{border-color:#1266BB}.kga-b.yes{border-color:#2F7D40;background:#E8F7EA}.kga-b.tip{animation:kgp-tip .7s ease-in-out infinite}\n.kga-f{position:fixed;z-index:60;pointer-events:none;object-fit:contain}\n.kga-m{display:flex;flex-direction:column;align-items:center;gap:14px;background:#fff;border-radius:34px;box-shadow:0 8px 0 #A5D0F3;padding:18px 22px;max-width:100%;font-weight:700;font-size:clamp(20px,calc(var(--sh)*.045),32px);color:#0B2F52}.kga-m span{display:flex;align-items:center;justify-content:center;gap:12px}.kga-m span img{height:min(calc(var(--sh)*.3),36vw);max-width:44%;object-fit:contain}.kga-m small{color:#1266BB;font-size:.85em}.kgp .kga-go{min-height:64px;min-width:140px;border:4px solid #fff;border-radius:32px;background:#1266BB;box-shadow:0 6px 0 #0D4C8C;display:grid;place-items:center}.kga-go svg{width:36px;height:36px}\n.kga.wide{flex-direction:row;gap:18px}.kga.wide .kga-l{flex:0 1 44%;min-width:0}.kga.wide .kga-c{flex:1 1 50%}.kga-l{display:grid;justify-items:center;gap:clamp(6px,calc(var(--sh)*.03),24px);max-width:100%}.kga.wide .kga-s{height:min(calc(var(--sh)*.62),calc(var(--sw)*.33))}.kga.wide .kga-b{padding:10px 6px}.kga.wide .kga-b{height:min(calc(var(--sh)*.68),calc(var(--sw)*.27))}.kgp .kga.wide .kga-b{flex-shrink:1}.kga.wide .kga-q{font-size:clamp(15px,calc(var(--sh)*.062),30px)}\n@media(prefers-reduced-motion:reduce){.kga *{animation:none!important}}`
+const css=()=>{if(document.getElementById("kgaCss"))return
+const s=document.createElement("style")
+s.id="kgaCss"
+s.textContent=CSS
+document.head.append(s)}
+function games(c){const{L,o,stage2,swap,later,tell,setLamps,good,act,show,guideWith,calm,shuffle,fx,burst,eye}=c
+return{do(){const R=L.acts,Q=L.ask,imgs=p=>`<img alt="" src="${p}">`
+setLamps(R.length)
+let i=0
+const wide=w=>c.setFit(()=>{const a=c.area()
+w.classList.toggle("wide",a.w>a.h*1.45)})
+const fly=(b,to,then)=>{const im=b.querySelector("img"),a=im.getBoundingClientRect(),z=to.getBoundingClientRect()
+if(calm())return later(then,300)
+const f=im.cloneNode()
+f.className="kga-f"
+f.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`
+b.closest(".kgp-dlg,body").append(f)
+f.animate([{transform:"none"},{transform:`translate(${(z.left+z.width/2-a.left-a.width/2)*.5}px,${(z.top+z.height/2-a.top-a.height/2)*.5-60}px) scale(.9)`,offset:.5},{transform:`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) scale(.45)`,opacity:.2}],{duration:800,easing:"ease-in-out",fill:"forwards"})
+setTimeout(()=>f.remove(),820)
+later(then,780)};(function next(){if(i===R.length)return home()
+const r=R[i]
+let busy=true,tries=0
+const w=stage2(`<div class="kga"><div class="kga-l"><div class="kga-s ${r.need?r.near?"":"want":"solo"}">${r.need?`<span class="kga-n${r.near?" near":""}">${imgs(r.need)}</span>`:""}${imgs(r.who)}</div><div class="kga-q"></div></div><div class="kga-c">${shuffle(r.do.map((x,n)=>n)).map(n=>`<button type="button" class="kga-b" data-n="${n}">${imgs(r.do[n].p)}<span aria-label="${r.do[n].t}">${Y(r.do[n].t)}</span></button>`).join("")}</div></div>`)
+wide(w)
+const sc=w.querySelector(".kga-s"),an=sc.lastElementChild,q=w.querySelector(".kga-q"),B=[...w.querySelectorAll(".kga-b")],yes=B.find(b=>r.do[b.dataset.n].ok),text=(...t)=>{q.innerHTML=t.map(X).join("")}
+const open=()=>{busy=false
+act("ask")
+if(r.own){text(r.t)
+tell(r.t)}else{text(r.t,Q)
+tell(r.t,"",Q)}eye(sc,1200)}
+open()
+guideWith(first=>{if(first)return
+if(tries>1)yes.classList.add("tip")
+else show(...B.filter(b=>!b.classList.contains("done")))},0)
+B.forEach(b=>b.onclick=()=>{if(busy||b.classList.contains("done"))return
+const x=r.do[b.dataset.n]
+busy=true
+c.noHelp()
+b.classList.add("pick")
+if(o.log)o.log({s:"act",want:r.id,got:x.ok?r.id:String(b.dataset.n),ok:!!x.ok,...tries?{aid:1}:{}})
+tell(x.t)
+fly(b,an,()=>{b.classList.remove("pick")
+if(x.ok){sc.classList.remove("sad","want")
+sc.classList.add("glad")
+const nd=w.querySelector(".kga-n")
+if(nd)nd.classList.add("off")
+if(r.glad)an.src=r.glad
+b.classList.add("yes")
+good(sc)
+burst(sc)
+text(x.then)
+tell(x.then,"",c.praise(1))
+i++
+later(()=>swap(next),4200)
+return}tries++
+sc.classList.add("sad")
+act("oops")
+fx.place()
+text(x.then)
+tell(x.then)
+b.classList.add("done")
+later(()=>{sc.classList.remove("sad")
+open()
+if(tries>1)yes.classList.add("tip")
+guideWith(()=>show(yes),0)},3400)})})})()
+function home(){const m=L.home
+if(!m)return c.done()
+const w=stage2(`<div class="kga"><div class="kga-m"><small>${X(m.h)}</small><span>${m.p.map(imgs).join("")}</span>${X(m.t)}<button type="button" class="kga-go" aria-label="سأفعل"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg></button></div></div>`)
+act("wave")
+tell(m.t)
+const b=w.querySelector("button")
+guideWith(()=>show(b),2500)
+b.onclick=()=>{b.onclick=null
+c.noHelp()
+burst(b)
+act("big")
+later(c.done,900)}}}}}const load=async(key,base="art/kgp/")=>{const r=await fetch(`${base}act-${key}.json?v=1`)
+if(!r.ok)throw new Error(key)
+const D=await r.json()
+TXT=D.txt
+BR=D.br||{}
+D.acts.forEach(a=>a.glad&&((new Image).src=a.glad))
+css()
+return{acts:D.acts,ask:D.ask,home:D.home,say:{do:D.ask},puz:D.acts.map(a=>a.do.find(x=>x.ok)).map(x=>({p:x.p,n:[x.t,x.t]}))}}
+return{games,load}}()

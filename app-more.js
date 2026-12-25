@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="0aab135cc19e"
+window.__moreBuild="cf0af8de37b0"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -9820,7 +9820,7 @@ const TRIP={},SKN={find:T("يميّزه وسط الحروف","Spots it among let
 const tripJs=()=>window.HiraKG?Promise.resolve():new Promise((ok,no)=>{let s=document.getElementById("kgpJs")
 if(!s){s=document.createElement("script")
 s.id="kgpJs"
-s.src="art/kgp/kgplay.js?v=17"
+s.src="art/kgp/kgplay.js?v=18"
 document.head.appendChild(s)}s.addEventListener("load",ok)
 s.addEventListener("error",()=>{s.remove()
 no()})})
@@ -14046,7 +14046,7 @@ if(window.HiraKG)return menu()
 let js=document.getElementById("kgpJs")
 if(!js){js=document.createElement("script")
 js.id="kgpJs"
-js.src="art/kgp/kgplay.js?v=17"
+js.src="art/kgp/kgplay.js?v=18"
 js.onerror=()=>{js.remove()
 none()}
 document.head.appendChild(js)}js.addEventListener("load",menu)

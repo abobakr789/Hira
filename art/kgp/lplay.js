@@ -356,7 +356,8 @@ clearTimeout(quiet)
 noHand()
 const won=slips===0?3:slips<=2?2:1,C=["#FFC52E","#1266BB","#F09CB0","#fff","#7CC08A"],next=queue&&queue[0]
 const dk=o.mem+".done",D=mem(dk)||{},dc=D[o.id]||[]
-if(!dc.includes(game)){dc.push(game)
+if(D.undefined){delete D.undefined
+mem(dk,D)}if(o.id&&!dc.includes(game)){dc.push(game)
 D[o.id]=dc
 mem(dk,D)
 push(o)}const st=newSticker(o,L)
@@ -896,8 +897,8 @@ pos()
 s.t=Date.now()
 mem(o.mem+".stk",S)
 push(o)}})}}
-if(window.HiraKGLetter)Object.assign(G,window.HiraKGLetter.games({L,o,box,stage,guide,stage2,swap,later,alive,tell,praise,setLamps,light,good,bad,word,grid,tile,drag,hit,show,guideWith,act,eye,burst,spark,fx,imgs,lamp,layout,shuffle,calm,done,rec,missing,ICON,area:()=>area,setFit:f=>{onFit=f
-f()},noHelp:()=>{help=null}}))
+const MORE={L,o,box,stage,guide,stage2,swap,later,alive,tell,praise,setLamps,light,good,bad,word,grid,tile,drag,hit,show,guideWith,act,eye,burst,spark,fx,imgs,lamp,layout,shuffle,calm,done,rec,missing,ICON,area:()=>area,setFit:f=>{onFit=f
+f()},noHelp:()=>{help=null}};[window.HiraKGLetter,window.HiraKGAct].forEach(m=>m&&Object.assign(G,m.games(MORE)))
 if(game!=="album")layout()
 fx.open()
 if(game==="album")return G.album()
