@@ -12117,6 +12117,11 @@ button.twp-c { cursor: pointer; } :is(button, a).twp-c:hover { border-color: hsl
 :root[data-theme="dark"] .twp-g thead .td { background: #17395A; } :root[data-theme="dark"] .twp-g thead .td :is(b, small) { color: #CFE6FB; }
 @media (prefers-reduced-motion: reduce) { .twp-cls > * { transition: none; } }
 
+.ms-dlg { max-height: calc(100dvh - 24px); overflow: auto; } .ms-f { display: grid; gap: 6px; margin: 0 0 14px; } .ms-f :is(label:not(.btn), .ms-l) { font-weight: 700; } .ms-f :is(input[type="text"], textarea) { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; } .ms-f textarea { line-height: 1.7; resize: vertical; }
+.ms-file { display: flex; flex-wrap: wrap; gap: 8px; } .ms-file .btn { min-height: 44px; } .ms-file:has(input:focus-visible) label { outline: 3px solid var(--hira); outline-offset: 2px; } .ms-e { color: var(--danger); font-weight: 700; margin: 0 0 8px; } .ms-e:empty { display: none; }
+.ms-r { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 0 0 14px; } .ms-r dt { color: var(--muted); } .ms-r dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; } .ms-r small { display: block; font-weight: 400; } .ms-m { white-space: pre-wrap; padding: 14px 16px; border-radius: 14px; background: var(--hira-soft); color: var(--ink); margin: 0 0 14px; line-height: 1.8; }
+.ms-log { list-style: none; margin: 0; padding: 0; } .ms-log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ms-log small { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; } .ms-st { font-size: .84rem; font-weight: 700; padding: 0 10px; border-radius: 8px; align-self: start; background: #E2F5EA; color: #0B5434; } .ms-st:is(.failed, .unknown, .sending) { background: #FFF0DC; color: #6F4200; }
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16294,9 +16299,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c6792f73b7ce";
+    var s=document.createElement("script");s.src="app-more.js?v=b0a03f649c16";
     s.onload=function(){
-      if(window.__moreBuild==="c6792f73b7ce")return ok();
+      if(window.__moreBuild==="b0a03f649c16")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19836,7 +19841,10 @@ const PL_BLN=[null,["تذكّر","Remember"],["فهم","Understand"],["تطبي�
 const RF_GOAL=[null,["🌱","لم يتحقق","Not met"],["🌿","تحقق جزئيًّا","Partly met"],["🌳","تحقق","Met"]]
 ;
 ;;;
-;;;;;;;;;const DARNA_LET=["أ","ب","ج","د","هـ"],DARNA_LET_EN=["A","B","C","D","E"]
+;;;;;;;;;;
+const MS_ERR={forbidden:"الإرسال للمشرف العام وحده. ادخل بالتحقق بخطوتين ثم أعد المحاولة.",not_allowed:"الإرسال للمشرف العام وحده. ادخل بالتحقق بخطوتين ثم أعد المحاولة.",too_large:"الملف أكبر من 10 ميجابايت.",not_pdf:"الملف ليس PDF.",bad_recipients:"راجع عناوين البريد: من عنوان واحد إلى خمسة.",daily_limit:"بلغت حد الإرسال اليومي (60 رسالة).",missing_secrets:"خدمة البريد غير مضبوطة.",unknown:"لم يصلنا تأكيد الإرسال، وقد تكون الرسالة وصلت. تأكّد من المدرسة قبل أن تعيد الإرسال."}
+const MS_ST={sent:"أُرسل",failed:"لم يُرسل",unknown:"غير مؤكد",sending:"جارٍ الإرسال"},MS_KIND={school:"تقرير المدرسة",inspect:"صفحة التفتيش",class:"تقرير الشعبة"}
+;const DARNA_LET=["أ","ب","ج","د","هـ"],DARNA_LET_EN=["A","B","C","D","E"]
 ;;;let darnaAudio=null
 ;;;;;;;;
 ;;
