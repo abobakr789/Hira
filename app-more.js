@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="8df95680ffce"
+window.__moreBuild="5bb854037581"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -20588,12 +20588,15 @@ t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`
 if(left<=60)t.classList.add("warn")
 if(left<=0){clearInterval(tmr)
 toast(T2("انتهى الوقت","Time is up"))
-send()}},1e3)}}var liveUrl=()=>appUrl()+"#/live"
+send()}},1e3)}}var lvPose=(who,pose)=>`<img class="lv-kid ${who}" src="/art/${who}/pose-${pose}.webp" alt="">`
+var lvClock=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`
+var lvPlayers=n=>LANG==="en"?`${n} ${n===1?"player":"players"}`:n===1?"لاعب واحد":n===2?"لاعبان":`${n} ${n%100>=3&&n%100<=10?"لاعبين":"لاعبًا"}`
+var liveUrl=()=>appUrl()+"#/live"
 async function pageLive(params){const h=navH()
 setNav("live")
 const code=params.get("code")||""
 if(state.session&&isStaff()&&!params.get("join")&&!code)return liveCreate()
-h(`<section class="section live-join-wrap"><div class="wrap" style="max-width:460px"><div class="live-join">\n      <div class="lj-logo">⚡</div><h1>${CT("تحدٍّ مباشر","Live challenge")}</h1><p class="muted">${CT("اكتب الرمز الذي يظهر على شاشة المعلم","Enter the code on your teacher's screen")}</p>\n      <input id="ljCode" inputmode="numeric" maxlength="6" placeholder="123456" value="${esc(code)}" dir="ltr">\n      ${state.session?"":`<input id="ljNick" maxlength="20" placeholder="${CT("اسمك","Your name")}">`}\n      <button class="btn btn-dawn" id="ljGo">${CT("ادخل","Join")}</button><p class="err" id="ljErr"></p></div></div></section>`)
+h(`<section class="section live-join-wrap"><div class="wrap" style="max-width:460px"><div class="live-join">\n      <div class="lj-logo" aria-hidden="true"></div><h1>${CT("تحدٍّ مباشر","Live challenge")}</h1><p class="muted">${CT("اكتب الرمز الذي يظهر على شاشة المعلم","Enter the code on your teacher's screen")}</p>\n      <input id="ljCode" inputmode="numeric" maxlength="6" placeholder="123456" value="${esc(code)}" dir="ltr">\n      ${state.session?"":`<input id="ljNick" maxlength="20" placeholder="${CT("اسمك","Your name")}">`}\n      <button class="btn btn-dawn" id="ljGo">${CT("ادخل","Join")}</button><p class="err" id="ljErr"></p></div></div></section>`)
 if(code&&state.session&&!isStaff())setTimeout(()=>{const g=document.getElementById("ljGo")
 if(g)g.click()},50)
 document.getElementById("ljGo").onclick=async()=>{const c=document.getElementById("ljCode").value.trim(),nk=document.getElementById("ljNick"),er=document.getElementById("ljErr")
@@ -20636,9 +20639,8 @@ state._livePoll=setInterval(async()=>{if(!location.hash.startsWith("#/live")){cl
 state._livePoll=null
 return}const{data:g}=await sb.from("live_games").select("*").eq("id",gameId).maybeSingle()
 if(g){const k=g.state+":"+g.q_idx
-if(k!==lastG){const first=lastG===""
-lastG=k
-if(!first)onGame(g)}}if(onPlayers&&g?.mode==="self"&&g.state==="question"){onPlayers()
+if(k!==lastG){lastG=k
+onGame(g)}}if(onPlayers&&g?.mode==="self"&&g.state==="question"){onPlayers()
 return}if(onPlayers){const{count}=await sb.from("live_players").select("id",{count:"exact",head:true}).eq("game_id",gameId)
 if(count!==lastP){const first=lastP===-1
 lastP=count
@@ -20650,7 +20652,6 @@ if(!g){h(`<div class="wrap loading">${CT("لم يُعثر على التحدّي.
 return}let G=g,players=[]
 const secs=+(sessionStorage.getItem("hiraa.live.secs."+id)||20)
 const motion=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches
-const brand='<img class="lv-brand" src="/art/brand/hiraa-lockup-on-dark.svg" alt="حراء">'
 let previous=new Map,winner=null,ended=false
 function standings(){const list=document.querySelector(".live-stage.race .race-list")
 if(!list)return
@@ -20659,18 +20660,19 @@ const rows=new Map([...list.children].map(el=>[el.dataset.runner,el]))
 const old=new Map([...rows].map(([key,el])=>[key,el.getBoundingClientRect().top]))
 const next=new Map
 const fragment=document.createDocumentFragment()
-players.forEach((p,i)=>{const key=String(p.id),before=previous.get(key),row=rows.get(key)||document.createElement("li")
+players.forEach((p,i)=>{const key=String(p.id),before=previous.get(key),seen=rows.get(key),row=seen||document.createElement("li")
 row.dataset.runner=key
-if(!before||before.score!==p.score||before.i!==i||before.name!==p.nickname||before.streak!==p.streak){const delta=before?p.score-before.score:0
+if(!seen||!before||before.score!==p.score||before.i!==i||before.name!==p.nickname||before.streak!==p.streak){const delta=before?p.score-before.score:0
 row.className=i<3?"top"+(i+1):""
-row.innerHTML=`<span class="rk">${i+1}</span><b dir="auto">${esc(p.nickname)}</b><span class="fire">${p.streak>=3?"🔥 "+p.streak:""}</span><div class="rbar" aria-hidden="true"><i><svg viewBox="0 0 40 24"><path fill="#050a14" stroke="#8094ad" d="M5 2h8v20H5zM27 3h6v18h-6z"/><path fill="currentColor" stroke="#fff" stroke-width=".8" d="M2 3h3v5l10-2h8l6 4 7 1V5h2v14h-2v-6l-7 1-6 4h-8L5 16v5H2Z"/><path fill="#103259" d="M15 9h6l4 3-4 3h-6z"/><path stroke="white" stroke-width="2" d="M6 12h7"/></svg></i></div><em dir="ltr">${p.score}${delta>0&&motion()?`<small>+${delta}</small>`:""}</em>`}const width=100*Math.max(0,p.score)/max
-const bar=row.querySelector("i")
+row.innerHTML=`<span class="rk">${i+1}</span><b dir="auto">${esc(p.nickname)}</b><span class="fire">${p.streak>=3?`${p.streak} ${CT("متتالية","in a row")}`:""}</span><div class="rbar" aria-hidden="true"><i>${LV_PLANE}</i>${LV_LAMP}</div><em dir="ltr">${p.score}${delta>0&&motion()?`<small>+${delta}</small>`:""}</em>`}const width=100*Math.max(0,p.score)/max
+const bar=row.querySelector(".rbar i")
 bar.style.width=width+"%"
 if(motion()&&bar.animate&&before&&before.width!==width)bar.animate([{width:before.width+"%"},{width:width+"%"}],{duration:550})
 next.set(key,{i,width,score:p.score,streak:p.streak,name:p.nickname})
 fragment.append(row)})
 list.replaceChildren(fragment)
-document.getElementById("lvPlayers").textContent=players.length+" "+CT("لاعب","players")
+list.dataset.size=players.length>14?"xl":players.length>7?"l":""
+document.getElementById("lvPlayers").textContent=lvPlayers(players.length)
 if(motion())for(const row of list.children){const y=old.get(row.dataset.runner)
 if(y===undefined||!row.animate)continue
 const dy=y-row.getBoundingClientRect().top
@@ -20690,36 +20692,51 @@ if(data)players=data
 if(G.state==="lobby"&&players.length>before)sfx("join")
 if(G.state==="question"&&G.mode==="self"&&document.getElementById("lvPlayers"))standings()
 else if(G.state!=="question"||G.mode==="self")render()
-else{const count=document.querySelector(".lv-top span:last-child")
-if(count)count.textContent=counts.answered+"/"+players.length+" "+CT("أجابوا","answered")}},250)}
+else{const count=document.querySelector("#lvAns b")
+if(count)count.textContent=counts.answered+" "+CT("من","of")+" "+players.length}},250)}
 const hostHash=location.hash
-const board=n=>`<ol class="lv-board">${players.slice(0,n).map((p,i)=>`<li><span>${["🥇","🥈","🥉"][i]||i+1}</span><b>${esc(p.nickname)}</b><em>${p.score}</em></li>`).join("")}</ol>`
+const board=(from,to)=>players.length>from?`<ol class="lv-board" start="${from+1}">${players.slice(from,to).map((p,i)=>`<li><span>${from+i+1}</span><b dir="auto">${esc(p.nickname)}</b><em dir="ltr">${p.score}</em></li>`).join("")}</ol>`:""
 let Qd=null,counts={answered:0,by_option:{}}
 const render=async()=>{const st=G.state
 if(st==="lobby"){const jl=liveUrl()+"?code="+G.code
-h(`<section class="live-stage"><div class="lv-lobby-top"><div class="lv-code"><span>${CT("ادخل على","Go to")} <b dir="ltr">${esc(liveUrl().replace(/^https?:\/\//,""))}</b></span><strong dir="ltr">${G.code}</strong>\n            ${shareRow(jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))}</div>\n          <div class="lv-qr"><div id="lvQr"></div><small>${CT("امسح الرمز بكاميرا الجوال للدخول مباشرة","Scan with your phone camera to join")}</small></div></div>\n          <div class="lv-players">${players.map(p=>`<span>${esc(p.nickname)}</span>`).join("")||`<p class="muted">${CT("بانتظار الطلاب…","Waiting for students…")}</p>`}</div>\n          <div class="lv-ctl"><b>${players.length} ${CT("لاعب","players")}</b><button class="btn btn-dawn" id="lvStart" ${players.length?"":"disabled"}>${CT("ابدأ","Start")} ▶</button></div></section>`)
+h(`<section class="live-stage lobby"><header class="lv-head"><h1>${CT("تحدٍّ مباشر","Live challenge")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          <div class="lv-lobby-top"><div class="lv-code"><span>${CT("ادخل على","Go to")} <b dir="ltr">${esc(liveUrl().replace(/^https?:\/\//,""))}</b></span><small>${CT("واكتب الرمز","and enter the code")}</small><strong dir="ltr">${G.code}</strong>\n            ${shareRow(jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))}</div>\n          <div class="lv-qr"><div id="lvQr"></div><small>${CT("امسح الرمز بكاميرا الجوال للدخول مباشرة","Scan with your phone camera to join")}</small></div>\n          <div class="lv-kids" aria-hidden="true">${lvPose("salama","raise")}${lvPose("salem","welcome")}</div></div>\n          <div class="lv-players">${players.map(p=>`<span>${LV_PLANE}<b dir="auto">${esc(p.nickname)}</b></span>`).join("")||`<p class="lv-hint">${CT("بانتظار الطلاب…","Waiting for students…")}</p>`}</div>\n          <div class="lv-ctl"><button class="btn btn-primary lv-main" id="lvStart" ${players.length?"":"disabled"}>${CT("ابدأ التحدّي","Start the challenge")}</button></div></section>`)
 const b=document.getElementById("lvStart")
-if(b)b.onclick=async()=>{sfx("liveStart")
+if(b)b.onclick=async()=>{b.disabled=true
+sfx("liveStart")
 if((sessionStorage.getItem("hiraa.live.mode."+id)||"self")==="self"){const{error}=await sb.rpc("live_self_start",{p_game:id,p_minutes:+(sessionStorage.getItem("hiraa.live.min."+id)||5)})
-if(error)toast(error.message)}else step("next")}
+if(error){toast(error.message)
+b.disabled=false}else await sync()}else if(!await step("next"))b.disabled=false}
 const st=document.querySelector(".live-stage")
 wireShare(st,jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))
 qrInto(document.getElementById("lvQr"),jl,190)}else if(G.mode==="self"&&st==="question"){const left=Math.max(0,Math.ceil((new Date(G.ends_at)-Date.now())/1e3))
-h(`<section class="live-stage race">${brand}<div class="lv-top"><span>${CT("سباق المعرفة","Knowledge race")}</span><span id="lvTm" dir="ltr" class="lv-tm big">${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</span><span id="lvPlayers"></span></div>\n          <ol class="race-list"></ol>\n          <div class="lv-ctl"><button class="btn btn-ghost" id="lvEnd">${CT("إنهاء السباق","End the race")}</button></div></section>`)
-standings()
-document.getElementById("lvEnd").onclick=()=>{if(confirm(CT("إنهاء السباق الآن؟","End the race now?")))step("end")}
+h(`<section class="live-stage race"><header class="lv-head"><h1>${CT("سباق المعرفة","Knowledge race")}</h1><span id="lvTm" dir="ltr" class="lv-tm" role="timer">${lvClock(left)}</span><span id="lvPlayers" class="lv-pill"></span></header>\n          <ol class="race-list"></ol>\n          <div class="lv-ctl" id="lvCtl"></div></section>`)
+const ctl=document.getElementById("lvCtl"),endBtn=()=>{ctl.innerHTML=`<button class="btn lv-second" id="lvEnd">${CT("إنهاء السباق","End the race")}</button>`
+document.getElementById("lvEnd").onclick=()=>{ctl.innerHTML=`<p role="alert">${CT("ينتهي السباق عند كل الطلاب، وتظهر النتائج.","The race ends for every student and the results appear.")}</p><button class="btn btn-primary" id="lvEndY">${CT("أنهِ السباق الآن","End it now")}</button><button class="btn lv-second" id="lvEndN">${CT("متابعة السباق","Keep racing")}</button>`
+document.getElementById("lvEndN").onclick=()=>{endBtn()
+document.getElementById("lvEnd").focus()}
+const y=document.getElementById("lvEndY")
+y.focus()
+y.onclick=async()=>{y.disabled=true
+y.textContent=CT("جارٍ الإنهاء…","Ending…")
+if(!await step("end")&&y.isConnected)endBtn()}}}
+endBtn()
+const timeUp=async()=>{if(ended||location.hash!==hostHash)return
+if(!await step("end",true))setTimeout(timeUp,3e3)}
 if(!state._liveTm)state._liveTm=setInterval(()=>{const t=document.getElementById("lvTm"),l2=Math.max(0,Math.ceil((new Date(G.ends_at)-Date.now())/1e3))
-if(t){t.textContent=`${Math.floor(l2/60)}:${String(l2%60).padStart(2,"0")}`
+if(t){t.textContent=lvClock(l2)
 t.classList.toggle("warn",l2<=10)}if(l2>0&&l2<=5)sfx("tick")
 if(l2<=0){clearInterval(state._liveTm)
 state._liveTm=null
-step("end")}},1e3)}else if(st==="question"||st==="reveal"){const q=Qd||{},opts=q.options||[]
+timeUp()}},1e3)
+standings()}else if(st==="question"||st==="reveal"){const q=Qd||{},opts=q.options||[]
 const tot=Math.max(1,counts.answered)
-h(`<section class="live-stage guided">${brand}<div class="lv-top"><span>${(q.idx||0)+1}/${q.total||""}</span><span id="lvTm" class="lv-tm"></span><span>${counts.answered}/${players.length} ${CT("أجابوا","answered")}</span></div>\n          <h2 class="lv-q">${esc(q.stem||"")}</h2>${q.stem_en&&q.stem_en!==q.stem?`<p class="lv-q-en" dir="ltr">${esc(q.stem_en)}</p>`:""}\n          <div class="lv-opts">${opts.map((o,i)=>`<div class="lv-opt ${st==="reveal"?o.id===q.correct?"right":"dim":""}" style="--c:${LIVE_COL[i%4]}"><span>${LIVE_SH[i%4]}</span>${esc(o.text)}${st==="reveal"?`<em>${counts.by_option[o.id]||0}</em><i style="width:${Math.round((counts.by_option[o.id]||0)/tot*100)}%"></i>`:""}</div>`).join("")}</div>\n          <div class="lv-ctl">${st==="question"?`<button class="btn btn-primary" id="lvRev">${CT("اعرض الإجابة","Show answer")}</button>`:`${board(5)}<button class="btn btn-dawn" id="lvNext">${(q.idx||0)+1>=(q.total||0)?CT("النتائج النهائية 🏆","Final results 🏆"):CT("السؤال التالي","Next question")} ▶</button>`}</div></section>`)
+h(`<section class="live-stage guided"><header class="lv-head"><h1>${CT("السؤال","Question")} ${(q.idx||0)+1} ${CT("من","of")} ${q.total||""}</h1>${st==="question"?'<span id="lvTm" class="lv-tm" role="timer"></span>':""}<span class="lv-pill" id="lvAns">${CT("أجاب","Answered")} <b>${counts.answered} ${CT("من","of")} ${players.length}</b></span></header>\n          <h2 class="lv-q">${esc(q.stem||"")}</h2>${q.stem_en&&q.stem_en!==q.stem?`<p class="lv-q-en" dir="ltr">${esc(q.stem_en)}</p>`:""}\n          <div class="lv-opts">${opts.map((o,i)=>`<div class="lv-opt ${st==="reveal"?o.id===q.correct?"right":"dim":""}" style="--c:${LV_COL[i%4]}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b>${st==="reveal"?`<em>${counts.by_option[o.id]||0}</em><i style="width:${Math.round((counts.by_option[o.id]||0)/tot*100)}%"></i>`:""}</div>`).join("")}</div>\n          ${st==="reveal"?board(0,5):""}\n          <div class="lv-ctl">${st==="question"?`<button class="btn btn-primary lv-main" id="lvRev">${CT("اعرض الإجابة","Show answer")}</button>`:`<button class="btn btn-primary lv-main" id="lvNext">${(q.idx||0)+1>=(q.total||0)?CT("النتائج النهائية","Final results"):CT("السؤال التالي","Next question")}</button>`}</div></section>`)
 const r=document.getElementById("lvRev")
-if(r)r.onclick=()=>step("reveal")
+if(r)r.onclick=async()=>{r.disabled=true
+if(!await step("reveal"))r.disabled=false}
 const n=document.getElementById("lvNext")
-if(n)n.onclick=()=>step("next")
+if(n)n.onclick=async()=>{n.disabled=true
+if(!await step("next"))n.disabled=false}
 if(st==="question"){const t=document.getElementById("lvTm")
 const tick=()=>{const left=Math.max(0,Math.ceil(secs-(Date.now()-new Date(q.started).getTime())/1e3))
 if(t){t.textContent=left
@@ -20730,28 +20747,39 @@ step("reveal")}}
 if(!state._liveTm)state._liveTm=setInterval(async()=>{tick()
 const{data}=await sb.rpc("live_counts",{p_game:id})
 if(t.isConnected&&G.state==="question"&&data&&data.answered!==counts.answered){counts=data
-const el=document.querySelector(".lv-top span:last-child")
-if(el)el.textContent=`${counts.answered}/${players.length} ${CT("أجابوا","answered")}`
+const el=document.querySelector("#lvAns b")
+if(el)el.textContent=`${counts.answered} ${CT("من","of")} ${players.length}`
 if(counts.answered>=players.length&&players.length){clearInterval(state._liveTm)
 state._liveTm=null
 step("reveal")}}},1e3)
 tick()}}else{if(ended)return
 ended=true
 if(players.length)sfx("liveClap")
-h(`<section class="live-stage done">${brand}<h1>${CT("النتائج النهائية","Final results")}</h1>\n          <div class="lv-podium">${!players.length?CT("لا توجد نتائج بعد","No results yet"):""}${players.slice(0,3).map((p,i)=>`<div class="p${i+1}"><span>${["🥇","🥈","🥉"][i]}</span><b>${esc(p.nickname)}</b><em>${p.score}</em></div>`).join("")}</div>${board(10)}\n          <div class="lv-ctl"><a class="btn btn-dawn" href="#/live">${CT("تحدٍّ جديد","New challenge")}</a></div></section>`)
+h(`<section class="live-stage done"><header class="lv-head"><h1>${CT("النتائج النهائية","Final results")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          ${players.length?`<div class="lv-pod-row">${lvPose("salama","cheer")}<div class="lv-podium">${players.slice(0,3).map((p,i)=>`<div class="p${i+1}"><b dir="auto">${esc(p.nickname)}</b><em dir="ltr">${p.score}</em><span>${i+1}</span></div>`).join("")}</div>${lvPose("salem","cheer")}</div>${board(3,12)}`:`<p class="lv-hint">${CT("انتهى التحدّي ولم يدخله أحد.","The challenge ended and no one joined.")}</p>`}\n          <div class="lv-ctl"><a class="btn btn-primary lv-main" href="#/live">${CT("تحدٍّ جديد","New challenge")}</a></div></section>`)
 liveStop()}}
-const step=async a=>{if(state._liveTm){clearInterval(state._liveTm)
-state._liveTm=null}await sb.from("live_games").update({seconds:secs}).eq("id",id).then(()=>{},()=>{})
-const{error}=await sb.rpc("live_step",{p_game:id,p_action:a})
-if(error)toast(error.message)}
+const sync=async()=>{const{data}=await sb.from("live_games").select("*").eq("id",id).maybeSingle().then(r=>r,()=>({}))
+if(data)await onGame(data)
+return!!data}
+const step=async(a,quiet)=>{if(G.mode!=="self")await sb.from("live_games").update({seconds:secs}).eq("id",id).then(()=>{},()=>{})
+const{error}=await sb.rpc("live_step",{p_game:id,p_action:a}).then(r=>r,e=>({error:e}))
+if(error){if(!quiet)toast(isNetErr(error)?netMsg():error.message)
+return false}await sync()
+return true}
+const phaseOf=x=>[x.mode,x.state,x.q_idx,x.ends_at].join("|")
+let phase=G.state==="lobby"?phaseOf(G):""
 const onGame=async ng=>{if(ended||location.hash!==hostHash)return
+const k=phaseOf(ng)
+if(k===phase)return
+phase=k
 G=ng
 if(state._liveTm){clearInterval(state._liveTm)
 state._liveTm=null}if(G.mode==="self"){if(G.state==="done")await loadP()
 else render()
 return}if(G.state==="question"||G.state==="reveal"){const{data}=await sb.rpc("live_question",{p_game:id})
 if(G!==ng||ended||location.hash!==hostHash)return
-Qd=data
+if(!data){phase=""
+setTimeout(sync,2500)
+return}Qd=data
 if(G.state==="question")counts={answered:0,by_option:{}}
 else{const{data:c}=await sb.rpc("live_counts",{p_game:id})
 if(G!==ng||ended||location.hash!==hostHash)return
@@ -21410,12 +21438,11 @@ let G=(await sb.from("live_games").select("*").eq("id",me.game).maybeSingle()).d
 const myScore=async()=>(await sb.from("live_players").select("score").eq("id",me.player).maybeSingle()).data
 const render=async()=>{if(!G){h(`<div class="wrap loading">${CT("انتهى التحدّي.","The challenge has ended.")}</div>`)
 return}if(G.mode==="self"&&G.state==="question")return selfPlay()
-if(G.state==="lobby"){const AV=["🦁","🐯","🦅","🐬","🦊","🐼","🐢","🦄","🐝","🚀","⭐","🌙"],av=AV[Math.abs([...me.player].reduce((s,ch)=>s+ch.charCodeAt(0),0))%AV.length]
-h(`<section class="live-play lobby"><div class="lv-av">${av}</div><h2>${CT("دخلت يا","You're in,")} ${esc(me.nickname)}!</h2>\n          <p>${CT("انظر إلى شاشة المعلم، سيبدأ التحدّي بعد قليل…","Look at the teacher's screen: the challenge starts soon…")}</p>\n          <div class="lv-wait"><i></i><i></i><i></i></div><p class="lv-count" id="lvCnt"></p>\n          <p class="muted small">${CT("💡 السرعة تزيد نقاطك، والإجابات المتتالية الصحيحة تشعل سلسلة 🔥","💡 Speed earns more points, and correct answers in a row light a streak 🔥")}</p></section>`)
+if(G.state==="lobby"){h(`<section class="live-play lobby"><div class="lv-fly" aria-hidden="true">${LV_PLANE}</div><h2>${CT("أهلًا","Welcome,")} <span dir="auto">${esc(me.nickname)}</span></h2>\n          <p>${CT("طائرتك جاهزة. انظر إلى شاشة معلمك، فالتحدّي يبدأ بعد قليل.","Your plane is ready. Watch your teacher's screen: the challenge starts soon.")}</p>\n          <p class="lv-pill" id="lvCnt"></p>\n          <p class="lv-hint">${CT("كلما توالت إجاباتك الصحيحة زادت نقاطك.","The more correct answers in a row, the more points you earn.")}</p></section>`)
 const upd=async()=>{const el=document.getElementById("lvCnt")
 if(!el)return
 const{count}=await sb.from("live_players").select("id",{count:"exact",head:true}).eq("game_id",me.game)
-el.textContent=CT(`👥 ${count||1} لاعب في التحدّي`,`👥 ${count||1} players in`)
+el.textContent=lvPlayers(count||1)
 setTimeout(upd,3e3)}
 upd()
 return}if(G.state==="question"){const round=G.q_idx
@@ -21423,9 +21450,9 @@ const{data:q}=await sb.rpc("live_question",{p_game:me.game}).then(r=>r,()=>({}))
 if(G.state!=="question"||G.q_idx!==round||location.hash!==playRoute)return
 if(!q){h(`<section class="live-play"><p>${CT("تعذّر تحميل السؤال","Could not load the question")}</p><button class="btn btn-dawn" id="lvRetry">${CT("أعد المحاولة","Retry")}</button></section>`)
 document.getElementById("lvRetry").onclick=render
-return}if(picked!==null&&res){h(`<section class="live-play"><h2>${CT("أُرسلت إجابتك","Answer sent")}</h2><p>${res.ok?"🎉":"🙂"}</p></section>`)
+return}if(picked!==null&&res){h(`<section class="live-play"><div class="lv-fly" aria-hidden="true">${LV_PLANE}</div><h2>${CT("وصلت إجابتك","Your answer arrived")}</h2><p>${CT("انتظر حتى يعرض معلمك الإجابة.","Wait for your teacher to show the answer.")}</p></section>`)
 return}if(sendErr==="late"){h(`<section class="live-play"><h2>${CT("انتهى الوقت قبل وصول إجابتك","Time ran out before your answer arrived")}</h2><p class="muted">${CT("انتظر السؤال التالي.","Wait for the next question.")}</p></section>`)
-return}h(`<section class="live-play q"><p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${(q.options||[]).map((o,i)=>`<button style="--c:${LIVE_COL[i%4]}" data-o="${esc(o.id)}"><span>${LIVE_SH[i%4]}</span>${esc(o.text)}</button>`).join("")}</div><p class="lv-send" id="lvSend" role="status" aria-live="polite">${sendErr==="net"?CT("تعذّر تأكيد استلام إجابتك. تحقّق من الإنترنت واضغط إجابتك مرة أخرى.","We couldn't confirm your answer arrived. Check the internet and tap your answer again."):""}</p></section>`)
+return}h(`<section class="live-play q"><p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${(q.options||[]).map((o,i)=>`<button style="--c:${LV_COL[i%4]}" data-o="${esc(o.id)}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b></button>`).join("")}</div><p class="lv-send" id="lvSend" role="status" aria-live="polite">${sendErr==="net"?CT("تعذّر تأكيد استلام إجابتك. تحقّق من الإنترنت واضغط إجابتك مرة أخرى.","We couldn't confirm your answer arrived. Check the internet and tap your answer again."):""}</p></section>`)
 let busy=false
 document.querySelectorAll(".lv-btns [data-o]").forEach(b=>b.onclick=async()=>{if(busy)return
 busy=true
@@ -21448,7 +21475,8 @@ sendErr=""}else{sendErr="net"
 picked=null
 res=null}render()})
 return}if(G.state==="reveal"){const s=await myScore()
-h(`<section class="live-play ${res&&res.ok?"good":"bad"}"><h1>${res&&res.ok===null?"✓ "+CT("وصلت إجابتك","Your answer arrived"):res?res.ok?"✅ "+CT("صحيح!","Correct!"):"❌ "+CT("ليست الإجابة","Not this time"):sendErr==="net"?"📶 "+CT("تعذّر تأكيد استلام إجابتك","We couldn't confirm your answer"):"⏱ "+CT("لم تُجب","No answer")}</h1>${res&&res.ok?`<p>+${res.points}</p>`:""}<p class="lv-total">${CT("نقاطك","Your points")}: <b>${s?s.score:0}</b></p></section>`)
+const ok=!!(res&&res.ok),got=res&&res.ok===null
+h(`<section class="live-play ${ok?"good":"bad"}"><img class="lv-face" src="/art/salem/${ok||got?"great":"think"}.webp" alt="" width="256" height="256"><h1>${got?CT("وصلت إجابتك","Your answer arrived"):res?ok?CT("إجابة صحيحة","Correct"):CT("ليست الإجابة الصحيحة","Not this time"):sendErr==="net"?CT("تعذّر تأكيد استلام إجابتك","We couldn't confirm your answer"):CT("انتهى الوقت قبل أن تجيب","Time ran out before you answered")}</h1>${ok?`<p class="lv-plus" dir="ltr">+${res.points}</p>`:`<p>${CT("انظر إلى الإجابة على شاشة معلمك.","See the answer on your teacher's screen.")}</p>`}<p class="lv-pill">${CT("نقاطك","Your points")} <b dir="ltr">${s?s.score:0}</b></p></section>`)
 return}const phase=G
 const{data:ps}=await sb.from("live_players").select("id, nickname, score").eq("game_id",me.game).order("score",{ascending:false}).order("id").then(r=>r,()=>({}))
 if(location.hash!==playRoute||finished||G!==phase)return
@@ -21456,18 +21484,16 @@ const rank=(ps||[]).findIndex(p=>p.id===me.player)+1
 if(!rank)return retry(CT("تعذّر تحميل ترتيبك","Could not load your rank"))
 finished=true
 const solo=ps.length===1,podium=!solo&&rank<=3
-const metal=podium?["#ffcc53","#cdd9ed","#efa674"][rank-1]:"#53dfcd"
 const title=solo?CT("أتممت التحدّي","Challenge complete"):rank===1?CT("المركز الأول","First place"):podium?CT("أنت من الثلاثة الأوائل","Top three"):CT("أحسنت المثابرة","Well played")
 sfx(podium?"liveClap":"livePass")
-if(podium&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof confetti==="function")setTimeout(()=>{if(document.querySelector(".lv-award"))confetti()},300)
-h(`<section class="live-play done"><div class="lv-award" role="status">\n        <div class="lv-seal" aria-hidden="true" style="--metal:${metal}">${podium?rank:"✓"}</div>\n        <h2>${title}</h2>\n        <dl><div><dt>${CT("نقاطك","Points")}</dt><dd>${Number(ps[rank-1].score)}</dd></div>\n        <div><dt>${CT("ترتيبك","Rank")}</dt><dd dir="ltr">${rank} / ${ps.length}</dd></div></dl></div>\n        ${state.session?`<a class="btn btn-primary" href="#/achievements">${CT("اعرض إنجازاتي","See my achievements")}</a>`:`<div class="lv-cta"><p>${CT("سجّل في حراء لتحفظ نقاطك وتلعب دروسك في البيت.","Sign up to Hiraa to keep your points and play your lessons at home.")}</p><a class="btn btn-dawn" href="#/login">${CT("أنشئ حسابي","Create my account")}</a></div>`}</section>`)
+h(`<section class="live-play done"><div class="lv-award" role="status">\n        <div class="lv-kids" aria-hidden="true">${lvPose("salama","cheer")}${lvPose("salem","cheer")}</div>\n        <h2>${title}</h2>\n        <dl><div><dt>${CT("نقاطك","Points")}</dt><dd>${Number(ps[rank-1].score)}</dd></div>\n        <div><dt>${CT("ترتيبك","Rank")}</dt><dd dir="ltr">${rank} / ${ps.length}</dd></div></dl></div>\n        ${state.session?`<a class="btn btn-primary" href="#/achievements">${CT("اعرض إنجازاتي","See my achievements")}</a>`:`<div class="lv-cta"><p>${CT("سجّل في حراء لتحفظ نقاطك وتلعب دروسك في البيت.","Sign up to Hiraa to keep your points and play your lessons at home.")}</p><a class="btn btn-dawn" href="#/login">${CT("أنشئ حسابي","Create my account")}</a></div>`}</section>`)
 liveStop()
 try{sessionStorage.removeItem("hiraa.live")}catch(e){}}
 let selfOn=false
 const selfPlay=async()=>{if(selfOn)return
 selfOn=true
-const awards=[[3,"#edac7d",CT("بداية قوية","Strong start")],[5,"#afcef4",CT("تألّق","Excellent run")],[10,"#ffcf45",CT("إتقان","Mastery")]]
-const path=n=>`<div class="sp-path"><b>${CT("سلسلة الإتقان","Streak")} · ${n}</b>${awards.map(([goal,color,label])=>`<span style="--award:${color}" ${n>=goal?"data-earned":""} aria-label="${label} ${goal} ${n>=goal?CT("مكتمل","earned"):""}">${n>=goal?"✓":goal}</span>`).join("")}</div>`
+const awards=[[3,CT("بداية قوية","Strong start")],[5,CT("تألّق","Excellent run")],[10,CT("إتقان","Mastery")]]
+const path=n=>`<div class="sp-path"><b>${CT("إجابات صحيحة متتالية","Correct in a row")} <em>${n}</em></b><div>${awards.map(([goal,label])=>`<span ${n>=goal?"data-earned":""} aria-label="${label} ${goal} ${n>=goal?CT("مكتمل","earned"):""}">${goal}</span>`).join("")}<i style="--p:${Math.min(1,n/10)}"></i></div></div>`
 const loop=async()=>{if(finished||location.hash!==playRoute||G.state!=="question")return
 const{data:q,error}=await sb.rpc("live_self_question",{p_player:me.player,p_token:me.token}).then(r=>r,()=>({error:true}))
 if(finished||location.hash!==playRoute||G.state!=="question")return
@@ -21477,13 +21503,19 @@ G=(await sb.from("live_games").select("*").eq("id",me.game).maybeSingle()).data|
 if(G)G.state="done"
 render()
 return}const left=()=>Math.max(0,Math.ceil((new Date(q.ends_at)-Date.now())/1e3))
-h(`<section class="live-play q self"><div class="sp-top"><span class="sp-score">⭐ <b>${q.score}</b></span>${q.x2?`<span class="sp-x2">⚡ x2</span>`:""}<span class="sp-time" id="spT">${Math.floor(left()/60)}:${String(left()%60).padStart(2,"0")}</span></div>\n          ${path(Number(q.streak)||0)}<p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${shuffle(q.options||[]).map((o,i)=>`<button style="--c:${LIVE_COL[i%4]}" data-o="${esc(o.id)}"><span>${LIVE_SH[i%4]}</span>${esc(o.text)}</button>`).join("")}</div><div class="sp-fx" id="spFx" role="status"></div></section>`)
+h(`<section class="live-play q self"><div class="lv-bar"><span class="lv-sc"><small>${CT("نقاطك","Points")}</small><b dir="ltr">${q.score}</b></span>${q.x2?`<span class="lv-x2">${CT("النقاط مضاعفة","Double points")}</span>`:""}<span class="lv-tm" id="spT" dir="ltr" role="timer">${lvClock(left())}</span></div>\n          ${path(Number(q.streak)||0)}<p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${shuffle(q.options||[]).map((o,i)=>`<button style="--c:${LV_COL[i%4]}" data-o="${esc(o.id)}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b></button>`).join("")}</div><div class="sp-fx" id="spFx" role="status"></div></section>`)
+const over=async t=>{if(!t.isConnected||G.state!=="question"||document.querySelector(".lv-btns button:disabled"))return
+const{data:z}=await sb.rpc("live_self_question",{p_player:me.player,p_token:me.token}).then(r=>r,()=>({}))
+if(!t.isConnected||G.state!=="question")return
+if(z&&z.over)loop()
+else setTimeout(()=>over(t),3e3)}
 const tm=setInterval(()=>{const t=document.getElementById("spT")
 if(!t){clearInterval(tm)
 return}const l2=left()
-t.textContent=`${Math.floor(l2/60)}:${String(l2%60).padStart(2,"0")}`
+t.textContent=lvClock(l2)
 t.classList.toggle("warn",l2<=10)
-if(l2<=0)clearInterval(tm)},500)
+if(l2<=0){clearInterval(tm)
+setTimeout(()=>over(t),1500)}},500)
 document.querySelectorAll(".lv-btns [data-o]").forEach(b=>b.onclick=async()=>{document.querySelectorAll(".lv-btns button").forEach(x=>{x.disabled=true})
 const{data:r,error:e2}=await sb.rpc("live_self_answer",{p_player:me.player,p_token:me.token,p_option:b.dataset.o}).then(v=>v,()=>({error:true}))
 clearInterval(tm)
@@ -21494,11 +21526,11 @@ const medal=awards.find(([goal])=>goal===count)
 document.querySelector(".live-play.self .sp-path").outerHTML=path(count)
 b.classList.add(r.ok?"right":"wrong")
 if(!r.ok){const c2=document.querySelector(`.lv-btns [data-o="${r.correct}"]`)
-if(c2)c2.classList.add("right")}const fx=document.getElementById("spFx"),BON={gem:["💎",CT("جوهرة! +200","Gem! +200")],x2:["⚡",CT("المرة القادمة مضاعفة!","Next one is DOUBLE!")],gift:["🎁",CT("هدية! +50","Gift! +50")]}
-fx.innerHTML=r.ok?`<div class="sp-pop ok"><b>+${r.points}</b>${medal?`<small class="sp-medal" style="--award:${medal[1]}">★ ${medal[2]} · ${count}</small>`:""}${r.bonus?`<div class="sp-bonus">${BON[r.bonus][0]} ${BON[r.bonus][1]}</div>`:""}</div>`:`<div class="sp-pop no"><b>✗</b><small>${CT("لا بأس، التالي!","No worries: next!")}</small></div>`
+if(c2)c2.classList.add("right")}const fx=document.getElementById("spFx"),BON={gem:CT("جوهرة: 200 نقطة زيادة","Gem: 200 extra points"),x2:CT("نقاط السؤال التالي مضاعفة","Next question is worth double"),gift:CT("هدية: 50 نقطة زيادة","Gift: 50 extra points")}
+fx.innerHTML=r.ok?`<div class="sp-pop ok"><img src="/art/salem/great.webp" alt="" width="256" height="256"><p><b dir="ltr">+${r.points}</b>${medal?`<span class="sp-medal">${medal[1]}</span>`:""}${r.bonus?`<span class="sp-bonus">${BON[r.bonus]}</span>`:""}${!medal&&!r.bonus?`<span>${CT("أحسنت","Well done")}</span>`:""}</p></div>`:`<div class="sp-pop no"><img src="/art/salem/think.webp" alt="" width="256" height="256"><p><b>${CT("ليست هذه","Not this one")}</b><span>${CT("الإجابة الصحيحة باللون الأخضر","The correct answer is in green")}</span></p></div>`
 sfx(r.ok?medal?"liveClap":"livePass":"wrong")
 if(r.ok&&(r.bonus==="gem"||count===10)&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof confetti==="function")confetti()
-setTimeout(loop,r.ok?r.bonus?1400:900:1500)})}
+setTimeout(loop,r.ok?r.bonus||medal?1500:900:1900)})}
 loop()}
 const onG=ng=>{if(G&&ng.state===G.state&&ng.q_idx===G.q_idx)return
 const changed=!G||ng.q_idx!==G.q_idx
