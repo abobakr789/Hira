@@ -4091,6 +4091,14 @@ p.err { color: #a0221b; }
 .rem-score { background: #eaf4fd; border-radius: 12px; padding: 14px 16px; margin: 6px 0 14px; }
 .rem-score p { margin: 4px 0 10px; }
 .rem-tick { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: 14px; min-height: 34px; cursor: pointer; }
+.rem-saved { font-weight: 700; }
+.sup-box { margin-top: 14px; }
+.rem-res { padding-bottom: 0; }
+.rem-rb:not(:empty) { background: #fff; border: 1px solid var(--line, #e3e7ee); border-radius: 16px; padding: 20px 24px; max-width: 820px; margin: 0 auto 18px; }
+.rem-rb h2 { font-size: 1.15rem; margin: 0 0 12px; } .rem-rb h2 small { color: var(--muted); font-weight: 400; } .rem-rb h3 { font-size: 1rem; margin: 16px 0 6px; }
+.rem-kp { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.rem-kp span { background: #eaf4fd; border-radius: 12px; padding: 10px 12px; } .rem-kp b { display: block; font-size: 1.3rem; }
+.rem-miss { margin: 0; padding-inline-start: 20px; line-height: 1.8; }
 .rem-tick input { width: 18px; height: 18px; }
 
 .pl-vt{border-collapse:collapse;width:100%;font-size:.82rem}
@@ -17251,9 +17259,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=56654e10e813";
+    var s=document.createElement("script");s.src="app-more.js?v=ab0e339fcb85";
     s.onload=function(){
-      if(window.__moreBuild==="56654e10e813")return ok();
+      if(window.__moreBuild==="ab0e339fcb85")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21910,7 +21918,7 @@ const BPR_SUBJ={1:["التربية الإسلامية","Islamic Education","isla
 const BPR_TIPS={1:[["اقرأ مع ابنك آية أو حديثًا من دروسه، واسأله عن معناه وكيف يعمل به.","Read a verse or hadith from their lessons together and ask what it means and how to act on it."],["ثبّت ورد التسميع اليومي ولو خمس دقائق.","Keep a short daily recitation routine, even five minutes."],["افتح معه درس حراء المقترح لكل ناتج يحتاج دعمًا.","Open the suggested Hiraa lesson for each outcome to work on."]],2:[["خصّص 15 دقيقة يوميًّا لقراءة قصة أو مقال بالعربية، ثم اسأله عن الفكرة الرئيسة.","Read an Arabic story or article for 15 minutes a day and ask about the main idea."],["شجّعه على الكتابة: فقرة قصيرة عن يومه.","Encourage a short paragraph about their day."],["تحدّثا بالفصحى في موقف يومي واحد.","Use standard Arabic in one everyday situation."]],6:[["حدّثه عن مناسبة وطنية قريبة: متى هي؟ وماذا تعني لنا؟","Talk about an upcoming national occasion: when is it, and what does it mean to us?"],["اصطحبه إلى مجلس العائلة، ودعه يقدّم القهوة ويرحّب بالضيوف بعبارات السنع.","Take them to the family majlis and let them serve coffee and greet guests with Sanaa phrases."],["ناقشا موقفًا يوميًّا: ماذا تفعل لو رأيت زميلًا يُستبعد؟","Discuss an everyday situation: what would you do if a classmate were left out?"]],3:[["ناقش معه خبرًا وطنيًّا أو حدثًا تاريخيًّا من دروسه.","Discuss a national news item or historical event from their lessons."],["استعملا الخريطة: أين تقع الأماكن التي يدرسها؟","Use a map: where are the places they study?"],["زوروا متحفًا أو موقعًا تراثيًّا وربطوه بالدرس.","Visit a museum or heritage site and link it to the lesson."]]}
 ;;;;
 ;
-;;;;
+;;;;;
 ;
 ;
 const CYCLES=[[1,4,"الحلقة الأولى (الصفوف 1–4)"],[5,8,"الحلقة الثانية (الصفوف 5–8)"],[9,12,"الحلقة الثالثة (الصفوف 9–12)"]]
