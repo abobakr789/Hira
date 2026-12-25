@@ -16580,9 +16580,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=33a098b7d701";
+    var s=document.createElement("script");s.src="app-more.js?v=15b2295a2098";
     s.onload=function(){
-      if(window.__moreBuild==="33a098b7d701")return ok();
+      if(window.__moreBuild==="15b2295a2098")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -17578,11 +17578,13 @@ const WS_COLS="lesson_id, student_id, status, round, score, submitted_at, review
 ;;
 ;
 ;
-const FB_SUBJ=[1,5],fbDom=(d,x)=>(+d===5?DOMS_SN:DOMS)[x],fbProf=d=>FB_SUBJ.includes(+d.subject)&&!!d.goal&&!!d.base,FB_FEW=4
+const FB_SUBJ=[1,3,5],fbDom=(d,x)=>(+d===5?DOMS_SN:+d===3?DOMS_ST:DOMS)[x],fbProf=d=>FB_SUBJ.includes(+d.subject)&&!!d.goal&&!!d.base&&!(+d.subject===3&&d.dom&&!d.dom.length),FB_FEW=4
 ;
 ;
 ;
 const SN_CAN={"يحرص على التمسك بسنع الشيخ زايد – رحمه الله.":"أوضّح كيف أتمسك بسنع الشيخ زايد رحمه الله","يحترم المعلمين والعاملين في المدرسة.":"أوضّح كيف أحترم المعلمين والعاملين في المدرسة","يحافظ على الممتلكات والمرافق العامة.":"أوضّح كيف أحافظ على الممتلكات والمرافق العامة","يذكر المعلم ويطبق آداب الطالب معه.":"أبيّن آداب الطالب مع معلمه","يذكر الالتزام بالزي الوطني ويتعرف عادات السنع المتعلقة به.":"أتعرّف عادات السنع المتعلقة بالزي الوطني","يوضّح السنع الإماراتي في السفر ويقدّم صورة إيجابية عن الوطن.":"أوضّح السنع الإماراتي في السفر","يحلل موضوعات الشعر النبطي في إبراز قيم السنع دون استظهار أبياته نصًّا.":"أحلّل موضوعات الشعر النبطي في إبراز قيم السنع"}
+;const SS_V=new Set("أتتبع أتخلص أتعامل أتعرف أتعلم أتوقع أتخذ أجمع أحترم أختار أدخر أذكر أربط أستخرج أستخلص أستشرف أستعرض أستكشف أستنتج أستدل أشرح أصف أصنع أعرض أعرف أفتخر أفخر أفرز أفهم أقترح أقرأ أكتسب أكتشف ألتزم أعتز أعد أبين أبرز أتقن أثمن أجيب أحافظ أحدد أحلل أرتب أردد أسجل أشارك أصمم أصنف أطبق أعامل أعدد أفسر أقارن أقدر أقدم أقسم أقوم أقيم أكون ألخص أميز أناقش أوازن أوزع أوضح أستخدم أبدي أحمي أؤدي أسمي أبني أقتدي أشتري أدعم".split(" "))
+;
 ;;;;;;;;;;;function obJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null")
 return v==null?d:v}catch(e){return d}}function obW(k,v){try{localStorage.setItem(k,JSON.stringify(v))
 return true}catch(e){return false}}function obUid(){if(state.session&&state.session.user)return state.session.user.id
@@ -20977,6 +20979,8 @@ const DOMS_SS={1:["التاريخ والتراث","History & heritage"],2:["ال
 const MSC_STRAND={3:7,2:8,4:8,5:8,1:9}
 const DOMS_RI={1:["المواطنة","Citizenship"],2:["الثقافة","Culture"],3:["القيم","Values"]}
 const DOMS_SN={1:["مفهوم السنع وقيمه","Sanaa and its values"],2:["القدوة والقيادة","Role models & leadership"],3:["الضيافة والمجالس","Hospitality & the majlis"],4:["الأسرة والعلاقات","Family & relationships"],5:["السلوك العام والتواصل","Public conduct & communication"],6:["التراث والهوية","Heritage & identity"]}
+const DOMS_ST={1:["التاريخ والتراث","History & heritage"],2:["الجغرافيا والبيئة","Geography & environment"],3:["الاتحاد والمواطنة","The Union & citizenship"],4:["الاقتصاد والطاقة","Economy & energy"],5:["التقنية والمستقبل","Technology & the future"]}
+;
 ;
 const DKEYS=[1,2,3,4,5,6,7,8,9]
 ;
