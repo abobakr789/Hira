@@ -17117,9 +17117,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=dd4d264dc96a";
+    var s=document.createElement("script");s.src="app-more.js?v=1e50ab0303c0";
     s.onload=function(){
-      if(window.__moreBuild==="dd4d264dc96a")return ok();
+      if(window.__moreBuild==="1e50ab0303c0")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19237,10 +19237,13 @@ if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=3",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261225c",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261225d",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
-if(isStaff()){const g=d.createElement("script")
+if(isStaff()&&lc&&/^IE-Y\d/.test(lc)){const nx=d.createElement("script")
+nx.src=new URL("hiraa/presenter/next.js?v=1",location.href.split("#")[0]).href
+nx.async=false
+d.head.appendChild(nx)}if(isStaff()){const g=d.createElement("script")
 g.src=new URL("hiraa/presenter/studio.js?v=20261224",location.href.split("#")[0]).href
 d.head.appendChild(g)}}
 if(lc&&/^AR-Y\d+-GC-/.test(lc)){const j=n=>fetch(new URL("art/gcse-deck/"+n+".json",location.href.split("#")[0]).href,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null)
