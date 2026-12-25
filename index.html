@@ -12334,6 +12334,33 @@ html.rd.st-home .grade-row>.rv-home.rv-home strong{font-size:1rem;font-weight:50
 html.v2.v2-admin .rd-guide .guide-steps li.ok small{color:var(--muted)!important}
 @media (max-width:900px){html.v2.v2-teacher .page-head>.wrap>p:has(>a.btn){display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0!important}html.v2.v2-teacher .page-head>.wrap>p:has(>a.btn)>.btn{flex:none}}
 
+
+.sup{max-width:860px;display:block}
+.sup-add{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}.sup-add label{font-weight:600}
+.sup-add select{flex:1 1 240px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.sup-h{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--hs-sky)}
+.sup-h .linklike{font:inherit;font-weight:600;color:var(--hs-deep);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.sup-c{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:16px;margin-bottom:12px;display:grid;gap:14px}
+.sup-c header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.sup-c h3{margin:0;font-size:1.15rem}.sup-c header small{color:var(--muted)}.sup-ok{margin-inline-start:auto;color:var(--hs-deep);font-size:.9rem}
+.sup-r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}.sup-r b{font-weight:600}
+.sup-r .seg{display:flex;flex-wrap:wrap;gap:6px;border:0;background:none;padding:0;border-radius:0;overflow:visible}
+.sup-r .seg button{font:inherit;min-height:42px;min-width:52px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.sup-r .seg button[aria-pressed="true"]{background:#1266BB!important;border-color:#1266BB;color:#fff!important}
+.sup-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sup-g label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.sup-g label:has(:checked){background:var(--hs-sky);border-color:transparent}
+.sup-g input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#1266BB}.sup-g b,.sup-g small{display:block}.sup-g b{font-weight:600;line-height:1.5}.sup-g small{color:var(--muted);line-height:1.45}
+.bl-rd{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:999px;background:var(--hs-sky);color:var(--hs-deep);font-size:.82rem;font-weight:600}
+@media (max-width:640px){.sup-r{grid-template-columns:minmax(0,1fr);gap:8px}.sup-g{grid-template-columns:minmax(0,1fr)}.sup-r .seg button{min-width:0;padding:6px 12px}}
+
+html[data-gap] #main{line-height:2.05;word-spacing:.12em}
+html[data-gap] #main :is(p,li,.q-stem,.opt,legend,.drl-o span,h2,h3,strong,small){line-height:1.95!important}
+.sa-t{margin-top:28px}.sa-t h2{font-size:1.3rem;margin:0 0 4px}.sa-t ul{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.sa-t li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px}.sa-t li+li{border-top:1px solid var(--line)}.sa-t li>span:first-child{flex:1 1 180px;min-width:0}.sa-t li b,.sa-t li small{display:block}.sa-t li small,.sa-n{color:var(--muted)}
+.sa-t summary{margin-top:12px;cursor:pointer;font-weight:600;color:var(--hs-deep)}
+.sa-c{margin:0 0 10px;font-weight:600}.sa-d{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sa-d button{font:inherit;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}.sa-d button.ok{background:var(--hs-sky);border-color:transparent;font-weight:700}.sa-d button[aria-current]{outline:2px solid #1266BB;outline-offset:2px}
+.sup-c>h2{margin:0;font-size:1.25rem;line-height:1.7}.sa-o{margin:0;padding-inline-start:22px;display:grid;gap:6px}.sup-c .sup-h{margin:0}.sa-p{display:grid;gap:6px}.sa-p audio{width:100%}.sa-n2{display:flex;justify-content:space-between;gap:10px}
+
 </style>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -16511,9 +16538,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=1e1e6abeeac2";
+    var s=document.createElement("script");s.src="app-more.js?v=14d5faf3c055";
     s.onload=function(){
-      if(window.__moreBuild==="1e1e6abeeac2")return ok();
+      if(window.__moreBuild==="14d5faf3c055")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -16666,6 +16693,8 @@ function pageIgcseBuild(...a){return __lazy(()=>pageIgcseBuild(...a))}
 function pageIgcseAttempt(...a){return __lazy(()=>pageIgcseAttempt(...a))}
 function pageIgcseMark(...a){return __lazy(()=>pageIgcseMark(...a))}
 function pageIgcsePaper(...a){return __lazy(()=>pageIgcsePaper(...a))}
+function pageSupports(...a){return __lazy(()=>pageSupports(...a))}
+function pageSupportAudio(...a){return __lazy(()=>pageSupportAudio(...a))}
 function pageDeptTimetable(...a){return __lazy(()=>pageDeptTimetable(...a))}
 function pageAdmin(...a){return __lazy(()=>pageAdmin(...a))}
 function pageGuide(...a){return __lazy(()=>pageGuide(...a))}
@@ -16804,7 +16833,7 @@ n.parentNode.replaceChild(frag,n)})}
 let PREFS={size:1,theme:"auto",cb:false}
 try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem("hira-prefs")||"{}"))}catch(e){}const dkQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null
 function applyPrefs(){const r=document.documentElement
-r.style.setProperty("--fs-scale",String(PREFS.size))
+r.style.setProperty("--fs-scale",String(Math.max(PREFS.size,window.__sup&&+window.__sup.size||0)))
 const th=PREFS.theme==="auto"?dkQ&&dkQ.matches?"dark":"":PREFS.theme
 if(th)r.setAttribute("data-theme",th)
 else r.removeAttribute("data-theme")
@@ -18811,7 +18840,8 @@ const g=new Set((cs||[]).map(r=>r.classes?r.classes.year_group:null).filter(x=>x
 if(p.year_group!=null)g.add(p.year_group)
 state.myGrades=[...g].sort((a,b)=>a-b)
 const t=(cs||[]).map(r=>r.classes&&r.classes.track).find(Boolean)
-if(t)state.myTrack=t}}applyViewAs()
+if(t)state.myTrack=t}}supLoad()
+applyViewAs()
 renderAuthSlot()
 syncTilawaPrefs()}let tpTimer=null
 function syncTilawaPrefs(){try{if(!TIL.prefs)return}catch(e){return}const uid=state.session&&state.profile&&!state.viewAs?state.session.user.id:null
@@ -20650,7 +20680,20 @@ const ttWkOk=(slotWeek,w)=>!slotWeek||slotWeek==="*"||w==="*"||slotWeek===w
 ;
 ;
 ;;;
-;;;;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
+;;;;;const SP_KEY=u=>"hira-sup-"+u
+function supApply(o){const r=document.documentElement
+window.__sup=o||null
+r.toggleAttribute("data-gap",!!(o&&o.gap))
+applyPrefs()}const supLoad=()=>state._supP=supLoad0().catch(()=>{})
+async function supLoad0(){const u=state.session&&state.profile&&state.profile.role==="student"?state.session.user.id:null
+if(!u)return supApply(null)
+try{supApply(JSON.parse(localStorage.getItem(SP_KEY(u))||"null"))}catch(e){supApply(null)}const{data,error}=await sb.rpc("my_support")
+if(error||!state.session||state.session.user.id!==u)return
+try{if(data)localStorage.setItem(SP_KEY(u),JSON.stringify(data))
+else localStorage.removeItem(SP_KEY(u))}catch(e){}supApply(data)};
+;
+;;
+;;;;;;;;;const TT_STAGES={p:{ar:"الابتدائي (1–6)",en:"Primary (1–6)",ok:y=>y>=1&&y<=6},s:{ar:"الثانوي (7–13)",en:"Secondary (7–13)",ok:y=>y>=7&&y<=13}}
 const TT_DERR={other_department:["هذه الحصة لمادة خارج قسمك","This lesson belongs to another department"],not_allowed:["ليست لديك صلاحية على هذا","You don't have permission for this"],class_not_teachers:["هذا الفصل غير مسند لهذا المعلم","This class is not assigned to this teacher"],class_not_yours:["هذا الفصل غير مسند لك","This class is not assigned to you"],no_slot:["لا توجد حصة في هذا اليوم والحصة (مع مراعاة أسبوع A/B)","No lesson at this day and period (A/B week considered)"],weekend:["اليوم ليس يوم دراسة","Not a school day"],past_date:["التاريخ مضى","This date has passed"],holiday:["هذا اليوم إجازة","This day is a holiday"],max_covers:["وصل المعلم إلى سقف الحصص البديلة هذا الأسبوع","This teacher reached the weekly cover limit"],week_overlap:["تتداخل حصة «كل الأسابيع» مع حصة أسبوع A أو B في الخانة نفسها","An “every week” lesson overlaps an A/B lesson in the same slot"],anchor_required:["حدّد إثنين أسبوع A","Set the Monday of week A"],lesson_not_for_class:["هذا الدرس ليس لصف هذا الفصل","This lesson is not for this class's grade"],bad_rows:["بيانات غير صالحة","Invalid data"],bad_time:["اكتب وقتًا صحيحًا: النهاية بعد البداية","Enter a valid time: end after start"],bad_window:["راجع الفترة: «إلى» بعد «من» ولم تمضِ","Check the window: “to” after “from” and not past"],outside_window:["اختر يومًا داخل الفترة المطلوبة","Choose a day inside the requested window"],too_early:["يُكتب التقرير يوم المشاهدة أو بعده","The report is written on or after the observation day"],locked:["ردّ المعلم على التقرير، فلا يُعدَّل بعد ذلك","The teacher has replied, so the report can no longer be edited"],not_free:["لديك حصة أو موعد في هذا الوقت","You have a lesson or event at that time"],too_many:["لديك 5 طلبات تنتظر الموافقة","You already have 5 requests awaiting approval"],not_found:["لم يُعثر عليه، أو اختيرت حصته من قبل","Not found, or its lesson was already chosen"]}
 const TT_EVK={meeting:["👥","اجتماع","Meeting","اجتماع القسم","Department meeting"],observation:["👁️","مشاهدة صفية","Observation","مشاهدة صفية","Lesson observation"],training:["🎓","تدريب","Training","تدريب مهني","Professional training"],other:["📌","موعد","Event","",""]}
 const ttEvK=k=>TT_EVK[k]||TT_EVK.other
@@ -25324,7 +25367,7 @@ if(recit&&/\d/.test(recit.textContent)&&!/لا /.test(recit.textContent))items.p
 attn.className="v2-attn"+(items.length?"":" v2-calm")
 attn.innerHTML=`<h2>${T2("يحتاج تدخّلك","Needs you")}</h2>${items.length?`<ul>${items.join("")}</ul>`:`<p class="muted" style="margin:0">${T2("لا شيء ينتظرك الآن.","Nothing is waiting for you right now.")}</p>`}`
 const pick=sel=>dash.querySelector(sel)
-const groups=[["plan",T2("التخطيط","Plan"),[pick('a[href^="#/planner?"]'),pick('a[href^="#/homework"]')]],["teach",T2("التدريس","Teach"),[pick('a[href^="#/praise"]'),pick('a[href^="#/stars"], a[href^="#/rewards"]'),pick('a[href^="#/recite-sheet"]'),pick('a[href^="#/recite-turn"]')]],["assess",T2("التقييم","Assess"),[pick('a[href^="#/recitations"]')]],["analyse",T2("التحليل","Analyse"),[pick('a[href^="#/gradebook"]'),pick('a[href^="#/drill-class"]'),pick('a[href^="#/evidence"]'),pick('a[href^="#/visit-day"]'),pick('a[href^="#/inspection?"]')]],["follow",T2("المتابعة","Follow up"),[pick('a[href^="#/home-steps-class"]'),wsq?wsq.querySelector("a"):null,pick('a[href^="#/access"]')]],["more",T2("أخرى","More"),[]]]
+const groups=[["plan",T2("التخطيط","Plan"),[pick('a[href^="#/planner?"]'),pick('a[href^="#/homework"]')]],["teach",T2("التدريس","Teach"),[pick('a[href^="#/supports"]'),pick('a[href^="#/praise"]'),pick('a[href^="#/stars"], a[href^="#/rewards"]'),pick('a[href^="#/recite-sheet"]'),pick('a[href^="#/recite-turn"]')]],["assess",T2("التقييم","Assess"),[pick('a[href^="#/recitations"]')]],["analyse",T2("التحليل","Analyse"),[pick('a[href^="#/gradebook"]'),pick('a[href^="#/drill-class"]'),pick('a[href^="#/evidence"]'),pick('a[href^="#/visit-day"]'),pick('a[href^="#/inspection?"]')]],["follow",T2("المتابعة","Follow up"),[pick('a[href^="#/home-steps-class"]'),wsq?wsq.querySelector("a"):null,pick('a[href^="#/access"]')]],["more",T2("أخرى","More"),[]]]
 const flow=document.createElement("div")
 flow.className="v2-flow"
 flow.setAttribute("aria-label",T2("أدوات الفصل حسب العمل اليومي","Class tools by daily flow"))
@@ -25676,6 +25719,8 @@ if(p0==="levels"||p0==="maktaba")return pageLevels(params)
 if(p0==="read-aloud")return pageReadAloud(params)
 if(p0==="my-books")return pageMyBooks()
 if(p0==="read-goal")return pageReadGoal(params)
+if(p0==="supports")return pageSupports(params)
+if(p0==="support-audio")return pageSupportAudio(params)
 if(p0==="my-voice")return pageMyVoice(params)
 if(p0==="read"&&parts[1])return pageRead(decodeURIComponent(parts[1]),params)
 if(p0==="fc-edit")return pageFcEdit(parts[1]?decodeURIComponent(parts[1]):"")
