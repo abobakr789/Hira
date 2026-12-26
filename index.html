@@ -12652,6 +12652,63 @@ a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; 
 @media(max-width:360px){.cg-pt em,.line .cg-pt em{font-size:.8rem}.many .cg-pt em{font-size:.7rem;padding:2px 1px}.cg-x span{font-size:.74rem}.many .cg-x span{font-size:.7rem;line-height:1.3}.cg-plot{padding-left:38px}.cg-y i,.cg-x{left:38px}.cg-y span{font-size:.68rem;padding-right:4px}.cg-fig{padding:10px 8px 8px}}
 
 
+.evd { color: var(--ink); font-family: var(--font-ui); max-width: 1040px; }
+.evd h2, .evd h3, .evd p, .evd ul, .evd ol, .evd dl { margin: 0; padding: 0; }
+.evd h2:focus { outline: 0; }
+.evd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; }
+.evd-top b { font-family: var(--font-brand); font-size: 1.25rem; }
+.evd-steps { list-style: none; display: flex; gap: 6px; }
+.evd-steps li { padding: 5px 14px; border-radius: 99px; background: var(--stone); color: var(--muted); font-size: .95rem; }
+.evd-steps .now { background: var(--hira); color: var(--on-hira, #fff); font-weight: 700; }
+.evd-steps .done { background: var(--hira-soft); color: var(--hira-deep); }
+.evd-note { margin: 0 0 12px !important; color: var(--muted); }
+.evd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.evd-src { background: var(--hira-soft); border-radius: 18px; padding: 18px; }
+.evd-src h3 { font-family: var(--font-brand); font-size: 1.2rem; }
+.evd-src > small { color: var(--muted); }
+.evd-lines { display: grid; gap: 8px; margin-top: 12px; }
+.evd-l { text-align: start; font: inherit; font-family: var(--font-text); font-size: 1.15rem; line-height: 2; color: var(--ink); background: transparent; border: 2px solid transparent; border-radius: 12px; padding: 6px 12px; }
+.evd[lang=en] .evd-l { font-family: var(--font-ui); font-size: 1.05rem; line-height: 1.65; }
+.evd-src.live .evd-l:not(:disabled) { background: var(--paper); border-color: var(--line); cursor: pointer; }
+.evd-src.live .evd-l:not(:disabled):hover { border-color: var(--hira); }
+.evd-l.sel, .evd-src.live .evd-l.sel { border-color: var(--hira); background: var(--paper); }
+.evd-l.ok { background: #DDF3EA; border-color: #0B7A5B; color: #0A3D2F; }
+.evd-l.no { background: #FBE9E7; border-color: #C5453A; color: #5F1C16; }
+.evd-ask { min-width: 0; }
+.evd-ask h2 { font-family: var(--font-brand); font-size: 1.35rem; line-height: 1.75; margin-bottom: 12px; }
+.evd-os { display: grid; gap: 10px; }
+.evd-o { display: flex; align-items: center; gap: 12px; text-align: start; min-height: 60px; font: inherit; font-size: 1.08rem; line-height: 1.7; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 8px 14px; cursor: pointer; touch-action: manipulation; }
+.evd-o:hover:not(:disabled) { border-color: var(--hira); }
+.evd-n { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--hira-soft); color: var(--hira-deep); }
+.evd-o.sel { border-color: var(--hira); background: var(--hira-soft); }
+.evd-o.ok { border-color: #0B7A5B; background: #DDF3EA; color: #0A3D2F; }
+.evd-o.no { border-color: #C5453A; background: #FBE9E7; color: #5F1C16; }
+.evd-o.off { opacity: .55; }
+.evd-o:disabled, .evd-l:disabled { cursor: default; }
+.evd-l:disabled:not(.ok):not(.no) { color: inherit; } .evd-l:disabled { opacity: 1; }
+.evd-msg { margin-top: 12px !important; padding: 10px 14px !important; border-radius: 12px; background: #FFF1D6; color: #5A3C00; line-height: 1.8; }
+.evd-mine { font-size: 1.08rem; line-height: 1.8; margin-bottom: 14px !important; }
+.evd-mine small, .evd-why small, .evd-chk small { display: block; color: var(--muted); font-size: .9rem; }
+.evd-why { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: var(--stone); line-height: 1.9; }
+.evd textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; line-height: 1.8; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.evd-go { display: block; margin-top: 16px; min-height: 48px; padding: 8px 26px; font: inherit; font-weight: 700; font-size: 1.05rem; border: 0; border-radius: 99px; background: var(--hira); color: var(--on-hira, #fff); cursor: pointer; }
+.evd :is(button, textarea, summary):focus-visible { outline: 3px solid var(--dawn); outline-offset: 2px; }
+.evd-w { margin-top: 12px; } .evd-w summary { cursor: pointer; font-weight: 600; color: var(--hira-deep); }
+.evd-w dl { display: grid; gap: 4px; margin-top: 6px; } .evd-w dl div { display: flex; gap: 8px; } .evd-w dt { font-weight: 700; } .evd-w dt::after { content: ":"; } .evd-w dd { margin: 0; }
+.evd-chk { list-style: none; display: grid; gap: 10px; }
+.evd-chk li { padding: 10px 14px; border-radius: 12px; line-height: 1.8; background: #DDF3EA; color: #0A3D2F; }
+.evd-chk li.no { background: #FFF1D6; color: #5A3C00; } .evd-chk small { color: inherit; font-weight: 700; } .evd-chk s { display: block; opacity: .75; }
+.evd-end h2 { font-family: var(--font-brand); font-size: 1.6rem; }
+.evd-res { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; max-width: 760px; }
+.evd-res section { background: var(--hira-soft); border-radius: 16px; padding: 16px; }
+.evd-res h3 { font-size: 1.05rem; margin-bottom: 8px; } .evd-res ul { list-style: none; display: grid; gap: 6px; }
+.evd-res li { display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 759px) { .evd-grid, .evd-res { grid-template-columns: minmax(0, 1fr); } .evd-src { padding: 14px; } .evd-src.live { order: 2; } .evd-steps li { padding: 4px 10px; font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { .evd * { scroll-behavior: auto !important; } }
+.evd-staff { margin-bottom: 18px; } .evd-staff summary { cursor: pointer; font-weight: 700; padding: 8px 0; } .evd-staff th, .evd-staff td { text-align: start; } .evd-wr { padding-inline-start: 20px; line-height: 1.9; }
+.evd-warn { padding: 10px 14px; border-radius: 12px; background: #FBE9E7; color: #5F1C16; } .evd-staff .evd-msg { margin: 10px 0 !important; }
+
+
 .ex h3,.ex h4{font-family:inherit}.ex-head{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px}.ex .sx-list{margin-top:18px}
 .ex-pas{margin:0 0 8px;font-size:clamp(1.12rem,2.2vw,1.35rem);line-height:2;color:#0B2F52;font-weight:600;border-bottom:1px solid #D3E7F7;padding-bottom:8px}
 .ex-paper{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 3px 14px #0B2F521A}.ex-paper h3{margin:0 0 6px}.ex-crit{margin:0;line-height:1.9;color:#1B4468}.ex-crit b{color:#0D4C8C;margin-inline-end:8px}
@@ -14289,6 +14346,141 @@ if(wh.getBoundingClientRect().bottom>innerHeight)wh.scrollIntoView({block:"neare
 root.querySelector("[data-i]").textContent=i+1;({C:choice,M:mark,E:fix})[R[i].x[0]](R[i])}
 const end=()=>finish("exam",pts,max,{title:name,missed,sub:`<span class="ex-rep" dir="${d.en?"ltr":"rtl"}">${Object.keys(S).map(k=>`<span><b>${T(...SK[k])}</b><i><u style="width:${100*S[k][0]/S[k][1]}%"></u></i><bdi dir="ltr">${S[k][0]} / ${S[k][1]}</bdi></span>`).join("")}</span>`})
 draw()}return{load,card,play}}()
+window.HiraEvidence=function(){"use strict"
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const CODES={"AR-Y5-N-T1-L12":"7d4a79","SS-Y5-NN-T2-L07":"f3ec50","SS-Y5-T1-L06":"c9da32"},C={}
+const has=code=>!!CODES[code]
+const load=code=>C[code]=C[code]||fetch(`art/evid/${code}.json?v=${CODES[code]}`).then(r=>{if(!r.ok)throw new Error(code)
+return r.json()}).catch(e=>{delete C[code]
+throw e})
+function run(box,D,opt){const en=!!D.en,T=(a,e)=>en?e:a,save=opt&&opt.save||(()=>{}),L=D.items.concat([{...D.alone,alone:1}]),n=L.length
+const R=L.map(()=>({ans:null,ev:null,lim:null}))
+let i=0
+box.classList.add("evd")
+box.dir=en?"ltr":"rtl"
+box.lang=en?"en":"ar"
+const btn=(t,k,c)=>`<button type="button" class="evd-o ${c||""}" data-k="${k}"><span class="evd-n" aria-hidden="true">${k+1}</span><span>${esc(t)}</span></button>`
+const words=it=>it.words?`<details class="evd-w"><summary>${T("كلمات","Word help")}</summary><dl>${it.words.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></details>`:""
+function draw(){if(i>=n)return end()
+const it=L[i],al=!!it.alone,steps=[T("أُجيبُ","Answer"),T("أُثْبِتُ","Prove it"),...it.lim?[T("ما لا نَعْرِفُهُ","What we don’t know")]:[]]
+const st={ans:null,ev:null,lim:null}
+let cur=0,lock=false
+box.innerHTML=`<div class="evd-top"><b>${al?T("الآنَ وَحْدَكَ","Now on your own"):T(`السُّؤالُ ${i+1} مِنْ ${n}`,`Question ${i+1} of ${n}`)}</b><ol class="evd-steps">${steps.map((s,k)=>`<li data-s="${k}">${esc(s)}</li>`).join("")}</ol></div>\n        ${al?`<p class="evd-note">${T("مَصْدَرٌ جَديدٌ، بِلا تَلْميحٍ. أَكْمِلِ الْخُطُواتِ، ثُمَّ تَحَقَّقْ.","A new source, with no hints. Finish the steps, then check.")}</p>`:""}\n        <div class="evd-grid"><section class="evd-src" aria-label="${T("الْمَصْدَرُ","Source")}"><h3>${esc(it.src)}</h3>${it.made?`<small>${T("مِثالٌ مُتَخَيَّلٌ لِلتَّدْريبِ","An imaginary example for practice")}</small>`:""}<div class="evd-lines">${it.s.map((s,k)=>`<button type="button" class="evd-l" data-l="${k}" disabled>${esc(s)}</button>`).join("")}</div>${words(it)}</section>\n        <section class="evd-ask"><div data-a></div><p class="evd-msg" role="status" hidden></p><div data-b></div></section></div>`
+const A=box.querySelector("[data-a]"),B=box.querySelector("[data-b]"),msg=box.querySelector(".evd-msg"),lines=[...box.querySelectorAll(".evd-l")]
+const say=t=>{msg.textContent=t||""
+msg.hidden=!t}
+const mark=()=>box.querySelectorAll(".evd-steps li").forEach((x,k)=>{x.className=k<cur?"done":k===cur?"now":""
+if(k===cur)x.setAttribute("aria-current","step")
+else x.removeAttribute("aria-current")})
+const first=(k,ok)=>{if(R[i][k]==null){R[i][k]=ok}}
+const focus=()=>{const h=A.querySelector("h2")
+if(h)h.focus({preventScroll:true})
+if(window.innerWidth<760)box.querySelector(".evd-ask").scrollIntoView({block:"start",behavior:"smooth"})}
+const okMsg=k=>{const b=A.querySelector(`[data-k="${k}"]`)
+b.classList.add("ok")
+A.querySelectorAll(".evd-o").forEach(x=>{x.disabled=true
+if(x!==b)x.classList.add("off")})}
+const go=(t,f)=>{B.innerHTML=`<button type="button" class="evd-go">${t}</button>`
+B.firstChild.onclick=f
+B.firstChild.focus({preventScroll:true})
+B.firstChild.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function s1(){cur=0
+mark()
+say()
+B.innerHTML=""
+A.innerHTML=`<h2 tabindex="-1">${esc(it.q)}</h2><div class="evd-os">${it.o.map((o,k)=>btn(o,k,st.ans===k?"sel":"")).join("")}</div>`
+A.querySelectorAll(".evd-o").forEach(b=>b.onclick=()=>{const k=+b.dataset.k
+if(al){st.ans=k
+A.querySelectorAll(".evd-o").forEach(x=>x.classList.toggle("sel",x===b))
+go(T("التّالي: أُثْبِتُ","Next: prove it"),s2)
+return}first("ans",k===it.ok)
+if(k!==it.ok){b.classList.add("no")
+b.disabled=true
+say(it.fb[k])
+return}say()
+okMsg(k)
+go(T("ما دَليلُكَ؟","What’s your evidence?"),s2)})}function s2(){cur=1
+mark()
+say()
+B.innerHTML=""
+box.querySelector(".evd-src").classList.add("live")
+A.innerHTML=`<p class="evd-mine"><small>${T("إِجابَتُكَ","Your answer")}</small>${esc(it.o[al?st.ans:it.ok])}</p><h2 tabindex="-1">${T("اِضْغَطِ الْجُمْلَةَ الَّتي تُثْبِتُها في الْمَصْدَرِ.","Tap the sentence in the source that proves it.")}</h2>`
+focus()
+lines.forEach((b,k)=>{b.disabled=false
+b.onclick=()=>{if(lock)return
+if(al){st.ev=k
+lines.forEach(x=>x.classList.toggle("sel",x===b))
+go(it.lim?T("التّالي","Next"):T("تَحَقَّقْ","Check"),it.lim?s3:check)
+return}first("ev",k===it.ev)
+if(k!==it.ev){b.classList.add("no")
+b.disabled=true
+say(it.hint[k])
+if(window.innerWidth<760)msg.scrollIntoView({block:"center",behavior:"smooth"})
+return}say()
+lines.forEach(x=>{x.disabled=true})
+b.classList.add("ok")
+it.lim?(B.innerHTML=why(it.why),go2(T("ماذا لا نَعْرِفُ؟","What don’t we know?"),s3)):write()}})}const why=t=>`<div class="evd-why"><small>${T("كَيْفَ يُثْبِتُها؟","How does it prove it?")}</small><p>${esc(t)}</p></div>`
+const go2=(t,f)=>{const b=document.createElement("button")
+b.type="button"
+b.className="evd-go"
+b.textContent=t
+b.onclick=f
+B.appendChild(b)
+b.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function write(){A.innerHTML=`<h2 tabindex="-1">${T("كَيْفَ تُثْبِتُ هٰذِهِ الْجُمْلَةُ إِجابَتَكَ؟","How does this sentence prove your answer?")}</h2><textarea rows="3" maxlength="400" aria-label="${T("اكْتُبْ جُمْلَةً واحِدَةً","Write one sentence")}" placeholder="${T("تُثْبِتُها لِأَنَّ …","It proves it because …")}"></textarea>`
+if(window.innerWidth<760)box.querySelector(".evd-ask").scrollIntoView({block:"start",behavior:"smooth"})
+B.innerHTML=""
+go2(T("قارِنْ بِإِجابَةٍ نَموذَجِيَّةٍ","Compare with a model answer"),()=>{const t=A.querySelector("textarea").value.trim()
+if(t.length<8){say(T("اُكْتُبْ جُمْلَةً قَصيرَةً أَوَّلًا.","Write a short sentence first."))
+return}say()
+R[i].why=t
+A.querySelector("textarea").readOnly=true
+B.innerHTML=why(it.why)
+nextBtn()})}const nextBtn=()=>{if(!R[i].sent){R[i].sent=1
+save({item:i,alone:al,ans:!!R[i].ans,ev:!!R[i].ev,lim:it.lim?!!R[i].lim:null,why:R[i].why||null})}go2(L[i+1]&&L[i+1].alone?T("مَصْدَرٌ جَديدٌ وَحْدَكَ","A new source on your own"):i+1<n?T("السُّؤالُ التّالي","Next question"):T("النَّتيجَةُ","Results"),()=>{i++
+draw()
+box.scrollIntoView({block:"start",behavior:"smooth"})})}
+function s3(){cur=2
+mark()
+say()
+B.innerHTML=""
+box.querySelector(".evd-src").classList.remove("live")
+lines.forEach(x=>{x.disabled=true})
+A.innerHTML=`<h2 tabindex="-1">${T("ماذا لا يُخْبِرُنا بِهِ هٰذا الْمَصْدَرُ؟","What does this source NOT tell us?")}</h2><div class="evd-os">${it.lim.o.map((o,k)=>btn(o,k)).join("")}</div>`
+focus()
+A.querySelectorAll(".evd-o").forEach(b=>b.onclick=()=>{const k=+b.dataset.k
+if(al){st.lim=k
+A.querySelectorAll(".evd-o").forEach(x=>x.classList.toggle("sel",x===b))
+go(T("تَحَقَّقْ","Check"),check)
+return}first("lim",k===it.lim.ok)
+if(k!==it.lim.ok){b.classList.add("no")
+b.disabled=true
+say(it.lim.fb)
+return}say()
+okMsg(k)
+B.innerHTML=`<div class="evd-why"><p>${esc(it.lim.why)}</p></div>`
+nextBtn()})}function check(){lock=true
+cur=9
+mark()
+const V=[["ans",st.ans===it.ok,it.o[st.ans],it.o[it.ok],T("الْإِجابَةُ","Answer")],["ev",st.ev===it.ev,it.s[st.ev],it.s[it.ev],T("الدَّليلُ","Evidence")]]
+if(it.lim)V.push(["lim",st.lim===it.lim.ok,it.lim.o[st.lim],it.lim.o[it.lim.ok],T("ما لا نَعْرِفُهُ","What we don’t know")])
+V.forEach(v=>first(v[0],v[1]))
+box.querySelector(".evd-src").classList.remove("live")
+lines.forEach((x,k)=>{x.disabled=true
+x.classList.remove("sel")
+if(k===it.ev)x.classList.add("ok")
+else if(k===st.ev)x.classList.add("no")})
+A.innerHTML=`<h2 tabindex="-1">${V.every(v=>v[1])?T("أَحْسَنْتَ! أَجَبْتَ وَأَثْبَتَّ وَحْدَكَ.","Well done! You answered and proved it on your own."):T("راجِعْ خُطْوَتَكَ هُنا.","Look again at this step.")}</h2><ul class="evd-chk">${V.map(v=>`<li class="${v[1]?"ok":"no"}"><small>${v[4]}: ${v[1]?T("صَحيحٌ","correct"):T("تَحْتاجُ مُراجَعَةً","needs another look")}</small>${v[1]?"":`<s>${esc(v[2])}</s>`}<span>${esc(v[3])}</span></li>`).join("")}</ul>`
+focus()
+B.innerHTML=why(it.why)+(it.lim?`<div class="evd-why"><small>${T("ما لا نَعْرِفُهُ","What we don’t know")}</small><p>${esc(it.lim.why)}</p></div>`:"")
+nextBtn()}s1()}function end(){const G=R.slice(0,-1),al=R[n-1],c=k=>G.filter(r=>r[k]).length,m=G.length
+const row=(t,v)=>`<li><span>${t}</span><b>${v}</b></li>`,of=a=>T(`${a} مِنْ ${m}`,`${a} of ${m}`),yn=v=>v?T("صَحيحٌ","correct"):T("راجِعْهُ","review")
+box.innerHTML=`<div class="evd-end"><h2 tabindex="-1">${T("أَنْهَيْتَ «ما دَليلُكَ؟»","You finished “What’s your evidence?”")}</h2>\n        <div class="evd-res"><section><h3>${T("مَعَ التَّلْميحِ، مِنْ أَوَّلِ مُحاوَلَةٍ","With hints, first try")}</h3><ul>${row(T("الْإِجابَةُ","Answer"),of(c("ans")))}${row(T("الدَّليلُ","Evidence"),of(c("ev")))}${D.kind==="ss"?row(T("ما لا نَعْرِفُهُ","What we don’t know"),of(c("lim"))):""}</ul></section>\n        <section><h3>${T("وَحْدَكَ، في الْمَصْدَرِ الْجَديدِ","On your own, new source")}</h3><ul>${row(T("الْإِجابَةُ","Answer"),yn(al.ans))}${row(T("الدَّليلُ","Evidence"),yn(al.ev))}${D.kind==="ss"?row(T("ما لا نَعْرِفُهُ","What we don’t know"),yn(al.lim)):""}</ul></section></div>\n        <button type="button" class="evd-go">${T("أَعِدِ التَّدْريبَ","Practise again")}</button></div>`
+box.querySelector("h2").focus({preventScroll:true})
+box.querySelector(".evd-go").onclick=()=>{R.forEach(r=>{r.ans=r.ev=r.lim=null
+r.why=""})
+i=0
+draw()}}draw()}return{run,has,load}}()
 window.HiraChart=function(){"use strict"
 const V="1",C={}
 const get=n=>C[n]=C[n]||fetch(`art/chart/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
@@ -19569,9 +19761,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=852ae2d0c232";
+    var s=document.createElement("script");s.src="app-more.js?v=7dcf9e18675e";
     s.onload=function(){
-      if(window.__moreBuild==="852ae2d0c232")return ok();
+      if(window.__moreBuild==="7dcf9e18675e")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23720,7 +23912,7 @@ const MR_MAPS={"y3-relief":{t:"تَضاريسُ دَوْلَةِ الإِمار�
 const MRQ=(q,a,c)=>({q,a,c:c||0})
 const MAPRD={"SS-Y3-T2-L05":{m:"y3-relief",tap:["title","key","compass","scale"],q:[MRQ("ما عُنْوانُ هٰذِهِ الخَريطَةِ؟",["تَضاريسُ دَوْلَةِ الإِماراتِ العَرَبِيَّةِ المُتَّحِدَةِ","مُدُنُ دَوْلَةِ الإِماراتِ العَرَبِيَّةِ المُتَّحِدَةِ","دُوَلُ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ شَرْقَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["سَلْطَنَةُ عُمانَ","المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","قَطَرُ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","سَلْطَنَةُ عُمانَ","قَطَرُ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ شَمالَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["الخَليجُ العَرَبِيُّ","البَحْرُ الأَحْمَرُ","المُحيطُ الهِنْدِيُّ"])]},"SS-Y3-T2-L06":{m:"y3-cities",tap:["title","key","compass"],q:[MRQ("في أَيِّ جِهَةٍ مِنْ دَوْلَةِ الإِماراتِ تَقَعُ مُدُنُ الفُجَيْرَةِ وَخورْفَكّانَ وَكَلْباءَ؟",["الشَّرْقُ","الغَرْبُ","الجَنوبُ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، أَيُّ مَدينَةٍ رَمْزُها رَمْزُ العاصِمَةِ؟",["أَبوظَبْيُ","العَيْنُ","دُبَيُّ"]),MRQ("عَلامَ يَدُلُّ الخَطُّ الأَحْمَرُ في مِفْتاحِ الخَريطَةِ؟",["الحُدودِ السِّياسِيَّةِ","الطُّرُقِ","الأَوْدِيَةِ"]),MRQ("أَيُّ دَوْلَةٍ تَظْهَرُ غَرْبَ دَوْلَةِ الإِماراتِ عَلى هٰذِهِ الخَريطَةِ؟",["قَطَرُ","سَلْطَنَةُ عُمانَ","الهِنْدُ"])]},"SS-Y3-T2-L07":{m:"y3-relief",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الصَّحْراءُ عَلى خَريطَةِ بِلادي؟",["الأَصْفَرِ","البُنِّيِّ","الأَزْرَقِ"]),MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الخَليجُ العَرَبِيُّ عَلى الخَريطَةِ؟",["الأَزْرَقِ","الأَصْفَرِ","البُنِّيِّ"])]},"SS-Y3-T2-L08":{m:"y3-relief",tap:["key","compass"],q:[MRQ("ماذا يَعْني اللَّوْنُ البُنِّيُّ عَلى خَريطَةِ دَوْلَةِ الإِماراتِ؟",["الجِبالَ","الصَّحْراءَ","البَحْرَ"]),MRQ("في أَيِّ جِهَةٍ مِنَ الدَّوْلَةِ يَتَرَكَّزُ اللَّوْنُ البُنِّيُّ عَلى الخَريطَةِ؟",["الشَّرْقِ","الغَرْبِ","الشَّمالِ"]),MRQ("أَيُّ مَدينَةٍ تَظْهَرُ قُرْبَ الجِبالِ عَلى الخَريطَةِ؟",["الفُجَيْرَةُ","أَبوظَبْيُ","الرُّوَيْسُ"])]},"SS-Y3-T2-L09":{m:"y3-relief",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ السُّهولُ السّاحِلِيَّةُ عَلى الخَريطَةِ؟",["الأَخْضَرِ","البُنِّيِّ","الأَصْفَرِ"]),MRQ("عَلى أَيِّ مُسَطَّحٍ مائِيٍّ يُطِلُّ السَّهْلُ السّاحِلِيُّ الغَرْبِيُّ؟",["الخَليجِ العَرَبِيِّ","البَحْرِ الأَحْمَرِ","المُحيطِ الأَطْلَسِيِّ"])]},"SS-Y6-T1-L07":{m:"y6-political",tap:["title","key","compass","scale"],q:[MRQ("ما الَّذي يُحيطُ بِالخَريطَةِ مِنَ الخارِجِ وَتَنْتَهي عِنْدَهُ تَفاصيلُها؟",["إِطارُ الخَريطَةِ","مِفْتاحُ الخَريطَةِ","مِقْياسُ الرَّسْمِ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، أَيُّ مَدينَةٍ هِيَ العاصِمَةُ؟",["أَبوظَبْيُ","العَيْنُ","دُبَيُّ"]),MRQ("كَمْ كيلومِتْرًا يُمَثِّلُ مِقْياسُ الرَّسْمِ كامِلًا عَلى هٰذِهِ الخَريطَةِ؟",["80 كم","40 كم","100 كم"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ شَرْقَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["بَحْرُ عُمانَ","البَحْرُ الأَحْمَرُ","البَحْرُ المُتَوَسِّطُ"])]},"SS-Y4-T2-L02":{m:"y4-density",tap:["title","key","compass","scale"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ مَناطِقُ الكَثافَةِ السُّكّانِيَّةِ العالِيَةِ في المِفْتاحِ؟",["الأُرْجُوانِيِّ الدّاكِنِ","الوَرْدِيِّ الفاتِحِ","الرَّمادِيِّ المُزْرَقِّ"]),MRQ("ما الكَثافَةُ السُّكّانِيَّةُ في واحَةِ ليوا عَلى الخَريطَةِ؟",["مُتَوَسِّطَةٌ","عالِيَةٌ","مُنْخَفِضَةٌ"]),MRQ("أَيُّ مَدينَةٍ تَقَعُ في مِنْطَقَةِ كَثافَةٍ عالِيَةٍ عَلى الخَريطَةِ؟",["دُبَيُّ","مَدينَةُ زايِدٍ","ليوا"]),MRQ("أَيْنَ يَتَرَكَّزُ أَكْثَرُ مِنْ (70 %) مِنْ سُكّانِ الدَّوْلَةِ؟",["السَّهْلِ السّاحِلِيِّ الغَرْبِيِّ","المَناطِقِ الصَّحْراوِيَّةِ","السَّهْلِ الحَصَوِيِّ"])]},"SS-Y5-T2-L01":{m:"y5-gcc",tap:["title"],q:[MRQ("بِأَيِّ لَوْنٍ ظَهَرَتْ دُوَلُ مَجْلِسِ التَّعاوُنِ عَلى هٰذِهِ الخَريطَةِ؟",["الوَرْدِيِّ","الأَصْفَرِ","الأَزْرَقِ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَفْصِلُ دُوَلَ المَجْلِسِ عَنْ إيرانَ؟",["الخَليجُ العَرَبِيُّ","البَحْرُ الأَحْمَرُ","بَحْرُ العَرَبِ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ المَمْلَكَةِ العَرَبِيَّةِ السُّعودِيَّةِ وَلَيْسَتْ مِنْ دُوَلِ المَجْلِسِ؟",["الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ قَطَرَ"]),MRQ("بَيْنَ أَيِّ دائِرَتَيْ عَرْضٍ تَمْتَدُّ دُوَلُ مَجْلِسِ التَّعاوُنِ؟",["16° و32° شَمالًا","35° و60° شَمالًا","0° و16° جَنوبًا"])]},"SS-Y5-T2-L03":{m:"y5-density",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ عَلى الخَريطَةِ؟",["الأَحْمَرِ الدّاكِنِ","البُرْتُقالِيِّ","الأَصْفَرِ"]),MRQ("ما الكَثافَةُ السُّكّانِيَّةُ في صَحْراءِ الرُّبْعِ الخالي عَلى الخَريطَةِ؟",["مُنْخَفِضَةٌ","مُرْتَفِعَةٌ","مُتَوَسِّطَةٌ"]),MRQ("أَيْنَ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ في دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["قُرْبَ السّاحِلِ عِنْدَ دُبَيَّ وَأَبوظَبْيَ","في وَسَطِ صَحْراءِ الرُّبْعِ الخالي","عَلى ساحِلِ البَحْرِ الأَحْمَرِ"]),MRQ("أَيُّ دَوْلَةٍ عَدَدُ سُكّانِها قَليلٌ مُقارَنَةً بِمِساحَتِها الكَبيرَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","مَمْلَكَةُ البَحْرَيْنِ","دَوْلَةُ قَطَرَ"])]},"SS-Y7-T1-L04":{m:"y7-density",tap:["title","key","scale"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ في مِفْتاحِ الخَريطَةِ؟",["البُنِّيِّ الدّاكِنِ","الأَصْفَرِ الفاتِحِ","الأَزْرَقِ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ غَرْبَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ عَلى الخَريطَةِ؟",["البَحْرُ الأَحْمَرُ","بَحْرُ العَرَبِ","بَحْرُ عُمانَ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ في جَنوبِ غَرْبِ شِبْهِ الجَزيرَةِ عَلى الخَريطَةِ؟",["اليَمَنُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ الكُوَيْتِ"]),MRQ("كَمْ تَبْلُغُ الكَثافَةُ العامَّةُ لِلسُّكّانِ في شِبْهِ الجَزيرَةِ العَرَبِيَّةِ تَقْريبًا؟",["25 نَسَمَةً في الكيلومِتْرِ المُرَبَّعِ","250 نَسَمَةً في الكيلومِتْرِ المُرَبَّعِ","5 نَسَماتٍ في الكيلومِتْرِ المُرَبَّعِ"])]},"SS-Y9-T1-L5":{m:"y9-arab",tap:["title","key"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ الوَطَنِ العَرَبِيِّ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ","المُحيطُ الهادِئُ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ شَمالَ الوَطَنِ العَرَبِيِّ عَلى الخَريطَةِ؟",["البَحْرُ المُتَوَسِّطُ","بَحْرُ العَرَبِ","البَحْرُ الأَحْمَرُ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ يَدُلُّ الخَطُّ الأَحْمَرُ؟",["الحُدودِ السِّياسِيَّةِ","الأَوْدِيَةِ","السَّبْخاتِ وَالشُّطوطِ"]),MRQ("أَيُّ هٰذِهِ الدُّوَلِ تَقَعُ في غَرْبِ الوَطَنِ العَرَبِيِّ؟",["موريتانْيا","العِراقُ","سَلْطَنَةُ عُمانَ"])]},"SS-Y6-T2-L01":{m:"y6-asia-climate",tap:["title","key"],q:[MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الإِقْليمُ الِاسْتِوائِيُّ في مِفْتاحِ الخَريطَةِ؟",["الأَخْضَرِ الدّاكِنِ","الأَحْمَرِ","الأَصْفَرِ"]),MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي شِبْهَ الجَزيرَةِ العَرَبِيَّةِ عَلى الخَريطَةِ؟",["الإِقْليمُ الصَّحْراوِيُّ","الإِقْليمُ الموسِمِيُّ","الإِقْليمُ القُطْبِيُّ"]),MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي الهِنْدَ عَلى الخَريطَةِ؟",["الإِقْليمُ الموسِمِيُّ","إِقْليمُ البَحْرِ المُتَوَسِّطِ","الإِقْليمُ القارِّيُّ البارِدُ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ جَنوبَ قارَّةِ آسْيا عَلى الخَريطَةِ؟",["المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ"])]},"SS-Y6-T2-L03":{m:"y6-china",tap:["title","compass","scale"],q:[MRQ("ما عاصِمَةُ جُمْهورِيَّةِ الصّينِ عَلى الخَريطَةِ؟",["بِكّينُ","مانيلا","طوكْيو"]),MRQ("أَيُّ دَوْلَةٍ تَحُدُّ الصّينَ مِنَ الشَّمالِ عَلى الخَريطَةِ؟",["روسْيا","الهِنْدُ","فيتْنامُ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ غَرْبِ الصّينِ عَلى الخَريطَةِ؟",["الهِنْدُ","اليابانُ","روسْيا"]),MRQ("ما المُحيطُ الَّذي يَقَعُ شَرْقَ الصّينِ؟",["المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ","المُحيطُ الأَطْلَسِيُّ"])]},"SS-Y7-T3-L24":{m:"y7-australia",tap:["title","compass","scale"],q:[MRQ("ما عاصِمَةُ أُسْتُرالْيا عَلى الخَريطَةِ؟",["كانْبِرّا","سيدْني","مَلْبورْن"]),MRQ("أَيُّ مُحيطٍ يَحُدُّ أُسْتُرالْيا مِنَ الغَرْبِ؟",["المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي","المُحيطُ الجَنوبِيُّ"]),MRQ("ما الجَزيرَةُ التّابِعَةُ لِأُسْتُرالْيا الَّتي تَقَعُ جَنوبَ القارَّةِ؟",["تَسْمانْيا","نيوزيلَنْدا","نيوغينْيا"]),MRQ("أَيُّ مَدينَةٍ تَقَعُ عَلى السّاحِلِ الغَرْبِيِّ لِأُسْتُرالْيا عَلى الخَريطَةِ؟",["بيرْث","بِرِسْبان","سيدْني"])]},"SS-Y9-T3-L3":{m:"y9-oil",tap:["key","compass","scale"],q:[MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ تَدُلُّ النِّقاطُ الحَمْراءُ؟",["موانِئِ التَّصْديرِ","حُقولِ الغازِ الطَّبيعِيِّ","العَواصِمِ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ تَدُلُّ الخُطوطُ الرَّفيعَةُ الواصِلَةُ بَيْنَ الحُقولِ؟",["خُطوطِ الأَنابيبِ","الحُدودِ السِّياسِيَّةِ","الأَنْهارِ"]),MRQ("أَيْنَ تَتَرَكَّزُ حُقولُ النَّفْطِ أَكْثَرَ عَلى الخَريطَةِ؟",["حَوْلَ الخَليجِ العَرَبِيِّ","في جَنوبِ السّودانِ","عَلى ساحِلِ المُحيطِ الأَطْلَسِيِّ"]),MRQ("ما نِسْبَةُ ما يَمْتَلِكُهُ الوَطَنُ العَرَبِيُّ مِنَ الِاحْتِياطِيِّ العالَمِيِّ لِلْغازِ الطَّبيعِيِّ؟",["27.0 %","50.5 %","15.5 %"])]},"SS-Y7-T1-L02":{m:"y7-relief",tap:["title","key","scale"],q:[MRQ("أَيْنَ تَقَعُ هَضْبَةُ نَجْدٍ عَلى الخَريطَةِ؟",["وَسَطَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ","في أَقْصى الجَنوبِ عَلى بَحْرِ العَرَبِ","شَرْقَ السُّعودِيَّةِ عَلى الخَليجِ العَرَبِيِّ"]),MRQ("بَيْنَ أَيِّ صَحْراوَيْنِ تَنْحَصِرُ هَضْبَةُ نَجْدٍ؟",["النُّفودِ في الشَّمالِ وَالرُّبْعِ الخالي في الجَنوبِ","الدَّهْناءِ وَالنُّفودِ","الرُّبْعِ الخالي وَحَضْرَمَوْتَ"]),MRQ("بِمُحاذاةِ ساحِلِ أَيِّ بَحْرٍ تَمْتَدُّ سُهولُ تِهامَةَ؟",["البَحْرِ الأَحْمَرِ","الخَليجِ العَرَبِيِّ","بَحْرِ العَرَبِ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ الأَقَلُّ ارْتِفاعًا (0–200 م) في المِفْتاحِ؟",["الأَخْضَرِ","البُنِّيِّ الدّاكِنِ","البُرْتُقالِيِّ"])]},"SS-Y7-T3-L23":{m:"y7-namerica",tap:["title","key","scale"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ أَمْريكا الشَّمالِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ شَرْقَ أَمْريكا الشَّمالِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ جَنوبَ الوِلاياتِ المُتَّحِدَةِ عَلى الخَريطَةِ؟",["خَليجُ المِكْسيكِ","خَليجُ هَدْسُنَ","بَحْرُ بوفورْت"]),MRQ("أَيْنَ تَقَعُ مُرْتَفَعاتُ الأَبْلاشِ؟",["في الشَّرْقِ قُرْبَ المُحيطِ الأَطْلَسِيِّ","في الغَرْبِ قُرْبَ المُحيطِ الهادي","في أَقْصى الشَّمالِ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ القَريبَةُ مِنْ مُسْتَوى سَطْحِ البَحْرِ في المِفْتاحِ؟",["الأَخْضَرِ","الأَبْيَضِ","الوَرْدِيِّ"])]},"SS-Y6-T3-L02":{m:"y6-japan",tap:["title","key"],q:[MRQ("ما اسْمُ التَّيّارِ البَحْرِيِّ البارِدِ عَلى الخَريطَةِ؟",["تَيّارُ أوياشيو","تَيّارُ كوروشيو","تَيّارُ الخَليجِ"]),MRQ("ما اسْمُ التَّيّارِ البَحْرِيِّ الدّافِئِ عَلى الخَريطَةِ؟",["تَيّارُ كوروشيو","تَيّارُ أوياشيو","تَيّارُ كَناري"]),MRQ("أَيُّ بَحْرٍ يَقَعُ غَرْبَ اليابانِ عَلى الخَريطَةِ؟",["بَحْرُ اليابانِ","بَحْرُ العَرَبِ","البَحْرُ الأَحْمَرُ"]),MRQ("ما المُحيطُ الَّذي يَقَعُ شَرْقَ اليابانِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ","المُحيطُ الأَطْلَسِيُّ"]),MRQ("ما أَكْبَرُ الجُزُرِ اليابانِيَّةِ مِساحَةً؟",["هونْشو","هوكايْدو","كيوشو"])]},"SS-Y6-T3-L03":{m:"y6-africa-climate",tap:["title","key","compass","scale"],q:[MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي شَمالَ أَفْريقْيا عَلى الخَريطَةِ؟",["الإِقْليمُ الصَّحْراوِيُّ","الإِقْليمُ الِاسْتِوائِيُّ","الإِقْليمُ الموسِمِيُّ"]),MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الإِقْليمُ الِاسْتِوائِيُّ وَشِبْهُ الِاسْتِوائِيِّ في المِفْتاحِ؟",["الأَخْضَرِ","البَنَفْسَجِيِّ","الأَزْرَقِ"]),MRQ("أَيُّ إِقْليمٍ يَقَعُ شَمالَ الإِقْليمِ الِاسْتِوائِيِّ وَجَنوبَهُ؟",["الإِقْليمُ المَدارِيُّ (السّودانِيُّ)","إِقْليمُ البَحْرِ المُتَوَسِّطِ","الإِقْليمُ الموسِمِيُّ"]),MRQ("أَيْنَ يَظْهَرُ إِقْليمُ البَحْرِ المُتَوَسِّطِ عَلى الخَريطَةِ؟",["في أَقْصى شَمالِ القارَّةِ وَأَقْصى جَنوبِها","في وَسَطِ القارَّةِ","عَلى ساحِلِ المُحيطِ الهِنْدِيِّ فَقَطْ"]),MRQ("ما المُحيطُ الَّذي يَقَعُ غَرْبَ أَفْريقْيا؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي"])]},"SS-Y8-T1-L2":{m:"y8-hdi",tap:["key"],q:[MRQ("ما لَوْنُ الدُّوَلِ الأَعْلى في مُؤَشِّرِ التَّنْمِيَةِ البَشَرِيَّةِ (أَكْبَرُ مِنْ 0.88) في المِفْتاحِ؟",["البُنِّيُّ الدّاكِنُ","البُرْتُقالِيُّ الفاتِحُ","الرَّمادِيُّ"]),MRQ("أَيُّ قارَّةٍ تَغْلِبُ عَلَيْها الأَلْوانُ الفاتِحَةُ (أَدْنى مُعَدَّلاتِ التَّنْمِيَةِ) عَلى الخَريطَةِ؟",["أَفْريقْيا","أوروبّا","أُسْتُرالْيا"]),MRQ("في أَيِّ فِئَةٍ مِنَ المِفْتاحِ تَقَعُ أُسْتُرالْيا عَلى الخَريطَةِ؟",["أَكْبَرُ مِنْ 0.88","أَقَلُّ مِنْ 0.49","مِنْ 0.56 إِلى 0.66"])]},"SS-Y8-T1-L4":{m:"y8-islands",tap:["compass"],q:[MRQ("في أَيِّ مُسَطَّحٍ مائِيٍّ تَقَعُ الجُزُرُ الإِماراتِيَّةُ الثَّلاثُ؟",["الخَليجُ العَرَبِيُّ","بَحْرُ عُمانَ","البَحْرُ الأَحْمَرُ"]),MRQ("كَمْ تَبْعُدُ جَزيرَةُ طُنْبٍ الكُبْرى عَنْ مَدينَةِ رَأْسِ الخَيْمَةِ؟",["75 كم","13 كم","60 كم"]),MRQ("كَمْ تَبْعُدُ جَزيرَةُ أَبو موسى عَنِ الشّارِقَةِ؟",["60 كم","75 كم","13 كم"]),MRQ("أَيُّ الجُزُرِ الثَّلاثِ أَصْغَرُ مِساحَةً؟",["طُنْبُ الصُّغْرى","طُنْبُ الكُبْرى","أَبو موسى"]),MRQ("مَتى احْتَلَّتْ إيرانُ الجُزُرَ الثَّلاثَ؟",["30 نوفَمْبِرَ 1971م","2 ديسَمْبِرَ 1971م","18 يولْيو 1971م"])]},"SS-Y8-T1-L7":{m:"y8-uae-surface",tap:["title","key","compass"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ الَّتي يَتَراوَحُ ارْتِفاعُها بَيْنَ 200 وَ1000 م؟",["البُرْتُقالِيِّ","الأَخْضَرِ الدّاكِنِ","الأَخْضَرِ الفاتِحِ"]),MRQ("ماذا يُمَثِّلُ الرَّمْزُ المُنَقَّطُ في مِفْتاحِ الخَريطَةِ؟",["صَحارِيَ رَمْلِيَّةً وَمِلْحِيَّةً","المُدُنَ الكُبْرى","الواحاتِ"]),MRQ("ما طولُ السّاحِلِ الغَرْبِيِّ لِلدَّوْلَةِ المُطِلِّ عَلى الخَليجِ العَرَبِيِّ؟",["640 كم","100 كم","1000 كم"]),MRQ("أَيْنَ يَقِلُّ ظُهورُ العُمْرانِ عَلى السّاحِلِ الغَرْبِيِّ؟",["بَعْدَ مَدينَةِ أَبوظَبْيَ غَرْبًا","بَيْنَ دُبَيَّ وَالشّارِقَةِ","حَوْلَ رَأْسِ الخَيْمَةِ"]),MRQ("ما المُدُنُ الَّتي تَتَصَدَّرُ نِطاقَ السَّهْلِ السّاحِلِيِّ الشَّرْقِيِّ المُطِلِّ عَلى بَحْرِ عُمانَ؟",["الفُجَيْرَةُ وَخورْفَكّانُ وَكَلْباءُ وَدَبا","العَيْنُ وَالذَّيْدُ وَحَتّا","دُبَيُّ وَالشّارِقَةُ وَعَجْمانُ"])]},"SS-Y8-T2-L2":{m:"y8-abbasid2",tap:["compass"],q:[MRQ("ما العُنْوانُ المُناسِبُ لِهٰذِهِ الخَريطَةِ؟",["الدُّوَلُ المُسْتَقِلَّةُ في العَصْرِ العَبّاسِيِّ الثّاني","حُدودُ الدَّوْلَةِ الأُمَوِيَّةِ","الفُتوحاتُ في عَهْدِ الخُلَفاءِ الرّاشِدينَ"]),MRQ("ما عاصِمَةُ العَبّاسِيّينَ عَلى الخَريطَةِ؟",["بَغْدادُ","القاهِرَةُ","قُرْطُبَةُ"]),MRQ("مَنْ حَكَمَ الأَنْدَلُسَ عَلى الخَريطَةِ؟",["الأُمَوِيّونَ","العَبّاسِيّونَ","الغَزْنَوِيّونَ"]),MRQ("أَيُّ الدُّوَلِ ظَهَرَتْ في مِصْرَ عَلى الخَريطَةِ؟",["الطّولونِيّونَ وَالإِخْشيدِيّونَ وَالعُبَيْدِيّونَ","السّامانِيّونَ وَالغَزْنَوِيّونَ","الأَدارِسَةُ وَالمُرابِطونَ"]),MRQ("ما الدَّوْلَةُ الَّتي تَظْهَرُ بِاللَّوْنِ الوَرْدِيِّ في الأَناضولِ؟",["الدَّوْلَةُ البيزَنْطِيَّةُ","السَّلاجِقَةُ","الحَمْدانِيّونَ"])]},"SS-Y8-T3-L2":{m:"y8-samerica",tap:["key","scale"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ شَرْقَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ شَمالَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["البَحْرُ الكاريبِيُّ","البَحْرُ المُتَوَسِّطُ","بَحْرُ العَرَبِ"]),MRQ("أَيْنَ تَمْتَدُّ سَلاسِلُ جِبالِ الأَنْديزِ؟",["في الغَرْبِ مِنَ الشَّمالِ حَتّى أَقْصى الجَنوبِ","في الشَّرْقِ قُرْبَ المُحيطِ الأَطْلَسِيِّ","في وَسَطِ القارَّةِ فَقَطْ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ أَعْلى المَناطِقِ ارْتِفاعًا في مِفْتاحِ الخَريطَةِ؟",["الأَبْيَضِ","الأَخْضَرِ","الأَصْفَرِ"])]},"SS-Y7-T1-L01":{m:"y7-states",tap:["title","compass"],q:[MRQ("أَيُّ دَوْلَةٍ تَشْغَلُ المِساحَةَ الأَكْبَرَ عَلى هٰذِهِ الخَريطَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ"]),MRQ("أَيُّ دَوْلَتَيْنِ تَحُدّانِ شِبْهَ الجَزيرَةِ العَرَبِيَّةِ مِنْ جِهَةِ الشَّمالِ؟",["العِراقُ وَالأُرْدُنُّ","مِصْرُ وَالسّودانُ","إيرانُ وَتُرْكِيا"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ في جَنوبِ غَرْبِ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ؟",["الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ الكُوَيْتِ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ غَرْبَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ؟",["البَحْرُ الأَحْمَرُ","الخَليجُ العَرَبِيُّ","بَحْرُ العَرَبِ"])]}}
 ;
-;;
+;;;;
 ;;const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
 const WRX_LV=["","بداية","نامٍ","متمكّن","متميّز"]
 ;
