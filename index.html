@@ -12039,6 +12039,16 @@ html.ls-nx #panel .sm-next { display: none !important; } .duel-fab[hidden] { dis
 main:has(#panel .bk-parts:not(.bk-last, .bk-all)) .ls-next { display: none; }
 html.ls-nx .duel-fab { border: 1px solid #B9DAF5; background: var(--paper); color: #0D4C8C; box-shadow: none; font-weight: 700; } html[data-theme="dark"].ls-nx .duel-fab { border-color: #2B567F; color: #CFE6FB; }
 
+.lh-info { display: flex; flex-wrap: wrap; gap: 2px 18px; min-width: 0; } .lh-info[hidden] { display: none; }
+.lh-more { position: relative; margin-inline-start: 8px; padding: 2px 10px; border: 1px solid #8CC4F2; border-radius: 8px; background: transparent; color: #0D4C8C; font: inherit; font-weight: 600; line-height: 1.6; cursor: pointer; vertical-align: baseline; }
+.lh-more::before { content: ""; position: absolute; inset: -9px -4px; }
+.lh-more::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+.lh-more[aria-expanded="true"]::after { transform: rotate(225deg); }
+.lh-more:hover, .lh-more[aria-expanded="true"] { background: #fff; } .lh-more:focus-visible { outline: 3px solid #1266BB; outline-offset: 2px; }
+.lesson-hero.kg-ls .lh-more { display: none; }
+@media (max-width: 640px) { .lh-info { gap: 0 12px; } .lh-info > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; } }
+html[data-theme="dark"] .lh-more { border-color: #2B567F; color: #CFE6FB; } html[data-theme="dark"] .lh-more:is(:hover, [aria-expanded="true"]) { background: #17395A; }
+
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
   --ok: #14724A; --okb: #E0F5EA; --no: #B3261E; --nob: #FDE9E7;
@@ -18695,9 +18705,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=f43f87db6cc5";
+    var s=document.createElement("script");s.src="app-more.js?v=11987221b4e7";
     s.onload=function(){
-      if(window.__moreBuild==="f43f87db6cc5")return ok();
+      if(window.__moreBuild==="11987221b4e7")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
