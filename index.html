@@ -13521,7 +13521,7 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
   <script>
 window.HIRA_PICS_URL="gamepics.js?v=b00ba72d01"
 window.HiraSix=function(){"use strict"
-const V="3",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
+const V="4",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
 const get=n=>C[n]=C[n]||fetch(`art/six/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
 return r.json()}).catch(()=>{delete C[n]
 return null})
