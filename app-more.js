@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="11d8225659fd"
+window.__moreBuild="fbf81e306d8b"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -326,12 +326,15 @@ paint("idle")}
 rec.start()
 paint("rec")}
 const stop=()=>{if(rec&&rec.state!=="inactive")rec.stop()}
-paint("idle")}var rdLevel=code=>{const m=/Y(\d+)-[A-Z]+-T(\d+)-L/.exec(String(code||""))
+paint("idle")}var lvGlb=code=>/^GLB-RD-L(\d+)-(\d+)$/.exec(String(code||""))
+var lvReads=async me=>{const{data}=await sb.from("leveled_reads").select("lesson_id:book_id, finished_at, quiz_at, score, max_score, pages_seen, total_pages, updated_at").eq("student_id",me)
+return data||[]}
+var rdLevel=code=>{const gl=lvGlb(code),m=gl?[0,Math.ceil(+gl[1]/3),(+gl[1]-1)%3+1]:/Y(\d+)-[A-Z]+-T(\d+)-L/.exec(String(code||""))
 if(!m)return null
 const n=(+m[1]-1)*3+ +m[2]
 const C=["#D97757","#E39A45","#C9A23A","#7FA94E","#4FA37B","#3E9BB5","#4C7FC2","#7467C2","#9A62B5","#B95C86","#8C6E52","#5A6B80"]
 return{n,c:C[(+m[1]-1)%12]}}
-var rdLevelChip=code=>{const v=/^AR-/.test(String(code||""))?rdLevel(code):null
+var rdLevelChip=code=>{const v=/^(AR|GLB)-/.test(String(code||""))?rdLevel(code):null
 return v?`<span class="rd-lv" style="--lv:${v.c}">المستوى ${v.n}</span>`:""}
 var rdLibOf=code=>String(code||"").replace(/-T\d+-L\d+$/,"")
 var lxChipsHtml=()=>`<div class="lx-chips" role="group" aria-label="${CT("تصفية الكتب","Filter books")}">${[["",CT("الكل","All")],["new",CT("لم أقرأه","Not read yet")],["fin",CT("قرأتُه","Read")]].map(([k,t])=>`<button type="button" class="chip${k===""?" on":""}" data-f="${k}">${t}</button>`).join("")}</div>`
@@ -344,7 +347,7 @@ var lxLn=n=>n?`<span class="bk-ln" role="img" aria-label="${n} من 3">${(LAMPS[
 var lxTc=t=>{const n=String(t||"").replace(/[\u064B-\u0652\u0670]/g,"").length
 if(!/[\u0621-\u064A]/.test(t||""))return" la"+(n>26?" xs":n>13?" sm":"")
 return n>34?" xs":n>20?" sm":""}
-var lxCard=(b,o)=>{const m=/T(\d+)-L(\d+)/.exec(b.code||"")||[0,0,0],[c1,c2]=LX_COL[(+m[1]*2+ +m[2])%LX_COL.length],t=esc(b.R.title)
+var lxCard=(b,o)=>{const m=lvGlb(b.code)||/T(\d+)-L(\d+)/.exec(b.code||"")||[0,0,0],[c1,c2]=LX_COL[(+m[1]*2+ +m[2])%LX_COL.length],t=esc(b.R.title)
 return`<a dir="${/[\u0621-\u064A]/.test(b.R.title||"")?"rtl":"ltr"}" class="bk-card${o.fin?" fin":""}${o.nx?" next":""}" data-id="${esc(b.id||"")}" data-st="${o.fin?"fin":"new"}" data-s="${esc(lxNorm(b.R.title+" "+(o.sub||"")))}" title="${esc(o.sub||b.R.title)}" href="${o.href}"><span class="bk-bk" style="--c1:${c1};--c2:${c2}"><span class="bk-pgs" aria-hidden="true"></span><span class="bk-fr${o.src?"":" nopic"}"><span class="bk-au"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2.5" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16.5" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg>${CT("مسموع","Audio")}</span><span class="bk-ti${lxTc(b.R.title)}" aria-hidden="true">${t}</span>${o.src?`<img src="${esc(o.src)}" alt="" loading="lazy">`:""}${o.fin?`<em class="bk-rb">${CT("قرأتُه","Read")}${lxLn(o.n)}</em>`:o.ip?`<em class="bk-rb nx">${CT("تابِع","Reading")}</em>`:o.nx?`<em class="bk-rb nx">${CT("التالي","Next")}</em>`:""}</span><span class="bk-rib" aria-hidden="true"></span></span><b>${t}</b>${o.sub&&o.sub!==b.R.title?`<small class="bk-sub">${esc(o.sub)}</small>`:""}</a>`}
 var lxContHtml=(ip,next,RR,card,href)=>{const one=(b,go)=>{const r=RR[b.id]||{},n=r.total_pages||0,k=Math.min(r.pages_seen||0,n||999),pc=n?Math.max(4,Math.round(k*100/n)):0
 return`<article class="lx-cc">${card(b)}<div class="lx-ct"><small>${go?CT("الكتاب الذي تقرؤه","You are reading"):CT("كتابك التالي","Your next book")}</small><h3>${esc(b.R.title)}</h3>${go&&n?`<div class="lx-pb" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k}"><i style="width:${pc}%"></i></div><p>${CT(`الصفحة ${k} من ${n}`,`Page ${k} of ${n}`)}</p>`:`<p>${esc(b.lt||(b.lv?CT("المستوى ","Level ")+b.lv:""))}</p>`}<a class="btn ${go?"btn-primary":"btn-ghost"}"${go?` data-go="${esc(b.code)}"`:""} href="${href(b)}">${go?CT("أكمل القراءة","Continue reading"):CT("ابدأ القراءة","Start reading")}</a></div></article>`}
@@ -386,7 +389,8 @@ root.addEventListener("click",async e=>{const c=e.target.closest(".bk-card")
 if(!c||!on())return
 e.preventDefault()
 e.stopImmediatePropagation()
-const id=c.dataset.id
+if(/GLB-RD-/.test(c.getAttribute("href"))){toast(CT("الاختيار للشعبة متاح لكتب الدروس الآن.","Class picks work with lesson books for now."))
+return}const id=c.dataset.id
 if(!id||c.dataset.busy)return
 c.dataset.busy="1"
 const k=cur,had=S.has(id)
@@ -588,7 +592,7 @@ bp.connect(g)
 g.connect(ac.destination)
 src.start(t)
 src.stop(t+len)}catch(e){}}
-var rdCol=code=>{const m=/T(\d+)-L(\d+)/.exec(code||"")||[0,0,0]
+var rdCol=code=>{const m=lvGlb(code)||/T(\d+)-L(\d+)/.exec(code||"")||[0,0,0]
 return LX_COL[(+m[1]*2+ +m[2])%LX_COL.length]}
 var rdLtr=R=>{const t=[R.title,...(R.pages||[]).map(p=>p&&p.t||"")].join(" ")
 return(t.match(/[A-Za-z]/g)||[]).length>(t.match(/[\u0621-\u064A]/g)||[]).length}
@@ -1008,7 +1012,7 @@ if(opt.voice&&!pgSrc){const s0=box.querySelector("#rdSnd")
 s0.hidden=false
 s0.innerHTML=`<small class="muted">${T2("لَمْ تُسَجَّلْ هذِهِ الصَّفْحَةُ بَعْدُ","This page isn't recorded yet")}</small>`
 if(autoNext)setTimeout(autoNext,3e3)}else if(mode!=="self")rdSnd(box.querySelector("#rdSnd"),rdSndSrc(R,i<pages.length?"p"+(i+1):"words"),en,wk>0&&!(wTm&&wTm.length)?false:mode==="listen"?"force":true,wk>=0?wTime:onTime,autoNext,{wait:flipMs&&flipMs+200,au:hand,from:()=>wk>0&&wTm&&wTm[wk*WP]||0})
-else rdRec(box.querySelector("#rdRec"),en,opt.lesson&&state.session&&isStudent()&&!R._off?{lesson:opt.lesson,page:i+1}:null)
+else rdRec(box.querySelector("#rdRec"),en,opt.lesson&&state.session&&isStudent()&&!R._off&&!R._lb?{lesson:opt.lesson,page:i+1}:null)
 box.querySelectorAll(".rd-txt mark.bk-key").forEach(m=>{const w=rdWordOf(words,m.textContent)
 if(!w)return
 m.classList.add("rd-tap")
@@ -1384,7 +1388,7 @@ try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",R.w
 return}const total=(R.pages||[]).length+((R.words||[]).length?1:0)
 const cvImg=((R.pages||[]).find(p=>p&&p.img)||{}).img
 const lib=rdLibOf(l.code),hasAud=!!(R.audio&&R.audio.p1)
-const lvC=/^AR-/.test(l.code)?(rdLevel(l.code)||{}).c||"#17649F":/^SS-.*-NN-/.test(l.code)?"#1E689E":/^SS-/.test(l.code)?"#266B9E":/^Y\d+-/.test(l.code)?"#0F5CA8":"#17649F"
+const lvC=/^(AR|GLB)-/.test(l.code)?(rdLevel(l.code)||{}).c||"#17649F":/^SS-.*-NN-/.test(l.code)?"#1E689E":/^SS-/.test(l.code)?"#266B9E":/^Y\d+-/.test(l.code)?"#0F5CA8":"#17649F"
 const rdPagesW=n=>LANG==="en"?`${n} page${n===1?"":"s"}`:n===1?"صَفْحَةٌ واحِدَةٌ":n===2?"صَفْحَتانِ":n%100>=3&&n%100<=10?`${n} صَفَحاتٍ`:n%100===0||n%100===1||n%100===2?`${n} صَفْحَةٍ`:`${n} صَفْحَةً`
 await lbMap()
 const cvSrc=cvImg?rdImgUrl(cvImg):lxCoverSrc(l.code,R),[cC1,cC2]=rdCol(l.code)
@@ -1399,14 +1403,14 @@ a.onended=a.onpause=()=>b.classList.remove("on")
 a.play().catch(()=>b.classList.remove("on"))}}
 if(isStudent()||R._off){const me=obUid()
 const home=async()=>{box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading…")}</div>`
-const sv=obGet().items[l.code],rq=R._off?{}:await sb.from("reader_reads").select("*").eq("lesson_id",l.id).eq("student_id",me).maybeSingle()
+const sv=obGet().items[l.code],rq=R._off?{}:await sb.from(R._lb?"leveled_reads":"reader_reads").select("*").eq(R._lb?"book_id":"lesson_id",l.id).eq("student_id",me).maybeSingle()
 if(!R._off&&!rq.error)obRemember(l.code,rq.data)
 const rr=obMerge(R._off||rq.error?sv&&sv.rr:rq.data,l.id)
 const done=rr&&rr.finished_at,sc=rr&&rr.quiz_at
 box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-steps">\n          <div class="${done?"ok":""}"><span>1</span>${T2("أَقْرَأُ الْكِتابَ","I read the book")} ${done?"✅":rr?`(<bdi dir="ltr">${rr.pages_seen}/${total}</bdi>)`:""}</div>\n          <div class="${sc?"ok":""}"><span>2</span>${(R.questions||[]).length===3?T2("أُجيبُ عَنْ ثَلاثَةِ أَسْئِلَةٍ","I answer three questions"):T2("أُجيبُ عَنْ خَمْسَةِ أَسْئِلَةٍ","I answer five questions")} ${sc?`✅ <b><bdi dir="ltr">${rr.score}/${rr.max_score}</bdi></b>`:""}</div></div>\n          <div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdListen">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdRead">📖 ${done?T2("أَقْرَأُ مَرَّةً أُخْرى","Read again"):rr?T2("أُكْمِلُ الْقِراءَةَ","Continue reading"):T2("أَقْرَأُ بِنَفْسي","I read myself")}</button>\n          ${done?`<button class="btn btn-dawn" id="rdQz">❓ ${sc?T2("أُجيبُ مَرَّةً أُخْرى","Answer again"):T2("أُجيبُ عَنِ الْأَسْئِلَةِ","Answer the questions")}</button>`:`<span class="muted">🔒 ${T2("تُفْتَحُ الْأَسْئِلَةُ بَعْدَ أَنْ أُنْهِيَ الْكِتابَ","Questions open after I finish the book")}</span>`}${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div><div class="ob-sv"></div>`)}</div>`
 coverSnd()
-if(!R._off)obBtn(box.querySelector(".ob-sv"),l,u,R,en,rr)
-if(!R._off)sb.from("reader_recordings").select("page").eq("lesson_id",l.id).eq("student_id",me).then(({data:vp})=>{const nv=box.querySelector(".rd-cover .rd-nav")
+if(!R._off&&!R._lb)obBtn(box.querySelector(".ob-sv"),l,u,R,en,rr)
+if(!R._off&&!R._lb)sb.from("reader_recordings").select("page").eq("lesson_id",l.id).eq("student_id",me).then(({data:vp})=>{const nv=box.querySelector(".rd-cover .rd-nav")
 if(!nv||!(vp||[]).length)return
 const a=document.createElement("a")
 a.className="btn btn-ghost"
@@ -1422,12 +1426,12 @@ const go1=window.__rdGo===l.code
 window.__rdGo=null
 if(go1&&!done&&rr)box.querySelector("#rdRead").click()}
 const save=(seen,all,s)=>R._off?obPut({k:"p",l:l.id,seen,total:all,s}):sb.rpc("reader_progress",{p_lesson:l.id,p_seen:seen,p_total:all,p_seconds:s}).then(r=>{if(r.error&&isNetErr(r.error))obPut({k:"p",l:l.id,seen,total:all,s})})
-const read=(seen,mode,fresh)=>{if(kcOn())kgMarkSoon(l.id,"kgbook")
+const read=(seen,mode,fresh)=>{if(kcOn()&&!R._lb)kgMarkSoon(l.id,"kgbook")
 rdBook(box,R,en,{kid:kcOn(),code:l.code,seen,cont:mode==="self"&&seen>0,save,back:home,done:quiz,mode,newSticker:!!fresh,lib,libHref:ro&&ro.href,lesson:l.id,pre:u&&u.track==="non_native"&&!seen,nn:u&&u.track==="non_native"})}
 const quiz=()=>rdQuiz(box,R,en,{code:l.code,submit:true,lesson:l.id,back:home,reread:()=>read(0)})
 home()
 return}const preview=mode=>rdBook(box,R,en,{code:l.code,back:staff,mode:typeof mode==="string"?mode:"",lib,libHref:ro&&ro.href,pre:u&&u.track==="non_native",nn:u&&u.track==="non_native",done:()=>rdQuiz(box,R,en,{code:l.code,submit:false,back:staff,reread:preview})})
-const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button>${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div>${isSuper()||isEditor()?`<button class="rd-edit-l" id="rdEd" type="button">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
+const staff=async()=>{box.innerHTML=`<div class="rd-wrap">${cover(`<div class="rd-nav">${hasAud?`<button class="rd-cta" id="rdPvL">🎧 ${T2("اِقْرَأْ لي","Read to me")}</button>`:""}<button class="${hasAud?"rd-cta2":"rd-cta"}" id="rdPv">📖 ${T2("معاينة الكتاب والأسئلة","Preview the book and questions")}</button>${hasAud?"":`<span class="muted rd-soon">🎧 ${T2("التَّسْجيلُ الصَّوْتِيُّ قَريبًا","Audio recording coming soon")}</span>`}</div>${(isSuper()||isEditor())&&!R._lb?`<button class="rd-edit-l" id="rdEd" type="button">✏️ تعديل الكتاب والصور والتسجيلات</button>`:""}`)}<div id="rdRep" class="rd-rep"><div class="loading">${T2("جارٍ التحميل…","Loading…")}</div></div></div>`
 coverSnd()
 box.querySelector("#rdPv").onclick=()=>preview("")
 const pl=box.querySelector("#rdPvL")
@@ -1435,7 +1439,7 @@ if(pl)pl.onclick=()=>preview("listen")
 const ed=box.querySelector("#rdEd")
 if(ed)ed.onclick=()=>rdEdit(box,l,R,staff)
 const rep=box.querySelector("#rdRep")
-if(!isStaff()||!state.session){rep.innerHTML=""
+if(!isStaff()||!state.session||R._lb){rep.innerHTML=""
 return}const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
 if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
@@ -13031,7 +13035,7 @@ const conv=L=>(Array.isArray(L)?L:[]).map(x=>({id:x.id,code:x.code,lt:x.lt,R:{ti
 const M=new Map;[...LV,...TOP,...P,...G.flatMap(x=>x.L)].forEach(b=>M.set(b.id,b))
 P.concat(TOP).forEach(b=>{b.lt=M.get(b.id).lt})
 if(!M.size){h(`<section class="page-head"><div class="wrap"><h1 class="lib-h1">${CT("مكتبة حراء","Hiraa Library")}</h1></div></section><section class="wrap"><div class="empty"><strong>${CT("لا توجد كتب متاحة لك هنا بعد.","No books are open to you yet.")}</strong></div></section>`)
-return}const{data:rs}=await sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score, pages_seen, total_pages, updated_at").eq("student_id",me).order("updated_at",{ascending:false}).limit(1e3)
+return}const{data:rs}=await sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score, pages_seen, total_pages, updated_at").eq("student_id",me).order("updated_at",{ascending:false}).limit(1e3).then(async q=>({data:(q.data||[]).concat(await lvReads(me)).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))}))
 const RR={};(rs||[]).forEach(r=>{RR[r.lesson_id]=r})
 const fin=b=>!!(RR[b.id]&&RR[b.id].finished_at),href=b=>`#/read/${encodeURIComponent(b.code)}?from=home`
 const card=(b,bare)=>{const r=RR[b.id],on=fav.has(b.id)
@@ -13132,13 +13136,13 @@ if(await moeOnly()){h(`<section class="page-head"><div class="wrap"><h1 class="l
 return}const{data,error}=state.session?await sb.rpc("library_levels",{p_track:trk}):{data:[]}
 await lbMap()
 if(error){h(`<div class="wrap loading">${CT("تعذّر تحميل المكتبة.","The library could not be loaded.")}</div>`)
-return}const B=(data||[]).map(l=>{const v=rdLevel(l.code)
-return v?{id:l.id,code:l.code,R:{title:l.title,cover:l.cover,pages:l.img?[{img:l.img}]:[]},lv:v.n,c:v.c}:null}).filter(Boolean).sort((a,b)=>a.lv-b.lv||a.code.localeCompare(b.code,"en",{numeric:true}))
+return}const setG=trk==="N"&&params.get("set")==="glb",hasG=(data||[]).some(l=>lvGlb(l.code)),B=(data||[]).filter(l=>!setG||lvGlb(l.code)).map(l=>{const v=rdLevel(l.code)
+return v?{id:l.id,code:l.code,g:l.genre,R:{title:l.title,cover:l.cover,pages:l.img?[{img:l.img}]:[]},lv:v.n,c:v.c}:null}).filter(Boolean).sort((a,b)=>a.lv-b.lv||a.code.localeCompare(b.code,"en",{numeric:true}))
 if(!B.length&&lxOn()&&state.session&&!params.get("t")){location.replace("#/maktaba?by=curriculum")
 return}if(!B.length){h(`<section class="page-head"><div class="wrap"><h1 class="lib-h1">📚 ${CT("مكتبة حراء","Hiraa Library")}</h1>${lxLibModes("lv",trk)}</div></section><section class="wrap"><div class="empty"><strong>${CT("لا توجد كتب متاحة لك هنا بعد.","No books are open to you here yet.")}</strong></div></section>`)
 return}const levels=[...new Set(B.map(b=>b.lv))].sort((a,b)=>a-b),maxLv=levels[levels.length-1]
 let RR={},myLv=null
-if(me){const[{data:rr},{data:rl}]=await Promise.all([sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score, pages_seen, total_pages").eq("student_id",me).in("lesson_id",B.map(b=>b.id)),sb.from("reading_levels").select("level, track").eq("student_id",me).maybeSingle()]);(rr||[]).forEach(r=>{RR[r.lesson_id]=r})
+if(me){const[{data:rr},{data:rl}]=await Promise.all([sb.from("reader_reads").select("lesson_id, finished_at, quiz_at, score, max_score, pages_seen, total_pages").eq("student_id",me).in("lesson_id",B.map(b=>b.id)),sb.from("reading_levels").select("level, track").eq("student_id",me).maybeSingle()]);(rr||[]).concat(await lvReads(me)).forEach(r=>{RR[r.lesson_id]=r})
 myLv=rl&&rl.track===trk?rl.level:null}let expG=prof.year_group||null
 if(me&&trk==="NN"){try{const{data:al}=await sb.from("arabic_levels").select("start_year").eq("student_id",me).maybeSingle()
 const e=arExp(prof.year_group,al&&al.start_year)
@@ -13149,16 +13153,16 @@ if(me){try{const[{data:ag},{data:ru}]=await Promise.all([sb.from("class_lvchecks
 const last=(ag||[]).map(x=>x.created_at).sort().pop()
 lcDue=!!last&&!(ru&&ru.set_by===me&&new Date(ru.updated_at)>new Date(last))}catch(e){}}const fin=b=>RR[b.id]&&RR[b.id].finished_at,good=b=>RR[b.id]&&RR[b.id].quiz_at&&RR[b.id].score/(RR[b.id].max_score||5)>=LV_UP_PCT
 const atLv=myLv?B.filter(b=>b.lv===myLv):[],goodAt=atLv.filter(good).length,canUp=me&&myLv<maxLv&&goodAt>=LV_UP_N
-const showAll=params.get("all")==="1"||!me,from=showAll?1:Math.max(1,myLv-2),to=showAll?maxLv:myLv+3
+const showAll=params.get("all")==="1"||!me||setG,from=showAll?1:Math.max(1,myLv-2),to=showAll?maxLv:myLv+3
 const card=b=>{const r=RR[b.id]
-return lxCard(b,{href:`#/read/${esc(b.code)}`,src:lxCoverSrc(b.code,b.R),fin:!!fin(b),ip:!!(r&&!fin(b)),n:lxStarN(r),sub:CT("المستوى ","Level ")+b.lv})}
+return lxCard(b,{href:`#/read/${esc(b.code)}${setG?"?from=set":""}`,src:lxCoverSrc(b.code,b.R),fin:!!fin(b),ip:!!(r&&!fin(b)),n:lxStarN(r),sub:CT("المستوى ","Level ")+b.lv+(b.g?" · "+(b.g==="literary"?CT("قصة","Story"):CT("معلومات","Information")):"")})}
 const lvIP=me?B.filter(b=>RR[b.id]&&!fin(b)).slice(0,8):[]
 const lvCont=lxContHtml(lvIP,me?atLv.find(b=>!RR[b.id]):null,RR,card,b=>`#/read/${esc(b.code)}`),extra=await lxShelves(me,RR,"lv-shelf")
 const shelf=n=>{const L=B.filter(b=>b.lv===n)
 if(!L.length)return""
 const c=L[0].c,done=L.filter(fin).length
 return`<section class="lv-shelf${n===myLv?" me":""}" style="--lv:${c}" id="lv${n}"><header><span class="rd-lv" style="--lv:${c}">${CT("المستوى","Level")} ${n}</span>${n===myLv?`<em class="lv-me">${CT("مستواي","My level")}</em>`:""}${me?`<small class="lv-cnt">${CT(`قرأتُ ${done} من ${L.length}`,`${done} of ${L.length} read`)}</small>`:`<small class="lv-cnt">${CT(L.length===1?"كتاب واحد":L.length===2?"كتابان":L.length<11?`${L.length} كتب`:`${L.length} كتابًا`,`· ${L.length} book${L.length===1?"":"s"}`)}</small>`}${lxArrHtml()}</header><div class="bk-shelf lx-rail">${L.map(card).join("")}</div></section>`}
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a>${prof.year_group?` / <a href="#/year/${prof.year_group}?subject=arabic">${gLbl(prof.year_group)}</a>`:""}</div>\n        <div class="lx-hrow"><h1 class="lib-h1">📚 ${CT("مكتبة حراء","Hiraa Library")}</h1>${lxLibModes("lv",trk,`&subject=arabic&tr=${trk}`)}</div><p class="muted">${CT(`قصص حراء بالعربية في ${levels.length} مستوى · ${B.length} كتابًا. اقرأ من مستواك، وإذا أتقنت ${LV_UP_N} كتب فيه ارتقِ إلى المستوى التالي.`,`Hiraa’s Arabic stories in ${levels.length} levels · ${B.length} books. Read from your own level, and move up once you master ${LV_UP_N} books in it.`)}</p>\n        ${lxSearchHtml("")}${lxCatsHtml(["N","NN"].map(t=>({on:t===trk,href:`#/maktaba?t=${t}`,img:subjPic("arabic",t==="NN"?"non_native":"native"),t:t==="N"?CT("العربية لغةً أولى","Arabic as a first language"):CT("العربية لغةً إضافية","Arabic as an additional language")})).concat(isStaff()?[{on:showAll,href:`#/maktaba?t=${trk}&all=1`,img:subjPic("arabic","native"),t:CT("كل المستويات","All levels")}]:[]))}\n        ${lcDue?`<div class="lv-mine" style="--lv:#FFC447;border:2px solid #FFC447"><div><b>${lcIco("kitab",28)} ${CT("يدعوك معلمك لتقرأ وتعرف مستواك في القراءة","Your teacher invites you to read and find your reading level")}</b><br><small>${CT("أربعة كتب على الأكثر، ونختار لك الكتاب التالي حسب إجاباتك.","Four books at most. We choose the next one from your answers.")}</small></div><div class="lv-acts"><a class="btn btn-primary" href="#/levelcheck?t=${trk}">${CT("ابدأ القراءة","Start reading")}</a></div></div>`:""}\n        ${me?`<div class="lv-mine" style="--lv:${(B.find(b=>b.lv===myLv)||B[0]).c}"><div><b>📍 ${CT("مستواي:","My level:")} ${myLv}</b><br><small>${CT(`أتقنتُ ${goodAt} من ${LV_UP_N} كتب في هذا المستوى (80% فأكثر في الأسئلة).`,`${goodAt} of ${LV_UP_N} books mastered at this level (80% or more on the questions).`)}</small></div>\n          <div class="lv-acts"><a class="btn btn-ghost btn-small" href="#/levelcheck?t=${trk}">${lcIco("progress",20)} ${CT("حدّد مستواي","Find my level")}</a>${canUp?`<button class="btn btn-primary btn-small" id="lvUp">🚀 ${CT("ارتقِ إلى المستوى","Move up to level")} ${myLv+1}</button>`:""}<label class="small">${LANG==="en"?"or choose your level":"أو اختر مستواك"} <select id="lvPick">${levels.map(n=>`<option value="${n}"${n===myLv?" selected":""}>${n}</option>`).join("")}</select></label></div></div>`:""}\n      </div></section>\n      <section class="wrap bk-lib lx-lib">${isStaff()?`<div id="lvStaff"></div>`:""}${lvCont}${me?lxChipsHtml():""}${extra}\n        ${levels.filter(n=>n>=from&&n<=to).map(shelf).join("")}\n        ${!showAll?`<p style="text-align:center"><a class="btn btn-ghost" href="#/maktaba?t=${trk}&all=1">${CT("عرض كل المستويات","Show all levels")}</a></p>`:""}<p class="lx-none" hidden>${CT("لا نتائج.","No results.")}</p>${lxFeat({title:CT("اقرأ من مستواك","Read from your level"),text:CT(`${B.length} كتابًا في ${levels.length} مستوى${me?"، قرأتَ منها "+B.filter(fin).length:""}.`,`${B.length} books in ${levels.length} levels${me?`, ${B.filter(fin).length} read`:""}.`),go:lvIP[0]?`#/read/${esc(lvIP[0].code)}`:"",goT:CT("تابِع القراءة","Continue reading"),lv:0,trk,cq:`&subject=arabic&tr=${trk}`,chk:!!me})}</section>`)
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/">${CT("الرئيسية","Home")}</a>${prof.year_group?` / <a href="#/year/${prof.year_group}?subject=arabic">${gLbl(prof.year_group)}</a>`:""}</div>\n        <div class="lx-hrow"><h1 class="lib-h1">📚 ${CT("مكتبة حراء","Hiraa Library")}</h1>${lxLibModes("lv",trk,`&subject=arabic&tr=${trk}`)}</div><p class="muted">${setG?CT(`في كل مستوى كتابان: قصة وكتاب معلومات. ${B.length} كتابًا في ${levels.length} مستوى، من الأسهل إلى الأصعب.`,`Two books at every level: a story and an information book. ${B.length} books in ${levels.length} levels, easiest first.`):CT(`قصص حراء بالعربية في ${levels.length} مستوى · ${B.length} كتابًا. اقرأ من مستواك، وإذا أتقنت ${LV_UP_N} كتب فيه ارتقِ إلى المستوى التالي.`,`Hiraa’s Arabic stories in ${levels.length} levels · ${B.length} books. Read from your own level, and move up once you master ${LV_UP_N} books in it.`)}</p>\n        ${lxSearchHtml("")}${lxCatsHtml(["N","NN"].map(t=>({on:t===trk&&!setG,href:`#/maktaba?t=${t}`,img:subjPic("arabic",t==="NN"?"non_native":"native"),t:t==="N"?CT("العربية لغةً أولى","Arabic as a first language"):CT("العربية لغةً إضافية","Arabic as an additional language")})).concat(hasG?[{on:setG,href:"#/maktaba?t=N&set=glb",img:subjPic("arabic","native"),t:CT("كتب حراء المتدرجة","Hiraa levelled readers")}]:[]).concat(isStaff()?[{on:showAll&&!setG,href:`#/maktaba?t=${trk}&all=1`,img:subjPic("arabic","native"),t:CT("كل المستويات","All levels")}]:[]))}\n        ${lcDue?`<div class="lv-mine" style="--lv:#FFC447;border:2px solid #FFC447"><div><b>${lcIco("kitab",28)} ${CT("يدعوك معلمك لتقرأ وتعرف مستواك في القراءة","Your teacher invites you to read and find your reading level")}</b><br><small>${CT("أربعة كتب على الأكثر، ونختار لك الكتاب التالي حسب إجاباتك.","Four books at most. We choose the next one from your answers.")}</small></div><div class="lv-acts"><a class="btn btn-primary" href="#/levelcheck?t=${trk}">${CT("ابدأ القراءة","Start reading")}</a></div></div>`:""}\n        ${me&&!setG?`<div class="lv-mine" style="--lv:${(B.find(b=>b.lv===myLv)||B[0]).c}"><div><b>📍 ${CT("مستواي:","My level:")} ${myLv}</b><br><small>${CT(`أتقنتُ ${goodAt} من ${LV_UP_N} كتب في هذا المستوى (80% فأكثر في الأسئلة).`,`${goodAt} of ${LV_UP_N} books mastered at this level (80% or more on the questions).`)}</small></div>\n          <div class="lv-acts"><a class="btn btn-ghost btn-small" href="#/levelcheck?t=${trk}">${lcIco("progress",20)} ${CT("حدّد مستواي","Find my level")}</a>${canUp?`<button class="btn btn-primary btn-small" id="lvUp">🚀 ${CT("ارتقِ إلى المستوى","Move up to level")} ${myLv+1}</button>`:""}<label class="small">${LANG==="en"?"or choose your level":"أو اختر مستواك"} <select id="lvPick">${levels.map(n=>`<option value="${n}"${n===myLv?" selected":""}>${n}</option>`).join("")}</select></label></div></div>`:""}\n      </div></section>\n      <section class="wrap bk-lib lx-lib">${isStaff()?`<div id="lvStaff"></div>`:""}${lvCont}${me?lxChipsHtml():""}${extra}\n        ${levels.filter(n=>n>=from&&n<=to).map(shelf).join("")}\n        ${!showAll?`<p style="text-align:center"><a class="btn btn-ghost" href="#/maktaba?t=${trk}&all=1">${CT("عرض كل المستويات","Show all levels")}</a></p>`:""}<p class="lx-none" hidden>${CT("لا نتائج.","No results.")}</p>${lxFeat({title:CT("اقرأ من مستواك","Read from your level"),text:CT(`${B.length} كتابًا في ${levels.length} مستوى${me?"، قرأتَ منها "+B.filter(fin).length:""}.`,`${B.length} books in ${levels.length} levels${me?`, ${B.filter(fin).length} read`:""}.`),go:lvIP[0]?`#/read/${esc(lvIP[0].code)}`:"",goT:CT("تابِع القراءة","Continue reading"),lv:0,trk,cq:`&subject=arabic&tr=${trk}`,chk:!!me})}</section>`)
 lxWire(document.querySelector(".lx-lib"),".lv-shelf")
 lxPicks(document.querySelector(".lx-lib"),2)
 const setLv=async n=>{const r=await sb.from("reading_levels").upsert({student_id:me,track:trk,level:n,set_by:me,updated_at:(new Date).toISOString()})
@@ -13180,7 +13184,7 @@ return}const me=state.session.user.id,prof=state.profile||{}
 let trk=params.get("t")||(prof.track==="non_native"?"NN":"N")
 if(!["N","NN"].includes(trk))trk="N"
 const{data,error}=await sb.rpc("library_levels",{p_track:trk})
-const B=(data||[]).map(l=>{const v=rdLevel(l.code)
+const B=(data||[]).filter(l=>!lvGlb(l.code)).map(l=>{const v=rdLevel(l.code)
 return v?{id:l.id,code:l.code,title:l.title,lv:v.n}:null}).filter(Boolean)
 if(error||!B.length){h(`<section class="page-head"><div class="wrap">${crumb}<h1 class="lib-h1">${lcIco("progress",34)} تحديد مستوى القراءة</h1></div></section><section class="wrap"><div class="empty"><strong>لا توجد كتب متاحة لك لهذا الفحص بعد.</strong></div></section>`)
 return}const levels=[...new Set(B.map(b=>b.lv))].sort((a,b)=>a-b),maxLv=levels[levels.length-1]
@@ -13226,7 +13230,8 @@ const draw=async()=>{const c=cls.find(x=>x.id===cur)
 const{data:roster}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
 const S=(roster||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar")),ids=S.map(x=>x.id)
 const[{data:rr},{data:rl}]=ids.length?await Promise.all([sb.from("reader_reads").select("student_id, lesson_id, finished_at, quiz_at, score, max_score").in("student_id",ids).in("lesson_id",B.map(b=>b.id)).not("finished_at","is",null).limit(1e4),sb.from("reading_levels").select("student_id, level, track, updated_at, set_by").in("student_id",ids)]):[{data:[]},{data:[]}]
-const LV={},LU={};(rl||[]).forEach(x=>{if(x.track===trk){LV[x.student_id]=x.level
+if(ids.length&&trk==="N"&&rr){const{data:gr}=await sb.from("leveled_reads").select("student_id, lesson_id:book_id, finished_at, quiz_at, score, max_score").in("student_id",ids).not("finished_at","is",null).limit(5e3)
+rr.push(...gr||[])}const LV={},LU={};(rl||[]).forEach(x=>{if(x.track===trk){LV[x.student_id]=x.level
 LU[x.student_id]=x}})
 let asg=null
 try{const{data:ag}=await sb.from("class_lvchecks").select("created_at").eq("class_id",cur).eq("track",trk).maybeSingle()
@@ -13300,7 +13305,17 @@ const from=params&&params.get?params.get("from"):null,saved=obHas(code)
 if(saved&&(from==="saved"||state.obOff||!navigator.onLine))return pageObRead(code)
 setNav("lib")
 loading()
-const{data:l,error:lE}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
+if(lvGlb(code)){const bk=state.session?(await sb.rpc("leveled_book",{p_code:code})).data:null
+if(!bk){h(`<section class="wrap"><div class="empty"><strong>${state.session?CT("هذا الكتاب غير متاح لك.","This book is not open to you."):CT("سجّل دخولك لتقرأ كتب حراء.","Sign in to read Hiraa books.")}</strong> <a href="${state.session?"#/maktaba":"#/login"}">${state.session?CT("عد إلى مكتبة حراء","Back to the library"):CT("تسجيل الدخول","Sign in")}</a></div></section>`)
+return}const R=Object.assign({audio:{}},bk.reader,{_lb:1,lesson_id:bk.id})
+if((state.profile||{}).track==="non_native"){R._en=bk.words_en||{}
+R._enHide=true}thmFonts()
+state.pageSubject="arabic"
+setTheme()
+const back=from==="home"?"#/maktaba":from==="set"?"#/maktaba?t=N&set=glb":"#/maktaba?t=N"
+h(`<section class="wrap"><div class="crumbs lx-rd-crumbs" style="margin:14px 0"><a href="${back}">${window.HI?HI.pic("kitab",{size:22}):""} ${CT("مكتبة حراء","Hiraa Library")}</a> / ${rdLevelChip(code)}</div><div id="rdBox"></div></section>`)
+readerRun(document.getElementById("rdBox"),{id:bk.id,code,title_ar:R.title},{track:"native",subject_id:2,year_group:Math.ceil(bk.level/3)},R,false,{href:back})
+return}const{data:l,error:lE}=await sb.from("lessons").select("id, code, title_ar, units(track, year_group, subject_id)").eq("code",code).maybeSingle()
 if(saved&&lE&&isNetErr(lE))return pageObRead(code)
 if(!l){h(`<div class="wrap loading">لم يُعثر على هذا الكتاب.</div>`)
 return}const{data:R}=state.session?await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle():{data:null}

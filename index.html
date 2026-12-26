@@ -19207,9 +19207,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=11d8225659fd";
+    var s=document.createElement("script");s.src="app-more.js?v=fbf81e306d8b";
     s.onload=function(){
-      if(window.__moreBuild==="11d8225659fd")return ok();
+      if(window.__moreBuild==="fbf81e306d8b")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19947,6 +19947,8 @@ return/^(https?|blob):/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeUR
 let rdSndCur=null
 ;
 ;;;
+;
+;
 ;
 ;
 const rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
