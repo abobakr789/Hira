@@ -12064,6 +12064,17 @@ html[data-theme="dark"] .lh-more { border-color: #2B567F; color: #CFE6FB; } html
 @media (min-width: 761px) { .ctl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 14px; margin-bottom: 14px; border-width: 1px; } .ctl-bar .ctl-state { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .ctl-bar .ctl-state .btn { margin-inline-start: auto; } }
 html[data-theme="dark"] .g-tools .lh-more:is(:hover, [aria-expanded="true"]) { background: #17395A; }
 
+.unit-head .uh-t { flex: 1 1 0; min-width: 0; } .unit-head .uh-s { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 2px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+html.v2.v2-year .unit-head { flex-wrap: nowrap; } html.v2.v2-year .unit-head .uh-t h2 { line-height: 1.5; } html.v2.v2-year .unit-head:has(.uh-t) .en { display: none; }
+html.v2.v2-year .unit-head.named .uh-s { margin-top: 4px; }
+@media (max-width: 760px) { html.v2.v2-year .unit-head:has(.uh-t) { flex-wrap: wrap; } html.v2.v2-year .unit-head:has(.uh-t) .uh-t { flex: 1 1 calc(100% - 64px); } html.v2.v2-year .unit-head.named .uh-t { flex-basis: 100%; } html.v2.v2-year .unit-head:has(.uh-t) .um-t { max-width: none; } }
+
+.ctl-bar .ctl-who { gap: 8px 14px; } .ctl-l { font-weight: 700; } .ctl-l small { font-weight: 400; color: var(--muted); margin-inline-start: 6px; font-size: .92em; } .ctl-ch { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctl-ch .chip { min-height: 44px; min-width: 60px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .ctl-ch .chip[aria-current="true"] { background: var(--hira); border-color: var(--hira); color: #fff; } .ctl-ch .chip[aria-current="true"] small { color: #fff; }
+.ctl-old summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; color: var(--hira-deep, #0D4C8C); font-weight: 600; } .ctl-old summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); margin-inline-start: 4px; } .ctl-old[open] summary::after { transform: rotate(225deg); } .ctl-old summary::-webkit-details-marker { display: none; } .ctl-old .ctl-ch { padding: 4px 0 6px; }
+.ctl-pr { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--paper); overflow: hidden; } .ctl-pr > i { display: block; height: 100%; border-radius: 4px; background: var(--hira); }
+@media (min-width: 761px) { .ctl-bar .ctl-pr { flex: 1 0 100%; margin-top: 2px; max-width: 420px; } }
+
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
   --ok: #14724A; --okb: #E0F5EA; --no: #B3261E; --nob: #FDE9E7;
@@ -19187,9 +19198,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b6a507e9d835";
+    var s=document.createElement("script");s.src="app-more.js?v=c401e951f3ea";
     s.onload=function(){
-      if(window.__moreBuild==="b6a507e9d835")return ok();
+      if(window.__moreBuild==="c401e951f3ea")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19866,9 +19877,9 @@ o.post=r.post}}return o};async function progTeacher(box,l,u,en){const T2=(a,b)=>
 box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading…")}</div>`
 const ids=await progIds(l)
 if(!ids.pre){box.innerHTML=`<div class="empty"><strong>${T2("أنشئ بطاقة خروج للدرس أولًا: يُبنى القياس من أول خمسة أسئلة فيها.","Create the lesson's exit ticket first: the check uses its first five questions.")}</strong></div>`
-return}const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
+return}const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
 cls=data||[]}if(!cls.length){box.innerHTML=`<div class="empty"><strong>${T2("لا توجد فصول مرتبطة بك في هذا الصف.","You have no classes in this grade.")}</strong><a class="btn btn-ghost" href="#/preview/${ids.pre}">${T2("معاينة الأسئلة","Preview the questions")}</a></div>`
 return}let cur=box.dataset.cls&&cls.find(c=>c.id===box.dataset.cls)?box.dataset.cls:cls[0].id
 const draw=async()=>{const[{data:open},{data:roster}]=await Promise.all([sb.from("class_assessments").select("class_id, assessment_id").in("class_id",cls.map(c=>c.id)).in("assessment_id",[ids.pre,ids.post]),sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)])
@@ -21441,9 +21452,9 @@ document.body.appendChild(o)
 o.querySelector("#jrRepX").onclick=()=>o.remove()
 o.onclick=e=>{if(e.target===o)o.remove()}
 const B=o.querySelector("#jrRepB")
-const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
+const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&String(c.year_group)===String(yg)&&c.track===tr&&c.subject_id===sub)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("year_group",yg).eq("track",tr).eq("subject_id",sub).limit(20)
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",yg).eq("track",tr).eq("subject_id",sub).limit(20)
 cls=data||[]}if(!cls.length){B.innerHTML=`<div class="empty"><strong>لا توجد فصول مرتبطة بك في هذا الصف، فلا يوجد تقرير بعد.</strong></div>`
 return}let cur=cls[0].id
 let CR=[["bronze","المستوى البرونزي","#B06A34"],["silver","المستوى الفضي","#7A8797"],["gold","المستوى الذهبي","#C99A1E"],["challenge","مستوى التحدي","#7B4FC0"]]
@@ -21501,7 +21512,7 @@ if(!fr||e.source!==fr.contentWindow)return
 const reply=m=>{try{fr.contentWindow.postMessage(m,"*")}catch(_){}}
 if(!isStaff()||!state.session){if(d.hiraa==="exit-save")reply({hiraa:"exit-saved",ok:false,err:"سجّل الدخول معلمًا"})
 return}const yg=+((String(d.code||"").match(/(?:^|-)Y(\d+)-/)||[])[1]||0)
-const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group)").eq("teacher_id",state.session.user.id)
+const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(Boolean)
 const same=cls.filter(c=>+c.year_group===yg)
 if(same.length)cls=same
@@ -22106,7 +22117,10 @@ const HERO_SYMBOL={islamic:'<path class="gh-cov" d="M-17 -8.5C-11 -11.5 -5 -11 0
 const heroPlane=sym=>`<svg class="grade-hero-art" viewBox="0 0 440 150" aria-hidden="true"><path class="gh-path" d="M4 112C50 136 110 134 165 104S262 66 322 92"/><circle class="gh-bub" cx="165" cy="104" r="27"/><g transform="translate(165 102)">${sym||""}</g>\n        <path class="gh-w1" d="M300 48L435 22L333 61Z"/><path class="gh-w2" d="M333 61L435 22L327.4 90Z"/><path class="gh-w3" d="M327.4 90L348.4 68.2L435 22Z"/><path class="gh-w1" d="M348.4 68.2L435 22L373.5 89Z"/></svg>`
 ;
 ;;const GS_EX={islamic:["الوضوء، سورة الفيل","wudu, Al-Fil…"],arabic:["الجملة الاسمية، القصة القصيرة","greetings, my family…"],social:["الاتحاد، البيئة","the Union, kindness…"],sanaa:["المجلس، الضيافة","the majlis, hospitality…"]}
-;;const UNIT_PRE=/^\s*(?:unit\s*\d+|ا?لو?حدة\s+ال[^\s:]+(?:\s+عشرة?)?)\s*[:：.\-–—]\s*/i,unitBare=t=>{const x=String(t||""),m=x.replace(/[\u064B-\u0652\u0670]/g,"").match(UNIT_PRE)
+;;const UNIT_REF={"وتزودوا فإن خير الزاد التقوى":"2:197","والذين آمنوا أشد حبًا لله":"2:165","وقل اعملوا فسيرى الله عملكم":"9:105","فبما رحمة من الله لنت لهم":"3:159","ادخلوا الجنة لا خوف عليكم":"7:49","واسجد واقترب":"96:19","فاستقم كما أمرت":"11:112","وإنك لعلى خلق عظيم":"68:4","وربك فكبر":"74:3","ويتفكرون في خلق السماوات والأرض":"3:191","وهو معكم أين ما كنتم":"57:4","وفوق كل ذي علم عليم":"12:76","قل الله أعبد مخلصًا له ديني":"39:14","ومن يتوكل على الله فهو حسبه":"65:3","وأن ليس للإنسان إلا ما سعى":"53:39","وقل رب زدني علمًا":"20:114","وأذن في الناس بالحج":"22:27","ويخلق ما لا تعلمون":"16:8","ولقد كرمنا بني آدم":"17:70","نحن خلقناكم فلولا تصدقون":"56:57"}
+const uT=t=>String(t||"").replace(/\s*[﴿﴾]\s*/g," ").trim()
+;
+const UNIT_PRE=/^\s*(?:unit\s*\d+|ا?لو?حدة\s+ال[^\s:]+(?:\s+عشرة?)?)\s*[:：.\-–—]\s*/i,unitBare=t=>{const x=String(t||""),m=x.replace(/[\u064B-\u0652\u0670]/g,"").match(UNIT_PRE)
 if(!m)return x
 const i=x.search(/[:：.\-–—]/)
 return i<0?x:x.slice(i+1).trim()},unitNamed=t=>unitBare(t)!==String(t||"")
@@ -22173,7 +22187,7 @@ d.showModal()}async function rtGrade(box,ctx,dlg){const P=ctx.preset||{}
 const me=state.session&&state.session.user.id
 if(!me){box.innerHTML=`<p class="muted">سجّل الدخول أولًا.</p>`
 return}box.innerHTML=`<p class="muted">⏳</p>`
-let{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group)").eq("teacher_id",me)
+let{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group)").eq("classes.archived",false).eq("teacher_id",me)
 let classes=(tc||[]).map(r=>r.classes).filter(Boolean)
 if(!classes.length&&state.profile&&state.profile.school_id&&["school_admin","super_admin"].includes(effRole())){const r=await sb.from("classes").select("id, name, year_group").eq("school_id",state.profile.school_id).order("year_group")
 classes=r.data||[]}classes.sort((a,b)=>(a.year_group||0)-(b.year_group||0)||String(a.name).localeCompare(String(b.name),"ar"))
@@ -22779,7 +22793,7 @@ const SW_SAY={d:["يحتاج منك إلى تقوية","This one needs more prac
 ;;
 ;;;;const nhN=n=>n===1?CT("طالب واحد","1 student"):n===2?CT("طالبان","2 students"):CT(n%100>=3&&n%100<=10?`${n} طلاب`:`${n} طالبًا`,`${n} students`)
 const hwAgn=a=>!!(a&&a.targeted&&a.source_id&&!isSw(a))
-async function myHwClasses(){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, school_id, academic_year, schools(name_ar), class_teachers(teacher_id)").order("year_group").order("name")
+async function myHwClasses(){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, school_id, academic_year, schools(name_ar), class_teachers(teacher_id)").eq("archived",false).order("year_group").order("name")
 const me=state.session.user.id
 return state.profile.role==="teacher"?(data||[]).filter(c=>(c.class_teachers||[]).some(t=>t.teacher_id===me)||delegHas("classes",c.subject_id,c.year_group)):data||[]};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-newhw]")
@@ -22845,7 +22859,7 @@ if(lu)S.term=lu.term
 if(S.step!==2||!d.open)return
 if(o.lesson&&!S.l)S.l=U[k].us.flatMap(u=>u.lessons||[]).find(l=>l.id===o.lesson)||null}const D=U[k],nz=t=>String(t||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase()
 const list=()=>{const us=D.us.filter(u=>nz(S.q.trim())||u.term===S.term).map(u=>({u,L:(u.lessons||[]).slice().sort((a,b)=>a.sort_order-b.sort_order).filter(l=>!nz(S.q.trim())||nz(l.title_ar+" "+(l.title_en||"")).includes(nz(S.q.trim())))})).filter(x=>x.L.length)
-return us.length?us.map(x=>`<h3>${esc(LANG==="en"&&x.u.title_en?x.u.title_en:x.u.title_ar)}</h3><ul>${x.L.map(l=>`<li><button type="button" data-l="${l.id}"${S.l&&S.l.id===l.id?' aria-current="true"':""}><b>${esc(lt(l))}</b>${l.id===D.last?`<small>${CT("آخر درس فتحته","Last one you opened")}</small>`:""}${D.sent.has(l.id)?`<small>${CT("أُرسل من قبل","Sent before")}</small>`:""}</button></li>`).join("")}</ul>`).join(""):`<p>${CT("لا درس بهذا الاسم.","No lesson with this name.")}</p>`}
+return us.length?us.map(x=>`<h3>${esc(LANG==="en"&&x.u.title_en?uT(x.u.title_en):uT(x.u.title_ar))}</h3><ul>${x.L.map(l=>`<li><button type="button" data-l="${l.id}"${S.l&&S.l.id===l.id?' aria-current="true"':""}><b>${esc(lt(l))}</b>${l.id===D.last?`<small>${CT("آخر درس فتحته","Last one you opened")}</small>`:""}${D.sent.has(l.id)?`<small>${CT("أُرسل من قبل","Sent before")}</small>`:""}</button></li>`).join("")}</ul>`).join(""):`<p>${CT("لا درس بهذا الاسم.","No lesson with this name.")}</p>`}
 put(`${head(CT("أي درس؟","Which lesson?"))}<p class="nh-to">${CT("إلى","To")}: ${names()}</p><label class="nh-q"><span>${CT("ابحث باسم الدرس","Search by lesson name")}</span><input type="search" id="nhQ" value="${esc(S.q)}" autocomplete="off"></label>\n        <div class="nh-w nh-3" role="group" aria-label="${CT("الفصل الدراسي","Term")}">${[1,2,3].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===S.term}">${CT("الفصل "+t,"Term "+t)}</button>`).join("")}</div><div class="nh-l" id="nhL">${list()}</div>${foot("")}`,nf)
 const wire=()=>d.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.l=D.us.flatMap(u=>u.lessons||[]).find(l=>l.id===b.dataset.l)
 S.ts=null
@@ -24682,7 +24696,7 @@ d.appendChild(o)
 o.innerHTML=`<div class="td-pk"><button class="td-pkx">✕</button><h3>🎲 ${CT("اختيار طالب","Pick a student")}</h3><p class="muted">${CT("جارٍ تحميل قوائم الفصول…","Loading class lists…")}</p></div>`
 o.querySelector(".td-pkx").onclick=()=>o.remove()
 let classes=[]
-try{const{data}=await sb.from("classes").select("id, name, class_students(profiles(full_name_ar))").eq("year_group",u.year_group).order("name")
+try{const{data}=await sb.from("classes").select("id, name, class_students(profiles(full_name_ar))").eq("archived",false).eq("year_group",u.year_group).order("name")
 classes=(data||[]).map(c=>({id:c.id,name:c.name,names:(c.class_students||[]).map(x=>x.profiles&&x.profiles.full_name_ar).filter(Boolean)})).filter(c=>c.names.length)}catch(e){}let manual=[]
 try{manual=JSON.parse(localStorage.getItem("tdNames")||"[]")}catch(e){}let pool=classes[0]?classes[0].names.slice():manual.slice(),removePicked=true,rot=0,spinning=false
 const box=o.querySelector(".td-pk")
@@ -27115,7 +27129,7 @@ function classTags(list){const T={}
 list.forEach(c=>{const same=list.filter(x=>x.name===c.name)
 if(same.length<2)return
 const sc=x=>x.schools&&x.schools.name_ar||"",yr=x=>x.academic_year||"",uniq=f=>new Set(same.map(f)).size===same.length
-T[c.id]=(uniq(yr)?[yr(c)]:uniq(sc)?[sc(c)]:[sc(c),yr(c)]).filter(Boolean).join(" · ")})
+T[c.id]=(uniq(sc)?[sc(c)]:uniq(yr)?[yr(c)]:[sc(c),yr(c)]).filter(Boolean).join(" · ")})
 return c=>esc(c.name)+(T[c.id]?` <small class="cls-tag">${esc(T[c.id])}</small>`:"")}const LX_DEFAULT=true
 function lxOn(){try{const v=localStorage.getItem("hira-lx")
 if(v==="0")return false
@@ -27197,7 +27211,7 @@ const PG_CONF=[[1,"لا أعرف","I don't know"],[2,"أعرف قليلًا","A 
 const pgFact=s=>{const w=String(s||"").replace(/^(I can|أستطيع أن)\s+/i,"").trim().split(/\s+/)
 const r=w.slice(1).join(" ").replace(/^(the|that)\s+/i,"").replace(/\.$/,"")||String(s||"")
 return r.charAt(0).toUpperCase()+r.slice(1)}
-async function pgMyClasses(u){const{data:cls}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id||1).order("name")
+async function pgMyClasses(u){const{data:cls}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id||1).order("name")
 if(isSchoolAdmin())return cls||[]
 const{data:ct}=await sb.from("class_teachers").select("class_id").eq("teacher_id",state.session.user.id)
 const mine=new Set((ct||[]).map(x=>x.class_id))
