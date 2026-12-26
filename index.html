@@ -19323,7 +19323,7 @@ if(senior){const entry={Q,opts,pick,good}
 log.push(entry)
 box.querySelector(".decision-trail").outerHTML=trail()
 box.querySelector(".arc-opts").hidden=true
-box.querySelector(".arc-prompt").hidden=true
+if(box.querySelector(".arc-prompt"))box.querySelector(".arc-prompt").hidden=true
 const fb=box.querySelector(".arc-fb")
 fb.innerHTML=explain(entry)
 fb.tabIndex=-1
