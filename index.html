@@ -17369,7 +17369,7 @@ if(senior)seniorMenu()
 worldMenu()
 {const g=root.querySelector(".arc-grid")
 if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"],[data-g="hujja"],[data-g="ayamq"],[data-g="muhaqqiq"],[data-g="bunna"],[data-g="mudhee"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
-if(/^(SN-Y[12]-T2-L0[235]|SS-Y2-T3-L1[0-2]|AR-Y1-NN?-T\d-L\d+|Y[12]-NN?-T\d-L\d+)$/.test(focus.code||""))guestGame()
+if(/^(SN-Y[12]-T2-L0[235]|SS-Y2-T3-L1[0-2]|SS-Y1-T2-L0[1-46]|SS-Y1-NN-T(2-L14|3-L0[16])|AR-Y2-N-T\d-L(02|10|18)|AR-Y1-NN?-T\d-L\d+|Y[12]-NN?-T\d-L\d+)$/.test(focus.code||""))guestGame()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
 menu()})
@@ -17385,7 +17385,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=22"
+t.src="art/kgp/kgplay.js?v=23"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function kgGames(){const m=root.querySelector(".arc-menu")
 if(!m)return
@@ -17404,7 +17404,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=22"
+t.src="art/kgp/kgplay.js?v=23"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){discard()
 const r=max?score/max:0,stars=opts.stars!=null?opts.stars:r===1?3:r>=.6?2:r>0?1:0
@@ -18695,9 +18695,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=a62b3a62df7a";
+    var s=document.createElement("script");s.src="app-more.js?v=f43f87db6cc5";
     s.onload=function(){
-      if(window.__moreBuild==="a62b3a62df7a")return ok();
+      if(window.__moreBuild==="f43f87db6cc5")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -22971,6 +22971,16 @@ return error?null:data}
 window.HiraKGLetterStore=async(pid,p)=>{if(!(state.session&&isStudent()&&!state.viewAs&&state.session.user.id===pid))return null
 const{data,error}=await sb.rpc("kg_letters_sync",{p})
 return error?null:data}
+window.HiraKGPlayStore=async(pid,code,game,log)=>{if(!(state.session&&isStudent()&&!state.viewAs&&state.session.user.id===pid))return null
+const{error}=await sb.rpc("kg_play_save",{p_code:code,p_game:game,p_log:log})
+return!error}
+window.HiraKGPlayData=()=>state.session&&isStaff()&&!state.viewAs?async code=>{const{data:l}=await sb.from("lessons").select("id, units(subject_id, year_group, track)").eq("code",code).maybeSingle()
+if(!l||!l.units)return null
+const u=l.units
+const[r,c]=await Promise.all([sb.from("kg_plays").select("student_id, game, total, first_ok, miss, plays, updated_at").eq("lesson_id",l.id),sb.from("classes").select("id, name, archived, class_students(profiles(id, full_name_ar, full_name_en))").eq("subject_id",u.subject_id).eq("year_group",u.year_group).eq("track",u.track)])
+if(r.error||c.error)return null
+const en=LANG==="en"
+return{rows:r.data||[],classes:(c.data||[]).filter(x=>!x.archived).map(x=>({id:x.id,name:x.name,kids:(x.class_students||[]).map(y=>y.profiles).filter(Boolean).map(p=>({id:p.id,n:(en?p.full_name_en||p.full_name_ar:p.full_name_ar||p.full_name_en)||"—"})).sort((a,b)=>a.n.localeCompare(b.n,"ar"))})).filter(x=>x.kids.length)}}:null
 const kcOn=()=>{const g=myGradeNow()
 return!!state.session&&isStudent()&&g!=null&&Number(g)<=0}
 function kcSet(keep){const R=document.documentElement,on=kcOn(),row=document.querySelector(".header-row"),br=document.querySelector(".site-header .brand")
