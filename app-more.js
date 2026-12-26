@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="b502ae9582d5"
+window.__moreBuild="53f976024354"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -12125,20 +12125,49 @@ const op=(r.options||[]).map((o,i)=>`${L[i]}: ${typeof o==="string"?o:o.text}`).
 return(m?m[2]:s)+(op?"\n"+op:"")}async function mmCall(method,qs,body,type){const r=await fetch(cfg.supabaseUrl+"/functions/v1/darna-media-put"+(qs?"?"+qs:""),{method,body,headers:{apikey:cfg.supabaseKey,Authorization:"Bearer "+state.session.access_token,...type?{"Content-Type":type}:{}}})
 const j=await r.json().catch(()=>({}))
 if(!r.ok)throw new Error(j.error||"HTTP "+r.status)
-return j}async function pageMaeyarMedia(){const h=navH()
+return j}async function mmZipAll(btn,out){btn.disabled=true
+try{if(!window.JSZip)await new Promise((res,rej)=>{const sc=document.createElement("script")
+sc.src=artUrl("art/lib/jszip.min.js")
+sc.onload=res
+sc.onerror=()=>rej(new Error("تعذّر تحميل أداة الضغط"))
+document.head.appendChild(sc)})
+const{files}=await mmCall("GET","")
+const L=(files||[]).map(f=>f.split("\t")[0]).filter(n=>/\.(mp3|wav|m4a|ogg|webm)$/i.test(n))
+const dir=n=>/^dn-/.test(n)?"darna":/^mxss-/.test(n)?"social":/^mxar-/.test(n)?"arabic":/^mx-kg-/.test(n)?"kg2":"islamic"
+const zip=new JSZip,bad=[]
+let i=0,done=0
+const one=async n=>{for(let t=0;;t++){try{const{url}=await mmCall("GET","sign="+encodeURIComponent(n))
+const r=await fetch(url)
+if(!r.ok)throw new Error(r.status)
+zip.file(dir(n)+"/"+n,await r.arrayBuffer())
+return}catch(x){if(t>1){bad.push(n)
+return}}}}
+await Promise.all(Array.from({length:6},async()=>{while(i<L.length){await one(L[i++])
+out.textContent=`يُجهَّز ${++done} من ${L.length}… لا تغلق الصفحة.`}}))
+const blob=await zip.generateAsync({type:"blob",compression:"STORE"})
+const a=document.createElement("a")
+a.href=URL.createObjectURL(blob)
+a.download="hiraa-maeyar-audio.zip"
+document.body.appendChild(a)
+a.click()
+a.remove()
+setTimeout(()=>URL.revokeObjectURL(a.href),6e4)
+out.textContent=`نُزّل ${L.length-bad.length} من ${L.length} تسجيلًا في hiraa-maeyar-audio.zip.`+(bad.length?" لم يُنزَّل: "+bad.join("، "):"")}catch(x){out.textContent="تعذّر التنزيل: "+x.message}btn.disabled=false}async function pageMaeyarMedia(){const h=navH()
 setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}loading()
 const[{data,error},st]=await Promise.all([sb.rpc("maeyar_media_inventory"),sb.rpc("maeyar_media_stale")])
 const STALE=new Set(st&&st.data||[])
-const ALL=(data||[]).map(r=>STALE.has(r.name)?{...r,stale:true,file0:r.file,file:null}:r)
+const OLD=(data||[]).filter(r=>r.old).length
+const ALL=(data||[]).map(r=>r.old?{...r,file0:r.old}:STALE.has(r.name)?{...r,stale:true,file0:r.file,file:null}:r)
 const opt=(k,v,t)=>`<option value="${v}" ${mmF[k]===v?"selected":""}>${t}</option>`
 const stages=[...new Set(ALL.filter(r=>r.test===mmF.test).map(r=>r.stage))].sort((a,b)=>parseInt(a)-parseInt(b))
 if(!stages.includes(mmF.stage))mmF.stage=stages[0]||""
 const tot=t=>{const X=ALL.filter(r=>r.test===t)
 return`${X.filter(r=>r.file).length}/${X.length}`}
-h(`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=maeyar_ie">معيار حراء</a></div>\n      <h1>استوديو الوسائط</h1><p>${error?errLine(error):Object.keys(MM_TEST).map(t=>`${MM_TEST[t]} ${tot(t)}`).join(" · ")}</p></div></section>\n      <section class="section"><div class="wrap">\n        <div class="mm-bar">\n          <select id="mmTest">${Object.keys(MM_TEST).map(t=>opt("test",t,MM_TEST[t])).join("")}</select>\n          <select id="mmTrack">${opt("track","native","الناطقون بالعربية")}${opt("track","non_native","غير الناطقين")}</select>\n          <select id="mmStage">${stages.map(s=>opt("stage",s,"الصفوف "+s.replace("-","–"))).join("")}</select>\n          <select id="mmKind">${opt("kind","","كل الأنواع")}${Object.keys(MM_KIND).map(k=>opt("kind",k,MM_KIND[k])).join("")}</select>\n          <label class="mm-miss"><input type="checkbox" id="mmMiss" ${mmF.miss?"checked":""}> الناقص فقط</label>\n        </div>\n        <div class="mm-bulk"><label class="btn btn-dawn btn-small">⬆ ارفع دفعة ملفات<input type="file" id="mmBulk" multiple accept="audio/*,image/*" hidden></label>\n          <button class="btn btn-ghost btn-small" type="button" id="mmCopyAll">انسخ نصوص الناقص</button>\n          <small class="muted">سمِّ كل ملف باسم مفتاحه (مثل <code>mxss-ss-a-s01-ar.wav</code>)، ثم ارفعها معًا. يُستبدل الموجود.</small></div>\n        <p class="muted" id="mmSum"></p><div id="mmList"></div></div></section>`)
+h(`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna?test=maeyar_ie">معيار حراء</a></div>\n      <h1>استوديو الوسائط</h1><p>${error?errLine(error):Object.keys(MM_TEST).map(t=>`${MM_TEST[t]} ${tot(t)}`).join(" · ")}</p></div></section>\n      <section class="section"><div class="wrap">\n        <div class="mm-bar">\n          <select id="mmTest">${Object.keys(MM_TEST).map(t=>opt("test",t,MM_TEST[t])).join("")}</select>\n          <select id="mmTrack">${opt("track","native","الناطقون بالعربية")}${opt("track","non_native","غير الناطقين")}</select>\n          <select id="mmStage">${stages.map(s=>opt("stage",s,"الصفوف "+s.replace("-","–"))).join("")}</select>\n          <select id="mmKind">${opt("kind","","كل الأنواع")}${Object.keys(MM_KIND).map(k=>opt("kind",k,MM_KIND[k])).join("")}</select>\n          <label class="mm-miss"><input type="checkbox" id="mmMiss" ${mmF.miss?"checked":""}> الناقص فقط</label>\n        </div>\n        <div class="mm-bulk"><label class="btn btn-dawn btn-small">⬆ ارفع دفعة ملفات<input type="file" id="mmBulk" multiple accept="audio/*,image/*" hidden></label>\n          <button class="btn btn-ghost btn-small" type="button" id="mmCopyAll">انسخ نصوص الناقص</button>\n          <button class="btn btn-ghost btn-small" type="button" id="mmZip">⬇ نزّل كل التسجيلات</button>\n          <small class="muted">سمِّ كل ملف باسم مفتاحه (مثل <code>mxss-ss-a-s01-ar.wav</code>)، ثم ارفعها معًا. يُستبدل الموجود.</small></div>\n        <p class="muted" id="mmZipOut">${OLD?`${OLD} تسجيلًا قديمًا محجوب عن الاختبارات إلى أن تسجّل الجديد. نزّل نسخة منها قبل حذفها.`:""}</p>\n        <p class="muted" id="mmSum"></p><div id="mmList"></div></div></section>`)
+document.getElementById("mmZip").onclick=e=>mmZipAll(e.currentTarget,document.getElementById("mmZipOut"))
 const ids={mmTest:"test",mmTrack:"track",mmStage:"stage",mmKind:"kind"}
 Object.keys(ids).forEach(id=>{document.getElementById(id).onchange=e=>{mmF[ids[id]]=e.target.value
 pageMaeyarMedia()}})
