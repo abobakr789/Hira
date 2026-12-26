@@ -19181,9 +19181,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=75153b9a6605";
+    var s=document.createElement("script");s.src="app-more.js?v=695ea5fd8744";
     s.onload=function(){
-      if(window.__moreBuild==="75153b9a6605")return ok();
+      if(window.__moreBuild==="695ea5fd8744")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23031,6 +23031,8 @@ const PC_WHY={device:["تعطّل الجهاز","Device problem"],net:["انقط
 const PC_SUB={7:["الهوية الوطنية (دارنا)","National Identity"],8:["التربية الإسلامية","Islamic Education"],9:["اللغة العربية","Arabic"],10:["الدراسات الاجتماعية","Social Studies"]}
 ;
 ;;;const DARNA_LET=["أ","ب","ج","د","هـ"],DARNA_LET_EN=["A","B","C","D","E"]
+const DARNA_NUM={واحد:1,واحده:1,اثنان:2,اثنين:2,اثنتان:2,اثنا:2,اثنتا:2,اثنتي:2,ركعتان:2,سنتان:2,ساعتان:2,ساعتين:2,مرتين:2,اسبوعين:2,شهران:2,شهرين:2,يومان:2,يومين:2,شخصان:2,سؤالين:2,كيلومتران:2,كتابين:2,حذاءين:2,لغتان:2,درهمان:2,ثلاث:3,ثلاثه:3,اربع:4,اربعه:4,خمس:5,خمسه:5,ست:6,سته:6,سبع:7,سبعه:7,ثمان:8,ثماني:8,ثمانيه:8,تسع:9,تسعه:9,عشر:10,عشره:10,عشرون:20,عشرين:20,ثلاثون:30,ثلاثين:30,اربعون:40,اربعين:40,خمسون:50,خمسين:50,مئه:100,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,thirteen:13,fifteen:15,twenty:20,thirty:30,forty:40,hundred:100}
+;
 ;;;let darnaAudio=null
 ;;;;;let mxWl=null
 ;

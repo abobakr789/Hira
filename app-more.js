@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="75153b9a6605"
+window.__moreBuild="695ea5fd8744"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -11236,7 +11236,15 @@ const{error:e}=await sb.rpc("mx_practice",{p_fn:"del",p_args:{id:b.dataset.del}}
 if(e){toast("تعذّر: "+e.message)
 return}if(N&&N.id===b.dataset.del)N=null
 draw()})}
-await draw()}function darnaParse(aq){const units=[];(aq||[]).filter(x=>x.questions).sort((x,y)=>x.sort_order-y.sort_order).forEach(x=>{const q=x.questions,pos=Math.floor(x.sort_order/10),tier=x.sort_order%10||1
+await draw()}var optNum=s=>{const t=String(s||"").replace(/[\u064b-\u0652\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").toLowerCase()
+if(t.length>40)return null
+const d=t.match(/\d[\d,]*(\.\d+)?/g)
+if(d)return d.length===1?Number(d[0].replace(/,/g,"")):null
+let v=0,n=0
+for(const w of t.split(/[^\u0621-\u064aa-z]+/)){const k=DARNA_NUM[w]!==undefined?DARNA_NUM[w]:w[0]==="و"?DARNA_NUM[w.slice(1)]:undefined
+if(k!==undefined){v+=k
+n++}}return n?/شهر|month/.test(t)?v/12:v:null}
+function darnaParse(aq){const units=[];(aq||[]).filter(x=>x.questions).sort((x,y)=>x.sort_order-y.sort_order).forEach(x=>{const q=x.questions,pos=Math.floor(x.sort_order/10),tier=x.sort_order%10||1
 let s=String(q.stem_ar||""),scene=null
 if(s.startsWith("⟦ط2⟧"))s=s.slice(4).trim()
 else{const m=s.match(/^⟦([\s\S]*?)⟧\n?/)
@@ -11400,8 +11408,10 @@ const M=young||AR||SS?await darnaMedia(att):{}
 const SSA=SS&&Object.values(M).some(x=>x&&x.audio),SAY=young||SSA
 const LK="hira-darna-"+att
 const FIX=/\((أ|ب|ج|د|A|B|C|D)\)|الثلاث|كلاهما|تساو|منها$|None of|All three|equal/i,NUMO=/^\D{0,12}[\d٠-٩]/
+const ASC=l=>{const v=l.map(o=>optNum(o.text))
+return v.every((x,i)=>x!==null&&(!i||x>v[i-1]))}
 units.forEach(u=>u.items.forEach(it=>{const m=M[it.id]||{}
-if(m.audio||m.opts||it.opts.length<3||it.opts.some(o=>FIX.test(o.text||""))||it.opts.every(o=>NUMO.test(o.text||"")))return
+if(m.audio||m.opts||ASC(it.opts)||it.opts.length<3||it.opts.some(o=>FIX.test(o.text||""))||it.opts.every(o=>NUMO.test(o.text||"")))return
 const w=o=>{let x=2166136261
 const k=att+it.id+o.id
 for(let i=0;i<k.length;i++)x=Math.imul(x^k.charCodeAt(i),16777619)
