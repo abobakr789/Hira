@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="c1653f172a9d"
+window.__moreBuild="c793279f6cc1"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -11565,7 +11565,8 @@ String(s).split("\n").forEach(ln=>{const t=ln.trim()
 if(!t)return
 if(/^\|.*\|$/.test(t)){rows.push(t.slice(1,-1).split("|").map(c=>c.trim()))
 return}flush()
-out.push(`<p dir="auto">${esc(t)}</p>`)})
+const v=t.split(" * ")
+out.push(v.length===2?`<p class="dn-v" dir="rtl"><span>${esc(v[0])}</span> <span>${esc(v[1])}</span></p>`:`<p dir="auto">${esc(t)}</p>`)})
 flush()
 return out.join("")}function darnaSay(text){const en=!!document.querySelector(".dn[lang=en]"),no=()=>toast(en?"Ask your teacher to read it to you.":"اطلب من معلمك أن يقرأ لك")
 if(!("speechSynthesis"in window)){no()
@@ -11825,7 +11826,7 @@ return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
 const ORD=EN?["Picture one","Picture two","Picture three","Picture four"]:["الصورة الأولى","الصورة الثانية","الصورة الثالثة","الصورة الرابعة"]
 const hasPics=it=>{const P=(M[it.id]||{}).opts||{}
 return it.opts.length&&it.opts.every(o=>P[o.id])}
-const sayClean=t=>String(t).split("\n").map(ln=>{const x=ln.trim()
+const sayClean=t=>String(t).split("\n").map(ln=>{const x=ln.trim().replace(" * ","، ")
 return/^\|.*\|$/.test(x)?x.slice(1,-1).split("|").map(c=>c.trim()).filter(Boolean).join(EN?", ":"، "):x}).filter(Boolean).join(". ").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/[«»“”]/g,"")
 const readText=()=>sayClean([u.newScene?u.scene||"":"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>hasPics(it)?ORD[j]:LET[j]+". "+(o.text||""))])].join("\n"))
 h(`<section class="section dn"${DN}><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${SS?u.newScene?tx("مصدر جديد","New source"):tx("المصدر","The source"):AR&&LSN(u)?tx("🎧 الاستماع","🎧 Listening"):NNA?u.newScene?"New text":"The text":EN?young?u.newScene?"🔊 New story":"The story":u.newScene?"New text":"The text":AR&&LSN(u)?"🎧 الاستماع":MY&&young?u.newScene?"🔊 قصة جديدة":"القصة":MY||AR?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${darnaStem(u.scene)}${AR&&LSN(u)?listenBox(u):""}</div>`:""}\n        <div class="dn-card">\n          ${young||SSA&&clips().length&&(!u.newScene||(M[first.id]||{}).scene)?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="${tx("استمع إلى السؤال","Listen to the question")}">🔊 ${SS?tx("اقرأ لي","Read to me"):tx("استمع","Listen")}</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!dnFull(u.items[k-1],ans[u.items[k-1].id])?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${dnKind(it)?dnPlay(it,ans[it.id],tx,EN):(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
@@ -12721,7 +12722,7 @@ const flush=()=>{if(tb.length){out+=`<table class="af-tb">${tb.map((r,i)=>`<tr>$
 tb=[]}}
 L.forEach(l=>{if(/^\s*\|/.test(l))tb.push(l.split("|").slice(1,-1).map(c=>c.trim()))
 else{flush()
-if(l.trim())out+=`<p>${esc(l)}</p>`}})
+if(l.trim())out+=`<p>${esc(l.replace(" * ","   …   "))}</p>`}})
 flush()
 return out}async function pageMaeyarAngoff(){const h=navH()
 setNav("teacher")
