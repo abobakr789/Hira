@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="4c61ecb703c5"
+window.__moreBuild="a141a4a12d77"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -25242,10 +25242,10 @@ let rw=reader&&reader.words||[]
 if(en&&rw.length){const hasEn=w=>/[A-Za-z]/.test(w&&w[1]||""),tx={}
 const need=rw.filter(w=>w&&w[0]&&!hasEn(w)).map(w=>w[0])
 if(need.length){try{const{data}=await sb.from("reader_word_en").select("word, en").in("word",need);(data||[]).forEach(r=>{tx[r.word]=r.en})}catch(e){}}if(need.some(w=>!tx[w])){try{const d=await(await fetch("data/reader-en.json")).json()
-need.forEach(w=>{if(!tx[w]&&Object.prototype.hasOwnProperty.call(d,w))tx[w]=d[w]})}catch(e){}}rw=rw.map(w=>!w?null:hasEn(w)?w:tx[w[0]]?[w[0],tx[w[0]]]:null).filter(Boolean)}const lessons=[{id:l.id,code:l.code,title:l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw}]
-if(l.unit_id){try{const{data}=await sb.from("lessons").select("id, sort_order, title_ar, game_items(game, source, payload, sort_order), lesson_summaries(content)").eq("unit_id",l.unit_id).neq("id",l.id).order("sort_order");(data||[]).forEach(x=>{const ls=Array.isArray(x.lesson_summaries)?x.lesson_summaries[0]:x.lesson_summaries
+need.forEach(w=>{if(!tx[w]&&Object.prototype.hasOwnProperty.call(d,w))tx[w]=d[w]})}catch(e){}}rw=rw.map(w=>!w?null:hasEn(w)?w:tx[w[0]]?[w[0],tx[w[0]]]:null).filter(Boolean)}const lessons=[{id:l.id,code:l.code,title:en&&l.title_en||l.title_ar,items:gameItems,words:c.words||[],quiz:c.quiz||[],rw}]
+if(l.unit_id){try{const{data}=await sb.from("lessons").select("id, sort_order, title_ar, title_en, game_items(game, source, payload, sort_order), lesson_summaries(content)").eq("unit_id",l.unit_id).neq("id",l.id).order("sort_order");(data||[]).forEach(x=>{const ls=Array.isArray(x.lesson_summaries)?x.lesson_summaries[0]:x.lesson_summaries
 const k=ls&&ls.content||{}
-lessons.push({id:x.id,title:x.title_ar,items:x.game_items||[],words:k.words||[],quiz:k.quiz||[]})})}catch(e){}}if(!document.body.contains(box))return
+lessons.push({id:x.id,title:en&&x.title_en||x.title_ar,items:x.game_items||[],words:k.words||[],quiz:k.quiz||[]})})}catch(e){}}if(!document.body.contains(box))return
 const playerId=state.session?.user?.id&&isStudent()?state.session.user.id:null
 let pendingResult
 let hasStamp=null
@@ -25274,8 +25274,8 @@ const ratio=score/max
 const diff=best?score*best.max_score-best.score*max:0
 const label=!best?t("أول نتيجة لك","First score"):diff>0?t("رقم شخصي جديد","New personal best"):diff===0?t("عادلت أفضل نتيجة","Matched your best"):t("حاول مجددًا","Try again")
 const marks=best?Math.ceil(best.score*max/best.max_score)-score:0
-const hint=diff<0?t("للمعادلة أو التفوّق تحتاج إلى ","To match or beat your best, gain ")+marks+t(" من درجات الجولة"," more on this round"):diff>0?t("تحسّنت بمقدار ","Improved by ")+Number((100*diff/(max*best.max_score)).toFixed(2))+t(" نقطة مئوية"," percentage points"):score===max?t("حافظ على الدرجة الكاملة","Keep your perfect score"):t("هدفك القادم ","Next target ")+(score+1)+" / "+max
-const line=(title,value)=>`<span>${title} <bdi dir="ltr">${Number((100*value).toFixed(2))}%</bdi></span><i><u style="width:${100*value}%"></u></i>`
+const hint=diff<0?t("للمعادلة أو التفوّق تحتاج إلى ","To match or beat your best, gain ")+marks+t(" من درجات الجولة"," more on this round"):diff>0?t("تحسّنت بمقدار ","Improved by ")+Math.max(1,Math.round(100*diff/(max*best.max_score)))+t(" نقطة مئوية"," percentage points"):score===max?t("حافظ على الدرجة الكاملة","Keep your perfect score"):t("هدفك القادم ","Next target ")+(score+1)+" / "+max
+const line=(title,value)=>`<span>${title} <bdi dir="ltr">${value<1?Math.min(99,Math.round(100*value)):100}%</bdi></span><i><u style="width:${100*value}%"></u></i>`
 el.insertAdjacentHTML("beforebegin",`<span class="personal-challenge" role="status" dir="${en?"ltr":"rtl"}">\n        <strong>${t("تحدَّ نفسك","Challenge yourself")} · ${label}</strong>\n        ${best?line(t("أفضل نتيجة سابقة","Previous best"),best.score/best.max_score):""}\n        ${line(t("هذه الجولة","This round"),ratio)}\n        <span>${hint}</span></span>`)}async function lessonResults(){try{if(pendingResult)await pendingResult
 const rows=[]
 for(let offset=0;;offset+=500){if(state.session?.user?.id!==playerId)return null
@@ -25289,7 +25289,7 @@ const gap=window.HiraGap&&l.code?await window.HiraGap.load(l.code):null
 const sixSj=SUBJECT_BY_ID[(l.units||{}).subject_id]||"islamic",six=window.HiraSix?await window.HiraSix.load(l,sixSj,summary&&summary.content):null
 const exam=window.HiraExam?await window.HiraExam.load(l):null
 if(!document.body.contains(box))return
-const cfg={gap,mapj,chart,six,exam,sixSend:six&&six.mic&&sixSpeak(l,sixSj)||null,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
+const cfg={full:true,gap,mapj,chart,six,exam,sixSend:six&&six.mic&&sixSpeak(l,sixSj)||null,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
 document.getElementById("arcBack").onclick=()=>window.HiraArcade.mount(box,cfg)
 runGame(l,gameItems,(promise,el,score,max)=>{pendingResult=promise
 celebrateStamp(el,score,max,promise)
@@ -25491,7 +25491,7 @@ const name=s=>s.profiles&&s.profiles.full_name_ar||"—"
 const rows=(st||[]).map(s=>({s,r:by[s.student_id]})).sort((a,b)=>(b.r?b.r.best:-1)-(a.r?a.r.best:-1))
 const day=d=>{const x=new Date(d)
 return`${x.getDate()}/${x.getMonth()+1}`}
-body.innerHTML=`<div class="arc-rep-k"><div><b>${T(`${played} من ${ids.length}`,`${played} of ${ids.length}`)}</b>${T("لعبوا","played")}</div><div><b>${avg}%</b>${T("متوسّط أفضل نتيجة","avg best score")}</div><div><b>${P.length}</b>${T("عدد الجولات","rounds")}</div>\n          <div class="arc-rep-modes">${Object.entries(modes).map(([m,n])=>`<span>${MODE[m]||m} <b>${n}</b></span>`).join("")||`<span class="muted">${T("لا جولات بعد","No rounds yet")}</span>`}</div></div>\n        ${top.length?`<h4>${T("أكثر ما أخطأ فيه الفصل","Most missed by the class")}</h4><ol class="arc-rep-miss">${top.map(([t,n])=>`<li><span dir="auto">${esc(t)}</span><i style="--w:${Math.round(100*n/Math.max(played,1))}%"></i><b>${stN(n)}</b></li>`).join("")}</ol>\n          <p class="muted" style="font-size:.85rem">${T("اقتراح: ابدأ الحصة القادمة بسؤالين من أعلى هذه القائمة.","Tip: open the next lesson with two items from the top of this list.")}</p>`:""}\n        <h4>${T("الطلاب","Students")}</h4><div class="arc-rep-st">${rows.map(({s,r})=>`<div class="${r?"":"off"}"><span>${esc(name(s))}</span>${r?`<b>${Math.round(r.best*100)}%</b><small>${rdN(r.n)} · ${day(r.last)}</small>`:`<small>${T("لم يلعب بعد","Not played yet")}</small>`}</div>`).join("")}</div>`}
+body.innerHTML=`<div class="arc-rep-k"><div><b>${T(`${played} من ${ids.length}`,`${played} of ${ids.length}`)}</b>${T("لعبوا","played")}</div><div><b>${avg}%</b>${T("متوسّط أفضل نتيجة","avg best score")}</div><div><b>${P.length}</b>${T("عدد الجولات","rounds")}</div>\n          <div class="arc-rep-modes">${Object.entries(modes).map(([m,n])=>`<span>${MODE[m]||m} <b>${n}</b></span>`).join("")||`<span class="muted">${T("لا جولات بعد","No rounds yet")}</span>`}</div></div>\n        ${top.length?`<h4>${T("أكثر ما أخطأ فيه الفصل","Most missed by the class")}</h4><ol class="arc-rep-miss">${top.map(([t,n])=>`<li><span dir="auto">${esc(t).replace(/﴿[^﴾]*﴾/g,a=>`<span class="sx-q">${a}</span>`)}</span><i style="--w:${Math.round(100*n/Math.max(played,1))}%"></i><b>${stN(n)}</b></li>`).join("")}</ol>\n          <p class="muted" style="font-size:.85rem">${T("اقتراح: ابدأ الحصة القادمة بسؤالين من أعلى هذه القائمة.","Tip: open the next lesson with two items from the top of this list.")}</p>`:""}\n        <h4>${T("الطلاب","Students")}</h4><div class="arc-rep-st">${rows.map(({s,r})=>`<div class="${r?"":"off"}"><span>${esc(name(s))}</span>${r?`<b>${Math.round(r.best*100)}%</b><small>${rdN(r.n)} · ${day(r.last)}</small>`:`<small>${T("لم يلعب بعد","Not played yet")}</small>`}</div>`).join("")}</div>`}
 rep.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{rep.querySelectorAll("[data-rc]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
 load(b.dataset.rc)})
 load(mine[0].id)}function runGame(l,items,trackResult){const roundOwner=state.session?.user?.id
@@ -25610,7 +25610,7 @@ sel.classList.add("ok")
 sel.classList.remove("sel")
 sel=null
 done++
-if(done===c.pairs.length)feedback(miss===0,c.pairs.map(p=>`${esc(p[0])} ← ${esc(p[1])}`).join("<br>"))}else{miss++
+if(done===c.pairs.length)feedback(miss===0,c.pairs.map(p=>`${esc(p[0])} ${en?"→":"←"} ${esc(p[1])}`).join("<br>"))}else{miss++
 secondTry(c)
 b.classList.add("no")
 setTimeout(()=>b.classList.remove("no"),500)}})}else if(c.type==="order"){const bank=shuffle(c.chunks.map((t,k)=>({t,k})))
