@@ -447,4 +447,11 @@ ta.value=txt
 document.body.appendChild(ta)
 ta.select()
 document.execCommand("copy")
-ta.remove()}toast("تم نسخ ملخص ولي الأمر للحافظة")}catch{toast("تعذّر النسخ التلقائي")}}})()
+ta.remove()}toast("تم نسخ ملخص ولي الأمر للحافظة")}catch{let ok=false
+try{const ta=document.createElement("textarea")
+ta.value=txt
+ta.style.cssText="position:fixed;top:0;opacity:0"
+document.body.appendChild(ta)
+ta.select()
+ok=document.execCommand("copy")
+ta.remove()}catch{}toast(ok?"تم نسخ ملخص ولي الأمر للحافظة":"تعذّر النسخ التلقائي")}}})()

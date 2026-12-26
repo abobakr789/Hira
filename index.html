@@ -21924,10 +21924,10 @@ const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||n
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 const rest=()=>{if(lc&&/^AR-Y\d+-(NN|GC)-/.test(lc))deckGoals(lc,fr)
 if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
-tl.src=new URL("hiraa/presenter/tools.js?v=3",location.href.split("#")[0]).href
+tl.src=new URL("hiraa/presenter/tools.js?v=4",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261226w",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261226x",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()&&lc&&/^IE-Y\d/.test(lc)){const nx=d.createElement("script")
