@@ -451,6 +451,12 @@ dialog::backdrop { background: rgba(10, 15, 22, .55); }
 .present-overlay { position: fixed; inset: 0; z-index: 80; background: #0A0F16; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 .present-overlay[hidden] { display: none; }
 .present-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; color: #F3F1EA; }
+
+#playOv { position: fixed; inset: 0; z-index: 2147482000; background: #DDF1FF; display: flex; flex-direction: column; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+#playOv iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+.play-bar { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #fff; border-bottom: 1px solid #CFE6F7; }
+.play-bar b { color: #0B2F52; font-size: 1rem; }
+.play-bar .play-x { min-height: 44px; background: #0B5FA5; color: #fff; border: 0; }
 .present-overlay iframe { flex: 1; width: 100%; border: 0; background: #000; }
 @media (max-width: 640px) { .t-row { grid-template-columns: 28px 1fr; } .t-meta { grid-column: 1 / -1; } }
 
@@ -19181,9 +19187,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=695ea5fd8744";
+    var s=document.createElement("script");s.src="app-more.js?v=b6a507e9d835";
     s.onload=function(){
-      if(window.__moreBuild==="695ea5fd8744")return ok();
+      if(window.__moreBuild==="b6a507e9d835")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21179,7 +21185,7 @@ else intro()}}
 video.addEventListener("timeupdate",open)
 video.addEventListener("ended",open)}else intro()}new MutationObserver(()=>document.querySelectorAll(".vchal:not([data-ready])").forEach(vcInit)).observe(document.body,{childList:true,subtree:true})
 document.addEventListener("click",async e=>{const a=e.target.closest('a[href^="resources/"]')
-if(!a)return
+if(!a||a.dataset.play)return
 e.preventDefault()
 const href=new URL(a.getAttribute("href"),location.href.split("#")[0]).href
 const w=window.open("","_blank")
@@ -21529,7 +21535,42 @@ o.hidden=false
 document.getElementById("pClose").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen()
 o.hidden=true
 o.innerHTML=""}
-document.getElementById("pFull").onclick=()=>o.requestFullscreen?o.requestFullscreen():null}document.addEventListener("click",e=>{const b=e.target.closest("[data-present]")
+document.getElementById("pFull").onclick=()=>o.requestFullscreen?o.requestFullscreen():null}function playIn(url,title,from){const old=document.getElementById("playOv")
+if(old)old.remove()
+const o=document.createElement("div")
+o.id="playOv"
+o.setAttribute("role","dialog")
+o.setAttribute("aria-modal","true")
+o.setAttribute("aria-label",title)
+const en=/[?&]lang=en|\/en\.html/.test(url)||LANG==="en"
+o.dir=en?"ltr":"rtl"
+o.innerHTML=`<div class="play-bar"><button type="button" class="btn btn-small play-x">${en?"← Back to Hiraa":"→ رجوع إلى حراء"}</button><b>${esc(title)}</b></div><iframe src="${esc(url)}" title="${esc(title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+document.body.appendChild(o)
+document.body.style.overflow="hidden"
+try{history.pushState({hiraaPlay:1},"")}catch(e){}const fr=o.querySelector("iframe"),end=()=>{window.removeEventListener("popstate",end)
+window.removeEventListener("hashchange",end)
+document.removeEventListener("keydown",key)
+o.remove()
+document.body.style.overflow=""
+if(from&&from.isConnected)from.focus({preventScroll:true})}
+const leave=()=>{end()
+if(history.state&&history.state.hiraaPlay)history.back()},key=e=>{if(e.key==="Escape")leave()}
+o.querySelector(".play-x").onclick=leave
+window.addEventListener("popstate",end)
+window.addEventListener("hashchange",end)
+document.addEventListener("keydown",key)
+fr.onload=()=>{try{fr.contentDocument.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]"),i=a?a.href.indexOf("#/"):-1
+if(i<0)return
+e.preventDefault()
+e.stopPropagation()
+const to=a.href.slice(i)
+setTimeout(()=>{end()
+location.hash=to})},true)
+fr.contentWindow.focus()}catch(e){}}}document.addEventListener("click",e=>{const a=e.target.closest("a[data-play]")
+if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return
+e.preventDefault()
+playIn(a.getAttribute("href"),a.dataset.play,a)})
+document.addEventListener("click",e=>{const b=e.target.closest("[data-present]")
 if(b&&!b.dataset.file)present(b.dataset.present,b.dataset.title)})
 ;
 const MFA_START=new Date("2026-11-30T00:00:00+04:00")
