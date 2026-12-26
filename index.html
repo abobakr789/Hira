@@ -14348,7 +14348,7 @@ const end=()=>finish("exam",pts,max,{title:name,missed,sub:`<span class="ex-rep"
 draw()}return{load,card,play}}()
 window.HiraEvidence=function(){"use strict"
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-const CODES={"AR-Y5-N-T1-L12":"7d4a79","SS-Y5-NN-T2-L07":"f3ec50","SS-Y5-T1-L01":"ed76ce","SS-Y5-T1-L02":"bee8d6","SS-Y5-T1-L03":"b5eb7d","SS-Y5-T1-L04":"6d7a03","SS-Y5-T1-L05":"23994f","SS-Y5-T1-L06":"c9da32"},C={}
+const CODES={"AR-Y5-N-T1-L12":"7d4a79","SS-Y5-NN-T2-L07":"f3ec50","SS-Y5-T1-L01":"ed76ce","SS-Y5-T1-L02":"bee8d6","SS-Y5-T1-L03":"b5eb7d","SS-Y5-T1-L04":"6d7a03","SS-Y5-T1-L05":"23994f","SS-Y5-T1-L06":"c9da32","SS-Y5-T1-L07":"1a9dad","SS-Y5-T1-L08":"93a6c1","SS-Y5-T1-L09":"14f4ec","SS-Y5-T1-L10":"33c1b4","SS-Y5-T1-L11":"d5c54a","SS-Y5-T1-L12":"1e4d1f","SS-Y5-T1-L13":"a7d630","SS-Y5-T1-L14":"09beda","SS-Y5-T1-L15":"ddbef5","SS-Y5-T1-L16":"359f59","SS-Y5-T1-L17":"3a68ba","SS-Y5-T1-L18":"c24e2a","SS-Y5-T1-L19":"9d9416","SS-Y5-T1-L20":"d46ac4","SS-Y5-T1-L21":"2004db","SS-Y5-T1-L22":"ba35ae"},C={}
 const has=code=>!!CODES[code]
 const load=code=>C[code]=C[code]||fetch(`art/evid/${code}.json?v=${CODES[code]}`).then(r=>{if(!r.ok)throw new Error(code)
 return r.json()}).catch(e=>{delete C[code]
