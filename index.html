@@ -457,6 +457,12 @@ dialog::backdrop { background: rgba(10, 15, 22, .55); }
 .play-bar { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #fff; border-bottom: 1px solid #CFE6F7; }
 .play-bar b { color: #0B2F52; font-size: 1rem; }
 .play-bar .play-x { min-height: 44px; background: #0B5FA5; color: #fff; border: 0; }
+.play-bar img { height: 30px; width: auto; margin-inline-start: auto; }
+.play-ask { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(11, 47, 82, .55); }
+.play-ask > div { background: #fff; border-radius: 16px; padding: 22px; width: min(360px, 100%); text-align: center; }
+.play-ask b { font-size: 1.2rem; color: #0B2F52; }
+.play-ask p { margin: 6px 0 16px; color: #3B566E; }
+.play-ask .btn { width: 100%; min-height: 48px; margin-top: 8px; justify-content: center; }
 .present-overlay iframe { flex: 1; width: 100%; border: 0; background: #000; }
 @media (max-width: 640px) { .t-row { grid-template-columns: 28px 1fr; } .t-meta { grid-column: 1 / -1; } }
 
@@ -19557,7 +19563,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:"){window.addEventLis
 let swReloaded=false
 const hadSw=!!navigator.serviceWorker.controller
 const SW_BUSY=/^#\/(test|exam|live|duel|pass|placement-take|ar-mock-attempt|igcse-attempt|igcse-paper|igcse-practice|bench-[a-z-]+|darna(-[a-z]+)?|maeyar-(student|recite|makeup|kg)|recite-turn|write|spell|competition|eca-session|remote|journey|unit|survey|seerah-practice)(\/|\?|$)/
-const swBusy=()=>SW_BUSY.test(location.hash)||!!document.querySelector(".rec-on, [data-recording='1']")
+const swBusy=()=>SW_BUSY.test(location.hash)||!!document.querySelector(".rec-on, #playOv, [data-recording='1']")
 const swApply=()=>{if(swReloaded)return
 swReloaded=true
 location.reload()}
@@ -19565,8 +19571,10 @@ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(swReloaded||
 if(!swBusy()){swApply()
 return}setTimeout(()=>{try{toast(CT("يتوفّر تحديث جديد لحراء، وسيُطبَّق بعد أن تنتهي.","A new version of Hiraa is ready. It will apply when you finish."))}catch(e){}},0)
 const wait=()=>{if(!swBusy()){removeEventListener("hashchange",wait)
+removeEventListener("hiraa:playend",wait)
 setTimeout(swApply,50)}}
-addEventListener("hashchange",wait)})}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1
+addEventListener("hashchange",wait)
+addEventListener("hiraa:playend",wait)})}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true
 let LANG="ar"
 try{LANG=localStorage.getItem("hira-lang")||"ar"}catch(e){}let LANG_USER=LANG
@@ -21579,28 +21587,66 @@ o.setAttribute("aria-modal","true")
 o.setAttribute("aria-label",title)
 const en=/[?&]lang=en|\/(en|arabic-nn|social-en)\.html/.test(url)||LANG==="en"
 o.dir=en?"ltr":"rtl"
-o.innerHTML=`<div class="play-bar"><button type="button" class="btn btn-small play-x">${en?"← Back to Hiraa":"→ رجوع إلى حراء"}</button><b>${esc(title)}</b></div><iframe src="${esc(url)}" title="${esc(title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+o.innerHTML=`<div class="play-bar"><button type="button" class="btn btn-small play-x"><span aria-hidden="true">✕</span> ${en?"Exit":"خروج"}</button><b>${esc(title)}</b><img src="${artUrl("art/brand/hiraa-lockup-light.svg")}" alt="${en?"Hiraa":"حراء"}"></div><iframe src="${esc(url)}" title="${esc(title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
 document.body.appendChild(o)
 document.body.style.overflow="hidden"
-try{history.pushState({hiraaPlay:1},"")}catch(e){}const fr=o.querySelector("iframe"),end=()=>{window.removeEventListener("popstate",end)
+const mark=()=>{try{history.pushState({hiraaPlay:1},"")}catch(e){}}
+mark()
+const fr=o.querySelector("iframe"),doc=()=>{try{return fr.contentDocument}catch(e){return null}}
+const tidy=()=>{const d=doc()
+if(!d||!d.head||!d.body||d.URL==="about:blank")return false
+if(!d.getElementById("inHiraa")){const c=d.createElement("style")
+c.id="inHiraa"
+c.textContent="header>img,.bar>img{visibility:hidden!important}.lsn2{display:none!important}"
+d.head.appendChild(c)}return true}
+const tm=setInterval(()=>{if(tidy())clearInterval(tm)},40)
+const mid=()=>{const d=doc()
+if(!d||!d.body)return false
+const q=x=>d.querySelector(x)
+if(q("#mapbox"))return!q("#pick.on")&&!q("#end.on")
+if(q("#track")&&q("#play"))return!q("#play").hidden
+return d.body.classList.contains("play")||d.body.classList.contains("diving")||!!q("#app .card .row [onclick='home()']")||!!q("#app .card.met")}
+const end=()=>{clearInterval(tm)
+window.removeEventListener("popstate",pop)
 window.removeEventListener("hashchange",end)
 document.removeEventListener("keydown",key)
 o.remove()
 document.body.style.overflow=""
-if(from&&from.isConnected)from.focus({preventScroll:true})}
-const leave=()=>{end()
-if(history.state&&history.state.hiraaPlay)history.back()},key=e=>{if(e.key==="Escape")leave()}
+if(from&&from.isConnected)from.focus({preventScroll:true})
+setTimeout(()=>window.dispatchEvent(new Event("hiraa:playend")),400)}
+const out=()=>{end()
+if(history.state&&history.state.hiraaPlay)history.back()}
+const ask=go=>{if(o.querySelector(".play-ask"))return
+const q=document.createElement("div")
+q.className="play-ask"
+q.setAttribute("role","alertdialog")
+q.setAttribute("aria-label",en?"Exit the game?":"هل تريد الخروج؟")
+q.innerHTML=`<div><b>${en?"Do you want to exit?":"هل تريد الخروج؟"}</b><p>${en?"You have not finished this round.":"لم تُكمل هذه الجولة بعد."}</p><button type="button" class="btn btn-primary" data-stay>${en?"Keep playing":"أُكمل اللعب"}</button><button type="button" class="btn btn-ghost" data-go>${en?"Exit":"خروج"}</button></div>`
+o.appendChild(q)
+const stay=()=>{q.remove()
+try{fr.contentWindow.focus()}catch(e){}}
+q.querySelector("[data-stay]").onclick=stay
+q.querySelector("[data-go]").onclick=go
+q.querySelector("[data-stay]").focus()}
+const leave=()=>mid()?ask(out):out(),key=e=>{if(e.key!=="Escape")return
+const q=o.querySelector(".play-ask [data-stay]")
+if(q)q.click()
+else leave()}
+const pop=()=>{if(mid()){mark()
+ask(out)}else end()}
 o.querySelector(".play-x").onclick=leave
-window.addEventListener("popstate",end)
+window.addEventListener("popstate",pop)
 window.addEventListener("hashchange",end)
 document.addEventListener("keydown",key)
-fr.onload=()=>{try{fr.contentDocument.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]"),i=a?a.href.indexOf("#/"):-1
+fr.onload=()=>{tidy()
+try{fr.contentDocument.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]"),i=a?a.href.indexOf("#/"):-1
 if(i<0)return
 e.preventDefault()
 e.stopPropagation()
-const to=a.href.slice(i)
-setTimeout(()=>{end()
-location.hash=to})},true)
+const to=a.href.slice(i),go=()=>{end()
+location.hash=to}
+if(mid())ask(go)
+else setTimeout(go)},true)
 fr.contentWindow.focus()}catch(e){}}}document.addEventListener("click",e=>{const a=e.target.closest("a[data-play]")
 if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return
 e.preventDefault()
