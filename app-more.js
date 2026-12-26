@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fbb3311e8fda"
+window.__moreBuild="8e5df53d2ff0"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -1558,7 +1558,7 @@ w.document.close(),window.__hicClean&&window.__hicClean(w.document)}async functi
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===+year&&c.track==="native"&&c.subject_id===2)
 if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",+year).eq("track","native").eq("subject_id",2).order("name").limit(30)
-cls=data||[]}const tgtH=()=>sid?`<div class="mdr-tgt"><label>🎯 هَدَفُ الطَّلاقَةِ لِلصَّفِّ ${MDR_GN[year]} في مَدْرَسَتِكَ (كَلِمَة/دَقيقَة):</label><input type="number" min="20" max="250" id="mdrTgtV" value="${target||""}" placeholder="مثال: 90"><button class="btn btn-ghost btn-small" id="mdrTgtS">حفظ</button><small class="muted">يظهر خطًّا في منحنى كل طالب.</small></div>`:""
+cls=data||[]}const tgtH=()=>sid?`<div class="mdr-tgt"><label>🎯 هَدَفُ الطَّلاقَةِ لِلصَّفِّ ${MDR_GN[year]} في مَدْرَسَتِكَ (كَلِمَة/دَقيقَة):</label><input type="number" min="20" max="250" id="mdrTgtV" value="${target||""}" placeholder="${(MDR_ORF[+year]||[])[2]?`المقترح: ${MDR_ORF[+year][2]}`:""}"><button class="btn btn-ghost btn-small" id="mdrTgtS">حفظ</button><small class="muted">يظهر خطًّا في منحنى كل طالب. ${mdrOrf(year)}</small></div>`:""
 if(!cls.length){el.innerHTML=`<div class="mdr-card">${tgtH()}<p class="muted">لا توجد فصول مرتبطة بك في هذا الصف، فلا تظهر خريطة الفصل.</p></div>`
 wireT()
 return}let cur=cls[0].id
@@ -2030,7 +2030,7 @@ sk[k][1]+=k2[k][1]}})})
 const wp=SS.map(s=>R[s.id]&&R[s.id].wpm).filter(Boolean)
 rep.innerHTML=`<div class="mdr-card"><h3>📊 تَقْريرُ الْقِراءَةِ وَالتَّعْبيرِ</h3>\n          ${cls.length>1?`<div class="rd-cls">${cls.map(c=>`<button class="btn btn-small ${c.id===cur?"btn-primary":"btn-ghost"}" data-cls="${c.id}">${esc(c.name)}</button>`).join("")}</div>`:""}\n          <div class="lp-stats"><div><b><bdi dir="ltr">${qd.length}/${SS.length}</bdi></b><small>أَجابوا عَنِ الْأَسْئِلَةِ</small></div><div><b>${avg==null?"—":avg+"%"}</b><small>مُتَوَسِّطُ الْفَهْمِ</small></div><div><b>${wp.length?Math.round(wp.reduce((a,b)=>a+b,0)/wp.length):"—"}</b><small>مُتَوَسِّطُ الطَّلاقَةِ (كَلِمَة/دَقيقَة)</small></div><div><b><bdi dir="ltr">${ex.length}/${SS.length}</bdi></b><small>أَرْسَلوا التَّعْبيرَ</small></div></div>\n          <div class="mdr-skills">${Object.keys(sk).filter(k=>sk[k][1]).map(k=>`<div><span>${MDR_SK[k][0]} ${MDR_SK[k][1]}</span>${mdrBar(sk[k][0],sk[k][1])}<b>${Math.round(sk[k][0]*100/sk[k][1])}%</b></div>`).join("")||`<p class="muted">تَظْهَرُ مُسْتَوَياتُ الْفَهْمِ عِنْدَما يُجيبُ الطُّلّابُ.</p>`}</div>\n          <div class="lp-tw"><table class="lp-tbl"><thead><tr><th>الطالب</th><th>الفهم</th><th>الطلاقة</th><th>قبل القراءة</th><th>التعبير</th></tr></thead><tbody>\n          ${SS.map(s=>{const r=R[s.id]
 const g=r&&r.quiz_at?r.score/(r.max_score||1)>=.8?"🟢":r.score/(r.max_score||1)>=.6?"🟡":"🔴":""
-return`<tr><td>${esc(s.name)}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${r&&r.wcpm!=null?`<b title="كلمات صحيحة في الدقيقة، قاسها المعلم">✔ ${r.wcpm}</b> <small>(${r.accuracy}%)</small>`:r&&r.wpm?`${r.wpm} <small class="muted">ذاتي</small>`:"—"}${REC[s.id]?`<br><button class="btn btn-ghost btn-small mdr-flu-b" data-st="${s.id}">🎧 ${r&&r.wcpm!=null?"أعِد القياس":"قِس من التسجيل"}</button>`:""}</td><td>${r&&r.pre?esc(r.pre).slice(0,120):"—"}</td><td>${r&&r.expression?`<details class="mdr-grade" data-st="${s.id}"><summary>${(r.expression.match(/\S+/g)||[]).length} كلمة ${r.expr_graded_at?"· ✅ قُيِّم":"· ✍️ للتقييم"}</summary><p style="white-space:pre-wrap">${esc(r.expression)}</p>${r.strat_note?`<p class="muted">بعد القراءة: ${esc(r.strat_note)}</p>`:""}\n              <div class="mdr-rbg">${MDR_RB.map((c,i)=>`<label>${c[0]} ${c[1]}<select data-rb="${i}"><option value="0">—</option>${[1,2,3,4].map(k=>`<option value="${k}" ${r.expr_rubric&&+r.expr_rubric[i]===k?"selected":""}>${k} · ${MDR_LV[k]}</option>`).join("")}</select></label>`).join("")}</div>\n              <textarea class="mdr-ta" rows="2" placeholder="ملاحظتك للطالب…">${esc(r.expr_feedback||"")}</textarea><button class="btn btn-primary btn-small mdr-gsave">💾 حفظ التقييم وإرساله للطالب</button></details>`:"—"}</td></tr>`}).join("")||`<tr><td colspan="5">لا يوجد طلاب في هذا الفصل</td></tr>`}\n          </tbody></table></div><p class="muted">القراءات الجهرية تصلك في صفحة «التسميع» بعنوان «قراءة جهرية».</p></div>`
+return`<tr><td>${esc(s.name)}</td><td>${r&&r.quiz_at?`${g} <bdi dir="ltr">${r.score}/${r.max_score}</bdi>`:"—"}</td><td>${r&&r.wcpm!=null?`<b title="كلمات صحيحة في الدقيقة، قاسها المعلم">✔ ${r.wcpm}</b> <small>(${r.accuracy}%)</small>`:r&&r.wpm?`${r.wpm} <small class="muted">ذاتي</small>`:"—"}${REC[s.id]?`<br><button class="btn btn-ghost btn-small mdr-flu-b" data-st="${s.id}">🎧 ${r&&r.wcpm!=null?"أعِد القياس":"قِس من التسجيل"}</button>`:`<br><button class="btn btn-ghost btn-small mdr-flu-b" data-st="${s.id}">${r&&r.wcpm!=null?"أعِد القياس وهو يقرأ":"قِس وهو يقرأ"}</button>`}</td><td>${r&&r.pre?esc(r.pre).slice(0,120):"—"}</td><td>${r&&r.expression?`<details class="mdr-grade" data-st="${s.id}"><summary>${(r.expression.match(/\S+/g)||[]).length} كلمة ${r.expr_graded_at?"· ✅ قُيِّم":"· ✍️ للتقييم"}</summary><p style="white-space:pre-wrap">${esc(r.expression)}</p>${r.strat_note?`<p class="muted">بعد القراءة: ${esc(r.strat_note)}</p>`:""}\n              <div class="mdr-rbg">${MDR_RB.map((c,i)=>`<label>${c[0]} ${c[1]}<select data-rb="${i}"><option value="0">—</option>${[1,2,3,4].map(k=>`<option value="${k}" ${r.expr_rubric&&+r.expr_rubric[i]===k?"selected":""}>${k} · ${MDR_LV[k]}</option>`).join("")}</select></label>`).join("")}</div>\n              <textarea class="mdr-ta" rows="2" placeholder="ملاحظتك للطالب…">${esc(r.expr_feedback||"")}</textarea><button class="btn btn-primary btn-small mdr-gsave">💾 حفظ التقييم وإرساله للطالب</button></details>`:"—"}</td></tr>`}).join("")||`<tr><td colspan="5">لا يوجد طلاب في هذا الفصل</td></tr>`}\n          </tbody></table></div><p class="muted">القراءات الجهرية تصلك في صفحة «التسميع» بعنوان «قراءة جهرية».</p></div>`
 rep.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{cur=b.dataset.cls
 drawR()})
 rep.querySelectorAll(".mdr-flu-b").forEach(b=>b.onclick=()=>{const s=SS.find(x=>x.id===b.dataset.st)
@@ -2590,7 +2590,9 @@ if(error){b.disabled=false
 toast("تعذّر الحفظ: "+error.message)
 return}toast(b.dataset.rv==="approved"?"اعتُمد الكتاب":"أُعيد للطالب")
 c.remove()}))}
-draw()}var mdrLvl=acc=>acc>=97?["🟢","مستوى مستقل: يقرأ النص وحده"]:acc>=90?["🟡","مستوى تعليمي: يقرأ بدعم المعلم"]:["🔴","مستوى صعب: يحتاج نصًّا أيسر أو تدريبًا مكثفًا"]
+draw()}var mdrLvl=(acc,n)=>n<50?["","المقروء أقل من 50 كلمة، فلا يكفي للحكم على مناسبة النص."]:acc>=95?["🟢","هذا النص يقرؤه وحده"]:acc>=90?["🟡","هذا النص يناسبه مع مساعدة"]:["🔴","هذا النص صعب عليه الآن: اختر نصًّا أيسر أو درّبه قبله"]
+var mdrOrf=y=>{const o=MDR_ORF[+y]
+return o?`للاسترشاد فقط: بلغ متوسط هذا الصف في فصل الربيع <bdi>${o[0]}</bdi> كلمة صحيحة في الدقيقة في مدارس خاصة ثنائية اللغة في السعودية والإمارات والكويت، و<bdi>${o[1]}</bdi> في مدارس حكومية بمنطقة الرياض. الدراستان أوليتان ونصوصهما مختلفة، فلا تجعل الرقم حدًّا للنجاح. وتقترح حراء هدفًا لنهاية السنة: <bdi>${o[2]}</bdi>.`:"لم نجد متوسطًا عربيًّا منشورًا لهذا الصف. قارن الطالب بقراءاته السابقة."}
 async function mdrFluDlg(X,l,s,rec,r,done,saver){let d=document.getElementById("mdrFluDlg")
 if(!d){d=document.createElement("dialog")
 d.id="mdrFluDlg"
@@ -2599,16 +2601,18 @@ document.body.appendChild(d)}const words=[]
 X.text.forEach((p,pi)=>p.split(" ").forEach(w=>words.push([w,pi])))
 const old=r&&r.fl_marks||{}
 const E=Object.assign({},old.e||{})
-let last=old.last!=null?old.last:words.length-1,sec=old.sec||rec.duration_sec||60,mode="err",et=1
-const{data:su}=await sb.storage.from("recitations").createSignedUrl(rec.audio_path,3600)
-d.innerHTML=`<h2 style="font-size:1.2rem">قياس طلاقة ${esc(s.name)} · «${esc(X.t)}»</h2>\n      <audio controls src="${su?su.signedUrl:""}" style="width:100%"></audio>\n      <p class="muted">استمع وتابع النص: اختر نوع الخطأ، ثم انقر الكلمة. النقر ثانية يمسحها. ثم حدّد آخر كلمة قرأها. الأنواع الثلاثة الأخيرة لا تُنقص عدد الكلمات الصحيحة.</p>\n      <div class="mdr-flu-tools"><button class="btn btn-small btn-primary" data-m="err">✏️ تحديد الأخطاء</button><button class="btn btn-small btn-ghost" data-m="last">📍 آخر كلمة قرأها</button>\n        <label>مدة القراءة (ثانية) <input type="number" id="fluSec" min="5" max="600" value="${sec}"></label>\n        <span class="mdr-flu-leg" role="radiogroup" aria-label="نوع الخطأ">${MDR_EO.map(k=>`<button type="button" role="radio" aria-checked="${k===1}" data-et="${k}" class="${MDR_ET[k][1]}">${MDR_ET[k][0]}</button>`).join("")}</span></div>\n      <div class="mdr-text sm mdr-flu-tx">${X.text.map((p,pi)=>`<p>${words.map((w,i)=>[w,i]).filter(([w])=>w[1]===pi).map(([w,i])=>`<span class="mdr-fw" data-i="${i}">${esc(w[0])}</span>`).join(" ")}</p>`).join("")}</div>\n      <div class="mdr-flu-res" id="fluRes"></div>\n      <p class="form-error" id="fluErr"></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="fluSave">💾 حفظ القياس</button><button class="btn btn-ghost" id="fluX">إغلاق</button></div>`
+let last=old.last!=null?old.last:words.length-1,sec=old.sec||(rec?rec.duration_sec||60:""),tmr=null,mode="err",et=1
+const{data:su}=rec?await sb.storage.from("recitations").createSignedUrl(rec.audio_path,3600):{}
+d.oncancel=d.onclose=()=>{clearInterval(tmr)
+tmr=null}
+d.innerHTML=`<h2 style="font-size:1.2rem">قياس طلاقة ${esc(s.name)} · «${esc(X.t)}»</h2>\n      ${rec?`<audio controls src="${su?su.signedUrl:""}" style="width:100%"></audio>`:`<p><button type="button" class="btn btn-primary" id="fluT" aria-pressed="false">ابدأ المؤقت</button> <span class="muted">الطالب يقرأ أمامك من ورقته أو كتابه. لا يُسجَّل صوته.</span></p>`}\n      <p class="muted">${rec?"استمع وتابع النص":"تابع النص وهو يقرأ"}: اختر نوع الخطأ، ثم انقر الكلمة. النقر ثانية يمسحها. ثم حدّد آخر كلمة قرأها. الأنواع الثلاثة الأخيرة لا تُنقص عدد الكلمات الصحيحة.</p>\n      <p class="mdr-flu-rule"><b>لا تحسبه خطأ:</b> إذا صحّح الطالب نفسه، أو أخطأ في حركة آخر الكلمة أو وقف عليها بالسكون.</p>\n      <div class="mdr-flu-tools"><button class="btn btn-small btn-primary" data-m="err">✏️ تحديد الأخطاء</button><button class="btn btn-small btn-ghost" data-m="last">📍 آخر كلمة قرأها</button>\n        <label>مدة القراءة (ثانية) <input type="number" id="fluSec" min="5" max="600" value="${sec}"></label>\n        <span class="mdr-flu-leg" role="radiogroup" aria-label="نوع الخطأ">${MDR_EO.map(k=>`<button type="button" role="radio" aria-checked="${k===1}" data-et="${k}" class="${MDR_ET[k][1]}">${MDR_ET[k][0]}</button>`).join("")}</span></div>\n      <div class="mdr-text sm mdr-flu-tx">${X.text.map((p,pi)=>`<p>${words.map((w,i)=>[w,i]).filter(([w])=>w[1]===pi).map(([w,i])=>`<span class="mdr-fw" data-i="${i}">${esc(w[0])}</span>`).join(" ")}</p>`).join("")}</div>\n      <div class="mdr-flu-res" id="fluRes"></div>\n      <p class="form-error" id="fluErr"></p>\n      <div class="dialog-actions"><button class="btn btn-primary" id="fluSave">💾 حفظ القياس</button><button class="btn btn-ghost" id="fluX">إغلاق</button></div>`
 const calc=()=>{const att=last+1,er=Object.keys(E).filter(i=>+i<=last&&!MDR_NC.includes(E[i])).length,cor=Math.max(0,att-er)
 sec=+d.querySelector("#fluSec").value||0
 return{att,er,cor,wcpm:sec?Math.round(cor*60/sec):0,acc:att?Math.round(cor*100/att):0}}
 const paint=()=>{d.querySelectorAll(".mdr-fw").forEach(w=>{const i=+w.dataset.i
 w.className="mdr-fw"+(E[i]?" "+MDR_ET[E[i]][1]:"")+(i>last?" after":"")+(i===last?" last":"")})
-const c=calc(),lv=mdrLvl(c.acc)
-d.querySelector("#fluRes").innerHTML=`<div class="lp-stats"><div><b>${c.att}</b><small>كلمة قرأها</small></div><div><b>${c.er}</b><small>خطأ</small></div><div><b>${c.wcpm}</b><small>كلمة صحيحة في الدقيقة</small></div><div><b>${c.acc}%</b><small>الدقة</small></div></div><p>${lv[0]} ${lv[1]}</p>`}
+const c=calc(),lv=mdrLvl(c.acc,c.att)
+d.querySelector("#fluRes").innerHTML=`<div class="lp-stats"><div><b>${c.att}</b><small>كلمة قرأها</small></div><div><b>${c.er}</b><small>خطأ</small></div><div><b>${c.wcpm}</b><small>كلمة صحيحة في الدقيقة</small></div><div><b>${c.acc}%</b><small>الدقة</small></div></div><p>${lv[0]} ${lv[1]}</p><p class="muted small">مؤشر للمتابعة من قراءة واحدة، وليس حكمًا على مستوى الطالب.</p>`}
 d.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m
 d.querySelectorAll("[data-m]").forEach(x=>{x.classList.toggle("btn-primary",x===b)
 x.classList.toggle("btn-ghost",x!==b)})})
@@ -2624,15 +2628,30 @@ d.querySelectorAll("[data-m]").forEach(x=>{const on=x.dataset.m==="err"
 x.classList.toggle("btn-primary",on)
 x.classList.toggle("btn-ghost",!on)})})
 d.querySelector("#fluSec").oninput=paint
+const ft=d.querySelector("#fluT")
+if(ft)ft.onclick=()=>{const f=d.querySelector("#fluSec"),end=()=>{clearInterval(tmr)
+tmr=null
+ft.textContent="أعد المؤقت"
+ft.setAttribute("aria-pressed","false")
+d.querySelector("#fluErr").textContent=""
+paint()}
+if(tmr){end()
+return}const t0=Date.now()
+f.value=0
+ft.textContent="أوقف المؤقت"
+ft.setAttribute("aria-pressed","true")
+tmr=setInterval(()=>{f.value=Math.round((Date.now()-t0)/1e3)
+if(+f.value>=600)end()},250)}
 d.querySelector("#fluX").onclick=()=>{const a=d.querySelector("audio")
 if(a)a.pause()
 d.close()}
 d.querySelector("#fluSave").onclick=async()=>{const c=calc(),err=d.querySelector("#fluErr")
-if(!(sec>=5)){err.textContent="اكتب مدة القراءة بالثواني."
+if(tmr){err.textContent="أوقف المؤقت أولًا."
+return}if(!(sec>=5)){err.textContent="اكتب مدة القراءة بالثواني."
 return}if(c.wcpm>300){err.textContent="الناتج أعلى من المعقول؛ راجع المدة وآخر كلمة."
 return}const b=d.querySelector("#fluSave")
 b.disabled=true
-const mk={e:E,last,sec,att:c.att,rec:rec.id}
+const mk={e:E,last,sec,att:c.att,rec:rec?rec.id:null}
 const{error}=saver?await saver(c,mk):await sb.rpc("reading_fluency",{p_lesson:l.id,p_student:s.id,p_text:X.id,p_wcpm:c.wcpm,p_acc:c.acc,p_marks:mk})
 b.disabled=false
 if(error){err.textContent="تعذّر الحفظ: "+error.message
@@ -10245,7 +10264,75 @@ const top=Object.entries(T).sort((a,b)=>b[1]-a[1])[0]
 return{T,all,p:top&&all>=3&&top[1]>=2&&top[1]/all>=.4?+top[0]:null}}
 var gwRate=(r,t)=>{const n=Object.entries(r.m.e||{}).filter(([i,x])=>x===t&&+i<=r.m.last).length
 return Math.round(n/Math.max(1,r.m.last+1)*1e3)/10}
-async function pageReadClinic(params){const h=navH()
+var gwProf=x=>{const w=x.w_ok<GW_SC.w,l=x.l_ok<GW_SC.q,r=x.r_ok<GW_SC.q
+return w&&l?"mix":w?"dec":l?"lang":r?"read":"ok"}
+var gwProfOf=L=>{if(!L||!L.length)return null
+const z=L[L.length-1],y=L[L.length-2],p=gwProf(z)
+return{p,x:z,st:!y?"مبدئي":gwProf(y)===p?"مؤكد بفرزين":"تغيّر عن الفرز السابق",was:y&&gwProf(y)!==p?gwProf(y):null}}
+var gwTopErr=x=>{const T={}
+Object.values(x.marks&&x.marks.w||{}).forEach(t=>{if(GW_DRILL[t])T[t]=(T[t]||0)+1})
+const a=Object.entries(T).sort((p,q)=>q[1]-p[1])[0]
+return a?+a[0]:null}
+function gwPlan(p,t,y){const D=GW_PF[p],d=dlDlg("gwPlDlg")
+d.innerHTML=`<div class="gw-pa"><h2 style="font-size:1.25rem">${p==="ok"?"الخطوة التالية":"جلسة 25 دقيقة: "+D[0]}</h2><p>${D[1]}</p><ol class="gw-st">${D[2].map(x=>`<li>${x}</li>`).join("")}</ol><p><b>انتبه:</b> ${D[3]}</p></div>\n      <div class="dialog-actions"><button class="btn btn-ghost" id="gwPlX">إغلاق</button>${t&&(p==="dec"||p==="mix")?`<button class="btn btn-ghost" id="gwPlD">افتح تدريب النمط</button>`:""}<a class="btn btn-ghost" href="#/maktaba?t=N" id="gwPlM">مكتبة حراء</a><button class="btn btn-primary" id="gwPlP">اطبع</button></div>`
+d.querySelector("#gwPlX").onclick=()=>d.close()
+d.querySelector("#gwPlM").onclick=()=>d.close()
+d.querySelector("#gwPlP").onclick=()=>gwPrint("جلسة دعم القراءة",d.querySelector(".gw-pa").innerHTML)
+const b=d.querySelector("#gwPlD")
+if(b)b.onclick=()=>{d.close()
+gwDrill(t,y)}
+d.showModal()}async function gwScreen(c,s,L,head,h){const back=`#/reading-clinic?class=${c.id}`,{data:FF}=await sb.from("reading_screen_forms").select("band, form, data").eq("band",gwBand(c.year_group)).order("form")
+if(!FF||!FF.length){h(head+`<div class="wrap" style="padding:24px 0"><div class="empty"><strong>تعذّر تحميل نموذج الفرز</strong>تحقق من الاتصال، ثم أعد فتح الصفحة. <a href="${back}">العودة إلى العيادة</a></div></div>`)
+return}const last=L.length?L[L.length-1]:null
+let f=FF.find(x=>!last||x.form!==last.form)||FF[0],step=0,E={},stop=null,et=0,A={l:[null,null,null,null],r:[null,null,null,null]},saved=null
+const W=()=>f.data.w.flatMap(g=>g.w.map(w=>[w,g.t])),wOk=()=>W().filter((x,i)=>!E[i]&&(stop==null||i<=stop)).length,nm=f.form==="a"?"أ":"ب",dirty=()=>Object.keys(E).length||stop!=null||A.l.concat(A.r).some(v=>v!=null)
+const ST=["الكلمات","النص المسموع","النص المقروء","النتيجة"]
+const sheet=()=>gwPrint("ورقة الطالب",`<h1>ورقة القراءة</h1><p>الاسم: ____________________</p><h2>أقرأ الكلمات</h2>${f.data.w.map(g=>`<div class="gw-wd" style="margin:14px 0">${g.w.map(w=>`<span>${w}</span>`).join("")}</div>`).join("")}<div style="break-before:page"></div><h2>${f.data.r.t}</h2><p class="gw-sn">${f.data.r.x}</p>`)
+const qs=k=>`<ol class="gw-sq">${f.data[k].q.map((q,i)=>`<li><p><b>${q[0]}</b></p><p class="muted">إجابة مقبولة: ${q[1]}</p><div class="gw-ch" role="radiogroup" aria-label="${esc(q[0])}">${[[1,"أصاب"],[0,"لم يصب"]].map(([v,t])=>`<button type="button" role="radio" class="btn btn-small ${A[k][i]===v?"btn-primary":"btn-ghost"}" aria-checked="${A[k][i]===v}" data-q="${k}${i}" data-v="${v}">${t}</button>`).join("")}</div></li>`).join("")}</ol><p class="muted small">اقبل كل صياغة تؤدي المعنى، ولو كانت بلهجته.</p>`
+const body=()=>step===0?`<p>يقرأ الطالب من ورقته صفًّا صفًّا. انقر كل كلمة أخطأ فيها. لا تحاسبه على حركة آخر الكلمة، وإن صحّح نفسه فهي صحيحة.</p>\n        <div class="mdr-flu-leg" role="radiogroup" aria-label="نوع الخطأ">${[[0,"النوع المتوقع",""]].concat(MDR_EO.filter(k=>!MDR_NC.includes(k)).map(k=>[k,MDR_ET[k][0].replace(" (+3 ثوانٍ)",""),MDR_ET[k][1]])).map(([k,t,z])=>`<button type="button" role="radio" aria-checked="${et===k}" data-et="${k}" class="${z}">${t}</button>`).join("")}</div>\n        ${(()=>{let i=-1
+return f.data.w.map(g=>`<div class="gw-sw"><small>${g.n}</small><div>${g.w.map(w=>{i++
+const off=stop!=null&&i>stop
+return`<button type="button" class="gw-wb2 ${E[i]?MDR_ET[E[i]][1]:""} ${off?"off":""}" aria-pressed="${!!E[i]}" data-w="${i}" ${off?"disabled":""}>${w}</button>`}).join("")}</div></div>`).join("")})()}\n        <p>صحيح: <b><bdi>${wOk()}</bdi></b> من 20. ${stop!=null?`توقف بعد الكلمة ${stop+1}. <button type="button" class="btn btn-ghost btn-small" data-stop="x">تابع القائمة</button>`:`<button type="button" class="btn btn-ghost btn-small" data-stop="1">أوقف القائمة هنا</button> <span class="muted small">إن أخطأ في ست كلمات متتالية. ما بعد آخر كلمة علّمتها يُحسب غير مقروء.</span>`}</p>`:step===1?`<p>اقرأ النص أنت مرتين بسرعة عادية. لا يرى الطالب النص.</p><h2>${f.data.l.t}</h2><p class="gw-sn">${f.data.l.x}</p>${qs("l")}`:step===2?`<p>يقرأ الطالب النص من ورقته وحده بصمت، ولا تقرأ له منه كلمة. اقرأ له الأسئلة، وله أن يعود إلى النص.</p><details><summary>النص أمامك</summary><h2>${f.data.r.t}</h2><p class="gw-sn">${f.data.r.x}</p></details>${qs("r")}`:(()=>{const p=gwProf(saved),D=GW_PF[p],t=gwTopErr(saved),n=L.length
+return`<div class="lp-stats"><div><b><bdi>${saved.w_ok}/20</bdi></b><small>كلمات صحيحة</small></div><div><b><bdi>${saved.l_ok}/4</bdi></b><small>فهم المسموع</small></div><div><b><bdi>${saved.r_ok}/4</bdi></b><small>فهم المقروء</small></div></div>\n        <h2>${D[0]}</h2><p>${D[1]}</p>${t&&(p==="dec"||p==="mix")?`<p>أكثر خطأ ظهر: ${GW_DRILL[t][0]}.</p>`:""}<p class="muted">${n<1?`نتيجة مبدئية من فرز واحد. أكّدها بالنموذج الآخر خلال أسبوع قبل أن تثبّت المجموعة.`:`أعد الفرز بعد أربعة أسابيع من الدعم، نحو ${gwDay(Date.now()+GW_SC.days*864e5)}.`} هذا فرز تعليمي وليس تشخيصًا لصعوبة تعلم.</p>\n        <p><button class="btn btn-primary" id="gwScP">${p==="ok"?"الخطوة التالية":"افتح خطة الجلسة"}</button> <a class="btn btn-ghost" href="${back}">العودة إلى العيادة</a></p>`})()
+const draw=top=>{const wait=step===1&&A.l.includes(null)||step===2&&A.r.includes(null)
+h(head+`<section class="section" style="padding-top:20px"><div class="wrap gw-sc"><p><a href="${back}">العيادة</a> / فرز ${esc(s.name)}</p><ol class="gw-steps">${ST.map((x,i)=>`<li ${i===step?'aria-current="step"':""} class="${i<step?"done":""}">${x}</li>`).join("")}</ol>\n        ${step===0?`<div class="gw-fl"><button class="btn btn-ghost btn-small" id="gwScS">اطبع ورقة الطالب</button><label>النموذج <select id="gwScF" ${dirty()?"disabled":""}>${FF.map(x=>`<option value="${x.form}" ${x===f?"selected":""}>${x.form==="a"?"أ":"ب"}</option>`).join("")}</select></label><span class="muted small">نحو 10 دقائق. لا يُسجَّل صوت الطالب، ولا تظهر النتيجة له ولا لأسرته.</span></div>`:""}\n        ${body()}<p class="form-error" id="gwScE" role="alert"></p>${step<3?`<div class="gw-ch">${step?`<button class="btn btn-ghost" id="gwScB">السابق</button>`:""}<button class="btn btn-primary" id="gwScN" ${wait?"disabled":""}>${step===2?"احفظ النتيجة":"التالي"}</button>${wait?`<span class="muted small">علّم الأسئلة الأربعة أولًا.</span>`:""}</div>`:""}</div></section>`)
+const m=document.getElementById("main"),on=(q,fn)=>m.querySelectorAll(q).forEach(b=>b.onclick=()=>fn(b))
+if(top)window.scrollTo(0,0)
+const keep=q=>{const y=window.scrollY
+draw()
+window.scrollTo(0,y)
+const b=document.querySelector("#main "+q)
+if(b)b.focus({preventScroll:true})}
+on("[data-et]",b=>{et=+b.dataset.et
+keep(`[data-et="${et}"]`)})
+on("[data-w]",b=>{const i=+b.dataset.w
+if(E[i])delete E[i]
+else E[i]=et||W()[i][1]
+keep(`[data-w="${i}"]`)})
+on("[data-stop]",b=>{if(b.dataset.stop==="x")stop=null
+else{const K=Object.keys(E).map(Number)
+if(!K.length){document.getElementById("gwScE").textContent="علّم الكلمات التي أخطأ فيها أولًا."
+return}stop=Math.max(...K)}keep("[data-stop]")})
+on("[data-q]",b=>{A[b.dataset.q[0]][+b.dataset.q[1]]=+b.dataset.v
+keep(`[data-q="${b.dataset.q}"][data-v="${b.dataset.v}"]`)})
+on("#gwScS",sheet)
+on("#gwScB",()=>{step--
+draw(1)})
+on("#gwScP",()=>gwPlan(gwProf(saved),gwTopErr(saved),c.year_group))
+const fs=document.getElementById("gwScF")
+if(fs)fs.onchange=()=>{f=FF.find(x=>x.form===fs.value)
+draw()}
+on("#gwScN",async b=>{if(step<2){step++
+draw(1)
+return}b.disabled=true
+const mk={w:E,stop,l:A.l,r:A.r},{error}=await sb.rpc("reading_screen_save",{p_student:s.id,p_year:c.year_group,p_form:f.form,p_marks:mk})
+if(error){b.disabled=false
+document.getElementById("gwScE").textContent="تعذّر الحفظ: "+error.message
+return}const n=a=>a.reduce((x,y)=>x+y,0)
+saved={w_ok:wOk(),l_ok:n(A.l),r_ok:n(A.r),marks:mk}
+step=3
+draw(1)})}
+draw(1)}async function pageReadClinic(params){const h=navH()
 setNav("teacher")
 if(!isStaff()){h(`<div class="wrap loading">هذه الصفحة للمعلمين.</div>`)
 return}loading()
@@ -10254,32 +10341,56 @@ setTheme()
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
 let C=(tc||[]).map(x=>x.classes).filter(c=>c&&c.track==="native"&&c.subject_id===2&&GW_CL_Y.includes(c.year_group))
 if(!C.length&&(isSchoolAdmin()||isSuper())&&state.profile&&state.profile.school_id){const{data}=await sb.from("classes").select("id, name, year_group").eq("school_id",state.profile.school_id).eq("track","native").eq("subject_id",2).in("year_group",GW_CL_Y)
-C=data||[]}const head=`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> / عيادة القراءة</div><h1>عيادة القراءة</h1><p class="muted">تجمع أخطاء الطالب التي حددتها في قياس الطلاقة، فتُظهر النمط المتكرر، وتقترح تدريبًا من خمس دقائق، ثم نصًّا مكافئًا تعيد به القياس.</p></div></section>`
-if(!C.length){h(head+`<div class="wrap" style="padding:24px 0"><div class="empty"><strong>لا فصل عربية للصف الرابع مسند إليك</strong>العيادة الآن للصف الرابع، ناطقين.</div></div>`)
+C=data||[]}const head=`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">فصولي</a> / عيادة القراءة</div><h1>عيادة القراءة</h1><p class="muted">ابدأ بفرز من عشر دقائق يبيّن أين يتعثر الطالب: في فك الكلمة أم في فهم الفصحى. ثم افتح خطة جلسته، وأعد القياس بنص جديد.</p></div></section>`
+if(!C.length){h(head+`<div class="wrap" style="padding:24px 0"><div class="empty"><strong>لا فصل عربية بين الصفين الرابع والتاسع مسند إليك</strong>العيادة للصفوف 4–9، ناطقين.</div></div>`)
 return}const c=C.find(x=>x.id===params.get("class"))||C[0]
 const[{data:ro},idx,bid]=await Promise.all([sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",c.id),mdrIdxGet(),mdrBenchText(c.year_group)])
-const S=(ro||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})),ids=S.map(s=>s.id),TX=idx[String(c.year_group)]||[]
+const S=(ro||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})),ids=S.map(s=>s.id),TX=idx[String(c.year_group)]||[],SC={}
+if(ids.length)(await gwAll(()=>sb.from("reading_screens").select("id, student_id, form, w_ok, l_ok, r_ok, marks, created_at").in("student_id",ids).order("created_at").order("id"))||[]).forEach(x=>(SC[x.student_id]=SC[x.student_id]||[]).push(x))
+const one=S.find(s=>s.id===params.get("screen"))
+if(one)return gwScreen(c,one,SC[one.id]||[],head,h)
 const[a,b]=ids.length?await Promise.all([gwAll(()=>sb.from("lesson_reading").select("student_id, text_id, fl_marks, fl_at, wcpm, accuracy").in("student_id",ids).not("fl_marks","is",null).order("fl_at").order("text_id")),gwAll(()=>sb.from("reading_bench").select("id, student_id, round, fl_marks, fl_at, wcpm, accuracy").eq("year_group",c.year_group).in("student_id",ids).not("fl_marks","is",null).order("fl_at").order("id"))]):[[],[]]
 const R={};[...(a||[]).map(r=>({s:r.student_id,at:r.fl_at,id:r.text_id,m:r.fl_marks,w:r.wcpm,ac:r.accuracy})),...(b||[]).map(r=>({s:r.student_id,at:r.fl_at,id:bid,bench:r.round,m:r.fl_marks,w:r.wcpm,ac:r.accuracy}))].sort((x,y)=>x.at<y.at?-1:1).forEach(r=>(R[r.s]=R[r.s]||[]).push(r))
-const rows=S.map(s=>({s,N:R[s.id]||[],...gwPattern(R[s.id]||[])})).sort((x,y)=>(y.p?1:0)-(x.p?1:0)||y.all-x.all||x.s.name.localeCompare(y.s.name,"ar")),G={}
+const rows=S.map(s=>({s,N:R[s.id]||[],L:SC[s.id]||[],F:gwProfOf(SC[s.id]),...gwPattern(R[s.id]||[])})).sort((x,y)=>(y.F&&y.F.p!=="ok"?1:0)-(x.F&&x.F.p!=="ok"?1:0)||(y.p?1:0)-(x.p?1:0)||y.all-x.all||x.s.name.localeCompare(y.s.name,"ar")),G={}
 rows.filter(r=>r.p).forEach(r=>(G[r.p]=G[r.p]||[]).push(r))
+const PG={}
+rows.filter(r=>r.F).forEach(r=>(PG[r.F.p]=PG[r.F.p]||[]).push(r))
 const rd=n=>n===1?"قراءة واحدة":n===2?"قراءتان":`${n} ${arN(n,"قراءات","قراءة")}`
-h(head+`<section class="section" style="padding-top:20px"><div class="wrap">${C.length>1?`<div class="chips">${C.map(x=>`<a class="chip" href="#/reading-clinic?class=${x.id}" aria-current="${x.id===c.id}">${esc(x.name)}</a>`).join("")}</div>`:""}\n      ${!rows.some(r=>r.N.length)?`<div class="empty"><strong>لا قياسات بعد في ${esc(c.name)}</strong>افتح نص قراءة سجّل له الطلاب، أو <a href="#/rbench">قياس القراءة</a>، وحدّد نوع كل خطأ. يظهر النمط بعد ثلاثة أخطاء.</div>`:`\n      ${Object.keys(G).length?`<h2>مجموعات التدريب</h2><div class="gw-grp">${Object.entries(G).sort((x,y)=>y[1].length-x[1].length).map(([t,L])=>`<div><h3>${GW_DRILL[t][0]}</h3><p>${L.map(r=>esc(r.s.name)).join("، ")}</p><button class="btn btn-primary btn-small" data-dr="${t}">افتح التدريب</button></div>`).join("")}</div>`:`<p class="muted">لا نمط متكرر حتى الآن. يحتاج النمط ثلاثة أخطاء فأكثر، وأن يغلب عليها نوع واحد.</p>`}\n      <h2>الطلاب</h2><div class="table-wrap"><table class="admin-table gw-ct"><thead><tr><th>الطالب</th><th>القياسات</th><th>النمط</th><th>لكل 100 كلمة</th><th></th></tr></thead><tbody>\n      ${rows.map((r,i)=>{const f=r.N[0],l=r.N[r.N.length-1],x=r.p&&f!==l?[gwRate(f,r.p),gwRate(l,r.p)]:null
-return`<tr><td><b>${esc(r.s.name)}</b></td><td>${r.N.length?rd(r.N.length):'<span class="muted">لم يُقس</span>'}</td><td>${r.p?GW_DRILL[r.p][0]:r.all?'<span class="muted">لا يغلب نوع واحد</span>':"—"}</td><td>${r.p?x?`<bdi>${x[0]}</bdi> ثم <bdi>${x[1]}</bdi> ${x[1]<x[0]?'<span class="pill ok">تحسّن</span>':""}`:`<bdi>${gwRate(l,r.p)}</bdi>`:"—"}</td><td>${r.N.length?`<button class="btn btn-ghost btn-small" data-st="${i}">التفاصيل</button>`:""}</td></tr>`}).join("")}</tbody></table></div>`}</div></section>`)
+h(head+`<section class="section" style="padding-top:20px"><div class="wrap">${C.length>1?`<div class="chips">${C.map(x=>`<a class="chip" href="#/reading-clinic?class=${x.id}" aria-current="${x.id===c.id}">${esc(x.name)}</a>`).join("")}</div>`:""}\n      ${Object.keys(PG).length?`<h2>مجموعات الدعم</h2><div class="gw-grp">${Object.keys(GW_PF).filter(k=>PG[k]).map(k=>`<div><h3>${GW_PF[k][0]}</h3><p class="muted small">${GW_PF[k][1]}</p><p>${PG[k].map(r=>esc(r.s.name)).join("، ")}</p><button class="btn btn-primary btn-small" data-pl="${k}">${k==="ok"?"الخطوة التالية":"خطة الجلسة"}</button></div>`).join("")}</div>`:S.length?`<div class="empty"><strong>ابدأ بمن تلاحظ تعثره</strong>اضغط «افرز» أمام اسمه. لا يلزم فرز الفصل كله.</div>`:`<div class="empty"><strong>لا طلاب في هذا الفصل بعد</strong></div>`}\n      ${Object.keys(G).length?`<h2>تدريبات حسب نمط الخطأ</h2><div class="gw-grp">${Object.entries(G).sort((x,y)=>y[1].length-x[1].length).map(([t,L])=>`<div><h3>${GW_DRILL[t][0]}</h3><p>${L.map(r=>esc(r.s.name)).join("، ")}</p><button class="btn btn-primary btn-small" data-dr="${t}">افتح التدريب</button></div>`).join("")}</div>`:""}\n      ${S.length?`<h2>الطلاب</h2><div class="table-wrap"><table class="admin-table gw-ct"><thead><tr><th>الطالب</th><th>ملف الدعم</th><th>آخر فرز</th><th>نمط الخطأ في القراءة</th><th></th></tr></thead><tbody>\n      ${rows.map((r,i)=>{const f=r.N[0],l=r.N[r.N.length-1],x=r.p&&f!==l?[gwRate(f,r.p),gwRate(l,r.p)]:null,z=r.F
+return`<tr><td><b>${esc(r.s.name)}</b></td><td>${z?`${GW_PF[z.p][0]}<br><small class="muted">${z.st}${z.was?`: كان «${GW_PF[z.was][0]}»`:""}</small>`:"—"}</td><td>${z?`كلمات <bdi>${z.x.w_ok}/20</bdi><br>مسموع <bdi>${z.x.l_ok}/4</bdi>، مقروء <bdi>${z.x.r_ok}/4</bdi><br><small class="muted">${gwDay(z.x.created_at)}</small>`:'<span class="muted">لم يُفرز</span>'}</td><td>${r.N.length?`${r.p?GW_DRILL[r.p][0]:r.all?"لا يغلب نوع واحد":"بلا أخطاء محددة"}${r.p?`<br><small>لكل 100 كلمة: ${x?`<bdi>${x[0]}</bdi> ثم <bdi>${x[1]}</bdi>${x[1]<x[0]?' <span class="pill ok">تحسّن</span>':""}`:`<bdi>${gwRate(l,r.p)}</bdi>`}</small>`:""}<br><small class="muted">${rd(r.N.length)}</small>`:'<span class="muted">لم تُقس قراءته</span>'}</td><td><div class="gw-ch"><a class="btn btn-small ${z?"btn-ghost":"btn-primary"}" href="#/reading-clinic?class=${c.id}&screen=${r.s.id}">${z?"أعد الفرز":"افرز"}</a><button class="btn btn-ghost btn-small" data-st="${i}">القراءة والقياس</button></div></td></tr>`}).join("")}</tbody></table></div>`:""}</div></section>`)
 const main=document.getElementById("main")
-main.querySelectorAll("[data-dr]").forEach(x=>x.onclick=()=>gwDrill(+x.dataset.dr))
+main.querySelectorAll("[data-dr]").forEach(x=>x.onclick=()=>gwDrill(+x.dataset.dr,c.year_group))
+main.querySelectorAll("[data-pl]").forEach(x=>x.onclick=()=>{const k=x.dataset.pl,T={}
+PG[k].forEach(r=>{const t=r.p||gwTopErr(r.F.x)
+if(t)T[t]=(T[t]||0)+1})
+const t=Object.entries(T).sort((a,b)=>b[1]-a[1])[0]
+gwPlan(k,t&&+t[0],c.year_group)})
 main.querySelectorAll("[data-st]").forEach(x=>x.onclick=async()=>{const r=rows[+x.dataset.st],d=dlDlg("gwClDlg"),ws={},miss=new Set
 for(const n of r.N){let W=[]
-try{W=(await mdrGet(n.id)).text.join(" ").split(" ")}catch(e){miss.add(n.id)}Object.entries(n.m.e||{}).forEach(([i,t])=>{if(+i<=n.m.last&&W[i])(ws[t]=ws[t]||[]).push(W[i].replace(/[.،؛:؟!«»"()]/g,""))})}const used=new Set(r.N.map(n=>n.id)),last=TX.find(t=>t.id===r.N[r.N.length-1].id),base=last?last.w:80,kind=last&&last.kind,nx=TX.filter(t=>!used.has(t.id)&&t.id!==bid&&t.w>=30).sort((p,q)=>(p.kind===kind?0:1)-(q.kind===kind?0:1)||Math.abs(p.w-base)-Math.abs(q.w-base))[0]
-d.innerHTML=`<h2 style="font-size:1.2rem">${esc(r.s.name)}</h2><p class="muted">${rd(r.N.length)}، والأخطاء المحددة ${r.all}.</p>\n        ${Object.entries(r.T).sort((p,q)=>q[1]-p[1]).map(([t,n])=>`<div class="gw-er"><b>${GW_DRILL[t][0]}</b> <span>${n}</span><p dir="rtl">${[...new Set(ws[t]||[])].slice(0,12).map(esc).join("، ")||"—"}</p></div>`).join("")}\n        ${r.p?`<p><button class="btn btn-primary btn-small" id="gwClD">تدريب خمس دقائق</button></p>`:""}\n        ${nx?`<div class="gw-next"><b>لإعادة القياس بعد التدريب</b><p><a href="#/reading/${esc(nx.id)}">«${esc(nx.t)}»</a> · ${nx.w} كلمة. ${nx.kind===kind?"من نوع النص نفسه وأقرب النصوص إليه طولًا":"أقرب النصوص إليه طولًا"}، ولم يُقس به من قبل.</p></div>`:""}\n        <div class="dialog-actions"><button class="btn btn-ghost" id="gwClX">إغلاق</button></div>`
+try{W=(await mdrGet(n.id)).text.join(" ").split(" ")}catch(e){miss.add(n.id)}Object.entries(n.m.e||{}).forEach(([i,t])=>{if(+i<=n.m.last&&W[i])(ws[t]=ws[t]||[]).push(W[i].replace(/[.،؛:؟!«»"()]/g,""))})}const used=new Set(r.N.map(n=>n.id)),last=r.N.length?TX.find(t=>t.id===r.N[r.N.length-1].id):null,base=last?last.w:60+(c.year_group-4)*25,kind=last&&last.kind,nx=TX.filter(t=>!used.has(t.id)&&t.id!==bid&&t.w>=30).sort((p,q)=>(p.kind===kind?0:1)-(q.kind===kind?0:1)||Math.abs(p.w-base)-Math.abs(q.w-base))[0]
+d.innerHTML=`<h2 style="font-size:1.2rem">${esc(r.s.name)}</h2><p class="muted">${r.N.length?`${rd(r.N.length)}، والأخطاء المحددة ${r.all}.`:"لم تُقس قراءته بعد."}</p>\n        ${Object.entries(r.T).sort((p,q)=>q[1]-p[1]).map(([t,n])=>`<div class="gw-er"><b>${GW_DRILL[t][0]}</b> <span>${n}</span><p dir="rtl">${[...new Set(ws[t]||[])].slice(0,12).map(esc).join("، ")||"—"}</p></div>`).join("")}\n        ${r.p?`<p><button class="btn btn-primary btn-small" id="gwClD">تدريب خمس دقائق</button></p>`:""}\n        ${nx?`<div class="gw-next"><b>${r.N.length?"لإعادة القياس بعد التدريب":"نص للقياس الأول"}</b><p><a href="#/reading/${esc(nx.id)}">«${esc(nx.t)}»</a> · ${nx.w} كلمة. ${nx.kind===kind?"من نوع النص نفسه وأقرب النصوص إليه طولًا":"أقرب النصوص إليه طولًا"}، ولم يُقس به من قبل.</p><p class="muted small">${mdrOrf(c.year_group)}</p>${r.N.length?'<p class="muted small">قد يرجع الفرق الصغير بين قراءتين إلى صعوبة النص. احكم على التحسّن من ثلاث قراءات أو أكثر.</p>':""}<p><button class="btn btn-primary btn-small" id="gwClM">قِس الآن وهو يقرأ أمامك</button> <button class="btn btn-ghost btn-small" id="gwClS">اطبع النص له</button></p></div>`:""}\n        <div class="dialog-actions"><button class="btn btn-ghost" id="gwClX">إغلاق</button></div>`
 d.querySelector("#gwClX").onclick=()=>d.close()
 const b2=d.querySelector("#gwClD")
 if(b2)b2.onclick=()=>{d.close()
-gwDrill(r.p)}
-d.showModal()})}function gwDrill(t){const D=GW_DRILL[t],d=dlDlg("gwDrDlg")
-d.innerHTML=`<div class="gw-pa"><h2 style="font-size:1.25rem">تدريب خمس دقائق: ${D[0]}</h2><ol class="gw-st">${D[1].map(x=>`<li>${x}</li>`).join("")}</ol><div class="gw-wd">${D[2].map(x=>`<span>${x}</span>`).join("")}</div>${D[3].map(x=>`<p class="gw-sn">${x}</p>`).join("")}<p class="muted small">يكفي خمس دقائق في اليوم، ثلاثة أيام في الأسبوع، ثم أعد القياس بنص جديد.</p></div>\n      <div class="dialog-actions"><button class="btn btn-ghost" id="gwDrX">إغلاق</button><button class="btn btn-primary" id="gwDrP">اطبع</button></div>`
+gwDrill(r.p,c.year_group)}
+const b3=d.querySelector("#gwClM"),b4=d.querySelector("#gwClS")
+if(b4)b4.onclick=async()=>{const X=await mdrGet(nx.id)
+gwPrint(X.t,`<h1>${esc(X.t)}</h1>${X.text.map(p=>`<p class="gw-sn">${esc(p)}</p>`).join("")}`)}
+if(b3)b3.onclick=async()=>{b3.disabled=true
+const[X,{data:ls}]=await Promise.all([mdrGet(nx.id),sb.from("lessons").select("id").eq("code",nx.code).maybeSingle()])
+if(!ls){b3.disabled=false
+toast("تعذّر فتح النص")
+return}d.close()
+mdrFluDlg(X,ls,r.s,null,null,()=>pageReadClinic(params))}
+d.showModal()})}function gwDrill(t,y){const D=GW_DRILL[t],M=y<=5?D[2]:D[3],d=dlDlg("gwDrDlg")
+let k=0
+const draw=()=>{d.innerHTML=`<div class="gw-pa"><h2 style="font-size:1.25rem">تدريب خمس دقائق: ${D[0]}</h2><ol class="gw-st">${D[1].map(x=>`<li>${x}</li>`).join("")}</ol><div class="gw-wd">${M[k][0].map(x=>`<span>${x}</span>`).join("")}</div>${M[k][1].map(x=>`<p class="gw-sn">${x}</p>`).join("")}<p class="muted small">يكفي خمس دقائق في اليوم، ثلاثة أيام في الأسبوع، ثم أعد القياس بنص جديد.</p></div>\n      <div class="dialog-actions"><button class="btn btn-ghost" id="gwDrX">إغلاق</button><button class="btn btn-ghost" id="gwDrN">كلمات أخرى (${k+1} من ${M.length})</button><button class="btn btn-primary" id="gwDrP">اطبع</button></div>`
 d.querySelector("#gwDrX").onclick=()=>d.close()
-d.querySelector("#gwDrP").onclick=()=>gwPrint("تدريب قراءة",d.querySelector(".gw-pa").innerHTML)
+d.querySelector("#gwDrN").onclick=()=>{k=(k+1)%M.length
+draw()
+d.querySelector("#gwDrN").focus()}
+d.querySelector("#gwDrP").onclick=()=>gwPrint("تدريب قراءة",d.querySelector(".gw-pa").innerHTML)}
+draw()
 d.showModal()}function gwPrint(title,body,ltr){const w=window.open("","_blank")
 if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","Allow pop-ups to print"))
 return}w.document.write(`<!doctype html><html lang="${ltr?"en":"ar"}" dir="${ltr?"ltr":"rtl"}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;margin:24px;color:#14304D;line-height:1.9}h1,h2,h3{color:#1266BB;line-height:1.5}.gw-wd{display:flex;flex-wrap:wrap;gap:10px}.gw-wd span{border:1px solid #CFE1F2;border-radius:10px;padding:6px 16px;font-size:22px}.gw-sn{font-size:24px;line-height:2.2}.muted,.small{color:#4C6178;font-size:12px}article{break-inside:avoid;border:1px solid #CFE1F2;border-radius:12px;padding:10px 16px;margin:12px 0}button,.no-print{display:none}</style></head><body>${body}<script>window.onload=()=>window.print()<\/script></body></html>`)
