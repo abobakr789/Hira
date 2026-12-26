@@ -396,24 +396,69 @@ f("[data-b]",all)
 f("[data-x]",()=>d.close())}
 d.onclose=()=>d.remove();(board?all:one2)()
 d.showModal()
-d.scrollTop=0}function finale(hub){S.card=true
+d.scrollTop=0}function stepGirl(cv,im,p){const g=cv.getContext("2d"),W=326,H=597,{sin,cos,PI}=Math,bob=-5*Math.abs(sin(2*PI*p)),sway=9*cos(2*PI*p),hem=[[0,0],[1,0],[1,.8],[.812,.853],[.76,.859],[.7,.874],[.64,.893],[.58,.916],[.41,.934],[.25,.916],[.12,.875],[.06,.84],[0,.84]]
+if(cv.width!==W){cv.width=W
+cv.height=H}g.clearRect(0,0,W,H)
+if(!im.naturalWidth)return
+const foot=(u,far)=>{u=(u%1+1)%1
+const st=u<.6,t=st?u/.6:(u-.6)/.4,e=t*t*(3-2*t),x=st?62-118*t:-56+118*e,up=st?0:30*sin(PI*t),rot=st?t<.15?-.3*(1-t/.15):t>.72?.55*(t-.72)/.28:0:.55*(1-e)-.3*e+.12*sin(PI*t),ax=150+x+(far?8:0),ay=556-up-(rot>0?rot*14:0)
+g.strokeStyle="#14141c"
+g.lineCap="round"
+g.lineWidth=27
+g.beginPath()
+g.moveTo(152+x*.55,500+bob)
+g.lineTo(ax,ay-14)
+g.stroke()
+g.strokeStyle=far?"#e8b389":"#fbc59b"
+g.lineWidth=21
+g.stroke()
+g.save()
+g.translate(ax,ay)
+g.rotate(rot+.47)
+g.beginPath()
+g.moveTo(-22,-7)
+g.lineTo(-6,2)
+g.lineTo(6,-17)
+g.lineTo(20,-25)
+g.lineTo(38,-36)
+g.lineTo(90,-36)
+g.lineTo(90,66)
+g.lineTo(-22,66)
+g.closePath()
+g.clip()
+g.drawImage(im,-233,-546)
+if(far){g.globalCompositeOperation="source-atop"
+g.fillStyle="#0b2f5222"
+g.fillRect(-40,-60,160,160)}g.restore()}
+foot(p+.5,true)
+foot(p,false)
+g.save()
+g.beginPath()
+for(let i=0;i<hem.length;i++){const y=hem[i][1]*H,k=Math.max(0,(hem[i][1]-.5)/.43)
+g.lineTo(hem[i][0]*W+sway*k*k,y+bob)}g.closePath()
+g.clip()
+g.drawImage(im,0,0,W,299,0,bob,W,299)
+for(let y=298;y<562;y+=3){const k=(y/H-.5)/.43
+g.drawImage(im,0,y,W,4,sway*k*Math.abs(k),y+bob,W,4)}g.restore()}function finale(hub){S.card=true
 save()
 push(pid)
 const end=()=>{if(hub.isConnected){draw()
 card()}},pa=hub.querySelector(".rd path"),len=pa.getTotalLength(),old=hub.querySelector(".who")
 if(still())return end()
 if(old)old.remove()
-const m=document.createElement("img")
+const gi=girl&&Object.assign(new Image,{src:still0}),m=document.createElement(girl?"canvas":"img")
 m.className="walker"
-m.alt=""
+if(girl)m.setAttribute("aria-hidden","true")
+else m.alt=""
 hub.append(m);[...Array(8)].forEach((_,i)=>(new Image).src=`art/home/journey/walk-${i}.webp`)
 hub.querySelector(".go").disabled=true
 let t0=0
 const step=t=>{if(!hub.isConnected)return
 t0=t0||t
-const f=Math.min(1,(t-t0)/6500),p=pa.getPointAtLength(len*f),q=pa.getPointAtLength(Math.min(len,len*f+6)),fr=(t/95|0)%8,u=girl?still0:`art/home/journey/walk-${fr}.webp`,hop=girl?Math.abs(Math.sin(t/130))*7:0
-if(!m.src.endsWith(u))m.src=u
-m.style.transform=`translate(${p.x}px,${p.y-hop}px) translate(-50%,-92%) scaleX(${q.x<p.x-.4?-1:1})`
+const f=Math.min(1,(t-t0)/6500),p=pa.getPointAtLength(len*f),q=pa.getPointAtLength(Math.min(len,len*f+6)),fr=(t/95|0)%8,u=`art/home/journey/walk-${fr}.webp`
+if(girl)stepGirl(m,gi,t/820)
+else if(!m.src.endsWith(u))m.src=u
+m.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-92%) scaleX(${q.x<p.x-.4?-1:1})`
 if(f<1)requestAnimationFrame(step)
 else setTimeout(end,500)}
 setTimeout(()=>{hub.scrollIntoView({block:"start"})

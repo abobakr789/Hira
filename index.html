@@ -8738,7 +8738,7 @@ body:has(.section.pc) :is(.site-footer,.site-header){display:none!important}.pc-
 .pk-won .pk-flag{transform:translateY(0)}
 .pk-birds{transform:translate(90px,125px)}
 @media(prefers-reduced-motion:no-preference){
-.pk-hiker,.pk-flag{transition:transform .94s ease-in-out}
+.pk-flag{transition:transform .94s ease-in-out}
 .pk-birds{animation:pkGlide 26s linear infinite}
 @keyframes pkGlide{0%{transform:translate(-60px,135px)}40%{transform:translate(230px,50px) rotate(-7deg)}100%{transform:translate(640px,128px)}}
 .walking .pk-leg{transform-origin:0 -26px;animation:pkStep .29s alternate infinite}
@@ -8774,8 +8774,8 @@ body:has(.section.pc) :is(.site-footer,.site-header){display:none!important}.pc-
 .arc .pk-head .arc-title{font-size:1.1rem}
 .arc .pk-head button{min-width:33px;min-height:35px;padding:3px;font-size:.9rem}
 .pk-stage{grid-template-columns:100%;padding:8px;gap:10px}
-.pk-stage .pk-mountain{width:100%;height:clamp(180px,31svh,320px);background-size:100% 127%;background-position:center 22%}
-.pk-stage .pk-map{height:127%;width:auto;margin:-0px auto;position:relative;top:-6%}
+.pk-stage .pk-mountain{width:100%;height:clamp(180px,31svh,320px);background-size:100% 118%;background-position:center 28%}
+.pk-stage .pk-map{height:118%;width:auto;margin:-0px auto;position:relative;top:-5%}
 .pk-stage .pk-meta{padding:5% 4% 1%;font-size:.9rem}
 .pk-stage .arc-qbox{--sz:1.06rem;padding:3px}
 .pk-stage .arc-prompt{margin:5px 0}
@@ -8784,7 +8784,6 @@ body:has(.section.pc) :is(.site-footer,.site-header){display:none!important}.pc-
 .pk-stage .arc-fb:empty{display:none}
 .pk-stage .arc-q{gap:8px;margin-bottom:12px}
 }
-.arc .pk-head img{background:#fff;border-radius:10px;padding:4px 8px}
 .pk-head+.arc-end .arc-stars{justify-content:center}
 .pk-stage .arc-life button.armed{background:#D0E9FC}
 .pr{--gold:#0D4C8C;--fs:1.18rem;color:#0B2F52;background:#E4F2FE;border-radius:23px;overflow:hidden;box-shadow:0 14px 45px #0B2F521c;font:500 var(--fs)/1.45 Qomra,sans-serif}
@@ -9222,7 +9221,6 @@ body:has(.section.pc) :is(.site-footer,.site-header){display:none!important}.pc-
 }
 
 
-.pk-jais .pk-hiker{transition:none}
 .pk-jais .pk-percent{position:absolute;z-index:1;inset:5% auto auto 5%;display:grid;place-items:center;border-radius:50%;width:14%;aspect-ratio:1;color:#0B2F52;background:radial-gradient(closest-side,#E4F2FE 86%,transparent 88%),conic-gradient(#0D4C8C var(--portion,0deg),#1266BB69 0);font:700 clamp(13px,2cqw,23px) Qomra,sans-serif;box-shadow:0 3px 14px #0B2F521c}
 .pk-jais .pk-target{stroke:#C3E2F8;stroke-width:6px}
 .pk-jais .pk-meta{font-size:clamp(14px,2cqw,20px)}
@@ -18261,7 +18259,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=24"
+t.src="art/kgp/kgplay.js?v=25"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function kgGames(){const m=root.querySelector(".arc-menu")
 if(!m)return
@@ -18280,7 +18278,7 @@ if(window.HiraKG)return go()
 let t=document.getElementById("kgpJs")
 if(!t){t=document.createElement("script")
 t.id="kgpJs"
-t.src="art/kgp/kgplay.js?v=24"
+t.src="art/kgp/kgplay.js?v=25"
 t.onerror=()=>t.remove()
 document.head.appendChild(t)}t.addEventListener("load",go)}function finish(mode,score,max,opts){if(playing)root.scrollTop=0
 discard()
@@ -18579,19 +18577,20 @@ bar.append(zoom)}
 let large=false
 const trail=[[112,446],[169,401],[228,379],[187,334],[241,300],[309,276],[363,237],[295,216],[245,180],[306,154],[335,117]]
 const points=Array.from({length:n+1},(_,k)=>trail[Math.round(k*10/n)])
-const line=(senior?trail:points).map(p=>p.join(",")).join(" ")
-root.innerHTML=hud(title)+`\n      <section class="pk-stage">\n       <div class="pk-mountain ${senior?"pk-jais":""}">\n        ${senior?'<b class="pk-percent" dir="ltr"></b>':""}\n        <svg viewBox="0 0 600 600" aria-hidden="true" class="pk-map">\n         <g class="pk-birds" fill="#173246"><path d="M0 0q9 -2 15 5q6 -8 17 -6q-10 1 -17 10Q10 2 0 0M36 16q7 -1 10 3q6 -5 12 -4q-7 2 -12 8q-5 -6 -10 -7"/></g>\n         <polyline points="${line}" stroke="#192d37" opacity=".6" stroke-width="7" fill="none"/>\n         <polyline points="${line}" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9" fill="none"/>\n         <polyline class="pk-rope" stroke="#B3D9F6" stroke-width="5" stroke-linejoin="round" fill="none"/>\n         ${points.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="${k===Math.ceil(n/2)?10:7}" stroke="white" stroke-width="3" fill="#14374a"/>`).join("")}\n         <path stroke="#fff" stroke-width="3" d="M351 117V44"/>\n         <g class="pk-flag"><path d="M352 46h57v36h-57z" fill="#fff"/><path fill="#00834b" d="M352 46h57v12h-57z"/><path d="M352 70h57v12h-57z"/><path fill="#eb2336" d="M352 46h14v36h-14z"/></g>\n         <g class="pk-hiker">\n          <ellipse rx="19" ry="6" fill="#152835" opacity=".65"/>\n          ${senior?`<g stroke-linecap="round" stroke-linejoin="round">\n           ${[0,1].map(side=>`<g class="pk-leg">\n            <path fill="none" stroke="#171a23" stroke-width="13"/>\n            <path fill="none" stroke="${side?"#433f41":"#292931"}" stroke-width="10"/>\n            <g><path d="M-6 -5L-5 -12H4L6 -7L12 -5V-1H-6Z" fill="#49382e" stroke="#161519" stroke-width="2"/>\n            <path d="M-6 -1H11" stroke="#cc974c" stroke-width="2"/><path d="M0 -9L4 -10M2 -6L6 -7" stroke="#b39572"/></g>\n           </g>`).join("")}\n          </g>\n          <g class="pk-body"><svg class="pk-atlas" x="-26" y="-48" width="60" height="45" viewBox="65 0 150 112.5" overflow="hidden"><image width="768" height="768" href="/art/games/climber.webp"/></svg></g>`:`<svg class="pk-body" x="-34" y="-66" width="70" height="70" viewBox="0 0 256 256" overflow="hidden"><image width="768" height="768" href="/art/games/climber.webp"/></svg>`}\n         </g>\n        </svg>\n        <div class="pk-meta"><span>${senior?T("جبل جيس","Jebel Jais"):T("جبال الحجر","Hajar Mountains")}</span><b aria-live="polite"></b></div>\n       </div>\n       <div class="arc-qbox"></div>\n      </section>`
+const line=trail.map(p=>p.join(",")).join(" ")
+root.innerHTML=hud(title)+`\n      <section class="pk-stage">\n       <div class="pk-mountain ${senior?"pk-jais":""}">\n        ${senior?'<b class="pk-percent" dir="ltr"></b>':""}\n        <svg viewBox="0 0 600 600" aria-hidden="true" class="pk-map">\n         <g class="pk-birds" fill="#173246"><path d="M0 0q9 -2 15 5q6 -8 17 -6q-10 1 -17 10Q10 2 0 0M36 16q7 -1 10 3q6 -5 12 -4q-7 2 -12 8q-5 -6 -10 -7"/></g>\n         <polyline points="${line}" stroke="#192d37" opacity=".6" stroke-width="7" fill="none"/>\n         <polyline points="${line}" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9" fill="none"/>\n         <polyline class="pk-rope" stroke="#B3D9F6" stroke-width="5" stroke-linejoin="round" fill="none"/>\n         ${points.map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="${k===Math.ceil(n/2)?10:7}" stroke="white" stroke-width="3" fill="#14374a"/>`).join("")}\n         <path stroke="#fff" stroke-width="3" d="M351 117V44"/>\n         <g class="pk-flag"><path d="M352 46h57v36h-57z" fill="#fff"/><path fill="#00834b" d="M352 46h57v12h-57z"/><path d="M352 70h57v12h-57z"/><path fill="#eb2336" d="M352 46h14v36h-14z"/></g>\n         <g class="pk-hiker">\n          <ellipse rx="19" ry="6" fill="#152835" opacity=".65"/>\n          <g stroke-linecap="round" stroke-linejoin="round">\n           ${[0,1].map(side=>`<g class="pk-leg">\n            <path fill="none" stroke="#171a23" stroke-width="13"/>\n            <path fill="none" stroke="${side?"#433f41":"#292931"}" stroke-width="10"/>\n            <g><path d="M-6 -5L-5 -12H4L6 -7L12 -5V-1H-6Z" fill="#49382e" stroke="#161519" stroke-width="2"/>\n            <path d="M-6 -1H11" stroke="#cc974c" stroke-width="2"/><path d="M0 -9L4 -10M2 -6L6 -7" stroke="#b39572"/></g>\n           </g>`).join("")}\n          </g>\n          <g class="pk-body"><svg class="pk-atlas" x="-26" y="-48" width="60" height="45" viewBox="65 0 150 112.5" overflow="hidden"><image width="768" height="768" href="/art/games/climber.webp"/></svg></g>\n         </g>\n        </svg>\n        <div class="pk-meta"><span>${senior?T("جبل جيس","Jebel Jais"):T("جبال الحجر","Hajar Mountains")}</span><b aria-live="polite"></b></div>\n       </div>\n       <div class="arc-qbox"></div>\n      </section>`
 bindHud()
 brand()
 const qbox=root.querySelector(".arc-qbox"),map=root.querySelector(".pk-map"),hero=map.querySelector(".pk-hiker")
-const route=senior?trail:points
+const route=trail
 const body=hero.querySelector(".pk-body"),legs=hero.querySelectorAll(".pk-leg")
 const rope=map.querySelector(".pk-rope")
 const ease=t=>t*t*(3-2*t)
 function stride(segment,t){const[ax,ay]=route[segment],[bx,by]=route[segment+1]
 const dir=Math.sign(bx-ax),phase=t*4,travel=ease(t)
 const x=ax+(bx-ax)*travel,y=ay+(by-ay)*travel
-const hip=-41-2*Math.sin(Math.PI*phase)**2
+const rest=ease(Math.max(0,1-Math.min(t,1-t)*5))
+const hip=-41-2*Math.sin(Math.PI*phase)**2-9*rest
 hero.style.transform=`translate(${x}px,${y}px)`
 body.setAttribute("transform",`translate(0 ${hip}) scale(${dir} 1)`)
 legs.forEach((leg,side)=>{const k=phase>=side+2?side+2:side
@@ -18614,10 +18613,9 @@ map.classList.toggle("pk-won",i===n)
 root.querySelector(".pk-meta b").textContent=(i===n?T("بلغت القمّة","Summit reached"):i===Math.ceil(n/2)?T("منتصف الطريق","Halfway"):T("محطات مكتملة","Completed"))+"  "+String.fromCharCode(8294)+i+" / "+n+String.fromCharCode(8297)
 if(senior){const progress=root.querySelector(".pk-percent")
 progress.textContent=Math.round(i/n*100)+"%"
-progress.style.setProperty("--portion",i/n*360+"deg")}}function paintLad(){if(senior){const stop=trail.indexOf(points[i])
-stride(stop?stop-1:0,stop?1:0)}else{const[x,y]=points[i]
-hero.style.transform="translate("+x+"px,"+y+"px)"
-rope.setAttribute("points",points.slice(0,i+1).join(" "))}arrive()}function climb(done){const from=trail.indexOf(points[i-1]),to=trail.indexOf(points[i])
+progress.style.setProperty("--portion",i/n*360+"deg")}}function paintLad(){const stop=trail.indexOf(points[i])
+stride(stop?stop-1:0,stop?1:0)
+arrive()}function climb(done){const from=trail.indexOf(points[i-1]),to=trail.indexOf(points[i])
 if(reduced()){paintLad()
 done()
 return}const start=performance.now(),duration=(to-from)*1200
@@ -18631,8 +18629,7 @@ return}const at=from+(to-from)*u,segment=Math.floor(at)
 stride(segment,at-segment)
 const step=Math.floor((at-from)*4)
 if(step!==lastStep){SND.p("gravel")
-lastStep=step}requestAnimationFrame(animate)}requestAnimationFrame(animate)}hero.addEventListener("transitionend",()=>hero.classList.remove("walking"))
-const zone=k=>senior?k===n-1?T("القمة","Summit"):k<n/2?T("السفح","Foothills"):T("الحافة","Ridge"):k<3?T("تمهيد","Warm-up"):k<7?T("تحدٍّ","Challenge"):T("القمّة","Summit")
+lastStep=step}requestAnimationFrame(animate)}requestAnimationFrame(animate)}const zone=k=>senior?k===n-1?T("القمة","Summit"):k<n/2?T("السفح","Foothills"):T("الحافة","Ridge"):k<3?T("تمهيد","Warm-up"):k<7?T("تحدٍّ","Challenge"):T("القمّة","Summit")
 const draw=()=>{paintLad()
 const q=rungs[i]
 secondArmed=false
@@ -18670,13 +18667,9 @@ qbox.querySelector('[data-l="second"]').classList.add("armed")}bindQ(qbox,q,ok=>
 qbox.querySelectorAll("[data-l]").forEach(b=>{b.disabled=true})
 const solution=qbox.querySelector(".arc-fb span")
 if(solution)solution.textContent=digits(solution.textContent)
-if(ok&&senior){i++
-climb(()=>{SND.p(i===n?"stamp":"tick")
-nextBtn(qbox,i===n?T("نتيجة الرحلة","Expedition result"):T("المحطة التالية ←","Next stop →"),()=>i<n?draw():end(true),i===n?2200:1400)})}else if(ok){SND.p(i===n-1?"summit":"ascent")
-i++
-hero.classList.add("walking")
-paintLad()
-nextBtn(qbox,i<n?T("اصعد ←","Climb →"):T("القمّة! ←","Summit! →"),()=>root.contains(qbox)&&(i<n?draw():end(true)),i===n?2400:1500)}else{missed.push(q)
+if(ok){i++
+climb(()=>{SND.p(senior?i===n?"stamp":"tick":i===n?"summit":"ascent")
+nextBtn(qbox,senior?i===n?T("نتيجة الرحلة","Expedition result"):T("المحطة التالية ←","Next stop →"):i<n?T("اصعد ←","Climb →"):T("القمّة! ←","Summit! →"),()=>i<n?draw():end(true),i===n?2200:1400)})}else{missed.push(q)
 SND.p("no")
 nextBtn(qbox,T("النتيجة ←","Result →"),()=>end(false),0)}},{second:()=>{if(!secondArmed)return false
 secondArmed=false
@@ -19576,9 +19569,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=145b1f95969a";
+    var s=document.createElement("script");s.src="app-more.js?v=852ae2d0c232";
     s.onload=function(){
-      if(window.__moreBuild==="145b1f95969a")return ok();
+      if(window.__moreBuild==="852ae2d0c232")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

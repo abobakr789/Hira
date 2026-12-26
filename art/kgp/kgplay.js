@@ -939,7 +939,7 @@ s.onload=y
 s.onerror=()=>{s.remove()
 no()}
 document.head.append(s)})
-const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=2",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=7",()=>window.HiraKGL)])
+const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=3",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=7",()=>window.HiraKGL)])
 function letterTile(host,o,Z){const b=document.createElement("button"),one=Z.length===1
 b.type="button"
 b.className="kgp-trip"
