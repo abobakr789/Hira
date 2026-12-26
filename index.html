@@ -26818,13 +26818,138 @@ if(!o)return
 if(E.bar&&o.contains(E.bar))stop()
 clearInterval(o._iv)
 doc.removeEventListener("keydown",o._key,true)
+if(o._pen)o._pen.end()
 o.remove()
 applyHide(doc);["hbMus","hdMus"].forEach(i=>{const b=doc.getElementById(i)
 if(b)b.classList.remove("on")})
 const s=doc.getElementById("hbMus")
-if(s&&s.getClientRects().length)try{s.focus({preventScroll:true})}catch(e){}}function tmzOpen(doc,L,R,hide){tmzClose(doc)
+if(s&&s.getClientRects().length)try{s.focus({preventScroll:true})}catch(e){}}function tmzPen(doc,o,keyOf){const v=doc.defaultView,$=i=>doc.getElementById(i),cv=o.querySelector(".tmz-ink"),w=o.querySelector(".tmz-w"),SK="tmz-ink:"+doc.location.pathname,TB={pen:"hbTpen",hl:"hbThl",eraser:"hbTeraser"}
+let INK={},live=null,dpr=1,ox=0,oy=0
+try{INK=JSON.parse(v.sessionStorage.getItem(SK)||"{}")||{}}catch(e){}const keep=()=>{try{v.sessionStorage.setItem(SK,JSON.stringify(INK))}catch(e){}}
+const ls=(k,d)=>{try{return v.localStorage.getItem(k)||d}catch(e){return d}}
+const tool=()=>Object.keys(TB).find(t=>{const b=$(TB[t])
+return b&&b.classList.contains("on")})||null
+const page=()=>o.querySelector(".mus-page,.mf-page"),items=()=>{const k=keyOf()
+return k?INK[k]||(INK[k]=[]):[]}
+const words=()=>[...o.querySelectorAll(".mus-t [data-qw],.mus-t:not(:has([data-qw])),.mf-ay[data-w]")]
+const idOf=e=>e.dataset.k?e.dataset.k+":"+e.dataset.w:(e.closest(".mus-ay")||{dataset:{}}).dataset.a+":"+(e.dataset.qw||0)
+const box=e=>{const r=e.getClientRects()[0]||e.getBoundingClientRect(),c=cv.getBoundingClientRect()
+return{x:r.left-c.left,y:r.top-c.top,r:r.right-c.left,b:r.bottom-c.top,f:parseFloat(v.getComputedStyle(e).fontSize)||40}}
+function fit(){const p=page()
+if(!p){cv.style.display="none"
+return false}const r=p.getBoundingClientRect(),q=w.getBoundingClientRect(),m=14
+if(!r.width)return false
+ox=Math.max(0,r.left-q.left-m)
+oy=Math.max(0,r.top-q.top-m)
+const W=Math.min(q.width-ox,r.width+2*m),H=Math.min(q.height-oy,r.height+2*m)
+dpr=Math.min(2,v.devicePixelRatio||1,Math.sqrt(16e6/Math.max(1,W*H)))
+cv.style.cssText=`display:block;left:${ox}px;top:${oy}px;width:${W}px;height:${H}px`
+const a=Math.round(W*dpr),b=Math.round(H*dpr)
+if(cv.width!==a||cv.height!==b){cv.width=a
+cv.height=b}return true}function stroke(c,it,P){if(!P.length)return
+c.globalAlpha=it.t==="h"?.38:1
+c.strokeStyle=it.c
+c.lineWidth=it.lw
+c.lineCap=it.t==="h"?"butt":"round"
+c.lineJoin="round"
+c.beginPath()
+c.moveTo(P[0][0],P[0][1])
+if(P.length<3)c.lineTo(P[P.length-1][0]+.1,P[P.length-1][1])
+else{for(let i=1;i<P.length-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2)
+c.lineTo(P[P.length-1][0],P[P.length-1][1])}c.stroke()
+c.globalAlpha=1}const place=(it,M)=>{const e=M[it.k]
+if(!e)return null
+const b=box(e)
+return{b,P:it.p.map(([x,y])=>[b.r+x*b.f,b.y+y*b.f])}}
+const map=()=>{const M={}
+words().forEach(e=>M[idOf(e)]=e)
+return M}
+function paint(){if(!fit())return
+const c=cv.getContext("2d")
+c.setTransform(1,0,0,1,0,0)
+c.clearRect(0,0,cv.width,cv.height)
+c.setTransform(dpr,0,0,dpr,0,0)
+const L=items()
+if(L.length){const M=map()
+L.forEach(it=>{const q=place(it,M)
+if(q)stroke(c,{t:it.t,c:it.c,lw:it.w*q.b.f},q.P)})}if(live&&live.P)stroke(c,live,live.P)
+sync()}const was=["hbUndo","hbClr"].map(i=>[$(i),$(i)&&$(i).disabled])
+function sync(){const t=tool(),n=items().length
+cv.className="tmz-ink"+(t?" live t-"+t:"")
+was.forEach(([b])=>{if(b&&b.disabled!==!n)b.disabled=!n})}const undo=()=>{const L=items()
+if(L.length){L.pop()
+keep()
+paint()}},clear=()=>{const k=keyOf()
+if(k&&INK[k]&&INK[k].length){INK[k]=[]
+keep()
+paint()}}
+const onTb=e=>{const b=e.target.closest&&e.target.closest("#hbUndo,#hdUndo,#hbClr,#hbBoard")
+if(!b)return
+if(b.id==="hbBoard")return tmzClose(doc)
+e.stopImmediatePropagation()
+e.preventDefault()
+if(b.id==="hbClr")clear()
+else undo()}
+doc.addEventListener("click",onTb,true)
+const at=e=>{const c=cv.getBoundingClientRect()
+return[e.clientX-c.left,e.clientY-c.top]}
+const near=P=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9
+P.forEach(([x,y])=>{x0=Math.min(x0,x)
+x1=Math.max(x1,x)
+y0=Math.min(y0,y)
+y1=Math.max(y1,y)})
+const X=(x0+x1)/2,Y=(y0+y1)/2
+let best=null,d0=1e9
+words().forEach(e=>{const b=box(e),dx=Math.max(b.x-X,0,X-b.r),dy=Math.abs((b.y+b.b)/2-Y),d=dx+dy*1.5
+if(d<d0){d0=d
+best={e,b}}})
+return best}
+const rub=([x,y])=>{const L=items(),M=map(),n=L.length,k=keyOf()
+INK[k]=L.filter(it=>{const q=place(it,M)
+return!q||!q.P.some(p=>Math.hypot(p[0]-x,p[1]-y)<22+it.w*q.b.f/2)})
+if(INK[k].length!==n){keep()
+paint()}}
+cv.addEventListener("pointerdown",e=>{const t=tool()
+if(!t||e.button>0||live)return
+e.preventDefault()
+const cp=$("hbColPop")
+if(cp){cp.classList.remove("on")
+cp.style.display=""}try{cv.setPointerCapture(e.pointerId)}catch(x){}if(t==="eraser"){live={id:e.pointerId,e:1}
+rub(at(e))
+return}live={id:e.pointerId,t:t==="hl"?"h":"p",c:t==="hl"?ls("hb-hl-c","#FFE14D"):ls("hb-pen-c","#E53935"),lw:(t==="hl"?+ls("hb-hl-w",34):+ls("hb-pen-w",6))*Math.max(.55,v.innerWidth/1920),P:[at(e)]}
+paint()})
+cv.addEventListener("pointermove",e=>{if(!live||e.pointerId!==live.id)return
+if(live.e)return rub(at(e))
+const E1=e.getCoalescedEvents?e.getCoalescedEvents():[];(E1.length?E1:[e]).forEach(q=>{const p=at(q),l=live.P[live.P.length-1]
+if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.2)live.P.push(p)})
+if(live.t==="h"&&e.shiftKey&&live.P.length>1)live.P=[live.P[0],[live.P[live.P.length-1][0],live.P[0][1]]]
+paint()})
+const end=e=>{if(!live||e&&e.pointerId!==live.id)return
+const l=live
+live=null
+if(!l.e){const q=near(l.P)
+if(q){const n=z=>Math.round(z*1e3)/1e3,b=q.b
+items().push({t:l.t,c:l.c,w:n(l.lw/b.f),k:idOf(q.e),p:l.P.map(([x,y])=>[n((x-b.r)/b.f),n((y-b.y)/b.f)])})
+keep()}}paint()}
+cv.addEventListener("pointerup",end)
+cv.addEventListener("pointercancel",end)
+cv.addEventListener("click",e=>e.stopPropagation())
+let mo=null
+try{mo=new v.MutationObserver(()=>sync())
+mo.observe($("tb"),{subtree:true,attributes:true,attributeFilter:["class"]})}catch(e){}let ro=null
+try{ro=new v.ResizeObserver(()=>{if(!live)paint()})
+ro.observe(o.querySelector(".tmz-c"))}catch(e){}return{paint,sync,undo,drop:()=>{live=null
+cv.style.display="none"},off:()=>{const t=tool()
+if(!t)return false
+$(TB[t]).click()
+sync()
+return true},end:()=>{doc.removeEventListener("click",onTb,true)
+if(ro)ro.disconnect()
+if(mo)mo.disconnect()
+was.forEach(([b,d])=>{if(b)b.disabled=d})}}}function tmzOpen(doc,L,R,hide){tmzClose(doc)
 css(doc)
-if(R&&R[0]===L.a1&&R[1]===L.a2)R=null
+{const wb=doc.getElementById("hbLBoard"),bb=doc.getElementById("hbBoard")
+if(wb&&bb&&wb.classList.contains("on"))bb.click()}if(R&&R[0]===L.a1&&R[1]===L.a2)R=null
 const en=tmzEn(doc),T=(a,e)=>en?e:a,nm=TM.names[L.s-1][en?1:0],rg=(a,z)=>iso(a===z?a:a+"–"+z)
 const o=doc.createElement("div")
 o.id="hbMusOv"
@@ -26834,8 +26959,8 @@ o.setAttribute("role","dialog")
 o.setAttribute("aria-label",T("المصحف","Mushaf"))
 o.setAttribute("data-no-tilawa","")
 let view=R?"sl":"ls",H=hide||0
-o.innerHTML=`<div class="tmz-hd"><b class="tmz-t">${hx(T("سورة ","Surah ")+nm)}</b><span class="tmz-tabs" role="group">\n          ${R?`<button type="button" data-z="sl">${T("آيات الشريحة","This slide")} ${rg(R[0],R[1])}</button>`:""}<button type="button" data-z="ls">${T("آيات الدرس","Lesson ayat")} ${rg(L.a1,L.a2)}</button><button type="button" data-z="pg">${T("صفحة المصحف","Mushaf page")}</button></span>\n          <button type="button" class="tmz-h" data-z="hide"></button><span class="tmz-fs"><button type="button" data-z="fs-" aria-label="${T("تصغير الخط","Smaller text")}">A−</button><button type="button" data-z="fs+" aria-label="${T("تكبير الخط","Larger text")}">A+</button></span>\n          <button type="button" class="tmz-x" data-z="x" aria-label="${T("إغلاق المصحف","Close the Mushaf")}">✕ ${T("إغلاق","Close")}</button></div><div class="tmz-b"></div>`
-const body=o.querySelector(".tmz-b"),hb=o.querySelector(".tmz-h")
+o.innerHTML=`<div class="tmz-hd"><b class="tmz-t">${hx(T("سورة ","Surah ")+nm)}</b><span class="tmz-tabs" role="group">\n          ${R?`<button type="button" data-z="sl">${T("آيات الشريحة","This slide")} ${rg(R[0],R[1])}</button>`:""}<button type="button" data-z="ls">${T("آيات الدرس","Lesson ayat")} ${rg(L.a1,L.a2)}</button><button type="button" data-z="pg">${T("صفحة المصحف","Mushaf page")}</button></span>\n          <button type="button" class="tmz-h" data-z="hide"></button><span class="tmz-fs"><button type="button" data-z="fs-" aria-label="${T("تصغير الخط","Smaller text")}">A−</button><button type="button" data-z="fs+" aria-label="${T("تكبير الخط","Larger text")}">A+</button></span>\n          <button type="button" class="tmz-x" data-z="x" aria-label="${T("إغلاق المصحف","Close the Mushaf")}">✕ ${T("إغلاق","Close")}</button></div><div class="tmz-b"><div class="tmz-w"><div class="tmz-c"></div><canvas class="tmz-ink"></canvas></div></div>`
+const scr=o.querySelector(".tmz-b"),body=o.querySelector(".tmz-c"),hb=o.querySelector(".tmz-h")
 const HL=[T("أخفِ الكلمات","Hide words"),T("مخفي: أواخر الآيات","Hidden: ayah endings"),T("مخفي: نصف الكلمات","Hidden: half the words"),T("مخفي: إلا أوائل الآيات","Hidden: all but first words"),T("مخفي: كل الكلمات","Hidden: all words")]
 const lab=()=>{hb.textContent=HL[H]
 hb.classList.toggle("on",H>0)
@@ -26850,13 +26975,18 @@ if(!st)return
 m.style.setProperty("--mfs",1)
 let k=1.7
 for(;k>=.75;k-=.05){m.style.setProperty("--mfa",k.toFixed(2))
-if(body.scrollHeight<=body.clientHeight+2)break}if(k<.75)m.style.setProperty("--mfa",1)
+if(scr.scrollHeight<=scr.clientHeight+2)break}if(k<.75)m.style.setProperty("--mfa",1)
 m.style.setProperty("--mfs",st.fs)}
+const pen=tmzPen(doc,o,()=>{const m=body.querySelector(".mus"),r=body.querySelector(".mf-root")
+return view==="pg"?r&&r._mf?"p"+r._mf.p:"":m&&m._mus?"t"+L.s+":"+m._mus.a1+"-"+m._mus.a2:""})
+o._pen=pen
 const draw=()=>{if(E.bar&&o.contains(E.bar))stop()
 lab()
+pen.drop()
 const[a,z]=view==="sl"?R:[L.a1,L.a2]
 if(view==="pg"){body.innerHTML=`<div class="mf-root"></div>`
 const[k]=R||[L.a1]
+body.firstChild._after=()=>pen.paint()
 mushaf(body.firstChild,{k:L.s+":"+k,en,hide:H?2:0,tmz:L})
 return}const m=body.querySelector(".mus")
 if(m&&m._mus){m._mus.a1=a
@@ -26865,7 +26995,8 @@ musRender(m)
 return}body.innerHTML=`<div class="mus" data-no-tilawa data-mus="${L.a1}-${L.a2}" data-mus-s="${L.s}" data-mus-r="${a}-${z}" data-mus-c="1"${en?' data-mus-en="1"':""}><p class="mf-wait">${T("جارٍ فتح الآيات…","Opening the ayat…")}</p></div>`
 const el=body.firstChild
 el._after=()=>{size()
-hid()}
+hid()
+pen.paint()}
 musMount(el)}
 o._mus=k=>{R=R||null
 view="pg"
@@ -26885,28 +27016,35 @@ if(m&&m._mus){const st=m._mus
 st.fs=Math.max(.7,Math.min(1.8,Math.round((st.fs+(z==="fs+"?.1:-.1))*10)/10))
 MS.fs=st.fs
 msave()
-m.style.setProperty("--mfs",st.fs)}return}if(z!==view){view=z
+m.style.setProperty("--mfs",st.fs)
+pen.paint()}return}if(z!==view){view=z
 draw()}});["pointerdown","pointerup","mousedown","mouseup","touchstart","touchmove","touchend","wheel","dblclick","contextmenu"].forEach(t=>o.addEventListener(t,e=>e.stopPropagation(),{passive:true}))
 o._key=e=>{const f=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target&&e.target.tagName||""),k=e.key
-if(k==="Escape"){e.stopImmediatePropagation()
+if((e.ctrlKey||e.metaKey)&&/^(z|Z|ئ)$/.test(k)&&!f){e.stopImmediatePropagation()
 e.preventDefault()
+return pen.undo()}if(k==="Escape"){e.stopImmediatePropagation()
+e.preventDefault()
+if(pen.off())return
 const mr=body.querySelector(".mf-root")
 if(mr&&mr._mf&&mr._mf.tfOpen)return tfClose(mr)
 return tmzClose(doc)}if(!o.contains(e.target)&&!/^(Arrow|Page|Home|End| $|Enter)/.test(k))return
+if(!f&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[phPHfFlLحخ]$/.test(k))return
 if(!f&&view==="pg"&&/^Arrow(Left|Right)$/.test(k)){const mr=body.querySelector(".mf-root")
-if(mr&&mr._mf)mfGo(mr,mr._mf.p+(k==="ArrowLeft"?1:-1))}if(!f&&/^Arrow(Up|Down)$/.test(k))body.scrollBy({top:k==="ArrowDown"?120:-120,behavior:"smooth"})
+if(mr&&mr._mf)mfGo(mr,mr._mf.p+(k==="ArrowLeft"?1:-1))}if(!f&&/^Arrow(Up|Down)$/.test(k))scr.scrollBy({top:k==="ArrowDown"?120:-120,behavior:"smooth"})
 e.stopImmediatePropagation()
 if(!f&&/^(Arrow|Page)/.test(k))e.preventDefault()}
 doc.addEventListener("keydown",o._key,true)
 const s0=tmzCur(doc),place=()=>{const tb=doc.getElementById("tb"),r=tb&&tb.getBoundingClientRect()
 o.style.top=Math.max(0,Math.round(r?r.bottom:0))+"px"
-if(tmzCur(doc)!==s0)tmzClose(doc)}
+pen.sync()
+const wb=doc.getElementById("hbLBoard")
+if(tmzCur(doc)!==s0||wb&&wb.classList.contains("on"))tmzClose(doc)}
 doc.body.appendChild(o)
 place()
 o._iv=setInterval(place,250)
 draw();["hbMus","hdMus"].forEach(i=>{const b=doc.getElementById(i)
 if(b)b.classList.add("on")})
-try{o.querySelector(".tmz-x").focus({preventScroll:true})}catch(e){}}const ZCSS=`#hbMusOv{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;flex-direction:column;background:#EAF5FF;color:#102A4C;font-family:"Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;font-size:16px;line-height:1.5;text-align:start;letter-spacing:0}\n#hbMusOv *{box-sizing:border-box}\n.tmz-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;background:#fff;border-bottom:1px solid #CFE3F6}\n.tmz-t{font-family:"Thmanyah Display","ThmanyahDisplay",serif;font-weight:700;font-size:24px;color:#0D4C8C;margin-inline-end:auto}\n.tmz-hd button{appearance:none;cursor:pointer;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid #BFDCF5;background:#fff;color:#0D4C8C;font:600 16px/1.3 "Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;white-space:nowrap}\n.tmz-hd button:hover{background:#EAF5FF}.tmz-hd button.on{background:#1266BB;border-color:#1266BB;color:#fff}.tmz-hd button:focus-visible{outline:3px solid #7DB9F0;outline-offset:2px}\n.tmz-tabs,.tmz-fs{display:inline-flex;flex-wrap:wrap;gap:6px}.tmz-fs[hidden]{display:none}.tmz-hd .tmz-x{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.tmz-b{flex:1;min-height:0;overflow:auto;padding:18px clamp(12px,4vw,64px) 28px;overscroll-behavior:contain}\n.tmz .mus{max-width:1500px;margin:0 auto}.tmz .mus-box{background:#fff;padding:16px clamp(16px,3vw,48px) 26px}.tmz .mus-ttl{display:none}\n.tmz .mus-flow,.tmz .mus-ar,.tmz .mus-bsm{font-size:calc(var(--mfs,1)*var(--mfa,1)*clamp(30px,3.7vw,72px));line-height:2.05}.tmz .mus-trn,.tmz .mus-lat{font-size:calc(var(--mfs,1)*clamp(18px,1.6vw,30px))}\n.tmz .mf-root{max-width:900px;margin:0 auto}.tmz .mf-page .tmz-in{background:rgba(47,155,240,.13)}\nhtml.hb-dockon .tmz-b{padding-bottom:110px}\n@media (max-width:1300px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:33px;padding:0 6px}}@media (max-width:1180px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:30px;padding:0 4px}}\n@media (max-width:760px){.tmz-hd{padding:8px 10px}.tmz-t{font-size:18px;flex-basis:100%}.tmz-hd button{padding:6px 11px;font-size:14px}}\n@media print{#hbMusOv{display:none!important}}`
+try{o.querySelector(".tmz-x").focus({preventScroll:true})}catch(e){}}const ZCSS=`#hbMusOv{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;flex-direction:column;background:#EAF5FF;color:#102A4C;font-family:"Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;font-size:16px;line-height:1.5;text-align:start;letter-spacing:0}\n#hbMusOv *{box-sizing:border-box}\n.tmz-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;background:#fff;border-bottom:1px solid #CFE3F6}\n.tmz-t{font-family:"Thmanyah Display","ThmanyahDisplay",serif;font-weight:700;font-size:24px;color:#0D4C8C;margin-inline-end:auto}\n.tmz-hd button{appearance:none;cursor:pointer;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid #BFDCF5;background:#fff;color:#0D4C8C;font:600 16px/1.3 "Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;white-space:nowrap}\n.tmz-hd button:hover{background:#EAF5FF}.tmz-hd button.on{background:#1266BB;border-color:#1266BB;color:#fff}.tmz-hd button:focus-visible{outline:3px solid #7DB9F0;outline-offset:2px}\n.tmz-tabs,.tmz-fs{display:inline-flex;flex-wrap:wrap;gap:6px}.tmz-fs[hidden]{display:none}.tmz-hd .tmz-x{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.tmz-b{flex:1;min-height:0;overflow:auto;padding:18px clamp(12px,4vw,64px) 28px;overscroll-behavior:contain}\n.tmz-w{position:relative}.tmz-ink{position:absolute;display:none;pointer-events:none;touch-action:none;z-index:6}.tmz-ink.live{pointer-events:auto;cursor:crosshair}.tmz-ink.t-eraser{cursor:cell}\nhtml:has(#hbMusOv) :is(#hbLaser,#hbLSpot,#hbLBlack,#hbDock){z-index:19!important}\nhtml.hb-dockon #hbMusOv .mf-tf{bottom:92px;border-radius:18px;border-bottom:1px solid #A5D0F3;max-height:50vh}html.hb-dockon #hbMusOv .til-bar.mf-bar{bottom:0}\n.tmz .mus{max-width:1500px;margin:0 auto}.tmz .mus-box{background:#fff;padding:16px clamp(16px,3vw,48px) 26px}.tmz .mus-ttl{display:none}\n.tmz .mus-flow,.tmz .mus-ar,.tmz .mus-bsm{font-size:calc(var(--mfs,1)*var(--mfa,1)*clamp(30px,3.7vw,72px));line-height:2.05}.tmz .mus-trn,.tmz .mus-lat{font-size:calc(var(--mfs,1)*clamp(18px,1.6vw,30px))}\n.tmz .mf-root{max-width:900px;margin:0 auto}.tmz .mf-page .tmz-in{background:rgba(47,155,240,.13)}\nhtml.hb-dockon .tmz-b{padding-bottom:110px}\n@media (max-width:1300px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:33px;padding:0 6px}}@media (max-width:1180px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:30px;padding:0 4px}}\n@media (max-width:760px){.tmz-hd{padding:8px 10px}.tmz-t{font-size:18px;flex-basis:100%}.tmz-hd button{padding:6px 11px;font-size:14px}}\n@media (pointer:coarse) and (max-width:1440px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:36px;padding:0 5px}#tb.hb:has(#hbMus) .hb-r2 #hbKeys{display:none}}\n@media print{#hbMusOv{display:none!important}}`
 function scan(doc){if(!doc.body)return
 if(doc!==document&&(tmzTil(doc)||deckCode(doc)))tmzBtn(doc)
 css(doc)
@@ -27352,6 +27490,7 @@ st.hwNew({s1:RR.s1,a1:RR.a1,s2:RR.s2,a2:RR.a2,n1:TM.names[RR.s1-1][0],n2:TM.name
 view.querySelector(".mf-next").onclick=()=>mfGo(root,st.p+1)
 view.querySelector(".mf-prev").onclick=()=>mfGo(root,st.p-1)
 mfFit(root)
+if(root._after)root._after()
 if(!root._mfRO&&window.ResizeObserver){let w0=0
 root._mfRO=new ResizeObserver(()=>{const w=root.clientWidth
 if(w!==w0){w0=w
