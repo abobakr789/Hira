@@ -14,7 +14,9 @@ D.body.appendChild(black)
 var block=function(e){e.stopPropagation()
 e.stopImmediatePropagation()
 if(e.cancelable)e.preventDefault()};["keydown","keyup","keypress","wheel"].forEach(function(t){W.addEventListener(t,block,{capture:true,passive:false})})
-D.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a[href^='http'],video,audio"))return
+var pass=false
+D.addEventListener("click",function(e){if(pass)return
+if(e.target.closest&&e.target.closest("a[href^='http'],video,audio"))return
 block(e)},true)
 var fit2=function(){var st=D.getElementById("stage")
 if(!st)return
@@ -108,6 +110,17 @@ txtKey=key
 var to=box.querySelector(".fw-body"),y=to.scrollTop
 to.innerHTML=body.innerHTML
 to.scrollTop=same?y:0}
+var bare=function(s){return String(s||"").replace(/[\u064b-\u0652\u0670]/g,"")},shownA={}
+var ansB=function(s){return!s||s.querySelector(".ansp")?[]:[].filter.call(s.querySelectorAll("button"),function(b){return/الإجابة النموذجية|اجابة نموذجية|إجابة نموذجية|model answer/i.test(bare(b.textContent))})}
+SL.forEach(function(s){[].forEach.call(s.querySelectorAll("button"),function(b){if(/الإجابة النموذجية|إجابة نموذجية|model answer|ابدأ المؤقت|start (the )?timer/i.test(bare(b.textContent)))b.style.setProperty("display","none","important")})})
+var ansSync=function(k,on){var hit=function(L){pass=true
+try{L.forEach(function(b){b.click()
+b.style.setProperty("display","none","important")})}finally{pass=false}}
+Object.keys(shownA).forEach(function(i){if(shownA[i]&&(+i!==k||!on)){hit(shownA[i].filter(function(b){return!b.classList.contains("mdl")}))
+shownA[i]=null}})
+if(on&&!shownA[k]){var L=ansB(SL[k])
+if(L.length){shownA[k]=L
+hit(L)}}}
 W.__follow=function(p){if(!p)return
 var k=Math.max(0,Math.min(SL.length-1,+p.k||0))
 var tch=!!(SL[k]&&SL[k].querySelector("[data-tally]"))
@@ -120,6 +133,7 @@ else ev("show("+k+")")}var bl=builds(SL[k]),b=Math.max(0,Math.min(bl.length,+p.b
 bl.forEach(function(e,j){e.classList.toggle("hid",j>=b)})
 ev("b="+b)
 fit2()
+ansSync(k,!!p.ans&&!tch)
 clearTimeout(txtTimer)
 txtTimer=setTimeout(function(){txtShow(k,!!p.black||tch)},120)}
 if(W.__followPending)W.__follow(W.__followPending)})();(function(){try{if(window.__hbHic)return

@@ -8478,6 +8478,15 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .lb-side:has(>#lbGoal:only-child) .lb-goal>div{grid-column:-2/-1}.lb-side:has(>#lbGoal:only-child) .lb-gs{display:flex;flex-direction:row;gap:10px}}
 
 
+.dc-s{font-size:1.5rem;line-height:2.2;margin:10px 0}.dc-s mark{background:#ffe3b8;color:#5c3300;border-radius:6px;padding:0 6px}.dc-gap{color:var(--muted,#5b6b7a)}
+.dc-f{min-height:64px;border:2px solid var(--line,#c9d3da);border-radius:14px;background:var(--paper,#fff);color:var(--ink,#13294B);display:flex;align-items:center;justify-content:center;font-size:2rem;user-select:none;-webkit-user-select:none}.dc-f.has{border-color:#0A7E86}.dc-f i{display:inline-block;width:2px;height:34px;background:#0A7E86;margin-inline-start:4px;animation:dcb 1.1s steps(2) infinite}@keyframes dcb{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.dc-f i{animation:none}}
+.dc-kb{display:grid;gap:6px;margin:12px 0;touch-action:manipulation}.dc-kb>div{display:flex;gap:6px;justify-content:center}.dc-kb button{flex:1 1 0;max-width:62px;min-width:0;min-height:50px;font:inherit;font-size:1.4rem;border:1px solid var(--line,#c9d3da);border-radius:10px;background:var(--paper,#fff);color:var(--ink,#13294B);cursor:pointer;padding:0}.dc-kb button.w{flex:2.4 1 0;max-width:170px;font-size:.95rem}.dc-kb button:active{background:#d8eef0}.dc-kb button:focus-visible,.dc-nav button:focus-visible{outline:3px solid #0A7E86;outline-offset:1px}
+.dc-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.dc-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line,#c9d3da);background:var(--paper,#fff);color:var(--ink,#13294B);font:inherit;cursor:pointer}.dc-nav button.done{background:#d8eef0;color:#0b4d52}.dc-nav button[aria-current="true"]{border:2px solid #0A7E86;font-weight:700}
+@media (max-width:480px){.dc-kb,.dc-kb>div{gap:3px}.dc-kb button{min-height:46px;font-size:1.2rem;border-radius:7px}.dc-s{font-size:1.25rem}}
+.mx-arr h2{margin:18px 0 6px}.mx-arr-o{display:grid;gap:8px;max-width:720px}.mx-arr-o label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line,#dde2e0);border-radius:12px;padding:12px;cursor:pointer}.mx-arr-o label:has(:checked){border-color:#0A7E86;box-shadow:0 0 0 1px #0A7E86}.mx-arr-o input{margin-top:6px}.mx-arr-o small{display:block;color:var(--muted,#5b6b7a);line-height:1.7}.mx-arr-c,.mx-arr-g{display:block;margin:12px 0}
+.dp-fb{border:2px solid #0D4C8C;text-align:start}.dp-fb h2{margin:0 0 6px;font-size:1.15rem;color:#0D4C8C}.dp-fb p{margin:4px 0;font-size:1.05rem;line-height:1.8}
+
+
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -14430,7 +14439,7 @@ const end=()=>finish("exam",pts,max,{title:name,missed,sub:`<span class="ex-rep"
 draw()}return{load,card,play}}()
 window.HiraEvidence=function(){"use strict"
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-const CODES={"AR-Y5-N-T1-L12":"7d4a79","SS-Y5-NN-T2-L07":"f3ec50","SS-Y5-T1-L01":"ed76ce","SS-Y5-T1-L02":"bee8d6","SS-Y5-T1-L03":"b5eb7d","SS-Y5-T1-L04":"6d7a03","SS-Y5-T1-L05":"23994f","SS-Y5-T1-L06":"c9da32","SS-Y5-T1-L07":"1a9dad","SS-Y5-T1-L08":"93a6c1","SS-Y5-T1-L09":"14f4ec","SS-Y5-T1-L10":"33c1b4","SS-Y5-T1-L11":"d5c54a","SS-Y5-T1-L12":"1e4d1f","SS-Y5-T1-L13":"c39bba","SS-Y5-T1-L14":"09beda","SS-Y5-T1-L15":"ddbef5","SS-Y5-T1-L16":"359f59","SS-Y5-T1-L17":"3a68ba","SS-Y5-T1-L18":"c24e2a","SS-Y5-T1-L19":"9d9416","SS-Y5-T1-L20":"d46ac4","SS-Y5-T1-L21":"2004db","SS-Y5-T1-L22":"ba35ae","SS-Y5-T2-L01":"263f38","SS-Y5-T2-L02":"f5e60a","SS-Y5-T2-L03":"dff0e2","SS-Y5-T2-L04":"a954b5","SS-Y5-T2-L05":"f79fd6","SS-Y5-T2-L06":"99f60b","SS-Y5-T2-L07":"b5f4e9","SS-Y5-T2-L08":"da696c","SS-Y5-T2-L09":"4f4339","SS-Y5-T3-L01":"40f99f","SS-Y5-T3-L02":"6efd62","SS-Y5-T3-L03":"aa6426","SS-Y5-T3-L04":"17144b","SS-Y5-T3-L05":"ae54ee","SS-Y5-T3-L06":"842db9","SS-Y5-T3-L07":"0dc38d","SS-Y6-T1-L01":"cbcb92","SS-Y6-T1-L02":"c4368d","SS-Y6-T1-L03":"c29d36","SS-Y6-T1-L04":"d1b715","SS-Y6-T1-L05":"ec8735","SS-Y6-T1-L06":"21b54e","SS-Y6-T1-L07":"b1ce7d","SS-Y6-T1-L08":"d0bf17","SS-Y6-T1-L09":"4772fa","SS-Y6-T1-L10":"6841b8","SS-Y6-T2-L01":"6af855","SS-Y6-T2-L02":"712306","SS-Y6-T2-L03":"5b264d","SS-Y6-T2-L04":"8f4ac7","SS-Y6-T2-L05":"011735","SS-Y6-T2-L06":"053615","SS-Y6-T2-L07":"d6c7cf","SS-Y6-T3-L01":"456ae2","SS-Y6-T3-L02":"f7d7f1","SS-Y6-T3-L03":"90b883","SS-Y6-T3-L04":"78613a","SS-Y6-T3-L05":"53bdcc","SS-Y6-T3-L06":"729e7c","SS-Y6-T3-L07":"87dd85"},C={}
+const CODES={"AR-Y5-N-T1-L12":"7d4a79","SS-Y10-T1-L1":"184afa","SS-Y10-T1-L10":"84a270","SS-Y10-T1-L11":"618e66","SS-Y10-T1-L12":"52c9ca","SS-Y10-T1-L13":"c63875","SS-Y10-T1-L14":"6663cc","SS-Y10-T1-L15":"4c85f8","SS-Y10-T1-L16":"760cf6","SS-Y10-T1-L17":"ae0b3c","SS-Y10-T1-L18":"7ab719","SS-Y10-T1-L19":"675346","SS-Y10-T1-L2":"c997d1","SS-Y10-T1-L20":"e134fc","SS-Y10-T1-L21":"44e669","SS-Y10-T1-L22":"c26b50","SS-Y10-T1-L3":"6466f6","SS-Y10-T1-L4":"68cd60","SS-Y10-T1-L5":"a5371b","SS-Y10-T1-L6":"8beca1","SS-Y10-T1-L7":"ee87d1","SS-Y10-T1-L8":"080fe2","SS-Y10-T1-L9":"8c4d0c","SS-Y10-T2-L1":"8e3d81","SS-Y10-T2-L10":"1173be","SS-Y10-T2-L11":"b9ed87","SS-Y10-T2-L12":"06a0ad","SS-Y10-T2-L13":"093263","SS-Y10-T2-L14":"5eae36","SS-Y10-T2-L2":"87d45d","SS-Y10-T2-L3":"f4d97f","SS-Y10-T2-L4":"749fc9","SS-Y10-T2-L5":"435834","SS-Y10-T2-L6":"41d473","SS-Y10-T2-L7":"53057c","SS-Y10-T2-L8":"9f5550","SS-Y10-T2-L9":"5df3de","SS-Y10-T3-L1":"cb5beb","SS-Y10-T3-L10":"c494e2","SS-Y10-T3-L11":"31a637","SS-Y10-T3-L12":"598272","SS-Y10-T3-L13":"6e1964","SS-Y10-T3-L14":"d96199","SS-Y10-T3-L15":"702e1e","SS-Y10-T3-L16":"016c4d","SS-Y10-T3-L17":"e71e04","SS-Y10-T3-L18":"b2ac6e","SS-Y10-T3-L19":"35ba5f","SS-Y10-T3-L2":"4b8c11","SS-Y10-T3-L20":"518736","SS-Y10-T3-L3":"e0c85f","SS-Y10-T3-L4":"826445","SS-Y10-T3-L5":"868bd1","SS-Y10-T3-L6":"bce9df","SS-Y10-T3-L7":"c9b88f","SS-Y10-T3-L8":"cdd39f","SS-Y10-T3-L9":"cbbab9","SS-Y11-T1-L1":"38b350","SS-Y11-T1-L2":"b2f33f","SS-Y11-T1-L3":"674003","SS-Y11-T1-L4":"43bf60","SS-Y11-T1-L5":"fffa47","SS-Y11-T1-L6":"48131a","SS-Y11-T1-L7":"d2ed69","SS-Y11-T1-L8":"52e803","SS-Y11-T2-L1":"3737ef","SS-Y11-T2-L10":"7fa334","SS-Y11-T2-L11":"957290","SS-Y11-T2-L12":"7d3559","SS-Y11-T2-L13":"346d59","SS-Y11-T2-L14":"d4b778","SS-Y11-T2-L15":"9b820b","SS-Y11-T2-L2":"08c084","SS-Y11-T2-L3":"be873b","SS-Y11-T2-L4":"851dce","SS-Y11-T2-L5":"367b9b","SS-Y11-T2-L6":"485d03","SS-Y11-T2-L7":"1c6f4d","SS-Y11-T2-L8":"59b29f","SS-Y11-T2-L9":"147520","SS-Y11-T3-L1":"7cdd62","SS-Y11-T3-L10":"f4678c","SS-Y11-T3-L11":"772618","SS-Y11-T3-L12":"187938","SS-Y11-T3-L13":"af6b4d","SS-Y11-T3-L14":"f2ca3b","SS-Y11-T3-L15":"9dc899","SS-Y11-T3-L16":"562dbd","SS-Y11-T3-L17":"3468ae","SS-Y11-T3-L18":"26e535","SS-Y11-T3-L19":"d0c98a","SS-Y11-T3-L2":"c2170a","SS-Y11-T3-L20":"c5596b","SS-Y11-T3-L21":"5bb197","SS-Y11-T3-L22":"1f334e","SS-Y11-T3-L23":"87e5ea","SS-Y11-T3-L24":"f8deef","SS-Y11-T3-L25":"f998cf","SS-Y11-T3-L26":"6fd312","SS-Y11-T3-L27":"93535a","SS-Y11-T3-L28":"c0bb6f","SS-Y11-T3-L29":"8be115","SS-Y11-T3-L3":"cb4154","SS-Y11-T3-L30":"ddbf66","SS-Y11-T3-L31":"a03a15","SS-Y11-T3-L32":"311b47","SS-Y11-T3-L33":"feaadd","SS-Y11-T3-L34":"31818f","SS-Y11-T3-L4":"d49201","SS-Y11-T3-L5":"fb9292","SS-Y11-T3-L6":"4616f0","SS-Y11-T3-L7":"498554","SS-Y11-T3-L8":"f9e795","SS-Y11-T3-L9":"a8689f","SS-Y12-T1-L1":"84d8a6","SS-Y12-T1-L10":"569820","SS-Y12-T1-L11":"18019a","SS-Y12-T1-L12":"8d7c42","SS-Y12-T1-L13":"d11f93","SS-Y12-T1-L131":"f4768c","SS-Y12-T1-L14":"0bf6c7","SS-Y12-T1-L15":"1d234c","SS-Y12-T1-L16":"b2d6a2","SS-Y12-T1-L17":"2961f8","SS-Y12-T1-L18":"6a396a","SS-Y12-T1-L19":"98dee1","SS-Y12-T1-L2":"47b5a6","SS-Y12-T1-L3":"ea3298","SS-Y12-T1-L4":"bd2c31","SS-Y12-T1-L5":"d87f42","SS-Y12-T1-L6":"a9e3d2","SS-Y12-T1-L7":"c06ae3","SS-Y12-T1-L8":"afbbcc","SS-Y12-T1-L9":"c1171a","SS-Y12-T2-L1":"23ca29","SS-Y12-T2-L2":"723941","SS-Y12-T2-L3":"cf097b","SS-Y12-T2-L4":"b91fd4","SS-Y12-T2-L5":"5a9b25","SS-Y12-T2-L6":"c12ed2","SS-Y12-T2-L7":"33ac07","SS-Y12-T3-L1":"4ffa2e","SS-Y12-T3-L10":"18fda4","SS-Y12-T3-L11":"782218","SS-Y12-T3-L2":"6dafc8","SS-Y12-T3-L3":"3445f1","SS-Y12-T3-L4":"8f153a","SS-Y12-T3-L5":"330743","SS-Y12-T3-L6":"784605","SS-Y12-T3-L7":"3ee80e","SS-Y12-T3-L8":"4dacf6","SS-Y12-T3-L9":"6c312e","SS-Y5-NN-T2-L07":"f3ec50","SS-Y5-T1-L01":"ed76ce","SS-Y5-T1-L02":"bee8d6","SS-Y5-T1-L03":"b5eb7d","SS-Y5-T1-L04":"6d7a03","SS-Y5-T1-L05":"23994f","SS-Y5-T1-L06":"c9da32","SS-Y5-T1-L07":"1a9dad","SS-Y5-T1-L08":"93a6c1","SS-Y5-T1-L09":"14f4ec","SS-Y5-T1-L10":"33c1b4","SS-Y5-T1-L11":"d5c54a","SS-Y5-T1-L12":"1e4d1f","SS-Y5-T1-L13":"c39bba","SS-Y5-T1-L14":"09beda","SS-Y5-T1-L15":"ddbef5","SS-Y5-T1-L16":"359f59","SS-Y5-T1-L17":"3a68ba","SS-Y5-T1-L18":"c24e2a","SS-Y5-T1-L19":"9d9416","SS-Y5-T1-L20":"d46ac4","SS-Y5-T1-L21":"2004db","SS-Y5-T1-L22":"ba35ae","SS-Y5-T2-L01":"263f38","SS-Y5-T2-L02":"f5e60a","SS-Y5-T2-L03":"dff0e2","SS-Y5-T2-L04":"a954b5","SS-Y5-T2-L05":"f79fd6","SS-Y5-T2-L06":"99f60b","SS-Y5-T2-L07":"b5f4e9","SS-Y5-T2-L08":"da696c","SS-Y5-T2-L09":"4f4339","SS-Y5-T3-L01":"40f99f","SS-Y5-T3-L02":"6efd62","SS-Y5-T3-L03":"aa6426","SS-Y5-T3-L04":"17144b","SS-Y5-T3-L05":"ae54ee","SS-Y5-T3-L06":"842db9","SS-Y5-T3-L07":"0dc38d","SS-Y6-T1-L01":"cbcb92","SS-Y6-T1-L02":"c4368d","SS-Y6-T1-L03":"c29d36","SS-Y6-T1-L04":"d1b715","SS-Y6-T1-L05":"ec8735","SS-Y6-T1-L06":"21b54e","SS-Y6-T1-L07":"b1ce7d","SS-Y6-T1-L08":"d0bf17","SS-Y6-T1-L09":"4772fa","SS-Y6-T1-L10":"6841b8","SS-Y6-T2-L01":"6af855","SS-Y6-T2-L02":"712306","SS-Y6-T2-L03":"5b264d","SS-Y6-T2-L04":"8f4ac7","SS-Y6-T2-L05":"011735","SS-Y6-T2-L06":"053615","SS-Y6-T2-L07":"d6c7cf","SS-Y6-T3-L01":"456ae2","SS-Y6-T3-L02":"f7d7f1","SS-Y6-T3-L03":"90b883","SS-Y6-T3-L04":"78613a","SS-Y6-T3-L05":"53bdcc","SS-Y6-T3-L06":"729e7c","SS-Y6-T3-L07":"87dd85","SS-Y7-T1-L01":"a22104","SS-Y7-T1-L02":"c019f1","SS-Y7-T1-L03":"bb3731","SS-Y7-T1-L04":"bd1f75","SS-Y7-T1-L05":"e093fc","SS-Y7-T1-L06":"59453e","SS-Y7-T1-L07":"84015b","SS-Y7-T1-L08":"c2ec07","SS-Y7-T1-L09":"b12d83","SS-Y7-T1-L10":"462e35","SS-Y7-T1-L11":"dc43e4","SS-Y7-T1-L12":"08a9b1","SS-Y7-T1-L13":"41d053","SS-Y7-T2-L12":"4cd9cc","SS-Y7-T2-L13":"a1b536","SS-Y7-T2-L14":"9dd419","SS-Y7-T2-L15":"c24bd8","SS-Y7-T2-L16":"1b195f","SS-Y7-T2-L17":"526f6c","SS-Y7-T2-L18":"deb4e4","SS-Y7-T2-L19":"693f95","SS-Y7-T2-L20":"943688","SS-Y7-T2-L21":"41c90a","SS-Y7-T2-L22":"7f50e5","SS-Y7-T3-L22":"2a1025","SS-Y7-T3-L23":"c06234","SS-Y7-T3-L24":"680db6","SS-Y7-T3-L25":"f7f770","SS-Y7-T3-L26":"33161d","SS-Y7-T3-L27":"d50f25","SS-Y7-T3-L28":"756cf8","SS-Y8-T1-L1":"28d71a","SS-Y8-T1-L2":"c9fe4d","SS-Y8-T1-L3":"30f29d","SS-Y8-T1-L5":"d7f076","SS-Y8-T1-L6":"45d727","SS-Y8-T1-L7":"8ad07b","SS-Y8-T1-L8":"5a2d4c","SS-Y8-T2-L1":"c419b0","SS-Y8-T2-L2":"d4af87","SS-Y8-T2-L3":"d6f2c6","SS-Y8-T2-L4":"90e0b3","SS-Y8-T2-L5":"397346","SS-Y8-T2-L6":"5e7934","SS-Y8-T2-L7":"0fcbe4","SS-Y8-T3-L1":"4896c1","SS-Y8-T3-L2":"b2e1c4","SS-Y8-T3-L3":"c0dfb9","SS-Y8-T3-L4":"e17179","SS-Y8-T3-L5":"67a56d","SS-Y8-T3-L6":"ef7d3b","SS-Y8-T3-L7":"d2fc89","SS-Y9-T1-L1":"2c0ba7","SS-Y9-T1-L10":"eb066b","SS-Y9-T1-L11":"72febc","SS-Y9-T1-L12":"ebd824","SS-Y9-T1-L2":"02d411","SS-Y9-T1-L3":"3d34d7","SS-Y9-T1-L4":"31f3a6","SS-Y9-T1-L5":"b785c7","SS-Y9-T1-L6":"953717","SS-Y9-T1-L7":"e86405","SS-Y9-T1-L8":"393abd","SS-Y9-T1-L9":"6037e1","SS-Y9-T2-L1":"e51894","SS-Y9-T2-L2":"16f7ab","SS-Y9-T2-L3":"d578b1","SS-Y9-T2-L4":"1cbed4","SS-Y9-T2-L5":"1af9cd","SS-Y9-T2-L6":"57a89e","SS-Y9-T2-L7":"8d0eb3","SS-Y9-T2-L8":"44c911","SS-Y9-T2-L9":"19e4e5","SS-Y9-T3-L1":"ea5026","SS-Y9-T3-L2":"e73d1a","SS-Y9-T3-L3":"d308c7","SS-Y9-T3-L4":"f010f2","SS-Y9-T3-L5":"7c5ec2","SS-Y9-T3-L6":"cfa08f","SS-Y9-T3-L7":"8a74e2"},C={}
 const has=code=>!!CODES[code]
 const load=code=>C[code]=C[code]||fetch(`art/evid/${code}.json?v=${CODES[code]}`).then(r=>{if(!r.ok)throw new Error(code)
 return r.json()}).catch(e=>{delete C[code]
@@ -19843,9 +19852,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=271f92812745";
+    var s=document.createElement("script");s.src="app-more.js?v=144b9a15a160";
     s.onload=function(){
-      if(window.__moreBuild==="271f92812745")return ok();
+      if(window.__moreBuild==="144b9a15a160")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19972,6 +19981,7 @@ function pageMaeyarAngoff(...a){return __lazy(()=>pageMaeyarAngoff(...a))}
 function pageMaeyarRecite(...a){return __lazy(()=>pageMaeyarRecite(...a))}
 function pageMaeyarClass(...a){return __lazy(()=>pageMaeyarClass(...a))}
 function pageMaeyarStudent(...a){return __lazy(()=>pageMaeyarStudent(...a))}
+function pageMaeyarArrange(...a){return __lazy(()=>pageMaeyarArrange(...a))}
 function pageMaeyarMakeup(...a){return __lazy(()=>pageMaeyarMakeup(...a))}
 function pageMaeyarScale(...a){return __lazy(()=>pageMaeyarScale(...a))}
 function pageMaeyarKg(...a){return __lazy(()=>pageMaeyarKg(...a))}
@@ -20399,7 +20409,7 @@ if(!v.includes("@")&&/^[+\d\s-]{8,}$/.test(v))return"ph"+normPhone(v)+"@phone.hi
 return v.toLowerCase()}
 ;let qrLib=null
 const loadQr=()=>qrLib||(qrLib=new Promise((res,rej)=>{const sc=document.createElement("script")
-sc.src=artUrl("art/lib/qrcode.min.js")
+sc.src=artUrl("art/lib/hiraa-qr.js")
 sc.onload=()=>window.QRCode?res(window.QRCode):rej(new Error("qr"))
 sc.onerror=()=>rej(new Error("qr"))
 document.head.appendChild(sc)}).catch(e=>{qrLib=null
@@ -22013,7 +22023,7 @@ if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=4",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261226y",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261226z",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()&&lc&&/^IE-Y\d/.test(lc)){const nx=d.createElement("script")
@@ -23821,6 +23831,9 @@ let mxPart=null
 ;
 ;
 ;
+;
+const MX_P2={7:["استبانة القيم","a short survey about values","ستجيب عن استبانة قصيرة. لا إجابة صحيحة فيها ولا خاطئة.","You will answer a short survey. There are no right or wrong answers."],8:["التلاوة","recitation","ستقرأ آيات من الشاشة وتسجّل صوتك.","You will read verses from the screen and record your voice."],9:["الكتابة والتحدث","writing and speaking","ستكتب نصّين، ثم تتحدّث بالعربية في ثلاث مهام قصيرة وتسجّل صوتك.","You will write two texts in Arabic. Then you will speak Arabic in three short tasks and record your voice."],91:["التحدث والقراءة الجهرية","speaking and reading aloud","ستتحدّث بالعربية، ثم تقرأ نصًّا بصوت مسموع، وتسجّل صوتك.","You will speak Arabic, then read a text aloud, and record your voice."],10:["السؤال المكتوب","a written question","ستكتب إجابة عن سؤال واحد.","You will write an answer to one question."]}
+;
 ;;let mxBeatT=null
 ;;
 ;;
@@ -23874,7 +23887,10 @@ const MX_NAME_EN={darna:"Hiraa Benchmark · National Identity (Darna)",maeyar_ie
 const MX_BAND={below:["دون المتوقع","Below expected"],meets:["ضمن المتوقع","Meets expected"],exceeds:["فوق المتوقع","Above expected"]}
 const MX_LVL={strong:["قوي","Strong"],ok:["متوسط","Developing"],support:["يحتاج دعمًا","Needs support"]}
 ;
-;;;;;;;;;;;;const PL_T={maeyar_ar:["اللغة العربية","Arabic"],maeyar_ie:["التربية الإسلامية","Islamic Education"],maeyar_ss:["الدراسات الاجتماعية والهوية الوطنية","Social Studies"]}
+;;;;;;const MX_KB=["ءأإآاؤئةهىي","بتثجحخدذرزس","شصضطظعغفقكل","منو"]
+const MX_DERR={hamza:"همزة",ta:"تاء أو هاء",alif:"ألف أو ياء",letters:"حروف ناقصة أو زائدة",empty:"بلا إجابة"}
+;
+;;;;;;;;const PL_T={maeyar_ar:["اللغة العربية","Arabic"],maeyar_ie:["التربية الإسلامية","Islamic Education"],maeyar_ss:["الدراسات الاجتماعية والهوية الوطنية","Social Studies"]}
 ;
 ;async function plMyCard(){if(!state.session||!isStudent()||state.viewAs)return
 const m=document.getElementById("main")
@@ -24718,7 +24734,8 @@ const GROUP_AR={gt:"موهوب",pod:"من أصحاب الهمم",ha:"مرتفع 
 ;const HB_EMBLEM='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 162" aria-hidden="true"><g transform="translate(-60 -12)"><circle cx="100" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M 80 52 Q 80 37 100 28 Q 120 37 120 52 Z" fill="currentColor"/><rect x="72" y="52" width="56" height="7" rx="3.5" fill="currentColor"/><path d="M 76 64 L 124 64 L 132 136 Q 100 152 68 136 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M 100 78 L 115 106 Q 118 115 111 122 L 89 122 Q 82 115 85 106 Z" fill="currentColor"/><line x1="100" y1="88" x2="100" y2="105" stroke="var(--hb-core,#0D4C8C)" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="109" r="3" fill="var(--hb-core,#0D4C8C)"/><line x1="84" y1="152" x2="116" y2="152" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M 93 158 L 107 158 L 100 170 Z" fill="currentColor"/></g></svg>'
 const HB_WORD='<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 80 364 216" class="hb-w" role="img" aria-label="حراء"><path d="M57.6 220.8V202.8Q57.6 191.2 61.5 182.3Q65.4 173.4 72.2 168.3Q79.0 163.2 87.80000000000001 163.2Q96.60000000000001 163.2 103.20000000000002 166.6Q109.80000000000001 170.0 113.80000000000001 176.4Q117.80000000000001 182.8 118.4 191.8Q113.4 186.6 107.5 184.0Q101.60000000000001 181.4 96.8 181.4Q91.6 181.4 88.7 184.60000000000002Q85.80000000000001 187.8 85.80000000000001 191.2Q85.80000000000001 194.0 87.30000000000001 196.5Q88.80000000000001 199.0 91.80000000000001 200.5Q94.8 202.0 99.60000000000001 202.0H110.2L110.4 220.8ZM35.0 230.0 51.6 202.0H129.0L112.4 230.0Z" fill="currentColor"/><g transform="translate(150.40 82.64) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" fill="var(--hb-acc,#0A7E86)"/><rect x="11" y="120" width="18" height="6" fill="currentColor"/></g><path d="M238.0 230.0V202.0H267.2V230.0ZM186.2 260.0Q195.0 262.4 200.7 261.79999999999995Q206.39999999999998 261.2 209.59999999999997 258.4Q212.79999999999998 255.6 214.0 251.3Q215.2 247.0 215.2 242.0V168.2L243.2 162.0V242.0Q243.2 252.6 238.7 259.3Q234.2 266.0 227.0 269.1Q219.79999999999998 272.2 211.89999999999998 272.0Q204.0 271.8 197.1 268.70000000000005Q190.2 265.6 186.2 260.0Z M259.2 230.0V202.0H288.8Q286.2 199.4 283.7 195.7Q281.2 192.0 278.4 187.2L291.59999999999997 161.6Q299.0 172.8 308.0 182.0Q317.0 191.2 325.6 196.6Q334.2 202.0 340.4 202.0H395.2L383.2 230.0Z" fill="currentColor"/><path d="M208.4 117.2 205.0 111.2 250.0 85.19999999999999 253.4 91.19999999999999Z M290.4 292.0 287.0 286.0 332.0 260.0 335.4 266.0Z" fill="var(--hb-acc,#0A7E86)"/></svg>'
 ;
-;;let PX={}
+;
+;let PX={}
 try{PX=JSON.parse(localStorage.getItem("hiraa.px")||"null")||{}}catch(e){PX={}}let pxLive=false
 ;
 ;
@@ -30249,6 +30266,7 @@ return}return pageMaeyarInspect(params)}if(p0==="maeyar-angoff")return pageMaeya
 if(p0==="maeyar-class"){if(!isSuper()){navH()('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}return pageMaeyarClass(params)}if(p0==="maeyar-scale")return pageMaeyarScale()
 if(p0==="maeyar-makeup"&&parts[1])return pageMaeyarMakeup(parts[1],params)
+if(p0==="maeyar-arrange"&&parts[1])return pageMaeyarArrange(parts[1],params)
 if(p0==="maeyar-kg"&&parts[1])return pageMaeyarKg(parts[1],params)
 if(p0==="placement")return pagePlacement(params)
 if(p0==="placement-take"&&parts[1])return pagePlacementTake(parts[1])
