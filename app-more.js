@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="2225ab766fcd"
+window.__moreBuild="4dd3b3fe5b78"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -24748,8 +24748,9 @@ rows.push(...data)
 if(data.length<500)return rows}}catch{return null}}const mapj=window.HiraMapJ&&/^SS-/.test(l.code||"")?await window.HiraMapJ.load(l.code,(l.units||{}).year_group,(l.units||{}).track==="native"):null
 const gap=window.HiraGap&&l.code?await window.HiraGap.load(l.code):null
 const sixSj=SUBJECT_BY_ID[(l.units||{}).subject_id]||"islamic",six=window.HiraSix?await window.HiraSix.load(l,sixSj,summary&&summary.content):null
+const exam=window.HiraExam?await window.HiraExam.load(l):null
 if(!document.body.contains(box))return
-const cfg={gap,mapj,six,sixSend:six&&six.mic&&sixSpeak(l,sixSj)||null,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
+const cfg={gap,mapj,six,exam,sixSend:six&&six.mic&&sixSpeak(l,sixSj)||null,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
 document.getElementById("arcBack").onclick=()=>window.HiraArcade.mount(box,cfg)
 runGame(l,gameItems,(promise,el,score,max)=>{pendingResult=promise
 celebrateStamp(el,score,max,promise)

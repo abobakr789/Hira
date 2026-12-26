@@ -12383,6 +12383,9 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 .gg-chip{border:0;background:#fff;border-radius:12px;padding:9px 15px;min-height:46px;line-height:1.7;box-shadow:0 2px 5px #0B2F5233}.gg-chip:disabled{opacity:.3;box-shadow:none}
 @media(max-width:760px){.gg-split{grid-template-columns:minmax(0,1fr)}.gg-links{gap:20px}.gg-links li+li:before{top:-17px;width:11px;height:11px}}
 @media(prefers-reduced-motion:reduce){.gg *{transition:none!important}}
+.gg-cause .gg-map{display:none}.gg-cause .gg-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.gg-cause .gg-links button{min-height:92px}
+.gg-cause .gg-links li+li:before{top:58%;inset-inline-start:-22px;width:12px;height:12px;border-width:0 0 4px 4px;transform:rotate(45deg)}[dir=ltr] .gg-cause .gg-links li+li:before{transform:rotate(-135deg)}
+@media(max-width:760px){.gg-cause .gg-links{grid-template-columns:minmax(0,1fr);gap:22px}.gg-cause .gg-links button{min-height:50px}.gg-cause .gg-links li+li:before,[dir=ltr] .gg-cause .gg-links li+li:before{top:-19px;inset-inline-start:28px;width:11px;height:11px;border-width:0 4px 4px 0;transform:rotate(45deg)}}
 
 
 .fk { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; color: #14304D; }
@@ -12497,6 +12500,22 @@ a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; 
 @media(max-width:820px){.mj-ask h3{justify-content:center;gap:10px}.mj-ask h3 .mj-ic{width:42px;height:42px}}
 .mj{scroll-margin-top:72px}
 @media(min-width:561px) and (max-width:820px){.mj-map{aspect-ratio:3/2;max-height:46vh}}
+
+
+.ex h3,.ex h4{font-family:inherit}.ex-head{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px}.ex .sx-list{margin-top:18px}
+.ex-pas{margin:0 0 8px;font-size:clamp(1.12rem,2.2vw,1.35rem);line-height:2;color:#0B2F52;font-weight:600;border-bottom:1px solid #D3E7F7;padding-bottom:8px}
+.ex-paper{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 3px 14px #0B2F521A}.ex-paper h3{margin:0 0 6px}.ex-crit{margin:0;line-height:1.9;color:#1B4468}.ex-crit b{color:#0D4C8C;margin-inline-end:8px}
+.ex-ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.ex-a{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 3px 14px #0B2F521A;display:flex;flex-direction:column;gap:8px}.ex-a small{color:#0D4C8C;font-weight:700}.ex-a>p{margin:0 0 auto;line-height:2;font-size:1.1rem}
+.ex-m{display:flex;gap:6px;margin-top:6px}.ex-m button{flex:0 1 46px;min-width:0;padding:0;aspect-ratio:1;border-radius:50%;border:1.5px solid #7DB8EA;background:#fff;font-weight:700;font-size:1.1rem;font-variant-numeric:lining-nums}.ex-m [aria-pressed=true]{background:#1266BB;border-color:#1266BB;color:#fff}
+@media(hover:hover){.ex-m button:enabled:not([aria-pressed=true]):hover,.ex-sent button:enabled:hover{background:#E4F2FE}}
+.ex-a.no [aria-pressed=true]{background:#FBE0DB;border-color:#C8553D;color:#8E2415}.ex-a .ex-m .right{background:#CDEBDB;border-color:#1F8A5B;color:#0B5A3A}
+.ex-r{display:flex;gap:12px;align-items:center;line-height:1.7}.ex-r[hidden]{display:none}.ex-st{flex:none;color:#0B6B45;font-size:1.7rem;line-height:1;transform:rotate(-7deg);border:3px solid currentColor;border-radius:50%;width:64px;height:64px;display:grid;grid-auto-flow:column;place-content:center;align-items:baseline;direction:ltr}.ex-st i{font-style:normal;font-size:1rem}.ex-a.no .ex-st{color:#A12B2B}
+.ex-sent{background:#fff;border-radius:18px;padding:16px 20px;margin:18px 0 0;font-size:clamp(1.25rem,2.8vw,1.7rem);line-height:2.1;text-align:center;box-shadow:0 3px 14px #0B2F521A}.ex-sent button{border:0;background:none;border-radius:10px;padding:2px 9px;min-height:46px;line-height:1.8}.ex-sent .hit{background:#FFE7C7;color:#6B3E00}.ex-sent .miss{color:#4A6178;background:#EEF4F9}.ex-sent .fixed{background:#CDEBDB;color:#0B5A3A}
+.ex-rep{display:grid;gap:7px;max-width:30rem;margin:8px auto 0;text-align:start}.ex-rep>span{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center}.ex-rep i{height:10px;border-radius:9px;background:#D3E7F7;overflow:hidden}.ex-rep u{display:block;height:100%;background:#1266BB;border-radius:9px}
+.ex-little .ex-pas{font-size:clamp(1.6rem,4vw,2.3rem);line-height:2.1}.ex-little .gg-opt{font-size:1.35rem;min-height:64px}
+@media(max-width:760px){.ex-ans{grid-template-columns:minmax(0,1fr)}}
+.arc .arc-scn-card .arc-scn-kid{flex:none;width:clamp(58px,9vw,96px);height:auto;align-self:end;user-select:none;-webkit-user-select:none;pointer-events:none}.arc-senior .arc-scn-kid{display:none}
 
 
 .sx{scroll-margin-top:72px;overflow:hidden}.sx-in{max-width:1080px;margin:auto}
@@ -13453,7 +13472,7 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
   <script>
 window.HIRA_PICS_URL="gamepics.js?v=b00ba72d01"
 window.HiraSix=function(){"use strict"
-const V="2",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
+const V="3",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
 const get=n=>C[n]=C[n]||fetch(`art/six/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
 return r.json()}).catch(()=>{delete C[n]
 return null})
@@ -13889,6 +13908,131 @@ b.setAttribute("aria-pressed",used.has(i))
 SND.p("tick")
 upd()})}
 prep()}({hujja,ayamq,bunna,muhaqqiq,mudhee})[k]()}return{load,cards,play,spoken}}()
+window.HiraExam=function(){"use strict"
+const V="1",C={},F={igcse:"ig",gcse:"gc",alevel:"al",launch:"la"}
+const get=n=>C[n]=C[n]||fetch(`art/examgame/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
+return r.json()}).catch(()=>{delete C[n]
+return null})
+const SK={rd:["القراءة والاستنتاج","Reading and inference"],wr:["الكتابة والتحليل","Writing and analysis"],tr:["الترجمة","Translation"],gr:["القواعد","Grammar"],ls:["الاستماع","Listening"],sp:["المحادثة","Speaking"],mk:["التصحيح بالمعيار","Using the mark scheme"],er:["دقّة اللغة","Language accuracy"]}
+async function load(l){const f=F[(l.units||{}).track],code=l.code||""
+if(!f)return null
+const job=get(f).then(D=>{if(!D||!D[code])return null
+const K=Object.keys(D),i=K.indexOf(code),near=[]
+for(let k=i-1;k>=0&&near.length<9;k--)near.push(...D[K[k]])
+for(let k=i+1;k<K.length&&near.length<9;k++)near.push(...D[K[k]])
+return{own:D[code],near:near.slice(0,9),en:f!=="ig",little:f==="la"}})
+return Promise.race([job,new Promise(ok=>setTimeout(()=>ok(null),5e3))])}const card=d=>{const T=(a,b)=>d.en?b:a
+return["exam",d.little?"Little reader":T("كن المصحّح","Be the examiner"),d.little?"Read a short sentence, choose its meaning, and join the letters.":T("إجابات طلاب بين يديك: ضع الدرجة بالمعيار، واختر الأقوى، وأصلح الخطأ.","Mark real-style answers with the mark scheme, pick the strongest one, and fix the mistake."),d.little?"Reading · beginners":T("مهارات الورقة","Exam skills"),T("5 مهامّ","5 tasks")]}
+function play(d,X){const{root,hud,bindHud,finish,SND,esc,shuffle}=X,T=(a,b)=>d.en?b:a,calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches
+const R=shuffle(d.own.slice()).map(x=>({x,own:1})).concat(shuffle(d.near.slice()).slice(0,2).map(x=>({x}))),n=R.length,name=card(d)[1],missed=[],S={}
+let i=0,pts=0,max=0
+const ar=s=>/[\u0600-\u06ff]/.test(s)&&!/[A-Za-z]{2}/.test(s),dr=s=>ar(s)?'dir="rtl" lang="ar"':'dir="ltr"',bd=(s,tag,cls)=>`<${tag}${cls?` class="${cls}"`:""} ${dr(s)}>${esc(s)}</${tag}>`
+root.innerHTML=`${hud(name)}<div class="gg sx ex no-tr ${d.little?"ex-little":""}" dir="${d.en?"ltr":"rtl"}" lang="${d.en?"en":"ar"}"><div class="gg-top"><div class="gg-steps" aria-hidden="true">${"<i></i>".repeat(n)}</div><p class="gg-count"><bdi dir="ltr"><b data-i>1</b> / ${n}</bdi><span>${T("النقاط","Points")} <b data-p>0</b></span></p></div><div class="sx-in"></div></div>`
+bindHud()
+const box=root.querySelector(".sx-in"),st=root.querySelectorAll(".gg-steps i")
+const add=(sk,got,of)=>{pts+=got
+max+=of
+const s=S[sk]=S[sk]||[0,0]
+s[0]+=got
+s[1]+=of
+st[i].className=got===of?"won":got?"part":""
+root.querySelector("[data-p]").textContent=pts}
+const say=(el,ok,h)=>{el.className="gg-fb "+(ok?"ok":"no")
+el.innerHTML=h}
+const btn=(host,t,fn)=>{const b=document.createElement("button")
+b.type="button"
+b.className="gg-go"
+b.textContent=t
+b.onclick=()=>{if(root.contains(b))fn(b)}
+host.append(b)
+b.focus({preventScroll:true})
+if(b.getBoundingClientRect().bottom>innerHeight)b.scrollIntoView({block:"end",behavior:calm?"auto":"smooth"})
+return b}
+const next=host=>btn(host,i===n-1?T("النتيجة","Result"):T("المهمّة التالية","Next task"),()=>{i++
+if(i<n){draw()
+const g=root.querySelector(".gg")
+if(g.getBoundingClientRect().top<0)g.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}else end()})
+const head=(own,sk,t)=>`<div class="ex-head"><small class="sx-pill">${T(...SK[sk])}</small><small class="sx-pill x">${own?T("من درسك","From your lesson"):T("مراجعة من درس آخر","Review from another lesson")}</small></div>${t}`
+const kid=()=>`<img class="sx-kid" src="art/${i%2?"salama":"salem"}/pose-${d.little?"book":"point"}.webp" alt="" draggable="false">`
+function choice({x,own}){const[,sk,pas,q,O]=x,o=shuffle(O.slice()),tries=d.little?2:1
+let t=0
+box.innerHTML=head(own,sk,`<div class="sx-claim">${kid()}<div class="sx-say">${pas?bd(pas,"p","ex-pas"):""}${bd(q,"h3")}</div></div>`)+`<div class="sx-list ${d.little?"row":""}">${o.map((v,k)=>`<button type="button" class="gg-opt" data-o="${k}" ${dr(v[0])}>${esc(v[0])}</button>`).join("")}</div><div class="gg-fb" aria-live="polite"></div>`
+const fb=box.querySelector(".gg-fb"),B=box.querySelectorAll(".gg-opt")
+B.forEach(b=>b.onclick=()=>{const v=o[+b.dataset.o],ok=!!v[1]
+t++
+b.disabled=true
+b.classList.add(ok?"ok":"no")
+SND.p(ok?"ok":"no")
+if(!ok&&t<tries)return say(fb,false,`<b>${T("ليس هذا.","Not this one.")}</b> <span ${dr(v[2])}>${esc(v[2])}</span> ${T("حاول مرّة أخرى.","Try again.")}`)
+B.forEach(z=>{z.disabled=true
+if(o[+z.dataset.o][1])z.classList.add("ok")
+else if(z!==b)z.classList.add("dim")})
+const g=O.find(z=>z[1])
+add(sk,ok?t===1?2:1:0,2)
+if(!ok)missed.push({prompt:(pas?pas+" ":"")+q,solution:g[0]})
+say(fb,ok,ok?`<b>${T("اختيار دقيق.","Well chosen.")}</b><p ${dr(v[2])}>${esc(v[2])}</p>`:`<b>${T("ليس الأقوى.","Not the best one.")}</b><p ${dr(v[2])}>${esc(v[2])}</p><p class="sx-arg">${T("الصواب بالأخضر:","The green one is right:")} ${esc(g[2])}</p>`)
+next(fb)})}function mark({x,own}){const[,mx,q,crit,A]=x,a=shuffle(A.slice()),g=a.map(()=>null)
+box.innerHTML=head(own,"mk",`<div class="ex-paper">${bd(q,"h3")}<p class="ex-crit"><b>${T("المعيار","Mark scheme")} [${mx}]</b> <span ${dr(crit)}>${esc(crit)}</span></p></div>`)+`<p class="sx-do">${T("كم درجة تستحقّ كلّ إجابة؟","How many marks does each answer earn?")}</p><div class="ex-ans">${a.map((v,k)=>`<div class="ex-a" role="group" aria-label="${T("إجابة","Answer")} ${k+1}"><small>${T("الطالب","Student")} ${k+1}</small>${bd(v[0],"p")}<div class="ex-m" dir="ltr">${Array.from({length:mx+1},(_,m)=>`<button type="button" data-k="${k}" data-m="${m}" aria-pressed="false">${m}</button>`).join("")}</div><div class="ex-r" hidden></div></div>`).join("")}</div><div class="gg-fb" aria-live="polite"></div>`
+const fb=box.querySelector(".gg-fb"),go=document.createElement("button")
+go.type="button"
+go.className="gg-go"
+go.disabled=true
+go.textContent=T("سلّم الدرجات","Submit the marks")
+fb.before(go)
+box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k
+g[k]=+b.dataset.m
+box.querySelectorAll(`[data-k="${k}"]`).forEach(z=>z.setAttribute("aria-pressed",z===b))
+go.disabled=g.includes(null)
+SND.p("tick")})
+go.onclick=()=>{go.remove()
+let ok=0
+box.querySelectorAll(".ex-a").forEach((c,k)=>{const v=a[k],hit=g[k]===v[1]
+ok+=hit
+c.classList.add(hit?"ok":"no")
+c.querySelectorAll("[data-m]").forEach(b=>{b.disabled=true
+if(+b.dataset.m===v[1])b.classList.add("right")})
+const r=c.querySelector(".ex-r")
+r.hidden=false
+r.innerHTML=`<b class="ex-st">${v[1]}<i>/${mx}</i></b><span ${dr(v[2])}>${esc(v[2])}</span>`
+if(!hit)missed.push({prompt:`${q} «${v[0]}»`,solution:`${v[1]} / ${mx}: ${v[2]}`})})
+add("mk",ok,a.length)
+SND.p(ok===a.length?"ok":"no")
+say(fb,ok===a.length,`<b>${ok===a.length?T("درجاتك مثل درجات المعيار.","Your marks match the mark scheme."):T(`أصبت في ${ok} من ${a.length}. اقرأ سبب كلّ درجة.`,`${ok} of ${a.length} match. Read the reason for each mark.`)}</b>`)
+next(fb)}}function fix({x,own}){const[,pre,w,post,al,why]=x,W=pre.split(" ").filter(Boolean).map(v=>[v,0]).concat([[w,1]],post.split(" ").filter(Boolean).map(v=>[v,0])).filter(v=>v[0])
+let t=0
+box.innerHTML=head(own,"er",`<div class="sx-claim">${kid()}<div class="sx-say"><h3>${T("في الجملة خطأ واحد. المس الكلمة التي فيها الخطأ.","There is one mistake. Tap the word that is wrong.")}</h3></div></div>`)+`<p class="ex-sent" dir="rtl" lang="ar">${W.map((v,k)=>`<button type="button" data-w="${k}">${esc(v[0])}</button>`).join(" ")}</p><div class="gg-fb" aria-live="polite"></div><div class="gg-why" hidden><h4></h4><div class="sx-list row" dir="rtl" lang="ar"></div></div><div class="gg-fb" aria-live="polite" data-f2></div>`
+const fb=box.querySelector(".gg-fb"),f2=box.querySelector("[data-f2]"),wh=box.querySelector(".gg-why"),B=box.querySelectorAll("[data-w]")
+B.forEach(b=>b.onclick=()=>{const hit=W[+b.dataset.w][1]
+t++
+b.classList.add(hit?"hit":"miss")
+b.disabled=true
+SND.p(hit?"ok":"no")
+if(!hit&&t<2)return say(fb,false,`<b>${T("هذه الكلمة سليمة.","This word is correct.")}</b> ${T("بقيت لك محاولة.","One more try.")}`)
+B.forEach(z=>{z.disabled=true
+if(W[+z.dataset.w][1])z.classList.add("hit")})
+const g1=hit?t===1?2:1:0
+fb.className="gg-fb"
+fb.innerHTML=""
+wh.hidden=false
+wh.querySelector("h4").textContent=hit?T("وجدت الخطأ. ما الصواب؟","You found it. What should it be?"):T("الخطأ في الكلمة الملوّنة. ما الصواب؟","The mistake is in the coloured word. What should it be?")
+const L=wh.querySelector(".sx-list"),o=shuffle(al.map((v,k)=>[v,!k]))
+L.innerHTML=o.map((v,k)=>`<button type="button" class="gg-opt" data-o="${k}">${esc(v[0])}</button>`).join("")
+L.querySelectorAll("button").forEach(c=>c.onclick=()=>{const ok=o[+c.dataset.o][1]
+c.classList.add(ok?"ok":"no")
+SND.p(ok?"ok":"no")
+L.querySelectorAll("button").forEach(z=>{z.disabled=true
+if(o[+z.dataset.o][1])z.classList.add("ok")})
+add("er",g1+(ok?1:0),3)
+const full=[pre,al[0],post].filter(Boolean).join(" ").replace(/ ([.،؟!])/g,"$1"),bad=B[W.findIndex(v=>v[1])]
+bad.textContent=al[0]
+bad.className="fixed"
+if(!ok||!hit)missed.push({prompt:[pre,w,post].filter(Boolean).join(" ").replace(/ ([.،؟!])/g,"$1"),solution:full})
+say(f2,ok,`<b>${ok?T("صحّحت الجملة.","Sentence fixed."):T("الصواب بالأخضر.","The right form is in green.")}</b><p ${dr(why)}>${esc(why)}</p>`)
+next(f2)})
+if(wh.getBoundingClientRect().bottom>innerHeight)wh.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})})}const draw=()=>{st.forEach((s,k)=>{if(k===i)s.className="now"})
+root.querySelector("[data-i]").textContent=i+1;({C:choice,M:mark,E:fix})[R[i].x[0]](R[i])}
+const end=()=>finish("exam",pts,max,{title:name,missed,sub:`<span class="ex-rep" dir="${d.en?"ltr":"rtl"}">${Object.keys(S).map(k=>`<span><b>${T(...SK[k])}</b><i><u style="width:${100*S[k][0]/S[k][1]}%"></u></i><bdi dir="ltr">${S[k][0]} / ${S[k][1]}</bdi></span>`).join("")}</span>`})
+draw()}return{load,card,play}}()
 window.HiraMapJ=function(){"use strict"
 const V="1",C={}
 const get=n=>C[n]=C[n]||fetch(`art/mapj/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
@@ -14496,7 +14640,7 @@ let IDX=null
 const get=async u=>{const r=await fetch(u)
 if(!r.ok)throw new Error(u)
 return r.json()}
-async function load(code){const job=(async()=>{IDX=IDX||await get("art/gap/index.json")
+async function load(code){const job=(async()=>{IDX=IDX||await get("art/gap/index.json?v=2")
 const out={}
 await Promise.all([["tj","tajweed"],["infer","infer"],["chain","chain"]].map(async([dir,k])=>{if(IDX[dir].includes(code))out[k]=await get(`art/gap/${dir}/${code}.json`)}))
 return Object.keys(out).length?out:null})().catch(()=>null)
@@ -14505,7 +14649,8 @@ const SURAH={1:"الفاتحة",2:"البقرة",3:"آل عمران",7:"الأع
 function cards(d,T){const c=[]
 if(d.tajweed)c.push(["tajweed",T("صائد الأحكام","Tajweed Hunter"),T("آيات من سور درسك، وفي كلّ آية حكم مختبئ. المس كلّ كلمة فيها الحكم.","Āyahs from your lesson, each hiding a tajweed rule. Tap every word that has it."),T("التلاوة والتجويد","Recitation · tajweed"),`${Math.min(5,d.tajweed.length)} ${T("آيات","āyahs")}`])
 if(d.infer)c.push(["infer",T("ما بين السطور","Between the lines"),T("النص لا يقول كلّ شيء. المس السطر الذي يثبت الاستنتاج، ثم فسّر السبب.","The text does not say everything. Tap the line that proves the idea."),T("الاستنتاج من النص","Inference"),`${d.infer.items.length} ${T("استنتاجات","ideas")}`])
-if(d.chain)c.push(["chain",T("من الأرض إلى الرزق","Land to livelihood"),T("ابدأ من مكان على خريطة الإمارات، واكتشف كيف يصنع عمل الناس واقتصاد البلاد.","Start from a place on the UAE map and find how it shapes work and the economy."),T("الجغرافيا والاقتصاد","Geography · economy"),`${Math.min(5,d.chain.items.length)} ${T("محطات","stops")}`])
+if(d.chain&&d.chain.m==="cause")c.push(["chain",T("السبب والنتيجة","Cause and effect"),T("حدث من درسك: ما الذي سبّبه؟ وماذا نتج عنه؟ ابنِ السلسلة، واستبعد بطاقتين لا مكان لهما.","An event from your lesson: what caused it, and what followed? Build the chain and leave out two cards."),T("التعليل والتفسير","Explaining causes"),`${d.chain.items.length} ${T("سلاسل","chains")}`])
+else if(d.chain)c.push(["chain",T("من الأرض إلى الرزق","Land to livelihood"),T("ابدأ من مكان على خريطة الإمارات، واكتشف كيف يصنع عمل الناس واقتصاد البلاد.","Start from a place on the UAE map and find how it shapes work and the economy."),T("الجغرافيا والاقتصاد","Geography · economy"),`${Math.min(5,d.chain.items.length)} ${T("محطات","stops")}`])
 return c}function play(kind,d,X){const{root,T,en,hud,bindHud,finish,SND,esc,shuffle,menu}=X,alive=el=>root.contains(el)
 const frame=(title,total,unit)=>{root.innerHTML=`${hud(title)}<div class="gg gg-${kind}"><div class="gg-top"><div class="gg-steps" aria-hidden="true">${"<i></i>".repeat(total)}</div><p class="gg-count"><span>${unit} <b data-i>1</b> ${T("من","of")} ${total}</span><span>${T("النقاط","Points")} <b data-p>0</b></span></p></div><div class="gg-box"></div></div>`
 bindHud()
@@ -14607,11 +14752,11 @@ if(i<n)draw()
 else finish("infer",pts,max,{title:"ما بين السطور",sub:"نقطة لكلّ دليل، ونقطة لكلّ تفسير.",missed})})})})}
 draw()}function chain(){const Q=shuffle(d.chain.items).slice(0,5),n=Q.length,max=Q.reduce((s,q)=>s+4+(q.z.length?1:0),0),missed=[]
 let i=0,pts=0
-const H=["ماذا في هذا المكان؟","ماذا يعمل الناس؟","كيف استفادت بلادي؟"],box=frame("من الأرض إلى الرزق",n,"المحطة")
+const CZ=d.chain.m==="cause",NM=CZ?T("السبب والنتيجة","Cause and effect"):"من الأرض إلى الرزق",H=CZ?[T("السبب","Cause"),T("ماذا حدث؟","What happened?"),T("النتيجة","Result")]:["ماذا في هذا المكان؟","ماذا يعمل الناس؟","كيف استفادت بلادي؟"],box=frame(NM,n,CZ?T("السلسلة","Chain"):"المحطة")
 const draw=()=>{const q=Q[i],full=4+(q.z.length?1:0)
 let got=0
 step(i,pts)
-box.innerHTML=`<div class="gg-claim"><h3>${esc(q.n)}</h3><p data-ask></p></div><div class="gg-split"><div class="gg-map${q.z.length?"":" all"}"><img src="resources/ss/mapread/y8-uae-surface.webp" alt="خريطة مظاهر السطح في دولة الإمارات العربية المتحدة" width="1400" height="1040"><svg viewBox="0 0 1400 1040" aria-hidden="true"></svg></div>\n          <div class="gg-side"><ol class="gg-links">${H.map((h,k)=>`<li data-s="${k}"><small>${h}</small><button type="button" disabled></button></li>`).join("")}</ol><div class="gg-tray" hidden></div><button type="button" class="gg-go" data-check hidden disabled>تحقّق من السلسلة</button><div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite"></div></div></div>`
+box.innerHTML=`<div class="gg-claim"><h3>${esc(q.n)}</h3><p data-ask></p></div><div class="${CZ?"gg-cause":"gg-split"}"><div class="gg-map${q.z.length?"":" all"}"${CZ?" hidden":""}>${CZ?"":`<img src="resources/ss/mapread/y8-uae-surface.webp" alt="خريطة مظاهر السطح في دولة الإمارات العربية المتحدة" width="1400" height="1040">`}<svg viewBox="0 0 1400 1040" aria-hidden="true"></svg></div>\n          <div class="gg-side"><ol class="gg-links">${H.map((h,k)=>`<li data-s="${k}"><small>${h}</small><button type="button" disabled></button></li>`).join("")}</ol><div class="gg-tray" hidden></div><button type="button" class="gg-go" data-check hidden disabled>${T("تحقّق من السلسلة","Check the chain")}</button><div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite"></div></div></div>`
 const ask=box.querySelector("[data-ask]"),map=box.querySelector(".gg-map"),svg=map.querySelector("svg"),tray=box.querySelector(".gg-tray"),chk=box.querySelector("[data-check]"),slots=[null,null,null]
 const zone=()=>{svg.innerHTML=`<g>${q.z.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`}
 const deck=shuffle([...q.l,...q.d])
@@ -14626,7 +14771,7 @@ if(s<0)return
 slots[s]=deck[+b.dataset.k]
 SND.p("tick")
 paint()})}
-const build=()=>{ask.textContent="ابنِ السلسلة بالترتيب: المكان، ثم عمل الناس، ثم أثره في بلادي. في البطاقات اثنتان لا مكان لهما."
+const build=()=>{ask.textContent=CZ?T("ابنِ السلسلة بالترتيب. في البطاقات اثنتان لا علاقة لهما بهذا الحدث.","Build the chain in order. Two cards do not belong to this event."):"ابنِ السلسلة بالترتيب: المكان، ثم عمل الناس، ثم أثره في بلادي. في البطاقات اثنتان لا مكان لهما."
 tray.hidden=chk.hidden=false
 paint()
 box.querySelectorAll(".gg-links button").forEach((b,k)=>b.onclick=()=>{if(chk.hidden)return
@@ -14640,10 +14785,10 @@ w.scrollIntoView({block:"nearest",behavior:"smooth"})
 choose(w.querySelector("div"),q.o,yes=>{if(yes){got++
 pts++}step(i,pts,got===full?"won":"part")
 if(got<full)missed.push({prompt:q.q,solution:q.o[0],rq:mcq(q.q,q.o)})
-say(box,yes,`<b>${yes?"تفكير صحيح.":"الجواب الأدقّ ملوّن بالأخضر."}</b>`)
+say(box,yes,`<b>${yes?T("تفكير صحيح.","Good thinking."):T("الجواب الأدقّ ملوّن بالأخضر.","The best answer is in green.")}</b>`)
 next(box,i===n-1,()=>{i++
 if(i<n)draw()
-else finish("chain",pts,max,{title:"من الأرض إلى الرزق",sub:"نقاط قراءة الخريطة، وبناء السلسلة، والتفكير.",missed})})})}
+else finish("chain",pts,max,{title:NM,sub:CZ?T("نقطة لكلّ بطاقة في مكانها، ونقطة لسؤال التفكير.","One point for each card in place and one for the thinking question."):"نقاط قراءة الخريطة، وبناء السلسلة، والتفكير.",missed})})})}
 chk.onclick=()=>{const ok=slots.map((t,k)=>t===q.l[k]),c=ok.filter(Boolean).length
 got+=c
 pts+=c
@@ -14654,7 +14799,7 @@ const b=li.querySelector("button")
 b.disabled=true
 if(!ok[k])b.innerHTML=`<s>${esc(slots[k])}</s><b>${esc(q.l[k])}</b>`})
 SND.p(c===3?"coin":"no")
-ask.textContent=c===3?"سلسلة كاملة. بقي سؤال التفكير.":"اقرأ السلسلة الصحيحة، ثم أجب عن سؤال التفكير."
+ask.textContent=c===3?T("سلسلة كاملة. بقي سؤال التفكير.","A complete chain. One thinking question is left."):T("اقرأ السلسلة الصحيحة، ثم أجب عن سؤال التفكير.","Read the correct chain, then answer the thinking question.")
 think()}
 if(!q.z.length)return build()
 ask.textContent="المس هذا المكان على الخريطة."
@@ -16978,6 +17123,7 @@ const supplied=cfg.lessons||[]
 const all=supplied
 const focus=all.find(x=>x.id===cfg.focusId)||all[0]||{id:null}
 root.classList.toggle("arc-senior",senior)
+if(en)root.classList.add("no-tr")
 const kgO={drafts:!!cfg.drafts,kg:typeof cfg.year==="number"&&cfg.year<=0&&!cfg.review},poolL=buildPool([focus],kgO),poolU=all.length===1?poolL:buildPool(all,kgO)
 const sizeOf=p=>p.tf.length+p.mcq.length+p.pairs.length+p.sents.length+3*(p.sorts.length+p.seqs.length+p.irabs.length)+p.wazns.length+p.tls.length+2*p.scns.length
 const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.tf.length+P.pairs.length>=6
@@ -16986,7 +17132,8 @@ const gapPlay=k=>()=>window.HiraGap.play(k,gap,{root,T,en,hud,bindHud,finish,SND
 const mapj=window.HiraMapJ&&!cfg.review&&!cfg.worldsOnly&&cfg.mapj||null
 const six=window.HiraSix&&!cfg.review&&!cfg.worldsOnly&&cfg.six||null
 const sixPlay=Object.fromEntries(["hujja","ayamq","muhaqqiq","bunna","mudhee"].map(k=>[k,()=>window.HiraSix.play(k,six,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,send:cfg.sixSend})]))
-const GAMES=()=>({...six?sixPlay:{},...mapj?{mapj:()=>window.HiraMapJ.play(mapj,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool:poolL,pairQ,tfQ,mcqQ})}:{},...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
+const exam=window.HiraExam&&!cfg.review&&!cfg.worldsOnly&&cfg.exam||null
+const GAMES=()=>({...exam?{exam:()=>window.HiraExam.play(exam,{root,hud,bindHud,finish,SND,esc,shuffle})}:{},...six?sixPlay:{},...mapj?{mapj:()=>window.HiraMapJ.play(mapj,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool:poolL,pairQ,tfQ,mcqQ})}:{},...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#1C6EC0",T("سلّة","Baskets")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#0F559B",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#1161B3",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#105BA8",T("تجربة","Experiments")],wazn:[T("ميزان الكلمات","Word Balance"),T("زِن الكلمات","Find the word pattern"),"#0F58A1",T("كفّة","Balances")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#1467BC",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -17456,12 +17603,12 @@ const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:`<span class="arc-art arc-photo"><img src="/art/games/${k}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${mapj&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraMapJ.card(mapj,T)):""}\n          ${six&&scope==="lesson"?window.HiraSix.cards(six,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${mapj&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraMapJ.card(mapj,T)):""}\n          ${exam&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraExam.card(exam)):""}\n          ${six&&scope==="lesson"?window.HiraSix.cards(six,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
 {const g=root.querySelector(".arc-grid")
-if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"],[data-g="hujja"],[data-g="ayamq"],[data-g="muhaqqiq"],[data-g="bunna"],[data-g="mudhee"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
+if(g)g.prepend(...g.querySelectorAll('[data-g="exam"],[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"],[data-g="hujja"],[data-g="ayamq"],[data-g="muhaqqiq"],[data-g="bunna"],[data-g="mudhee"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
 if(/^(SN-Y[12]-T2-L0[235]|SS-Y2-T3-L1[0-2]|SS-Y1-T2-L0[1-46]|SS-Y1-NN-T(2-L14|3-L0[16])|AR-Y2-N-T\d-L(02|10|18)|AR-Y1-NN?-T\d-L\d+|Y[12]-NN?-T\d-L\d+)$/.test(focus.code||""))guestGame()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
@@ -18637,13 +18784,13 @@ root.innerHTML=`${hud(T("ماذا تفعل؟","What would you do?"),`<span class
 bindHud()
 const box=root.querySelector(".arc-qbox")
 const choices=draft?.data.choices||[],log=[]
-function noteMiss(Q,opts,good){missed.push({prompt:Q.s,solution:good.t,rq:{key:rkey("c",Q.s,good.t),lid:Q.lid,q:{t:"mcq",p:`${Q.s} — ${T("ماذا تفعل؟","What would you do?")}`,o:opts.map(o=>({t:o.t,i:"",ok:!!o.ok})),s:good.t}}})}const trail=()=>`<div class="decision-trail" aria-label="${T("مسار القرارات","Decision path")}">${qs.map((_,k)=>{const entry=log[k]
+function noteMiss(Q,opts,good){missed.push({prompt:Q.s,solution:good.t,rq:{key:rkey("c",Q.s,good.t),lid:Q.lid,q:{t:"mcq",p:/[؟?][»"”')\]]*\s*$/.test(String(Q.s))?Q.s:`${Q.s} — ${T("ماذا تفعل؟","What would you do?")}`,o:opts.map(o=>({t:o.t,i:"",ok:!!o.ok})),s:good.t}}})}const trail=()=>`<div class="decision-trail" aria-label="${T("مسار القرارات","Decision path")}">${qs.map((_,k)=>{const entry=log[k]
 return`<span class="${entry?entry.pick.ok?"hit":"miss":k===i?"active":""}">${entry?entry.pick.ok?"✓":"×":k+1}</span>`}).join("")}</div>`
 function outcome(o,title){const feedback=typeof o.f==="string"?o.f.trim():""
 return`<div class="decision-effect ${o.ok?"best":"review"}">\n          <small>${title}</small><b dir="auto">${esc(o.t)}</b>\n          ${feedback?`<p dir="auto">${esc(feedback)}</p>`:""}</div>`}function explain({Q,opts,pick,good}){const alternatives=opts.filter(o=>o!==pick&&o!==good)
 return outcome(pick,pick.ok?T("قرارك صائب","Good decision"):T("قرارك يحتاج إلى مراجعة","Reconsider your decision"))+(pick!==good?outcome(good,T("التصرّف الأنسب","Best response")):"")+(Q.ev?`<blockquote class="arc-ev" dir="auto">${esc(Q.ev.t)}${Q.ev.src?`<cite>${esc(Q.ev.src)}</cite>`:""}</blockquote>`:"")+(alternatives.length?`<details class="decision-alt"><summary>${T("ماذا لو اخترت تصرّفًا آخر؟","What if you chose differently?")}</summary>\n            ${alternatives.map(o=>outcome(o,T("تصرّف غير مناسب","Not recommended"))).join("")}</details>`:"")}const draw=()=>{const Q=qs[i],opts=shuffle(Q.o)
 root.querySelector("[data-i]").textContent=i+1
-box.innerHTML=`${senior?trail():""}<div class="arc-scn-card" tabindex="-1"><span class="arc-scn-ic" aria-hidden="true">💭</span><p dir="auto">${esc(Q.s)}</p></div>\n          <p class="arc-prompt">${T("ماذا تفعل؟","What would you do?")}</p>\n          <div class="arc-opts" data-q="c">${opts.map((o,k)=>`<button class="arc-opt" type="button" data-o="${k}" dir="auto"><span>${esc(o.t)}</span></button>`).join("")}</div>\n          <div class="arc-fb" aria-live="polite"></div>`
+box.innerHTML=`${senior?trail():""}<div class="arc-scn-card" tabindex="-1"><img class="arc-scn-kid" src="/art/${i%2?"salama":"salem"}/pose-${i%3?"point":"raise"}.webp" alt="" draggable="false"><p dir="auto">${esc(Q.s)}</p></div>\n          ${/[؟?][»"”')\]]*\s*$/.test(String(Q.s))?"":`<p class="arc-prompt">${T("ماذا تفعل؟","What would you do?")}</p>`}\n          <div class="arc-opts" data-q="c">${opts.map((o,k)=>`<button class="arc-opt" type="button" data-o="${k}" dir="auto"><span>${esc(o.t)}</span></button>`).join("")}</div>\n          <div class="arc-fb" aria-live="polite"></div>`
 if(senior&&i)box.querySelector(".arc-scn-card").focus()
 box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(senior&&!b.dataset.confirmed){box.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
 const fb=box.querySelector(".arc-fb")
@@ -18788,9 +18935,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=2225ab766fcd";
+    var s=document.createElement("script");s.src="app-more.js?v=4dd3b3fe5b78";
     s.onload=function(){
-      if(window.__moreBuild==="2225ab766fcd")return ok();
+      if(window.__moreBuild==="4dd3b3fe5b78")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
