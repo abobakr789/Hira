@@ -12121,6 +12121,24 @@ html[data-theme="dark"] .live-play.good { --sky: #123F31; --sky2: #14503C; } htm
 html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 
 
+.sh-dhow { display: block; width: 100%; height: auto; overflow: visible; } .sh-dhow .mast, .sh-dhow .yard, .sh-dhow .flagp { fill: none; stroke: #6B4A24; stroke-width: 7; stroke-linecap: round; } .sh-dhow .yard { stroke-width: 6; } .sh-dhow .flagp { stroke-width: 4; } .sh-dhow .sail { fill: #FFFDF6; stroke: #C9B58A; stroke-width: 3; stroke-linejoin: round; } .sh-dhow .seam { fill: none; stroke: #DDCDA6; stroke-width: 2.500; } .sh-dhow .hull { fill: #8A5A2B; stroke: #5E3D1C; stroke-width: 3; stroke-linejoin: round; } .sh-dhow .rail { fill: none; stroke: #5FB0E5; stroke-width: 6; stroke-linecap: round; } .sh-dhow .plank { fill: none; stroke: #6B4420; stroke-width: 2.500; }
+.sh-dhow .s2 { transform-origin: 262px 200px; transform: scale(0); transition: transform .9s cubic-bezier(.3, 1.3, .6, 1); } .wind .sh-dhow .s2, .lv-fly .sh-dhow .s2 { transform: none; }
+.sh-sea { --p: 0; position: relative; flex: 1 1 auto; min-height: clamp(300px, 56vh, 640px); border-radius: 24px; overflow: hidden; background: linear-gradient(#BDE4FB, #EAF7FF 58%, #57AEE3 58.200%, #1F7FC2); transition: background .8s; }
+.sh-sea.storm { background: linear-gradient(#7F98AE, #B9C9D6 58%, #3F7FA8 58.200%, #1C5580); }
+.sh-route { list-style: none; position: absolute; inset: 22px 7% auto; height: 74px; margin: 0; padding: 0; } .sh-route:before, .sh-trail { content: ""; position: absolute; top: 14px; height: 8px; border-radius: 8px; inset-inline-start: 0; } .sh-route:before { inset-inline-end: 0; background: #fff; } .sh-trail { width: calc(var(--p) * 100%); background: #1266BB; transition: width 1.200s ease; }
+.sh-route li { position: absolute; top: 0; inset-inline-start: calc(var(--x) * 100%); width: 0; display: grid; justify-content: center; justify-items: center; z-index: 1; } .sh-route li i { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 5px solid #8CC4F2; box-sizing: border-box; transition: background .4s, border-color .4s; } .sh-route .in i { background: #1266BB; border-color: #fff; box-shadow: 0 0 0 3px #1266BB; } .sh-route b { white-space: nowrap; font-size: clamp(1rem, 1.700vw, 1.450rem); line-height: 1.700; color: #0B2F52; }
+.sh-ship { position: absolute; width: clamp(150px, 24vw, 330px); bottom: 17%; inset-inline-start: calc(2% + var(--p) * (96% - clamp(150px, 24vw, 330px))); transition: inset-inline-start 1.200s ease; z-index: 1; } [dir="ltr"] .sh-ship .sh-dhow { transform: scaleX(-1); }
+.sh-w { position: absolute; inset-inline: -80px; bottom: 0; height: 24%; z-index: 2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' preserveAspectRatio='none'%3E%3Cpath fill='%231F7FC2' fill-opacity='.82' d='M0 14q40-22 80 0t80 0v146H0z'/%3E%3C/svg%3E") repeat-x; background-size: 160px 100%; } .sh-w.b { height: 15%; background-position-x: 80px; opacity: .9; }
+.sh-msg { position: absolute; z-index: 3; inset: auto 0 14px; width: fit-content; max-width: 92% !important; margin-inline: auto !important; padding: 8px 24px; border-radius: 14px; background: #fff; color: #0B2F52 !important; font-size: clamp(1.050rem, 2vw, 1.500rem); font-weight: 700; line-height: 1.600; text-align: center; } .sh-msg:empty { display: none; }
+.sh-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 44px; font-size: clamp(1.200rem, 2.200vw, 1.700rem); } .live-stage.ship .lv-ctl { position: static; }
+.sh-end { display: flex; align-items: flex-end; justify-content: center; gap: 26px; text-align: center; } .sh-end > div { align-self: center; } .sh-end h2 { font-size: clamp(1.500rem, 3.400vw, 2.700rem); font-weight: 800; } .sh-end p { font-size: clamp(1.050rem, 1.900vw, 1.450rem); line-height: 1.700; } .sh-end .lv-kid { height: clamp(110px, 20vh, 190px); } .done.ship .sh-sea { min-height: clamp(230px, 40vh, 430px); }
+.lv-fly.sh { width: 210px; max-width: 62%; margin-inline: auto; } .live-play.done .lv-fly.sh { width: 170px; } .sh-mine { line-height: 1.900; font-size: 1.150rem; }
+@media (max-width: 760px) { .sh-route { inset: 14px 11% auto; } .sh-route li i { width: 26px; height: 26px; border-width: 4px; } .sh-route:before, .sh-trail { top: 10px; height: 6px; } .sh-route b { font-size: .950rem; } .sh-route li:nth-child(even) b { margin-top: 24px; } .sh-end .lv-kid { display: none; } }
+@keyframes shRock { 50% { transform: rotate(1.600deg) translateY(-7px); } } @keyframes shStorm { 25% { transform: rotate(-5deg) translateY(-12px); } 75% { transform: rotate(5deg) translateY(4px); } } @keyframes shWave { to { transform: translateX(80px); } }
+@media (prefers-reduced-motion: no-preference) { .sh-ship { animation: shRock 3.800s ease-in-out infinite; } .storm .sh-ship { animation: shStorm 2.200s ease-in-out infinite; } .sh-w { animation: shWave 3.600s ease-in-out infinite alternate; } .sh-w.b { animation-duration: 2.700s; animation-direction: alternate-reverse; } }
+@media (prefers-reduced-motion: reduce) { .sh-ship, .sh-trail, .sh-dhow .s2 { transition: none; } }
+
+
 
 .arc .hw-art.hw-0{background:url('/art/games/sort.webp') center/cover}
 .arc .hw-art.hw-1{background:url('/art/games/seq.webp') center/cover}
@@ -12289,6 +12307,74 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 @media(max-width:820px){.mj-ask h3{justify-content:center;gap:10px}.mj-ask h3 .mj-ic{width:42px;height:42px}}
 .mj{scroll-margin-top:72px}
 @media(min-width:561px) and (max-width:820px){.mj-map{aspect-ratio:3/2;max-height:46vh}}
+
+
+.sx{scroll-margin-top:72px;overflow:hidden}.sx-in{max-width:1080px;margin:auto}
+.sx-kid{display:block;height:auto;user-select:none;-webkit-user-select:none;pointer-events:none}
+.sx-pill{display:inline-block;color:#0D4C8C;font-weight:700}.sx-pill.x{color:#4A6178}
+.sx-do{font-weight:700;font-size:1.12rem;line-height:1.8;margin:16px 0 10px;color:#0B2F52}.sx .sx-do[hidden]{display:none}
+.sx-list{display:grid;gap:10px}.sx-list.row{grid-template-columns:repeat(3,minmax(0,1fr))}.sx-list.row .gg-opt{text-align:center;font-weight:700;font-size:1.2rem}
+.sx .gg-opt{font-size:1.06rem}.sx .gg-opt.dim{opacity:.76}.sx .gg-why>.gg-fb{display:block}.sx .gg-why>.gg-fb:empty{display:none}.sx .sx-do[hidden]+*{margin-top:14px}.sx p{max-width:none}
+.sx-arg{border-inline-start:0;color:#0B2F52;font-weight:600}
+.sx-claim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end}.sx-claim .sx-kid{width:clamp(74px,11vw,122px)}
+.sx-say{position:relative;background:#fff;border-radius:20px;padding:14px 22px;box-shadow:0 3px 14px #0B2F521A;align-self:center}
+.sx-say:before{content:"";position:absolute;inset-inline-start:-11px;bottom:26px;border:solid transparent;border-width:9px 0 9px 13px;border-inline-start-color:transparent;border-inline-end:13px solid #fff;border-inline-start-width:0}
+.sx-say h3{margin:2px 0 0;font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.75}
+
+.sx-bridge{position:relative;height:clamp(84px,15vw,140px);margin:calc(clamp(12px,2.4vw,26px)*-1) calc(clamp(12px,2.4vw,26px)*-1) 14px;background:linear-gradient(#CBE8FC,#EAF6FF);direction:ltr}
+.sx-bridge svg{position:absolute;inset:0;width:100%;height:100%}.sx-bridge .w1{fill:#7CC0EC}.sx-bridge .w2{fill:#4FA4DD}.sx-bridge .bank{fill:#D9BF8F}.sx-bridge .gr{fill:#7DB26B}.sx-bridge .rope{fill:none;stroke:#8A6B3C;stroke-width:3}
+.sx-bridge .pl{fill:#B98B4E;stroke:#7C5A2B;stroke-width:1.5;opacity:0;transform:translateY(-46px);transition:transform .45s cubic-bezier(.3,1.5,.6,1),opacity .2s}.sx-bridge .pl.in,.sx-bridge .pl.gap{opacity:1;transform:none}.sx-bridge .pl.gap{fill:#EADFCB;stroke-dasharray:4 4}
+.sx-bridge img{position:absolute;width:clamp(44px,7.4vw,70px);height:auto;bottom:39%}.sx-bridge .a{--p:0;inset-inline-start:calc(9% + var(--p)*70%);transition:inset-inline-start .6s ease}.sx-bridge .b{inset-inline-end:4%}
+
+.sx-ev{display:grid;gap:10px}.sx-ev.two{grid-template-columns:1fr 1fr}.sx-ev .gg-opt{line-height:1.9}.sx-ev em,.sx-text em,.sx-body em{display:block;font-style:normal;font-weight:600;color:#3C5F80;font-size:.95rem;margin-top:4px}.sx-ev small{display:block;color:#1B4468;font-size:1rem;margin-top:4px}
+.sx-ev.two .gg-opt{text-align:center;display:grid;align-content:center}
+.sx-q{font-family:"HiraaMushaf","HiraaGapQuran","HiraaQuran",serif;font-size:1.5rem;line-height:2.05;color:#0B2F52}.sx-h{font-size:1.2rem;font-weight:600;line-height:2}
+.sx-two{grid-template-columns:1fr 1fr}.sx-two .gg-opt{text-align:center;font-weight:700}
+
+.sx-lamps{display:flex;justify-content:center;gap:clamp(10px,4vw,42px);margin-bottom:12px}.sx-lamp{width:clamp(26px,4.6vw,40px);height:auto;display:block}
+.sx-lamp .k{fill:none;stroke:#0D4C8C;stroke-width:2.5}.sx-lamp .r{fill:#1266BB}.sx-lamp .g{fill:#E8F3FC;stroke:#1266BB;stroke-width:2.5;transition:fill .4s}.sx-lamp .f{fill:#C3D8EA;transition:fill .4s}.sx-lamp.on .g{fill:#FFF3CF}.sx-lamp.on .f{fill:#F29A2E}.sx-lamp.on{filter:drop-shadow(0 0 7px #FFC96B)}
+.sx-text{background:#fff;border-radius:20px;padding:16px clamp(12px,3vw,30px);text-align:center;box-shadow:0 3px 14px #0B2F521A}.sx-text .big{display:block}.sx-text .sx-q.big{font-size:clamp(1.65rem,4vw,2.4rem);line-height:2.2}.sx-text .sx-h.big{font-size:clamp(1.25rem,2.8vw,1.65rem)}.sx-text p{margin:4px 0 0;line-height:1.8;color:#1B4468}
+.sx-life{margin-top:20px}.sx-life[hidden]{display:none}.sx-life .sx-list{margin-top:14px}
+
+.sx-yard{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:26px;align-items:start}.sx-site{position:sticky;top:76px}
+.sx-house{display:block;width:100%;max-width:250px;margin:auto}.sx-house [data-p]{opacity:.13;transition:opacity .5s,transform .5s cubic-bezier(.3,1.4,.6,1);transform:translateY(-10px)}.sx-house .in{opacity:1;transform:none}
+.sx-house .sand{fill:#EAD7AE}.sx-house .s1{fill:#E3C48F}.sx-house .s2{fill:#C99F62}.sx-house .ln{fill:none;stroke:#A67F45;stroke-width:1.6}.sx-house .dr{fill:#8A5A2B}.sx-house .wn{fill:#5FB0E5}.sx-house .ln2{fill:none;stroke:#5E3D1C;stroke-width:2}.sx-house .sh{fill:#8E6A3A}.sx-house .pole{stroke:#5B6C7D;stroke-width:3}.sx-house .fl0{fill:#D22B2B}.sx-house .fl1{fill:#1D7A46}.sx-house .fl2{fill:#fff;stroke:#D8E2EA;stroke-width:.6}.sx-house .fl3{fill:#1B1B1B}
+.sx-site ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px;font-size:1rem;color:#4A6178}.sx-site li{line-height:1.7}.sx-site .now{color:#0B2F52;font-weight:700}.sx-site .ok{color:#0B6B45;font-weight:600}
+.sx-work h3{margin-top:0}.sx-para{background:#fff;border-radius:18px;padding:16px 22px;margin:0;min-height:5.4em;font-size:clamp(1.12rem,2.2vw,1.32rem);line-height:2.15;box-shadow:0 3px 14px #0B2F521A}.sx-para i{color:#4A6178;font-style:normal}.sx-para mark{background:none;color:#0D4C8C;font-weight:700}.sx-para u{display:inline-block;min-width:2.2em;text-align:center;text-decoration:none;border-bottom:3px solid #1266BB;font-weight:700;color:#0D4C8C;line-height:1.5}.sx-para .me{color:#0B6B45;font-weight:700}
+.sx-write{display:grid;gap:8px;line-height:1.9;color:#1B4468}.sx-write textarea{font:inherit;font-size:1.15rem;line-height:1.9;color:#0B2F52;border:1.5px solid #A5D0F3;border-radius:14px;padding:10px 14px;width:100%;box-sizing:border-box;resize:vertical;background:#fff}.sx-write textarea:focus{outline:3px solid #1266BB;outline-offset:1px}
+.sx-check{list-style:none;margin:0;padding:0;display:grid;gap:2px;color:#4A6178}.sx-check li{position:relative;padding-inline-start:30px;line-height:1.9}.sx-check li:before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:18px;height:18px;border:2px solid #7DB8EA;border-radius:6px;background:#fff;box-sizing:border-box}.sx-check .ok{color:#0B6B45;font-weight:600}.sx-check .ok:before{background:#1F8A5B;border-color:#1F8A5B}.sx-check .ok:after{content:"";position:absolute;inset-inline-start:6px;top:.62em;width:4px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sx .gg-fb .gg-ghost{margin-top:12px}
+
+.sx-brief{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;background:#fff;border-radius:20px;padding:14px 24px 0;box-shadow:0 3px 14px #0B2F521A}.sx-brief .sx-kid{width:clamp(80px,12vw,132px)}.sx-brief>div{align-self:center;padding-bottom:14px}.sx-brief h3{margin:0}.sx-brief p{margin:2px 0 0;line-height:1.9;color:#1B4468}.sx-brief .sx-mainq{font-weight:700;color:#0B2F52;font-size:1.15rem}
+.sx-desk{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.sx-desk>div{display:grid;gap:16px;min-width:0}
+.sx-src{background:#fff;border-radius:16px;box-shadow:0 3px 14px #0B2F521A;overflow:hidden;transition:box-shadow .25s,opacity .3s}.sx-src.sx-no{opacity:.78}.sx-src.hot{box-shadow:0 0 0 4px #1266BB}
+.sx-open{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:start;padding:14px 18px;min-height:74px}.sx-open small{display:block;color:#0D4C8C;font-weight:700}.sx-open b{display:block;font-size:1.1rem;line-height:1.6}
+@media(hover:hover){.sx-src:not(.open) .sx-open:hover{background:#E4F2FE}}
+.sx-ic{flex:none;width:44px;height:44px;fill:#E4F2FE;stroke:#1266BB;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.sx-body{padding:0 18px 16px}.sx-body[hidden]{display:none}.sx-body>p{margin:0;line-height:2;font-size:1.08rem}.sx-body .sx-q{text-align:center;font-size:1.42rem}
+.sx-body table{border-collapse:collapse;width:100%;line-height:1.7}.sx-body th,.sx-body td{border:1px solid #BBD9F2;padding:7px 10px;text-align:start}.sx-body th{background:#E4F2FE;color:#0D4C8C}
+.sx-time{list-style:none;margin:0;padding:0 0 0;border-inline-start:3px solid #1266BB;margin-inline-start:8px}.sx-time li{position:relative;padding:3px 0 9px;padding-inline-start:20px;line-height:1.75}.sx-time li:before{content:"";position:absolute;inset-inline-start:-9.5px;top:.7em;width:16px;height:16px;border-radius:50%;background:#1266BB;border:3px solid #fff;box-sizing:border-box}.sx-time b{display:block;color:#0D4C8C}
+.sx-map{display:block;width:100%;height:auto;border-radius:12px}.sx-map path{vector-effect:non-scaling-stroke}.sx-map .c{fill:#F3EBD8;stroke:#B49C6E;stroke-width:1px}.sx-map .e{fill:#FFF6DF;stroke:#A3854C;stroke-width:1.2px}.sx-map circle{fill:#1266BB;stroke:#fff}.sx-map text{fill:#0B2F52;font-family:Qomra,Thmanyah,Arial,sans-serif;font-weight:700;stroke:#fff;paint-order:stroke;stroke-linejoin:round}
+.sx-judge{display:flex;gap:10px;margin-top:14px}.sx-judge button{flex:1}.sx-note{margin:12px 0 0!important}.sx-note.ok b{color:#0B6B45}.sx-note.no b{color:#A12B2B}
+
+.sx-studio{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 26px;align-items:end;background:linear-gradient(#0D4C8C,#0B2F52);border-radius:22px;padding:22px 26px 0;overflow:hidden;color:#fff;scroll-margin-top:72px}
+.sx-screen{background:#EFF8FF;color:#0B2F52;border-radius:16px;padding:14px 20px;align-self:start;min-height:120px}.sx-screen p{margin:4px 0 0;font-size:clamp(1.15rem,2.5vw,1.6rem);line-height:1.85;font-weight:700}
+.sx-air{display:inline-block;padding:2px 14px;border-radius:9px;background:#5B7690;color:#fff;font-weight:700}.live .sx-air{background:#C62F2F;animation:sxair 1.4s ease-in-out infinite}@keyframes sxair{50%{background:#E25555}}
+.sx-wds{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;color:#0D4C8C;font-size:1.15rem;min-height:1.9em}
+.sx-host{height:clamp(118px,19vw,196px);overflow:hidden;align-self:end}.sx-host .sx-kid{width:clamp(96px,17vw,180px)}
+.sx-tablet{grid-column:1/-1;position:relative;height:74px;margin:0 -26px;background:#EAF4FC;border-top:6px solid #7DB8EA;display:flex;align-items:center;justify-content:center;gap:22px}.sx-micr svg{width:34px;height:64px;fill:#1266BB;stroke:#0B2F52;stroke-width:3;stroke-linecap:round;display:block}.sx-micr path{fill:none}
+.sx-vu{display:flex;gap:5px;align-items:center;height:48px}.sx-vu i{width:7px;height:46px;border-radius:7px;background:#1266BB;transform:scaleY(.12);transition:transform .09s linear}
+.sx-panel{margin-top:14px}.sx-who{display:flex;gap:10px}.sx [aria-pressed="true"].gg-ghost{background:#1266BB;color:#fff!important}
+.sx .gg-chip{display:grid;text-align:start}.sx .gg-chip b{font-size:1.12rem}.sx .gg-chip small{color:#4A6178;max-width:17rem;line-height:1.6;font-size:.95rem}.sx .gg-chip[aria-pressed="true"]{background:#1266BB;color:#fff}.sx .gg-chip[aria-pressed="true"] small{color:#DCEEFD}
+.sx-plan{margin:16px 0 0;padding-inline-start:1.4em;line-height:2;color:#1B4468}
+.sx-count{font-size:5.4rem;font-weight:800;text-align:center;color:#1266BB;line-height:1.5}
+.sx-rec{position:relative;width:130px;margin:auto}.sx-rec svg{display:block;transform:rotate(-90deg)}.sx-rec circle{fill:none;stroke:#D3E7F7;stroke-width:11}.sx-rec .p{stroke:#1266BB;stroke-dasharray:100;stroke-dashoffset:0}.sx-rec b{position:absolute;inset:0;display:grid;place-items:center;font-size:2.1rem;font-variant-numeric:tabular-nums}.sx-rec~.gg-fb .gg-go{margin-inline:auto}
+.sx-panel audio{width:100%;display:block}
+.sx-rate{display:grid;gap:4px;margin-top:14px}.sx-rate>div{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:14px;padding:7px 18px;font-weight:600;line-height:1.6}.sx-rate>div>div{display:flex;gap:4px;direction:ltr}html[dir=rtl] .sx-rate>div>div,[dir=rtl] .sx-rate>div>div{direction:rtl}.sx-rate button{border:0;background:none;padding:4px 7px;min-width:44px;min-height:52px;display:grid;place-items:center;border-radius:10px}.sx-rate .sx-lamp{width:26px}
+.sx-usedq{margin:16px 0 0;font-weight:600}.sx-usedq+.gg-tray{margin-top:8px}.sx-tip{font-weight:600;color:#0B2F52;margin:0}.sx-tip:empty{display:none}.sx-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sx-acts .gg-go{margin-top:12px}.sx-err{color:#A12B2B;font-weight:600}
+@media(max-width:760px){.sx-ev.two,.sx-desk{grid-template-columns:minmax(0,1fr)}.sx-yard{grid-template-columns:minmax(0,1fr);gap:12px}.sx-site{position:static;display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}.sx-site ol{margin:0;font-size:.95rem}.sx-claim{gap:14px}.sx-say{padding:10px 16px}.sx-brief{padding:10px 14px 0;gap:12px}.sx-studio{padding:14px 14px 0;gap:8px 10px}.sx-tablet{margin:0 -14px;height:60px}.sx-rate>div{padding:6px 12px}.sx-body .sx-q{font-size:1.3rem}}
+@media(max-width:480px){.sx-list.row{grid-template-columns:minmax(0,1fr)}.sx-studio{grid-template-columns:minmax(0,1fr) 92px}.sx-screen{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.sx *{transition:none!important;animation:none!important}}
 
 
 html:not([data-theme="dark"]) .trk { --hira: #1266BB; --hira-deep: #0D4C8C; --hira-soft: #E3F3FF; --line: #CFE3F5; }
@@ -13173,6 +13259,443 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
 </script>
   <script>
 window.HIRA_PICS_URL="gamepics.js?v=b00ba72d01"
+window.HiraSix=function(){"use strict"
+const V="1",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
+const get=n=>C[n]=C[n]||fetch(`art/six/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
+return r.json()}).catch(()=>{delete C[n]
+return null})
+const num=c=>{const m=/T(\d)-[A-Z]*(\d+)/.exec(c)||[0,9,0]
+return+m[1]*100+ +m[2]},term=c=>(/^.*T\d/.exec(c)||[""])[0]
+const near=code=>(a,b)=>{const n=num(code),d=c=>{const k=n-num(c)
+return k>=0?k:50-k}
+return d(a)-d(b)}
+function spoken(t){t=String(t||"").replace(/\[\[|\]\]/g,"").replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu,"").replace(/\s+/g," ").trim()
+const p=t.replace(/[\u064b-\u0652\u0670]/g,""),w=/^اكتب جملة واحدة عن «([^»]+)»/.exec(p)
+if(w)return`تحدّث عن «${w[1]}»: ماذا تعرف عنه؟ وما رأيك فيه؟`
+if(/خارج الكتاب|جدول الكتاب|^(ارسم|لون|صمم|اكتب|أكتب|ابحث|املأ|أكمل|ارسمي)|^(draw|write|make|colou?r|search|complete)\b/i.test(p))return""
+const q=t.replace(/\s*(Talk (to|with) your (classmates?|partner|friends?)|Discuss (this )?(with|in) your (classmates?|partner|friends?|groups?|class))\.?\s*$/i,"").replace(/ with your classmates/i,"").trim()
+return/^[“"][^”"]+[”"]$/.test(q)?q+" Do you agree? Why?":q}async function load(l,subject,c){const code=l.code||"",u=l.units||{},y=u.year_group||0,N=u.track==="native",out={code,y}
+if(y<1||y>12||!/^(native|non_native)$/.test(u.track||""))return null
+const pre={arabic:"AR",social:"SS",sanaa:"SN"}[subject]
+const job=Promise.all([subject==="islamic"?get(`is/${N?"N":"E"}${y}`):null,pre&&HJ.includes(`${pre}${N?"N":"E"}${y}`)?get(`hj/${pre}${N?"N":"E"}${y}`):null,get("bn"),get("mf")]).then(([is,hj,bn,mf])=>{if(is&&is.l[code]){const K=Object.keys(is.l).filter(k=>k!==code&&term(k)===term(code)).sort(near(code)),own=is.l[code]
+const ev=own.e.map(i=>({i,own:1})).concat(K.flatMap(k=>is.l[k].e.map(i=>({i})))).filter(e=>is.i[e.i][6].length>=2)
+if(ev.some(e=>e.own)&&ev.length>=3)out.dalil={I:is.i,ev}
+const mw=own.m.map(m=>({m,own:1})).concat(K.flatMap(k=>is.l[k].m.map(m=>({m})))).filter(e=>is.i[e.m[3]][6].length>=2)
+if(mw.some(e=>e.own)&&mw.length>=3)out.mawqif={I:is.i,mw}}if(hj&&hj[code]){const K=Object.keys(hj).filter(k=>k!==code&&term(k)===term(code)).sort(near(code)),R=hj[code].map(r=>({r,own:1})).concat(K.flatMap(k=>hj[k].map(r=>({r}))))
+if(R.length>=3)out.claims=R}if(bn&&bn.l[code])out.bunna=bn.l[code].map(i=>bn.i[i])
+if(mf&&mf.l[code])out.cases=mf.l[code].map(i=>mf.i[i])
+const W=(c&&c.words||[]).filter(w=>w&&w[0]).map(w=>[String(w[0]).replace(/\[\[|\]\]/g,"").trim(),w[1]||""]).filter(w=>w[0].length<=26)
+const sq=spoken(c&&c.think)
+if(sq&&W.length>=3)out.mic={q:sq,W:W.slice(0,8),ar:subject==="arabic"||N}
+return["dalil","mawqif","claims","bunna","cases","mic"].some(k=>out[k])?out:null}).catch(()=>null)
+return Promise.race([job,new Promise(ok=>setTimeout(()=>ok(null),5e3))])}function cards(d,T){const L=[],n=d.dalil?Math.min(4,d.dalil.ev.length):d.claims?Math.min(4,d.claims.length):0
+if(n)L.push(["hujja",T("حُجّة ودليل","Claim and proof"),d.dalil?T("أمامك فكرة، وأربعة نصوص. اختر النصّ الذي يدلّ عليها، ثمّ بيّن السبب.","Here is an idea and four texts. Choose the one that proves it, then explain why."):T("سمعت قولًا، فهل يؤيّده نصّ الدرس؟ جد السطر الذي يحسم الأمر، ثمّ احكم.","You hear a claim. Does the lesson text support it? Find the line that settles it, then judge."),T("الاستدلال والتعليل","Evidence and reasoning"),T(`${n} حجج`,`${n} arguments`)])
+if(d.mawqif)L.push(["ayamq",T("آية وموقف","Verse and life"),T("افهم معنى الآية أو الحديث، ثمّ طبّقه في موقف من حياتك.","Understand a verse or hadith, then live by it in a real situation."),T("المعنى والتطبيق في الحياة","Meaning and life"),T("3 مواقف","3 situations")])
+if(d.cases)L.push(["muhaqqiq",T("ملف المحقّق","The investigator"),T(`قضية جديدة: ${d.cases[0].t}. افحص أربعة مصادر، واستبعد ما لا ينفع، ثمّ اكتب استنتاجك.`,`New case: ${d.cases[0].t}. Check four sources, rule out what does not help, and reach a conclusion.`),T("البحث وتقويم المصادر","Research skills"),T("4 مصادر","4 sources")])
+if(d.bunna)L.push(["bunna",T("البنّاء","The builder"),T("ابنِ فقرة كاملة: فكرة، وتفاصيل، وروابط، وختام، ثمّ أضف جملتك.","Build a full paragraph: idea, details, connectors and ending, then add your own sentence."),T("الكتابة الموسّعة","Extended writing"),T("5 مراحل","5 stages")])
+if(d.mic)L.push(["mudhee",T("المذيع","The presenter"),d.mic.ar?T("الكاميرا جاهزة! أجب بصوتك بالفصحى في 40 ثانية، ثمّ استمع إلى نفسك وقيّم أداءك.","The studio is ready! Answer in Standard Arabic for 40 seconds, then listen and rate yourself."):T("","The studio is ready! Answer aloud for 40 seconds using three lesson words, then listen and rate yourself."),T("التحدّث بالفصحى","Speaking"),T("40 ثانية","40 seconds")])
+return L}const LAMP=on=>`<svg class="sx-lamp ${on?"on":""}" viewBox="0 0 48 84" aria-hidden="true"><path class="k" d="M24 2a6 6 0 1 1-.1 0M24 14v7"/><path class="r" d="M12 29q12-13 24 0z"/><path class="g" d="M11 31h26l4 14-4 21H11L7 45z"/><path class="f" d="M24 36c6 8 7 11 7 15a7 7 0 0 1-14 0c0-4 1-7 7-15z"/><path class="r" d="M10 66h28l3 8H7z"/></svg>`
+const IC={x:'<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v9h8M16 22h16M16 28h16M16 34h10"/>',t:'<path d="M6 24h36"/><circle cx="13" cy="24" r="4"/><circle cx="25" cy="24" r="4"/><circle cx="37" cy="24" r="4"/><path d="M13 14v-4M25 38v-4M37 14v-4"/>',b:'<rect x="7" y="9" width="34" height="30" rx="3"/><path d="M7 18h34M7 28h34M23 9v30"/>',m:'<path d="M7 12l11-4 12 4 11-4v28l-11 4-12-4-11 4z"/><path d="M18 8v28M30 12v28"/>',q:'<path d="M24 12c-5-4-11-4-17-3v28c6-1 12-1 17 3 5-4 11-4 17-3V9c-6-1-12-1-17 3z"/><path d="M24 12v28"/>'}
+const icon=k=>`<svg class="sx-ic" viewBox="0 0 48 48" aria-hidden="true">${IC[k]}</svg>`
+const pose=(who,p)=>`<img class="sx-kid" src="art/${who}/pose-${p}.webp" alt="" draggable="false">`
+function bridge(n){const w=600/n
+return`<div class="sx-bridge" aria-hidden="true"><svg viewBox="0 0 900 150" preserveAspectRatio="xMidYMax slice"><path class="w1" d="M0 118q38-14 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0V150H0z"/><path class="w2" d="M0 130q38-10 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0V150H0z"/><path class="rope" d="M150 62Q450 104 750 62M150 98Q450 118 750 98"/>${Array.from({length:n},(_,i)=>{const x=150+i*w,m=(x+w/2-450)/300,y=92+10*(1-m*m)
+return`<rect class="pl" data-k="${i}" x="${x+2}" y="${y}" width="${w-4}" height="13" rx="4"/>`}).join("")}<path class="bank" d="M0 150V96q80-16 150-4v58zM900 150V96q-80-16-150-4v58z"/><path class="gr" d="M0 100V92q80-16 150-4v8q-70-12-150 4zM900 100V92q-80-16-150-4v8q70-12 150 4z"/></svg><img class="a" src="art/salem/head.webp" alt=""><img class="b" src="art/salama/head.webp" alt=""></div>`}const HOUSE=`<svg class="sx-house" viewBox="0 0 260 300" aria-hidden="true"><ellipse class="sand" cx="130" cy="284" rx="126" ry="14"/><g data-p="0"><path class="s2" d="M20 262h220v20H20z"/><path class="ln" d="M20 272h220M60 262v10M110 262v10M160 262v10M210 262v10M40 272v10M88 272v10M136 272v10M186 272v10"/></g><g data-p="1"><path class="s1" d="M30 172h200v90H30z"/><path class="ln" d="M30 202h200M30 232h200"/></g><g data-p="2"><path class="dr" d="M112 262v-46q18-22 36 0v46z"/><path class="wn" d="M52 206h34v30H52zM174 206h34v30h-34z"/><path class="ln2" d="M69 206v30M52 221h34M191 206v30M174 221h34M130 206v56"/></g><g data-p="3"><path class="s2" d="M22 156h216v18H22z"/><path class="s1" d="M26 146h16v10H26zM54 146h16v10H54zM190 146h16v10h-16zM218 146h16v10h-16z"/></g><g data-p="4"><path class="s1" d="M92 60h76v96H92z"/><path class="sh" d="M102 74h16v66h-16zM122 74h16v66h-16zM142 74h16v66h-16z"/><path class="s2" d="M86 48h88v13H86z"/><path class="pole" d="M130 48V12"/><path class="fl1" d="M130 12h44v9h-44z"/><path class="fl2" d="M130 21h44v9h-44z"/><path class="fl3" d="M130 30h44v9h-44z"/><path class="fl0" d="M130 12h12v27h-12z"/></g></svg>`
+function play(k,d,X){const{root,T,en,hud,bindHud,finish,SND,esc,shuffle}=X,calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches
+const ar=s=>/[\u0600-\u06ff]/.test(s),missed=[]
+const mu=s=>String(s).replace(/\u08f1/g,"ٞ")
+let pts=0,max=0,box
+const shell=(title,scene,cls)=>{root.innerHTML=`${hud(title)}<div class="gg sx ${cls}">${scene}<div class="sx-in"></div></div>`
+bindHud()
+return box=root.querySelector(".sx-in")}
+const top=()=>{const b=root.querySelector(".gg")
+if(b&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}
+const say=(el,ok,h)=>{el.className="gg-fb "+(ok?"ok":"no")
+el.innerHTML=h}
+const btn=(host,t,fn)=>{const b=document.createElement("button")
+b.type="button"
+b.className="gg-go"
+b.textContent=t
+b.onclick=()=>{if(root.contains(b))fn(b)}
+host.append(b)
+b.focus({preventScroll:true})
+const r=b.getBoundingClientRect()
+if(r.bottom>innerHeight)b.scrollIntoView({block:"end",behavior:calm?"auto":"smooth"})
+return b}
+const pill=own=>`<small class="sx-pill ${own?"":"x"}">${own?T("من درسك","From your lesson"):T("من درس قريب","From a nearby lesson")}</small>`
+const quote=(e,big)=>`<span class="${e[1]==="q"?"sx-q":"sx-h"} ${big?"big":""}" dir="rtl" lang="ar">${e[1]==="q"?`﴿${esc(mu(e[3]))}﴾`:`«${esc(e[3])}»`}</span>`
+function choose(host,O,tries,fb,done){let t=0
+const o=shuffle(O.map((v,i)=>[v,i]))
+host.innerHTML=o.map(([v],i)=>`<button type="button" class="gg-opt" data-o="${i}" dir="auto">${v[0]}</button>`).join("")
+host.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=o[+b.dataset.o][0],ok=!!v[1]
+t++
+b.disabled=true
+b.classList.add(ok?"ok":"no")
+SND.p(ok?"ok":"no")
+if(!ok&&t<tries)return say(fb,false,`<b>${T("ليس هذا.","Not this one.")}</b>${v[2]?` <span dir="auto">${esc(v[2])}</span>`:` ${T("أعد القراءة وحاول مرّة أخرى.","Read again and try once more.")}`}`)
+host.querySelectorAll("button").forEach(x=>{x.disabled=true
+if(o[+x.dataset.o][0][1])x.classList.add("ok")
+else if(x!==b)x.classList.add("dim")})
+done(ok&&t===1,ok,v)})}function hujja(){const isl=!!d.dalil,src=isl?d.dalil.ev:d.claims,own=shuffle(src.filter(e=>e.own)).slice(0,4),R=own.concat(src.filter(e=>!e.own).slice(0,8).filter((_,i,A)=>A.length<=4||i<6)).slice(0,4),n=R.length
+let i=0
+max=n*3
+const plank=[]
+shell(T("حُجّة ودليل","Claim and proof"),bridge(n*2),"sx-hujja")
+const step=g=>{plank.push(g)
+const e=root.querySelector(`.sx-bridge [data-k="${plank.length-1}"]`)
+if(e)e.classList.add(g?"in":"gap")
+root.querySelector(".sx-bridge .a").style.setProperty("--p",plank.length/(n*2))}
+const draw=()=>{const e=R[i],it=isl?d.dalil.I[e.i]:null,claim=isl?it[0]:e.r[0]
+box.innerHTML=`<div class="sx-claim">${pose(i%2?"salama":"salem","welcome")}<div class="sx-say">${pill(e.own)}<h3 dir="auto">${esc(claim)}</h3></div></div>\n          <p class="sx-do" data-do>${isl?T("أيّ نصّ يدلّ على هذه الفكرة؟","Which text proves this idea?"):T("هل هذا صحيح؟ لا تتعجّل: المس أوّلًا السطر الذي يحسم الأمر.","Is it true? Take your time: first tap the line that settles it.")}</p>\n          <div class="sx-ev ${isl?"two":"lines"}"></div><div class="gg-fb" aria-live="polite"></div><div class="gg-why" hidden><h4></h4><div></div></div><div class="gg-fb" aria-live="polite" data-f2></div>`
+const ev=box.querySelector(".sx-ev"),fb=box.querySelector(".gg-fb"),f2=box.querySelector("[data-f2]"),why=box.querySelector(".gg-why")
+const O=isl?[[it,1]].concat(shuffle(it[6].slice(0,6)).slice(0,3).map(j=>[d.dalil.I[j],0])).map(([x,ok])=>[`${quote(x)}${x[4]?`<small dir="ltr">${esc(x[4])}</small>`:""}<em>${esc(x[2])}</em>`,ok,ok?"":T("هذا النصّ يتحدّث عن أمر آخر.","This text is about something else.")]):e.r[2].map((s,j)=>[esc(s),e.r[3].includes(j),T("هذا السطر صحيح، لكنّه لا يحسم هذا القول.","This line is true, but it does not settle the claim.")])
+const solve=(first,ok)=>{const g=first?2:ok?1:0
+pts+=g
+step(g)
+say(fb,ok,`<b>${first?T("دليل قويّ من أوّل محاولة.","Strong proof, first time."):ok?T("أحسنت، هذا هو الدليل.","Well done, that is the proof."):T("الدليل ملوّن بالأخضر. اقرأه مرّة أخرى.","The proof is marked in green. Read it again.")}</b>`)
+if(!ok)missed.push({prompt:claim,solution:isl?mu(it[3])+" — "+it[2]:e.r[2][e.r[3][0]]})
+box.querySelector("[data-do]").hidden=true
+why.hidden=false
+const h=why.querySelector("h4"),w=why.querySelector("div")
+if(isl){h.textContent=T("كيف يدلّ هذا النصّ على الفكرة؟","How does this text prove the idea?")
+choose(w,[[esc(it[5]),1]].concat(shuffle(it[6].slice(0,6)).slice(0,2).map(j=>[esc(d.dalil.I[j][5]),0,T("هذا تعليل لنصّ آخر.","That explains a different text.")])),1,f2,end)}else{h.textContent=T("بعد أن قرأت الدليل، ما حكمك على القول؟","Now that you have the proof, what is your verdict?")
+w.className="sx-two"
+choose(w,[[T("النصّ يؤيّده","The text supports it"),!!e.r[1]],[T("النصّ يردّه","The text goes against it"),!e.r[1]]],1,f2,end)}if(why.getBoundingClientRect().bottom>innerHeight)why.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})}
+const end=(first,ok)=>{pts+=ok?1:0
+step(ok?1:0)
+if(!ok&&!isl)missed.push({prompt:claim,solution:(e.r[1]?T("النصّ يؤيّده: ","Supported: "):T("النصّ يردّه: ","Not supported: "))+e.r[2][e.r[3][0]]})
+say(f2,ok,`<b>${ok?T("حُجّتك مكتملة:","Your argument is complete:"):T("انظر كيف تُبنى الحُجّة:","See how the argument is built:")}</b><p class="sx-arg" dir="auto">${isl?esc(it[0])+" "+T("والدليل:","Proof:")+" "+esc(it[2])+(en?". ":"؛ ")+esc(it[5]):(e.r[1]?T("هذا القول صحيح؛ لأنّ النصّ يذكر:","This claim is right, because the text says:"):T("هذا القول غير صحيح؛ لأنّ النصّ يذكر:","This claim is not right, because the text says:"))+` «${esc(e.r[2][e.r[3][0]])}»`}</p>`)
+btn(f2,i===n-1?T("النتيجة","Result"):T("القول التالي","Next claim"),()=>{i++
+if(i<n){draw()
+top()}else finish("hujja",pts,max,{title:T("حُجّة ودليل","Claim and proof"),sub:T("نقطتان للدليل من أوّل محاولة، ونقطة للحكم أو التعليل.","Two points for the proof first time, one for the reasoning."),missed})})}
+choose(ev,O,2,fb,solve)}
+draw()}function ayamq(){const I=d.mawqif.I,own=shuffle(d.mawqif.mw.filter(e=>e.own)).slice(0,3),R=own.concat(d.mawqif.mw.filter(e=>!e.own).slice(0,3)).slice(0,3),n=R.length
+let i=0
+max=n*3
+shell(T("آية وموقف","Verse and life"),`<div class="sx-lamps" aria-hidden="true">${LAMP().repeat(n*2)}</div>`,"sx-ayamq")
+let li=0
+const light=ok=>{const l=root.querySelectorAll(".sx-lamps .sx-lamp")[li++]
+if(l&&ok)l.classList.add("on")}
+const draw=()=>{const{m,own}=R[i],e=I[m[3]]
+box.innerHTML=`<div class="sx-text">${pill(own)}${quote(e,1)}${e[4]?`<p dir="ltr">${esc(e[4])}</p>`:""}<em>${esc(e[2])}</em></div><p class="sx-do" data-do>${e[1]==="q"?T("ما المعنى الذي ترشدنا إليه الآية؟","What does this verse teach us?"):T("ما المعنى الذي يرشدنا إليه الحديث؟","What does this hadith teach us?")}</p><div class="sx-list"></div><div class="gg-fb" aria-live="polite"></div><div class="sx-life" hidden></div>`
+const list=box.querySelector(".sx-list"),fb=box.querySelector(".gg-fb"),life=box.querySelector(".sx-life")
+choose(list,[[esc(e[0]),1]].concat(shuffle(e[6].slice(0,6)).slice(0,2).map(j=>[esc(I[j][0]),0,T("هذا معنى نصّ آخر.","That is the meaning of another text.")])),2,fb,(first,ok)=>{const g=first?2:ok?1:0
+pts+=g
+light(ok)
+if(!ok)missed.push({prompt:mu(e[3]),solution:e[0]})
+say(fb,ok,`<b>${ok?T("فهمت المعنى.","You understood it."):T("المعنى الصحيح ملوّن بالأخضر.","The right meaning is marked in green.")}</b><p dir="auto">${esc(e[5])}</p>${e[7]?`<p dir="auto"><b>${T("سياق الحديث:","Context:")}</b> ${esc(e[7])}</p>`:""}`)
+btn(fb,T("إلى الموقف","To the situation"),b=>{b.remove()
+box.querySelector("[data-do]").hidden=true
+life.hidden=false
+life.innerHTML=`<div class="sx-claim">${pose(i%2?"salem":"salama","raise")}<div class="sx-say"><small class="sx-pill">${T("موقف من الحياة","A real situation")}</small><h3 dir="auto">${esc(m[0])}</h3></div></div><div class="sx-list"></div><div class="gg-fb" aria-live="polite"></div>`
+const f=life.querySelector(".gg-fb")
+choose(life.querySelector(".sx-list"),m[1].map(o=>[esc(o[0]),o[2],o[1]]),1,f,(_,ok2,v)=>{pts+=ok2?1:0
+light(ok2)
+const r=m[1].find(o=>o[2])
+if(!ok2)missed.push({prompt:m[0],solution:r[0]})
+say(f,ok2,`<b dir="auto">${esc(v[2]||"")}</b>${ok2?"":`<p dir="auto">${T("التصرّف الأحسن: ","The better choice: ")}${esc(r[0])}</p>`}<p class="sx-arg" dir="auto">${T("أحمل معي:","I take with me:")} ${esc(m[2])}</p>`)
+btn(f,i===n-1?T("النتيجة","Result"):T("الموقف التالي","Next situation"),()=>{i++
+if(i<n){draw()
+top()}else finish("ayamq",pts,max,{title:T("آية وموقف","Verse and life"),sub:T("نقطتان لفهم المعنى من أوّل محاولة، ونقطة للتصرّف الأحسن.","Two points for the meaning first time, one for the best choice."),missed})})})
+life.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})})})}
+draw()}function bunna(){const L=d.bunna,sk="hiraBn."+d.code
+let at=0
+try{at=+(sessionStorage.getItem(sk)||0)
+sessionStorage.setItem(sk,(at+1)%L.length)}catch(e){}const P=L[at%L.length],ue=en||P.en,U=(a,b)=>ue?b:a
+let s=0,good=[],conn=[null,null],topic="",close="",mine=""
+max=9
+const NAMES=[U("الأساس: الفكرة","Base: the idea"),U("الجدران: التفاصيل","Walls: details"),U("الباب والنوافذ: الروابط","Door and windows: connectors"),U("السقف: الختام","Roof: the ending"),U("البارجيل والعلم: جملتك","Wind tower and flag: your sentence")]
+shell(T("البنّاء","The builder"),"","sx-bunna")
+if(ue)box.dir="ltr"
+box.innerHTML=`<div class="sx-yard"><div class="sx-site">${HOUSE}<ol>${NAMES.map(t=>`<li>${t}</li>`).join("")}</ol></div><div class="sx-work"><h3 dir="auto">${esc(ue&&P.te?P.te:P.t)}</h3><p class="sx-para" dir="rtl" lang="ar"></p><p class="sx-do"></p><div class="sx-list"></div><div class="gg-fb" aria-live="polite"></div></div></div>`
+const para=box.querySelector(".sx-para"),ask=box.querySelector(".sx-do"),list=box.querySelector(".sx-list"),fb=box.querySelector(".gg-fb")
+const text=()=>{const D=P.D,sl=j=>conn[j]?/^[وف][َ]?$/.test(conn[j])?`<mark>${esc(conn[j]+D[j+1].split(" ")[0])}</mark> ${esc(D[j+1].split(" ").slice(1).join(" "))}`:`<mark>${esc(conn[j])}</mark> ${esc(D[j+1])}`:s===2&&good.length===3?`<u>${conn.indexOf(null)===j?"؟":"…"}</u> ${esc(D[j+1])}`:esc(D[j+1])
+let h=topic?`<span>${esc(topic)}</span> `:""
+if(good.length===3)h+=`<span>${esc(D[0])}</span>، ${sl(0)}، ${sl(1)}${/[؟!]$/.test(D[2])?"":"."} `
+else h+=P.D.filter((_,j)=>good.includes(j)).map(t=>`<span>${esc(t)}</span>.`).join(" ")
+const my=mine?`<span class="me">${esc(mine)}</span> `:""
+h+=(P.k?my:"")+(close?`<span>${esc(close)}</span> `:"")+(P.k||!mine?"":`<br>${my}`)
+para.innerHTML=h||`<i><bdi>${U("هنا تُبنى فقرتك.","Your paragraph grows here.")}</bdi></i>`}
+const mark=()=>{box.querySelectorAll(".sx-house [data-p]").forEach((g,j)=>g.classList.toggle("in",j<s))
+box.querySelectorAll(".sx-site li").forEach((l,j)=>{l.className=j<s?"ok":j===s?"now":""})}
+const next=label=>btn(fb,label||U("المرحلة التالية","Next stage"),()=>{s++
+go()})
+const go=()=>{mark()
+text()
+fb.className="gg-fb"
+fb.innerHTML=""
+list.className="sx-list"
+STAGE[s]()
+const r=box.querySelector(".sx-work").getBoundingClientRect()
+if(r.top<0)box.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}
+const one=(q,O,set,praise)=>{ask.textContent=q
+choose(list,O.map((o,j)=>[esc(o[0]),j===0,o[1]]),2,fb,(first,ok)=>{pts+=first?1:0
+if(!ok)missed.push({prompt:q,solution:O[0][0]})
+set(O[0][0])
+s++
+mark()
+s--
+text()
+SND.p("coin")
+say(fb,ok,`<b>${ok?praise:U("الأنسب ملوّن بالأخضر.","The best choice is marked in green.")}</b>`)
+next()})}
+const STAGE=[()=>one(U("أيّ جملة تصلح بداية تعلن فكرة الفقرة؟","Which sentence opens the paragraph with its main idea?"),P.T,t=>{topic=t},U("أساس متين: عرف القارئ عمّ تتحدّث.","A solid base: the reader knows your topic.")),()=>{ask.textContent=U("اختر ثلاثة تفاصيل تخدم الفكرة.","Pick the three details that support the idea.")
+let bad=0
+const O=shuffle(P.D.map((t,j)=>[t,j]).concat(P.X.map(x=>[x[0],-1,x[1]])))
+list.innerHTML=O.map((o,j)=>`<button type="button" class="gg-opt sx-brick" data-o="${j}" dir="auto">${esc(o[0])}</button>`).join("")
+list.querySelectorAll("button").forEach(b=>b.onclick=()=>{const o=O[+b.dataset.o]
+b.disabled=true
+if(o[1]<0){bad++
+b.classList.add("no")
+SND.p("no")
+missed.push({prompt:U("هل يخدم هذا التفصيل الفقرة؟ ","Does this detail fit? ")+o[0],solution:o[2]})
+return say(fb,false,`<b>${U("هذه الطوبة ليست من بيتنا.","This brick is not from our house.")}</b> <span dir="auto">${esc(o[2])}</span>`)}good.push(o[1])
+b.classList.add("ok")
+SND.p("coin")
+text()
+if(good.length<3)return say(fb,true,`<b>${U("طوبة في مكانها.","A brick in place.")}</b>`)
+pts+=Math.max(0,3-bad)
+list.querySelectorAll("button").forEach(x=>{x.disabled=true})
+s++
+mark()
+s--
+say(fb,true,`<b>${U("ارتفعت الجدران، ورتّبنا لك التفاصيل.","The walls are up, and the details are in order.")}</b>`)
+next()})},()=>{const j=conn.indexOf(null)
+ask.textContent=U("اختر الرابط الذي يناسب مكان علامة الاستفهام.","Choose the connector that fits the question mark.")
+list.className="sx-list row"
+const O=P.L[j]
+choose(list,O.map((o,q)=>[esc(o),q===0]),2,fb,(first,ok)=>{pts+=first?1:0
+if(!ok)missed.push({prompt:P.D[j]+" … "+P.D[j+1],solution:O[0]})
+conn[j]=O[0]
+if(j){s++
+mark()
+s--}text()
+say(fb,ok,`<b>${ok?U("رابط يصل المعنى بالمعنى.","This connector links the ideas."):U("الرابط المناسب ملوّن بالأخضر.","The right connector is marked in green.")}</b>`)
+j?next():btn(fb,U("الرابط الثاني","Second connector"),go)})},()=>one(U("كيف نختم الفقرة؟","How should the paragraph end?"),P.C,t=>{close=t},U("سقف محكم: خُتمت الفكرة.","The roof is on: the idea is complete.")),()=>{ask.textContent=P.O[0]
+const need=P.b===1?4:P.b===2?6:8
+list.innerHTML=`<label class="sx-write"><span dir="rtl" lang="ar">${U("بداية تساعدك:","A starter:")} ${esc(P.O[1])}</span><textarea rows="3" dir="rtl" lang="ar" maxlength="400" placeholder="${U("اكتب جملتك هنا","Write your Arabic sentence here")}"></textarea></label><ul class="sx-check"><li data-c="0">${U(`${need} كلمات أو أكثر`,`${need} words or more`)}</li><li data-c="1">${U("تبدأ بداية واضحة وتنتهي بعلامة ترقيم","Ends with a punctuation mark")}</li><li data-c="2">${U("فيها رابط: لأنّ، لكنّ، ثمّ، لذلك، حين…","Has a connector: لأنّ، لكنّ، ثمّ، لذلك، حين…")}</li></ul>`
+const ta=list.querySelector("textarea"),plain=v=>v.replace(/[\u064b-\u0652\u0670]/g,""),test=v=>{const p=plain(v).trim(),w=p.match(/[\u0621-\u064a]{2,}/g)||[]
+return[new Set(w).size>=Math.min(need,w.length)&&w.length>=need,w.length>=2&&/[.!؟?…:»"]$/.test(p),/(^|\s)(و?لان|و?لأن\S*|و?لكن\S*|ثم|لذلك|حين\S*|عندما|بينما|لو|كي|ولهذا|كما|فقد|مع أن\S*|غير أن\S*|حتى|وبذلك|إذا|من أجل|إلى أن|لئلا|أن|ل[أت]\S{2,})(\s|$)/.test(p)]}
+let c=[0,0,0]
+const b=btn(fb,U("ضع جملتي في الفقرة","Add my sentence"),()=>{mine=ta.value.trim()
+pts+=c[0]?2:0
+ta.disabled=true
+b.remove()
+s=5
+mark()
+text()
+ask.textContent=U("فقرتك مكتملة. اقرأها بصوت واضح مرّة واحدة.","Your paragraph is complete. Read it aloud once.")
+list.innerHTML=""
+SND.p("coin")
+say(fb,true,`<b>${U("ارتفع العلم فوق البيت!","The flag is flying over your house!")}</b> ${U("جملتك من عندك، فراجعها مع معلّمك أو أحد أسرتك.","The last sentence is yours; check it with your teacher or family.")}`)
+const cp=document.createElement("button")
+cp.type="button"
+cp.className="gg-ghost"
+cp.textContent=U("انسخ الفقرة","Copy the paragraph")
+cp.onclick=()=>{const v=para.innerText;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{cp.textContent=U("نُسخت","Copied")},()=>{const r=document.createRange()
+r.selectNodeContents(para)
+const g=getSelection()
+g.removeAllRanges()
+g.addRange(r)
+cp.textContent=U("حُدّد النصّ، فانسخه","Selected: copy it")})}
+fb.append(cp)
+btn(fb,T("النتيجة","Result"),()=>finish("bunna",pts,max,{title:T("البنّاء","The builder"),sub:T("نقطة لكلّ اختيار من أوّل محاولة، ونقطتان لجملتك.","One point for each choice first time, and two for your own sentence."),missed}))})
+b.disabled=true
+ta.oninput=()=>{c=test(ta.value)
+list.querySelectorAll("[data-c]").forEach((l,j)=>l.classList.toggle("ok",!!c[j]))
+b.disabled=!c[0]}
+if(matchMedia("(min-width:821px)").matches)ta.focus({preventScroll:true})}]
+go()}const X0=lo=>lo*20,Y0=la=>-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))/(Math.PI/180)*20
+function mapSvg(G,m){const[w,s,e,n]=m.v,x=X0(w),y=Y0(n),W=X0(e)-x,H=Y0(s)-y,u=W/340,P=(o,c)=>Object.values(o).map(v=>`<path class="${c}" d="${Array.isArray(v)?v[2]:v}"/>`).join("")
+return`<svg class="sx-map" viewBox="${x} ${y} ${W} ${H}" role="img" aria-label="${esc(m.p.map(p=>p[2]).join("، "))}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#BFE3F8"/>${P(G.nb,"c")}${P(G.u,"e")}${m.p.map(([lo,la,t],j)=>`<circle cx="${X0(lo)}" cy="${Y0(la)}" r="${5*u}" stroke-width="${2*u}"/><text x="${X0(lo)}" y="${Y0(la)+(j?-12:20)*u}" font-size="${17*u}" stroke-width="${4*u}" text-anchor="middle">${esc(t)}</text>`).join("")}</svg>`}function muhaqqiq(){const Q=d.cases[Math.floor(Math.random()*d.cases.length)],S=shuffle(Q.s.map((s,j)=>({s,j}))),ue=en||Q.en,U=(a,b)=>ue?b:a
+max=4+Q.a.length+2
+let seen=0,G=null
+shell(T("ملف المحقّق","The investigator"),"","sx-case")
+box.innerHTML=`<p class="arc-sub">${T("نفتح الملفّ…","Opening the file…")}</p>`
+const body=s=>s[0]==="x"?`<p dir="auto">${esc(s[2])}</p>`:s[0]==="q"?`<p class="sx-q" dir="rtl" lang="ar">﴿${esc(mu(s[2][0]))}﴾</p><em>${esc(s[2][1])}</em>`:s[0]==="m"?mapSvg(G,s[2]):s[0]==="b"?`<table dir="${ue?"ltr":"rtl"}"><thead><tr>${s[2][0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s[2].slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:`<ol class="sx-time">${s[2].map(([a,b])=>`<li><b dir="auto">${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>`
+const NM={x:U("نصّ","Text"),b:U("جدول","Table"),t:U("خطّ زمنيّ","Timeline"),m:U("خريطة","Map"),q:U("آية","Verse")};(Q.s.some(s=>s[0]==="m")?fetch("art/mapj/geo.json?v=1").then(r=>r.json()):Promise.resolve(null)).then(g=>{G=g
+if(root.contains(box))start()}).catch(()=>{if(root.contains(box))box.innerHTML=`<p class="arc-sub">${T("تعذّر فتح الملفّ. تحقّق من الاتصال، ثمّ حاول مرّة أخرى.","The file could not open. Check your connection and try again.")}</p>`})
+const start=()=>{box.innerHTML=`<header class="sx-brief">${pose("salem","point")}<div><small class="sx-pill">${U("قضية","Case")}</small><h3 dir="auto">${esc(Q.t)}</h3><p dir="auto">${esc(Q.i)}</p><p class="sx-mainq" dir="auto">${esc(Q.q)}</p></div></header>\n          <p class="sx-do" data-do>${U("افتح كلّ مصدر واقرأه، ثمّ احكم: هل ينفع في حلّ القضية؟","Open each source, read it, then decide: does it help solve the case?")}</p>\n          <div class="sx-desk">${[0,1].map(col=>`<div>${S.map(({s},k)=>k%2!==col?"":`<article class="sx-src" data-s="${k}"><button type="button" class="sx-open">${icon(s[0])}<span><small>${NM[s[0]]}</small><b dir="auto">${esc(s[1])}</b></span></button><div class="sx-body" hidden>${body(s)}<div class="sx-judge"><button type="button" class="gg-ghost" data-v="1">${U("ينفعنا","It helps")}</button><button type="button" class="gg-ghost" data-v="0">${U("لا ينفعنا","It does not help")}</button></div><p class="sx-note" aria-live="polite" hidden></p></div></article>`).join("")}</div>`).join("")}</div><div class="gg-why" hidden></div>`
+box.querySelectorAll(".sx-src").forEach(a=>{const{s}=S[+a.dataset.s],o=a.querySelector(".sx-open"),bd=a.querySelector(".sx-body"),note=a.querySelector(".sx-note")
+o.onclick=()=>{bd.hidden=false
+a.classList.add("open")
+SND.p("flip")
+o.setAttribute("aria-expanded","true")}
+a.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const ok=+b.dataset.v===s[3]
+pts+=ok?1:0
+seen++
+SND.p(ok?"ok":"no")
+a.classList.add(s[3]?"sx-yes":"sx-no")
+a.querySelector(".sx-judge").remove()
+note.hidden=false
+note.className="sx-note "+(ok?"ok":"no")
+note.innerHTML=`<b>${ok?U("حكم صحيح.","Good judgement."):s[3]?U("بل ينفعنا.","It does help."):U("بل لا ينفعنا هنا.","It does not help here.")}</b> <span dir="auto">${esc(s[4])}</span>`
+if(!ok)missed.push({prompt:`${Q.q} — ${s[1]}`,solution:s[4]})
+if(seen===S.length){box.querySelector("[data-do]").hidden=true
+steps(0)}})})}
+const steps=n=>{const w=box.querySelector(".gg-why")
+w.hidden=false
+w.innerHTML=`<h4 dir="auto"></h4><div></div><div class="gg-fb" aria-live="polite"></div>`
+const h=w.querySelector("h4"),o=w.querySelector("div"),f=w.querySelector(".gg-fb")
+const hot=ix=>box.querySelectorAll(".sx-src").forEach(a=>a.classList.toggle("hot",ix.includes(S[+a.dataset.s].j)))
+if(n<Q.a.length){const a=Q.a[n]
+h.textContent=a[0]
+choose(o,a[1].map((t,k)=>[esc(t),k===0]),1,f,(_,ok)=>{pts+=ok?1:0
+hot(a[2])
+if(!ok)missed.push({prompt:a[0],solution:a[1][0]})
+say(f,ok,`<b>${ok?U("استنتاج دقيق.","Careful thinking."):U("عُد إلى المصدر المظلّل.","Look at the highlighted source.")}</b> <span dir="auto">${esc(a[3])}</span>`)
+btn(f,n===Q.a.length-1?U("إلى الاستنتاج","To the conclusion"):U("السؤال التالي","Next question"),()=>{hot([])
+steps(n+1)})})}else if(n===Q.a.length){h.textContent=U("اجمع أدلّتك: ما أقوى استنتاج يجيب عن سؤال القضية؟","Join your evidence: which conclusion best answers the case question?")
+choose(o,Q.e.map(e=>[esc(e[0]),e[1],e[2]]),2,f,(first,ok,v)=>{pts+=first?2:ok?1:0
+const r=Q.e.find(e=>e[1])
+if(!ok)missed.push({prompt:Q.q,solution:r[0]})
+say(f,ok,`<b>${ok?U("أُغلقت القضية بدليل.","Case closed, with evidence."):U("الاستنتاج الأقوى ملوّن بالأخضر.","The strongest conclusion is marked in green.")}</b> <span dir="auto">${esc(r[2])}</span>`)
+btn(f,U("السؤال المفتوح","The open question"),()=>steps(n+1))})}else{h.textContent=Q.o
+o.innerHTML=`<label class="sx-write"><span>${U("المحقّق الجيّد يعرف ما ينقصه. اكتب سؤالك، ثمّ ابحث عن جوابه في كتاب أو موقع موثوق.","A good investigator knows what is missing. Write your question, then look for the answer in a trusted book or site.")}</span><textarea rows="2" maxlength="300" dir="auto"></textarea></label>`
+btn(f,T("النتيجة","Result"),()=>finish("muhaqqiq",pts,max,{title:T("ملف المحقّق","The investigator"),sub:T("نقطة لكلّ مصدر تحكم عليه ولكلّ سؤال، ونقطتان للاستنتاج.","One point for each source and question, two for the conclusion."),missed}))
+f.className="gg-fb"}w.scrollIntoView({block:"nearest",behavior:calm?"auto":"smooth"})}}function mudhee(){const M=d.mic,SEC=40,ue=en,words=M.W
+let pick=[],who="salem",stream=null,rec=null,ctx=null,url=null,blob=null,secs=0,heard=false,tm=0,take=0,sent=false
+max=5
+shell(T("المذيع","The presenter"),"","sx-mic")
+box.innerHTML=`<div class="sx-studio"><div class="sx-screen"><small class="sx-air">${T("خارج الهواء","Off air")}</small><p dir="auto">${esc(M.q)}</p><div class="sx-wds" dir="auto"></div></div><div class="sx-host">${pose(who,"welcome")}</div><div class="sx-tablet" aria-hidden="true"><i class="sx-micr"><svg viewBox="0 0 40 80"><rect x="11" y="3" width="18" height="34" rx="9"/><path d="M5 26v5a15 15 0 0 0 30 0v-5M20 46v22M9 70h22"/></svg></i><div class="sx-vu">${"<i></i>".repeat(15)}</div></div></div><div class="sx-panel"></div>`
+const pan=box.querySelector(".sx-panel"),air=box.querySelector(".sx-air"),st=box.querySelector(".sx-studio"),vu=[...box.querySelectorAll(".sx-vu i")]
+const free=()=>{clearInterval(tm)
+if(stream)stream.getTracks().forEach(t=>t.stop())
+stream=null
+if(ctx)ctx.close().catch(()=>{})
+ctx=null
+vu.forEach(v=>{v.style.transform=""})}
+const gone=new MutationObserver(()=>{if(!root.contains(box)){gone.disconnect()
+if(rec&&rec.state!=="inactive"){rec.onstop=null
+rec.stop()}free()
+if(url)URL.revokeObjectURL(url)}})
+gone.observe(root,{childList:true})
+const wds=()=>{box.querySelector(".sx-wds").innerHTML=pick.map(i=>`<b>${esc(words[i][0])}</b>`).join("")}
+const can=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)
+const prep=()=>{air.textContent=T("خارج الهواء","Off air")
+st.classList.remove("live")
+st.querySelector(".sx-host").innerHTML=pose(who,"welcome")
+pan.innerHTML=`<p class="sx-do">${T("اختر المذيع، ثمّ ثلاث كلمات ستستعملها في جوابك.","Choose the presenter, then three words you will use in your answer.")}</p><div class="sx-who" role="group" aria-label="${T("المذيع","Presenter")}"><button type="button" class="gg-ghost" data-w="salem" aria-pressed="${who==="salem"}">${T("سالم","Salem")}</button><button type="button" class="gg-ghost" data-w="salama" aria-pressed="${who==="salama"}">${T("سلامة","Salama")}</button></div>\n          <div class="gg-tray">${words.map((w,i)=>`<button type="button" class="gg-chip" data-i="${i}" aria-pressed="false"><b dir="auto">${esc(w[0])}</b>${w[1]?`<small dir="auto">${esc(w[1])}</small>`:""}</button>`).join("")}</div>\n          <ol class="sx-plan"><li>${T("أحيّي المشاهدين وأذكر الموضوع.","Greet the viewers and say the topic.")}</li><li>${T("أجيب عن السؤال بجمل كاملة، وأذكر سببًا أو مثالًا.","Answer in full sentences with a reason or an example.")}</li><li>${T("أختم بجملة تلخّص رأيي.","End with one sentence that sums up.")}</li></ol><div class="gg-fb" aria-live="polite"></div>`
+pan.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w
+pan.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x===b))
+st.querySelector(".sx-host").innerHTML=pose(who,"welcome")
+SND.p("tick")})
+const f=pan.querySelector(".gg-fb")
+if(!can)return say(f,false,`<b>${T("جهازك لا يتيح التسجيل من المتصفّح.","This device cannot record in the browser.")}</b> ${T("أجب بصوتك أمام زميلك أو أسرتك، والكلمات أمامك على الشاشة.","Answer aloud to a classmate or your family; the words stay on the screen.")}`)
+const b=btn(f,T("إلى الهواء","Go on air"),()=>mic(b,f))
+b.disabled=pick.length<3
+const sync=()=>{pan.querySelectorAll("[data-i]").forEach(c=>c.setAttribute("aria-pressed",pick.includes(+c.dataset.i)))
+wds()
+b.disabled=pick.length<3}
+sync()
+pan.querySelectorAll("[data-i]").forEach(c=>c.onclick=()=>{const i=+c.dataset.i
+if(pick.includes(i))pick=pick.filter(x=>x!==i)
+else{if(pick.length===3)pick.shift()
+pick.push(i)}SND.p("tick")
+sync()})}
+const mic=async(b,f)=>{b.disabled=true
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){b.disabled=false
+const p=document.createElement("p")
+p.className="sx-err"
+p.setAttribute("role","alert")
+p.textContent=T("لم نصل إلى الميكروفون. اسمح به من إعدادات المتصفّح، ثمّ اضغط الزرّ مرّة أخرى.","We could not reach the microphone. Allow it in the browser settings, then press the button again.")
+f.querySelectorAll(".sx-err").forEach(x=>x.remove())
+f.append(p)
+return}if(!root.contains(box))return free()
+let c=3
+pan.innerHTML=`<div class="sx-count" aria-live="assertive">${c}</div>`
+SND.p("tick")
+st.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})
+tm=setInterval(()=>{c--
+if(c>0){pan.querySelector(".sx-count").textContent=c
+SND.p("tick")}else{clearInterval(tm)
+onair()}},900)}
+const onair=()=>{const ch=[],type=["audio/webm;codecs=opus","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))
+rec=new MediaRecorder(stream,type?{mimeType:type}:undefined)
+rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)}
+rec.onstop=()=>{blob=new Blob(ch,{type:rec.mimeType||"audio/webm"})
+if(url)URL.revokeObjectURL(url)
+url=URL.createObjectURL(blob)
+free()
+take++
+heard=false
+sent=false
+if(root.contains(box))after()}
+st.classList.add("live")
+air.textContent=T("على الهواء","On air")
+st.querySelector(".sx-host").innerHTML=pose(who,"point")
+pan.innerHTML=`<div class="sx-rec"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52" pathLength="100"/></svg><b role="timer">${SEC}</b></div><div class="gg-fb"></div>`
+const t0=performance.now(),p=pan.querySelector(".p"),n=pan.querySelector(".sx-rec b")
+const stop=()=>{if(rec&&rec.state!=="inactive"){secs=Math.min(SEC,Math.round((performance.now()-t0)/1e3))
+clearInterval(tm)
+rec.stop()}}
+const b=btn(pan.querySelector(".gg-fb"),T("أنهيت كلامي","I have finished"),stop)
+b.disabled=true
+let an=null,buf
+try{ctx=new(window.AudioContext||window.webkitAudioContext)
+an=ctx.createAnalyser()
+an.fftSize=64
+ctx.createMediaStreamSource(stream).connect(an)
+buf=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}rec.start()
+tm=setInterval(()=>{if(!root.contains(box))return
+const s=(performance.now()-t0)/1e3
+p.style.strokeDashoffset=100*Math.min(1,s/SEC)
+n.textContent=Math.max(0,Math.ceil(SEC-s))
+if(s>5)b.disabled=false
+if(an){an.getByteFrequencyData(buf)
+vu.forEach((v,i)=>{v.style.transform=`scaleY(${.12+buf[1+i]/290})`})}if(s>=SEC)stop()},100)}
+const RUB=[[T("صوتي واضح ومسموع","My voice is clear"),0],[M.ar?T("تحدّثت بجمل كاملة بالفصحى","I used full Standard Arabic sentences"):T("","I used full sentences"),0],[T("ذكرت سببًا أو مثالًا","I gave a reason or an example"),0]]
+const after=()=>{st.classList.remove("live")
+air.textContent=T("انتهى البثّ","Recorded")
+st.querySelector(".sx-host").innerHTML=pose(who,"thumb")
+RUB.forEach(r=>{r[1]=0})
+const used=new Set
+pan.innerHTML=`<p class="sx-do">${T("استمع إلى نفسك كأنّك مشاهد، ثمّ قيّم بصدق.","Listen as if you were a viewer, then rate honestly.")}</p><audio controls src="${url}"></audio><div class="sx-rate">${RUB.map((r,i)=>`<div role="group" aria-label="${r[0]}"><span>${r[0]}</span><div>${[1,2,3].map(v=>`<button type="button" data-r="${i}" data-v="${v}" aria-label="${v} ${T("من","of")} 3">${LAMP()}</button>`).join("")}</div></div>`).join("")}</div><p class="sx-usedq">${T("المس كلّ كلمة سمعتها في تسجيلك:","Tap each word you hear in your recording:")}</p><div class="gg-tray">${pick.map(i=>`<button type="button" class="gg-chip" data-u="${i}" aria-pressed="false"><b dir="auto">${esc(words[i][0])}</b></button>`).join("")}</div><div class="gg-fb" aria-live="polite"></div>`
+const f=pan.querySelector(".gg-fb"),au=pan.querySelector("audio")
+f.innerHTML=`<p class="sx-tip"></p><div class="sx-acts"></div>`
+const tip=f.querySelector(".sx-tip"),act=f.querySelector(".sx-acts")
+const again=document.createElement("button")
+again.type="button"
+again.className="gg-ghost"
+again.textContent=T("أسجّل مرّة أخرى","Record again")
+again.onclick=()=>{au.pause()
+prep()}
+act.append(again)
+if(X.send){const s=document.createElement("button")
+s.type="button"
+s.className="gg-ghost"
+s.textContent=T("أرسل إلى معلّمي","Send to my teacher")
+s.onclick=async()=>{if(sent)return
+if(secs<10){tip.textContent=T("التسجيل قصير. تحدّث عشر ثوانٍ على الأقلّ لترسله.","The recording is short. Speak for at least ten seconds to send it.")
+return}s.disabled=true
+s.textContent=T("جارٍ الإرسال…","Sending…")
+const ok=await X.send(blob,secs,[...used].map(i=>words[i][0])).catch(()=>false)
+if(!root.contains(s))return
+sent=ok
+s.textContent=ok?T("وصل إلى معلّمك","Sent to your teacher"):T("تعذّر الإرسال، حاول مرّة أخرى","Could not send, try again")
+s.disabled=ok}
+act.append(s)}const done=btn(act,T("النتيجة","Result"),()=>{au.pause()
+pts=(secs>=20?2:secs>=10?1:0)+(heard?1:0)+1+(used.size===3?1:0)
+finish("mudhee",pts,max,{title:T("المذيع","The presenter"),sub:T("نقطتان للتحدّث 20 ثانية أو أكثر، ونقطة لكلّ من: الاستماع، والتقييم، واستعمال الكلمات الثلاث.","Two points for speaking 20 seconds or more, and one each for listening back, rating yourself and using the three words."),missed:[]})})
+done.disabled=true
+au.onended=()=>{heard=true}
+au.ontimeupdate=()=>{if(au.currentTime>=Math.min(secs,12))heard=true}
+const upd=()=>{const all=RUB.every(r=>r[1])
+done.disabled=!all
+if(all){const low=RUB.slice().sort((a,b)=>a[1]-b[1])[0]
+tip.textContent=used.size<3?T("خطوتك التالية: استعمل الكلمات الثلاث كلّها في جوابك.","Next step: use all three words in your answer."):low[1]<3?T("خطوتك التالية: «","Next step: “")+low[0]+T("»، ثمّ سجّل مرّة أخرى إن أردت.","”. Record again if you like."):T("أداء تفخر به. جرّب سؤالًا آخر في درس آخر.","A performance to be proud of. Try another lesson next.")}}
+pan.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const i=+b.dataset.r,v=+b.dataset.v
+RUB[i][1]=v
+pan.querySelectorAll(`[data-r="${i}"]`).forEach(x=>{x.querySelector(".sx-lamp").classList.toggle("on",+x.dataset.v<=v)
+x.setAttribute("aria-pressed",+x.dataset.v===v)})
+SND.p("coin")
+upd()})
+pan.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u
+used.has(i)?used.delete(i):used.add(i)
+b.setAttribute("aria-pressed",used.has(i))
+SND.p("tick")
+upd()})}
+prep()}({hujja,ayamq,bunna,muhaqqiq,mudhee})[k]()}return{load,cards,play,spoken}}()
 window.HiraMapJ=function(){"use strict"
 const V="1",C={}
 const get=n=>C[n]=C[n]||fetch(`art/mapj/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
@@ -15885,7 +16408,9 @@ const raceOk=P=>focus.id!=null&&(cfg.focusId==null||cfg.focusId===focus.id)&&P.t
 const gap=window.HiraGap&&!cfg.review&&!cfg.worldsOnly&&cfg.gap||null
 const gapPlay=k=>()=>window.HiraGap.play(k,gap,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,menu})
 const mapj=window.HiraMapJ&&!cfg.review&&!cfg.worldsOnly&&cfg.mapj||null
-const GAMES=()=>({...mapj?{mapj:()=>window.HiraMapJ.play(mapj,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool:poolL,pairQ,tfQ,mcqQ})}:{},...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
+const six=window.HiraSix&&!cfg.review&&!cfg.worldsOnly&&cfg.six||null
+const sixPlay=Object.fromEntries(["hujja","ayamq","muhaqqiq","bunna","mudhee"].map(k=>[k,()=>window.HiraSix.play(k,six,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,send:cfg.sixSend})]))
+const GAMES=()=>({...six?sixPlay:{},...mapj?{mapj:()=>window.HiraMapJ.play(mapj,{root,T,en,hud,bindHud,finish,SND,esc,shuffle,pool:poolL,pairQ,tfQ,mcqQ})}:{},...gap?{tajweed:gapPlay("tajweed"),infer:gapPlay("infer"),chain:gapPlay("chain")}:{},memory,tower,ladder,blitz,sentence,sorter,seq,spot,irab,wazn,timeline,scenario,links})
 const worlds={sort:[T("سوق التراث","Heritage Souk"),T("صنّف البضائع","Sort the goods"),"#1C6EC0",T("سلّة","Baskets")],seq:[T("رحلة إلى الفضاء","Space Mission"),T("رتّب الخطوات","Sequence the steps"),"#0F559B",T("إطلاق ناجح","Launches")],spot:[T("المحقّق الصغير","Junior Detective"),T("اكتشف الدخيل","Find the intruder"),"#1161B3",T("دليل","Clues")],irab:[T("مختبر العلماء","Science Lab"),T("أعرب الكلمات","Analyse each word"),"#105BA8",T("تجربة","Experiments")],wazn:[T("ميزان الكلمات","Word Balance"),T("زِن الكلمات","Find the word pattern"),"#0F58A1",T("كفّة","Balances")],timeline:[T("آلة الزمن","Time Machine"),T("رتّب الأحداث","Place historical events"),"#285596",T("بوابة","Portals")],scenario:[T("بطل المواقف","Everyday Hero"),T("اختر تصرّفك","Decide what to do"),"#1467BC",T("وسام","Medals")]}
 let concepts=[],recallReady=false,claims=[],caseFallback=false
 function seniorData(P){if(!senior)return
@@ -16355,12 +16880,12 @@ const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
 const card=(k,title,desc,tag,ok,n)=>`<button class="arc-card arc-c-${k}" type="button" data-g="${k}" ${ok?"":"disabled"}>\n          ${worlds[k]?`<span class="arc-art">${cover(k)}</span>`:`<span class="arc-art arc-photo"><img src="/art/games/${k}.webp" alt="" width="960" height="480" loading="lazy" decoding="async"></span>`}<span class="arc-ct"><b>${worlds[k]?worlds[k][0]:title}</b><span>${desc}</span><em>${ok?tag:T("لا تكفي مادّة هذا الدرس لهذه اللعبة","Not enough material in this lesson")}</em></span>${ok&&n?`<i class="arc-n">${n}</i>`:""}</button>`
-root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${mapj&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraMapJ.card(mapj,T)):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
+root.innerHTML=`<div class="arc-menu">\n        <div class="arc-head"><div><h2>${T("ساحة الألعاب","Game arena")}</h2><p>${T("اختر لعبتك. كلّ إجابة صحيحة ترفع رصيدك، والجولة الكاملة تضاعف الفرحة.","Pick a game. Every right answer adds to your points.")}</p></div>\n          ${unitExtra?`<div class="arc-scope" role="group" aria-label="${T("مصدر الأسئلة","Question source")}"><button type="button" data-s="lesson" aria-pressed="${scope==="lesson"}">${T("هذا الدرس","This lesson")}</button><button type="button" data-s="unit" aria-pressed="${scope==="unit"}">${T("الوحدة كلّها","Whole unit")}</button></div>`:""}</div>\n        ${unitExtra&&scope==="lesson"&&sizeOf(poolL)<8?`<p class="arc-sub">${T("الألعاب هنا من هذا الدرس فقط. لألعاب إضافية، اختر الوحدة كلّها.","These games use only this lesson. Choose the whole unit for more games.")}</p>`:""}\n        <div class="arc-grid">\n          ${gap&&scope==="lesson"?window.HiraGap.cards(gap,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${mapj&&scope==="lesson"?(([k,t,d,g,c])=>card(k,t,d,g,true,c))(window.HiraMapJ.card(mapj,T)):""}\n          ${six&&scope==="lesson"?window.HiraSix.cards(six,T).map(([k,t,d,g,c])=>card(k,t,d,g,true,c)).join(""):""}\n          ${card("memory",T("كنوز تراثية","Heritage Treasures"),T("اقلب بطاقتين، وطابق الكلمة بمعناها بأقلّ عدد من المحاولات.","Flip two cards and match each word with its meaning."),T("المفردات · كلّ الأعمار","Vocabulary · all ages"),senior?recallReady:pn>=3,Math.min(6,pn)?`${Math.min(6,pn)} ${T("أزواج","pairs")}`:"")}\n          ${card("tower",T("برج المعرفة","Knowledge tower"),T("كلّ إجابة صحيحة تبني طابقًا في الحصن، وثلاث متتالية تضاعف قناديلك. هل تكمل البرج ويرتفع العلم؟","Each right answer builds a floor of the fort; three in a row doubles your stars. Can you finish the tower and raise the flag?"),T("الاسترجاع · كلّ الأعمار","Recall · all ages"),qn>=4,`${Math.min(10,qn)} ${T("أسئلة","questions")}`)}\n          ${card("ladder",T("قمّة المعرفة","Knowledge Summit"),T("اصعد جبال الحجر محطة بعد محطة، والأسئلة تزداد صعوبة، ومعك ثلاث وسائل مساعدة. هل تبلغ القمّة؟","Climb the Hajar Mountains stop by stop as the questions get harder, with three lifelines. Can you reach the summit?"),T("التحدّي · الصفّ الثالث فما فوق","Challenge · Grade 3+"),qn>=5,`${Math.min(10,qn)} ${T("محطات","stops")}`)}\n          ${card("blitz",T("سباق الهجن","Camel Race"),T("عبارات سريعة: صح أم خطأ؟ كلّ صواب نقطة، وكلّ خطأ يُنقص نقطة. حطّم رقمك.","Quick statements: true or false? Each right answer +1, each wrong −1. Beat your record."),scope==="unit"?T("الوحدة كلّها · كلّ الأعمار","Whole unit · all ages"):T("هذا الدرس فقط · كلّ الأعمار","This lesson only · all ages"),raceOk(P),best("blitz")?`${T("رقمك","Best")} ${best("blitz")}`:"")}\n          ${card("sentence",T("قطار المعرفة","Knowledge Express"),T("كلمات مبعثرة من الدرس، أعدها إلى مكانها لتكوّن جملة صحيحة.","Scrambled words from the lesson: put them back in order."),T("الفهم والتراكيب · كلّ الأعمار","Meaning and structure · all ages"),P.sents.length>=2,`${Math.min(5,P.sents.length)} ${T("جمل","sentences")}`)}\n          ${P.irabs.length?card("irab",T("مختبر الإعراب","Grammar lab"),T("جمل من الدرس: حدّد موقع كلّ كلمة ملوّنة في الجملة، وعلامة إعرابها.","Sentences from the lesson: name the role of each highlighted word."),T("النحو · العربية","Grammar · Arabic")+(P.irabs.some(x=>x.draft)?T(" · مسودّة للمراجعة"," · draft"):""),P.irabs.length>=1,P.irabs.length?`${P.irabs.length} ${T("جمل","sentences")}`:""):""}\n          ${P.wazns.length?card("wazn",T("ميزان الكلمة","Word scale"),T("زِنِ الكلمة على «فَعَلَ»، أو صُغْ من الفعل ما يطلبه الدرس، أو اعرف نوع المشتقّ.","Find the pattern of a word, or derive the form the lesson asks for."),T("الصرف · العربية","Morphology · Arabic"),P.wazns.length>=3,P.wazns.length?`${Math.min(8,P.wazns.length)} ${T("أسئلة","questions")}`:""):""}\n          ${P.tls.length?card("timeline",T("الخطّ الزمني","Timeline"),T("ضع كلّ حدث في مكانه على خطّ الزمن، قبل ما سبقه أو بعده، ثم يظهر تاريخه.","Place each event in its spot on the timeline, then see its date."),T("التاريخ والتسلسل","History · sequence"),tlCal(P).length>=3,tlCal(P).length>=3?`${Math.min(7,tlCal(P).length)} ${T("أحداث","events")}`:""):""}\n          ${P.scns.length?card("scenario",T("ماذا تفعل؟","What would you do?"),T("مواقف من الحياة، ولكلّ موقف ثلاثة تصرّفات. اختر الأحسن، ثم اقرأ ما يقوله الدرس.","Real-life situations with three choices. Pick the best, then see what the lesson says."),T("القيم والسلوك","Values · behaviour"),P.scns.length>=2,P.scns.length>=2?`${Math.min(5,P.scns.length)} ${T("مواقف","situations")}`:""):""}\n          ${(()=>{const sb=spotBank(P).length
 return card("spot",T("اكتشف الخطأ","Spot the mistake"),T("كلمة دخيلة في عبارة، أو بطاقة في غير سلّتها، أو خطوتان في غير مكانهما. اكتشف الخطأ وصحّحه.","A wrong word, a card in the wrong basket, or two steps out of place. Find the mistake and fix it."),T("الفهم الدقيق · الصفّ الثاني فما فوق","Close reading · Grade 2+"),caseFallback||sb>=3,sb>=3?`${Math.min(5,sb)} ${T("عبارات","statements")}`:"")})()}\n          ${card("sort",T("السلال","Baskets"),T("ضع كلّ بطاقة في سلّتها الصحيحة، واكتشف ما يجمع بينها.","Drop each card into the right basket."),T("التصنيف والتمييز","Classifying"),P.sorts.length>=1,P.sorts.length?`${P.sorts.reduce((n,s)=>n+s.cats.reduce((m,c)=>m+c.items.length,0),0)} ${T("بطاقة","cards")}`:"")}\n          ${card("seq",T("رتّب الخطوات","Order the steps"),T("خطوات أو أحداث مبعثرة، رتّبها من الأوّل إلى الأخير.","Scrambled steps or events: put them in order."),T("التسلسل والبناء","Sequencing"),P.seqs.length>=1,P.seqs.length?`${P.seqs.length} ${T("سلسلة","sets")}`:"")}\n          ${senior&&linksReady(P)?card("links",linksTitle,T("أربع مجموعات خفيّة.","Four hidden groups."),T("التصنيف والاستنتاج","Reasoning"),linksReady(P)):""}\n          ${cfg.classic?card("classic",T("الجولة الكلاسيكية","Classic round"),T("صح أو خطأ، واختر، وصِل، ورتّب الآية أو الحديث أو الجملة.","True/false, choose, match and order."),T("لعبة الدرس الأصلية","The original lesson game"),true,""):""}\n        </div></div>`
 if(senior)seniorMenu()
 worldMenu()
 {const g=root.querySelector(".arc-grid")
-if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
+if(g)g.prepend(...g.querySelectorAll('[data-g="tajweed"],[data-g="infer"],[data-g="chain"],[data-g="mapj"],[data-g="hujja"],[data-g="ayamq"],[data-g="muhaqqiq"],[data-g="bunna"],[data-g="mudhee"]'))}if(kgO.kg&&/^(AR-|SS-)?KG[12]-/.test(focus.code||""))kgGames()
 if(/^(SN-Y[12]-T2-L0[235]|SS-Y2-T3-L1[0-2]|AR-Y1-NN?-T\d-L\d+|Y[12]-NN?-T\d-L\d+)$/.test(focus.code||""))guestGame()
 root.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s
 SND.p("tick")
@@ -17687,9 +18212,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=fca7e026f567";
+    var s=document.createElement("script");s.src="app-more.js?v=b600c3adf019";
     s.onload=function(){
-      if(window.__moreBuild==="fca7e026f567")return ok();
+      if(window.__moreBuild==="b600c3adf019")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21677,7 +22202,8 @@ const MR_MAPS={"y3-relief":{t:"تَضاريسُ دَوْلَةِ الإِمار�
 const MRQ=(q,a,c)=>({q,a,c:c||0})
 const MAPRD={"SS-Y3-T2-L05":{m:"y3-relief",tap:["title","key","compass","scale"],q:[MRQ("ما عُنْوانُ هٰذِهِ الخَريطَةِ؟",["تَضاريسُ دَوْلَةِ الإِماراتِ العَرَبِيَّةِ المُتَّحِدَةِ","مُدُنُ دَوْلَةِ الإِماراتِ العَرَبِيَّةِ المُتَّحِدَةِ","دُوَلُ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ شَرْقَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["سَلْطَنَةُ عُمانَ","المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","قَطَرُ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","سَلْطَنَةُ عُمانَ","قَطَرُ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ شَمالَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["الخَليجُ العَرَبِيُّ","البَحْرُ الأَحْمَرُ","المُحيطُ الهِنْدِيُّ"])]},"SS-Y3-T2-L06":{m:"y3-cities",tap:["title","key","compass"],q:[MRQ("في أَيِّ جِهَةٍ مِنْ دَوْلَةِ الإِماراتِ تَقَعُ مُدُنُ الفُجَيْرَةِ وَخورْفَكّانَ وَكَلْباءَ؟",["الشَّرْقُ","الغَرْبُ","الجَنوبُ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، أَيُّ مَدينَةٍ رَمْزُها رَمْزُ العاصِمَةِ؟",["أَبوظَبْيُ","العَيْنُ","دُبَيُّ"]),MRQ("عَلامَ يَدُلُّ الخَطُّ الأَحْمَرُ في مِفْتاحِ الخَريطَةِ؟",["الحُدودِ السِّياسِيَّةِ","الطُّرُقِ","الأَوْدِيَةِ"]),MRQ("أَيُّ دَوْلَةٍ تَظْهَرُ غَرْبَ دَوْلَةِ الإِماراتِ عَلى هٰذِهِ الخَريطَةِ؟",["قَطَرُ","سَلْطَنَةُ عُمانَ","الهِنْدُ"])]},"SS-Y3-T2-L07":{m:"y3-relief",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الصَّحْراءُ عَلى خَريطَةِ بِلادي؟",["الأَصْفَرِ","البُنِّيِّ","الأَزْرَقِ"]),MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الخَليجُ العَرَبِيُّ عَلى الخَريطَةِ؟",["الأَزْرَقِ","الأَصْفَرِ","البُنِّيِّ"])]},"SS-Y3-T2-L08":{m:"y3-relief",tap:["key","compass"],q:[MRQ("ماذا يَعْني اللَّوْنُ البُنِّيُّ عَلى خَريطَةِ دَوْلَةِ الإِماراتِ؟",["الجِبالَ","الصَّحْراءَ","البَحْرَ"]),MRQ("في أَيِّ جِهَةٍ مِنَ الدَّوْلَةِ يَتَرَكَّزُ اللَّوْنُ البُنِّيُّ عَلى الخَريطَةِ؟",["الشَّرْقِ","الغَرْبِ","الشَّمالِ"]),MRQ("أَيُّ مَدينَةٍ تَظْهَرُ قُرْبَ الجِبالِ عَلى الخَريطَةِ؟",["الفُجَيْرَةُ","أَبوظَبْيُ","الرُّوَيْسُ"])]},"SS-Y3-T2-L09":{m:"y3-relief",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ السُّهولُ السّاحِلِيَّةُ عَلى الخَريطَةِ؟",["الأَخْضَرِ","البُنِّيِّ","الأَصْفَرِ"]),MRQ("عَلى أَيِّ مُسَطَّحٍ مائِيٍّ يُطِلُّ السَّهْلُ السّاحِلِيُّ الغَرْبِيُّ؟",["الخَليجِ العَرَبِيِّ","البَحْرِ الأَحْمَرِ","المُحيطِ الأَطْلَسِيِّ"])]},"SS-Y6-T1-L07":{m:"y6-political",tap:["title","key","compass","scale"],q:[MRQ("ما الَّذي يُحيطُ بِالخَريطَةِ مِنَ الخارِجِ وَتَنْتَهي عِنْدَهُ تَفاصيلُها؟",["إِطارُ الخَريطَةِ","مِفْتاحُ الخَريطَةِ","مِقْياسُ الرَّسْمِ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، أَيُّ مَدينَةٍ هِيَ العاصِمَةُ؟",["أَبوظَبْيُ","العَيْنُ","دُبَيُّ"]),MRQ("كَمْ كيلومِتْرًا يُمَثِّلُ مِقْياسُ الرَّسْمِ كامِلًا عَلى هٰذِهِ الخَريطَةِ؟",["80 كم","40 كم","100 كم"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ شَرْقَ دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["بَحْرُ عُمانَ","البَحْرُ الأَحْمَرُ","البَحْرُ المُتَوَسِّطُ"])]},"SS-Y4-T2-L02":{m:"y4-density",tap:["title","key","compass","scale"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ مَناطِقُ الكَثافَةِ السُّكّانِيَّةِ العالِيَةِ في المِفْتاحِ؟",["الأُرْجُوانِيِّ الدّاكِنِ","الوَرْدِيِّ الفاتِحِ","الرَّمادِيِّ المُزْرَقِّ"]),MRQ("ما الكَثافَةُ السُّكّانِيَّةُ في واحَةِ ليوا عَلى الخَريطَةِ؟",["مُتَوَسِّطَةٌ","عالِيَةٌ","مُنْخَفِضَةٌ"]),MRQ("أَيُّ مَدينَةٍ تَقَعُ في مِنْطَقَةِ كَثافَةٍ عالِيَةٍ عَلى الخَريطَةِ؟",["دُبَيُّ","مَدينَةُ زايِدٍ","ليوا"]),MRQ("أَيْنَ يَتَرَكَّزُ أَكْثَرُ مِنْ (70 %) مِنْ سُكّانِ الدَّوْلَةِ؟",["السَّهْلِ السّاحِلِيِّ الغَرْبِيِّ","المَناطِقِ الصَّحْراوِيَّةِ","السَّهْلِ الحَصَوِيِّ"])]},"SS-Y5-T2-L01":{m:"y5-gcc",tap:["title"],q:[MRQ("بِأَيِّ لَوْنٍ ظَهَرَتْ دُوَلُ مَجْلِسِ التَّعاوُنِ عَلى هٰذِهِ الخَريطَةِ؟",["الوَرْدِيِّ","الأَصْفَرِ","الأَزْرَقِ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَفْصِلُ دُوَلَ المَجْلِسِ عَنْ إيرانَ؟",["الخَليجُ العَرَبِيُّ","البَحْرُ الأَحْمَرُ","بَحْرُ العَرَبِ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ المَمْلَكَةِ العَرَبِيَّةِ السُّعودِيَّةِ وَلَيْسَتْ مِنْ دُوَلِ المَجْلِسِ؟",["الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ قَطَرَ"]),MRQ("بَيْنَ أَيِّ دائِرَتَيْ عَرْضٍ تَمْتَدُّ دُوَلُ مَجْلِسِ التَّعاوُنِ؟",["16° و32° شَمالًا","35° و60° شَمالًا","0° و16° جَنوبًا"])]},"SS-Y5-T2-L03":{m:"y5-density",tap:["key"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ عَلى الخَريطَةِ؟",["الأَحْمَرِ الدّاكِنِ","البُرْتُقالِيِّ","الأَصْفَرِ"]),MRQ("ما الكَثافَةُ السُّكّانِيَّةُ في صَحْراءِ الرُّبْعِ الخالي عَلى الخَريطَةِ؟",["مُنْخَفِضَةٌ","مُرْتَفِعَةٌ","مُتَوَسِّطَةٌ"]),MRQ("أَيْنَ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ في دَوْلَةِ الإِماراتِ عَلى الخَريطَةِ؟",["قُرْبَ السّاحِلِ عِنْدَ دُبَيَّ وَأَبوظَبْيَ","في وَسَطِ صَحْراءِ الرُّبْعِ الخالي","عَلى ساحِلِ البَحْرِ الأَحْمَرِ"]),MRQ("أَيُّ دَوْلَةٍ عَدَدُ سُكّانِها قَليلٌ مُقارَنَةً بِمِساحَتِها الكَبيرَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","مَمْلَكَةُ البَحْرَيْنِ","دَوْلَةُ قَطَرَ"])]},"SS-Y7-T1-L04":{m:"y7-density",tap:["title","key","scale"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ الكَثافَةُ المُرْتَفِعَةُ في مِفْتاحِ الخَريطَةِ؟",["البُنِّيِّ الدّاكِنِ","الأَصْفَرِ الفاتِحِ","الأَزْرَقِ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ غَرْبَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ عَلى الخَريطَةِ؟",["البَحْرُ الأَحْمَرُ","بَحْرُ العَرَبِ","بَحْرُ عُمانَ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ في جَنوبِ غَرْبِ شِبْهِ الجَزيرَةِ عَلى الخَريطَةِ؟",["اليَمَنُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ الكُوَيْتِ"]),MRQ("كَمْ تَبْلُغُ الكَثافَةُ العامَّةُ لِلسُّكّانِ في شِبْهِ الجَزيرَةِ العَرَبِيَّةِ تَقْريبًا؟",["25 نَسَمَةً في الكيلومِتْرِ المُرَبَّعِ","250 نَسَمَةً في الكيلومِتْرِ المُرَبَّعِ","5 نَسَماتٍ في الكيلومِتْرِ المُرَبَّعِ"])]},"SS-Y9-T1-L5":{m:"y9-arab",tap:["title","key"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ الوَطَنِ العَرَبِيِّ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ","المُحيطُ الهادِئُ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ شَمالَ الوَطَنِ العَرَبِيِّ عَلى الخَريطَةِ؟",["البَحْرُ المُتَوَسِّطُ","بَحْرُ العَرَبِ","البَحْرُ الأَحْمَرُ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ يَدُلُّ الخَطُّ الأَحْمَرُ؟",["الحُدودِ السِّياسِيَّةِ","الأَوْدِيَةِ","السَّبْخاتِ وَالشُّطوطِ"]),MRQ("أَيُّ هٰذِهِ الدُّوَلِ تَقَعُ في غَرْبِ الوَطَنِ العَرَبِيِّ؟",["موريتانْيا","العِراقُ","سَلْطَنَةُ عُمانَ"])]},"SS-Y6-T2-L01":{m:"y6-asia-climate",tap:["title","key"],q:[MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الإِقْليمُ الِاسْتِوائِيُّ في مِفْتاحِ الخَريطَةِ؟",["الأَخْضَرِ الدّاكِنِ","الأَحْمَرِ","الأَصْفَرِ"]),MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي شِبْهَ الجَزيرَةِ العَرَبِيَّةِ عَلى الخَريطَةِ؟",["الإِقْليمُ الصَّحْراوِيُّ","الإِقْليمُ الموسِمِيُّ","الإِقْليمُ القُطْبِيُّ"]),MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي الهِنْدَ عَلى الخَريطَةِ؟",["الإِقْليمُ الموسِمِيُّ","إِقْليمُ البَحْرِ المُتَوَسِّطِ","الإِقْليمُ القارِّيُّ البارِدُ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ جَنوبَ قارَّةِ آسْيا عَلى الخَريطَةِ؟",["المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ"])]},"SS-Y6-T2-L03":{m:"y6-china",tap:["title","compass","scale"],q:[MRQ("ما عاصِمَةُ جُمْهورِيَّةِ الصّينِ عَلى الخَريطَةِ؟",["بِكّينُ","مانيلا","طوكْيو"]),MRQ("أَيُّ دَوْلَةٍ تَحُدُّ الصّينَ مِنَ الشَّمالِ عَلى الخَريطَةِ؟",["روسْيا","الهِنْدُ","فيتْنامُ"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ جَنوبَ غَرْبِ الصّينِ عَلى الخَريطَةِ؟",["الهِنْدُ","اليابانُ","روسْيا"]),MRQ("ما المُحيطُ الَّذي يَقَعُ شَرْقَ الصّينِ؟",["المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ","المُحيطُ الأَطْلَسِيُّ"])]},"SS-Y7-T3-L24":{m:"y7-australia",tap:["title","compass","scale"],q:[MRQ("ما عاصِمَةُ أُسْتُرالْيا عَلى الخَريطَةِ؟",["كانْبِرّا","سيدْني","مَلْبورْن"]),MRQ("أَيُّ مُحيطٍ يَحُدُّ أُسْتُرالْيا مِنَ الغَرْبِ؟",["المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي","المُحيطُ الجَنوبِيُّ"]),MRQ("ما الجَزيرَةُ التّابِعَةُ لِأُسْتُرالْيا الَّتي تَقَعُ جَنوبَ القارَّةِ؟",["تَسْمانْيا","نيوزيلَنْدا","نيوغينْيا"]),MRQ("أَيُّ مَدينَةٍ تَقَعُ عَلى السّاحِلِ الغَرْبِيِّ لِأُسْتُرالْيا عَلى الخَريطَةِ؟",["بيرْث","بِرِسْبان","سيدْني"])]},"SS-Y9-T3-L3":{m:"y9-oil",tap:["key","compass","scale"],q:[MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ تَدُلُّ النِّقاطُ الحَمْراءُ؟",["موانِئِ التَّصْديرِ","حُقولِ الغازِ الطَّبيعِيِّ","العَواصِمِ"]),MRQ("بِحَسَبِ مِفْتاحِ الخَريطَةِ، عَلامَ تَدُلُّ الخُطوطُ الرَّفيعَةُ الواصِلَةُ بَيْنَ الحُقولِ؟",["خُطوطِ الأَنابيبِ","الحُدودِ السِّياسِيَّةِ","الأَنْهارِ"]),MRQ("أَيْنَ تَتَرَكَّزُ حُقولُ النَّفْطِ أَكْثَرَ عَلى الخَريطَةِ؟",["حَوْلَ الخَليجِ العَرَبِيِّ","في جَنوبِ السّودانِ","عَلى ساحِلِ المُحيطِ الأَطْلَسِيِّ"]),MRQ("ما نِسْبَةُ ما يَمْتَلِكُهُ الوَطَنُ العَرَبِيُّ مِنَ الِاحْتِياطِيِّ العالَمِيِّ لِلْغازِ الطَّبيعِيِّ؟",["27.0 %","50.5 %","15.5 %"])]},"SS-Y7-T1-L02":{m:"y7-relief",tap:["title","key","scale"],q:[MRQ("أَيْنَ تَقَعُ هَضْبَةُ نَجْدٍ عَلى الخَريطَةِ؟",["وَسَطَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ","في أَقْصى الجَنوبِ عَلى بَحْرِ العَرَبِ","شَرْقَ السُّعودِيَّةِ عَلى الخَليجِ العَرَبِيِّ"]),MRQ("بَيْنَ أَيِّ صَحْراوَيْنِ تَنْحَصِرُ هَضْبَةُ نَجْدٍ؟",["النُّفودِ في الشَّمالِ وَالرُّبْعِ الخالي في الجَنوبِ","الدَّهْناءِ وَالنُّفودِ","الرُّبْعِ الخالي وَحَضْرَمَوْتَ"]),MRQ("بِمُحاذاةِ ساحِلِ أَيِّ بَحْرٍ تَمْتَدُّ سُهولُ تِهامَةَ؟",["البَحْرِ الأَحْمَرِ","الخَليجِ العَرَبِيِّ","بَحْرِ العَرَبِ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ الأَقَلُّ ارْتِفاعًا (0–200 م) في المِفْتاحِ؟",["الأَخْضَرِ","البُنِّيِّ الدّاكِنِ","البُرْتُقالِيِّ"])]},"SS-Y7-T3-L23":{m:"y7-namerica",tap:["title","key","scale"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ أَمْريكا الشَّمالِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ شَرْقَ أَمْريكا الشَّمالِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ جَنوبَ الوِلاياتِ المُتَّحِدَةِ عَلى الخَريطَةِ؟",["خَليجُ المِكْسيكِ","خَليجُ هَدْسُنَ","بَحْرُ بوفورْت"]),MRQ("أَيْنَ تَقَعُ مُرْتَفَعاتُ الأَبْلاشِ؟",["في الشَّرْقِ قُرْبَ المُحيطِ الأَطْلَسِيِّ","في الغَرْبِ قُرْبَ المُحيطِ الهادي","في أَقْصى الشَّمالِ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ القَريبَةُ مِنْ مُسْتَوى سَطْحِ البَحْرِ في المِفْتاحِ؟",["الأَخْضَرِ","الأَبْيَضِ","الوَرْدِيِّ"])]},"SS-Y6-T3-L02":{m:"y6-japan",tap:["title","key"],q:[MRQ("ما اسْمُ التَّيّارِ البَحْرِيِّ البارِدِ عَلى الخَريطَةِ؟",["تَيّارُ أوياشيو","تَيّارُ كوروشيو","تَيّارُ الخَليجِ"]),MRQ("ما اسْمُ التَّيّارِ البَحْرِيِّ الدّافِئِ عَلى الخَريطَةِ؟",["تَيّارُ كوروشيو","تَيّارُ أوياشيو","تَيّارُ كَناري"]),MRQ("أَيُّ بَحْرٍ يَقَعُ غَرْبَ اليابانِ عَلى الخَريطَةِ؟",["بَحْرُ اليابانِ","بَحْرُ العَرَبِ","البَحْرُ الأَحْمَرُ"]),MRQ("ما المُحيطُ الَّذي يَقَعُ شَرْقَ اليابانِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ","المُحيطُ الأَطْلَسِيُّ"]),MRQ("ما أَكْبَرُ الجُزُرِ اليابانِيَّةِ مِساحَةً؟",["هونْشو","هوكايْدو","كيوشو"])]},"SS-Y6-T3-L03":{m:"y6-africa-climate",tap:["title","key","compass","scale"],q:[MRQ("أَيُّ إِقْليمٍ مُناخِيٍّ يُغَطّي شَمالَ أَفْريقْيا عَلى الخَريطَةِ؟",["الإِقْليمُ الصَّحْراوِيُّ","الإِقْليمُ الِاسْتِوائِيُّ","الإِقْليمُ الموسِمِيُّ"]),MRQ("بِأَيِّ لَوْنٍ يَظْهَرُ الإِقْليمُ الِاسْتِوائِيُّ وَشِبْهُ الِاسْتِوائِيِّ في المِفْتاحِ؟",["الأَخْضَرِ","البَنَفْسَجِيِّ","الأَزْرَقِ"]),MRQ("أَيُّ إِقْليمٍ يَقَعُ شَمالَ الإِقْليمِ الِاسْتِوائِيِّ وَجَنوبَهُ؟",["الإِقْليمُ المَدارِيُّ (السّودانِيُّ)","إِقْليمُ البَحْرِ المُتَوَسِّطِ","الإِقْليمُ الموسِمِيُّ"]),MRQ("أَيْنَ يَظْهَرُ إِقْليمُ البَحْرِ المُتَوَسِّطِ عَلى الخَريطَةِ؟",["في أَقْصى شَمالِ القارَّةِ وَأَقْصى جَنوبِها","في وَسَطِ القارَّةِ","عَلى ساحِلِ المُحيطِ الهِنْدِيِّ فَقَطْ"]),MRQ("ما المُحيطُ الَّذي يَقَعُ غَرْبَ أَفْريقْيا؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ","المُحيطُ الهادي"])]},"SS-Y8-T1-L2":{m:"y8-hdi",tap:["key"],q:[MRQ("ما لَوْنُ الدُّوَلِ الأَعْلى في مُؤَشِّرِ التَّنْمِيَةِ البَشَرِيَّةِ (أَكْبَرُ مِنْ 0.88) في المِفْتاحِ؟",["البُنِّيُّ الدّاكِنُ","البُرْتُقالِيُّ الفاتِحُ","الرَّمادِيُّ"]),MRQ("أَيُّ قارَّةٍ تَغْلِبُ عَلَيْها الأَلْوانُ الفاتِحَةُ (أَدْنى مُعَدَّلاتِ التَّنْمِيَةِ) عَلى الخَريطَةِ؟",["أَفْريقْيا","أوروبّا","أُسْتُرالْيا"]),MRQ("في أَيِّ فِئَةٍ مِنَ المِفْتاحِ تَقَعُ أُسْتُرالْيا عَلى الخَريطَةِ؟",["أَكْبَرُ مِنْ 0.88","أَقَلُّ مِنْ 0.49","مِنْ 0.56 إِلى 0.66"])]},"SS-Y8-T1-L4":{m:"y8-islands",tap:["compass"],q:[MRQ("في أَيِّ مُسَطَّحٍ مائِيٍّ تَقَعُ الجُزُرُ الإِماراتِيَّةُ الثَّلاثُ؟",["الخَليجُ العَرَبِيُّ","بَحْرُ عُمانَ","البَحْرُ الأَحْمَرُ"]),MRQ("كَمْ تَبْعُدُ جَزيرَةُ طُنْبٍ الكُبْرى عَنْ مَدينَةِ رَأْسِ الخَيْمَةِ؟",["75 كم","13 كم","60 كم"]),MRQ("كَمْ تَبْعُدُ جَزيرَةُ أَبو موسى عَنِ الشّارِقَةِ؟",["60 كم","75 كم","13 كم"]),MRQ("أَيُّ الجُزُرِ الثَّلاثِ أَصْغَرُ مِساحَةً؟",["طُنْبُ الصُّغْرى","طُنْبُ الكُبْرى","أَبو موسى"]),MRQ("مَتى احْتَلَّتْ إيرانُ الجُزُرَ الثَّلاثَ؟",["30 نوفَمْبِرَ 1971م","2 ديسَمْبِرَ 1971م","18 يولْيو 1971م"])]},"SS-Y8-T1-L7":{m:"y8-uae-surface",tap:["title","key","compass"],q:[MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ المَناطِقُ الَّتي يَتَراوَحُ ارْتِفاعُها بَيْنَ 200 وَ1000 م؟",["البُرْتُقالِيِّ","الأَخْضَرِ الدّاكِنِ","الأَخْضَرِ الفاتِحِ"]),MRQ("ماذا يُمَثِّلُ الرَّمْزُ المُنَقَّطُ في مِفْتاحِ الخَريطَةِ؟",["صَحارِيَ رَمْلِيَّةً وَمِلْحِيَّةً","المُدُنَ الكُبْرى","الواحاتِ"]),MRQ("ما طولُ السّاحِلِ الغَرْبِيِّ لِلدَّوْلَةِ المُطِلِّ عَلى الخَليجِ العَرَبِيِّ؟",["640 كم","100 كم","1000 كم"]),MRQ("أَيْنَ يَقِلُّ ظُهورُ العُمْرانِ عَلى السّاحِلِ الغَرْبِيِّ؟",["بَعْدَ مَدينَةِ أَبوظَبْيَ غَرْبًا","بَيْنَ دُبَيَّ وَالشّارِقَةِ","حَوْلَ رَأْسِ الخَيْمَةِ"]),MRQ("ما المُدُنُ الَّتي تَتَصَدَّرُ نِطاقَ السَّهْلِ السّاحِلِيِّ الشَّرْقِيِّ المُطِلِّ عَلى بَحْرِ عُمانَ؟",["الفُجَيْرَةُ وَخورْفَكّانُ وَكَلْباءُ وَدَبا","العَيْنُ وَالذَّيْدُ وَحَتّا","دُبَيُّ وَالشّارِقَةُ وَعَجْمانُ"])]},"SS-Y8-T2-L2":{m:"y8-abbasid2",tap:["compass"],q:[MRQ("ما العُنْوانُ المُناسِبُ لِهٰذِهِ الخَريطَةِ؟",["الدُّوَلُ المُسْتَقِلَّةُ في العَصْرِ العَبّاسِيِّ الثّاني","حُدودُ الدَّوْلَةِ الأُمَوِيَّةِ","الفُتوحاتُ في عَهْدِ الخُلَفاءِ الرّاشِدينَ"]),MRQ("ما عاصِمَةُ العَبّاسِيّينَ عَلى الخَريطَةِ؟",["بَغْدادُ","القاهِرَةُ","قُرْطُبَةُ"]),MRQ("مَنْ حَكَمَ الأَنْدَلُسَ عَلى الخَريطَةِ؟",["الأُمَوِيّونَ","العَبّاسِيّونَ","الغَزْنَوِيّونَ"]),MRQ("أَيُّ الدُّوَلِ ظَهَرَتْ في مِصْرَ عَلى الخَريطَةِ؟",["الطّولونِيّونَ وَالإِخْشيدِيّونَ وَالعُبَيْدِيّونَ","السّامانِيّونَ وَالغَزْنَوِيّونَ","الأَدارِسَةُ وَالمُرابِطونَ"]),MRQ("ما الدَّوْلَةُ الَّتي تَظْهَرُ بِاللَّوْنِ الوَرْدِيِّ في الأَناضولِ؟",["الدَّوْلَةُ البيزَنْطِيَّةُ","السَّلاجِقَةُ","الحَمْدانِيّونَ"])]},"SS-Y8-T3-L2":{m:"y8-samerica",tap:["key","scale"],q:[MRQ("أَيُّ مُحيطٍ يَقَعُ غَرْبَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الهادي","المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهِنْدِيُّ"]),MRQ("أَيُّ مُحيطٍ يَقَعُ شَرْقَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["المُحيطُ الأَطْلَسِيُّ","المُحيطُ الهادي","المُحيطُ الهِنْدِيُّ"]),MRQ("ما البَحْرُ الَّذي يَقَعُ شَمالَ أَمْريكا الجَنوبِيَّةِ عَلى الخَريطَةِ؟",["البَحْرُ الكاريبِيُّ","البَحْرُ المُتَوَسِّطُ","بَحْرُ العَرَبِ"]),MRQ("أَيْنَ تَمْتَدُّ سَلاسِلُ جِبالِ الأَنْديزِ؟",["في الغَرْبِ مِنَ الشَّمالِ حَتّى أَقْصى الجَنوبِ","في الشَّرْقِ قُرْبَ المُحيطِ الأَطْلَسِيِّ","في وَسَطِ القارَّةِ فَقَطْ"]),MRQ("بِأَيِّ لَوْنٍ تَظْهَرُ أَعْلى المَناطِقِ ارْتِفاعًا في مِفْتاحِ الخَريطَةِ؟",["الأَبْيَضِ","الأَخْضَرِ","الأَصْفَرِ"])]},"SS-Y7-T1-L01":{m:"y7-states",tap:["title","compass"],q:[MRQ("أَيُّ دَوْلَةٍ تَشْغَلُ المِساحَةَ الأَكْبَرَ عَلى هٰذِهِ الخَريطَةِ؟",["المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ","الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ"]),MRQ("أَيُّ دَوْلَتَيْنِ تَحُدّانِ شِبْهَ الجَزيرَةِ العَرَبِيَّةِ مِنْ جِهَةِ الشَّمالِ؟",["العِراقُ وَالأُرْدُنُّ","مِصْرُ وَالسّودانُ","إيرانُ وَتُرْكِيا"]),MRQ("أَيُّ دَوْلَةٍ تَقَعُ في جَنوبِ غَرْبِ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ؟",["الجُمْهورِيَّةُ اليَمَنِيَّةُ","سَلْطَنَةُ عُمانَ","دَوْلَةُ الكُوَيْتِ"]),MRQ("ما المُسَطَّحُ المائِيُّ الَّذي يَقَعُ غَرْبَ شِبْهِ الجَزيرَةِ العَرَبِيَّةِ؟",["البَحْرُ الأَحْمَرُ","الخَليجُ العَرَبِيُّ","بَحْرُ العَرَبِ"])]}}
 ;
-;;;const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
+;;
+;;const WX_TRAITS=[["ideas","الأفكار والمحتوى","Ideas and content"],["org","التنظيم والترابط","Organisation"],["words","اختيار الكلمات والأسلوب","Word choice and style"],["conv","سلامة اللغة والإملاء والترقيم","Grammar, spelling and punctuation"]]
 const WRX_LV=["","بداية","نامٍ","متمكّن","متميّز"]
 ;
 ;
@@ -23530,6 +24056,9 @@ const LV_SHAPE=['<path d="M12 4 21 20H3Z"/>','<path d="M12 2.500 21.500 12 12 21
 const LV_PLANE='<svg class="lv-plane" viewBox="298 20 139 72" aria-hidden="true"><path class="w1" d="M300 48L435 22L333 61Z"/><path class="w2" d="M333 61L435 22L327.4 90Z"/><path class="w3" d="M327.4 90L348.4 68.2L435 22Z"/><path class="w1" d="M348.4 68.2L435 22L373.5 89Z"/></svg>'
 const LV_LAMP='<img class="lv-lamp" src="/art/brand/hiraa-emblem-on-light.svg" alt="" width="80" height="162">'
 ;
+const SHIP="سفينة الفصل: ",isShip=g=>!!g&&String(g.title||"").startsWith(SHIP)
+const PORTS=[["أبوظبي","Abu Dhabi"],["دبي","Dubai"],["الشارقة","Sharjah"],["رأس الخيمة","Ras Al Khaimah"],["خورفكان","Khor Fakkan"]]
+const DHOW=`<svg class="sh-dhow" viewBox="0 0 360 300" aria-hidden="true"><path class="mast" d="M176 36V222M96 92V218"/><g class="s1"><path class="sail" d="M188 34C150 70 84 122 34 196c60 12 122 12 176 0-14-56-20-108-22-162z"/><path class="seam" d="M160 62c6 50 14 96 26 138M124 94c4 40 10 76 20 108M88 130c2 26 8 52 16 72"/></g><g class="s2"><path class="sail" d="M262 74c-26 34-34 76-36 124 28 6 60 4 86-4-24-34-42-74-50-120z"/></g><path class="yard" d="M20 206L202 22"/><path class="flagp" d="M326 176V120"/><g class="flag"><path fill="#1D7A46" d="M326 120h38v8h-38z"/><path fill="#fff" d="M326 128h38v8h-38z"/><path fill="#1B1B1B" d="M326 136h38v8h-38z"/><path fill="#D22B2B" d="M326 120h11v24h-11z"/></g><path class="hull" d="M8 200c30 16 62 22 104 22h176c22 0 40-16 52-50l10 2c-4 48-26 90-62 104H96C58 272 26 240 8 200z"/><path class="rail" d="M12 206c32 14 60 20 100 20h178c20 0 38-14 50-42"/><path class="plank" d="M34 240c30 6 60 8 90 8h196M62 262h240"/><image href="/art/salem/head.webp" x="196" y="164" width="56" height="56"/><image href="/art/salama/head.webp" x="252" y="164" width="56" height="56"/></svg>`
 ;
 ;
 ;

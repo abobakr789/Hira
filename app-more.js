@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fca7e026f567"
+window.__moreBuild="b600c3adf019"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -12850,7 +12850,15 @@ fb.textContent=T2("اُنْظُرْ إِلى الخَريطَةِ مَرَّةً
 if(tries>=2){box.querySelectorAll(".mr-opt").forEach(x=>{x.disabled=true
 if(+x.dataset.k===s.q.c)x.classList.add("ok")})
 next(false)}}})}
-draw()}async function spRun(box,l,c,en){const T=(a,e)=>en?e:a,dr=en?' dir="ltr"':""
+draw()}var sixSpeak=(l,sj)=>{const me=state.session&&state.session.user.id,t=String(l.title_ar||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/ة/g,"ه")
+if(!me||!isStudent()||state.viewAs||sj!=="arabic"||!((l.units||{}).track==="non_native"||/(الاستماع|التحدث|المحادثه)/.test(t)))return null
+return async(blob,secs,used)=>{const ext=/mp4|aac|m4a/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm",path=`${me}/sp-${l.id}-${Date.now()}.${ext}`
+const up=await sb.storage.from("recitations").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
+if(up.error)return false
+const{data:P}=await sb.from("speak_posts").select("id").eq("student_id",me).eq("lesson_id",l.id).maybeSingle(),row={path,seconds:Math.min(600,secs),used_words:used,created_at:(new Date).toISOString()}
+const r=P?await sb.from("speak_posts").update(row).eq("id",P.id).select("id").single():await sb.from("speak_posts").insert({...row,school_id:state.profile&&state.profile.school_id,lesson_id:l.id}).select("id").single()
+return!r.error}}
+async function spRun(box,l,c,en){const T=(a,e)=>en?e:a,dr=en?' dir="ltr"':""
 const me=state.session&&state.session.user.id,stu=!!me&&isStudent()&&!state.viewAs,school=state.profile&&state.profile.school_id
 const q=c&&c.think||"",W=(c&&c.words||[]).filter(w=>w&&w[0]).slice(0,8).map(w=>[String(w[0]).replace(/\[\[|\]\]/g,""),w[1]||""])
 const task=`<div class="sp-task"><small>🎙️ ${T("أتحدّث بالفصحى","I speak in Standard Arabic")}</small><p class="sp-q">${esc(q||l.title_ar)}</p>\n      <p class="muted small"${dr}>${T("أجب بصوتك في دقيقة أو دقيقتين، بجمل كاملة بالفصحى، واستعمل ثلاث كلمات على الأقل من كلمات الدرس:","Answer aloud in 1–2 minutes, in full Standard Arabic sentences, using at least three lesson words:")}</p>\n      <div class="sp-words">${W.map(([w,m],i)=>`<label class="sp-w" title="${esc(m)}"><input type="checkbox" data-w="${i}"> ${esc(w)}</label>`).join("")}</div></div>`
@@ -21208,8 +21216,8 @@ return}try{sessionStorage.setItem("hiraa.live",JSON.stringify(data))}catch(e){}l
 const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
 const cls=(tc||[]).map(x=>x.classes).filter(Boolean)
 const g0=cls[0]?cls[0].year_group:7,tr0=cls[0]?cls[0].track:"native",sj0=[1,2,3,5].includes(cls[0]&&cls[0].subject_id)?cls[0].subject_id:1
-h(`${GradeHero({key:"islamic",title:CT("تحدٍّ مباشر في الصف","Live class challenge"),sub:CT("اختر الدروس، واعرض الرمز على شاشة الصف، ويجيب الطلاب من أجهزتهم.","Pick the lessons, show the code on the class screen, and students answer from their devices."),action:`<a class="grade-hero-go" href="#/live?join=1"><b>${CT("ادخل برمز لاعبًا","Join with a code")}</b></a>`})}\n      <section class="section lvs-sec"><div class="wrap lvs">\n        <div class="lvs-card"><h2>${CT("الصف والمادة","Class and subject")}</h2><div class="lvs-row">\n          <label>${CT("المادة","Subject")}<select id="lvSj">${[[1,"التربية الإسلامية","Islamic Education"],[2,"اللغة العربية","Arabic"],[3,"الدراسات الاجتماعية","Social Studies"],[5,"السنع الإماراتي","Emirati Sanaa"]].map(([v,a,e])=>`<option value="${v}" ${v===sj0?"selected":""}>${CT(a,e)}</option>`).join("")}</select></label>\n          <label>${CT("الصف","Grade")}<select id="lvG">${Array.from({length:12},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===g0?"selected":""}>${GR(n)}</option>`).join("")}</select></label>\n          <label>${CT("المسار","Track")}<select id="lvT"><option value="native" ${tr0==="native"?"selected":""}>${CT("الناطقون","Arabic speakers")}</option><option value="non_native" ${tr0==="non_native"?"selected":""}>${CT("غير الناطقين","Non-Arabic speakers")}</option></select></label></div></div>\n        <div class="lvs-card"><h2>${CT("طريقة اللعب","How to play")}</h2><div class="lvs-modes">\n          <label class="lvs-mode"><input type="radio" name="lvMode" value="self" checked><span><b>${CT("كل طالب بسرعته","Student-paced")}</b><small>${CT("سباق لوقت محدد: تطير طائرة كل طالب كلما أجاب إجابة صحيحة.","A timed race: each student's plane flies on with every correct answer.")}</small></span></label>\n          <label class="lvs-mode"><input type="radio" name="lvMode" value="teacher"><span><b>${CT("بإيقاع المعلم","Teacher-paced")}</b><small>${CT("سؤال واحد للجميع على الشاشة، ثم تعرض الإجابة وتناقشها.","One question for everyone on the screen; then you show the answer and discuss it.")}</small></span></label></div>\n          <div class="lvs-row"><label data-for="self">${CT("مدة السباق","Race length")}<select id="lvMin">${[3,5,7,10,15].map(n=>`<option value="${n}" ${n===5?"selected":""}>${n} ${CT(n>10?"دقيقة":"دقائق","min")}</option>`).join("")}</select></label>\n          <label data-for="teacher" hidden>${CT("وقت السؤال","Time per question")}<select id="lvS">${[10,15,20,30].map(n=>`<option value="${n}" ${n===20?"selected":""}>${n} ${CT(n>10?"ثانية":"ثوانٍ","sec")}</option>`).join("")}</select></label>\n          <label>${CT("عدد الأسئلة","Questions")}<select id="lvN">${[5,8,10,12,15,20,25,30,40].map(n=>`<option ${n===15?"selected":""}>${n}</option>`).join("")}</select></label></div></div>\n        <div class="lvs-card"><h2>${CT("الدروس","Lessons")}</h2><div id="lvLessons" class="lvs-lessons"></div></div>\n        <div class="lvs-go"><span id="lvPick" role="status"></span><button class="btn btn-primary" id="lvGo">${CT("أنشئ التحدّي","Create the challenge")}</button></div>\n        <div id="lvHist"></div></div></section>`)
-document.querySelectorAll('input[name="lvMode"]').forEach(x=>x.onchange=()=>document.querySelectorAll(".lvs [data-for]").forEach(l=>{l.hidden=l.dataset.for!==document.querySelector('input[name="lvMode"]:checked').value}))
+h(`${GradeHero({key:"islamic",title:CT("تحدٍّ مباشر في الصف","Live class challenge"),sub:CT("اختر الدروس، واعرض الرمز على شاشة الصف، ويجيب الطلاب من أجهزتهم.","Pick the lessons, show the code on the class screen, and students answer from their devices."),action:`<a class="grade-hero-go" href="#/live?join=1"><b>${CT("ادخل برمز لاعبًا","Join with a code")}</b></a>`})}\n      <section class="section lvs-sec"><div class="wrap lvs">\n        <div class="lvs-card"><h2>${CT("الصف والمادة","Class and subject")}</h2><div class="lvs-row">\n          <label>${CT("المادة","Subject")}<select id="lvSj">${[[1,"التربية الإسلامية","Islamic Education"],[2,"اللغة العربية","Arabic"],[3,"الدراسات الاجتماعية","Social Studies"],[5,"السنع الإماراتي","Emirati Sanaa"]].map(([v,a,e])=>`<option value="${v}" ${v===sj0?"selected":""}>${CT(a,e)}</option>`).join("")}</select></label>\n          <label>${CT("الصف","Grade")}<select id="lvG">${Array.from({length:12},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===g0?"selected":""}>${GR(n)}</option>`).join("")}</select></label>\n          <label>${CT("المسار","Track")}<select id="lvT"><option value="native" ${tr0==="native"?"selected":""}>${CT("الناطقون","Arabic speakers")}</option><option value="non_native" ${tr0==="non_native"?"selected":""}>${CT("غير الناطقين","Non-Arabic speakers")}</option></select></label></div></div>\n        <div class="lvs-card"><h2>${CT("طريقة اللعب","How to play")}</h2><div class="lvs-modes">\n          <label class="lvs-mode"><input type="radio" name="lvMode" value="self" checked><span><b>${CT("كل طالب بسرعته","Student-paced")}</b><small>${CT("سباق لوقت محدد: تطير طائرة كل طالب كلما أجاب إجابة صحيحة.","A timed race: each student's plane flies on with every correct answer.")}</small></span></label>\n          <label class="lvs-mode"><input type="radio" name="lvMode" value="teacher"><span><b>${CT("بإيقاع المعلم","Teacher-paced")}</b><small>${CT("سؤال واحد للجميع على الشاشة، ثم تعرض الإجابة وتناقشها.","One question for everyone on the screen; then you show the answer and discuss it.")}</small></span></label>\n          <label class="lvs-mode"><input type="radio" name="lvMode" value="ship"><span><b>${CT("سفينة الفصل","Class ship")}</b><small>${CT("الفصل كله في سفينة واحدة، بلا ترتيب: كل إجابة صحيحة تدفعها نحو الميناء التالي.","The whole class in one ship, with no ranking: every correct answer pushes it to the next harbour.")}</small></span></label></div>\n          <div class="lvs-row"><label data-for="self">${CT("مدة السباق","Race length")}<select id="lvMin">${[3,5,7,10,15].map(n=>`<option value="${n}" ${n===5?"selected":""}>${n} ${CT(n>10?"دقيقة":"دقائق","min")}</option>`).join("")}</select></label>\n          <label data-for="teacher" hidden>${CT("وقت السؤال","Time per question")}<select id="lvS">${[10,15,20,30].map(n=>`<option value="${n}" ${n===20?"selected":""}>${n} ${CT(n>10?"ثانية":"ثوانٍ","sec")}</option>`).join("")}</select></label>\n          <label>${CT("عدد الأسئلة","Questions")}<select id="lvN">${[5,8,10,12,15,20,25,30,40].map(n=>`<option ${n===15?"selected":""}>${n}</option>`).join("")}</select></label></div></div>\n        <div class="lvs-card"><h2>${CT("الدروس","Lessons")}</h2><div id="lvLessons" class="lvs-lessons"></div></div>\n        <div class="lvs-go"><span id="lvPick" role="status"></span><button class="btn btn-primary" id="lvGo">${CT("أنشئ التحدّي","Create the challenge")}</button></div>\n        <div id="lvHist"></div></div></section>`)
+document.querySelectorAll('input[name="lvMode"]').forEach(x=>x.onchange=()=>document.querySelectorAll(".lvs [data-for]").forEach(l=>{l.hidden=l.dataset.for!==document.querySelector('input[name="lvMode"]:checked').value.replace("ship","self")}))
 const picked=()=>[...document.querySelectorAll("#lvLessons [data-l]:checked")]
 const count=()=>{const n=picked().length,el=document.getElementById("lvPick")
 if(el)el.textContent=LANG==="en"?n?`${n} ${n===1?"lesson":"lessons"} chosen`:"Choose at least one lesson":n?n===1?"اخترت درسًا واحدًا":n===2?"اخترت درسين":`اخترت ${n} ${n<=10?"دروس":"درسًا"}`:"اختر درسًا واحدًا على الأقل"}
@@ -21235,11 +21243,11 @@ document.getElementById("lvSj").onchange=loadL
 await loadL()
 document.getElementById("lvGo").onclick=async()=>{const ids=picked().map(x=>x.dataset.l)
 if(!ids.length){toast(CT("اختر درسًا واحدًا على الأقل","Choose at least one lesson"))
-return}const{data,error}=await sb.rpc("live_create",{p_lessons:ids,p_n:+document.getElementById("lvN").value,p_title:picked().map(x=>x.parentNode.textContent.trim()).join("، ").slice(0,200)})
+return}const{data,error}=await sb.rpc("live_create",{p_lessons:ids,p_n:+document.getElementById("lvN").value,p_title:((document.querySelector('input[name="lvMode"]:checked')||{}).value==="ship"?SHIP:"")+picked().map(x=>x.parentNode.textContent.trim()).join("، ").slice(0,180)})
 if(error){toast(/no questions/.test(error.message)?CT("لا توجد أسئلة لهذه الدروس","No questions for these lessons"):error.message)
 return}await sb.from("live_games").select("id").eq("id",data.id)
 try{sessionStorage.setItem("hiraa.live.secs."+data.id,document.getElementById("lvS").value)
-sessionStorage.setItem("hiraa.live.mode."+data.id,(document.querySelector('input[name="lvMode"]:checked')||{}).value||"self")
+sessionStorage.setItem("hiraa.live.mode."+data.id,((document.querySelector('input[name="lvMode"]:checked')||{}).value||"self").replace("ship","self"))
 sessionStorage.setItem("hiraa.live.min."+data.id,document.getElementById("lvMin").value)}catch(e){}location.hash="#/live/host/"+data.id}}function liveSub(gameId,onGame,onPlayers){const ch=sb.channel("live-"+gameId+"-"+Math.random().toString(36).slice(2,7)).on("postgres_changes",{event:"UPDATE",schema:"public",table:"live_games",filter:`id=eq.${gameId}`},p=>onGame&&onGame(p.new)).on("postgres_changes",{event:"*",schema:"public",table:"live_players",filter:`game_id=eq.${gameId}`},()=>onPlayers&&onPlayers()).subscribe()
 state._liveCh=ch
 return ch}var liveStop=()=>{if(state._liveCh){try{sb.removeChannel(state._liveCh)}catch(e){}state._liveCh=null}if(state._liveTm){clearInterval(state._liveTm)
@@ -21264,6 +21272,36 @@ return}let G=g,players=[]
 const secs=+(sessionStorage.getItem("hiraa.live.secs."+id)||20)
 const motion=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches
 let previous=new Map,winner=null,ended=false
+const ship=isShip(g)
+let pushes=0,storm=null,stormed=false,sailed=false,lastPort=0
+const goal=()=>{const m=G.q_started_at&&G.ends_at?(new Date(G.ends_at)-new Date(G.q_started_at))/6e4:+(sessionStorage.getItem("hiraa.live.min."+id)||5)
+return Math.max(12,Math.round(Math.max(1,players.length)*Math.min(15,Math.max(1,m))*1.6))}
+const crew=()=>players.filter(p=>p.self_idx>0).length,full=()=>players.length>0&&crew()===players.length
+const way=()=>pushes/goal()+(full()?.1:0),portAt=()=>Math.min(PORTS.length-1,Math.floor(way()*(PORTS.length-1)+1e-6))
+const pushN=n=>LANG==="en"?`${n} correct ${n===1?"answer":"answers"}`:n===1?"إجابة صحيحة واحدة":n===2?"إجابتان صحيحتان":`${n} ${n%100>=3&&n%100<=10?"إجابات صحيحة":"إجابة صحيحة"}`
+const shipHtml=()=>`<div class="sh-sea"><ol class="sh-route">${PORTS.map((p,i)=>`<li data-p="${i}" style="--x:${i/(PORTS.length-1)}"><i></i><b>${CT(p[0],p[1])}</b></li>`).join("")}<span class="sh-trail"></span></ol><div class="sh-ship">${DHOW}</div><div class="sh-w a"></div><div class="sh-w b"></div><p class="sh-msg" role="status" aria-live="polite"></p></div>`
+function sail(){const sea=document.querySelector(".live-stage.ship .sh-sea")
+if(!sea)return
+const w=Math.min(1,way()),at=portAt(),msg=sea.querySelector(".sh-msg")
+sea.style.setProperty("--p",w)
+sea.classList.toggle("wind",full())
+sea.querySelectorAll("[data-p]").forEach(l=>{l.classList.toggle("in",+l.dataset.p<=at)})
+const c=document.getElementById("shCrew"),k=document.getElementById("shPush"),n=document.getElementById("lvPlayers")
+if(n)n.textContent=lvPlayers(players.length)
+if(k)k.textContent=pushN(pushes)
+if(c)c.textContent=LANG==="en"?`${crew()} of ${players.length} have joined in`:`شارك ${crew()} من ${players.length}`
+if(at>lastPort){lastPort=at
+sfx(at===PORTS.length-1?"liveClap":"livePass")
+msg.textContent=at===PORTS.length-1?CT(`وصلت السفينة إلى ${PORTS[at][0]}! واصلوا الإجابة حتى ينتهي الوقت.`,`The ship has reached ${PORTS[at][1]}! Keep answering until time is up.`):CT(`رست السفينة في ${PORTS[at][0]}. الوجهة التالية: ${PORTS[at+1][0]}.`,`The ship has reached ${PORTS[at][1]}. Next: ${PORTS[at+1][1]}.`)}else if(full()&&!sailed&&players.length>1){sailed=true
+sfx("livePass")
+msg.textContent=CT("شارك الفصل كله، فارتفع الشراع الثاني وجاءت ريح طيبة.","Everyone has joined in: the second sail is up and the wind is fair.")}if(!stormed&&w>=.45&&w<.8&&players.length>=3){stormed=true
+storm={t:Date.now(),from:new Map(players.map(p=>[p.id,p.self_idx||0])),need:Math.ceil(players.length*.7)}
+sea.classList.add("storm")}if(storm){const did=players.filter(p=>(p.self_idx||0)>(storm.from.get(p.id)??-1)).length
+if(did>=storm.need||Date.now()-storm.t>45e3){storm=null
+sea.classList.remove("storm")
+sfx("livePass")
+msg.textContent=CT("هدأ البحر بتعاونكم. إلى الأمام!","The sea is calm again, thanks to teamwork. Sail on!")}else msg.textContent=CT(`عاصفة! ليجب كل بحّار عن سؤال واحد لتهدأ. أجاب ${did} من ${storm.need}.`,`A storm! Each sailor answers one question to calm it. ${did} of ${storm.need} so far.`)}}const loadPush=async()=>{const{count}=await sb.from("live_answers").select("player_id",{count:"exact",head:true}).eq("game_id",id).eq("correct",true).then(r=>r,()=>({}))
+if(typeof count==="number")pushes=count}
 function standings(){const list=document.querySelector(".live-stage.race .race-list")
 if(!list)return
 const max=400+Math.max(0,...players.map(p=>p.score))
@@ -21295,10 +21333,13 @@ previous=next}let lpT=null,request=0
 const loadP=()=>{if(lpT||ended)return
 lpT=setTimeout(async()=>{lpT=null
 const token=++request
-const{data}=await sb.from("live_players").select("id, nickname, score, streak").eq("game_id",id).order("score",{ascending:false}).order("id")
+const{data}=await sb.from("live_players").select("id, nickname, score, streak"+(ship?", self_idx":"")).eq("game_id",id).order("score",{ascending:false}).order("id")
+if(ship&&G.state!=="lobby")await loadPush()
 if(ended||token!==request||location.hash!==hostHash)return
 const before=players.length
-if(data&&G.state==="question"&&G.mode==="self"&&document.getElementById("lvPlayers")&&JSON.stringify(data)===JSON.stringify(players))return
+if(ship&&data&&G.state==="question"&&document.querySelector(".live-stage.ship")){players=data
+sail()
+return}if(data&&G.state==="question"&&G.mode==="self"&&document.getElementById("lvPlayers")&&JSON.stringify(data)===JSON.stringify(players))return
 if(data)players=data
 if(G.state==="lobby"&&players.length>before)sfx("join")
 if(G.state==="question"&&G.mode==="self"&&document.getElementById("lvPlayers"))standings()
@@ -21310,7 +21351,7 @@ const board=(from,to)=>players.length>from?`<ol class="lv-board" start="${from+1
 let Qd=null,counts={answered:0,by_option:{}}
 const render=async()=>{const st=G.state
 if(st==="lobby"){const jl=liveUrl()+"?code="+G.code
-h(`<section class="live-stage lobby"><header class="lv-head"><h1>${CT("تحدٍّ مباشر","Live challenge")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          <div class="lv-lobby-top"><div class="lv-code"><span>${CT("ادخل على","Go to")} <b dir="ltr">${esc(liveUrl().replace(/^https?:\/\//,""))}</b></span><small>${CT("واكتب الرمز","and enter the code")}</small><strong dir="ltr">${G.code}</strong>\n            ${shareRow(jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))}</div>\n          <div class="lv-qr"><div id="lvQr"></div><small>${CT("امسح الرمز بكاميرا الجوال للدخول مباشرة","Scan with your phone camera to join")}</small></div>\n          <div class="lv-kids" aria-hidden="true">${lvPose("salama","raise")}${lvPose("salem","welcome")}</div></div>\n          <div class="lv-players">${players.map(p=>`<span>${LV_PLANE}<b dir="auto">${esc(p.nickname)}</b></span>`).join("")||`<p class="lv-hint">${CT("بانتظار الطلاب…","Waiting for students…")}</p>`}</div>\n          <div class="lv-ctl"><button class="btn btn-primary lv-main" id="lvStart" ${players.length?"":"disabled"}>${CT("ابدأ التحدّي","Start the challenge")}</button></div></section>`)
+h(`<section class="live-stage lobby"><header class="lv-head"><h1>${ship?CT("سفينة الفصل","Class ship"):CT("تحدٍّ مباشر","Live challenge")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          <div class="lv-lobby-top"><div class="lv-code"><span>${CT("ادخل على","Go to")} <b dir="ltr">${esc(liveUrl().replace(/^https?:\/\//,""))}</b></span><small>${CT("واكتب الرمز","and enter the code")}</small><strong dir="ltr">${G.code}</strong>\n            ${shareRow(jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))}</div>\n          <div class="lv-qr"><div id="lvQr"></div><small>${CT("امسح الرمز بكاميرا الجوال للدخول مباشرة","Scan with your phone camera to join")}</small></div>\n          <div class="lv-kids" aria-hidden="true">${lvPose("salama","raise")}${lvPose("salem","welcome")}</div></div>\n          <div class="lv-players">${players.map(p=>`<span>${LV_PLANE}<b dir="auto">${esc(p.nickname)}</b></span>`).join("")||`<p class="lv-hint">${CT("بانتظار الطلاب…","Waiting for students…")}</p>`}</div>\n          <div class="lv-ctl"><button class="btn btn-primary lv-main" id="lvStart" ${players.length?"":"disabled"}>${ship?CT("ارفعوا الشراع","Set sail"):CT("ابدأ التحدّي","Start the challenge")}</button></div></section>`)
 const b=document.getElementById("lvStart")
 if(b)b.onclick=async()=>{b.disabled=true
 sfx("liveStart")
@@ -21320,9 +21361,10 @@ b.disabled=false}else await sync()}else if(!await step("next"))b.disabled=false}
 const st=document.querySelector(".live-stage")
 wireShare(st,jl,CT("ادخل تحدّي حراء المباشر برمز "+G.code+":","Join the Hiraa live challenge with code "+G.code+":"))
 qrInto(document.getElementById("lvQr"),jl,190)}else if(G.mode==="self"&&st==="question"){const left=Math.max(0,Math.ceil((new Date(G.ends_at)-Date.now())/1e3))
-h(`<section class="live-stage race"><header class="lv-head"><h1>${CT("سباق المعرفة","Knowledge race")}</h1><span id="lvTm" dir="ltr" class="lv-tm" role="timer">${lvClock(left)}</span><span id="lvPlayers" class="lv-pill"></span></header>\n          <ol class="race-list"></ol>\n          <div class="lv-ctl" id="lvCtl"></div></section>`)
-const ctl=document.getElementById("lvCtl"),endBtn=()=>{ctl.innerHTML=`<button class="btn lv-second" id="lvEnd">${CT("إنهاء السباق","End the race")}</button>`
-document.getElementById("lvEnd").onclick=()=>{ctl.innerHTML=`<p role="alert">${CT("ينتهي السباق عند كل الطلاب، وتظهر النتائج.","The race ends for every student and the results appear.")}</p><button class="btn btn-primary" id="lvEndY">${CT("أنهِ السباق الآن","End it now")}</button><button class="btn lv-second" id="lvEndN">${CT("متابعة السباق","Keep racing")}</button>`
+if(ship)h(`<section class="live-stage race ship"><header class="lv-head"><h1>${CT("سفينة الفصل","Class ship")}</h1><span id="lvTm" dir="ltr" class="lv-tm" role="timer">${lvClock(left)}</span><span id="lvPlayers" class="lv-pill"></span></header>\n          ${shipHtml()}<div class="sh-info"><b id="shPush"></b><b id="shCrew"></b></div>\n          <div class="lv-ctl" id="lvCtl"></div></section>`)
+else h(`<section class="live-stage race"><header class="lv-head"><h1>${CT("سباق المعرفة","Knowledge race")}</h1><span id="lvTm" dir="ltr" class="lv-tm" role="timer">${lvClock(left)}</span><span id="lvPlayers" class="lv-pill"></span></header>\n          <ol class="race-list"></ol>\n          <div class="lv-ctl" id="lvCtl"></div></section>`)
+const ctl=document.getElementById("lvCtl"),endBtn=()=>{ctl.innerHTML=`<button class="btn lv-second" id="lvEnd">${ship?CT("إنهاء الرحلة","End the voyage"):CT("إنهاء السباق","End the race")}</button>`
+document.getElementById("lvEnd").onclick=()=>{ctl.innerHTML=`<p role="alert">${ship?CT("تنتهي الرحلة عند كل الطلاب، وتظهر النتيجة.","The voyage ends for every student and the result appears."):CT("ينتهي السباق عند كل الطلاب، وتظهر النتائج.","The race ends for every student and the results appear.")}</p><button class="btn btn-primary" id="lvEndY">${ship?CT("أنهِ الرحلة الآن","End it now"):CT("أنهِ السباق الآن","End it now")}</button><button class="btn lv-second" id="lvEndN">${ship?CT("متابعة الرحلة","Keep sailing"):CT("متابعة السباق","Keep racing")}</button>`
 document.getElementById("lvEndN").onclick=()=>{endBtn()
 document.getElementById("lvEnd").focus()}
 const y=document.getElementById("lvEndY")
@@ -21339,7 +21381,9 @@ t.classList.toggle("warn",l2<=10)}if(l2>0&&l2<=5)sfx("tick")
 if(l2<=0){clearInterval(state._liveTm)
 state._liveTm=null
 timeUp()}},1e3)
-standings()}else if(st==="question"||st==="reveal"){const q=Qd||{},opts=q.options||[]
+if(ship){lastPort=portAt()
+sail()
+loadP()}else standings()}else if(st==="question"||st==="reveal"){const q=Qd||{},opts=q.options||[]
 const tot=Math.max(1,counts.answered)
 h(`<section class="live-stage guided"><header class="lv-head"><h1>${CT("السؤال","Question")} ${(q.idx||0)+1} ${CT("من","of")} ${q.total||""}</h1>${st==="question"?'<span id="lvTm" class="lv-tm" role="timer"></span>':""}<span class="lv-pill" id="lvAns">${CT("أجاب","Answered")} <b>${counts.answered} ${CT("من","of")} ${players.length}</b></span></header>\n          <h2 class="lv-q">${esc(q.stem||"")}</h2>${q.stem_en&&q.stem_en!==q.stem?`<p class="lv-q-en" dir="ltr">${esc(q.stem_en)}</p>`:""}\n          <div class="lv-opts">${opts.map((o,i)=>`<div class="lv-opt ${st==="reveal"?o.id===q.correct?"right":"dim":""}" style="--c:${LV_COL[i%4]}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b>${st==="reveal"?`<em>${counts.by_option[o.id]||0}</em><i style="width:${Math.round((counts.by_option[o.id]||0)/tot*100)}%"></i>`:""}</div>`).join("")}</div>\n          ${st==="reveal"?board(0,5):""}\n          <div class="lv-ctl">${st==="question"?`<button class="btn btn-primary lv-main" id="lvRev">${CT("اعرض الإجابة","Show answer")}</button>`:`<button class="btn btn-primary lv-main" id="lvNext">${(q.idx||0)+1>=(q.total||0)?CT("النتائج النهائية","Final results"):CT("السؤال التالي","Next question")}</button>`}</div></section>`)
 const r=document.getElementById("lvRev")
@@ -21366,7 +21410,14 @@ step("reveal")}}},1e3)
 tick()}}else{if(ended)return
 ended=true
 if(players.length)sfx("liveClap")
-h(`<section class="live-stage done"><header class="lv-head"><h1>${CT("النتائج النهائية","Final results")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          ${players.length?`<div class="lv-pod-row">${lvPose("salama","cheer")}<div class="lv-podium">${players.slice(0,3).map((p,i)=>`<div class="p${i+1}"><b dir="auto">${esc(p.nickname)}</b><em dir="ltr">${p.score}</em><span>${i+1}</span></div>`).join("")}</div>${lvPose("salem","cheer")}</div>${board(3,12)}`:`<p class="lv-hint">${CT("انتهى التحدّي ولم يدخله أحد.","The challenge ended and no one joined.")}</p>`}\n          <div class="lv-ctl">${players.length?`<button class="btn btn-primary lv-main" id="lvReview">${CT("ماذا نراجع الآن؟","What to review now?")}</button>`:""}<a class="btn lv-second" href="#/live">${CT("تحدٍّ جديد","New challenge")}</a></div></section>`)
+if(ship){await loadPush()
+if(location.hash!==hostHash)return
+const at=portAt()
+h(`<section class="live-stage done ship"><header class="lv-head"><h1>${CT("نهاية الرحلة","End of the voyage")}</h1><span></span><span class="lv-pill">${lvPlayers(players.length)}</span></header>${shipHtml()}\n          <div class="sh-end">${lvPose("salama","cheer")}<div><h2>${!players.length?CT("انتهت الرحلة ولم يصعد أحد إلى السفينة.","The voyage ended and no one came aboard."):at?CT(`وصلت سفينتكم إلى ${PORTS[at][0]}`,`Your ship reached ${PORTS[at][1]}`):CT("انطلقت سفينتكم من أبوظبي","Your ship set out from Abu Dhabi")}</h2><p>${pushN(pushes)} · ${LANG==="en"?`${crew()} of ${players.length} joined in`:`شارك ${crew()} من ${players.length}`}</p>${players.length&&at<PORTS.length-1?`<p>${CT(`الوجهة في المرة القادمة: ${PORTS[at+1][0]}`,`Next time: ${PORTS[at+1][1]}`)}</p>`:""}</div>${lvPose("salem","cheer")}</div>\n          <div class="lv-ctl">${players.length?`<button class="btn btn-primary lv-main" id="lvReview">${CT("ماذا نراجع الآن؟","What to review now?")}</button>`:""}<a class="btn lv-second" href="#/live">${CT("رحلة جديدة","New voyage")}</a></div></section>`)
+const sea=document.querySelector(".sh-sea")
+sea.style.setProperty("--p",Math.min(1,way()))
+sea.classList.toggle("wind",full())
+sea.querySelectorAll("[data-p]").forEach(l=>l.classList.toggle("in",+l.dataset.p<=at))}else h(`<section class="live-stage done"><header class="lv-head"><h1>${CT("النتائج النهائية","Final results")}</h1><span class="lv-pill">${lvPlayers(players.length)}</span></header>\n          ${players.length?`<div class="lv-pod-row">${lvPose("salama","cheer")}<div class="lv-podium">${players.slice(0,3).map((p,i)=>`<div class="p${i+1}"><b dir="auto">${esc(p.nickname)}</b><em dir="ltr">${p.score}</em><span>${i+1}</span></div>`).join("")}</div>${lvPose("salem","cheer")}</div>${board(3,12)}`:`<p class="lv-hint">${CT("انتهى التحدّي ولم يدخله أحد.","The challenge ended and no one joined.")}</p>`}\n          <div class="lv-ctl">${players.length?`<button class="btn btn-primary lv-main" id="lvReview">${CT("ماذا نراجع الآن؟","What to review now?")}</button>`:""}<a class="btn lv-second" href="#/live">${CT("تحدٍّ جديد","New challenge")}</a></div></section>`)
 const rb=document.getElementById("lvReview")
 if(rb)rb.onclick=async()=>{rb.disabled=true
 const{data,error}=await sb.rpc("live_report",{p_game:id}).then(r=>r,e=>({error:e}))
@@ -22069,10 +22120,13 @@ let me=null
 try{me=JSON.parse(sessionStorage.getItem("hiraa.live")||"null")}catch(e){}if(!me){location.hash="#/live?join=1"
 return}const en=state.myTrack==="non_native"||LANG==="en"
 let G=(await sb.from("live_games").select("*").eq("id",me.game).maybeSingle()).data,picked=null,res=null,sendErr=""
+const ship=isShip(G),pk="hiraa.live.push."+me.player
+let mine=0
+try{mine=+(sessionStorage.getItem(pk)||0)}catch(e){}const pushTxt=n=>LANG==="en"||en?`${n} ${n===1?"push":"pushes"}`:n===1?"دفعة واحدة":n===2?"دفعتان":`${n} ${n%100>=3&&n%100<=10?"دفعات":"دفعة"}`
 const myScore=async()=>(await sb.from("live_players").select("score").eq("id",me.player).maybeSingle()).data
 const render=async()=>{if(!G){h(`<div class="wrap loading">${CT("انتهى التحدّي.","The challenge has ended.")}</div>`)
 return}if(G.mode==="self"&&G.state==="question")return selfPlay()
-if(G.state==="lobby"){h(`<section class="live-play lobby"><div class="lv-fly" aria-hidden="true">${LV_PLANE}</div><h2>${CT("أهلًا","Welcome,")} <span dir="auto">${esc(me.nickname)}</span></h2>\n          <p>${CT("طائرتك جاهزة. انظر إلى شاشة معلمك، فالتحدّي يبدأ بعد قليل.","Your plane is ready. Watch your teacher's screen: the challenge starts soon.")}</p>\n          <p class="lv-pill" id="lvCnt"></p>\n          <p class="lv-hint">${CT("كلما توالت إجاباتك الصحيحة زادت نقاطك.","The more correct answers in a row, the more points you earn.")}</p></section>`)
+if(G.state==="lobby"){h(`<section class="live-play lobby"><div class="lv-fly ${ship?"sh":""}" aria-hidden="true">${ship?DHOW:LV_PLANE}</div><h2>${CT("أهلًا","Welcome,")} <span dir="auto">${esc(me.nickname)}</span></h2>\n          <p>${ship?CT("أنت من طاقم سفينة الفصل. انظر إلى شاشة معلمك، فالرحلة تبدأ بعد قليل.","You are in the crew of the class ship. Watch your teacher's screen: the voyage starts soon."):CT("طائرتك جاهزة. انظر إلى شاشة معلمك، فالتحدّي يبدأ بعد قليل.","Your plane is ready. Watch your teacher's screen: the challenge starts soon.")}</p>\n          <p class="lv-pill" id="lvCnt"></p>\n          <p class="lv-hint">${ship?CT("لا ترتيب هنا: كل إجابة صحيحة تدفع سفينتكم، فتمهّل واقرأ جيدًا.","No ranking here: every correct answer pushes the ship, so take your time and read well."):CT("كلما توالت إجاباتك الصحيحة زادت نقاطك.","The more correct answers in a row, the more points you earn.")}</p></section>`)
 const upd=async()=>{const el=document.getElementById("lvCnt")
 if(!el)return
 const{count}=await sb.from("live_players").select("id",{count:"exact",head:true}).eq("game_id",me.game)
@@ -22111,7 +22165,10 @@ res=null}render()})
 return}if(G.state==="reveal"){const s=await myScore()
 const ok=!!(res&&res.ok),got=res&&res.ok===null
 h(`<section class="live-play ${ok?"good":"bad"}"><img class="lv-face" src="/art/salem/${ok||got?"great":"think"}.webp" alt="" width="256" height="256"><h1>${got?CT("وصلت إجابتك","Your answer arrived"):res?ok?CT("إجابة صحيحة","Correct"):CT("ليست الإجابة الصحيحة","Not this time"):sendErr==="net"?CT("تعذّر تأكيد استلام إجابتك","We couldn't confirm your answer"):CT("انتهى الوقت قبل أن تجيب","Time ran out before you answered")}</h1>${ok?`<p class="lv-plus" dir="ltr">+${res.points}</p>`:`<p>${CT("انظر إلى الإجابة على شاشة معلمك.","See the answer on your teacher's screen.")}</p>`}<p class="lv-pill">${CT("نقاطك","Your points")} <b dir="ltr">${s?s.score:0}</b></p></section>`)
-return}const phase=G
+return}if(ship){finished=true
+sfx("liveClap")
+h(`<section class="live-play done"><div class="lv-award" role="status"><div class="lv-fly sh" aria-hidden="true">${DHOW}</div><h2>${mine?CT("شكرًا أيها البحّار","Thank you, sailor"):CT("انتهت الرحلة","The voyage is over")}</h2><p class="sh-mine">${mine?CT(`أعطيت سفينة فصلك ${pushTxt(mine)}. انظر إلى الشاشة لترى الميناء الذي وصلتم إليه معًا.`,`You gave the class ship ${pushTxt(mine)}. Look at the screen to see the harbour you reached together.`):CT("انظر إلى الشاشة لترى الميناء الذي وصلتم إليه معًا.","Look at the screen to see the harbour you reached together.")}</p></div><button class="btn btn-primary" id="lvMine" hidden></button><a class="btn lv-second" href="${state.session?"#/my":"#/live?join=1"}">${CT("انتهيت","Done")}</a></section>`)
+return lastBit()}const phase=G
 const{data:ps}=await sb.from("live_players").select("id, nickname, score").eq("game_id",me.game).order("score",{ascending:false}).order("id").then(r=>r,()=>({}))
 if(location.hash!==playRoute||finished||G!==phase)return
 const rank=(ps||[]).findIndex(p=>p.id===me.player)+1
@@ -22121,8 +22178,10 @@ const solo=ps.length===1,podium=!solo&&rank<=3
 const title=solo?CT("أتممت التحدّي","Challenge complete"):rank===1?CT("المركز الأول","First place"):podium?CT("أنت من الثلاثة الأوائل","Top three"):CT("أحسنت المثابرة","Well played")
 sfx(podium?"liveClap":"livePass")
 h(`<section class="live-play done"><div class="lv-award" role="status">\n        <div class="lv-kids" aria-hidden="true">${lvPose("salama","cheer")}${lvPose("salem","cheer")}</div>\n        <h2>${title}</h2>\n        <dl><div><dt>${CT("نقاطك","Points")}</dt><dd>${Number(ps[rank-1].score)}</dd></div>\n        <div><dt>${CT("ترتيبك","Rank")}</dt><dd dir="ltr">${rank} / ${ps.length}</dd></div></dl></div>\n        <button class="btn btn-primary" id="lvMine" hidden></button>\n        ${state.session?`<a class="btn lv-second" href="#/achievements">${CT("اعرض إنجازاتي","See my achievements")}</a>`:`<div class="lv-cta"><p>${CT("سجّل في حراء لتحفظ نقاطك وتلعب دروسك في البيت.","Sign up to Hiraa to keep your points and play your lessons at home.")}</p><a class="btn btn-dawn" href="#/login">${CT("أنشئ حسابي","Create my account")}</a></div>`}</section>`)
-liveStop()
-try{sessionStorage.removeItem("hiraa.live")}catch(e){}sb.rpc("live_my_mistakes",{p_player:me.player,p_token:me.token}).then(({data})=>{const b=document.getElementById("lvMine")
+lastBit()}
+const lastBit=()=>{liveStop()
+try{sessionStorage.removeItem("hiraa.live")
+sessionStorage.removeItem(pk)}catch(e){}sb.rpc("live_my_mistakes",{p_player:me.player,p_token:me.token}).then(({data})=>{const b=document.getElementById("lvMine")
 if(!b||!(data||[]).length)return
 const n=data.length
 b.textContent=LANG==="en"?`Review my ${n===1?"mistake":n+" mistakes"}`:n===1?"راجع خطأك":`راجع أخطاءك (${n})`
@@ -22159,7 +22218,7 @@ G=(await sb.from("live_games").select("*").eq("id",me.game).maybeSingle()).data|
 if(G)G.state="done"
 render()
 return}const left=()=>Math.max(0,Math.ceil((new Date(q.ends_at)-Date.now())/1e3))
-h(`<section class="live-play q self"><div class="lv-bar"><span class="lv-sc"><small>${CT("نقاطك","Points")}</small><b dir="ltr">${q.score}</b></span>${q.x2?`<span class="lv-x2">${CT("النقاط مضاعفة","Double points")}</span>`:""}<span class="lv-tm" id="spT" dir="ltr" role="timer">${lvClock(left())}</span></div>\n          ${path(Number(q.streak)||0)}<p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${shuffle(q.options||[]).map((o,i)=>`<button style="--c:${LV_COL[i%4]}" data-o="${esc(o.id)}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b></button>`).join("")}</div><div class="sp-fx" id="spFx" role="status"></div></section>`)
+h(`<section class="live-play q self"><div class="lv-bar"><span class="lv-sc">${ship?`<small>${CT("دفعت السفينة","You pushed")}</small><b dir="auto">${mine}</b>`:`<small>${CT("نقاطك","Points")}</small><b dir="ltr">${q.score}</b>`}</span>${q.x2&&!ship?`<span class="lv-x2">${CT("النقاط مضاعفة","Double points")}</span>`:""}<span class="lv-tm" id="spT" dir="ltr" role="timer">${lvClock(left())}</span></div>\n          ${ship?"":path(Number(q.streak)||0)}<p class="lv-pq">${esc(en&&q.stem_en?q.stem_en:q.stem)}</p><div class="lv-btns">${shuffle(q.options||[]).map((o,i)=>`<button style="--c:${LV_COL[i%4]}" data-o="${esc(o.id)}"><span class="lv-sh">${LV_SHAPE[i%4]}</span><b dir="auto">${esc(o.text)}</b></button>`).join("")}</div><div class="sp-fx" id="spFx" role="status"></div></section>`)
 const over=async t=>{if(!t.isConnected||G.state!=="question"||document.querySelector(".lv-btns button:disabled"))return
 const{data:z}=await sb.rpc("live_self_question",{p_player:me.player,p_token:me.token}).then(r=>r,()=>({}))
 if(!t.isConnected||G.state!=="question")return
@@ -22179,14 +22238,15 @@ if(!b.isConnected||location.hash!==playRoute||G.state!=="question")return
 if(e2||!r){selfOn=false
 return retry(CT("تعذّر تأكيد الإجابة. أعد تحميل السؤال.","Answer unconfirmed. Reload the question."))}const count=r.ok?Number(r.streak)||0:0
 const medal=awards.find(([goal])=>goal===count)
-document.querySelector(".live-play.self .sp-path").outerHTML=path(count)
+if(ship){if(r.ok){mine++
+try{sessionStorage.setItem(pk,mine)}catch(e){}}}else document.querySelector(".live-play.self .sp-path").outerHTML=path(count)
 b.classList.add(r.ok?"right":"wrong")
 if(!r.ok){const c2=document.querySelector(`.lv-btns [data-o="${r.correct}"]`)
 if(c2)c2.classList.add("right")}const fx=document.getElementById("spFx"),BON={gem:CT("جوهرة: 200 نقطة زيادة","Gem: 200 extra points"),x2:CT("نقاط السؤال التالي مضاعفة","Next question is worth double"),gift:CT("هدية: 50 نقطة زيادة","Gift: 50 extra points")}
-fx.innerHTML=r.ok?`<div class="sp-pop ok"><img src="/art/salem/great.webp" alt="" width="256" height="256"><p><b dir="ltr">+${r.points}</b>${medal?`<span class="sp-medal">${medal[1]}</span>`:""}${r.bonus?`<span class="sp-bonus">${BON[r.bonus]}</span>`:""}${!medal&&!r.bonus?`<span>${CT("أحسنت","Well done")}</span>`:""}</p></div>`:`<div class="sp-pop no"><img src="/art/salem/think.webp" alt="" width="256" height="256"><p><b>${CT("ليست هذه","Not this one")}</b><span>${CT("الإجابة الصحيحة باللون الأخضر","The correct answer is in green")}</span></p></div>`
-sfx(r.ok?medal?"liveClap":"livePass":"wrong")
-if(r.ok&&(r.bonus==="gem"||count===10)&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof confetti==="function")confetti()
-setTimeout(loop,r.ok?r.bonus||medal?1500:900:1900)})}
+fx.innerHTML=r.ok&&ship?`<div class="sp-pop ok"><img src="/art/salem/great.webp" alt="" width="256" height="256"><p><b>${CT("دفعة جديدة","A new push")}</b><span>${CT("تقدّمت سفينة الفصل بإجابتك","Your answer moved the class ship")}</span></p></div>`:r.ok?`<div class="sp-pop ok"><img src="/art/salem/great.webp" alt="" width="256" height="256"><p><b dir="ltr">+${r.points}</b>${medal?`<span class="sp-medal">${medal[1]}</span>`:""}${r.bonus?`<span class="sp-bonus">${BON[r.bonus]}</span>`:""}${!medal&&!r.bonus?`<span>${CT("أحسنت","Well done")}</span>`:""}</p></div>`:`<div class="sp-pop no"><img src="/art/salem/think.webp" alt="" width="256" height="256"><p><b>${CT("ليست هذه","Not this one")}</b><span>${CT("الإجابة الصحيحة باللون الأخضر","The correct answer is in green")}</span></p></div>`
+sfx(r.ok?medal&&!ship?"liveClap":"livePass":"wrong")
+if(!ship&&r.ok&&(r.bonus==="gem"||count===10)&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof confetti==="function")confetti()
+setTimeout(loop,r.ok?ship?1100:r.bonus||medal?1500:900:ship?3200:1900)})}
 loop()}
 const onG=ng=>{if(G&&ng.state===G.state&&ng.q_idx===G.q_idx)return
 const changed=!G||ng.q_idx!==G.q_idx
@@ -24155,8 +24215,9 @@ if(error||!data||state.session?.user?.id!==playerId)return null
 rows.push(...data)
 if(data.length<500)return rows}}catch{return null}}const mapj=window.HiraMapJ&&/^SS-/.test(l.code||"")?await window.HiraMapJ.load(l.code,(l.units||{}).year_group,(l.units||{}).track==="native"):null
 const gap=window.HiraGap&&l.code?await window.HiraGap.load(l.code):null
+const sixSj=SUBJECT_BY_ID[(l.units||{}).subject_id]||"islamic",six=window.HiraSix?await window.HiraSix.load(l,sixSj,summary&&summary.content):null
 if(!document.body.contains(box))return
-const cfg={gap,mapj,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
+const cfg={gap,mapj,six,sixSend:six&&six.mic&&sixSpeak(l,sixSj)||null,lessons,playerId,lessonResults:playerId?()=>initialHistory||loadHistory():null,focusId:l.id,en,year:(l.units||{}).year_group||0,drafts:isStaff(),classic:gameItems.some(it=>["tf","mcq","match","order","complete"].includes(it.game))?()=>{box.innerHTML=`<button class="btn btn-ghost btn-small" id="arcBack" type="button">${en?"← Games":"→ الألعاب"}</button>`+gamePanel(l,gameItems)
 document.getElementById("arcBack").onclick=()=>window.HiraArcade.mount(box,cfg)
 runGame(l,gameItems,(promise,el,score,max)=>{pendingResult=promise
 celebrateStamp(el,score,max,promise)
@@ -24331,7 +24392,7 @@ const body=rep.querySelector(".arc-rep-body")
 const cnt=(n,one,two,few,many,enOne,enMany)=>en?`${n} ${n===1?enOne:enMany}`:n===1?`${one} واحد`:n===2?two:`${n} ${n<=10?few:many}`
 const stN=n=>cnt(n,"طالب","طالبان","طلاب","طالبًا","student","students")
 const rdN=n=>en?cnt(n,"","","","","round","rounds"):n===1?"جولة واحدة":n===2?"جولتان":`${n} ${n<=10?"جولات":"جولة"}`
-const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?"),links:T("الروابط الخفية","Hidden links"),tajweed:T("صائد الأحكام","Tajweed Hunter"),infer:T("ما بين السطور","Between the lines"),chain:T("من الأرض إلى الرزق","Land to livelihood"),mapj:T("رحلة الخريطة","Map journey")}
+const MODE={classic:T("الكلاسيكية","Classic"),memory:T("الذاكرة","Memory"),tower:T("البرج","Tower"),ladder:T("القمّة","Summit"),blitz:T("السباق","Race"),sentence:T("الجملة","Sentence"),sort:T("السلال","Baskets"),seq:T("الخطوات","Steps"),spot:T("اكتشف الخطأ","Spot"),irab:T("الإعراب","Grammar"),wazn:T("ميزان الكلمة","Word scale"),timeline:T("الخطّ الزمني","Timeline"),scenario:T("ماذا تفعل؟","What would you do?"),links:T("الروابط الخفية","Hidden links"),tajweed:T("صائد الأحكام","Tajweed Hunter"),infer:T("ما بين السطور","Between the lines"),chain:T("من الأرض إلى الرزق","Land to livelihood"),mapj:T("رحلة الخريطة","Map journey"),hujja:T("حُجّة ودليل","Claim and proof"),ayamq:T("آية وموقف","Verse and life"),muhaqqiq:T("ملف المحقّق","The investigator"),bunna:T("البنّاء","The builder"),mudhee:T("المذيع","The presenter")}
 const load=async cid=>{body.innerHTML=`<p class="muted">${T("جارٍ التحميل…","Loading…")}</p>`
 const{data:st}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cid)
 const ids=(st||[]).map(s=>s.student_id)
