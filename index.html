@@ -8484,6 +8484,7 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .dc-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}.dc-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line,#c9d3da);background:var(--paper,#fff);color:var(--ink,#13294B);font:inherit;cursor:pointer}.dc-nav button.done{background:#d8eef0;color:#0b4d52}.dc-nav button[aria-current="true"]{border:2px solid #0A7E86;font-weight:700}
 @media (max-width:480px){.dc-kb,.dc-kb>div{gap:3px}.dc-kb button{min-height:46px;font-size:1.2rem;border-radius:7px}.dc-s{font-size:1.25rem}}
 .mx-arr h2{margin:18px 0 6px}.mx-arr-o{display:grid;gap:8px;max-width:720px}.mx-arr-o label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line,#dde2e0);border-radius:12px;padding:12px;cursor:pointer}.mx-arr-o label:has(:checked){border-color:#0A7E86;box-shadow:0 0 0 1px #0A7E86}.mx-arr-o input{margin-top:6px}.mx-arr-o small{display:block;color:var(--muted,#5b6b7a);line-height:1.7}.mx-arr-c,.mx-arr-g{display:block;margin:12px 0}
+.dp-fb{border:2px solid #0D4C8C;text-align:start}.dp-fb h2{margin:0 0 6px;font-size:1.15rem;color:#0D4C8C}.dp-fb p{margin:4px 0;font-size:1.05rem;line-height:1.8}
 
 
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
@@ -19858,9 +19859,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=8e5df53d2ff0";
+    var s=document.createElement("script");s.src="app-more.js?v=8dba4ef37e4d";
     s.onload=function(){
-      if(window.__moreBuild==="8e5df53d2ff0")return ok();
+      if(window.__moreBuild==="8dba4ef37e4d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20415,7 +20416,7 @@ if(!v.includes("@")&&/^[+\d\s-]{8,}$/.test(v))return"ph"+normPhone(v)+"@phone.hi
 return v.toLowerCase()}
 ;let qrLib=null
 const loadQr=()=>qrLib||(qrLib=new Promise((res,rej)=>{const sc=document.createElement("script")
-sc.src=artUrl("art/lib/qrcode.min.js")
+sc.src=artUrl("art/lib/hiraa-qr.js?v=1")
 sc.onload=()=>window.QRCode?res(window.QRCode):rej(new Error("qr"))
 sc.onerror=()=>rej(new Error("qr"))
 document.head.appendChild(sc)}).catch(e=>{qrLib=null
@@ -22031,7 +22032,7 @@ if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=4",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261226y",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261226zb",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()&&lc&&/^IE-Y\d/.test(lc)){const nx=d.createElement("script")
@@ -24748,7 +24749,8 @@ const GROUP_AR={gt:"موهوب",pod:"من أصحاب الهمم",ha:"مرتفع 
 ;const HB_EMBLEM='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 162" aria-hidden="true"><g transform="translate(-60 -12)"><circle cx="100" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M 80 52 Q 80 37 100 28 Q 120 37 120 52 Z" fill="currentColor"/><rect x="72" y="52" width="56" height="7" rx="3.5" fill="currentColor"/><path d="M 76 64 L 124 64 L 132 136 Q 100 152 68 136 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M 100 78 L 115 106 Q 118 115 111 122 L 89 122 Q 82 115 85 106 Z" fill="currentColor"/><line x1="100" y1="88" x2="100" y2="105" stroke="var(--hb-core,#0D4C8C)" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="109" r="3" fill="var(--hb-core,#0D4C8C)"/><line x1="84" y1="152" x2="116" y2="152" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M 93 158 L 107 158 L 100 170 Z" fill="currentColor"/></g></svg>'
 const HB_WORD='<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 80 364 216" class="hb-w" role="img" aria-label="حراء"><path d="M57.6 220.8V202.8Q57.6 191.2 61.5 182.3Q65.4 173.4 72.2 168.3Q79.0 163.2 87.80000000000001 163.2Q96.60000000000001 163.2 103.20000000000002 166.6Q109.80000000000001 170.0 113.80000000000001 176.4Q117.80000000000001 182.8 118.4 191.8Q113.4 186.6 107.5 184.0Q101.60000000000001 181.4 96.8 181.4Q91.6 181.4 88.7 184.60000000000002Q85.80000000000001 187.8 85.80000000000001 191.2Q85.80000000000001 194.0 87.30000000000001 196.5Q88.80000000000001 199.0 91.80000000000001 200.5Q94.8 202.0 99.60000000000001 202.0H110.2L110.4 220.8ZM35.0 230.0 51.6 202.0H129.0L112.4 230.0Z" fill="currentColor"/><g transform="translate(150.40 82.64) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" fill="var(--hb-acc,#0A7E86)"/><rect x="11" y="120" width="18" height="6" fill="currentColor"/></g><path d="M238.0 230.0V202.0H267.2V230.0ZM186.2 260.0Q195.0 262.4 200.7 261.79999999999995Q206.39999999999998 261.2 209.59999999999997 258.4Q212.79999999999998 255.6 214.0 251.3Q215.2 247.0 215.2 242.0V168.2L243.2 162.0V242.0Q243.2 252.6 238.7 259.3Q234.2 266.0 227.0 269.1Q219.79999999999998 272.2 211.89999999999998 272.0Q204.0 271.8 197.1 268.70000000000005Q190.2 265.6 186.2 260.0Z M259.2 230.0V202.0H288.8Q286.2 199.4 283.7 195.7Q281.2 192.0 278.4 187.2L291.59999999999997 161.6Q299.0 172.8 308.0 182.0Q317.0 191.2 325.6 196.6Q334.2 202.0 340.4 202.0H395.2L383.2 230.0Z" fill="currentColor"/><path d="M208.4 117.2 205.0 111.2 250.0 85.19999999999999 253.4 91.19999999999999Z M290.4 292.0 287.0 286.0 332.0 260.0 335.4 266.0Z" fill="var(--hb-acc,#0A7E86)"/></svg>'
 ;
-;;let PX={}
+;
+;let PX={}
 try{PX=JSON.parse(localStorage.getItem("hiraa.px")||"null")||{}}catch(e){PX={}}let pxLive=false
 ;
 ;
