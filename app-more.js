@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="695f46c8e43d"
+window.__moreBuild="60491041d885"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -24774,10 +24774,12 @@ return}const clsId=classes.some(c=>c.id===params.get("class"))?params.get("class
 const days=[7,30,90].includes(+params.get("days"))?+params.get("days"):30
 const{data:roster}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",clsId)
 const names={};(roster||[]).forEach(r=>{names[r.student_id]=r.profiles&&r.profiles.full_name_ar||"—"})
+const dsub=game==="dive"&&["islamic","arabic"].includes(params.get("s"))?params.get("s"):""
 const ids=Object.keys(names),since=new Date(Date.now()-days*864e5).toISOString()
 let rows=[]
 for(let i=0;i<ids.length;i+=80){const{data}=await sb.from(game==="cup"?"cup_answers":"dive_answers").select(game==="cup"?"student_id, prompt_id:question_id, q, correct, lesson_code":"student_id, prompt_id, q, correct, lesson_code").in("student_id",ids.slice(i,i+80)).gte("created_at",since).limit(2e4)
-rows=rows.concat(data||[])}const P={},L={},S={}
+rows=rows.concat(data||[])}if(dsub)rows=rows.filter(r=>/^AR-/.test(r.lesson_code||"")===(dsub==="arabic"))
+const P={},L={},S={}
 rows.forEach(r=>{const k=r.prompt_id+"|"+(r.q||"")
 const p=P[k]||(P[k]={q:r.q||r.prompt_id,lc:r.lesson_code,n:0,w:0,st:new Set})
 p.n++
@@ -24793,22 +24795,24 @@ if(codes.length){const{data:ls}=await sb.from("lessons").select("code, title_ar,
 const topQ=Object.values(P).filter(p=>p.w>0).sort((a,b)=>b.w/b.n-a.w/a.n||b.w-a.w).slice(0,25)
 const topL=Object.entries(L).filter(([,l])=>l.w>0).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n||b[1].w-a[1].w).slice(0,10)
 const lessonA=c=>c?`<a href="#/lesson/${esc(c)}">${esc(LT[c]||c)}</a>`:"—"
-const sel=`<div class="form-card" style="max-width:none;display:flex;gap:12px;flex-wrap:wrap;align-items:center">\n      <label>${en?"Class":"الصف"} <select id="drCls">${classes.map(c=>`<option value="${esc(c.id)}"${c.id===clsId?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>\n      <label>${en?"Period":"المدة"} <select id="drDays">${[7,30,90].map(d=>`<option value="${d}"${d===days?" selected":""}>${en?"Last "+d+" days":"آخر "+d+(d===7?" أيام":" يومًا")}</option>`).join("")}</select></label>\n      <span class="muted">${en?"Answers":"الإجابات"}: ${rows.length} · ${en?"Students who played":"الطلاب الذين لعبوا"}: ${Object.keys(S).length} ${en?"of":"من"} ${ids.length}</span></div>`
+const sel=`<div class="form-card" style="max-width:none;display:flex;gap:12px;flex-wrap:wrap;align-items:center">\n      <label>${en?"Class":"الصف"} <select id="drCls">${classes.map(c=>`<option value="${esc(c.id)}"${c.id===clsId?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>\n      ${game==="dive"?`<label>${en?"Subject":"المادة"} <select id="drSub">${[["",en?"All":"كل المواد"],["islamic",en?"Islamic Education":"التربية الإسلامية"],["arabic",en?"Arabic":"اللغة العربية"]].map(([k,t])=>`<option value="${k}"${k===dsub?" selected":""}>${t}</option>`).join("")}</select></label>`:""}\n      <label>${en?"Period":"المدة"} <select id="drDays">${[7,30,90].map(d=>`<option value="${d}"${d===days?" selected":""}>${en?"Last "+d+" days":"آخر "+d+(d===7?" أيام":" يومًا")}</option>`).join("")}</select></label>\n      <span class="muted">${en?"Answers":"الإجابات"}: ${rows.length} · ${en?"Students who played":"الطلاب الذين لعبوا"}: ${Object.keys(S).length} ${en?"of":"من"} ${ids.length}</span></div>`
 let body
 if(!rows.length)body=`<div class="form-card empty">${en?"No "+gName+" answers from this class in this period yet. Answers are recorded when students play from their Hiraa account.":"لا إجابات في "+gName+" من هذا الصف في هذه المدة بعد. تُسجَّل الإجابات حين يلعب الطلاب من حسابهم في حراء."}</div>`
 else body=`\n      <h2 style="margin:28px 0 8px">${en?"Questions most often answered wrong":"أكثر الأسئلة خطأً"}</h2>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${en?"Question":"السؤال"}</th><th>${en?"Lesson":"الدرس"}</th><th>${en?"Wrong":"الخطأ"}</th><th>${en?"Students":"الطلاب"}</th></tr></thead><tbody>\n      ${topQ.map(p=>`<tr><td>${esc(p.q)}</td><td>${lessonA(p.lc)}</td><td>${p.w}/${p.n} (${pct(p.w,p.n)})</td><td>${p.st.size}</td></tr>`).join("")||`<tr><td colspan="4">${en?"No wrong answers.":"لا إجابات خاطئة."}</td></tr>`}\n      </tbody></table></div>\n      <h2 style="margin:28px 0 8px">${en?"Lessons to revisit":"دروس تحتاج إعادة شرح"}</h2>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${en?"Lesson":"الدرس"}</th><th>${en?"Wrong":"الخطأ"}</th></tr></thead><tbody>\n      ${topL.map(([c,l])=>`<tr><td>${lessonA(c)}</td><td>${l.w}/${l.n} (${pct(l.w,l.n)})</td></tr>`).join("")||`<tr><td colspan="2">—</td></tr>`}\n      </tbody></table></div>\n      <h2 style="margin:28px 0 8px">${en?"Students":"الطلاب"}</h2>\n      <div class="table-wrap"><table class="admin-table"><thead><tr><th>${en?"Student":"الطالب"}</th><th>${en?"Answers":"الإجابات"}</th><th>${en?"Correct":"الصحيح"}</th></tr></thead><tbody>\n      ${ids.map(id=>[id,S[id]||{n:0,ok:0}]).sort((a,b)=>b[1].n-a[1].n||names[a[0]].localeCompare(names[b[0]],"ar")).map(([id,s])=>`<tr><td>${esc(names[id])}</td><td>${s.n}</td><td>${pct(s.ok,s.n)}</td></tr>`).join("")}\n      </tbody></table></div>`
 h(head+`<section class="section" style="padding-top:0"><div class="wrap">${sel}${body}</div></section>`)
-const go=()=>{location.hash=`#/dive-report?game=${game}&class=${encodeURIComponent(main.querySelector("#drCls").value)}&days=${main.querySelector("#drDays").value}`}
+const go=()=>{location.hash=`#/dive-report?game=${game}&class=${encodeURIComponent(main.querySelector("#drCls").value)}&days=${main.querySelector("#drDays").value}${main.querySelector("#drSub")&&main.querySelector("#drSub").value?"&s="+main.querySelector("#drSub").value:""}`}
+if(main.querySelector("#drSub"))main.querySelector("#drSub").onchange=go
 main.querySelector("#drCls").onchange=go
-main.querySelector("#drDays").onchange=go}async function pageDive(){const h=navH()
+main.querySelector("#drDays").onchange=go}async function pageDive(params){const h=navH()
 setNav("dive")
 if(!state.session){try{sessionStorage.setItem("hiraa.after","#/dive")}catch(e){}location.hash="#/login"
 return}const en=state.myTrack==="non_native"||LANG==="en"
 if(!isStudent()){h(`<div class="wrap"><div class="form-card empty"><strong>${en?"The Daily Dive is for students":"الغوص اليومي للطلاب"}</strong>${en?"A daily recall game: seven open questions from the student's lessons.":"لعبة استرجاع يومية: سبعة أسئلة مفتوحة من دروس الطالب."}</div></div>`)
 return}loading()
-if(!hasIslamic()){h(`<div class="wrap"><div class="form-card empty"><strong>${en?"The Daily Dive has Islamic Education questions for now":"أسئلة الغوص اليومي الآن من التربية الإسلامية"}</strong>${en?"A dive for your subject is on its way.":"نُعدّ غوصة خاصة بمادتك."}</div></div>`)
+const only=params&&params.get("s"),isl=hasIslamic()&&only!=="arabic",ard=hasArDive()&&only!=="islamic"
+if(!isl&&!ard){h(`<div class="wrap"><div class="form-card empty"><strong>${en?"Your dive is on its way":"غوصتك في الطريق"}</strong>${en?"We are preparing a Daily Dive for your subject.":"نُعدّ غوصة خاصة بمادتك."}</div></div>`)
 return}let ok=false,okGrade=0
-for(const g of state.myGrades||[]){const st=await gradeAccess(g,1)
+if(isl)for(const g of state.myGrades||[]){const st=await gradeAccess(g,1)
 if(st==="class"||st==="grant"||st==="staff"){ok=true
 okGrade=g
 break}}let qs=""
@@ -24816,7 +24820,11 @@ if(ok){const today=dubaiDay(0),term=today<=TERM_END[1]?1:today<=TERM_END[2]?2:3
 let codes=[]
 try{const{data:vw}=await sb.from("lesson_views").select("last_seen, lessons(code)").eq("student_id",state.session.user.id).order("last_seen",{ascending:false}).limit(40)
 codes=[...new Set((vw||[]).map(v=>v.lessons&&v.lessons.code).filter(c=>c&&/^Y\d+-/.test(c)))].slice(0,10)}catch(e){}qs=`?g=${okGrade}&t=${term}`+(codes.length?`&l=${encodeURIComponent(codes.join(","))}`:"")}const href=ok?(en?"resources/dive/en.html":"resources/dive/ar.html")+qs:"#/pricing"
-h(`<section class="page-head"><div class="wrap"><h1>🐠 ${en?"Daily Dive":"الغوص اليومي"}</h1><p class="muted">${en?"A daily recall game: seven multiple-choice questions from your Islamic Education lessons.":"لعبة استرجاع يومية: سبعة أسئلة اختيار من متعدد من دروسك في التربية الإسلامية."}</p></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap"><div class="grade-row">\n      <a id="diveHome" class="today-card dive-home${ok?"":" locked"}" href="${href}"${ok?' target="_blank" rel="noopener"':""}>\n      <span class="today-tag">🐠 ${en?"Daily Dive":"الغوص اليومي"}${ok?"":" 🔒"}</span>\n      <strong>${en?"Seven questions, one dive a day":"سبعة أسئلة في غوصة كل يوم"}</strong>\n      <span class="muted" style="font-size:.9rem">${ok?en?"Questions from the lessons you opened last, then from your grade this term. After every right answer you steer your diver and collect pearls.":"أسئلة من آخر الدروس التي فتحتها، ثم من دروس صفك في هذا الفصل. بعد كل إجابة صحيحة تقود غوّاصك وتجمع اللآلئ.":en?"For subscribers. See the plans.":"للمشتركين. اطّلع على الباقات."}</span>\n      <span class="btn btn-dawn btn-small">${ok?en?"Start diving":"ابدأ الغوص":en?"Plans & pricing":"الباقات والأسعار"}</span></a>\n      </div></div></section>`)}async function pageReview(){const h=navH()
+let arOk=false
+if(ard){const st=await gradeAccess(arDiveGrade(),2)
+arOk=st==="class"||st==="grant"||st==="staff"}const arT=dubaiDay(0),arTerm=arT<=TERM_END[1]?1:arT<=TERM_END[2]?2:3
+const arCard=!ard?"":`<a id="diveArabic" class="today-card dive-home${arOk?"":" locked"}" href="${arOk?`resources/dive/arabic.html?g=${arDiveGrade()}&t=${arTerm}`:"#/pricing"}"${arOk?' target="_blank" rel="noopener"':""}>\n      <span class="today-tag">غوصة العربية</span>\n      <strong>سبعة أسئلة، وآخرها سؤال التحدّي</strong>\n      <span class="muted" style="font-size:.9rem">${arOk?"أسئلة من دروسك في اللغة العربية، من الأسهل إلى الأصعب. كلّما أحسنت ارتفع مستواك.":"للمشتركين. اطّلع على الباقات."}</span>\n      <span class="btn btn-dawn btn-small">${arOk?"ابدأ الغوص":"الباقات والأسعار"}</span></a>`
+h(`<section class="page-head"><div class="wrap"><h1>🐠 ${en?"Daily Dive":"الغوص اليومي"}</h1><p class="muted">${en?"A daily recall game: seven multiple-choice questions from your own lessons.":"سبعة أسئلة كل يوم من دروسك، ولآلئك وأيامك المتتالية واحدة في كل المواد."}</p></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap"><div class="grade-row">\n      ${arCard}${!isl?"":`<a id="diveHome" class="today-card dive-home${ok?"":" locked"}" href="${href}"${ok?' target="_blank" rel="noopener"':""}>\n      <span class="today-tag">${en?"Islamic Education Dive":"غوصة التربية الإسلامية"}${ok?"":" 🔒"}</span>\n      <strong>${en?"Seven questions, one dive a day":"سبعة أسئلة في غوصة كل يوم"}</strong>\n      <span class="muted" style="font-size:.9rem">${ok?en?"Questions from the lessons you opened last, then from your grade this term. After every right answer you steer your diver and collect pearls.":"أسئلة من آخر الدروس التي فتحتها، ثم من دروس صفك في هذا الفصل. بعد كل إجابة صحيحة تقود غوّاصك وتجمع اللآلئ.":en?"For subscribers. See the plans.":"للمشتركين. اطّلع على الباقات."}</span>\n      <span class="btn btn-dawn btn-small">${ok?en?"Start diving":"ابدأ الغوص":en?"Plans & pricing":"الباقات والأسعار"}</span></a>`}\n      </div></div></section>`)}async function pageReview(){const h=navH()
 setNav("my")
 if(!state.session){try{sessionStorage.setItem("hiraa.after","#/review")}catch(e){}location.hash="#/login"
 return}const en=state.myTrack==="non_native"||LANG==="en",T2=(a,b)=>en?b:a

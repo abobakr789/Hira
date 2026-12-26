@@ -18714,9 +18714,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=695f46c8e43d";
+    var s=document.createElement("script");s.src="app-more.js?v=60491041d885";
     s.onload=function(){
-      if(window.__moreBuild==="695f46c8e43d")return ok();
+      if(window.__moreBuild==="60491041d885")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21218,7 +21218,7 @@ if(q(".my-link"))q(".my-link").hidden=!learner
 if(q(".memo-link"))q(".memo-link").hidden=!(state.session&&isStudent())
 if(q(".books-link"))q(".books-link").hidden=!state.session
 if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
-if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&hasIslamic())
+if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&(hasIslamic()||hasArDive()))
 divePlace()}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
 if(q(".ach-link"))q(".ach-link").hidden=!state.session
 if(q(".tests-link"))q(".tests-link").hidden=!(state.session&&isStaff())
@@ -24696,8 +24696,13 @@ fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(
 THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
 for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
 new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function hasIslamic(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
-return!mine.length||mine.some(x=>Number(x)===1)}function divePlace(){const a=document.querySelector(".dive-link")
-if(a)a.classList.toggle("dive-off",/^(arabic|social|sanaa)$/.test(state.pageSubject||""))}function setTheme(){divePlace()
+return!mine.length||mine.some(x=>Number(x)===1)}const AR_DIVE=[4]
+function arDiveGrade(){return state.myTrack==="native"?(state.myGrades||[]).map(Number).find(g=>AR_DIVE.includes(g)):undefined}function hasArDive(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
+return arDiveGrade()!=null&&(!mine.length||mine.some(x=>Number(x)===2))}function divePlace(){const a=document.querySelector(".dive-link")
+if(!a)return
+const k=state.pageSubject||"",ar=k==="arabic"
+a.classList.toggle("dive-off",/^(social|sanaa)$/.test(k)||ar&&!hasArDive()||k==="islamic"&&!hasIslamic())
+a.setAttribute("href",ar?"#/dive?s=arabic":k==="islamic"?"#/dive?s=islamic":"#/dive")}function setTheme(){divePlace()
 const r=document.documentElement,k=state.pageSubject
 if(k&&(SUBJECTS[k]||k==="quran"))r.dataset.subj=k
 else delete r.dataset.subj
@@ -28670,7 +28675,7 @@ if(p0==="family")return pageFamily(params)
 if(p0==="my-tests")return pageMyTests(params)
 if(p0==="review")return pageReview()
 if(p0==="cards-today")return pageCardsToday()
-if(p0==="dive")return pageDive()
+if(p0==="dive")return pageDive(params)
 if(p0==="dive-report")return pageDiveReport(params)
 if(/^(igcse|ar-mock)/.test(p0))studyInit()
 if(p0==="ar-mocks")return pageArMocks(params)
