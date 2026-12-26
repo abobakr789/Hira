@@ -6222,6 +6222,8 @@ html[data-theme="dark"] .gd-top { background: #14263B; } html[data-theme="dark"]
 .dn-s.on{border-color:var(--hira,#14a19a);background:var(--hira-soft,#e6f6f4);font-weight:700}
 .dn-rules{line-height:2}
 .dn-write .dn-src{background:var(--stone,#eef1f0);border-radius:12px;padding:10px 14px;line-height:1.9}
+.mx-info{margin:12px 0}.mx-info.pics{font-size:2.4rem;line-height:1.6}.mx-info.pics p{display:flex;flex-wrap:wrap;gap:4px 22px}.mx-info.pics span{white-space:nowrap}
+.mk-adm summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0}
 .dn-open .dn-op{border-top:1px solid var(--line,#dde2e0);margin-top:22px;padding-top:14px}
 .dn-open .dn-op h2{font-size:1.1rem;margin:0 0 8px}
 .dn-open .dn-oq{font-weight:700;line-height:1.9;font-size:1.08rem}
@@ -19324,9 +19326,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=b0c1d2edffa4";
+    var s=document.createElement("script");s.src="app-more.js?v=c1653f172a9d";
     s.onload=function(){
-      if(window.__moreBuild==="b0c1d2edffa4")return ok();
+      if(window.__moreBuild==="c1653f172a9d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23290,6 +23292,7 @@ const DARNA_NUM={واحد:1,واحده:1,اثنان:2,اثنين:2,اثنتان:
 ;;;let darnaAudio=null
 ;;;;;let mxWl=null
 ;
+let mxPart=null
 ;
 ;
 ;
@@ -23334,7 +23337,8 @@ const MXI_CUR={british:"بريطاني",american:"أمريكي",ib:"البكال
 ;;const AF={test:"maeyar_ss",track:"native",stage:"1-2",form:1,round:1}
 const AF_STEPS=[10,20,30,40,50,60,70,80,90,95]
 const AF_DIFF={e:"سهل",m:"متوسط",h:"صعب"}
-;;;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global citizenship","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Sounds and letters","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
+;;;const MK_T={writing:"الكتابة",speaking:"التحدث",open:"الإجابات المفتوحة",recite:"التلاوة",reading:"القراءة الجهرية"}
+;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global citizenship","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Sounds and letters","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
 const MX_NAME_EN={darna:"Hiraa Benchmark · National Identity (Darna)",maeyar_ie:"Hiraa Benchmark · Islamic Education",maeyar_ar:"Hiraa Benchmark · Arabic",maeyar_ss:"Hiraa Benchmark · Social Studies"}
 ;
 ;
@@ -29322,7 +29326,7 @@ if(p0==="manage"){setTimeout(voiceInvite,3e3)
 return pageManage(params)}if(p0==="buddy-log")return pageBuddyLog(params)
 if(p0==="test"&&parts[1])return pageTest(parts[1])
 if(p0==="result"&&parts[1])return pageResult(parts[1],params)
-if(state.session&&isStaff()&&!isSuper()&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
+if(state.session&&isStaff()&&!isSuper()&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"&&p0!=="maeyar-recite"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
 navH()(`<div class="wrap loading">${CT("هذه الصفحة غير متاحة لحسابك.","This page is not available for your account.")} <a href="#/manage">${CT("ارجع إلى صفحتك","Back to your page")}</a></div>`)
 return}if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
