@@ -11973,9 +11973,8 @@ html.v2.v2-lesson .lesson-lay.on #panel.panel { max-width: 1180px; }
 .lesson-lay.on .lh-goal .lx-out { margin-top: 0; }
 .lesson-lay.on .lesson-bar { position: sticky; top: calc(var(--ll-top, 66px) + 18px); z-index: 6; max-height: calc(100vh - var(--ll-top, 66px) - 36px); overflow: hidden auto; scrollbar-width: thin; border: 0; background: none; }
 .lesson-lay.on .lesson-bar > .wrap { display: flex; flex-direction: column; width: 100%; }
+.ll-grp { display: contents; }
 .lesson-lay.on .lh-row, .lesson-lay.on .lesson-bar .ls-steps, .lesson-lay.on .lesson-bar .lesson-tabs { display: contents !important; }
-.lesson-lay.on :is(.ls-learn, .lesson-tab[data-g="learn"]) { order: 1; } .lesson-lay.on .ls-practice { order: 2; } .lesson-lay.on .lesson-tab[data-g="practice"] { order: 3; } .lesson-lay.on .ls-check { order: 4; } .lesson-lay.on .lesson-tab[data-g="check"] { order: 5; }
-.lesson-lay.on .ls-learn { order: 0; }
 html .lesson-lay.on .lesson-bar .ls-steps .ls-step.ls-step.ls-step { position: relative; flex: none; justify-content: flex-start; gap: 12px; width: 100%; min-height: 52px; padding: 6px 10px !important; border: 0 !important; border-radius: 12px !important; text-align: start !important; }
 .lesson-lay.on .lesson-bar .ls-step .ls-k { width: 32px; height: 32px; box-sizing: border-box; border: 2px solid var(--line); background: var(--paper); color: var(--muted); font-size: .92rem; }
 .lesson-lay.on .lesson-bar .ls-step[aria-pressed="true"] .ls-k { border-color: #1266BB; background: #1266BB; color: #fff; }
@@ -12010,6 +12009,17 @@ html .lesson-lay.on .lesson-bar .ls-steps .ls-step.ls-step.ls-step[aria-pressed=
 .lesson-lay.on .ls-step::before, .lesson-lay.on .lesson-tab:not([data-g="check"])::before { content: ""; position: absolute; inset-inline-start: 25px; top: 0; bottom: 0; width: 2px; background: var(--line); }
 .lesson-lay.on .ls-learn::before { top: 50%; } .lesson-lay.on .ls-check::before { bottom: 50%; } .lesson-lay.on .lesson-tab:not([data-g="check"])::before { inset-inline-start: -23px; top: -2px; bottom: -2px; }
 @media print { .lesson-lay.on { display: block; width: 100%; } .lesson-lay.on .lesson-bar { display: none; } }
+
+
+.ls-cls { line-height: 1.7; } .ls-cls button { padding: 4px 0; border: 0; background: none; color: #0D4C8C; font: inherit; font-weight: 700; cursor: pointer; } .ls-cls button:focus-visible { outline: 3px solid #1266BB; outline-offset: 2px; border-radius: 4px; }
+html[data-theme="dark"] .ls-cls button { color: #9CD0FF; }
+
+.lh-goal ~ #panel .sm-staff .sl-box.tch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; border: 1px solid #B9DAF5 !important; border-radius: 12px; }
+.sm-staff .sl-box.tch .sl-h { flex: 1 1 240px; margin: 0; } .sm-staff .sl-box.tch .td-cta { margin: 0; } .sm-staff .sl-box.tch .td-cta > small { display: none; }
+.sm-staff .sl-box.tch > :is(.td-up, .td-papers, .res-list) { flex: 1 1 100%; } .sm-staff .sl-box.tch .td-cta:has(.td-papers) { flex: 1 1 100%; }
+html[data-theme="dark"] .lh-goal ~ #panel .sm-staff .sl-box.tch { border-color: #2B567F !important; }
+
+@media (min-width: 1061px) and (max-width: 1279px) { body:has(.lesson-lay.on.wide:not(.open)) .salem:not(.open, :hover, :focus-within) { transform: translateX(70%); } [dir="ltr"] body:has(.lesson-lay.on.wide:not(.open)) .salem:not(.open, :hover, :focus-within) { transform: translateX(-70%); } }
 
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
@@ -12857,7 +12867,7 @@ body.has-shbar{padding-bottom:calc(60px + env(safe-area-inset-bottom))}body.has-
 
 html.st-tools #main .grade-row,html.st-tools #main .now-sec{display:none!important}
 
-@media (max-width:900px){.duel-fab{position:static;margin:22px auto 30px;min-height:52px;padding:12px 24px;font-size:1.05rem}}
+.duel-fab{position:static;margin:22px auto 30px;min-height:52px;padding:12px 24px;font-size:1.05rem}
 @media (max-width:640px){body.has-salem #buddyFab:not(.open){transition:opacity .2s;}body.has-salem:not(.salem-end) #buddyFab:not(.open){opacity:0!important;pointer-events:none!important;visibility:hidden}}
 a.kj-n{text-decoration:none}html.kh-mode #main{padding-top:0;margin-top:0}.kh.sh{padding-top:0}.sh-cur>img,.sh-next img{object-position:50% 22%}
 .sh-tests{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}.sh-tests li{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:18px;background:#0F4F96;color:#fff}.sh-tests span{flex:1;min-width:0}.sh-tests small{display:block;color:#CFE6F8;font-size:.95rem}.sh-tests b{font-size:1.2rem;line-height:1.6}.sh-tests time{color:#fff}.sh-tests .btn{background:#fff;color:#0F4F96;border-color:#fff}
@@ -18593,9 +18603,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=a50c6d9059b9";
+    var s=document.createElement("script");s.src="app-more.js?v=1d3025b8cfe9";
     s.onload=function(){
-      if(window.__moreBuild==="a50c6d9059b9")return ok();
+      if(window.__moreBuild==="1d3025b8cfe9")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -26439,7 +26449,7 @@ list.forEach(c=>{const same=list.filter(x=>x.name===c.name)
 if(same.length<2)return
 const sc=x=>x.schools&&x.schools.name_ar||"",yr=x=>x.academic_year||"",uniq=f=>new Set(same.map(f)).size===same.length
 T[c.id]=(uniq(yr)?[yr(c)]:uniq(sc)?[sc(c)]:[sc(c),yr(c)]).filter(Boolean).join(" · ")})
-return c=>esc(c.name)+(T[c.id]?` <small class="cls-tag">${esc(T[c.id])}</small>`:"")};const LX_DEFAULT=true
+return c=>esc(c.name)+(T[c.id]?` <small class="cls-tag">${esc(T[c.id])}</small>`:"")}const LX_DEFAULT=true
 function lxOn(){try{const v=localStorage.getItem("hira-lx")
 if(v==="0")return false
 if(v==="1")return true}catch(e){}return LX_DEFAULT};;;;;async function tdPaperCtx(l,u,summary,evs,extra){const en=u.track==="non_native"
