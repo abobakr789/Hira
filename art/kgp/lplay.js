@@ -110,7 +110,7 @@ return`L${P(-.45,0)}C${P(-.3,.35)} ${P(-.85,.4)} ${P(-.75,.85)}C${P(-.65,1.35)} 
 const d=`M${x} ${y}`+side(x,y,x+w,y,r?-sign(c,r):0)+side(x+w,y,x+w,y+h0,c<cols-1?sign(c+1,r+5):0)+side(x+w,y+h0,x,y+h0,r<rows-1?sign(c,r+1):0)+side(x,y+h0,x,y,c?-sign(c,r+5):0)+"Z"
 return{x,y,w,h:h0,svg:src=>`<svg viewBox="${x} ${y} ${w} ${h0}" width="100%" height="100%" aria-hidden="true"><defs><clipPath id="${uid}-${c}-${r}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${uid}-${c}-${r})"><rect x="-5" y="-5" width="110" height="110" fill="#FFF6E0"/><path d="M-5-5h55v55H-5z" fill="#BFE6EF"/><path d="M50-5h55v55H50z" fill="#FFE7A3"/><path d="M-5 50h55v55H-5z" fill="#CDE8BC"/><path d="M50 50h55v55H50z" fill="#FFD9C7"/><image href="${src}" x="6" y="6" width="88" height="88"/></g><path d="${d}" fill="none" stroke="#0B2F52" stroke-width="1.3" stroke-linejoin="round"/></svg>`}}let uids=0,greeted=false
 const HAND='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 25V8a4 4 0 0 1 8 0v12l12 3q5 1.5 4 7l-2 10q-1 5-6 5H23q-4 0-6-4L9 30q-2-4 1-6t7 1z" fill="#fff" stroke="#0B2F52" stroke-width="2.5" stroke-linejoin="round"/></svg>'
-const puppet=(host,who,opt)=>{const none={do(){},look(){},busy:()=>false,dispose(){}},flat=()=>{if(host.isConnected)host.insertAdjacentHTML("beforeend",`<img alt="" src="art/${who}/pose-welcome.webp">`)}
+const puppet=(host,who,opt)=>{const none={do(){},look(){},busy:()=>false,dispose(){}},flat=()=>{if(host.isConnected)host.insertAdjacentHTML("beforeend",`<img alt="" src="${window.HiraPuppet?window.HiraPuppet.paint(`art/${who}/pose-welcome.webp`):`art/${who}/pose-welcome.webp`}">`)}
 if(!window.HiraPuppet){flat()
 return none}const p=window.HiraPuppet.mount(host,who,opt)
 p.ready.catch(()=>{p.dispose()
@@ -119,7 +119,7 @@ return p}
 let pupP
 const needPuppet=()=>pupP||(pupP=new Promise(ok=>{if(window.HiraPuppet)return ok()
 const s=document.createElement("script")
-s.src="art/kgp/puppet.js?v=4"
+s.src="art/kgp/puppet.js?v=5"
 s.onload=ok
 s.onerror=()=>{s.remove()
 pupP=null
@@ -127,6 +127,7 @@ ok()}
 document.head.append(s)
 setTimeout(ok,5e3)}))
 function open(o,L,game,queue){unlock()
+if(window.HiraPuppet&&window.HiraPuppet.dress)L=window.HiraPuppet.dress(o.code||o.codes,L,o.journey)
 const root=o.root,k=o.en?1:0,mine=++run
 root.querySelectorAll(".kgp-dlg").forEach(d=>d.remove())
 const T=(a,b)=>o.en?b:a

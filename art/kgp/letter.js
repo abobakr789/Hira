@@ -361,7 +361,7 @@ const L={letter:D,say:{lsee:`حَرْفُ «${D.l}»`,lfind:`حَرْفُ «${D.
 const G=()=>LV[S.lv].g
 const go=g=>{demo=false
 const A=G(),i=A.indexOf(g),rest=LV[S.lv].rest||99,q=A.slice(i+1,i<rest?rest:A.length),seen=new Set
-HiraKGL.play({code:D.code,pid,root:document.body,back:draw,log:x=>{const gm=Object.keys(SKG).find(k=>SKG[k].includes(x.s))
+HiraKGL.play({code:D.code,journey:1,pid,root:document.body,back:draw,log:x=>{const gm=Object.keys(SKG).find(k=>SKG[k].includes(x.s))
 if(!seen.has(gm)){seen.add(gm)
 S.log=S.log.filter(z=>!SKG[gm].includes(z.s))}S.log.push(x);(S.t=S.t||{})[gm]=Date.now()
 save()},onFinish:async k=>{const c=k.slice(3)
@@ -379,7 +379,7 @@ const x=host.querySelector("[data-clr]")
 if(x)x.onclick=()=>{S=zero(S.lv)
 save()
 draw()}
-host.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go(b.dataset.g))}const girl=D.who==="salama",still0=girl?"art/salama/pose-walk.webp":"art/home/journey/walk-0.webp",glad=girl?"art/salama/pose-cheer.webp":"art/home/journey/salem-cheer.webp"
+host.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go(b.dataset.g))}const girl=D.who==="salama",wn=(+(/L0*(\d+)$/.exec(D.code||"")||[0,0])[1]>>1)%3,wd=wn?`art/wear/salama${wn}/`:"art/salama/",still0=girl?wd+"pose-walk.webp":"art/home/journey/walk-0.webp",glad=girl?wd+"pose-cheer.webp":"art/home/journey/salem-cheer.webp"
 function card(board){const d=document.createElement("dialog")
 d.className="kgl-dlg"
 host.append(d)

@@ -2,11 +2,22 @@ window.HiraPuppet=function(){const W=560,H=790,GY=760,D=Math.PI/180,cache={}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x)
 return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0]
 const CH={salem:{base:230,g:"L",sh:{L:[194,247],R:[286,254]},len:[70,68],w:[23,25,26,26],ink:"#272637",c:"#f5f5fb",s:"#dcdfee",head:[243,214],rigid:206,soft:130,tail:.3,order:["head","arms0","feet","torso","arms"],eye:[{x:201.5,y:126,rx:14.5,ry:19,px:9.6,py:11.6},{x:264.5,y:134.5,rx:18.5,ry:20,px:11.2,py:12.6}],brow:[[[186,97],[197,82],[215,87]],[[253,93],[272,90],[287,108]]],bw:4.6,mouth:[229,167,23,.05],skin:"#ffc983",blush:[[188,153],[271,163]]},salama:{base:172,g:"R",sh:{L:[103,280],R:[226,262]},len:[62,60],w:[22,24,26,22],ink:"#18202e",c:"#86b3e4",s:"#6b9bd2",head:[178,205],rigid:186,soft:62,tail:0,up:20,order:["feet","arms0","torso","arms","head","fore"],eye:[{x:161,y:126,rx:20.5,ry:20.5,px:11.4,py:14.6,lash:[[-20,-5,-31,-9],[-21,0,-33,0]]},{x:226.5,y:117,rx:12.5,ry:20,px:8.2,py:14.4,lash:[[10,-13,16,-18],[12,-8,18,-11]]}],brow:[[[133,98],[148,78],[173,82]],[[214,77],[226,65],[239,83]]],bw:4,mouth:[200,161,20.5,-.06],skin:"#ffd2a0",blush:[[140,150],[234,144]]}}
-const load=who=>cache[who]||(cache[who]=Promise.all([fetch(`art/kgp/puppet/${who}.json?v=1`).then(r=>{if(!r.ok)throw 0
+const WC={salem:[null,{c:"#a9d8f6",s:"#8cc0e2"}],salama:[null,{c:"#f0bc99",s:"#d69c78"},{c:"#e3d7b3",s:"#c5b78f"}]},now={salem:0,salama:0}
+const FIX={salem:/art\/boy|icons-v13\/cover-eyes|icons-v13\/sleeping|icons-v13\/thanks|art\/lantern|subjects\/sanaa|art\/boy|art\/family|oral\/scared/,salama:/icons-v13\/family|art\/mother|art\/family|art\/girl/}
+const paint=t=>t.replace(/art\/(?:wear\/salem\d\/i-|icons-v13\/)(quiet|speaking|sad-child|angry-child)\.webp/g,(m,f)=>now.salem?`art/wear/salem${now.salem}/i-${f}.webp`:`art/icons-v13/${f}.webp`).replace(/art\/(?:wear\/(salem|salama)\d|(salem|salama))\/([a-z-]+\.webp)/g,(m,a,b,f)=>{const w=a||b
+return now[w]?`art/wear/${w}${now[w]}/${f}`:`art/${w}/${f}`})
+function dress(code,L,journey){const m=/L0*(\d+)$/.exec([].concat(code||"")[0]||""),n=m?+m[1]>>1:Math.random()*6|0
+let t=""
+try{t=JSON.stringify(L)||""}catch(e){}for(const w in WC)now[w]=FIX[w].test(t)||journey&&w==="salem"?0:n%WC[w].length
+const seen=new Set,walk=o=>{if(!o||typeof o!=="object"||seen.has(o))return
+seen.add(o)
+for(const k of Object.keys(o))if(typeof o[k]==="string"){if(o[k].includes("art/"))o[k]=paint(o[k])}else walk(o[k])}
+try{walk(L)}catch(e){}return L}const load=(who,n=0)=>cache[who+n]||(cache[who+n]=Promise.all([fetch(`art/kgp/puppet/${who}.json?v=1`).then(r=>{if(!r.ok)throw 0
 return r.json()}),new Promise((ok,no)=>{const i=new Image
 i.onload=()=>ok(i)
 i.onerror=no
-i.src=`art/kgp/puppet/${who}.webp?v=2`})]).catch(e=>{delete cache[who]
+i.src=n?`art/wear/${who}${n}/puppet.webp`:`art/kgp/puppet/${who}.webp?v=2`})]).catch(e=>{delete cache[who+n]
+if(n)return load(who,0).then(([a,i])=>[a,i,1])
 throw e}))
 const SP={a1:[130,.72],a2:[150,.62],b1:[110,.75],b2:[130,.64],ar:[170,.5],br:[170,.5],tilt:[46,1],nod:[70,1],turn:[50,1],lean:[40,1],sq:[260,.42],x:[40,.9],gx:[420,1],gy:[420,1],happy:[190,.95],lid:[200,1],brL:[150,.7],brR:[150,.7],brT:[150,.8],open:[420,.85],smile:[140,.9],round:[200,.9],blush:[40,1],sho:[160,.7]}
 const REST={a1:17,a2:7,b1:15,b2:6,ar:0,br:0,tilt:0,nod:0,turn:0,lean:0,sq:0,x:0,gx:0,gy:.05,happy:0,lid:0,brL:0,brR:0,brT:0,open:0,smile:.75,round:0,blush:0,sho:0,ah:"rest",bh:"rest"}
@@ -156,7 +167,7 @@ if(t>.3&&t<1){P.gx=-.75
 P.gy=-.3
 P.turn=-.6}return t<1.2}
 const SETS={yes:["jump","clap","thumb","pump"],oops:["think","shrug","oh"],fidget:["look","stretch","wave"]}
-function mount(host,who,o={}){const C=CH[who],cv=document.createElement("canvas"),g=cv.getContext("2d")
+function mount(host,who,o={}){const worn=now[who],C={...CH[who],...WC[who][worn]},cv=document.createElement("canvas"),g=cv.getContext("2d")
 cv.className="kgp-pup"
 cv.setAttribute("aria-hidden","true")
 host.append(cv)
@@ -461,7 +472,8 @@ if(dt>.03)heavy++
 else heavy=Math.max(0,heavy-.5)
 if(heavy>45)slow=true
 skip=slow&&!skip
-if(!skip)draw()}api.ready=load(who).then(([a,i])=>{if(!on)return
+if(!skip)draw()}api.ready=load(who,worn).then(([a,i,plain])=>{if(plain)Object.assign(C,CH[who])
+if(!on)return
 A=a
 im=i
 if(calm){O={}
@@ -485,4 +497,4 @@ level=soft=drape=drapeV=hem=hemV=0
 if(n)start(n)
 for(let i=0;i<t*120;i++)think(1/120)
 draw()}
-return api}return{mount,load}}()
+return api}return{mount,load,dress,paint}}()
