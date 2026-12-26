@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="144b9a15a160"
+window.__moreBuild="fbb3311e8fda"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -21328,8 +21328,14 @@ document.getElementById("bpOut").innerHTML=`<p class="muted">تعذّر الإص
 return}if(!r||!(r.passes||[]).length){document.getElementById("bpOut").innerHTML='<p class="muted">لا طلاب في هذا الفصل.</p>'
 return}document.getElementById("bpOut").innerHTML=`<p>✓ أُصدرت ${r.passes.length} بطاقة. تُفتح نافذة الطباعة الآن.</p>`
 await printBenchPasses(r)}}var hbName=en=>en?`<b class="hb-n" dir="ltr">${HB_WORD}<span>Benchmark</span></b>`:`<b class="hb-n" dir="rtl"><span>معيار</span>${HB_WORD}</b>`
-var hbQr=(QR,text)=>QR.svg(text,"hb-qr")
-async function printBenchPasses(r0){if(Array.isArray(r0)){const L=r0.filter(x=>x&&(x.passes||[]).length)
+function hbQr(QR,text){const box=document.createElement("div"),m=new QR(box,{text,width:64,height:64,correctLevel:QR.CorrectLevel.H})._oQRCode,n=m.getModuleCount(),c=n/2
+const eye=(y,x)=>y<7&&x<7||y<7&&x>=n-7||y>=n-7&&x<7,core=(y,x)=>Math.abs(x+.5-c)<4.1&&Math.abs(y+.5-c)<6.6
+const on=(y,x)=>y>=0&&x>=0&&y<n&&x<n&&!eye(y,x)&&!core(y,x)&&m.isDark(y,x),r=.5
+let d=""
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(!on(y,x))continue
+const u=on(y-1,x),b=on(y+1,x),l=on(y,x-1),g=on(y,x+1),A=(k,dx,dy,ex,ey)=>k?`l${dx} ${dy}l${ex} ${ey}`:`a${r} ${r} 0 0 1 ${dx+ex} ${dy+ey}`
+d+=`M${x} ${y+r}${A(u||l,0,-r,r,0)}${A(u||g,r,0,0,r)}${A(b||g,0,r,-r,0)}${A(b||l,-r,0,0,-r)}z`}const E=(x,y,sx,sy)=>`<g transform="translate(${x+3.5} ${y+3.5}) scale(${sx} ${sy})"><path fill-rule="evenodd" d="M3.5 3.5H-1.2A2.3 2.3 0 0 1 -3.5 1.2V-1.2A2.3 2.3 0 0 1 -1.2 -3.5H1.2A2.3 2.3 0 0 1 3.5 -1.2zM2.5 2.5V-1.1A1.4 1.4 0 0 0 1.1 -2.5H-1.1A1.4 1.4 0 0 0 -2.5 -1.1V1.1A1.4 1.4 0 0 0 -1.1 2.5z"/><path d="M1.5 1.5H-.5A1 1 0 0 1 -1.5 .5V-.5A1 1 0 0 1 -.5 -1.5H.5A1 1 0 0 1 1.5 -.5z"/></g>`
+return`<svg viewBox="0 0 ${n} ${n}" class="hb-qr" fill="currentColor" role="img" aria-label="QR"><path d="${d}"/>${E(0,0,1,1)}${E(n-7,0,-1,1)}${E(0,n-7,1,-1)}${HB_EMBLEM.replace("<svg ",`<svg x="${c-2.9}" y="${c-5.85}" width="5.8" height="11.7" `)}</svg>`}async function printBenchPasses(r0){if(Array.isArray(r0)){const L=r0.filter(x=>x&&(x.passes||[]).length)
 for(let k=0;k<L.length;k++)await printBenchPasses(Object.assign({},L[k],{_k:k,_last:k===L.length-1}))
 return}const r=r0,K=r._k==null?"":r._k+"_",APP=r._k>0
 const QR=await loadQr()
@@ -23326,37 +23332,20 @@ if(p&&typeof p.bl==="number"){if(blSeen!=null&&p.bl>blSeen){const a=HB_AL[p.ak]|
 toast(a[0]+" "+CT(a[1],a[2]))
 dpBeep(a[3])
 try{navigator.vibrate&&navigator.vibrate(a[4]?[60,40,60,40,120]:[120,60,120])}catch(e){}}blSeen=p.bl}}
-let fbSeen=0
-const fbPull=async()=>{if(!state.session)return
-const{data}=await sb.from("notifications").select("id, title, body, created_at").eq("user_id",state.session.user.id).eq("kind","support").is("read_at",null).gte("created_at",new Date(Date.now()-15*6e4).toISOString()).order("created_at",{ascending:false}).limit(1)
-const n=data&&data[0],shell=document.getElementById("dpShell")
-if(!n||!shell||!n.body)return
-let c=document.getElementById("dpFb")
-if(!c){c=document.createElement("div")
-c.id="dpFb"
-c.className="dp-card dp-fb"
-c.setAttribute("role","status")
-shell.insertBefore(c,shell.children[1]||null)}c.innerHTML=`<h2>${CT("فيدباك من معلمك","Feedback from your teacher")}</h2>${String(n.body).split("\n").map(x=>`<p dir="auto">${esc(x)}</p>`).join("")}<button type="button" class="btn btn-dawn btn-small">${CT("قرأتها","Got it")}</button>`
-c.querySelector("button").onclick=()=>{c.remove()
-sb.from("notifications").update({read_at:(new Date).toISOString()}).eq("id",n.id).then(refreshBell)}
-try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}c.scrollIntoView({block:"nearest",behavior:"smooth"})}
 const applyPos=()=>{tmApply(L&&L.state!=="done"?L.pos:null)
-if(L&&L.pos&&L.pos.fb&&L.pos.fb!==fbSeen){fbSeen=L.pos.fb
-fbPull()}const panel=document.getElementById("dpSlide")
+const panel=document.getElementById("dpSlide")
 if(!panel)return
 const p=L&&L.pos,on=!!(L&&p&&p.on&&L.deck&&L.state!=="done")
+panel.hidden=!on
+if(!on)return
 const fr=document.getElementById("dpFr")
-panel.hidden=!on||!!L&&fr.dataset.bad===L.deck
-if(panel.hidden)return
 if(fr.dataset.src!==L.deck){fr.dataset.src=L.deck
 fr.src=String(L.deck).split("?")[0]
 deckIdentity(fr)
 fr.onload=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
-if(d&&!d.getElementById("stage")){fr.dataset.bad=L.deck
-panel.hidden=true
-return}w.__followPending=L.pos
+w.__followPending=L.pos
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/follow.js?v=20261226a",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/follow.js?v=20261222e",location.href.split("#")[0]).href
 d.head.appendChild(s)}catch(e){}}}try{const w=fr.contentWindow
 if(w&&w.__follow)w.__follow(p)
 else if(w)w.__followPending=p}catch(e){}}
@@ -24385,13 +24374,13 @@ const{data,error}=await sb.rpc("family_tokens_batch",{p_students:part.map(s=>s.i
 if(error){w.close()
 toast(error.message)
 return}part.forEach(s=>toks.push([s,data[s.id]]))}if(!window.QRCode)await new Promise(res=>{const sc=document.createElement("script")
-sc.src=artUrl("art/lib/hiraa-qr.js")
+sc.src=artUrl("art/lib/qrcode.min.js")
 sc.onload=res
 sc.onerror=res
 document.head.appendChild(sc)})
 const qr=txt=>{const d=document.createElement("div")
-try{new QRCode(d,{text:txt,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}catch(e){}const c=d.querySelector("img")
-return c?c.src:""}
+try{new QRCode(d,{text:txt,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}catch(e){}const c=d.querySelector("canvas")
+return c?c.toDataURL():""}
 const cards=toks.map(([s,t])=>`<div class="fc"><div class="fc-h">حراء · ربط ولي الأمر</div><img src="${qr(famUrl(t))}" alt=""><b>${esc(s.full_name_ar)}</b>${s._cls||cls?`<small>${esc((s._cls||cls).name)} · ${GR((s._cls||cls).year_group)}</small>`:""}\n      <p>امسح الرمز بكاميرا الجوال، ثم سجّل برقم هاتفك أو ادخل بحسابك، فيرتبط حسابك بابنك فورًا.</p><p class="en">Scan with your phone camera, then sign up with your phone number or sign in, your child is linked instantly.</p></div>`).join("")
 w.document.open()
 w.document.write(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>بطاقات أولياء الأمور</title><style>\n      body{font-family:Tahoma,Arial,sans-serif;margin:10mm}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}\n      .fc{border:1.5px dashed #0F7A55;border-radius:10px;padding:5mm;text-align:center;break-inside:avoid;font-size:10pt}\n      .fc-h{color:#0F7A55;font-weight:700;margin-bottom:2mm}.fc img{width:34mm;height:34mm}.fc b{display:block;font-size:12pt;margin-top:2mm}.fc small{color:#555}.fc p{margin:2mm 0 0;font-size:8.5pt;line-height:1.5}.fc .en{direction:ltr;color:#555}\n      @media print{body{margin:6mm}}</style></head><body><div class="grid">${cards}</div><script>setTimeout(()=>print(),600)<\/script></body></html>`)
