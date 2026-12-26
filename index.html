@@ -12503,6 +12503,15 @@ a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; 
 @media (max-width: 360px) { .hn-bk b { font-size: .78rem; } }
 @media (prefers-reduced-motion: reduce) { .hn-no { animation: none; } }
 
+.hn-sj { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 26px; background: #DDF1FF; } .hn-sj button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; font: inherit; font-weight: 700; color: #0D4C8C; cursor: pointer; } .hn-sj button[aria-pressed="true"] { background: #1266BB; color: #fff; }
+.hn-show .hn-of { margin: 18px 0 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; } .hn-of bdi { font-weight: 700; font-size: 1.2rem; color: #0A2647; } .hn-of span { color: #3F566D; }
+.hn-pg { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 28px; } .hn-pg img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 16px; background: #DDF1FF; } .hn-tx { text-align: start; } .hn-tx p { font-size: 1.22rem; line-height: 2; } .hn-tx p b { color: #1266BB; } .hn-tx p b.hn-t { color: #0B2F52; } .hn-tx small { display: block; margin-top: 12px; color: #3F566D; font-size: .92rem; } .hn-tx .btn { margin-top: 16px; }
+.hn-nv { display: flex; justify-content: center; gap: 10px; margin-top: 20px; } .hn-nv button { min-width: 96px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 23px; background: #DDF1FF; color: #0D4C8C; font: inherit; font-weight: 700; cursor: pointer; } .hn-nv button:disabled { opacity: .45; cursor: default; } .hn-nv .hn-au { background: #1266BB; color: #fff; } .hn-nv [hidden] { display: none; }
+.hn-ws { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; } .hn-ws button { flex: 0 0 300px; scroll-snap-align: center; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #0D4C8C; cursor: zoom-in; } .hn-ws img { display: block; width: 100%; height: auto; border: 1px solid #B9D3EA; border-radius: 10px; } .hn-ws span { display: block; margin-top: 8px; }
+.hn-zoom { position: fixed; inset: 0; margin: auto; width: min(96vw, 900px); max-width: none; height: 92vh; height: 92dvh; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #fff; overflow: hidden; } .hn-zoom > div { height: 100%; overflow: auto; } .hn-zoom img { display: block; width: 100%; height: auto; } .hn-zoom::backdrop { background: rgba(10, 38, 71, .7); } .hn-zoom .hn-close { z-index: 1; top: auto; bottom: 14px; background: #1266BB; color: #fff; }
+.hn-play { text-align: start; } .hn-play > p { text-align: center; } .hn-play .arc-back, .hn-play [data-menu] { display: none; }
+@media (max-width: 760px) { .hn-sj { display: flex; flex-wrap: nowrap; } .hn-sj button { flex: 1 1 auto; padding: 0 6px; font-size: .88rem; line-height: 1.3; } .hn-pg { grid-template-columns: 1fr; gap: 14px; } .hn-tx { text-align: center; } .hn-tx p { font-size: 1.1rem; line-height: 1.9; } .hn-nv { gap: 8px; } .hn-nv button { flex: 1; min-width: 0; padding: 0 10px; } .hn-ws button { flex-basis: 82%; } .hn-zoom img { width: 760px; max-width: none; } }
+
 
 .mj-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start;max-width:1180px;margin:auto}
 .mj-map{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#BFE3F8;box-shadow:0 3px 14px #0B2F5226;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -14577,7 +14586,7 @@ const html=en=>{const T=(a,b)=>en?b:a
 const M=[["lessons",T("الدروس","Lessons"),T("بشرحها وعروضها وبطاقاتها","With slides, notes and flashcards")],["books",T("الكتب","Books"),T("كتب مصوّرة من دروس الطالب","Illustrated, from the lessons")],["games",T("الألعاب التعليمية","Learning games"),T("تثبّت ما تعلّمه الطالب","To make learning stick")],["questions",T("الأسئلة","Questions"),T("بإجاباتها، للتدريب والتقييم","Answered, for practice and assessment")],["tests",T("الاختبارات","Tests"),T("تشخيصي وبعدي واختبار لكل وحدة","Diagnostic, post and unit tests")],["sheets",T("أوراق العمل والأنشطة","Worksheets and activities"),T("بمستويات تناسب كل طالب","Levelled for every student")]]
 return`<section class="hn no-tr" id="hnSec" dir="${en?"ltr":"rtl"}" aria-labelledby="hnH"><div class="wrap"><div class="hn-box">\n      <h2 id="hnH">${T("ماذا ينتظرك في حراء؟","What is waiting for you at Hiraa?")}</h2>\n      <dl class="hn-row">${M.map((m,i)=>`<div data-k="${m[0]}"><dt>${m[1]}</dt><dd class="hn-n">${odo("+"+fmt(floor2(D.all[i])))}</dd><dd class="hn-t">${m[2]}</dd>${/books|games|sheets/.test(m[0])?`<dd class="hn-x"><button type="button" data-x="${m[0]}" aria-expanded="false" aria-controls="hnShow">${m[0]==="games"?T("جرّب لعبة","Try one"):T("شاهد مثالًا","See one")}</button></dd>`:""}</div>`).join("")}</dl>\n      <div class="hn-show" id="hnShow" hidden></div>\n      <div class="hn-pick"><p id="hnP">${T("اختر الصف لترى ما فيه","Choose a grade to see what is inside")}</p>\n        <div class="hn-rail" role="group" aria-labelledby="hnP"><img class="hn-plane" src="art/home/sky/plane.webp" alt="" width="455" height="240" loading="lazy">\n          ${[["all",T("الكل","All"),T("كل الصفوف","All grades")],["0",T("الروضة","KG"),T("الروضة","KG")]].concat(Array.from({length:12},(_,i)=>[String(i+1),String(i+1),T("الصف ","Grade ")+(i+1)])).map(x=>`<button type="button" data-g="${x[0]}" aria-label="${x[2]}" aria-pressed="${x[0]==="all"}"><span>${x[1]}</span></button>`).join("")}</div>\n        <p class="hn-sub" hidden></p>\n        <div class="hn-foot" hidden><div class="hn-tr" role="group" aria-label="${T("المسار","Track")}"><button type="button" data-t="n" aria-pressed="${!en}">${T("الناطقون بالعربية","Arabic speakers")}</button><button type="button" data-t="x" aria-pressed="${!!en}">${T("غير الناطقين بها","Non-Arabic speakers")}</button></div><a class="btn btn-primary" href="#/try"></a></div>\n        <p class="hn-sr" aria-live="polite"></p></div>\n    </div></div></section>`}
 let samP=null
-const sam=()=>samP||(samP=Promise.all(["art/home/nums.json","art/home/shelf/shelf.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0
+const sam=()=>samP||(samP=Promise.all(["art/home/nums.json","art/home/shelf/shelf.json","art/home/best.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0
 return r.json()}))).catch(e=>{samP=null
 throw e}))
 const E=t=>String(t).replace(/[&<>"']/g,m=>"&#"+m.charCodeAt(0)+";")
@@ -14594,16 +14603,20 @@ const name=x=>+x===0?T("الروضة","KG"):T("الصف ","Grade ")+x
 async function sample(k){open=k
 const n=++seq
 S.querySelectorAll("[data-x]").forEach(b=>b.setAttribute("aria-expanded",String(b.dataset.x===k)))
-if(!k){box.hidden=true
+if(!k){hush()
+box.hidden=true
 box.innerHTML=""
 return}let J
 try{J=await sam()}catch(e){if(n===seq){box.hidden=false
 box.innerHTML=`<p>${T("تعذّر تحميل المثال. حاول مرة أخرى.","Could not load the example. Please try again.")}</p>`}return}if(n!==seq)return
-const y=g==="all"?5:+g,i=y-1,ltr=t==="x",dir=ltr?"ltr":"rtl",lang=ltr?"en":"ar",close=`<button type="button" class="hn-close" aria-label="${T("إغلاق المثال","Close example")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
+const y=+g,i=y-1,ltr=t==="x",dir=ltr?"ltr":"rtl",lang=ltr?"en":"ar",close=`<button type="button" class="hn-close" aria-label="${T("إغلاق المثال","Close example")}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
 const head=a=>`<h3 tabindex="-1">${a}</h3>`
 box.hidden=false
-if(k==="books"){const sh=J[1],pick=g==="all"?[2,6,10].map(q=>(sh["islamic-"+(ltr?"NN":"N")]||[])[q]):["islamic","arabic","social"].map(q=>(sh[q+"-"+(ltr?"NN":"N")]||[]).find(b=>(y===0?/KG2/:new RegExp("Y"+y+"(-|$)")).test(b[0])))
-box.innerHTML=close+head(g==="all"?T("من كتب الصفوف 1 و5 و9","Books from Grades 1, 5 and 9"):T("من كتب ","Books from ")+name(y))+`<ul class="hn-bk">${pick.filter(Boolean).map(b=>`<li><img src="${E(img(b[2]))}" alt="" loading="lazy"><b dir="auto">${E(b[1])}</b></li>`).join("")}</ul>`
+hush()
+box.classList.toggle("hn-best",g==="all")
+if(g==="all")return best(k,J[2][k][t],close)
+if(k==="books"){const sh=J[1],pick=["islamic","arabic","social"].map(q=>(sh[q+"-"+(ltr?"NN":"N")]||[]).find(b=>(y===0?/KG2/:new RegExp("Y"+y+"(-|$)")).test(b[0])))
+box.innerHTML=close+head(T("من كتب ","Books from ")+name(y))+`<ul class="hn-bk">${pick.filter(Boolean).map(b=>`<li><img src="${E(img(b[2]))}" alt="" loading="lazy"><b dir="auto">${E(b[1])}</b></li>`).join("")}</ul>`
 box.querySelectorAll("img").forEach(m=>{m.onerror=()=>m.closest("li").remove()})}else if(k==="sheets"){const ti=J[0].sheets[t][i],f=`art/home/sheets/${ltr?"NN":"N"}-${y}.webp`
 box.innerHTML=close+head(T("ورقة عمل من ","A worksheet from ")+name(y))+`<figure class="hn-sh"><img src="${f}" alt="${T("أول ورقة من درس: ","First sheet of the lesson: ")}${E(ti)}" width="969" height="969"><figcaption><bdi>${E(ti)}</bdi></figcaption></figure>`}else{const L=J[0].games[t][i],w=L.slice(1),m=[w[1],w[2],w[0]]
 if(Math.random()<.5)m.reverse()
@@ -14625,7 +14638,63 @@ b.classList.remove("hn-no")
 void b.offsetWidth
 b.classList.add("hn-no")}}}box.querySelector(".hn-close").onclick=()=>{const b=S.querySelector(`[data-x="${k}"]`)
 sample(null)
-b.focus()}}S.querySelector(".hn-row").addEventListener("click",e=>{const b=e.target.closest("[data-x]")
+b.focus()}}let subj=0,snd=null
+const hush=()=>{if(snd){snd.pause()
+snd=null}}
+const SUBJ=[T("التربية الإسلامية","Islamic Education"),T("اللغة العربية","Arabic"),T("الدراسات الاجتماعية","Social Studies")]
+const mark=x=>E(x).replace(/\*\*(.*?)\*\*/g,'<b class="hn-t">$1</b>').replace(/\[\[(.*?)\]\]/g,"<b>$1</b>").replace(/\n/g,"<br>")
+function best(k,L,close){const b=L[subj],en2=t==="x"&&subj!==1,more=w=>`<a class="btn btn-primary" href="#/try?g=${b.g}&t=${t}">${w}</a>`
+box.innerHTML=close+`<h3 tabindex="-1">${{books:T("كتاب من كل مادة","A book from every subject"),games:T("لعبة من كل مادة","A game from every subject"),sheets:T("ورقة عمل من كل مادة","A worksheet from every subject")}[k]}</h3>\n        <div class="hn-sj" role="group" aria-label="${T("المادة","Subject")}">${SUBJ.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===subj}">${s}</button>`).join("")}</div>\n        <p class="hn-of"><bdi>${E(b.t)}</bdi><span>${name(b.g)}</span></p><div class="hn-in"></div>`
+const h=box.querySelector(".hn-in")
+if(k==="books"){let i=0
+const N=b.p.length,ltr=!/[\u0621-\u064a]/.test(b.t)
+h.innerHTML=`<div class="hn-rd" dir="${ltr?"ltr":"rtl"}"><div class="hn-pg"></div><div class="hn-nv"><button type="button" data-n="-1">${ltr?"Back":"السابق"}</button><button type="button" class="hn-au">${ltr?"Listen":"استمع"}</button><button type="button" data-n="1">${ltr?"Next":"التالي"}</button></div></div>`
+const pg=h.querySelector(".hn-pg"),au=h.querySelector(".hn-au"),nv=h.querySelectorAll("[data-n]"),lab=on=>{au.setAttribute("aria-pressed",String(on))
+au.textContent=on?ltr?"Stop":"أوقف":ltr?"Listen":"استمع"}
+const draw=()=>{hush()
+lab(false)
+const p=b.p[i]
+nv[0].disabled=!i
+nv[1].disabled=i===N
+au.hidden=!p||!p[2]
+pg.innerHTML=p?`<img src="${E(img(p[0]))}" alt="" width="900" height="600"><div class="hn-tx" aria-live="polite"><p>${mark(p[1])}</p><small>${ltr?`Page ${i+1} of ${b.n}`:`الصفحة ${i+1} من ${b.n}`}</small></div>`:`<img src="${E(img(b.p[N-1][0]))}" alt="" width="900" height="600"><div class="hn-tx"><p>${T("ماذا سيحدث بعد ذلك؟","What happens next?")}</p>${more(T("أكمل الكتاب في حراء","Finish the book at Hiraa"))}</div>`
+if(b.p[i+1])(new Image).src=img(b.p[i+1][0])}
+nv.forEach(x=>{x.onclick=()=>{i+=+x.dataset.n
+draw()}})
+au.onclick=()=>{if(snd){hush()
+return lab(false)}const a=snd=new Audio((window.HIRAA_CONFIG||{}).supabaseUrl+"/storage/v1/object/public/reader-audio/"+encodeURIComponent(b.p[i][2]))
+lab(true)
+a.onended=a.onerror=()=>{if(snd===a){snd=null
+lab(false)}}
+a.play().catch(()=>a.onerror())}
+draw()}else if(k==="sheets"){const lv=i=>+i===4?T("استدلال وموقف وقيم","Evidence, real life, values"):T("المستوى ","Level ")+(+i+1)
+h.innerHTML=`<div class="hn-ws" tabindex="0" role="region" aria-label="${T("أوراق الدرس","The lesson sheets")}">${Array.from({length:b.n||4},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="${T("كبّر ","Enlarge ")}${lv(i)}"><img src="art/home/best/${b.f}-${i+1}.webp" alt="" width="1000" height="${b.h}" loading="lazy"><span>${lv(i)}</span></button>`).join("")}</div><p class="hn-from">${T("ورقة لكل معيار نجاح، ثم ورقة للاستدلال والمواقف والقيم. اضغط الورقة لتكبيرها.","One sheet for each success criterion, then one for evidence, real life and values. Tap a sheet to enlarge it.")}</p>`
+h.querySelectorAll("[data-p]").forEach(x=>{x.onclick=()=>{const d=document.createElement("dialog")
+d.className="hn-zoom"
+d.setAttribute("aria-label",b.t+"، "+lv(x.dataset.p-1))
+d.innerHTML=`<button type="button" class="hn-close" aria-label="${T("إغلاق","Close")}">${close.match(/<svg.*<\/svg>/)[0]}</button><div><img src="art/home/best/${b.f}-${x.dataset.p}.webp" alt="" width="1000" height="${b.h}"></div>`
+document.body.append(d)
+d.onclose=()=>{d.remove()
+x.focus({preventScroll:true})}
+d.onclick=e=>{if(e.target===d||e.target.closest(".hn-close"))d.close()}
+d.showModal()}})}else{const n=seq,code=b.c,sid=["islamic","arabic","social"][subj],nat=t==="n"
+h.innerHTML=`<div class="hn-play"><p>${T("نفتح اللعبة…","Opening the game…")}</p></div>`
+const w=b.words||[]
+Promise.all([b.k==="ayamq"&&window.HiraSix.load({code,units:{year_group:b.g,track:nat?"native":"non_native"}},sid,{words:w}),b.k==="infer"&&window.HiraGap.load(code),b.k==="mapj"&&window.HiraMapJ.load(code,b.g,nat)]).then(([six,gap,mapj])=>{const P=h.querySelector(".hn-play")
+if(n!==seq||!P||!P.isConnected)return
+if(b.k!=="memory"&&!(six||gap||mapj))throw 0
+if(mapj)mapj.p=mapj.p.filter(x=>x[1])
+P.innerHTML=""
+if(six&&six.mawqif){const M=six.mawqif,I=M.I,ok=i=>!/قتل|kill/i.test(I[i][0])
+six.mawqif={I:I.map(x=>{const y=x.slice()
+y[6]=y[6].filter(ok)
+return y}),mw:M.mw.filter(e=>ok(e.m[3]))}}window.HiraArcade.mount(P,{only:b.k,six,gap,mapj,en:t==="x",year:b.g,focusId:"hn",lessons:[{id:"hn",code,title:b.t,items:b.items||[],words:w,quiz:b.quiz||[],rw:[]}],onFinish:()=>more(T("العب بقية الألعاب في حراء","Play the rest at Hiraa"))})}).catch(()=>{const P=h.querySelector(".hn-play")
+if(n===seq&&P)P.innerHTML=`<p>${T("تعذّر فتح اللعبة. حاول مرة أخرى.","Could not open the game. Please try again.")}</p>`})}box.querySelectorAll("[data-s]").forEach(x=>{x.onclick=()=>{subj=+x.dataset.s
+sample(k).then(()=>{const y=box.querySelector(`[data-s="${subj}"]`)
+if(y)y.focus({preventScroll:true})})}})
+box.querySelector(".hn-close").onclick=()=>{const x=S.querySelector(`[data-x="${k}"]`)
+sample(null)
+x.focus()}}S.querySelector(".hn-row").addEventListener("click",e=>{const b=e.target.closest("[data-x]")
 if(!b)return
 const k=open===b.dataset.x?null:b.dataset.x
 sample(k).then(()=>{if(k&&open===k){const h=box.querySelector("h3")
@@ -17917,6 +17986,7 @@ if(s)s.onclick=()=>{s.textContent=SND.toggle()?"🔊":"🔇"
 SND.p("tick")}}
 function menu(){draft=null
 stopTimer()
+if(cfg.only)return run(cfg.only)
 const P=pool()
 seniorData(P)
 const qn=bank(P,T,focus.id).length,pn=new Set(P.pairs.map(labelKey).filter(Boolean)).size
@@ -19245,7 +19315,8 @@ if(i<n)draw()
 else end()}}
 const end=()=>finish("review",right,n,{title,medal:right===n?"🌟":"🧠",sub:T(`راجعت ${n===1?"بطاقة واحدة":n===2?"بطاقتين":n<=10?n+" بطاقات":n+" بطاقةً"}، وأصبت في ${right}.${missed.length?" ما أخطأت فيه يعود إليك غدًا.":" ما شاء الله!"}`,`You reviewed ${n} ${n===1?"card":"cards"} and got ${right} right.${missed.length?" What you missed comes back tomorrow.":""}`),missed,againLabel:R.mission?T("المراجعة الكاملة","Full review"):T("🔁 جولة أخرى","🔁 Another round"),menuLabel:T("🏠 صفحتي","🏠 My page"),again:R.again,toMenu:back})
 draw()}if(cfg.review)reviewRound()
-else menu()
+else if(cfg.only){seniorData(pool())
+run(cfg.only)}else menu()
 return{menu,pool:()=>({lesson:poolL,unit:poolU})}}return{mount,buildPool,sound:SND,freshCards,flashQ,BOXDAYS}}();</script>
   <script>"use strict"
 
