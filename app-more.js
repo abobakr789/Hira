@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="ef0d0e28b7b9"
+window.__moreBuild="f539c1d96525"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -10876,9 +10876,20 @@ const nt=r=>(S.pend[r.id]?S.pend[r.id].n:r.note)||""
 const nm=r=>String((en?r.name_en||r.name:r.name)||"")
 const gone=()=>{wr(null)
 h(`<div class="wrap"><div class="form-card empty"><strong>${T("هذا الرابط لم يعد صالحًا","This link is no longer valid")}</strong>${T("اطلب من مدرستك ورقة المراقب الجديدة.","Ask your school for the new proctor sheet.")}</div></div>`)}
+let sig="",press=false
+const sigOf=()=>JSON.stringify([Object.assign({},D,{now:0}),S.pend,en,off])
+const dn=()=>{press=true},up=()=>{setTimeout(()=>{press=false},60)}
+window.addEventListener("pointerdown",dn);["pointerup","pointercancel"].forEach(k=>window.addEventListener(k,up))
+window.addEventListener("hashchange",function bye(){if(here())return
+window.removeEventListener("hashchange",bye)
+window.removeEventListener("pointerdown",dn);["pointerup","pointercancel"].forEach(k=>window.removeEventListener(k,up))})
 const paint=()=>{if(!here()||!D)return
 const sub=PC_SUB[D.subject_id]||["",""],hd=`<div class="pc-hd">${hbName(en)}<button class="btn btn-ghost btn-small" id="pcL">${en?"العربية":"English"}</button></div><h1>${D.practice?T("جلسة تدريبية","Practice session"):T("كشف الحضور","Attendance")}</h1>\n        ${D.practice?`<p class="pc-sub">${esc(T(D.school.name_ar||"",D.school.name_en||""))} · ${T("خمسة أسئلة، 10 دقائق، بلا درجات","Five questions, 10 minutes, no marks")}</p>`:`<p class="pc-sub"><b>${esc(T(sub[0],sub[1]))}</b> · ${+D.year_group===0?T("الروضة الثانية","KG2"):T("الصف ","Grade ")+D.year_group}${T("، الشعبة ",", Class ")}<bdi>${esc(D.class)}</bdi><br>${esc(T(D.school.name_ar||"",D.school.name_en||D.school.name_ar||""))} · ${esc(T(D.window_ar||"",D.window_en||D.window_ar||""))}${D.minutes?` · ${D.minutes} ${T("دقيقة","minutes")}`:""}</p>`}`
-const box=x=>h(`<section class="section pc"><div class="wrap" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}">${x}</div></section>`)
+const stage=!D.pledged?1:D.submitted_at?4:D.started_at?3:2,y0=pageProctor.stage===stage+S.t?window.scrollY:0
+pageProctor.stage=stage+S.t
+sig=sigOf()
+const box=x=>{h(`<section class="section pc"><div class="wrap" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}">${x}</div></section>`)
+window.scrollTo({top:y0,behavior:"instant"})}
 const lang=()=>{document.getElementById("pcL").onclick=()=>{en=S.en=!en
 wr(S)
 paint()}}
@@ -11029,7 +11040,7 @@ if(!data)return gone()
 got(data)
 if(D.submitted_at||D.started_at)miss=false
 if(D.submitted_at)S.pend={}
-if(!typing())paint()}
+if(!typing()&&!press&&sigOf()!==sig)paint()}
 loading()
 await load()
 const iv=setInterval(()=>{if(!here())return clearInterval(iv)
@@ -11053,8 +11064,10 @@ if(!here())return
 if(error){if(!last)h(`<div class="wrap"><div class="empty err"><strong>تعذّر تحميل الكشوف</strong>${errLine(error)}</div></div>`)
 return}const sig=JSON.stringify(data)+flt
 if(sig===last)return
+const y0=last?window.scrollY:0
 last=sig
 const L=data||[]
+if(y0)setTimeout(()=>window.scrollTo({top:y0,behavior:"instant"}),0)
 const head=(t,p,x)=>`<section class="page-head bench-hero slim no-print"><div class="wrap"><div class="crumbs"><a href="#/darna">إدارة الجلسات</a>${id?' / <a href="#/maeyar-attend">كشوف الحضور</a>':""}</div><h1>${t}</h1><p>${p}</p>${x||""}</div></section>`
 if(id){const x=L[0]
 if(!x){h(head("كشف الحضور","")+'<section class="section"><div class="wrap"><div class="empty"><strong>لم أجد هذا الكشف</strong></div></div></section>')
@@ -11335,7 +11348,7 @@ const{data:r,error:e}=await RPC("darna_step",{p_attempt:att,p_answers:s.a,p_sure
 if(e){if(/time up|already submitted|session closed/.test(e.message)){queue=[]
 keep()
 busy=false
-finish(true)
+finish(true,/closed/.test(e.message))
 return}netState="off"
 paintNet()
 busy=false
@@ -11365,7 +11378,7 @@ const fast=(u,ms)=>ms<Math.min(8e3,Math.max(2e3,20*u.items.reduce((a,it)=>a+it.s
 const left=()=>deadline?Math.max(0,Math.floor((deadline-(Date.now()+off))/1e3)):null
 const mmss=sec=>`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`
 let submitting=false
-const finish=async auto=>{if(submitting||done)return
+const finish=async(auto,quiet)=>{if(submitting||done)return
 submitting=true
 await flush()
 await sendLog()
@@ -11373,11 +11386,11 @@ if(queue.length&&!auto){submitting=false
 toast(tx("لا اتصال الآن. انتظر قليلًا ثم سلّم مرة أخرى","No connection right now. Wait a little, then submit again."))
 return}const{error}=await RPC("submit_attempt",{p_attempt:att,p_answers:{}})
 if(error&&!/already submitted|already taken|session closed/.test(error.message)){submitting=false
-if(auto)setTimeout(()=>finish(true),5e3)
+if(auto)setTimeout(()=>finish(true,quiet),5e3)
 else toast(tx("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
 return}done=true
 clearInterval(timer)
-try{localStorage.removeItem(LK)}catch(e){}if(auto)toast(tx("انتهى الوقت، وسُلّمت إجاباتك.","Time is up, and your answers have been submitted."))
+try{localStorage.removeItem(LK)}catch(e){}if(auto&&!quiet)toast(tx("انتهى الوقت، وسُلّمت إجاباتك.","Time is up, and your answers have been submitted."))
 location.hash="#/darna-done/"+id}
 const head=()=>`<div class="dn-head"><b>${NAME}</b><div class="dn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${units.length}" aria-valuenow="${Math.min(ui,units.length)}"><span style="width:${Math.round(Math.min(ui,units.length)/units.length*100)}%"></span></div>\n      <span class="dn-count">${Math.min(ui+1,units.length)} / ${units.length}</span>${deadline?`<span id="dnTime" class="x-time">⏱ ${mmss(left())}</span>`:""}<span id="dnSave" class="x-save ok"></span></div>`
 const intro=()=>{h(`<section class="section dn"${DN}><div class="wrap dn-card">\n${darnaIntro(a,SAY,deadline)}\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">${tx("ابدأ","Start")}</button></div></div></section>`)
@@ -11392,7 +11405,8 @@ return"s"+s.length+"-"+(x>>>0).toString(36)}
 const listenBox=u=>{const r=recOf(u),left=2-(plays[pkey(u)]||0),on=!!(lsnAudio&&!lsnAudio.paused)
 return r?`<p class="dn-listen"><button type="button" class="btn btn-dawn btn-small" id="dnListen" ${left>0&&!on?"":"disabled"}>🎧 ${tx("استمع","استمع / Listen")}</button> <small class="muted" id="dnLeft">${on?tx("يُسمَع الآن…","Playing…"):left>0?tx(`بقي لك ${left===2?"استماعان":"استماع واحد"}`,left===2?"You can listen twice":"You can listen once more"):tx("استمعت مرّتين","You have listened twice")}</small></p>`:`<p class="dn-listen muted">${tx("التسجيل غير متاح الآن. أخبر معلمك.","The recording is not available now. Tell your teacher.")}</p>`}
 const show=()=>{if(ui>=units.length){endScreen()
-return}const u=units[ui],first=u.items[0]
+return}const u=units[ui],first=u.items[0],c0=show.ui===ui?main.querySelector(".dn-card"):null,y0=c0?c0.getBoundingClientRect().top:null
+show.ui=ui
 if(log.ui!==ui){log.ui=ui
 log.t0=Date.now()
 log.gone=0
@@ -11407,6 +11421,7 @@ return/^\|.*\|$/.test(x)?x.slice(1,-1).split("|").map(c=>c.trim()).filter(Boolea
 const readText=()=>sayClean([u.newScene?u.scene||"":"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>hasPics(it)?ORD[j]:LET[j]+". "+(o.text||""))])].join("\n"))
 h(`<section class="section dn"${DN}><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${SS?u.newScene?tx("مصدر جديد","New source"):tx("المصدر","The source"):AR&&LSN(u)?tx("🎧 الاستماع","🎧 Listening"):NNA?u.newScene?"New text":"The text":EN?young?u.newScene?"🔊 New story":"The story":u.newScene?"New text":"The text":AR&&LSN(u)?"🎧 الاستماع":MY&&young?u.newScene?"🔊 قصة جديدة":"القصة":MY||AR?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${darnaStem(u.scene)}${AR&&LSN(u)?listenBox(u):""}</div>`:""}\n        <div class="dn-card">\n          ${young||SSA&&clips().length&&(!u.newScene||(M[first.id]||{}).scene)?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="${tx("استمع إلى السؤال","Listen to the question")}">🔊 ${SS?tx("اقرأ لي","Read to me"):tx("استمع","Listen")}</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
 return`<div class="dn-opts${pics?" pics"+(it.opts.length===4?" n4":""):""}">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${pics?" dn-pic":""}${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"${pics?` aria-label="${LET[j]}: ${esc(o.text||"")}"`:""}>${pics?`<img src="${esc(P[o.id])}" alt="">`:""}<span class="dn-l">${LET[j]}</span>${pics?"":`<span${EN?' dir="ltr"':""}>${esc(o.text||"")}</span>`}</button>`).join("")}</div>`})()}</fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>${tx("هل أنت متأكد من إجابتك؟","Are you sure of your answer?")}</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 ${tx("متأكد","Sure")}</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 ${tx("غير متأكد","Not sure")}</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?tx("أنهيت البنود","I have finished"):tx("التالي ←","Next →")}</button></div>\n          <p class="muted small">${tx("لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.","You cannot come back to this question after you move on.")}</p>\n        </div></div></section>`)
+if(y0!=null)window.scrollBy({top:main.querySelector(".dn-card").getBoundingClientRect().top-y0,behavior:"instant"})
 paintNet()
 const lb=document.getElementById("dnListen")
 if(lb)lb.onclick=()=>{const k=pkey(u)
@@ -11459,7 +11474,7 @@ if(sec!=null&&el){el.textContent="⏱ "+mmss(sec)
 el.className="x-time"+(sec<=60?" last":sec<=300?" warn":"")}if(sec===0)finish(true)}
 timer=setInterval(tick,1e3)
 mxBeat(id,()=>{toast(tx("أنهى المراقب الجلسة، وسُلّمت إجاباتك.","The proctor has ended the session. Your answers have been submitted."))
-finish(true)},g=>{if(!g.deadline_at||!deadline)return
+finish(true,true)},g=>{if(!g.deadline_at||!deadline)return
 const d=new Date(g.deadline_at).getTime()
 if(d>deadline+5e3){const m=Math.round((d-deadline)/6e4)
 deadline=d
