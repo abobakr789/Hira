@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="a141a4a12d77"
+window.__moreBuild="a37e05b42b3b"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -10272,22 +10272,39 @@ d.querySelector("#gwDrP").onclick=()=>gwPrint("تدريب قراءة",d.querySel
 d.showModal()}function gwPrint(title,body,ltr){const w=window.open("","_blank")
 if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","Allow pop-ups to print"))
 return}w.document.write(`<!doctype html><html lang="${ltr?"en":"ar"}" dir="${ltr?"ltr":"rtl"}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;margin:24px;color:#14304D;line-height:1.9}h1,h2,h3{color:#1266BB;line-height:1.5}.gw-wd{display:flex;flex-wrap:wrap;gap:10px}.gw-wd span{border:1px solid #CFE1F2;border-radius:10px;padding:6px 16px;font-size:22px}.gw-sn{font-size:24px;line-height:2.2}.muted,.small{color:#4C6178;font-size:12px}article{break-inside:avoid;border:1px solid #CFE1F2;border-radius:12px;padding:10px 16px;margin:12px 0}button,.no-print{display:none}</style></head><body>${body}<script>window.onload=()=>window.print()<\/script></body></html>`)
-w.document.close()}async function pageWorkSamples(params){const h=navH()
+w.document.close()}var gwSamples=()=>gwSmP||(gwSmP=sb.storage.from("tres").download("resources/samples/all.json").then(async({data,error})=>{if(error||!data)throw 0
+const L=JSON.parse(await data.text())
+if(!Array.isArray(L))throw 0
+return L}).catch(()=>{gwSmP=null
+return null}))
+async function pageWorkSamples(params){const h=navH()
 setNav("teacher")
 if(!isStaff()){h(`<div class="wrap loading">${CT("هذه الصفحة للمعلمين.","This page is for teachers.")}</div>`)
-return}const X=GW_SAMPLES.find(x=>x.k===params.get("k")),SN={islamic:CT("التربية الإسلامية","Islamic Education"),arabic:CT("اللغة العربية","Arabic"),social:CT("الدراسات الاجتماعية","Social Studies")}
+return}const more=await gwSamples(),ALL=more||[],key=params.get("k"),X=ALL.find(x=>x.k===key),SN=Object.fromEntries(Object.entries(GW_SN).map(([k,n])=>[k,CT(n[0],n[1])]))
 const head=(t,p,back)=>`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher">${CT("فصولي","My classes")}</a> / ${back?`<a href="#/work-samples">${CT("نماذج أعمال","Work samples")}</a>`:CT("نماذج أعمال","Work samples")}</div><h1>${t}</h1><p class="muted">${p}</p></div></section>`
-if(!X){h(head(CT("نماذج أعمال بثلاثة مستويات","Work samples at three levels"),CT("لكل مهمة ثلاث إجابات. احكم أنت أولًا، ثم قارن حكمك بحكم حراء ودليله. كتبتها حراء للتدريب، وليست أعمال طلاب.","Each task has three answers. Judge first, then compare with Hiraa's judgement and its evidence. Written by Hiraa for practice; they are not students' work."))+`<section class="section" style="padding-top:20px"><div class="wrap gw-sl">${GW_SAMPLES.map(x=>`<a href="#/work-samples?k=${x.k}"${x.en?' dir="ltr"':""}><small>${x.en?"Islamic Education · Grade "+x.y+" · Non-Arabic speakers":`${SN[x.s]} · ${GR(x.y)}`}</small><b>${esc(x.t)}</b></a>`).join("")}</div></section>`)
+if(!X){h(head(CT("نماذج أعمال بثلاثة مستويات","Work samples at three levels"),CT("لكل مهمة ثلاث إجابات. احكم أنت أولًا، ثم قارن حكمك بحكم حراء ودليله. كتبتها حراء للتدريب، وليست أعمال طلاب.","Each task has three answers. Judge first, then compare with Hiraa's judgement and its evidence. Written by Hiraa for practice; they are not students' work."))+`<section class="section" style="padding-top:20px"><div class="wrap">${more?"":`<div class="empty"><strong>${CT("تعذّر تحميل نماذج الكتابة","Could not load the writing samples")}</strong>${CT("تحقق من الاتصال، ثم أعد فتح الصفحة.","Check your connection, then reopen the page.")}</div>`}<div class="gw-fl"><div class="gw-ch" id="gwSs"></div><label>${CT("الصف","Grade")} <select id="gwSy"></select></label></div><div class="gw-sl" id="gwSl"></div></div></section>`)
+const st={s:params.get("s")||"",y:+params.get("y")||0},card=x=>`<a href="#/work-samples?k=${x.k}"${x.en?' dir="ltr"':""}><small>${x.en?GW_SN[x.s][1]+gwSmTrk(x,1):SN[x.s]+gwSmTrk(x,LANG==="en")}</small><b>${esc(x.t)}</b></a>`,paint=()=>{const ys=[...new Set(ALL.filter(x=>!st.s||x.s===st.s).map(x=>x.y))].sort((a,b)=>a-b)
+if(!ys.includes(st.y))st.y=0
+const L=ALL.filter(x=>(!st.s||x.s===st.s)&&(!st.y||x.y===st.y))
+document.getElementById("gwSs").innerHTML=[["",CT("كل المواد","All subjects")],...Object.entries(SN)].map(([k,n])=>`<button type="button" class="btn btn-small ${k===st.s?"btn-primary":"btn-ghost"}" aria-pressed="${k===st.s}" data-s="${k}">${n} (${ALL.filter(x=>!k||x.s===k).length})</button>`).join("")
+document.getElementById("gwSy").innerHTML=`<option value="0">${CT("كل الصفوف","All grades")}</option>`+ys.map(y=>`<option value="${y}"${y===st.y?" selected":""}>${GR(y)}</option>`).join("")
+document.getElementById("gwSl").innerHTML=ys.filter(y=>!st.y||y===st.y).map(y=>`<h2>${GR(y)}</h2>`+L.filter(x=>x.y===y).map(card).join("")).join("")}
+paint()
+document.getElementById("gwSs").onclick=e=>{const b=e.target.closest("[data-s]")
+if(b){st.s=b.dataset.s
+paint()}}
+document.getElementById("gwSy").onchange=e=>{st.y=+e.target.value
+paint()}
 return}const E=!!X.en,T=(a,b)=>E?b:a,ord=[[1,2,0],[2,0,1],[0,2,1],[1,0,2]][X.k.charCodeAt(X.k.length-1)%4],pick={}
 const cards=open=>ord.map((i,n)=>{const a=X.a[i]
 return`<article data-n="${n}"><h3>${T("الإجابة","Answer")} ${n+1}</h3><p class="gw-an">${esc(a[0])}</p>${open?`<div class="gw-jd gw-${GW_LV[i][0]}"><b>${T(GW_LV[i][1],GW_LV[i][2])}</b>${pick[n]!=null?` <span class="small">${pick[n]===i?T("وافق حكمك","You agreed"):T("حكمك: ","Your judgement: ")+T(GW_LV[pick[n]][1],GW_LV[pick[n]][2])}</span>`:""}<p>${esc(a[1])}</p>${a[2]?`<p><b>${T("الخطوة التالية:","Next step:")}</b> ${esc(a[2])}</p>`:""}</div>`:`<div class="gw-pk" role="radiogroup" aria-label="${T("حكمك","Your judgement")}">${GW_LV.map((l,j)=>`<label><input type="radio" name="gwp${n}" value="${j}"> ${T(l[1],l[2])}</label>`).join("")}</div>`}</article>`}).join("")
-h(head(esc(X.t),T(`${SN[X.s]} · ${GR(X.y)}`,`Islamic Education · Grade ${X.y} · Non-Arabic speakers`),1)+`<section class="section" style="padding-top:20px"><div class="wrap gw-ws" ${E?'dir="ltr"':""}><div class="gw-task"><h2>${T("المهمة","The task")}</h2><p>${esc(X.q)}</p><h3>${T("ما ننظر إليه","What we look for")}</h3><ul>${X.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div id="gwCards">${cards(false)}</div>\n      <p><button class="btn btn-primary no-brand" id="gwRev" disabled>${T("قارن بحكم حراء","Compare with Hiraa")}</button> <button class="btn btn-ghost" id="gwPr">${T("اطبع للطلاب بلا أحكام","Print for students, no judgements")}</button></p><p class="muted small">${T("كتبت حراء هذه الإجابات للتدريب، وليست أعمال طلاب.","Hiraa wrote these answers for practice; they are not students' work.")}</p></div></section>`)
+h(head(esc(X.t),T(`${SN[X.s]} · ${GR(X.y)}${gwSmTrk(X,LANG==="en")}`,`${GW_SN[X.s][1]} · Grade ${X.y}${gwSmTrk(X,1)}`),1)+`<section class="section" style="padding-top:20px"><div class="wrap gw-ws" ${E?'dir="ltr"':""}><div class="gw-task"><h2>${T("المهمة","The task")}</h2><p>${esc(X.q)}</p><h3>${T("ما ننظر إليه","What we look for")}</h3><ul>${X.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div id="gwCards">${cards(false)}</div>\n      <p><button class="btn btn-primary no-brand" id="gwRev" disabled>${T("قارن بحكم حراء","Compare with Hiraa")}</button> <button class="btn btn-ghost" id="gwPr">${T("اطبع للطلاب بلا أحكام","Print for students, no judgements")}</button></p><p class="muted small">${T("كتبت حراء هذه الإجابات للتدريب، وليست أعمال طلاب.","Hiraa wrote these answers for practice; they are not students' work.")}${["ig","gc","al"].includes(X.r)?" "+CT("والمستويات الثلاثة تقدير حراء، وليست درجات Pearson.","The three levels are Hiraa's own, not Pearson grades."):""}</p></div></section>`)
 const rv=document.getElementById("gwRev"),box=document.getElementById("gwCards")
 box.onchange=e=>{pick[e.target.closest("article").dataset.n]=+e.target.value
 rv.disabled=Object.keys(pick).length<3}
 rv.onclick=()=>{box.innerHTML=cards(true)
 rv.remove()}
-document.getElementById("gwPr").onclick=()=>gwPrint(X.t,`<h1>${esc(X.t)}</h1><p>${esc(X.q)}</p><ul>${X.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ord.map((i,n)=>`<article><h3>${T("الإجابة","Answer")} ${n+1}</h3><p>${esc(X.a[i][0])}</p><p>${T("حكمي ودليلي","My judgement and evidence")}: ______________________________</p></article>`).join("")}`,E)}var gwNovel=code=>{const m=/^AR-Y(\d+)-N-T(\d)-L(\d+)$/.exec(code||"")
+document.getElementById("gwPr").onclick=()=>gwPrint(X.t,`<h1>${esc(X.t)}</h1><p>${esc(X.q)}</p><ul>${X.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${ord.map((i,n)=>`<article><h3>${T("الإجابة","Answer")} ${n+1}</h3><p style="white-space:pre-line">${esc(X.a[i][0])}</p><p>${T("حكمي ودليلي","My judgement and evidence")}: ______________________________</p></article>`).join("")}`,E)}var gwNovel=code=>{const m=/^AR-Y(\d+)-N-T(\d)-L(\d+)$/.exec(code||"")
 return m?GW_LADDER.find(n=>n.y===+m[1]&&n.term===+m[2]&&+m[3]>=n.from&&+m[3]<=n.to):null}
 function gwLadderDlg(N){const d=dlDlg("gwLdDlg"),body=`<h2 style="font-size:1.25rem">سلّم السؤال الإبداعي: ${esc(N.t)}</h2>${GW_RUNG.map((r,i)=>`<article class="gw-rg"><h3>الدرجة ${r[0]}</h3><p class="gw-q">${esc(N.q[i])}</p><p class="muted small">${r[1]}</p></article>`).join("")}\n      <h3>كيف نحكم على الإجابة؟</h3><ul><li><b>الصلة بالنص:</b> يذكر موقفًا أو سمة من الرواية بنى عليها فكرته.</li><li><b>المنطق:</b> نتائج فكرته تتبع بعضها، ولا تناقض ما يبقى من الرواية.</li><li><b>الجِدّة:</b> فيها ما لم تقله الرواية ولا زملاؤه.</li></ul>`
 d.innerHTML=`<div class="gw-lad">${body}</div><div class="dialog-actions"><button class="btn btn-ghost" id="gwLdX">إغلاق</button><button class="btn btn-primary" id="gwLdP">اطبع</button></div>`
@@ -10335,12 +10352,14 @@ toast(T("تعذّر إظهار الإجابة.","Could not show the answer."))
 return}a.querySelectorAll("li").forEach(x=>x.classList.toggle("gw-ok",S.includes(x.dataset.o)))
 b.remove()})}
 paint()}function gwLesson(l,u){const box=document.querySelector(".lh-tools>div")
-if(!box||!isStaff()||!state.session||!u||!(u.year_group>0)||!["native","non_native"].includes(u.track))return
+if(!box||!isStaff()||!state.session||!u||!(u.year_group>0))return
 const en=u.track==="non_native"||LANG==="en",add=(t,f)=>{const b=document.createElement("button")
 b.type="button"
 b.textContent=t
 b.onclick=f
 box.append(b)}
+if(l.code&&GW_SMK.split(" ").includes(l.code))add(en?"Answers at three levels":"نماذج بثلاثة مستويات",()=>{location.hash="#/work-samples?k="+l.code})
+if(!["native","non_native"].includes(u.track))return
 add(en?"Recall before the lesson":"استرجاع قبل الدرس",()=>gwFarDlg(l,u))
 const N=u.subject_id===2&&gwNovel(l.code)
 if(N)add("سلّم السؤال الإبداعي",()=>gwLadderDlg(N))}function gwWorkshops(qs,subj){const go=g=>g.startsWith("tab:")?qs({tab:g.slice(4),subject:subj}):g
