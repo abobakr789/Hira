@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="82a5b041a563"
+window.__moreBuild="41c9146a1cc7"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -24806,7 +24806,8 @@ if(!state.session){try{sessionStorage.setItem("hiraa.after","#/dive")}catch(e){}
 return}const en=state.myTrack==="non_native"||LANG==="en"
 if(!isStudent()){h(`<div class="wrap"><div class="form-card empty"><strong>${en?"The Daily Dive is for students":"الغوص اليومي للطلاب"}</strong>${en?"A daily recall game: seven open questions from the student's lessons.":"لعبة استرجاع يومية: سبعة أسئلة مفتوحة من دروس الطالب."}</div></div>`)
 return}loading()
-let ok=false,okGrade=0
+if(!hasIslamic()){h(`<div class="wrap"><div class="form-card empty"><strong>${en?"The Daily Dive has Islamic Education questions for now":"أسئلة الغوص اليومي الآن من التربية الإسلامية"}</strong>${en?"A dive for your subject is on its way.":"نُعدّ غوصة خاصة بمادتك."}</div></div>`)
+return}let ok=false,okGrade=0
 for(const g of state.myGrades||[]){const st=await gradeAccess(g,1)
 if(st==="class"||st==="grant"||st==="staff"){ok=true
 okGrade=g
@@ -24815,7 +24816,7 @@ if(ok){const today=dubaiDay(0),term=today<=TERM_END[1]?1:today<=TERM_END[2]?2:3
 let codes=[]
 try{const{data:vw}=await sb.from("lesson_views").select("last_seen, lessons(code)").eq("student_id",state.session.user.id).order("last_seen",{ascending:false}).limit(40)
 codes=[...new Set((vw||[]).map(v=>v.lessons&&v.lessons.code).filter(c=>c&&/^Y\d+-/.test(c)))].slice(0,10)}catch(e){}qs=`?g=${okGrade}&t=${term}`+(codes.length?`&l=${encodeURIComponent(codes.join(","))}`:"")}const href=ok?(en?"resources/dive/en.html":"resources/dive/ar.html")+qs:"#/pricing"
-h(`<section class="page-head"><div class="wrap"><h1>🐠 ${en?"Daily Dive":"الغوص اليومي"}</h1><p class="muted">${en?"A daily recall game: seven multiple-choice questions from your own lessons.":"لعبة استرجاع يومية: سبعة أسئلة اختيار من متعدد من دروسك أنت."}</p></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap"><div class="grade-row">\n      <a id="diveHome" class="today-card dive-home${ok?"":" locked"}" href="${href}"${ok?' target="_blank" rel="noopener"':""}>\n      <span class="today-tag">🐠 ${en?"Daily Dive":"الغوص اليومي"}${ok?"":" 🔒"}</span>\n      <strong>${en?"Seven questions, one dive a day":"سبعة أسئلة في غوصة كل يوم"}</strong>\n      <span class="muted" style="font-size:.9rem">${ok?en?"Questions from the lessons you opened last, then from your grade this term. After every right answer you steer your diver and collect pearls.":"أسئلة من آخر الدروس التي فتحتها، ثم من دروس صفك في هذا الفصل. بعد كل إجابة صحيحة تقود غوّاصك وتجمع اللآلئ.":en?"For subscribers. See the plans.":"للمشتركين. اطّلع على الباقات."}</span>\n      <span class="btn btn-dawn btn-small">${ok?en?"Start diving":"ابدأ الغوص":en?"Plans & pricing":"الباقات والأسعار"}</span></a>\n      </div></div></section>`)}async function pageReview(){const h=navH()
+h(`<section class="page-head"><div class="wrap"><h1>🐠 ${en?"Daily Dive":"الغوص اليومي"}</h1><p class="muted">${en?"A daily recall game: seven multiple-choice questions from your Islamic Education lessons.":"لعبة استرجاع يومية: سبعة أسئلة اختيار من متعدد من دروسك في التربية الإسلامية."}</p></div></section>\n      <section class="section" style="padding-top:0"><div class="wrap"><div class="grade-row">\n      <a id="diveHome" class="today-card dive-home${ok?"":" locked"}" href="${href}"${ok?' target="_blank" rel="noopener"':""}>\n      <span class="today-tag">🐠 ${en?"Daily Dive":"الغوص اليومي"}${ok?"":" 🔒"}</span>\n      <strong>${en?"Seven questions, one dive a day":"سبعة أسئلة في غوصة كل يوم"}</strong>\n      <span class="muted" style="font-size:.9rem">${ok?en?"Questions from the lessons you opened last, then from your grade this term. After every right answer you steer your diver and collect pearls.":"أسئلة من آخر الدروس التي فتحتها، ثم من دروس صفك في هذا الفصل. بعد كل إجابة صحيحة تقود غوّاصك وتجمع اللآلئ.":en?"For subscribers. See the plans.":"للمشتركين. اطّلع على الباقات."}</span>\n      <span class="btn btn-dawn btn-small">${ok?en?"Start diving":"ابدأ الغوص":en?"Plans & pricing":"الباقات والأسعار"}</span></a>\n      </div></div></section>`)}async function pageReview(){const h=navH()
 setNav("my")
 if(!state.session){try{sessionStorage.setItem("hiraa.after","#/review")}catch(e){}location.hash="#/login"
 return}const en=state.myTrack==="non_native"||LANG==="en",T2=(a,b)=>en?b:a

@@ -8366,6 +8366,7 @@ body:has(.section.pc) :is(.site-footer,.site-header){display:none!important}.pc-
 .ps .btn{width:100%;min-height:52px;justify-content:center}.ps .btn small{margin-inline-start:8px;opacity:.9}.ps .ps-scan{margin:0;padding:14px 0 0}.ps #psOut:empty{display:none}
 .pc-al{font-weight:700;color:#8A4B00}[data-theme=dark] .pc-al{color:#F2C879}.pc-say{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#EAF3FC;color:#13294B}.pc-say summary{cursor:pointer;font-weight:700;min-height:28px}.pc-say p{margin:8px 0 2px;line-height:1.9}
 .pc-pl h2{margin:0}.pc-pl fieldset{border:0;margin:0;padding:0}.pc-pl legend{font-weight:700;margin-bottom:6px;padding:0}.pc-pl ul{margin:6px 0 0;padding-inline-start:20px;line-height:1.9}.pc-b [data-tc]{background:#fff}.pc-b [data-tc][aria-pressed=true]{background:#0D4C8C;color:#fff;font-weight:700}
+.dive-link.dive-off{display:none!important}
 
 
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
@@ -18616,9 +18617,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=82a5b041a563";
+    var s=document.createElement("script");s.src="app-more.js?v=41c9146a1cc7";
     s.onload=function(){
-      if(window.__moreBuild==="82a5b041a563")return ok();
+      if(window.__moreBuild==="41c9146a1cc7")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21114,8 +21115,8 @@ if(q(".my-link"))q(".my-link").hidden=!learner
 if(q(".memo-link"))q(".memo-link").hidden=!(state.session&&isStudent())
 if(q(".books-link"))q(".books-link").hidden=!state.session
 if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
-if(q(".dive-link"))q(".dive-link").hidden=!(state.session&&isStudent())
-if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
+if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&hasIslamic())
+divePlace()}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
 if(q(".ach-link"))q(".ach-link").hidden=!state.session
 if(q(".tests-link"))q(".tests-link").hidden=!(state.session&&isStaff())
 if(q(".arl-link"))q(".arl-link").hidden=!(state.session&&isStaff())
@@ -24579,7 +24580,10 @@ thmFonts.done=true
 fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(atob(THM_PACK.k),c=>c.charCodeAt(0))
 THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
 for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
-new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function setTheme(){const r=document.documentElement,k=state.pageSubject
+new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function hasIslamic(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
+return!mine.length||mine.some(x=>Number(x)===1)}function divePlace(){const a=document.querySelector(".dive-link")
+if(a)a.classList.toggle("dive-off",/^(arabic|social|sanaa)$/.test(state.pageSubject||""))}function setTheme(){divePlace()
+const r=document.documentElement,k=state.pageSubject
 if(k&&(SUBJECTS[k]||k==="quran"))r.dataset.subj=k
 else delete r.dataset.subj
 const hs=location.hash||""
@@ -24733,7 +24737,7 @@ c.querySelectorAll(".hira-word").forEach(w=>w.replaceWith(en?"Hiraa":"حراء")
 c.querySelectorAll("svg,.bi-w").forEach(x=>x.remove())
 return clean(c.textContent)}
 const cur=location.hash||"#/"
-const links=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")].filter(a=>!a.hidden&&!a.classList.contains("rd-hide")&&a.getAttribute("href")).map(a=>`<a class="md-link" href="${esc(a.getAttribute("href"))}" ${cur.startsWith(a.getAttribute("href"))&&a.getAttribute("href")!=="#/"?'aria-current="page"':""}>${esc(label(a))}</a>`).join("")
+const links=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")].filter(a=>!a.hidden&&!a.classList.contains("rd-hide")&&!a.classList.contains("dive-off")&&a.getAttribute("href")).map(a=>`<a class="md-link" href="${esc(a.getAttribute("href"))}" ${cur.startsWith(a.getAttribute("href"))&&a.getAttribute("href")!=="#/"?'aria-current="page"':""}>${esc(label(a))}</a>`).join("")
 const has=id=>{const x=document.getElementById(id)
 return x&&!x.hidden&&x.offsetParent!==undefined?x:null}
 const inst=has("installBtn"),lang=has("langBtn")
