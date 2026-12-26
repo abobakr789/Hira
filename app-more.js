@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="8199e345e2b6"
+window.__moreBuild="45350e57f8fb"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -10776,14 +10776,56 @@ const box=x=>h(`<section class="section pc"><div class="wrap" dir="${en?"ltr":"r
 const lang=()=>{document.getElementById("pcL").onclick=()=>{en=S.en=!en
 wr(S)
 paint()}}
-if(D.submitted_at){const c=D.counts||{}
-box(hd+`<div class="pc-ok"><b>${T("وصل الكشف إلى فريق حراء","The Hiraa team has received the attendance")}</b><p>${T(`حضر ${(c.present||0)+(c.late||0)} من ${c.n||0}، وغاب ${c.absent||0}.`,`${(c.present||0)+(c.late||0)} of ${c.n||0} attended, ${c.absent||0} absent.`)}</p><p>${T("شكرًا لك. يمكنك إغلاق الصفحة.","Thank you. You can close this page.")}</p></div>`)
+if(D.submitted_at){const c=D.counts||{},was=document.getElementById("pcT")
+if(!S.closed){S.closed=1
+S.pend={}
+wr(S)}const why={all_done:T("أنهى الجميع، فأُقفلت الجلسة وحدها.","Everyone has finished, so the session closed by itself."),timeout:T("انتهى الوقت، فأُقفلت الجلسة وحدها.","Time ran out, so the session closed by itself.")}[D.closed_by]||T("أُقفلت الجلسة.","The session is closed.")
+box(hd+`<div class="pc-ok"><b>${why}</b><p>${T(`حضر ${(c.present||0)+(c.late||0)} من ${c.n||0}، وغاب ${c.absent||0}. وصل الكشف إلى فريق حراء.`,`${(c.present||0)+(c.late||0)} of ${c.n||0} attended, ${c.absent||0} absent. The Hiraa team has received the attendance.`)}</p><p>${T("لا تُفتح البطاقات بعد الآن.","The cards can no longer be opened.")}</p></div>\n          <div class="pc-send"><label>${T("ملاحظات على الجلسة (اختياري)","Session notes (optional)")}<textarea id="pcT" rows="3" maxlength="1000">${esc(was?was.value:S.nt??D.note??"")}</textarea></label><button type="button" class="btn btn-primary" id="pcN2">${T("احفظ الملاحظات","Save notes")}</button><p id="pcE" role="status"></p></div>`)
 lang()
+const tx=document.getElementById("pcT"),out=document.getElementById("pcE"),save=async()=>{const v=tx.value.trim()
+out.className=""
+out.textContent="…"
+const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"note",p_args:{note:v}})
+if(error||!data){out.className="err"
+out.textContent=T("لم تُحفظ. تأكّد من الشبكة وحاول مرة أخرى.","Not saved. Check the connection and try again.")
+return}D=data
+S.nt=v
+wr(S)
+out.textContent=T("حُفظت الملاحظات.","Notes saved.")}
+tx.oninput=()=>{S.nt=tx.value
+wr(S)}
+document.getElementById("pcN2").onclick=save
+if(tx.value.trim()&&tx.value.trim()!==(D.note||""))save()
+return}if(S.closed){delete S.closed
+wr(S)}if(!D.pledged){const P=S.pl||{}
+box(hd+`<div class="pc-send pc-pl"><h2>${T("قبل أن تبدأ","Before you start")}</h2>\n          <label>${T("اسم المراقب","Proctor's name")}<input id="pcN" maxlength="80" autocomplete="name" value="${esc(S.nm??D.me??"")}"></label>\n          <fieldset><legend>${T("هل تدرّس هذه الشعبة هذه المادة؟","Do you teach this subject to this class?")}</legend><div class="pc-b">${[[1,T("نعم","Yes")],[0,T("لا","No")]].map(([k,t])=>`<button type="button" data-tc="${k}" aria-pressed="${P.tc===k}">${t}</button>`).join("")}</div></fieldset>\n          <div><b>${T("أتعهّد أن:","I agree that:")}</b><ul>${[["لا أشرح سؤالًا، ولا ألمّح إلى إجابة.","I will not explain a question or hint at an answer."],["لا أصوّر الأسئلة، ولا أنقلها، ولا أتحدث عنها بعد الاختبار.","I will not photograph, copy or discuss the questions."],["أباعد بين الطلاب، وأتجوّل بينهم، ولا يبقى معهم إلا جهاز الاختبار.","I will seat students apart, walk around, and allow only the test device."],["أكتب في الكشف أي مخالفة أو مشكلة كما وقعت.","I will note any problem in this sheet as it happened."]].map(x=>`<li>${T(x[0],x[1])}</li>`).join("")}</ul></div>\n          <button type="button" class="btn btn-primary" id="pcP">${T("أتعهّد، وأفتح الكشف","I agree. Open the sheet")}</button><p class="err" id="pcE" role="alert"></p></div>`)
+lang()
+const E=m=>{document.getElementById("pcE").textContent=m},ni=document.getElementById("pcN")
+ni.oninput=()=>{S.nm=ni.value
+wr(S)}
+main.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{S.pl={tc:+b.dataset.tc}
+wr(S)
+main.querySelectorAll("[data-tc]").forEach(q=>q.setAttribute("aria-pressed",q===b))})
+document.getElementById("pcP").onclick=async ev=>{const b=ev.currentTarget,name=ni.value.trim(),tc=(S.pl||{}).tc
+if(name.length<3){E(T("اكتب اسم المراقب.","Write the proctor's name."))
+ni.focus()
+return}if(tc==null)return E(T("أجب: هل تدرّس هذه الشعبة هذه المادة؟","Answer: do you teach this subject to this class?"))
+b.disabled=true
+const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"pledge",p_args:{name,teaches:!!tc}})
+if(error){b.disabled=false
+E(T("لا اتصال بالشبكة. حاول مرة أخرى.","No connection. Try again."))
+return}if(!data)return gone()
+S.nm=name
+wr(S)
+got(data)
+paint()}
 return}const R=D.rows||[],n={present:0,late:0,absent:0,"":0}
 R.forEach(r=>n[eff(r)]++)
-const keep={nm:(document.getElementById("pcN")||{}).value??S.nm??D.me??"",nt:(document.getElementById("pcT")||{}).value??S.nt??""}
-box(hd+`<div class="pc-cnt" aria-live="polite">${Object.keys(PC_ST).map(k=>`<span class="${k}"><b>${n[k]}</b>${T(PC_ST[k][0],PC_ST[k][1])}</span>`).join("")}<span class="none"><b>${n[""]}</b>${T("لم يُحدَّد","Not marked")}</span></div>\n        <p class="pc-net${off?" off":""}" id="pcNet">${off?T("لا اتصال. ما سجّلته محفوظ على هذا الجهاز ويُرسل عند عودة الشبكة.","Offline. Your marks are saved on this device and will be sent when the connection returns."):T("من يدخل اختباره يُسجَّل حاضرًا تلقائيًّا. سجّل المتأخر والغائب.","Students who sign in are marked present automatically. Mark late and absent students.")}</p>\n        <ul class="pc-l">${R.map((r,i)=>{const e=eff(r),on=r.at==="live"||r.at==="done",x=nt(r)
-return`<li data-s="${r.id}" class="${e}"><div class="pc-nm"><i>${i+1}</i><div><b dir="auto">${esc(nm(r))}</b>${r.at?`<small class="pc-at ${r.at}">${T(PC_AT[r.at][0],PC_AT[r.at][1])}</small>`:""}${r.extra?`<small>${T(`وقت إضافي ${r.extra}%`,`${r.extra}% extra time`)}</small>`:""}${r.reader?`<small>${T("يقرأ له شخص","Has a reader")}</small>`:""}</div></div>\n          <div class="pc-b" role="group" aria-label="${esc(nm(r))}">${Object.keys(PC_ST).map(k=>`<button type="button" data-k="${k}" aria-pressed="${e===k}"${k==="absent"&&on?" disabled":""}>${T(PC_ST[k][0],PC_ST[k][1])}</button>`).join("")}<button type="button" class="pc-nb" data-note="1" aria-expanded="${!!x}">${T("ملاحظة","Note")}</button></div>\n          <input class="pc-ni" maxlength="200" value="${esc(x)}" aria-label="${T("ملاحظة","Note")}" placeholder="${T("مثل: خرج بإذن، مشكلة في الجهاز","e.g. left with permission, device problem")}"${x?"":" hidden"}></li>`}).join("")}</ul>\n        ${n[""]?`<p><button type="button" class="btn btn-ghost" id="pcRest">${T(`سجّل الباقين غائبين (${n[""]})`,`Mark the rest absent (${n[""]})`)}</button></p>`:""}\n        <div class="pc-send"><label>${T("اسم المراقب","Proctor's name")}<input id="pcN" maxlength="80" autocomplete="name" value="${esc(keep.nm)}"></label>\n          <label>${T("ملاحظات على الجلسة (اختياري)","Session notes (optional)")}<textarea id="pcT" rows="2" maxlength="1000">${esc(keep.nt)}</textarea></label>\n          <button type="button" class="btn btn-primary" id="pcGo">${T("أرسل الكشف","Send attendance")}</button><p class="err" id="pcE" role="alert"></p></div>`)
+const run=!!D.started_at,came=R.filter(r=>/present|late/.test(eff(r))),rdy=came.filter(r=>r.ready),fin=R.filter(r=>r.fin),inn=R.filter(r=>r.admitted),out=run?came.filter(r=>!r.admitted&&r.at!=="done"):[]
+const dev=r=>!run?r.ready?["ok",T("جهازه جاهز","Device ready")]:r.at?["warn",T("جهازه غير متصل","Device not connected")]:eff(r)&&eff(r)!=="absent"?["warn",T("لم يفتح بطاقته","Card not opened")]:null:r.fin?["ok",T("أنهى","Finished")]:r.lost?["warn",T("انقطع اتصاله","Connection lost")]:r.at==="done"?["ok",T("في المهمة الأخيرة","On the last task")]:r.at==="live"?["ok",T("يؤدي الآن","Testing")]:r.admitted?["ok",T("يدخل الآن","Coming in")]:r.ready?["warn",T("ينتظر إذنك","Waiting for you")]:null
+const keep={nt:(document.getElementById("pcT")||{}).value??S.nt??""}
+box(hd+`<div class="pc-cnt" aria-live="polite">${Object.keys(PC_ST).map(k=>`<span class="${k}"><b>${n[k]}</b>${T(PC_ST[k][0],PC_ST[k][1])}</span>`).join("")}<span class="none"><b>${n[""]}</b>${T("لم يُحدَّد","Not marked")}</span></div>\n        <p class="pc-net${off?" off":""}" id="pcNet">${off?T("لا اتصال. ما سجّلته محفوظ على هذا الجهاز ويُرسل عند عودة الشبكة.","Offline. Your marks are saved on this device and will be sent when the connection returns."):run?T("الاختبار جارٍ. من يدخل متأخرًا تُدخله أنت، ومن ينهِ لا يفتح اختباره مرة أخرى.","The test is running. You let late students in. Students who finish cannot open it again."):T("من يفتح بطاقته يُسجَّل حاضرًا وينتظر. سجّل المتأخر والغائب، ثم ابدأ الاختبار للجميع.","Students who open their card are marked present and wait. Mark late and absent students, then start the test for everyone.")}</p>\n        <details class="pc-say"${run?" hidden":""}><summary>${T("اقرأ هذا على الطلاب قبل البدء","Read this to the students before they start")}</summary><p>${T("«هذا اختبار يبيّن ما تعرفه أنت، فأجب وحدك. ضع كل شيء جانبًا إلا جهاز الاختبار. امسح بطاقتك، ثم انتظر حتى أبدأ الاختبار. لا تخرج من صفحة الاختبار حتى تنتهي. إن واجهتك مشكلة في الجهاز فارفع يدك. لا أستطيع أن أساعدك في الأسئلة. خذ وقتك واقرأ جيدًا.»","“This test shows what you know, so work on your own. Put everything away except your test device. Scan your card, then wait until I start the test. Stay on the test page until you finish. If your device has a problem, raise your hand. I cannot help you with the questions. Take your time and read carefully.”")}</p></details>\n        ${R.some(r=>r.at==="live"&&(r.away||r.rapid))?`<p class="pc-net off">${T("في الكشف تنبيه. اقترب من الطالب بهدوء، وانظر هل عنده مشكلة. التنبيه لا يعني أنه غشّ.","There is an alert. Go quietly to the student and see if there is a problem. An alert does not mean cheating.")}</p>`:""}\n        <ul class="pc-l">${R.map((r,i)=>{const e=eff(r),on=r.at==="live"||r.at==="done",x=nt(r)
+return`<li data-s="${r.id}" class="${e}"><div class="pc-nm"><i>${i+1}</i><div><b dir="auto">${esc(nm(r))}</b>${dev(r)?`<small class="${dev(r)[0]==="ok"?"pc-at":"pc-al"}">${dev(r)[1]}</small>`:""}${r.away?`<small class="pc-al">${T(`خرج من الصفحة: ${r.away}`,`Left the page: ${r.away}`)}</small>`:""}${r.rapid&&r.at==="live"?`<small class="pc-al">${T("يجيب بسرعة كبيرة","Answering very fast")}</small>`:""}${r.extra?`<small>${T(`وقت إضافي ${r.extra}%`,`${r.extra}% extra time`)}</small>`:""}${r.reader?`<small>${T("يقرأ له شخص","Has a reader")}</small>`:""}</div></div>\n          <div class="pc-b" role="group" aria-label="${esc(nm(r))}">${Object.keys(PC_ST).map(k=>`<button type="button" data-k="${k}" aria-pressed="${e===k}"${k==="absent"&&on?" disabled":""}>${T(PC_ST[k][0],PC_ST[k][1])}</button>`).join("")}<button type="button" class="pc-nb" data-note="1" aria-expanded="${!!x}">${T("ملاحظة","Note")}</button>${run&&!r.admitted&&r.at!=="done"&&r.at!=="live"&&(r.ready||/present|late/.test(e))?`<button type="button" class="pc-in${r.ready?" on":""}" data-in="1">${T("اسمح بالدخول","Let in")}</button>`:""}</div>\n          <input class="pc-ni" maxlength="200" value="${esc(x)}" aria-label="${T("ملاحظة","Note")}" placeholder="${T("مثل: خرج بإذن، مشكلة في الجهاز","e.g. left with permission, device problem")}"${x?"":" hidden"}></li>`}).join("")}</ul>\n        ${n[""]?`<p><button type="button" class="btn btn-ghost" id="pcRest">${T(`سجّل الباقين غائبين (${n[""]})`,`Mark the rest absent (${n[""]})`)}</button></p>`:""}\n        <div class="pc-send"><label>${T("ملاحظات على الجلسة (اختياري)","Session notes (optional)")}<textarea id="pcT" rows="2" maxlength="1000">${esc(keep.nt)}</textarea></label></div>\n        <div class="pc-bar"><p class="err" id="pcE" role="alert"></p>${miss?`<div class="pc-miss" role="alert"><b>${T("أجهزة لم تجهز بعد:","Devices not ready yet:")}</b><p dir="auto">${came.filter(r=>!r.ready).map(r=>esc(nm(r))).join(en?", ":"، ")}</p><div><button type="button" class="btn btn-primary" id="pcF">${T(`ابدأ بدونهم (${rdy.length} جاهز)`,`Start without them (${rdy.length} ready)`)}</button> <button type="button" class="btn btn-ghost" id="pcW">${T("أنتظرهم","Wait for them")}</button></div><small>${T("تستطيع أن تُدخلهم بعد البدء، ويأخذ كلٌّ منهم وقته كاملًا.","You can let them in after the start. Each still gets full time.")}</small></div>`:`\n          <div class="pc-br"><span>${run?`<b id="pcC">${clock()}</b><small>${T(`أنهى ${fin.length} من ${inn.length}`,`${fin.length} of ${inn.length} finished`)}</small>`:`<b>${T(`${rdy.length} من ${came.length}`,`${rdy.length} of ${came.length}`)}</b><small>${T("أجهزة جاهزة","devices ready")}</small>`}</span>\n          ${run?`<button type="button" class="btn btn-ghost" id="pcEnd">${T("أنهِ الجلسة","End session")}</button>`:`<button type="button" class="btn btn-primary" id="pcGo">${!came.length&&!n[""]?T("أرسل الكشف","Send attendance"):T("ابدأ الاختبار","Start the test")}</button>`}</div>`}</div>`)
 lang()
 const E=m=>{document.getElementById("pcE").textContent=m}
 const set=(id,s,x)=>{const r=R.find(q=>q.id===id)
@@ -10798,31 +10840,53 @@ flush()})
 li.querySelector("[data-note]").onclick=()=>{ni.hidden=!ni.hidden
 if(!ni.hidden)ni.focus()}
 ni.onchange=()=>{set(id,null,ni.value.trim())
-flush()}});["pcN","pcT"].forEach(k=>document.getElementById(k).oninput=e=>{S[k==="pcN"?"nm":"nt"]=e.target.value
-wr(S)})
+flush()}})
+document.getElementById("pcT").oninput=e=>{S.nt=e.target.value
+wr(S)}
+main.querySelectorAll("[data-in]").forEach(b=>b.onclick=async()=>{const id=b.closest("li").dataset.s
+b.disabled=true
+delete S.pend[id]
+wr(S)
+const x=await call("admit",{sid:id})
+if(x){b.disabled=false
+E(x)}})
 const rs=document.getElementById("pcRest")
 if(rs)rs.onclick=()=>{R.filter(r=>!eff(r)).forEach(r=>set(r.id,"absent"))
 paint()
 flush()}
-document.getElementById("pcGo").onclick=async ev=>{const b=ev.currentTarget,name=document.getElementById("pcN").value.trim()
-if(n[""])return E(T(`بقي ${n[""]} لم تحدّد حالتهم.`,`${n[""]} students are not marked yet.`))
-if(name.length<3){E(T("اكتب اسم المراقب.","Write the proctor's name."))
-document.getElementById("pcN").focus()
-return}const lv=R.filter(r=>r.at==="live"||r.at==="in").length
-if(!confirm(lv?T(`${lv} لم يسلّموا اختبارهم بعد. يمكنهم إكماله، لكن لن تستطيع تعديل الكشف بعد إرساله. أترسله الآن؟`,`${lv} students have not submitted yet. They can carry on, but you cannot change the attendance after sending. Send now?`):T("لن تستطيع تعديل الكشف بعد إرساله. أترسله؟","You cannot change the attendance after sending. Send it?")))return
-b.disabled=true
+const net=T("لا اتصال بالشبكة. ما سجّلته محفوظ. حاول مرة أخرى.","No connection. Your marks are saved. Try again.")
+const go=async(b,fn,args)=>{b.disabled=true
 await flush()
-if(Object.keys(S.pend).length){const e1=document.getElementById("pcE")
-if(e1)E(T("لا اتصال بالشبكة. لم يُرسل الكشف، وما سجّلته محفوظ. حاول مرة أخرى.","No connection. Not sent; your marks are saved. Try again."))
+const e0=document.getElementById("pcE")
+if(Object.keys(S.pend).length){if(e0)e0.textContent=net
 b.disabled=false
-return}const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"submit",p_args:{name,note:document.getElementById("pcT").value}})
-if(error||!data){b.disabled=false
-if(!error)return gone()
-E(/unmarked/.test(error.message)?T("بقي طلاب لم تحدّد حالتهم.","Some students are not marked yet."):T("لم يُرسل الكشف. تأكّد من الشبكة وحاول مرة أخرى.","Not sent. Check the connection and try again."))
-return}D=data
-wr({done:1,en})
-S.pend={}
-paint()}}
+return}const x=await call(fn,args)
+if(x){b.disabled=false
+const e1=document.getElementById("pcE")
+if(e1)e1.textContent=x}}
+const by=(k,f)=>{const b=document.getElementById(k)
+if(b)b.onclick=()=>f(b)},nt0=()=>({note:document.getElementById("pcT").value})
+by("pcGo",b=>{if(n[""])return E(T(`بقي ${n[""]} لم تحدّد حالتهم. سجّل كل طالب حاضرًا أو غائبًا.`,`${n[""]} students are not marked. Mark every student present or absent.`))
+if(!came.length){if(confirm(T("كل الطلاب غائبون. أترسل الكشف وتُقفل الجلسة؟","All students are absent. Send the attendance and close the session?")))go(b,"end",nt0())
+return}if(!rdy.length)return E(T("لا جهاز جاهز بعد. اطلب من الطلاب أن يمسحوا بطاقاتهم.","No device is ready yet. Ask the students to scan their cards."))
+go(b,"start")})
+by("pcF",b=>go(b,"start",{force:true}))
+by("pcW",()=>{miss=false
+paint()})
+by("pcEnd",b=>{const lv=inn.filter(r=>!r.fin).length,w=lv+out.length
+if(confirm(w?T(`${w} لم يُنهوا بعد. إن أنهيت الجلسة الآن سُلّمت إجاباتهم المحفوظة، ولن يستطيع أحد الدخول. أتُنهيها؟`,`${w} students have not finished. If you end the session now, their saved answers are submitted and no one can enter. End it?`):T("أتُنهي الجلسة؟ لن يستطيع أحد الدخول بعدها.","End the session? No one can enter after that.")))go(b,"end",nt0())})}
+let miss=false,skew=0
+const got=x=>{D=x
+skew=Date.parse(x.now)-Date.now()}
+const clock=()=>{const s=Math.floor((Date.parse(D.started_at)+(D.minutes||0)*6e4-Date.now()-skew)/1e3)
+return!D.minutes?"":s<=0?T("انتهى الوقت","Time is up"):`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+const call=async(fn,args)=>{const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:fn,p_args:args||{}})
+if(error)return/unmarked/.test(error.message)?T("بقي طلاب لم تحدّد حالتهم.","Some students are not marked yet."):/none ready/.test(error.message)?T("لا جهاز جاهز بعد.","No device is ready yet."):T("لم يتم. تأكّد من الشبكة وحاول مرة أخرى.","That did not work. Check the connection and try again.")
+if(!data){gone()
+return""}got(data)
+miss=fn==="start"&&!data.started_at&&!!(data.missing||[]).length
+paint()
+return""}
 const flush=async()=>{if(busy){while(busy)await new Promise(r=>setTimeout(r,120))
 if(!Object.keys(S.pend).length)return}busy=true
 try{for(const id of Object.keys(S.pend)){const v=JSON.stringify(S.pend[id]),{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"mark",p_args:{sid:id,...S.pend[id]}})
@@ -10833,7 +10897,7 @@ break}off=false
 if(!data){gone()
 D=null
 return}if(JSON.stringify(S.pend[id])===v)delete S.pend[id]
-D=data
+got(data)
 wr(S)
 if(data.submitted_at){S.pend={}
 break}}}finally{busy=false}if(D&&!typing())paint()}
@@ -10845,15 +10909,19 @@ if(!here())return
 if(error){if(!D){h(`<div class="wrap loading">${netMsg()}</div>`)}else if(!off){off=true
 if(!typing())paint()}return}off=false
 if(!data)return gone()
-D=data
+got(data)
+if(D.submitted_at||D.started_at)miss=false
 if(D.submitted_at)S.pend={}
 if(!typing())paint()}
 loading()
 await load()
-const iv=setInterval(async()=>{if(!here())return clearInterval(iv)
-if(D&&D.submitted_at)return clearInterval(iv)
+const iv=setInterval(()=>{if(!here())return clearInterval(iv)
+const c=document.getElementById("pcC")
+if(c)c.textContent=clock()},1e3)
+while(here()&&!(D&&D.submitted_at)){await new Promise(r=>setTimeout(r,D&&D.started_at?8e3:4e3))
+if(!here())return
 if(Object.keys(S.pend).length)await flush()
-else await load()},1e4)}async function pageMaeyarAttend(id){const h=navH()
+else await load()}}async function pageMaeyarAttend(id){const h=navH()
 if(mxStaffBlocked())return
 setNav("teacher")
 if(!state.session){location.hash="#/login"
@@ -10861,7 +10929,7 @@ return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفري�
 return}loading()
 const my=pageMaeyarAttend.run=(pageMaeyarAttend.run||0)+1,here=()=>my===pageMaeyarAttend.run&&location.hash.startsWith("#/maeyar-attend"+(id?"/"+id:""))
 const tm=x=>x?new Date(x).toLocaleString("ar-AE-u-nu-latn",{timeZone:"Asia/Dubai",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}):"—",hr=x=>x?new Date(x).toLocaleTimeString("ar-AE-u-nu-latn",{timeZone:"Asia/Dubai",hour:"numeric",minute:"2-digit"}):"—"
-const ttl=x=>`${(PC_SUB[x.subject_id]||[""])[0]} · ${+x.year_group===0?"الروضة الثانية":"الصف "+x.year_group}، الشعبة ${x.class}`,st=x=>x.submitted_at?["ok","وصل"]:x.opened_at?["warn","قيد التسجيل"]:["","لم يُفتح بعد"],att=c=>(c.present||0)+(c.late||0)
+const ttl=x=>`${(PC_SUB[x.subject_id]||[""])[0]} · ${+x.year_group===0?"الروضة الثانية":"الصف "+x.year_group}، الشعبة ${x.class}`,st=x=>x.submitted_at?["ok","انتهت"]:x.begun_at?["warn","الاختبار جارٍ"]:x.opened_at?["warn","قيد التسجيل"]:["","لم يُفتح بعد"],att=c=>(c.present||0)+(c.late||0)
 let flt="",last=""
 const go=async()=>{const{data,error}=await sb.rpc("mx_proctor_admin",id?{p_fn:"get",p_id:id}:{})
 if(!here())return
@@ -10874,10 +10942,10 @@ const head=(t,p,x)=>`<section class="page-head bench-hero slim no-print"><div cl
 if(id){const x=L[0]
 if(!x){h(head("كشف الحضور","")+'<section class="section"><div class="wrap"><div class="empty"><strong>لم أجد هذا الكشف</strong></div></div></section>')
 return}const c=x.counts,s=st(x),R=x.rows||[]
-h(head("كشف الحضور",esc(x.school),`<div class="bh-actions"><button class="btn btn-ghost btn-small" onclick="window.print()">اطبع الكشف</button> <button class="btn btn-ghost btn-small" id="paX">Excel</button>${x.submitted_at?' <button class="btn btn-ghost btn-small" id="paR">أعد فتحه للمراقب</button>':""}</div>`)+`<section class="section" style="padding-top:22px"><div class="wrap print-main pa-one"><h2>${esc(ttl(x))}</h2>\n          <p>${esc(x.school)} · ${esc(x.window||"")} · <span class="pill ${s[0]}">${s[1]}</span></p>\n          <div class="pc-cnt"><span class="present"><b>${c.present}</b>حاضر</span><span class="late"><b>${c.late}</b>متأخر</span><span class="absent"><b>${c.absent}</b>غائب</span>${c.none?`<span class="none"><b>${c.none}</b>لم يُحدَّد</span>`:""}<span><b>${c.n?Math.round(att(c)/c.n*100):0}%</b>نسبة الحضور</span></div>\n          ${x.submitted_at?`<p><b>المراقب:</b> ${esc(x.proctor||"")}${x.account?" (من حسابه)":""} · <b>أُرسل:</b> ${tm(x.submitted_at)}</p>`:'<p class="muted">الكشف لم يُرسل بعد. تتحدّث الصفحة كل 10 ثوانٍ.</p>'}${x.note?`<p><b>ملاحظات الجلسة:</b> ${esc(x.note)}</p>`:""}\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الطالب</th><th>الحضور</th><th>الاختبار</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name||"")}${r.name_en?`<br><small class="muted"><bdi>${esc(r.name_en)}</bdi></small>`:""}</td><td><span class="pc-tag ${r.final}">${r.final?PC_ST[r.final][0]:"—"}</span></td><td>${r.at?PC_AT[r.at][0]:"لم يبدأ"}</td><td>${hr(r.started_at)}</td><td>${hr(r.submitted_at)}</td><td>${r.flag?'<b class="pc-tag absent">استُعملت بطاقته بعد تسجيله غائبًا</b> ':""}${r.opens>3?`<b class="pc-tag late">فُتحت بطاقته ${r.opens} مرات</b> `:""}${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div></div></section>`)
+h(head("كشف الحضور",esc(x.school),`<div class="bh-actions"><button class="btn btn-ghost btn-small" onclick="window.print()">اطبع الكشف</button> <button class="btn btn-ghost btn-small" id="paX">Excel</button>${x.submitted_at?' <button class="btn btn-ghost btn-small" id="paR">أعد فتح الجلسة</button>':""}</div>`)+`<section class="section" style="padding-top:22px"><div class="wrap print-main pa-one"><h2>${esc(ttl(x))}</h2>\n          <p>${esc(x.school)} · ${esc(x.window||"")} · <span class="pill ${s[0]}">${s[1]}</span></p>\n          <div class="pc-cnt"><span class="present"><b>${c.present}</b>حاضر</span><span class="late"><b>${c.late}</b>متأخر</span><span class="absent"><b>${c.absent}</b>غائب</span>${c.none?`<span class="none"><b>${c.none}</b>لم يُحدَّد</span>`:""}<span><b>${c.n?Math.round(att(c)/c.n*100):0}%</b>نسبة الحضور</span></div>\n          ${x.submitted_at?`<p><b>المراقب:</b> ${esc(x.proctor||"")}${x.account?" (من حسابه)":""}${x.teaches?' · <b class="pc-tag late">يدرّس هذه الشعبة المادة نفسها</b>':""} · <b>بدأت:</b> ${tm(x.begun_at)} · <b>أُقفلت:</b> ${tm(x.submitted_at)}${{all_done:" (أنهى الجميع)",proctor:" (أنهاها المراقب)",timeout:" (تلقائيًّا بعد انتهاء الوقت)"}[x.closed_by]||""}</p>`:`<p class="muted">${x.begun_at?"بدأ الاختبار: "+tm(x.begun_at)+". ":"لم يبدأ الاختبار بعد. "}تتحدّث الصفحة كل 10 ثوانٍ.</p>`}${x.note?`<p><b>ملاحظات الجلسة:</b> ${esc(x.note)}</p>`:""}\n          <p class="muted small">الخروج من الصفحة والسرعة مؤشرات تراجعها مع المراقب، وليست دليلًا على الغش: قد تنطفئ الشاشة أو يصل إشعار.</p>\n          <div class="table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الطالب</th><th>الحضور</th><th>الاختبار</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name||"")}${r.name_en?`<br><small class="muted"><bdi>${esc(r.name_en)}</bdi></small>`:""}</td><td><span class="pc-tag ${r.final}">${r.final?PC_ST[r.final][0]:"—"}</span></td><td>${r.at?PC_AT[r.at][0]:"لم يبدأ"}</td><td>${hr(r.started_at)}</td><td>${hr(r.submitted_at)}</td><td>${(r.away||[]).length?`<b class="pc-tag late">خرج من الصفحة ${r.away.length} (${r.away.reduce((a,z)=>a+z.s,0)} ثانية)</b> `:""}${r.speed&&(r.speed.run>=3||r.speed.n>=5&&r.speed.fast/r.speed.n>=.3)?`<b class="pc-tag late">إجابات سريعة: ${r.speed.fast} من ${r.speed.n}</b> `:""}${r.flag?'<b class="pc-tag absent">استُعملت بطاقته بعد تسجيله غائبًا</b> ':""}${r.opens>3?`<b class="pc-tag late">فُتحت بطاقته ${r.opens} مرات</b> `:""}${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div></div></section>`)
 document.getElementById("paX").onclick=()=>xl([x])
 const rb=document.getElementById("paR")
-if(rb)rb.onclick=async()=>{if(!confirm("سيستطيع المراقب تعديل الكشف من الرابط نفسه ثم إرساله مرة أخرى. متابعة؟"))return
+if(rb)rb.onclick=async()=>{if(!confirm("سيستطيع المراقب تعديل الكشف وإدخال من لم يختبر من الرابط نفسه، ثم إنهاء الجلسة مرة أخرى. من أنهى لا يعود. متابعة؟"))return
 const{error:e}=await sb.rpc("mx_proctor_admin",{p_fn:"reopen",p_id:id})
 if(e){toast("تعذّر: "+e.message)
 return}toast("أُعيد فتح الكشف")
@@ -10901,7 +10969,7 @@ return}const u=pcUrl(r.token)
 try{await navigator.clipboard.writeText(u)
 toast("نُسخ الرابط. أرسله إلى المدرسة.")}catch(e2){prompt("انسخ الرابط وأرسله إلى المدرسة:",u)}})}
 const xl=async A=>{if(!await mxXl())return
-const rows=A.flatMap(x=>(x.rows||[]).map(r=>({المدرسة:x.school,الاختبار:(PC_SUB[x.subject_id]||[""])[0],الفترة:x.window||"",الصف:+x.year_group===0?"الروضة الثانية":x.year_group,الشعبة:x.class,الطالب:r.name||"","الاسم بالإنجليزية":r.name_en||"",الحضور:r.final?PC_ST[r.final][0]:"","الاختبار الآن":r.at?PC_AT[r.at][0]:"لم يبدأ",بدأ:tm(r.started_at),سلّم:tm(r.submitted_at),ملاحظة:r.note||"",المراقب:x.proctor||"","وصل الكشف":tm(x.submitted_at)})))
+const rows=A.flatMap(x=>(x.rows||[]).map(r=>({المدرسة:x.school,الاختبار:(PC_SUB[x.subject_id]||[""])[0],الفترة:x.window||"",الصف:+x.year_group===0?"الروضة الثانية":x.year_group,الشعبة:x.class,الطالب:r.name||"","الاسم بالإنجليزية":r.name_en||"",الحضور:r.final?PC_ST[r.final][0]:"","الاختبار الآن":r.at?PC_AT[r.at][0]:"لم يبدأ",بدأ:tm(r.started_at),سلّم:tm(r.submitted_at),"خرج من الصفحة":(r.away||[]).length,"ثواني الخروج":(r.away||[]).reduce((a,z)=>a+z.s,0),"إجابات سريعة":r.speed?r.speed.fast:"",ملاحظة:r.note||"","المراقب يدرّس الشعبة":x.teaches==null?"":x.teaches?"نعم":"لا",المراقب:x.proctor||"","وصل الكشف":tm(x.submitted_at)})))
 if(!rows.length){toast("لا بيانات للتصدير")
 return}const wb=XLSX.utils.book_new()
 wb.Workbook={Views:[{RTL:true}]}
@@ -10958,8 +11026,54 @@ next()}async function darnaMedia(att){try{const{data,error}=await sb.functions.i
 return!error&&data&&data.q||{}}catch(e){return{}}}function darnaFocus(){document.body.classList.add("dn-on")
 window.addEventListener("hashchange",function off(){if(/^#\/(test|darna-done)\//.test(location.hash))return
 document.body.classList.remove("dn-on")
-window.removeEventListener("hashchange",off)})}async function darnaTake(id,att,a,aq){darnaFocus()
-const units=darnaParse(aq)
+window.removeEventListener("hashchange",off)})}function darnaIntro(a,SAY,deadline){const NNA=a.subject_id===9&&a.track==="non_native",SS=a.subject_id===10,EN=a.track==="non_native",tx=(ar,en)=>EN?NNA?"⁨"+en+"⁩":en:ar
+const MY=a.subject_id===8,AR=a.subject_id===9,DNE=a.subject_id===7&&EN,young=AR||SS?false:MY?(a.year_group||9)<=2:(a.year_group||9)<=5
+const NAME=SS?tx("معيار حراء · الدراسات الاجتماعية","Hiraa Benchmark · Social Studies"):NNA?"معيار حراء · اللغة العربية · Hiraa Benchmark · Arabic":AR?"معيار حراء · اللغة العربية":MY?tx("معيار حراء · التربية الإسلامية","Hiraa Benchmark · Islamic Education"):tx("معيار حراء · الهوية الوطنية (دارنا)","Hiraa Benchmark · National Identity (Darna)")
+return`<h1>${NAME}</h1>\n        ${SS?tx(`<p>ستقرأ نصوصًا قصيرة وخرائط وجداول، وتجيب عن أسئلة في التاريخ والجغرافيا والتربية الوطنية والاقتصاد. كل ما تحتاجه موجود في المصدر أمامك، فاقرأه جيدًا. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>`,`<p>You will read short texts, maps and tables, and answer questions on history, geography, citizenship and economics. Everything you need is in the source in front of you, so read it carefully. Choose the best answer, then show whether you are sure of it.</p>`):NNA?`<div lang="en" dir="ltr"><p>This is an Arabic test for students who are learning Arabic. You will read short texts and listen to short recordings in Arabic, then answer questions about them. There are also questions on words, letters and sentences.${+(String(a.title_ar||"").match(/المستوى\s*(\d)/)||[0,1])[1]>=2?" At the end, you will write a few sentences in Arabic.":""} Choose the best answer, then show whether you are sure of it.</p></div>`:AR?`<p>ستقرأ قصة ونصًّا معلوماتيًّا وتجيب عن أسئلة عنهما، ثم تجيب عن أسئلة في المفردات والقواعد والإملاء${(a.year_group||9)<=2?" وترتيب الجمل":""}، ثم تستمع إلى نص مسموع وتجيب عنه. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        ${(a.year_group||9)<=2?"":"<p>وفي آخر الاختبار تكتب نصًّا قصيرًا.</p>"}`:DNE?`<p>You will read short situations and sources from the daily life of Salem and Salama, two Emirati children. Choose the most accurate answer, then show whether you are sure of it.</p>\n        <p>Some local Emirati words are written in English letters, as people say them. This test does not judge how much you love the country; it measures your understanding.</p>`:EN?young?`<p>You will hear questions and a short story, and choose the correct answer. Then you say: are you sure of it?</p>\n        <p>At the end of the test, you read some short verses aloud.</p>`:`<p>You will read verses, hadiths, stories and short situations, and answer questions about them. The verses and hadiths are in Arabic with an English translation. Choose the most accurate answer, then show whether you are sure of it.</p>\n        <p>This test does not judge how religious you are; it measures your understanding. At the end, you recite some short verses from your screen and record your recitation.</p>`:MY&&young?`<p>ستسمع أسئلة وقصة قصيرة، وتختار الإجابة الصحيحة. ثم تقول: هل أنت متأكد منها؟</p>\n        <p>في آخر الاختبار تقرأ آيات قصيرة بصوتك.</p>`:MY?`<p>ستقرأ آيات وأحاديث وقصصًا ومواقف قصيرة، وتجيب عن أسئلة عنها. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على تديّنك، بل نقيس فهمك. وفي آخر الاختبار تتلو آيات قصيرة من شاشتك وتسجّل تلاوتك.</p>`:`<p>ستقرأ مواقف ومصادر قصيرة يعيشها سالم وسلامة. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على حبك لوطنك، بل نقيس فهمك.</p>`}\n        <ul class="dn-rules"${NNA?' lang="en" dir="ltr"':""}>${EN?`<li>You move forward through the questions, <b>and you cannot go back to a question after you leave it</b>. Think carefully before «Next».</li>\n          <li>${DNE?"Some questions have two parts about the same situation: answer both.":SS?"Each text, map or table stays on the screen with its questions, so you can look back at it.":NNA?"The text stays on the screen with its questions, so you can look back at it.":young?"The story is followed by four questions.":"Each text is followed by four questions, and the text stays on the screen with them."}</li>\n          ${NNA?"<li>For the listening part, put on your headphones and press «🎧 استمع / Listen». You can listen <b>twice only</b>.</li>":""}\n          ${SAY?`<li>Press 🔊 if you want to hear the question${SS?" and its choices":""}.</li>`:""}\n          <li>Stay on this page until you finish. If you leave it, this is recorded.</li>${deadline?"<li>The time left is shown at the top of the page.</li>":""}`:`<li>تمضي في البنود إلى الأمام، <b>ولا ترجع إلى بند بعد أن تنتقل منه</b>. فكّر جيدًا قبل «التالي».</li><li>ابقَ في هذه الصفحة حتى تنتهي. إن خرجت منها سُجّل ذلك.</li>\n          ${SS?"<li>يبقى النص أو الخريطة أو الجدول ظاهرًا مع أسئلته، فارجع إليه كلما احتجت.</li>":AR?"<li>يبقى النص ظاهرًا مع أسئلته، فارجع إليه كلما احتجت.</li><li>في جزء الاستماع ضع السمّاعة، واضغط «🎧 استمع». تستطيع أن تستمع مرّتين فقط.</li>":MY&&young?"<li>القصة تتبعها أربعة أسئلة.</li>":MY?"<li>كل نص تتبعه أربعة أسئلة، ويبقى النص ظاهرًا معها.</li>":"<li>بعض البنود فيها سؤالان عن موقف واحد: أجب عن الاثنين.</li>"}\n          ${SAY?`<li>اضغط 🔊 إن أردت أن تسمع السؤال${SS?" وخياراته":""}.</li>`:""}\n          ${deadline?`<li>الوقت المتبقي ظاهر في أعلى الصفحة.</li>`:""}`}</ul>`}var mxAwake=async()=>{try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!(mxWl&&!mxWl.released))mxWl=await navigator.wakeLock.request("screen")}catch(e){}}
+var mxOnTest=id=>new RegExp("^#/(test|darna-done)/"+id).test(location.hash)
+var mxMsg=(en,t,p,end)=>{h(`<section class="section dn"${en?' lang="en" dir="ltr"':""}><div class="wrap dn-card dn-done"><h1>${t}</h1><p>${p}</p>${end?`<p><button class="btn btn-dawn" id="pxEnd">${en?"Finish":"إنهاء"}</button></p>`:""}</div></section>`)
+if(end)pxEndBtn()}
+var mxClosed=(en,sent)=>mxMsg(en,en?"The session has ended":"انتهت الجلسة",sent?en?"Your answers have been submitted. Thank you.":"سُلّمت إجاباتك. شكرًا لك.":en?"The proctor has closed this test. If you did not take it, tell the proctor.":"أُقفل هذا الاختبار، فلا يُفتح الآن. إن لم تؤدِّه فأخبر المراقب.",true)
+async function mxWait(id){const a={subject_id:PX.subject_id,track:PX.track,year_group:PX.year_group},en=a.track==="non_native",kid=+a.year_group===0,my=mxWait.run=(mxWait.run||0)+1
+const nm=(en?PX.name_en||PX.name:PX.name)||""
+let shown="",waited=false
+const paint=k=>{if(shown===k)return
+if(!shown){darnaFocus()
+h(`<section class="section dn"${en&&a.subject_id!==9?' lang="en" dir="ltr"':""}><div class="wrap dn-card mx-wait"><p class="mx-who"${en?' dir="ltr"':""}>${esc(nm)}</p><div class="mx-st" role="status"${en?' dir="ltr"':""}><i></i><p id="mxS"></p></div>${kid?"":darnaIntro(a,en&&a.subject_id===9?false:a.subject_id===8&&a.year_group<=2||a.subject_id===7&&a.year_group<=5,true)}</div></section>`)}shown=k
+document.getElementById("mxS").innerHTML={wait:en?"<b>You are ready.</b> Wait for the proctor to start the test.":"<b>أنت جاهز.</b> انتظر حتى يبدأ المراقب الاختبار.",late:en?"<b>The test has started.</b> Wait for the proctor to let you in.":"<b>بدأ الاختبار.</b> انتظر حتى يُدخلك المراقب.",off:en?"<b>No connection.</b> Stay on this page. It will try again by itself.":"<b>لا اتصال.</b> ابقَ في هذه الصفحة، وستحاول وحدها مرة أخرى."}[k]
+document.querySelector(".mx-st").classList.toggle("off",k==="off")}
+let wake=null
+const vis=()=>{mxAwake()
+if(document.visibilityState==="visible"&&wake)wake()}
+document.addEventListener("visibilitychange",vis)
+try{for(;;){const{data:g,error:e}=await RPC("mx_gate")
+if(my!==mxWait.run||!mxOnTest(id))return false
+if(e&&/pass required/.test(e.message))return true
+if(e)paint("off")
+else if(g.state==="free"||g.state==="open"){if(waited&&!kid)try{localStorage.setItem("hira-mxseen-"+id+PX.sid,"1")}catch(e2){}return true}else if(g.state==="done"||g.state==="closed"){if(g.state==="done")location.hash="#/darna-done/"+id
+else mxClosed(en)
+return false}else{waited=true
+paint(g.state)
+mxAwake()}await new Promise(r=>{wake=r
+setTimeout(r,4e3+Math.random()*1500)})
+wake=null}}finally{document.removeEventListener("visibilitychange",vis)}}function mxBeat(id,onClosed){clearInterval(mxBeatT)
+if(!pxLive)return
+mxAwake()
+const iv=mxBeatT=setInterval(async()=>{if(!mxOnTest(id)){clearInterval(iv)
+return}mxAwake()
+const{data:g}=await RPC("mx_gate")
+if(iv===mxBeatT&&g&&g.state==="closed"){clearInterval(iv)
+onClosed()}},2e4)}async function darnaTake(id,att,a,aq){darnaFocus()
+let units=darnaParse(aq)
+const od=await RPC("mx_order",{p_attempt:att})
+if(od.error){h(`<div class="wrap loading">${/session closed/.test(od.error.message)?CT("انتهت الجلسة.","The session has ended."):CT("تعذّر تحميل الأسئلة. حدّث الصفحة.","Could not load the questions. Refresh the page.")}</div>`)
+return}if(od.data){const O=od.data,at=u=>{const i=O.indexOf(u.pos)
+return i<0?1e4+u.pos:i+1}
+units=units.slice().sort((x,y)=>at(x)-at(y))
+let pv=null
+units.forEach(u=>{u.at=at(u)
+u.newScene=!!u.scene&&u.scene!==pv
+if(u.scene)pv=u.scene})}else units.forEach(u=>{u.at=u.pos})
 const NNA=a.subject_id===9&&a.track==="non_native"
 const SS=a.subject_id===10
 const EN=(a.subject_id===7||a.subject_id===8||NNA||SS)&&a.track==="non_native",tx=(ar,en)=>EN?NNA?"⁨"+en+"⁩":en:ar,LET=EN?DARNA_LET_EN:DARNA_LET
@@ -10972,8 +11086,18 @@ const young=AR||SS?false:MY?(a.year_group||9)<=2:(a.year_group||9)<=5
 const M=young||AR||SS?await darnaMedia(att):{}
 const SSA=SS&&Object.values(M).some(x=>x&&x.audio),SAY=young||SSA
 const LK="hira-darna-"+att
+const FIX=/\((أ|ب|ج|د|A|B|C|D)\)|الثلاث|كلاهما|تساو|منها$|None of|All three|equal/i,NUMO=/^\D{0,12}[\d٠-٩]/
+units.forEach(u=>u.items.forEach(it=>{const m=M[it.id]||{}
+if(m.audio||m.opts||it.opts.length<3||it.opts.some(o=>FIX.test(o.text||""))||it.opts.every(o=>NUMO.test(o.text||"")))return
+const w=o=>{let x=2166136261
+const k=att+it.id+o.id
+for(let i=0;i<k.length;i++)x=Math.imul(x^k.charCodeAt(i),16777619)
+x^=x>>>15
+x=Math.imul(x,2246822507)
+return(x^x>>>13)>>>0}
+it.opts=it.opts.slice().sort((a,b)=>w(a)-w(b))}))
 let L={}
-try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){L={}}const ans=L.ans||{},sure=L.sure||{},plays=L.plays||{}
+try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){L={}}const ans=L.ans||{},sure=L.sure||{},plays=L.plays||{},log=Object.assign({times:{},away:[],out:null,ui:-1,t0:0,gone:0,sent:""},L.log||{})
 let queue=L.queue||[]
 const st0=(await RPC("attempt_state",{p_attempt:att})).data
 if(st0&&st0.submitted){try{localStorage.removeItem(LK)}catch(e){}location.hash="#/darna-done/"+id
@@ -10984,9 +11108,9 @@ Object.assign(sure,d.sure||{})
 cur=Math.max(cur,+d.pos||1)
 if(st0.deadline_at){deadline=new Date(st0.deadline_at).getTime()
 off=new Date(st0.now).getTime()-Date.now()}}queue.forEach(s=>{cur=Math.max(cur,s.pos)})
-let ui=units.findIndex(u=>u.pos>=cur)
+let ui=units.findIndex(u=>u.at>=cur)
 if(ui<0)ui=units.length
-const keep=()=>{try{localStorage.setItem(LK,JSON.stringify({ans,sure,queue,plays}))}catch(e){}}
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify({ans,sure,queue,plays,log}))}catch(e){}}
 let netState="ok",busy=false,done=false,timer=null
 const paintNet=()=>{const el=document.getElementById("dnSave")
 if(el){el.className="x-save "+netState
@@ -10997,7 +11121,7 @@ while(queue.length){const s=queue[0]
 netState="busy"
 paintNet()
 const{data:r,error:e}=await RPC("darna_step",{p_attempt:att,p_answers:s.a,p_sure:s.s,p_pos:s.pos})
-if(e){if(/time up|already submitted/.test(e.message)){queue=[]
+if(e){if(/time up|already submitted|session closed/.test(e.message)){queue=[]
 keep()
 busy=false
 finish(true)
@@ -11009,16 +11133,35 @@ queue.shift()
 keep()}netState="ok"
 paintNet()
 busy=false}
+const sendLog=async()=>{const v=JSON.stringify([log.times,log.away])
+if(done||v===log.sent||v==="[{},[]]")return
+const{error:e}=await RPC("mx_log",{p_attempt:att,p_times:log.times,p_away:log.away})
+if(!e){log.sent=v
+if(!done)keep()}}
+const back=()=>{if(!log.out)return
+const s=Math.round((Date.now()-log.out)/1e3)
+log.gone+=Date.now()-log.out
+if(s>=2){log.away.push({t:new Date(log.out).toISOString(),s,p:(units[ui]||{}).at||0})
+toast(tx("خرجت من صفحة الاختبار، وسُجّل ذلك. أكمل اختبارك.","You left the test page, and this was recorded. Carry on with your test."))}log.out=null
+keep()
+sendLog()}
+const onVis=()=>{if(done||!/^#\/test\//.test(location.hash)){document.removeEventListener("visibilitychange",onVis)
+return}if(document.visibilityState==="hidden"){if(!log.out&&log.ui>=0&&ui<units.length){log.out=Date.now()
+keep()}}else back()}
+document.addEventListener("visibilitychange",onVis)
+let slow=0
+const fast=(u,ms)=>ms<Math.min(8e3,Math.max(2e3,20*u.items.reduce((a,it)=>a+it.stem.length+it.opts.reduce((b,o)=>b+(o.text||"").length,0),0)))
 const left=()=>deadline?Math.max(0,Math.floor((deadline-(Date.now()+off))/1e3)):null
 const mmss=sec=>`${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`
 let submitting=false
 const finish=async auto=>{if(submitting||done)return
 submitting=true
 await flush()
+await sendLog()
 if(queue.length&&!auto){submitting=false
 toast(tx("لا اتصال الآن. انتظر قليلًا ثم سلّم مرة أخرى","No connection right now. Wait a little, then submit again."))
 return}const{error}=await RPC("submit_attempt",{p_attempt:att,p_answers:{}})
-if(error&&!/already submitted|already taken/.test(error.message)){submitting=false
+if(error&&!/already submitted|already taken|session closed/.test(error.message)){submitting=false
 if(auto)setTimeout(()=>finish(true),5e3)
 else toast(tx("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
 return}done=true
@@ -11026,7 +11169,7 @@ clearInterval(timer)
 try{localStorage.removeItem(LK)}catch(e){}if(auto)toast(tx("انتهى الوقت، وسُلّمت إجاباتك.","Time is up, and your answers have been submitted."))
 location.hash="#/darna-done/"+id}
 const head=()=>`<div class="dn-head"><b>${NAME}</b><div class="dn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${units.length}" aria-valuenow="${Math.min(ui,units.length)}"><span style="width:${Math.round(Math.min(ui,units.length)/units.length*100)}%"></span></div>\n      <span class="dn-count">${Math.min(ui+1,units.length)} / ${units.length}</span>${deadline?`<span id="dnTime" class="x-time">⏱ ${mmss(left())}</span>`:""}<span id="dnSave" class="x-save ok"></span></div>`
-const intro=()=>{h(`<section class="section dn"${DN}><div class="wrap dn-card">\n        <h1>${NAME}</h1>\n        ${SS?tx(`<p>ستقرأ نصوصًا قصيرة وخرائط وجداول، وتجيب عن أسئلة في التاريخ والجغرافيا والتربية الوطنية والاقتصاد. كل ما تحتاجه موجود في المصدر أمامك، فاقرأه جيدًا. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>`,`<p>You will read short texts, maps and tables, and answer questions on history, geography, citizenship and economics. Everything you need is in the source in front of you, so read it carefully. Choose the best answer, then show whether you are sure of it.</p>`):NNA?`<div lang="en" dir="ltr"><p>This is an Arabic test for students who are learning Arabic. You will read short texts and listen to short recordings in Arabic, then answer questions about them. There are also questions on words, letters and sentences.${+(String(a.title_ar||"").match(/المستوى\s*(\d)/)||[0,1])[1]>=2?" At the end, you will write a few sentences in Arabic.":""} Choose the best answer, then show whether you are sure of it.</p></div>`:AR?`<p>ستقرأ قصة ونصًّا معلوماتيًّا وتجيب عن أسئلة عنهما، ثم تجيب عن أسئلة في المفردات والقواعد والإملاء${(a.year_group||9)<=2?" وترتيب الجمل":""}، ثم تستمع إلى نص مسموع وتجيب عنه. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        ${(a.year_group||9)<=2?"":"<p>وفي آخر الاختبار تكتب نصًّا قصيرًا.</p>"}`:DNE?`<p>You will read short situations and sources from the daily life of Salem and Salama, two Emirati children. Choose the most accurate answer, then show whether you are sure of it.</p>\n        <p>Some local Emirati words are written in English letters, as people say them. This test does not judge how much you love the country; it measures your understanding.</p>`:EN?young?`<p>You will hear questions and a short story, and choose the correct answer. Then you say: are you sure of it?</p>\n        <p>At the end of the test, you read some short verses aloud.</p>`:`<p>You will read verses, hadiths, stories and short situations, and answer questions about them. The verses and hadiths are in Arabic with an English translation. Choose the most accurate answer, then show whether you are sure of it.</p>\n        <p>This test does not judge how religious you are; it measures your understanding. At the end, you recite some short verses from your screen and record your recitation.</p>`:MY&&young?`<p>ستسمع أسئلة وقصة قصيرة، وتختار الإجابة الصحيحة. ثم تقول: هل أنت متأكد منها؟</p>\n        <p>في آخر الاختبار تقرأ آيات قصيرة بصوتك.</p>`:MY?`<p>ستقرأ آيات وأحاديث وقصصًا ومواقف قصيرة، وتجيب عن أسئلة عنها. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على تديّنك، بل نقيس فهمك. وفي آخر الاختبار تتلو آيات قصيرة من شاشتك وتسجّل تلاوتك.</p>`:`<p>ستقرأ مواقف ومصادر قصيرة يعيشها سالم وسلامة. اختر الإجابة الأدق، ثم بيّن هل أنت متأكد منها.</p>\n        <p>لا نحكم هنا على حبك لوطنك، بل نقيس فهمك.</p>`}\n        <ul class="dn-rules"${NNA?' lang="en" dir="ltr"':""}>${EN?`<li>You move forward through the questions, <b>and you cannot go back to a question after you leave it</b>. Think carefully before «Next».</li>\n          <li>${DNE?"Some questions have two parts about the same situation: answer both.":SS?"Each text, map or table stays on the screen with its questions, so you can look back at it.":NNA?"The text stays on the screen with its questions, so you can look back at it.":young?"The story is followed by four questions.":"Each text is followed by four questions, and the text stays on the screen with them."}</li>\n          ${NNA?"<li>For the listening part, put on your headphones and press «🎧 استمع / Listen». You can listen <b>twice only</b>.</li>":""}\n          ${SAY?`<li>Press 🔊 if you want to hear the question${SS?" and its choices":""}.</li>`:""}\n          ${deadline?"<li>The time left is shown at the top of the page.</li>":""}`:`<li>تمضي في البنود إلى الأمام، <b>ولا ترجع إلى بند بعد أن تنتقل منه</b>. فكّر جيدًا قبل «التالي».</li>\n          ${SS?"<li>يبقى النص أو الخريطة أو الجدول ظاهرًا مع أسئلته، فارجع إليه كلما احتجت.</li>":AR?"<li>يبقى النص ظاهرًا مع أسئلته، فارجع إليه كلما احتجت.</li><li>في جزء الاستماع ضع السمّاعة، واضغط «🎧 استمع». تستطيع أن تستمع مرّتين فقط.</li>":MY&&young?"<li>القصة تتبعها أربعة أسئلة.</li>":MY?"<li>كل نص تتبعه أربعة أسئلة، ويبقى النص ظاهرًا معها.</li>":"<li>بعض البنود فيها سؤالان عن موقف واحد: أجب عن الاثنين.</li>"}\n          ${SAY?`<li>اضغط 🔊 إن أردت أن تسمع السؤال${SS?" وخياراته":""}.</li>`:""}\n          ${deadline?`<li>الوقت المتبقي ظاهر في أعلى الصفحة.</li>`:""}`}</ul>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">${tx("ابدأ","Start")}</button></div></div></section>`)
+const intro=()=>{h(`<section class="section dn"${DN}><div class="wrap dn-card">\n${darnaIntro(a,SAY,deadline)}\n        <div class="row-actions"><button class="btn btn-dawn" id="dnGo">${tx("ابدأ","Start")}</button></div></div></section>`)
 document.getElementById("dnGo").onclick=()=>{L.started=1
 try{localStorage.setItem(LK+"-s","1")}catch(e){}show()}}
 let lsnAudio=null
@@ -11039,7 +11182,10 @@ const listenBox=u=>{const r=recOf(u),left=2-(plays[pkey(u)]||0),on=!!(lsnAudio&&
 return r?`<p class="dn-listen"><button type="button" class="btn btn-dawn btn-small" id="dnListen" ${left>0&&!on?"":"disabled"}>🎧 ${tx("استمع","استمع / Listen")}</button> <small class="muted" id="dnLeft">${on?tx("يُسمَع الآن…","Playing…"):left>0?tx(`بقي لك ${left===2?"استماعان":"استماع واحد"}`,left===2?"You can listen twice":"You can listen once more"):tx("استمعت مرّتين","You have listened twice")}</small></p>`:`<p class="dn-listen muted">${tx("التسجيل غير متاح الآن. أخبر معلمك.","The recording is not available now. Tell your teacher.")}</p>`}
 const show=()=>{if(ui>=units.length){endScreen()
 return}const u=units[ui],first=u.items[0]
-const allAns=()=>u.items.every(it=>ans[it.id])
+if(log.ui!==ui){log.ui=ui
+log.t0=Date.now()
+log.gone=0
+keep()}const allAns=()=>u.items.every(it=>ans[it.id])
 const clips=()=>{const c=[u.newScene&&u.items[0]&&M[u.items[0].id]?M[u.items[0].id].scene:null,...u.items.map(it=>(M[it.id]||{}).audio)]
 return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
 const ORD=EN?["Picture one","Picture two","Picture three","Picture four"]:["الصورة الأولى","الصورة الثانية","الصورة الثالثة","الصورة الرابعة"]
@@ -11082,11 +11228,15 @@ document.getElementById("dnNext").onclick=()=>{if(!allAns()||sure[first.id]==nul
 const nx=units[ui+1],a1={},s1={}
 u.items.forEach(it=>{a1[it.id]=ans[it.id]})
 s1[first.id]=sure[first.id]
-queue.push({a:a1,s:s1,pos:nx?nx.pos:u.pos+1})
+const ms=Math.max(0,Date.now()-log.t0-log.gone)
+if(log.times[u.pos]==null)log.times[u.pos]=ms
+slow=fast(u,ms)?slow+1:0
+if(slow===3){slow=0
+toast(tx("خذ وقتك، واقرأ السؤال جيدًا قبل أن تجيب.","Take your time. Read each question carefully before you answer."))}queue.push({a:a1,s:s1,pos:nx?nx.at:u.at+1})
 keep()
 ui++
 darnaStop()
-flush()
+flush().then(sendLog)
 show()}}
 const endScreen=()=>{h(`<section class="section dn"${DN}><div class="wrap">${head()}<div class="dn-card">\n        <h2>${tx("أنهيت البنود","You have finished the questions")}</h2><p>${tx(`أجبت عن ${units.length} بندًا. حين تضغط «سلّم» تُرسل إجاباتك ولا يمكن تغييرها.`,`You answered ${units.length} questions. When you press «Submit», your answers are sent and cannot be changed.`)}</p>\n        <div class="row-actions"><button class="btn btn-dawn" id="dnSubmit">${tx("سلّم","Submit")}</button></div></div></div></section>`)
 paintNet()
@@ -11097,12 +11247,16 @@ return}const sec=left(),el=document.getElementById("dnTime")
 if(sec!=null&&el){el.textContent="⏱ "+mmss(sec)
 el.className="x-time"+(sec<=60?" last":sec<=300?" warn":"")}if(sec===0)finish(true)}
 timer=setInterval(tick,1e3)
+mxBeat(id,()=>{toast(tx("أنهى المراقب الجلسة، وسُلّمت إجاباتك.","The proctor has ended the session. Your answers have been submitted."))
+finish(true)})
 const retry=setInterval(()=>{if(done||!/^#\/test\//.test(location.hash)){clearInterval(retry)
-return}if(queue.length)flush()},15e3)
+return}if(queue.length)flush()
+else sendLog()},15e3)
 window.addEventListener("online",()=>{if(queue.length)flush()})
+if(log.out)back()
 if(queue.length)setTimeout(flush,300)
 let seen=false
-try{seen=!!localStorage.getItem(LK+"-s")}catch(e){}if(ui===0&&!Object.keys(ans).length&&!seen)intro()
+try{seen=!!(localStorage.getItem(LK+"-s")||pxLive&&localStorage.getItem("hira-mxseen-"+id+PX.sid))}catch(e){}if(ui===0&&!Object.keys(ans).length&&!seen)intro()
 else show()}function darnaRecite(id,rt,next,EN){const SP=rt.task==="speaking",RD=rt.task==="reading",TASK=RD?"reading":SP?"speaking":"recite"
 const P=rt.plan||{},AY=P.ayat||[],MAX=RD?60:(rt.mins||2)*60,tx=(ar,en)=>EN?en:ar
 const num=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])
@@ -11194,7 +11348,12 @@ pxLive=pxOn(id)
 if(!state.session&&!pxLive){location.hash="#/login"
 return}darnaFocus()
 loading()
-const TKS=pxLive?(await RPC("tasks")).data||[]:null
+if(pxLive){const{data:g}=await RPC("mx_gate"),en=PX.track==="non_native"
+if(g&&g.state==="closed"){mxClosed(en,true)
+return}if(g&&g.state==="done"){mxMsg(en,en?"Thank you":"شكرًا لك",en?"You have finished this test.":"أنهيت هذا الاختبار.",true)
+return}mxBeat(id,async()=>{const w=document.getElementById("dnW")
+if(w&&w.value.trim().length>=20)await RPC("bench_prod_submit",{p_form:id,p_task:"writing",p_text:w.value.trim()})
+mxClosed(en,true)})}const TKS=pxLive?(await RPC("tasks")).data||[]:null
 const task=(k,cols)=>TKS?Promise.resolve({data:TKS.find(x=>x.task===k)||null}):sb.from("bench_tasks").select(cols).eq("assessment_id",id).eq("task",k).maybeSingle()
 const stu=()=>pxLive||isStudent()
 const[{data:t},{data:p},{data:rt},{data:rd},{data:am}]=await Promise.all([task("writing","task, kind_ar, prompt_ar, crit, min_words, max_words, mins"),RPC("darna_my_writing",{p_form:id}),task("recite","task, prompt_ar, plan, mins"),RPC("darna_my_task",{p_form:id,p_task:"recite"}),pxLive?Promise.resolve({data:{subject_id:PX.subject_id,track:PX.track}}):sb.from("assessments").select("subject_id, track").eq("id",id).maybeSingle()])
@@ -11204,7 +11363,11 @@ if(am&&am.subject_id===7&&stu()&&!sessionStorage.getItem("hira-vq-skip-"+id)){co
 if(vt&&vt.plan&&vd!==true){darnaValues(id,vt,am.track==="non_native",()=>{sessionStorage.setItem("hira-vq-skip-"+id,"1")
 pageDarnaDone(id)})
 return}}if(rt&&rt.task==="recite"&&rd!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-"+id)){darnaRecite(id,rt,()=>pageDarnaDone(id),EN)
-return}const thanks=()=>h(EN?`<section class="section dn" lang="en" dir="ltr"><div class="wrap dn-card dn-done"><h1>Thank you</h1>\n      <p>Your answers have been submitted. The results reach your school in a report after the test window ends.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">Finish</button>':'<a class="btn btn-ghost" href="#/my">Back to my page</a>'}</p></div></section>`:`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">إنهاء</button>':'<a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a>'}</p></div></section>`)||pxEndBtn()
+return}const fin=async k=>{if(!pxLive||!mxOnTest(id))return
+clearInterval(mxBeatT)
+const{error:e}=await RPC("mx_gate",{p_done:true})
+if(e&&k<30)setTimeout(()=>fin(k+1),5e3)}
+const thanks=()=>fin(0)&&h(EN?`<section class="section dn" lang="en" dir="ltr"><div class="wrap dn-card dn-done"><h1>Thank you</h1>\n      <p>Your answers have been submitted. The results reach your school in a report after the test window ends.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">Finish</button>':'<a class="btn btn-ghost" href="#/my">Back to my page</a>'}</p></div></section>`:`<section class="section dn"><div class="wrap dn-card dn-done"><h1>شكرًا لك</h1>\n      <p>سُلّمت إجاباتك. تصل النتائج إلى مدرستك في تقرير بعد انتهاء فترة الاختبار.</p>\n      <p>${pxLive?'<button class="btn btn-dawn" id="pxEnd">إنهاء</button>':'<a class="btn btn-ghost" href="#/my">العودة إلى صفحتي</a>'}</p></div></section>`)||pxEndBtn()
 if((!t||p===true)&&spT&&spD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-sp-"+id)){darnaRecite(id,spT,()=>pageDarnaDone(id),EN)
 return}if((!t||p===true)&&rdT&&rdD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-rd-"+id)){darnaRecite(id,rdT,()=>pageDarnaDone(id),EN)
 return}if(!t||p===true||!stu()){thanks()
@@ -11218,7 +11381,8 @@ try{t0=+localStorage.getItem(TK)||0}catch(e){}if(!t0){t0=Date.now()
 try{localStorage.setItem(TK,String(t0))}catch(e){}}const words=s=>(String(s).trim().match(/\S+/g)||[]).length
 const paras=String(t.prompt_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
 h(`<section class="section dn"><div class="wrap dn-card dn-write">\n      <span class="dn-sk">${WAR?B("الكتابة","Writing"):"السؤال المكتوب"}</span><h1>${esc(t.kind_ar||"فقرة")}</h1>\n      ${paras.map((x,k)=>`<p class="${k?"dn-src":""}">${esc(x)}</p>`).join("")}\n      <p><b>${WAR?B("تذكّر وأنت تكتب:","Remember"):"في فقرتك بيّن:"}</b></p><ol class="dn-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ol>\n      ${t.mins?`<p class="muted small" id="dnWt">${B(`الوقت المقترح ${t.mins} دقيقة.`,`Suggested time: ${t.mins} minutes.`)}</p>`:""}\n      <textarea id="dnW" rows="9" dir="auto" aria-label="إجابتك">${esc(txt)}</textarea>\n      <p class="muted small"><span id="dnWc">${words(txt)}</span> ${NW?B("كلمة",`words${t.min_words?` (${t.min_words}–${t.max_words})`:""}`):`كلمة${t.min_words?` (المطلوب ${t.min_words}–${t.max_words})`:""}`}</p>\n      <div class="row-actions"><button class="btn btn-dawn" id="dnWs">${WAR?B("سلّم كتابتك","Submit"):"سلّم الفقرة"}</button></div></div></section>`)
-const ta=document.getElementById("dnW"),wc=document.getElementById("dnWc")
+const ta=document.getElementById("dnW"),wc=document.getElementById("dnWc");["paste","drop"].forEach(k=>ta.addEventListener(k,e=>{e.preventDefault()
+toast(CT("اكتب بنفسك. اللصق غير متاح في الاختبار.","Type your own answer. Pasting is off in this test."))}))
 ta.oninput=()=>{wc.textContent=words(ta.value)
 try{localStorage.setItem(DK,ta.value)}catch(e){}}
 if(t.mins){const iv=setInterval(()=>{const el=document.getElementById("dnWt")
@@ -12120,8 +12284,10 @@ const kid=X.student&&(EN?X.student.name_en||X.student.name:X.student.name)||""
 const COL=["#2f6b3a","#1f5c99","#b4541c"]
 const glyph=t=>/^[\u0600-\u06FF\s]{1,4}$/.test(t||"")&&(t||"").replace(/[\u064B-\u0652\s]/g,"").length<=2
 document.body.classList.add("kg-on")
-if(self)darnaFocus()
-window.addEventListener("hashchange",function off(){darnaStop()
+if(self){darnaFocus()
+mxBeat(formId,()=>{darnaStop()
+document.body.classList.remove("kg-on")
+location.hash="#/darna-done/"+formId})}window.addEventListener("hashchange",function off(){darnaStop()
 document.body.classList.remove("kg-on")
 window.removeEventListener("hashchange",off)})
 const back=()=>{darnaStop()
@@ -18291,6 +18457,7 @@ location.hash=(a1&&[7,8,9,10].includes(a1.subject_id)?"#/darna-done/":"#/result/
 return}if(/unit_not_ready/.test(error.message)){const{data:ua}=await sb.from("assessments").select("unit_id").eq("id",id).maybeSingle()
 h(`<div class="wrap"><div class="form-card empty"><strong>✋ ${CT("أكمل واجبات الوحدة أولًا","Finish this unit's tasks first")}</strong>${CT("يُفتح تدريب الوحدة بعد أن تحلّ تذاكر الخروج لكل دروسها وتسلّم واجباتها.","Unit practice opens after you complete every lesson's exit ticket and hand in the unit's homework.")}\n          ${ua&&ua.unit_id?`<p><a class="btn btn-primary btn-small" href="#/unit/${ua.unit_id}">${CT("اعرض المهام الناقصة","See what is missing")}</a></p>`:""}</div></div>`)
 return}if(/window closed/.test(error.message)){h(`<div class="wrap loading">${LANG==="en"?"This interim window is closed.":"نافذة هذا الاختبار المرحلي مغلقة الآن."}</div>`)
+return}if(/session (wait|closed)/.test(error.message)){h(`<div class="wrap"><div class="form-card empty"><strong>${/wait/.test(error.message)?CT("لم يبدأ المراقب الاختبار بعد","The proctor has not started the test yet"):CT("انتهت جلسة هذا الاختبار","This test session has ended")}</strong>${CT("افتح الاختبار ببطاقتك أمام المراقب.","Open the test with your card, with the proctor.")}</div></div>`)
 return}if(/pass required/.test(error.message)){h(`<div class="wrap"><div class="form-card empty"><strong>🎫 ${CT("ادخل ببطاقة الدخول","Sign in with your entry card")}</strong>${CT("هذا الاختبار الخارجي لا يُفتح إلا ببطاقة الدخول التي تسلّمها لك المدرسة يوم الاختبار. امسح رمز QR أو اكتب الرمزين المطبوعين عليها.","This external test opens only with the entry card your school gives you on test day. Scan its QR code or type the two codes printed on it.")}<p><a class="btn btn-primary btn-small" href="#/pass">${CT("الدخول بالبطاقة","Use my card")}</a></p></div></div>`)
 return}h(`<div class="wrap loading">${state.viewAs?CT("أنت في وضع المعاينة كطالب، ولا يمكن أداء الاختبارات في هذا الوضع. سجّل الدخول بحساب طالب لتجربته.","You are previewing as a student; tests cannot be taken in preview. Sign in with a student account to try it."):CT("لا يمكن بدء الاختبار الآن.","The test cannot start now.")}</div>`)
 return}const[{data:a},{data:aq}]=await Promise.all([sb.from("assessments").select("title_ar, title_en, year_group, track, kind, subject_id, term").eq("id",id).single(),sb.from("assessment_questions").select("sort_order, points, questions(id, stem_ar, stem_en, options, audio_url, qtype, stimulus_id, bench_domain)").eq("assessment_id",id).order("sort_order")])
@@ -20068,7 +20235,7 @@ area.className="print-area"
 document.body.appendChild(area)}let pc=null
 if(mxForm&&r.part==="test"&&r.form.id){try{const x=await sb.rpc("mx_proctor_issue",{p_class:r.class.id,p_assessment:r.form.id})
 pc=x.error?null:x.data}catch(e){}if(!pc)toast("تعذّر إصدار رمز الكشف الإلكتروني، فطُبع الكشف الورقي.")}const LI=(a,b)=>`<li>${a}<small dir="ltr">${b}</small></li>`,url0=appUrl().replace(/^https?:\/\//,"")
-const roster=pc?`<div class="bp-roster px-pro"><div class="px-pt">${hbName(false)}<span>${esc(r.school.name_ar||"")}</span></div><h2>ورقة المراقب <small dir="ltr">Proctor sheet</small></h2>\n      <p class="px-pm"><b>${esc(subj[0])}</b> · ${+r.class.year_group===0?"الروضة الثانية":"الصف "+r.class.year_group}، الشعبة <bdi>${esc(r.class.name)}</bdi> · ${esc(r.window.name_ar||"")}<br>${r.passes.length} بطاقة${r.n_items?` · ${r.n_items} سؤالًا`:""}${dur?` · ${dur}`:""}</p>\n      <div class="px-pq">${hbQr(QR,pcUrl(pc.token))}<b>امسح الرمز لتفتح كشف الحضور<br><span dir="ltr">Scan to open the attendance sheet</span></b></div>\n      <ol>${LI("وزّع البطاقات، ويمسح كل طالب رمز بطاقته.","Hand out the cards. Each student scans their own.")}${LI(`من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(url0)}#/pass</bdi> ويكتب ما على بطاقته.`,`No camera? Open ${esc(url0)}#/pass and type the card details.`)}${LI("من يدخل يُسجَّل حاضرًا تلقائيًّا. سجّل أنت المتأخر والغائب.","Sign-ins are marked present. Mark late and absent students.")}${LI("في النهاية اكتب اسمك وأرسل الكشف.","At the end, write your name and send the sheet.")}</ol>\n      <p class="px-pw">في الكشف أسماء الطلاب، فلا تصوّر هذه الورقة ولا تتركها في القاعة. <small dir="ltr">This code opens student names. Do not photograph or leave this sheet.</small></p></div>`:`<div class="bp-roster"><h2>كشف الحضور والمراقبة — ${esc(r.class.name)} · ${esc(subj[0])} · ${esc(r.window.name_ar||"")} · ${esc(part[0])}</h2>\n      <p>${esc(r.school.name_ar||"")} · عدد الطلاب ${r.passes.length}${dur?` · المدة ${dur}`:""}${r.part==="test"?` · ${r.n_items} سؤالًا`:""}${r.expires_at?` · البطاقات صالحة حتى ${new Date(r.expires_at).toLocaleDateString("ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}`:""}</p>\n      <p>من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(appUrl().replace(/^https?:\/\//,""))}#/pass</bdi> ويكتب اسم المستخدم وكلمة المرور من بطاقته.</p>\n      <table><thead><tr><th>#</th><th>الطالب</th><th>ترتيبات خاصة (للمراقب فقط)</th><th>حاضر</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>\n      ${r.passes.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.name||"")}${s.name_en?`<br><small dir="ltr">${esc(s.name_en)}</small>`:""}</td><td>${esc(groupsTxt(s.groups))}</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table></div>`
+const roster=pc?`<div class="bp-roster px-pro"><div class="px-pt">${hbName(false)}<span>${esc(r.school.name_ar||"")}</span></div><h2>ورقة المراقب <small dir="ltr">Proctor sheet</small></h2>\n      <p class="px-pm"><b>${esc(subj[0])}</b> · ${+r.class.year_group===0?"الروضة الثانية":"الصف "+r.class.year_group}، الشعبة <bdi>${esc(r.class.name)}</bdi> · ${esc(r.window.name_ar||"")}<br>${r.passes.length} بطاقة${r.n_items?` · ${r.n_items} سؤالًا`:""}${dur?` · ${dur}`:""}</p>\n      <div class="px-pq">${hbQr(QR,pcUrl(pc.token))}<b>امسح الرمز لتفتح كشف الحضور<br><span dir="ltr">Scan to open the attendance sheet</span></b></div>\n      <ol>${LI("وزّع البطاقات. يمسح كل طالب بطاقته وينتظر.","Hand out the cards. Each student scans their own and waits.")}${LI(`من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(url0)}#/pass</bdi> ويكتب ما على بطاقته.`,`No camera? Open ${esc(url0)}#/pass and type the card details.`)}${LI("سجّل الغائب والمتأخر، ثم اضغط «ابدأ الاختبار». لا يبدأ أحد قبلك.","Mark absent and late students, then press Start. No one begins before you.")}${LI("حين ينهي الجميع تُقفل الجلسة وحدها، أو تُنهيها أنت.","The session closes when everyone finishes, or when you end it.")}</ol>\n      <p class="px-pw">في الكشف أسماء الطلاب، فلا تصوّر هذه الورقة ولا تتركها في القاعة. <small dir="ltr">This code opens student names. Do not photograph or leave this sheet.</small></p></div>`:`<div class="bp-roster"><h2>كشف الحضور والمراقبة — ${esc(r.class.name)} · ${esc(subj[0])} · ${esc(r.window.name_ar||"")} · ${esc(part[0])}</h2>\n      <p>${esc(r.school.name_ar||"")} · عدد الطلاب ${r.passes.length}${dur?` · المدة ${dur}`:""}${r.part==="test"?` · ${r.n_items} سؤالًا`:""}${r.expires_at?` · البطاقات صالحة حتى ${new Date(r.expires_at).toLocaleDateString("ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}`:""}</p>\n      <p>من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(appUrl().replace(/^https?:\/\//,""))}#/pass</bdi> ويكتب اسم المستخدم وكلمة المرور من بطاقته.</p>\n      <table><thead><tr><th>#</th><th>الطالب</th><th>ترتيبات خاصة (للمراقب فقط)</th><th>حاضر</th><th>بدأ</th><th>سلّم</th><th>ملاحظة</th></tr></thead><tbody>\n      ${r.passes.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.name||"")}${s.name_en?`<br><small dir="ltr">${esc(s.name_en)}</small>`:""}</td><td>${esc(groupsTxt(s.groups))}</td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table></div>`
 const EN=!!nn,C2=(a,b)=>EN?b:a,yg=+r.class.year_group,tone=mxForm?r.form.subject_id:0
 const nat=s=>s.nationality||(s.emirati===true?C2("إماراتي","Emirati"):s.emirati===false?C2("غير إماراتي","Non-Emirati"):"")
 {const html=roster+`<div class="bp-sheet">${r.passes.map(s=>{const nm=String((EN?s.name_en||s.name:s.name||s.name_en)||""),na=nat(s)
@@ -20085,7 +20252,8 @@ var RPC=(fn,args)=>pxLive?sb.rpc("px",{p_k:PX.k,p_fn:fn,p_args:args||{}}):sb.rpc
 async function pagePass(params){const h=navH()
 setNav("")
 let pcOn=false
-try{pcOn=!!(JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}).t}catch(e){}if(pcOn){h('<div class="wrap loading">على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب. <a href="#/proctor">ارجع إلى الكشف</a><br><span dir="ltr">This device is running the attendance sheet, so student cards cannot be opened on it.</span></div>')
+try{const q=JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}
+pcOn=!!(q.t&&!q.closed)}catch(e){}if(pcOn){h('<div class="wrap loading">على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب. <a href="#/proctor">ارجع إلى الكشف</a><br><span dir="ltr">This device is running the attendance sheet, so student cards cannot be opened on it.</span></div>')
 return}const goPx=async(args,legacy)=>{const sig=JSON.stringify(args)
 if(pagePass.busy===sig)return
 pagePass.busy=sig
@@ -20106,6 +20274,8 @@ if(o.blocked==="staff"){pagePass.busy=null
 fail("هذه بطاقة طالب، ولا تُفتح من حساب معلم أو إداري. يفتحها الطالب من جهازه. · This is a student card. It cannot be opened from a staff account.")
 return}if(o.blocked==="consent"){pagePass.busy=null
 fail("لم يوافق وليّ أمرك على هذا الاختبار، فلا يُفتح لك. أخبر المراقب. · Your parent has not consented to this test. Tell the invigilator.")
+return}if(o.blocked){pagePass.busy=null
+fail(o.blocked==="done"?"أنهيت هذا الاختبار، ولا يُفتح مرة أخرى. · You have finished this test. It cannot be opened again.":"انتهت جلسة هذا الاختبار. أخبر المراقب. · This test session has ended. Tell the proctor.")
 return}pxSet(o)
 try{await sb.auth.signOut({scope:"local"})}catch(e2){}try{localStorage.setItem("hiraa.benchKiosk","1")}catch(e2){}toast("أهلًا "+String(o.name||"").split(" ")[0]+"، بالتوفيق 🌟")
 location.hash="#/test/"+o.aid
@@ -22647,9 +22817,11 @@ replay.dataset.run=ticket
 setTimeout(()=>{if(hero.isConnected&&replay.dataset.run===ticket&&!document.hidden)sound?.p("cheer")},1450)}}}var ttSolo=k=>(LANG==="en"?SOLO_EN:SOLO_AR)[k]||""
 async function myTeachClasses(){const{data}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
 return(data||[]).map(x=>x.classes).filter(c=>c&&c.subject_id===1)}async function pxTest(id){loading()
+if(!await mxWait(id))return
 const{data:att,error}=await RPC("start_attempt",{p_assessment:id})
 if(error){if(/already taken/.test(error.message)){location.hash="#/darna-done/"+id
-return}if(/pass required/.test(error.message)){pxClear()
+return}if(/session (wait|closed)/.test(error.message))return pxTest(id)
+if(/pass required/.test(error.message)){pxClear()
 h(`<div class="wrap"><div class="form-card empty"><strong>🎫 انتهت جلسة البطاقة · <span dir="ltr">Your card session has ended</span></strong>امسح بطاقتك مرة أخرى. <span dir="ltr">Scan your card again.</span><p><a class="btn btn-primary btn-small" href="#/pass">الدخول بالبطاقة · Use my card</a></p></div></div>`)
 return}if(/window closed/.test(error.message)){h('<div class="wrap loading">نافذة هذا الاختبار مغلقة الآن. <span dir="ltr">This test window is closed.</span></div>')
 return}h(`<div class="wrap loading">لا يمكن بدء الاختبار الآن. أخبر المراقب. <span dir="ltr">The test cannot start now. Tell the invigilator.</span> <small class="muted">${esc(error.message)}</small></div>`)
