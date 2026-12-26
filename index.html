@@ -12338,6 +12338,54 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 @media(prefers-reduced-motion:reduce){.gg *{transition:none!important}}
 
 
+.fk { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; color: #14304D; }
+.fk button, .fk-cls button { font-family: inherit; }
+
+.fk-lamps { display: flex; justify-content: center; gap: 8px; } .fk-lamps.many { gap: 5px; } .fk-end .fk-lamps { justify-content: flex-start; margin-bottom: 12px; }
+.fk-lamp { width: 36px; height: 50px; fill: none; stroke: #7FA3C4; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; } .fk-lamp .c, .fk-lamp .g { fill: #fff; } .fk-lamp .f { fill: #D5E4F2; stroke: none; }
+.fk-lamp.s1, .fk-lamp.s2 { stroke: #0D4C8C; } .fk-lamp.s1 .c, .fk-lamp.s2 .c { fill: #1266BB; } .fk-lamp.s2 .g { fill: #FFE9A8; } .fk-lamp.s2 .f { fill: #F08A24; }
+.fk-bk .fk-lamp { stroke: #BBD9F5; } .fk-bk .fk-lamp .c, .fk-bk .fk-lamp .g { fill: #1266BB; } .fk-bk .fk-lamp .f { fill: #6FA9DE; } .fk-bk .fk-lamp.s1, .fk-bk .fk-lamp.s2 { stroke: #fff; } .fk-bk .fk-lamp.s1 .c, .fk-bk .fk-lamp.s2 .c { fill: #fff; } .fk-bk .fk-lamp.s2 .g { fill: #FFE9A8; } .fk-bk .fk-lamp.s2 .f { fill: #F08A24; }
+.fk-src { font-size: 1rem; }
+.fk-stage { position: relative; perspective: 1600px; padding-bottom: 16px; }
+.fk-stage::before, .fk-stage::after { content: ""; position: absolute; border: 1px solid #B9D3EA; border-radius: 16px; }
+.fk-stage::before { inset: 30px 14px 8px; background: #fff; } .fk-stage::after { inset: 30px 28px 0; background: #E1F0FE; z-index: -1; } .fk-stage { z-index: 0; }
+.fk-stage.n1::before, .fk-stage.n1::after, .fk-stage.n2::after { display: none; }
+.fk-card { display: grid; position: relative; z-index: 1; transform-style: preserve-3d; } .fk-card.on { transform: rotateY(180deg); transition: transform .5s ease; }
+.fk-face { grid-area: 1 / 1; min-width: 0; min-height: clamp(260px, min(34vw, 46vh), 400px); box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; display: flex; flex-wrap: wrap; text-align: center; }
+.fk-ft { background: #fff; border: 1px solid #B9D3EA; overflow: hidden; box-shadow: var(--hs, 0 6px 20px rgba(13,76,140,.12)); }
+.fk-bk { transform: rotateY(180deg); background: #1266BB; color: #fff; align-items: center; justify-content: center; align-content: center; gap: 14px 32px; padding: 24px; }
+.fk-txt { flex: 1 1 280px; min-width: 0; box-sizing: border-box; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; } .fk-bk .fk-txt { padding: 0; gap: 8px; }
+.fk-img { flex: 1 1 340px; min-width: 0; width: 100%; height: clamp(240px, min(34vw, 46vh), 400px); object-fit: cover; display: block; } .fk-bk .fk-img { flex: 0 1 240px; height: auto; aspect-ratio: 4 / 3; border-radius: 16px; }
+.fk-big, .fk-w, .fk-m { font-family: "ThmanyahDisplay", "Noto Naskh Arabic", serif; font-weight: 700; line-height: 1.5; text-wrap: balance; max-width: 100%; overflow-wrap: break-word; }
+.fk-big.l { font-size: clamp(2.8rem, 7vw, 4.6rem); } .fk-big.m { font-size: clamp(2.1rem, 5vw, 3.4rem); } .fk-big.s { font-size: clamp(1.7rem, 4vw, 2.5rem); } .fk-big.xs { font-size: clamp(1.3rem, 2.8vw, 1.8rem); line-height: 1.75; max-width: 700px; }
+.fk-ask { margin: 0; font-size: 1.15rem; line-height: 1.6; color: #4C6178; }
+.fk-gap { display: inline-block; width: 4.5em; height: 1.05em; vertical-align: middle; background: #E1F0FE; border: 2px dashed #1266BB; border-radius: 8px; }
+.fk-nb { white-space: nowrap; }
+.fk-w { font-size: clamp(1.7rem, 3.8vw, 2.6rem); color: #FFE9A8; } .fk-m { font-size: clamp(1.35rem, 3vw, 2rem); } .fk-m.s { font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.7; max-width: 660px; } .fk-ver { margin: 0; font-size: 1.15rem; color: #E1F0FE; }
+.fk-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; } .fk-pics button { border: 3px solid #B9D3EA; border-radius: 16px; padding: 0; overflow: hidden; background: #fff; cursor: pointer; } .fk-pics button:hover { border-color: #1266BB; } .fk-pics img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.fk-tap { position: absolute; inset: 0 0 16px; z-index: 2; width: 100%; background: none; border: 0; border-radius: 16px; cursor: pointer; touch-action: pan-y; } .fk-tap[hidden], .fk-ear[hidden] { display: none; }
+.fk-ear { position: absolute; z-index: 3; top: 12px; inset-inline-start: 12px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; color: #1266BB; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(13,76,140,.25); cursor: pointer; }
+.fk-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 60px; }
+.fk-b { min-height: 60px; min-width: min(200px, 28vw); max-width: 100%; padding: 8px 20px; border: 2px solid #1266BB; border-radius: 8px; background: #1266BB; color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.4; cursor: pointer; } .fk-b.w { background: #fff; color: #0D4C8C; } .fk-b:disabled { opacity: .45; cursor: default; }
+.fk button:focus-visible, .fk-cls button:focus-visible { outline: 3px solid #2F9BF0; outline-offset: 3px; }
+.fk-end { background: #fff; border: 1px solid #B9D3EA; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; } .fk-end > div { flex: 1 1 300px; min-width: 0; } .fk-end h3 { margin: 0 0 6px; font-size: 1.8rem; color: #0D4C8C; outline: none; } .fk-end p { font-size: 1.15rem; } .fk-end ul { list-style: none; margin: 14px 0 18px; padding: 0; display: grid; gap: 8px; } .fk-end li { background: #EFF8FF; border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; } .fk-end li b { color: #0D4C8C; } .fk-end li small { color: #8A4B00; }
+.fk-hero { flex: 0 1 170px; min-width: 0; height: 250px; object-fit: contain; margin: 0 auto; }
+.fk-staff { max-width: 880px; margin: 26px auto 0; background: #fff; border: 1px solid #CFE1F2; border-radius: 16px; padding: 18px 20px; } .fk-staff h3 { margin: 0 0 4px; } .fk-staff .fk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; } .fk-staff select { min-height: 44px; border-radius: 8px; border: 1px solid #B9D3EA; padding: 4px 10px; font: inherit; background: #fff; color: #14304D; }
+.fk-hard { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 0; border-top: 1px solid #CFE1F2; } .fk-hard b { flex: 1 1 200px; min-width: 0; font-size: 1.15rem; } .fk-hard .fk-bar { flex: 2 1 200px; height: 14px; border-radius: 99px; background: #E1F0FE; overflow: hidden; } .fk-hard .fk-bar i { display: block; height: 100%; background: #1266BB; } .fk-hard span { flex: none; min-width: 90px; font-weight: 700; color: #0D4C8C; }
+.fk-cls { position: fixed; inset: 0; z-index: 100000; background: #EFF8FF; color: #14304D; padding: clamp(10px, 2vw, 24px); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+.fk-cbox { flex: 1; min-height: 0; background: #fff; border: 1px solid #B9D3EA; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; } .fk-cbox.nopic { grid-template-columns: 1fr; } .fk-cbox > img { grid-row: 1 / 3; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.fk-cq, .fk-ca { min-width: 0; padding: 20px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; } .fk-ca { background: #E1F0FE; } .fk-ca.on { background: #1266BB; color: #fff; }
+.fk-cls .fk-big.l { font-size: clamp(3rem, 7vw, 6rem); } .fk-cls .fk-big.m { font-size: clamp(2.4rem, 5vw, 4.4rem); } .fk-cls .fk-big.s { font-size: clamp(1.8rem, 3.6vw, 3rem); } .fk-cls .fk-ask { font-size: 1.5rem; } .fk-cls .fk-m { font-size: clamp(1.8rem, 3.4vw, 3rem); } .fk-cls .fk-m.s { font-size: clamp(1.3rem, 2.3vw, 2rem); max-width: 1000px; }
+.fk-cbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .fk-cbar span { margin-inline: auto; font-size: 1.15rem; } .fk-cbar .fk-b { min-width: 110px; min-height: 54px; }
+.fk-cend { margin: auto; text-align: center; } .fk-cend ul { list-style: none; padding: 0; font-size: 1.6rem; line-height: 2; }
+@media (max-width: 640px) { .fk-lamp { width: 28px; height: 39px; } .fk-lamps.many { gap: 3px; } .fk-lamps.many .fk-lamp { width: 24px; height: 34px; } .fk-end .fk-lamps { justify-content: center; } .fk-cbox { grid-template-columns: 1fr; grid-template-rows: minmax(160px, 34vh) auto auto; } .fk-cbox.nopic { grid-template-rows: 1fr 1fr; } .fk-cbox > img { grid-row: auto; } .fk-act .fk-b { flex: 1 1 auto; min-width: 96px; font-size: 1.1rem; padding: 8px 12px; overflow-wrap: anywhere; } .fk-cbar .fk-b { flex: 1 1 130px; } }
+@media (hover: hover) { .fk-b:hover { background: #0D4C8C; } .fk-b.w:hover { background: #E1F0FE; } }
+@media (prefers-reduced-motion: reduce) { .fk-card.on { transition: none; } }
+.fk-ft, .fk-end, .fk-staff, .fk-cls { color: #14304D; } .fk-staff h3, .fk-cend h2 { color: #0D4C8C; } .fk-staff p, .fk-end p, .fk-end li span { color: #14304D; }
+.fk-page { padding: 24px 0 40px; } .fk-page h1 { margin: 0 0 4px; font-size: 1.7rem; } .fk-page .fk-lead { margin: 0 0 18px; } .fk-page .wrap > .fk-none { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; background: #fff; color: #14304D; border: 1px solid #B9D3EA; border-radius: 16px; padding: 24px; max-width: 880px; margin: 0 auto; } .fk-none img { height: 190px; } .fk-none > div { flex: 1 1 260px; min-width: 0; }
+a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; padding: 14px 18px; min-height: 76px; border-radius: 16px; border: 1px solid #B9D3EA; background: #EFF8FF; color: #14304D; text-decoration: none; } .dc-home .fk-lamp { flex: none; } .dc-home > span { flex: 1; min-width: 0; } .dc-home b { display: block; font-size: 1.2rem; color: #0D4C8C; } .dc-home small { font-size: 1rem; color: #4C6178; } .dc-home i { flex: none; font-style: normal; }
+
+
 .mj-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start;max-width:1180px;margin:auto}
 .mj-map{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#BFE3F8;box-shadow:0 3px 14px #0B2F5226;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .mj-map.live{cursor:crosshair}.mj-map:focus-visible{outline:3px solid #1266BB;outline-offset:3px}
@@ -13973,6 +14021,281 @@ const show=()=>{const a=side.querySelector(".mj-ask").getBoundingClientRect(),m=
 if(a.top<60||m.bottom>innerHeight)root.querySelector(".mj").scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}
 draw()
 show()}}return{load,card,play}}()
+window.HiraFlash=function(){"use strict"
+const EMO=/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu
+const clean=t=>String(t==null?"":t).replace(/\[\[|\]\]/g,"").replace(EMO,"").replace(/\s+/g," ").trim()
+const TASH=/[\u0610-\u061A\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g
+const bare=t=>String(t).replace(TASH,"")
+const nrm=t=>bare(String(t).normalize("NFC")).replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu," ").trim().toLowerCase()
+const picKey=s=>String(s||"").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[^\p{L}\p{N}]/gu,"").toLowerCase()
+const isAr=t=>/[\u0600-\u06FF]/.test(t)
+const shuffle=(a,r)=>{a=a.slice()
+for(let i=a.length-1;i>0;i--){const j=Math.floor((r||Math.random)()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const uniq=(a,f)=>{const s=new Set
+return a.filter(x=>{const k=f(x)
+if(!k||s.has(k))return false
+s.add(k)
+return true})}
+function sentences(c){const src=[]
+const add=x=>{if(typeof x==="string")src.push(x)}
+add((c.read||{}).b);(c.learn||[]).forEach(x=>add(Array.isArray(x)?x[1]:x));(c.key||[]).forEach(add);((c.study||{}).parts||[]).forEach(x=>add(Array.isArray(x)?x[1]:x))
+add(c.idea)
+const out=[]
+src.forEach(t=>clean(t).split(/(?<=[.!؟?])\s+|\n+/).forEach(s=>{s=s.trim()
+if(s)out.push(s)}))
+return uniq(out,nrm)}const SACRED=/[﴿﴾ﷺۚۖۗ]|صل[ىي] الله عليه|قال تعال|قال الله|رسول الله|النبي|حديث|آية|سورة|دعاء|اللهم|يوم القيامة|رواه|خيركم|رضي الله|عليه السلام|سبحان|الجنة|النار|qur|surah|ayah|hadith|prophet|allah says|messenger|day of judgement|paradise|hellfire/i
+const sacred=s=>SACRED.test(bare(s))
+function forms(w){const out=[w]
+const m=w.match(/^(.*?)\s*[(（]([^)）]+)[)）]\s*$/)
+if(m)out.push(m[1],m[2])
+if(/\s[/–—-]\s/.test(w))out.push(...w.split(/\s[/–—-]\s/))
+return uniq(out.map(x=>x.trim()).filter(x=>nrm(x).length>1),nrm)}function cloze(w,sents,mean,strict){for(const f of forms(w)){if(/[«»'’]/.test(f))continue
+const want=nrm(f).split(" ")
+for(const s of sents){const tk=s.split(" ")
+if(tk.length<4+want.length||tk.length>26||sacred(s)||/[؟?]$/.test(s)||strict&&/[«»“”"]/.test(s)||/…|دورك الان/.test(nrm(s)+s)||(s.match(/[·–|←]/g)||[]).length>1||/^قاموس/.test(bare(s)))continue
+const n=tk.map(nrm)
+for(let i=0;i+want.length<=tk.length;i++){let pre=""
+const eq=(a,b)=>a===b
+if(!eq(n[i],want[0])){if(isAr(f)&&/^[وف]/.test(n[i])&&n[i].slice(1)===want[0])pre=n[i][0]
+else continue}if(!want.every((x,k)=>k===0||eq(n[i+k],x)))continue
+const rest=n.slice(0,i).concat(n.slice(i+want.length)).join(" ")
+if((" "+rest+" ").includes(" "+want.join(" ")+" "))break
+const lead=(tk[i].match(/^[^\p{L}\p{N}]+/u)||[""])[0],tail=(tk[i+want.length-1].match(/[^\p{L}\p{N}\u0610-\u061A\u064B-\u065F\u0670]+$/u)||[""])[0]
+const a=tk.slice(0,i).join(" "),b=tk.slice(i+want.length).join(" ")
+if(/^[:：]/.test(tail)&&!nrm(a))break
+const mb=bag(mean),sb=new Set(bag(a+" "+b))
+if(mb.length>1&&mb.filter(x=>sb.has(x)).length/mb.length>.6)break
+return{a:a+(a?" ":"")+lead+pre,b:tail+(b?" "+b:"")}}}}return null}const STOP=new Set("في من على عن الى ان انه التي الذي هو هي هذا هذه ذلك كل لا لم ما او ثم قد كان يكون مع بين بعد قبل عند فقط دائما ابدا جميع تعني غير بلا دون ليس ليست اي حتى the a an is are was were of to in on and or for it its that this with not no never only always all by be as at from has have had do does did".split(" "))
+const stem=t=>{let x=t
+if(/^[\u0600-\u06FF]/.test(x)){x=x.replace(/^(وال|فال|بال|كال|لل|ال)/,"")
+if(x.length>4)x=x.replace(/(ات|ون|ين|ها|هم|ية|ه|ة)$/,"")}else if(x.length>4)x=x.replace(/(ing|ed|es|s)$/,"")
+return x}
+const bag=t=>uniq(nrm(t).split(" ").filter(x=>x.length>2&&!STOP.has(x)).map(stem).filter(x=>x.length>1),x=>x)
+function fix(st,words,sents,o){const m=st.match(/^[«"“]([^»"”]+)[»"”]\s*(?:تَ?عْ?نِ?ي|means?|=)\s*:?/i)||/تعني|means/i.test(bare(st))&&st.match(/[«"“]([^»"”]+)[»"”]/)||st.match(/^([^:：]{2,40})\s*[:：]\s+\S/)
+if(m){const w=words.find(x=>forms(x.w).some(f=>nrm(f)===nrm(m[1])))
+if(w&&nrm(st).indexOf(nrm(w.m))<0)return{k:"mean",w:w.w,m:w.m}}if(o.subject==="arabic")return null
+const B=bag(st)
+if(B.length<2)return null
+let best=null
+sents.forEach(s=>{if(nrm(s)===nrm(st)||s.length>230||/[؟?]$/.test(s))return
+const S=new Set(bag(s))
+const hit=B.filter(x=>S.has(x)).length
+const sc=hit/B.length+hit/Math.max(8,S.size)*.3
+if(hit>=2&&hit/B.length>=.6&&(!best||sc>best.sc))best={k:"text",t:s,sc}})
+if(best)return{k:"text",t:best.t}
+const idea=clean(o.idea)
+return idea&&idea.length<230&&!/[؟?]$/.test(idea)?{k:"idea",t:idea}:null}const hash=t=>{let h=2166136261,k=5381
+for(const c of t){const x=c.codePointAt(0)
+h=Math.imul(h^x,16777619)>>>0
+k=Math.imul(k,33)+x>>>0}return h.toString(36)+(k&65535).toString(36)}
+const fixKey=(code,st)=>hash(code+"|"+nrm(st)+"|"+String(st).replace(/[^؟?!.()=«»]/g,""))
+function build(c,o){o=o||{}
+const pics=o.pics||{},S=sentences(c||{})
+const C=S.filter(x=>!(o.subject==="arabic"&&/^ا[^ل ]\p{L}{2,}/u.test(nrm(x)))&&!/^i (can|know|will)\b/i.test(x))
+let words=(c&&c.words||[]).filter(x=>x&&x[0]&&x[1]).map(x=>({w:clean(x[0]),m:clean(x[1])}))
+if(!words.length)words=(o.pairs||[]).filter(x=>x&&x[0]&&clean(x[1])).map(x=>({w:clean(x[0]),m:clean(x[1])}))
+words=uniq(words.filter(x=>x.w&&x.m&&nrm(x.w)!==nrm(x.m)),x=>nrm(x.w)).slice(0,24)
+words.forEach(x=>{x.id="w:"+x.w
+x.img=pics[picKey(x.w)]||""
+x.cz=o.noCloze?null:cloze(x.w,C,x.m,o.subject==="islamic")})
+const quiz=uniq((c&&c.quiz||[]).filter(q=>q&&q[0]&&typeof q[1]==="boolean").map(q=>({id:"q:"+String(q[0]).slice(0,40),s:clean(q[0]),a:q[1]})),q=>nrm(q.s))
+quiz.forEach(q=>{q.img=pics[picKey(q.s)]||""
+if(!q.a){const own=o.fixes&&o.code&&o.fixes[fixKey(o.code,q.s)]
+q.fix=own?{k:"own",t:own}:fix(q.s,words,S,{subject:o.subject,idea:c.idea})}})
+const seen=new Set
+quiz.forEach(q=>{if(q.img&&seen.has(q.img))q.img=""
+seen.add(q.img)})
+return{words,quiz}}function deepOf(words,w,g,r,last){const others=f=>shuffle(uniq(words.filter(x=>x!==w&&nrm(x.m)!==nrm(w.m)&&(!f||f(x))),f||(x=>nrm(x.w))).filter(x=>!f||f(x)!==f(w)),r).slice(0,2)
+const op={},o2=others(),op2=others(x=>x.img)
+if(w.img&&op2.length===2)op.pic={t:"pic",w,o:shuffle([w].concat(op2),r)}
+if(w.cz&&o2.length===2)op.cloze={t:"cloze",w,o:shuffle([w].concat(o2),r)}
+if(o2.length===2)op.rev={t:"rev",w,o:shuffle([w].concat(o2),r)}
+const pref=g&&g<=3?["pic","cloze","rev"]:["cloze","rev","pic"],av=pref.filter(k=>op[k])
+if(!av.length)return{t:"recall",w}
+av.sort((a,b)=>(last[a]||0)-(last[b]||0)||pref.indexOf(a)-pref.indexOf(b))
+last[av[0]]=(last[av[0]]||0)+1
+return op[av[0]]}function daily(L,o){o=o||{}
+const last={},per=L.map(x=>{const S=new Set(x.due),W=x.data.words.filter(w=>S.has(w.id)).map(w=>Object.assign(deepOf(x.data.words,w,+o.grade||0,o.rng,last),{item:w})),Q=x.data.quiz.filter(q=>S.has(q.id)).map(q=>({t:"tf",q,item:q}))
+return W.concat(Q)})
+const steps=[]
+for(let i=0;steps.length<(o.max||8)&&per.some(p=>p.length>i);i++)per.forEach(p=>{if(p[i]&&steps.length<(o.max||8))steps.push(p[i])})
+return{items:steps.map(s=>s.item),steps}}function round(D,o){o=o||{}
+const P=o.prog||{},g=+o.grade||0,r=o.rng,now=o.now||Date.now()
+const rank=x=>{const p=P[x.id]
+if(!p)return 1
+if(p.box<=1)return 0
+return new Date(p.due).getTime()<=now?2:3}
+const pick=(a,n)=>a.map((x,i)=>[rank(x),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,n).map(x=>x[2])
+const W=pick(D.words,4),Q=pick(D.quiz,2)
+const last={},deep=W.map(w=>deepOf(D.words,w,g,r,last))
+const steps=[]
+W.forEach((w,i)=>{steps.push({t:"word",w})
+if(i>0)steps.push(deep[i-1])
+if(i<Q.length&&i>0)steps.push({t:"tf",q:Q[i-1]})})
+const used=new Set(steps.filter(s=>s.t==="tf").map(s=>s.q))
+Q.filter(q=>!used.has(q)).forEach(q=>steps.push({t:"tf",q}))
+if(W.length)steps.push(deep[W.length-1])
+steps.forEach(s=>{s.item=s.w||s.q})
+return{items:W.concat(Q),steps}}const nextBox=(prev,ok)=>ok?Math.min(5,Math.max(1,prev||1)+1):1
+const DAYS=[1,1,3,7,14,30]
+const E=t=>String(t==null?"":t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))
+const D=t=>`<bdi>${E(t)}</bdi>`
+const lamp=n=>`<svg class="fk-lamp s${n}" viewBox="0 0 40 56" aria-hidden="true"><circle cx="20" cy="6" r="4"/><path class="c" d="M10 19Q20 5 30 19Z"/><path class="g" d="M9 19H31L34 42H6Z"/><path class="f" d="M20 25C25 31 24 37 20 37C16 37 15 31 20 25Z"/><path class="c" d="M8 42H32L35 51H5Z"/></svg>`
+const EAR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>'
+function texts(en,grade){const v=(a,b)=>en?b:grade&&grade>4?bare(a):a
+return{ask:v("ما مَعْناها؟ قُلْهُ بِصَوْتِكَ أَوَّلًا.","What does it mean? Say it aloud first."),flip:v("أَقْلِبُ الْبِطاقَةَ","Flip the card"),know:v("عَرَفْتُها","I knew it"),later:v("أُعيدُها بَعْدَ قَليلٍ","Show it again soon"),pic:v("أَيُّ صورَةٍ تَدُلُّ عَلى الْكَلِمَةِ؟","Which picture shows this word?"),rev:v("أَيُّ كَلِمَةٍ هذا مَعْناها؟","Which word has this meaning?"),recall:v("ما الْكَلِمَةُ الَّتي هذا مَعْناها؟ قُلْها أَوَّلًا.","Which word means this? Say it first."),cloze:v("أَيُّ كَلِمَةٍ تُكْمِلُ الْجُمْلَةَ؟ مَعْناها:","Which word completes the sentence? It means:"),tf:v("صَحيحٌ أَمْ خَطَأٌ؟","True or false?"),t:v("صَحيحٌ","True"),f:v("خَطَأٌ","False"),next:v("التّالي","Next"),good:v("أَحْسَنْتَ!","Well done!"),no:v("تَعودُ إِلَيْكَ بَعْدَ قَليلٍ. الصَّوابُ:","It will come back soon. The answer:"),soon:v("تَعودُ إِلَيْكَ بَعْدَ قَليلٍ.","It will come back soon."),isT:v("الْعِبارَةُ صَحيحَةٌ","The statement is true"),isF:v("الْعِبارَةُ خَطَأٌ","The statement is false"),from:v("مِنَ الدَّرْسِ:","From the lesson:"),own:v("الصَّوابُ:","Correct:"),src:v("مِنْ دَرْسِ:","From the lesson:"),idea:v("فِكْرَةُ الدَّرْسِ:","The main idea:"),done:v("أَضَأْتَ كُلَّ الْقَناديلِ!","You lit every lantern!"),part:v("أَحْسَنْتَ الْمُحاوَلَةَ! ما بَقِيَ يُضيءُ غَدًا.","Good effort! The rest will light up tomorrow."),all:v("عَرَفْتَها كُلَّها مِنْ أَوَّلِ مَرَّةٍ.","You knew them all first time."),first:v("مِنْ أَوَّلِ مَرَّةٍ:","First time:"),of:v("مِنْ","of"),back:v("تَعودُ إِلَيْكَ غَدًا","Comes back tomorrow"),again:v("جَوْلَةٌ جَديدَةٌ","New round"),hear:v("اِسْتَمِعْ","Listen"),lit:v("الْقَناديلُ الْمُضيئَةُ","Lanterns lit"),blank:en?"blank":"فراغ"}}function speak(t,en){try{const u=new SpeechSynthesisUtterance(t)
+u.lang=isAr(t)?"ar-SA":"en-GB"
+u.rate=.85
+speechSynthesis.cancel()
+speechSynthesis.speak(u)}catch(e){}}const sizeOf=t=>t.length>60?"xs":t.length>28?"s":t.length>14?"m":"l"
+function run(box,data,o){o=o||{}
+const T=texts(o.en,o.grade)
+let R,q,miss,cnt,off,prog=Object.assign({},o.prog||{}),flipped=false,ok=null,busy=false
+const start=()=>{R=o.round?o.round():round(data,{prog,grade:o.grade})
+q=R.steps.slice()
+miss=new Set
+cnt=new Map
+off=new Set
+flipped=false
+ok=null
+draw(true)}
+const left=it=>q.filter(s=>s.item===it).length,total=it=>R.steps.filter(s=>s.item===it).length
+const lampOf=(it,won)=>{const l=left(it)-(won===it?1:0)
+return off.has(it)?0:l===0?2:l<total(it)?1:0}
+const lamps=won=>{const S=R.items.map(it=>lampOf(it,won))
+return`<div class="fk-lamps${S.length>6?" many":""}" role="img" aria-label="${T.lit}: ${S.filter(x=>x===2).length} ${T.of} ${S.length}">${S.map(lamp).join("")}</div>`}
+const advance=good=>{const s=q.shift()
+if(!good){if(!miss.has(s.item)){miss.add(s.item)
+if(o.onMiss)o.onMiss(s.item)}cnt.set(s.item,(cnt.get(s.item)||0)+1)
+if(s.o)s.o=shuffle(s.o)
+if(cnt.get(s.item)>=3){off.add(s.item)
+q=q.filter(x=>x.item!==s.item)}else{const w=R.steps.find(x=>x.t==="word"&&x.item===s.item)||(o.round&&s.w&&s.t!=="recall"?q.find(x=>x.t==="word"&&x.item===s.item)||{t:"word",w:s.w,item:s.item}:null)
+if(w&&s!==w&&!q.includes(w))q.push(w)
+q.push(s)}}if(left(s.item)===0){const okF=!miss.has(s.item),p=prog[s.item.id],b=nextBox(p&&p.box,okF)
+prog[s.item.id]={box:b,due:Date.now()+DAYS[b]*864e5,n:(p&&p.n||0)+1}
+if(o.onItem)o.onItem(s.item,okF,prog[s.item.id])}flipped=false
+ok=null
+draw(true)}
+const front=s=>{const w=s.w,X=`<div class="fk-txt">${lamps()}`
+if(s.t==="word")return`${w.img?`<img class="fk-img" src="${E(w.img)}" alt="">`:""}${X}<div class="fk-big ${sizeOf(w.w)}">${D(w.w)}</div><p class="fk-ask">${T.ask}</p></div>`
+if(s.t==="pic")return`${X}<p class="fk-ask">${T.pic}</p><div class="fk-big s">${D(w.w)}</div><div class="fk-pics">${s.o.map((x,i)=>`<button type="button" data-o="${i}" aria-label="${i+1}"><img src="${E(x.img)}" alt=""></button>`).join("")}</div></div>`
+if(s.t==="cloze")return`${X}<div class="fk-big xs"><bdi>${E(w.cz.a)}<span class="fk-nb"><span class="fk-gap" role="img" aria-label="${T.blank}"></span>${E(w.cz.b.match(/^\S*/)[0])}</span>${E(w.cz.b.replace(/^\S*/,""))}</bdi></div><p class="fk-ask">${T.cloze} ${D(w.m)}</p></div>`
+if(s.t==="tf")return`${s.q.img?`<img class="fk-img" src="${E(s.q.img)}" alt="">`:""}${X}<div class="fk-big ${s.q.s.length>28?"xs":"s"}">${D(s.q.s)}</div><p class="fk-ask">${T.tf}</p></div>`
+return`${X}<div class="fk-big ${w.m.length>28?"xs":"s"}">${D(w.m)}</div><p class="fk-ask">${s.t==="rev"?T.rev:T.recall}</p></div>`}
+const backOf=s=>{const v=lamps(ok?s.item:null)+(ok===null?"":`<p class="fk-ver">${ok?T.good:T.no}</p>`),src=s.item.src?`<p class="fk-ver fk-src">${T.src} ${D(s.item.src)}</p>`:""
+if(s.t==="tf"){const f=s.q.fix,big=s.q.s.length>60?" s":""
+return`<div class="fk-txt">${lamps(ok?s.item:null)}<p class="fk-ver">${ok?T.good:T.soon}</p><div class="fk-w">${s.q.a?T.isT:T.isF}</div>${s.q.a?`<div class="fk-m${big}">${D(s.q.s)}</div>`:f&&f.k==="mean"?`<div class="fk-m">${D(f.w)}: ${D(f.m)}</div>`:f?`<p class="fk-ver">${f.k==="own"?T.own:f.k==="idea"?T.idea:T.from}</p><div class="fk-m${f.t.length>60?" s":""}">${D(f.t)}</div>`:""}${src}</div>`}return`${s.w.img?`<img class="fk-img" src="${E(s.w.img)}" alt="">`:""}<div class="fk-txt">${v}<div class="fk-w">${D(s.w.w)}</div><div class="fk-m${s.w.m.length>60?" s":""}">${D(s.w.m)}</div>${src}</div>`}
+const acts=s=>{if(s.t==="word"||s.t==="recall")return flipped?`<button type="button" class="fk-b" data-a="know">${T.know}</button><button type="button" class="fk-b w" data-a="later">${T.later}</button>`:`<button type="button" class="fk-b" data-a="flip">${T.flip}</button>`
+if(flipped)return`<button type="button" class="fk-b" data-a="next">${T.next}</button>`
+if(s.t==="tf")return`<button type="button" class="fk-b w" data-a="t">${T.t}</button><button type="button" class="fk-b w" data-a="f">${T.f}</button>`
+if(s.t==="pic")return""
+return s.o.map((x,i)=>`<button type="button" class="fk-b w" data-o="${i}">${D(x.w)}</button>`).join("")}
+const finish=()=>{const n=R.items.length-miss.size
+box.innerHTML=`<div class="fk" dir="${o.en?"ltr":"rtl"}"><div class="fk-end">${o.cheer?`<img class="fk-hero" src="${E(o.cheer)}" alt="">`:""}<div>${lamps()}<h3 tabindex="-1">${off.size?T.part:T.done}</h3><p>${miss.size?`${T.first} <b>${n}</b> ${T.of} <b>${R.items.length}</b>`:T.all}</p>\n        <ul>${R.items.map(it=>`<li><b>${D(it.w||it.s)}</b><span>${it.w?D(it.m):it.a?T.t:it.fix&&it.fix.k==="mean"?D(it.fix.w)+": "+D(it.fix.m):it.fix&&it.fix.k==="own"?T.own+" "+D(it.fix.t):T.f}</span>${miss.has(it)?`<small>${T.back}</small>`:""}</li>`).join("")}</ul><button type="button" class="fk-b" data-a="again">${o.againText||T.again}</button></div></div></div>`
+box.querySelector('[data-a="again"]').onclick=o.onAgain||start
+const h=box.querySelector("h3")
+if(h)try{h.focus({preventScroll:true})}catch(e){}if(o.onDone)o.onDone({n,max:R.items.length})}
+const flip=()=>{flipped=!flipped
+const c=box.querySelector(".fk-card")
+c.classList.toggle("on",flipped)
+paint()}
+const answer=v=>{if(flipped||busy)return
+ok=v
+flipped=true
+box.querySelector(".fk-bk").innerHTML=backOf(q[0])
+box.querySelector(".fk-card").classList.add("on")
+paint()}
+function paint(){const s=q[0],a=box.querySelector(".fk-act"),had=a.contains(document.activeElement)||box.querySelector(".fk-ft").contains(document.activeElement)
+a.innerHTML=acts(s)
+box.querySelector(".fk-ft").inert=flipped
+box.querySelector(".fk-bk").inert=!flipped
+box.querySelector(".fk-bk").setAttribute("aria-live","polite")
+const tap=box.querySelector(".fk-tap")
+if(tap)tap.hidden=!(s.t==="word"||s.t==="recall")
+const ear=box.querySelector(".fk-ear")
+if(ear)ear.hidden=flipped
+a.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>({flip,know:()=>advance(true),later:()=>advance(false),next:()=>advance(ok),t:()=>answer(s.q.a===true),f:()=>answer(s.q.a===false)}[b.dataset.a]()))
+box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(s.o[+b.dataset.o]===s.w))
+if(had){const f=a.querySelector("button")
+if(f)f.focus({preventScroll:true})}}function draw(){if(!q.length)return finish()
+const s=q[0],had=box.contains(document.activeElement)
+box.innerHTML=`<div class="fk" dir="${o.en?"ltr":"rtl"}"><div class="fk-stage n${Math.min(3,q.length)}"><div class="fk-card"><div class="fk-face fk-ft t-${s.t}">${front(s)}</div><div class="fk-face fk-bk">${backOf(s)}</div></div>\n        <button type="button" class="fk-tap" tabindex="-1" aria-hidden="true"></button>${s.t==="word"?`<button type="button" class="fk-ear" aria-label="${T.hear}">${EAR}</button>`:""}</div><div class="fk-act"></div></div>`
+paint()
+if(had){const f=box.querySelector(".fk-act button, .fk-pics button")
+if(f)f.focus({preventScroll:true})}const ear=box.querySelector(".fk-ear")
+if(ear)ear.onclick=()=>speak(forms(s.w.w).slice(-1)[0]&&isAr(s.w.w)?forms(s.w.w).find(isAr)||s.w.w:s.w.w,o.en)
+const tap=box.querySelector(".fk-tap")
+let x0=null,y0=0,sw=false
+tap.onpointerdown=e=>{x0=e.clientX
+y0=e.clientY
+sw=false}
+tap.onpointerup=e=>{if(x0==null)return
+const dx=e.clientX-x0,dy=e.clientY-y0
+x0=null
+if(flipped&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){sw=true
+advance(dx>0!==!!o.en?true:false)}}
+tap.onclick=()=>{if(!sw)flip()}}if(!o.round&&!data.words.length&&!data.quiz.length){box.innerHTML=""
+return}start()}function classMode(list,o){o=o||{}
+if(!list.length)return
+const en=o.en,L=(a,b)=>en?b:a,T=texts(en,o.grade)
+let i=0,open=false,left=null,iv=null
+const mark=new Set
+let order=list.slice()
+const host=document.fullscreenElement||document.body,prev=document.activeElement,ov=document.createElement("div")
+ov.className="fk-cls"
+ov.dir=en?"ltr":"rtl"
+ov.setAttribute("role","dialog")
+ov.setAttribute("aria-modal","true")
+ov.setAttribute("aria-label",L("وضع الفصل","Class view"))
+const stop=()=>{clearInterval(iv)
+iv=null}
+const close=()=>{stop()
+document.removeEventListener("keydown",key,true)
+ov.remove()
+if(prev&&prev.focus)prev.focus()}
+const go=d=>{const n=i+d
+if(n<0||n>order.length)return
+stop()
+left=null
+i=n
+open=false
+draw()}
+const reveal=()=>{stop()
+left=null
+open=!open
+draw()}
+function key(e){if(!ov.isConnected)return close()
+const k=e.key
+if(k==="Escape")close()
+else if(k==="ArrowLeft")go(en?-1:1)
+else if(k==="ArrowRight")go(en?1:-1)
+else if(k===" "&&!(e.target.closest&&e.target.closest("button"))){if(i<order.length)reveal()}else return
+e.preventDefault()
+e.stopPropagation()}const tick=()=>{stop()
+left=10
+open=false
+draw()
+iv=setInterval(()=>{left--
+const b=ov.querySelector('[data-a="time"]')
+if(b)b.textContent=left>0?L("بقي ","")+left+L("","s left"):L("انتهت المهلة","Time's up")
+if(left<=0)stop()},1e3)}
+function draw(){if(i>=order.length){const again=[...mark]
+ov.innerHTML=`<div class="fk-cend"><h2>${again.length?L("بطاقات تُعاد الآن","Cards to go over again"):L("انتهت البطاقات","All cards done")}</h2>${again.length?`<ul>${again.map(x=>`<li>${D(x.w||x.s)}</li>`).join("")}</ul>`:""}<div class="fk-act">${again.length?`<button type="button" class="fk-b" data-a="re">${L("أعرضها","Show them")}</button>`:""}<button type="button" class="fk-b w" data-a="prev">${L("السابق","Back")}</button><button type="button" class="fk-b w" data-a="x">${L("إغلاق","Close")}</button></div></div>`}else{const x=order[i],w=!!x.w,nHard=o.hard&&o.hard[x.id]
+const ans=w?`<div class="fk-m">${D(x.m)}</div>`:`<div class="fk-w">${x.a?T.t:T.f}</div>${!x.a&&x.fix?`<div class="fk-m s">${x.fix.k==="mean"?D(x.fix.w)+": "+D(x.fix.m):D(x.fix.t)}</div>`:""}`
+ov.innerHTML=`<div class="fk-cbox${x.img?"":" nopic"}">${x.img?`<img src="${E(x.img)}" alt="">`:""}<div class="fk-cq"><div class="fk-big ${w?sizeOf(x.w):"s"}">${D(x.w||x.s)}</div><p class="fk-ask">${w?L("ما معناها؟ قلها لزميلك.","What does it mean? Tell your partner."):L("صحيح أم خطأ؟ قل السبب لزميلك.","True or false? Tell your partner why.")}</p></div><div class="fk-ca${open?" on":""}">${open?ans:`<button type="button" class="fk-b" data-a="open">${L("اكشف الجواب","Show the answer")}</button>`}</div></div>\n          <div class="fk-cbar"><button type="button" class="fk-b w" data-a="prev"${i?"":" disabled"}>${L("السابق","Back")}</button><button type="button" class="fk-b" data-a="next">${L("التالي","Next")}</button><span>${i+1} / ${order.length}${nHard?` · ${L("تعثّر فيها","missed by")} ${nHard} ${L("من","of")} ${typeof o.of==="object"?o.of[x.id]:o.of}`:""}</span><button type="button" class="fk-b w" data-a="time">${L("مهلة 10 ثوانٍ","10 seconds")}</button><button type="button" class="fk-b w" data-a="mark" aria-pressed="${mark.has(x)}">${mark.has(x)?L("ستُعاد آخر الحصة","Will come again"):L("أعِدها آخر الحصة","Show again at the end")}</button><button type="button" class="fk-b w" data-a="x">${L("إغلاق","Close")}</button></div>`
+if(left!=null&&left>0)ov.querySelector('[data-a="time"]').textContent=L("بقي ","")+left+L("","s left")}const A={prev:()=>go(-1),next:()=>go(1),open:reveal,x:close,time:tick,mark:()=>{const x=order[i]
+if(mark.has(x))mark.delete(x)
+else mark.add(x)
+draw()},re:()=>{order=[...mark]
+mark.clear()
+i=0
+open=false
+draw()}}
+ov.querySelectorAll("[data-a]").forEach(b=>b.onclick=A[b.dataset.a])
+const f=ov.querySelector('[data-a="open"], [data-a="next"], [data-a="re"], [data-a="x"]')
+if(f)f.focus({preventScroll:true})}host.appendChild(ov)
+document.addEventListener("keydown",key,true)
+draw()}return{build,round,daily,fixKey,lamp,run,classMode,nextBox,DAYS,picKey,clean,nrm}}()
 window.HiraGap=function(){"use strict"
 let IDX=null
 const get=async u=>{const r=await fetch(u)
@@ -18270,9 +18593,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=45350e57f8fb";
+    var s=document.createElement("script");s.src="app-more.js?v=a50c6d9059b9";
     s.onload=function(){
-      if(window.__moreBuild==="45350e57f8fb")return ok();
+      if(window.__moreBuild==="a50c6d9059b9")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -18312,6 +18635,7 @@ function pageTermFeedback(...a){return __lazy(()=>pageTermFeedback(...a))}
 function pageObRead(...a){return __lazy(()=>pageObRead(...a))}
 function pageMyBooks(...a){return __lazy(()=>pageMyBooks(...a))}
 function pageReadGoal(...a){return __lazy(()=>pageReadGoal(...a))}
+function pageCardsToday(...a){return __lazy(()=>pageCardsToday(...a))}
 function pageMyReports(...a){return __lazy(()=>pageMyReports(...a))}
 function pageReports(...a){return __lazy(()=>pageReports(...a))}
 function pageInspection(...a){return __lazy(()=>pageInspection(...a))}
@@ -19444,7 +19768,14 @@ await loadProfile()
 obTick()
 if(!/^#\/read\//.test(location.hash))route()}window.addEventListener("online",()=>setTimeout(obBack,800))
 setInterval(()=>{if(state.obOff&&!document.hidden)obBack()},2e4)
-;;;;;;;;;;;;function bkOpen(){const bt=state._bookTx
+;;;;;;;;;;;const fcPics={}
+;let fcFixP=null
+;
+;
+;
+;;
+;;;;
+;function bkOpen(){const bt=state._bookTx
 if(!bt)return
 const host=document.fullscreenElement||document.body
 const old=document.getElementById("bkOv")
@@ -28192,6 +28523,7 @@ if(p0==="eca-join")return pageEcaJoin(params)
 if(p0==="family")return pageFamily(params)
 if(p0==="my-tests")return pageMyTests(params)
 if(p0==="review")return pageReview()
+if(p0==="cards-today")return pageCardsToday()
 if(p0==="dive")return pageDive()
 if(p0==="dive-report")return pageDiveReport(params)
 if(/^(igcse|ar-mock)/.test(p0))studyInit()
@@ -28515,7 +28847,7 @@ span.innerHTML=svg(M[k])
 t.parentNode.insertBefore(span,t)
 t.nodeValue=after}
 let q=false
-const SKIP=".td-stage, .td-slide, #arcBox, [class^='arc'], [class*=' arc-'], .fc-card, [contenteditable], .mf, .rd-page"
+const SKIP=".td-stage, .td-slide, #arcBox, [class^='arc'], [class*=' arc-'], .fc-card, .fk, .fk-cls, [contenteditable], .mf, .rd-page"
 const QSKIP=".qf, .td-quran, .quran-ref, .mf, .mk-ayah, .ig-ar, .g-chip, .g-opt, .g-sentence, textarea, input, [contenteditable], script, style, svg, code"
 const qwrap=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf("﴿")>=0&&n.parentElement&&!n.parentElement.closest(QSKIP)?1:3})
 const list=[]
@@ -28549,7 +28881,7 @@ const TEST=new RegExp("[\\u{1F170}-\\u{1F19A}\\u{20E3}\\u{1F1E6}-\\u{1F1FF}\\u{1
 const DOTS={"🔴":"#D64545","🟠":"#E8892B","🟡":"#E8B923","🟢":"#2E9E5B","🔵":"#2F6FD6","🟣":"#7A4FC2","⚪":"#D9DEE3","⚫":"#333","🟥":"#D64545","🟧":"#E8892B","🟨":"#E8B923","🟩":"#2E9E5B","🟦":"#2F6FD6"}
 const KEEP=new Set(["✓","✗","✕","☐","☑","✔"])
 const SKIPC="textarea, input, select, option, [contenteditable], script, style, svg, code, .qf, .td-quran, .quran-ref, .mf, .mk-ayah, .kid-ic, .kid-pic, .kid-boy, .ky-pic, [class^='arc'], [class*=' arc-'], #arcBox, .em-keep, .emoji-pick, hg-i"
-const PICC=".q-stem, .q-opt, .ut-rev, .q-match, .q-order, .bs-body, .drl-q, .sm-words, .sm-mqs, .sm-mopts, .sm-q > p, .vc-stem, .vc-opts, .uc-prev, .prep-q, .lv-q, .lv-q-en, .lv-opt, .lv-pq, .lv-btns, .pv-stem, .pv-opts, .paper-stem, .paper-opts, .rc-q, .fr-h, .fr-opts, .pl-stem, .pl-opt, .kg-stem, .kg-opt, .dn-scene, .dn-stem, .dn-opt, .tk-list, .tk-bank, .rem-sheet ol, .pg .q, "+".rd-pre-e, .fc-card, .g-opt, .g-chip, .g-sentence, .rd-art, .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .lv-podium, .race-list, .lv-board, .ky-flip"
+const PICC=".q-stem, .q-opt, .ut-rev, .q-match, .q-order, .bs-body, .drl-q, .sm-words, .sm-mqs, .sm-mopts, .sm-q > p, .vc-stem, .vc-opts, .uc-prev, .prep-q, .lv-q, .lv-q-en, .lv-opt, .lv-pq, .lv-btns, .pv-stem, .pv-opts, .paper-stem, .paper-opts, .rc-q, .fr-h, .fr-opts, .pl-stem, .pl-opt, .kg-stem, .kg-opt, .dn-scene, .dn-stem, .dn-opt, .tk-list, .tk-bank, .rem-sheet ol, .pg .q, "+".rd-pre-e, .fc-card, .fk, .g-opt, .g-chip, .g-sentence, .rd-art, .rd-txt, .rd-words, .rd-conf, .rd-cv-art, .lv-podium, .race-list, .lv-board, .ky-flip"
 const CS=document.currentScript,OWN=CS&&/hic\.js/.test(CS.src||""),BASE=OWN?CS.src.replace(/hic\.js.*$/,""):location.href.split("#")[0]
 const STUDENT=OWN&&!/teacher-deck|lesson-deck|teacher-guide/.test(location.pathname)
 const PRE=/(?:[0-9]\uFE0F?\u20E3|[\u{1F170}-\u{1F19A}]\uFE0F?|[\u{1F1E6}-\u{1F1FF}]{2}|[\u{1F300}-\u{1FAFF}\u231A\u231B\u23E9-\u23FA\u25B6\u25C0\u2600-\u27BF\u2B00-\u2BFF]\uFE0F?[\u{1F3FB}-\u{1F3FF}]?(?:\u200D[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?[\u{1F3FB}-\u{1F3FF}]?)*)/gu

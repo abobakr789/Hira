@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="45350e57f8fb"
+window.__moreBuild="a50c6d9059b9"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -4470,7 +4470,113 @@ $("rgT").focus()}
 $("rgX").onclick=async()=>{if(!confirm(CT("أتنهي التحدي الآن؟ يختفي من مكتبة الطلاب ويبقى في «تحديات سابقة».","End the challenge now? It leaves the students' library and stays under “Past challenges”.")))return
 const{error:er}=await sb.rpc("read_goal_stop",{p_class:cid})
 if(er){toast(CT("تعذّر الإنهاء. أعد المحاولة.","Could not end it. Try again."))
-return}pageReadGoal(params)}}function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
+return}pageReadGoal(params)}}async function fcPicsOf(code){if(fcPics[code])return fcPics[code]
+const g=(String(code).match(/Y(\d+)-/)||[])[1],cf=window.HIRAA_CONFIG||{},out={}
+const quick=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),4e3))]).catch(()=>null)
+const[m,d]=await Promise.all([g?quick(fetch("art/fc/88-g"+g+".json").then(r=>r.ok?r.json():null)):null,quick(sb.from("fc_card_images").select("card_key, file").eq("lesson_code",code).then(r=>r.data))])
+Object.entries(m&&m[code]||{}).forEach(([k,v])=>{out[k]="art/fc/"+v[0]});(d||[]).forEach(x=>{out[x.card_key]=cf.supabaseUrl+"/storage/v1/object/public/fc-images/"+String(x.file).split("/").map(encodeURIComponent).join("/")})
+if(m||d)fcPics[code]=out
+return out}var fcFixes=()=>fcFixP||(fcFixP=Promise.race([fetch("art/fc/fix.json").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>{fcFixP=null
+r({})},4e3))]).catch(()=>{fcFixP=null
+return{}}))
+var fcQuote=(subject,l)=>subject==="islamic"&&(/^(1\.1|2\.1)/.test(String(l.axis_code||""))||/سور[ةه]|حديث/.test(bareAr(l.title_ar||"")))
+var fcSave=(me,deck,card,p)=>sb.from("memo_progress").upsert({user_id:me,deck,card,box:p.box,due_at:new Date(p.due).toISOString(),reviews:p.n,last_review:(new Date).toISOString()}).then(({error})=>{if(error)console.warn(error)})
+async function fcRun2(l,u,subject,content,gameItems,en){const box=document.getElementById("fcBox"),HF=window.HiraFlash
+if(!box||!HF)return
+box.classList.add("fc2")
+const T2=(a,b)=>en?b:a,deck="lesson:"+l.code,me=state.session&&state.session.user&&state.session.user.id,st=me&&isStudent()&&!state.viewAs
+const pairs=gameItems.filter(g=>g.game==="match").flatMap(g=>g.payload&&g.payload.pairs||[])
+const[pics,fixes,pr]=await Promise.all([fcPicsOf(l.code),fcFixes(),st?sb.from("memo_progress").select("card, box, due_at, reviews").eq("user_id",me).eq("deck",deck).then(r=>r.data||[],()=>[]):[]])
+if(!box.isConnected)return
+const D=HF.build(content||{},{code:l.code,fixes,pics,pairs,subject,noCloze:fcQuote(subject,l)}),prog={}
+pr.forEach(x=>{prog[x.card]={box:x.box,due:x.due_at,n:x.reviews}})
+HF.run(box,D,{en,grade:u.year_group,prog,cheer:"art/"+(/[13579]$/.test(l.code)?"salama":"salem")+"/pose-cheer.webp",onItem:(it,ok,p)=>{if(st)fcSave(me,deck,it.id,p)}})
+if(isStaff()&&!state.viewAs)fcStaff(box,l,u,D,en)}var dcDue=(me,sel,opt)=>sb.from("memo_progress").select(sel,opt).eq("user_id",me).like("deck","lesson:%").lte("due_at",(new Date).toISOString())
+async function pageCardsToday(){const h=navH()
+setNav("my")
+if(!state.session){try{sessionStorage.setItem("hiraa.after","#/cards-today")}catch(e){}location.hash="#/login"
+return}const en=shEn(),T2=(a,b)=>en?b:a,HF=window.HiraFlash,me=state.session.user.id,girl=/^f/i.test((state.profile||{}).gender||""),hash0=location.hash
+const shell=inner=>h(`<section class="fk-page" dir="${en?"ltr":"rtl"}"><div class="wrap"><h1>${T2("بطاقات اليوم","Today's cards")}</h1><p class="muted fk-lead">${T2("كلمات من دروسك السابقة حان وقت مراجعتها.","Words from your past lessons that are ready to review.")}</p>${inner}</div></section>`)
+const none=(t,p)=>shell(`<div class="fk-none"><img src="art/${girl?"salama":"salem"}/pose-cheer.webp" alt=""><div><h2>${t}</h2><p>${p}</p><a class="btn btn-primary" href="#/my">${T2("صفحتي","My page")}</a></div></div>`)
+if(!isStudent())return none(T2("هذه الصفحة للطلاب","This page is for students"),T2("تجمع لكل طالب الكلمات التي حان موعد مراجعتها من بطاقات دروسه.","It collects the words each student is due to review from the lesson cards."))
+loading()
+const{data:rows,error}=await dcDue(me,"deck, card, box, due_at, reviews").order("due_at").limit(60)
+if(location.hash!==hash0)return
+if(error)return none(T2("تعذّر تحميل البطاقات","Could not load the cards"),T2("تحقق من الاتصال ثم افتح الصفحة مرة أخرى.","Check your connection, then open the page again."))
+const by={};(rows||[]).forEach(x=>{(by[x.deck.slice(7)]=by[x.deck.slice(7)]||[]).push(x)})
+const codes=Object.keys(by).slice(0,8),prog={},G=[]
+if(codes.length){const[{data:ls,error:e2},fixes]=await Promise.all([sb.from("lessons").select("id, code, title_ar, title_en, axis_code, units(year_group, track, subject_id), game_items(game, payload), lesson_summaries(content)").in("code",codes),fcFixes()])
+if(e2)return none(T2("تعذّر تحميل البطاقات","Could not load the cards"),T2("تحقق من الاتصال ثم افتح الصفحة مرة أخرى.","Check your connection, then open the page again."))
+const pics=await Promise.all((ls||[]).map(l=>fcPicsOf(l.code)));(ls||[]).forEach((l,i)=>{const s=Array.isArray(l.lesson_summaries)?l.lesson_summaries[0]:l.lesson_summaries,u=l.units||{},subject=SUBJECT_BY_ID[u.subject_id]||"islamic"
+if(!s||!s.content)return
+const D=HF.build(s.content,{code:l.code,fixes,pics:pics[i],subject,noCloze:fcQuote(subject,l),pairs:(l.game_items||[]).filter(g=>g.game==="match").flatMap(g=>g.payload&&g.payload.pairs||[])})
+const src=u.track==="non_native"&&l.title_en?l.title_en:l.title_ar
+D.words.concat(D.quiz).forEach(x=>{x.card=x.id
+x.deck="lesson:"+l.code
+x.id=l.code+"|"+x.id
+x.src=src})
+const have=new Set(D.words.concat(D.quiz).map(x=>x.card)),due=[]
+by[l.code].forEach(r=>{if(have.has(r.card)){due.push(l.code+"|"+r.card)
+prog[l.code+"|"+r.card]={box:r.box,due:r.due_at,n:r.reviews}}else fcSave(me,r.deck,r.card,{box:r.box,due:Date.now()+365*864e5,n:r.reviews})})
+if(due.length)G.push({data:D,due})})}if(location.hash!==hash0)return
+if(!G.length)return none(T2("لا بطاقات اليوم","No cards today"),T2("العب بطاقات درسك، وستعود إليك كلماته هنا في وقتها.","Play the cards in your lesson, and its words will come back here at the right time."))
+shell(`<div id="dcBox"></div>`)
+const box=document.getElementById("dcBox"),R=HF.daily(G,{grade:myGradeNow()}),more=Object.keys(prog).length>R.items.length
+HF.run(box,null,{en,grade:myGradeNow(),prog,round:()=>R,cheer:`art/${girl?"salama":"salem"}/pose-cheer.webp`,againText:more?T2("المزيد من البطاقات","More cards"):T2("صفحتي","My page"),onAgain:()=>{if(more)pageCardsToday()
+else location.hash="#/my"},onItem:(it,ok,p)=>{fcSave(me,it.deck,it.card,p)}})}async function dcHome(){if(!state.session||!isStudent()||!window.HiraFlash||document.getElementById("dcHome"))return
+const{count}=await dcDue(state.session.user.id,"card",{count:"exact",head:true})
+if(!count||document.getElementById("dcHome"))return
+const m=document.getElementById("main"),en=shEn(),n=Math.min(count,8),a=document.createElement("a")
+if(!m||!/^#\/my(\?|$)/.test(location.hash))return
+a.id="dcHome"
+a.className="dc-home"
+a.href="#/cards-today"
+const w=n===1?"بطاقة واحدة":n===2?"بطاقتان":n+(n<=10?" بطاقات":" بطاقة")
+a.innerHTML=`${window.HiraFlash.lamp(2)}<span><b>${en?"Today's cards":"بطاقات اليوم"}</b><small>${en?`${n} ${n===1?"card":"cards"} from your past lessons`:`${w} من دروسك السابقة`}</small></span><i class="btn btn-primary btn-small">${en?"Start":"ابدأ"}</i>`
+const day=m.querySelector(".sh-day"),k=m.querySelector("#khPraise"),sBox=m.querySelector(".sh-s .sh-cols"),row=m.querySelector(".grade-row")
+if(day)day.after(a)
+else if(k)k.after(a)
+else if(sBox){const w2=document.createElement("div")
+w2.className="wrap"
+w2.append(a)
+sBox.before(w2)}else if(row)row.before(a)}function fcStaff(box,l,u,D,en){const T2=(a,b)=>en?b:a,HF=window.HiraFlash,all=D.words.concat(D.quiz)
+let host=document.getElementById("fcStaff")
+if(host)host.remove()
+host=document.createElement("section")
+host.id="fcStaff"
+host.className="fk-staff"
+host.dir=en?"ltr":"rtl"
+box.after(host)
+host.innerHTML=`<h3>${T2("للمعلم","For the teacher")}</h3><div class="fk-row"><button type="button" class="btn btn-primary" id="fcCls">${T2("اعرض البطاقات على الفصل","Show the cards to the class")}</button><button type="button" class="btn btn-ghost" id="fcHard">${T2("أصعب كلمات الفصل","The class's hardest words")}</button></div><div id="fcHardOut"></div>`
+host.querySelector("#fcCls").onclick=()=>HF.classMode(all,{en,grade:u.year_group})
+host.querySelector("#fcHard").onclick=async e=>{const bt=e.currentTarget,out=host.querySelector("#fcHardOut")
+bt.disabled=true
+out.innerHTML=`<p class="muted">${T2("جارٍ التحميل…","Loading…")}</p>`
+const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id)").eq("teacher_id",state.session.user.id)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+cls=data||[]}bt.disabled=false
+if(!cls.length){out.innerHTML=`<p>${T2("لا يوجد فصل لك في هذه المادة والصف.","You have no class for this subject and year.")}</p>`
+return}const draw=async cid=>{const o=out.querySelector("#fcHL")
+o.innerHTML=`<p class="muted">${T2("جارٍ التحميل…","Loading…")}</p>`
+const{data:ss,error:e1}=await sb.rpc("class_lesson_steps",{p_class:cid,p_lesson:l.id})
+const ids=(ss||[]).map(x=>x.id||x.student_id||x.user_id).filter(Boolean)
+const{data:rows,error:e2}=ids.length?await sb.from("memo_progress").select("user_id, card, box").eq("deck","lesson:"+l.code).in("user_id",ids):{data:[]}
+if(e1||e2){o.innerHTML=`<p>${T2("تعذّر تحميل النتائج. حاول مرة أخرى.","Could not load the results. Try again.")}</p>`
+return}const played=new Set((rows||[]).map(r=>r.user_id)).size
+if(!played){o.innerHTML=`<p>${T2("لم يلعب أحد من الفصل بطاقات هذا الدرس بعد.","No one in this class has played these cards yet.")}</p>`
+return}const hard={},tried={}
+rows.forEach(r=>{tried[r.card]=(tried[r.card]||0)+1
+if(r.box<=1)hard[r.card]=(hard[r.card]||0)+1})
+const list=all.filter(x=>hard[x.id]).sort((a,b)=>hard[b.id]-hard[a.id]).slice(0,6)
+o.innerHTML=`<p>${T2("لعب","Played by")} <b>${played}</b> ${T2("من","of")} <b>${ids.length}</b>. ${list.length?T2("العدد لمن تعثّر في آخر جولة:","Counts are students who missed the card in their last round:"):T2("لم يتعثّر أحد في آخر جولة.","No one missed a card in the last round.")}</p>${list.map(x=>`<div class="fk-hard"><b><bdi>${esc(x.w||x.s)}</bdi></b><div class="fk-bar"><i style="width:${Math.round(hard[x.id]*100/tried[x.id])}%"></i></div><span>${hard[x.id]} ${T2("من","of")} ${tried[x.id]}</span></div>`).join("")}${list.length?`<div class="fk-row"><button type="button" class="btn btn-primary" id="fcShow">${T2("اعرض الأصعب على الفصل","Show the hardest to the class")}</button></div>`:""}`
+const b=o.querySelector("#fcShow")
+if(b)b.onclick=()=>HF.classMode(list.slice(0,5),{en,grade:u.year_group,hard,of:tried})}
+out.innerHTML=`${cls.length>1?`<div class="fk-row"><label>${T2("الفصل","Class")} <select id="fcCl">${cls.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label></div>`:""}<div id="fcHL"></div>`
+const sel=out.querySelector("#fcCl")
+if(sel)sel.onchange=()=>draw(sel.value)
+draw(cls[0].id)}}var bareAr=t=>String(t).replace(/[\u0610-\u061A\u064B-\u065F\u0670]/g,"")
+function fcRun(l,cards0,en){const box=document.getElementById("fcBox")
 if(!box)return
 const deck="lesson:"+l.code,me=state.session&&state.session.user&&state.session.user.id
 let q=cards0.slice(),i=0,known=0,flipped=false
@@ -13584,8 +13690,8 @@ const rv=document.getElementById("recVoice")
 if(rv&&subject==="islamic"&&l.axis_code==="1.1"&&bookTx&&bookTx.body)TIL.refOf(bookTx.body).then(g=>{if(!g||!rv.isConnected)return
 rv.hidden=false
 rv.innerHTML=`<div class="rec-voice"><div><b>${nn?"Recite aloud and watch the verses appear":"سمّع بصوتك وتظهر الآيات معك"}</b> <span class="pill">${nn?"Beta":"تجريبي"}</span>\n            <p class="muted">${nn?"The page is hidden. As you recite, the words appear, then you see which places to check before sending to your teacher.":"الصفحة مخفية، وتظهر كلماتها وأنت تقرأ، ثم ترى المواضع التي تحتاج إلى مراجعة قبل أن ترسل لمعلمك."}</p></div>\n            <a class="btn btn-primary" href="#/mushaf?v=${g.s}:${g.a1}-${g.a2}&lesson=${encodeURIComponent(l.code)}">🎙️ ${nn?"Start reciting":"ابدأ التسميع"}</a></div><p class="muted rec-or">${nn?"Or make an ordinary recording:":"أو سجّل تسجيلًا عاديًّا:"}</p>`})}if(k==="games"&&!lockedForMe)arcadeRun(l,gameItems,summary,reader,nnEn)
-if(k==="cards"&&!lockedForMe)fcRun(l,fcCards,nnEn)
-if(k==="istidlal"){const ib=document.getElementById("isdBox")
+if(k==="cards"&&!lockedForMe){if(window.HiraFlash)fcRun2(l,u,subject,summary&&summary.content,gameItems,nnEn)
+else fcRun(l,fcCards,nnEn)}if(k==="istidlal"){const ib=document.getElementById("isdBox")
 if(ib)isdRun(ib,l,isdItems,isdPool,u,nnEn)}if(k==="mawqif"){const mb=document.getElementById("mwqBox")
 if(mb)mwqRun(mb,l,mwqItems,u,nnEn)}if(k==="phonics"){const pb=document.getElementById("phBox")
 if(pb&&!pb.dataset.on){pb.dataset.on=1
@@ -14973,7 +15079,8 @@ const offRun=()=>{const go=()=>offlineToday(Object.values(todayBy).filter(Boolea
 {const kg=cls.length?Math.min(...cls.map(c=>+c.year_group)):myGradeNow()
 if(kg!=null&&kg<=0&&cls.every(c=>+c.year_group<=0)&&await kgHome(p,cls,kg,cls.length?cls[0].track:state.myTrack||"native")){offRun()
 return}}{const g=cls.length?Math.min(...cls.map(c=>+c.year_group)):+myGradeNow(),tr=cls.length?cls.every(c=>c.track==="non_native")?"non_native":"native":state.myTrack||"native"
-if(g>=1&&g<=12&&!shTools()&&/^(native|non_native)$/.test(tr)&&cls.every(c=>/^(native|non_native)$/.test(c.track)&&c.subject_id!==4)&&await stageHome(p,cls,g,tr)){offRun()
+if(g>=1&&g<=12&&!shTools()&&/^(native|non_native)$/.test(tr)&&cls.every(c=>/^(native|non_native)$/.test(c.track)&&c.subject_id!==4)&&await stageHome(p,cls,g,tr)){dcHome().catch(()=>{})
+offRun()
 return}}if(cls.length&&!shTools()&&kidsOn(cls)){await kidsHome(p,cls,todayBy,testsBy)
 offRun()
 return}if(rdOn()){const root=document.documentElement
@@ -14986,6 +15093,7 @@ const pic=t&&HOOK_IX[t.code]?"art/hook/"+HOOK_IX[t.code]:subjPic(k,c.track)
 return`<article class="sb1" data-gs="${k}" ${nn?'dir="ltr"':""}><a class="sb1-a" href="${t?"#/lesson/"+esc(t.code):all}"><img src="${pic}" alt="" loading="lazy" width="96" height="96"><span><small>${esc(nm)}</small><strong>${esc(t?nn&&t.title_en?t.title_en:t.title_ar:c.name)}</strong><span class="sb1-go">${t?t.seen?nn?"Open again":"افتحه مرة أخرى":nn?"Start the lesson":"ابدأ الدرس":nn?"Open the lessons":"افتح الدروس"} ${nn?"→":"←"}</span></span></a>${t?`<a class="sb1-all" href="${all}">${nn?"All lessons":"كل الدروس"} · ${esc(c.name)}</a>`:""}</article>`}).join(""):cls.map(c=>todayBy[c.id]?`<a class="today-card" href="#/lesson/${esc(todayBy[c.id].code)}">\n            <span class="today-tag">${c.track==="non_native"?"Today's lesson":"درس اليوم"} · ${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span>\n            <strong ${c.track==="non_native"&&todayBy[c.id].title_en?'dir="ltr"':""}>${esc(c.track==="non_native"&&todayBy[c.id].title_en?todayBy[c.id].title_en:todayBy[c.id].title_ar)}</strong>\n            <span class="btn btn-dawn btn-small">${todayBy[c.id].seen?c.track==="non_native"?"Open again":"افتحه مرة أخرى":c.track==="non_native"?"Start the lesson":"ابدأ الدرس"}</span></a>`:"").join("")}\n        ${cls.length?cls.map(c=>`${rdOn()?"":`<a class="grade-tile ready" href="#/year/${c.year_group}?subject=${SUBJECT_BY_ID[c.subject_id]}&track=${c.track}">\n          <span class="y">${SUBJECTS[SUBJECT_BY_ID[c.subject_id]].name}</span><span class="g">${GR(c.year_group)} · ${esc(c.name)}</span></a>`}\n          ${(testsBy[c.id]||[]).map(t=>t.done?`<a class="test-card done" href="#/result/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Done":"أنجزته"} · ${t.done.held?t.track==="non_native"?"your teacher will send your feedback":"ملاحظات معلمك في الطريق":`${t.done.score}/${t.done.max_score} · ${t.track==="non_native"?"View my mastery map":"اعرض خريطة إتقاني"}`}</span></a>`:`<a class="test-card ${t.kind}" href="#/test/${t.id}"><strong>${esc(tTitle(t))}</strong><span>${t.track==="non_native"?"Start the test":"ابدأ الاختبار"}</span></a>`).join("")}`).join(""):""}\n      </div>${!cls.length?'<div id="indepHome"></div>':""}</div></section>`)
 lbStrip().catch(()=>{})
 reviewHome().catch(()=>{})
+dcHome().catch(()=>{})
 fixHome().catch(()=>{})
 savedHome().catch(()=>{})
 offRun()
