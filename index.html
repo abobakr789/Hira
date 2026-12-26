@@ -13658,6 +13658,28 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
 </script>
   <script>
 window.HIRA_PICS_URL="gamepics.js?v=b00ba72d01"
+window.HiraDress=(()=>{const SETS={salem:[2,0,2,1],salama:[3,1,3,0,3,2]}
+const GREET=["pose-welcome","pose-raise","full"],PRAISE=["great","cheer","wink"],YAY=["pose-cheer","pose-thumb"]
+let praise=0
+const path=()=>(location.hash||location.pathname).split("?")[0]
+const day=()=>{const d=new Date
+return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)}
+const num=s=>{let n=7
+for(const c of String(s))n=n*31+c.charCodeAt(0)>>>0
+return n}
+const seed=()=>num(path())%60+day()
+const dir=(who,s=seed())=>{const a=SETS[who],v=a[s%a.length]
+return v?`art/wear/${who}${v}`:`art/${who}`}
+const file=(f,tag,s)=>f==="great"?PRAISE[praise++%3]:f==="pose-welcome"&&!/\swidth=/.test(tag)?GREET[s%3]:f
+const html=t=>{t=String(t)
+if(!/art\/sal(em|ama)\//.test(t))return t
+const s=seed()
+return t.replace(/<ima?ge?\b[^>]*>/g,tag=>/class="uav"/.test(tag)?tag:tag.replace(/art\/(salem|salama)\/([a-z-]+)\.webp/,(m,w,f)=>`${dir(w,s)}/${file(f,tag,s)}.webp`))}
+addEventListener("error",e=>{const i=e.target
+if(!i||i.tagName!=="IMG")return
+const u=i.getAttribute("src")||"",b=u.replace(/art\/wear\/(salem|salama)\d\//,"art/$1/")
+if(b!==u)i.src=b},true)
+return{html,dir,yay:()=>YAY[day()%2],face:(who,k)=>dir(who,num(k))}})()
 window.HiraSix=function(){"use strict"
 const V="4",C={},HJ="ARE1 ARE2 ARE3 ARE9 ARN11 ARN12 ARN2 ARN3 ARN4 ARN6 ARN7 ARN8 ARN9 SNN10 SNN11 SNN12 SNN5 SNN6 SNN7 SNN8 SNN9 SSE1 SSE10 SSE11 SSE12 SSE2 SSE3 SSE4 SSE5 SSE6 SSE7 SSE8 SSE9 SSN1 SSN10 SSN11 SSN12 SSN2 SSN3 SSN4 SSN5 SSN6 SSN7 SSN8 SSN9".split(" ")
 const get=n=>C[n]=C[n]||fetch(`art/six/${n}.json?v=${V}`).then(r=>{if(!r.ok)throw new Error(n)
@@ -14141,7 +14163,7 @@ if(i<n){draw()
 const g=root.querySelector(".gg")
 if(g.getBoundingClientRect().top<0)g.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})}else end()})
 const head=(own,sk,t)=>`<div class="ex-head"><small class="sx-pill">${T(...SK[sk])}</small><small class="sx-pill x">${own?T("من درسك","From your lesson"):T("مراجعة من درس آخر","Review from another lesson")}</small></div>${t}`
-const kid=()=>`<img class="sx-kid" src="art/${i%2?"salama":"salem"}/pose-${d.little?"book":"point"}.webp" alt="" draggable="false">`
+const kid=()=>`<img class="sx-kid" src="${window.HiraDress.dir(i%2?"salama":"salem")}/pose-${d.little?"book":"point"}.webp" alt="" draggable="false">`
 function choice({x,own}){const[,sk,pas,q,O]=x,o=shuffle(O.slice()),tries=d.little?2:1
 let t=0
 box.innerHTML=head(own,sk,`<div class="sx-claim">${kid()}<div class="sx-say">${pas?bd(pas,"p","ex-pas"):""}${bd(q,"h3")}</div></div>`)+`<div class="sx-list ${d.little?"row":""}">${o.map((v,k)=>`<button type="button" class="gg-opt" data-o="${k}" ${dr(v[0])}>${esc(v[0])}</button>`).join("")}</div><div class="gg-fb" aria-live="polite"></div>`
@@ -19426,9 +19448,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=a37e05b42b3b";
+    var s=document.createElement("script");s.src="app-more.js?v=db9250de9afe";
     s.onload=function(){
-      if(window.__moreBuild==="a37e05b42b3b")return ok();
+      if(window.__moreBuild==="db9250de9afe")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19893,7 +19915,7 @@ mt=setTimeout(markMsgs,80)}).observe(main,{childList:true,subtree:true,character
 addEventListener("error",ev=>{if(ev.error&&ev.error.staleNav)ev.preventDefault()})
 const navPath=()=>location.hash.replace(/^#\/?/,"").split("?")[0]||""
 const h=html=>{watchLang()
-main.innerHTML=html
+main.innerHTML=window.HiraDress.html(html)
 msgify()
 brandify(main)
 translateTree(main)
@@ -21592,7 +21614,7 @@ if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
 tl.src=new URL("hiraa/presenter/tools.js?v=3",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/hbar.js?v=20261225d",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/hbar.js?v=20261226w",location.href.split("#")[0]).href
 s.async=false
 d.head.appendChild(s)
 if(isStaff()&&lc&&/^IE-Y\d/.test(lc)){const nx=d.createElement("script")
@@ -29744,15 +29766,16 @@ const AV_POSES=["head","cheer","great","idea","listen","think","wink"]
 function avatarHtml(pr){pr=pr||{}
 const a=String(pr.avatar||"")
 const avSigned=window.__avS||(window.__avS={})
-if(/^g:(salem|salama)\/\w+$/.test(a))return`<img class="uav" src="art/${a.slice(2)}.webp" alt="">`
-if(/^u:/.test(a)){const path=a.slice(2)
+if(/^g:(salem|salama)\/\w+$/.test(a)){const[w,f]=a.slice(2).split("/")
+return`<img class="uav" src="${pr.k?window.HiraDress.face(w,pr.k):"art/"+w}/${f}.webp" alt="">`}if(/^u:/.test(a)){const path=a.slice(2)
 const c=avSigned[path]
 if(c&&c.t>Date.now())return`<img class="uav" src="${c.u}" alt="">`
 sb.storage.from("avatars").createSignedUrl(path,3600).then(({data})=>{if(!data)return
 avSigned[path]={u:data.signedUrl,t:Date.now()+33e5}
 document.querySelectorAll(`[data-uav-path="${CSS.escape(path)}"]`).forEach(x=>{x.outerHTML=`<img class="uav" src="${data.signedUrl}" alt="">`})},()=>{})
-return`<span class="uav uav-ini" data-uav-path="${esc(path)}"></span>`}if(pr.gender==="M")return`<img class="uav" src="art/salem/head.webp" alt="">`
-if(pr.gender==="F")return`<img class="uav" src="art/salama/head.webp" alt="">`
+return`<span class="uav uav-ini" data-uav-path="${esc(path)}"></span>`}const face=w=>`<img class="uav" src="${window.HiraDress.face(w,pr.id||pr.full_name_ar||pr.full_name_en||"")}/head.webp" alt="">`
+if(pr.gender==="M")return face("salem")
+if(pr.gender==="F")return face("salama")
 const n=String(pr.full_name_ar||pr.full_name_en||"").replace(/^(أ\.|د\.|الأستاذ[ةه]?|المعلم[ةه]?)\s*/,"").trim()
 return`<span class="uav uav-ini">${esc((n.match(/[\u0621-\u064Aa-zA-Z]/)||["ح"])[0])}</span>`}async function openAvatarPicker(){const pr=state.profile
 if(!pr)return
