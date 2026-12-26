@@ -11971,8 +11971,7 @@ html[data-theme="dark"].v2.v2-lesson :is(.sm-scene, .sm-idea, .sm-learn .sm-pt) 
 
 
 .ll-tg { display: none; }
-.lesson-lay.on { --ll-w: 236px; display: grid; grid-template-columns: var(--ll-w) minmax(0, 1fr); gap: 32px; align-items: start; width: min(1460px, 100% - 64px); margin-inline: auto; padding-top: 20px; }
-main:has(.lesson-lay.on) .lesson-hero > .wrap { width: min(1460px, 100% - 64px); max-width: none; }
+.lesson-lay.on { --ll-w: 228px; display: grid; grid-template-columns: var(--ll-w) minmax(0, 1fr); gap: 28px; align-items: start; width: min(1180px, 100% - 40px); margin-inline: auto; padding-top: 20px; }
 .lesson-lay.on .ll-main { min-width: 0; } .lesson-lay.on .ll-main .wrap { width: 100%; max-width: none; margin-inline: 0; }
 html.v2.v2-lesson .lesson-lay.on #panel.panel { max-width: 1180px; }
 .lesson-lay.on .lh-goal .lx-out { margin-top: 0; }
@@ -11991,14 +11990,13 @@ html .lesson-lay.on .lesson-bar .lesson-tab.lesson-tab[aria-selected="true"] { b
 html .lesson-lay.on .lesson-bar .lesson-tab:focus-visible { outline: 3px solid #1266BB; outline-offset: -3px; }
 .lesson-lay.on .lesson-tab.ls-done::after { margin-inline-start: auto; }
 .lesson-lay.on .lesson-bar .ls-all { order: 9; margin: 12px 10px 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
-.lesson-lay.on ~ .rep-foot { width: min(1460px, 100% - 64px); }
 main:has(.lesson-lay.on) .lesson-hero .lh-acts { flex: none; }
 main:has(.lesson-lay.on) .lesson-hero .lh-acts > :is(.btn, .lx-tool), main:has(.lesson-lay.on) .lesson-hero .lh-tools > summary { border-color: #8CC4F2; background: #fff; color: #0D4C8C; } main:has(.lesson-lay.on) .lesson-hero .lh-acts > .btn.lh-main { border-color: #1266BB; background: #1266BB; color: #fff; }
 
 main:has(.lesson-lay.on) .page-head.lesson-hero { position: relative; z-index: 20; overflow: visible; }
 
 @media (min-width: 1061px) and (max-width: 1279px) {
-  .lesson-lay.on { width: calc(100% - 48px); gap: 20px; } main:has(.lesson-lay.on) .lesson-hero > .wrap { width: calc(100% - 48px); }
+  .lesson-lay.on { gap: 20px; }
   .lesson-lay.on.wide:not(.open) { --ll-w: 52px; }
   .lesson-lay.on.wide .ll-tg { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 6px 4px; padding: 0; border: 1px solid #B9DAF5; border-radius: 10px; background: var(--paper); color: #0D4C8C; cursor: pointer; order: -1; }
   .ll-tg::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateX(-2px) rotate(45deg); }
@@ -12025,6 +12023,16 @@ html[data-theme="dark"] .ls-cls button { color: #9CD0FF; }
 html[data-theme="dark"] .lh-goal ~ #panel .sm-staff .sl-box.tch { border-color: #2B567F !important; }
 
 @media (min-width: 1061px) and (max-width: 1279px) { body:has(.lesson-lay.on.wide:not(.open)) .salem:not(.open, :hover, :focus-within) { transform: translateX(70%); } [dir="ltr"] body:has(.lesson-lay.on.wide:not(.open)) .salem:not(.open, :hover, :focus-within) { transform: translateX(-70%); } }
+
+html.ls-nx #panel .sm-next { display: none !important; } .duel-fab[hidden] { display: none; }
+.ls-next { margin-block: 22px 8px; text-align: center; } .ls-next:empty { display: none; }
+.ls-next .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: min(320px, 100%); min-height: 54px; padding: 10px 26px; border-radius: 12px; font-size: 1.12rem; line-height: 1.5; }
+.ls-next i { flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg); } [dir="ltr"].ls-next i { transform: rotate(225deg); }
+@media (max-width: 640px) { .ls-next .btn { width: 100%; } }
+@media print { .ls-next { display: none; } }
+
+main:has(#panel .bk-parts:not(.bk-last, .bk-all)) .ls-next { display: none; }
+html.ls-nx .duel-fab { border: 1px solid #B9DAF5; background: var(--paper); color: #0D4C8C; box-shadow: none; font-weight: 700; } html[data-theme="dark"].ls-nx .duel-fab { border-color: #2B567F; color: #CFE6FB; }
 
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
@@ -18608,9 +18616,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=f539c1d96525";
+    var s=document.createElement("script");s.src="app-more.js?v=82a5b041a563";
     s.onload=function(){
-      if(window.__moreBuild==="f539c1d96525")return ok();
+      if(window.__moreBuild==="82a5b041a563")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -19186,7 +19194,8 @@ return`<span class="lv-dots" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<
 ;
 ;let gcP=null
 ;
-;;let kidStoryP=null
+;const nextIn=code=>/-T\d/.test(code)?code.replace(/-T\d.*$/,"")+"-T%":code.split("-").slice(0,2).join("-")+"-%"
+;let kidStoryP=null
 const kidStoryIndex=()=>kidStoryP||(kidStoryP=fetch("art/kidstory/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})))
 const KS_IX={}
 kidStoryIndex().then(j=>Object.assign(KS_IX,j||{}))
@@ -26464,7 +26473,7 @@ let school=null
 if(state.profile&&state.profile.school_id)school=(await sb.from("schools").select("name_ar, name_en").eq("id",state.profile.school_id).maybeSingle()).data
 const{data:prevL}=await sb.from("lessons").select("id, code").like("code",l.code.split("-").slice(0,2).join("-")+"-%").lt("code",l.code).order("code",{ascending:false}).limit(1)
 const pid=(prevL||[])[0]
-const{data:nextL}=await sb.from("lessons").select("id, code, title_ar, title_en, book_pages").like("code",l.code.split("-").slice(0,2).join("-")+"-%").gt("code",l.code).order("code").limit(1)
+const{data:nextL}=await sb.from("lessons").select("id, code, title_ar, title_en, book_pages").like("code",nextIn(l.code)).gt("code",l.code).order("code").limit(1)
 const{data:prevT}=pid?await sb.from("lessons").select("title_ar, title_en").eq("id",pid.id).maybeSingle():{data:null}
 const prevS=pid?((await sb.from("lesson_summaries").select("content").eq("lesson_id",pid.id).maybeSingle()).data||{}).content:null
 return{l,u,sm:summary&&summary.content,prev:prevS?[prevS]:[],ev:evs,en,grade:u.year_group,lessonTitle:en&&l.title_en?l.title_en:l.title_ar,next:(nextL||[])[0]||null,prevTitle:prevT?en&&prevT.title_en?prevT.title_en:prevT.title_ar:"",teacherName:state.profile?state.profile.full_name_ar:"",sc:extra&&extra.sc||[],identity:extra&&extra.identity||[],schoolName:school?en&&school.name_en?school.name_en:school.name_ar:""}}async function tdPaper(kind,l,u,summary,evs,part,extra){const ctx=await tdPaperCtx(l,u,summary,evs,extra)
