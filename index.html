@@ -19904,9 +19904,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=fc194aa0f014";
+    var s=document.createElement("script");s.src="app-more.js?v=bf9505378901";
     s.onload=function(){
-      if(window.__moreBuild==="fc194aa0f014")return ok();
+      if(window.__moreBuild==="bf9505378901")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -27482,7 +27482,7 @@ try{localStorage.setItem("hiraa-tilawa",JSON.stringify(SET))
 localStorage.setItem("hiraa-mushaf",JSON.stringify(MS))}catch(e){}if(held)tune(held)
 BARS.forEach(paint)},sink:fn=>{prefSink=typeof fn==="function"?fn:null}}
 const LANGS=[["en","English"],["ur","اردو"],["fr","Français"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tr","Türkçe"],["ru","Русский"],["es","Español"],["de","Deutsch"],["zh","中文"],["hi","हिन्दी"],["bn","বাংলা"],["ml","മലയാളം"],["tl","Tagalog"]]
-const TRBY={en:"Saheeh International",ur:"محمد جوناگڑھی",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",tr:"Diyanet İşleri",ru:"Эльмир Кулиев",es:"Isa García",de:"Bubenheim & Elyas",zh:"马坚",hi:"अज़ीज़ुल हक़ उमरी",bn:"আবু বকর মুহাম্মাদ যাকারিয়া",ml:"അബ്ദുൽ ഹമീദ്, കുഞ്ഞി മുഹമ്മദ്",tl:"Dar Al-Salam"}
+const TRBY={en:"Saheeh International · Noor International Center · QuranEnc.com · V1.1.2",ur:"محمد جوناگڑھی",fr:"Muhammad Hamidullah",id:"Kementerian Agama RI",ms:"Abdullah Muhammad Basmeih",tr:"Diyanet İşleri",ru:"Эльмир Кулиев",es:"Isa García",de:"Bubenheim & Elyas",zh:"马坚",hi:"अज़ीज़ुल हक़ उमरी",bn:"আবু বকর মুহাম্মাদ যাকারিয়া",ml:"അബ്ദുൽ ഹമീദ്, കുഞ്ഞി മുഹമ്മദ്",tl:"Dar Al-Salam"}
 const QD={}
 const getQ=p=>QD[p]||(QD[p]=getJ(QB+p).catch(e=>{delete QD[p]
 throw e}))
@@ -28244,7 +28244,7 @@ st.tfW=0
 tjBody(root,el,s,a)}}const TB=new URL("art/tafsir/",document.baseURI).href,TD={}
 const getT=(c,s)=>TD[c+s]||(TD[c+s]=getJ(TB+c+"/"+s+".json").catch(e=>{delete TD[c+s]
 throw e}))
-const TFS=[["my","الميسّر","Al-Muyassar","التفسير الميسّر: مجمع الملك فهد لطباعة المصحف الشريف","rtl"],["mx","المختصر","Al-Mukhtasar","المختصر في تفسير القرآن الكريم: مركز تفسير للدراسات القرآنية","rtl"],["sh","English","English","Saheeh International: translation of the meanings, not the Qur'an itself","ltr"],["rw","Rowwad","Rowwad","Rowwad Translation Center: translation of the meanings, not the Qur'an itself","ltr"]]
+const TFS=[["my","الميسّر","Al-Muyassar","التفسير الميسّر · الناشر: مجمع الملك فهد لطباعة المصحف الشريف · المصدر: QuranEnc.com · الإصدار 1.0.1","rtl"],["mx","المختصر","Al-Mukhtasar","المختصر في تفسير القرآن الكريم · الناشر: مركز تفسير للدراسات القرآنية · المصدر: QuranEnc.com · الإصدار 1.0.0","rtl"],["sh","English","English","Saheeh International · Publisher: Noor International Center · Source: QuranEnc.com · Version 1.1.2 · A translation of the meanings, not the Qur'an itself","ltr"],["rw","Rowwad","Rowwad","Rowwad Translation Center · Publisher: Rowwad Translation Center · Source: QuranEnc.com · Version 1.0.22 · A translation of the meanings, not the Qur'an itself","ltr"]]
 function tfClose(root){const st=root&&root._mf
 if(!st)return
 st.tfOpen=false
@@ -28266,7 +28266,7 @@ el.className="mf-tf"
 el.setAttribute("role","dialog")
 root.appendChild(el)}const nm=TM.names[s-1][st.en?1:0]
 el.dir=st.en?"ltr":"rtl"
-el.innerHTML=`<div class="mf-tf-hd"><b>${hx(T("تفسير ","Meaning: ")+(st.en?"Surah ":"")+nm)} — ${T("الآية ","Ayah ")}${a}</b>\n          <span class="mf-tf-nv"><button type="button" class="mus-b" data-t="prev" ${i?"":"disabled"} title="${T("الآية السابقة","Previous ayah")}">${st.en?"‹":"›"}</button><button type="button" class="mus-b" data-t="next" ${i<list.length-1?"":"disabled"} title="${T("الآية التالية","Next ayah")}">${st.en?"›":"‹"}</button><button type="button" class="mf-tf-x" data-t="x" aria-label="${T("إغلاق","Close")}">×</button></span></div>\n        ${st.en&&st.tfW?`<div class="mf-wd" dir="ltr"><span class="mf-wd-g" style="font-family:'qcf-${st.tj?"t":"p"}${st.p}'"></span><span class="mf-wd-x"><b class="mf-wd-m">…</b><i class="mf-wd-t"></i></span><button type="button" class="mus-b mf-wd-a" data-t="wau" title="Hear this word">🔊</button></div>`:""}\n        <div class="mf-tf-tabs" role="tablist">${TABS.map(x=>`<button type="button" role="tab" class="mf-tf-tab${x[0]===c?" sel":""}" data-c="${x[0]}" aria-selected="${x[0]===c}">${st.en?x[2]:x[1]}</button>`).join("")}</div>\n        <div class="mf-tf-body" dir="${tf[4]}"><div class="mf-tf-t">…</div></div>\n        <div class="mf-tf-play"><button type="button" class="mf-tf-pl" data-t="play">▶ ${T("استمع للآية","Listen to the ayah")}</button>\n          <label class="mf-tf-fl"><input type="checkbox" data-t="follow" ${st.tfFollow?"checked":""}> ${T("تابع للآية التالية","Follow to the next ayah")}</label>${st.bk&&!st.bk.guest?`<button type="button" class="mus-b mf-bkb${st.bks.some(x=>kOf(x)===s+":"+a)?" sel":""}" data-t="bk">${st.bks.some(x=>kOf(x)===s+":"+a)?T("✓ عليها علامة","✓ Bookmarked"):T("ضع علامة","Bookmark")}</button>`:""}</div>\n        <div class="mf-tf-src" dir="${tf[4]}">${hx(tf[3])}${c==="tj"?"":" · QuranEnc.com"}</div>`
+el.innerHTML=`<div class="mf-tf-hd"><b>${hx(T("تفسير ","Meaning: ")+(st.en?"Surah ":"")+nm)} — ${T("الآية ","Ayah ")}${a}</b>\n          <span class="mf-tf-nv"><button type="button" class="mus-b" data-t="prev" ${i?"":"disabled"} title="${T("الآية السابقة","Previous ayah")}">${st.en?"‹":"›"}</button><button type="button" class="mus-b" data-t="next" ${i<list.length-1?"":"disabled"} title="${T("الآية التالية","Next ayah")}">${st.en?"›":"‹"}</button><button type="button" class="mf-tf-x" data-t="x" aria-label="${T("إغلاق","Close")}">×</button></span></div>\n        ${st.en&&st.tfW?`<div class="mf-wd" dir="ltr"><span class="mf-wd-g" style="font-family:'qcf-${st.tj?"t":"p"}${st.p}'"></span><span class="mf-wd-x"><b class="mf-wd-m">…</b><i class="mf-wd-t"></i></span><button type="button" class="mus-b mf-wd-a" data-t="wau" title="Hear this word">🔊</button></div>`:""}\n        <div class="mf-tf-tabs" role="tablist">${TABS.map(x=>`<button type="button" role="tab" class="mf-tf-tab${x[0]===c?" sel":""}" data-c="${x[0]}" aria-selected="${x[0]===c}">${st.en?x[2]:x[1]}</button>`).join("")}</div>\n        <div class="mf-tf-body" dir="${tf[4]}"><div class="mf-tf-t">…</div></div>\n        <div class="mf-tf-play"><button type="button" class="mf-tf-pl" data-t="play">▶ ${T("استمع للآية","Listen to the ayah")}</button>\n          <label class="mf-tf-fl"><input type="checkbox" data-t="follow" ${st.tfFollow?"checked":""}> ${T("تابع للآية التالية","Follow to the next ayah")}</label>${st.bk&&!st.bk.guest?`<button type="button" class="mus-b mf-bkb${st.bks.some(x=>kOf(x)===s+":"+a)?" sel":""}" data-t="bk">${st.bks.some(x=>kOf(x)===s+":"+a)?T("✓ عليها علامة","✓ Bookmarked"):T("ضع علامة","Bookmark")}</button>`:""}</div>\n        <div class="mf-tf-src" dir="${tf[4]}">${hx(tf[3])}</div>`
 el.onclick=e=>{const tb=e.target.closest("[data-c]")
 if(tb){st.tfTab=tb.dataset.c
 if(tb.dataset.c!=="tj"){MS.tf=tb.dataset.c

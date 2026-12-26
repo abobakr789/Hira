@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="fc194aa0f014"
+window.__moreBuild="bf9505378901"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -7730,7 +7730,7 @@ if(all&&cs.every(c=>en?c.meaning_en:c.meaning_ar)){el.innerHTML=cs.map(c=>`<div 
 return}try{const R=await TIL.tafsir(en?"sh":"my",u.s),G=[]
 for(let a=u.a1;a<=u.a2;a++){const x=String((R[a-1]||[""])[0]),g=G[G.length-1]
 if(g&&g.x===x)g.b=a
-else G.push({a,b:a,x})}el.innerHTML=G.map(g=>`<div class="hz-m"><b>${rng(g.a,g.b)}</b><p>${esc(g.x)}</p></div>`).join("")+`<p class="muted hp-sm">${en?"Saheeh International":"التفسير الميسّر: مجمع الملك فهد لطباعة المصحف الشريف"}</p>`}catch(e){el.innerHTML=`<p class="muted">${T("تعذّر فتح المعنى الآن. أكمل الخطوة التالية وارجع إليه لاحقًا.","Could not open the meaning now. Carry on and come back to it.")}</p>`}}function runNew(){ttl.textContent=hpLbl(u,en)
+else G.push({a,b:a,x})}el.innerHTML=G.map(g=>`<div class="hz-m"><b>${rng(g.a,g.b)}</b><p>${esc(g.x)}</p></div>`).join("")+`<p class="muted hp-sm">${en?"Saheeh International · Noor International Center · QuranEnc.com · V1.1.2":"التفسير الميسّر · مجمع الملك فهد لطباعة المصحف الشريف · QuranEnc.com · الإصدار 1.0.1"}</p>`}catch(e){el.innerHTML=`<p class="muted">${T("تعذّر فتح المعنى الآن. أكمل الخطوة التالية وارجع إليه لاحقًا.","Could not open the meaning now. Carry on and come back to it.")}</p>`}}function runNew(){ttl.textContent=hpLbl(u,en)
 box.innerHTML=`<ol class="hz-steps">${ST.map((s,k)=>`<li><button type="button" data-go="${k}"><i>${k+1}</i><span>${s[1]}</span></button></li>`).join("")}</ol>\n        <div class="hp-card hz-card"><h2 tabindex="-1" id="hzH"></h2><p id="hzP"></p><div id="hzX"></div>\n          <div id="hzMean" hidden></div><div id="hzMus">${mus(u)}</div><div id="hzR"></div>\n          <div class="hz-nav"><button type="button" class="btn btn-ghost" id="hzB">${T("السابق","Back")}</button><button type="button" class="btn btn-primary" id="hzN">${T("التالي","Next")}</button></div></div>`
 const el=box.querySelector(".mus"),mean=box.querySelector("#hzMean"),X=box.querySelector("#hzX"),R=box.querySelector("#hzR"),N=box.querySelector("#hzN"),B=box.querySelector("#hzB")
 const setBar=b=>{cover(el,b,ST[i][0]==="hide"?lv:ST[i][4])
