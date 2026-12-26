@@ -12526,26 +12526,65 @@ a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; 
 .hn-x button:focus-visible, .hn-show button:focus-visible { outline: 3px solid #0A2647; outline-offset: 2px; } .hn-show h3:focus { outline: none; }
 .hn-show { scroll-margin: 90px 0 20px; position: relative; max-width: 900px; margin: 28px auto 0; padding: 26px 28px 28px; border-radius: 22px; background: #fff; text-align: center; color: #0A2647; } .hn-show[hidden] { display: none; } .hn-show h3 { margin: 0 48px 16px; color: #0D4C8C; font-size: 1.3rem; } .hn-show p { max-width: none; margin: 0; }
 .hn-close { position: absolute; top: 14px; inset-inline-end: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #DDF1FF; color: #0D4C8C; cursor: pointer; }
-.hn-bk { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 20px; } .hn-bk li { flex: 0 1 250px; min-width: 0; } .hn-bk img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 12px; background: #DDF1FF; } .hn-bk b { display: block; margin-top: 10px; font-size: 1.05rem; line-height: 1.6; overflow-wrap: break-word; }
 .hn-sh { margin: 0; } .hn-sh img { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; border: 1px solid #B9D3EA; border-radius: 12px; } .hn-sh figcaption { margin-top: 10px; font-weight: 700; }
 .hn-show .hn-say { margin-bottom: 16px; min-height: 1.7em; } .hn-show .hn-from { margin-top: 16px; color: #3F566D; } .hn-gm { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px 22px; max-width: 640px; margin: 0 auto; } .hn-gm > div { display: grid; gap: 12px; }
 .hn-gm button { min-height: 58px; padding: 8px 14px; border: 2px solid #8CC4F0; border-radius: 14px; background: #fff; color: #0A2647; font: inherit; font-size: 1.08rem; line-height: 1.5; cursor: pointer; overflow-wrap: anywhere; } .hn-gm button[data-w] { font-weight: 700; color: #0D4C8C; } .hn-gm button[aria-pressed="true"] { background: #1266BB; border-color: #1266BB; color: #fff; }
 .hn-gm button:disabled { cursor: default; color: #0A2647; } .hn-gm .hn-ok1 { background: #CBE7FD; border-color: #1266BB; } .hn-gm .hn-ok2 { background: #D3F0E4; border-color: #1B7A57; } .hn-gm .hn-ok3 { background: #FDE6D2; border-color: #B4581A; } .hn-no { animation: hnNo .35s; } @keyframes hnNo { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .hn-pick .hn-sub { max-width: none; margin: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; color: #0A2647; } .hn-pick .hn-sub[hidden] { display: none; } .hn-sub bdi { font-weight: 700; color: #0D4C8C; }
 .su-pick { width: fit-content; margin: 0 auto 18px; padding: 10px 20px; border-radius: 22px; background: #DDF1FF; color: #0A2647; }
-@media (max-width: 760px) { .hn-show { padding: 18px 12px 20px; } .hn-show h3 { font-size: 1.12rem; } .hn-bk { gap: 10px; } .hn-bk b { font-size: .9rem; } .hn-bk img { border-radius: 8px; } .hn-gm { gap: 10px; } .hn-gm button { padding: 6px 8px; font-size: .98rem; } .hn-x button { padding: 0 14px; font-size: .95rem; } }
+@media (max-width: 760px) { .hn-show { padding: 18px 12px 20px; } .hn-show h3 { font-size: 1.12rem; } .hn-gm { gap: 10px; } .hn-gm button { padding: 6px 8px; font-size: .98rem; } .hn-x button { padding: 0 14px; font-size: .95rem; } }
 @media (max-width: 760px) { .hn-pick .hn-sub { display: grid; grid-template-columns: auto auto; gap: 8px 24px; } .hn-pick .hn-sub[hidden] { display: none; } .hn-sub b { grid-column: 1 / -1; } }
 @media (max-width: 360px) { .hn-bk b { font-size: .78rem; } }
 @media (prefers-reduced-motion: reduce) { .hn-no { animation: none; } }
 
 .hn-sj { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 26px; background: #DDF1FF; } .hn-sj button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; font: inherit; font-weight: 700; color: #0D4C8C; cursor: pointer; } .hn-sj button[aria-pressed="true"] { background: #1266BB; color: #fff; }
 .hn-show .hn-of { margin: 18px 0 14px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; } .hn-of bdi { font-weight: 700; font-size: 1.2rem; color: #0A2647; } .hn-of span { color: #3F566D; }
-.hn-pg { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 28px; } .hn-pg img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 16px; background: #DDF1FF; } .hn-tx { text-align: start; } .hn-tx p { font-size: 1.22rem; line-height: 2; } .hn-tx p b { color: #1266BB; } .hn-tx p b.hn-t { color: #0B2F52; } .hn-tx small { display: block; margin-top: 12px; color: #3F566D; font-size: .92rem; } .hn-tx .btn { margin-top: 16px; }
+
 .hn-nv { display: flex; justify-content: center; gap: 10px; margin-top: 20px; } .hn-nv button { min-width: 96px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 23px; background: #DDF1FF; color: #0D4C8C; font: inherit; font-weight: 700; cursor: pointer; } .hn-nv button:disabled { opacity: .45; cursor: default; } .hn-nv .hn-au { background: #1266BB; color: #fff; } .hn-nv [hidden] { display: none; }
 .hn-ws { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; } .hn-ws button { flex: 0 0 300px; scroll-snap-align: center; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #0D4C8C; cursor: zoom-in; } .hn-ws img { display: block; width: 100%; height: auto; border: 1px solid #B9D3EA; border-radius: 10px; } .hn-ws span { display: block; margin-top: 8px; }
 .hn-zoom { position: fixed; inset: 0; margin: auto; width: min(96vw, 900px); max-width: none; height: 92vh; height: 92dvh; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #fff; overflow: hidden; } .hn-zoom > div { height: 100%; overflow: auto; } .hn-zoom img { display: block; width: 100%; height: auto; } .hn-zoom::backdrop { background: rgba(10, 38, 71, .7); } .hn-zoom .hn-close { z-index: 1; top: auto; bottom: 14px; background: #1266BB; color: #fff; }
 .hn-play { text-align: start; } .hn-play > p { text-align: center; } .hn-play .arc-back, .hn-play [data-menu] { display: none; }
-@media (max-width: 760px) { .hn-sj { display: flex; flex-wrap: nowrap; } .hn-sj button { flex: 1 1 auto; padding: 0 6px; font-size: .88rem; line-height: 1.3; } .hn-pg { grid-template-columns: 1fr; gap: 14px; } .hn-tx { text-align: center; } .hn-tx p { font-size: 1.1rem; line-height: 1.9; } .hn-nv { gap: 8px; } .hn-nv button { flex: 1; min-width: 0; padding: 0 10px; } .hn-ws button { flex-basis: 82%; } .hn-zoom img { width: 760px; max-width: none; } }
+@media (max-width: 760px) { .hn-sj { display: flex; flex-wrap: nowrap; } .hn-sj button { flex: 1 1 auto; padding: 0 6px; font-size: .88rem; line-height: 1.3; } .hn-nv { gap: 8px; } .hn-nv button { flex: 1; min-width: 0; padding: 0 10px; } .hn-ws button { flex-basis: 82%; } .hn-zoom img { width: 760px; max-width: none; } }
+
+.hn-bk { list-style: none; margin: 14px auto 0; padding: 0 0 4px; display: flex; justify-content: center; gap: 26px; position: relative; max-width: 800px; } .hn-bk::before { content: ""; position: absolute; inset-inline: 0; top: calc(var(--w, 178px) * 1.06 + 22px); height: 13px; border-radius: 3px 3px 9px 9px; background: linear-gradient(#EAF5FF 0 3px, #B5D8F5 3px, #9CC8EC); box-shadow: 0 12px 18px -8px rgba(18, 48, 77, .35); }
+.hn-bk li { flex: 0 1 250px; min-width: 0; }
+.hn-b3 { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; perspective: 1100px; border-radius: 14px; } .hn-b3 > b { display: block; margin-top: 50px; font-size: 1.05rem; line-height: 1.6; overflow-wrap: break-word; }
+.hn-cu { --d: 30px; position: relative; display: block; width: var(--w, 178px); aspect-ratio: 1/1.06; margin: 22px auto 0; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateY(-30deg); transition: transform .55s cubic-bezier(.2, .8, .3, 1); animation: hnStand .9s cubic-bezier(.2, .8, .3, 1) calc(var(--i, 0) * .13s) backwards; } .hn-l .hn-cu { transform: rotateY(30deg); } .hn-still .hn-cu { animation: none; }
+@keyframes hnStand { from { opacity: 0; transform: translateY(-34px) rotateY(-84deg); } 35% { opacity: 1; } }
+.hn-cu > span { position: absolute; inset: 0; } .hn-cu::after { content: ""; position: absolute; inset: auto -8% -5% -2%; height: 9%; background: radial-gradient(closest-side, rgba(18, 48, 77, .5), rgba(18, 48, 77, 0)); transform: translateZ(-18px); z-index: -1; }
+.hn-cf { display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; border-radius: 8px 3px 3px 8px; background: linear-gradient(270deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .16) 3%, rgba(0, 0, 0, .14) 5.5%, rgba(255, 255, 255, 0) 9%), linear-gradient(170deg, color-mix(in srgb, var(--c1) 88%, #fff), var(--c1) 55%); backface-visibility: hidden; }
+.hn-cf b { flex: 1; min-height: 0; display: grid; place-items: center; padding: 3% 10% 3% 5%; text-align: center; text-wrap: balance; font-family: var(--font-brand); font-weight: 800; font-size: 10.5cqw; line-height: 1.45; color: #fff; overflow: hidden; } .hn-cf b.sm { font-size: 8.6cqw; } .hn-cf b.xs { font-size: 6.9cqw; }
+.hn-cf img { display: block; flex: none; width: 91%; align-self: flex-end; aspect-ratio: 3/2; object-fit: cover; object-position: 50% 30%; background: #F4F9FE; } .hn-show .hn-cf { direction: rtl; }
+.hn-cu > .hn-cf { transform: translateZ(calc(var(--d) / 2)); } .hn-cu > .hn-cb { background: var(--c2); border-radius: 8px 3px 3px 8px; transform: translateZ(calc(var(--d) / -2)); }
+.hn-cu > .hn-cs { inset: 0 0 0 auto; width: var(--d); background: linear-gradient(90deg, color-mix(in srgb, var(--c2) 84%, #000), var(--c2) 30%, color-mix(in srgb, var(--c2) 84%, #fff) 55%, var(--c2) 80%); transform: translateX(50%) rotateY(90deg); }
+.hn-cu > .hn-ce { inset: 4px auto 4px 4px; width: calc(var(--d) - 5px); background: repeating-linear-gradient(90deg, #FBF8F1 0 2px, #DFD7C6 2px 3px); transform: translateX(-50%) rotateY(-90deg); }
+:is(.hn-l, .hn-rd[dir="ltr"]) .hn-cf { direction: ltr; border-radius: 3px 8px 8px 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .16) 3%, rgba(0, 0, 0, .14) 5.5%, rgba(255, 255, 255, 0) 9%), linear-gradient(190deg, color-mix(in srgb, var(--c1) 88%, #fff), var(--c1) 55%); } :is(.hn-l, .hn-rd[dir="ltr"]) .hn-cf b { padding: 3% 5% 3% 10%; }
+.hn-l .hn-cu > .hn-cb { border-radius: 3px 8px 8px 3px; } .hn-l .hn-cu > .hn-cs { inset: 0 auto 0 0; transform: translateX(-50%) rotateY(-90deg); } .hn-l .hn-cu > .hn-ce { inset: 4px 4px 4px auto; transform: translateX(50%) rotateY(90deg); }
+.hn-b3:focus-visible .hn-cu, .hn-b3:active .hn-cu { transform: translateY(-8px) rotateY(-10deg); } .hn-l:is(:focus-visible, :active) .hn-cu { transform: translateY(-8px) rotateY(10deg); }
+@media (hover: hover) and (pointer: fine) { .hn-b3:hover .hn-cu { transition-duration: .25s; transform: translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, -8deg)); } }
+
+.hn-rd { padding: 14px 18px 26px; } .hn-op { position: relative; perspective: 1900px; max-width: 800px; margin: 0 auto; } .hn-pg { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 350px; }
+.hn-hf { --pp: #FFFDF8; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 26px 24px; background: var(--pp); } .hn-im { padding: 16px; } .hn-op .hn-im img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; background: #DDF1FF; }
+:is(.hn-tx, .hn-t2) { text-align: start; } .hn-t2 { padding: 26px 24px; } :is(.hn-tx, .hn-t2) p { font-size: 1.16rem; line-height: 1.95; } :is(.hn-tx, .hn-t2) p b { color: #1266BB; } :is(.hn-tx, .hn-t2) p b.hn-t { color: #0B2F52; } :is(.hn-tx, .hn-t2) small { display: block; margin-top: 12px; color: #3F566D; font-size: .92rem; } .hn-tx .btn { margin-top: 16px; align-self: flex-start; } .hn-ay { font-family: var(--font-quran, "Amiri"), "Amiri", serif; font-style: normal; font-size: 1.12em; }
+[dir="rtl"] .hn-im, [dir="ltr"] .hn-tx { border-radius: 0 7px 7px 0; background: linear-gradient(90deg, rgba(74, 56, 30, .34), rgba(74, 56, 30, .1) 4%, rgba(74, 56, 30, 0) 14%), var(--pp); } [dir="rtl"] .hn-tx, [dir="ltr"] .hn-im { border-radius: 7px 0 0 7px; background: linear-gradient(270deg, rgba(74, 56, 30, .34), rgba(74, 56, 30, .1) 4%, rgba(74, 56, 30, 0) 14%), var(--pp); }
+.hn-bd { position: absolute; inset: -9px -12px -17px 50%; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--c2) 80%, #000), var(--c2) 3%, var(--c1) 8%); box-shadow: 0 24px 30px -16px rgba(18, 48, 77, .45); } .hn-b2 { inset: -9px 50% -17px -12px; border-radius: 10px 0 0 10px; background: linear-gradient(270deg, color-mix(in srgb, var(--c2) 80%, #000), var(--c2) 3%, var(--c1) 8%); }
+.hn-lv { position: absolute; inset: 3px -3px -5px; border-radius: 7px; background: #E6DECC; } .hn-lv + .hn-lv { inset: 2px -1.5px -2.5px; background: #F6F0E2; } .hn-lv:not(.hn-lv + .hn-lv) { inset: 4px -5px -8px; }
+
+.hn-lf { position: absolute; z-index: 3; top: 0; bottom: 0; inset-inline-end: 0; width: 50%; transform-style: preserve-3d; pointer-events: none; animation: hnTurn .75s cubic-bezier(.45, .05, .35, 1) both; } [dir="rtl"] > .hn-op > .hn-lf { --a: 180deg; transform-origin: 100% 50%; } [dir="ltr"] > .hn-op > .hn-lf { --a: -180deg; transform-origin: 0 50%; } .hn-lf.hn-bw { animation-name: hnBack; }
+@keyframes hnTurn { from { transform: rotateY(0); } to { transform: rotateY(var(--a)); } } @keyframes hnBack { from { transform: rotateY(var(--a)); } to { transform: rotateY(0); } }
+.hn-lf > * { position: absolute; inset: 0; backface-visibility: hidden; } .hn-lf > .hn-im { transform: rotateY(180deg); } .hn-lf > .hn-cf { inset: -9px 0 -17px; } [dir="rtl"] .hn-lf > .hn-cf { left: -12px; } [dir="ltr"] .hn-lf > .hn-cf { right: -12px; }
+.hn-old { position: absolute; z-index: 2; top: 0; bottom: 0; inset-inline-start: 0; width: 50%; display: grid; } .hn-old.hn-e { inset-inline: auto 0; }
+.hn-in1 .hn-lf { animation-duration: 1.15s; animation-delay: .15s; } .hn-in1 { animation: hnSlide 1.15s cubic-bezier(.45, .05, .35, 1) .15s both; } [dir="rtl"] > .hn-in1 { --s: 25%; } [dir="ltr"] > .hn-in1 { --s: -25%; } @keyframes hnSlide { from { transform: translateX(var(--s)) scale(.94); } to { transform: none; } }
+.hn-in1 > .hn-pg > .hn-im, [dir="rtl"] > .hn-in1 > .hn-bd:not(.hn-b2), [dir="ltr"] > .hn-in1 > .hn-b2, .hn-in1 > .hn-lv { animation: hnLate 1.02s step-end both; } @keyframes hnLate { from { visibility: hidden; } to { visibility: visible; } }
+.hn-show .hn-nv { margin-top: 14px; flex-wrap: wrap; align-items: center; } .hn-nv .btn { min-height: 46px; border-radius: 23px; } .hn-rt { display: block; min-height: 44px; margin: 10px auto 0; padding: 0 18px; border: 0; border-radius: 22px; background: none; color: #0D4C8C; font: inherit; font-weight: 700; cursor: pointer; } .hn-rt:hover { background: #EAF5FF; } .hn-b3 > small { display: block; margin-top: 2px; color: #3F566D; font-size: .95rem; }
+@media (max-width: 760px) { .hn-bk { --w: min(25vw, 150px); gap: 8px; margin-top: 6px; } .hn-cu { --d: 17px; margin-top: 12px; } .hn-bk::before { top: calc(var(--w) * 1.06 + 12px); height: 9px; } .hn-b3 > b { margin-top: 30px; font-size: .88rem; } .hn-b3 { perspective: 700px; }
+  .hn-rd { padding: 10px 8px 22px; } .hn-pg { grid-template-columns: 1fr; min-height: 0; } .hn-op .hn-hf { padding: 14px 18px 18px; border-radius: 0; } .hn-op .hn-im:not(.hn-t2) { padding: 12px 12px 0; } :is(.hn-tx, .hn-t2) p { font-size: 1.08rem; line-height: 1.9; }
+  [dir="rtl"] > .hn-op .hn-hf { background: linear-gradient(270deg, rgba(74, 56, 30, .28), rgba(74, 56, 30, .07) 4%, rgba(74, 56, 30, 0) 10%), var(--pp); } [dir="ltr"] > .hn-op .hn-hf { background: linear-gradient(90deg, rgba(74, 56, 30, .28), rgba(74, 56, 30, .07) 4%, rgba(74, 56, 30, 0) 10%), var(--pp); }
+  .hn-show .hn-bd { inset: -7px -8px -14px; border-radius: 9px; background: linear-gradient(90deg, var(--c1) 90%, var(--c2)); } .hn-b2, .hn-old { display: none; } .hn-lf { width: 100%; animation-duration: .6s; }
+  [dir="rtl"] > .hn-op > .hn-lf { --a: 105deg; } [dir="ltr"] > .hn-op > .hn-lf { --a: -105deg; } .hn-lf .hn-one { display: grid; grid-template-rows: auto 1fr; overflow: hidden; } .hn-lf .hn-one .hn-im { transform: none; } .hn-lf.hn-bw { animation-name: hnTurn; }
+  .hn-in1, .hn-in1 > * , .hn-in1 > .hn-pg > .hn-im { animation-name: none; } .hn-in1 > .hn-lf { animation-name: hnTurn; } [dir] .hn-lf > .hn-cf { inset: -7px -8px -14px; } }
+@media (max-width: 760px) { .hn-nv .hn-au { flex: 1 0 auto; } .hn-b3 > small { font-size: .84rem; } }
+@media (prefers-reduced-motion: reduce) { .hn-cu, .hn-op, .hn-lf { animation: none; transition: none; } }
 
 
 .mj-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;align-items:start;max-width:1180px;margin:auto}
@@ -14672,9 +14711,42 @@ box.hidden=false
 hush()
 box.classList.toggle("hn-best",g==="all")
 if(g==="all")return best(k,J[2][k][t],close)
-if(k==="books"){const sh=J[1],pick=["islamic","arabic","social"].map(q=>(sh[q+"-"+(ltr?"NN":"N")]||[]).find(b=>(y===0?/KG2/:new RegExp("Y"+y+"(-|$)")).test(b[0])))
-box.innerHTML=close+head(T("من كتب ","Books from ")+name(y))+`<ul class="hn-bk">${pick.filter(Boolean).map(b=>`<li><img src="${E(img(b[2]))}" alt="" loading="lazy"><b dir="auto">${E(b[1])}</b></li>`).join("")}</ul>`
-box.querySelectorAll("img").forEach(m=>{m.onerror=()=>m.closest("li").remove()})}else if(k==="sheets"){const ti=J[0].sheets[t][i],f=`art/home/sheets/${ltr?"NN":"N"}-${y}.webp`
+if(k==="books"){const sh=J[1],pick=["islamic","arabic","social"].map((q,s)=>{const b=(sh[q+"-"+(ltr?"NN":"N")]||[]).find(b=>(y===0?/KG2/:new RegExp("Y"+y+"(-|$)")).test(b[0]))
+return b&&[...b,SUBJ[s]]})
+const bs=pick.filter(Boolean),used=new Set,hue=bs.map(b=>{const m=/T(\d+)-[A-Z]+(\d+)/.exec(b[0])||[0,0,0]
+let c=(+m[1]*2+ +m[2])%5
+while(used.has(c))c=(c+1)%5
+used.add(c)
+return c})
+const shelf=back=>{hush()
+box.innerHTML=close+head(T("من كتب ","Books from ")+name(y))+`<p class="hn-say">${T("اضغط كتابًا لتفتحه.","Choose a book to open it.")}</p><ul class="hn-bk">${bs.map((b,q)=>{const l=isL(b[1])
+return`<li style="--i:${q}"><button type="button" class="hn-b3${l?" hn-l":""}" data-b="${q}" style="--c1:${COL[hue[q]][0]};--c2:${COL[hue[q]][1]}"><span class="hn-cu" aria-hidden="true"><span class="hn-cb"></span><span class="hn-ce"></span><span class="hn-cs"></span>${face(b[1],img(b[2]))}</span><b dir="auto">${E(b[1])}</b><small>${b[3]}</small></button></li>`}).join("")}</ul>`
+box.querySelectorAll(".hn-bk img").forEach(m=>{m.onerror=()=>m.remove()})
+box.querySelector(".hn-close").onclick=shut
+const B=[...box.querySelectorAll(".hn-b3")]
+B.forEach(b=>{b.onclick=()=>turn(+b.dataset.b)
+if(!calm){b.onpointermove=e=>{if(e.pointerType!=="mouse")return
+const q=b.getBoundingClientRect()
+b.style.setProperty("--ry",((e.clientX-q.left)/q.width-.5)*44+"deg")
+b.style.setProperty("--rx",(.5-(e.clientY-q.top)/q.height)*14+"deg")}
+b.onpointerleave=()=>{b.style.removeProperty("--ry")
+b.style.removeProperty("--rx")}}})
+if(back!=null){box.querySelector(".hn-bk").classList.add("hn-still")
+B[back].focus({preventScroll:true})}}
+const turn=async q=>{const b=bs[q]
+let F={}
+try{F=await(firstP||(firstP=fetch("art/home/shelf/first.json").then(r=>{if(!r.ok)throw 0
+return r.json()})))}catch(e){firstP=null}if(n!==seq)return
+const f=F[b[0]]||{n:0,p:[["",b[1],""]]}
+box.innerHTML=close+head(`<bdi>${E(b[1])}</bdi>`)+`<p class="hn-of"><span>${b[3]}</span></p><div class="hn-in"></div><button type="button" class="hn-rt">${T("أعد الكتاب إلى الرف","Back to the shelf")}</button>`
+reader(box.querySelector(".hn-in"),{t:b[1],n:f.n,p:f.p.map((x,z)=>z?x:[b[2],x[1],x[2]])},COL[hue[q]],`#/try?g=${g}&t=${t}`)
+box.querySelector(".hn-rt").onclick=()=>shelf(q)
+box.querySelector(".hn-close").onclick=shut
+box.querySelector("h3").focus({preventScroll:true})}
+const shut=()=>{const b=S.querySelector(`[data-x="${k}"]`)
+sample(null)
+b.focus()}
+shelf()}else if(k==="sheets"){const ti=J[0].sheets[t][i],f=`art/home/sheets/${ltr?"NN":"N"}-${y}.webp`
 box.innerHTML=close+head(T("ورقة عمل من ","A worksheet from ")+name(y))+`<figure class="hn-sh"><img src="${f}" alt="${T("أول ورقة من درس: ","First sheet of the lesson: ")}${E(ti)}" width="900" height="1312"><figcaption><bdi>${E(ti)}</bdi></figcaption></figure>`}else{const L=J[0].games[t][i],w=L.slice(1),m=[w[1],w[2],w[0]]
 if(Math.random()<.5)m.reverse()
 let sel=null,left=3
@@ -14699,32 +14771,78 @@ b.focus()}}let subj=0,snd=null
 const hush=()=>{if(snd){snd.pause()
 snd=null}}
 const SUBJ=[T("التربية الإسلامية","Islamic Education"),T("اللغة العربية","Arabic"),T("الدراسات الاجتماعية","Social Studies")]
-const mark=x=>E(x).replace(/\*\*(.*?)\*\*/g,'<b class="hn-t">$1</b>').replace(/\[\[(.*?)\]\]/g,"<b>$1</b>").replace(/\n/g,"<br>")
+const COL=[["#2467A6","#17466F"],["#7D6BB5","#574889"],["#CC4E58","#98323B"],["#2F8558","#1D5C3B"],["#1F7B88","#13545E"]]
+let firstP=null
+const isL=x=>!/[\u0621-\u064a]/.test(x),face=(ti,src)=>{const c=ti.replace(/[\u064B-\u0652\u0670]/g,"").length
+return`<span class="hn-cf"><b class="${c>30?"xs":c>17?"sm":""}" dir="auto">${E(ti)}</b><img src="${E(src)}" alt=""></span>`}
+const voice=(au,l,files)=>{const lab=on=>{au.setAttribute("aria-pressed",String(on))
+au.textContent=on?l?"Stop":"أوقف":l?"Listen":"استمع"}
+lab(false)
+au.onclick=()=>{if(snd){hush()
+return lab(false)}const q=files().slice(),next=()=>{const a=snd=new Audio((window.HIRAA_CONFIG||{}).supabaseUrl+"/storage/v1/object/public/reader-audio/"+encodeURIComponent(q.shift()))
+a.onended=a.onerror=()=>{if(snd!==a)return
+if(q.length)next()
+else{snd=null
+lab(false)}}
+a.play().catch(()=>a.onerror())}
+lab(true)
+next()}
+return lab}
+function reader(h,b,c,href){const l=isL(b.t),S=[]
+for(let z=0;z<b.p.length;z++){if(z&&!b.p[z][0]&&b.p[z+1]&&!b.p[z+1][0]){S.push([z,z+1])
+z++}else S.push([z])}h.innerHTML=`<div class="hn-rd" dir="${l?"ltr":"rtl"}"></div><div class="hn-nv" dir="${l?"ltr":"rtl"}"><button type="button" data-n="-1">${l?"Back":"السابق"}</button><button type="button" class="hn-au"></button><button type="button" data-n="1">${l?"Next":"التالي"}</button></div>`
+let i=0
+const book=spread(h.querySelector(".hn-rd"),c),au=h.querySelector(".hn-au"),nv=h.querySelectorAll("[data-n]"),fl=()=>(S[i]||[]).map(z=>b.p[z][2]).filter(Boolean),lab=voice(au,l,fl),last=b.p.map(x=>x[0]).filter(Boolean).pop()
+const pic=f=>`<img src="${E(img(f))}" alt="" width="900" height="600">`,txt=z=>`<p>${mark(b.p[z][1])}</p>${b.n?`<small>${l?`Page ${z+1} of ${b.n}`:`الصفحة ${z+1} من ${b.n}`}</small>`:""}`
+const draw=d=>{hush()
+lab(false)
+const s=S[i]
+nv[0].disabled=!i
+nv[1].disabled=!s
+au.hidden=!fl().length
+if(!s)book.go(pic(last),`<p dir="auto">${T("ماذا سيحدث بعد ذلك؟","What happens next?")}</p><a class="btn btn-primary" href="${href}">${T("أكمل الكتاب في حراء","Finish the book at Hiraa")}</a>`,d)
+else if(s.length>1)book.go(txt(s[0]),txt(s[1]),d)
+else book.go(pic(b.p[s[0]][0]||last),txt(s[0]),d,d?"":face(b.t,img(b.p[0][0])))
+const nx=S[i+1]
+if(nx&&b.p[nx[0]][0])(new Image).src=img(b.p[nx[0]][0])}
+nv.forEach(x=>{x.onclick=()=>{i+=+x.dataset.n
+draw(+x.dataset.n)}})
+draw(0)}function spread(at,c){at.innerHTML=`<div class="hn-op" style="--c1:${c[0]};--c2:${c[1]}"><i class="hn-bd"></i><i class="hn-bd hn-b2"></i><i class="hn-lv"></i><i class="hn-lv"></i><div class="hn-pg"></div></div>`
+const op=at.firstChild,pg=op.querySelector(".hn-pg")
+let end=null
+const half=(k,h)=>`<div class="hn-hf hn-${k}${k==="im"&&!/<img/.test(h)?" hn-t2":""}">${h}</div>`,copy=(k,h)=>half(k,h).replace("<div",'<div aria-hidden="true" inert')
+const go=(im,tx,d,cover)=>{if(end)end()
+const old=[pg.dataset.i?pg.querySelector(".hn-im").innerHTML:"",pg.dataset.i?pg.querySelector(".hn-tx").innerHTML:""],one=matchMedia("(max-width: 760px)").matches
+pg.innerHTML=half("im",im)+half("tx",tx)
+pg.dataset.i=1
+pg.querySelectorAll("img").forEach(m=>{m.onerror=()=>m.remove()})
+pg.querySelector(".hn-tx").setAttribute("aria-live","polite")
+if(calm||!cover&&!d)return
+const lf=document.createElement("div"),st=document.createElement("div")
+lf.className="hn-lf"
+lf.setAttribute("aria-hidden","true")
+st.className="hn-old"
+if(cover){op.classList.add("hn-in1")
+lf.innerHTML=cover+(one?"":copy("im",im))}else if(one){lf.innerHTML=`<div class="hn-one">${copy("im",old[0])}${copy("tx",old[1])}</div>`
+lf.classList.toggle("hn-bw",d<0)}else if(d>0){lf.innerHTML=copy("tx",old[1])+copy("im",im)
+st.innerHTML=copy("im",old[0])}else{lf.innerHTML=copy("tx",tx)+copy("im",old[0])
+lf.classList.add("hn-bw")
+st.classList.add("hn-e")
+st.innerHTML=copy("tx",old[1])}if(st.innerHTML)op.append(st)
+op.append(lf)
+const T0=setTimeout(()=>end&&end(),1600)
+end=()=>{end=null
+clearTimeout(T0)
+lf.remove()
+st.remove()
+op.classList.remove("hn-in1")}
+lf.addEventListener("animationend",e=>{if(e.target===lf&&end)end()})}
+return{go}}const mark=x=>E(x).replace(/\*\*(.*?)\*\*/g,'<b class="hn-t">$1</b>').replace(/\[\[(.*?)\]\]/g,"<b>$1</b>").replace(/\*([^*\n]+)\*/g,"<i>$1</i>").replace(/﴿[^﴾]*﴾/g,a=>`<span class="hn-ay" lang="ar" dir="rtl">${a}</span>`).replace(/\n/g,"<br>")
 function best(k,L,close){const b=L[subj],en2=t==="x"&&subj!==1,more=w=>`<a class="btn btn-primary" href="#/try?g=${b.g}&t=${t}">${w}</a>`
 box.innerHTML=close+`<h3 tabindex="-1">${{books:T("كتاب من كل مادة","A book from every subject"),games:T("لعبة من كل مادة","A game from every subject"),sheets:T("ورقة عمل من كل مادة","A worksheet from every subject")}[k]}</h3>\n        <div class="hn-sj" role="group" aria-label="${T("المادة","Subject")}">${SUBJ.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===subj}">${s}</button>`).join("")}</div>\n        <p class="hn-of"><bdi>${E(b.t)}</bdi><span>${name(b.g)}</span></p><div class="hn-in"></div>`
 const h=box.querySelector(".hn-in")
-if(k==="books"){let i=0
-const N=b.p.length,ltr=!/[\u0621-\u064a]/.test(b.t)
-h.innerHTML=`<div class="hn-rd" dir="${ltr?"ltr":"rtl"}"><div class="hn-pg"></div><div class="hn-nv"><button type="button" data-n="-1">${ltr?"Back":"السابق"}</button><button type="button" class="hn-au">${ltr?"Listen":"استمع"}</button><button type="button" data-n="1">${ltr?"Next":"التالي"}</button></div></div>`
-const pg=h.querySelector(".hn-pg"),au=h.querySelector(".hn-au"),nv=h.querySelectorAll("[data-n]"),lab=on=>{au.setAttribute("aria-pressed",String(on))
-au.textContent=on?ltr?"Stop":"أوقف":ltr?"Listen":"استمع"}
-const draw=()=>{hush()
-lab(false)
-const p=b.p[i]
-nv[0].disabled=!i
-nv[1].disabled=i===N
-au.hidden=!p||!p[2]
-pg.innerHTML=p?`<img src="${E(img(p[0]))}" alt="" width="900" height="600"><div class="hn-tx" aria-live="polite"><p>${mark(p[1])}</p><small>${ltr?`Page ${i+1} of ${b.n}`:`الصفحة ${i+1} من ${b.n}`}</small></div>`:`<img src="${E(img(b.p[N-1][0]))}" alt="" width="900" height="600"><div class="hn-tx"><p>${T("ماذا سيحدث بعد ذلك؟","What happens next?")}</p>${more(T("أكمل الكتاب في حراء","Finish the book at Hiraa"))}</div>`
-if(b.p[i+1])(new Image).src=img(b.p[i+1][0])}
-nv.forEach(x=>{x.onclick=()=>{i+=+x.dataset.n
-draw()}})
-au.onclick=()=>{if(snd){hush()
-return lab(false)}const a=snd=new Audio((window.HIRAA_CONFIG||{}).supabaseUrl+"/storage/v1/object/public/reader-audio/"+encodeURIComponent(b.p[i][2]))
-lab(true)
-a.onended=a.onerror=()=>{if(snd===a){snd=null
-lab(false)}}
-a.play().catch(()=>a.onerror())}
-draw()}else if(k==="sheets"){const lv=i=>+i===4?T("استدلال وموقف وقرار","Evidence and real life"):T("المستوى ","Level ")+(+i+1)
+if(k==="books")reader(h,b,COL[[0,2,3][subj]],`#/try?g=${b.g}&t=${t}`)
+else if(k==="sheets"){const lv=i=>+i===4?T("استدلال وموقف وقرار","Evidence and real life"):T("المستوى ","Level ")+(+i+1)
 h.innerHTML=`<div class="hn-ws" tabindex="0" role="region" aria-label="${T("أوراق الدرس","The lesson sheets")}">${Array.from({length:b.n||4},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="${T("كبّر ","Enlarge ")}${lv(i)}"><img src="art/home/best/${b.f}-${i+1}.webp" alt="" width="1000" height="${b.h}" loading="lazy"><span>${lv(i)}</span></button>`).join("")}</div><p class="hn-from">${T("ورقة لكل معيار نجاح، ثم ورقة تطبيق على طبيعة كل مادة. اضغط الورقة لتكبيرها.","One sheet for each success criterion, then one that applies them the way each subject works. Tap a sheet to enlarge it.")}</p>`
 h.querySelectorAll("[data-p]").forEach(x=>{x.onclick=()=>{const d=document.createElement("dialog")
 d.className="hn-zoom"
