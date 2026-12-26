@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>حراء · غوصة العربية </title>
+<!doctype html><html lang="ar" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>حراء · غوصة العربية</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#001831;color:white;font:18px/1.7 Tahoma,Arial,sans-serif;text-align:center}
 .layer,canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:center/cover;pointer-events:none}
@@ -51,14 +51,14 @@ button{background:#fff;border:2px solid #A5D0F3;color:#0B2F52}button:hover:enabl
 button[aria-pressed=true]{background:#1266BB;color:#fff;border-color:#1266BB}.suits i{border-color:#A5D0F3}
 header button,.row .icon{background:#fff;color:#0B2F52}
 @media(max-width:550px){#reef,#abyss{background-position:44% center!important}}
-</style><style>.lsn2{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:999px;background:#1266BB;color:#fff;text-decoration:none;font-weight:700}.boss{display:inline-block;background:#1266BB;color:#fff!important;border-radius:999px;padding:4px 16px;margin-top:8px;font-size:15px}.lvup{background:#E0F5EA;color:#0D4F33;border-radius:12px;padding:8px 14px;font-weight:600}.from{display:block;color:#0D4C8C!important;font-weight:600;margin-top:6px}.proto{margin:14px auto 0;max-width:560px;background:#ffffffe6;border:1px dashed #1266BB;border-radius:16px;padding:10px 14px;font-size:14px;text-align:center;color:#0B2F52}.proto select{max-width:100%;font:inherit;padding:6px;border-radius:10px;border:1px solid #A5D0F3;background:#fff;color:#0B2F52}.proto button{padding:6px 14px;min-height:0;font-size:14px;margin-top:8px}</style><main id=app></main><footer><span id=zone>الشعاب المرجانية</span><span>اللغة العربية</span></footer>
+</style><style>#language{display:none!important}.lsn2{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:999px;background:#1266BB;color:#fff;text-decoration:none;font-weight:700}.boss{display:inline-block;background:#1266BB;color:#fff!important;border-radius:999px;padding:4px 16px;margin-top:8px;font-size:15px}.lvup{background:#E0F5EA;color:#0D4F33;border-radius:12px;padding:8px 14px;font-weight:600}.from{display:block;color:#0D4C8C!important;font-weight:600;margin-top:6px}.proto{margin:14px auto 0;max-width:560px;background:#ffffffe6;border:1px dashed #1266BB;border-radius:16px;padding:10px 14px;font-size:14px;text-align:center;color:#0B2F52}.proto select{max-width:100%;font:inherit;padding:6px;border-radius:10px;border:1px solid #A5D0F3;background:#fff;color:#0B2F52}.proto button{padding:6px 14px;min-height:0;font-size:14px;margin-top:8px}</style><main id=app></main><footer><span id=zone>الشعاب المرجانية</span><span>اللغة العربية</span></footer>
 <script type="text/plain" id=game>"use strict";let G0=0;try{G0=+new URLSearchParams(location.search).get('g')||4}catch(e){}
 
 const english=false,SUBJ='ar'
 function changeLang(){location.hash=english?'ar':'en';location.reload()}
 document.documentElement.dir=english?'ltr':'rtl'
 document.documentElement.lang=english?'en':'ar'
-document.title='حراء | غوصة العربية '
+document.title='حراء | غوصة العربية'
 document.querySelector('footer span:last-child').textContent=(english?'Arabic':'اللغة العربية')+(G0?(english?' · Year ':' · الصف ')+G0:'')
 document.getElementById('language').textContent=english?'عربي':'EN'
 document.getElementById('full').title=english?'Full screen':'ملء الشاشة'
@@ -76,10 +76,10 @@ const UID=whoIs(),OLD=UID?OLD0+UID+'_':OLD0,KEY=UID?KEY0+UID+'-':KEY0;
 if(UID)try{for(const k of Object.keys(localStorage)){for(const [a,b] of [[OLD0,OLD],[KEY0,KEY]])if(k.startsWith(a)&&!/^[0-9a-f]{8}-[0-9a-f]{4}-/.test(k.slice(a.length))){if(localStorage.getItem(b+k.slice(a.length))===null)localStorage.setItem(b+k.slice(a.length),localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&whoIs()!==UID)location.reload()});
 /* المستوى والأسئلة المرئية لكل مادة */const SHARED=/^(purse|suit|suits|who|topdive|streak|sea-v1|best|rare|muted|played)$/,KK=k=>KEY+(SHARED.test(k)?'':SUBJ+'-')+k;let FG=4,FT=0,RECENT=new Set();try{const u=new URLSearchParams(location.search);FG=+u.get('g')||0;FT=+u.get('t')||0;(u.get('l')||'').split(',').filter(Boolean).forEach(c=>RECENT.add(c))}catch(e){}
-let UPTO=0;function upto(n){UPTO=n;RECENT=new Set(LSN.slice(Math.max(0,n-2),n+1).map(l=>l.c))}
 const LSN=IDX.lessons.map(l=>({c:l.c,t:l.d,tm:l.t}));
-/* آخر ما وصل إليه: أبعد درس من آخر ثلاثة فتحها. ومن لم يفتح شيئًا: ما قبل هذا الفصل، أو أول ثلاثة دروس */
-{const v=IDX.lessons.map((l,i)=>[l.v||0,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3);const p=LSN.filter(l=>l.tm<(FT||1)).length;upto(v.length?Math.max(...v.map(x=>x[1])):Math.max(2,p-1));if(v.length)RECENT=new Set(v.map(x=>LSN[x[1]].c))}
+/* آخر ما وصل إليه في كل مادة (الدراسات ومعها السنع): أبعد درس من آخر ثلاثة فتحها. ومن لم يفتح شيئًا: ما قبل هذا الفصل، أو أول ثلاثة دروس */
+const REACH=new Set();RECENT=new Set();
+for(const s of new Set(IDX.lessons.map(l=>l.s))){const L=IDX.lessons.filter(l=>l.s===s),v=L.map((l,i)=>[l.v||0,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3),n=v.length?Math.max(...v.map(x=>x[1])):Math.max(2,L.filter(l=>l.t<(FT||1)).length-1);L.slice(0,n+1).forEach(l=>REACH.add(l.c));(v.length?v.map(x=>L[x[1]]):L.slice(Math.max(0,n-2),n+1)).forEach(l=>RECENT.add(l.c))}
 function seedRand(n){let a=n>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function dayIndex(){const d=new Date(Date.now()+14400000);return Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/86400000)}
 /* تكرار متباعد: السؤال الخاطئ يعود بعد يوم ثم 3 أيام ثم أسبوع (نفس مخزن اللعبة القديمة) */
@@ -92,12 +92,12 @@ function rvDue(){const r=rvLoad(),d=dayIndex();return Object.keys(r).filter(k=>r
 /* مستوى الغوصة يتبع أداء الطالب: 6 من 7 فأكثر يرفعه، و3 فأقل يخفضه. الأسئلة من الأسهل إلى الأصعب، وآخرها سؤال التحدّي */
 const MIX={1:[1,1,2,2,2,2,3],2:[1,2,2,2,3,3,3],3:[2,2,3,3,3,3,3]},LVN=['','الشعاب','الأعماق','الخندق'],LVT={1:20,2:30,3:45};
 const lvl=()=>Math.min(3,Math.max(1,get('level',2)));
-function pickSet(daily){const rr=daily?seedRand(dayIndex()*131+UPTO*17+7):Math.random,ord=c=>LSN.findIndex(l=>l.c===c),seen=get('seen',[]);
+function pickSet(daily){const rr=daily?seedRand(dayIndex()*131+REACH.size*17+7):Math.random,seen=get('seen',[]);
  /* الأخطاء المستحقة (حتى 2)، ثم آخر ثلاثة دروس (3)، ثم دروس أقدم. لا سؤال من درس لم يصل إليه، ولا أكثر من سؤالين من درس، والجديد قبل ما رآه */
- const o=PROMPTS.filter(p=>ord(p.ls[0])<=UPTO).map(p=>({p,r:rr()+(seen.includes(p.k)?1:0)})).sort((x,y)=>x.r-y.r).map(x=>x.p),due=daily?rvDue():[],out=[],cnt={},need=[...MIX[lvl()]];
- const take=(L,n,strict)=>{for(const p of L){if(n<=0||out.length>=7)return;const c=p.ls[0],j=need.indexOf(p.lv);if(out.includes(p)||(cnt[c]||0)>1||(strict&&j<0))continue;if(j>=0)need.splice(j,1);out.push(p);cnt[c]=(cnt[c]||0)+1;n--}};
+ const o=PROMPTS.filter(p=>REACH.has(p.ls[0])).map(p=>({p,r:rr()+(seen.includes(p.k)?1:0)})).sort((x,y)=>x.r-y.r).map(x=>x.p),due=daily?rvDue():[],out=[],cnt={},need=[...MIX[lvl()]];
+ const take=(L,n,strict,most=2)=>{for(const p of L){if(n<=0||out.length>=7)return;const c=p.ls[0],j=need.indexOf(p.lv);if(out.includes(p)||(cnt[c]||0)>=most||(strict&&j<0))continue;if(j>=0)need.splice(j,1);out.push(p);cnt[c]=(cnt[c]||0)+1;n--}};
  const rec=o.filter(p=>RECENT.has(p.ls[0])),old=o.filter(p=>!RECENT.has(p.ls[0]));
- take(o.filter(p=>due.includes(p.k)),2);take(rec,3,1);take(old,7,1);take(rec,7,1);take(old,7);take(rec,7);
+ take(o.filter(p=>due.includes(p.k)),2);take(rec,3,1);take(old,7,1);take(rec,7,1);take(old,7);take(rec,7);take(rec,7,0,7);take(old,7,0,7);
  return out.sort((x,y)=>x.lv-y.lv)}
 function row(p){const c=p.a[Math.floor(Math.random()*p.a.length)];return [p.q,c.l,p.x[0],p.x[1],p.x[2],p.f||'']}
 function lessonOf(p){const cs=p.ls||[];return cs.find(c=>c.indexOf(LANG==='en'?'-NN-':'-N-')>0)||cs[0]||null}
@@ -250,7 +250,7 @@ function mix(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1)
 function start(m){$("language").hidden=true;tone(260);ambiance();firstPick=null;scores=[0,0];when=-20;mode=m;pos=0;res=[];P=READY||[];bank=P.map(p=>p.row);list=bank.map((_,i)=>i);if(m!==2&&(m||get(day,null)===null))put('seen',P.map(p=>p.k).concat(get('seen',[])).filter((x,i,a)=>a.indexOf(x)===i).slice(0,70));if(!m&&get(day,null)!==null){res=get(day+'detail',[]);list=res.map((_,i)=>i);return finish()}ocean(0);ask()}
 function pearls(){return '<div class=pearls>'+list.map((_,i)=>'<i class='+(i<res.length?res[i]?'won':'lost':i===pos?'now':'empty')+'></i>').join('')+'</div>'}
 const isBoss=()=>!mode&&pos===list.length-1&&P[list[pos]].lv===3,secs=()=>LVT[P[list[pos]].lv]||30;
-function ask(){locked=false;window.scrollTo(0,0);let q=bank[list[pos]];app.innerHTML='<div class=card><div class=row><button class=icon aria-label="رجوع" title="رجوع" onclick="home()">'+icon('close')+'</button><b>السؤال '+(pos+1)+' من '+list.length+'</b><span id=clock>'+(mode===3?player(firstPick===null?pos%2:1-pos%2):mode?'بلا مؤقّت':secs()+' ث')+'</span></div><div id=track>'+(mode===3?duel():pearls())+'</div><small class=from>'+esc(P[list[pos]].a[0].d)+'</small>'+(isBoss()?'<b class=boss>سؤال التحدّي · لآلئه مضاعفة</b>':'')+'<h2>'+esc(q[0])+'</h2><div class=grid>'+mix([1,2,3,4]).filter(i=>q[i]).map(i=>'<button data-n='+i+' onclick="answer('+i+')">'+esc(q[i])+'</button>').join('')+'</div><div id=note role=status></div></div>';if(!mode){let end=Date.now()+secs()*1000;timer=setInterval(()=>{let s=Math.ceil((end-Date.now())/1000);$('clock').textContent=Math.max(0,s)+' ث';if(s<=0)answer(0)},150)}}
+function ask(){locked=false;window.scrollTo(0,0);let q=bank[list[pos]];app.innerHTML='<div class=card><div class=row><button class=icon aria-label="رجوع" title="رجوع" onclick="home()">'+icon('close')+'</button><b>السؤال '+(pos+1)+' من '+list.length+'</b><span id=clock>'+(mode===3?player(firstPick===null?pos%2:1-pos%2):mode?'بلا مؤقّت':secs()+' ث')+'</span></div><div id=track>'+(mode===3?duel():pearls())+'</div><small class=from>'+esc(P[list[pos]].a[0].d)+'</small>'+(isBoss()?'<b class=boss>سؤال التحدّي · لآلئه مضاعفة</b>':'')+'<h2 dir=auto>'+esc(q[0])+'</h2><div class=grid>'+mix([1,2,3,4]).filter(i=>q[i]).map(i=>'<button data-n='+i+' onclick="answer('+i+')">'+esc(q[i])+'</button>').join('')+'</div><div id=note role=status></div></div>';if(!mode){let end=Date.now()+secs()*1000;timer=setInterval(()=>{let s=Math.ceil((end-Date.now())/1000);$('clock').textContent=Math.max(0,s)+' ث';if(s<=0)answer(0)},150)}}
 function answer(i){if(locked)return;locked=true;clearInterval(timer);if(mode===3)return duelPick(i);let pi=list[pos],pp=P[pi],id=pp.k,q=bank[pi],ok=i===1;rvMark(pp,ok);dsSend(pp,ok);res.push(ok);unlock(ok);bonus=ok&&res.length>=3&&res.slice(-3).every(Boolean)&&(res.length===3||!res[res.length-4]);if(bonus){rare=true;put('rare',true);tone(1320,.55)}
 if(ok){let n=res.filter(Boolean).length;best=Math.max(n,best);put('best',best);if([2,4,6].includes(n)){visitor=n===6?2:n===4?1:0;when=seaTime}}errors=errors.filter(x=>x!==id);if(!ok)errors.push(id);put('errors',errors);if(ok){cue(1);if(!reduced)particles.push(...Array.from({length:85},()=>bubble(true)))}else cue(i?2:0);if(ok)dive(res.filter(Boolean).length);$('track').innerHTML=pearls();document.querySelectorAll('[data-n]').forEach(b=>{b.disabled=true;b.className=b.dataset.n==1?'right':b.dataset.n==i?'wrong':''});$('note').innerHTML='<b>'+(ok?'أحسنت! إجابة صحيحة':(i?'الإجابة الصحيحة هي ':'انتهى الوقت. الإجابة الصحيحة هي ')+q[1])+'</b>'+factHtml(pp,q[5])+(ok?'':lsnHtml(pp))+(bonus?'<p class=mint>◉ لؤلؤة نادرة</p>':'')+(reward>=0?'<div class=mint>أضفت إلى سجلّ البحر · '+creatures[reward]+'</div>':'')+'<button class=go onclick="advance()">'+(pos+1===list.length?'اكتشف حصيلتك':'السؤال التالي ↓')+'</button>';$('note').scrollIntoView({block:'nearest'});if(!mode&&res.length===list.length){put(day+'detail',res);put(day,res.filter(Boolean).length)}}
 function advance(){if(app.inert)return;if(++pos===list.length)finish();else ask()}
@@ -389,7 +389,7 @@ const startL=start;start=async function(m){
  if(busy)return;if(!m&&get(day,null)!==null){READY=null;return startL(m)}
  busy=true;homeOn=false;const pick=m===2?errors.slice(0,7).map(k=>BYK[k]):pickSet(!m);app.innerHTML='<div class=card><h2>نُجهّز غوصتك…</h2></div>';
  try{const got=Object.fromEntries((await RPC('dive_fetch',{p_ids:pick.map(p=>p.id)})).map(x=>[x.id,x]));
-  READY=pick.filter(p=>got[p.id]&&got[p.id].o.length===4).map(p=>{p.q=got[p.id].q;p.done=0;p.f='';p.row=[p.q,...got[p.id].o,''];return p});busy=false;
+  READY=pick.filter(p=>got[p.id]&&got[p.id].o.length>=3).map(p=>{p.q=got[p.id].q;p.done=0;p.f='';{const o=got[p.id].o;p.row=[p.q,o[0],o[1],o[2],o[3]||'',''];}return p});busy=false;
   if(!READY.length)return note('لم نجد أسئلة لهذه الغوصة الآن');startL(m)}
  catch(e){busy=false;note(e.message==='auth'?'انتهت جلستك. افتح حراء وسجّل الدخول، ثم ارجع':'تعذّر الاتصال. تأكد من الإنترنت',()=>start(m))}};
 const answerL=answer;answer=async function(i){
@@ -411,6 +411,6 @@ async function tok(){let s=ses();if(!s)throw Error('auth');if((s.expires_at||9e9
 window.RPC=async(f,b)=>{const t=await tok(),r=await fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(b)});if(r.status===401)throw Error('auth');if(!r.ok)throw Error('net');return r.json()};
 const say=(h,p)=>{document.documentElement.dir='rtl';document.documentElement.lang='ar';document.getElementById('app').innerHTML='<div class=card><h2>'+h+'</h2><p>'+p+'</p><a class=lsn2 href="../../#/my">العودة إلى حراء</a></div>'};
 document.getElementById('app').innerHTML='<div class=card><h2>غوصة العربية</h2><p>نُجهّز البحر…</p></div>';
-try{window.IDX=await RPC('dive_index',{p_subject:2,p_grade:+q.get('g')||4})}catch(e){return e.message==='auth'?say('سجّل الدخول أولًا','غوصة العربية لطلاب حراء.'):say('تعذّر الاتصال','تأكد من الإنترنت، ثم أعد فتح الصفحة.')}
-if(IDX.items.length<7)return say('غوصتك تنتظر دروسك','ادرس دروس العربية وحُلّ بطاقات الخروج، فتُفتح لك أسئلة الغوصة.');
+try{window.IDX=await RPC('dive_index',{p_subject:2,p_grade:+q.get('g')||4,p_track:'native'})}catch(e){return e.message==='auth'?say('سجّل الدخول أولًا','غوصة العربية لطلاب حراء.'):say('تعذّر الاتصال','تأكد من الإنترنت، ثم أعد فتح الصفحة.')}
+if(IDX.items.length<7)return say('غوصتك تنتظر دروسك','ادرس دروس المادة وحُلّ بطاقات الخروج، فتُفتح لك أسئلة الغوصة.');
 const c=document.createElement('script');c.textContent=document.getElementById('game').textContent;document.body.appendChild(c)})()</script></html>

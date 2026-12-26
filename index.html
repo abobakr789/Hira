@@ -19198,9 +19198,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=072297ee3a7d";
+    var s=document.createElement("script");s.src="app-more.js?v=2b2f5a0a6597";
     s.onload=function(){
-      if(window.__moreBuild==="072297ee3a7d")return ok();
+      if(window.__moreBuild==="2b2f5a0a6597")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21553,7 +21553,7 @@ o.id="playOv"
 o.setAttribute("role","dialog")
 o.setAttribute("aria-modal","true")
 o.setAttribute("aria-label",title)
-const en=/[?&]lang=en|\/en\.html/.test(url)||LANG==="en"
+const en=/[?&]lang=en|\/(en|arabic-nn|social-en)\.html/.test(url)||LANG==="en"
 o.dir=en?"ltr":"rtl"
 o.innerHTML=`<div class="play-bar"><button type="button" class="btn btn-small play-x">${en?"← Back to Hiraa":"→ رجوع إلى حراء"}</button><b>${esc(title)}</b></div><iframe src="${esc(url)}" title="${esc(title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
 document.body.appendChild(o)
@@ -21738,7 +21738,7 @@ if(q(".my-link"))q(".my-link").hidden=!learner
 if(q(".memo-link"))q(".memo-link").hidden=!(state.session&&isStudent())
 if(q(".books-link"))q(".books-link").hidden=!state.session
 if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
-if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&(hasIslamic()||hasArDive()))
+if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&Object.keys(DIVE_SID).some(hasDive))
 divePlace()}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
 if(q(".ach-link"))q(".ach-link").hidden=!state.session
 if(q(".tests-link"))q(".tests-link").hidden=!(state.session&&isStaff())
@@ -25238,13 +25238,17 @@ fetch(THM_PACK_URL).then(r=>r.json()).then(THM_PACK=>{const key=Uint8Array.from(
 THM_PACK.f.forEach(f=>{try{const raw=atob(f.d),u=new Uint8Array(raw.length)
 for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i)^key[i%32]
 new FontFace(f.n,u.buffer,{weight:String(f.w),display:"swap"}).load().then(ff=>document.fonts.add(ff)).catch(()=>{})}catch(e){}})}).catch(()=>{thmFonts.done=false})}function hasIslamic(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
-return!mine.length||mine.some(x=>Number(x)===1)}const AR_DIVE=[4]
-function arDiveGrade(){return state.myTrack==="native"?(state.myGrades||[]).map(Number).find(g=>AR_DIVE.includes(g)):undefined}function hasArDive(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
-return arDiveGrade()!=null&&(!mine.length||mine.some(x=>Number(x)===2))}function divePlace(){const a=document.querySelector(".dive-link")
+return!mine.length||mine.some(x=>Number(x)===1)}const DIVE_OPEN={arabic:{native:[1,2,3,4,5,6,7,8,9,10,11,12],non_native:[1,2,3,4,5,6,7,8,9,10]},social:{native:[1,2,3,4,5,6,7,8,9,10,11,12],non_native:[1,2,3,4,5,6,7,8,9,10,11,12]}}
+const DIVE_SID={islamic:1,arabic:2,social:3}
+const DIVE_PAGE={arabic:{native:"arabic",non_native:"arabic-nn"},social:{native:"social",non_native:"social-en"}}
+function diveGrade(k){const o=DIVE_OPEN[k][state.myTrack==="non_native"?"non_native":state.myTrack==="native"?"native":""]||[]
+return(state.myGrades||[]).map(Number).find(g=>o.includes(g))}function hasDive(k){if(k==="islamic")return hasIslamic()
+const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
+return diveGrade(k)!=null&&(!mine.length||mine.some(x=>Number(x)===DIVE_SID[k]))}function divePlace(){const a=document.querySelector(".dive-link")
 if(!a)return
-const k=state.pageSubject||"",ar=k==="arabic"
-a.classList.toggle("dive-off",/^(social|sanaa)$/.test(k)||ar&&!hasArDive()||k==="islamic"&&!hasIslamic())
-a.setAttribute("href",ar?"#/dive?s=arabic":k==="islamic"?"#/dive?s=islamic":"#/dive")}function setTheme(){divePlace()
+const p=state.pageSubject||"",k=p==="sanaa"?"social":p,mine=DIVE_SID[k]
+a.classList.toggle("dive-off",!!mine&&!hasDive(k))
+a.setAttribute("href",mine?"#/dive?s="+k:"#/dive")}function setTheme(){divePlace()
 const r=document.documentElement,k=state.pageSubject
 if(k&&(SUBJECTS[k]||k==="quran"))r.dataset.subj=k
 else delete r.dataset.subj
