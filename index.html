@@ -26566,7 +26566,8 @@ const mn=b.querySelector(".til-menu")
 if(mn){mn.style.top=""
 mn.style.bottom=""
 if(b.classList.contains("open")){try{if(mn.getBoundingClientRect().top<4){mn.style.bottom="auto"
-mn.style.top="calc(100% + .4em)"}}catch(e){}}}}else if(a==="mus"){const k=(E.bar===b&&E.on?cur(b):b._til[0])||[]
+mn.style.top="calc(100% + .4em)"}}catch(e){}}}}else if(a==="mus"&&b.closest(".tmz")){b.closest(".tmz")._mus()
+return}else if(a==="mus"){const k=(E.bar===b&&E.on?cur(b):b._til[0])||[]
 const u=location.origin+location.pathname+"#/mushaf?k="+k[0]+":"+k[1]
 stop()
 try{const tw=b.ownerDocument.defaultView.top
@@ -26613,7 +26614,7 @@ if(!x.getAttribute("style"))x.removeAttribute("style")})
 return root}function css(doc){if(doc.getElementById("til-css"))return
 const s=doc.createElement("style")
 s.id="til-css"
-s.textContent=CSS+"\n"+MCSS+"\n"+FCSS;(doc.head||doc.documentElement).appendChild(s)}const DONE=new WeakSet
+s.textContent=CSS+"\n"+MCSS+"\n"+FCSS+"\n"+ZCSS;(doc.head||doc.documentElement).appendChild(s)}const DONE=new WeakSet
 const isDeck=doc=>!!doc.querySelector("[data-build-in]")
 const KEEP_PG="[data-til-keep]",SLIDES="#recite,#quran,#readtext,#s5"
 const deckCode=doc=>{try{const m=doc.location.pathname.match(/\/IE-([A-Z0-9-]+)\/[a-z-]*deck[^/]*\.html$/)
@@ -26659,6 +26660,8 @@ e.preventDefault()
 e.stopPropagation()
 stop()
 const[s,a,z]=r.getAttribute("data-til-ref").split(":")
+const rd=r.ownerDocument
+if(rd!==document&&rd.querySelector(".sl"))return void tmzRef(rd).then(L=>tmzOpen(rd,L&&L.s===+s?L:{s:+s,a1:+a,a2:+z},[+a,+z],0))
 const go=()=>openMushaf(s,a,z)
 if(document.fullscreenElement)document.exitFullscreen().then(go,go)
 else go()}function scanNow(doc,qd){const body=doc.body
@@ -26766,7 +26769,153 @@ if(!m||btn._til)return
 btn._til=1
 ready().then(()=>{const s=+m[1],a1=+m[2],a2=Math.min(+m[3],TM.st[s-1].length),list=[]
 for(let a=a1;a<=a2;a++)list.push([s,a])
-if(list.length&&btn.isConnected)btn.replaceWith(bar(doc,list,{src:btn.parentElement}))}).catch(()=>{})})}function scan(doc){if(!doc.body)return
+if(list.length&&btn.isConnected)btn.replaceWith(bar(doc,list,{src:btn.parentElement}))}).catch(()=>{})})}const TMZ_T=/\/IE-([A-Z0-9-]+)\/tilawa-lesson\.html$/,tmzTil=doc=>{try{return TMZ_T.test(doc.location.pathname)}catch(e){return false}}
+const tmzEn=doc=>{try{return/-NN-/.test(doc.location.pathname)}catch(e){return false}}
+const tmzCur=doc=>doc.querySelector(".sl.on,.slide.on")
+function tmzAyat(root,vis){const doc=root.ownerDocument,v=doc.defaultView,tw=doc.createTreeWalker(root,4,{acceptNode:n=>/[﴿﴾]/.test(n.nodeValue)?1:3}),seen=new Set,out=[]
+let n
+while(n=tw.nextNode()){const el=n.parentElement
+if(!el||el.closest("script,style,textarea,.til-bar,#hbMusOv"))continue
+const bl=blockOf(el)||el
+if(seen.has(bl))continue
+seen.add(bl)
+if(vis&&(!bl.getClientRects().length||v.getComputedStyle(bl).visibility==="hidden"))continue
+const T=bl.textContent||"",hs=surahHints(T+" "+shortText(bl.nextElementSibling)+" "+shortText(root.querySelector("h1,h2")))
+let prev=null
+segments(T).forEach(g=>{if(GAP.test(g.t))return
+const r=findTrim(g.t,{s:hs,n:g.n,prev})
+if(!r)return
+prev=r[1]
+for(let i=r[0];i<=r[1];i++)out.push({k:IX.keys[i],full:!r[3]&&!r[4],n:g.n})})}return out}function tmzRef(doc){if(!tmzTil(doc))return ready().then(()=>deckInfo(doc)).then(q=>q&&q.ref||null)
+return doc.__tmzR||(doc.__tmzR=ready().then(()=>{const by={}
+doc.querySelectorAll(".sl").forEach(sl=>tmzAyat(sl).forEach(x=>{if(x.full&&x.n)(by[x.k[0]]=by[x.k[0]]||new Set).add(x.k[1])}))
+const b=Object.entries(by).sort((a,c)=>c[1].size-a[1].size)[0]
+if(!b)return null
+const A=[...b[1]],r={s:+b[0],a1:Math.min(...A),a2:Math.max(...A)}
+const m=fdD((doc.querySelector(".sl")||doc.body).textContent).match(/\((\d{1,3})\s*[–—-]\s*(\d{1,3})\)/)
+if(m&&+m[1]<=r.a1&&+m[2]>=r.a2&&+m[2]<=TM.st[r.s-1].length){r.a1=+m[1]
+r.a2=+m[2]}return r}))}const TMZ_Q=/الاي[هة] التي (بعدها|قبلها|تليها)|اكمل التلاو[هة]|سؤال للجميع|بطاق[هة] الخروج|تحدي حراء|اظهر الاجاب[هة]|what comes next|which verse|question for everyone|exit ticket|hiraa challenge|show (the )?answer/i
+const tmzQ=sl=>!!sl&&(/^(quiz|exit|enr-life|situation)/.test(sl.id)||TMZ_Q.test(String(sl.textContent).replace(MARKS,"").replace(/[أإآٱ]/g,"ا").replace(/\s+/g," ")))
+function tmzBtn(doc){if(doc.__tmzB||!doc.querySelector(".sl"))return
+doc.__tmzB=1
+tmzRef(doc).then(ref=>{if(!ref)return
+const en=tmzEn(doc),tip=en?"Mushaf: open the ayat here":"المصحف: افتح الآيات هنا داخل العرض"
+let n=0
+const svg=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>`
+const add=()=>{const at=doc.getElementById("hbBoard"),dk=doc.getElementById("hdNext")
+if(!at){if(n++<60&&doc.defaultView)setTimeout(add,500)
+return}const mk=(id,cls,before)=>{if(doc.getElementById(id))return
+const b=doc.createElement("button")
+b.type="button"
+b.id=id
+b.className=cls
+b.innerHTML=svg
+b.setAttribute("data-tip",tip)
+b.setAttribute("aria-label",tip)
+if(id==="hdMus")b.title=tip;["pointerdown","mousedown","touchstart"].forEach(t=>b.addEventListener(t,e=>e.stopPropagation()))
+b.addEventListener("click",e=>{e.stopPropagation()
+if(doc.getElementById("hbMusOv"))tmzClose(doc)
+else tmzHere(doc,ref)})
+before.before(b)}
+mk("hbMus","hb-b",at)
+if(dk)mk("hdMus","",dk.previousElementSibling&&dk.previousElementSibling.tagName==="I"?dk.previousElementSibling:dk)}
+add()}).catch(()=>{doc.__tmzB=0})}function tmzHere(doc,ref){const sl=tmzCur(doc),q=tmzQ(sl),A=sl&&!q?tmzAyat(sl,true).map(x=>x.k).filter(k=>k[0]===ref.s&&k[1]>=ref.a1&&k[1]<=ref.a2).map(k=>k[1]):[]
+tmzOpen(doc,ref,A.length?[Math.min(...A),Math.max(...A)]:null,q?4:0)}function tmzClose(doc){const o=doc.getElementById("hbMusOv")
+if(!o)return
+if(E.bar&&o.contains(E.bar))stop()
+clearInterval(o._iv)
+doc.removeEventListener("keydown",o._key,true)
+o.remove()
+applyHide(doc);["hbMus","hdMus"].forEach(i=>{const b=doc.getElementById(i)
+if(b)b.classList.remove("on")})
+const s=doc.getElementById("hbMus")
+if(s&&s.getClientRects().length)try{s.focus({preventScroll:true})}catch(e){}}function tmzOpen(doc,L,R,hide){tmzClose(doc)
+css(doc)
+if(R&&R[0]===L.a1&&R[1]===L.a2)R=null
+const en=tmzEn(doc),T=(a,e)=>en?e:a,nm=TM.names[L.s-1][en?1:0],rg=(a,z)=>iso(a===z?a:a+"–"+z)
+const o=doc.createElement("div")
+o.id="hbMusOv"
+o.className="tmz"
+o.dir=en?"ltr":"rtl"
+o.setAttribute("role","dialog")
+o.setAttribute("aria-label",T("المصحف","Mushaf"))
+o.setAttribute("data-no-tilawa","")
+let view=R?"sl":"ls",H=hide||0
+o.innerHTML=`<div class="tmz-hd"><b class="tmz-t">${hx(T("سورة ","Surah ")+nm)}</b><span class="tmz-tabs" role="group">\n          ${R?`<button type="button" data-z="sl">${T("آيات الشريحة","This slide")} ${rg(R[0],R[1])}</button>`:""}<button type="button" data-z="ls">${T("آيات الدرس","Lesson ayat")} ${rg(L.a1,L.a2)}</button><button type="button" data-z="pg">${T("صفحة المصحف","Mushaf page")}</button></span>\n          <button type="button" class="tmz-h" data-z="hide"></button><span class="tmz-fs"><button type="button" data-z="fs-" aria-label="${T("تصغير الخط","Smaller text")}">A−</button><button type="button" data-z="fs+" aria-label="${T("تكبير الخط","Larger text")}">A+</button></span>\n          <button type="button" class="tmz-x" data-z="x" aria-label="${T("إغلاق المصحف","Close the Mushaf")}">✕ ${T("إغلاق","Close")}</button></div><div class="tmz-b"></div>`
+const body=o.querySelector(".tmz-b"),hb=o.querySelector(".tmz-h")
+const HL=[T("أخفِ الكلمات","Hide words"),T("مخفي: أواخر الآيات","Hidden: ayah endings"),T("مخفي: نصف الكلمات","Hidden: half the words"),T("مخفي: إلا أوائل الآيات","Hidden: all but first words"),T("مخفي: كل الكلمات","Hidden: all words")]
+const lab=()=>{hb.textContent=HL[H]
+hb.classList.toggle("on",H>0)
+o.querySelectorAll(".tmz-tabs [data-z]").forEach(b=>{const on=b.dataset.z===view
+b.classList.toggle("on",on)
+b.setAttribute("aria-pressed",String(on))})
+o.querySelector(".tmz-fs").hidden=view==="pg"}
+const hid=()=>{const m=body.querySelector(".mus")
+if(m&&m._bar){if(H||m._bar._hide)hideWords(m._bar,H)}}
+const size=()=>{const m=body.querySelector(".mus"),st=m&&m._mus
+if(!st)return
+m.style.setProperty("--mfs",1)
+let k=1.7
+for(;k>=.75;k-=.05){m.style.setProperty("--mfa",k.toFixed(2))
+if(body.scrollHeight<=body.clientHeight+2)break}if(k<.75)m.style.setProperty("--mfa",1)
+m.style.setProperty("--mfs",st.fs)}
+const draw=()=>{if(E.bar&&o.contains(E.bar))stop()
+lab()
+const[a,z]=view==="sl"?R:[L.a1,L.a2]
+if(view==="pg"){body.innerHTML=`<div class="mf-root"></div>`
+const[k]=R||[L.a1]
+mushaf(body.firstChild,{k:L.s+":"+k,en,hide:H?2:0,tmz:L})
+return}const m=body.querySelector(".mus")
+if(m&&m._mus){m._mus.a1=a
+m._mus.a2=z
+musRender(m)
+return}body.innerHTML=`<div class="mus" data-no-tilawa data-mus="${L.a1}-${L.a2}" data-mus-s="${L.s}" data-mus-r="${a}-${z}" data-mus-c="1"${en?' data-mus-en="1"':""}><p class="mf-wait">${T("جارٍ فتح الآيات…","Opening the ayat…")}</p></div>`
+const el=body.firstChild
+el._after=()=>{size()
+hid()}
+musMount(el)}
+o._mus=k=>{R=R||null
+view="pg"
+draw()}
+o.addEventListener("click",e=>{e.stopPropagation()
+const b=e.target.closest("[data-z]")
+if(!b)return
+const z=b.dataset.z
+if(z==="x")return tmzClose(doc)
+if(z==="hide"){if(view==="pg"){H=H?0:4
+const st=body.firstChild._mf
+if(st){st.hide=H?2:0
+st.rv=new Set
+mfDraw(body.firstChild,false)}}else{H=(H+1)%5
+hid()}return lab()}if(z==="fs-"||z==="fs+"){const m=body.querySelector(".mus")
+if(m&&m._mus){const st=m._mus
+st.fs=Math.max(.7,Math.min(1.8,Math.round((st.fs+(z==="fs+"?.1:-.1))*10)/10))
+MS.fs=st.fs
+msave()
+m.style.setProperty("--mfs",st.fs)}return}if(z!==view){view=z
+draw()}});["pointerdown","pointerup","mousedown","mouseup","touchstart","touchmove","touchend","wheel","dblclick","contextmenu"].forEach(t=>o.addEventListener(t,e=>e.stopPropagation(),{passive:true}))
+o._key=e=>{const f=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target&&e.target.tagName||""),k=e.key
+if(k==="Escape"){e.stopImmediatePropagation()
+e.preventDefault()
+const mr=body.querySelector(".mf-root")
+if(mr&&mr._mf&&mr._mf.tfOpen)return tfClose(mr)
+return tmzClose(doc)}if(!o.contains(e.target)&&!/^(Arrow|Page|Home|End| $|Enter)/.test(k))return
+if(!f&&view==="pg"&&/^Arrow(Left|Right)$/.test(k)){const mr=body.querySelector(".mf-root")
+if(mr&&mr._mf)mfGo(mr,mr._mf.p+(k==="ArrowLeft"?1:-1))}if(!f&&/^Arrow(Up|Down)$/.test(k))body.scrollBy({top:k==="ArrowDown"?120:-120,behavior:"smooth"})
+e.stopImmediatePropagation()
+if(!f&&/^(Arrow|Page)/.test(k))e.preventDefault()}
+doc.addEventListener("keydown",o._key,true)
+const s0=tmzCur(doc),place=()=>{const tb=doc.getElementById("tb"),r=tb&&tb.getBoundingClientRect()
+o.style.top=Math.max(0,Math.round(r?r.bottom:0))+"px"
+if(tmzCur(doc)!==s0)tmzClose(doc)}
+doc.body.appendChild(o)
+place()
+o._iv=setInterval(place,250)
+draw();["hbMus","hdMus"].forEach(i=>{const b=doc.getElementById(i)
+if(b)b.classList.add("on")})
+try{o.querySelector(".tmz-x").focus({preventScroll:true})}catch(e){}}const ZCSS=`#hbMusOv{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;flex-direction:column;background:#EAF5FF;color:#102A4C;font-family:"Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;font-size:16px;line-height:1.5;text-align:start;letter-spacing:0}\n#hbMusOv *{box-sizing:border-box}\n.tmz-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;background:#fff;border-bottom:1px solid #CFE3F6}\n.tmz-t{font-family:"Thmanyah Display","ThmanyahDisplay",serif;font-weight:700;font-size:24px;color:#0D4C8C;margin-inline-end:auto}\n.tmz-hd button{appearance:none;cursor:pointer;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid #BFDCF5;background:#fff;color:#0D4C8C;font:600 16px/1.3 "Thmanyah Text","ThmanyahSans",Tahoma,sans-serif;white-space:nowrap}\n.tmz-hd button:hover{background:#EAF5FF}.tmz-hd button.on{background:#1266BB;border-color:#1266BB;color:#fff}.tmz-hd button:focus-visible{outline:3px solid #7DB9F0;outline-offset:2px}\n.tmz-tabs,.tmz-fs{display:inline-flex;flex-wrap:wrap;gap:6px}.tmz-fs[hidden]{display:none}.tmz-hd .tmz-x{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.tmz-b{flex:1;min-height:0;overflow:auto;padding:18px clamp(12px,4vw,64px) 28px;overscroll-behavior:contain}\n.tmz .mus{max-width:1500px;margin:0 auto}.tmz .mus-box{background:#fff;padding:16px clamp(16px,3vw,48px) 26px}.tmz .mus-ttl{display:none}\n.tmz .mus-flow,.tmz .mus-ar,.tmz .mus-bsm{font-size:calc(var(--mfs,1)*var(--mfa,1)*clamp(30px,3.7vw,72px));line-height:2.05}.tmz .mus-trn,.tmz .mus-lat{font-size:calc(var(--mfs,1)*clamp(18px,1.6vw,30px))}\n.tmz .mf-root{max-width:900px;margin:0 auto}.tmz .mf-page .tmz-in{background:rgba(47,155,240,.13)}\nhtml.hb-dockon .tmz-b{padding-bottom:110px}\n@media (max-width:1300px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:33px;padding:0 6px}}@media (max-width:1180px){#tb.hb:has(#hbMus) .hb-r2 button.hb-b{min-width:30px;padding:0 4px}}\n@media (max-width:760px){.tmz-hd{padding:8px 10px}.tmz-t{font-size:18px;flex-basis:100%}.tmz-hd button{padding:6px 11px;font-size:14px}}\n@media print{#hbMusOv{display:none!important}}`
+function scan(doc){if(!doc.body)return
+if(doc!==document&&(tmzTil(doc)||deckCode(doc)))tmzBtn(doc)
 css(doc)
 upgradeRec(doc)
 doc.querySelectorAll(".mus[data-mus]:not([data-mus-on])").forEach(musMount)
@@ -26871,7 +27020,8 @@ for(let k=0;k<q.length&&!s;k++){const r=find(q[k],{s:new Set,n:la+k,prev:null})
 if(r&&r[0]===r[1]&&IX.keys[r[0]][1]===la+k)s=IX.keys[r[0]][0]}if(!s||!TM.st[s-1])return
 const zz=lz||TM.st[s-1].length
 if(TM.st[s-1].length<zz)return
-const st={s,la,lz:zz,a1:la,a2:zz,N:TM.st[s-1].length,en:!!el.dataset.musEn,compact:!!el.dataset.musC,tools:!el.dataset.musC,tr:MS.tr!==undefined?MS.tr:el.dataset.musTr||"",lat:MS.lat!==undefined?!!MS.lat:false,fs:MS.fs||1}
+const rr=(el.dataset.musR||"").split("-").map(Number)
+const st={s,la,lz:zz,a1:rr[0]||la,a2:rr[1]||zz,N:TM.st[s-1].length,en:!!el.dataset.musEn,compact:!!el.dataset.musC,tools:!el.dataset.musC,tr:MS.tr!==undefined?MS.tr:el.dataset.musTr||"",lat:MS.lat!==undefined?!!MS.lat:false,fs:MS.fs||1}
 el._mus=st
 musRender(el)}).catch(e=>{try{console.error("TIL mushaf",e&&e.stack)}catch(x){}})}function musRender(el){const st=el._mus,d=el.ownerDocument,T=(ar,en)=>st.en?en:ar,s=st.s
 const need=["ar/"+s+".json","ar/1.json"]
@@ -26942,13 +27092,16 @@ msave()
 musRender(el)}else if(m==="fs-"||m==="fs+"){st.fs=Math.max(.7,Math.min(1.8,Math.round((st.fs+(m==="fs+"?.1:-.1))*10)/10))
 MS.fs=st.fs
 msave()
-page.style.fontSize=(st.fs*100).toFixed(0)+"%"}})}).catch(e=>{try{console.error("TIL mushaf",e&&e.stack)}catch(x){}})}const musFiles=doc=>{const o=[]
+page.style.fontSize=(st.fs*100).toFixed(0)+"%"
+el.style.setProperty("--mfs",st.fs)}})
+el.style.setProperty("--mfs",st.fs)
+if(el._after)el._after()}).catch(e=>{try{console.error("TIL mushaf",e&&e.stack)}catch(x){}})}const musFiles=doc=>{const o=[]
 doc.querySelectorAll(".mus[data-mus-on]").forEach(el=>{const st=el._mus
 if(!st)return
 o.push(QB+"ar/"+st.s+".json",QB+"ar/1.json",QB+"lat/"+st.s+".json")
 if(st.tr)o.push(QB+"tr/"+st.tr+"/"+st.s+".json")})
 return[...new Set(o)]}
-const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#F3F9FF;border-radius:16px;padding:12px 18px 16px}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #D3E6F8}\n.mus-ttl{font-family:"ThmanyahDisplay","ThmanyahSans",serif;font-weight:700;font-size:1.3rem;line-height:1.5;color:#0D4C8C}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#fff;font-family:"HiraaSerif","ThmanyahSans","Readex Pro",system-ui,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#14243F;font-size:100%}\n.mus-flow,.mus-ar,.mus-bsm{font-size:clamp(24px,2.6vw,34px);line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(47,155,240,.1)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(47,155,240,.16);box-shadow:none}.mus-row.til-now{background:rgba(47,155,240,.07)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:"HiraaSerif","ThmanyahSans","Readex Pro",system-ui,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:"HiraaSerif","ThmanyahSans","Readex Pro","Noto Sans","Noto Nastaliq Urdu",system-ui,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:"HiraaSerif","ThmanyahSans",system-ui,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.mus-box{padding:10px 10px 12px}.mus-hd{justify-content:center}.mus-ttl{flex:1 1 100%;text-align:center}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:"ThmanyahSans","HiraaSerif",system-ui,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
+const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#F3F9FF;border-radius:16px;padding:12px 18px 16px}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #D3E6F8}\n.mus-ttl{font-family:"ThmanyahDisplay","ThmanyahSans",serif;font-weight:700;font-size:1.3rem;line-height:1.5;color:#0D4C8C}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#fff;font-family:"HiraaSerif","ThmanyahSans","Readex Pro",system-ui,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#14243F;font-size:100%}\n.mus-flow,.mus-ar,.mus-bsm{font-size:calc(var(--mfs,1)*clamp(24px,2.6vw,34px));line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(47,155,240,.1)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(47,155,240,.16);box-shadow:none}.mus-row.til-now{background:rgba(47,155,240,.07)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:"HiraaSerif","ThmanyahSans","Readex Pro",system-ui,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:"HiraaSerif","ThmanyahSans","Readex Pro","Noto Sans","Noto Nastaliq Urdu",system-ui,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:"HiraaSerif","ThmanyahSans",system-ui,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.mus-box{padding:10px 10px 12px}.mus-hd{justify-content:center}.mus-ttl{flex:1 1 100%;text-align:center}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:"ThmanyahSans","HiraaSerif",system-ui,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
 const QC=new URL("art/qcf/",document.baseURI).href
 const QF="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/qcf/"
 let pPG=null
@@ -27003,7 +27156,7 @@ const km=String(o.k||"").match(/^(\d{1,3}):(\d{1,3})$/)
 if(km&&L.ap[+km[1]-1]&&L.ap[+km[1]-1][+km[2]-1]){p=L.ap[+km[1]-1][+km[2]-1]
 fl=+km[1]+":"+ +km[2]}const kh=String(o.kh||"").match(/^(\d{1,3})-(\d{1,3})$/)
 if(!p)p=MS.pg||1
-root._mf={L,p:Math.max(1,Math.min(604,p)),en:!!o.en,auto:MS.auto!==false,tj:!!MS.tj,flash:fl,rec:o.rec||null,hide:0,hw:o.hw||null,hwNew:o.hwNew||null,memo:o.memo||null,bk:o.bk||null,bks:[],mem:new Set,kh:kh&&+kh[1]>=1&&+kh[1]<=+kh[2]&&+kh[2]<=604?[+kh[1],+kh[2]]:null}
+root._mf={L,p:Math.max(1,Math.min(604,p)),en:!!o.en,auto:MS.auto!==false,tj:!!MS.tj,flash:fl,rec:o.rec||null,hide:o.hide||0,tmz:o.tmz||null,hw:o.hw||null,hwNew:o.hwNew||null,memo:o.memo||null,bk:o.bk||null,bks:[],mem:new Set,kh:kh&&+kh[1]>=1&&+kh[1]<=+kh[2]&&+kh[2]<=604?[+kh[1],+kh[2]]:null}
 if(o.memo)o.memo.load().then(S=>{root._mf.mem=S
 if(root._mf.page)mfMarkMem(root)}).catch(()=>{})
 if(o.bk)o.bk.load().then(B=>{root._mf.bks=B
@@ -27044,9 +27197,8 @@ while(s<s2||s===s2&&a<=a2){o.push([s,a])
 if(a<TM.st[s-1].length)a++
 else{s++
 a=1}if(s>114)break}return o}function mfDraw(root,play){const st=root._mf,L=st.L,p=st.p,d=root.ownerDocument,T=(ar,en)=>st.en?en:ar
-MS.pg=p
-msave()
-try{const u=new URL(location.href)
+if(!st.tmz){MS.pg=p
+msave()}try{const u=new URL(location.href)
 if(/^#\/mushaf/.test(u.hash)){u.hash="#/mushaf?p="+p+(st.kh?"&kh="+st.kh.join("-"):"")+(st.hs?"&hs=1":"")+(st.fix?"&fix=1":"")
 history.replaceState(history.state,"",u.href)}}catch(e){}const tk=st.tk=(st.tk||0)+1
 const fp=st.tj?"t"+p:p,f1=st.tj?"t1":1
@@ -27137,6 +27289,8 @@ if(k<0)return
 st.tfW=t.dataset.w?+t.dataset.w:0
 st.tfTab=st.tj?"tj":null
 tfOpen(root,k)})
+if(st.tmz)page.querySelectorAll("[data-k]").forEach(e=>{const[x,y]=e.dataset.k.split(":").map(Number)
+e.classList.toggle("tmz-in",x===st.tmz.s&&y>=st.tmz.a1&&y<=st.tmz.a2)})
 st.list=list
 st.page=page
 vPaint(root)
