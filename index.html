@@ -14669,8 +14669,8 @@ lab(true)
 a.onended=a.onerror=()=>{if(snd===a){snd=null
 lab(false)}}
 a.play().catch(()=>a.onerror())}
-draw()}else if(k==="sheets"){const lv=i=>+i===4?T("استدلال وموقف وقيم","Evidence, real life, values"):T("المستوى ","Level ")+(+i+1)
-h.innerHTML=`<div class="hn-ws" tabindex="0" role="region" aria-label="${T("أوراق الدرس","The lesson sheets")}">${Array.from({length:b.n||4},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="${T("كبّر ","Enlarge ")}${lv(i)}"><img src="art/home/best/${b.f}-${i+1}.webp" alt="" width="1000" height="${b.h}" loading="lazy"><span>${lv(i)}</span></button>`).join("")}</div><p class="hn-from">${T("ورقة لكل معيار نجاح، ثم ورقة للاستدلال والمواقف والقيم. اضغط الورقة لتكبيرها.","One sheet for each success criterion, then one for evidence, real life and values. Tap a sheet to enlarge it.")}</p>`
+draw()}else if(k==="sheets"){const lv=i=>+i===4?T("استدلال وموقف وقرار","Evidence and real life"):T("المستوى ","Level ")+(+i+1)
+h.innerHTML=`<div class="hn-ws" tabindex="0" role="region" aria-label="${T("أوراق الدرس","The lesson sheets")}">${Array.from({length:b.n||4},(_,i)=>`<button type="button" data-p="${i+1}" aria-label="${T("كبّر ","Enlarge ")}${lv(i)}"><img src="art/home/best/${b.f}-${i+1}.webp" alt="" width="1000" height="${b.h}" loading="lazy"><span>${lv(i)}</span></button>`).join("")}</div><p class="hn-from">${T("ورقة لكل معيار نجاح، ثم ورقة تطبيق على طبيعة كل مادة. اضغط الورقة لتكبيرها.","One sheet for each success criterion, then one that applies them the way each subject works. Tap a sheet to enlarge it.")}</p>`
 h.querySelectorAll("[data-p]").forEach(x=>{x.onclick=()=>{const d=document.createElement("dialog")
 d.className="hn-zoom"
 d.setAttribute("aria-label",b.t+"، "+lv(x.dataset.p-1))
