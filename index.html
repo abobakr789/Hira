@@ -6216,6 +6216,10 @@ html[data-theme="dark"] .gd-top { background: #14263B; } html[data-theme="dark"]
 .dn-s.on{border-color:var(--hira,#14a19a);background:var(--hira-soft,#e6f6f4);font-weight:700}
 .dn-rules{line-height:2}
 .dn-write .dn-src{background:var(--stone,#eef1f0);border-radius:12px;padding:10px 14px;line-height:1.9}
+.dn-open .dn-op{border-top:1px solid var(--line,#dde2e0);margin-top:22px;padding-top:14px}
+.dn-open .dn-op h2{font-size:1.1rem;margin:0 0 8px}
+.dn-open .dn-oq{font-weight:700;line-height:1.9;font-size:1.08rem}
+.dn-ot summary,.dn-op details summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--sky-d,#1467bf)}
 .dn-write textarea{width:100%;background:var(--paper,#fff);color:var(--ink,#142033);font:inherit;line-height:1.9;border:2px solid var(--line,#dde2e0);border-radius:14px;padding:12px}
 .dn-crit{line-height:1.9}
 
@@ -19216,9 +19220,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=e96d66e66eca";
+    var s=document.createElement("script");s.src="app-more.js?v=472f24822daa";
     s.onload=function(){
-      if(window.__moreBuild==="e96d66e66eca")return ok();
+      if(window.__moreBuild==="472f24822daa")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23119,6 +23123,7 @@ const DARNA_NUM={واحد:1,واحده:1,اثنان:2,اثنين:2,اثنتان:
 ;;
 ;;;;
 ;;
+;;
 ;
 ;
 ;;;;;;;const MX_NAME={darna:"معيار حراء · الهوية الوطنية (دارنا)",maeyar_ie:"معيار حراء · التربية الإسلامية",maeyar_ar:"معيار حراء · اللغة العربية",maeyar_ss:"معيار حراء · الدراسات الاجتماعية"}
@@ -23127,7 +23132,7 @@ const DARNA_AREA=["","اللغة العربية","التاريخ","التراث"
 const DARNA_DOM=["","الثقافة","القيم","المواطنة"]
 const MX_DOM=["","الوحي الإلهي","العقيدة","الأحكام","القيم والآداب","السيرة والشخصيات","الهوية والقضايا المعاصرة"]
 const MX_PROC={k:"يعرف",u:"يفهم النص",r:"يستدل",a:"يحكم ويطبّق"}
-const AR_DOM=["","القراءة الأدبية","القراءة المعلوماتية","المفردات","التراكيب","الإملاء والترقيم","الاستماع","مهارات الكتابة"]
+const AR_DOM=["","القراءة الأدبية","القراءة المعلوماتية","المفردات","التراكيب","الأصوات والحروف","الاستماع","مهارات الكتابة"]
 const AR_PROC={k:"يسترجع",i:"يستنتج",t:"يفسّر ويدمج",e:"يقيّم وينقد",l:"معرفة لغوية"}
 const SS_DOM=["","التاريخ","الجغرافيا","التربية الوطنية والأنظمة","الاقتصاد والثقافة المالية"]
 const SS_PROC={k:"يعرف",r:"يقرأ المصدر",i:"يستدل ويفسّر",e:"يقيّم ويقرّر"}
@@ -23136,6 +23141,7 @@ const MX_TESTS=["darna","maeyar_ie","maeyar_ar","maeyar_ss"]
 ;
 const SS_PLAN={d1:{t:"التاريخ",m:"يتعثّر الطلاب في ترتيب الأحداث، وفي ربط الحدث بسببه ونتيجته، وفي التمييز بين مصدر صُنع وقت الحدث ومصدر كُتب بعده.",a:"خطّ الزمن الحيّ",min:20,steps:["وزّع على كل مجموعة ستّ بطاقات، في كل بطاقة حدث وسنته من تاريخ المنطقة أو المدرسة.","ترتّب المجموعة البطاقات على خط زمني، وتكتب بين كل بطاقتين كلمة تربطهما: «فـ»، «لأنّ»، «ثمّ»، «بعد ذلك».","تختار المجموعة حدثين وتقول: أيّهما سبب للآخر؟ وما الدليل من البطاقات؟","اعرض صورتين لحدث واحد: صورة التُقطت يومها، ورسمًا حديثًا عنه. يسأل الطلاب: أيّهما شاهدٌ على الحدث؟ ولماذا؟"],card:["رتّب الأحداث من الأقدم إلى الأحدث.","اكتب «لأنّ» أو «فـ» بين حدثين مترابطين.","مصدر صُنع وقت الحدث، أم كُتب بعده؟ كيف عرفت؟"]},d2:{t:"الجغرافيا",m:"يتعثّر الطلاب في قراءة الخريطة (المربّعات والاتجاهات ومقياس الرسم)، وفي قراءة جداول المناخ، وفي ربط مكان العيش بالماء والتضاريس.",a:"خريطة الصف",min:20,steps:["ارسم على السبّورة شبكة 4×4، وسمِّ الأعمدة (أ، ب، ج، د) والصفوف (1–4)، واكتب: الشمال في الأعلى، وطول المربّع 10 أمتار.","ضع في المربّعات معالم من المدرسة: الباب، المكتبة، الملعب، المقصف.","اطرح ثلاثة أسئلة: ماذا في المربّع ج2؟ ما الذي يقع جنوب المقصف مباشرةً؟ كم مترًا من المكتبة إلى الملعب؟","تختار كل مجموعة مربّعًا فارغًا لمكانٍ جديد (برّادة ماء مثلًا) قريبٍ من الملعب والمقصف، وتشرح لماذا اختارته."],card:["المربّع = حرف العمود + رقم الصف.","الشمال في أعلى الخريطة.","عدد المربّعات × طول المربّع = المسافة."]},d3:{t:"التربية الوطنية والأنظمة",m:"يتعثّر الطلاب في معرفة الجهة المسؤولة عن الخدمة، وفي التمييز بين الحقّ والواجب، وفي قراءة نتيجة التصويت وتطبيق القاعدة المتّفق عليها.",a:"مجلس الصف يصوّت",min:20,steps:["اعرض ثلاثة اقتراحات لنشاط الصف، واتّفقوا على القاعدة قبل التصويت: يُعتمد الاقتراح الذي يوافق عليه أكثر من نصف الحاضرين.","صوّتوا تصويتًا سرّيًّا بأوراق صغيرة، واكتبوا النتائج في جدول على السبّورة.","يجيب الطلاب: هل نال أيّ اقتراح أكثر من النصف؟ لماذا كان التصويت سرّيًّا؟","اختم بلعبة «حقّ أم واجب؟»: تقرأ عبارة (التعلّم، المحافظة على نظافة الحديقة…) ويرفع الطلاب البطاقة المناسبة."],card:["أكثر من النصف: أكبر من نصف عدد الحاضرين.","الحقّ: ما يُعطى لي. الواجب: ما أقوم به.","مَن المسؤول؟ البلدية، الشرطة، الدفاع المدني، المدرسة."]},d4:{t:"الاقتصاد والثقافة المالية",m:"يتعثّر الطلاب في المقارنة بين الأسعار، وفي التمييز بين الحاجة والرغبة، وفي التخطيط للادّخار، وفي فهم سبب تغيّر السعر.",a:"سوق الصف الصغير",min:20,steps:["أعطِ كل مجموعة «مصروفًا» قدره 20 درهمًا، وقائمة بخمس سلع وأسعارها.","تختار المجموعة ما تشتريه دون أن تتجاوز المصروف، وتكتب ما بقي معها.","قارن: علبة عصير بـ3 دراهم، أو كرتونة فيها 12 علبة بـ30 درهمًا. متى تكون الكرتونة أوفر؟ ومتى لا تحتاجها؟","تضع كل مجموعة خطّة لادّخار ثمن شيء يكلّف 60 درهمًا: كم تدّخر كل أسبوع؟ وكم أسبوعًا تحتاج؟"],card:["الحاجة: لا نعيش بدونها. الرغبة: نحبّها ونستطيع العيش بدونها.","قارن ثمن القطعة الواحدة قبل أن تختار.","الادّخار: جزء ثابت من المصروف كل أسبوع."]},k:{t:"يعرف",m:"المفاهيم الأساسية غير ثابتة: المناخ، والبلدية، والادّخار، والحاجة والرغبة.",a:"جدار المفاهيم",min:15,steps:["اختر خمسة مفاهيم من الوحدة الحالية.","يكتب كل طالب لكل مفهوم: تعريفه بكلماته، ومثالًا من حياته، ومثالًا ليس منه.","تعلَّق أفضل البطاقات على جدار الصف، ويعود إليها الطلاب في بداية كل حصة لمدّة أسبوع."],card:["المفهوم:","معناه بكلماتي:","مثال:","ليس مثالًا:"]},r:{t:"يقرأ المصدر",m:"يتعثّر الطلاب في استخراج المعلومة الظاهرة من نصّ أو جدول أو خريطة، فيجيبون من ذاكرتهم لا من المصدر.",a:"ابحث عنها في المصدر",min:15,steps:["اعرض جدولًا قصيرًا أو فقرة من خمسة أسطر.","اطرح أربعة أسئلة، ولا تقبل إجابة إلا ومعها إشارة إلى موضعها: السطر، أو الصف والعمود.","درّبهم على قراءة عنوان الجدول ورؤوس الأعمدة أوّلًا قبل قراءة الأرقام."],card:["اقرأ العنوان أوّلًا.","اقرأ رؤوس الأعمدة.","ضع إصبعك على الإجابة قبل أن تختار."]},i:{t:"يستدل ويفسّر",m:"يجد الطلاب المعلومة لكنّهم لا يربطون بين معلومتين ليصلوا إلى سبب أو نتيجة أو مقارنة.",a:"لأنّ… إذن…",min:15,steps:["اعرض معلومتين من مصدر واحد (مثل: الجوّ معتدل في الشتاء، والسيّاح يحبّون الجوّ المعتدل).","يكمل الطلاب جملة: «لأنّ… إذن…».","يقارن الطلاب إجاباتهم، ويختارون أقواها دليلًا من المصدر."],card:["المعلومة الأولى:","المعلومة الثانية:","لأنّ… إذن…"]},e:{t:"يقيّم ويقرّر",m:"يتعثّر الطلاب في الحكم على مصدر أو اختيار القرار الأنسب، ويختارون الإجابة التي تعجبهم لا التي يسندها الدليل.",a:"أيّها أفضل؟ ولماذا؟",min:15,steps:["اعرض موقفًا وثلاثة حلول (مثل: مجموعة تختلف على توزيع أدوار مشروعها).","تضع كل مجموعة معيارين للحكم: هل الحلّ عادل؟ هل يحترم القاعدة؟","تختار المجموعة الحلّ الأفضل، وتكتب سببًا واحدًا من المعيارين."],card:["المعيار الأول:","المعيار الثاني:","الحلّ الأفضل، ولماذا:"]}}
 ;const MX_COG_EN={darna:{k:"Knowledge",r:"Reasoning"},maeyar_ie:{k:"Knows",u:"Understands the text",r:"Reasons",a:"Judges and applies"},maeyar_ar:{k:"Retrieves",i:"Infers",t:"Interprets and integrates",e:"Evaluates and critiques",l:"Language knowledge"},maeyar_ss:{k:"Knows",r:"Reads the source",i:"Reasons and explains",e:"Evaluates and decides"}}
+;
 ;;;;;const MM_TEST={darna:"دارنا (الهوية الوطنية)",maeyar_ie:"التربية الإسلامية",maeyar_ar:"اللغة العربية",maeyar_ss:"الدراسات الاجتماعية"}
 const MM_KIND={audio:"تسجيل السؤال",scene:"تسجيل المصدر",image:"صورة"}
 const mmF={test:"maeyar_ss",track:"native",stage:"1-2",kind:"",miss:true}
@@ -23153,7 +23159,7 @@ const MXI_CUR={british:"بريطاني",american:"أمريكي",ib:"البكال
 ;;const AF={test:"maeyar_ss",track:"native",stage:"1-2",form:1,round:1}
 const AF_STEPS=[10,20,30,40,50,60,70,80,90,95]
 const AF_DIFF={e:"سهل",m:"متوسط",h:"صعب"}
-;;;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global citizenship","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Spelling and punctuation","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
+;;;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global citizenship","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Sounds and letters","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
 const MX_NAME_EN={darna:"Hiraa Benchmark · National Identity (Darna)",maeyar_ie:"Hiraa Benchmark · Islamic Education",maeyar_ar:"Hiraa Benchmark · Arabic",maeyar_ss:"Hiraa Benchmark · Social Studies"}
 ;
 ;
