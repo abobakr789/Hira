@@ -12116,6 +12116,14 @@ html.v2.v2-year .unit-head.named .uh-s { margin-top: 4px; }
 .ctl-pr { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--paper); overflow: hidden; } .ctl-pr > i { display: block; height: 100%; border-radius: 4px; background: var(--hira); }
 @media (min-width: 761px) { .ctl-bar .ctl-pr { flex: 1 0 100%; margin-top: 2px; max-width: 420px; } }
 
+.mwhy { margin: 30px 0; } .mwhy h3 { margin: 26px 0 4px; } .mwhy-all { display: grid; gap: 8px; }
+.mwhy-top { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.mwhy-c { background: #fff; border: 1px solid #CFE1F2; border-radius: 16px; padding: 16px 18px; color: #14304D; display: flex; flex-direction: column; gap: 8px; }
+.mwhy-c p { margin: 0; line-height: 1.8; } .mwhy-q { font-weight: 700; } .mwhy-c p span { display: block; font-size: .85rem; color: #4C6178; }
+.mwhy-a bdi { font-weight: 700; color: #B42318; } .mwhy-w { background: #EEF6FD; border-radius: 10px; padding: 8px 12px; } .mwhy-s { margin-top: auto !important; font-size: .95rem; } .mwhy-s b { color: #0D4C8C; } .mwhy-l a { font-size: .9rem; }
+html[data-theme="dark"] .mwhy-c { background: #13212F; border-color: #2A4560; color: #DCE9F5; } html[data-theme="dark"] .mwhy-c p span { color: #A9BED2; } html[data-theme="dark"] .mwhy-w { background: #17293A; } html[data-theme="dark"] .mwhy-a bdi { color: #FFB4AB; } html[data-theme="dark"] .mwhy-s b { color: #7DC0FA; }
+@media (max-width: 640px) { .ttw-h > small:empty { display: none; } }
+
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
   --ok: #14724A; --okb: #E0F5EA; --no: #B3261E; --nob: #FDE9E7;
@@ -19449,9 +19457,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=2b4c018c4563";
+    var s=document.createElement("script");s.src="app-more.js?v=eb195ac5c658";
     s.onload=function(){
-      if(window.__moreBuild==="2b4c018c4563")return ok();
+      if(window.__moreBuild==="eb195ac5c658")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -25105,7 +25113,7 @@ const box=o.querySelector(".td-pk")
 if(error||!r){box.innerHTML=`<button class="td-pkx">✕</button><p>${CT("تعذّر التحميل","Could not load")}</p>`
 box.querySelector(".td-pkx").onclick=()=>o.remove()
 return}const worst=(r.questions||[])[0]
-box.innerHTML=`<button class="td-pkx">✕</button><h3>📊 ${CT("ملخص بطاقة الخروج","Exit ticket summary")}</h3>\n          <div class="td-pkrow"><button class="btn btn-small ${hrs===3?"btn-primary":"btn-ghost"}" data-h="3">${CT("هذه الحصة","This lesson")}</button><button class="btn btn-small ${hrs===24?"btn-primary":"btn-ghost"}" data-h="24">${CT("اليوم","Today")}</button><button class="btn btn-small ${hrs===168?"btn-primary":"btn-ghost"}" data-h="168">${CT("هذا الأسبوع","This week")}</button></div>\n          ${!r.n?`<p class="td-empty">${CT("لم يحلّ أحد بطاقة الخروج بعد. اعرض رمز QR ليحلّها الطلاب من أجهزتهم.","No answers yet. Show the QR so students can answer on their devices.")}</p>`:`\n          <div class="td-sum"><div><b>${r.n}</b><span>${CT("طالبًا أجاب","students answered")}</span></div><div><b>${r.avg??0}%</b><span>${CT("نسبة الإتقان","mastery")}</span></div><div><b>${r.mastered}</b><span>${CT("أتقنوا (80%+)","mastered (80%+)")}</span></div></div>\n          ${worst?`<div class="td-worst"><b>❗ ${CT("أكثر سؤال أُخطئ فيه","Most-missed question")} (${worst.pct}% ${CT("صحيح","correct")})</b><p>${esc(en&&worst.stem_en?worst.stem_en:worst.stem)}</p><small>💡 ${CT("ابدأ الحصة القادمة بمراجعته بمثال جديد.","Start next lesson by revisiting it with a new example.")}</small></div>`:""}\n          <div class="td-qbars">${(r.questions||[]).map(q=>`<div><span>${esc(String(en&&q.stem_en?q.stem_en:q.stem).slice(0,70))}</span><i style="--w:${q.pct}%"></i><b>${q.pct}%</b></div>`).join("")}</div>\n          <div class="td-need"><b>🤝 ${CT("يحتاجون دعمًا (أقل من 60%)","Need support (below 60%)")}</b>${(r.support||[]).length?`<div>${r.support.map(x=>`<span>${esc(x.name)} · ${x.pct}%</span>`).join("")}</div>`:`<p>${CT("لا أحد. أحسنتم!","No one. Well done!")}</p>`}</div>`}`
+box.innerHTML=`<button class="td-pkx">✕</button><h3>📊 ${CT("ملخص بطاقة الخروج","Exit ticket summary")}</h3>\n          <div class="td-pkrow"><button class="btn btn-small ${hrs===3?"btn-primary":"btn-ghost"}" data-h="3">${CT("هذه الحصة","This lesson")}</button><button class="btn btn-small ${hrs===24?"btn-primary":"btn-ghost"}" data-h="24">${CT("اليوم","Today")}</button><button class="btn btn-small ${hrs===168?"btn-primary":"btn-ghost"}" data-h="168">${CT("هذا الأسبوع","This week")}</button></div>\n          ${!r.n?`<p class="td-empty">${CT("لم يحلّ أحد بطاقة الخروج بعد. اعرض رمز QR ليحلّها الطلاب من أجهزتهم.","No answers yet. Show the QR so students can answer on their devices.")}</p>`:`\n          <div class="td-sum"><div><b>${r.n}</b><span>${CT("طالبًا أجاب","students answered")}</span></div><div><b>${r.avg??0}%</b><span>${CT("نسبة الإتقان","mastery")}</span></div><div><b>${r.mastered}</b><span>${CT("أتقنوا (80%+)","mastered (80%+)")}</span></div></div>\n          ${worst?`<div class="td-worst"><b>❗ ${CT("أكثر سؤال أُخطئ فيه","Most-missed question")} (${worst.pct}% ${CT("صحيح","correct")})</b><p>${esc(en&&worst.stem_en?worst.stem_en:worst.stem)}</p><small>💡 ${CT("ابدأ الحصة القادمة بمراجعته بمثال جديد.","Start next lesson by revisiting it with a new example.")}</small> <small><a href="#/exit-results?code=${encodeURIComponent(l.code||"")}" target="_blank" rel="noopener">${CT("لماذا أخطؤوا؟ (فيها أسماء الطلاب)","Why did they miss it? (names students)")}</a></small></div>`:""}\n          <div class="td-qbars">${(r.questions||[]).map(q=>`<div><span>${esc(String(en&&q.stem_en?q.stem_en:q.stem).slice(0,70))}</span><i style="--w:${q.pct}%"></i><b>${q.pct}%</b></div>`).join("")}</div>\n          <div class="td-need"><b>🤝 ${CT("يحتاجون دعمًا (أقل من 60%)","Need support (below 60%)")}</b>${(r.support||[]).length?`<div>${r.support.map(x=>`<span>${esc(x.name)} · ${x.pct}%</span>`).join("")}</div>`:`<p>${CT("لا أحد. أحسنتم!","No one. Well done!")}</p>`}</div>`}`
 box.querySelector(".td-pkx").onclick=()=>o.remove()
 box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>show(+b.dataset.h))}
 show(3)}
@@ -27965,7 +27973,8 @@ const leadToday=()=>new Date(Date.now()+4*36e5).toISOString().slice(0,10)
 ;
 const leadLate=x=>x.status!=="done"&&x.due&&x.due<leadToday()
 ;
-;;;;;;;;;;;;;;const AR_SK=[["l","الاستماع","Listening","👂"],["s","التحدث","Speaking","🗣️"],["r","القراءة","Reading","📖"],["w","الكتابة","Writing","✍️"]]
+;;;;;;;;;;;;const RW_VAGUE=/^(خطأ|يخمّن|يخمن|تخمين|لا تعليل)/
+;;const AR_SK=[["l","الاستماع","Listening","👂"],["s","التحدث","Speaking","🗣️"],["r","القراءة","Reading","📖"],["w","الكتابة","Writing","✍️"]]
 const arExp=(yg,sy)=>yg&&sy?Math.min(9,Math.max(1,yg-sy+1)):null
 const arCmp=(v,e)=>!v||!e?"":v<e?"below":v>e?"above":"at"
 const AR_CMP={below:["دون المتوقع","Below expected"],at:["في المستوى المتوقع","At expected"],above:["فوق المتوقع","Above expected"]}
