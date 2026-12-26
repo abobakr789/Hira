@@ -12049,6 +12049,15 @@ html.ls-nx .duel-fab { border: 1px solid #B9DAF5; background: var(--paper); colo
 @media (max-width: 640px) { .lh-info { gap: 0 12px; } .lh-info > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; } }
 html[data-theme="dark"] .lh-more { border-color: #2B567F; color: #CFE6FB; } html[data-theme="dark"] .lh-more:is(:hover, [aria-expanded="true"]) { background: #17395A; }
 
+.g-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.g-tools .lh-more { margin: 0; min-height: 40px; padding: 6px 14px; background: var(--paper); font-size: .95rem; } .g-tools .lh-more::before { inset: -2px 0; }
+.g-tools .lh-more:is(:hover, [aria-expanded="true"]) { background: #DDF0FF; } .g-tools .lh-more span { color: var(--muted); font-weight: 500; }
+.g-pane { margin: -6px 0 20px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); } .g-pane[hidden] { display: none; }
+.g-pane nav.chips { margin: 0; } .g-pane nav.chips > .chips-label { display: none; }
+.g-out { columns: 2 340px; column-gap: 36px; max-height: 60vh; overflow: auto; } .g-out .outcome { break-inside: avoid; } .g-out h4 { break-after: avoid; } .g-out .outcome-group:first-child { margin-top: 0; }
+@media (min-width: 761px) { .ctl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 8px 14px; margin-bottom: 14px; border-width: 1px; } .ctl-bar .ctl-state { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .ctl-bar .ctl-state .btn { margin-inline-start: auto; } }
+html[data-theme="dark"] .g-tools .lh-more:is(:hover, [aria-expanded="true"]) { background: #17395A; }
+
 
 .live-stage, .live-play { --sky: #BFE6FF; --sky2: #E4F4FF; --card: #fff; --ink: #0B2F52; --soft: #2B567F; --edge: #A5D0F3; --go: #1266BB; --go2: #0D4C8C; --tint: #DDF0FF;
   --ok: #14724A; --okb: #E0F5EA; --no: #B3261E; --nob: #FDE9E7;
@@ -18705,9 +18714,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=11987221b4e7";
+    var s=document.createElement("script");s.src="app-more.js?v=695f46c8e43d";
     s.onload=function(){
-      if(window.__moreBuild==="11987221b4e7")return ok();
+      if(window.__moreBuild==="695f46c8e43d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
