@@ -6199,6 +6199,10 @@ html[data-theme="dark"] .gd-top { background: #14263B; } html[data-theme="dark"]
 .dn-tbl th{background:var(--stone,#eef1f0)}
 .dn-opts{display:grid;gap:10px}
 .dn-opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:start;background:var(--paper,#fff);border:2px solid var(--line,#dde2e0);border-radius:14px;padding:12px 14px;font:inherit;line-height:1.7;cursor:pointer;color:inherit;min-height:48px}
+.dn-how{margin:0 0 10px;color:var(--muted,#5b6b7a);font-size:.95rem}.dn-ord+.dn-how{margin:10px 0 0}.dn-ord .dn-l{min-width:1.9em;min-height:1.9em}
+.dn-match{display:grid;gap:12px}.dn-match label{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;border:2px solid var(--line,#dde2e0);border-radius:14px;padding:12px 14px;line-height:1.7}
+.dn-match select{width:100%;min-width:0;min-height:48px;font:inherit;padding:8px 10px;border:2px solid var(--line,#c9d1d6);border-radius:10px;background:var(--paper,#fff);color:inherit;text-overflow:ellipsis}.dn-match select:focus-visible{outline:3px solid var(--hira,#14a19a);outline-offset:2px}
+@media (max-width:620px){.dn-match label{grid-template-columns:1fr}}
 .dn-opt:hover{border-color:var(--hira,#102a4c)}
 .dn-opt:focus-visible{outline:3px solid var(--hira,#14a19a);outline-offset:2px}
 .dn-opt.on{border-color:var(--hira,#14a19a);background:var(--hira-soft,#e6f6f4)}
@@ -19198,9 +19202,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=207f49b1dc48";
+    var s=document.createElement("script");s.src="app-more.js?v=b502ae9582d5";
     s.onload=function(){
-      if(window.__moreBuild==="207f49b1dc48")return ok();
+      if(window.__moreBuild==="b502ae9582d5")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23095,7 +23099,9 @@ const DARNA_NUM={واحد:1,واحده:1,اثنان:2,اثنين:2,اثنتان:
 ;
 ;
 ;;let mxBeatT=null
-;;;;;
+;;
+;;
+;;;;
 ;;
 ;
 ;

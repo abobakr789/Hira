@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="207f49b1dc48"
+window.__moreBuild="b502ae9582d5"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -11406,7 +11406,14 @@ return}mxAwake()
 const{data:g}=await RPC("mx_gate")
 if(iv!==mxBeatT||!g)return
 if(g.state==="closed"){clearInterval(iv)
-onClosed()}else if(onGate)onGate(g)},15e3)}async function darnaTake(id,att,a,aq){darnaFocus()
+onClosed()}else if(onGate)onGate(g)},15e3)}var dnKind=it=>(it.opts[0]||{}).k||""
+function dnPlay(it,cur,tx,ltr){const v=String(cur||""),k=dnKind(it),at=i=>{const c=v[i]
+return c&&c!=="-"?c:""}
+if(k==="ord"){const n=v.length
+return`<p class="dn-how">${tx("اضغط العناصر بالترتيب، من الأول إلى الأخير. اضغط العنصر مرة أخرى لإلغائه.","Tap the items in order, from first to last. Tap an item again to remove it.")}</p><div class="dn-opts dn-ord">${it.opts.map(o=>{const i=v.indexOf(String(o.id))
+return`<button type="button" class="dn-opt${i>=0?" on":""}" data-ord="${esc(o.id)}" aria-pressed="${i>=0}"><span class="dn-l">${i>=0?i+1:""}</span><span${ltr?' dir="ltr"':""}>${esc(o.text||"")}</span></button>`}).join("")}</div>\n        <p class="dn-how" role="status">${n===it.opts.length?tx("رتّبت كل العناصر.","All the items are in order."):tx(`رتّبت ${n} من ${it.opts.length}.`,`${n} of ${it.opts.length} placed.`)}</p>`}return`<p class="dn-how">${tx("اختر لكل عبارة ما يناسبها. لا يُستعمل الاختيار الواحد مرتين.","Choose the match for each item. Use each choice once.")}</p><div class="dn-match">${it.left.map((l,i)=>`<label><span dir="auto">${esc(l)}</span><select data-row="${i}"><option value="">${tx("اختر…","Choose…")}</option>${it.opts.map(o=>`<option value="${esc(o.id)}"${at(i)===String(o.id)?" selected":""}>${esc(o.text||"")}</option>`).join("")}</select></label>`).join("")}</div>`}var dnFull=(it,v)=>{const s=String(v||"")
+return!!s&&(!dnKind(it)||s.length===it.opts.length&&!s.includes("-"))}
+async function darnaTake(id,att,a,aq){darnaFocus()
 let units=darnaParse(aq)
 const od=await RPC("mx_order",{p_attempt:att})
 if(od.error){h(`<div class="wrap loading">${/session closed/.test(od.error.message)?CT("انتهت الجلسة.","The session has ended."):CT("تعذّر تحميل الأسئلة. حدّث الصفحة.","Could not load the questions. Refresh the page.")}</div>`)
@@ -11432,8 +11439,9 @@ const LK="hira-darna-"+att
 const FIX=/\((أ|ب|ج|د|A|B|C|D)\)|الثلاث|كلاهما|تساو|منها$|None of|All three|equal/i,NUMO=/^\D{0,12}[\d٠-٩]/
 const ASC=l=>{const v=l.map(o=>optNum(o.text))
 return v.every((x,i)=>x!==null&&(!i||x>v[i-1]))}
+units.forEach(u=>u.items.forEach(it=>{if(dnKind(it)==="m")it.left=it.opts.map(o=>o.left||"")}))
 units.forEach(u=>u.items.forEach(it=>{const m=M[it.id]||{}
-if(m.audio||m.opts||ASC(it.opts)||it.opts.length<3||it.opts.some(o=>FIX.test(o.text||""))||it.opts.every(o=>NUMO.test(o.text||"")))return
+if(dnKind(it)){}else if(m.audio||m.opts||ASC(it.opts)||it.opts.length<3||it.opts.some(o=>FIX.test(o.text||""))||it.opts.every(o=>NUMO.test(o.text||"")))return
 const w=o=>{let x=2166136261
 const k=att+it.id+o.id
 for(let i=0;i<k.length;i++)x=Math.imul(x^k.charCodeAt(i),16777619)
@@ -11531,7 +11539,7 @@ show.ui=ui
 if(log.ui!==ui){log.ui=ui
 log.t0=Date.now()
 log.gone=0
-keep()}const allAns=()=>u.items.every(it=>ans[it.id])
+keep()}const allAns=()=>u.items.every(it=>dnFull(it,ans[it.id]))
 const clips=()=>{const c=[u.newScene&&u.items[0]&&M[u.items[0].id]?M[u.items[0].id].scene:null,...u.items.map(it=>(M[it.id]||{}).audio)]
 return u.items.every(it=>(M[it.id]||{}).audio)?c:[]}
 const ORD=EN?["Picture one","Picture two","Picture three","Picture four"]:["الصورة الأولى","الصورة الثانية","الصورة الثالثة","الصورة الرابعة"]
@@ -11540,7 +11548,7 @@ return it.opts.length&&it.opts.every(o=>P[o.id])}
 const sayClean=t=>String(t).split("\n").map(ln=>{const x=ln.trim()
 return/^\|.*\|$/.test(x)?x.slice(1,-1).split("|").map(c=>c.trim()).filter(Boolean).join(EN?", ":"، "):x}).filter(Boolean).join(". ").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/[«»“”]/g,"")
 const readText=()=>sayClean([u.newScene?u.scene||"":"",...u.items.flatMap((it,k)=>[it.stem,...it.opts.map((o,j)=>hasPics(it)?ORD[j]:LET[j]+". "+(o.text||""))])].join("\n"))
-h(`<section class="section dn"${DN}><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${SS?u.newScene?tx("مصدر جديد","New source"):tx("المصدر","The source"):AR&&LSN(u)?tx("🎧 الاستماع","🎧 Listening"):NNA?u.newScene?"New text":"The text":EN?young?u.newScene?"🔊 New story":"The story":u.newScene?"New text":"The text":AR&&LSN(u)?"🎧 الاستماع":MY&&young?u.newScene?"🔊 قصة جديدة":"القصة":MY||AR?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${darnaStem(u.scene)}${AR&&LSN(u)?listenBox(u):""}</div>`:""}\n        <div class="dn-card">\n          ${young||SSA&&clips().length&&(!u.newScene||(M[first.id]||{}).scene)?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="${tx("استمع إلى السؤال","Listen to the question")}">🔊 ${SS?tx("اقرأ لي","Read to me"):tx("استمع","Listen")}</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!ans[u.items[k-1].id]?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
+h(`<section class="section dn"${DN}><div class="wrap">${head()}\n        ${u.scene?`<div class="dn-scene${u.newScene?" new":""}"><span class="dn-sk">${SS?u.newScene?tx("مصدر جديد","New source"):tx("المصدر","The source"):AR&&LSN(u)?tx("🎧 الاستماع","🎧 Listening"):NNA?u.newScene?"New text":"The text":EN?young?u.newScene?"🔊 New story":"The story":u.newScene?"New text":"The text":AR&&LSN(u)?"🎧 الاستماع":MY&&young?u.newScene?"🔊 قصة جديدة":"القصة":MY||AR?u.newScene?"نص جديد":"النص":u.newScene?"مشهد جديد":"المشهد"}</span>${u.items[0]&&(M[u.items[0].id]||{}).scenePic?`<img class="dn-scpic" src="${esc(M[u.items[0].id].scenePic)}" alt="">`:""}${darnaStem(u.scene)}${AR&&LSN(u)?listenBox(u):""}</div>`:""}\n        <div class="dn-card">\n          ${young||SSA&&clips().length&&(!u.newScene||(M[first.id]||{}).scene)?`<button class="btn btn-ghost btn-small dn-say" id="dnSay" type="button" aria-label="${tx("استمع إلى السؤال","Listen to the question")}">🔊 ${SS?tx("اقرأ لي","Read to me"):tx("استمع","Listen")}</button>`:""}\n          ${u.items.map((it,k)=>`<fieldset class="dn-item${k&&!dnFull(u.items[k-1],ans[u.items[k-1].id])?" wait":""}" data-q="${it.id}"><legend class="dn-stem">${darnaStem(it.stem)}</legend>\n            ${(M[it.id]||{}).stim?`<img class="dn-stim" src="${esc(M[it.id].stim)}" alt="">`:""}\n            ${dnKind(it)?dnPlay(it,ans[it.id],tx,EN):(()=>{const P=(M[it.id]||{}).opts||{},pics=it.opts.length&&it.opts.every(o=>P[o.id])
 return`<div class="dn-opts${pics?" pics"+(it.opts.length===4?" n4":""):""}">${it.opts.map((o,j)=>`<button type="button" class="dn-opt${pics?" dn-pic":""}${ans[it.id]===String(o.id)?" on":""}" data-o="${esc(o.id)}" aria-pressed="${ans[it.id]===String(o.id)}"${pics?` aria-label="${LET[j]}: ${esc(o.text||"")}"`:""}>${pics?`<img src="${esc(P[o.id])}" alt="">`:""}<span class="dn-l">${LET[j]}</span>${pics?"":`<span${EN?' dir="ltr"':""}>${esc(o.text||"")}</span>`}</button>`).join("")}</div>`})()}</fieldset>`).join("")}\n          <div class="dn-sure${allAns()?"":" wait"}"><p>${tx("هل أنت متأكد من إجابتك؟","Are you sure of your answer?")}</p>\n            <button type="button" class="dn-s${sure[first.id]===true?" on":""}" data-s="1">😊 ${tx("متأكد","Sure")}</button>\n            <button type="button" class="dn-s${sure[first.id]===false?" on":""}" data-s="0">🤔 ${tx("غير متأكد","Not sure")}</button></div>\n          <div class="row-actions"><button class="btn btn-dawn" id="dnNext" ${allAns()&&sure[first.id]!=null?"":"disabled"}>${ui===units.length-1?tx("أنهيت البنود","I have finished"):tx("التالي ←","Next →")}</button></div>\n          <p class="muted small">${tx("لا يمكن الرجوع إلى هذا البند بعد الانتقال منه.","You cannot come back to this question after you move on.")}</p>\n        </div></div></section>`)
 if(y0!=null)window.scrollBy({top:main.querySelector(".dn-card").getBoundingClientRect().top-y0,behavior:"instant"})
 paintNet()
@@ -11563,10 +11571,24 @@ done()}
 lsnAudio.play().catch(()=>lsnAudio&&lsnAudio.onerror())}
 const sayB=document.getElementById("dnSay")
 if(sayB)sayB.onclick=()=>darnaPlay(clips(),()=>darnaSay(readText()))
-main.querySelectorAll(".dn-item").forEach(fs=>fs.querySelectorAll(".dn-opt").forEach(b=>b.onclick=()=>{if(fs.classList.contains("wait"))return
+main.querySelectorAll(".dn-item").forEach(fs=>fs.querySelectorAll(".dn-opt[data-o]").forEach(b=>b.onclick=()=>{if(fs.classList.contains("wait"))return
 ans[fs.dataset.q]=b.dataset.o
 keep()
 show()}))
+main.querySelectorAll(".dn-item").forEach(fs=>{const it=u.items.find(x=>String(x.id)===fs.dataset.q),q=fs.dataset.q
+if(!it||!dnKind(it))return
+const again=sel=>{keep()
+show()
+const el=main.querySelector(`.dn-item[data-q="${q}"] ${sel}`)
+if(el)el.focus({preventScroll:true})}
+fs.querySelectorAll("[data-ord]").forEach(b=>b.onclick=()=>{if(fs.classList.contains("wait"))return
+const o=b.dataset.ord,v=String(ans[q]||"")
+ans[q]=v.includes(o)?v.replace(o,""):v+o
+again(`[data-ord="${o}"]`)})
+fs.querySelectorAll("select[data-row]").forEach(b=>b.onchange=()=>{const i=+b.dataset.row,v=(String(ans[q]||"")+"--------").slice(0,it.opts.length).split("").map(c=>b.value&&c===b.value?"-":c)
+v[i]=b.value||"-"
+ans[q]=v.join("")
+again(`select[data-row="${i}"]`)})})
 main.querySelectorAll(".dn-s").forEach(b=>b.onclick=()=>{if(!allAns())return
 sure[first.id]=b.dataset.s==="1"
 keep()
@@ -11722,8 +11744,8 @@ const thanks=()=>PX.practice&&pxLive?(fin(0),mxMsg(EN||PX.track==="non_native",P
 if((!t||p===true)&&spT&&spD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-sp-"+id)){darnaRecite(id,spT,()=>pageDarnaDone(id),EN)
 return}if((!t||p===true)&&rdT&&rdD!==true&&stu()&&!sessionStorage.getItem("hira-mx-skip-rd-"+id)){darnaRecite(id,rdT,()=>pageDarnaDone(id),EN)
 return}if(!t||p===true||!stu()){thanks()
-return}const WAR=!!(am&&am.subject_id===9)
-const NW=WAR&&am&&am.track==="non_native",B=(ar,en)=>NW?`${ar} · ⁨${en}⁩`:ar
+return}const WAR=!!(am&&am.subject_id===9),WSS=!!(am&&am.subject_id===10),WSE=WSS&&EN
+const NW=WAR&&am&&am.track==="non_native",B=(ar,en)=>WSE?en:NW?`${ar} · ⁨${en}⁩`:ar
 const DK="hira-darna-w-"+id
 let txt=""
 try{txt=localStorage.getItem(DK)||""}catch(e){}const TK=DK+"-t"
@@ -11731,7 +11753,7 @@ let t0=0
 try{t0=+localStorage.getItem(TK)||0}catch(e){}if(!t0){t0=Date.now()
 try{localStorage.setItem(TK,String(t0))}catch(e){}}const words=s=>(String(s).trim().match(/\S+/g)||[]).length
 const paras=String(t.prompt_ar||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean)
-h(`<section class="section dn"><div class="wrap dn-card dn-write">\n      <span class="dn-sk">${WAR?B("الكتابة","Writing"):"السؤال المكتوب"}</span><h1>${esc(t.kind_ar||"فقرة")}</h1>\n      ${paras.map((x,k)=>`<p class="${k?"dn-src":""}">${esc(x)}</p>`).join("")}\n      <p><b>${WAR?B("تذكّر وأنت تكتب:","Remember"):"في فقرتك بيّن:"}</b></p><ol class="dn-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ol>\n      ${t.mins?`<p class="muted small" id="dnWt">${B(`الوقت المقترح ${t.mins} دقيقة.`,`Suggested time: ${t.mins} minutes.`)}</p>`:""}\n      <textarea id="dnW" rows="9" dir="auto" aria-label="إجابتك">${esc(txt)}</textarea>\n      <p class="muted small"><span id="dnWc">${words(txt)}</span> ${NW?B("كلمة",`words${t.min_words?` (${t.min_words}–${t.max_words})`:""}`):`كلمة${t.min_words?` (المطلوب ${t.min_words}–${t.max_words})`:""}`}</p>\n      <div class="row-actions"><button class="btn btn-dawn" id="dnWs">${WAR?B("سلّم كتابتك","Submit"):"سلّم الفقرة"}</button></div></div></section>`)
+h(`<section class="section dn"${WSE?' lang="en" dir="ltr"':""}><div class="wrap dn-card dn-write">\n      <span class="dn-sk">${WAR?B("الكتابة","Writing"):B("السؤال المكتوب","Written question")}</span><h1>${esc(t.kind_ar||"فقرة")}</h1>\n      ${WSS?paras.map((x,k)=>`<div class="${k?"dn-src":""}">${darnaStem(x)}</div>`).join(""):paras.map((x,k)=>`<p class="${k?"dn-src":""}">${esc(x)}</p>`).join("")}\n      <p><b>${WAR?B("تذكّر وأنت تكتب:","Remember"):WSS?B("في فقرتك:","In your paragraph:"):"في فقرتك بيّن:"}</b></p><ol class="dn-crit">${(t.crit||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ol>\n      ${t.mins?`<p class="muted small" id="dnWt">${B(`الوقت المقترح ${t.mins} دقيقة.`,`Suggested time: ${t.mins} minutes.`)}</p>`:""}\n      <textarea id="dnW" rows="9" dir="auto" aria-label="${B("إجابتك","Your answer")}">${esc(txt)}</textarea>\n      <p class="muted small"><span id="dnWc">${words(txt)}</span> ${NW||WSE?B("كلمة",`words${t.min_words?` (${t.min_words}–${t.max_words})`:""}`):`كلمة${t.min_words?` (المطلوب ${t.min_words}–${t.max_words})`:""}`}</p>\n      <div class="row-actions"><button class="btn btn-dawn" id="dnWs">${WAR?B("سلّم كتابتك","Submit"):B("سلّم الفقرة","Submit")}</button></div></div></section>`)
 const ta=document.getElementById("dnW"),wc=document.getElementById("dnWc");["paste","drop"].forEach(k=>ta.addEventListener(k,e=>{e.preventDefault()
 toast(CT("اكتب بنفسك. اللصق غير متاح في الاختبار.","Type your own answer. Pasting is off in this test."))}))
 ta.oninput=()=>{wc.textContent=words(ta.value)
@@ -11740,12 +11762,12 @@ if(t.mins){const iv=setInterval(()=>{const el=document.getElementById("dnWt")
 if(!el){clearInterval(iv)
 return}const rem=t.mins*60-Math.floor((Date.now()-t0)/1e3)
 el.textContent=rem>0?B(`الوقت المقترح ${t.mins} دقيقة · بقي ${Math.ceil(rem/60)} د`,`${Math.ceil(rem/60)} min left`):B("انتهى الوقت المقترح. اختم فقرتك وسلّمها.","Time is up. Finish and submit.")},1e3)}document.getElementById("dnWs").onclick=async e=>{const v=ta.value.trim(),n=words(v)
-if(n<10){toast(WAR?B("اكتب نصّك أولًا","Write your text first"):"اكتب فقرتك أولًا")
-return}if(t.min_words&&n<t.min_words&&!confirm(NW?`Your text has ${n} words; at least ${t.min_words} are needed. Submit it as it is?`:`${WAR?"كتابتك":"فقرتك"} ${n} كلمة، والمطلوب ${t.min_words} على الأقل. هل تسلّمها كما هي؟`))return
+if(n<10){toast(WAR?B("اكتب نصّك أولًا","Write your text first"):B("اكتب فقرتك أولًا","Write your paragraph first"))
+return}if(t.min_words&&n<t.min_words&&!confirm(NW||WSE?`Your text has ${n} words; at least ${t.min_words} are needed. Submit it as it is?`:`${WAR?"كتابتك":"فقرتك"} ${n} كلمة، والمطلوب ${t.min_words} على الأقل. هل تسلّمها كما هي؟`))return
 e.target.disabled=true
 const{error}=await RPC("bench_prod_submit",{p_form:id,p_task:"writing",p_text:v})
 if(error){e.target.disabled=false
-toast(/window closed/.test(error.message)?"انتهت فترة الاختبار، ولم تعد الفقرة تُستقبل.":"تعذّر التسليم، حاول مرة أخرى")
+toast(/window closed/.test(error.message)?B("انتهت فترة الاختبار، ولم تعد الفقرة تُستقبل.","The test window has closed."):B("تعذّر التسليم، حاول مرة أخرى","Could not submit. Please try again."))
 return}try{localStorage.removeItem(DK)
 localStorage.removeItem(TK)}catch(e2){}if(spT||rdT)pageDarnaDone(id)
 else thanks()}}var mxStaffBlocked=()=>{if(!(state.session&&isStaff()&&!isSuper()&&!isSchoolAdmin()))return false
@@ -11950,7 +11972,7 @@ const pc=(a,n)=>n?Math.round(a/n*100)+"%":"—"
 const RS={sample:["عيّنة عشوائية","ok"],low:["ثقة منخفضة","warn"],concern:["تنبيه","warn"],unmarked:["لم تُصحَّح بعد","warn"],other:["",""]}
 const TR=t=>/^non_native/.test(t||"")?"غير الناطقين"+(/:\d/.test(t)?" · المستوى "+t.split(":")[1]:""):"الناطقون"
 h(`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/darna">${MX_NAME.darna} · إدارة الجلسات</a></div>\n        <h1>مراجعة الفقرات</h1><p>درجة الذكاء الاصطناعي هي الرسمية. تُعرض هنا العيّنة العشوائية (5%) والفقرات منخفضة الثقة أو المنبَّه عليها.</p>\n        <div class="seg" style="margin-top:10px"><a role="button" href="#/darna-review" aria-pressed="${!showAll}">للمراجعة</a><a role="button" href="#/darna-review?all=1" aria-pressed="${showAll}">كل الفقرات</a></div></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">\n        <div class="kpis"><div><b>${R.length}</b><span>الفقرات هنا</span></div><div><b>${R.filter(r=>r.reviewed).length}</b><span>راجعتَها</span></div>\n          <div><b>${pc(agree,rev.length)}</b><span>اتفاق تام مع الذكاء الاصطناعي</span></div><div><b>${pc(within,rev.length)}</b><span>ضمن الفرق المسموح</span></div></div>\n        ${rev.length>=20&&agree/rev.length<.85?`<p class="br-judge">الاتفاق التام دون 85%. راجع تعليمات التصحيح قبل إصدار التقارير.</p>`:""}\n        <div id="dnRv">${R.map((r,i)=>{const x=RS[r.reason]||RS.other
-return`<div class="bp-card dn-rv" data-i="${i}"><div class="bp-h"><b>${SUBJ[r.assessment_id]===9?"العربية · ":""}${esc(r.school||"")} · ${esc(GR(r.year_group))} · ${TR(r.track)} · الصيغة ${r.form||""}</b>\n              ${x[0]?`<span class="pill ${x[1]}">${x[0]}</span>`:""} ${r.reviewed?`<span class="pill ok">روجعت · ${r.total}/${MXS(r)}</span>`:""}</div>\n            <div class="bp-text">${esc(r.text_ar||"")}</div><p class="muted small">${r.words} كلمة</p>\n            ${r.ai!=null?`<div class="dn-ai"><b>الذكاء الاصطناعي: ${r.ai}/${MXS(r)}</b> ${r.confidence==="low"?'<span class="pill warn">ثقة منخفضة</span>':""}<p>${esc(r.why||"")}</p>\n              ${(r.concerns||[]).length?`<p class="small dn-ai-c">⚠ ${r.concerns.map(esc).join(" · ")}</p>`:""}</div>`:""}\n            <div class="bp-meta"><span class="bp-lvs">${Array.from({length:MXS(r)+1},(_,j)=>MXS(r)-j).map(l=>`<label><input type="radio" name="rv-${i}" value="${l}" ${(r.reviewed?r.total:r.ai)===l?"checked":""}><span>${l}</span></label>`).join("")}</span>\n              <button class="btn btn-primary btn-small" data-ok="${i}">${r.reviewed?"تحديث":"اعتمد"}</button>\n              <button class="btn btn-ghost btn-small" data-re="${i}">أعد التصحيح الآلي</button></div></div>`}).join("")||'<div class="empty"><strong>لا فقرات للمراجعة</strong>تظهر الفقرات هنا بعد أن يسلّمها الطلاب.</div>'}</div>\n      </div></section>`)
+return`<div class="bp-card dn-rv" data-i="${i}"><div class="bp-h"><b>${SUBJ[r.assessment_id]===9?"العربية · ":SUBJ[r.assessment_id]===10?"الدراسات · ":""}${esc(r.school||"")} · ${esc(GR(r.year_group))} · ${TR(r.track)} · الصيغة ${r.form||""}</b>\n              ${x[0]?`<span class="pill ${x[1]}">${x[0]}</span>`:""} ${r.reviewed?`<span class="pill ok">روجعت · ${r.total}/${MXS(r)}</span>`:""}</div>\n            <div class="bp-text">${esc(r.text_ar||"")}</div><p class="muted small">${r.words} كلمة</p>\n            ${r.ai!=null?`<div class="dn-ai"><b>الذكاء الاصطناعي: ${r.ai}/${MXS(r)}</b> ${r.confidence==="low"?'<span class="pill warn">ثقة منخفضة</span>':""}<p>${esc(r.why||"")}</p>\n              ${(r.concerns||[]).length?`<p class="small dn-ai-c">⚠ ${r.concerns.map(esc).join(" · ")}</p>`:""}</div>`:""}\n            <div class="bp-meta"><span class="bp-lvs">${Array.from({length:MXS(r)+1},(_,j)=>MXS(r)-j).map(l=>`<label><input type="radio" name="rv-${i}" value="${l}" ${(r.reviewed?r.total:r.ai)===l?"checked":""}><span>${l}</span></label>`).join("")}</span>\n              <button class="btn btn-primary btn-small" data-ok="${i}">${r.reviewed?"تحديث":"اعتمد"}</button>\n              <button class="btn btn-ghost btn-small" data-re="${i}">أعد التصحيح الآلي</button></div></div>`}).join("")||'<div class="empty"><strong>لا فقرات للمراجعة</strong>تظهر الفقرات هنا بعد أن يسلّمها الطلاب.</div>'}</div>\n      </div></section>`)
 main.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const r=R[+b.dataset.ok],v=main.querySelector(`input[name="rv-${b.dataset.ok}"]:checked`)
 if(!v){toast("اختر الدرجة")
 return}b.disabled=true
