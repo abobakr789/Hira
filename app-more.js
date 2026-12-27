@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="d970ae17ec5c"
+window.__moreBuild="c627050510ec"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -6833,15 +6833,10 @@ var secHead=S=>`<div class="v2-sh"><h1 class="v2-ink">${esc(CT(S.ar,S.en))}</h1>
 var trackCards=items=>{const en=LANG==="en",live=items.some(x=>x.href)
 return`<div class="em-stage em-tracks t${items.length}">${live?'<svg class="em-wave" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M10 38C160 8 310 58 450 30S740 54 890 28"/></svg>':""}<div class="em-grid">${items.map(it=>{const d=en||it.lang==="en"?"ltr":"rtl",bd=TRK_BADGE[it.bd],tag=it.href?"a":"div"
 return`<${tag} class="em no-brand${it.href?"":" em-off"}" data-subj="${it.c}"${it.href?` href="${it.href}"`:""}><span class="em-bd${it.bd==="en"?" en":""}">${bd?CT(...bd):`<bdi dir="ltr">${it.bd}</bdi>`}</span><span class="em-pic">${window.HiraaEmblems[it.em]}</span><b dir="${d}" lang="${d==="ltr"?"en":"ar"}">${esc(en&&it.en?it.en:it.ar)}${it.code?`<span class="sr-only"> ${it.code}</span>`:""}</b><small dir="${d}" lang="${d==="ltr"?"en":"ar"}">${esc(en&&it.se?it.se:it.sub).replace(" · ","<i> · </i>")}</small>${it.href?`<span class="em-go" aria-hidden="true">${CT("دخول المسار ←","Explore →")}</span>`:`<span class="em-go em-soon">${CT("قيد الإعداد","Coming Soon")}</span>`}</${tag}>`}).join("")}</div></div>`}
-function hiraaCurr(S,h){setNav("grades")
-state.pageSubject=null
-setTheme()
-const title=CT(S.ar,S.en),soon=`<span class="hc-soon">${CT("قيد الإعداد","Coming Soon")}</span>`
-h(`<section class="section sec-page em-page" data-sec="hiraa"><div class="wrap">${secBack()}${secHead(S)}\n        <div class="hc-abj no-brand"><span class="hc-abj-pic">${window.HiraaEmblems.hiraa}</span><div class="hc-abj-t"><h2>${CT("أبجد · مسار الدعم والتأسيس","Abjad · Support & Foundation Track")}</h2><p>${CT("تأسيس سريع في العربية، يبدؤه الطالب من أي صف، من 2 إلى 12.","Fast Arabic foundation, starting from any grade (2–12).")}</p>\n          <div class="hc-paths"><div class="hc-path off"><b>${CT("للناطقين بالعربية","For Arabic Speakers")}</b><small>${CT("القراءة والطلاقة والإملاء","Reading, fluency & dictation")}</small>${soon}</div>\n            <a class="hc-path" href="#/abjad"><b>${CT("لغير الناطقين","For Non-Native Learners")}</b><small>${CT("من الحروف إلى الجمل","From letters to sentences")}</small><span class="hc-go">${CT("24 درسًا","24 Lessons")}</span></a></div></div></div>\n        <h2 class="hc-up">${CT("مسارات منهج حراء القادمة","Upcoming Hiraa Curriculum Tracks")}</h2>\n        ${trackCards(secItems(S))}\n      </div></section>`)
-document.title=CT("حراء | ","Hiraa | ")+title}async function pageSection(id){const h=navH()
+async function pageSection(id){const h=navH()
 const S=SECTIONS[id]
 if(!S||S.superOnly&&!isSuper()){location.hash="#/"
-return}if(S.superOnly)return hiraaCurr(S,h)
+return}if(S.superOnly)return manhajHome(S,h)
 setNav("grades")
 state.pageSubject=SUBJECTS[id]?id:null
 setTheme()
@@ -26012,7 +26007,200 @@ setNav("")
 if(!isSuper()){location.hash="#/"
 return}const{data}=await sb.from("lessons").select("code, units!inner(track, term, sort_order), sort_order").eq("units.track","launch").eq("is_published",true)
 const L=(data||[]).sort((a,b)=>a.units.term-b.units.term||a.units.sort_order-b.units.sort_order||a.sort_order-b.sort_order),n=L.length,at=d=>({done:d,total:n,next:d<n?{n:d+1,code:L[d].code}:null})
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/abjad">${CT("أبجد","Abjad")}</a></div><h1>${CT("بطاقة الطالب في أبجد","The Abjad student card")}</h1><p class="muted">${CT("معاينة للمشرف. لا يراها أي طالب الآن.","Admin preview. No student sees this now.")}</p></div></section>\n      <section class="section"><div class="wrap abj-pv">${n?[[CT("قبل البدء","Before starting"),0],[CT("في الطريق","On the way"),Math.min(5,n-1)],[CT("بعد الإتمام","When finished"),n]].map(([t,d])=>`<h2>${t}</h2><div class="abj-two">${abjadCard(at(d),false)}${abjadCard(at(d),true)}</div>`).join(""):`<p class="muted">${CT("لا دروس منشورة في أبجد.","No published Abjad lessons.")}</p>`}</div></section>`)}var ecaImg=(kind,cls)=>`<img class="${cls||"ec-art"}" src="art/banner/${ECA_ART[kind]||ECA_ART.custom}.webp" alt="" width="720" height="480" loading="lazy">`
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/abjad">${CT("أبجد","Abjad")}</a></div><h1>${CT("بطاقة الطالب في أبجد","The Abjad student card")}</h1><p class="muted">${CT("معاينة للمشرف. لا يراها أي طالب الآن.","Admin preview. No student sees this now.")}</p></div></section>\n      <section class="section"><div class="wrap abj-pv">${n?[[CT("قبل البدء","Before starting"),0],[CT("في الطريق","On the way"),Math.min(5,n-1)],[CT("بعد الإتمام","When finished"),n]].map(([t,d])=>`<h2>${t}</h2><div class="abj-two">${abjadCard(at(d),false)}${abjadCard(at(d),true)}</div>`).join(""):`<p class="muted">${CT("لا دروس منشورة في أبجد.","No published Abjad lessons.")}</p>`}</div></section>`)}var mhT=(a,b)=>LANG==="en"&&b?b:a
+var mhErr=e=>e&&e.mh===403?mhT("هذا الجزء غير متاح لحسابك.","This part is not available for your account."):mhT("تعذّر التحميل. تحقّق من الاتصال ثم حاول مرة أخرى.","Could not load. Check your connection, then try again.")
+async function mhCall(body){const{data,error}=await sb.functions.invoke("manhaj-media",{body})
+if(error)throw Object.assign(new Error("manhaj"),{mh:error.context&&error.context.status||0})
+return data}function mhUser(){const u=state.session&&state.session.user&&state.session.user.id||""
+if(MH.uid!==u){MH.cat=null
+MH.books={}
+MH.teach={}
+MH.rows=null
+MH.uid=u}return u}async function mhCat(){mhUser()
+if(!MH.cat)MH.cat=(await mhCall({op:"catalog"})).catalog
+return MH.cat}async function mhLoad(kind,id){mhUser()
+const K=kind==="teacher"?MH.teach:MH.books,c=K[id]
+if(c&&Date.now()-c.t<MH_TTL)return c
+const d=await mhCall({op:kind,id})
+return K[id]={...d,t:Date.now()}}var mhSaves=()=>!!mhUser()&&(isStudent()||isSuper())
+async function mhRows(){const u=mhUser()
+if(!mhSaves())return{}
+if(!MH.rows){const{data}=await sb.from("manhaj_progress").select("book_id,unit,lesson,lanterns,last_page,updated_at").eq("student_id",u)
+MH.rows={};(data||[]).forEach(r=>{MH.rows[`${r.book_id}/${r.unit}/${r.lesson}`]=r})}return MH.rows}async function mhSave(book,unit,lesson,patch){if(!mhSaves())return false
+const rows=await mhRows(),k=`${book}/${unit}/${lesson}`,old=rows[k]
+if(old&&Object.keys(patch).every(x=>old[x]===patch[x]))return true
+const{error}=await sb.from("manhaj_progress").upsert({student_id:MH.uid,book_id:book,unit,lesson,...patch},{onConflict:"student_id,book_id,unit,lesson"})
+if(error)return false
+rows[k]={book_id:book,unit,lesson,lanterns:0,...old,...patch,updated_at:(new Date).toISOString()}
+return true}var mhLamp=on=>`<svg class="mh-lamp${on?" on":""}" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><circle class="a" cx="12" cy="3" r="2"/><path class="a" d="M4.5 11C6 7 9 5.5 12 5.5S18 7 19.5 11Z"/><path class="b" d="M5.5 11h13l-2 14h-9Z"/><path class="a" d="M6.5 25h11v3.5h-11Z"/><path class="f" d="M12 13.5c2.6 3 2.8 6.4 0 7.5-2.8-1.1-2.6-4.5 0-7.5Z"/></svg>`
+var mhUnitNo=u=>u.number==null?7:u.number
+var mhUnitName=(u,en)=>u.kind==="unit"?en?`Unit ${u.number}`:`الوحدة ${u.number}`:u.kind==="appendix"?mhT("الملحق","Appendix"):mhT("ما لا يسعني جهله","Essentials")
+var mhMeta=b=>{const ie=b.subject==="islamic_education"
+return{ie,subj:ie?mhT("التربية الإسلامية","Islamic Education"):mhT("اللغة العربية","Arabic Language"),track:{native:mhT("للناطقين بالعربية","For Arabic speakers"),non_native:mhT("للناطقين بغيرها","For non-native speakers"),arabic_edition:mhT("الطبعة العربية","Arabic edition"),english_edition:mhT("الطبعة الإنجليزية","English edition")}[b.track]}}
+var mhTk=x=>`${mhT("منهج حراء العام","Hiraa General Curriculum")}<i> · </i><span class="mh-tn">${x}</span>`
+var mhLv=n=>mhT(`المستوى ${n}`,`Level ${n}`)
+var mhBack=(href,t)=>secBack(href,esc(t))
+var mhRev=()=>`<p class="mh-rev">${mhT("قيد المراجعة الشرعية: لم يعتمد هذه الكتب مختص شرعي بعد.","Sharia review pending: no specialist has approved these books yet.")}</p>`
+var mhOnly=()=>MANHAJ_OPEN?"":`<p class="mh-only">${mhT("يظهر للمشرف وحده","Visible to the super admin only")}</p>`
+async function manhajHome(S,h){setNav("grades")
+state.pageSubject=null
+setTheme()
+const title=CT(S.ar,S.en),soon=`<span class="hc-soon">${CT("قيد الإعداد","Coming Soon")}</span>`,E=window.HiraaEmblems||{}
+const panel=(k,t,sub)=>`<div class="mh-ed"><h3>${t}</h3><p>${sub}</p><div class="mh-lvs" data-ed="${k}"><p class="muted">${mhT("لحظة من فضلك","One moment")}</p></div></div>`
+h(`<section class="section sec-page em-page mh" data-sec="hiraa"><div class="wrap">${secBack()}${secHead(S)}\n        <article class="mh-track" data-t="ar"><header><span class="mh-em">${E.arabic||""}</span><div><h2>${mhTk(mhT("اللغة العربية","Arabic Language"))}</h2><p>${mhT("12 مستوى، وفي كل مستوى ست وحدات. لكل كتاب طالب دليل معلم.","12 levels, six units in each. Every student book has a teacher guide.")}</p></div></header>\n          <div class="mh-eds">${panel("GLB-AR-N",mhT("للناطقين بالعربية","For Arabic speakers"),mhT("من تمييز الحروف إلى نقد النصوص","From first letters to critical reading"))}${panel("GLB-AR-NN",mhT("للناطقين بغيرها","For non-native speakers"),mhT("من الصفر إلى ⁦B2.2⁩ هدفًا، بإطار ⁦CEFR⁩","From zero, aiming for B2.2 on the CEFR"))}</div></article>\n        <article class="mh-track" data-t="ie"><header><span class="mh-em">${E.islamic||""}</span><div><h2>${mhTk(mhT("التربية الإسلامية","Islamic Education"))}</h2><p>${mhT("12 مستوى بطبعتين متطابقتين في الوحدات.","12 levels in two editions with the same units.")}</p>${mhRev()}</div></header>\n          <div class="mh-eds">${panel("GLB-IE-AR",mhT("الطبعة العربية","Arabic edition"),mhT("لمن يدرس الإسلامية بالعربية","For learners who study in Arabic"))}${panel("GLB-IE-EN",mhT("الطبعة الإنجليزية","English edition"),mhT("لمن يدرس الإسلامية بالإنجليزية","For learners who study in English"))}</div></article>\n        <div class="hc-abj no-brand"><span class="hc-abj-pic">${window.HiraaEmblems.hiraa}</span><div class="hc-abj-t"><h2>${CT("أبجد · مسار الدعم والتأسيس","Abjad · Support & Foundation Track")}</h2><p>${CT("تأسيس سريع في العربية، يبدؤه الطالب من أي صف، من 2 إلى 12.","Fast Arabic foundation, starting from any grade (2–12).")}</p>\n          <div class="hc-paths"><div class="hc-path off"><b>${CT("للناطقين بالعربية","For Arabic Speakers")}</b><small>${CT("القراءة والطلاقة والإملاء","Reading, fluency & dictation")}</small>${soon}</div>\n            <a class="hc-path" href="#/abjad"><b>${CT("لغير الناطقين","For Non-Native Learners")}</b><small>${CT("من الحروف إلى الجمل","From letters to sentences")}</small><span class="hc-go">${CT("24 درسًا","24 Lessons")}</span></a></div></div></div>\n      </div></section>`)
+document.title=CT("حراء | ","Hiraa | ")+title
+const box=k=>document.querySelector(`[data-ed="${k}"]`)
+try{const[c,rows]=await Promise.all([mhCat(),mhRows().catch(()=>({}))])
+if(!box("GLB-AR-N"))return
+const started=new Set(Object.values(rows).map(r=>r.book_id))
+const tile=b=>`<a class="mh-lv${started.has(b.id)?" on":""}" href="#/manhaj/${b.id}" aria-label="${mhLv(b.level)}${started.has(b.id)?mhT("، بدأته",", started"):""}"><b dir="ltr">${b.level}</b></a>`;["GLB-AR-N","GLB-AR-NN","GLB-IE-AR","GLB-IE-EN"].forEach(k=>{const L=c.books.filter(b=>b.id.startsWith(k+"-LV")),by=[]
+if(k==="GLB-AR-NN")L.forEach(b=>{const g=by.find(x=>x[0]===b.cefr_target)
+g?g[1].push(b):by.push([b.cefr_target,[b]])})
+box(k).innerHTML=by.length?`<div class="mh-cefr">${by.map(([t,x])=>`<div><span dir="ltr">${esc(t)}</span><div class="mh-row">${x.map(tile).join("")}</div></div>`).join("")}</div>`:`<div class="mh-row">${L.map(tile).join("")}</div>`})}catch(e){document.querySelectorAll("[data-ed]").forEach(x=>{x.innerHTML=`<p class="muted">${esc(mhErr(e))}</p>`})}}var mhRun=t=>/[\u0621-\u064A]/.test(t)?t.split(/([A-Za-z][A-Za-z0-9 ,.’'!?;:()“”"–-]*)/).map((x,i)=>{if(i%2===0||!/ /.test(x.trim()))return esc(x)
+const y=x.trimEnd()
+return`<bdi dir="ltr">${esc(y)}</bdi>${x.slice(y.length)}`}).join(""):esc(t)
+var mhIn=t=>String(t).split(/(\*\*[^*]+\*\*)/).map((x,i)=>i%2?`<b>${mhRun(x.slice(2,-2))}</b>`:mhDir(t)==="rtl"?x.trim()&&!/[\u0621-\u064A]/.test(x)&&/[A-Za-z].* /.test(x)?x.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,a,m,z)=>`${a}<bdi dir="ltr">${esc(m)}</bdi>${z}`):mhRun(x):esc(x)).join("").replace(/\n/g,"<br>").replace(/ﷺ/g,'<span class="mh-pbuh">ﷺ</span>')
+var mhDir=t=>{const m=String(t||"").replace(/\*\*[^*]{0,3}\*\*|[\d.\-\s]+/g,"").match(/[\u0621-\u064Aa-zA-Z]/)
+return m&&/[a-zA-Z]/.test(m[0])?"ltr":"rtl"}
+function mhBlocks(blocks,img,seen){const out=[]
+let lamps=0,figs=null,strip=null
+const pic=(b,c)=>img[b.src]?`<img class="${c}" src="${esc(img[b.src])}" alt="${esc(b.alt||"")}" loading="lazy" decoding="async"${b.w?` style="--w:${b.w}px"`:""}>`:""
+const flush=()=>{if(figs)out.push(`<div class="mh-figs"${/dir="ltr"/.test(figs[0])?' dir="ltr"':""}>${figs.join("")}</div>`)
+if(strip)out.push(`<div class="mh-strip">${strip.join("")}</div>`)
+figs=strip=null}
+const lamp=()=>{const n=lamps
+lamps=0
+return n?`<span class="mh-hard" title="${mhT("درجة التحدي","Challenge level")}">${mhLamp(1).repeat(Math.min(n,3))}</span>`:""}
+for(let i=0;i<blocks.length;i++){const b=blocks[i],nx=blocks[i+1]
+if(b.type==="image"){if(/\/on\.webp$/.test(b.src)){flush()
+lamps++
+continue}if(/\/off\.webp$/.test(b.src)){if(nx&&nx.type==="text"){flush()
+out.push(`<p class="mh-can" dir="${mhDir(nx.text)}">${mhLamp(0)}<span>${mhIn(nx.text)}</span></p>`)
+i++}continue}const w=b.w||0,cap=nx&&nx.type==="text"&&nx.text.length<80&&!/^(\*\*\d|\d+\.|- |الدرس |Lesson )/.test(nx.text)
+if(w>=120&&cap&&!(w>=400)){if(strip)flush();(figs=figs||[]).push(`<figure>${pic(b,"")}<figcaption dir="${mhDir(nx.text)}">${mhIn(nx.text)}</figcaption></figure>`)
+i++
+continue}if(w&&w<34&&!b.alt)continue
+if(w>=45&&w<110&&nx&&nx.type==="text"&&/^\*\*[^*\d]{2,24}\*\*/.test(nx.text)){flush()
+out.push(`<div class="mh-say">${pic(b,"")}<p dir="${mhDir(nx.text)}">${mhIn(nx.text)}</p></div>`)
+i++
+continue}if(figs)flush();(strip=strip||[]).push(pic(b,""))
+continue}if(b.type==="text"&&!b.text.trim())continue
+flush()
+if(b.type==="heading"){const k=b.text.trim()
+if(b.level===1){if(seen&&seen.has(k))continue
+if(seen)seen.add(k)}out.push(`<h${b.level===1?3:4} dir="${mhDir(b.text)}">${lamp()}${mhIn(b.text)}</h${b.level===1?3:4}>`)
+continue}if(b.type==="ayah"){out.push(`<p class="mh-ayah" dir="rtl" lang="ar">${esc(b.text)}</p>`)
+continue}if(b.type==="list"){out.push(`<ul class="mh-ul">${b.items.map(x=>`<li dir="${mhDir(x)}">${mhIn(x)}</li>`).join("")}</ul>`)
+continue}if(b.type==="table"){const[hd,...rs]=b.rows
+out.push(`<div class="mh-tb" tabindex="0" role="group" aria-label="${mhT("جدول","Table")}"><table dir="${mhDir(hd.join(" ")+rs.map(r=>r.join(" ")).join(" "))}"><thead><tr>${hd.map(c=>`<th scope="col">${mhIn(c)}</th>`).join("")}</tr></thead><tbody>${rs.map(r=>`<tr>${r.map(c=>`<td>${mhIn(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`)
+continue}if(b.type==="answer_space"){const n=b.labels&&b.labels.length||b.items||1
+out.push(`<div class="mh-ans">${Array.from({length:n},(_,j)=>`<div>${b.labels?`<b>${esc(b.labels[j])}</b>`:""}</div>`).join("")}</div>`)
+continue}const t=b.text
+if(/^(الدرس|Lesson|الجلسة) \d+ · /.test(t)&&t.length<90)continue
+if(/^- /.test(t)){const L=[]
+let j=i
+while(blocks[j]&&blocks[j].type==="text"&&/^- /.test(blocks[j].text))L.push(blocks[j++])
+i=j-1
+const split=x=>{const m=x.slice(2).match(/^([^a-zA-Z]+?)\s+([a-zA-Z(].*)$/)
+return m&&!/[\u0621-\u064A]/.test(m[2])?[m[1],m[2]]:null}
+const cards=L.filter(x=>x.img||split(x.text)).length>=Math.max(2,L.length/2)
+if(!cards&&L.every(x=>x.text.length<=14)){out.push(`<ul class="mh-chips">${L.map(x=>`<li dir="${mhDir(x.text)}">${mhIn(x.text.slice(2))}</li>`).join("")}</ul>`)
+continue}out.push(cards?`<ul class="mh-words">${L.map(x=>{const s=split(x.text)
+return`<li>${x.img?pic(x.img,""):""}<b dir="${mhDir(s?s[0]:x.text)}">${mhIn(s?s[0]:x.text.slice(2))}</b>${s?`<small dir="ltr" lang="en">${mhIn(s[1])}</small>`:""}</li>`}).join("")}</ul>`:`<ul class="mh-ul">${L.map(x=>`<li dir="${mhDir(x.text)}">${mhIn(x.text.slice(2))}</li>`).join("")}</ul>`)
+continue}const q=t.match(/^(?:\*\*(\d+)\*\*|(\d+)\.)\s+([\s\S]+)$/)
+if(q){out.push(`<div class="mh-q" dir="${mhDir(q[3])}">${lamp()}<span class="mh-n" dir="ltr">${q[1]||q[2]}</span><p>${mhIn(q[3])}</p></div>`)
+continue}const ln=t.split("\n")
+if(ln.length>1&&new Set(ln.map(mhDir)).size>1){out.push(ln.map(x=>`<p dir="${mhDir(x)}">${mhIn(x)}</p>`).join(""))
+continue}if(t.length<20&&/^[^\d.:؟?!،,…*«»()]+$/.test(t)&&t.trim().split(" ").length<3){out.push(`<p class="mh-lab" dir="${mhDir(t)}">${lamp()}${mhIn(t)}</p>`)
+continue}out.push(`<p dir="${mhDir(t)}"${/^(رواه |Reported by |سورة [^،]+، |Surah )/.test(t)&&t.length<90?' class="mh-src"':""}>${lamp()}${mhIn(t)}</p>`)}flush()
+return out.join("")}function mhSteps(u){const S=[],P=u.pages.filter(p=>!/^(الغلاف|Cover)$/.test(p.title)),first=P.findIndex(p=>p.lesson)
+P.forEach((p,i)=>{const L=S[S.length-1],pre=u.kind==="unit"&&first>0&&i<first
+if(L&&(p.lesson&&L.lesson===p.lesson||pre&&L.pre||!p.lesson&&!L.lesson&&L.title===p.title))return L.pages.push(p)
+S.push({lesson:p.lesson||0,strand:p.strand||"",pre,title:pre?"":p.title,pages:[p]})})
+return S}var mhAudio=(st,slot,lang)=>{const r=/قرآن|تلاوة|Qur/i.test(st),l=/أستمع|أسمع|Listen/i.test(st)
+return r||l?`<span class="mh-audio" data-audio-slot="${slot}" data-audio-kind="${r?"recite":"listen"}">${r?mhT("التلاوة · قريبًا","Recitation · coming soon"):mhT("الاستماع · قريبًا","Listening · coming soon")}</span>`:""}
+async function mhPdf(id,kind,btn){btn.disabled=true
+try{const d=await mhCall({op:"pdf",id,kind})
+const a=document.createElement("a")
+a.href=d.url
+a.rel="noopener"
+document.body.appendChild(a)
+a.click()
+a.remove()}catch(e){toast(mhErr(e))}btn.disabled=false}async function mhTeacher(id,unit){let d=document.getElementById("mhTeach")
+if(!d){d=document.createElement("dialog")
+d.id="mhTeach"
+d.className="mh mh-side"
+document.body.appendChild(d)
+d.addEventListener("click",e=>{if(e.target===d)d.close()})}d.dir=LANG==="en"?"ltr":"rtl"
+d.setAttribute("aria-label",mhT("للمعلم وولي الأمر","For teachers and parents"))
+const shell=inner=>{d.innerHTML=`<div class="mh-side-h"><h2>${mhT("للمعلم وولي الأمر","For teachers and parents")}</h2><button type="button" class="btn btn-ghost btn-small" data-x>${mhT("إغلاق","Close")}</button></div>${inner}`
+d.querySelector("[data-x]").onclick=()=>d.close()}
+shell(`<p class="muted">${mhT("لحظة من فضلك","One moment")}</p>`)
+d.showModal()
+try{const T=await mhLoad("teacher",id),U=T.book.teacher_units
+let cur=U.find(u=>u.kind!=="test"&&mhUnitNo(u)===unit)||U[0]
+const draw=()=>{shell(`<div class="mh-side-a"><button type="button" class="btn btn-primary btn-small" data-pdf>${mhT("دليل المعلم PDF","Teacher guide PDF")}</button></div>\n          <div class="mh-tabs" role="group" aria-label="${mhT("الأقسام","Sections")}">${U.map((u,i)=>`<button type="button" data-u="${i}" aria-pressed="${u===cur}">${u.kind==="test"?mhT("اختبار المستوى","Level test"):esc(mhUnitName(u,LANG==="en"))}</button>`).join("")}</div>\n          <div class="mh-body" data-book="${esc(id)}">${T.book.sharia_review==="pending"?mhRev():""}${cur.pages.map(p=>`<section class="mh-pg">${mhBlocks(p.blocks,T.img)}</section>`).join("")}</div>`)
+d.querySelector("[data-pdf]").onclick=e=>mhPdf(id,"teacher",e.currentTarget)
+d.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{cur=U[+b.dataset.u]
+draw()
+d.scrollTop=0
+d.querySelector(`[data-u="${b.dataset.u}"]`).focus()})}
+draw()}catch(e){shell(`<p class="muted">${esc(mhErr(e))}</p>`)}}async function pageManhaj(id,uPart,params){const h=navH()
+if(!isSuper()&&!MANHAJ_OPEN){location.hash="#/"
+return}if(!/^GLB-(AR-(N|NN)|IE-(AR|EN))-LV(0[1-9]|1[0-2])$/.test(id||"")){location.replace("#/section/hiraa")
+return}setNav("grades")
+state.pageSubject=null
+setTheme()
+let c,D,rows
+try{[c,D,rows]=await Promise.all([mhCat(),mhLoad("book",id),mhRows().catch(()=>({}))])}catch(e){h(`<section class="section mh"><div class="wrap">${mhBack("#/section/hiraa",mhT("منهج حراء","Hiraa Curriculum"))}<div class="empty"><strong>${esc(mhErr(e))}</strong></div></div></section>`)
+return}const B=D.book,info=c.books.find(x=>x.id===id),M=mhMeta(B),en=B.language==="en",un=/^u:?(\d)$/.exec(uPart||"")
+const row=(u,l)=>rows[`${id}/${u}/${l}`],mine=Object.values(rows).filter(r=>r.book_id===id)
+const got=u=>mine.filter(r=>r.unit===u&&r.lesson).reduce((a,r)=>a+r.lanterns,0)
+const teachBtn=D.access.teacher?`<button type="button" class="btn btn-ghost" data-teach>${mhT("للمعلم وولي الأمر","For teachers and parents")}</button>`:""
+const tag=B.track==="non_native"?`<span dir="ltr">CEFR ${esc(B.cefr_target)}</span><span dir="ltr">ACTFL ${esc(B.actfl_target)}</span>`:B.age?`<span>${mhT("العمر","Ages")} <bdi dir="ltr">${esc(B.age)}</bdi></span>`:""
+document.title=`${CT("حراء | ","Hiraa | ")}${M.subj} · ${mhLv(B.level)}`
+const U=un&&B.student_units.find(u=>mhUnitNo(u)===+un[1])
+if(!U){const last=mine.filter(r=>r.last_page).sort((a,b)=>a.updated_at<b.updated_at?1:-1)[0],locked=D.access.student!=="full"
+h(`<section class="section mh mh-book" data-subj="${M.ie?"ie":"ar"}"><div class="wrap">${mhBack("#/section/hiraa",mhT("منهج حراء","Hiraa Curriculum"))}\n          <header class="mh-hd"><span class="mh-num" aria-hidden="true" dir="ltr">${B.level}</span><div><h1>${M.subj} · ${mhLv(B.level)}</h1><p>${M.track}</p><div class="mh-tags">${tag}</div>${mhOnly()}${M.ie&&B.sharia_review==="pending"&&D.access.teacher?mhRev():""}\n            <div class="mh-acts"><a class="btn btn-primary" href="#/manhaj/${id}/u${last?`${last.unit}?p=${last.last_page}`:"1"}">${last?mhT(`أكمل من صفحة ${last.last_page}`,`Continue from page ${last.last_page}`):mhT("ابدأ الوحدة 1","Start Unit 1")}</a>${locked?"":`<button type="button" class="btn btn-ghost" data-pdf>${mhT("كتاب الطالب PDF","Student book PDF")}</button>`}${teachBtn}</div></div></header>\n          <div class="mh-units">${info.units.map(u=>{const n=mhUnitNo(u),open=B.student_units.some(x=>mhUnitNo(x)===n),g=got(n),max=u.lessons*3
+const inner=`<small>${esc(mhUnitName(u,LANG==="en"))}</small><b dir="${mhDir(u.title)}">${esc(u.title)}</b>${u.question?`<p dir="${mhDir(u.question)}">${esc(u.question)}</p>`:""}${!open?`<span class="mh-lock">${mhT("مع الاشتراك","With a subscription")}</span>`:max?`<span class="mh-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${g}" aria-label="${mhT("الفوانيس المضاءة","Lanterns lit")}"><i style="width:${Math.round(100*g/max)}%"></i></span><em>${mhT(`${g} من ${max} فانوسًا`,`${g} of ${max} lanterns`)}</em>`:""}`
+return open?`<a class="mh-u" href="#/manhaj/${id}/u${n}">${inner}</a>`:`<div class="mh-u off">${inner}</div>`}).join("")}</div>\n        </div></section>`)
+const p=document.querySelector("#main [data-pdf]")
+if(p)p.onclick=()=>mhPdf(id,"student",p)
+const t=document.querySelector("#main [data-teach]")
+if(t)t.onclick=()=>mhTeacher(id,1)
+return}const n=mhUnitNo(U),S=mhSteps(U),want=+(params&&params.get("p"))||0,all=B.student_units,at=all.indexOf(U)
+let s=Math.max(0,S.findIndex(x=>x.pages.some(p=>p.book_page===want)))
+const name=x=>x.pre?mhT("قبل أن نبدأ","Before we begin"):x.title
+h(`<section class="section mh mh-read" data-subj="${M.ie?"ie":"ar"}"><div class="wrap">${mhBack("#/manhaj/"+id,`${M.subj} · ${mhLv(B.level)}`)}\n        <header class="mh-uh"><div><small>${esc(mhUnitName(U,LANG==="en"))}</small><h1 dir="${mhDir(U.title)}">${esc(U.title)}</h1></div>${teachBtn}</header>\n        <div class="mh-cols"><nav class="mh-nav" aria-label="${mhT("دروس الوحدة","Unit lessons")}"></nav><article class="mh-body" tabindex="-1"></article></div></div></section>`)
+const nav=document.querySelector(".mh-nav"),body=document.querySelector(".mh-read .mh-body")
+const tb=document.querySelector("#main [data-teach]")
+if(tb)tb.onclick=()=>mhTeacher(id,n)
+const drawNav=()=>{nav.innerHTML=`<ol>${S.map((x,i)=>{const g=x.lesson?(row(n,x.lesson)||{}).lanterns||0:0
+return`<li><button type="button" data-s="${i}"${i===s?' aria-current="step"':""}><span class="mh-nn" dir="ltr">${x.lesson||"·"}</span><span class="mh-nt" dir="${mhDir(name(x))}">${esc(name(x))}</span>${x.lesson?`<span class="mh-ng" role="img" aria-label="${mhT(`${g} من 3 فوانيس`,`${g} of 3 lanterns`)}">${[1,2,3].map(k=>mhLamp(k<=g)).join("")}</span>`:""}</button></li>`}).join("")}</ol>`
+nav.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go(+b.dataset.s,true))
+const c1=nav.querySelector("[aria-current]")
+if(c1&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=c1.getBoundingClientRect().left-nav.getBoundingClientRect().left-(nav.clientWidth-c1.offsetWidth)/2}
+const LV=[["",""],["أحتاج إلى مراجعة","I need to review"],["أفهمه بمساعدة","I can do it with help"],["أستطيع أن أشرحه","I can explain it"]]
+const drawBody=()=>{const x=S[s],seen=new Set,g=x.lesson?(row(n,x.lesson)||{}).lanterns||0:0,nextU=s===S.length-1?all[at+1]:null
+body.innerHTML=`${x.lesson?`<div class="mh-lh"><span>${mhT(`الدرس ${x.lesson}`,`Lesson ${x.lesson}`)}${x.strand?` · <bdi>${esc(x.strand)}</bdi>`:""}</span>${mhAudio(x.pages.map(p=>p.strand||"").join(" "),`${id}-U${n}-L${x.lesson}`)}</div>`:""}\n        ${x.pages.map(p=>`<section class="mh-pg" data-p="${p.book_page}">${mhBlocks(p.blocks,D.img,seen)}<span class="mh-pn">${mhT("صفحة","Page")} <bdi dir="ltr">${p.book_page}</bdi></span></section>`).join("")}\n        ${x.lesson&&mhSaves()?`<div class="mh-rate" role="group" aria-label="${mhT("كم فانوسًا أضيء لهذا الدرس؟","How many lanterns for this lesson?")}"><p>${mhT("كم فانوسًا أضيء لهذا الدرس؟","How many lanterns for this lesson?")}</p><div>${[1,2,3].map(k=>`<button type="button" data-g="${k}" aria-pressed="${g===k}"><span>${mhLamp(1).repeat(k)}</span><small>${mhT(...LV[k])}</small></button>`).join("")}</div></div>`:""}\n        <div class="mh-go">${s?`<button type="button" class="btn btn-ghost" data-go="${s-1}">${mhT("السابق","Previous")}</button>`:"<span></span>"}${nextU?`<a class="btn btn-primary" href="#/manhaj/${id}/u${mhUnitNo(nextU)}">${mhT("الوحدة التالية","Next unit")}</a>`:s<S.length-1?`<button type="button" class="btn btn-primary" data-go="${s+1}">${mhT("التالي","Next")}</button>`:`<a class="btn btn-primary" href="#/manhaj/${id}">${mhT("العودة إلى الكتاب","Back to the book")}</a>`}</div>`
+body.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go,true))
+body.querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{const k=+b.dataset.g
+b.disabled=true
+const ok=await mhSave(id,n,x.lesson,{lanterns:k,last_page:x.pages[0].book_page})
+b.disabled=false
+if(!ok)return toast(mhT("تعذّر الحفظ. حاول مرة أخرى.","Could not save. Please try again."))
+if(S[s]!==x||!body.isConnected)return
+body.querySelectorAll("[data-g]").forEach(y=>y.setAttribute("aria-pressed",String(+y.dataset.g===k)))
+drawNav()})}
+function go(i,user){s=i
+drawBody()
+drawNav()
+const p=S[s].pages[0].book_page
+history.replaceState(history.state,"",`#/manhaj/${id}/u${n}?p=${p}`)
+mhSave(id,n,S[s].lesson,{last_page:p}).catch(()=>{})
+if(user){body.focus({preventScroll:true})
+const y=document.querySelector(".mh-uh").getBoundingClientRect().bottom+scrollY-70
+if(scrollY>y)scrollTo({top:y})}}go(s)}var ecaImg=(kind,cls)=>`<img class="${cls||"ec-art"}" src="art/banner/${ECA_ART[kind]||ECA_ART.custom}.webp" alt="" width="720" height="480" loading="lazy">`
 var ecaMins=c=>{if(!c||!c.t_from||!c.t_to)return 0
 const f=t=>{const[h,m]=t.split(":").map(Number)
 return h*60+m}

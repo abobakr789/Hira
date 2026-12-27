@@ -1,3 +1,12 @@
 __pycache__/
 index-v2.html
 _authoring/championship/preview.html
+
+# منهج حراء العالمي: ملفات الكتب في R2 الخاص وحده
+manhaj_bundle/
+GLB-AR-*.json
+GLB-IE-*.json
+GLB-AR-*.pdf
+GLB-IE-*.pdf
+GLB-AR-*.html
+GLB-IE-*.html

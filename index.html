@@ -13518,6 +13518,97 @@ html[data-theme="dark"] .abj summary b{color:#9CCBF2}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]) .abj summary b{color:#9CCBF2}}
 
 
+@font-face { font-family: MhHafs; src: url(art/fonts/uthmanic-hafs.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: MhAmiri; src: url(art/fonts/amiri-400.woff2) format("woff2"); font-display: swap }
+.mh { --font-ui: Alexandria, system-ui, sans-serif; --font-text: Alexandria, system-ui, sans-serif; --font-brand: Alexandria, system-ui, sans-serif; --mh-s: var(--hira-soft); --mh-on: #E07A12; --mh-of: #8A97A6; font-family: Alexandria, system-ui, sans-serif; }
+.mh :is(h1, h2, h3, h4, p, a, b, small, span, li, button, td, th, em, figcaption):not(.mh-ayah, .mh-pbuh) { font-family: Alexandria, system-ui, sans-serif !important; letter-spacing: 0; }
+.mh .sec-back { margin: 4px 0 14px; } .mh .sec-back a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; } .mh .sec-back a > svg:first-child { width: 16px; height: 16px; flex: none; } html[dir="ltr"] .mh .sec-back a > svg:first-child { transform: scaleX(-1); } .mh .sec-back.has-back a > svg:first-child { display: none; }
+.mh-track h2 i { font-style: normal; }
+.mh :is(h1, h2, h3, h4) { line-height: 1.45; text-wrap: balance; }
+.mh .mh-pbuh { font-family: MhAmiri, serif; }
+.mh-only { margin: 10px 0 0; font-size: .92em; color: var(--muted); }
+.mh .v2-sh .mh-only { text-align: center; max-width: none; }
+.mh-rev { margin: 8px 0 0; padding: 6px 14px; border-radius: 10px; background: #FFF1E0; color: #7A3E00; font-size: .92em; line-height: 1.7; width: fit-content; }
+.mh-lamp { width: 15px; height: 20px; flex: none; vertical-align: middle; fill: none; stroke: var(--mh-of); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mh-lamp .f { fill: none; stroke: none; } .mh-lamp.on { stroke: var(--mh-on); } .mh-lamp.on .a { fill: var(--mh-on); } .mh-lamp.on .b { fill: #FFE3A8; } .mh-lamp.on .f { fill: var(--mh-on); }
+
+.mh-track { max-width: 1060px; margin: 0 auto 26px; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.mh-track > header { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+.mh-track h2 { margin: 0; font-size: 1.4em; font-weight: 800; color: var(--ink); } .mh-track header p { margin: 4px 0 0; } .mh-track header p:not(.mh-rev) { color: var(--muted); }
+.mh-em { flex: none; width: 92px; } .mh-em:empty { display: none; } .mh-em svg { width: 100%; height: auto; display: block; }
+.mh-eds { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.mh-ed { padding: 18px; border-radius: 14px; background: var(--mh-s); } .mh-ed h3 { margin: 0; font-size: 1.1em; font-weight: 700; } .mh-ed > p { margin: 2px 0 14px; color: var(--muted); font-size: .94em; line-height: 1.7; }
+.mh-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mh-lv { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.mh-lv:hover { border-color: var(--hira); color: var(--hira); } .mh-lv.on { background: var(--hira); border-color: var(--hira); color: var(--on-hira, #fff); }
+.mh-cefr { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 12px; } .mh-cefr > div { display: grid; gap: 5px; justify-items: start; } .mh-cefr > div > span { font-weight: 700; font-size: .88em; color: var(--ink); }
+.mh :is(a, button, .mh-tb, .mh-body):focus-visible { outline: 3px solid var(--hira); outline-offset: 2px; }
+
+.mh-hd { display: flex; gap: 28px; align-items: center; margin: 18px 0 30px; }
+.mh-num { flex: none; width: 150px; height: 190px; border-radius: 18px; display: grid; place-items: center; background: var(--hira); color: var(--on-hira, #fff); font-size: 88px; font-weight: 800; line-height: 1; }
+.mh-hd h1, .mh-uh h1 { margin: 0; font-size: clamp(1.5em, 3.4vw, 2.1em); font-weight: 800; color: var(--ink); } .mh-hd h1 + p { margin: 2px 0 10px; color: var(--muted); }
+.mh-tags { display: flex; flex-wrap: wrap; gap: 8px; } .mh-tags span { padding: 3px 12px; border-radius: 999px; background: var(--mh-s); font-size: .9em; font-weight: 600; } .mh-tags bdi { font: inherit; }
+.mh-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.mh-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.mh-u { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-decoration: none; }
+a.mh-u:hover { border-color: var(--hira); } .mh-u small { color: var(--hira); font-weight: 700; } .mh-u b { font-size: 1.14em; line-height: 1.6; } .mh-u p { margin: 0; color: var(--muted); line-height: 1.8; }
+.mh-u .mh-bar { margin-top: auto; height: 8px; border-radius: 8px; background: var(--stone-2, #E8EDF2); overflow: hidden; } .mh-bar i { display: block; height: 100%; background: var(--mh-on); border-radius: 8px; } .mh-u em { font-style: normal; font-size: .88em; color: var(--muted); }
+.mh-u.off { background: var(--stone); } .mh-lock { margin-top: auto; font-size: .9em; font-weight: 600; color: var(--muted); }
+
+.mh-uh { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin: 12px 0 20px; } .mh-uh small { color: var(--hira); font-weight: 700; }
+.mh-cols { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start; }
+.mh-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; } .mh-nav ol { list-style: none; margin: 0; padding: 4px; display: grid; gap: 4px; }
+.mh-nav button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 12px; background: none; color: var(--ink); text-align: start; cursor: pointer; font-size: .96em; line-height: 1.6; }
+.mh-nav button:hover { background: var(--mh-s); } .mh-nav [aria-current] { background: var(--mh-s); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--hira); }
+.mh-nn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mh-s); color: var(--hira); font-weight: 700; font-size: .88em; } .mh-nav [aria-current] .mh-nn { background: var(--hira); color: var(--on-hira, #fff); }
+.mh-nt { flex: 1; min-width: 0; } .mh-ng { flex: none; display: flex; gap: 1px; } .mh-ng .mh-lamp { width: 12px; height: 16px; }
+.mh-body { min-width: 0; max-width: 780px; font-size: 1.06em; color: var(--ink); } .mh-body:focus { outline: none; }
+.mh-lh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; color: var(--hira); font-weight: 700; } .mh-lh bdi { font: inherit; }
+.mh-audio { padding: 3px 12px; border-radius: 999px; border: 1.5px dashed var(--line); color: var(--muted); font-size: .86em; font-weight: 600; }
+.mh-pg { position: relative; padding: 6px 0 30px; } .mh-pg + .mh-pg { border-top: 1px solid var(--line); padding-top: 26px; } .mh-pn { display: block; margin-top: 18px; font-size: .8em; color: var(--muted); } .mh-pn bdi { font: inherit; }
+.mh-body h3 { margin: 12px 0 14px; font-size: 1.55em; font-weight: 800; } .mh-body h4 { margin: 26px 0 8px; font-size: 1.18em; font-weight: 700; color: var(--hira); }
+.mh-body p { margin: 0 0 14px; line-height: 1.95; } .mh-body [dir="ltr"] { text-align: left; line-height: 1.75; } .mh-body [dir="rtl"] { text-align: right; } .mh-body .mh-src { color: var(--muted); font-size: .9em; }
+.mh .mh-ayah { font-family: MhHafs, serif; font-size: 1.75em; line-height: 2.15; margin: 14px 0; padding: 14px 20px; border-radius: 14px; background: var(--mh-s); }
+.mh-q { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 12px; } .mh-q p { margin: 0; flex: 1; min-width: 0; } .mh-n { flex: none; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; background: var(--mh-s); color: var(--hira); font-weight: 700; font-size: .92em; margin-top: 2px; }
+.mh-hard { display: inline-flex; gap: 1px; margin-inline-end: 6px; vertical-align: middle; } .mh-q .mh-hard { margin: 8px 0 0; }
+.mh-can { display: flex; gap: 10px; align-items: center; margin-bottom: 8px !important; } .mh-can .mh-lamp { width: 20px; height: 27px; }
+.mh-ul { margin: 0 0 16px; padding-inline-start: 1.3em; line-height: 1.95; } .mh-ul li { margin-bottom: 4px; } .mh-ul li::marker { color: var(--hira); }
+.mh-chips { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .mh-chips li { min-width: 64px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 1.25em; font-weight: 600; line-height: 1.9; } .mh-body .mh-chips li { text-align: center; }
+.mh-lab { font-weight: 700; color: var(--hira); }
+.mh-words { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.mh-words li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); text-align: center; } .mh-words img { width: 88px; height: 88px; object-fit: contain; } .mh-body .mh-words :is(b, small) { text-align: center; } .mh-words b { font-size: 1.12em; line-height: 1.8; } .mh-words small { color: var(--muted); }
+.mh-body img { max-width: 100%; }
+.mh-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; margin: 6px 0 18px; } .mh-figs figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; text-align: center; background: var(--paper); } .mh-figs img { width: 100%; max-width: calc(var(--w, 220px) * 1.2); max-height: 230px; object-fit: contain; border-radius: 8px; } .mh-body .mh-figs figcaption { text-align: center; margin-top: 8px; line-height: 1.8; }
+.mh-strip { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 14px; margin: 6px 0 18px; } .mh-strip img { width: var(--w, auto); max-height: 320px; object-fit: contain; border-radius: 8px; }
+.mh-say { display: flex; gap: 14px; align-items: center; margin: 0 0 12px; } .mh-say img { width: 58px; height: 58px; object-fit: contain; flex: none; } .mh-say p { margin: 0; padding: 10px 16px; border-radius: 14px; background: var(--mh-s); flex: 1; }
+.mh-tb { overflow-x: auto; margin: 4px 0 20px; border: 1px solid var(--line); border-radius: 14px; } .mh-tb table { width: 100%; border-collapse: collapse; font-size: .95em; line-height: 1.8; } .mh-tb :is(th, td) { padding: 10px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 84px; } .mh-tb :is(th, td):first-child { min-width: 34px; } .mh-tb tr:last-child td { border-bottom: 0; } .mh-tb th { background: var(--mh-s); font-weight: 700; }
+.mh-ans { display: grid; gap: 14px; margin: 0 0 20px; } .mh-ans div { min-height: 84px; border: 1.5px dashed var(--line); border-radius: 14px; padding: 8px 14px; }
+.mh-rate { margin: 8px 0 26px; padding: 18px; border-radius: 16px; background: var(--mh-s); } .mh-rate p { margin: 0 0 12px; font-weight: 700; text-align: center; } .mh-rate > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mh-rate button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); cursor: pointer; } .mh-rate button:hover { border-color: var(--hira); } .mh-rate [aria-pressed="true"] { border-color: var(--hira); box-shadow: inset 0 0 0 1.5px var(--hira); } .mh-rate .mh-lamp { width: 20px; height: 27px; } .mh-rate small { font-size: .9em; line-height: 1.6; }
+.mh-go { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 20px; }
+
+.mh-side { position: fixed; inset-block: 0; inset-inline: auto 0; margin: 0; width: min(680px, 100vw); max-width: none; height: 100dvh; max-height: none; border: 0; padding: 0 24px 40px; background: var(--paper); color: var(--ink); overflow: auto; } .mh-side::backdrop { background: rgba(10, 22, 40, .45); }
+.mh-side-h { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0 12px; background: var(--paper); } .mh-side-h h2 { margin: 0; font-size: 1.25em; font-weight: 800; }
+.mh-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; } .mh-tabs button { padding: 5px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; font-size: .92em; line-height: 1.7; } .mh-tabs [aria-pressed="true"] { background: var(--hira); border-color: var(--hira); color: var(--on-hira, #fff); }
+.mh-side .mh-body { font-size: 1em; }
+
+:root[data-theme="dark"] .mh { --mh-on: #FFB454; --mh-of: #6F7F92; } :root[data-theme="dark"] .mh-rev { background: #3A2708; color: #FFD9A0; }
+:root[data-theme="dark"] .mh :is(.mh-words, .mh-figs, .mh-strip, .mh-say) img { background: #fff; border-radius: 10px; padding: 4px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mh { --mh-on: #FFB454; --mh-of: #6F7F92; } :root:not([data-theme="light"]) .mh-rev { background: #3A2708; color: #FFD9A0; } :root:not([data-theme="light"]) .mh :is(.mh-words, .mh-figs, .mh-strip, .mh-say) img { background: #fff; border-radius: 10px; padding: 4px; } }
+@media (max-width: 1000px) {
+  .mh-cols { grid-template-columns: minmax(0, 1fr); gap: 14px; } .mh-body { max-width: none; }
+  .mh-nav { position: static; max-height: none; overflow-x: auto; margin-inline: -20px; padding: 4px 16px 8px; } .mh-nav ol { display: flex; gap: 8px; width: max-content; } .mh-nav button { background: var(--mh-s); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .mh-track { padding: 18px 14px; } .mh-eds { grid-template-columns: minmax(0, 1fr); } .mh-ed { padding: 16px 14px; } .mh-em { width: 64px; } .mh-track > header { align-items: flex-start; gap: 12px; } .mh-track h2 { font-size: 1.2em; }
+  .mh-track h2 i { display: none; } .mh-track h2 .mh-tn { display: block; }
+  .mh-hd { align-items: flex-start; gap: 16px; } .mh-num { width: 76px; height: 98px; font-size: 44px; border-radius: 14px; }
+  .mh .mh-ayah { font-size: 1.5em; padding: 12px 14px; } .mh-side { padding: 0 16px 32px; }
+}
+@media (max-width: 480px) { .mh-hd { display: block; } .mh-num { margin-bottom: 14px; } .mh-acts .btn { flex: 1 1 100%; justify-content: center; } .mh-rate { padding: 14px 10px; } .mh-rate small { font-size: .8em; } }
+@media print { .mh-nav, .mh-go, .mh-rate, .mh .sec-back { display: none !important; } .mh-cols { display: block; } }
+
+
 .ec-nw { white-space: nowrap; } .ec-nx small { font-size: 1rem; }
 .ec-art { width: 100%; height: auto; display: block; }
 .ec-h { font-size: 1.2rem; margin: 26px 0 12px; } .ec-h:first-child { margin-top: 0; }
@@ -20775,9 +20866,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=d970ae17ec5c";
+    var s=document.createElement("script");s.src="app-more.js?v=c627050510ec";
     s.onload=function(){
-      if(window.__moreBuild==="d970ae17ec5c")return ok();
+      if(window.__moreBuild==="c627050510ec")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21009,6 +21100,7 @@ function pageProgress(...a){return __lazy(()=>pageProgress(...a))}
 function pageRubric(...a){return __lazy(()=>pageRubric(...a))}
 function pageProgressReport(...a){return __lazy(()=>pageProgressReport(...a))}
 function pageAbjadPreview(...a){return __lazy(()=>pageAbjadPreview(...a))}
+function pageManhaj(...a){return __lazy(()=>pageManhaj(...a))}
 function pageEca(...a){return __lazy(()=>pageEca(...a))}
 function pageEcaJoin(...a){return __lazy(()=>pageEcaJoin(...a))}
 function pageEcaClub(...a){return __lazy(()=>pageEcaClub(...a))}
@@ -23820,8 +23912,7 @@ const at=document.querySelector("#main .page-head")
 if(!data||!data.invite||!at||document.getElementById("vInv"))return
 at.insertAdjacentHTML("afterend",`<div class="wrap no-tr" id="vInv"><div class="mv-inv"><img src="art/home/sky/plane.webp" alt="" width="455" height="240"><p><b>${CT("مرّ شهر معًا. كيف وجدت حراء؟","A month together. How has Hiraa been?")}</b> ${CT("سطران منك يفيدان معلمًا يفكّر في التجربة.","Two lines from you would help another teacher decide.")}</p><a class="btn btn-primary btn-small" href="#/my-voice">${CT("اكتب رأيك","Write to us")}</a><button type="button" class="btn btn-ghost btn-small">${CT("لا، شكرًا","No, thank you")}</button></div></div>`)
 document.querySelector("#vInv button").onclick=()=>{document.getElementById("vInv").remove()
-sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",lead:["اختر المسار المناسب لمتابعة الدروس والمقررات من الروضة حتى الصف 12.","Choose a track to explore lessons and units from KG to Grade 12."],items:[{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For Arabic speakers · KG–G12",em:"islamic",bd:"ar",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers · KG–G12",em:"islamic_nn",bd:"en",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",lead:["مسار للناطقين بالعربية حتى الصف 12، ومسار لغير الناطقين حتى الصف 10.","A native track up to Grade 12, and a non-native track up to Grade 10."],items:[{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For native speakers · KG–G12",em:"arabic",bd:"ar",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers · KG–G10",em:"arabic_nn",bd:"en",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",lead:["الهوية الوطنية والتاريخ والجغرافيا والسنع الإماراتي ومسار MSC.","National identity, history, geography, Emirati Sanaa, and MSC."],items:[{ar:"الدراسات الاجتماعية",en:"Social Studies (Arabic)",sub:"باللغة العربية · روضة – صف 12",se:"In Arabic · KG–G12",em:"social",bd:"ar",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",en:"Emirati Sanaa",sub:"العادات والقيم والهوية الوطنية",se:"Customs, values & national identity",em:"sanaa",bd:"heritage",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social & Cultural Studies",em:"msc",bd:"en",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International Pathways",lead:["مسارات IGCSE وGCSE وA Level برموزها الرسمية ومواردها المتخصصة.","IGCSE, GCSE, and A Level pathways with dedicated curriculum resources."],items:[{ar:"IGCSE Islamic Studies",code:"4IS1",sub:"Taught in English",em:"ig_islamic",bd:"en",c:"international",lang:"en",href:"#/igcse"},{ar:"IGCSE Arabic",code:"4AA1",sub:"For Arabic speakers",em:"ig_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/igcse"},{ar:"GCSE Arabic",code:"1AA0",sub:"For learners of Arabic",em:"gcse_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/gcse"},{ar:"A Level Arabic",code:"9AA0",sub:"Language, literature and film",em:"alevel_arabic",bd:"G11–12",c:"international",lang:"en",href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,lead:["يظهر للمشرف وحده · يضم مسار أبجد ومسارات منهج حراء القادمة.","Visible to the super admin only · includes Abjad and upcoming tracks."],items:[{cur:"GLB-AR-N",ar:"اللغة العربية",sub:"للناطقين بالعربية",en:"Arabic Language (Native)",se:"For native speakers",em:"arabic",bd:"ar",c:"arabic"},{cur:"GLB-AR-NN",ar:"Arabic Language",sub:"For non-native speakers",em:"arabic_nn",bd:"en",c:"arabic",lang:"en"},{cur:"GLB-IE-N",ar:"التربية الإسلامية",sub:"للناطقين بالعربية",en:"Islamic Education (Arabic)",se:"For Arabic speakers",em:"islamic",bd:"ar",c:"islamic"},{cur:"GLB-IE-NN",ar:"Islamic Education",sub:"For non-Arabic speakers",em:"islamic_nn",bd:"en",c:"islamic",lang:"en"}]}}
-const CUR_REGION="GLB",secItems=S=>S.items.filter(x=>!x.cur||x.cur.startsWith(CUR_REGION+"-"))
+sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",lead:["اختر المسار المناسب لمتابعة الدروس والمقررات من الروضة حتى الصف 12.","Choose a track to explore lessons and units from KG to Grade 12."],items:[{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For Arabic speakers · KG–G12",em:"islamic",bd:"ar",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers · KG–G12",em:"islamic_nn",bd:"en",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",lead:["مسار للناطقين بالعربية حتى الصف 12، ومسار لغير الناطقين حتى الصف 10.","A native track up to Grade 12, and a non-native track up to Grade 10."],items:[{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For native speakers · KG–G12",em:"arabic",bd:"ar",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers · KG–G10",em:"arabic_nn",bd:"en",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",lead:["الهوية الوطنية والتاريخ والجغرافيا والسنع الإماراتي ومسار MSC.","National identity, history, geography, Emirati Sanaa, and MSC."],items:[{ar:"الدراسات الاجتماعية",en:"Social Studies (Arabic)",sub:"باللغة العربية · روضة – صف 12",se:"In Arabic · KG–G12",em:"social",bd:"ar",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",en:"Emirati Sanaa",sub:"العادات والقيم والهوية الوطنية",se:"Customs, values & national identity",em:"sanaa",bd:"heritage",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social & Cultural Studies",em:"msc",bd:"en",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International Pathways",lead:["مسارات IGCSE وGCSE وA Level برموزها الرسمية ومواردها المتخصصة.","IGCSE, GCSE, and A Level pathways with dedicated curriculum resources."],items:[{ar:"IGCSE Islamic Studies",code:"4IS1",sub:"Taught in English",em:"ig_islamic",bd:"en",c:"international",lang:"en",href:"#/igcse"},{ar:"IGCSE Arabic",code:"4AA1",sub:"For Arabic speakers",em:"ig_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/igcse"},{ar:"GCSE Arabic",code:"1AA0",sub:"For learners of Arabic",em:"gcse_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/gcse"},{ar:"A Level Arabic",code:"9AA0",sub:"Language, literature and film",em:"alevel_arabic",bd:"G11–12",c:"international",lang:"en",href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,lead:["يظهر للمشرف وحده · العربية والتربية الإسلامية في 12 مستوى، ومعهما مسار أبجد.","Visible to the super admin only · Arabic and Islamic Education in 12 levels, with the Abjad track."],items:[]}}
 const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky",igcse:"ig-islamic-sky"}[k]||{igcse:"arabic-ig-sky",gcse:"arabic-gc-sky",alevel:"arabic-al-sky"}[k==="arabic"?track:""]||(k==="igcse"?"ig-islamic-sky":"")||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
@@ -23833,7 +23924,7 @@ const TRK_BADGE={ar:["عربي","AR"],en:["EN","EN"],heritage:["تراث","Herit
 ;
 ;
 ;
-;;;const GS_EX={islamic:["الوضوء، سورة الفيل","wudu, Al-Fil…"],arabic:["الجملة الاسمية، القصة القصيرة","greetings, my family…"],social:["الاتحاد، البيئة","the Union, kindness…"],sanaa:["المجلس، الضيافة","the majlis, hospitality…"]}
+;;const GS_EX={islamic:["الوضوء، سورة الفيل","wudu, Al-Fil…"],arabic:["الجملة الاسمية، القصة القصيرة","greetings, my family…"],social:["الاتحاد، البيئة","the Union, kindness…"],sanaa:["المجلس، الضيافة","the majlis, hospitality…"]}
 ;;const UNIT_REF={"وتزودوا فإن خير الزاد التقوى":"2:197","والذين آمنوا أشد حبًا لله":"2:165","وقل اعملوا فسيرى الله عملكم":"9:105","فبما رحمة من الله لنت لهم":"3:159","ادخلوا الجنة لا خوف عليكم":"7:49","واسجد واقترب":"96:19","فاستقم كما أمرت":"11:112","وإنك لعلى خلق عظيم":"68:4","وربك فكبر":"74:3","ويتفكرون في خلق السماوات والأرض":"3:191","وهو معكم أين ما كنتم":"57:4","وفوق كل ذي علم عليم":"12:76","قل الله أعبد مخلصًا له ديني":"39:14","ومن يتوكل على الله فهو حسبه":"65:3","وأن ليس للإنسان إلا ما سعى":"53:39","وقل رب زدني علمًا":"20:114","وأذن في الناس بالحج":"22:27","ويخلق ما لا تعلمون":"16:8","ولقد كرمنا بني آدم":"17:70","نحن خلقناكم فلولا تصدقون":"56:57"}
 const uT=t=>String(t||"").replace(/\s*[﴿﴾]\s*/g," ").trim()
 ;
@@ -29647,7 +29738,26 @@ const ABJAD_ERR={not_allowed:["لا تملك صلاحية هذا الفصل","Yo
 const ABJAD_PATH={L1:["الناطقون بالعربية","Arabic speakers"],L2:["غير الناطقين بالعربية","Non-Arabic speakers"]}
 ;;
 ;
-;;const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
+;;const MANHAJ_OPEN=false
+const MH={cat:null,books:{},teach:{},rows:null,uid:""}
+const MH_TTL=150*6e4
+;
+;
+;;;;;
+;;;
+;
+;
+;
+;
+;
+;
+;
+;
+;;
+;
+;
+;;;
+;;;const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
 const ECA_ABOUT={prayer:["يتوضأ الطالب ويصلي بخطوات صحيحة، ويفهم ما يفعله.","Students perform wudu and prayer correctly and understand each step."],tajweed:["يقرأ الطالب من المصحف مطبّقًا أحكام التجويد حكمًا بعد حكم.","Students recite from the Mushaf, learning one tajweed rule at a time."],seerah:["رحلة في حياة النبي ﷺ من مكة إلى المدينة، بأحداثها ودروسها.","A journey through the life of the Prophet ﷺ, its events and its lessons."],nabati:["يسمع الطالب القصيدة النبطية ويفهمها ويلقيها في مجلس.","Students listen to Nabati poems, understand them and recite in a majlis."],speech:["من جملة أمام زميل إلى كلمة كاملة أمام جمهور.","From one sentence to a friend to a full talk before an audience."],reading:["يختار الطالب كتبه، ويناقشها، ويقنع غيره بقراءتها.","Students choose books, discuss them and persuade others to read them."],writing:["من فكرة صغيرة إلى نص يُنشر في كتاب النادي.","From a small idea to a text published in the club book."],identity:["رموز الوطن وعاداته وحكايات أهله، يقدّمها الطلاب بأنفسهم.","National symbols, customs and family stories, presented by the students."],arabic:["خط واضح، وإملاء سليم، وجملة مضبوطة.","Clear handwriting, sound spelling and well-formed sentences."],custom:["نادٍ يبني المشرف جلساته بنفسه.","A club whose sessions the supervisor writes."]}
 const ECA_DAYS=[["الأحد","Sun"],["الاثنين","Mon"],["الثلاثاء","Tue"],["الأربعاء","Wed"],["الخميس","Thu"],["الجمعة","Fri"],["السبت","Sat"]]
 const ECA_ATT=[["present","حاضر","Present"],["late","متأخر","Late"],["absent","غائب","Absent"],["excused","بعذر","Excused"]]
@@ -31699,6 +31809,7 @@ if(p0==="ar-guide")return pageArGuide(parts[1])
 if(p0==="ar-examiners")return pageArExaminers(parts[1]||"igcse")
 if(p0==="arq")return pageArQual(parts[1])
 if(p0==="abjad-preview")return pageAbjadPreview()
+if(p0==="manhaj")return pageManhaj(parts[1],parts[2],params)
 if(p0==="abjad"){const ap=new URLSearchParams(params)
 ap.set("track","launch")
 ap.set("subject","arabic")
