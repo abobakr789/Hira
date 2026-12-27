@@ -13935,6 +13935,19 @@ html.v2.v2-admin .rd-guide .guide-steps li.ok small{color:var(--muted)!important
 
 html[data-gap] #main{line-height:2.05;word-spacing:.12em}
 html[data-gap] #main :is(p,li,.q-stem,.opt,legend,.drl-o span,h2,h3,strong,small){line-height:1.95!important}
+
+html[data-contrast],html[data-contrast] #main,html[data-contrast] .tpx,html[data-contrast] .tpx-sheet{--ink:#000;--muted:#000;--line:#000;--paper:#fff;--stone:#fff;--stone-2:#fff;--hira-soft:#fff;--page-bg:#fff;--hira:#003A75;--ac:#000}
+html[data-contrast] #main :is(.tpq,.tpq-o button,.tpq-w,.bench-stim,.btn-ghost,table,td,th){border-color:#000!important}html[data-contrast] #main .tpq-o button{border-width:2px}html[data-contrast] #main .tpq-o button[aria-pressed=true]{background:#000!important;border-color:#000!important;color:#fff!important}html[data-contrast] #main .tpq-o button[aria-pressed=true] i{box-shadow:inset 0 0 0 3px #000}html[data-contrast] #main .btn-primary{background:#000!important;border-color:#000!important;color:#fff!important}html[data-contrast] #main :is(.bench-stim,.bs-body,.bs-body *,.tpx-h,.tpx-h *){background:#fff!important;color:#000!important}
+
+.tpx.fc :is(.tpx-nav,#tpN,.tpx-t>span,.tpx-pg,.tpx-nm,.tpx-goal){display:none}.tpx.fc .tpx-bar [data-done]{display:none}.tpx.fc .tpx-f{display:none}.tpx.fc.last .tpx-f{display:block}.tpx.fc [hidden]{display:none!important}
+.tpx-fc{max-width:830px;margin:14px auto 0;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.tpx-fc .btn{min-height:52px;min-width:110px}.tpx-fc span{font-weight:600}
+.tpx.brk :is(.tpx-sheet,.tpx-fc,.tpx-bar){visibility:hidden}.tpx-brk:not([hidden]){position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--hira-soft);padding:20px;text-align:center}.tpx-brk div{display:grid;gap:14px;justify-items:center;max-width:460px}.tpx-brk h2,.tpx-brk p{margin:0}.tpx-brk b{font-size:3rem;font-variant-numeric:tabular-nums}
+.sup-rt{border-top:1px solid var(--line);padding-top:12px}.sup-rt>label{display:flex;gap:10px;align-items:flex-start}.sup-rt input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#1266BB}.sup-rt b,.sup-rt label small{display:block}.sup-rt small{color:var(--muted)}.sup-rt p{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.sup-rt p[hidden]{display:none}.sup-rt input[type=date]{font:inherit;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.su-c{display:block;color:var(--muted);line-height:1.6}
+
+.ab{max-width:900px}.ab-t{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.ab-r{border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 16px;background:var(--hs-sky)}.ab-r ul{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:4px}
+.ab-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ab-l>li:not(.ab-h){border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper);break-inside:avoid}.ab-h h2{font-size:1.2rem;margin:14px 0 0}.ab-c{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px;color:var(--muted)}.ab-c code{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:.03em}.ab-q{font-size:1.15rem;font-weight:600;line-height:1.9;margin:0 0 6px}.ab-l ul{margin:0;padding-inline-start:22px;display:grid;gap:4px;line-height:1.8}.as-h{color:var(--muted)}.sa-src p{line-height:1.9;margin:6px 0}
+.au-done td:last-child{color:#1E8A4C;font-weight:600}.au-fail td:last-child,.au-unknown td:last-child,.au-changed td:last-child,.au-type td:last-child,.au-dup td:last-child{color:#B4541A}
 .sa-t{margin-top:28px}.sa-t h2{font-size:1.3rem;margin:0 0 4px}.sa-t ul{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .sa-t li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px}.sa-t li+li{border-top:1px solid var(--line)}.sa-t li>span:first-child{flex:1 1 180px;min-width:0}.sa-t li b,.sa-t li small{display:block}.sa-t li small,.sa-n{color:var(--muted)}
 .sa-t summary{margin-top:12px;cursor:pointer;font-weight:600;color:var(--hs-deep)}
@@ -20653,9 +20666,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=76a65a0ef824";
+    var s=document.createElement("script");s.src="app-more.js?v=bd4d760bfa08";
     s.onload=function(){
-      if(window.__moreBuild==="76a65a0ef824")return ok();
+      if(window.__moreBuild==="bd4d760bfa08")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20822,8 +20835,12 @@ function pageIgcseAttempt(...a){return __lazy(()=>pageIgcseAttempt(...a))}
 function pageIgcseMark(...a){return __lazy(()=>pageIgcseMark(...a))}
 function pageIgcsePaper(...a){return __lazy(()=>pageIgcsePaper(...a))}
 function pageSupports(...a){return __lazy(()=>pageSupports(...a))}
+function pageSupportsSchool(...a){return __lazy(()=>pageSupportsSchool(...a))}
 function pageSupportAudio(...a){return __lazy(()=>pageSupportAudio(...a))}
 function pageVoiceStudio(...a){return __lazy(()=>pageVoiceStudio(...a))}
+function pageAudioScript(...a){return __lazy(()=>pageAudioScript(...a))}
+function pageAudioUpload(...a){return __lazy(()=>pageAudioUpload(...a))}
+function pageAudioSort(...a){return __lazy(()=>pageAudioSort(...a))}
 function pageFamilyNotes(...a){return __lazy(()=>pageFamilyNotes(...a))}
 function pageClassChallenge(...a){return __lazy(()=>pageClassChallenge(...a))}
 function pageDeptTimetable(...a){return __lazy(()=>pageDeptTimetable(...a))}
@@ -20982,7 +20999,7 @@ let PREFS={size:1,theme:"auto",cb:false}
 try{PREFS=Object.assign(PREFS,JSON.parse(localStorage.getItem("hira-prefs")||"{}"))}catch(e){}const dkQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null
 function applyPrefs(){const r=document.documentElement
 r.style.setProperty("--fs-scale",String(Math.max(PREFS.size,window.__sup&&+window.__sup.size||0)))
-const th=PREFS.theme==="auto"?dkQ&&dkQ.matches?"dark":"":PREFS.theme
+const th=window.__sup&&window.__sup.contrast?"light":PREFS.theme==="auto"?dkQ&&dkQ.matches?"dark":"":PREFS.theme
 if(th)r.setAttribute("data-theme",th)
 else r.removeAttribute("data-theme")
 if(PREFS.cb)r.setAttribute("data-cb","1")
@@ -25002,7 +25019,7 @@ const ok=body.querySelector("[data-hcok]")
 if(ok)ok.onclick=()=>save("approved")
 const bk=body.querySelector("[data-hcback]")
 if(bk)bk.onclick=()=>save("review")}
-draw()}document.addEventListener("click",e=>{const b=e.target.closest("[data-hc]")
+draw()}document.addEventListener("click",e=>{const b=e.target.closest("button[data-hc]")
 if(!b)return
 e.preventDefault()
 hcOpen(b.dataset.hc,b.dataset.hcSrc,b.dataset.hcEn==="1")})
@@ -25524,7 +25541,9 @@ const ttWkOk=(slotWeek,w)=>!slotWeek||slotWeek==="*"||w==="*"||slotWeek===w
 function supApply(o){const r=document.documentElement
 window.__sup=o||null
 r.toggleAttribute("data-gap",!!(o&&o.gap))
-applyPrefs()}const supLoad=()=>state._supP=supLoad0().catch(()=>{})
+r.toggleAttribute("data-contrast",!!(o&&o.contrast))
+applyPrefs()};
+const supLoad=()=>state._supP=supLoad0().catch(()=>{})
 async function supLoad0(){const u=state.session&&state.profile&&state.profile.role==="student"?state.session.user.id:null
 if(!u)return supApply(null)
 try{supApply(JSON.parse(localStorage.getItem(SP_KEY(u))||"null"))}catch(e){supApply(null)}const{data,error}=await sb.rpc("my_support")
@@ -25532,8 +25551,13 @@ if(error||!state.session||state.session.user.id!==u)return
 try{if(data)localStorage.setItem(SP_KEY(u),JSON.stringify(data))
 else localStorage.removeItem(SP_KEY(u))}catch(e){}supApply(data)};
 ;
-;;
-;;;;const tgEn=()=>LANG==="en",tgT=o=>esc(tgEn()&&o.en?o.en:o.ar||"")
+;;;
+;;;;;;;
+;
+;;;
+;
+;
+;;;const tgEn=()=>LANG==="en",tgT=o=>esc(tgEn()&&o.en?o.en:o.ar||"")
 ;
 ;
 ;
@@ -31329,6 +31353,10 @@ if(p0==="read-aloud")return pageReadAloud(params)
 if(p0==="my-books")return pageMyBooks()
 if(p0==="read-goal")return pageReadGoal(params)
 if(p0==="supports")return pageSupports(params)
+if(p0==="supports-school")return pageSupportsSchool()
+if(p0==="audio-script")return pageAudioScript(params)
+if(p0==="audio-upload")return pageAudioUpload()
+if(p0==="audio-sort")return pageAudioSort(params)
 if(p0==="family-notes")return pageFamilyNotes(params)
 if(p0==="class-challenge")return pageClassChallenge(parts[1],params)
 if(p0==="support-audio")return pageSupportAudio(params)
