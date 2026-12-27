@@ -313,7 +313,7 @@ r.append(b)}},nums(){const r=$('<div class="ho-row" style="max-width:24em"></div
 box.append(r,w)
 let i=0
 const W=Array.from({length:c.n},(_,k)=>c.d?c.n-k:k+1)
-mix(W).forEach(x=>{const b=$(`<button type="button" class="ho-c" style="width:3.8em;min-height:3.8em;padding:0"><b style="font:700 2em/1.2 Arial,sans-serif">${x}</b></button>`)
+mix(W).forEach(x=>{const b=$(`<button type="button" class="ho-c" style="width:3.8em;min-height:3.8em;padding:0"><b style="font:700 2em/1.4 Alexandria,system-ui,-apple-system,sans-serif">${x}</b></button>`)
 b.onclick=()=>{if(b.classList.contains("ok"))return
 if(x===W[i]){i++
 b.classList.add("ok")

@@ -22,7 +22,7 @@
 .kgl-root .a .p0{left:80%;top:68%}
 .kgl-root .a .p1{left:50%;top:60%}
 .kgl-root .a .p2{left:20%;top:70%}
-.kgl-root .kgl-dlg{border:0;border-radius:34px;padding:22px;width:min(560px,94vw);max-height:96dvh;text-align:center;background:#DDF1FF;color:#0B2F52;font:700 18px/1.6 Qomra,sans-serif}
+.kgl-root .kgl-dlg{border:0;border-radius:34px;padding:22px;width:min(560px,94vw);max-height:96dvh;text-align:center;background:#DDF1FF;color:#0B2F52;font:700 18px/1.6 Alexandria,system-ui,-apple-system,sans-serif}
 .kgl-root .kgl-dlg::backdrop{background:#0D4C8Ccc}
 .kgl-root .kgl-dlg h2{margin:8px 0 4px;font-size:30px}
 .kgl-root .kgl-dlg p{margin:10px 0 6px}
@@ -32,9 +32,9 @@
 .kgl-root .W span{display:grid;justify-items:center;font-size:19px}
 .kgl-root .W img{width:min(84px,20vw);aspect-ratio:1;object-fit:contain}
 .kgl-root .F{display:flex;justify-content:center;gap:10px;margin-top:10px}
-.kgl-root .F i{font:700 32px/1.6 Qomra,sans-serif;background:#EAF6FF;border-radius:14px;min-width:62px;padding:0 8px 6px}
+.kgl-root .F i{font:700 32px/1.6 Alexandria,system-ui,-apple-system,sans-serif;background:#EAF6FF;border-radius:14px;min-width:62px;padding:0 8px 6px}
 .kgl-root .bd{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.kgl-root .bd>*{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;font:700 clamp(20px,5vw,34px)/1 Qomra,sans-serif;padding:0 0 6px;border:0}
+.kgl-root .bd>*{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;font:700 clamp(20px,5vw,34px)/1 Alexandria,system-ui,-apple-system,sans-serif;padding:0 0 6px;border:0}
 .kgl-root .bd span{background:#fff8;color:#7F9DB6}
 .kgl-root .bd .rdy{background:#fff;color:#1266BB;box-shadow:0 4px 0 #A5D0F3;cursor:pointer}
 .kgl-root .kgl-dlg .nt{font-size:15px;font-weight:400}
@@ -98,7 +98,7 @@
 }
 @media(min-height:501px){.kgl-root header p{display:table;margin:12px auto 0}
 }
-.kgl-root{color:#0B2F52;font:17px/1.7 Qomra,sans-serif;background:#fff}.kgl-root *{box-sizing:border-box}.kgl-root button{font-family:inherit;color:inherit;cursor:pointer}
+.kgl-root{color:#0B2F52;font:17px/1.7 Alexandria,system-ui,-apple-system,sans-serif;background:#fff}.kgl-root *{box-sizing:border-box}.kgl-root button{font-family:inherit;color:inherit;cursor:pointer}
 html.kc:not(.kc-adult) .kgl-root .kgl-rep,html.kc:not(.kc-adult) .kgl-root .lv{display:none}
 .kgl-root .bk{position:absolute;z-index:3;inset-inline-start:14px;top:14px;width:54px;height:54px;border:0;border-radius:50%;background:#fff;box-shadow:0 5px 0 #A5D0F3;display:grid;place-items:center}.kgl-root .bk svg{width:28px;height:28px}
 @media(max-width:760px){.kgl-root .bk{width:44px;height:44px;top:12px;inset-inline-start:10px}}

@@ -4,7 +4,7 @@ return}var W=window,D=document
 if(W.__follow)return
 var ev=function(s){try{return W.eval(s)}catch(e){return undefined}}
 var css=D.createElement("style")
-css.textContent="#tb,.pop,#notes,aside,#nP,#nN,#att,#pg,#hbTip,.ansp,.ansbtn,.thk,.cmp{display:none!important}html.fwAns .sl.on .ansp{display:block!important;opacity:1!important;transform:none!important}#wrap{top:0!important;bottom:0!important}"+"#fwBlack{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#05080E;color:rgba(255,255,255,.55);font:700 28px 'Thmanyah Text',Tahoma,sans-serif;text-align:center;padding:20px}#fwBlack.on{display:flex}"
+css.textContent="#tb,.pop,#notes,aside,#nP,#nN,#att,#pg,#hbTip,.ansp,.ansbtn,.thk,.cmp{display:none!important}html.fwAns .sl.on .ansp{display:block!important;opacity:1!important;transform:none!important}#wrap{top:0!important;bottom:0!important}"+"#fwBlack{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#05080E;color:rgba(255,255,255,.55);font:700 28px Alexandria,system-ui,-apple-system,sans-serif;text-align:center;padding:20px}#fwBlack.on{display:flex}"
 D.head.appendChild(css)
 var EN=(D.documentElement.lang||"").indexOf("en")===0,MSG_LOOK=EN?"👀 Look at your teacher":"👀 انظر إلى معلمك",MSG_TCH=EN?"📊 Your teacher is reviewing the results":"📊 معلمك يراجع النتائج"
 var black=D.createElement("div")
@@ -34,7 +34,7 @@ var RWM={solo:["🧍",EN?"On your own":"فردي","#1E6BC2"],pair:["👫",EN?"In
 var RWS=[["🔴",EN?"Silence":"صمت","#D64545"],["🟠",EN?"Whisper":"همس","#E8833A"],["🟡",EN?"Quiet talk":"حوار هادئ","#E6B325"],["🟢",EN?"Class voice":"صوت الصف","#2E9E5B"]]
 var rwEl=D.createElement("div")
 rwEl.id="fwRW"
-rwEl.style.cssText="position:fixed;top:10px;inset-inline-start:10px;z-index:49;display:none;gap:8px;flex-wrap:wrap;font:800 22px/1.2 'Thmanyah Display',Tahoma,sans-serif;pointer-events:none"
+rwEl.style.cssText="position:fixed;top:10px;inset-inline-start:10px;z-index:49;display:none;gap:8px;flex-wrap:wrap;font:800 22px/1.2 Alexandria,system-ui,-apple-system,sans-serif;pointer-events:none"
 D.body.appendChild(rwEl)
 var rwKey=""
 var rwShow=function(r){var m=r&&RWM[r.m],s=r&&r.s>=0?RWS[r.s]:null,key=r?r.m+"|"+r.s:""

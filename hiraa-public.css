@@ -1,23 +1,20 @@
 /* حراء: هوية موحّدة للصفحات العامة (14 ديسمبر 2026)
    تُحمَّل آخر شيء في كل صفحة عامة (/islamic/ /arabic/ /social/ /igcse/ /schools/ /maeyar/ وصفحات الصفوف والدروس)
-   فتأخذ هذه الصفحات شكل المنصة نفسها: خط قمرة، ورأس الصفحة الأبيض بالشعار، وشريط عنوان بلون المادة،
+   فتأخذ هذه الصفحات شكل المنصة نفسها: خط Alexandria، ورأس الصفحة الأبيض بالشعار، وشريط عنوان بلون المادة،
    وأزرار المنصة وبطاقاتها، بدل الخلفيات الكريمية والتدرّجات الداكنة والأزرار الذهبية المستديرة.
    لا تغيّر المحتوى ولا الروابط. المرجع: hiraa/assets/style.css (--hira و--dawn و.page-head و.btn). */
-@font-face { font-family: "Qomra"; font-weight: 100 349; src: url("/art/fonts/qomra-Light.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 350 449; src: url("/art/fonts/qomra-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 450 599; src: url("/art/fonts/qomra-Medium.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 600 799; src: url("/art/fonts/qomra-Bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
-@font-face { font-family: "Qomra"; font-weight: 800 1000; src: url("/art/fonts/qomra-Black.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-002F, U+003A-0040, U+005B-0060, U+007B-00BF, U+0250-10FFFF; }
-/* ﴿ ﴾ from Amiri (two glyphs): Qomra draws them like < > */
+@font-face { font-family:Alexandria;src:url(/art/fonts/alexandria-arabic.woff2);font-weight:100 900;font-display:swap;size-adjust:88%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face { font-family:Alexandria;src:url(/art/fonts/alexandria-latin.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6-02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face { font-family:Alexandria;src:url(/art/fonts/alexandria-latin-ext.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+02B0-02C5,U+0300-036F,U+1E00-1EFF}
+@font-face { font-family:Alexandria;src:url(/art/fonts/alexandria-symbols.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+2070-20A0,U+2116,U+2126,U+2150-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-22FF,U+25A0-25CA}
+/* ﴿ ﴾ from Amiri (two glyphs): Alexandria leaves them plain */
 @font-face { font-family: "HpBrackets"; src: url("/art/fonts/verse-brackets.woff2") format("woff2"); font-display: swap; unicode-range: U+FD3E-FD3F; }
-@font-face { font-family: "HpDigits"; font-weight: 100 549; src: url("/art/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "HpDigits"; font-weight: 550 1000; src: url("/art/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --hp-ink: #142033; --hp-muted: #5B6676; --hp-line: #CFE1F2; --hp-stone: #EFF8FF;
   --hp-navy: #102A4C; --hp-navy-d: #0A1D36; --hp-dawn: #2F9BF0; --hp-dawn-ink: #03262B;
   --hp-c: #102A4C; --hp-cd: #0A1D36; --hp-soft: #F1F3F2; --hp-bar: linear-gradient(to left, #2F8FDB 0 25%, #80C8FC 25% 50%, #B5DEFB 50% 75%, #D9EDFD 75%);
-  --hp-font: "HpBrackets", "Qomra", "HpDigits", "Readex Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --hp-font: "HpBrackets", "Alexandria", system-ui, -apple-system, sans-serif;
 }
 body.hp-islamic { --hp-c: #0F5CA8; --hp-cd: #0B4580; --hp-soft: #E0F0FE; --hp-sj: #32AAFF; --hp-sji: #041B30; --hp-bar: linear-gradient(to left, #0F5CA8, #0F5CA859); }
 body.hp-arabic { --hp-c: #17649F; --hp-cd: #0F4B79; --hp-soft: #E6F3FE; --hp-sj: #80C8FC; --hp-sji: #08253F; --hp-bar: linear-gradient(to left, #2F8FDB, #2F8FDB59); }
@@ -108,7 +105,7 @@ html body .institution-hero.hp-ban::after { content: none !important; }
 .hp-ban-top > .iwrap { position: absolute; inset: 0; margin-inline: auto; display: flex; flex-direction: column; }
 html body.subject-v4 .hp-ban .breadcrumb { margin: 9px 0 0; }
 html body .hp-ban :is(.breadcrumb, .breadcrumb a, .breadcrumb span) { color: #041B30 !important; }
-html body.subject-v4 .hp-ban h1 { margin: auto 0; padding-top: 1vw; color: #041B30 !important; font-size: clamp(1.9rem, 3.5vw, 3.1rem) !important; line-height: 1.3; white-space: nowrap; font-family: var(--hp-font); }
+html body.subject-v4 .hp-ban h1 { margin: auto 0; padding-top: 1vw; color: #041B30 !important; font-size: clamp(1.9rem, 3.5vw, 3.1rem) !important; line-height: 1.4; white-space: nowrap; font-family: var(--hp-font); }
 html body.subject-social .hp-ban h1 { padding: 0 0 3.4vw; font-size: clamp(1.8rem, 3.1vw, 2.8rem) !important; }
 .hp-ban-txt { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; padding-block: 26px 28px; }
 html body .hp-ban-sub { margin: 0 0 4px; color: #0B2F52 !important; font-size: 1.45rem; font-weight: 700; line-height: 1.5; }
@@ -419,7 +416,7 @@ html body .sc-tx h2 { margin: 0 0 14px; font-size: clamp(1.65rem, 2.9vw, 2.45rem
 /* success criteria in three forms */
 .cr { margin-top: 48px; } html body .cr h2 { margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.8rem) !important; line-height: 1.5; color: #0B2F52 !important; } .cr ul, .cr ol { list-style: none; margin: 0; padding: 0; } .cr span { line-height: 1.75; color: #0B2F52; font-size: 1.06rem; }
 .cr-lamp { text-align: center; } .cr-lamp ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 22px; margin-top: 24px; } .cr-lamp li { flex: 0 1 250px; } .cr-lamp li img { display: block; height: 104px; width: auto; margin: 0 auto 12px; filter: drop-shadow(0 0 18px rgba(255, 222, 120, .8)); }
-.cr-up { position: relative; padding-top: 6px; } .cr-up ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; counter-reset: u; margin-top: 10px; } .cr-up li { counter-increment: u; box-sizing: border-box; padding: 16px 18px; border-radius: 14px 14px 0 0; background: #fff; border-top: 5px solid #80C8FC; min-height: 150px; } .cr-up li::before { content: counter(u); display: block; font-size: 1.7rem; line-height: 1.2; font-weight: 700; color: #1266BB; } .cr-up li:nth-child(2) { min-height: 190px; border-color: #4BA6EC; } .cr-up li:nth-child(3) { min-height: 230px; border-color: #1266BB; } .cr-up li:nth-child(4) { min-height: 270px; border-color: #0D4C8C; } .cr-up h2 { max-width: 60%; } .cr-up > img { display: none; }
+.cr-up { position: relative; padding-top: 6px; } .cr-up ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; counter-reset: u; margin-top: 10px; } .cr-up li { counter-increment: u; box-sizing: border-box; padding: 16px 18px; border-radius: 14px 14px 0 0; background: #fff; border-top: 5px solid #80C8FC; min-height: 150px; } .cr-up li::before { content: counter(u); display: block; font-size: 1.7rem; line-height: 1.4; font-weight: 700; color: #1266BB; } .cr-up li:nth-child(2) { min-height: 190px; border-color: #4BA6EC; } .cr-up li:nth-child(3) { min-height: 230px; border-color: #1266BB; } .cr-up li:nth-child(4) { min-height: 270px; border-color: #0D4C8C; } .cr-up h2 { max-width: 60%; } .cr-up > img { display: none; }
 .cr-exit { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; align-items: end; } .cr-exit > div { padding: 28px 34px; border: 2px dashed #1266BB; border-radius: 18px; background: #fff; margin-bottom: 14px; } html body .cr-exit p { margin: 2px 0 12px; color: #44617E; } .cr-exit li { position: relative; padding: 9px 40px 9px 0; border-top: 1px solid #DCEAF7; } .cr-exit li::before { content: ""; position: absolute; right: 0; top: 13px; width: 24px; height: 24px; border-radius: 7px; background: #1266BB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.500 4 4 8-9' stroke='%23fff' stroke-width='2.600' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } .cr-exit > img { display: block; height: 260px; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
 @media (max-width: 1000px) { .sc { grid-template-columns: 1fr; gap: 28px; padding: 36px 34px; } .sc-lev { padding-bottom: 0; } .sc-lib ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sc-lib li:nth-child(n+10) { display: none; } }
 @media (max-width: 700px) {
@@ -449,7 +446,7 @@ html body.subject-v4 .grade-links a .arr { display: none; } html body.subject-v4
 .sc-open .p.k { text-align: center; } .sc-open .p.k b { font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.7; margin: 0; }
 .sc-hand .sc-st { padding-inline-end: 130px; } .sc-sheet { padding: 22px 24px 26px; background: #fff; border-radius: 10px; box-shadow: 0 18px 40px rgba(13, 76, 140, .2); transform: rotate(-1.6deg); text-align: center; } .sc-sheet b { font-size: 1.3rem; } .sc-sheet img { display: block; width: 74%; height: auto; margin: 12px auto; filter: grayscale(1) contrast(1.3) brightness(1.12); } .sc-sheet i { display: block; height: 46px; border: 2.5px dashed #80C8FC; border-radius: 10px; } .sc-hand .sc-ch { position: absolute; inset-inline-end: -12px; bottom: -44px; height: 270px; width: auto; }
 .sc-obs > b { display: block; font-size: 1.4rem; } .sc-obs > span { display: block; margin-top: 14px; color: #3A556F; } .sc-obs strong { font-size: 1.15rem; line-height: 1.8; }
-.sc-let ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .sc-let li { display: grid; place-items: center; aspect-ratio: 3/4; padding-bottom: 14px; box-sizing: border-box; border-radius: 18px; background: #fff; color: #1266BB; font-size: clamp(3rem, 6vw, 5rem); line-height: 1.3; font-weight: 700; box-shadow: 0 14px 30px rgba(13, 76, 140, .16); } .sc-let li:nth-child(odd) { transform: rotate(-3deg); } .sc-let li:nth-child(even) { transform: rotate(3deg) translateY(16px); background: #0D4C8C; color: #fff; }
+.sc-let ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .sc-let li { display: grid; place-items: center; aspect-ratio: 3/4; padding-bottom: 14px; box-sizing: border-box; border-radius: 18px; background: #fff; color: #1266BB; font-size: clamp(3rem, 6vw, 5rem); line-height: 1.4; font-weight: 700; box-shadow: 0 14px 30px rgba(13, 76, 140, .16); } .sc-let li:nth-child(odd) { transform: rotate(-3deg); } .sc-let li:nth-child(even) { transform: rotate(3deg) translateY(16px); background: #0D4C8C; color: #fff; }
 .rx-subj:has(> li:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .rx-subj:has(> li:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .kg-band { grid-template-columns: 1fr 1fr; background-image: none; padding: 14px; } .kg-band h3 { grid-column: 1 / -1; } .kg-band a { padding: 8px 14px; } .kg-band b { font-size: 1rem; } .rx-cards.three { grid-template-columns: 1fr 1fr; } .sc-hand .sc-st { padding-inline-end: 0; } .sc-hand .sc-ch { position: static; display: block; height: 170px; margin: 18px auto -28px; } .sc-let ul { gap: 8px; } .rx-subj:has(> li:nth-child(5)) { grid-template-columns: 1fr 1fr; } }
