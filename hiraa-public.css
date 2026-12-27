@@ -469,3 +469,16 @@ html body :where(p,small,li,td,dd,figcaption,.muted)>a:not([class]):not(:has(*))
 @media (min-width: 1101px) { .subject-editorial:not(:has(> :nth-child(4))) { background-size: min(100%, 880px) 76px; } }
 @media (max-width: 700px) { .rx-subj > li:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; } }
 @media (prefers-reduced-motion: reduce) { .em-svg * { transition: none !important; } }
+
+/* ===== شعار حراء المكتوب (28 ديسمبر 2026، تصميم المعلم المعتمد): «حتّى» واحدة بين قوسين تجمع السطرين.
+   مكوّن واحد لكل موضع: span.hsl، والأصل نفسه في hiraa-public.css للصفحات العامة. الكشيدة في «نشـــــرح» محسوبة لتساوي السطرين بخط Alexandria، فلا تغيّرها. */
+.hsl{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;column-gap:.23em;width:max-content;max-width:100%;direction:rtl;text-align:right;white-space:nowrap;font-weight:700;font-style:normal;line-height:1.58;letter-spacing:0}
+.hsl>span{display:block;max-width:none!important;margin:0!important;line-height:inherit!important;font-weight:700}
+.hsl .hsl-a,.hsl .hsl-b{color:#103251!important}.hsl .hsl-a{word-spacing:-.03em}.hsl .hsl-f{color:#1066B8!important}.hsl .hsl-t{color:#007E80!important}
+.hsl .hsl-m{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:.31em;font-size:.67em;color:#0D538F!important}
+.hsl-m::before,.hsl-m::after{content:"";flex:none;width:.53em;height:3.6em;background:#238299;-webkit-mask:var(--hsl-br) center/100% 100% no-repeat;mask:var(--hsl-br) center/100% 100% no-repeat}.hsl-m::before{transform:scaleX(-1)}
+.hsl{--hsl-br:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 150' preserveAspectRatio='none'%3E%3Cpath d='M2 3Q17 3 17 22V54Q17 70 24 75Q17 80 17 96V128Q17 147 2 147' fill='none' stroke='%23000' stroke-width='3.7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hsl-en em{font-style:normal;font-weight:700;color:#1066B8}.hsl-en em+em{color:#007E80}
+html body .rx-fb .hsl{font-size:1.32rem}html body .rx-fb .hsl-en em{color:#1066B8!important}html body .rx-fb .hsl-en em+em{color:#007E80!important}
+.rx-steps .hsl{display:inline-grid;font-size:1.05rem;margin:6px auto 0}.steps .hsl{display:grid;font-size:1.1rem;margin:6px 0 0}
+html body .intro-copy h1 .hsl{font-size:clamp(30px,4.1vw,62px)}@media(max-width:700px){html body .intro-copy h1 .hsl{font-size:min(7.4vw,42px)}}
