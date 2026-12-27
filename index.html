@@ -13318,6 +13318,15 @@ html[data-theme="dark"] .trk-exam { background: #15304A; } html[data-theme="dark
 html[data-theme="dark"] .trk :is(.ico-lead, .aq-n, .aq-term, .ig-tn, .trk-count > b, .trk-more summary) { color: #CFE6FB !important; } html[data-theme="dark"] .ig-vc { border-color: #2B567F; }
 
 
+.abj{margin:22px 0;border:1px solid #B9D3EA;border-radius:16px;background:var(--paper);padding:0 18px}.abj summary{cursor:pointer;padding:16px 0;min-height:44px;display:flex;align-items:center;gap:12px;list-style:none}.abj summary::-webkit-details-marker{display:none}.abj summary::after{content:"";flex:none;margin-inline-start:auto;width:9px;height:9px;border:solid #0D4C8C;border-width:0 2px 2px 0;transform:rotate(45deg)}.abj[open] summary::after{transform:rotate(-135deg)}.abj summary b{display:block;font-size:1.15rem;color:#0D4C8C}.abj summary small{font-size:.95rem;color:var(--muted)}
+.abj-shut{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#EFF8FF;color:#14304D}.abj-shut a{color:#0D4C8C;text-decoration:underline}
+.abj-l{list-style:none;margin:0 0 16px;padding:0}.abj-l li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}.abj-n{flex:1 1 200px;min-width:0}.abj-n b{display:block}.abj-n small{color:var(--muted);font-size:.95rem}.abj-a,.abj-p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.abj-p{flex:1 1 100%}.abj .btn{min-height:44px;padding-block:6px}.abj .btn[disabled]{opacity:.6}.abj-ok{color:#1B6B3A;font-weight:700}
+.dc-home.abj-c{display:flex;align-items:center;gap:14px 18px;margin:18px 0;padding:14px 18px;min-height:76px;border-radius:16px;border:1px solid #B9D3EA;background:#EFF8FF;color:#14304D}.abj-bar{display:block;height:8px;margin-top:10px;border-radius:99px;background:#D3E6F6;overflow:hidden}.dc-home .abj-bar i{display:block;height:100%;background:#1F78C1;border-radius:99px}
+.abj-pv h2{font-size:1.1rem;margin:22px 0 0}.abj-two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:800px){.abj-two{grid-template-columns:1fr}}
+html[data-theme="dark"] .abj summary b{color:#9CCBF2}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .abj summary b{color:#9CCBF2}}
+
+
 .ec-nw { white-space: nowrap; } .ec-nx small { font-size: 1rem; }
 .ec-art { width: 100%; height: auto; display: block; }
 .ec-h { font-size: 1.2rem; margin: 26px 0 12px; } .ec-h:first-child { margin-top: 0; }
@@ -20479,9 +20488,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=470d09faec10";
+    var s=document.createElement("script");s.src="app-more.js?v=5943ad01b1d8";
     s.onload=function(){
-      if(window.__moreBuild==="470d09faec10")return ok();
+      if(window.__moreBuild==="5943ad01b1d8")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20708,6 +20717,7 @@ function pagePricing2(...a){return __lazy(()=>pagePricing2(...a))}
 function pageProgress(...a){return __lazy(()=>pageProgress(...a))}
 function pageRubric(...a){return __lazy(()=>pageRubric(...a))}
 function pageProgressReport(...a){return __lazy(()=>pageProgressReport(...a))}
+function pageAbjadPreview(...a){return __lazy(()=>pageAbjadPreview(...a))}
 function pageEca(...a){return __lazy(()=>pageEca(...a))}
 function pageEcaJoin(...a){return __lazy(()=>pageEcaJoin(...a))}
 function pageEcaClub(...a){return __lazy(()=>pageEcaClub(...a))}
@@ -26868,8 +26878,8 @@ b.textContent=LANG==="en"?"↩ Back to parent":"↩ العودة إلى ولي �
 b.onclick=famBack
 document.body.appendChild(b)};;
 ;;const ITEM_SUBJ=[[1,"التربية الإسلامية","Islamic Education"],[3,"الدراسات الاجتماعية","Social Studies"],[2,"اللغة العربية","Arabic"]]
-const ITEM_TRACK={native:["ناطقون بالعربية","Arabic speakers"],non_native:["غير الناطقين","Non-Arabic speakers"],igcse:["مسار IGCSE","IGCSE track"],gcse:["مسار GCSE","GCSE track"],alevel:["مسار A-Level","A-Level track"],launch:["مسار Launch","Launch track"]}
-const ITEM_INTL=[[2,"igcse","العربية IGCSE","Arabic IGCSE",[9,10]],[2,"gcse","العربية GCSE","Arabic GCSE",[9,10]],[2,"alevel","العربية A-Level","Arabic A-Level",[11,12]],[2,"launch","العربية Launch","Arabic Launch",[6]],[4,"non_native","التربية الإسلامية IGCSE","Islamic Studies IGCSE",[10]]]
+const ITEM_TRACK={native:["ناطقون بالعربية","Arabic speakers"],non_native:["غير الناطقين","Non-Arabic speakers"],igcse:["مسار IGCSE","IGCSE track"],gcse:["مسار GCSE","GCSE track"],alevel:["مسار A-Level","A-Level track"],launch:["أبجد","Abjad"]}
+const ITEM_INTL=[[2,"igcse","العربية IGCSE","Arabic IGCSE",[9,10]],[2,"gcse","العربية GCSE","Arabic GCSE",[9,10]],[2,"alevel","العربية A-Level","Arabic A-Level",[11,12]],[4,"non_native","التربية الإسلامية IGCSE","Islamic Studies IGCSE",[10]]]
 ;
 ;
 ;
@@ -29306,7 +29316,15 @@ let _ecaP=null
 ;
 ;
 ;;
-const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
+const ABJAD_OPEN=false
+;
+const ABJAD_ERR={not_allowed:["لا تملك صلاحية هذا الفصل","You do not manage this class"],not_arabic:["أبجد لفصول اللغة العربية وحدها","Abjad is for Arabic classes only"],closed:["أبجد مغلق الآن","Abjad is closed for now"],path_not_ready:["هذا المسار قيد الإعداد","This path is being prepared"],bad_path:["هذا المسار غير معروف","Unknown path"],not_in_class:["الطالب ليس في هذا الفصل","The student is not in this class"],bad_grade:["أبجد من الصف 2 إلى الصف 12","Abjad is for Grades 2 to 12"],no_subscription:["اشتراك المدرسة لا يشمل العربية لصف هذا الطالب","The school's subscription does not cover Arabic for this student's grade"]}
+;
+;
+const ABJAD_PATH={L1:["الناطقون بالعربية","Arabic speakers"],L2:["غير الناطقين بالعربية","Non-Arabic speakers"]}
+;;
+;
+;;const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
 const ECA_ABOUT={prayer:["يتوضأ الطالب ويصلي بخطوات صحيحة، ويفهم ما يفعله.","Students perform wudu and prayer correctly and understand each step."],tajweed:["يقرأ الطالب من المصحف مطبّقًا أحكام التجويد حكمًا بعد حكم.","Students recite from the Mushaf, learning one tajweed rule at a time."],seerah:["رحلة في حياة النبي ﷺ من مكة إلى المدينة، بأحداثها ودروسها.","A journey through the life of the Prophet ﷺ, its events and its lessons."],nabati:["يسمع الطالب القصيدة النبطية ويفهمها ويلقيها في مجلس.","Students listen to Nabati poems, understand them and recite in a majlis."],speech:["من جملة أمام زميل إلى كلمة كاملة أمام جمهور.","From one sentence to a friend to a full talk before an audience."],reading:["يختار الطالب كتبه، ويناقشها، ويقنع غيره بقراءتها.","Students choose books, discuss them and persuade others to read them."],writing:["من فكرة صغيرة إلى نص يُنشر في كتاب النادي.","From a small idea to a text published in the club book."],identity:["رموز الوطن وعاداته وحكايات أهله، يقدّمها الطلاب بأنفسهم.","National symbols, customs and family stories, presented by the students."],arabic:["خط واضح، وإملاء سليم، وجملة مضبوطة.","Clear handwriting, sound spelling and well-formed sentences."],custom:["نادٍ يبني المشرف جلساته بنفسه.","A club whose sessions the supervisor writes."]}
 const ECA_DAYS=[["الأحد","Sun"],["الاثنين","Mon"],["الثلاثاء","Tue"],["الأربعاء","Wed"],["الخميس","Thu"],["الجمعة","Fri"],["السبت","Sat"]]
 const ECA_ATT=[["present","حاضر","Present"],["late","متأخر","Late"],["absent","غائب","Absent"],["excused","بعذر","Excused"]]
@@ -31351,6 +31369,7 @@ if(p0==="ar-mock-attempt"&&parts[1])return pageArMockAttempt(parts[1])
 if(p0==="ar-guide")return pageArGuide(parts[1])
 if(p0==="ar-examiners")return pageArExaminers(parts[1]||"igcse")
 if(p0==="arq")return pageArQual(parts[1])
+if(p0==="abjad-preview")return pageAbjadPreview()
 if(p0==="abjad"){const ap=new URLSearchParams(params)
 ap.set("track","launch")
 ap.set("subject","arabic")
