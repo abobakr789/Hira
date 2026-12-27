@@ -20390,9 +20390,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=7b615df14af0";
+    var s=document.createElement("script");s.src="app-more.js?v=bc7e429052b3";
     s.onload=function(){
-      if(window.__moreBuild==="7b615df14af0")return ok();
+      if(window.__moreBuild==="bc7e429052b3")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20693,7 +20693,7 @@ const esc=s=>latQ(String(s??"")).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 ;
 ;
 const HIRA_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" class="hira-logo-word" role="img" aria-label="حراء" viewBox="33 82 365 213"><path d="M57.6 220.8V202.8Q57.6 191.2 61.5 182.3Q65.4 173.4 72.2 168.3Q79.0 163.2 87.8 163.2Q96.6 163.2 103.2 166.6Q109.8 170.0 113.8 176.4Q117.8 182.8 118.4 191.8Q113.4 186.6 107.5 184.0Q101.6 181.4 96.8 181.4Q91.6 181.4 88.7 184.6Q85.8 187.8 85.8 191.2Q85.8 194.0 87.3 196.5Q88.8 199.0 91.8 200.5Q94.8 202.0 99.6 202.0H110.2L110.4 220.8ZM35.0 230.0 51.6 202.0H129.0L112.4 230.0Z" fill="currentColor"/><g transform="translate(150.40 82.64) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" style="fill:var(--logo-acc,#0A7E86)"/><rect x="11" y="120" width="18" height="6" fill="currentColor"/></g><path d="M238.0 230.0V202.0H267.2V230.0ZM186.2 260.0Q195.0 262.4 200.7 261.8Q206.4 261.2 209.6 258.4Q212.8 255.6 214.0 251.3Q215.2 247.0 215.2 242.0V168.2L243.2 162.0V242.0Q243.2 252.6 238.7 259.3Q234.2 266.0 227.0 269.1Q219.8 272.2 211.9 272.0Q204.0 271.8 197.1 268.7Q190.2 265.6 186.2 260.0Z M259.2 230.0V202.0H288.8Q286.2 199.4 283.7 195.7Q281.2 192.0 278.4 187.2L291.6 161.6Q299.0 172.8 308.0 182.0Q317.0 191.2 325.6 196.6Q334.2 202.0 340.4 202.0H395.2L383.2 230.0Z" fill="currentColor"/><path d="M208.4 117.2 205.0 111.2 250.0 85.2 253.4 91.2Z M290.4 292.0 287.0 286.0 332.0 260.0 335.4 266.0Z" style="fill:var(--logo-acc,#0A7E86)"/></svg>`
-const NO_BRAND=".hira-word, script, style, textarea, input, option, select, title, [contenteditable], .no-brand, [class*=lesson], [class*=slide], [class*=deck], [class*=quiz], [class*=summar], [class*=evid], [class*=reading], [class*=mushaf], [class*=ayah], [class*=story]"
+const NO_BRAND=".hira-word, svg text, script, style, textarea, input, option, select, title, [contenteditable], .no-brand, [class*=lesson], [class*=slide], [class*=deck], [class*=quiz], [class*=summar], [class*=evid], [class*=reading], [class*=mushaf], [class*=ayah], [class*=story]"
 const brandify=root=>{if(!root||LANG==="en")return
 const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes("حراء")&&!n.parentElement.closest(NO_BRAND)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT})
 const nodes=[]
@@ -21732,10 +21732,10 @@ pop.setAttribute("role","note")
 pop.innerHTML=`<b>${esc(it.querySelector("b").textContent)}</b><span>${esc(it.querySelector("span").textContent)}</span>`;(m.closest("p")||m).insertAdjacentElement("afterend",pop)})
 const HUB_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"]]
 const HUB_SID={islamic:1,arabic:2,social:3,ittihad:6}
-const HUB_BENCH=[]
+const NI_OPEN=false,niOn=()=>NI_OPEN||isSuper(),HUB_NI=[["ittihad","🇦🇪","الهوية الوطنية","National Identity"]],hubBench=()=>niOn()?HUB_NI:[]
 const ECA_KIND_SUBJ={prayer:"islamic",tajweed:"islamic",seerah:"islamic",nabati:"arabic",speech:"arabic",reading:"arabic",writing:"arabic",arabic:"arabic",identity:"social"}
 ;;;;
-const hubName=k=>{const x=HUB_SUBJ.concat(HUB_BENCH).find(y=>y[0]===k)
+const hubName=k=>{const x=HUB_SUBJ.concat(hubBench()).find(y=>y[0]===k)
 return x?LANG==="en"?x[3]:x[2]:""}
 const MK_TERMS=["تشبيه","استعاره","كنايه","طباق","مقابله","جناس","سجع","تكرار","استفهام","نداء","امر","نهي","تعجب","اسلوب خبري","اسلوب انشائي","تشخيص","تجسيد","صوره","ايحاء","ترادف","توكيد","مجاز","التضاد","الحوار","الوصف"]
 const MK_EFF=["يدل","يوحي","يبرز","يجعل","اثر","يصور","يعبر","يقرب","يوضح","يؤكد","يثير","يشعر","القارئ","يعمق","يقوي","يظهر","يكشف"]
@@ -23410,9 +23410,16 @@ return(data||[]).map(x=>({assessment_id:x.assessment_id,submitted_at:x.submitted
 ;
 ;const SS_BOOKS={"10-1":[[1,"الكتاب الأساسي","Main book","العمق التاريخي للفكر الاتحادي","The Historical Depth of Federal Thought"],[4,"كتاب القراءة · الفصل الأول","Reading book · Chapter 1","الفيدرالية في الإمارات","Federalism in the UAE"]],"10-2":[[1,"الكتاب الأساسي","Main book","التنمية المستدامة","Sustainable Development"],[5,"كتاب القراءة · الفصل الثاني","Reading book · Chapter 2","الفيدرالية في الإمارات","Federalism in the UAE"]],"10-3":[[1,"الكتاب الأساسي","Main book","الاتجاهات المستقبلية للطاقة","Future Energy Trends"],[7,"كتاب القراءة · الفصل الثالث","Reading book · Chapter 3","الفيدرالية في الإمارات","Federalism in the UAE"]],"11-1":[[1,"الكتاب الأساسي","Main book","نهج زايد الأخلاقي","Zayed's Ethical Approach"],[2,"كتاب القراءة · الفصول 1–4","Reading book · Chapters 1–4","الجزر الثلاث المحتلة","The Three Occupied Islands"],[3,"قراءة","Reading","الأحداث الجارية والقراءة الخارجية","Current events and wider reading"]],"11-2":[[1,"الكتاب الأساسي","Main book","مواقع العين الثقافية","Cultural Sites of Al Ain"],[6,"كتاب القراءة · الفصول 5–8","Reading book · Chapters 5–8","الجزر الثلاث المحتلة","The Three Occupied Islands"]],"11-3":[[1,"الكتاب الأساسي","Main book","أمن الماء والغذاء في الخليج العربي","Water and Food Security in the Arabian Gulf"],[6,"كتاب القراءة","Reading book","التربية الأخلاقية في العصر الرقمي","Moral Education in the Digital Age"],[12,"كتاب القراءة · الفصول 9–11","Reading book · Chapters 9–11","الجزر الثلاث المحتلة","The Three Occupied Islands"],[13,"قراءة","Reading","الأحداث الجارية","Current events"]],"12-1":[[1,"الكتاب الأساسي","Main book","سرد الذات","My Early Life"],[4,"كتابا القراءة","Reading books","بقوة الاتحاد، والتاريخ الطبيعي لطائر الحبارى الآسيوي","With United Strength, and The Natural History of the Asian Houbara"],[6,"قراءة","Reading","الأحداث الجارية","Current events"]]}
 ;
-;const TT_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"],["sanaa","🤝","السنع الإماراتي","Emirati Sanaa"]]
+;const TT_ALL=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"],["ittihad","🇦🇪","الهوية الوطنية","National Identity"],["sanaa","🤝","السنع الإماراتي","Emirati Sanaa"]]
 ;
-const TT_SID={arabic:2,islamic:1,social:3,sanaa:5}
+;
+;
+const TT_SID={arabic:2,islamic:1,social:3,ittihad:6,sanaa:5}
+const NI_ST=[["بداية العام","Start of year","تشخيصي","Diagnostic","diagnostic",1],["منتصف العام","Mid-year","بعدي 1","Post-test 1","post",1],["نهاية العام","End of year","بعدي 2","Post-test 2","post",3]]
+;
+;
+;
+;
 ;
 ;
 ;
@@ -23923,7 +23930,7 @@ const left=(a.tasks||[]).filter(x=>!p.t[x]).length,c=cBy[a.class_id]
 add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"hw",{due:a.due_at,k:a.id,h:hwTitle(a,en),s:c&&c.subject_id,u:k==="drill"?swGo(a,(p.drill||[]).find(x=>!x.fin)||{code:""}):hwHref(a,k),hw:a.id,w:`${hwAgn(a)?T("فرصة ثانية من معلمك","A second chance from your teacher"):T("واجب","Homework")}: ${T(HW_TASKS[k][0],HW_TASKS[k][1])}${left>1?T(`، وبعدها ${left===2?"مهمة أخرى":left===3?"مهمتان":`${left-1} مهام`}`,`, then ${left-1} more`):""}. ${past?T("فات موعده، ويمكنك إكماله الآن.","It is overdue, but you can still finish it."):a.due_at?dueTxt(a.due_at)+".":""}`,c:T("أكمل الواجب","Do the homework")})})},async()=>{const c=await rvCounts()
 if(c.due)add(65,"review",{k:"day",h:T(`راجع ${nxCards(c.due)}`,`Review ${c.due} ${c.due===1?"card":"cards"}`),u:"#/review",w:T("أسئلة أخطأت فيها من قبل، وحان وقتها اليوم حتى تثبت.","Questions you missed before. Today is the right time to see them again."),c:T("ابدأ المراجعة","Start the review")})},async()=>{const{data:F}=await sb.rpc("my_fix_plan")
 if(!F)return
-const tt=x=>x.tr==="non_native"&&x.subj!==2&&x.t_en?x.t_en:x.t_ar;(F.outs||[]).filter(o=>o.lesson||o.form).forEach((o,i)=>{const e=o.tr==="non_native"&&o.subj!==2,st=e&&o.st_en?o.st_en:o.st_ar
+const tt=x=>x.tr==="non_native"&&x.subj!==2&&x.t_en?x.t_en:x.t_ar;(F.outs||[]).filter(o=>o.lesson||o.form&&o.subj!==6).forEach((o,i)=>{const e=o.tr==="non_native"&&o.subj!==2,st=e&&o.st_en?o.st_en:o.st_ar
 add((o.lvl==="needs_support"?60:45)-i,"fix",{k:o.code,l:o.lesson,h:o.lesson?T("راجع: ","Review: ")+tt(o):st,s:o.subj,u:o.lesson?"#/lesson/"+o.lesson:"#/recheck/"+o.form,w:`${o.pct!=null?T(`نتيجتك ${o.pct}% في: `,`You scored ${o.pct}% on: `):T("لم تتقن بعد: ","Not mastered yet: ")}${st}`,c:o.lesson?T("راجع الدرس","Review the lesson"):T("أعد القياس","Check again")})});(F.lamps||[]).forEach((x,i)=>add(50-i,"lamp",{k:x.lesson,l:x.lesson,h:tt(x),s:x.subj,u:"#/lesson/"+x.lesson,w:T("قلت في قنديلك إنك تحتاج مساعدة في هذا الدرس.","You said you need help with this lesson."),c:T("راجع الدرس","Review the lesson")}))},async()=>{const{data:vw}=await sb.from("lesson_views").select("lesson_id, last_seen, lessons(code, units(subject_id))").eq("student_id",me).order("last_seen",{ascending:false}).limit(300)
 const seen=new Set((vw||[]).map(x=>x.lesson_id)),last={};(vw||[]).forEach(x=>{const s=x.lessons&&x.lessons.units&&x.lessons.units.subject_id
 if(s&&!last[s])last[s]=x.last_seen});(vw||[]).forEach(x=>{if(x.lessons&&nxDays(x.last_seen)===0)today.add(x.lessons.code)})
@@ -25493,9 +25500,13 @@ const SEG_EN={الذكور:"Boys",الإناث:"Girls","المواطنون (ال
 ;
 ;
 ;
-const X_SCALES={pct:["نسبة مئوية (0–100)",v=>v>=75?2:v>=60?1:0,"دون 60، و60–74، و75 فأكثر (حدود حراء نفسها)"],sas:["درجة معيارية SAS (متوسطها 100، مثل CAT4)",v=>v>=112?2:v>=89?1:0,"دون 89، و89–111، و112 فأكثر (التساعيات 1–3 و4–6 و7–9)"],prc:["مئين (Percentile 1–99)",v=>v>=77?2:v>=23?1:0,"دون 23، و23–76، و77 فأكثر (التساعيات 1–3 و4–6 و7–9)"],stn:["تساعي (Stanine 1–9)",v=>v>=7?2:v>=4?1:0,"1–3، و4–6، و7–9"],rel:["مقياس آخر (يُقسَم الطلاب أثلاثًا)",null,"الثلث الأدنى، والأوسط، والأعلى في المدرسة"]}
-const X_BAND=["دون المتوقع","ضمن المتوقع","أعلى من المتوقع"]
-;const MOD_NM={writing:"✍️ الكتابة",speaking:"🎤 التحدث",reading:"📖 القراءة الجهرية",recitation:"🎙️ التسميع"}
+const X_SCALES={pct:["نسبة مئوية (0–100)",v=>v>=75?2:v>=60?1:0,"دون 60، و60–74، و75 فأكثر (حدود حراء نفسها)","Percentage (0–100)","below 60, 60–74, and 75 or more (Hiraa's own limits)"],sas:["درجة معيارية SAS (متوسطها 100، مثل CAT4)",v=>v>=112?2:v>=89?1:0,"دون 89، و89–111، و112 فأكثر (التساعيات 1–3 و4–6 و7–9)","Standard Age Score (mean 100, as in CAT4)","below 89, 89–111, and 112 or more (stanines 1–3, 4–6, 7–9)"],prc:["مئين (Percentile 1–99)",v=>v>=77?2:v>=23?1:0,"دون 23، و23–76، و77 فأكثر (التساعيات 1–3 و4–6 و7–9)","Percentile (1–99)","below 23, 23–76, and 77 or more (stanines 1–3, 4–6, 7–9)"],stn:["تساعي (Stanine 1–9)",v=>v>=7?2:v>=4?1:0,"1–3، و4–6، و7–9","Stanine (1–9)","1–3, 4–6, 7–9"],rel:["مقياس آخر (يُقسَم الطلاب أثلاثًا)",null,"الثلث الأدنى، والأوسط، والأعلى في المدرسة","Another scale (students split into thirds)","lowest, middle and highest third in the school"]}
+;
+;
+;
+;;;
+const X_MX={islamic:"maeyar_ie",arabic:"maeyar_ar",social:"maeyar_ss",ittihad:"darna"}
+;;const MOD_NM={writing:"✍️ الكتابة",speaking:"🎤 التحدث",reading:"📖 القراءة الجهرية",recitation:"🎙️ التسميع"}
 const modTol=.15
 ;;
 ;;;
