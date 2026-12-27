@@ -11758,6 +11758,27 @@ html[data-theme="dark"] #gxL { --k0: #C8E6FC; --k1: #C2E2FF; --k2: #9DD3FB; --k3
 main { overflow-x: clip; }
 .lv-shelf header .lv-cnt { margin-inline-end: auto; }
 
+@media (min-width: 861px) { html.v2 .v2-sgrid.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 860px) { html.v2 .v2-sgrid.n5 .v2-sc:last-child { grid-column: 1 / -1; } }
+.sec-page .v2-sh .hc-only { max-width: none; margin: 12px 0 0; text-align: center; font-size: .92rem; color: var(--muted); }
+.hc-abj { max-width: 860px; margin: 0 auto 38px; padding: 24px 26px; border-radius: 20px; background: #E6F4FE; border: 1px solid #B5DEFB; display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: center; color: #12395C; }
+.hc-abj h2 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.5; color: #0F5CA8; }
+.hc-abj p { margin: 0; line-height: 1.8; }
+.hc-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hc-path { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid #CFE8FB; color: #12395C; text-decoration: none; }
+.hc-path small { color: #48657F; line-height: 1.6; }
+a.hc-path:hover { border-color: #32AAFF; }
+a.hc-path:focus-visible { outline: 3px solid #1266BB; outline-offset: 2px; }
+.hc-soon, .hc-go { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px; font-size: .84rem; font-weight: 700; }
+.hc-soon { background: #EAF1F7; color: #48657F; }
+.hc-go { background: #1266BB; color: #fff; }
+html.v2 .hc-c.v2-sc:hover { background: none; }
+@media (max-width: 720px) { .hc-abj { grid-template-columns: 1fr; padding: 20px 16px; } }
+@media (max-width: 420px) { .hc-paths { grid-template-columns: 1fr; } }
+html.v2 .v2-sc[data-subj="hiraa"] { --v2-sc: #5CBAFD; --v2-sct: #12609F; --v2-sctd: #8FCDFF; }
+html.v2[data-theme="dark"] .hc-abj { background: #10304B; border-color: #24557C; color: #DCEBF7; }
+html.v2[data-theme="dark"] .hc-abj h2 { color: #8FCDFF; }
+
 
 .kgr-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}.kgr-bar label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}.kgr-bar select{min-height:44px;max-width:min(320px,86vw)}#kgrSt{flex:1;min-width:120px;align-self:center;color:var(--muted)}#kgrSt.err{color:#A3271B;font-weight:700}
 .kgr-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}.kgr-tabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1.500px solid var(--line);border-radius:12px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.kgr-tabs span{font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kgr-tabs [aria-pressed=true]{background:#1266BB;border-color:#1266BB;color:#fff}
@@ -20421,9 +20442,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=3f68b5ef43e9";
+    var s=document.createElement("script");s.src="app-more.js?v=558e1a1218b5";
     s.onload=function(){
-      if(window.__moreBuild==="3f68b5ef43e9")return ok();
+      if(window.__moreBuild==="558e1a1218b5")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20946,7 +20967,8 @@ const SHELL={lesson:1,year:1,section:1,pricing:1,schools:1,wasabiqu:["وسابق
 function rtShell(p0,parts,params){const S=SHELL[p0]
 if(!S)return false
 const en=LANG==="en",bar=(w,hh,x="")=>`<i style="width:${w};height:${hh}px${x}"></i>`,wait=`<span class="sk-t">${en?"One moment":"لحظة من فضلك"}</span>`
-const sec=p0==="section"&&SECTIONS[decodeURIComponent(parts[1]||"")]
+let sec=p0==="section"&&SECTIONS[decodeURIComponent(parts[1]||"")]
+if(sec&&sec.superOnly&&!isSuper())sec=null
 const title=Array.isArray(S)&&!parts[1]?CT(S[0],S[1]):sec?en?sec.en:sec.ar:""
 const head=p0==="pricing"?pricingHead(/^(teacher|school)$/.test(params.get("for")||"")?params.get("for"):"student"):`<section class="page-head"><div class="wrap">${title?`<h1>${esc(title)}</h1>`:`<div class="sk rt-h">${bar("90px",14)}${bar("min(340px, 70%)",34)}</div>`}</div></section>`
 h(`<div class="rt-shell" role="status" aria-live="polite">${head}<div class="wrap loading sk rt-b">${wait}<div class="rt-g">${`<div>${bar("100%",120)}${bar("70%",18)}${bar("45%",14)}</div>`.repeat(3)}</div>${bar("100%",18)}${bar("92%",18)}${bar("64%",18)}</div></div>`)
@@ -23457,7 +23479,8 @@ const at=document.querySelector("#main .page-head")
 if(!data||!data.invite||!at||document.getElementById("vInv"))return
 at.insertAdjacentHTML("afterend",`<div class="wrap no-tr" id="vInv"><div class="mv-inv"><img src="art/home/sky/plane.webp" alt="" width="455" height="240"><p><b>${CT("مرّ شهر معًا. كيف وجدت حراء؟","A month together. How has Hiraa been?")}</b> ${CT("سطران منك يفيدان معلمًا يفكّر في التجربة.","Two lines from you would help another teacher decide.")}</p><a class="btn btn-primary btn-small" href="#/my-voice">${CT("اكتب رأيك","Write to us")}</a><button type="button" class="btn btn-ghost btn-small">${CT("لا، شكرًا","No, thank you")}</button></div></div>`)
 document.querySelector("#vInv button").onclick=()=>{document.getElementById("vInv").remove()
-sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"msc-sky",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",whoEn:"Taught in English",art:"ig-islamic-sky",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",whoEn:"For Arabic speakers · Grades 9–10",art:"arabic-ig-sky",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",whoEn:"For learners of Arabic · Grades 9–10",art:"arabic-gc-sky",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",whoEn:"Grades 11–12",art:"arabic-al-sky",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]}}
+sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",items:[{ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",items:[{ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",items:[{ar:"الدراسات الاجتماعية",sub:"باللغة العربية",art:"social",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",sub:"العادات والقيم والهوية الوطنية",art:"sanaa",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social and Cultural Studies",art:"msc-sky",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International pathways",items:[{ar:"IGCSE Islamic Studies",sub:"4IS1",whoEn:"Taught in English",art:"ig-islamic-sky",c:"international",lang:"en",code:1,href:"#/igcse"},{ar:"IGCSE Arabic",sub:"4AA1",whoEn:"For Arabic speakers · Grades 9–10",art:"arabic-ig-sky",c:"international",lang:"en",code:1,href:"#/arq/igcse"},{ar:"GCSE Arabic",sub:"1AA0",whoEn:"For learners of Arabic · Grades 9–10",art:"arabic-gc-sky",c:"international",lang:"en",code:1,href:"#/arq/gcse"},{ar:"A Level Arabic",sub:"9AA0",whoEn:"Grades 11–12",art:"arabic-al-sky",c:"international",lang:"en",code:1,href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,items:[{cur:"GLB-AR-N",ar:"اللغة العربية",sub:"للناطقين بالعربية",art:"arabic",c:"arabic"},{cur:"GLB-AR-NN",ar:"Arabic Language",sub:"For non-native speakers",art:"arabic-nn",c:"arabic",lang:"en"},{cur:"GLB-IE-N",ar:"التربية الإسلامية",sub:"للناطقين بالعربية",art:"islamic",c:"islamic"},{cur:"GLB-IE-NN",ar:"Islamic Education",sub:"For non-Arabic speakers",art:"islamic-nn",c:"islamic",lang:"en"}]}}
+const CUR_REGION="GLB",secItems=S=>S.items.filter(x=>!x.cur||x.cur.startsWith(CUR_REGION+"-"))
 const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky",igcse:"ig-islamic-sky"}[k]||{igcse:"arabic-ig-sky",gcse:"arabic-gc-sky",alevel:"arabic-al-sky"}[k==="arabic"?track:""]||(k==="igcse"?"ig-islamic-sky":"")||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
@@ -23465,7 +23488,7 @@ const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
 const HERO_SYMBOL={islamic:'<path class="gh-cov" d="M-17 -8.5C-11 -11.5 -5 -11 0 -7.5C5 -11 11 -11.5 17 -8.5V8C11 5.5 5 6 0 9.5C-5 6 -11 5.5 -17 8Z"/><path class="gh-pg" d="M-14.5 -8.5C-9.5 -10.5 -4.5 -9.5 0 -6V6.8C-4.5 3.8 -9.5 3.2 -14.5 5Z"/><path class="gh-pg" d="M14.5 -8.5C9.5 -10.5 4.5 -9.5 0 -6V6.8C4.5 3.8 9.5 3.2 14.5 5Z"/><path class="gh-ln" d="M-11.5 -5C-8.5 -5.8 -5.5 -5.2 -3 -3.6M-11.5 -.8C-8.5 -1.6 -5.5 -1 -3 .6M11.5 -5C8.5 -5.8 5.5 -5.2 3 -3.6M11.5 -.8C8.5 -1.6 5.5 -1 3 .6"/><path class="gh-st" d="M-10 15L0 9.5L10 15"/>',arabic:'<text class="gh-tx" text-anchor="middle" y="7">ض</text>',social:'<circle class="gh-pg gh-o" r="16"/><path class="gh-ln" d="M0 -13V-10M0 13V10M-13 0H-10M13 0H10"/><path class="gh-cov" d="M7.5 -9L2.8 2.8L-2.8 -2.8Z"/><path class="gh-fd" d="M-7.5 9L2.8 2.8L-2.8 -2.8Z"/>',sanaa:'<path class="gh-cov" d="M-1.5 -15.5h3v3h-3zM-6 -9.5C-6 -12.5 6 -12.5 6 -9.5ZM-5.5 -8H5.5L3.5 -2.5C9 1 9.5 8 6 14.5H-6C-9.5 8 -9 1 -3.5 -2.5Z"/><path class="gh-st" d="M-5 -6C-15 -8 -16 4 -8 7M5 1C10 1 11 -6 16.5 -8"/>',international:'<path class="gh-cov" d="M0 -11L19 -3L0 5L-19 -3Z"/><path class="gh-cov" d="M-10.5 2.5L0 7L10.5 2.5V9C6 13 -6 13 -10.5 9Z"/><path class="gh-st gh-thin" d="M15.5 -1.5V8.5"/><circle class="gh-cov" cx="15.5" cy="10.5" r="2.2"/>'}
 const heroPlane=sym=>`<svg class="grade-hero-art" viewBox="0 0 440 150" aria-hidden="true"><path class="gh-path" d="M4 112C50 136 110 134 165 104S262 66 322 92"/><circle class="gh-bub" cx="165" cy="104" r="27"/><g transform="translate(165 102)">${sym||""}</g>\n        <path class="gh-w1" d="M300 48L435 22L333 61Z"/><path class="gh-w2" d="M333 61L435 22L327.4 90Z"/><path class="gh-w3" d="M327.4 90L348.4 68.2L435 22Z"/><path class="gh-w1" d="M348.4 68.2L435 22L373.5 89Z"/></svg>`
 ;
-;;const GS_EX={islamic:["الوضوء، سورة الفيل","wudu, Al-Fil…"],arabic:["الجملة الاسمية، القصة القصيرة","greetings, my family…"],social:["الاتحاد، البيئة","the Union, kindness…"],sanaa:["المجلس، الضيافة","the majlis, hospitality…"]}
+;;;const GS_EX={islamic:["الوضوء، سورة الفيل","wudu, Al-Fil…"],arabic:["الجملة الاسمية، القصة القصيرة","greetings, my family…"],social:["الاتحاد، البيئة","the Union, kindness…"],sanaa:["المجلس، الضيافة","the majlis, hospitality…"]}
 ;;const UNIT_REF={"وتزودوا فإن خير الزاد التقوى":"2:197","والذين آمنوا أشد حبًا لله":"2:165","وقل اعملوا فسيرى الله عملكم":"9:105","فبما رحمة من الله لنت لهم":"3:159","ادخلوا الجنة لا خوف عليكم":"7:49","واسجد واقترب":"96:19","فاستقم كما أمرت":"11:112","وإنك لعلى خلق عظيم":"68:4","وربك فكبر":"74:3","ويتفكرون في خلق السماوات والأرض":"3:191","وهو معكم أين ما كنتم":"57:4","وفوق كل ذي علم عليم":"12:76","قل الله أعبد مخلصًا له ديني":"39:14","ومن يتوكل على الله فهو حسبه":"65:3","وأن ليس للإنسان إلا ما سعى":"53:39","وقل رب زدني علمًا":"20:114","وأذن في الناس بالحج":"22:27","ويخلق ما لا تعلمون":"16:8","ولقد كرمنا بني آدم":"17:70","نحن خلقناكم فلولا تصدقون":"56:57"}
 const uT=t=>String(t||"").replace(/\s*[﴿﴾]\s*/g," ").trim()
 ;
@@ -30941,11 +30964,12 @@ if(vl)more.before(vl)}{const sq=more.querySelector(".kid-seq")
 if(sq)more.before(sq)}})
 delete main.dataset.v2busy}async function homePage(){const facts=main.querySelector(".hs-facts")
 if(!facts)return
-if(main.querySelector(".v2-subjects"))return
-const keys=["islamic","arabic","social","international"],en=LANG==="en"
+const sup=isSuper(),had=main.querySelector(".v2-subjects")
+if(had){if(!!had.querySelector('[href="#/section/hiraa"]')===sup)return
+had.remove()}const keys=["islamic","arabic","social","international",...sup?["hiraa"]:[]],en=LANG==="en"
 const sec=document.createElement("section")
 sec.className="section v2-subjects"
-sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}</h2></div>\n        <div class="v2-sgrid">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="${subjPic(k)}" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
+sec.innerHTML=`<div class="wrap"><div class="v2-sh"><h2 class="v2-ink">${T2("اختر قسمك","Choose your section")}</h2></div>\n        <div class="v2-sgrid${sup?" n5":""}">${keys.map(k=>`<a class="v2-sc" data-subj="${k}" href="#/section/${k}"><span class="v2-sd"><img src="${subjPic(k==="hiraa"?"arabic-nn":k)}" alt="" loading="lazy"></span><b>${esc(en?SECTIONS[k].en:SECTIONS[k].ar)}</b></a>`).join("")}</div></div>`
 facts.after(sec)}document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest('a[data-goto="sections"]')
 if(!g)return
 const sec=main.querySelector(".v2-subjects")

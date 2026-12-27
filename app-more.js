@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3f68b5ef43e9"
+window.__moreBuild="558e1a1218b5"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -6769,10 +6769,17 @@ io.observe(climb)}}loadVoices("scVoices")
 loadPartners("mkPartners")}var SubjectHero=({key,title,nav="",extra=""})=>{const f="art/banner/subject-"+key
 return`<section class="page-head subject-hero" data-hero="${key}"><div class="wrap">${nav}<div class="subject-hero-txt"><h1>${esc(title)}</h1>${extra}</div></div><div class="subject-hero-img" aria-hidden="true"><img src="${f}.webp" srcset="${f}-s.webp 1086w, ${f}.webp 2172w" sizes="(min-width:1500px) 1440px, 100vw" width="2172" height="724" alt="" loading="eager" fetchpriority="high"></div></section>`}
 var GradeHero=({key,title,sub,nav="",note="",action="",ltr=false})=>`<section class="page-head grade-hero" data-hero="${key}"${ltr?' dir="ltr"':""}><div class="wrap"><div class="grade-hero-txt">${nav}<h1>${esc(title)}</h1><p class="grade-hero-sub">${esc(sub)}</p>${note?`<p class="grade-hero-note">${note}</p>`:""}</div>${action}\n      ${heroPlane(HERO_SYMBOL[key])}</div></section>`
-async function pageSection(id){const h=navH()
+function hiraaCurr(S,h){setNav("grades")
+state.pageSubject=null
+setTheme()
+const title=CT(S.ar,S.en),soon=`<span class="hc-soon">${CT("قيد الإعداد","In preparation")}</span>`
+h(`<section class="section sec-page" data-sec="hiraa"><div class="wrap">\n        <nav class="sec-back" aria-label="${CT("مسار التنقل","Breadcrumb")}"><a href="#/"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${CT("العودة إلى الأقسام","Back to sections")}</a></nav>\n        <div class="v2-sh"><h1 class="v2-ink">${title}</h1><p class="hc-only">${CT("يظهر للمشرف وحده","Visible to the super admin only")}</p></div>\n        <div class="hc-abj no-brand"><div class="hc-abj-t"><h2>${CT("أبجد · مسار الدعم والتأسيس","Abjad · Foundation and support")}</h2><p>${CT("تأسيس سريع في العربية، يبدؤه الطالب من أي صف.","A quick foundation in Arabic that a student can start from any grade.")}</p></div>\n          <div class="hc-paths"><div class="hc-path"><b>${CT("للناطقين بالعربية","For Arabic speakers")}</b><small>${CT("القراءة والطلاقة والإملاء","Reading, fluency and spelling")}</small>${soon}</div>\n            <a class="hc-path" href="#/abjad"><b>${CT("لغير الناطقين","For non-native speakers")}</b><small>${CT("من الحروف إلى الجمل","From letters to sentences")}</small><span class="hc-go">${CT("24 درسًا","24 lessons")}</span></a></div></div>\n        <div class="sec-grid n4">${secItems(S).map((it,i)=>{const d=it.lang==="en"?"ltr":"rtl"
+return`<div class="v2-sc sec-card no-brand hc-c" data-subj="${it.c}" lang="${it.lang||"ar"}" style="--i:${i}"><span class="v2-sd"><img src="${subjPic(it.art)}" alt="" loading="eager"></span><b dir="${d}">${esc(it.ar)}</b><small dir="${d}">${esc(it.sub)}</small>${soon}</div>`}).join("")}</div>\n      </div></section>`)
+document.title=CT("حراء | ","Hiraa | ")+title}async function pageSection(id){const h=navH()
 const S=SECTIONS[id]
-if(!S){location.hash="#/"
-return}setNav("grades")
+if(!S||S.superOnly&&!isSuper()){location.hash="#/"
+return}if(S.superOnly)return hiraaCurr(S,h)
+setNav("grades")
 state.pageSubject=SUBJECTS[id]?id:null
 setTheme()
 if(/^kg2?n+$/.test(id)){location.replace(`#/year/${id.startsWith("kg2")?0:-1}?subject=islamic&track=${id.endsWith("nn")?"non_native":"native"}`)
