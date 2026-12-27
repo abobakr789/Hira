@@ -21053,9 +21053,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=dc681797ae0f";
+    var s=document.createElement("script");s.src="app-more.js?v=ece791c1573d";
     s.onload=function(){
-      if(window.__moreBuild==="dc681797ae0f")return ok();
+      if(window.__moreBuild==="ece791c1573d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21587,15 +21587,15 @@ t.textContent=msg
 t.classList.add("show")
 clearTimeout(toast._t)
 toast._t=setTimeout(()=>t.classList.remove("show"),hm?4200:2600)}
-const SHELL={lesson:1,year:1,section:1,pricing:1,schools:1,wasabiqu:["وسابقوا","Wa Sābiqū"],enrich:["المنهج الإثرائي","Enrichment curriculum"],maarij:["معارج حراء","Hiraa Ma‘ārij"],maktaba:["مكتبة حراء","Hiraa Library"],competitions:["المسابقات","Competitions"],eca:["الأنشطة اللاصفية","ECA clubs"],tools:["أدوات حراء","Hiraa tools"],about:["من نحن","About us"],method:["كيف نبني الدرس","How we build a lesson"],contact:["تواصل معنا","Contact us"],demo:["اطلب عرضًا لمدرستك","Request a demo for your school"],subscription:["اشتراكي","My subscription"],mushaf:1,"term-tests":1}
+const SHELL={lesson:1,year:1,section:1,pricing:1,schools:1,wasabiqu:["وسابقوا","Wa Sābiqū"],enrich:["المنهج الإثرائي","Enrichment curriculum"],maarij:["معارج حراء","Hiraa Ma‘ārij"],maktaba:["مكتبة حراء","Hiraa Library"],competitions:["المسابقات","Competitions"],eca:["الأنشطة اللاصفية","ECA clubs"],tools:["أدوات حراء","Hiraa tools"],about:["من نحن","About us"],method:["كيف نبني الدرس","How we build a lesson"],contact:["تواصل معنا","Contact us"],demo:["اطلب عرضًا لمدرستك","Request a demo for your school"],subscription:["اشتراكي","My subscription"],mushaf:1,"term-tests":1,igcse:["التربية الإسلامية IGCSE","IGCSE Islamic Studies"],arq:["المسارات الدولية","International Pathways"]}
 function rtShell(p0,parts,params){const S=SHELL[p0]
 if(!S)return false
-const en=LANG==="en",bar=(w,hh,x="")=>`<i style="width:${w};height:${hh}px${x}"></i>`,wait=`<span class="sk-t">${en?"One moment":"لحظة من فضلك"}</span>`
+const ip=p0==="igcse"||p0==="arq",enP=ip&&LANG!=="en"&&intlEnPage(parts,params),en=LANG==="en"||enP,bar=(w,hh,x="")=>`<i style="width:${w};height:${hh}px${x}"></i>`,wait=`<span class="sk-t">${en?"One moment":"لحظة من فضلك"}</span>`
 let sec=p0==="section"&&SECTIONS[decodeURIComponent(parts[1]||"")]
 if(sec&&sec.superOnly&&!isSuper())sec=null
-const title=Array.isArray(S)&&!parts[1]?CT(S[0],S[1]):sec?en?sec.en:sec.ar:""
+const title=p0==="arq"&&AR_QUALS[parts[1]]?AR_QUALS[parts[1]].name:Array.isArray(S)&&!parts[1]?en?S[1]:S[0]:sec?en?sec.en:sec.ar:""
 const head=p0==="pricing"?pricingHead(/^(teacher|school)$/.test(params.get("for")||"")?params.get("for"):"student"):`<section class="page-head"><div class="wrap">${title?`<h1>${esc(title)}</h1>`:`<div class="sk rt-h">${bar("90px",14)}${bar("min(340px, 70%)",34)}</div>`}</div></section>`
-h(`<div class="rt-shell" role="status" aria-live="polite">${head}<div class="wrap loading sk rt-b">${wait}<div class="rt-g">${`<div>${bar("100%",120)}${bar("70%",18)}${bar("45%",14)}</div>`.repeat(3)}</div>${bar("100%",18)}${bar("92%",18)}${bar("64%",18)}</div></div>`)
+h(`<div class="rt-shell" role="status" aria-live="polite"${enP?' dir="ltr" lang="en"':""}>${head}<div class="wrap loading sk rt-b">${wait}<div class="rt-g">${`<div>${bar("100%",120)}${bar("70%",18)}${bar("45%",14)}</div>`.repeat(3)}</div>${bar("100%",18)}${bar("92%",18)}${bar("64%",18)}</div></div>`)
 return true}const slowBox=(t,hd)=>`<section class="section"><div class="wrap"><div class="empty err"><strong>${hd||CT("تعثّر تحميل الصفحة","The page didn't finish loading")}</strong>${esc(t||CT("تحقّق من الاتصال ثم حاول مرة أخرى.","Check your connection, then try again."))}<p class="nf-go"><button class="btn btn-primary btn-small" onclick="location.reload()">${CT("حدّث الصفحة","Refresh")}</button></p></div></div></section>`
 let slowT=0
 const slowWatch=()=>{clearTimeout(slowT)
@@ -21660,8 +21660,20 @@ if(isParent()){const{data:cs}=kids.length?await sb.from("class_students").select
 if((cs||[]).some(r=>r.classes&&r.classes.year_group===Number(year)&&r.classes.subject_id===subjectId))return"class"}const{data:q}=await sb.from("access_requests").select("id").eq("user_id",me).eq("year_group",year).eq("status","pending")
 return(q||[]).length?"pending":"none"};const SM_OBJ={kaaba:1,quranstand:1,crescent:1,allah:1,mosque2:1}
 const SM_EMO=[[/صلاة|الصلاة|الوضوء|الطهارة|الجمعة|التيمم|سجود|prayer|wudu/i,"🕌"],[/دعاء|الذكر|الأذكار|الاستغفار|Du'?a/i,"🤲"],[/الوالدين|الأم |الأمهات|بر |برّ|الأسرة|parents|mother|family/i,"👨‍👩‍👧"],[/الأخوة|صلة الرحم|الجار|الأصدقاء|الصداقة|المجتمع|neighbour|friends/i,"🤝"],[/الوطن|الإمارات|الهوية|زايد|الاتحاد|المواطنة|homeland|UAE|Zayed/i,"🇦🇪"],[/النمر|الحيوان|حيوانات|الانقراض|animal/i,"🐆"],[/البيئة|النبات|الشجر|الماء|الأرض|environment|nature/i,"🌿"],[/الرياضة|الصحة|الجسم|الغذاء|النظافة|health|sport/i,"⚽"],[/الشتاء|المطر|الطقس/i,"🌧️"],[/الكتاب|القراءة|اقرأ|reading|book/i,"📚"],[/المدرسة|school/i,"🏫"],[/الدعوة|النصيحة|advice/i,"💬"],[/الحلم|أحلام|حلم/i,"🌠"],[/الشهيد|الشهداء/i,"🇦🇪"]]
+const IX_LATER=/^#?\/?(\?|$|(section|igcse|arq|pricing|login|signup|try|about|schools|contact)(\/|\?|$))/.test(location.hash)
+const lazyIx=get=>{let p=null
+const go=()=>p||(p=get().catch(()=>{p=null})),idle=()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:3e3}):setTimeout(go,1200)
+if(!IX_LATER)go()
+else if(document.readyState==="complete")idle()
+else window.addEventListener("load",idle,{once:true})
+return{then:(a,b)=>go().then(a,b)}}
+const ixJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u)
+return r.json()})
+let hicRegP=null
+const hicReg=window.__hicReg=()=>hicRegP||(hicRegP=ixJson("art/icon-registry.json").catch(e=>{hicRegP=null
+throw e}))
 const HOOK_IX={}
-const hookIxP=fetch("art/hook/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>Object.assign(HOOK_IX,j)).catch(()=>{})
+const hookIxP=lazyIx(()=>ixJson("art/hook/index.json").then(j=>Object.assign(HOOK_IX,j)))
 const SMI={star:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.400 1.300 3.700 3.600"/><path d="M6.800 7.600h10.400l-1.700 10.800h-7zM8 21.500h8M9.200 18.400v3.100M14.800 18.400v3.100"/><path d="M12 10.600c1.500 1.600 1.900 2.400 1.900 3.300a1.900 1.900 0 0 1-3.800 0c0-.9.4-1.700 1.900-3.300z"/>',check:'<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/>',bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',write:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',vol:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',cards:'<rect x="2" y="6" width="13" height="16" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/>',target:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 9.5 6 2h4l2 5 2-5h4l-2.5 7.5"/>'}
 ;
 ;
@@ -21675,15 +21687,16 @@ return`<span class="lv-dots" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<
 ;
 ;const nextIn=code=>/-T\d/.test(code)?code.replace(/-T\d.*$/,"")+"-T%":code.split("-").slice(0,2).join("-")+"-%"
 ;let kidStoryP=null
-const kidStoryIndex=()=>kidStoryP||(kidStoryP=fetch("art/kidstory/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})))
+const kidStoryIndex=()=>kidStoryP||(kidStoryP=ixJson("art/kidstory/index.json").catch(()=>{kidStoryP=null
+return{}}))
 const KS_IX={}
-kidStoryIndex().then(j=>Object.assign(KS_IX,j||{}))
+lazyIx(()=>kidStoryIndex().then(j=>Object.assign(KS_IX,j||{})))
 const KIDPIC={}
-const kidPicP=fetch("art/kidpic/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>Object.assign(KIDPIC,j||{})).catch(()=>{})
+const kidPicP=lazyIx(()=>ixJson("art/kidpic/index.json").then(j=>Object.assign(KIDPIC,j||{})))
 const artUrl=p=>new URL(p,location.href.split("#")[0]).href
 const HICPIC={}
-const hicPicP=fetch("art/icon-registry.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{const pp=j&&j.pictures||{}
-Object.keys(pp).forEach(k=>{HICPIC[k.replace(/\uFE0F/g,"")]=pp[k]})}).catch(()=>{})
+const hicPicP=lazyIx(()=>hicReg().then(j=>{const pp=j&&j.pictures||{}
+Object.keys(pp).forEach(k=>{HICPIC[k.replace(/\uFE0F/g,"")]=pp[k]})}))
 const hicSrc=e=>{const f=HICPIC[String(e||"").replace(/\uFE0F/g,"")]
 return f?artUrl("art/"+f+(/\.\w+$/.test(f)?"":".webp")):""}
 const kidPic=e=>{const h=hicSrc(e)
@@ -22500,6 +22513,9 @@ const MK_SP=Object.fromEntries("البطاله البطالة|اصبحت أصب�
 ;
 ;
 const AR_PAPERS={}
+let MK_IDX_P=null
+;
+const AR_PAPER_P={}
 ;;;
 const AR_AO=[["AO1","القراءة والتلخيص",44,["short","explain","analysis","compare","summary"],"AR-Y9-IG-T1-L07"],["AO2","الكتابة",40,["essay"],"AR-Y9-IG-T3-L01"],["AO3","القواعد والنحو",16,["grammar"],"AR-Y9-IG-T2-L03"]]
 const AR_ACT={ar_sprint:"سباق الامتحان",ar_grammar:"مبارزة القواعد",ar_technique:"ما الأسلوب؟",ar_summary:"نقاط التلخيص",ar_writing:"ترتيب فقرة الكتابة",ar_analysis:"ترتيب إجابة التحليل",ar_beat:"تفوّق على الممتحن",ar_compare:"قارن بإحكام",ar_translate:"تحدّي الترجمة",ar_lit:"الاستشهاد الأدبي",ar_speak:"تدرّب على التحدّث",ar_words:"كلمات الامتحان",ar_listen:"تدرّب على الاستماع"}
@@ -22520,7 +22536,7 @@ const AQ_COURSE={},AQ_UNITS={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة؛ فالاقتباس وحده بداية الجواب لا الجواب كله.","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. السؤال عن «كيف»، فلا تعدّد الأساليب من غير أن تشرح عملها.","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
 ;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_listen","#/ar-listen/gcse"],["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
-;;;const AR_AI={}
+;;;;const AR_AI={}
 let arAiN=0
 ;
 ;function arAiHtml(r){const f=r.feedback||{},d=r.detail||{},li=(a,c)=>(a||[]).length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""
@@ -22646,9 +22662,8 @@ if(error){msg.textContent=error.message
 return}sb.storage.from("ig-videos").remove([path])
 delete(await igVids())[it]
 toast("Video removed")
-redo()}})}async function igVidList(){await igPP()
-const V=await igVids()
-try{igSetCache=igSetCache||await igSet()}catch(e){}return igItems().filter(x=>V[x.id]).map(x=>({...x,path:V[x.id]})).sort((a,b)=>b.P.year-a.P.year||a.q.n-b.q.n||a.p.localeCompare(b.p))}const IG_VPOST={}
+redo()}})}async function igVidList(){const[V]=await Promise.all([igVids(),igPP(),igSetLoad()])
+return igItems().filter(x=>V[x.id]).map(x=>({...x,path:V[x.id]})).sort((a,b)=>b.P.year-a.P.year||a.q.n-b.q.n||a.p.localeCompare(b.p))}const IG_VPOST={}
 const IG_VCMD={a:"Identify",b:"Describe",c:"Explain",d:"Assess"}
 const igVSeen=()=>{try{return JSON.parse(localStorage.getItem("hiraa.igvSeen")||"{}")}catch(e){return{}}}
 const igVidCard=x=>{const pt=x.q[x.p],mk=x.p==="c"?6:x.p==="d"?12:pt.o?1:pt.max,W=IG_VPOST[x.path.replace(/\.\w+$/,"")],seen=igVSeen()[x.path]
@@ -22692,13 +22707,15 @@ const TRK_W={igcse:[["الورقة 1","Paper 1",60],["الورقة 2","Paper 2",
 const TRK_RE={igcse:/^IG-/,gcse:/^GC-/,alevel:/^AL-/},TRK_PRE={igcse:"IG-",gcse:"GC-",alevel:"AL-"}
 ;;
 ;
+;;;
 ;
-;;;;
+;;
 ;;
 ;
 ;
 ;
-;;;;;;const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
+;;;
+;;;;const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
 ;
 ;const arGramTypes=["extract","fill","mcq","transform"]
 ;
@@ -23590,28 +23607,31 @@ state.mfaRequired=false
 state.mfaDue=null
 state.editorUntil=null
 state.maintAsk=!state.session&&sampleLink()
-if(!state.maintAsk)try{const{data:st,error:stE}=await sb.rpc("site_status")
-if(!stE&&st)state.maint=!!st.maintenance}catch(e){}if(state.session){try{const{data:al}=await sb.auth.mfa.getAuthenticatorAssuranceLevel()
+const uid=state.session?state.session.user.id:null,soft=q=>Promise.resolve().then(q).catch(()=>null)
+const[stR,alR,pR,euR,plR]=await Promise.all([state.maintAsk?null:soft(()=>sb.rpc("site_status")),uid&&soft(()=>sb.auth.mfa.getAuthenticatorAssuranceLevel()),uid&&sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at, gender, avatar, is_active").eq("id",uid).maybeSingle(),uid&&soft(()=>sb.rpc("my_editor_until")),uid&&soft(()=>sb.rpc("my_plan"))])
+if(stR&&!stR.error&&stR.data)state.maint=!!stR.data.maintenance
+if(state.session){const al=alR&&alR.data
 state.hasMfa=!!(al&&al.nextLevel==="aal2")
-state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")}catch(e){}const{data:p}=await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at, gender, avatar, is_active").eq("id",state.session.user.id).maybeSingle()
+state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")
+const p=pR.data
 if(p&&p.is_active===false){state.session=null
 try{await sb.auth.signOut({scope:"local"})}catch(e){}setTimeout(()=>toast(CT("هذا الحساب موقوف. راجع إدارة مدرستك، أو راسلنا على info@hiraa.ae.","This account is suspended. Ask your school, or email info@hiraa.ae.")),600)
 return}state.profile=p||null
 if(p)void flushRounds()
-try{const{data:eu}=await sb.rpc("my_editor_until")
-state.editorUntil=eu?new Date(eu):null}catch(e){}state.myDeleg=[]
-if(p&&p.role==="teacher"){try{const{data:dg,error:de}=await sb.rpc("dept_deleg_mine")
-if(!de&&Array.isArray(dg))state.myDeleg=dg}catch(e){}}if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
+state.editorUntil=euR&&euR.data?new Date(euR.data):null
+const[dgR,scR,csR]=await Promise.all([p&&p.role==="teacher"?soft(()=>sb.rpc("dept_deleg_mine")):null,p&&p.school_id?sb.from("schools").select("is_open, code").eq("id",p.school_id).maybeSingle():null,p&&p.role==="student"?sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id):null])
+state.myDeleg=dgR&&!dgR.error&&Array.isArray(dgR.data)?dgR.data:[]
+if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
 else if(p.role==="school_admin"){state.mfaDue=new Date(Math.max(+new Date(p.created_at||MFA_START),+MFA_START)+14*864e5)
 state.mfaRequired=Date.now()>=+state.mfaDue}}state.myGrades=[]
 state.myTrack=p?p.track:null
 state.independent=false
-if(p&&p.school_id){const{data:sc}=await sb.from("schools").select("is_open, code").eq("id",p.school_id).maybeSingle()
+if(p&&p.school_id){const sc=scR.data
 state.independent=!!(sc&&sc.is_open)
 state.schoolCode=sc?sc.code:null
 state.teacherSchool=!!(sc&&/^t\d{6}$/.test(sc.code||""))}if(state.teacherSchool&&p&&p.role==="school_admin"){state.mfaRequired=false
-state.mfaDue=null}try{await refreshPlan()
-setTimeout(planBanner,50)}catch(e){}if(p&&p.role==="student"){const{data:cs}=await sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id)
+state.mfaDue=null}if(plR){state.plan=plR.data||null
+setTimeout(planBanner,50)}if(p&&p.role==="student"){const cs=csR.data
 state.myClassSubjs=[...new Set((cs||[]).flatMap(r=>r.classes&&r.classes.subject_id?r.classes.subject_id===6?[1,2,3]:[r.classes.subject_id]:[]))]
 const g=new Set((cs||[]).map(r=>r.classes?r.classes.year_group:null).filter(x=>x!=null))
 if(p.year_group!=null)g.add(p.year_group)
@@ -24797,7 +24817,7 @@ let run=0
 for(let i=d.length-1;i>=0&&ok(d[i]);i--)run++
 return{k,ago:now-last,due:o.n>=min&&run>0&&now-last>=[7,21,60][Math.min(run,3)-1]}}).filter(x=>x.due).sort((a,b)=>b.ago-a.ago)}async function ixKeepMine(track,subj){if(subj===4){const L=await igPracticeLog()
 if(!L.length)return null
-try{igSetCache=igSetCache||await igSet()}catch(e){}const x=ixKeep(L.map(r=>({...r,k:r.topic})),3)[0]
+try{await igSetLoad()}catch(e){}const x=ixKeep(L.map(r=>({...r,k:r.topic})),3)[0]
 return x&&{...x,D:{mode:"ig"}}}const{data}=await sb.from("ig_activity").select("kind, item, got, max, created_at").in("kind",Object.keys(AR_ACT)).order("created_at",{ascending:false}).limit(500),x=ixKeep((data||[]).filter(r=>arActTrack(r.item)===track).map(r=>({...r,k:r.kind})),1)[0]
 return x&&{...x,D:{mode:"ar",track}}};
 ;
@@ -25787,7 +25807,10 @@ const IG_LV_D={0:["No rewardable material.","Give at least one argument linked t
 ;
 const CMD=[["State / Give / Name","Recall a fact. Short answer, no explanation. 1 mark each.","AO1"],["Outline / Describe","Give key points with a little detail.","AO1"],["Explain (6 marks)","Make 3 points and DEVELOP each: say why or how (because… this means… for example…).","AO2"],["Assess (12 marks)","Argue FOR and AGAINST, refer to the set passage, include other Muslim or non-religious views, and reach a justified conclusion.","AO3"]]
 let IG_SET_P=null
-const igSet=()=>IG_SET_P||(IG_SET_P=fetch("art/igcse/set-passages.json").then(r=>r.json()).catch(()=>({})))
+const igSet=()=>IG_SET_P||(IG_SET_P=fetch("art/igcse/set-passages.json").then(r=>r.json()).catch(()=>{IG_SET_P=null
+return{}}))
+const igSetLoad=async()=>{const S=igSetCache||await igSet()
+if(Object.keys(S).length)igSetCache=S}
 ;
 ;let IG_PQ_P=null
 ;
@@ -25816,7 +25839,7 @@ const IG_ACT={build12:"Build a 12-mark answer",beat:"Beat the examiner",evidence
 const IG_D_WRONG=["I think this is true because it is true, and everybody knows it.","There are many things in Islam and people have different opinions about all of them.","This is the most important thing so it must be the right answer."]
 ;
 ;;;;
-;;
+;;;
 ;;
 ;;;;;const IG_LV={a:["Recall","Identify / Give · 1–2 marks"],b:["Describe","3 marks"],c:["Explain","6 marks"],d:["Assess","12 marks"]}
 const IG_EXAM={date:"2027-05-26",label:"Wednesday 26 May 2027"}
@@ -25835,7 +25858,8 @@ return out};
 const igTopicName=t=>igSetCache&&igSetCache[t]&&igSetCache[t].t||""
 async function igPracticeLog(){if(!(state.session&&isStudent()))return[]
 const{data}=await sb.from("ig_practice").select("item, topic, part, mode, got, max, created_at").order("created_at",{ascending:true}).limit(3e3)
-return data||[]};;;
+return data||[]};
+;;;
 ;;;;;;const IG_AI={}
 let igAiN=0
 ;function igAiHtml(r,o){const f=r.feedback||{},li=(a,c)=>(a||[]).length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""
@@ -32367,7 +32391,7 @@ el.onload=ok
 el.onerror=()=>{el.remove()
 no(new Error(u))}
 document.head.append(el)})
-const picLoad=()=>picP||(picP=Promise.all([fetch(new URL("art/icon-registry.json",BASE).href).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{const pp=j&&j.pictures||{},o={}
+const picLoad=()=>picP||(picP=Promise.all([(!OWN&&window.__hicReg?window.__hicReg():fetch(new URL("art/icon-registry.json",BASE).href).then(r=>r.ok?r.json():{})).catch(()=>({})).then(j=>{const pp=j&&j.pictures||{},o={}
 Object.keys(pp).forEach(k=>{o[nk(k)]=pp[k]})
 REG=o}),(OWN&&!window.HiraGI?js(new URL("pix.js",BASE).href):Promise.resolve()).then(()=>window.HiraGP||js(new URL(window.HIRA_PICS_URL||"gamepics.js",BASE).href)).catch(()=>{})]))
 const BADGE={"🅿":"P","🅰":"A","🅱":"B","🆎":"AB","🆘":"SOS","🆚":"VS","🆔":"ID","🆕":"NEW","🆓":"FREE","🆗":"OK"}

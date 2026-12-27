@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="dc681797ae0f"
+window.__moreBuild="ece791c1573d"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -5073,8 +5073,8 @@ return v.length?(v.reduce((s,x)=>s+ +x,0)/v.length).toFixed(1):"—"})()
 box.innerHTML=`<h2>6. التعلّم النشط في الحصص المباشرة <small class="muted">(آخر 60 يومًا)</small></h2>\n      <p class="muted">من عروض المعلمين حين تُربط الحصة المباشرة بالفصل: الحضور، والإجابات الصحيحة في أسئلة الاختيار المكشوفة، ومدى الفهم الذاتي (من 3) ونسبة «لم أتعلّمه بعد» في مقياس الفهم وبطاقة الخروج. لا تظهر أسماء الطلاب هنا.</p>\n      ${used.length?`<div class="cards-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0">\n        <div class="form-card" style="margin:0;max-width:none"><b style="font-size:1.6rem">${used.reduce((s,c)=>s+c.sessions,0)}</b><br><small class="muted">حصة مباشرة في ${used.length===1?"فصل واحد":used.length===2?"فصلين":used.length<=10?used.length+" فصول":used.length+" فصلًا"}</small></div>\n        <div class="form-card" style="margin:0;max-width:none"><b style="font-size:1.6rem">${tot("attendance")??"—"}%</b><br><small class="muted">متوسط الحضور</small></div>\n        <div class="form-card" style="margin:0;max-width:none"><b style="font-size:1.6rem">${tot("correct")??"—"}%</b><br><small class="muted">متوسط الإجابات الصحيحة</small></div>\n        <div class="form-card" style="margin:0;max-width:none"><b style="font-size:1.6rem">${und}</b><br><small class="muted">متوسط الفهم الذاتي من 3</small></div></div>\n      <div style="overflow-x:auto"><table class="ev-t" style="width:100%"><thead><tr><th>الفصل</th><th>المعلم</th><th>الحصص</th><th>الأسئلة</th><th>الحضور</th><th>الصحيحة</th><th>الفهم من 3</th><th>«لم أتعلّمه بعد»</th><th>آخر حصة</th></tr></thead><tbody>\n        ${used.map(c=>`<tr><td>${esc(c.name)} <small class="muted">الصف ${c.year}</small></td><td>${esc(c.teachers||"—")}</td><td>${c.sessions}</td><td>${c.questions}</td>${td(c.attendance,"%",70,90)}${td(c.correct,"%",50,75)}<td>${c.understanding??"—"}</td>${c.not_yet==null?`<td class="muted">—</td>`:`<td><b style="color:${c.not_yet>=30?"#DC2626":c.not_yet>=15?"#D97706":"#15803D"}">${c.not_yet}%</b></td>`}<td>${c.last?new Date(c.last).toLocaleDateString("ar-AE",{day:"numeric",month:"short"}):"—"}</td></tr>`).join("")}\n      </tbody></table></div>`:`<div class="empty"><strong>لم تُستخدم الحصص المباشرة المرتبطة بالفصول بعد</strong>حين يبدأ المعلم «حصة مباشرة» من عرض الدرس ويختار فصله، تظهر مؤشراتها هنا.</div>`}\n      ${used.length&&idle.length?`<p class="muted" style="margin-top:8px">فصول لم تُستخدم فيها الحصص المباشرة بعد: ${idle.map(c=>esc(c.name)+" ("+c.year+")").join("، ")}</p>`:""}`}async function pageArMocks(params){const h=navH()
 setNav("grades")
 const q=params.get("q")||"igcse"
-let idx=[]
-try{idx=await(await fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){}const L=idx.filter(x=>x.qual===q)
+const idx=await mkIdx()
+const L=idx.filter(x=>x.qual===q)
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/grades?subject=arabic">اللغة العربية</a></div><h1>امتحانات تجريبية · ${q==="igcse"?"International GCSE (4AA1)":q==="alevel"?"A Level (9AA0)":"GCSE (1AA0)"}</h1>\n      <p class="muted">امتحانات بشكل امتحان Pearson. أجب، وخذ درجتك فورًا، ويراجع معلمك الأسئلة المقالية.</p></div></section>\n      <section class="section"><div class="wrap"><div class="card-grid">${L.length?L.map(x=>`<a class="card" href="#/ar-mock/${x.id}" style="padding:18px;text-decoration:none"><h3 style="margin:0 0 6px">${esc(x.title)}</h3><p class="muted" style="margin:0">${esc(x.sub)}</p></a>`).join(""):`<div class="empty">قريبًا.</div>`}</div></div></section>`)}async function mkStLoad(q){let S={}
 try{S=JSON.parse(localStorage.getItem("hiraa.fix."+q+"."+state.session.user.id)||"{}")||{}}catch(e){}try{const{data}=await sb.from("vocab_progress").select("data").eq("track","fix_"+q).maybeSingle()
 Object.entries(data&&data.data||{}).forEach(([k,v])=>{if(!S[k]||v[2]>=S[k][2])S[k]=v})}catch(e){}return S}async function mkStSave(q,S){try{localStorage.setItem("hiraa.fix."+q+"."+state.session.user.id,JSON.stringify(S))}catch(e){}try{await sb.from("vocab_progress").upsert({student_id:state.session.user.id,track:"fix_"+q,data:S,updated_at:(new Date).toISOString()})}catch(e){}}async function mkFix(q,mine){const out={due:[],later:[],fixed:0,open:[],S:{}}
@@ -5252,7 +5252,10 @@ if(only)window.scrollTo(0,0)
 hideModels(P.id,false)}
 render()}var arIgType=q=>["extract","fill","mcq","transform"].includes(q.type)?"grammar":AR_IG_TYPES[q.type]?q.type:null
 var arMarksW=n=>n===1?"درجة":n===2?"درجتان":n<=10?"درجات":"درجة"
-async function arPapers(ids){await Promise.all([...new Set(ids)].filter(id=>!AR_PAPERS[id]).map(id=>fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href).then(r=>r.json()).then(P=>{AR_PAPERS[id]=P}).catch(()=>{})))
+var mkIdx=()=>MK_IDX_P||(MK_IDX_P=fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("mocks index")
+return r.json()}).catch(()=>{MK_IDX_P=null
+return[]}))
+async function arPapers(ids){await Promise.all([...new Set(ids)].filter(id=>!AR_PAPERS[id]).map(id=>AR_PAPER_P[id]||(AR_PAPER_P[id]=fetch(new URL("resources/mocks/"+id+".json",location.href.split("#")[0]).href).then(r=>r.json()).then(P=>{AR_PAPERS[id]=P}).catch(()=>{}).then(()=>{delete AR_PAPER_P[id]}))))
 return AR_PAPERS}function arIgMastery(atts){const o={}
 atts.filter(a=>/^IG-/.test(a.paper)&&a.marks&&AR_PAPERS[a.paper]).forEach(a=>{const Q=AR_PAPERS[a.paper].sections.flatMap(x=>x.qs),tq=a.teacher_marks&&a.teacher_marks.q||{}
 Object.entries(a.marks).forEach(([n,m])=>{const q=Q.find(x=>String(x.n)===String(n)),t=q&&arIgType(q)
@@ -5325,9 +5328,8 @@ const role=trkRole()
 return`${trkArNav(q,tx.qual)}\n      <div data-pane="overview">${trkTop(q,role!=="student"?trkPanel(role):`<div class="ig-nextstep"><div><small>خطوتك التالية</small><h2>${has?"تدرّب على أضعف مهاراتك":"ابدأ بامتحان تجريبي كامل"}</h2><p>${has?"افتح تبويب «تقدّمي» لترى مهاراتك، ثم تدرّب على الأضعف.":tx.first}</p></div><a class="btn btn-primary" href="#" data-tab="${has?"progress":"exam"}">${has?"مهاراتي":"الامتحانات"}</a></div>`,trkArInfo(tx.info))}</div>\n      <div data-pane="learn" style="display:none">${arLearnPane(q)}</div>\n      <div data-pane="practise" style="display:none"><p class="muted" style="margin:0 0 10px">تدرّب بأسئلة حراء نفسها، وتُحفظ نتائجك ليراها معلمك.</p><div class="aq-acts">${C.filter(c=>c[0]!=="#aqCourse").map(c=>card(c,false)).join("")}</div></div>`}function arTxProgress(q,tx,mine){const M=arSkMastery(mine,q),R=arSkRows(M,q)
 if(!R.length)return""
 const AOR=arAO(M,tx.ao),aw=arAoWeak(AOR),wk=R.filter(r=>r.max>=4).sort((x,y)=>x.got/x.max-y.got/y.max)[0],cb=tx.combined?arAlCombined(mine):null,nx=cb?qbNext("9AA0",cb.pct,100):null
-return`<h3 style="margin:18px 0 6px">🧭 مهاراتي · ما يكافئه الامتحان</h3><p class="muted" style="margin:0 0 10px">${tx.aoNote}</p>${mBars(AOR,{weakTag:"◀ ركّز هنا"})}${aw?`<p class="ig-next" style="margin:10px 0 0">🎯 أكبر خسارة محتملة: <b>${aw.r.k} · ${esc(aw.r.short)}</b> (وزنه ${aw.r.w}% وإتقانك ${Math.round(aw.r.got/aw.r.max*100)}%). <a href="${aw.r.href}">افتح ورشة الامتحان الخاصة به</a>.</p>`:""}${q==="gcse"?`<p class="muted" style="margin:8px 0 0">المحادثة (AO2، 25% من الدرجة) لا تظهر هنا لأنها تُقاس شفهيًّا مع معلمك. استعدّ لها في <a href="#/lesson/AR-Y10-GC-T3-L03">اختبار المحادثة التجريبي</a>.</p>`:""}\n      <h3 style="margin:18px 0 6px">📊 مستواي حسب جزء الامتحان</h3><p class="muted" style="margin:0 0 10px">اضغط الجزء لتفتح ورشة الامتحان الخاصة به.</p>${mBars(R,{weakTag:"◀ ركّز هنا"})}\n      ${wk?`<p style="margin:10px 0 0">🎯 <b>خطوتك التالية:</b> تدرّب على <a href="${wk.href}">${esc(wk.label)}</a> في ورشة الامتحان، ثم أعد امتحانًا تجريبيًّا.</p>`:""}\n      ${nx?`<p style="margin:6px 0 0">📈 آخر امتحان كامل: <b>≈ ${Math.round(cb.pct)}%</b> · الدرجة التقديرية <b>${nx.cur}</b>${nx.next?` · ينقصك نحو <b>${nx.need}</b> ${arMarksW(nx.need)} من 370 للدرجة <b>${nx.next}</b>`:""} <small class="muted">(حدود يونيو 2026)</small></p>`:""}`}async function arPlanToday(q){const P=AR_PLAN[q],E=AR_EXAM[q]
+return`<h3 style="margin:18px 0 6px">🧭 مهاراتي · ما يكافئه الامتحان</h3><p class="muted" style="margin:0 0 10px">${tx.aoNote}</p>${mBars(AOR,{weakTag:"◀ ركّز هنا"})}${aw?`<p class="ig-next" style="margin:10px 0 0">🎯 أكبر خسارة محتملة: <b>${aw.r.k} · ${esc(aw.r.short)}</b> (وزنه ${aw.r.w}% وإتقانك ${Math.round(aw.r.got/aw.r.max*100)}%). <a href="${aw.r.href}">افتح ورشة الامتحان الخاصة به</a>.</p>`:""}${q==="gcse"?`<p class="muted" style="margin:8px 0 0">المحادثة (AO2، 25% من الدرجة) لا تظهر هنا لأنها تُقاس شفهيًّا مع معلمك. استعدّ لها في <a href="#/lesson/AR-Y10-GC-T3-L03">اختبار المحادثة التجريبي</a>.</p>`:""}\n      <h3 style="margin:18px 0 6px">📊 مستواي حسب جزء الامتحان</h3><p class="muted" style="margin:0 0 10px">اضغط الجزء لتفتح ورشة الامتحان الخاصة به.</p>${mBars(R,{weakTag:"◀ ركّز هنا"})}\n      ${wk?`<p style="margin:10px 0 0">🎯 <b>خطوتك التالية:</b> تدرّب على <a href="${wk.href}">${esc(wk.label)}</a> في ورشة الامتحان، ثم أعد امتحانًا تجريبيًّا.</p>`:""}\n      ${nx?`<p style="margin:6px 0 0">📈 آخر امتحان كامل: <b>≈ ${Math.round(cb.pct)}%</b> · الدرجة التقديرية <b>${nx.cur}</b>${nx.next?` · ينقصك نحو <b>${nx.need}</b> ${arMarksW(nx.need)} من 370 للدرجة <b>${nx.next}</b>`:""} <small class="muted">(حدود يونيو 2026)</small></p>`:""}`}function arPlanToday(q,{data,error}){const P=AR_PLAN[q],E=AR_EXAM[q]
 if(!P||!E)return""
-const{data,error}=await sb.from("ig_activity").select("kind, item, got, max, created_at").in("kind",Object.keys(AR_ACT)).order("created_at",{ascending:false}).limit(500)
 if(error)return""
 const t0=igToday(),rows=(data||[]).filter(r=>arActTrack(r.item)===q),old=rows.filter(r=>new Date(r.created_at).getTime()<t0),now=rows.filter(r=>new Date(r.created_at).getTime()>=t0)
 const avg=k=>{const R=old.filter(r=>r.kind===k)
@@ -5344,14 +5346,19 @@ const nm=o=>g?{1:CT("الاستماع","Listening"),3:CT("القراءة","Readi
 const sub=o=>esc(o.x.sub.replace(/🎧\s*/,"").replace(/^المستوى (الأساسي|الأعلى) · /,"").replace(/\s*\(منها[^)]*\)/,""))
 const seg=(k,t,d)=>`<button type="button" data-gctier="${k}" aria-pressed="${tr===k}"><b>${t}</b><small>${d}</small></button>`
 return`${g?`<div class="aq-seg" role="group" aria-label="${CT("المستوى","Tier")}">${seg("H",CT("المستوى الأعلى","Higher"),CT("الدرجات 4–9","Grades 4–9"))}${seg("F",CT("المستوى الأساسي","Foundation"),CT("الدرجات 1–5","Grades 1–5"))}</div>`:""}${arModes()}\n      <div class="aq-mocks" data-tier="${tr}">${Object.keys(G).sort().map(k=>`<section><h3>${CT(`الامتحان ${k}`,`Mock ${k}`)}</h3>${G[k].sort((a,b)=>a.p-b.p).map(o=>{const b=best(o.x.id)
-return`<a href="#/ar-mock/${o.x.id}"${g?` data-t="${o.f?"F":"H"}"`:""}><span><b>${nm(o)}</b><small>${sub(o)}</small></span>${b!=null?`<em><bdi dir="ltr">${b}% · ${mkGradeQ(q,b,o.x.id)}</bdi></em>`:`<em class="go">${CT("ابدأ","Start")}</em>`}</a>`}).join("")}</section>`).join("")}</div>`}async function fillArMocks(){const el=document.getElementById("arMocksPane")
+return`<a href="#/ar-mock/${o.x.id}"${g?` data-t="${o.f?"F":"H"}"`:""}><span><b>${nm(o)}</b><small>${sub(o)}</small></span>${b!=null?`<em><bdi dir="ltr">${b}% · ${mkGradeQ(q,b,o.x.id)}</bdi></em>`:`<em class="go">${CT("ابدأ","Start")}</em>`}</a>`}).join("")}</section>`).join("")}</div>`}function arqStart(q){const st=!!state.session&&isStudent(),staff=isStaff(),D={idx:mkIdx(),mine:Promise.resolve([]),early:trkRole()==="student"?{}:trkEarly(q,trkRole()==="parent"?["parent","parent-full"]:["staff"])}
+if(staff){D.classes=arqClassRows(q)
+D.classes.catch(()=>{})}if(st){D.mine=sb.from("ar_mock_attempts").select("id, paper, marks, total, max, teacher_marks, created_at").order("created_at",{ascending:false}).then(({data})=>data||[]).catch(()=>[])
+D.acts=sb.from("ig_activity").select("kind, item, got, max, created_at").in("kind",Object.keys(AR_ACT)).order("created_at",{ascending:false}).limit(500).then(r=>r).catch(error=>({data:null,error}))
+D.topics=arTopicRows(q).catch(()=>[])
+const rx=AR_TK[q]?AR_TK[q].re:/^IG-/
+D.mine.then(m=>arPapers(m.filter(x=>rx.test(x.paper)).map(x=>x.paper))).catch(()=>{})}return D}async function fillArMocks(D){const el=document.getElementById("arMocksPane")
 if(!el)return
 const q=el.dataset.q
-try{localStorage.setItem("hiraa.mockBack",location.hash)}catch(e){}let idx=[]
-try{idx=await(await fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){}const L=idx.filter(x=>x.qual===q)
-let mine=[]
-if(state.session&&isStudent()){try{const{data}=await sb.from("ar_mock_attempts").select("id, paper, marks, total, max, teacher_marks, created_at").order("created_at",{ascending:false})
-mine=data||[]}catch(e){}}const best=id=>{const m=mine.filter(x=>x.paper===id)
+D=D||arqStart(q)
+try{localStorage.setItem("hiraa.mockBack",location.hash)}catch(e){}const[idx,mine]=await Promise.all([D.idx,D.mine])
+const L=idx.filter(x=>x.qual===q)
+const best=id=>{const m=mine.filter(x=>x.paper===id)
 if(!m.length)return null
 const b=m.map(x=>Math.round((x.teacher_marks?x.teacher_marks.total:x.total)/x.max*100))
 return Math.max(...b)}
@@ -5383,18 +5390,18 @@ el.scrollIntoView({behavior:"smooth",block:"start"})}}})
 let t0="overview"
 try{t0=sessionStorage.getItem(q==="igcse"?"hiraa.arigTab":"hiraa.artab."+q)||"overview"}catch(e){}if(t0==="progress"&&isStaff())t0="overview"
 show(t0)
-trkFill(el,q).then(()=>arqClasses(q))}if(state.session&&isStudent()){const box=el.querySelector('[data-pane="overview"] .ig-nextstep')
-if(box){try{const plan=await arPlanToday(q)
+trkFill(el,q,D.early).then(()=>arqClasses(q,D.classes))}if(state.session&&isStudent()){const box=el.querySelector('[data-pane="overview"] .ig-nextstep')
+if(box){try{const plan=arPlanToday(q,await D.acts)
 if(plan)box.outerHTML=plan}catch(e){}}}const tpz=document.getElementById("arTopics")
-if(tpz&&state.session&&isStudent()){try{const G=arTopicGroups(q,await arTopicRows(q))
+if(tpz&&state.session&&isStudent()){try{const G=arTopicGroups(q,await D.topics)
 tpz.innerHTML=arTopicsHtml(G)
 const w=arWeakLessons(G,1)[0],pl=el.querySelector(".ig-today")
 if(w&&pl)pl.insertAdjacentHTML("beforeend",`<p class="ig-today-note">${CT("درس يستحقّ المراجعة","A lesson worth revisiting")}: <a href="#/lesson/${esc(w.code)}">${esc(w.t)}</a> (${Math.round(w.got/w.max*100)}%)</p>`)}catch(e){}}const imz=document.getElementById("arIgImprove")
 if(imz){const rx=tx?tx.re:/^IG-/
 await arPapers(mine.filter(x=>rx.test(x.paper)).map(x=>x.paper))
 imz.innerHTML=arImproveHtml(mine,L,rx,tx?q:null)}const acz=document.getElementById("arIgActs")
-if(acz&&state.session&&isStudent()){try{const{data:AA}=await sb.from("ig_activity").select("kind, item, got, max, created_at").in("kind",Object.keys(AR_ACT)).order("created_at",{ascending:false}).limit(200)
-const K={};(AA||[]).filter(r=>arActTrack(r.item)===q).forEach(r=>{const k=K[r.kind]=K[r.kind]||{n:0,g:0,m:0,last:r.created_at,best:0}
+if(acz&&state.session&&isStudent()){try{const AA=((await D.acts).data||[]).slice(0,200),K={}
+AA.filter(r=>arActTrack(r.item)===q).forEach(r=>{const k=K[r.kind]=K[r.kind]||{n:0,g:0,m:0,last:r.created_at,best:0}
 k.n++
 k.g+=r.got
 k.m+=r.max
@@ -5588,19 +5595,17 @@ if(!E)return""
 const d=Math.max(0,Math.ceil((new Date(E.first+"T08:00:00")-new Date)/864e5)),u=I?"to the exam":T("على أول ورقة","to the first paper")
 return`<aside class="trk-exam" aria-label="${T("الامتحان","The exam")}"><p class="trk-count"><b>${d}</b><span>${T(d>2&&d<11?"أيام":"يومًا",d===1?"day":"days")}<small>${u}</small></span></p>\n      <h3>${I?"What earns the marks":T("وزن كل ورقة من الدرجة","How much each paper counts")}</h3>\n      <div class="trk-w">${TRK_W[q].map(([ar,en,w])=>`<div style="flex:${w}"><b>${w}%</b><small>${T(ar,en)}</small></div>`).join("")}</div>\n      <ul class="trk-dates">${E.rows.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span><small>${esc(T(r[3],r[4]||r[3]))}</small></li>`).join("")}</ul>${E.note?`<p class="trk-note">${esc(T(E.note,E.noteEn||E.note))}</p>`:""}${more}</aside>`}var trkDate=(q,t)=>new Date(t).toLocaleDateString(q==="islamic"||LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"long",numberingSystem:"latn"}).replace(/ /g," ")
 var trkTitle=(q,id,idx)=>q==="islamic"?(igGetPaper(id)||{}).title||id:((idx||[]).find(x=>x.id===id)||{}).title||id
-var trkIdx=async()=>{try{return await(await fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href)).json()}catch(e){return[]}}
 async function trkStaff(q){const T=trkT(q),I=q==="islamic",tb=I?"igcse_attempts":"ar_mock_attempts"
 let rq=sb.from(tb).select("id, student_id, paper, total, max, created_at",{count:"exact"})
 rq=I?rq.neq("status","marked"):rq.is("teacher_marks",null).like("paper",TRK_PRE[q]+"%")
-const[{data,count,error},idx]=await Promise.all([rq.order("created_at",{ascending:true}).limit(3),I?null:trkIdx()])
+const d2P=I?0:sb.from("ar_second_drafts").select("id, ar_mock_attempts!inner(paper)").is("t_at",null).like("ar_mock_attempts.paper",TRK_PRE[q]+"%").limit(200).then(({data:dd})=>(dd||[]).length).catch(()=>0)
+const[{data,count,error},idx,d2n]=await Promise.all([rq.order("created_at",{ascending:true}).limit(3),I?igPP():mkIdx(),d2P])
 const L=data||[],n=count!=null?count:L.length,nm={}
-if(L.length){const{data:P}=await sb.from("profiles").select("id, full_name_ar").in("id",[...new Set(L.map(x=>x.student_id))]);(P||[]).forEach(p=>{nm[p.id]=p.full_name_ar})}let d2n=0
-if(!I){try{const{data:dd}=await sb.from("ar_second_drafts").select("id, ar_mock_attempts!inner(paper)").is("t_at",null).like("ar_mock_attempts.paper",TRK_PRE[q]+"%").limit(200)
-d2n=(dd||[]).length}catch(e){}}const all=I?"#/igcse-mark":"#/ar-mock-review",one=x=>I?all:`#/ar-mock-review/${x.id}`
+if(L.length){const{data:P}=await sb.from("profiles").select("id, full_name_ar").in("id",[...new Set(L.map(x=>x.student_id))]);(P||[]).forEach(p=>{nm[p.id]=p.full_name_ar})}const all=I?"#/igcse-mark":"#/ar-mock-review",one=x=>I?all:`#/ar-mock-review/${x.id}`
 const h2=error?T("نتائج طلابك","Your students' results"):!n?T("لا أوراق تنتظر تصحيحك","No papers are waiting for you"):T(n===1?"ورقة واحدة تنتظر تصحيحك":n===2?"ورقتان تنتظران تصحيحك":n<11?`${n} أوراق تنتظر تصحيحك`:`${n} ورقة تنتظر تصحيحك`,n===1?"1 paper is waiting for your mark":`${n} papers are waiting for your mark`)
 return`<h2>${h2}</h2>${L.length?`<ul class="trk-list">${L.map(x=>`<li><span><b>${esc(nm[x.student_id]||"—")}</b><small><bdi>${esc(trkTitle(q,x.paper,idx))}</bdi> · <bdi>${trkDate(q,x.created_at)}</bdi></small></span><a class="btn btn-ghost btn-small" href="${one(x)}">${T("صحّح","Mark")}</a></li>`).join("")}</ul>`:`<p>${T("حين يسلّم طالب ورقة تجريبية تظهر هنا لتعتمد درجتها.","When a student hands in a mock paper, it appears here for you to confirm the mark.")}</p>`}\n      ${d2n?`<p>✍️ <a href="${all}">${T(`مسودات ثانية تنتظر رأيك: ${d2n}`,`Second drafts waiting for you: ${d2n}`)}</a></p>`:""}\n      <div class="trk-acts"><a class="btn btn-primary" href="${all}">${T("نتائج طلابي","My students' results")}</a>${I?`<a class="btn btn-ghost" href="#/igcse-build">Build a test</a>`:`<span id="aqCtl"></span>`}</div>`}async function trkParent(q,full){const T=trkT(q),I=q==="islamic"
-const{data:pl}=await sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id",state.session.user.id)
-const kids=(pl||[]).map(x=>({id:x.student_id,name:x.profiles&&x.profiles.full_name_ar||""})),idx=I?null:await trkIdx()
+const[{data:pl},idx]=await Promise.all([sb.from("parent_links").select("student_id, profiles!parent_links_student_id_fkey(full_name_ar)").eq("parent_id",state.session.user.id),I?igPP():mkIdx()])
+const kids=(pl||[]).map(x=>({id:x.student_id,name:x.profiles&&x.profiles.full_name_ar||""}))
 let any=false
 const box=await Promise.all(kids.map(async k=>{let A=[]
 try{if(I){const{data}=await sb.from("igcse_attempts").select("paper, total, max, teacher_total, status, created_at").eq("student_id",k.id).order("created_at",{ascending:false}).limit(10)
@@ -5611,8 +5616,14 @@ const note=(A.find(a=>a.note)||{}).note
 return`<div class="trk-kid"><h3>${esc(k.name)}</h3><ul class="trk-list">${A.slice(0,full?10:2).map(a=>{const p=Math.round(a.total/Math.max(1,a.max)*100)
 return`<li><span><b><bdi>${esc(trkTitle(q,a.paper,idx))}</bdi></b><small>${trkDate(q,a.at)} · ${a.ok?T("صحّحها المعلم","Marked by the teacher"):T("تصحيح آلي، بانتظار المعلم","Automatic mark, waiting for the teacher")}</small></span><strong><bdi dir="ltr">${a.total} / ${a.max}</bdi><small>${p}%</small></strong></li>`}).join("")}</ul>${note?`<p class="trk-note"><b>${T("ملاحظة المعلم:","Teacher's note:")}</b> ${esc(note)}</p>`:""}</div>`}))
 const help=[[T("عشرون دقيقة في اليوم","Twenty minutes a day"),T("خطة قصيرة تظهر في صفحة ابنك هنا.","A short daily plan appears on your child's page here.")],[T("ورقة كاملة بزمنها","A full paper, timed"),T("مكان هادئ وبلا هاتف، ثم راجعا الأخطاء معًا.","A quiet place with no phone, then look at the mistakes together.")],[T("ملاحظة المعلم أولًا","The teacher's note first"),T("اطلب من ابنك أن يشرح لك كيف سيصلحها.","Ask your child to explain how to put it right.")]]
-return`<h2>${any?T("نتائج الأوراق التجريبية","Mock paper results"):kids.length?T("لم تُحلّ ورقة تجريبية بعد","No mock paper yet"):T("تابع استعداد ابنك للامتحان","Follow your child's preparation")}</h2>\n      ${any?box.join("")+`<p class="trk-small">${T("هذه درجات التدريب، وليست درجة الامتحان الرسمي.","These are practice marks, not the official exam grade.")}</p>`:kids.length?`<p>${T("تظهر هنا درجة أول ورقة يحلّها ابنك، ثم ملاحظة معلّمه.","Your child's first paper will appear here with its mark.")}</p>`:`<p>${T("اربط حسابك بحساب ابنك لترى درجاته وملاحظات معلّمه.","Link your account to your child's to see marks as they come in.")}</p><div class="trk-acts"><a class="btn btn-primary" href="#/my">${T("اربط حساب ابنك","Link your child's account")}</a></div>`}\n      ${full?"":`<h3 class="trk-hh">${T("كيف تساعده في البيت","How to help at home")}</h3><ul class="trk-help">${help.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join("")}</ul>`}`}async function trkFill(root,q){const T=trkT(q)
-await Promise.all([...root.querySelectorAll("[data-trk]")].map(async x=>{try{x.innerHTML=x.dataset.trk==="staff"?await trkStaff(q):await trkParent(q,x.dataset.trk==="parent-full")}catch(e){x.innerHTML=`<h2>${T("تعذّر التحميل","This could not load")}</h2><p>${T("تحقّق من الاتصال ثم حدّث الصفحة.","Check your connection, then refresh the page.")}</p>`}x.removeAttribute("aria-busy")}))}var trkPanel=kind=>`<div class="trk-panel" data-trk="${kind}" aria-busy="true"></div>`
+return`<h2>${any?T("نتائج الأوراق التجريبية","Mock paper results"):kids.length?T("لم تُحلّ ورقة تجريبية بعد","No mock paper yet"):T("تابع استعداد ابنك للامتحان","Follow your child's preparation")}</h2>\n      ${any?box.join("")+`<p class="trk-small">${T("هذه درجات التدريب، وليست درجة الامتحان الرسمي.","These are practice marks, not the official exam grade.")}</p>`:kids.length?`<p>${T("تظهر هنا درجة أول ورقة يحلّها ابنك، ثم ملاحظة معلّمه.","Your child's first paper will appear here with its mark.")}</p>`:`<p>${T("اربط حسابك بحساب ابنك لترى درجاته وملاحظات معلّمه.","Link your account to your child's to see marks as they come in.")}</p><div class="trk-acts"><a class="btn btn-primary" href="#/my">${T("اربط حساب ابنك","Link your child's account")}</a></div>`}\n      ${full?"":`<h3 class="trk-hh">${T("كيف تساعده في البيت","How to help at home")}</h3><ul class="trk-help">${help.map(([a,b])=>`<li><b>${a}</b><small>${b}</small></li>`).join("")}</ul>`}`}var trkRun=(q,kind)=>kind==="staff"?trkStaff(q):trkParent(q,kind==="parent-full")
+var trkEarly=(q,kinds)=>{const E={}
+kinds.forEach(k=>{E[k]=trkRun(q,k)
+E[k].catch(()=>{})})
+return E}
+async function trkFill(root,q,early={}){const T=trkT(q)
+await Promise.all([...root.querySelectorAll("[data-trk]")].map(async x=>{try{const k=x.dataset.trk
+x.innerHTML=await(early[k]||trkRun(q,k))}catch(e){x.innerHTML=`<h2>${T("تعذّر التحميل","This could not load")}</h2><p>${T("تحقّق من الاتصال ثم حدّث الصفحة.","Check your connection, then refresh the page.")}</p>`}x.removeAttribute("aria-busy")}))}var trkPanel=kind=>`<div class="trk-panel" data-trk="${kind}" aria-busy="true"></div>`
 function trkDoors(q){const T=trkT(q),I=q==="islamic",r=trkRole(),res=I?"#/igcse-mark":"#/ar-mock-review"
 const go=t=>I?`href="#/igcse?tab=${t}"`:`href="#" data-tab="${t}"`,d=(a,ico,b,s)=>`<a ${a}><span class="ico-lead">${ico}</span><span><b>${b}</b><small>${s}</small></span></a>`
 return`<div class="trk-doors">${d(go("learn"),"📚",T("تعلّم","Learn"),I?"All 27 topics, videos and flashcards":T("دروس السنتين، وكيف تجيب عن كل سؤال","Lessons for both years, and how to answer each question"))}${d(go("practise"),"🎯",T("تدرّب","Practise"),T("تدريبات قصيرة من خمس إلى عشر دقائق","Short practice, five to ten minutes"))}${d(go("exam"),"📝",T("امتحانات","Exams"),I?"Hiraa mock papers and practice papers":T("أوراق تجريبية كاملة تُصحَّح في الحال","Full mock papers, marked straight away"))}${r==="staff"?d(`href="${res}"`,"📈",T("نتائج طلابي","My students' results"),T("مهارات الفصل، ومن يحتاج إلى مساعدة","Class skills, and who needs help")):d(go("progress"),"📈",r==="parent"?T("تقدّم ابني","My child's progress"):T("تقدّمي","My progress"),r==="parent"?T("كل الأوراق ودرجاتها","Every paper and its mark"):T("مهاراتك ودرجتك التقديرية","Your skills and estimated grade"))}</div>`}var trkTabs=q=>{const T=trkT(q),r=trkRole()
@@ -5631,6 +5642,7 @@ return}setNav("grades")
 state.pageSubject="arabic"
 setTheme()
 loading()
+const D=arqStart(q)
 const{data:U,error}=await sb.from("units").select("id, year_group, term, sort_order, title_ar, title_en, lessons(code, sort_order, title_ar, title_en)").eq("subject_id",2).eq("track",q).in("year_group",Q.years).order("year_group").order("term").order("sort_order")
 if(error){h(`<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح المنهج</strong>${errLine(error)}</div></div></section>`)
 return}const units=U||[]
@@ -5641,10 +5653,11 @@ return`<details class="aq-year"${i?"":" open"} data-y="${y}"><summary><span clas
 AQ_COURSE[q]=Q.years.map(yearBlock).join("")
 AQ_UNITS[q]=units
 h(`${GradeHero({key:"international",title:Q.name,sub:"Pearson Edexcel · "+Q.code,note:`${Q.who}. ${Q.desc}`,nav:'<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/section/international">المسارات الدولية</a></div>'})}\n      <section class="section trk"><div class="wrap" id="arMocksPane" data-q="${q}"></div></section>\n      `)
-fillArMocks()}async function arqClasses(q){const el=document.getElementById("aqCtl")
+fillArMocks(D)}var arqClassRows=q=>sb.from("classes").select("year_group, class_teachers(teacher_id)").eq("subject_id",2).eq("track",q).in("year_group",(AR_QUALS[q]||{}).years||[]).then(r=>r)
+async function arqClasses(q,rows){const el=document.getElementById("aqCtl")
 if(!el||!isStaff())return
-const me=state.session.user.id,ys0=(AR_QUALS[q]||{}).years||[]
-const{data}=await sb.from("classes").select("year_group, class_teachers(teacher_id)").eq("subject_id",2).eq("track",q).in("year_group",ys0)
+const me=state.session.user.id
+const{data}=await(rows||arqClassRows(q))
 const ys=[...new Set((data||[]).filter(c=>state.profile.role!=="teacher"||(c.class_teachers||[]).some(x=>x.teacher_id===me)).map(c=>c.year_group))].sort()
 if(ys.length)el.outerHTML=ys.map(y=>`<a class="btn btn-ghost" href="#/year/${y}?subject=arabic&track=${q}">${CT("دروس فصلي","My class lessons")} · ${CT("الصف "+(ORD_GRADE[y]||y),"Grade "+y)}</a>`).join("")}async function pageArGuide(q){const h=navH()
 setNav("grades")
@@ -6386,7 +6399,7 @@ draw()}async function pageArMockReview(id){const h=navH()
 setNav("grades")
 if(!isStaff()){location.hash="#/"
 return}loading()
-if(!id){const[{data},idx,cls]=await Promise.all([sb.from("ar_mock_attempts").select("id, student_id, paper, marks, total, max, teacher_marks, created_at").order("created_at",{ascending:false}).limit(500),fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"}).then(r=>r.json()).catch(()=>[]),qualClasses(2,QUAL_TRACKS)])
+if(!id){const[{data},idx,cls]=await Promise.all([sb.from("ar_mock_attempts").select("id, student_id, paper, marks, total, max, teacher_marks, created_at").order("created_at",{ascending:false}).limit(500),mkIdx(),qualClasses(2,QUAL_TRACKS)])
 let ARX=[]
 try{const{data:ax}=await sb.from("ig_activity").select("student_id, kind, item, got, max, created_at").in("kind",Object.keys(AR_ACT)).order("created_at",{ascending:false}).limit(3e3)
 ARX=ax||[]}catch(e){}let SPC=[],SPD=null
@@ -9386,7 +9399,7 @@ ask()}var dcN=n=>n===1?"طالب واحد":n===2?"طالبان":n%100>=3&&n%100<
 var dcVerb=n=>n===1?"تعثّر":n===2?"تعثّرا":"تعثّروا"
 async function dcLoad(id,days){const{data:D,error}=await sb.rpc("drill_class",{p_class:id,p_days:days||14})
 if(error)throw error
-if(D&&D.mode==="ig"){try{igSetCache=igSetCache||await igSet()}catch(e){}}return D}async function dcAlert(id){let D
+if(D&&D.mode==="ig"){try{await igSetLoad()}catch(e){}}return D}async function dcAlert(id){let D
 try{D=await dcLoad(id)}catch(e){return}const x=D&&(D.rows||[])[0]
 if(!x||x.stuck.length<2)return
 for(let i=0;i<20&&!document.querySelector(".v2-attn");i++)await new Promise(r=>setTimeout(r,150))
@@ -9436,7 +9449,7 @@ if(error||!data)throw error||new Error("empty")
 return data}
 let D
 try{D=await get()
-if(D.mode==="ig")igSetCache=igSetCache||await igSet().catch(()=>null)}catch(e){return bad(CT("تعذّر التحميل. حدّث الصفحة.","Could not load. Refresh the page."))}let screen=false,sig="",okAt=Date.now()
+if(D.mode==="ig")await igSetLoad()}catch(e){return bad(CT("تعذّر التحميل. حدّث الصفحة.","Could not load. Refresh the page."))}let screen=false,sig="",okAt=Date.now()
 const sent=new Set
 h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/drill-class?class=${esc(c.id)}">${CT("تدريب الفصل","Class practice")}</a></div><h1>${CT(`${esc(c.name)} الآن`,`${esc(c.name)} now`)}</h1></div></section>\n      <section class="section dc dv"><div class="wrap"><div class="dc-bar"><div class="chips">${clsChipsHtml(L,c.id,z=>`#/drill-live?class=${z.id}`)}</div><button type="button" class="btn btn-ghost btn-small" id="dvS" aria-pressed="false">${CT("شاشة الفصل","Class screen")}</button></div><p class="dv-off" id="dvO" role="status" hidden></p><div id="dvB"></div></div></section>`)
 const box=document.getElementById("dvB"),sb1=document.getElementById("dvS"),off=document.getElementById("dvO"),alive=()=>box.isConnected&&location.hash.startsWith("#/drill-live")
@@ -16920,7 +16933,8 @@ for(const el of root.querySelectorAll("[data-igp]")){const ref=el.dataset.igp,to
 if(m){const s=+m[1],a1=+m[2],a2=+(m[3]||m[2])
 const{data}=await sb.from("quran_ayahs").select("ayah, text_ar, text_en").eq("surah",s).gte("ayah",a1).lte("ayah",a2).order("ayah")
 const enTxt=off&&off.en?off.en.map(t=>`<p>${esc(t)}</p>`).join("")+igSetFoot(off):data?`<p>${data.map(x=>`<sup>${x.ayah}</sup> ${esc(x.text_en)}`).join(" ")}</p>`:""
-el.innerHTML=data&&data.length?`<b>📖 Set passage — Qur'an ${s}:${a1}${a2!==a1?"-"+a2:""}</b><p class="ig-ar" dir="rtl" lang="ar">${data.map(x=>esc(x.text_ar)+" ﴿"+x.ayah+"﴾").join(" ")}</p>${enTxt}`:`<b>📖 ${esc(ref)}</b>`}else el.innerHTML=`<b>📜 Set passage — Hadith</b><p>${esc(off&&off.en[0]||ref)}</p>${igSetFoot(off)}`}}var igPQ=()=>IG_PQ_P||(IG_PQ_P=fetch("art/igcse/past-questions.json").then(r=>r.json()).catch(()=>[]))
+el.innerHTML=data&&data.length?`<b>📖 Set passage — Qur'an ${s}:${a1}${a2!==a1?"-"+a2:""}</b><p class="ig-ar" dir="rtl" lang="ar">${data.map(x=>esc(x.text_ar)+" ﴿"+x.ayah+"﴾").join(" ")}</p>${enTxt}`:`<b>📖 ${esc(ref)}</b>`}else el.innerHTML=`<b>📜 Set passage — Hadith</b><p>${esc(off&&off.en[0]||ref)}</p>${igSetFoot(off)}`}}var igPQ=()=>IG_PQ_P||(IG_PQ_P=fetch("art/igcse/past-questions.json").then(r=>r.json()).catch(()=>{IG_PQ_P=null
+return[]}))
 var igQMore=q=>!q.o?"":`<details class="ig-qm"><summary>What a good answer covers</summary><ul>${q.g.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${isStaff()?`<small class="ig-src">Source: ${esc(q.r)}</small>`:""}</details>${q.a?`<details class="ig-qm"><summary>Full model answer (12 marks)</summary><div class="ig-model">${q.a.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div></details>`:""}`
 async function pageIgcseQuestions(params){const h=navH()
 setNav("grades")
@@ -17142,13 +17156,10 @@ h(head+`<section class="section" dir="ltr" style="padding-top:14px"><div class="
 draw()}var igToday=()=>{const d=new Date
 d.setHours(0,0,0,0)
 return d.getTime()}
-async function igPlanHtml(ilog,mine,days){const t0=igToday(),before=ilog.filter(r=>new Date(r.created_at).getTime()<t0),now=ilog.filter(r=>new Date(r.created_at).getTime()>=t0)
-let acts=[],imp=[],goal=null
-try{const[A,I,G]=await Promise.all([sb.from("ig_activity").select("kind, created_at").eq("kind","evidence").gte("created_at",new Date(t0).toISOString()).limit(5),sb.from("ig_improve").select("id, revised_at, t_note").order("created_at",{ascending:false}).limit(20),sb.from("ig_goal").select("target").eq("student_id",state.session.user.id).maybeSingle()])
-acts=A.data||[]
-imp=I.data||[]
-goal=G.data&&G.data.target}catch(e){}const due=igReviewQueue(before).due,dueSet=new Set(due.map(d=>d.item)),need=Math.min(3,due.length)
-const stats=await igTopicStats(before),pc=t=>stats[t]&&stats[t][1]>=4?stats[t][0]/stats[t][1]:null,T=igTopics()
+async function igPlanData(){try{const[A,I,G]=await Promise.all([sb.from("ig_activity").select("kind, created_at").eq("kind","evidence").gte("created_at",new Date(igToday()).toISOString()).limit(5),sb.from("ig_improve").select("id, revised_at, t_note").order("created_at",{ascending:false}).limit(20),sb.from("ig_goal").select("target").eq("student_id",state.session.user.id).maybeSingle()])
+return{acts:A.data||[],imp:I.data||[],goal:G.data&&G.data.target}}catch(e){return{acts:[],imp:[],goal:null}}}function igPlanHtml(ilog,mine,days,{acts,imp,goal}){const t0=igToday(),before=ilog.filter(r=>new Date(r.created_at).getTime()<t0),now=ilog.filter(r=>new Date(r.created_at).getTime()>=t0)
+const due=igReviewQueue(before).due,dueSet=new Set(due.map(d=>d.item)),need=Math.min(3,due.length)
+const stats=igTopicStats(before,mine),pc=t=>stats[t]&&stats[t][1]>=4?stats[t][0]/stats[t][1]:null,T=igTopics()
 const weak=T.filter(t=>pc(t)!=null&&pc(t)<.7).sort((x,y)=>pc(x)-pc(y))[0]
 const topic=weak||T.find(t=>!before.some(r=>r.topic===t))||T.slice().sort((x,y)=>(pc(x)||0)-(pc(y)||0))[0]
 const onTopic=new Set(now.filter(r=>r.topic===topic).map(r=>r.item)).size
@@ -17166,7 +17177,8 @@ setNav("grades")
 state.pageSubject="igcse"
 setTheme()
 loading()
-try{igSetCache=igSetCache||await igSet()}catch(e){}const me=state.session&&isStudent(),items=igImproveItems()
+await igSetLoad()
+const me=state.session&&isStudent(),items=igImproveItems()
 let rows=[]
 if(me){const{data}=await sb.from("ig_improve").select("id, item, part, draft1, draft2, ck1, ck2, aim, t_note, created_at, revised_at").order("created_at",{ascending:false}).limit(100)
 rows=data||[]}const head=`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a> · <a href="#/igcse?tab=practise">Practise</a></div><h1>Improve your answer</h1>\n      <p class="muted">Write a (c) or (d) answer, compare it with a full-mark example, then write it again from memory. Your teacher sees both versions.</p></div></section>`
@@ -17290,33 +17302,35 @@ h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="cr
 setNav("grades")
 state.pageSubject="igcse"
 setTheme()
-try{igSetCache=await igSet()}catch(e){}await igPP()
-const{data:L}=await sb.from("lessons").select("code, title_en, units(term)").like("code","IG-NN-%").order("code")
-let mine=[]
-if(state.session&&isStudent()){let{data,error}=await sb.from("igcse_attempts").select("id, paper, marks, total, max, self_marks, teacher, teacher_total, status, created_at").order("created_at",{ascending:false})
+loading()
+const me=state.session&&isStudent(),role=trkRole(),PANES=trkTabs("islamic")
+const tabQ=params&&params.get?params.get("tab"):"",tab=PANES.some(x=>x[0]===tabQ)?tabQ:"overview"
+const early=trkEarly("islamic",role==="student"?[]:tab==="overview"?[role]:tab==="progress"&&role==="parent"?["parent-full"]:[])
+const attempts=async()=>{let{data,error}=await sb.from("igcse_attempts").select("id, paper, marks, total, max, self_marks, teacher, teacher_total, status, created_at").order("created_at",{ascending:false})
 if(error)({data}=await sb.from("igcse_attempts").select("id, paper, total, max, created_at").order("created_at",{ascending:false}))
-mine=data||[]}const score=x=>x.status==="marked"&&x.teacher_total!=null?x.teacher_total:x.total
+return data||[]}
+const planQ=me&&tab==="overview"?igPlanData():null
+const[{data:L},mine,log,vids]=await Promise.all([sb.from("lessons").select("code, title_en, units(term)").like("code","IG-NN-%").order("code"),me?attempts():[],me?igPracticeLog().catch(()=>null):null,igVidList()])
+const score=x=>x.status==="marked"&&x.teacher_total!=null?x.teacher_total:x.total
 const best=id=>{const m=mine.filter(x=>x.paper===id)
 return m.length?Math.max(...m.map(x=>Math.round(score(x)/x.max*100))):null}
 const sec=(t,name,icon)=>`<div class="ig-sec s${t}"><h3>${icon} ${name}</h3><div class="ig-topics">${(L||[]).filter(l=>l.units&&l.units.term===t).map(l=>{const m=String(l.title_en||"").match(/^(\d\.\d)\s+(.*)$/)
 return`<a class="ig-topic" href="#/lesson/${esc(l.code)}"><span class="ig-tn">${esc(m?m[1]:"")}</span><span class="ig-tt">${esc(m?m[2]:l.title_en)}<span data-igvb="${esc(m?m[1]:"")}"></span></span><span class="ig-ta">›</span></a>`}).join("")}</div></div>`
-const me=state.session&&isStudent(),days=Math.max(0,Math.ceil((new Date(IG_EXAM.date+"T08:00:00")-new Date)/864e5))
+const days=Math.max(0,Math.ceil((new Date(IG_EXAM.date+"T08:00:00")-new Date)/864e5))
 let ilog=[],istats={},iRQ={due:[]}
-if(me){try{ilog=await igPracticeLog()
-istats=await igTopicStats(ilog)
-iRQ=igReviewQueue(ilog)}catch(e){}}const PANES=trkTabs("islamic"),role=trkRole()
-const tabQ=params&&params.get?params.get("tab"):"",tab=PANES.some(x=>x[0]===tabQ)?tabQ:"overview"
-const tile=(href,ico,b,s)=>`<a href="${href}"><span class="ico-lead">${ico}</span><b>${b}</b><small>${s}</small></a>`
+if(log){try{ilog=log
+istats=igTopicStats(ilog,mine)
+iRQ=igReviewQueue(ilog)}catch(e){}}const tile=(href,ico,b,s)=>`<a href="${href}"><span class="ico-lead">${ico}</span><b>${b}</b><small>${s}</small></a>`
 const weak=Object.entries(istats).filter(([t,v])=>v[1]>=4).map(([t,v])=>[t,v[0]/v[1]]).sort((x,y)=>x[1]-y[1])[0]
 const NEXT=iRQ.due.length?{t:`Review ${iRQ.due.length} question${iRQ.due.length===1?"":"s"} you missed`,s:"About 10 minutes · they come back until you get them right four times in a row",href:"#/igcse-practice?tab=mistakes",b:"Start today's revision"}:weak&&weak[1]<.7?{t:`Strengthen ${weak[0]} ${igTopicName(weak[0])}`,s:`${Math.round(weak[1]*100)}% so far · your weakest topic`,href:"#/igcse-questions?t="+weak[0],b:"Practise this topic"}:me&&ilog.length?{t:"Sit an exam question",s:"One exam-style question, about 37 minutes",href:"#/igcse-practice",b:"Continue practising"}:{t:"Start with 15 minutes of Smart practice",s:"Questions by topic and level, with the model answer after you mark",href:"#/igcse-practice",b:"Start practising"}
 const nextCard=`<div class="ig-nextstep"><div><small>YOUR NEXT STEP</small><h2>${esc(NEXT.t)}</h2><p>${esc(NEXT.s)}</p></div><a class="btn btn-primary" href="${NEXT.href}">${NEXT.b}</a></div>`
 const modes=`<div class="ig-modes"><div><b>⏱ Exam conditions</b><p>A full paper with a 2 hours 30 minutes countdown and no tutor, as in the real exam. It is submitted when the time ends.</p></div><div><b>💡 Practice with help</b><p>One question at a time, with the tutor, and the model answer once you mark it.</p></div></div>`
 const empty=m=>`<p class="muted">${m}</p>`
-const nVid=(await igVidList()).length
+const nVid=vids.length
 let plan=""
-if(me&&tab==="overview"){try{plan=await igPlanHtml(ilog,mine,days)}catch(e){}}h(`${GradeHero({key:"international",ltr:true,title:"IGCSE Islamic Studies",sub:"Pearson Edexcel International GCSE · 4IS1",note:"Every topic of the course, explained simply, with mock papers to practise before the real exam.",nav:`<div class="crumbs"><a href="#/section/international">International Pathways</a></div>`})}\n      <section class="section trk" dir="ltr"><div class="wrap">\n        <nav class="ig-tabs" aria-label="IGCSE sections">${PANES.map(([k,t])=>`<a href="${k==="progress"&&role==="staff"?"#/igcse-mark":"#/igcse?tab="+k}" class="${tab===k?"on":""}">${t}</a>`).join("")}</nav>\n        ${tab==="overview"?`${trkTop("islamic",role!=="student"?trkPanel(role):plan||nextCard)}<div class="trk-two"><label class="ig-find"><b>Find a topic</b><select onchange="if(this.value)location.hash='#/igcse-topic/'+this.value"><option value="">Choose one of the 27 topics</option>${[1,2,3].map(n=>`<optgroup label="Section ${"ABC"[n-1]}">${igTopics().filter(t=>t[0]===String(n)).map(t=>`<option value="${t}">${t} ${esc(igTopicName(t))}</option>`).join("")}</optgroup>`).join("")}</select><small>Key ideas, set passage, practice questions, model answers and videos, all on one page</small></label>${nVid?`<a class="trk-vid" href="#/igcse-videos"><span class="trk-play" aria-hidden="true"></span><span><b>Watch how to answer</b><small>${nVid?`${nVid} short videos on real exam questions`:"Short videos on real exam questions"}</small></span></a>`:""}</div>`:""}\n        ${tab==="learn"?`<div class="ig-tools">${nVid?tile("#/igcse-videos","🎬","Videos",`${nVid} short videos on exam questions`):""}${tile("#/igcse-topic/1.1","📄","Topic sheets","One printable page per topic")}${tile("#/igcse-guide","🧭","How to answer","Weak and strong answers side by side")}${tile("#/igcse-cards","🃏","Flashcards",`${IG_TERMS.length} key terms`)}${tile("#/igcse-passages","📜","Set-passage trainer","Key phrases and quick quizzes")}${[1,2,3].map(n=>tile("#/igcse-unit/"+n,["🌙","📖","🕌"][n-1],"Section "+"ABC"[n-1]+" review","A summary, a review quiz and exam-style practice")).join("")}</div>\n        <h2 style="margin-top:28px">The course</h2><div class="ig-secs">${sec(1,"Section A: The Prophet's life, teachings and achievements","🌙")}${sec(2,"Section B: Beliefs, practices and the early community","📖")}${sec(3,"Section C: Living the Muslim life today","🕌")}</div>\n        <h2 style="margin-top:28px">Command words</h2><div class="ig-cmd">${CMD.map(c=>`<div><b>${c[0]}</b><span class="pill">${c[2]}</span><p>${c[1]}</p></div>`).join("")}</div>`:""}\n        ${tab==="practise"?`<h2 class="ig-gh">Start here</h2><div class="ig-tools">${tile("#/igcse-practice","🎯","Smart practice","Questions chosen by topic and level")}${tile("#/igcse-practice?tab=mistakes","↺","My mistakes","Questions to come back to")}</div>\n        <h2 class="ig-gh">Exam questions</h2><div class="ig-tools">${tile("#/igcse-questions","🗂️","Questions by topic","With answer points")}${tile("#/igcse-practice?tab=sprint","⏱","Exam sprint","Four questions against the clock")}</div>\n        <h2 class="ig-gh">Write better answers</h2><div class="ig-tools">${tile("#/igcse-improve","✍️","Improve your answer","Write, compare, rewrite")}${tile("#/igcse-12mark","📋","Build a 12-mark answer","Put a top answer in order")}${tile("#/igcse-beat","👁","Beat the examiner","Mark an answer like an examiner")}${tile("#/igcse-evidence","📌","Evidence challenge","Match the quotation to the question")}</div>\n${IG_PAST.length?`<details class="ig-one-q"><summary><b>🎯 Practise one question</b> <small class="muted">— any question from a Hiraa practice paper, about 37 minutes each</small></summary>${IG_PAST.map(p=>`<p><b>${esc(p.title)}:</b> ${p.qs.map(q=>`<a class="ig-qchip" href="#/igcse-paper/${p.id}-Q${q.n}" title="${esc(q.topic)}">Q${q.n} · ${esc(q.topic.split(" ")[0])}<span data-igvb="${p.id}-Q${q.n}"></span></a>`).join(" ")}</p>`).join("")}</details>`:""}`:""}\n        ${tab==="exam"?`${modes}\n        <h2>Mock papers</h2><p class="muted">Sit a full paper online. Parts (a) and (b) are marked straight away; for (c) and (d) you mark yourself, then your teacher confirms.</p>\n        <div class="ig-papers"><a class="ig-paper gen" href="#/igcse-paper/G${Date.now()%1e5}"><b class="ico-lead">🎲 New mixed paper</b><small>A fresh full paper built from ${igPool().length} exam-style questions covering all 27 topics</small><span class="btn btn-dawn btn-small">Generate</span></a>${IG_PAPERS.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${p.title}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGrade(best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>\n        ${IG_PAST.length?`<h2 style="margin-top:28px">Hiraa practice papers</h2><p class="muted">Seven full papers of 90 marks, written by Hiraa from its own question bank. They cover all three sections, and every question has a model answer.</p>\n        <div class="ig-papers">${IG_PAST.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${esc(p.title)}<span data-igvb="${p.id}"></span></b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGradeP(p.id,best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>`:""}\n        ${isStaff()?`<div class="ig-staff"><a class="btn btn-dawn" href="#/igcse-mark">✅ Mark students' mock papers</a><button class="btn btn-ghost" id="igAssign">📌 Set a paper as homework</button><a class="btn btn-ghost" href="#/igcse-build">🧩 Build a test</a><small class="muted">Confirm the final (c) and (d) marks and give feedback.</small></div>`:""}\n`:""}\n        ${tab==="progress"?`${role==="parent"?trkPanel("parent-full"):""}<div class="ig-tools"${role==="parent"?" hidden":""}>${tile("#/igcse-practice?tab=plan","🗓️","My revision plan","Week by week to 26 May 2027")}${tile("#/igcse-practice?tab=mistakes","↺","My mistakes","Questions to come back to")}</div>\n        ${me?igAoHtml(mine,ilog)+igImproveHtml(mine):""}\n        ${mine.some(x=>x.marks)?`<h2 style="margin-top:28px">My progress</h2><p class="muted">From all your mock papers. Your teacher's marks are used where they have marked your paper.</p>${(()=>{const last=mine.find(x=>x.status==="marked"&&x.teacher_total!=null)||mine[0],nx=last?qbNext("4IS1",last.status==="marked"&&last.teacher_total!=null?last.teacher_total:last.total,last.max):null
+if(me&&tab==="overview"){try{plan=igPlanHtml(ilog,mine,days,await planQ)}catch(e){}}h(`${GradeHero({key:"international",ltr:true,title:"IGCSE Islamic Studies",sub:"Pearson Edexcel International GCSE · 4IS1",note:"Every topic of the course, explained simply, with mock papers to practise before the real exam.",nav:`<div class="crumbs"><a href="#/section/international">International Pathways</a></div>`})}\n      <section class="section trk" dir="ltr"><div class="wrap">\n        <nav class="ig-tabs" aria-label="IGCSE sections">${PANES.map(([k,t])=>`<a href="${k==="progress"&&role==="staff"?"#/igcse-mark":"#/igcse?tab="+k}" class="${tab===k?"on":""}">${t}</a>`).join("")}</nav>\n        ${tab==="overview"?`${trkTop("islamic",role!=="student"?trkPanel(role):plan||nextCard)}<div class="trk-two"><label class="ig-find"><b>Find a topic</b><select onchange="if(this.value)location.hash='#/igcse-topic/'+this.value"><option value="">Choose one of the 27 topics</option>${[1,2,3].map(n=>`<optgroup label="Section ${"ABC"[n-1]}">${igTopics().filter(t=>t[0]===String(n)).map(t=>`<option value="${t}">${t} ${esc(igTopicName(t))}</option>`).join("")}</optgroup>`).join("")}</select><small>Key ideas, set passage, practice questions, model answers and videos, all on one page</small></label>${nVid?`<a class="trk-vid" href="#/igcse-videos"><span class="trk-play" aria-hidden="true"></span><span><b>Watch how to answer</b><small>${nVid?`${nVid} short videos on real exam questions`:"Short videos on real exam questions"}</small></span></a>`:""}</div>`:""}\n        ${tab==="learn"?`<div class="ig-tools">${nVid?tile("#/igcse-videos","🎬","Videos",`${nVid} short videos on exam questions`):""}${tile("#/igcse-topic/1.1","📄","Topic sheets","One printable page per topic")}${tile("#/igcse-guide","🧭","How to answer","Weak and strong answers side by side")}${tile("#/igcse-cards","🃏","Flashcards",`${IG_TERMS.length} key terms`)}${tile("#/igcse-passages","📜","Set-passage trainer","Key phrases and quick quizzes")}${[1,2,3].map(n=>tile("#/igcse-unit/"+n,["🌙","📖","🕌"][n-1],"Section "+"ABC"[n-1]+" review","A summary, a review quiz and exam-style practice")).join("")}</div>\n        <h2 style="margin-top:28px">The course</h2><div class="ig-secs">${sec(1,"Section A: The Prophet's life, teachings and achievements","🌙")}${sec(2,"Section B: Beliefs, practices and the early community","📖")}${sec(3,"Section C: Living the Muslim life today","🕌")}</div>\n        <h2 style="margin-top:28px">Command words</h2><div class="ig-cmd">${CMD.map(c=>`<div><b>${c[0]}</b><span class="pill">${c[2]}</span><p>${c[1]}</p></div>`).join("")}</div>`:""}\n        ${tab==="practise"?`<h2 class="ig-gh">Start here</h2><div class="ig-tools">${tile("#/igcse-practice","🎯","Smart practice","Questions chosen by topic and level")}${tile("#/igcse-practice?tab=mistakes","↺","My mistakes","Questions to come back to")}</div>\n        <h2 class="ig-gh">Exam questions</h2><div class="ig-tools">${tile("#/igcse-questions","🗂️","Questions by topic","With answer points")}${tile("#/igcse-practice?tab=sprint","⏱","Exam sprint","Four questions against the clock")}</div>\n        <h2 class="ig-gh">Write better answers</h2><div class="ig-tools">${tile("#/igcse-improve","✍️","Improve your answer","Write, compare, rewrite")}${tile("#/igcse-12mark","📋","Build a 12-mark answer","Put a top answer in order")}${tile("#/igcse-beat","👁","Beat the examiner","Mark an answer like an examiner")}${tile("#/igcse-evidence","📌","Evidence challenge","Match the quotation to the question")}</div>\n${IG_PAST.length?`<details class="ig-one-q"><summary><b>🎯 Practise one question</b> <small class="muted">— any question from a Hiraa practice paper, about 37 minutes each</small></summary>${IG_PAST.map(p=>`<p><b>${esc(p.title)}:</b> ${p.qs.map(q=>`<a class="ig-qchip" href="#/igcse-paper/${p.id}-Q${q.n}" title="${esc(q.topic)}">Q${q.n} · ${esc(q.topic.split(" ")[0])}<span data-igvb="${p.id}-Q${q.n}"></span></a>`).join(" ")}</p>`).join("")}</details>`:""}`:""}\n        ${tab==="exam"?`${modes}\n        <h2>Mock papers</h2><p class="muted">Sit a full paper online. Parts (a) and (b) are marked straight away; for (c) and (d) you mark yourself, then your teacher confirms.</p>\n        <div class="ig-papers"><a class="ig-paper gen" href="#/igcse-paper/G${Date.now()%1e5}"><b class="ico-lead">🎲 New mixed paper</b><small>A fresh full paper built from ${igPool().length} exam-style questions covering all 27 topics</small><span class="btn btn-dawn btn-small">Generate</span></a>${IG_PAPERS.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${p.title}</b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGrade(best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>\n        ${IG_PAST.length?`<h2 style="margin-top:28px">Hiraa practice papers</h2><p class="muted">Seven full papers of 90 marks, written by Hiraa from its own question bank. They cover all three sections, and every question has a model answer.</p>\n        <div class="ig-papers">${IG_PAST.map(p=>`<a class="ig-paper" href="#/igcse-paper/${p.id}"><b>${esc(p.title)}<span data-igvb="${p.id}"></span></b><small>${p.qs.map(q=>q.topic.split(" ")[0]).join(" · ")}</small>${best(p.id)!=null?`<span class="ig-best">Best: ${best(p.id)}% · Grade ${igGradeP(p.id,best(p.id))}</span>`:`<span class="btn btn-dawn btn-small">Start</span>`}</a>`).join("")}</div>`:""}\n        ${isStaff()?`<div class="ig-staff"><a class="btn btn-dawn" href="#/igcse-mark">✅ Mark students' mock papers</a><button class="btn btn-ghost" id="igAssign">📌 Set a paper as homework</button><a class="btn btn-ghost" href="#/igcse-build">🧩 Build a test</a><small class="muted">Confirm the final (c) and (d) marks and give feedback.</small></div>`:""}\n`:""}\n        ${tab==="progress"?`${role==="parent"?trkPanel("parent-full"):""}<div class="ig-tools"${role==="parent"?" hidden":""}>${tile("#/igcse-practice?tab=plan","🗓️","My revision plan","Week by week to 26 May 2027")}${tile("#/igcse-practice?tab=mistakes","↺","My mistakes","Questions to come back to")}</div>\n        ${me?igAoHtml(mine,ilog)+igImproveHtml(mine):""}\n        ${mine.some(x=>x.marks)?`<h2 style="margin-top:28px">My progress</h2><p class="muted">From all your mock papers. Your teacher's marks are used where they have marked your paper.</p>${(()=>{const last=mine.find(x=>x.status==="marked"&&x.teacher_total!=null)||mine[0],nx=last?qbNext("4IS1",last.status==="marked"&&last.teacher_total!=null?last.teacher_total:last.total,last.max):null
 return nx?`<p class="ig-next">📈 Latest paper: estimated grade <b>${nx.cur}</b>${nx.next?` · about <b>${nx.need}</b> more mark${nx.need===1?"":"s"} out of 90 for grade <b>${nx.next}</b>`:" · top grade"} <small class="muted">(June 2026 boundaries)</small></p>`:""})()}<div id="igMastery">${igMasteryHtml(mine,L)}</div>`:""}\n        ${mine.length?`<h2 style="margin-top:28px">My attempts</h2><div class="rb-wrap"><table class="manage-table"><thead><tr><th>Paper</th><th>Date</th><th>Mark</th><th>Status</th><th></th></tr></thead><tbody>${mine.slice(0,12).map(x=>`<tr><td>${esc((igGetPaper(x.paper)||{}).title||x.paper)}</td><td>${igDate(x.created_at)}</td><td>${score(x)}/${x.max}</td><td>${igStatus(x)}</td><td><a class="btn btn-ghost btn-small" href="#/igcse-attempt/${x.id}">Open</a></td></tr>`).join("")}</tbody></table></div>`:""}\n        ${me?mine.length?"":empty("Your marks, mastery and attempts appear here after your first mock paper."):role!=="student"?"":empty("Sign in as a student to see your marks, mastery and attempts here.")}`:""}\n      </div></section>`)
-trkFill(document.getElementById("main"),"islamic")
+trkFill(document.getElementById("main"),"islamic",early)
 const gl=document.getElementById("igGoal")
 if(gl)gl.onchange=async()=>{if(!gl.value)return
 const{error}=await sb.from("ig_goal").upsert({student_id:state.session.user.id,target:+gl.value,updated_at:(new Date).toISOString()})
@@ -17332,13 +17346,14 @@ return{k:a>=.7?1:a>=.4?2:3,trap,why:`Hiraa students average ${Math.round(a*100)}
 return{k,trap,why:note?"From the level of the part. Tip: "+note:"From the level of the part"}}var igDiffTag=it=>{const d=igDiff(it)
 return`<span class="ig-diff d${d.k}" title="${esc(d.why)}">${"●".repeat(d.k)}${"○".repeat(3-d.k)} ${IG_DN[d.k]}</span>${d.trap?`<span class="ig-trap" title="${esc(d.why)}">⚠ Common trap</span>`:""}`}
 var igTopics=()=>Object.keys(igSetCache||{}).sort()
-async function igTopicStats(log){const T={}
+var igStatRows=async()=>state.session&&isStudent()?(await sb.from("igcse_attempts").select("paper, marks, teacher, self_marks, status").order("created_at",{ascending:false}).limit(200)).data||[]:[]
+function igTopicStats(log,rows){const T={}
 const add=(t,g,m)=>{if(!t)return
 T[t]=T[t]||[0,0]
 T[t][0]+=g
 T[t][1]+=m}
-log.forEach(r=>add(r.topic,r.got,r.max))
-if(state.session&&isStudent()){const{data}=await sb.from("igcse_attempts").select("paper, marks, teacher, self_marks, status").limit(200);(data||[]).forEach(r=>igRowsOf(r).forEach(x=>add(x.topic,x.got,x.max)))}return T}function igReviewQueue(log,now=Date.now()){const by={}
+log.forEach(r=>add(r.topic,r.got,r.max));(rows||[]).slice(0,200).forEach(r=>igRowsOf(r).forEach(x=>add(x.topic,x.got,x.max)))
+return T}function igReviewQueue(log,now=Date.now()){const by={}
 log.forEach(r=>(by[r.item]=by[r.item]||[]).push(r))
 const due=[],later=[]
 Object.entries(by).forEach(([item,rs])=>{if(!rs.some(r=>!igOk(r)))return
@@ -17380,7 +17395,8 @@ state.pageSubject="igcse"
 setTheme()
 loading()
 await igPP()
-try{igSetCache=igSetCache||await igSet()}catch(e){}const tab=params.get("tab")||"practise",items=igItems(),log=await igPracticeLog(),stats=await igTopicStats(log),RQ=igReviewQueue(log)
+await igSetLoad()
+const tab=params.get("tab")||"practise",items=igItems(),[log,rows]=await Promise.all([igPracticeLog(),igStatRows()]),stats=igTopicStats(log,rows),RQ=igReviewQueue(log)
 const me=state.session&&isStudent()
 const tabs=[["practise","🎯 Practise"],["mistakes",`↺ My mistakes${RQ.due.length?` <span class="badge-n">${RQ.due.length}</span>`:""}`],["target","🎯 Target test"],["sprint","⏱ Exam sprint"],["plan","🗓️ My revision plan"]]
 const days=Math.max(0,Math.ceil((new Date(IG_EXAM.date+"T08:00:00")-new Date)/864e5))
@@ -17456,7 +17472,8 @@ state.pageSubject="igcse"
 setTheme()
 loading()
 await igPP()
-try{igSetCache=igSetCache||await igSet()}catch(e){}const S=(igSetCache||{})[t]
+await igSetLoad()
+const S=(igSetCache||{})[t]
 if(!S){location.hash="#/igcse"
 return}const[PQ,{data:L}]=await Promise.all([igPQ(),sb.from("lessons").select("code, title_en, lesson_summaries(content)").eq("code",S.c).maybeSingle()])
 const c=L&&L.lesson_summaries&&(L.lesson_summaries.content||L.lesson_summaries[0]&&L.lesson_summaries[0].content)||{}
@@ -17481,7 +17498,8 @@ setTheme()
 if(!isStaff()){location.hash="#/igcse"
 return}loading()
 await igPP()
-try{igSetCache=igSetCache||await igSet()}catch(e){}const all=[...IG_PAST.map(P=>P.qs.map(q=>({P,q,past:true}))).flat(),...IG_PAPERS.map(P=>P.qs.map(q=>({P,q,past:false}))).flat()]
+await igSetLoad()
+const all=[...IG_PAST.map(P=>P.qs.map(q=>({P,q,past:true}))).flat(),...IG_PAPERS.map(P=>P.qs.map(q=>({P,q,past:false}))).flat()]
 h(`<section class="page-head ig-head" dir="ltr"><div class="wrap"><div class="crumbs"><a href="#/igcse">IGCSE Islamic Studies</a></div><h1>Test builder</h1>\n        <p class="muted">Choose topics and build a test from Hiraa's own exam-style questions. Each question has parts (a) to (d), 22–23 marks, about 37 minutes.</p></div></section>\n      <section class="section" dir="ltr" style="padding-top:18px"><div class="wrap">\n        <div class="ig-build-topics">${["1","2","3"].map(s=>`<fieldset><legend>Section ${"ABC"[+s-1]}</legend>${igTopics().filter(t=>t.startsWith(s+".")).map(t=>`<label><input type="checkbox" value="${t}"> ${t} ${esc(igTopicName(t))}</label>`).join("")}</fieldset>`).join("")}</div>\n        <div class="ig-filter"><label>Questions <select id="bN">${[1,2,3,4,5,6].map(n=>`<option ${n===2?"selected":""}>${n}</option>`).join("")}</select></label>\n          <label>From <select id="bS"><option value="all">All Hiraa papers</option><option value="past">Practice papers 1–7 only</option><option value="mock">Short mock papers only</option></select></label><button class="btn btn-primary" id="bGo">Build test</button></div>\n        <div id="bOut"></div></div></section>`)
 const out=document.getElementById("bOut")
 document.getElementById("bGo").onclick=()=>{const ts=[...document.querySelectorAll(".ig-build-topics input:checked")].map(x=>x.value),n=+document.getElementById("bN").value,src=document.getElementById("bS").value
@@ -17590,7 +17608,8 @@ state.pageSubject="igcse"
 setTheme()
 loading()
 await igPP()
-try{igSetCache=igSetCache||await igSet()}catch(e){}const{data:r}=await sb.from("igcse_attempts").select("id, paper, answers, marks, total, max, self_marks, teacher, teacher_total, status, created_at").eq("id",id).maybeSingle()
+await igSetLoad()
+const{data:r}=await sb.from("igcse_attempts").select("id, paper, answers, marks, total, max, self_marks, teacher, teacher_total, status, created_at").eq("id",id).maybeSingle()
 const P=r&&igGetPaper(r.paper)
 if(!r||!P){h('<div class="wrap loading">—</div>')
 return}const T=r.teacher&&r.teacher.q||{},S=r.self_marks||{},ns=Object.keys(r.marks||{})
@@ -17619,7 +17638,8 @@ const OV=Object.values(byS).map(A=>{const last=A[0],nx=qbNext("4IS1",igScore(las
 const wk=["a","b","c","d"].filter(p=>M.parts[p]&&M.parts[p][1]>=4).sort((x,y)=>M.parts[x][0]/M.parts[x][1]-M.parts[y][0]/M.parts[y][1])[0]
 return{sid:last.student_id,name:name(last),year:last.profiles&&last.profiles.year_group,A,last,nx,M,wk,n:A.length}}).sort((x,y)=>(x.nx?x.nx.need:99)-(y.nx?y.nx.need:99))
 const CM=igMastery(AllC)
-try{igSetCache=igSetCache||await igSet()}catch(e){}const{data:PX0}=await sb.from("ig_practice").select("student_id, topic, got, max, created_at, profiles(full_name_ar, year_group)").order("created_at",{ascending:false}).limit(5e3)
+await igSetLoad()
+const{data:PX0}=await sb.from("ig_practice").select("student_id, topic, got, max, created_at, profiles(full_name_ar, year_group)").order("created_at",{ascending:false}).limit(5e3)
 const PX=(PX0||[]).filter(r=>!inC||inC.has(r.student_id)),pxS={},pxT={}
 PX.forEach(r=>{const o=pxS[r.student_id]=pxS[r.student_id]||{name:r.profiles&&r.profiles.full_name_ar||"—",y:r.profiles&&r.profiles.year_group,n:0,g:0,m:0,last:r.created_at,T:{}}
 o.n++
@@ -17721,7 +17741,7 @@ setNav("grades")
 state.pageSubject="igcse"
 setTheme()
 if(/^(HM|X-)/.test(id)){await igPP()
-try{igSetCache=await igSet()}catch(e){}}const P=igGetPaper(id)
+await igSetLoad()}const P=igGetPaper(id)
 if(!P){location.hash="#/igcse"
 return}const pick={A:(P.qs.find(q=>q.sec==="A")||{}).n,B:(P.qs.find(q=>q.sec==="B")||{}).n}
 const key="hiraa.ig."+id
@@ -20348,8 +20368,8 @@ return}on=v
 paint()})}async function arMockKidBox(el,sid,name){if(!el)return
 const{data:A,error}=await sb.rpc("child_ar_mocks",{p_student:sid})
 if(error||!A||!A.length){el.innerHTML=""
-return}let idx=[]
-try{idx=await(await fetch(new URL("resources/mocks/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json()}catch(e){}const PT={}
+return}const idx=await mkIdx()
+const PT={}
 idx.forEach(x=>{PT[x.id]=x})
 const QN={igcse:"IGCSE 4AA1",gcse:"GCSE 1AA0",alevel:"A Level 9AA0"}
 const first=String(name||"").split(" ")[0],dt=t=>new Date(t).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{numberingSystem:"latn"})
