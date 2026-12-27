@@ -8611,6 +8611,41 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .tt-why{display:block;margin-top:2px}.tt-why .tp-lock{margin-inline-start:4px}a.tp-lock{text-decoration:none}
 
 
+.hc{--hc-below:#B3261E;--hc-in:#167247;--hc-above:#1F5C9E;--hc-mid:#8A5A00;--hc-on:#fff;margin:14px 0;padding:14px;width:100%;box-sizing:border-box;background:var(--paper);border:1px solid var(--line);border-radius:16px;container-type:inline-size;break-inside:avoid;text-align:start;font-family:var(--font-ui)}
+:root[data-theme="dark"] .hc{--hc-below:#FF9C93;--hc-in:#6FD9A4;--hc-above:#9CC4FF;--hc-mid:#F2C063;--hc-on:#0F1620}
+
+:root{--hc-paper:var(--paper);--hc-line:var(--line);--hc-muted:var(--muted)}.mj .hc{--paper:var(--hc-paper);--line:var(--hc-line);--muted:var(--hc-muted)}
+.hc .hc-h{display:block;margin:0 0 10px;font-size:1rem;color:var(--ink)}
+.hc figcaption{margin-top:8px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+.hc .hc-svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto;font-family:var(--font-ui);overflow:visible}
+.hc .hc-n{display:none;max-width:420px}
+@media (max-width:480px){.hc{padding:10px 8px}}
+@container (max-width:560px){.hc .hc-w{display:none}.hc .hc-n{display:block}}
+.hc text{stroke:none}.hc-ink{fill:var(--ink)}.hc-mut{fill:var(--muted)}.hc-on{fill:var(--hc-on)}
+.hc text.hc-below{fill:var(--hc-below)}.hc text.hc-in{fill:var(--hc-in)}.hc text.hc-above{fill:var(--hc-above)}.hc text.hc-mid{fill:var(--hc-mid)}
+.hc text.hc-halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.hc-z-above{fill:var(--hc-above);fill-opacity:.09}.hc-z-below{fill:var(--hc-below);fill-opacity:.09}.hc-z-in{fill:var(--hc-in);fill-opacity:.24}
+.hc-hi,.hc-lo{fill:none;stroke:var(--hc-in);stroke-width:2}.hc-lo{stroke-dasharray:6 4}
+.hc-grid{stroke:var(--line);stroke-width:1}.hc-axis{stroke:var(--muted);stroke-width:1.2}.hc-cut{stroke:var(--ink);stroke-width:2}.hc-exp{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:5 3}
+.hc-path{fill:none;stroke:var(--hira);stroke-width:3;stroke-linejoin:round}.hc-pt{fill:var(--hira);stroke:var(--paper);stroke-width:2}.hc-pt.hc-o{fill:var(--paper);stroke:var(--hira);stroke-width:3}
+.hc-mk{fill:var(--ink)}.hc-track{fill:var(--stone-2)}.hc-none{fill:var(--stone);stroke:var(--line);stroke-dasharray:4 3}
+.hc-f-below{fill:var(--hc-below)}.hc-f-in{fill:var(--hc-in)}.hc-f-above{fill:var(--hc-above)}.hc-f-mid{fill:#E0A030}.hc-f-on{fill:var(--hira)}.hc-f-goal{fill:var(--hc-in);fill-opacity:.35}
+.hc-miss{fill:var(--hc-below);fill-opacity:.32;stroke:var(--hc-below);stroke-width:1.5;stroke-dasharray:4 3}
+.hc-step{fill:var(--stone-2)}.hc-step.hc-s{fill:var(--hc-in);fill-opacity:.2}
+.hc-bad{fill:var(--hc-below);fill-opacity:.09}.hc-bad-h{fill:var(--hc-below)}.hc-calm{fill:var(--stone)}.hc-calm-h{fill:var(--muted)}
+.hc-warn{fill:var(--hc-below);fill-opacity:.1;stroke:var(--hc-below);stroke-width:1.5}
+.hc-v-above,.hc-v-in_line,.hc-v-below{fill:var(--paper);stroke-width:1.6}.hc-v-above{stroke:var(--hc-above)}.hc-v-in_line{stroke:var(--hc-in)}.hc-v-below{stroke:var(--hc-below)}
+.hc-l0{fill:var(--hira);fill-opacity:.07}.hc-l1{fill:var(--hira);fill-opacity:.12}.hc-l2{fill:var(--hira);fill-opacity:.19}.hc-l3{fill:var(--hira);fill-opacity:.26}.hc-l4{fill:var(--hira);fill-opacity:.34}.hc-rib{fill-opacity:.09}.hc-cur{stroke:var(--hira);stroke-width:2.5}
+.hc-ser0{fill:var(--hc-in);fill-opacity:.18}.hc-ser1{fill:var(--hc-above);fill-opacity:.2}.hc-ser2{fill:var(--hc-mid);fill-opacity:.2}
+.hc-m0{fill:var(--hc-below);fill-opacity:.32}.hc-m1{fill:var(--hc-below);fill-opacity:.16}.hc-m2{fill:var(--hc-in);fill-opacity:.3}.hc-m3{fill:var(--hc-above);fill-opacity:.3}
+.hc-curve{fill:none;stroke:var(--ink);stroke-width:2.2}.hc-brk{fill:none;stroke-width:2.2}path.hc-below{stroke:var(--hc-below)}path.hc-in{stroke:var(--hc-in)}path.hc-above{stroke:var(--hc-above)}
+.hc-goal{fill:none;stroke:var(--hc-in);stroke-width:2;stroke-dasharray:5 3}.hc-link{stroke:var(--line);stroke-width:4}
+.hc-node{fill:var(--paper);stroke:var(--hira);stroke-width:2.5}.hc-node.hc-y{fill:var(--hira)}.hc-node.hc-k{stroke:var(--hc-in);stroke-width:4}.hc-next{fill:var(--hira);fill-opacity:.14}
+.hc-panel{margin:14px 0}.hc-seg{flex-wrap:wrap;max-width:100%}.hc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.hc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 16px}
+
+@media print{body:has(main figure.hc):not(:has(.print-area))>:has(figure.hc){display:block!important}body:has(main figure.hc) main :is(.btn,.crumbs,.pg-back,.hc-seg,.hc-pick){display:none!important}.hc{border-color:#bbb;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hc-seg,.hc-pick{display:none!important}}
+
+
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -15898,7 +15933,7 @@ const moeToHiraa=lv=>{const v=num(lv)
 if(v==null)return null
 const r=XW_NN.find(x=>x.from!=null&&v>=x.from&&v<=x.to)
 return r?r.hiraa:v<1?0:null}
-const LIB={per:3,max:36}
+const LIB={per:3,max:36,up:3,upPct:.8}
 const libRange=g=>{const v=num(g)
 return v==null||v<1||v>12?null:[LIB.per*v-2,LIB.per*v]}
 const libGrade=lv=>{const v=num(lv)
@@ -15920,6 +15955,7 @@ const arCompare=(v,e)=>!v||!e?"":v<e?"below":v>e?"above":"in_line"
 const ORF={1:[[10,20],[18,30],[25,40]],2:[[25,40],[35,50],[45,60]],3:[[40,55],[50,65],[55,75]],4:[[50,65],[58,75],[65,85]],5:[[60,75],[68,85],[75,95]],6:[[68,85],[76,95],[85,105]],7:[[75,95],[83,105],[90,115]],8:[[82,102],[90,112],[98,125]],9:[[88,110],[96,120],[105,135]]}
 const ROUND=["boy","moy","eoy"],ORF_N=150
 const ORF_NOTE=[`معايير مرجعية أولية لمدارس الإمارات، تُعايَر محلياً فور وصول عدد الطلاب المقاسين في الصف إلى N ≥ ${ORF_N}.`,`Initial reference norms for UAE schools, to be calibrated locally once N ≥ ${ORF_N} students in the grade have been measured.`]
+const ROUND_NAME={boy:["بداية العام","Start of year"],moy:["منتصف العام","Mid-year"],eoy:["نهاية العام","End of year"]}
 const orfRange=(g,round)=>{const r=ORF[+g],i=ROUND.indexOf(round)
 return r&&i>=0?r[i]:null}
 const FORM_OF={boy:"form_a",moy:"form_b",eoy:"form_c"}
@@ -15927,12 +15963,14 @@ const LEN={1:[40,60],2:[70,95],3:[100,130],4:[130,160],5:[165,200],6:[210,245],7
 const ERR={1:{ar:"إبدال أو خطأ نطق",en:"Substitution or mispronunciation",c:true},7:{ar:"مدّ أو حركة قصيرة",en:"Long or short vowel",c:true},8:{ar:"حرف متقارب",en:"Similar-sounding letter",c:true},2:{ar:"حذف",en:"Omission",c:true},3:{ar:"تردّد طويل (+3 ثوانٍ)",en:"Long hesitation (3+ seconds)",c:true},4:{ar:"إضافة",en:"Insertion",c:false},5:{ar:"تكرار",en:"Repetition",c:false},6:{ar:"وقف في غير موضعه",en:"Misplaced pause",c:false}}
 const ERR_ORDER=[1,7,8,2,3,4,5,6],ERR_FREE=ERR_ORDER.filter(k=>!ERR[k].c)
 const ERR_SKIP=["لا تحسبه خطأ: التصحيح الذاتي الفوري، وخطأ حركة آخر الكلمة أو الوقف عليها بالسكون.","Do not count: immediate self-correction, or a wrong or silent final vowel."]
+const ERR_SKIP_SHORT=[["التصحيح الذاتي الفوري","Immediate self-correction"],["حركة آخر الكلمة أو تسكينها","Wrong or silent final vowel"]]
 const minWords=g=>+g>=1&&+g<=2?30:50
 const ACC={indep:95,instr:90}
 const FIT={indep:["مستقل: يقرؤه وحده","Independent: reads it alone","g"],instr:["تعليمي: يناسبه مع مساعدة","Instructional: suits them with support","y"],frus:["إحباطي: صعب عليه الآن","Frustration: too hard for now","r"]}
 const fitOf=acc=>{const v=num(acc)
 return v==null?null:v>=ACC.indep?"indep":v>=ACC.instr?"instr":"frus"}
 const PROSODY={1:["قراءة كلمة كلمة، متقطعة بلا تجميع دلالي","Word by word, no phrasing"],2:["تجميع جزئي رتيب مع ضعف مراعاة الترقيم والوقف","Some phrasing, flat, little attention to punctuation"],3:["انسيابي سليم مع مراعاة معظم علامات الترقيم (ضمن المتوقع)","Smooth, follows most punctuation (in line)"],4:["معبّر متقن بتلوين صوتي ووقف دلالي مناسب للمعنى (أعلى من المتوقع)","Expressive, with pauses that fit the meaning (above)"]}
+const PROSODY_SHORT={1:["كلمة كلمة","Word by word"],2:["تجميع جزئي","Some phrasing"],3:["انسيابي سليم","Smooth"],4:["معبّر متقن","Expressive"]},PROS_OK=3
 const COMP={above:75,inline:60}
 const FLAG=["قراءة سريعة مع ضعف الفهم/الدقة","Fast reading with weak comprehension/accuracy"]
 function fluency(o){const words=Math.max(0,num(o.words)||0),errors=clamp(num(o.errors)||0,0,words),sec=num(o.seconds),min=minWords(o.grade),enough=words>=min
@@ -15947,10 +15985,231 @@ else if(pros==null)R.why="prosody"
 else R.verdict=acc>=ACC.indep&&wcpm>hi&&(comp==null||comp>=COMP.above)?"above":"in_line"
 return R}const SPEC={anchor:[25,35],diff:{1:[25,30],2:[45,50],3:[20,25]},termLen:{1:[15,20],5:[35,35],9:[40,40]},benchLen12:[18,20],angoff:24,rasch:150}
 const inRange=(v,r)=>v!=null&&v>=r[0]&&v<=r[1]
+const BENCH_SCALE={min:100,max:900,mean:500,sd:100}
+const MAARIJ={days:[1,3,7,14,30],pass:4,of:5,mastered:2,secure:4}
 const TXT={darnaBench:["«دارنا» هو اختبار الهوية الوطنية في معيار حراء، للصفوف 1–12. يديره فريق حراء مركزيًّا للمدارس المشاركة، في نافذتين كل عام: منتصفه ونهايته، بالنموذجين (أ) و(ب)، والنموذج (ج) احتياطي خارجهما. أسئلته اختيار من متعدد تُصحَّح آليًّا، ومعها استبانة قيم بلا درجة، ولا تصحيح بشري فيه.","Darna is the National Identity test in Hiraa Benchmark, for Grades 1–12. The Hiraa team runs it centrally for partner schools in two windows a year, mid-year and end of year, on forms A and B, with form C held in reserve outside them. Its questions are multiple choice and scored automatically, with an unmarked values survey. No human marking is involved."],kg:["الروضة الثانية (KG2) تشملها ثلاثة اختبارات: التربية الإسلامية، واللغة العربية، والدراسات الاجتماعية، بنموذج واحد لكل مسار في نافذة نهاية العام. ولا نموذج للروضة في «دارنا» الآن. ونماذج الروضة خارج معايرة راش ودرجات القطع.","KG2 is covered by three tests, Islamic Education, Arabic and Social Studies, with one form per track in the end-of-year window. Darna has no KG form at present. KG forms are outside Rasch calibration and the cut scores."],baseline:["نقطة الانطلاق في التشخيصي (وليست حكم تحصيل): "+BASE.map(b=>`${b.ar} ${b.range}`).join("، ")+". "+TR.guessTxt([4,3]),"Diagnostic starting point (not an attainment judgement): "+BASE.map(b=>`${b.en} ${b.rangeEn}`).join(", ")+". "+TR.guessTxt([4,3],1)],attainment:["التحصيل في البعدي: دون المتوقع أقل من 60%، وضمن المتوقع 60–74%، وأعلى من المتوقع 75% فأكثر.","Post-test attainment: below expected under 60%, in line 60–74%, above expected 75% and over."],mastery:["إتقان الناتج الواحد: أتقن 75% فأكثر من أسئلته، وقريب من الإتقان 50–74%، ويحتاج دعمًا أقل من 50%.","Single outcome: mastered at 75% or more of its questions, close at 50–74%, needs support below 50%."],progress:[`التقدّم بالكسب المعياري: g = (البعدي − التشخيصي) ÷ (100 − التشخيصي)، أي ما كسبه الطالب من المسافة التي كانت باقية أمامه. أعلى من المتوقع: g من ${C.GAIN_ABOVE/100} فأكثر والبعدي ${C.POST_ABOVE}% فأكثر، أو البعدي ${C.CEIL_ABOVE}% فأكثر دون تراجع. وضمن المتوقع: g من 0.${C.GAIN_EXP} فأكثر والبعدي ${C.POST_EXP}% فأكثر، أو البعدي ${C.HOLD}% فأكثر مع تراجع لا يزيد على ${C.DROP} نقاط. وما عدا ذلك دون المتوقع.`,`Progress uses the normalised gain: g = (post − diagnostic) ÷ (100 − diagnostic), the share of the remaining distance the student covered. Above expected: g of ${C.GAIN_ABOVE/100} or more with a post-test of ${C.POST_ABOVE}% or more, or a post-test of ${C.CEIL_ABOVE}% or more with no decline. In line: g of 0.${C.GAIN_EXP} or more with a post-test of ${C.POST_EXP}% or more, or a post-test of ${C.HOLD}% or more with a decline of no more than ${C.DROP} points. Anything else is below expected.`],quran:["القرآن الكريم في التربية الإسلامية: في التشخيصي تلاوة بالنظر من 10 (التجويد 6، والطلاقة والمخارج 4)، وللصفين 1–2 نطق سورة قصيرة سابقة ومخارجها، وهي خط أساس مستقل لا يدخل في حساب g. وفي البعدي تلاوة بالنظر من 10 تُقارن بتلاوة التشخيصي، وتسميع من الحفظ من 10 يُعدّ تحصيلًا ختاميًّا. الدرجة البعدية = 80% للأسئلة + 20% للتلاوة والحفظ.","Qur'an in Islamic Education: the diagnostic has a reading from the text out of 10 (tajweed 6, fluency and articulation 4), or for Grades 1–2 the pronunciation of a short earlier surah; it is a separate baseline and never enters g. The post-test has a reading out of 10, compared with the diagnostic reading, and recitation from memory out of 10, counted as final attainment. Post-test mark = 80% questions + 20% recitation and memorisation."],bench:["«معيار حراء» أربع منازل: المنزلتان الأولى والثانية دون المتوقع، والثالثة ضمن المتوقع للصف، والرابعة أعلى منه. تفصل بينها ثلاث درجات قطع تعتمدها لجنة محكّمين لكل نموذج، لا نسب ثابتة، ولا تظهر المنازل في التقارير قبل اعتمادها. والمقابلة بلغة التفتيش من تصميم حراء، ولم تعتمدها جهة رقابية.","Hiraa Benchmark has four levels: the first two are below expected, the third is in line with what is expected for the grade, and the fourth is above it. Three cut scores separate them. A judging panel sets these for each form; they are not fixed percentages, and levels appear in reports only after they are approved. The match to inspection language is Hiraa’s own and has not been endorsed by any regulator."],maarij:["حدّ الاجتياز 4 من 5 (80%)، وهو أقرب عدد صحيح فوق حدّ الإتقان المعتمد في حراء 75%.","The pass mark is 4 out of 5 (80%), the nearest whole number above Hiraa's 75% mastery line."],place:["نحو 10 دقائق، ومن 3 إلى 30 سؤالًا تقريبًا بحسب إجاباتك.","About 10 minutes, with roughly 3 to 30 questions depending on your answers."],placeRule:["قاعدة التوقف: ثلاثة أسئلة في كل مستوى. يجتازه من أصاب الثلاثة، ولا يجتازه من أخطأ فيها كلها، وغيرهما يأخذ ثلاثة أسئلة أخرى ويجتازه بأربع إجابات صحيحة من ست. يصعد الاختبار أو ينزل مستويين، ثم ينصّف المسافة، ويتوقف عند أعلى مستوى اجتازه الطالب ولم يجتز الذي فوقه.","Stopping rule: three questions per level. All three correct passes, all three wrong fails, anything else brings three more questions and four correct out of six passes. The test moves two levels up or down, then halves the distance, and stops at the highest level passed when the next one is not."]}
-const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_LV,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,minWords,ACC,FIT,fitOf,PROSODY,COMP,FLAG,fluency,SPEC,inRange,TXT}
+const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_LV,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,ERR_SKIP_SHORT,ROUND_NAME,minWords,ACC,FIT,fitOf,PROSODY,PROSODY_SHORT,PROS_OK,BENCH_SCALE,MAARIJ,COMP,FLAG,fluency,SPEC,inRange,TXT}
 root.HiraaScales=S
-if(typeof module!=="undefined"&&module.exports)module.exports=S})(typeof window!=="undefined"?window:globalThis);(function(g){"use strict"
+if(typeof module!=="undefined"&&module.exports)module.exports=S})(typeof window!=="undefined"?window:globalThis);(function(root){"use strict"
+const HS=()=>root.HiraaScales||(typeof require==="function"?require("./scales.js"):null)
+const num=x=>x==null||x===""||typeof x==="boolean"||!isFinite(+x)?null:+x,clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const f1=n=>+(+n).toFixed(1),rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const iso=s=>"⁦"+s+"⁩"
+const SYM={below:"▼",in_line:"●",above:"▲"}
+const WIDE=720,SLIM=300
+let seq=0
+function kit(W,en){const N=W===SLIM,fs=N?11.5:13,R=!en,T=(a,e)=>en?e:a,cw=(s,z)=>String(s).replace(/[\u2066-\u2069\u064B-\u0652]/g,"").length*(z||fs)*.52
+const t=(x,y,s,o={})=>{const a=o.a||"middle",an=a==="middle"?"middle":a==="right"===R?"start":"end"
+return`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${an}" font-size="${o.z||fs}" class="${o.c||"hc-ink"}"${o.b?' font-weight="700"':""}${o.r?` transform="rotate(${f1(o.r)} ${f1(x)} ${f1(y)})"`:""}>${esc(s)}</text>`}
+const box=(x,y,w,h,c,r=6,x2="")=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(h)}" rx="${r}" class="${c}"${x2}/>`
+const line=(x1,y1,x2,y2,c)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="${c}"/>`
+const wrap=(s,w,z)=>{const L=[""]
+String(s).split(" ").forEach(q=>{const c=L[L.length-1]
+if(c&&cw(c+" "+q,z)>w)L.push(q)
+else L[L.length-1]=c?c+" "+q:q})
+return L}
+const S=R?"right":"left",E=R?"left":"right",at=(d,w=W)=>R?w-d:d
+const map=(min,max,x0,x1)=>v=>{const p=(clamp(v,min,max)-min)/(max-min)
+return R?x1-p*(x1-x0):x0+p*(x1-x0)}
+const span=(a,b)=>[Math.min(a,b),Math.abs(b-a)]
+const fit=(x,s,z)=>clamp(x,cw(s,z)/2+2,W-cw(s,z)/2-2)
+const down=(x,y,c)=>`<path d="M${f1(x-6)} ${f1(y)}h12l-6 8z" class="${c}"/>`
+return{W,N,en,R,T,fs,t,box,line,wrap,cw,S,E,at,map,span,fit,down}}const svg=(k,H,title,desc,body,cls)=>{const id="hc"+ ++seq
+return`<svg class="hc-svg ${k.N?"hc-n":"hc-w"}${cls?" "+cls:""}" viewBox="0 0 ${k.W} ${Math.ceil(H)}" role="img" aria-labelledby="${id}t ${id}d" direction="${k.R?"rtl":"ltr"}" xmlns="http://www.w3.org/2000/svg"><title id="${id}t">${esc(title)}</title><desc id="${id}d">${esc(desc)}</desc>${body}</svg>`}
+const figure=(name,en,title,desc,draw,note,after="")=>`<figure class="hc no-brand no-tr" data-hc="${name}" dir="${en?"ltr":"rtl"}"><b class="hc-h">${esc(title)}</b>${[WIDE,SLIM].map(W=>{const k=kit(W,en),[H,b]=draw(k)
+return svg(k,H,title,desc,b)}).join("")}${note?`<figcaption>${esc(note)}</figcaption>`:""}${after}</figure>`
+const EMPTY=["لا قياسات مسجّلة بعد. تُعرض المعايير المرجعية.","No measurements yet. The reference norms are shown."]
+const cmpT=(H,c,en)=>H.CMP[c][en?1:0]
+const warn=(k,y,H)=>{const z=k.N?12:14,L=k.wrap(`${k.T("تنبيه","Alert")}: ${H.FLAG[k.en?1:0]}`,k.W-24,z),h=16+L.length*18
+return[h,k.box(4,y,k.W-8,h,"hc-warn",8)+L.map((x,i)=>k.t(k.W/2,y+22+i*18,x,{b:1,c:"hc-below",z})).join("")]}
+const legend=(k,y,L)=>{let d=4,yy=y,o=""
+L.forEach(([s,c,x])=>{const w=k.cw(x,k.fs)+26
+if(d+w>k.W&&d>4){d=4
+yy+=20}o+=k.t(k.at(d+7),yy,s,{c})+k.t(k.at(d+18),yy,x,{a:k.S})
+d+=w})
+return[yy,o]}
+const topOf=(H,extra=[])=>Math.ceil(Math.max(...Object.values(H.ORF).flat(2),...extra)/50)*50
+function yAxis(k,top,x0,x1,y0,y1,Y){return rng(0,top/25).map(i=>i*25).map(v=>k.line(x0,Y(v),x1,Y(v),v?"hc-grid":"hc-axis")+(v%50?"":k.t(k.R?x1+6:x0-6,Y(v)+4,v,{a:k.R?"left":"right",c:"hc-mut"}))).join("")}function band(k,P,Y,x0,x1,y0,y1){const hi=P.map(p=>`${f1(p[0])},${f1(Y(p[2]))}`),lo=P.map(p=>`${f1(p[0])},${f1(Y(p[1]))}`),a=P[0][0],z=P[P.length-1][0]
+return`<polygon points="${f1(a)},${y0} ${hi.join(" ")} ${f1(z)},${y0}" class="hc-z-above"/><polygon points="${f1(a)},${y1} ${lo.join(" ")} ${f1(z)},${y1}" class="hc-z-below"/><polygon points="${hi.join(" ")} ${lo.slice().reverse().join(" ")}" class="hc-z-in"/><polyline points="${hi.join(" ")}" class="hc-hi"/><polyline points="${lo.join(" ")}" class="hc-lo"/>`}function renderWCPMChart(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,rn=r=>H.ROUND_NAME[r][en?1:0],rl=r=>{const L=H.FORM_OF[r].slice(-1).toUpperCase()
+return`${rn(r)} (${T({A:"أ",B:"ب",C:"ج"}[L],L)})`}
+const g=num(o.grade),student=o.mode==="student"||o.mode!=="norms"&&g!=null
+if(!student){const r=H.ROUND.includes(o.round)?o.round:H.ROUND[H.ROUND.length-1],G=Object.keys(H.ORF).map(Number).sort((a,b)=>a-b),top=topOf(H),title=T(`نطاق السرعة المتوقع: ${rn(r)}`,`Expected reading speed: ${rn(r)}`)
+const desc=G.map(x=>T(`الصف ${x}: من ${H.orfRange(x,r)[0]} إلى ${H.orfRange(x,r)[1]}`,`Grade ${x}: ${H.orfRange(x,r)[0]} to ${H.orfRange(x,r)[1]}`)).join(T("، ",", "))+T(". كلمة صحيحة في الدقيقة.",". Correct words a minute.")
+return figure("wcpm",en,title,desc,k=>{const m=34,p=k.N?18:34,x0=k.R?6:m,x1=k.W-(k.R?m:6),y0=22,y1=k.N?250:290,Y=v=>y1-v/top*(y1-y0),X=k.map(G[0],G[G.length-1],x0+p,x1-p)
+const P=G.map(x=>[X(x),...H.orfRange(x,r)]),c=P[Math.floor(G.length/2)],d=P[Math.floor(G.length/2)+1],mid=q=>Y((q[1]+q[2])/2),ang=Math.atan2(mid(d)-mid(c),d[0]-c[0])*180/Math.PI,rot=ang>90?ang-180:ang<-90?ang+180:ang
+return[y1+42,k.t(k.at(2),12,T("كلمة صحيحة في الدقيقة","Correct words a minute"),{a:k.S,c:"hc-mut",z:k.N?11:12})+band(k,P,Y,x0,x1,y0,y1)+yAxis(k,top,x0,x1,y0,y1,Y)+k.t(k.R?P[0][0]-8:P[0][0]+8,Y(top*.72),`${SYM.above} ${cmpT(H,"above",en)}`,{a:k.S,c:"hc-above",b:1})+k.t(k.R?P[P.length-1][0]+8:P[P.length-1][0]-8,Y(top*.2),`${SYM.below} ${cmpT(H,"below",en)}`,{a:k.E,c:"hc-below",b:1})+k.t(c[0],mid(c)+4,`${SYM.in_line} ${cmpT(H,"in_line",en)}`,{c:"hc-in hc-halo",b:1,r:rot,z:k.N?10.5:13})+P.map((q,i)=>k.t(q[0],Y(q[2])-7,q[2],{b:1,z:k.N?11:13,c:"hc-ink hc-halo"})+k.t(q[0],Y(q[1])+16,q[1],{b:1,z:k.N?11:13,c:"hc-ink hc-halo"})+k.t(q[0],y1+17,G[i])).join("")+k.t(k.W/2,y1+36,T("الصف","Grade"),{c:"hc-mut"})]},H.ORF_NOTE[en?1:0].replace(/N ≥ \d+/,iso))}const V=H.ROUND.map(r=>{const q=(o.points||{})[r],v=num(q&&typeof q==="object"?q.v:q)
+return v==null||v<0?null:{v,self:!!(q&&q.self)}}),has=V.filter(Boolean),B=o.native===false?[]:H.ROUND.map(r=>H.orfRange(g,r)),ok=B.length&&B.every(Boolean)
+const who=o.name?`${o.name}: `:"",title=who+T(`نمو السرعة في الصف ${g==null?"—":g}`,`Reading speed growth, Grade ${g==null?"—":g}`),top=topOf(H,has.map(x=>x.v))
+const desc=H.ROUND.map((r,i)=>`${rn(r)}: ${ok?T(`المتوقع من ${B[i][0]} إلى ${B[i][1]}`,`expected ${B[i][0]} to ${B[i][1]}`):T("لا نطاق معتمدًا","no approved range")}${V[i]?T(`، والقياس ${V[i].v}`,`, measured ${V[i].v}`):""}`).join(T("؛ ","; "))+"."
+const note=!ok?T("لا نطاق سرعة معتمدًا لهذا المسار بعد.","No approved speed range for this track yet.")+(has.length?"":" "+T("ولا قياسات مسجّلة.","No measurements recorded.")):has.length?T("الشريط الأخضر: ضمن المتوقع. ","Green band: in line with expected. ")+(has.some(x=>x.self)?T("الدائرة المفرغة قياس الطالب الذاتي، والممتلئة قياس المعلم.","Hollow points are the student's own timing; solid points are the teacher's."):""):T(...EMPTY)
+return figure("wcpm-student",en,title,desc,k=>{const m=34,p=k.N?52:90,x0=k.R?6:m,x1=k.W-(k.R?m:6),y0=22,y1=k.N?220:250,Y=v=>y1-v/top*(y1-y0),X=k.map(0,2,x0+p,x1-p),P=V.map((q,i)=>q&&[X(i),Y(q.v),q]).filter(Boolean),sd=k.R?1:-1
+return[y1+26,k.t(k.at(2),12,T("كلمة صحيحة في الدقيقة","Correct words a minute"),{a:k.S,c:"hc-mut",z:k.N?11:12})+(ok?band(k,B.map((b,i)=>[X(i),...b]),Y,x0,x1,y0,y1):"")+yAxis(k,top,x0,x1,y0,y1,Y)+(ok?(P.length?"":k.t((X(0)+X(1))/2,Y(((B[0][0]+B[0][1])/2+(B[1][0]+B[1][1])/2)/2)+4,cmpT(H,"in_line",en),{c:"hc-in hc-halo",z:k.N?10.5:13}))+B.map((b,i)=>k.t(X(i)+sd*8,Y(b[1])-5,b[1],{a:k.R?"left":"right",c:"hc-mut hc-halo"})+k.t(X(i)+sd*8,Y(b[0])+14,b[0],{a:k.R?"left":"right",c:"hc-mut hc-halo"})).join(""):"")+(P.length>1?`<polyline points="${P.map(q=>`${f1(q[0])},${f1(q[1])}`).join(" ")}" class="hc-path"/>`:"")+P.map(q=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6" class="${q[2].self?"hc-pt hc-o":"hc-pt"}"/>`+k.t(q[0]-sd*9,q[1]+18,q[2].v,{a:k.R?"right":"left",b:1,z:15,c:"hc-ink hc-halo"})).join("")+H.ROUND.map((r,i)=>k.t(X(i),y1+18,k.N?rn(r):rl(r))).join("")]},note)}function renderWCPMPanel(o={}){const H=HS(),en=!!o.en,r=H.ROUND.includes(o.round)?o.round:H.ROUND[H.ROUND.length-1]
+return`<div class="hc-panel no-tr no-brand" data-hc-panel="${en?"en":"ar"}"><div class="seg hc-seg" role="group" aria-label="${en?"Time of year":"الفترة"}">${H.ROUND.map(x=>`<button type="button" data-hc-round="${x}" aria-pressed="${x===r}">${H.ROUND_NAME[x][en?1:0]}${en?"":` (${{a:"أ",b:"ب",c:"ج"}[H.FORM_OF[x].slice(-1)]})`}</button>`).join("")}</div><div class="hc-out">${renderWCPMChart({mode:"norms",round:r,en})}</div></div>`}function wire(el){if(!el)return
+el.querySelectorAll("[data-hc-panel]").forEach(p=>p.querySelectorAll("[data-hc-round]").forEach(b=>{b.onclick=()=>{p.querySelectorAll("[data-hc-round]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
+p.querySelector(".hc-out").innerHTML=renderWCPMChart({mode:"norms",round:b.dataset.hcRound,en:p.dataset.hcPanel==="en"})}}))}function renderFluencyTriad(R,o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,r=R||{},g=num(o.grade),live=!!R&&num(r.words)>0,enough=live&&r.enough!==false,acc=enough?num(r.acc):null,sp=enough?num(r.wcpm):null,pr=[1,2,3,4].includes(num(r.prosody))?num(r.prosody):null
+const range=Array.isArray(r.range)&&r.range.length===2&&r.range.every(x=>num(x)!=null)?r.range:!R&&g!=null&&o.native!==false?H.orfRange(g,H.ROUND.includes(o.round)?o.round:H.ROUND[H.ROUND.length-1]):null,fitN=k=>H.FIT[k][en?1:0].split(":")[0],A=H.ACC,top=topOf(H,sp==null?[]:[sp])
+const br=rng(2,12).find(x=>H.minWords(x)!==H.minWords(1))||13
+const min=num(r.min)||(g!=null?H.minWords(g):null),minT=min?T(`أقل المقروء للحكم: ${min} كلمة`,`At least ${min} words to judge`)+(live?T(`، قرأ ${r.words}`,`, ${r.words} read`):""):T(`أقل المقروء للحكم: ${H.minWords(1)} كلمة (الصفوف 1–${br-1})، و${H.minWords(br)} (الصفوف ${br}–12)`,`At least ${H.minWords(1)} words (Grades 1–${br-1}) or ${H.minWords(br)} (Grades ${br}–12)`)
+const title=T("الطلاقة: الدقة والسرعة والتنغيم","Fluency: accuracy, speed and expression"),flagT=H.FLAG[en?1:0],none=T("لم تُقَس","not measured")
+const desc=`${T("الدقة","Accuracy")}: ${acc==null?none:acc+"% "+fitN(H.fitOf(acc))}. ${T("السرعة","Speed")}: ${sp==null?none:sp}${range?T(`، والمتوقع من ${range[0]} إلى ${range[1]}`,`, expected ${range[0]} to ${range[1]}`):""}. ${T("التنغيم","Expression")}: ${pr==null?none:T(`${pr} من 4`,`${pr} of 4`)}.${r.flag?" "+T("تنبيه","Alert")+": "+flagT+".":""}`
+const note=!live?T("وضع إرشادي: تظهر العلامات بعد تصحيح قراءة.","Reference view: markers appear once a reading is marked."):!enough?T("المقروء أقل من الحد، فلا تظهر الدقة والسرعة.","Too few words were read, so accuracy and speed are not shown."):""
+return figure("triad",en,title,desc,k=>{const x0=k.N?15:8,x1=k.W-x0,w=x1-x0
+let y=0,b=""
+const mark=(x,s)=>k.down(x,y+34,"hc-mk")+k.t(k.fit(x,s,14),y+30,s,{b:1,z:14})
+const head=(n,s)=>k.t(k.at(8),y+14,`${n}. ${s}`,{a:k.S,b:1})
+const X=k.map(0,100,x0,x1),Z=[[0,A.instr,"hc-f-below"],[A.instr,A.indep,"hc-f-mid"],[A.indep,100,"hc-f-in"]]
+b+=head(1,T("الدقة","Accuracy"))+Z.map(([a,z,c])=>{const[q,d]=k.span(X(a),X(z))
+return k.box(q,y+44,d,16,c,0)}).join("")+[A.instr,A.indep].map(v=>k.line(X(v),y+40,X(v),y+66,"hc-cut")).join("")+k.t(X(A.instr)+(k.R?3:-3),y+78,iso(A.instr+"%"),{a:k.R?"left":"right",b:1})+k.t(X(A.indep)+(k.R?-2:2),y+78,iso(A.indep+"%"),{a:k.N?k.R?"right":"left":k.R?"right":"left",b:1})+(acc==null?"":mark(X(acc),iso(acc+"%")))
+const zt=[[T(`أقل من ${A.instr}%`,`Under ${A.instr}%`),"frus","hc-below"],[iso(`${A.instr}–${A.indep-1}%`),"instr","hc-mid"],[T(`${A.indep}% فأكثر`,`${A.indep}% or more`),"indep","hc-in"]]
+zt.forEach(([p,q,c],i)=>{const xx=k.at(8+w*(i+.5)/3)
+b+=k.N?k.t(xx,y+96,p,{c,z:11})+k.t(xx,y+111,fitN(q),{c,b:1,z:11}):k.t(xx,y+98,`${p} ${fitN(q)}`,{c})})
+if(k.N)y+=14
+b+=k.t(k.W/2,y+118,minT,{c:"hc-mut",z:k.N?10.5:12})
+y+=138
+const V=k.map(0,top,x0,x1)
+b+=head(2,T("السرعة: كلمة صحيحة في الدقيقة","Speed: correct words a minute"))+k.box(x0,y+44,w,16,"hc-track",0)
+if(range){const[q,d]=k.span(V(range[0]),V(range[1])),s=`${cmpT(H,"in_line",en)} ${iso(range.join("–"))}`
+b+=k.box(q,y+44,d,16,"hc-f-in",0)+k.line(V(range[0]),y+40,V(range[0]),y+66,"hc-cut")+k.line(V(range[1]),y+40,V(range[1]),y+66,"hc-cut")+k.t(k.fit(q+d/2,s),y+80,s,{c:"hc-in",b:1})}else b+=k.t(k.W/2,y+80,R?T("لا نطاق سرعة يُقارن به هنا","No speed range to compare with here"):T("يظهر نطاق الصف هنا عند التصحيح","The grade range appears here when marking"),{c:"hc-mut"})
+if(sp!=null)b+=mark(V(sp),String(sp))
+y+=98
+b+=head(3,T("التنغيم","Expression"))
+const cw=w/4;[1,2,3,4].forEach(n=>{const h=14+n*9,xx=k.R?x1-n*cw:x0+(n-1)*cw,on=pr===n
+b+=k.box(xx+3,y+74-h,cw-6,h,on?"hc-f-on":n>=H.PROS_OK?"hc-step hc-s":"hc-step",5)+k.t(xx+cw/2,y+68,n,{b:1,c:on?"hc-on":"hc-ink"})+(k.N?k.wrap(H.PROSODY_SHORT[n][en?1:0],cw-10,11):[H.PROSODY_SHORT[n][en?1:0]]).map((x,i)=>k.t(xx+cw/2,y+92+i*14,x,{z:k.N?11:13,b:on})).join("")})
+y+=104
+if(k.N)y+=14
+if(r.flag){const q=warn(k,y,H)
+b+=q[1]
+y+=q[0]+8}return[y,b]},note)}function renderOralGuideDiagram(o={}){const H=HS(),en=!!o.en,i=en?1:0,T=(a,e)=>en?e:a,nm=k=>H.ERR[k][en?"en":"ar"],yes=H.ERR_ORDER.filter(k=>H.ERR[k].c).map(nm),no=H.ERR_FREE.map(nm).concat(H.ERR_SKIP_SHORT.map(x=>x[i]))
+const A=H.ACC,C=H.COMP,ge=n=>iso("≥ "+n+"%"),lt=n=>iso("< "+n+"%"),V=[["above",T("كلها معًا","all of these"),[T("الدقة ","Accuracy ")+ge(A.indep),T("السرعة فوق نطاق الصف","Speed over range"),T(`التنغيم ${H.PROS_OK} فأكثر`,`Expression ${H.PROS_OK} or more`),T("الفهم ","Comprehension ")+ge(C.above)]],["in_line",T("ما بينهما","between the two"),[T("الدقة ","Accuracy ")+ge(A.instr),T("السرعة في النطاق فأعلى","Speed in range or over"),T(`التنغيم ${H.PROS_OK} فأكثر`,`Expression ${H.PROS_OK} or more`),T("الفهم ","Comprehension ")+ge(C.inline)]],["below",T("أيّ واحد منها","any one of these"),[T("الدقة ","Accuracy ")+lt(A.instr),T("السرعة دون النطاق","Speed under range"),T(`التنغيم ${H.PROS_OK-1} فأقل`,`Expression ${H.PROS_OK-1} or less`),T("الفهم ","Comprehension ")+lt(C.inline)]]]
+const title=T("ماذا أحتسب في القراءة الجهرية؟","What counts as an oral reading error?"),hY=T(`تُحتسب خطأً (${yes.length})`,`Counts as an error (${yes.length})`),hN=T("لا تُحتسب","Does not count")
+const desc=`${hY}: ${yes.join(T("، ",", "))}. ${hN}: ${no.join(T("، ",", "))}. ${V.map(v=>`${cmpT(H,v[0],en)} (${v[1]}): ${v[2].join(T("، ",", "))}`).join(". ")}.`
+return figure("oral-guide",en,title,desc,k=>{const col=(d,w,y,hd,L,c,s)=>{const x=k.R?k.W-d-w:d
+let b=k.box(x,y,w,30,c+"-h",8)+k.t(x+w/2,y+20,hd,{b:1,c:"hc-on"})
+L.forEach((q,n)=>{const yy=y+38+n*36,ix=k.at(d+18)
+b+=k.box(x,yy,w,30,c,8)+k.t(ix,yy+20,s,{b:1,c:c==="hc-bad"?"hc-below":"hc-mut"})+k.t(k.at(d+32),yy+20,q,{a:k.S})})
+return[y+38+L.length*36,b]}
+let y,b
+if(k.N){const a=col(2,k.W-4,2,hY,yes,"hc-bad","✕"),z=col(2,k.W-4,a[0]+8,hN,no,"hc-calm","–")
+y=z[0]
+b=a[1]+z[1]}else{const w=k.W/2-10,a=col(2,w,2,hY,yes,"hc-bad","✕"),z=col(k.W/2+8,w,2,hN,no,"hc-calm","–")
+y=Math.max(a[0],z[0])
+b=a[1]+z[1]}y+=16
+b+=k.t(k.at(2),y+4,T("الحكم المركّب","Overall judgement"),{a:k.S,b:1,z:14})
+y+=14
+V.forEach((v,n)=>{const w=k.N?k.W-4:(k.W-24)/3,d=k.N?2:2+n*(w+10),x=k.R?k.W-d-w:d,h=k.N?72:122,yy=k.N?y+n*(h+8):y
+b+=k.box(x,yy,w,h,"hc-v-"+v[0],10)+k.t(k.at(d+12),yy+20,`${SYM[v[0]]} ${cmpT(H,v[0],en)}`,{a:k.S,b:1,c:{above:"hc-above",in_line:"hc-in",below:"hc-below"}[v[0]]})+k.t(k.at(d+w-12),yy+20,v[1],{a:k.E,c:"hc-mut",z:11.5})
+v[2].forEach((q,j)=>{b+=k.N?k.t(k.at(d+12+j%2*w/2),yy+42+Math.floor(j/2)*20,q,{a:k.S,z:11}):k.t(k.at(d+12),yy+44+j*20,q,{a:k.S})})})
+y+=k.N?240:130
+const q=warn(k,y+4,H)
+return[y+q[0]+8,b+q[1]]},T("الفهم يدخل في الحكم في «قياس القراءة» وحده.","Comprehension is part of the judgement only in the reading check."))}const SK=[["l","الاستماع","Listening"],["s","التحدث","Speaking"],["r","القراءة","Reading"],["w","الكتابة","Writing"]],CL={below:"hc-below",in_line:"hc-in",above:"hc-above"},FL={below:"hc-f-below",in_line:"hc-f-in",above:"hc-f-above"}
+function renderArLevelsStudentChart(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,M=H.AR_LV,ex=o.expected&&typeof o.expected==="object"?o.expected:{level:o.expected},e0=num(ex.level),e=e0!=null&&e0>=M.min?clamp(Math.floor(e0),M.min,M.max):null,L=o.levels||{}
+const D=SK.map(([k,ar,eN])=>{const v0=num(L[k]),v=v0!=null&&v0>=M.min?clamp(Math.floor(v0),M.min,M.max):null,c=v&&e?H.arCompare(v,e):""
+return{n:T(ar,eN),v,c,s:v==null?T("لم يُقَس بعد","Not measured yet"):T(`المستوى ${v}`,`Level ${v}`)+(c?` ${SYM[c]} ${cmpT(H,c,en)}`:"")}})
+const title=(o.name?`${o.name}: `:"")+T("مستويات العربية","Arabic levels"),by={override:T("حدّده المعلم","set by the teacher"),years:T("من سنوات الدراسة","from years of study"),estimate:T("تقدير من صف البدء","estimated from the start grade")}[ex.by]||"",eT=e?T(`المتوقع: ${e}`,`Expected: ${e}`):T("لم يُحدَّد المتوقع بعد","Expected level not set yet")
+return figure("ar-student",en,title,`${eT}${by?` (${by})`:""}. ${D.map(d=>`${d.n}: ${d.s}`).join(T("، ",", "))}.`,k=>{const x0=6,x1=k.W-6,n=M.max,w=(x1-x0)/n,cx=i=>k.R?x1-i*w:x0+(i-1)*w,lx=e?k.R?x1-e*w:x0+e*w:0,top=30
+let b=""
+const es=eT+(by&&!k.N?` (${by})`:"")
+b+=k.t(e?k.fit(lx,es):k.W/2,14,es,{b:1,c:e?"hc-ink":"hc-mut"})+(e?k.down(clamp(lx,8,k.W-8),19,"hc-mk"):"")
+D.forEach((d,j)=>{const y=top+j*54
+b+=k.t(k.at(6),y+18,d.n,{a:k.S,b:1})+k.t(k.at(k.W-6),y+18,d.s,{a:k.E,c:d.v?CL[d.c]||"hc-ink":"hc-mut",b:!!d.c})+rng(1,n).map(i=>k.box(cx(i)+1.5,y+26,w-3,16,d.v&&i<=d.v?FL[d.c]||"hc-f-on":d.v?"hc-track":"hc-none",4)).join("")+(e?k.line(lx,y+21,lx,y+47,"hc-exp"):"")})
+const yb=top+4*54+8
+return[yb+8,b+rng(1,n).map(i=>k.t(cx(i)+w/2,yb,i,{c:i===e?"hc-ink":"hc-mut",b:i===e})).join("")]},D.some(d=>d.v)?"":T("لا قياسات مسجّلة لهذا الطالب بعد. يظهر السلّم والمستوى المتوقع.","No measurements for this student yet. The scale and the expected level are shown."))}function renderArLevelsClassChart(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,K=["below","in_line","above"],tot=Math.max(0,num(o.total)||0),D=SK.map(([k,ar,eN])=>{const c=(o.counts||{})[k]||{},v=K.map(x=>Math.max(0,num(c[x])||0)),n=v[0]+v[1]+v[2]
+return{n:T(ar,eN),v,k:n,me:Math.max(n,num(c.measured)||0)}}),any=D.some(d=>d.k),pc=(v,n)=>Math.round(v/n*100)
+const title=(o.name?`${o.name}: `:"")+T("توزيع الفصل في المهارات الأربع","Class profile across the four skills")
+return figure("ar-class",en,title,any?D.map(d=>`${d.n}: ${d.k?K.map((x,i)=>`${cmpT(H,x,en)} ${d.v[i]} (${pc(d.v[i],d.k)}%)`).join(T("، ",", ")):T("لم تُقَس بعد","not measured yet")}`).join(T("؛ ","; "))+".":T("لا طلاب مقاسون في هذا الفصل بعد.","No students measured in this class yet."),k=>{let b=""
+const w=k.W-12
+D.forEach((d,j)=>{const y=j*56
+b+=k.t(k.at(6),y+16,d.n,{a:k.S,b:1})+k.t(k.at(k.W-6),y+16,d.me?T(`قيس ${d.me}${tot?` من ${tot}`:""}`,`${d.me}${tot?` of ${tot}`:""} measured`):T("لم تُقَس بعد","Not measured yet"),{a:k.E,c:"hc-mut"})
+let q=0
+if(!d.k)b+=k.box(6,y+24,w,24,"hc-none",5)
+else d.v.forEach((v,i)=>{if(!v)return
+const p=v/d.k*w,x=k.R?k.W-6-q-p:6+q,s=`${v} (${pc(v,d.k)}%)`
+b+=k.box(x+1,y+24,p-2,24,FL[K[i]],3)+(p>k.cw(s)+6?k.t(x+p/2,y+41,s,{c:"hc-on",b:1}):p>12?k.t(x+p/2,y+41,v,{c:"hc-on",b:1}):"")
+q+=p})})
+const[yy,lg]=legend(k,4*56+14,K.map(x=>[SYM[x],CL[x],cmpT(H,x,en)]))
+return[yy+8,b+lg]},any?T("النسب من الطلاب الذين قيست مهارتهم وحُدِّد مستواهم المتوقع.","Percentages are of students who have been measured and have an expected level."):T("لا قياسات مسجّلة في هذا الفصل بعد. حدّد مستوى أي مهارة لطالب فيظهر توزيع الفصل هنا.","No measurements in this class yet. Set a skill level for any student and the class profile appears here."))}function renderArabicCrosswalkDiagram(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a
+if(o.track!=="native"){const L=H.XW_NN,title=T("غير الناطقين: مستوى معيار حراء وما يقابله في إطار الوزارة","Non-native: Hiraa Benchmark levels and the MoE framework"),nm=r=>T(r.ar,r.en),eq=r=>r.from==null?T("ما قبل 1","Pre-1"):`${r.from}–${r.to}`
+return figure("xw-nn",en,title,L.map(r=>T(`المستوى ${r.hiraa} (${nm(r)}) يقابل ${r.from==null?r.moe[0]:`${r.from} إلى ${r.to}`}`,`Level ${r.hiraa} (${nm(r)}) matches ${r.from==null?r.moe[1]:`${r.from} to ${r.to}`}`)).join(T("؛ ","; "))+".",k=>{const U=L.map(r=>r.from==null?1.8:r.to-r.from+1),u=(k.W-8)/U.reduce((a,b)=>a+b,0),g=3,y1=26,h1=74,y2=y1+h1+26,h2=36
+let d=4,b=k.t(k.at(4),14,T("معيار حراء (0–4)","Hiraa Benchmark (0–4)").replace("0–4",iso("0–4")),{a:k.S,b:1})+k.t(k.at(4),y2+h2+18,T("إطار الوزارة (1–9)","MoE framework (1–9)").replace("1–9",iso("1–9")),{a:k.S,b:1})
+L.forEach((r,i)=>{const w=U[i]*u,x=k.R?k.W-d-w:d,c="hc-l"+i
+b+=k.box(x+g/2,y1,w-g,h1,c,8)+`<rect x="${f1(x+g/2+4)}" y="${y1+h1}" width="${f1(w-g-8)}" height="26" class="${c} hc-rib"/>`+k.t(x+w/2,y1+26,r.hiraa,{b:1,z:20})
+const z=k.N?10.5:12.5,P=nm(r).split(/ (?=[0-9])/),Q=P.length>1?P:k.wrap(P[0],w-8,z)
+Q.slice(0,3).forEach((s,j)=>{b+=k.t(x+w/2,y1+46+j*16,/^\d/.test(s)?iso(s):s,{z})})
+if(r.from==null){b+=k.box(x+g/2,y2,w-g,h2,c,8)+k.t(x+w/2,y2+23,eq(r),{z:k.N?10.5:13,b:1})}else rng(r.from,r.to).forEach((n,j)=>{const xx=k.R?k.W-d-(j+1)*u:d+j*u
+b+=k.box(xx+g/2,y2,u-g,h2,c,8)+k.t(xx+u/2,y2+24,n,{b:1,z:16})})
+d+=w})
+return[y2+h2+26,b]},"")}const G=rng(1,H.LIB.max/H.LIB.per),lv=num(o.level),gr=num(o.grade),title=T(`الناطقون: مستويات مكتبة حراء من 1 إلى ${H.LIB.max} والصفوف`,`Native: Hiraa library levels 1 to ${H.LIB.max} and grades`),ser=[]
+G.forEach(g=>{const s=H.MDR_SERIES[g],l=ser[ser.length-1]
+if(!s)return
+if(l&&l.t===s.join("|")&&l.to===g-1)l.to=g
+else ser.push({t:s.join("|"),n:s.join(" / "),from:g,to:g})})
+return figure("xw-native",en,title,G.map(g=>T(`الصف ${g}: ${H.libRange(g)[0]} إلى ${H.libRange(g)[1]}`,`Grade ${g}: ${H.libRange(g)[0]} to ${H.libRange(g)[1]}`)).join(T("، ",", "))+". "+ser.map(s=>T(`سلسلتا ${s.n} للصفين ${s.from}–${s.to}`,`${s.n} for Grades ${s.from}–${s.to}`)).join(T("، ",", "))+".",k=>{const per=k.N?G.length/2:G.length,w=(k.W-8)/per,rowH=108
+let b=""
+rng(0,G.length/per-1).forEach(q=>{const y=q*rowH,a=q*per+1,z=a+per-1,X=g=>k.R?k.W-4-(g-a+1)*w:4+(g-a)*w
+b+=k.t(k.at(4),y+13,q?"":T("سلاسل مدارج القراءة","Madarij reading series"),{a:k.S,c:"hc-mut",z:11.5})
+ser.forEach((s,i)=>{const f=Math.max(a,s.from),t=Math.min(z,s.to)
+if(f>t)return
+const x=k.R?X(t):X(f),ww=(t-f+1)*w
+b+=k.box(x+2,y+20,ww-4,24,"hc-ser"+i%3,12)+k.t(x+ww/2,y+36,iso(s.n),{b:1,z:k.N?11:13})})
+rng(a,z).forEach(g=>{const[m,n]=H.libRange(g),on=g===gr||lv!=null&&lv>=m&&lv<=n
+b+=k.box(X(g)+1.5,y+50,w-3,48,on?"hc-l4 hc-cur":g%2?"hc-l1":"hc-l2",8)+k.t(X(g)+w/2,y+69,T(`الصف ${g}`,k.N?`Gr ${g}`:`Grade ${g}`),{z:k.N?11:12,c:"hc-ink"})+k.t(X(g)+w/2,y+88,iso(`${m}–${n}`),{b:1,z:k.N?13:14})})})
+return[rowH*G.length/per-4,b]},T("الحرف الأول من اسم السلسلة مستواها: B مبتدئ، وM متوسط، وA متقدم. والثاني نوع النص: n سردي، وi معلوماتي.","The first letter of a series is its level: B beginner, M intermediate, A advanced. The second is the text type: n narrative, i informational."))}function renderRaschBellCurve(o={}){const H=HS(),en=!!o.en,i=en?1:0,T=(a,e)=>en?e:a,S=H.BENCH_SCALE,LV=H.BENCH_LV,N=LV.std.length
+const cuts=Array.isArray(o.cuts)&&o.cuts.length===N-1&&o.cuts.every((c,j,A)=>num(c)!=null&&+c>S.min&&+c<S.max&&(!j||+c>+A[j-1]))?o.cuts.map(Number):null,C=cuts||rng(1,N-1).map(n=>S.mean+(n-N/2)*S.sd),E=[S.min,...C,S.max]
+const Gp=[]
+LV.cmp.forEach((c,j)=>{const l=Gp[Gp.length-1]
+if(l&&l.c===c)l.to=E[j+1]
+else Gp.push({c,from:E[j],to:E[j+1],a:j})
+if(l&&l.c===c)l.z=j})
+const title=T(`مقياس معيار حراء: متوسطه ${S.mean} وانحرافه ${S.sd}`,`Hiraa Benchmark scale: mean ${S.mean}, standard deviation ${S.sd}`),names=LV.std.map(x=>x[i])
+return figure("bell",en,title,T(`منحنى طبيعي من ${S.min} إلى ${S.max}. المنازل من الأدنى: ${names.join("، ")}. ${Gp.map(g=>`${cmpT(H,g.c,en)}: ${names.slice(g.a,(g.z==null?g.a:g.z)+1).join("، ")}`).join("؛ ")}.`,`A normal curve from ${S.min} to ${S.max}. Levels from lowest: ${names.join(", ")}. ${Gp.map(g=>`${cmpT(H,g.c,en)}: ${names.slice(g.a,(g.z==null?g.a:g.z)+1).join(", ")}`).join("; ")}.`),k=>{const x0=10,x1=k.W-10,X=k.map(S.min,S.max,x0,x1),up=k.N?16:0,y0=48+up,y1=k.N?200:240,F=v=>Math.exp(-.5*((v-S.mean)/S.sd)**2),Y=v=>y1-F(v)*(y1-y0),pts=(a,b)=>rng(0,32).map(n=>a+(b-a)*n/32).map(v=>`${f1(X(v))},${f1(Y(v))}`).join(" ")
+let b=""
+rng(0,N-1).forEach(j=>{const m=(E[j]+E[j+1])/2
+b+=`<polygon points="${f1(X(E[j]))},${y1} ${pts(E[j],E[j+1])} ${f1(X(E[j+1]))},${y1}" class="hc-m${j}"/>`+k.t(k.fit(X(m)+(k.N&&j&&j<N-1?(k.R?-1:1)*Math.sign(m-S.mean)*9:0),names[j]),y1+38+(k.N&&j%2?20:0),names[j],{b:1,z:k.N?11:13})})
+b+=`<polyline points="${pts(S.min,S.max)}" class="hc-curve"/>`+C.map(c=>k.line(X(c),y0-12,X(c),y1+24,"hc-exp")).join("")+k.line(x0,y1,x1,y1,"hc-axis")
+rng(-2,2).map(n=>S.mean+n*S.sd).forEach(v=>{b+=k.line(X(v),y1,X(v),y1+5,"hc-axis")+k.t(X(v),y1+18,v,{c:v===S.mean?"hc-ink hc-halo":"hc-mut hc-halo",b:v===S.mean})});[S.min,S.max].forEach(v=>{b+=k.t(k.fit(X(v),v),y1+18,v,{c:"hc-mut"})})
+Gp.forEach((g,j)=>{const p=X(g.from)+(k.R?-3:3),q=X(g.to)+(k.R?3:-3),s=`${SYM[g.c]} ${cmpT(H,g.c,en)}`
+b+=`<path d="M${f1(p)} ${32+up}v-8H${f1(q)}v8" class="hc-brk ${CL[g.c]}"/>`+k.t(k.fit((p+q)/2,s),15+(j%2?0:up),s,{b:1,c:CL[g.c],z:k.N?11:13})})
+return[y1+46+(k.N?20:0),b]},(cuts?"":T("مواضع الفواصل بين المنازل هنا للتوضيح فقط. تُحدَّد بدرجات القطع التي تعتمدها لجنة المحكّمين لكل نموذج، ولا تقابل نسبًا مئوية ثابتة. ","The dividing lines between levels are illustrative only. They will be set by the cut scores the judging panel approves for each form, and do not match fixed percentages. "))+T("في «دارنا» أسماء المنازل: ","In Darna the levels are named: ")+LV.darna.map(x=>x[i].split(" (")[0]).join(T("، ",", "))+".")}function renderMaeyarReadinessBars(rows,o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,D=(Array.isArray(rows)?rows:[]).filter(Boolean).map(r=>{const p=x=>Math.max(0,num(x)||0)
+return{n:r.name||"—",cuts:p(r.cuts),cn:p(r.cutsNeed)||H.SPEC.angoff,st:p(r.stages),sn:p(r.stagesNeed),am:p(r.audioMissing),at:num(r.audioTotal)}}),title=T("الجاهزية قبل الإطلاق","Launch readiness"),mx=Math.max(1,...D.map(d=>d.am)),sum=D.reduce((a,d)=>a+d.am,0)
+const Q=[[T("درجات القطع المعتمدة (أنغوف)","Approved cut scores (Angoff)"),d=>[d.cuts/d.cn,`${d.cuts} / ${d.cn}`,d.cuts>=d.cn]],[T(`معايرة راش: مراحل بلغت ${H.SPEC.rasch} مستجيبًا`,`Rasch calibration: stages with ${H.SPEC.rasch} respondents`),d=>[d.sn?d.st/d.sn:0,d.sn?`${d.st} / ${d.sn}`:"—",d.sn>0&&d.st>=d.sn]],[T(`التسجيلات الصوتية: الناقص ${sum}`,`Recordings: ${sum} missing`),d=>d.at>0?[Math.max(0,d.at-d.am)/d.at,`${Math.max(0,d.at-d.am)} / ${d.at}`,!d.am]:[d.am/mx,d.am,!d.am,1]]]
+return figure("ready",en,title,D.length?D.map(d=>T(`${d.n}: درجات القطع ${d.cuts} من ${d.cn}، ومراحل راش ${d.st} من ${d.sn}، والتسجيلات الناقصة ${d.am}`,`${d.n}: cut scores ${d.cuts} of ${d.cn}, Rasch stages ${d.st} of ${d.sn}, ${d.am} recordings missing`)).join(T("؛ ","; "))+".":T("لا بيانات بعد.","No data yet."),k=>{if(!D.length)return[60,k.t(k.W/2,34,T("لا بيانات بعد","No data yet"),{c:"hc-mut"})]
+const nw=k.N?104:190,vw=k.N?78:110,bw=k.W-nw-vw-8
+let y=0,b=""
+Q.forEach(([hd,f])=>{b+=k.t(k.at(4),y+16,hd,{a:k.S,b:1,z:k.N?11.5:13.5})
+y+=24
+D.forEach(d=>{const[p,v,ok,miss]=f(d),x=k.R?vw+4:nw+4,w=Math.max(0,Math.min(1,p))*bw
+b+=k.t(k.at(4),y+15,d.n,{a:k.S,z:k.N?10.5:13})+k.box(x,y+4,bw,14,ok&&miss?"hc-f-in":"hc-track",7)+(w>0?k.box(k.R?x+bw-w:x,y+4,w,14,miss?"hc-miss":ok?"hc-f-in":"hc-f-on",Math.min(7,w/2)):"")+k.t(k.at(k.W-4),y+15,`${ok?"✓ ":""}${miss?ok?T("مكتملة","Complete"):T(`ناقص ${v}`,`${v} missing`):iso(v)}`,{a:k.E,b:1,c:ok?"hc-in":miss?"hc-below":"hc-ink",z:k.N?11:13})
+y+=25})
+y+=12})
+return[y-6,b]},D.length&&sum&&!D.some(d=>d.at>0)?T("أشرطة التسجيلات مخططة لأنها تعرض الناقص لا المكتمل، وأطولها أكثر الاختبارات نقصًا.","The recording bars are striped because they show what is missing, not what is done. The longest bar has the most missing."):"")}function renderMaktabaProgressBar(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,M=clamp(num(o.max)||H.LIB.max,1,H.LIB.max),l0=num(o.level),lv=l0!=null&&l0>=1?clamp(Math.floor(l0),1,H.LIB.max):null,g=num(o.grade),R=g==null?null:H.libRange(g),need=H.LIB.up,ok=lv==null?0:clamp(Math.floor(num(o.good)||0),0,need),atTop=lv!=null&&lv>=M
+const title=T("الارتقاء في مكتبة حراء","Moving up in the Hiraa library"),nx=lv==null?T("المستوى التالي","Next level"):atTop?T("أعلى مستوى","Top level"):T(`المستوى ${lv+1}`,`Level ${lv+1}`)
+return figure("maktaba",en,title,`${lv==null?T("بلا طالب محدد","No student selected"):T(`المستوى الحالي ${lv}`,`Current level ${lv}`)}. ${R?T(`مستويات الصف ${g}: من ${R[0]} إلى ${R[1]}`,`Grade ${g} levels: ${R[0]} to ${R[1]}`):""}. ${T(`الارتقاء بإتقان ${need} كتب${lv==null?"":`، أُتقن منها ${ok}`}`,`Move up by mastering ${need} books${lv==null?"":`, ${ok} mastered`}`)}.`,k=>{const n=H.LIB.max,x0=6,w=(k.W-12)/n,X=v=>k.R?k.W-6-v*w:x0+(v-1)*w,mid=v=>X(v)+w/2
+let b="",y=lv==null?6:34
+if(lv!=null){const s=T(`المستوى الحالي ${lv}`,`Current level ${lv}`)
+b+=k.t(k.fit(mid(lv),s,14),16,s,{b:1,z:14})+k.down(mid(lv),21,"hc-mk")}b+=rng(1,n).map(v=>k.box(X(v)+.7,y,w-1.4,22,v===lv?"hc-f-on":R&&v>=R[0]&&v<=R[1]?"hc-f-goal":"hc-track",3)).join("")
+if(R){const a=Math.min(X(R[0]),X(R[1])),s=T(`مستويات الصف ${g}: `,`Grade ${g} levels: `)+iso(R.join("–"))
+b+=`<rect x="${f1(a-1)}" y="${y-3}" width="${f1(H.LIB.per*w+2)}" height="28" rx="5" class="hc-goal"/>`+k.t(k.fit(a+H.LIB.per*w/2,s),y+60,s,{b:1,c:"hc-in"})}b+=[1,...rng(1,n/6).map(v=>v*6)].map(v=>k.t(mid(v),y+40,v,{c:"hc-mut",z:k.N?11:12})).join("")
+y+=R?74:56
+const sw=(k.W-12)/(need+1),cy=y+22,C=j=>k.at(6+sw*(j+.5))
+b+=k.line(C(0),cy,C(need)+(k.R?1:-1)*(k.N?38:60),cy,"hc-link")
+rng(0,need-1).forEach(j=>{const on=j<ok
+b+=`<circle cx="${f1(C(j))}" cy="${cy}" r="16" class="${on?"hc-node hc-y":"hc-node"}"/>`+k.t(C(j),cy+5,on?"✓":j+1,{b:1,c:on?"hc-on":"hc-ink"})+k.t(C(j),cy+34,T(`كتاب ${iso(`${j+1}/${need}`)}`,`Book ${j+1}/${need}`))})
+b+=k.box(C(need)-(k.N?38:60),cy-17,k.N?76:120,34,ok>=need&&!atTop?"hc-f-in":"hc-next",17)+k.t(C(need),cy+5,nx,{b:1,z:k.N?11:13,c:ok>=need&&!atTop?"hc-on":"hc-ink"})
+return[cy+44,b]},T(`الكتاب المتقن: ${Math.round(H.LIB.upPct*100)}% فأكثر في أسئلته.`,`A mastered book: ${Math.round(H.LIB.upPct*100)}% or more on its questions.`)+(lv==null?" "+T("يظهر مستوى الطالب وكتبه حين يفتح مكتبته.","A student's level and books appear when they open their library."):""))}function renderMaarijTimeline(o={}){const H=HS(),en=!!o.en,T=(a,e)=>en?e:a,J=H.MAARIJ,d=J.days,dl=n=>T(n===1?"بعد يوم":n===2?"بعد يومين":n<=10?`بعد ${n} أيام`:`بعد ${n} يومًا`,n===1?"After 1 day":`After ${n} days`),pc=Math.round(J.pass/J.of*100),st=j=>j===J.mastered?T("متقنة","Mastered"):j===J.secure?T("ثابتة","Secure"):""
+return figure("maarij",en,T("مواعيد المراجعة المتباعدة","Spaced review schedule"),T(`بعد اجتياز الدرجة تعود أسئلتها: ${d.map(dl).join("، ثم ")}. حد الاجتياز ${J.pass} من ${J.of}، أي ${pc}%.`,`After a step is passed its questions return: ${d.map(dl).join(", then ").toLowerCase()}. Pass mark ${J.pass} of ${J.of}, or ${pc}%.`),k=>{const n=d.length+1,w=k.W/n,C=j=>k.at(w*(j+.5)),cy=28,r=k.N?15:19
+let b=k.line(C(0),cy,C(n-1),cy,"hc-link")
+b+=`<circle cx="${f1(C(0))}" cy="${cy}" r="${r}" class="hc-node hc-y"/>`+k.t(C(0),cy+5,"✓",{b:1,c:"hc-on"})+k.t(C(0),cy+r+18,T("اجتزتها","Passed"),{b:1,z:k.N?11:13})
+d.forEach((v,i)=>{const j=i+1,s=st(j),L=k.N?dl(v).split(/ (?=\d|days|يوم)/):[dl(v)]
+b+=`<circle cx="${f1(C(j))}" cy="${cy}" r="${r}" class="hc-node${s?" hc-k":""}"/>`+k.t(C(j),cy+5,v,{b:1,z:k.N?13:16})+(k.N?k.t(C(j),cy+r+18,T(v===1?"يوم":v<=10?"أيام":"يومًا",v===1?"day":"days"),{z:11}):k.t(C(j),cy+r+18,L[0]))+(s?k.t(C(j),cy+r+36,s,{b:1,c:"hc-in",z:k.N?11:13}):"")})
+const y=cy+r+56,dw=26,x=k.W/2
+b+=k.box(4,y,k.W-8,k.N?74:46,"hc-l0",10)
+const s=T(`حد الاجتياز: ${J.pass} من ${J.of} = `,`Pass mark: ${J.pass} of ${J.of} = `)+iso(pc+"%"),tw=J.of*dw,dx=k.N?x+(k.R?1:-1)*(tw/2-dw/2):k.at(30),sg=k.R?-1:1
+rng(0,J.of-1).forEach(q=>{b+=`<circle cx="${f1(dx+sg*q*dw)}" cy="${y+23}" r="9" class="${q<J.pass?"hc-node hc-y":"hc-node"}"/>`+(q<J.pass?k.t(dx+sg*q*dw,y+27,"✓",{c:"hc-on",z:12,b:1}):"")})
+b+=k.N?k.t(x,y+58,s,{b:1}):k.t(k.at(30+tw+6),y+28,s,{a:k.S,b:1,z:15})
+return[y+(k.N?78:50),b]},H.TXT.maarij[en?1:0]+" "+T("تُعدّ الأيام من آخر مراجعة ناجحة. ومن نسي رجعت إليه غدًا.","Days count from the last successful review. If you forget, it returns the next day."))}const API={renderWCPMChart,renderWCPMPanel,renderFluencyTriad,renderOralGuideDiagram,renderArLevelsStudentChart,renderArLevelsClassChart,renderArabicCrosswalkDiagram,renderRaschBellCurve,renderMaeyarReadinessBars,renderMaktabaProgressBar,renderMaarijTimeline,wire}
+root.HiraaCharts=API
+if(typeof module!=="undefined"&&module.exports)module.exports=API})(typeof window!=="undefined"?window:globalThis);(function(g){"use strict"
 const O="#2B2A26"
 const c={paper:"#FFFEFA",cream:"#F6E0BC",sand:"#F7D093",gold:"#F5C16B",dgold:"#ECB11E",wood:"#B48254",clay:"#CDAA83",pale:"#CAE3F5",sky:"#92D8F9",green:"#519520",leaf:"#A1CA18",pen:"#1E7A46",pink:"#ED83A2",teal:"#0B6F78"}
 const ln=w=>`stroke="${O}" stroke-width="${w||2.25}" stroke-linecap="round" stroke-linejoin="round"`
@@ -17184,7 +17443,7 @@ S.hifz=S.hifz||{}
 S.miss=S.miss||{}
 S.att=S.att||{}
 S.pt=S.pt||{}
-S.passed.forEach(i=>{if(!S.rev[i])S.rev[i]=[0,today()]})}const RINT=[1,3,7,14,30]
+S.passed.forEach(i=>{if(!S.rev[i])S.rev[i]=[0,today()]})}const RINT=window.HiraaScales.MAARIJ.days
 const today=()=>Math.floor((Date.now()-(new Date).getTimezoneOffset()*6e4)/864e5)
 function dueSteps(){const d=today()
 return Object.keys(S.rev||{}).map(Number).filter(i=>i>=1&&i<=N&&S.rev[i][1]<=d).sort((a,b)=>S.rev[a][1]-S.rev[b][1])}function dueOf(cid){try{const r=lsGet(cid)||{},d=today(),rv=r.rev||{}
@@ -17323,7 +17582,7 @@ if(C.paint)C.paint(SJK[SUBJ_SEL])
 const rng=c=>String(c.g||"1–12").split("–").map(Number),fits=c=>{const r=rng(c)
 return SCOPE.y>=r[0]&&SCOPE.y<=(r[1]||r[0])}
 const live=sj.courses.filter(c=>c.live),mine=SCOPE?live.filter(fits):live,rest=SCOPE?live.filter(c=>!fits(c)):[]
-app.innerHTML=`<div class="hero"><svg class="deco" width="260" height="200" viewBox="0 0 260 200" aria-hidden="true"><g fill="var(--sjst)"><rect x="20" y="160" width="60" height="40" rx="8"/><rect x="70" y="120" width="60" height="80" rx="8"/><rect x="120" y="80" width="60" height="120" rx="8"/><rect x="170" y="40" width="60" height="160" rx="8"/></g><circle cx="205" cy="24" r="12" fill="var(--sjst)"/></svg>\n   <h1>${t("maarij")}</h1>${SCOPE?`<p class="sc">${SCOPE.label}</p>`:""}<p>${t("heroP")}</p></div>\n   <div class="tabs" role="group"${SCOPE||MINE&&MINE.length===1?" hidden":""}>${SUBJ.filter(s=>!MINE||!MINE.length||MINE.includes(s.id)).map(s=>`<button class="tab ${s.id===SUBJ_SEL?"on":""}" aria-pressed="${s.id===SUBJ_SEL}" onclick="MJ.subj('${s.id}')">${t(s.id)}</button>`).join("")}</div>\n   ${SCOPE?"":dayBox()+contCard()}\n   ${SCOPE&&!mine.length?`<p class="scn">${(lo=>SCOPE.y<lo?L()?`Courses in this subject start from Grade ${lo}. You can still open any of them.`:`دورات هذه المادة تبدأ من الصف ${lo}، ويمكنك فتح أي دورة منها.`:L()?"These courses were written for earlier years. You can still open any of them to review.":"كُتبت دورات هذه المادة لصفوف أسبق، ويمكنك فتح أي دورة منها للمراجعة.")(Math.min(...live.map(c=>rng(c)[0])))}</p>`:""}\n   ${mine.length?grid(mine):""}${rest.length?mine.length?`<details class="scmore"><summary>${L()?"Other levels in this subject":"مستويات أخرى في المادة"} (${rest.length})</summary>${grid(rest)}</details>`:grid(rest):""}`
+app.innerHTML=`<div class="hero"><svg class="deco" width="260" height="200" viewBox="0 0 260 200" aria-hidden="true"><g fill="var(--sjst)"><rect x="20" y="160" width="60" height="40" rx="8"/><rect x="70" y="120" width="60" height="80" rx="8"/><rect x="120" y="80" width="60" height="120" rx="8"/><rect x="170" y="40" width="60" height="160" rx="8"/></g><circle cx="205" cy="24" r="12" fill="var(--sjst)"/></svg>\n   <h1>${t("maarij")}</h1>${SCOPE?`<p class="sc">${SCOPE.label}</p>`:""}<p>${t("heroP")}</p></div>\n   <div class="tabs" role="group"${SCOPE||MINE&&MINE.length===1?" hidden":""}>${SUBJ.filter(s=>!MINE||!MINE.length||MINE.includes(s.id)).map(s=>`<button class="tab ${s.id===SUBJ_SEL?"on":""}" aria-pressed="${s.id===SUBJ_SEL}" onclick="MJ.subj('${s.id}')">${t(s.id)}</button>`).join("")}</div>\n   ${SCOPE?"":dayBox()+contCard()}\n   ${SCOPE&&!mine.length?`<p class="scn">${(lo=>SCOPE.y<lo?L()?`Courses in this subject start from Grade ${lo}. You can still open any of them.`:`دورات هذه المادة تبدأ من الصف ${lo}، ويمكنك فتح أي دورة منها.`:L()?"These courses were written for earlier years. You can still open any of them to review.":"كُتبت دورات هذه المادة لصفوف أسبق، ويمكنك فتح أي دورة منها للمراجعة.")(Math.min(...live.map(c=>rng(c)[0])))}</p>`:""}\n   ${mine.length?grid(mine):""}${rest.length?mine.length?`<details class="scmore"><summary>${L()?"Other levels in this subject":"مستويات أخرى في المادة"} (${rest.length})</summary>${grid(rest)}</details>`:grid(rest):""}${window.HiraaCharts.renderMaarijTimeline({en:!!L()})}`
 function grid(list){return`<div class="grid">${list.map(c=>{const n=progOf(c.id),pct=Math.round(n/c.n*100),mn=n?mastN(lsGet(c.id)||{},2):0,r=rng(c),due=dueOf(c.id),st=doneOf(c.id)?"stDone":n?"stBegun":""
 return`<a class="cc live" href="#/maarij/${c.id}"><span class="cch"><span class="ic" style="background:${sj.s};color:${sj.c}"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">${ICONS[c.icon]}</svg></span>${st?`<span class="tag ${st}">${t(st)}</span>`:""}</span>\n     <h3>${tx(c.t)}</h3><p class="meta">${tx(c.d)}</p><span class="chipr"><span class="grd">${L()?`Grades ${r[0]}–${r[1]}`:`الصفوف ${r[0]} إلى ${r[1]}`}</span>${due?`<span class="duet">${t("revDue")} ${nSteps(due)}</span>`:""}</span>\n     <span class="ccf"><span class="bar" aria-hidden="true"><i style="width:${pct}%"></i><i class="m2" style="width:${Math.round(mn/c.n*100)}%"></i></span><span class="meta">${n?ofSteps(n,c.n)+(mn?` · ${L()?`${mn} mastered`:`أتقنت ${mn}`}`:""):`${nSteps(c.n)} · ${t("notYet")}`}</span></span></a>`}).join("")}</div>`}}function renderLadder(app){setTimeout(asgBox,0)
 const n=S.passed.length,ns=nextStep()
@@ -20131,9 +20390,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=04f9400b7922";
+    var s=document.createElement("script");s.src="app-more.js?v=7b615df14af0";
     s.onload=function(){
-      if(window.__moreBuild==="04f9400b7922")return ok();
+      if(window.__moreBuild==="7b615df14af0")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24430,7 +24689,7 @@ if(B.length>=3)B.forEach(c=>{const b=en&&c.benefit_en?c.benefit_en:c.benefit_ar,
 Q.push({stem:(en?"What do we learn from: ":"ماذا نتعلّم من قوله تعالى: ")+`<span class="rt-qt tc-inl">﴿${esc(tcAyText(ay,c))}﴾</span>`,ans:b,opts:rtShuf([b,...others]),sq:false,oq:false})})
 return rtShuf(Q).slice(0,10)};;;
 const MOE_NOTE="اختارت مدرستك عرض محتوى المنهج المعتمد فقط، فلا يظهر إثراء حراء (كتب حراء ونصوصها) في حسابات المدرسة."
-const LV_UP_N=3,LV_UP_PCT=.8
+const LV_UP_N=HS.LIB.up,LV_UP_PCT=HS.LIB.upPct
 function lbFav(){try{const v=JSON.parse(localStorage.getItem("hira-rd-fav")||"[]")
 return Array.isArray(v)?v:[]}catch(e){return[]}}function lbGoal(){let n=0
 try{n=+localStorage.getItem("hira-rd-wgoal")}catch(e){}return n>=1&&n<=5?n:2}const LB_SEL="id, code, title_ar, title_en, units!inner(id, term, sort_order), lesson_readers!inner(title, cover, i0:pages->0->>img, i1:pages->1->>img)"
