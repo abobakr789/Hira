@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="2c532270de58"
+window.__moreBuild="b56f20e8b7ca"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -14944,7 +14944,8 @@ const acc=isSuper()||isEditor()?"ok":await lessonAcc(l.id)
 if(acc==="seq"){const S=await seqMine(l.units.year_group,l.units.subject_id,l.units.track)
 state._seqFront=S&&S.front}const gameItems=acc==="ok"?(await sb.from("game_items").select("game, source, payload, sort_order").eq("lesson_id",l.id).order("sort_order")).data||[]:[]
 const bookTx=acc==="ok"||isStaff()?(await sb.from("lesson_book_texts").select("*").eq("lesson_id",l.id).maybeSingle()).data||null:null
-const reader=acc==="ok"||isStaff()?(await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle()).data||null:null
+if(bookTx&&isStaff()){const{data:nt}=await sb.from("lesson_book_notes").select("note").eq("lesson_id",l.id).maybeSingle()
+if(nt)bookTx.teacher_note=nt.note}const reader=acc==="ok"||isStaff()?(await sb.from("lesson_readers").select("*").eq("lesson_id",l.id).maybeSingle()).data||null:null
 if(reader)thmFonts()
 const bkEn={map:null,hide:(u.year_group||1)>=3}
 if(nn&&bookTx&&bkGlRows(bookTx.glossary).length){bkEn.map={}
@@ -15274,7 +15275,9 @@ return}const gEl=document.getElementById("btxGloss")
 const gloss=gEl?gEl.value.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf("=")
 return i<0?null:[x.slice(0,i).trim(),x.slice(i+1).trim()]}).filter(x=>x&&x[0]&&x[1]):[]
 const r=await sb.from("lesson_book_texts").upsert({lesson_id:l.id,kind:document.getElementById("btxKind").value,title:document.getElementById("btxTitle").value.trim()||null,pages:null,body,glossary:gloss,teacher_note:document.getElementById("btxNote").value.trim()||null,updated_at:(new Date).toISOString()})
-if(r.error)toast("تعذّر الحفظ: "+r.error.message)
+if(!r.error&&bookTx&&bookTx.teacher_note&&!document.getElementById("btxNote").value.trim()){const d=await sb.from("lesson_book_notes").delete().eq("lesson_id",l.id)
+if(d.error){toast("تعذّر حذف الملحوظة: "+d.error.message)
+return}}if(r.error)toast("تعذّر الحفظ: "+r.error.message)
 else{toast("حُفظ نص الدرس")
 location.reload()}}
 const of=document.getElementById("btxOcrF"),og=document.getElementById("btxOcrGo"),ost=document.getElementById("btxOcrSt")
