@@ -8581,6 +8581,12 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .mr-pts{line-height:1.9;margin:12px 0 0}.mr-acts{margin-top:20px}.mr-bc{min-width:230px}
 .mr-sure{border:1.5px solid #c96a1b;background:#fffaf3;color:#142033;border-radius:12px;padding:14px 18px;margin:18px 0}.mr-sure h3{margin-top:0}
 .mxc>.mr-demo{position:absolute;top:0;left:0;right:0;margin:0;border-radius:0;z-index:5;padding:5px;font-size:11pt}
+
+.mc{container-type:inline-size;margin:14px 0;padding:12px 14px;border:1px solid #d5e0ec;border-radius:12px;background:#fff;color:#142033;break-inside:avoid;max-width:none}
+.mc figcaption{font-weight:700;margin:0 0 8px;color:#10294a;text-align:start}.mc svg{display:block;width:100%;height:auto;font-family:var(--font-ui,inherit);overflow:visible}.mc .mc-n{display:none}.mc-note{margin:8px 0 0;font-size:.84rem;line-height:1.7;color:#4d5968;max-width:none}
+@container (max-width:520px){.mc .mc-w{display:none}.mc .mc-n{display:block}}
+.mc-h{color:#142033}.mc-h.h1{background:#f8d5c5;font-weight:700}.mc-h.h2{background:#fdebd3}.mc-h.h3{background:#f4f6f9}.mc-h.h4{background:#d9eaf6}.mc-h.h5{background:#aed1eb}td.mc-h .mx-cnt{color:#3b4756}
+.mc-hk{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.84rem;margin:8px 0 10px;max-width:none}.mc-hk i{display:inline-block;width:22px;height:13px;border:1px solid #c3cfdc;border-radius:3px;margin-inline-end:5px;vertical-align:-2px}.mc-hk small{color:var(--muted,#4b5b5b)}
 @page mrdoc{size:A4 portrait;margin:11mm 11mm 14mm;@bottom-center{content:counter(page);font:9pt sans-serif;color:#555}}
 @media print{
   .print-area:has(.mr-print){display:block !important;padding:0 !important}
@@ -8594,6 +8600,7 @@ section:has(#rdBox .rd-top){padding-top:12px}
   .mr-print .admin-table thead{display:table-header-group}.mr-print .admin-table th{background:#eaf1f8 !important;color:#10294a}
   .mr-print tr,.mr-print .mr-exec,.mr-print .kpis>div,.mr-print .dr-act,.mr-print .dr-sef,.mr-print li,.mr-print .mx-el{break-inside:avoid}
   .mr-print .mr-pt>tbody>tr{break-inside:auto}
+  .mr-print .mc{margin:8px 0;padding:8px 10px;border:.6pt solid #c9d3de;border-radius:6px}.mr-print .mc figcaption{font-size:9.6pt;margin-bottom:4px}.mr-print .mc .mc-w{display:block !important}.mr-print .mc .mc-n{display:none !important}.mr-print .mc-note,.mr-print .mc-hk{font-size:7.8pt;line-height:1.45;margin:4px 0}
   .mr-print :is(h2,h3,h4){break-after:avoid;color:#10294a}.mr-print h2{font-size:15pt}.mr-print h3{font-size:12pt;margin:14px 0 6px}.mr-print h4{font-size:10.5pt;margin:10px 0 4px}
   .mr-print .muted.small,.mr-print .small{font-size:8pt}.mr-print .mx-cnt{font-size:6.6pt;white-space:nowrap}
   .mr-print .mxi-ph{padding:0;margin:0 0 14px;border:0;break-inside:auto}.mr-print .mxi-ph+.mxi-ph{break-before:page}.mr-print .mxi-ph.mr-flow,.mr-print .mxi-ph.mr-flow+.mxi-ph{break-before:auto}
@@ -20392,9 +20399,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=4cc3f443196a";
+    var s=document.createElement("script");s.src="app-more.js?v=4905081cb753";
     s.onload=function(){
-      if(window.__moreBuild==="4cc3f443196a")return ok();
+      if(window.__moreBuild==="4905081cb753")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24508,18 +24515,20 @@ const el=EO[t].map(o=>o+4*N()),items=Array.from({length:EN},(_,i)=>Math.floor(k/
 for(let i=0;i<n;i++){const f=u()<.5,em=u()<(nn?.05:.55),pod=u()<.08,gt=!pod&&u()<.12,q=N()+mu+(f?.14:-.14)+(em?-.12:.1)+(pod?-.9:0)+(gt?1.1:0),sem=Math.round(200/Math.sqrt(k)*(1+.08*Math.abs(q)))
 const q0=u()<.93?q-gr+.42*N():null,base=500+(g-7)*27,ss=z=>clamp(Math.round(base+100*z),100,900),lv=z=>z<-.95?1:z<-.1?2:z<1.05?3:4,pct=clamp(Math.round(100/(1+Math.exp(-.05-.62*q))*10)/10,8,98)
 const wrong=Math.round(k*(100-pct)/100),sw=clamp(Math.round(wrong*(.18+.4*u())),0,wrong)
-S.push({i,f,em,pod,gt,pct,l:lv(q),l0:q0==null?null:lv(q0),ss:{ss:ss(q),sem},prev:q0==null?null:{ss:ss(q0),sem},sw,u:Array.from({length:EN},()=>N())})}G.push({g,tr,k,S,el,items,citems,opened:n+Math.floor(u()*3),w:[u(),u(),u(),u(),u(),u()]})}return mem[t]={t,G,ck}}const co=t=>t==="darna"?CO_D:t==="maeyar_ss"?CO_S:CO,band3=l=>l==null?null:l===4?3:l===3?2:1
+S.push({i,f,em,pod,gt,pct,l:lv(q),l0:q0==null?null:lv(q0),ss:{ss:ss(q),sem,exp:Math.round(base-10)},prev:q0==null?null:{ss:ss(q0),sem},sw,u:Array.from({length:EN},()=>N())})}G.push({g,tr,k,S,el,items,citems,opened:n+Math.floor(u()*3),w:[u(),u(),u(),u(),u(),u()]})}return mem[t]={t,G,ck}}const co=t=>t==="darna"?CO_D:t==="maeyar_ss"?CO_S:CO,band3=l=>l==null?null:l===4?3:l===3?2:1
 const lvs=S=>pcts([1,2,3,4].map(l=>S.filter(x=>x.l===l).length)),ssAgg=S=>{const P=S.filter(x=>x.prev),d=x=>x.ss.ss-x.prev.ss
-return{m:avg(S,x=>x.ss.ss),se:sd(S,x=>x.ss.ss)/Math.sqrt(S.length),n:S.length,d:avg(P,d),dse:sd(P,d)/Math.sqrt(P.length||1),dn:P.length}}
+return{exp:S.every(x=>x.ss.exp===S[0].ss.exp)?S[0].ss.exp:undefined,m:avg(S,x=>x.ss.ss),se:sd(S,x=>x.ss.ss)/Math.sqrt(S.length),n:S.length,d:avg(P,d),dse:sd(P,d)/Math.sqrt(P.length||1),dn:P.length}}
 const elp=(x,i)=>clamp(r1(avg(x.S,s=>s.pct)+x.el[i]),12,96),cgp=(t,x,c)=>clamp(r1(avg(x.S,s=>s.pct)+(co(t)[c]||0)),12,96),O=(A,f)=>Object.fromEntries(A.map((a,i)=>[f?f(a,i):i+1,a]))
 const GP=[["male",s=>!s.f],["female",s=>s.f],["emirati",s=>s.em],["non_emirati",s=>!s.em],["pod",s=>s.pod],["gt",s=>s.gt]]
+const sr=(x,s)=>{const ok=x.k-Math.round(x.k*(100-s.pct)/100)
+return clamp(Math.round(ok*(.64+.07*s.u[0])),0,ok)}
 const third=(x,i,w)=>Math.round(clamp(.9+(avg(x.S,s=>s.pct)-40)/28+.5*x.w[i]+(w||0),.4,2.9)*100)/100
 function school(t){const D=gen(t),AR=t==="maeyar_ar",IE=t==="maeyar_ie"
 const rows=D.G.map(x=>{const S=x.S,n=S.length,ok=n>=5,nn=x.tr!=="native",c3=[third(x,0),third(x,1),third(x,2)],tot3=Math.round((c3[0]+c3[1]+c3[2])*100)/100
 const o={year_group:x.g,track:x.tr,opened:x.opened,submitted:n,n,pct:ok?r1(avg(S,s=>s.pct)):null}
 if(!ok)return o
 const L=lvs(S),P=avg(S,s=>s.pct),W4=[third(x,2,.15),third(x,3),third(x,4),third(x,5,-.35)]
-Object.assign(o,{items:{all:x.k,element:O(x.items),domain:{1:Math.ceil(x.k/3),2:Math.floor(x.k/3),3:x.k-Math.ceil(x.k/3)-Math.floor(x.k/3)},cog:O(x.citems,(a,i)=>D.ck[i])},element:O(x.el.map((e,i)=>elp(x,i))),domain:t==="darna"?{1:r1((elp(x,0)+elp(x,1)+elp(x,2))/3),2:r1((elp(x,3)+elp(x,4)+elp(x,5))/3),3:r1((elp(x,6)+elp(x,7)+elp(x,8))/3)}:{},cog:O(D.ck.map(c=>cgp(t,x,c)),(a,i)=>D.ck[i]),outcomes:OC[t].map((z,i)=>({c:"D"+(i+1),e:i+1,ar:z[0],en:z[1],n:x.items[i],pct:elp(x,i)})),sure_wrong:r1(100*S.reduce((a,s)=>a+s.sw,0)/(x.k*n)),groups:GP.map(([g,f])=>{const Z=S.filter(f)
+Object.assign(o,{items:{all:x.k,element:O(x.items),domain:{1:Math.ceil(x.k/3),2:Math.floor(x.k/3),3:x.k-Math.ceil(x.k/3)-Math.floor(x.k/3)},cog:O(x.citems,(a,i)=>D.ck[i])},element:O(x.el.map((e,i)=>elp(x,i))),domain:t==="darna"?{1:r1((elp(x,0)+elp(x,1)+elp(x,2))/3),2:r1((elp(x,3)+elp(x,4)+elp(x,5))/3),3:r1((elp(x,6)+elp(x,7)+elp(x,8))/3)}:{},cog:O(D.ck.map(c=>cgp(t,x,c)),(a,i)=>D.ck[i]),outcomes:OC[t].map((z,i)=>({c:"D"+(i+1),e:i+1,ar:z[0],en:z[1],n:x.items[i],pct:elp(x,i)})),sure_wrong:r1(100*S.reduce((a,s)=>a+s.sw,0)/(x.k*n)),sure_right:r1(100*S.reduce((a,s)=>a+sr(x,s),0)/(x.k*n)),groups:GP.map(([g,f])=>{const Z=S.filter(f)
 return{g,n:Z.length,pct:r1(avg(Z,s=>s.pct))}}).filter(g=>g.n>=5),bands:{n,below:L[0]+L[1],meets:L[2],exceeds:L[3],lv:L},ss:ssAgg(S)})
 if(AR||IE&&n>=12)o.recite={n:n-1,c1:c3[0],c2:c3[1],c3:c3[2],total:tot3}
 if(IE&&!nn&&x.g>=6)o.taj={pct:Math.round(P+4),n:n-1,i:10}
@@ -24537,8 +24546,8 @@ const w=f=>{const Y=X.filter(x=>x.S.length>=5)
 return Math.round(Y.reduce((a,x)=>a+f(x)*x.S.length,0)/Y.reduce((a,x)=>a+x.S.length,0))}
 EO[t].forEach((e,i)=>elements.push({...base,e:i+1,pct:w(x=>elp(x,i)),n:S.length,items:Math.min(...X.map(x=>x.items[i]))}))
 D.ck.forEach((c,i)=>cog.push({...base,cog:c,pct:w(x=>cgp(t,x,c)),n:S.length,items:Math.min(...X.map(x=>x.citems[i]))}))}))
-const A=D.G.flatMap(x=>x.S),B=A.filter(s=>s.l0!=null),tr=(Z,f,code,year)=>({year,code,n:Z.length,pin:pc(Z,s=>f(s)>=3),pab:pc(Z,s=>f(s)===4)}),T=[tr(B,s=>s.l0,"BOY","2026-2027"),tr(A,s=>s.l,"MOY","2026-2027")]
-return{window:WIN,school:SCH,cuts:true,phases,elements,cog,trend:T,prior:[{id:0,year:"2025-2026",code:"EOY",n:588,pin:T[0].pin-3,pab:T[0].pab-2,source:"اختبار خارجي سابق (افتراضي)",source_en:"Earlier external test (fictional)"}]}}const RL=x=>({level:clamp(Math.round(20+(x.ss.ss-500)/22),6,34)})
+const A=D.G.flatMap(x=>x.S),B=A.filter(s=>s.l0!=null),tr=(Z,f,code,year)=>({year,code,n:Z.length,pin:pc(Z,s=>f(s)>=3),pab:pc(Z,s=>f(s)===4)}),T=[tr(B,s=>s.l0,"EOY","2025-2026"),tr(A,s=>s.l,"MOY","2026-2027")]
+return{window:WIN,school:SCH,cuts:true,phases,elements,cog,trend:T,prior:[{id:0,year:"2024-2025",code:"EOY",n:588,pin:T[0].pin-3,pab:T[0].pab-2,source:"اختبار خارجي سابق (افتراضي)",source_en:"Earlier external test (fictional)"}]}}const RL=x=>({level:clamp(Math.round(20+(x.ss.ss-500)/22),6,34)})
 const grp=(t,x)=>{const m={}
 if(t==="darna")[1,2,3].forEach(d=>m["d"+d]={i:[3*d-3,3*d-2,3*d-1]})
 else if(t==="maeyar_ar")m.r={i:[0,1]}
@@ -24547,11 +24556,20 @@ Object.values(m).forEach(g=>g.n=g.i.reduce((a,i)=>a+x.items[i],0))
 return m}
 const sv=(x,s,i)=>clamp(Math.round(s.pct+x.el[i]+9*s.u[i]),0,100)
 function klass(t){const D=gen(t),x=D.G.find(z=>z.g===7&&z.tr==="native"),M=grp(t,x),S=x.S.slice().sort((a,b)=>a.pct-b.pct).filter((_,i)=>i%5<3).slice(0,24),nm=s=>`${s.f?"طالبة":"طالب"} ${s.i+1}`
-const st=S.map(s=>({id:"demo-"+s.i,name:nm(s),name_en:"Student "+(s.i+1),done:true,pct:s.pct,sure_wrong:s.sw,ss:s.ss,prev:s.prev,lv4:s.l,band:s.l===4?"exceeds":s.l===3?"meets":"below",...t==="maeyar_ar"?{rl:(r=>({level:r.level,grade:Math.ceil(r.level/3),term:(r.level-1)%3+1,from:r.level-1,to:r.level,lib:""}))(RL(s))}:{},gr:Object.fromEntries(Object.entries(M).map(([g,z])=>[g,{n:z.n,v:Math.round(avg(z.i,i=>sv(x,s,i)))}]))})).sort((a,b)=>a.pct-b.pct)
+const st=S.map(s=>({id:"demo-"+s.i,name:nm(s),name_en:"Student "+(s.i+1),done:true,pct:s.pct,sure_wrong:s.sw,sure_right:sr(x,s),ss:s.ss,prev:s.prev,lv4:s.l,band:s.l===4?"exceeds":s.l===3?"meets":"below",...t==="maeyar_ar"?{rl:(r=>({level:r.level,grade:Math.ceil(r.level/3),term:(r.level-1)%3+1,from:r.level-1,to:r.level,lib:""}))(RL(s))}:{},gr:Object.fromEntries(Object.entries(M).map(([g,z])=>[g,{n:z.n,v:Math.round(avg(z.i,i=>sv(x,s,i)))}]))})).sort((a,b)=>a.pct-b.pct)
 const el=x.items.map((n,i)=>({e:i+1,items:n,n:S.length,pct:r1(avg(S,s=>sv(x,s,i))),lessons:[]})),sum=S.reduce((a,s)=>a+s.sw,0),W=el.map(e=>(100-e.pct)*(1+.5*x.w[e.e%6])),ws=W.reduce((a,b)=>a+b,0)
 return{class:{name:"7A",year_group:7,track:"native"},test:t,released:true,window:WIN,cuts:true,students:st,items:x.k,min_items:10,elements:el.sort((a,b)=>a.pct-b.pct),sure_el:el.map(e=>({e:e.e,items:e.items,n:S.length,c:Math.round(sum*W[e.e-1]/ws)})).map(e=>({...e,pct:r1(100*e.c/(e.items*e.n))})).sort((a,b)=>b.pct-a.pct),groups:Object.entries(M).map(([g,z])=>({g,n:S.length,items:z.n,pct:r1(avg(st,s=>s.gr[g].v)),weak:st.filter(s=>s.gr[g].v<50).map(s=>s.name)})).sort((a,b)=>a.pct-b.pct),cog:Object.fromEntries(D.ck.map(c=>[c,cgp(t,x,c)])),cog_items:Object.fromEntries(D.ck.map((c,i)=>[c,x.citems[i]])),mis:MIS[t].map(([e,text],i)=>({e,text,n:9-2*i})),trend:[],levels:[],dict_tags:[]}}function student(t,id){const C=klass(t),s=C.students.find(z=>z.id===id)||C.students[12],lvl=v=>v>=75?"strong":v>=50?"ok":"support"
 return{student:{name:s.name,name_en:s.name_en,year_group:7,track:"native"},class:{name:"7A"},test:t,released:true,staff:true,window:WIN,pct:s.pct,ss:s.ss,prev:s.prev,lv4:s.lv4,band:s.band,rl:s.rl,items:C.items,class_n:C.students.length,class_pct:r1(avg(C.students,z=>z.pct)),min_items:10,groups:C.groups.map(g=>({g:g.g,n:g.items,pct:s.gr[g.g].v,level:lvl(s.gr[g.g].v),class:Math.round(g.pct),lessons:[]})),trend:[]}}return{school,inspect,klass,student}})()
-const MR_LV=HS.BENCH_LV
+const MC_C={ink:"#142033",mut:"#4d5968",grid:"#dfe6ee",axis:"#8b98a8",navy:"#0f3f72",blue:"#2f7fb5",sky:"#9ccbe8",pale:"#dcebf7",warn:"#a8481f",amber:"#f0b45c",up:"#1f6b36",dn:"#a0221b",grey:"#6b7686"}
+const mcF=n=>+(+n).toFixed(1),mcCl=(v,a,b)=>Math.min(b,Math.max(a,v)),mcSg=d=>`⁦${d>0?"+":d<0?"−":""}${Math.abs(Math.round(d))}⁩`
+;
+;;
+;
+;
+;
+;;const MC_H=[[80,"h5"],[70,"h4"],[60,"h3"],[50,"h2"],[-1,"h1"]],mcHeat=v=>v==null?"":` class="mc-h ${MC_H.find(([a])=>Math.round(v)>=a)[1]}"`
+;
+;;;;const MR_LV=HS.BENCH_LV
 ;
 ;
 ;
