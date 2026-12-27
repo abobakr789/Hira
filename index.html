@@ -8565,6 +8565,47 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .fr-guard { background: #FFF4E0; color: #6B4300; border-radius: 12px; padding: 12px 14px; } .xw-d { margin: 18px 0; } .xw-d summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 
 
+.mr-demo{background:#8a4b00;color:#fff;font-weight:700;text-align:center;padding:9px 14px;border-radius:8px;margin:0 0 14px}
+.mr-demo-n{background:#fff6e8;color:#5c3300;border-radius:8px;padding:10px 14px;margin:8px 0 0;line-height:1.8}
+.mr-cover{border-bottom:2px solid #0D4C8C;padding-bottom:12px;margin-bottom:18px}.mr-cover h2{margin:0 0 4px}
+.mr-doc[dir=ltr]{text-align:left}.mr-doc[dir=ltr] :is(th,td){text-align:left}
+.mr-bar{display:flex;height:26px;min-width:210px;border-radius:7px;overflow:hidden;direction:inherit}
+.mr-bar i{display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:700;color:#fff;min-width:0;border-inline-end:1px solid #fff}
+.mr-bar i:last-child{border:0}
+.mr-bar .l1,.mr-key .l1,.mr-bar .l12,.mr-key .l12{background:#a8481f}.mr-bar .l2,.mr-key .l2{background:#f0b45c}.mr-bar i.l2{color:#3a2500}.mr-bar .l3,.mr-key .l3{background:#2f7fb5}.mr-bar .l4,.mr-key .l4{background:#0f3f72}
+.mr-key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.88rem;margin:8px 0 12px}.mr-key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-inline-end:6px;vertical-align:-2px}.mr-key small{color:var(--muted,#4b5b5b)}
+.mr-up{color:#1f6b36}.mr-dn{color:#a0221b}.mr-ins{color:#5b6472;font-size:.92em}
+.mr-pts{line-height:1.9;margin:12px 0 0}.mr-acts{margin-top:20px}.mr-bc{min-width:230px}
+.mr-sure{border:1.5px solid #c96a1b;background:#fffaf3;color:#142033;border-radius:12px;padding:14px 18px;margin:18px 0}.mr-sure h3{margin-top:0}
+.mxc>.mr-demo{position:absolute;top:0;left:0;right:0;margin:0;border-radius:0;z-index:5;padding:5px;font-size:11pt}
+@page mrdoc{size:A4 portrait;margin:11mm 11mm 14mm;@bottom-center{content:counter(page);font:9pt sans-serif;color:#555}}
+@media print{
+  .print-area:has(.mr-print){display:block !important;padding:0 !important}
+  .mr-print{page:mrdoc;font-family:var(--font-ui);color:#142033;font-size:9.6pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mr-pt{width:100%;border-collapse:collapse;table-layout:fixed}.mr-pt>thead{display:table-header-group}.mr-pt>thead>tr>td,.mr-pt>tbody>tr>td{padding:0;border:0}
+  .mr-ph{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b9c6d4;padding:0 0 4px;margin-bottom:10px;font-size:8.6pt;color:#44505e}
+  .mr-print .mr-demo{padding:4px 8px;font-size:9.5pt;margin-bottom:6px;border-radius:4px}
+  .mr-print .mr-doc{padding:0;margin:0;max-width:none;width:auto;box-shadow:none;border:0;background:#fff}
+  .mr-print .table-wrap{overflow:visible;box-shadow:none}
+  .mr-print .admin-table{width:100%;min-width:0;font-size:7.7pt;line-height:1.35;border-collapse:collapse}.mr-print .admin-table :is(th,td){padding:3px 4px;border:.6pt solid #c9d3de;white-space:normal;overflow-wrap:break-word;vertical-align:top}
+  .mr-print .admin-table thead{display:table-header-group}.mr-print .admin-table th{background:#eaf1f8 !important;color:#10294a}
+  .mr-print tr,.mr-print .mr-exec,.mr-print .kpis>div,.mr-print .dr-act,.mr-print .dr-sef,.mr-print li,.mr-print .mx-el{break-inside:avoid}
+  .mr-print .mr-pt>tbody>tr{break-inside:auto}
+  .mr-print :is(h2,h3,h4){break-after:avoid;color:#10294a}.mr-print h2{font-size:15pt}.mr-print h3{font-size:12pt;margin:14px 0 6px}.mr-print h4{font-size:10.5pt;margin:10px 0 4px}
+  .mr-print .muted.small,.mr-print .small{font-size:8pt}.mr-print .mx-cnt{font-size:6.6pt;white-space:nowrap}
+  .mr-print .mxi-ph{padding:0;margin:0 0 14px;border:0;break-inside:auto}.mr-print .mxi-ph+.mxi-ph{break-before:page}.mr-print .mxi-ph.mr-flow,.mr-print .mxi-ph.mr-flow+.mxi-ph{break-before:auto}
+  .mr-print .mxi-j,.mr-print .mxi-sw{grid-template-columns:repeat(3,1fr)}.mr-print .mxi-sw{grid-template-columns:1fr 1fr}
+  .mr-print .kpis{grid-template-columns:repeat(4,1fr)}
+  html:has(.mr-print),body:has(.mr-print),.print-area:has(.mr-print){background:#fff !important}
+  .mr-print *{-webkit-mask-image:none !important;mask-image:none !important}
+  .mr-print p,.mr-print ul,.mr-print li{max-width:none !important}.mr-print .dr-note,.mr-print .mr-demo-n{padding:5px 9px;font-size:8.8pt;line-height:1.5;margin:5px 0}
+  .mr-print table,.mr-print .mx-oc{min-width:0 !important}.mr-print .mx-oc{table-layout:fixed}.mr-print .mx-oc th:first-child{width:24%}.mr-print .mx-oc td .mx-cnt{white-space:normal}
+  .mr-print .mr-sef{line-height:1.6}.mr-print .mx-cls .kpis{grid-template-columns:repeat(5,1fr)}.mr-print .mr-sure{break-inside:auto;padding:8px 12px}.mr-print .mxi-ph h2{margin-bottom:6px;font-size:13.5pt}.mr-print .mxi-ph h3{margin:9px 0 4px}
+  .mr-print .mxi-ph details tbody{display:grid;grid-template-columns:1fr 1fr 1fr}.mr-print .mxi-ph details tr{display:grid;grid-template-columns:1.6fr 1fr}.mr-print .mxi-ph details table{display:block;border:0}
+}
+.mxi-sw li small small{display:inline}.mr-sef{white-space:pre-line}
+
+
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -15828,7 +15869,7 @@ const ATT={inline:60,above:75}
 const attOf=p=>{const v=num(p)
 return v==null?null:v>=ATT.above?"above":v>=ATT.inline?"in_line":"below"}
 const GB_BANDS=[[90,"Significantly Above","أعلى بكثير من المتوقع","#0B7A5B"],[75,"Above","أعلى من المتوقع","#3FA34D"],[60,"In-line","ضمن المتوقع","#C99A00"],[45,"Below","دون المتوقع","#E8833A"],[0,"Significantly Below","دون المتوقع بكثير","#D64545"]]
-const BENCH_BANDS=[{min:90,ar:"متميّز",en:"Outstanding",cmp:"above"},{min:75,ar:"متقدّم",en:"Advanced",cmp:"above"},{min:60,ar:"متمكّن",en:"Secure",cmp:"in_line"},{min:45,ar:"نامٍ",en:"Developing",cmp:"below"},{min:0,ar:"بحاجة إلى دعم",en:"Needs support",cmp:"below"}]
+const BENCH_LV={cmp:["below","below","in_line","above"],std:[["مبتدئ","Beginning"],["متعلّم","Developing"],["متمكّن","Proficient"],["متقن","Mastery"]],darna:[["الدروازة","Al Darwaza (the main gate)"],["الحوي","Al Hawi (the courtyard, heart of the home)"],["الميلس","Al Meylis (the majlis)"],["البرجيل","Al Barjeel (the wind tower, the highest point of the house)"]]}
 const ISD={min:3,above:75,inline:60}
 const LO={mastered:TR.MASTER,near:.5}
 const masteryOf=r=>r>=LO.mastered-EPS?"mastered":r>=LO.near-EPS?"developing":"needs_support"
@@ -15891,8 +15932,8 @@ else if(pros==null)R.why="prosody"
 else R.verdict=acc>=ACC.indep&&wcpm>hi&&(comp==null||comp>=COMP.above)?"above":"in_line"
 return R}const SPEC={anchor:[25,35],diff:{1:[25,30],2:[45,50],3:[20,25]},termLen:{1:[15,20],5:[35,35],9:[40,40]},benchLen12:[18,20],angoff:24,rasch:150}
 const inRange=(v,r)=>v!=null&&v>=r[0]&&v<=r[1]
-const TXT={darnaBench:["«دارنا» هو اختبار الهوية الوطنية في معيار حراء، للصفوف 1–12. يديره فريق حراء مركزيًّا للمدارس المشاركة، في نافذتين كل عام: منتصفه ونهايته، بالنموذجين (أ) و(ب)، والنموذج (ج) احتياطي خارجهما. أسئلته اختيار من متعدد تُصحَّح آليًّا، ومعها استبانة قيم بلا درجة، ولا تصحيح بشري فيه.","Darna is the National Identity test in Hiraa Benchmark, for Grades 1–12. The Hiraa team runs it centrally for partner schools in two windows a year, mid-year and end of year, on forms A and B, with form C held in reserve outside them. Its questions are multiple choice and scored automatically, with an unmarked values survey. No human marking is involved."],kg:["الروضة الثانية (KG2) تشملها ثلاثة اختبارات: التربية الإسلامية، واللغة العربية، والدراسات الاجتماعية، بنموذج واحد لكل مسار في نافذة نهاية العام. ولا نموذج للروضة في «دارنا» الآن. ونماذج الروضة خارج معايرة راش ودرجات القطع.","KG2 is covered by three tests, Islamic Education, Arabic and Social Studies, with one form per track in the end-of-year window. Darna has no KG form at present. KG forms are outside Rasch calibration and the cut scores."],baseline:["نقطة الانطلاق في التشخيصي (وليست حكم تحصيل): "+BASE.map(b=>`${b.ar} ${b.range}`).join("، ")+". ونسبة 25% هي ما يبلغه التخمين في سؤال من أربعة خيارات.","Diagnostic starting point (not an attainment judgement): "+BASE.map(b=>`${b.en} ${b.rangeEn}`).join(", ")+". 25% is what guessing yields on four-option questions."],attainment:["التحصيل في البعدي: دون المتوقع أقل من 60%، وضمن المتوقع 60–74%، وأعلى من المتوقع 75% فأكثر.","Post-test attainment: below expected under 60%, in line 60–74%, above expected 75% and over."],mastery:["إتقان الناتج الواحد: أتقن 75% فأكثر من أسئلته، وقريب من الإتقان 50–74%، ويحتاج دعمًا أقل من 50%.","Single outcome: mastered at 75% or more of its questions, close at 50–74%, needs support below 50%."],progress:[`التقدّم بالكسب المعياري: g = (البعدي − التشخيصي) ÷ (100 − التشخيصي)، أي ما كسبه الطالب من المسافة التي كانت باقية أمامه. أعلى من المتوقع: g من ${C.GAIN_ABOVE/100} فأكثر والبعدي ${C.POST_ABOVE}% فأكثر، أو البعدي ${C.CEIL_ABOVE}% فأكثر دون تراجع. وضمن المتوقع: g من 0.${C.GAIN_EXP} فأكثر والبعدي ${C.POST_EXP}% فأكثر، أو البعدي ${C.HOLD}% فأكثر مع تراجع لا يزيد على ${C.DROP} نقاط. وما عدا ذلك دون المتوقع.`,`Progress uses the normalised gain: g = (post − diagnostic) ÷ (100 − diagnostic), the share of the remaining distance the student covered. Above expected: g of ${C.GAIN_ABOVE/100} or more with a post-test of ${C.POST_ABOVE}% or more, or a post-test of ${C.CEIL_ABOVE}% or more with no decline. In line: g of 0.${C.GAIN_EXP} or more with a post-test of ${C.POST_EXP}% or more, or a post-test of ${C.HOLD}% or more with a decline of no more than ${C.DROP} points. Anything else is below expected.`],quran:["القرآن الكريم في التربية الإسلامية: في التشخيصي تلاوة بالنظر من 10 (التجويد 6، والطلاقة والمخارج 4)، وللصفين 1–2 نطق سورة قصيرة سابقة ومخارجها، وهي خط أساس مستقل لا يدخل في حساب g. وفي البعدي تلاوة بالنظر من 10 تُقارن بتلاوة التشخيصي، وتسميع من الحفظ من 10 يُعدّ تحصيلًا ختاميًّا. الدرجة البعدية = 80% للأسئلة + 20% للتلاوة والحفظ.","Qur'an in Islamic Education: the diagnostic has a reading from the text out of 10 (tajweed 6, fluency and articulation 4), or for Grades 1–2 the pronunciation of a short earlier surah; it is a separate baseline and never enters g. The post-test has a reading out of 10, compared with the diagnostic reading, and recitation from memory out of 10, counted as final attainment. Post-test mark = 80% questions + 20% recitation and memorisation."],bench:["ما يقابل مستويات «معيار حراء» في لغة التفتيش: متميّز (90 فأكثر) ومتقدّم (75–89) أعلى من المتوقع، ومتمكّن (60–74) ضمن المتوقع، ونامٍ (45–59) وبحاجة إلى دعم (أقل من 45) دون المتوقع.","Hiraa Benchmark levels in inspection language: Outstanding (90+) and Advanced (75–89) are above expected, Secure (60–74) is in line, Developing (45–59) and Needs support (under 45) are below expected."],maarij:["حدّ الاجتياز 4 من 5 (80%)، وهو أقرب عدد صحيح فوق حدّ الإتقان المعتمد في حراء 75%.","The pass mark is 4 out of 5 (80%), the nearest whole number above Hiraa's 75% mastery line."],place:["نحو 10 دقائق، ومن 3 إلى 30 سؤالًا تقريبًا بحسب إجاباتك.","About 10 minutes, with roughly 3 to 30 questions depending on your answers."],placeRule:["قاعدة التوقف: ثلاثة أسئلة في كل مستوى. يجتازه من أصاب الثلاثة، ولا يجتازه من أخطأ فيها كلها، وغيرهما يأخذ ثلاثة أسئلة أخرى ويجتازه بأربع إجابات صحيحة من ست. يصعد الاختبار أو ينزل مستويين، ثم ينصّف المسافة، ويتوقف عند أعلى مستوى اجتازه الطالب ولم يجتز الذي فوقه.","Stopping rule: three questions per level. All three correct passes, all three wrong fails, anything else brings three more questions and four correct out of six passes. The test moves two levels up or down, then halves the distance, and stops at the highest level passed when the next one is not."]}
-const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_BANDS,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,minWords,ACC,FIT,fitOf,PROSODY,COMP,FLAG,fluency,SPEC,inRange,TXT}
+const TXT={darnaBench:["«دارنا» هو اختبار الهوية الوطنية في معيار حراء، للصفوف 1–12. يديره فريق حراء مركزيًّا للمدارس المشاركة، في نافذتين كل عام: منتصفه ونهايته، بالنموذجين (أ) و(ب)، والنموذج (ج) احتياطي خارجهما. أسئلته اختيار من متعدد تُصحَّح آليًّا، ومعها استبانة قيم بلا درجة، ولا تصحيح بشري فيه.","Darna is the National Identity test in Hiraa Benchmark, for Grades 1–12. The Hiraa team runs it centrally for partner schools in two windows a year, mid-year and end of year, on forms A and B, with form C held in reserve outside them. Its questions are multiple choice and scored automatically, with an unmarked values survey. No human marking is involved."],kg:["الروضة الثانية (KG2) تشملها ثلاثة اختبارات: التربية الإسلامية، واللغة العربية، والدراسات الاجتماعية، بنموذج واحد لكل مسار في نافذة نهاية العام. ولا نموذج للروضة في «دارنا» الآن. ونماذج الروضة خارج معايرة راش ودرجات القطع.","KG2 is covered by three tests, Islamic Education, Arabic and Social Studies, with one form per track in the end-of-year window. Darna has no KG form at present. KG forms are outside Rasch calibration and the cut scores."],baseline:["نقطة الانطلاق في التشخيصي (وليست حكم تحصيل): "+BASE.map(b=>`${b.ar} ${b.range}`).join("، ")+". ونسبة 25% هي ما يبلغه التخمين في سؤال من أربعة خيارات.","Diagnostic starting point (not an attainment judgement): "+BASE.map(b=>`${b.en} ${b.rangeEn}`).join(", ")+". 25% is what guessing yields on four-option questions."],attainment:["التحصيل في البعدي: دون المتوقع أقل من 60%، وضمن المتوقع 60–74%، وأعلى من المتوقع 75% فأكثر.","Post-test attainment: below expected under 60%, in line 60–74%, above expected 75% and over."],mastery:["إتقان الناتج الواحد: أتقن 75% فأكثر من أسئلته، وقريب من الإتقان 50–74%، ويحتاج دعمًا أقل من 50%.","Single outcome: mastered at 75% or more of its questions, close at 50–74%, needs support below 50%."],progress:[`التقدّم بالكسب المعياري: g = (البعدي − التشخيصي) ÷ (100 − التشخيصي)، أي ما كسبه الطالب من المسافة التي كانت باقية أمامه. أعلى من المتوقع: g من ${C.GAIN_ABOVE/100} فأكثر والبعدي ${C.POST_ABOVE}% فأكثر، أو البعدي ${C.CEIL_ABOVE}% فأكثر دون تراجع. وضمن المتوقع: g من 0.${C.GAIN_EXP} فأكثر والبعدي ${C.POST_EXP}% فأكثر، أو البعدي ${C.HOLD}% فأكثر مع تراجع لا يزيد على ${C.DROP} نقاط. وما عدا ذلك دون المتوقع.`,`Progress uses the normalised gain: g = (post − diagnostic) ÷ (100 − diagnostic), the share of the remaining distance the student covered. Above expected: g of ${C.GAIN_ABOVE/100} or more with a post-test of ${C.POST_ABOVE}% or more, or a post-test of ${C.CEIL_ABOVE}% or more with no decline. In line: g of 0.${C.GAIN_EXP} or more with a post-test of ${C.POST_EXP}% or more, or a post-test of ${C.HOLD}% or more with a decline of no more than ${C.DROP} points. Anything else is below expected.`],quran:["القرآن الكريم في التربية الإسلامية: في التشخيصي تلاوة بالنظر من 10 (التجويد 6، والطلاقة والمخارج 4)، وللصفين 1–2 نطق سورة قصيرة سابقة ومخارجها، وهي خط أساس مستقل لا يدخل في حساب g. وفي البعدي تلاوة بالنظر من 10 تُقارن بتلاوة التشخيصي، وتسميع من الحفظ من 10 يُعدّ تحصيلًا ختاميًّا. الدرجة البعدية = 80% للأسئلة + 20% للتلاوة والحفظ.","Qur'an in Islamic Education: the diagnostic has a reading from the text out of 10 (tajweed 6, fluency and articulation 4), or for Grades 1–2 the pronunciation of a short earlier surah; it is a separate baseline and never enters g. The post-test has a reading out of 10, compared with the diagnostic reading, and recitation from memory out of 10, counted as final attainment. Post-test mark = 80% questions + 20% recitation and memorisation."],bench:["«معيار حراء» أربع منازل: المنزلتان الأولى والثانية دون المتوقع، والثالثة ضمن المتوقع للصف، والرابعة أعلى منه. تفصل بينها ثلاث درجات قطع تعتمدها لجنة محكّمين لكل نموذج، لا نسب ثابتة، ولا تظهر المنازل في التقارير قبل اعتمادها. والمقابلة بلغة التفتيش من تصميم حراء، ولم تعتمدها جهة رقابية.","Hiraa Benchmark has four levels: the first two are below expected, the third is in line with what is expected for the grade, and the fourth is above it. Three cut scores separate them. A judging panel sets these for each form; they are not fixed percentages, and levels appear in reports only after they are approved. The match to inspection language is Hiraa’s own and has not been endorsed by any regulator."],maarij:["حدّ الاجتياز 4 من 5 (80%)، وهو أقرب عدد صحيح فوق حدّ الإتقان المعتمد في حراء 75%.","The pass mark is 4 out of 5 (80%), the nearest whole number above Hiraa's 75% mastery line."],place:["نحو 10 دقائق، ومن 3 إلى 30 سؤالًا تقريبًا بحسب إجاباتك.","About 10 minutes, with roughly 3 to 30 questions depending on your answers."],placeRule:["قاعدة التوقف: ثلاثة أسئلة في كل مستوى. يجتازه من أصاب الثلاثة، ولا يجتازه من أخطأ فيها كلها، وغيرهما يأخذ ثلاثة أسئلة أخرى ويجتازه بأربع إجابات صحيحة من ست. يصعد الاختبار أو ينزل مستويين، ثم ينصّف المسافة، ويتوقف عند أعلى مستوى اجتازه الطالب ولم يجتز الذي فوقه.","Stopping rule: three questions per level. All three correct passes, all three wrong fails, anything else brings three more questions and four correct out of six passes. The test moves two levels up or down, then halves the distance, and stops at the highest level passed when the next one is not."]}
+const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_LV,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,minWords,ACC,FIT,fitOf,PROSODY,COMP,FLAG,fluency,SPEC,inRange,TXT}
 root.HiraaScales=S
 if(typeof module!=="undefined"&&module.exports)module.exports=S})(typeof window!=="undefined"?window:globalThis);(function(g){"use strict"
 const O="#2B2A26"
@@ -20075,9 +20116,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=62b39ae5248e";
+    var s=document.createElement("script");s.src="app-more.js?v=9cd45ed8ece7";
     s.onload=function(){
-      if(window.__moreBuild==="62b39ae5248e")return ok();
+      if(window.__moreBuild==="9cd45ed8ece7")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20195,10 +20236,8 @@ function pageMaeyarPractice(...a){return __lazy(()=>pageMaeyarPractice(...a))}
 function pageDarnaDone(...a){return __lazy(()=>pageDarnaDone(...a))}
 function pageDarnaAdmin(...a){return __lazy(()=>pageDarnaAdmin(...a))}
 function pageDarnaReview(...a){return __lazy(()=>pageDarnaReview(...a))}
-function pageDarnaReport(...a){return __lazy(()=>pageDarnaReport(...a))}
 function pageDarnaAnalysis(...a){return __lazy(()=>pageDarnaAnalysis(...a))}
 function pageMaeyarMedia(...a){return __lazy(()=>pageMaeyarMedia(...a))}
-function pageMaeyarInspect(...a){return __lazy(()=>pageMaeyarInspect(...a))}
 function pageMaeyarOps(...a){return __lazy(()=>pageMaeyarOps(...a))}
 function pageMaeyarAngoff(...a){return __lazy(()=>pageMaeyarAngoff(...a))}
 function pageMaeyarRecite(...a){return __lazy(()=>pageMaeyarRecite(...a))}
@@ -20210,6 +20249,8 @@ function pageMaeyarScale(...a){return __lazy(()=>pageMaeyarScale(...a))}
 function pageMaeyarKg(...a){return __lazy(()=>pageMaeyarKg(...a))}
 function pagePlacement(...a){return __lazy(()=>pagePlacement(...a))}
 function pagePlacementTake(...a){return __lazy(()=>pagePlacementTake(...a))}
+function pageDarnaReport(...a){return __lazy(()=>pageDarnaReport(...a))}
+function pageMaeyarInspect(...a){return __lazy(()=>pageMaeyarInspect(...a))}
 function pageLibHome(...a){return __lazy(()=>pageLibHome(...a))}
 function pageLevels(...a){return __lazy(()=>pageLevels(...a))}
 function pageLevelCheck(...a){return __lazy(()=>pageLevelCheck(...a))}
@@ -24108,34 +24149,24 @@ const MX_TESTS=["darna","maeyar_ie","maeyar_ar","maeyar_ss"]
 ;
 ;
 const SS_PLAN={d1:{t:"التاريخ",m:"يتعثّر الطلاب في ترتيب الأحداث، وفي ربط الحدث بسببه ونتيجته، وفي التمييز بين مصدر صُنع وقت الحدث ومصدر كُتب بعده.",a:"خطّ الزمن الحيّ",min:20,steps:["وزّع على كل مجموعة ستّ بطاقات، في كل بطاقة حدث وسنته من تاريخ المنطقة أو المدرسة.","ترتّب المجموعة البطاقات على خط زمني، وتكتب بين كل بطاقتين كلمة تربطهما: «فـ»، «لأنّ»، «ثمّ»، «بعد ذلك».","تختار المجموعة حدثين وتقول: أيّهما سبب للآخر؟ وما الدليل من البطاقات؟","اعرض صورتين لحدث واحد: صورة التُقطت يومها، ورسمًا حديثًا عنه. يسأل الطلاب: أيّهما شاهدٌ على الحدث؟ ولماذا؟"],card:["رتّب الأحداث من الأقدم إلى الأحدث.","اكتب «لأنّ» أو «فـ» بين حدثين مترابطين.","مصدر صُنع وقت الحدث، أم كُتب بعده؟ كيف عرفت؟"]},d2:{t:"الجغرافيا",m:"يتعثّر الطلاب في قراءة الخريطة (المربّعات والاتجاهات ومقياس الرسم)، وفي قراءة جداول المناخ، وفي ربط مكان العيش بالماء والتضاريس.",a:"خريطة الصف",min:20,steps:["ارسم على السبّورة شبكة 4×4، وسمِّ الأعمدة (أ، ب، ج، د) والصفوف (1–4)، واكتب: الشمال في الأعلى، وطول المربّع 10 أمتار.","ضع في المربّعات معالم من المدرسة: الباب، المكتبة، الملعب، المقصف.","اطرح ثلاثة أسئلة: ماذا في المربّع ج2؟ ما الذي يقع جنوب المقصف مباشرةً؟ كم مترًا من المكتبة إلى الملعب؟","تختار كل مجموعة مربّعًا فارغًا لمكانٍ جديد (برّادة ماء مثلًا) قريبٍ من الملعب والمقصف، وتشرح لماذا اختارته."],card:["المربّع = حرف العمود + رقم الصف.","الشمال في أعلى الخريطة.","عدد المربّعات × طول المربّع = المسافة."]},d3:{t:"التربية الوطنية والأنظمة",m:"يتعثّر الطلاب في معرفة الجهة المسؤولة عن الخدمة، وفي التمييز بين الحقّ والواجب، وفي قراءة نتيجة التصويت وتطبيق القاعدة المتّفق عليها.",a:"مجلس الصف يصوّت",min:20,steps:["اعرض ثلاثة اقتراحات لنشاط الصف، واتّفقوا على القاعدة قبل التصويت: يُعتمد الاقتراح الذي يوافق عليه أكثر من نصف الحاضرين.","صوّتوا تصويتًا سرّيًّا بأوراق صغيرة، واكتبوا النتائج في جدول على السبّورة.","يجيب الطلاب: هل نال أيّ اقتراح أكثر من النصف؟ لماذا كان التصويت سرّيًّا؟","اختم بلعبة «حقّ أم واجب؟»: تقرأ عبارة (التعلّم، المحافظة على نظافة الحديقة…) ويرفع الطلاب البطاقة المناسبة."],card:["أكثر من النصف: أكبر من نصف عدد الحاضرين.","الحقّ: ما يُعطى لي. الواجب: ما أقوم به.","مَن المسؤول؟ البلدية، الشرطة، الدفاع المدني، المدرسة."]},d4:{t:"الاقتصاد والثقافة المالية",m:"يتعثّر الطلاب في المقارنة بين الأسعار، وفي التمييز بين الحاجة والرغبة، وفي التخطيط للادّخار، وفي فهم سبب تغيّر السعر.",a:"سوق الصف الصغير",min:20,steps:["أعطِ كل مجموعة «مصروفًا» قدره 20 درهمًا، وقائمة بخمس سلع وأسعارها.","تختار المجموعة ما تشتريه دون أن تتجاوز المصروف، وتكتب ما بقي معها.","قارن: علبة عصير بـ3 دراهم، أو كرتونة فيها 12 علبة بـ30 درهمًا. متى تكون الكرتونة أوفر؟ ومتى لا تحتاجها؟","تضع كل مجموعة خطّة لادّخار ثمن شيء يكلّف 60 درهمًا: كم تدّخر كل أسبوع؟ وكم أسبوعًا تحتاج؟"],card:["الحاجة: لا نعيش بدونها. الرغبة: نحبّها ونستطيع العيش بدونها.","قارن ثمن القطعة الواحدة قبل أن تختار.","الادّخار: جزء ثابت من المصروف كل أسبوع."]},k:{t:"يعرف",m:"المفاهيم الأساسية غير ثابتة: المناخ، والبلدية، والادّخار، والحاجة والرغبة.",a:"جدار المفاهيم",min:15,steps:["اختر خمسة مفاهيم من الوحدة الحالية.","يكتب كل طالب لكل مفهوم: تعريفه بكلماته، ومثالًا من حياته، ومثالًا ليس منه.","تعلَّق أفضل البطاقات على جدار الصف، ويعود إليها الطلاب في بداية كل حصة لمدّة أسبوع."],card:["المفهوم:","معناه بكلماتي:","مثال:","ليس مثالًا:"]},r:{t:"يقرأ المصدر",m:"يتعثّر الطلاب في استخراج المعلومة الظاهرة من نصّ أو جدول أو خريطة، فيجيبون من ذاكرتهم لا من المصدر.",a:"ابحث عنها في المصدر",min:15,steps:["اعرض جدولًا قصيرًا أو فقرة من خمسة أسطر.","اطرح أربعة أسئلة، ولا تقبل إجابة إلا ومعها إشارة إلى موضعها: السطر، أو الصف والعمود.","درّبهم على قراءة عنوان الجدول ورؤوس الأعمدة أوّلًا قبل قراءة الأرقام."],card:["اقرأ العنوان أوّلًا.","اقرأ رؤوس الأعمدة.","ضع إصبعك على الإجابة قبل أن تختار."]},i:{t:"يستدل ويفسّر",m:"يجد الطلاب المعلومة لكنّهم لا يربطون بين معلومتين ليصلوا إلى سبب أو نتيجة أو مقارنة.",a:"لأنّ… إذن…",min:15,steps:["اعرض معلومتين من مصدر واحد (مثل: الجوّ معتدل في الشتاء، والسيّاح يحبّون الجوّ المعتدل).","يكمل الطلاب جملة: «لأنّ… إذن…».","يقارن الطلاب إجاباتهم، ويختارون أقواها دليلًا من المصدر."],card:["المعلومة الأولى:","المعلومة الثانية:","لأنّ… إذن…"]},e:{t:"يقيّم ويقرّر",m:"يتعثّر الطلاب في الحكم على مصدر أو اختيار القرار الأنسب، ويختارون الإجابة التي تعجبهم لا التي يسندها الدليل.",a:"أيّها أفضل؟ ولماذا؟",min:15,steps:["اعرض موقفًا وثلاثة حلول (مثل: مجموعة تختلف على توزيع أدوار مشروعها).","تضع كل مجموعة معيارين للحكم: هل الحلّ عادل؟ هل يحترم القاعدة؟","تختار المجموعة الحلّ الأفضل، وتكتب سببًا واحدًا من المعيارين."],card:["المعيار الأول:","المعيار الثاني:","الحلّ الأفضل، ولماذا:"]}}
-;const MX_COG_EN={darna:{k:"Knowledge",r:"Reasoning"},maeyar_ie:{k:"Knows",u:"Understands the text",r:"Reasons",a:"Judges and applies"},maeyar_ar:{k:"Retrieves",i:"Infers",t:"Interprets and integrates",e:"Evaluates and critiques",l:"Language knowledge"},maeyar_ss:{k:"Knows",r:"Reads the source",i:"Reasons and explains",e:"Evaluates and decides"}}
+const MX_COG_EN={darna:{k:"Knowledge",r:"Reasoning"},maeyar_ie:{k:"Knows",u:"Understands the text",r:"Reasons",a:"Judges and applies"},maeyar_ar:{k:"Retrieves",i:"Infers",t:"Interprets and integrates",e:"Evaluates and critiques",l:"Language knowledge"},maeyar_ss:{k:"Knows",r:"Reads the source",i:"Reasons and explains",e:"Evaluates and decides"}}
 ;
 ;
 ;
 ;
 ;
-;;;;;const MM_TEST={darna:"دارنا (الهوية الوطنية)",maeyar_ie:"التربية الإسلامية",maeyar_ar:"اللغة العربية",maeyar_ss:"الدراسات الاجتماعية"}
+;;;const MM_TEST={darna:"دارنا (الهوية الوطنية)",maeyar_ie:"التربية الإسلامية",maeyar_ar:"اللغة العربية",maeyar_ss:"الدراسات الاجتماعية"}
 const MM_KIND={audio:"تسجيل السؤال",scene:"تسجيل المصدر",image:"صورة"}
 const mmF={test:"maeyar_ss",track:"native",stage:"1-2",kind:"",miss:true}
 ;;;;const OPS_T={darna:"دارنا (الهوية الوطنية)",maeyar_ie:"التربية الإسلامية",maeyar_ar:"اللغة العربية",maeyar_ss:"الدراسات الاجتماعية"}
-const MXI_MIN=5
-const MXI_PH={1:"المرحلة 1 (الروضة)",2:"المرحلة 2 (الصفوف 1–5)",3:"المرحلة 3 (الصفوف 6–9)",4:"المرحلة 4 (الصفوف 10–12)"}
-const MXI_TR={maeyar_ar:{native:"العربية لغةً أولى",non_native:"العربية لغةً إضافية"},maeyar_ie:{native:"الطلاب العرب",non_native:"الطلاب غير العرب"},maeyar_ss:{native:"الناطقون بالعربية",non_native:"غير الناطقين (MSC)"},darna:{native:"الناطقون بالعربية",non_native:"غير الناطقين"}}
-const MXI_G={all:"كل الطلاب",emirati:"المواطنون",boys:"البنون",girls:"البنات",pod:"أصحاب الهمم",gt:"الموهوبون",eal:"العربية لغةً إضافية (EAL)",ay1:"تعلّموا العربية أقل من 3 سنوات",ay2:"تعلّموا العربية 3–5 سنوات",ay3:"تعلّموا العربية 6 سنوات فأكثر"}
-const MXI_GG={emirati:"المواطنين",boys:"البنين",girls:"البنات",pod:"أصحاب الهمم",gt:"الموهوبين",eal:"متعلّمي العربية لغةً إضافية",ay1:"من تعلّموا العربية أقل من 3 سنوات",ay2:"من تعلّموا العربية 3–5 سنوات",ay3:"من تعلّموا العربية 6 سنوات فأكثر"}
-const MXI_CUR={british:"بريطاني",american:"أمريكي",ib:"البكالوريا الدولية",moe:"وزارة التربية",indian:"هندي",french:"فرنسي",other:"آخر"}
-;
-;
-;
-;
-;;const AF={test:"maeyar_ss",track:"native",stage:"1-2",form:1,round:1}
+;const AF={test:"maeyar_ss",track:"native",stage:"1-2",form:1,round:1}
 const AF_STEPS=[10,20,30,40,50,60,70,80,90,95]
 const AF_DIFF={e:"سهل",m:"متوسط",h:"صعب"}
 ;;;const MK_T={writing:"الكتابة",speaking:"التحدث",open:"الإجابات المفتوحة",recite:"التلاوة",reading:"القراءة الجهرية"}
-;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global understanding","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Sounds and letters","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
+;;const MX_EL_EN={darna:["","Arabic language","History","Heritage","Respect","Empathy","Global Understanding","Belonging","Volunteering","Environment"],maeyar_ie:["","Divine revelation","Belief","Rulings","Values and manners","Seerah and figures","Identity and contemporary issues"],maeyar_ar:["","Literary reading","Informational reading","Vocabulary","Grammar","Sounds and letters","Listening","Writing skills"],maeyar_ss:["","History","Geography","Civics and government","Economics and financial literacy"]}
 const MX_NAME_EN={darna:"Hiraa Benchmark · National Identity (Darna)",maeyar_ie:"Hiraa Benchmark · Islamic Education",maeyar_ar:"Hiraa Benchmark · Arabic",maeyar_ss:"Hiraa Benchmark · Social Studies"}
 ;
-;
+const mxCog=t=>({darna:{k:"معرفة",r:"استدلال"},maeyar_ie:MX_PROC,maeyar_ar:AR_PROC,maeyar_ss:SS_PROC}[t])
 const MX_BAND={below:HS.CMP.below,meets:HS.CMP.in_line,exceeds:HS.CMP.above}
 const MX_LVL={strong:["قوي","Strong"],ok:["متوسط","Developing"],support:["يحتاج دعمًا","Needs support"]}
 ;
@@ -24154,7 +24185,135 @@ const EN=state.profile&&state.profile.track==="non_native"
 const sec=document.createElement("section")
 sec.className="section pl-my"
 sec.innerHTML=`<div class="wrap"><div class="form-card" style="max-width:none"><h2 style="margin-top:0">${EN?"Where shall we start? · من أين نبدأ؟":"من أين نبدأ؟"}</h2>\n      <p>${EN?"Your teacher wants to know where to start with you. Answer what you can, and do not worry if a question is hard.":"يريد معلمك أن يعرف من أين يبدأ معك. أجب عمّا تعرف، ولا تقلق إن صعب سؤال، فالأسئلة تتغيّر بحسب إجاباتك."}</p>\n      ${L.map(x=>`<a class="btn btn-dawn" href="#/placement-take/${x.test}">${x.started?"أكمل":"ابدأ"}: ${PL_T[x.test][0]}</a>`).join(" ")}</div></div>`
-m.prepend(sec)};const TCC={}
+m.prepend(sec)};const MR_DEMO=(()=>{const mem={}
+const WIN={code:"MOY",name_ar:"معيار منتصف العام",name_en:"Middle of Year",closes_at:"2027-02-12T12:00:00Z",year:"2026-2027"}
+const SCH={name_ar:"مدرسة العيّنة (افتراضية)",name_en:"Sample School (fictional)",curriculum:"british"}
+const OC={darna:[["يفهم عبارات السنع والأمثال من سياقها","Understands sanaa phrases and proverbs from context"],["يعرف محطات من تاريخ الدولة وحياة أهلها","Knows key points in the country’s history and way of life"],["يعرف فنون التراث الإماراتي وحرفه","Knows Emirati heritage arts and crafts"],["يعرف آداب المجلس والضيافة","Knows the manners of the majlis and hospitality"],["يدرك مشاعر غيره ويختار ما يعينه","Recognises others’ feelings and chooses what helps"],["يختار مواقف احترام عادات الشعوب","Chooses responses that respect other peoples’ customs"],["يعرف رموز الدولة ومناسباتها","Knows the country’s symbols and occasions"],["يفهم معنى التطوّع وضوابطه","Understands volunteering and its rules"],["يعرف كائنات البيئة وجهود حمايتها","Knows local wildlife and efforts to protect it"]],maeyar_ie:[["يعرف القرآن الكريم: نزوله وحفظه وجمعه","Knows about the Qur’an: its revelation, preservation and compilation"],["يذكر أركان الإيمان والإسلام","Knows the pillars of faith and of Islam"],["يعرف أحكام الطهارة والصلاة ويطبّقها","Knows and applies the rulings of purification and prayer"],["يطبّق الصدق والأمانة والعدل","Applies honesty, trustworthiness and justice"],["يعرف أحداث السيرة النبوية وترتيبها","Knows the events of the Seerah and their sequence"],["يبيّن قيم الانتماء وخدمة المجتمع","Explains the values of belonging and community service"]],maeyar_ar:[["يستنتج من النص الأدبي ما لم يُصرَّح به","Infers what a literary text leaves unsaid"],["يستخرج معلومة صريحة من نص أو جدول","Finds explicit information in a text or table"],["يفسّر معنى الكلمة من السياق","Works out word meaning from context"],["يستعمل الصيغة الصحيحة للكلمة في الجملة","Uses the correct word form in a sentence"],["يميّز الحرف والصوت في الكلمة","Identifies letters and sounds within a word"],["يستنتج مما يسمع","Infers from what they hear"],["يرتّب الجمل في فقرة مترابطة","Orders sentences into a paragraph"]],maeyar_ss:[["يرتّب الأحداث ويحسب ما بينها","Puts events in order and works out the time between them"],["يقرأ الخريطة ورموزها واتجاهاتها","Reads a map, its symbols and directions"],["يفهم القواعد والأنظمة ويطبّقها","Understands and applies rules and systems"],["يعرف المفاهيم الاقتصادية الأساسية","Knows basic economic ideas"]]}
+const EO={darna:[2,6,9,14,8,-3,11,-9,3],maeyar_ie:[8,5,-6,11,2,-2],maeyar_ar:[1,6,3,-11,9,5,-7],maeyar_ss:[2,-8,7,-3]}
+const CO={k:7,u:3,r:-6,a:-2,i:-5,t:-3,e:-10,l:2},CO_D={k:5,r:-6},CO_S={k:6,r:1,i:-6,e:-9}
+const MIS={darna:[[6,"يعمّم صفة واحدة على شعب كامل"],[8,"يظن أن التطوّع لا يحتاج إلى إذن ولا ضوابط"]],maeyar_ie:[[3,"يخلط بين ركن الصلاة وسنّتها"],[6,"يظن أن حفظ النعمة خاص بالطعام"]],maeyar_ar:[[4,"يخلط بين الفاعل والمفعول به إذا تأخّر الفاعل"],[7,"يستعمل أداة ربط لا تناسب العلاقة بين الجملتين"]],maeyar_ss:[[2,"يقرأ الاتجاه من موقعه هو لا من الخريطة"],[4,"يخلط بين الحاجة والرغبة"]]}
+const avg=(L,f)=>L.length?L.reduce((a,x)=>a+f(x),0)/L.length:0,sd=(L,f)=>{const m=avg(L,f)
+return Math.sqrt(L.reduce((a,x)=>a+(f(x)-m)**2,0)/Math.max(1,L.length-1))},r1=x=>Math.round(x*10)/10
+const pcts=C=>{const n=C.reduce((a,b)=>a+b,0)||1,R=C.map(c=>Math.floor(c/n*100))
+let left=100-R.reduce((a,b)=>a+b,0)
+C.map((c,i)=>[c/n*100-R[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(left>0&&C[i]){R[i]++
+left--}})
+return R}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function gen(t){if(mem[t])return mem[t]
+let s={darna:7101,maeyar_ie:8203,maeyar_ar:9307,maeyar_ss:10411}[t]
+const u=()=>{s=s+1831565813|0
+let z=Math.imul(s^s>>>15,1|s)
+z=z+Math.imul(z^z>>>7,61|z)^z
+return((z^z>>>14)>>>0)/4294967296},N=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(6.283185*u())
+const EN=EO[t].length,ck=Object.keys(mxCog(t)),G=[]
+for(let g=1;g<=12;g++)for(const tr of["native","non_native"]){const nn=tr!=="native",k=g<3?20:g<6?30:40,n=nn?g===12?4:12+Math.floor(u()*14):38+Math.floor(u()*22),mu=(nn?[.45,.75,.35]:[.95,1.2,.75])[g<=5?0:g<=9?1:2]+.2*N(),gr=.12+.3*u(),S=[]
+const el=EO[t].map(o=>o+4*N()),items=Array.from({length:EN},(_,i)=>Math.floor(k/EN)+(i<k%EN?1:0)),citems=ck.map((c,i)=>Math.floor(k/ck.length)+(i<k%ck.length?1:0))
+for(let i=0;i<n;i++){const f=u()<.5,em=u()<(nn?.05:.55),pod=u()<.08,gt=!pod&&u()<.12,q=N()+mu+(f?.14:-.14)+(em?-.12:.1)+(pod?-.9:0)+(gt?1.1:0),sem=Math.round(200/Math.sqrt(k)*(1+.08*Math.abs(q)))
+const q0=u()<.93?q-gr+.42*N():null,base=500+(g-7)*27,ss=z=>clamp(Math.round(base+100*z),100,900),lv=z=>z<-.95?1:z<-.1?2:z<1.05?3:4,pct=clamp(Math.round(100/(1+Math.exp(-.05-.62*q))*10)/10,8,98)
+const wrong=Math.round(k*(100-pct)/100),sw=clamp(Math.round(wrong*(.18+.4*u())),0,wrong)
+S.push({i,f,em,pod,gt,pct,l:lv(q),l0:q0==null?null:lv(q0),ss:{ss:ss(q),sem},prev:q0==null?null:{ss:ss(q0),sem},sw,u:Array.from({length:EN},()=>N())})}G.push({g,tr,k,S,el,items,citems,opened:n+Math.floor(u()*3),w:[u(),u(),u(),u(),u(),u()]})}return mem[t]={t,G,ck}}const co=t=>t==="darna"?CO_D:t==="maeyar_ss"?CO_S:CO,band3=l=>l==null?null:l===4?3:l===3?2:1
+const lvs=S=>pcts([1,2,3,4].map(l=>S.filter(x=>x.l===l).length)),ssAgg=S=>{const P=S.filter(x=>x.prev),d=x=>x.ss.ss-x.prev.ss
+return{m:avg(S,x=>x.ss.ss),se:sd(S,x=>x.ss.ss)/Math.sqrt(S.length),n:S.length,d:avg(P,d),dse:sd(P,d)/Math.sqrt(P.length||1),dn:P.length}}
+const elp=(x,i)=>clamp(r1(avg(x.S,s=>s.pct)+x.el[i]),12,96),cgp=(t,x,c)=>clamp(r1(avg(x.S,s=>s.pct)+(co(t)[c]||0)),12,96),O=(A,f)=>Object.fromEntries(A.map((a,i)=>[f?f(a,i):i+1,a]))
+const GP=[["male",s=>!s.f],["female",s=>s.f],["emirati",s=>s.em],["non_emirati",s=>!s.em],["pod",s=>s.pod],["gt",s=>s.gt]]
+const third=(x,i,w)=>Math.round(clamp(.9+(avg(x.S,s=>s.pct)-40)/28+.5*x.w[i]+(w||0),.4,2.9)*100)/100
+function school(t){const D=gen(t),AR=t==="maeyar_ar",IE=t==="maeyar_ie"
+const rows=D.G.map(x=>{const S=x.S,n=S.length,ok=n>=5,nn=x.tr!=="native",c3=[third(x,0),third(x,1),third(x,2)],tot3=Math.round((c3[0]+c3[1]+c3[2])*100)/100
+const o={year_group:x.g,track:x.tr,opened:x.opened,submitted:n,n,pct:ok?r1(avg(S,s=>s.pct)):null}
+if(!ok)return o
+const L=lvs(S),P=avg(S,s=>s.pct),W4=[third(x,2,.15),third(x,3),third(x,4),third(x,5,-.35)]
+Object.assign(o,{items:{all:x.k,element:O(x.items),domain:{1:Math.ceil(x.k/3),2:Math.floor(x.k/3),3:x.k-Math.ceil(x.k/3)-Math.floor(x.k/3)},cog:O(x.citems,(a,i)=>D.ck[i])},element:O(x.el.map((e,i)=>elp(x,i))),domain:t==="darna"?{1:r1((elp(x,0)+elp(x,1)+elp(x,2))/3),2:r1((elp(x,3)+elp(x,4)+elp(x,5))/3),3:r1((elp(x,6)+elp(x,7)+elp(x,8))/3)}:{},cog:O(D.ck.map(c=>cgp(t,x,c)),(a,i)=>D.ck[i]),outcomes:OC[t].map((z,i)=>({c:"D"+(i+1),e:i+1,ar:z[0],en:z[1],n:x.items[i],pct:elp(x,i)})),sure_wrong:r1(100*S.reduce((a,s)=>a+s.sw,0)/(x.k*n)),groups:GP.map(([g,f])=>{const Z=S.filter(f)
+return{g,n:Z.length,pct:r1(avg(Z,s=>s.pct))}}).filter(g=>g.n>=5),bands:{n,below:L[0]+L[1],meets:L[2],exceeds:L[3],lv:L},ss:ssAgg(S)})
+if(AR||IE&&n>=12)o.recite={n:n-1,c1:c3[0],c2:c3[1],c3:c3[2],total:tot3}
+if(IE&&!nn&&x.g>=6)o.taj={pct:Math.round(P+4),n:n-1,i:10}
+if(AR&&x.g>=3){const w=Math.round(W4.reduce((a,b)=>a+b,0)*100)/100,q=v=>r1(clamp(v,5,95)/4),k={reading:q(P+3),listening:q(P+6),writing:q(w/12*100),speaking:q(tot3/9*100)}
+o.writing={n:n-2>=5?n-2:n,crit:W4,total:w,max:12}
+o.skills={...k,total:r1(k.reading+k.listening+k.writing+k.speaking)}
+o.double=100
+if(!nn)o.dict={pct:Math.round(P-3),n,tags:[["الهمزة المتوسطة","Medial hamza",-22],["التاء المربوطة والهاء","Ta marbuta and ha",-9],["الألف المقصورة","Alif maqsura",4],["اللام الشمسية","Sun letters",15]].map(([ar,en,d])=>({ar,en,pct:clamp(P+d+6*x.w[1],15,96)})).sort((a,b)=>a.pct-b.pct)}}return o})
+const DV=["belong","heritage","arabic","diversity","civic"],act=[6,5,9,7,4,0,8,0,3],imp=act.map((n,i)=>n?{n,participants:n*46+i*7,max_level:n>6?3:n>3?2:1}:null)
+return{test:t,released:true,school:SCH,window:WIN,rows,values:t==="darna"?D.G.filter(x=>x.g>=3&&x.S.length>=10).map(x=>({year_group:x.g,track:x.tr,n:x.S.length,dims:Object.fromEntries(DV.map((d,i)=>[d,70+Math.round(20*x.w[i])-(d==="arabic"?8:0)]))})):[],impact:t==="darna"?{n:act.reduce((a,b)=>a+b,0),tagged:act.reduce((a,b)=>a+b,0),students_led:11,elements:Object.fromEntries(imp.map((x,i)=>[i+1,x]).filter(x=>x[1]))}:null}}function inspect(t){const D=gen(t),ph=g=>g<=5?2:g<=9?3:4,phases=[],elements=[],cog=[],pc=(Z,f)=>Z.length?Math.round(100*Z.filter(f).length/Z.length):null;[2,3,4].forEach(p=>["native","non_native"].forEach(tr=>{const X=D.G.filter(x=>ph(x.g)===p&&x.tr===tr),S=X.flatMap(x=>x.S),items=Math.min(...X.map(x=>x.k)),base={ph:p,tr};[["all",()=>true],["boys",GP[0][1]],["girls",GP[1][1]],["emirati",GP[2][1]],["non_emirati",GP[3][1]],["pod",GP[4][1]],["gt",GP[5][1]]].forEach(([k,f])=>{const Z=S.filter(f),Q=Z.filter(s=>s.l0!=null)
+if(!Z.length)return
+const b=s=>band3(s.l),b0=s=>band3(s.l0),L=k==="all"?lvs(Z):null
+phases.push({...base,k,n:Z.length,nb:Z.length,pin:L?L[2]+L[3]:pc(Z,s=>s.l>=3),pab:L?L[3]:pc(Z,s=>s.l===4),np:Q.length,pup:pc(Q,s=>b(s)>b0(s)||b(s)===3&&b0(s)===3),pok:pc(Q,s=>b(s)>b0(s)||b(s)>=2&&b(s)>=b0(s)),avg:Math.round(avg(Z,s=>s.pct)),...L?{items,lv:L,ss:ssAgg(Z)}:{}})})
+const w=f=>{const Y=X.filter(x=>x.S.length>=5)
+return Math.round(Y.reduce((a,x)=>a+f(x)*x.S.length,0)/Y.reduce((a,x)=>a+x.S.length,0))}
+EO[t].forEach((e,i)=>elements.push({...base,e:i+1,pct:w(x=>elp(x,i)),n:S.length,items:Math.min(...X.map(x=>x.items[i]))}))
+D.ck.forEach((c,i)=>cog.push({...base,cog:c,pct:w(x=>cgp(t,x,c)),n:S.length,items:Math.min(...X.map(x=>x.citems[i]))}))}))
+const A=D.G.flatMap(x=>x.S),B=A.filter(s=>s.l0!=null),tr=(Z,f,code,year)=>({year,code,n:Z.length,pin:pc(Z,s=>f(s)>=3),pab:pc(Z,s=>f(s)===4)}),T=[tr(B,s=>s.l0,"BOY","2026-2027"),tr(A,s=>s.l,"MOY","2026-2027")]
+return{window:WIN,school:SCH,cuts:true,phases,elements,cog,trend:T,prior:[{id:0,year:"2025-2026",code:"EOY",n:588,pin:T[0].pin-3,pab:T[0].pab-2,source:"اختبار خارجي سابق (افتراضي)",source_en:"Earlier external test (fictional)"}]}}const RL=x=>({level:clamp(Math.round(20+(x.ss.ss-500)/22),6,34)})
+const grp=(t,x)=>{const m={}
+if(t==="darna")[1,2,3].forEach(d=>m["d"+d]={i:[3*d-3,3*d-2,3*d-1]})
+else if(t==="maeyar_ar")m.r={i:[0,1]}
+else x.items.forEach((n,i)=>{if(n>=10)m["e"+(i+1)]={i:[i]}})
+Object.values(m).forEach(g=>g.n=g.i.reduce((a,i)=>a+x.items[i],0))
+return m}
+const sv=(x,s,i)=>clamp(Math.round(s.pct+x.el[i]+9*s.u[i]),0,100)
+function klass(t){const D=gen(t),x=D.G.find(z=>z.g===7&&z.tr==="native"),M=grp(t,x),S=x.S.slice().sort((a,b)=>a.pct-b.pct).filter((_,i)=>i%5<3).slice(0,24),nm=s=>`${s.f?"طالبة":"طالب"} ${s.i+1}`
+const st=S.map(s=>({id:"demo-"+s.i,name:nm(s),name_en:"Student "+(s.i+1),done:true,pct:s.pct,sure_wrong:s.sw,ss:s.ss,prev:s.prev,lv4:s.l,band:s.l===4?"exceeds":s.l===3?"meets":"below",...t==="maeyar_ar"?{rl:(r=>({level:r.level,grade:Math.ceil(r.level/3),term:(r.level-1)%3+1,from:r.level-1,to:r.level,lib:""}))(RL(s))}:{},gr:Object.fromEntries(Object.entries(M).map(([g,z])=>[g,{n:z.n,v:Math.round(avg(z.i,i=>sv(x,s,i)))}]))})).sort((a,b)=>a.pct-b.pct)
+const el=x.items.map((n,i)=>({e:i+1,items:n,n:S.length,pct:r1(avg(S,s=>sv(x,s,i))),lessons:[]})),sum=S.reduce((a,s)=>a+s.sw,0),W=el.map(e=>(100-e.pct)*(1+.5*x.w[e.e%6])),ws=W.reduce((a,b)=>a+b,0)
+return{class:{name:"7A",year_group:7,track:"native"},test:t,released:true,window:WIN,cuts:true,students:st,items:x.k,min_items:10,elements:el.sort((a,b)=>a.pct-b.pct),sure_el:el.map(e=>({e:e.e,items:e.items,n:S.length,c:Math.round(sum*W[e.e-1]/ws)})).map(e=>({...e,pct:r1(100*e.c/(e.items*e.n))})).sort((a,b)=>b.pct-a.pct),groups:Object.entries(M).map(([g,z])=>({g,n:S.length,items:z.n,pct:r1(avg(st,s=>s.gr[g].v)),weak:st.filter(s=>s.gr[g].v<50).map(s=>s.name)})).sort((a,b)=>a.pct-b.pct),cog:Object.fromEntries(D.ck.map(c=>[c,cgp(t,x,c)])),cog_items:Object.fromEntries(D.ck.map((c,i)=>[c,x.citems[i]])),mis:MIS[t].map(([e,text],i)=>({e,text,n:9-2*i})),trend:[],levels:[],dict_tags:[]}}function student(t,id){const C=klass(t),s=C.students.find(z=>z.id===id)||C.students[12],lvl=v=>v>=75?"strong":v>=50?"ok":"support"
+return{student:{name:s.name,name_en:s.name_en,year_group:7,track:"native"},class:{name:"7A"},test:t,released:true,staff:true,window:WIN,pct:s.pct,ss:s.ss,prev:s.prev,lv4:s.lv4,band:s.band,rl:s.rl,items:C.items,class_n:C.students.length,class_pct:r1(avg(C.students,z=>z.pct)),min_items:10,groups:C.groups.map(g=>({g:g.g,n:g.items,pct:s.gr[g.g].v,level:lvl(s.gr[g.g].v),class:Math.round(g.pct),lessons:[]})),trend:[]}}return{school,inspect,klass,student}})()
+const MR_LV=HS.BENCH_LV
+;
+;
+;
+;
+const MR_MIN=5,MR_VMIN=10
+const mrStrip=en=>`<div class="mr-demo" role="note">${en?"Sample Report for Demonstration — Synthetic Data":"تقرير عيّنة افتراضي للعرض — بيانات تجريبية"}</div>`
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+function mrPrint(){const src=main.querySelector(".mr-doc")
+if(!src)return
+let area=document.getElementById("printArea")
+if(!area){area=document.createElement("div")
+area.id="printArea"
+area.className="print-area"
+document.body.appendChild(area)}const en=src.getAttribute("lang")==="en",c=src.cloneNode(true)
+c.querySelectorAll("button, .btn, .no-print").forEach(x=>x.remove())
+c.querySelectorAll("details").forEach(x=>x.open=true)
+c.querySelectorAll(".ef-end, .ef-start, .ef-both").forEach(x=>x.classList.remove("ef-end","ef-start","ef-both"))
+c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"))
+const demo=src.dataset.demo==="1"
+if(demo)c.querySelectorAll(":scope > .mr-demo").forEach(x=>x.remove())
+area.innerHTML=`<div class="mr-print" dir="${en?"ltr":"rtl"}" lang="${en?"en":"ar"}"><table class="mr-pt"><thead><tr><td>${demo?mrStrip(en):""}<div class="mr-ph"><span>${hbName(en)}</span><span>${esc(src.dataset.t||"")}</span></div></td></tr></thead><tbody><tr><td></td></tr></tbody></table></div>`
+area.querySelector("tbody td").appendChild(c)
+const RT=document.documentElement,D0=RT.getAttribute("dir")
+RT.setAttribute("dir",en?"ltr":"rtl")
+const T0=document.title
+document.title=(src.dataset.f||T0).replace(/[\/\\:*?"<>|]+/g," ")
+setTimeout(()=>{window.print()
+setTimeout(()=>{document.title=T0
+if(D0)RT.setAttribute("dir",D0)
+else RT.removeAttribute("dir")
+area.innerHTML=""},1e3)},250)};
+;
+;
+;
+;
+;
+;
+const MR_G={emirati:["الإماراتيون","Emirati"],non_emirati:["غير الإماراتيين","Non-Emirati"],male:["البنون","Boys"],female:["البنات","Girls"],pod:["أصحاب الهمم","People of Determination"],gt:["الموهوبون والمتفوقون","Gifted & Talented"],ha:["مرتفعو التحصيل","High attainers"],eal:["العربية لغةً إضافية","Arabic as an additional language"]}
+;;const SS_PLAN_EN={d1:{t:"History",m:"Students find it hard to put events in order, to link an event to its cause and result, and to tell a source made at the time from one written later.",a:"The living timeline",steps:["Give each group six cards, each with an event and its year from the history of the region or the school.","Groups place the cards on a timeline and write a linking word between each pair: “so”, “because”, “then”, “after that”.","Each group picks two events: which one caused the other? What evidence do the cards give?","Show two images of one event: a photo taken that day and a modern drawing of it. Ask which one is a witness to the event, and why."],card:["Order the events from oldest to newest.","Write “because” or “so” between two linked events.","Was the source made at the time or written later? How do you know?"]},d2:{t:"Geography",m:"Students find it hard to read a map (squares, directions, scale), to read climate tables, and to link where people live with water and landforms.",a:"The classroom map",steps:["Draw a 4×4 grid on the board. Label the columns A–D and the rows 1–4, write “North” at the top, and make each square 10 metres long.","Place school landmarks in the squares: gate, library, playground, canteen.","Ask three questions: What is in square C2? What is directly south of the canteen? How many metres from the library to the playground?","Each group chooses an empty square for something new (a water cooler, for example) near the playground and canteen, and explains the choice."],card:["Square = column letter + row number.","North is at the top of the map.","Number of squares × length of a square = distance."]},d3:{t:"Civics and government",m:"Students find it hard to say who is responsible for a service, to tell rights from duties, and to read a vote and apply the agreed rule.",a:"The class council votes",steps:["Offer three ideas for a class activity and agree the rule before voting: an idea passes if more than half of those present support it.","Vote in secret on small slips and put the results in a table on the board.","Ask: did any idea win more than half? Why was the vote secret?","Finish with “Right or duty?”: read a statement (learning, keeping the park clean…) and students raise the matching card."],card:["More than half: greater than half the number present.","A right is given to me. A duty is something I do.","Who is responsible? Municipality, police, civil defence, school."]},d4:{t:"Economics and financial literacy",m:"Students find it hard to compare prices, to tell needs from wants, to plan savings, and to explain why a price changes.",a:"The small class market",steps:["Give each group 20 dirhams of pretend money and a list of five goods with prices.","Groups choose what to buy without overspending and write down what is left.","Compare: one juice at 3 dirhams, or a box of 12 at 30 dirhams. When is the box better value? When do you not need it?","Each group plans how to save for something that costs 60 dirhams: how much a week, for how many weeks?"],card:["Need: we cannot live without it. Want: we like it but can live without it.","Compare the price of one item before you choose.","Saving: a fixed part of my allowance every week."]},k:{t:"Knows",m:"Basic concepts are not secure: climate, municipality, saving, needs and wants.",a:"The concept wall",steps:["Choose five concepts from the current unit.","For each one, every student writes a definition in their own words, an example from their life and a non-example.","Put the best cards on the wall and return to them at the start of each lesson for a week."],card:["Concept:","What it means in my words:","Example:","Not an example:"]},r:{t:"Reads the source",m:"Students find it hard to pick out information stated in a text, table or map, and answer from memory instead of the source.",a:"Find it in the source",steps:["Show a short table or a five-line paragraph.","Ask four questions and accept an answer only with its place: the line, or the row and column.","Train students to read the title and column headings first, before the numbers."],card:["Read the title first.","Read the column headings.","Point to the answer before you choose."]},i:{t:"Reasons and explains",m:"Students find the information but do not join two facts to reach a cause, a result or a comparison.",a:"Because… so…",steps:["Show two facts from one source (for example: winter weather is mild, and visitors like mild weather).","Students complete the sentence “Because… so…”.","Students compare answers and choose the one with the strongest evidence from the source."],card:["First fact:","Second fact:","Because… so…"]},e:{t:"Evaluates and decides",m:"Students find it hard to judge a source or choose the best decision, and pick the answer they like rather than the one the evidence supports.",a:"Which is best, and why?",steps:["Present a situation and three solutions (for example, a group disagrees about sharing out project roles).","Each group sets two criteria: is the solution fair? Does it follow the rule?","Groups choose the best solution and write one reason based on the criteria."],card:["First criterion:","Second criterion:","The best solution, and why:"]}}
+;const MXI_MIN=MR_MIN
+const MXI_PH={1:["المرحلة 1 (الروضة)","Phase 1 (KG)"],2:["المرحلة 2 (الصفوف 1–5)","Phase 2 (Grades 1–5)"],3:["المرحلة 3 (الصفوف 6–9)","Phase 3 (Grades 6–9)"],4:["المرحلة 4 (الصفوف 10–12)","Phase 4 (Grades 10–12)"]}
+const MXI_G={emirati:["الإماراتيون","Emirati students","الإماراتيين"],non_emirati:["غير الإماراتيين","Non-Emirati students","غير الإماراتيين"],boys:["البنون","Boys","البنين"],girls:["البنات","Girls","البنات"],pod:["أصحاب الهمم","People of Determination","أصحاب الهمم"],gt:["الموهوبون والمتفوقون","Gifted & Talented students","الموهوبين والمتفوقين"],eal:["العربية لغةً إضافية","Learners of Arabic as an additional language","متعلّمي العربية لغةً إضافية"],ay1:["تعلّموا العربية أقل من 3 سنوات","Fewer than 3 years of Arabic","من تعلّموا العربية أقل من 3 سنوات"],ay2:["تعلّموا العربية 3–5 سنوات","3–5 years of Arabic","من تعلّموا العربية 3–5 سنوات"],ay3:["تعلّموا العربية 6 سنوات فأكثر","6 or more years of Arabic","من تعلّموا العربية 6 سنوات فأكثر"]}
+const MXI_CUR={british:["بريطاني","British"],american:["أمريكي","American"],ib:["البكالوريا الدولية","International Baccalaureate"],moe:["وزارة التربية","Ministry of Education"],indian:["هندي","Indian"],french:["فرنسي","French"],other:["آخر","Other"]}
+;
+;
+;
+;
+;;
+const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -24942,7 +25101,8 @@ if(!b)return
 e.preventDefault()
 const[s,a1,a2]=String(b.dataset.mushaf).split(":")
 openMushaf(s,a1,a2)})
-;;;;;;;;window.hiraPrintMain=()=>{let area=document.getElementById("printArea")
+;;;;;;;;window.hiraPrintMain=()=>{if(main.querySelector(".mr-doc")){mrPrint()
+return}let area=document.getElementById("printArea")
 if(!area){area=document.createElement("div")
 area.id="printArea"
 area.className="print-area"
@@ -24989,7 +25149,7 @@ const BENCH_PARTS={test:["الاختبار المكتوب","Written test"],recit
 const GROUP_AR={gt:"موهوب",pod:"من أصحاب الهمم",ha:"مرتفع التحصيل",eal:"العربية لغة إضافية"}
 ;
 ;const HB_WORD='<svg xmlns="http://www.w3.org/2000/svg" viewBox="33 80 364 216" class="hb-w" role="img" aria-label="حراء"><path d="M57.6 220.8V202.8Q57.6 191.2 61.5 182.3Q65.4 173.4 72.2 168.3Q79.0 163.2 87.80000000000001 163.2Q96.60000000000001 163.2 103.20000000000002 166.6Q109.80000000000001 170.0 113.80000000000001 176.4Q117.80000000000001 182.8 118.4 191.8Q113.4 186.6 107.5 184.0Q101.60000000000001 181.4 96.8 181.4Q91.6 181.4 88.7 184.60000000000002Q85.80000000000001 187.8 85.80000000000001 191.2Q85.80000000000001 194.0 87.30000000000001 196.5Q88.80000000000001 199.0 91.80000000000001 200.5Q94.8 202.0 99.60000000000001 202.0H110.2L110.4 220.8ZM35.0 230.0 51.6 202.0H129.0L112.4 230.0Z" fill="currentColor"/><g transform="translate(150.40 82.64) scale(0.9100)"><path d="M 11 14 Q 11 2 20 2 Q 29 2 29 14 L 29 132 L 20 176 L 11 132 Z" fill="var(--hb-acc,#0A7E86)"/><rect x="11" y="120" width="18" height="6" fill="currentColor"/></g><path d="M238.0 230.0V202.0H267.2V230.0ZM186.2 260.0Q195.0 262.4 200.7 261.79999999999995Q206.39999999999998 261.2 209.59999999999997 258.4Q212.79999999999998 255.6 214.0 251.3Q215.2 247.0 215.2 242.0V168.2L243.2 162.0V242.0Q243.2 252.6 238.7 259.3Q234.2 266.0 227.0 269.1Q219.79999999999998 272.2 211.89999999999998 272.0Q204.0 271.8 197.1 268.70000000000005Q190.2 265.6 186.2 260.0Z M259.2 230.0V202.0H288.8Q286.2 199.4 283.7 195.7Q281.2 192.0 278.4 187.2L291.59999999999997 161.6Q299.0 172.8 308.0 182.0Q317.0 191.2 325.6 196.6Q334.2 202.0 340.4 202.0H395.2L383.2 230.0Z" fill="currentColor"/><path d="M208.4 117.2 205.0 111.2 250.0 85.19999999999999 253.4 91.19999999999999Z M290.4 292.0 287.0 286.0 332.0 260.0 335.4 266.0Z" fill="var(--hb-acc,#0A7E86)"/></svg>'
-;
+const hbName=en=>en?`<b class="hb-n" dir="ltr">${HB_WORD}<span>Maeyar</span></b>`:`<b class="hb-n" dir="rtl"><span>معيار</span>${HB_WORD}</b>`
 ;
 const HB_NAVY="#0D4C8C",HB_TEAL="#0A7E86",hbUri=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`,hbSvg=(vb,x)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${x}</svg>`
 ;
