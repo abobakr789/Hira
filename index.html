@@ -20488,9 +20488,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=5943ad01b1d8";
+    var s=document.createElement("script");s.src="app-more.js?v=2c532270de58";
     s.onload=function(){
-      if(window.__moreBuild==="5943ad01b1d8")return ok();
+      if(window.__moreBuild==="2c532270de58")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21882,7 +21882,7 @@ pop.setAttribute("role","note")
 pop.innerHTML=`<b>${esc(it.querySelector("b").textContent)}</b><span>${esc(it.querySelector("span").textContent)}</span>`;(m.closest("p")||m).insertAdjacentElement("afterend",pop)})
 const HUB_SUBJ=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"]]
 const HUB_SID={islamic:1,arabic:2,social:3,ittihad:6}
-const NI_OPEN=false,niOn=()=>NI_OPEN||isSuper(),HUB_NI=[["ittihad","🇦🇪","الهوية الوطنية","National Identity"]],hubBench=()=>niOn()?HUB_NI:[]
+const NI_OPEN=true,niOn=()=>NI_OPEN||isSuper(),HUB_NI=[["ittihad","🇦🇪","الهوية الوطنية","National Identity"]],hubBench=()=>niOn()?HUB_NI:[]
 const ECA_KIND_SUBJ={prayer:"islamic",tajweed:"islamic",seerah:"islamic",nabati:"arabic",speech:"arabic",reading:"arabic",writing:"arabic",arabic:"arabic",identity:"social"}
 ;;;;
 const hubName=k=>{const x=HUB_SUBJ.concat(hubBench()).find(y=>y[0]===k)
