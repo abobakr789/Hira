@@ -12,6 +12,7 @@
   <title>حراء Hiraa | التربية الإسلامية واللغة العربية والدراسات الاجتماعية</title>
   <meta name="description" content="حراء: منصة التربية الإسلامية واللغة العربية والدراسات الاجتماعية وفق المناهج الوزارية المعتمدة، من الروضة إلى الصف 12، للناطقين بالعربية وغير الناطقين بها. دروسٌ وشرائح وأوراق عمل وتقارير تتابع تقدّم كل طالب.">
   <link rel="canonical" href="https://hiraa.ae/">
+  <link rel="alternate" hreflang="ar" href="https://hiraa.ae/"><link rel="alternate" hreflang="en" href="https://hiraa.ae/en/"><link rel="alternate" hreflang="x-default" href="https://hiraa.ae/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="حراء">
   <meta property="og:locale" content="ar_AR">
@@ -8603,6 +8604,8 @@ section:has(#rdBox .rd-top){padding-top:12px}
   .mr-print .mr-sef{line-height:1.6}.mr-print .mx-cls .kpis{grid-template-columns:repeat(5,1fr)}.mr-print .mr-sure{break-inside:auto;padding:8px 12px}.mr-print .mxi-ph h2{margin-bottom:6px;font-size:13.5pt}.mr-print .mxi-ph h3{margin:9px 0 4px}
   .mr-print .mxi-ph details tbody{display:grid;grid-template-columns:1fr 1fr 1fr}.mr-print .mxi-ph details tr{display:grid;grid-template-columns:1.6fr 1fr}.mr-print .mxi-ph details table{display:block;border:0}
 }
+
+.lang-boot .site-header{visibility:hidden}
 .mxi-sw li small small{display:inline}.mr-sef{white-space:pre-line}
 .hira-word[data-p]::after{content:attr(data-p);content:attr(data-p) / ""}
 .tt-why{display:block;margin-top:2px}.tt-why .tp-lock{margin-inline-start:4px}a.tp-lock{text-decoration:none}
@@ -13886,6 +13889,7 @@ html.v2 .kid-card :is(.hw-rp,.hw-lg li){font-size:1rem!important;line-height:1.8
 @media (max-width:700px){#evFb table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}#evFb .ev-fb :is(th,td){min-width:120px}#evFb th{white-space:nowrap}}
 
 </style>
+  <script>/* 27 Dec 2026: page language and direction before the first paint: ?lang on the two report links, then the saved language */try{var hl=(location.hash.match(/^#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?lang=(en|ar)(?=&|$)/)||[])[1]||localStorage.getItem("hira-lang");if(hl==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("lang-boot");setTimeout(function(){document.documentElement.classList.remove("lang-boot")},6000)}}catch(e){}</script>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
 <body>
@@ -20127,9 +20131,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=eb3df2982a3d";
+    var s=document.createElement("script");s.src="app-more.js?v=d81556a1277a";
     s.onload=function(){
-      if(window.__moreBuild==="eb3df2982a3d")return ok();
+      if(window.__moreBuild==="d81556a1277a")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -20485,7 +20489,17 @@ addEventListener("hashchange",wait)
 addEventListener("hiraa:playend",wait)})}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true
 let LANG="ar"
-try{LANG=localStorage.getItem("hira-lang")||"ar"}catch(e){}let LANG_USER=LANG
+try{LANG=localStorage.getItem("hira-lang")||"ar"}catch(e){}const LINK_LANG_RX=/^(#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?lang=)(en|ar)(?=&|$)/
+const sampleLink=()=>/^#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?demo=1(?=&|$)/.test(location.hash)
+const sampleExit=en=>en?"/en/maeyar/":"/maeyar/"
+const linkLang=()=>(location.hash.match(LINK_LANG_RX)||[])[2]||null
+let LANG_SAVED=LANG
+LANG=linkLang()||LANG
+const linkLangSync=()=>{if(/^#\/(login|mfa|security|reset|complete)\b/.test(location.hash))return false
+if((linkLang()||LANG_SAVED)===LANG_USER)return false
+location.reload()
+return true}
+let LANG_USER=LANG
 window.__hiraSignedIn=()=>!!(state&&state.session)
 window.__hiraLang=()=>LANG
 {let _keep=null
@@ -20553,7 +20567,8 @@ const b=document.getElementById("langBtn")
 if(b)b.textContent=LANG==="en"?"عربي":"English"
 if(LANG==="en"){translateTree(document.querySelector(".site-header"))
 translateTree(document.querySelector(".site-footer"))
-document.querySelectorAll(".skip-link, a[href='#main']").forEach(x=>{if(/تخط/.test(x.textContent))x.textContent="Skip to content"})}}function setLang(l){try{localStorage.setItem("hira-lang",l)}catch(e){}location.reload()};
+document.querySelectorAll(".skip-link, a[href='#main']").forEach(x=>{if(/تخط/.test(x.textContent))x.textContent="Skip to content"})}document.documentElement.classList.remove("lang-boot")}function setLang(l){try{localStorage.setItem("hira-lang",l)}catch(e){}if(linkLang())history.replaceState(history.state,"",location.hash.replace(LINK_LANG_RX,"$1"+l))
+location.reload()};
 let _trQ=null
 const watchLang=()=>{if(LANG!=="en"||watchLang.on)return
 watchLang.on=true
@@ -22598,7 +22613,8 @@ state.hasMfa=false
 state.mfaRequired=false
 state.mfaDue=null
 state.editorUntil=null
-try{const{data:st,error:stE}=await sb.rpc("site_status")
+state.maintAsk=!state.session&&sampleLink()
+if(!state.maintAsk)try{const{data:st,error:stE}=await sb.rpc("site_status")
 if(!stE&&st)state.maint=!!st.maintenance}catch(e){}if(state.session){try{const{data:al}=await sb.auth.mfa.getAuthenticatorAssuranceLevel()
 state.hasMfa=!!(al&&al.nextLevel==="aal2")
 state.needMfa=!!(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2")}catch(e){}const{data:p}=await sb.from("profiles").select("id, role, full_name_ar, school_id, track, year_group, consent_version, hod_subjects, created_at, gender, avatar, is_active").eq("id",state.session.user.id).maybeSingle()
@@ -24663,7 +24679,7 @@ document.getElementById("errForgot").onclick=showForgot
 return}await loadProfile()
 if(state.needMfa){location.hash="#/mfa"
 return}try{if(isStudent()&&(state.profile.track==="non_native"||state.profile.track==="gcse")&&!localStorage.getItem("hira-lang")){localStorage.setItem("hira-lang","en")
-LANG=LANG_USER="en"
+LANG=LANG_USER=LANG_SAVED="en"
 applyLangChrome()}}catch(e2){}toast(LANG==="en"?"Welcome":"أهلًا بك")
 let first=null
 try{first=localStorage.getItem("hiraa.firstLesson")
@@ -26697,7 +26713,8 @@ b.className="pg-back pg-back-in"
 b.type="button"
 const bh=main.querySelector(".page-head")
 b.textContent=LANG==="en"||main.getAttribute("dir")==="ltr"||bh&&bh.closest('[dir="ltr"]')&&LANG!=="en"&&bh.getAttribute("dir")==="ltr"?"← Back":"→ رجوع"
-b.onclick=()=>{if(history.length>1)history.back()
+b.onclick=()=>{if(sampleLink()&&!isSuper())location.href=sampleExit(b.textContent==="← Back")
+else if(history.length>1)history.back()
 else location.hash="#/"}
 const crumbs=main.querySelector(".crumbs, .sec-back")
 if(crumbs){crumbs.classList.add("has-back")
@@ -29265,7 +29282,7 @@ if(ph)ph.after(sec)
 else m.prepend(sec)
 translateTree(sec)}function cardTest(p0,id){if(!id||!["test","darna-done"].includes(p0))return false
 try{const x=JSON.parse(localStorage.getItem("hiraa.px")||"null")||{}
-return!!(x.k&&x.aid===id)}catch(e){return false}}function maintBar(){document.body.classList.toggle("maint-on",!!state.maint&&!isRealSuper()&&!isEditor())
+return!!(x.k&&x.aid===id)}catch(e){return false}}function maintBar(){document.body.classList.toggle("maint-on",!!(state.maint||state.maintAsk)&&!isRealSuper()&&!isEditor())
 {const fs=document.querySelector("[data-schools]")
 if(fs)fs.setAttribute("href",document.body.classList.contains("maint-on")?LANG==="en"?"/en/schools/":"/schools/":"#/schools")}let b=document.getElementById("maintBar")
 if(!(state.maint&&isRealSuper())){if(b)b.remove()
@@ -30617,7 +30634,10 @@ HTMLDialogElement.prototype.showModal=function(){if(state.intlEn&&!this.hasAttri
 this.lang="en"
 this.dataset.intl="1"}else if(!state.intlEn&&this.dataset.intl){this.removeAttribute("dir")
 this.removeAttribute("lang")
-delete this.dataset.intl}return sm0.apply(this,arguments)}}async function route(){kcSet()
+delete this.dataset.intl}return sm0.apply(this,arguments)}}async function route(){if(linkLangSync())return
+const sample=sampleLink()
+if(state.maintAsk&&!sample)await loadProfile()
+kcSet()
 setTimeout(()=>kcSet(1),1200)
 shBar()
 setTimeout(shBar,1200)
@@ -30644,7 +30664,7 @@ const{parts,params}=parseHash()
 const p0=parts[0]||""
 try{if(state.obOff)return p0==="read"&&parts[1]?pageObRead(decodeURIComponent(parts[1])):p0==="offline"?pageOfflineDecks():pageMyBooks()
 maintBar()
-if(p0==="maint"||state.maint&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact","pass","proctor"].includes(p0)&&!cardTest(p0,parts[1]))return pageMaint()
+if(p0==="maint"||state.maint&&!sample&&!isRealSuper()&&!isEditor()&&!["login","mfa","security","reset","privacy","terms","contact","pass","proctor"].includes(p0)&&!cardTest(p0,parts[1]))return pageMaint()
 if(isEditor()&&!["admin","lesson","read","fc-edit","year","login","mfa","security","reset","privacy","terms","contact"].includes(p0)){location.hash="#/admin"
 return}if(state.needMfa&&!["mfa","privacy","terms"].includes(p0)){location.hash="#/mfa"
 return}if(state.mfaRequired&&!["security","privacy","terms"].includes(p0)){location.hash="#/security"
@@ -30702,7 +30722,7 @@ if(p0==="manage"){setTimeout(voiceInvite,3e3)
 return pageManage(params)}if(p0==="buddy-log")return pageBuddyLog(params)
 if(p0==="test"&&parts[1])return pageTest(parts[1])
 if(p0==="result"&&parts[1])return pageResult(parts[1],params)
-if(state.session&&isStaff()&&!isSuper()&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"&&p0!=="maeyar-recite"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
+if(state.session&&isStaff()&&!isSuper()&&!sample&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"&&p0!=="maeyar-recite"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
 navH()(`<div class="wrap loading">${CT("هذه الصفحة غير متاحة لحسابك.","This page is not available for your account.")} <a href="#/manage">${CT("ارجع إلى صفحتك","Back to your page")}</a></div>`)
 return}if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
@@ -30714,7 +30734,7 @@ if(p0==="maeyar-media")return pageMaeyarMedia()
 if(p0==="maeyar-ops")return pageMaeyarOps()
 if(p0==="maeyar-attend")return pageMaeyarAttend(parts[1])
 if(p0==="maeyar-practice")return pageMaeyarPractice()
-if(p0==="maeyar-inspect"){if(!isSuper()){navH()('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
+if(p0==="maeyar-inspect"){if(!isSuper()&&!sample){navH()(`<div class="wrap loading">${CT("هذه الصفحة لفريق حراء.","This page is for the Hiraa team.")}</div>`)
 return}return pageMaeyarInspect(params)}if(p0==="maeyar-angoff")return pageMaeyarAngoff()
 if(p0==="maeyar-class"){if(!isSuper()){navH()('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}return pageMaeyarClass(params)}if(p0==="maeyar-scale")return pageMaeyarScale()
