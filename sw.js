@@ -1,11 +1,11 @@
-const VERSION="hira-v1575"
+const VERSION="hira-v1576"
 const DECKS="hira-decks"
 const BOOKS="hira-books"
 const FONTS="hira-fonts"
 const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 const CURRICULUM=/\/rest\/v1\/(units|lessons|learning_outcomes|lesson_outcomes|fw_domains|fw_axes|fw_standards|evidences|identity_tags|lesson_identity_links|success_criteria|lesson_book_texts|lesson_readers|game_items|reader_word_en)\b/
-self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u))).then(async()=>{const r=await c.match("./index.html"),m=r&&/app-more\.js\?v=[0-9a-f]+/.exec(await r.text())
+self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(new Request(u,{cache:"reload"})))).then(async()=>{const r=await c.match("./index.html"),m=r&&/app-more\.js\?v=[0-9a-f]+/.exec(await r.text())
 if(m)await c.add("./"+m[0]).catch(()=>{})})).then(()=>self.skipWaiting()))})
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS&&k!==TASMEE&&k!==BOOKS&&k!==FONTS).map(k=>caches.delete(k)))).then(async()=>{const c=await caches.open(FONTS)
 for(const r of await c.keys())if(/amiri-quran/.test(r.url)){try{const n=await fetch(r.url,{cache:"reload"})
