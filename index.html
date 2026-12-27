@@ -8739,6 +8739,58 @@ html[data-theme="dark"] :is(.mdr-bar,.rlog-slots i:not(.on)){background:#26384B}
 @media(max-width:640px){.rlog-tb{font-size:13px;line-height:1.5}.rlog-tb th,.rlog-tb td{padding:8px 4px}.rlog-tb :is(th,td):first-child{display:none}.rlog-tb td .mdr-bar{min-width:0;width:100%}}
 .week-nums.rlog-sum{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
 
+.ec-mj-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 6px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--hira-soft);color:var(--ink)}
+.ec-mj-link b{display:block;font-size:.96rem;color:var(--ink)}
+.ec-mj-link small{display:block;font-size:.86rem;color:var(--muted)}
+.cp-sub-rub{margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--hira-soft);color:var(--ink)}
+.cp-sub-rub summary{cursor:pointer;font-weight:600;font-size:.93rem}
+.cp-sub-rub ul{margin:8px 0 2px;padding-inline-start:18px;font-size:.9rem;line-height:1.7}
+.cw-pledge{display:flex;align-items:flex-start;gap:8px;margin:10px 0 8px;font-size:.9rem;line-height:1.55;cursor:pointer;color:var(--ink)}
+.cw-pledge input{margin-top:4px;flex:0 0 auto;width:18px;height:18px}
+.cw-drafts{margin:6px 0 10px}
+.cp-spread{margin:8px 0 10px;padding:8px 12px;border:1px solid var(--hira);border-radius:10px;background:var(--hira-soft);color:var(--hira-deep);font-size:.89rem;font-weight:600}
+.ach-quiet{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--hira-soft);color:var(--ink)}
+.ach-quiet h3{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+.ach-quiet .ach-q-note{margin:0 0 8px;font-size:.84rem;color:var(--muted)}
+.ach-quiet ul{margin:0;padding-inline-start:18px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem}
+.ach-quiet a{color:var(--hira-deep);text-decoration:none;font-weight:600}
+.arl-cefr{margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:var(--hira-soft);color:var(--hira-deep);font-size:.78rem;font-weight:600;white-space:nowrap}
+.arp-lv-me{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--hira-soft);color:var(--ink)}
+.arp-lv-me ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.arp-lv-me li{display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.arp-lv-me li span{color:var(--muted);font-size:.82rem}
+.arp-cefr-tb td,.arp-cefr-tb th{text-align:start}
+.arl-imp-ta{width:100%;font-family:inherit;font-size:.9rem;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.arl-imp-tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+.arl-imp-tbl th,.arl-imp-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start}
+.arl-imp-ok{color:var(--hira-deep);font-weight:600}
+.arl-imp-no{color:var(--muted)}
+html[data-theme="dark"] :is(.ec-mj-link,.cp-sub-rub,.cp-spread,.ach-quiet,.arl-cefr,.arp-lv-me){background:#16283B;border-color:#2D4A68;color:#EAF2FA}
+html[data-theme="dark"] :is(.ec-mj-link small,.ach-quiet .ach-q-note,.arp-lv-me li span,.arl-imp-no){color:#B8CCE0}
+html[data-theme="dark"] :is(.cp-spread,.ach-quiet a,.arl-cefr,.arl-imp-ok){color:#9FD1FF}
+html[data-theme="dark"] .arl-imp-ta{background:#101D2B;border-color:#2D4A68;color:#EAF2FA}
+
+
+:root{--ar-at:#1B7F50}
+html[data-theme="dark"]{--ar-below:#ff8a80;--ar-at:#5fd39a;--ar-above:#8ab4f8}
+html[data-theme="dark"] :is(.sg-it,.sg-op){background:#16283B;border-color:#2D4A68;color:#EAF2FA}
+html[data-theme="dark"] .sg-it small{color:#B8CCE0}
+html[data-theme="dark"] :is(.sg-it,.sg-op).ok{background:#12382A;border-color:#5FD39A}
+html[data-theme="dark"] :is(.sg-it,.sg-op).no{background:#43201F;border-color:#FF8A80}
+html[data-theme="dark"] :is(.ct-ph.ph-registration,.ct-ph.ph-submission,.ct-ph.ph-final){color:#7DD3A0}
+html[data-theme="dark"] .pill.trk-non_native{color:#9FD1FF}
+html[data-theme="light"]{--ar-below:#c0392b;--ar-at:#1B7F50;--ar-above:#2b6cb0}
+html[data-theme="dark"] .arp-q{background:#16283B;border-color:#2D4A68;color:#EAF2FA}
+html[data-theme="dark"] .mdr-pts{color:#9FD1FF}
+html.v2 #main .page-head.ach-hero .ach-lv :is(span,b){color:#fff!important}
+.ach-badges div:not(.on){opacity:1}.ach-badges div:not(.on)>span{opacity:.4}.ach-badges div:not(.on) small{color:#5B6673}
+html[data-theme="dark"] :is(.ach-badges div,.ach-links a){background:#14222E;border-color:#2D4A68;color:#EAF2FA}
+html[data-theme="dark"] .ach-badges div.on{background:#1B3550;border-color:#5B8FC2}
+html[data-theme="dark"] .ach-badges div:not(.on) small{color:#A9BACB}
+html[data-theme="dark"] .ach-badges .hi-pic{filter:drop-shadow(0 0 1px #DCEBFA) drop-shadow(0 0 1px #DCEBFA)}
+html[data-theme="dark"] .rdy td.no{color:#FFB4AB}
+html[data-theme="dark"] .rdy td.ok{color:#7DD3A0}
+
 
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -16428,6 +16480,7 @@ const libCmp=(lv,g)=>{const r=libRange(g),v=num(lv)
 return!r||v==null?null:v<r[0]?"below":v>r[1]?"above":"in_line"}
 const MDR_SERIES={4:["Bn","Bi"],5:["Bn","Bi"],6:["Mn","Mi"],7:["Mn","Mi"],8:["An","Ai"],9:["An","Ai"]}
 const AR_LV={min:1,max:9}
+const AR_CEFR={1:"Pre-A1",2:"A1.1",3:"A1.2",4:"A2.1",5:"A2.2",6:"B1.1",7:"B1.2",8:"B2.1",9:"B2.2"}
 const arYears=(yg,start,years)=>{const y=num(years)
 if(y!=null&&y>0)return clamp(Math.floor(y),AR_LV.min,AR_LV.max)
 const g=num(yg),s=num(start)
@@ -16474,7 +16527,7 @@ const inRange=(v,r)=>v!=null&&v>=r[0]&&v<=r[1]
 const BENCH_SCALE={min:100,max:900,mean:500,sd:100}
 const MAARIJ={days:[1,3,7,14,30],pass:4,of:5,mastered:2,secure:4}
 const TXT={darnaBench:["«دارنا» هو اختبار الهوية الوطنية في معيار حراء، للصفوف 1–12. يديره فريق حراء مركزيًّا للمدارس المشاركة، في نافذتين كل عام: منتصفه ونهايته، بالنموذجين (أ) و(ب)، والنموذج (ج) احتياطي خارجهما. أسئلته اختيار من متعدد تُصحَّح آليًّا، ومعها استبانة قيم بلا درجة، ولا تصحيح بشري فيه.","Darna is the National Identity test in Hiraa Benchmark, for Grades 1–12. The Hiraa team runs it centrally for partner schools in two windows a year, mid-year and end of year, on forms A and B, with form C held in reserve outside them. Its questions are multiple choice and scored automatically, with an unmarked values survey. No human marking is involved."],kg:["الروضة الثانية (KG2) تشملها ثلاثة اختبارات: التربية الإسلامية، واللغة العربية، والدراسات الاجتماعية، بنموذج واحد لكل مسار في نافذة نهاية العام. ولا نموذج للروضة في «دارنا» الآن. ونماذج الروضة خارج معايرة راش ودرجات القطع.","KG2 is covered by three tests, Islamic Education, Arabic and Social Studies, with one form per track in the end-of-year window. Darna has no KG form at present. KG forms are outside Rasch calibration and the cut scores."],baseline:["نقطة الانطلاق في التشخيصي (وليست حكم تحصيل): "+BASE.map(b=>`${b.ar} ${b.range}`).join("، ")+". "+TR.guessTxt([4,3]),"Diagnostic starting point (not an attainment judgement): "+BASE.map(b=>`${b.en} ${b.rangeEn}`).join(", ")+". "+TR.guessTxt([4,3],1)],attainment:["التحصيل في البعدي: دون المتوقع أقل من 60%، وضمن المتوقع 60–74%، وأعلى من المتوقع 75% فأكثر.","Post-test attainment: below expected under 60%, in line 60–74%, above expected 75% and over."],mastery:["إتقان الناتج الواحد: أتقن 75% فأكثر من أسئلته، وقريب من الإتقان 50–74%، ويحتاج دعمًا أقل من 50%.","Single outcome: mastered at 75% or more of its questions, close at 50–74%, needs support below 50%."],progress:[`التقدّم بالكسب المعياري: g = (البعدي − التشخيصي) ÷ (100 − التشخيصي)، أي ما كسبه الطالب من المسافة التي كانت باقية أمامه. أعلى من المتوقع: g من ${C.GAIN_ABOVE/100} فأكثر والبعدي ${C.POST_ABOVE}% فأكثر، أو البعدي ${C.CEIL_ABOVE}% فأكثر دون تراجع. وضمن المتوقع: g من 0.${C.GAIN_EXP} فأكثر والبعدي ${C.POST_EXP}% فأكثر، أو البعدي ${C.HOLD}% فأكثر مع تراجع لا يزيد على ${C.DROP} نقاط. وما عدا ذلك دون المتوقع.`,`Progress uses the normalised gain: g = (post − diagnostic) ÷ (100 − diagnostic), the share of the remaining distance the student covered. Above expected: g of ${C.GAIN_ABOVE/100} or more with a post-test of ${C.POST_ABOVE}% or more, or a post-test of ${C.CEIL_ABOVE}% or more with no decline. In line: g of 0.${C.GAIN_EXP} or more with a post-test of ${C.POST_EXP}% or more, or a post-test of ${C.HOLD}% or more with a decline of no more than ${C.DROP} points. Anything else is below expected.`],quran:["القرآن الكريم في التربية الإسلامية: في التشخيصي تلاوة بالنظر من 10 (التجويد 6، والطلاقة والمخارج 4)، وللصفين 1–2 نطق سورة قصيرة سابقة ومخارجها، وهي خط أساس مستقل لا يدخل في حساب g. وفي البعدي تلاوة بالنظر من 10 تُقارن بتلاوة التشخيصي، وتسميع من الحفظ من 10 يُعدّ تحصيلًا ختاميًّا. الدرجة البعدية = 80% للأسئلة + 20% للتلاوة والحفظ.","Qur'an in Islamic Education: the diagnostic has a reading from the text out of 10 (tajweed 6, fluency and articulation 4), or for Grades 1–2 the pronunciation of a short earlier surah; it is a separate baseline and never enters g. The post-test has a reading out of 10, compared with the diagnostic reading, and recitation from memory out of 10, counted as final attainment. Post-test mark = 80% questions + 20% recitation and memorisation."],bench:["«معيار حراء» أربع منازل: المنزلتان الأولى والثانية دون المتوقع، والثالثة ضمن المتوقع للصف، والرابعة أعلى منه. تفصل بينها ثلاث درجات قطع تعتمدها لجنة محكّمين لكل نموذج، لا نسب ثابتة، ولا تظهر المنازل في التقارير قبل اعتمادها. والمقابلة بلغة التفتيش من تصميم حراء، ولم تعتمدها جهة رقابية.","Hiraa Benchmark has four levels: the first two are below expected, the third is in line with what is expected for the grade, and the fourth is above it. Three cut scores separate them. A judging panel sets these for each form; they are not fixed percentages, and levels appear in reports only after they are approved. The match to inspection language is Hiraa’s own and has not been endorsed by any regulator."],maarij:["حدّ الاجتياز 4 من 5 (80%)، وهو أقرب عدد صحيح فوق حدّ الإتقان المعتمد في حراء 75%.","The pass mark is 4 out of 5 (80%), the nearest whole number above Hiraa's 75% mastery line."],place:["نحو 10 دقائق، ومن 3 إلى 30 سؤالًا تقريبًا بحسب إجاباتك.","About 10 minutes, with roughly 3 to 30 questions depending on your answers."],placeRule:["قاعدة التوقف: ثلاثة أسئلة في كل مستوى. يجتازه من أصاب الثلاثة، ولا يجتازه من أخطأ فيها كلها، وغيرهما يأخذ ثلاثة أسئلة أخرى ويجتازه بأربع إجابات صحيحة من ست. يصعد الاختبار أو ينزل مستويين، ثم ينصّف المسافة، ويتوقف عند أعلى مستوى اجتازه الطالب ولم يجتز الذي فوقه.","Stopping rule: three questions per level. All three correct passes, all three wrong fails, anything else brings three more questions and four correct out of six passes. The test moves two levels up or down, then halves the distance, and stops at the highest level passed when the next one is not."]}
-const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_LV,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,ERR_SKIP_SHORT,ROUND_NAME,minWords,ACC,FIT,fitOf,PROSODY,PROSODY_SHORT,PROS_OK,BENCH_SCALE,MAARIJ,COMP,FLAG,fluency,SPEC,inRange,TXT}
+const S={VERSION:"2026-12-27",CMP,BASE,baseOf,ATT,attOf,GB_BANDS,BENCH_LV,ISD,LO,masteryOf,isMastered,computeProgress,GB_W,gbShare,XW_NN,moeToHiraa,LIB,libRange,libGrade,libCmp,MDR_SERIES,AR_LV,AR_CEFR,arYears,arExpected,arCompare,ORF,ORF_N,ORF_NOTE,ROUND,orfRange,FORM_OF,LEN,ERR,ERR_ORDER,ERR_FREE,ERR_SKIP,ERR_SKIP_SHORT,ROUND_NAME,minWords,ACC,FIT,fitOf,PROSODY,PROSODY_SHORT,PROS_OK,BENCH_SCALE,MAARIJ,COMP,FLAG,fluency,SPEC,inRange,TXT}
 root.HiraaScales=S
 if(typeof module!=="undefined"&&module.exports)module.exports=S})(typeof window!=="undefined"?window:globalThis);(function(root,make){const m=make()
 if(typeof module==="object"&&module.exports)module.exports=m
@@ -20988,9 +21041,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=36aabbbf7ca6";
+    var s=document.createElement("script");s.src="app-more.js?v=c1df0a857eb3";
     s.onload=function(){
-      if(window.__moreBuild==="36aabbbf7ca6")return ok();
+      if(window.__moreBuild==="c1df0a857eb3")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -27351,7 +27404,7 @@ setTimeout(paint,1500)})()
 const HB_AL=[["🔔","انتباه","Attention",[[784,0,.35],[1047,.25,.6]]],["🤫","هدوءًا من فضلكم","Quiet please",[[392,0,.6],[330,.45,.9]]],["📝","استعدّوا","Get ready",[[523,0,.2],[659,.25,.2],[784,.5,.45]]],["🚀","ابدأوا الآن","Start now",[[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.55]]],["✋","توقّفوا لحظة","Pause for a moment",[[880,0,.18],[880,.25,.18],[659,.5,.55]]],["⏳","تبقّت دقيقة","One minute left",[[659,0,.3],[523,.4,.6]]],["🧹","رتّبوا أدواتكم","Tidy up",[[587,0,.25],[784,.3,.25],[587,.6,.5]]],["🔄","بدّلوا الأدوار","Switch roles",[[698,0,.2],[880,.25,.2],[698,.5,.2],[880,.75,.45]]],["🌟","أحسنتم","Well done",[[784,0,.2],[988,.18,.2],[1175,.36,.2],[1568,.54,.8]],1],["🤲","جزاكم الله خيرًا","Jazakum Allahu khayran",[[523,0,.3],[659,.3,.3],[784,.6,.8]],1],["🌙","بارك الله فيكم","Barakallahu feekum",[[440,0,.3],[554,.3,.3],[659,.6,.8]],1],["✨","ما شاء الله","Masha'Allah",[[988,0,.2],[1319,.2,.2],[1568,.4,.7]],1],["💛","شكرًا لكم","Thank you",[[659,0,.25],[784,.25,.25],[988,.5,.6]],1],["🏅","ممتاز","Excellent",[[698,0,.2],[880,.2,.2],[1047,.4,.2],[1397,.6,.8]],1]]
 const HB_LANTERN='<g transform="translate(86,-20)"><path d="M14 0v5" stroke="#0FA4AF" stroke-width="1.8" fill="none"/><path d="M6 11h16l-3-6H9z" fill="#0FA4AF"/><rect x="5" y="11" width="18" height="22" rx="6" fill="#102A4C" stroke="#0FA4AF" stroke-width="2"/><ellipse cx="14" cy="22" rx="3.4" ry="6" fill="#FFD25C"/><path d="M8 35h12l-1.5 4h-9z" fill="#0FA4AF"/></g>'
 ;
-;;;const BADGES=[["first","🌱","البداية","First steps",s=>s.total>0],["l10","📖","قارئ نشيط: 10 دروس","Active reader: 10 lessons",s=>(s.by_kind.lesson||0)>=10],["l30","📚","محب العلم: 30 درسًا","Knowledge lover: 30 lessons",s=>(s.by_kind.lesson||0)>=30],["t5","📝","مختبَر: 5 اختبارات","Tested: 5 tests",s=>(s.by_kind.test||0)>=5],["memo20","🧠","حافظ: 20 مراجعة حفظ","Memoriser: 20 reviews",s=>(s.by_kind.memo||0)>=20],["book","🏅","قارئ الفصل","Term reader",s=>(s.by_kind.book||0)>=1],["recite","🎙️","مرتّل","Reciter",s=>(s.by_kind.recite||0)>=1],["live","⚡","بطل التحدّي","Challenge hero",s=>(s.by_kind.live||0)>=10],["prep","🎯","مستعد للامتحان","Exam ready",s=>(s.by_kind.prep||0)>=2],["s3","🔥","3 أيام متتالية","3-day streak",s=>s.best>=3],["s7","🔥","أسبوع كامل","7-day streak",s=>s.best>=7],["s30","🌟","شهر من المثابرة","30-day streak",s=>s.best>=30],["xp500","💎","500 نقطة","500 points",s=>s.total>=500],["xp2000","👑","2000 نقطة","2000 points",s=>s.total>=2e3]]
+;;;const BADGES=[["first","🌱","البداية","First steps",s=>s.total>0],["l10","📖","قارئ نشيط: 10 دروس","Active reader: 10 lessons",s=>(s.by_kind.lesson||0)>=10],["l30","📚","محب العلم: 30 درسًا","Knowledge lover: 30 lessons",s=>(s.by_kind.lesson||0)>=30],["t5","📝","مختبَر: 5 اختبارات","Tested: 5 tests",s=>(s.by_kind.test||0)>=5],["memo20","🧠","حافظ: 20 مراجعة حفظ","Memoriser: 20 reviews",s=>(s.by_kind.memo||0)>=20],["book","🏅","قارئ الفصل","Term reader",s=>(s.by_kind.book||0)>=1],["recite","🎙️","مرتّل","Reciter",s=>(s.by_kind.recite||0)>=1],["live","⚡","بطل التحدّي","Challenge hero",s=>(s.by_kind.live||0)>=10],["prep","🎯","مستعد للامتحان","Exam ready",s=>(s.by_kind.prep||0)>=2],["s3","🔥","3 أيام متتالية","3-day streak",s=>s.best>=3],["s7","🔥","أسبوع كامل","7-day streak",s=>s.best>=7],["s30","🌟","شهر من المثابرة","30-day streak",s=>s.best>=30],["xp500","💎","500 نقطة","500 points",s=>s.total>=500],["xp2000","👑","2000 نقطة","2000 points",s=>s.total>=2e3],["w50","🚀","50 نقطة هذا الأسبوع (يتجدد كل أسبوع)","50 points this week (renews weekly)",s=>(s.week||0)>=50],["keep5","📅","5 أيام متتالية","5-day streak",s=>s.best>=5]]
 ;
 const REWARD_PRESETS=[["⭐","نجم الأسبوع"],["🎙️","أجمل تلاوة"],["🤝","قدوة في الأخلاق"],["📚","قارئ متميز"],["💡","مشارك متميز"],["🧹","خادم الصف"]]
 ;
@@ -29861,7 +29914,7 @@ const RUB_SETS_X={reading:{title:"قائمة تقييم القرائية",src:"�
 ;
 ;;const ECA_KINDS={prayer:{icon:"🕌",ar:"فقه الصلاة العملي",en:"Practical Prayer (Fiqh)",color:"#0F7A55"},tajweed:{icon:"📖",ar:"التجويد",en:"Tajweed",color:"#2E86AB"},seerah:{icon:"🌙",ar:"السيرة النبوية",en:"The Prophet's Life (Seerah)",color:"#C8941A"},nabati:{icon:"🪶",ar:"نادي الشعر النبطي",en:"Nabati Poetry Club",color:"#A0522D"},speech:{icon:"🎤",ar:"نادي الإلقاء والخطابة",en:"Public Speaking Club",color:"#C0392B"},reading:{icon:"📚",ar:"نادي القراءة (تحدي القراءة)",en:"Reading Club",color:"#1E8449"},writing:{icon:"✍️",ar:"نادي الكتابة الإبداعية",en:"Creative Writing Club",color:"#6C3483"},identity:{icon:"🇦🇪",ar:"نادي سفراء الهوية الوطنية",en:"National Identity Ambassadors",color:"#00732F"},arabic:{icon:"ض",ar:"نادي لغتي (الخط والإملاء والنحو)",en:"My Arabic Club",color:"#1F618D"},custom:{icon:"✨",ar:"نادٍ خاص",en:"Custom club",color:"#7B3FA0"}}
 const ECA_SESSIONS={}
-const ECA_URL="art/eca/sessions.json?v=e60ec0e2e4"
+const ECA_URL="art/eca/sessions.json?v=a8c4a57aed"
 let _ecaP=null
 ;
 ;
@@ -29956,7 +30009,8 @@ const a=!stf&&m.querySelector(".now-sec")||m.querySelector(".page-head")
 if(a)a.after(s)
 else m.prepend(s)};;;;;const ECA_STEPS=[5,10,20,30]
 ;;;
-;;;;;const ECA_SAY={tajweed:["اقرأ من ثلاث إلى خمس آيات.","Recite three to five verses."],prayer:["سمّع التشهّد، أو أذكار الركوع والسجود.","Recite the tashahhud, or the words of bowing and prostrating."],seerah:["احكِ موقفًا من السيرة في دقيقة.","Tell one event from the Seerah in a minute."],nabati:["ألقِ بيتين أو ثلاثة.","Perform two or three verses of the poem."],speech:["تكلّم دقيقة في موضوع تختاره.","Speak for a minute on a topic you choose."],reading:["اقرأ فقرة من كتاب تحبّه.","Read a paragraph from a book you like."],writing:["اقرأ شيئًا كتبته.","Read something you wrote."],identity:["احكِ عن عادة أو رمز من بلدنا.","Tell us about a national custom or symbol."],arabic:["اقرأ فقرة قصيرة.","Read a short paragraph."],custom:["تكلّم دقيقة عمّا تعلمته في النادي.","Talk for a minute about what you learned in the club."]}
+;;;;const ECA_MJ={tajweed:["tajweed","التجويد","Tajwīd"],prayer:["fiqh","أحكام الطهارة والصلاة","Purification & Prayer"],seerah:["seerah","السيرة النبوية","The Prophet's Biography"],arabic:["imla","فن الإملاء","Spelling"],identity:["ittihad","قصة الاتحاد","Story of the Union"],nabati:["turath","التراث الإماراتي","Emirati Heritage"]}
+;const ECA_SAY={tajweed:["اقرأ من ثلاث إلى خمس آيات.","Recite three to five verses."],prayer:["سمّع التشهّد، أو أذكار الركوع والسجود.","Recite the tashahhud, or the words of bowing and prostrating."],seerah:["احكِ موقفًا من السيرة في دقيقة.","Tell one event from the Seerah in a minute."],nabati:["ألقِ بيتين أو ثلاثة.","Perform two or three verses of the poem."],speech:["تكلّم دقيقة في موضوع تختاره.","Speak for a minute on a topic you choose."],reading:["اقرأ فقرة من كتاب تحبّه.","Read a paragraph from a book you like."],writing:["اقرأ شيئًا كتبته.","Read something you wrote."],identity:["احكِ عن عادة أو رمز من بلدنا.","Tell us about a national custom or symbol."],arabic:["اقرأ فقرة قصيرة.","Read a short paragraph."],custom:["تكلّم دقيقة عمّا تعلمته في النادي.","Talk for a minute about what you learned in the club."]}
 ;
 ;const ECA_COMP={tajweed:"quran",seerah:"seerah",nabati:"nabati",speech:"speech",reading:"reading",writing:"writing",identity:"identity",arabic:"arabic"}
 ;;;const ECA_PLAN={prayer:{mat:["سجادة صلاة","بطاقات خطوات مصوّرة","ساعة أو تقويم مواقيت"],sup:"اعرض الخطوات بالصور وطبّق مع الطالب خطوة بخطوة.",ch:"يعلّم الطالب المتقن زميلًا ويصحّح له.",home:"يطبّق ما تعلمه في صلاة البيت ويخبر أسرته."},tajweed:{mat:["مصاحف","تسجيلات قارئ متقن","بطاقات أحكام ملوّنة"],sup:"الاستماع ثم الترديد خلف القارئ آية آية.",ch:"يستخرج الطالب أمثلة جديدة للحكم من سورة يختارها.",home:"يسمّع سورة قصيرة لأسرته مطبّقًا الحكم."},seerah:{mat:["خريطة الجزيرة العربية","خط زمني","بطاقات شخصيات"],sup:"قصة مصوّرة قصيرة مع أسئلة نعم/لا.",ch:"يقارن الطالب بين موقفين من السيرة ويستخرج قاعدة.",home:"يروي القصة لأسرته ويسألهم عن الدرس المستفاد."},nabati:{mat:["كتيّب «قصائدي النبطية»","تسجيل القصيدة ملحّنة","مكبّر صوت أو جهاز تسجيل"],sup:"تقسيم البيت إلى شطرين وحفظهما بالتكرار مع اللحن.",ch:"يؤلّف الطالب بيتًا على وزن القصيدة وقافيتها.",home:"يلقي القصيدة على جده أو جدته ويسألهم عن قصيدة يحفظونها."},speech:{mat:["مؤقت","بطاقات مواضيع","بطاقة تقييم المعايير الأربعة","كاميرا الجوال للتسجيل"],sup:"بطاقة رؤوس أقلام وجمل افتتاحية جاهزة.",ch:"إلقاء مرتجل في موضوع مفاجئ مع تقييم الأقران.",home:"يتدرّب أمام المرآة أو يسجّل نفسه ويقيّم أداءه."},reading:{mat:["كتب متنوعة من المكتبة","جواز القراءة","بطاقات أدوار نادي الكتاب"],sup:"كتب مصوّرة قصيرة وقراءة ثنائية مع زميل.",ch:"مراجعة نقدية مكتوبة ومقارنة بين كتابين.",home:"20 دقيقة قراءة يوميًّا وتلخيص في الجواز."},writing:{mat:["دفتر الكاتب","قائمة تدقيق لغوي","نماذج نصوص جيدة"],sup:"إطار كتابة بجمل مساعدة (في البداية… ثم… وأخيرًا…).",ch:"تنويع الأسلوب: حوار، وصورة بيانية، ونهاية مفتوحة.",home:"يكتب فقرة يومية في دفتر خواطر."},identity:{mat:["صور الرموز الوطنية","خريطة الإمارات","أدوات المجلس (دلة وفناجين)","مقابلة مسجلة مع كبير سن"],sup:"بطاقات صور مع كلمات مفتاحية.",ch:"مشروع بحث قصير ومقابلة مع أحد كبار السن.",home:"يسأل أسرته عن عادة إماراتية قديمة ويوثّقها."},arabic:{mat:["أقلام خط (نسخ ورقعة)","كراسة تدريب","بطاقات كلمات وجمل"],sup:"نماذج منقّطة للمتابعة، وأمثلة محلولة.",ch:"تصحيح فقرة فيها أخطاء متعمّدة وشرح القاعدة.",home:"يكتب خمس جمل صحيحة عن يومه بخط جميل."},custom:{mat:["حسب موضوع الجلسة"],sup:"تبسيط المهمة وتقسيمها.",ch:"مهمة إثرائية مفتوحة.",home:"تطبيق عملي في البيت."}}
