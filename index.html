@@ -11933,6 +11933,18 @@ html[data-theme="dark"] .footer-tagline .hsl-en em{color:#8CC8FF}html[data-theme
 @media(max-width:640px){.hh{height:calc(345px + 63vw + 58px);background:linear-gradient(#CCEAFF,#E9F8FF 55%,#D3E7FB calc(100% - 70px))}.hh::before,.hh::after{bottom:58px;height:73vw;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 93%,transparent),linear-gradient(to right,#000 43%,transparent 59%);mask-image:linear-gradient(transparent,#000 32%,#000 93%,transparent),linear-gradient(to right,#000 43%,transparent 59%)}.hh::after{-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 93%,transparent),linear-gradient(to left,#000 41%,transparent 57%);mask-image:linear-gradient(transparent,#000 32%,#000 93%,transparent),linear-gradient(to left,#000 41%,transparent 57%)}.hh-in{padding-bottom:0}}
 
 
+.hmd{--md:#007E80;color:#103251;font-weight:700;letter-spacing:0}.hmd-w{position:relative;display:inline-block;color:var(--md);white-space:nowrap}
+.hmd-o{position:absolute;inset-inline:0;top:100%;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--md);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.hmd-o .f{fill:var(--md);stroke:none}.hmd-o .d{stroke-dasharray:14 16;stroke-width:6}.hmd-o.p{stroke-width:7.5;width:87%;inset-inline:6.5%}
+#main .section-head h2.hmd{padding-bottom:.75em!important}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gd-hmd h2{padding-bottom:.6em}
+.prose .ab-story .ab-md{margin:30px 0 74px;text-align:center}.ab-md .hmd{display:inline-grid;justify-items:center;font-size:2.1rem;line-height:1.5}.ab-md .hmd>.hmd-w{font-size:.688em;line-height:1.75}
+.gd-hab .hmd{--md:#7FE3DF;color:#fff;font-size:1.5rem;line-height:2.05;display:inline-block}
+html[data-theme="dark"] .hmd{--md:#6FD3D3;color:#EAF4FF}
+html[lang="en"] .hmd-o.s{width:3.4em;inset-inline:0;margin-inline:auto}html[lang="en"] .ab-md .hmd{font-size:1.75rem}@media(max-width:480px){html[lang="en"] .ab-md .hmd{font-size:1.4rem}}
+
+
 html.v2 :is(.v2-subjects, .em-page, .gx-s) { --em-ink: #0F2B4D; --em-title: #0D4C8C; --em-sub: #35516F; --em-glass: rgba(255,255,255,.72); --em-rim: rgba(255,255,255,.95); }
 html.v2 .v2-subjects { padding: 40px 0 34px !important; background: radial-gradient(ellipse 46% 42% at 50% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 100%); }
 html.v2 .v2-subjects .v2-sh { margin-bottom: 30px; }
@@ -21041,9 +21053,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c1df0a857eb3";
+    var s=document.createElement("script");s.src="app-more.js?v=dc681797ae0f";
     s.onload=function(){
-      if(window.__moreBuild==="c1df0a857eb3")return ok();
+      if(window.__moreBuild==="dc681797ae0f")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24026,11 +24038,15 @@ document.querySelectorAll("#homeSubj button").forEach(b=>b.addEventListener("cli
 loadLadder("islamic")
 try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("rv-in")
 io.unobserve(e.target)}}),{threshold:.12})
-void io}}catch(e){}}const VOICE_PHOTO="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/voices/"
+void io}}catch(e){}}const MD_SVG=(c,vb,d)=>`<svg class="hmd-o ${c}" viewBox="${vb}" aria-hidden="true" focusable="false">${d}</svg>`
+const MD={path:MD_SVG("p","0 0 928 82",'<path d="M3 77V40L48 20L93 40V77ZM38 76V54H58V76M828 77V40L878 26L926 40V77ZM852 76V54M876 76V54M900 76V54M878 26V4L914 11L880 18"/><path class="d" d="M100 52C240 30 340 25 436 25M490 25C600 25 700 34 822 52"/><ellipse cx="463" cy="25" rx="18" ry="11"/>'),say:MD_SVG("s","0 0 547 102",'<path d="M3 4C55 48 105 60 203 56L253 98L251 54C360 63 460 48 544 13"/>'),heart:MD_SVG("h","0 0 411 54",'<path d="M3 40C55 24 118 22 173 26M239 26C295 22 355 27 408 40"/><path class="f" d="M206 53C196 41 178 32 178 17C178 3 197 -1 206 11C215 -1 234 3 234 17C234 32 216 41 206 53Z"/>'),ruler:MD_SVG("r","0 0 572 62",'<path d="M8 3V58H568V3M78 58V28M148 58V16M218 58V28M288 58V3M358 58V28M428 58V16M498 58V28"/>')}
+const mdW=(w,o)=>`<span class="hmd-w">${w}${MD[o]}</span>`
+;
+const VOICE_PHOTO="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/site-public/voices/"
 const okVoicePhoto=u=>!!u&&u.startsWith(VOICE_PHOTO)&&/^[A-Za-z0-9._-]+\.(png|jpg|webp)$/.test(u.slice(VOICE_PHOTO.length))
 const LT_MARK='<svg class="lt-mark" viewBox="0 0 64 58" aria-hidden="true"><path d="M0 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H0z"/><path d="M36 0h24v27c0 14-6 24-19 30l-4-6c7-4 10-10 10-17H36z"/></svg>'
 const LT_FOLD='<svg class="lt-fold" viewBox="0 0 800 480" preserveAspectRatio="none" aria-hidden="true"><path d="M0 240L250 0H0Z" fill-opacity=".055"/><path d="M0 240L250 480H0Z" fill-opacity=".085"/><path d="M0 240L800 480H250Z" fill-opacity=".04"/><path d="M0 240L800 0H250Z" fill-opacity=".018"/><path class="lt-crease" d="M0 240H800M0 240L250 0M0 240L250 480M0 240L800 0M0 240L800 480"/></svg>'
-const lettersHtml=id=>`<section class="section lt" id="${id}" hidden aria-labelledby="${id}H"><div class="wrap">\n      <div class="section-head"><h2 id="${id}H">${CT("قالوا عن حراء","What they say about Hiraa")}</h2></div>\n      <div class="lt-desk"><div class="lt-fly" aria-hidden="true"><svg viewBox="0 0 240 90"><path d="M236 10C200 4 190 52 150 50S110 20 74 44"/></svg><img src="art/home/sky/plane.webp" alt="" loading="lazy" width="455" height="240"></div>\n        <article class="lt-paper no-tr"></article></div>\n      <div class="lt-nav no-tr" hidden>\n        <button type="button" class="lt-ar" data-go="-1" aria-label="${CT("الرسالة السابقة","Previous letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>\n        <span class="lt-cnt" aria-hidden="true"></span>\n        <button type="button" class="lt-ar" data-go="1" aria-label="${CT("الرسالة التالية","Next letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>\n      </div>\n    </div></section>`
+const lettersHtml=id=>`<section class="section lt" id="${id}" hidden aria-labelledby="${id}H"><div class="wrap">\n      <div class="section-head"><h2 id="${id}H" class="hmd" aria-label="${CT("قالوا عن حراء","What they say about Hiraa")}">${CT(`${mdW("قالـــوا","say")} عن حراء`,`${mdW("What they say","say")} about Hiraa`)}</h2></div>\n      <div class="lt-desk"><div class="lt-fly" aria-hidden="true"><svg viewBox="0 0 240 90"><path d="M236 10C200 4 190 52 150 50S110 20 74 44"/></svg><img src="art/home/sky/plane.webp" alt="" loading="lazy" width="455" height="240"></div>\n        <article class="lt-paper no-tr"></article></div>\n      <div class="lt-nav no-tr" hidden>\n        <button type="button" class="lt-ar" data-go="-1" aria-label="${CT("الرسالة السابقة","Previous letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>\n        <span class="lt-cnt" aria-hidden="true"></span>\n        <button type="button" class="lt-ar" data-go="1" aria-label="${CT("الرسالة التالية","Next letter")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>\n      </div>\n    </div></section>`
 let _shw=null
 const showcase=()=>{const p=_shw||(_shw=sb.rpc("site_showcase").then(x=>x))
 setTimeout(()=>{_shw=null},1500)
