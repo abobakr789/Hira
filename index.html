@@ -20131,9 +20131,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c26aad73c648";
+    var s=document.createElement("script");s.src="app-more.js?v=04f9400b7922";
     s.onload=function(){
-      if(window.__moreBuild==="c26aad73c648")return ok();
+      if(window.__moreBuild==="04f9400b7922")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21719,10 +21719,7 @@ const TRK_RE={igcse:/^IG-/,gcse:/^GC-/,alevel:/^AL-/},TRK_PRE={igcse:"IG-",gcse:
 ;
 ;
 ;
-;;;;;;const AR_PAST=[["2025-11","نوفمبر 2025"],["2025-05","مايو 2025"],["2024-10","أكتوبر 2024"],["2024-05","مايو 2024"],["2023-10","أكتوبر 2023"],["2023-06","يونيو 2023"],["2023-01","يناير 2023"],["2022-06","يونيو 2022"],["2021-11","نوفمبر 2021"],["2021-05","مايو 2021"],["2020-11","نوفمبر 2020"],["2020-03","مارس 2020"],["2019-06","يونيو 2019"]]
-const AR_PAST_NO={"2020-03":["MS"],"2021-05":["ER"]}
-;
-const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
+;;;;;;const AR_LET=["أ","ب","ج","د","هـ","و","ز","ح"]
 ;
 ;const arGramTypes=["extract","fill","mcq","transform"]
 ;
@@ -24775,7 +24772,7 @@ IG_PAPERS.push({id:"P5",title:"Mock Paper 5",qs:IG_P5.slice().sort((x,y)=>x.n-y.
 ;
 const IG_PAST=[]
 let IG_PP_P=null
-;const igPtsOf=(pt,k)=>k==="c"?pt.show||(pt.pts||[]).map(x=>x.join(" / ")):[...(pt.fs||(pt.forP||[]).map(x=>x.join(" / "))).map(x=>"for: "+x),...(pt.os||(pt.againstP||[]).map(x=>x.join(" / "))).map(x=>"against: "+x)]
+const igPtsOf=(pt,k)=>k==="c"?pt.show||(pt.pts||[]).map(x=>x.join(" / ")):[...(pt.fs||(pt.forP||[]).map(x=>x.join(" / "))).map(x=>"for: "+x),...(pt.os||(pt.againstP||[]).map(x=>x.join(" / "))).map(x=>"against: "+x)]
 const igPP=()=>IG_PP_P||(IG_PP_P=fetch("art/igcse/hiraa-papers.json").then(r=>r.json()).then(L=>{IG_PAST.push(...L)
 return L}).catch(()=>{IG_PP_P=null
 return[]}))
