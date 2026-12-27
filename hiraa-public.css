@@ -460,3 +460,12 @@ a,button,summary,:is(a,button,summary) *{text-decoration:none!important}
 html body :where(p,small,li,td,dd,figcaption,.muted)>a:not([class]):not(:has(*)){font-weight:700}
 :where(.linklike,.link-btn,.linkish,.rep-link,.tlink,.ra-link,.ec-leave){font-weight:700}
 @media (hover:hover){:where(p,small,li,td,dd,figcaption,.muted)>a:not([class]):not(:has(*)):hover,:is(.linklike,.link-btn,.linkish,.rep-link,.ra-link):hover{background:rgba(47,155,240,.16);border-radius:6px}}
+
+/* المواد بشعارات «اختر قسمك» بدل الصور الدائرية (27 Dec 2026): _tools/seo/emblems.py */
+:is(.subject-editorial, .rx-subj) .em-svg { display: block; width: 100%; max-width: 212px; height: auto; margin: 8px auto 16px; overflow: visible; }
+.em-svg > :is(.em-m1, .em-m2, .em-m3) { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { :is(.subject-editorial, .rx-subj) a:hover .em-m1 { transform: translate(-4px, -3px); } :is(.subject-editorial, .rx-subj) a:hover .em-m2 { transform: translate(4px, -3px); } :is(.subject-editorial, .rx-subj) a:hover .em-m3 { transform: translateY(-4px); } }
+@media (min-width: 1101px) { :is(.subject-editorial, .rx-subj) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 64' preserveAspectRatio='none'%3E%3Cpath d='M10 38C160 8 310 58 450 30S740 54 890 28' fill='none' stroke='%237DBBEE' stroke-width='2.5' stroke-dasharray='9 8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center 48px / 100% 76px no-repeat; } }
+@media (min-width: 1101px) { .subject-editorial:not(:has(> :nth-child(4))) { background-size: min(100%, 880px) 76px; } }
+@media (max-width: 700px) { .rx-subj > li:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .em-svg * { transition: none !important; } }
