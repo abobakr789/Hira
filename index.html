@@ -8676,6 +8676,11 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .c3-dlg footer{margin:0 28px;padding:12px 0 20px;border-top:1px solid #CBD8E2;color:#4A5668;font-size:.85rem;line-height:1.7}.c3-dlg footer p{margin:0}
 @media (max-width:700px){.c3-dlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:88dvh}.c3-dlg header{padding:16px 18px}.c3-dlg h2{font-size:1.3rem}.c3-g{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px}.c3-dlg footer{margin:0 18px}.c3-flt label{flex:1 1 140px;flex-direction:column;align-items:stretch;gap:2px}}
 
+.c3-nm{unicode-bidi:isolate;white-space:nowrap}span.c3-nm{display:inline-block}
+.lx-cats{scrollbar-width:none;-webkit-overflow-scrolling:touch}.lx-cats::-webkit-scrollbar{display:none}
+
+html:root .site-header .main-nav a.active,html:root .site-header .main-nav a.active:is(:hover,:focus-visible,:active){background:#fff;color:#0D4C8C}
+
 
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
@@ -20442,9 +20447,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=558e1a1218b5";
+    var s=document.createElement("script");s.src="app-more.js?v=51a08c1044e9";
     s.onload=function(){
-      if(window.__moreBuild==="558e1a1218b5")return ok();
+      if(window.__moreBuild==="51a08c1044e9")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21237,6 +21242,7 @@ for(let i=0;i<L.length;i+=200){try{const{data}=await sb.rpc("reading_card",{p_co
 const C3_BL="#1756A0",c3Kid=()=>c3On()&&!c3St(),c3PhN=n=>CT(...C3_PH[n]||C3_PH[0])
 ;
 ;
+const c3Nm=v=>`<bdi dir="ltr" class="c3-nm">${v}</bdi>`,c3Sc=x=>!!x&&+x.sc>0&&+x.l12>0
 ;
 const c3Tag=x=>`<span class="c3-ph" role="img" aria-label="${CT("طور ","Phase: ")}${CT(...C3_PH[x.ph])}"><i aria-hidden="true">${[1,2,3,4,5].map(n=>`<u class="${n<=x.ph?"on":""}"></u>`).join("")}</i>${CT(...C3_PH[x.ph])}</span>`
 const c3Deco=(el,code)=>{const x=C3.get(code)
@@ -21245,7 +21251,7 @@ const st=c3St()
 el.dataset.ph=x.ph
 if(x.genre)el.dataset.gn=x.genre
 if(st&&x.l12)el.dataset.l12=x.l12
-el.insertAdjacentHTML("beforeend",c3Tag(x)+(st&&x.sc!=null?`<small class="c3-sc">${CT("المستوى","Level")} <bdi dir="ltr">${x.l12}</bdi> ${CT("من 12","of 12")} · <bdi dir="ltr">${x.sc}</bdi></small>`:""))}
+el.insertAdjacentHTML("beforeend",c3Tag(x)+(st?`<small class="c3-sc">${c3Sc(x)?`${CT("المستوى","Level")} ${c3Nm(x.l12)} ${CT("من 12","of 12")} · ${c3Nm(x.sc)}`:CT("قيد القياس","Being measured")}</small>`:""))}
 let c3T=0
 const c3Try=new Set
 const c3Scan=async()=>{c3T=0
@@ -23014,12 +23020,13 @@ state.myTrack=v.track||"native"}state.vaSchool=v.role==="school_admin"?v.school|
 state.vaSubs=v.role==="hod"?[v.subj||1]:null
 state.vaDeleg=v.role==="coord"?{subject_id:v.subj||1,grades:VA_STAGES[v.stage||"p1"][2],perms:v.kit?["classes","curr","tt","kit"]:["classes","curr","tt"],by:"معاينة"}:null
 renderViewAs()}const VA_STAGES={p1:["الحلقة الأولى (1–4)","Cycle 1 (1–4)",[1,2,3,4]],p2:["الحلقة الثانية (5–8)","Cycle 2 (5–8)",[5,6,7,8]],p3:["الحلقة الثالثة (9–12)","Cycle 3 (9–12)",[9,10,11,12]]}
-function setViewAs(v){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
+function setViewAs(v,go){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
 else sessionStorage.removeItem("hira-viewas")}catch(e){}if(!v||v.role==="super_admin"){state.viewAs=null
 state.myGrades=[]
 state.myTrack=state.profile?state.profile.track:null}applyViewAs()
 renderAuthSlot()
-route()}function renderViewAs(){let bar=document.getElementById("viewAsBar")
+if(go&&go!==location.hash){state.shellKey=null
+location.hash=go}else route()}function renderViewAs(){let bar=document.getElementById("viewAsBar")
 if(!isRealSuper()){if(bar)bar.remove()
 document.body.classList.remove("has-va")
 return}if(!bar){bar=document.createElement("div")
@@ -23049,13 +23056,7 @@ bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null})
-if(r==="hod")location.hash="#/dept-lead"
-else if(r==="coord")location.hash="#/teacher"
-else if(r==="teacher")location.hash="#/teacher"
-else if(r==="student")location.hash="#/my"
-else if(r==="parent")location.hash="#/my"
-else location.hash="#/admin"})
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null},{hod:"#/dept-lead",coord:"#/teacher",teacher:"#/teacher",student:"#/my",parent:"#/my"}[r]||"#/admin")})
 const vs=bar.querySelector("#vaSubj"),vst=bar.querySelector("#vaStage"),vk=bar.querySelector("#vaKit")
 const upd2=()=>setViewAs({role,subj:+vs.value,stage:vst?vst.value:"p1",kit:vk?!!vk.value:false});[vs,vst,vk].forEach(x=>{if(x)x.onchange=upd2})
 const vsc=bar.querySelector("#vaSchool")

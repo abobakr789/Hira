@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="558e1a1218b5"
+window.__moreBuild="51a08c1044e9"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -381,8 +381,8 @@ const N=[0,0,0,0,0,0]
 L.forEach(b=>N[C3.get(b.code).ph]++)
 return L.length?N.indexOf(Math.max(...N)):1}
 var c3GT=n=>CT(`الصف ${Math.ceil(n/3)} · ف${(n-1)%3+1}`,`Grade ${Math.ceil(n/3)} · T${(n-1)%3+1}`)
-var c3Rng=L=>{const X=L.map(b=>C3.get(b.code)).filter(x=>x&&x.sc!=null),f=k=>{const v=X.map(x=>x[k]),a=Math.min(...v),b=Math.max(...v)
-return`<bdi dir="ltr">${a===b?a:a+"–"+b}</bdi>`}
+var c3Rng=L=>{const X=L.map(b=>C3.get(b.code)).filter(c3Sc),f=k=>{const v=X.map(x=>x[k]),a=Math.min(...v),b=Math.max(...v)
+return c3Nm(a===b?a:a+"–"+b)}
 return X.length?`<small class="c3-rng">${CT("المستوى","Level")} ${f("l12")} ${CT("من 12","of 12")} · ${CT("الدرجة","Score")} ${f("sc")}</small>`:""}
 var c3Filters=st=>c3On()?`<div class="c3-flt" role="group" aria-label="${CT("تصفية بالطور والنوع","Filter by phase and type")}"><label>${CT("الطور","Phase")} <select data-k="ph"><option value="">${CT("كل الأطوار","All phases")}</option>${C3_PH.slice(1).map((p,i)=>`<option value="${i+1}">${CT(...p)}</option>`).join("")}</select></label>\n    <label>${CT("نوع النص","Text type")} <select data-k="gn"><option value="">${CT("الكل","All")}</option><option value="literary">${CT("قصصي","Story")}</option><option value="informational">${CT("معلوماتي","Information")}</option></select></label>${st?`\n    <label>${CT("المستوى (1–12)","Level (1–12)")} <select data-k="l12"><option value="">${CT("الكل","All")}</option>${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("")}</select></label>`:""}</div><p class="c3-none" hidden>${CT("لا كتب بهذه الصفات هنا.","No books match here.")}</p>`:""
 var c3Wire=root=>{const f=root&&root.querySelector(".c3-flt")
@@ -398,12 +398,12 @@ if(n)n.hidden=!q.length||any>0})}
 var c3Open=async(code,title)=>{if(!c3St())return
 if(!(C3.get(code)||{}).full)await c3Load([code])
 const x=C3.get(code)
-if(!x||!x.full||x.sc==null){toast(CT("لا درجة لهذا الكتاب بعد.","No score for this book yet."))
+if(!x||!x.full||!c3Sc(x)){toast(CT("لا درجة لهذا الكتاب بعد.","No score for this book yet."))
 return}const d=document.createElement("dialog"),nq=C3_SK.reduce((a,k)=>a+((x.sk||{})[k[0]]||0),0),mx=Math.max(1,...C3_SK.map(k=>(x.sk||{})[k[0]]||0))
 d.className="c3-dlg"
 d.setAttribute("aria-labelledby","c3Ti")
 d.innerHTML=`<header><div><small>${CT("بطاقة حراء 3D","Hiraa 3D card")}</small><h2 id="c3Ti">${esc(title||"")}</h2><p>${x.genre==="literary"?CT("نص قصصي","Story"):CT("نص معلوماتي","Information text")}</p></div><button type="button" class="c3-cl" aria-label="${CT("إغلاق","Close")}">✕</button></header>\n      <div class="c3-g"><section><h3>${CT("صعوبة النص","Text difficulty")}</h3><div class="c3-n"><b><bdi dir="ltr">${x.sc}</bdi></b><span>± <bdi dir="ltr">${x.m}</bdi></span></div><div class="c3-bars" role="img" aria-label="${CT(`المستوى ${x.l12} من 12`,`Level ${x.l12} of 12`)}">${Array.from({length:12},(_,i)=>`<i class="${i+1===x.l12?"me":i+1<x.l12?"on":""}" style="height:${14+i*7}%"></i>`).join("")}</div><div class="c3-ax"><span>${CT("أسهل","Easier")}</span><span>${CT("أصعب","Harder")}</span></div><p><strong>${CT(`المستوى ${x.l12} من 12`,`Level ${x.l12} of 12`)}</strong> · ${CT("طور "+C3_PH[x.ph][0],C3_PH[x.ph][1]+" phase")}</p></section>\n      <section><h3>${CT("نوع النص والمهارات","Text type and skills")}</h3><p>${CT(`${nq} أسئلة في الكتاب`,`${nq} questions in the book`)}</p>${C3_SK.map(([k,a,e])=>{const n=(x.sk||{})[k]||0
-return`<div class="c3-sk"><span>${CT(a,e)}</span><b><bdi dir="ltr">${n}</bdi></b><i><u style="width:${100*n/mx}%"></u></i></div>`}).join("")}</section>\n      <section><h3>${CT("التشكيل والمسار","Vowelling and track")}</h3><div class="c3-n"><b><bdi dir="ltr">${x.tkp}%</bdi></b></div><p>${x.tk?CT("من كلمات النص عليها تشكيل.","of the words carry vowel marks."):CT("من الكلمات عليها تشكيل؛ يُشكَّل ما يلتبس.","of the words are marked, only where unclear.")}</p><p><strong>${CT(...C3_TR[x.tr]||C3_TR.N)}</strong></p></section></div>\n      <footer><p>${CT("مقياس حراء للقراءة، الإصدار 1.1 التمهيدي للاستعمال الداخلي. الهامش نحو ثلثي الحالات.","Hiraa Reading Scale, version 1.1, preliminary, for internal use. The margin covers about two thirds of cases.")}</p><p>${CT("تستند درجات هذا الإصدار إلى نماذج مدرّبة على بيانات","Scores in this version rest on models trained on data from")} <bdi dir="ltr">BAREC (CC-BY-SA-4.0)</bdi>.</p></footer>`
+return`<div class="c3-sk"><span>${CT(a,e)}</span><b><bdi dir="ltr">${n}</bdi></b><i><u style="width:${100*n/mx}%"></u></i></div>`}).join("")}</section>\n      <section><h3>${CT("التشكيل والمسار","Vowelling and track")}</h3><div class="c3-n"><b><bdi dir="ltr">${x.tkp}%</bdi></b></div><p>${x.tk?CT("من كلمات النص عليها تشكيل.","of the words carry vowel marks."):CT("من الكلمات عليها تشكيل؛ يُشكَّل ما يلتبس.","of the words are marked, only where unclear.")}</p><p><strong>${CT(...C3_TR[x.tr]||C3_TR.N)}</strong></p></section></div>\n      <footer><p>${CT("مقياس حراء للقراءة، الإصدار 1.1 التمهيدي للاستعمال الداخلي. الهامش نحو ثلثي الحالات.","Hiraa Reading Scale, version 1.1, preliminary, for internal use. The margin covers about two thirds of cases.")}</p><p>${CT("تستند درجات هذا الإصدار إلى نماذج مدرّبة على بيانات","Scores in this version rest on models trained on data from")} <span class="c3-nm"><bdi dir="ltr">BAREC (CC-BY-SA-4.0)</bdi>.</span></p></footer>`
 document.body.appendChild(d)
 d.addEventListener("close",()=>d.remove())
 d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".c3-cl"))d.close()})
