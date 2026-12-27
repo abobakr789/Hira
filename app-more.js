@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="cf03df96a7e4"
+window.__moreBuild="767af79441a2"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -26684,7 +26684,7 @@ const R={}
 S.forEach(s=>{R[s.id]=dxRow(s.id)})
 const took=S.filter(s=>R[s.id].total!=null)
 const share=f=>took.length?Math.round(took.filter(f).length/took.length*100):0
-const s70=share(s=>R[s.id].total>=70),s50=share(s=>R[s.id].total>=50)
+const s70=share(s=>R[s.id].total>=HS.ATT.above),s50=share(s=>R[s.id].total>=HS.ATT.inline)
 const judge=!took.length?"—":s70>=75?"متميز":s70>=61?"جيد جدًا":s70>=50?"جيد":s50>=75?"مقبول":"ضعيف"
 const RANGES=[[0,24],[25,49],[50,64],[65,74],[75,84],[85,100]]
 const domPctOf=(s,k,w)=>R[s.id][k]==null?null:R[s.id][k]/w*100
@@ -26702,7 +26702,7 @@ const seg=filter=>{const L=S.filter(filter).filter(s=>mark(s)!=null)
 const n=L.length
 if(!n)return null
 const pct=f=>Math.round(L.filter(f).length/n*100)
-const pAbove=pct(s=>mark(s)>=70),pInline=pct(s=>mark(s)>=50)
+const pAbove=pct(s=>mark(s)>=HS.ATT.above),pInline=pct(s=>mark(s)>=HS.ATT.inline)
 const P=L.filter(s=>prev(s)!=null)
 const pp=f=>P.length?Math.round(P.filter(f).length/P.length*100):null
 const pAp=pp(s=>gbProg(prev(s),mark(s))==="Above"),pOk=pp(s=>gbProg(prev(s),mark(s))!=="Below")
@@ -26712,7 +26712,7 @@ const all=seg(()=>true)
 body=`<div class="seg" style="margin-bottom:14px">${[["1","الفصل الأول"],["2","الفصل الثاني"],["3","الفصل الثالث"],["y","السنة"]].map(([k,n])=>`<a role="button" href="#/gradebook?class=${clsId}&tab=an&t=${k}" aria-pressed="${at===k}">${n}</a>`).join("")}</div>\n        ${all?`<div class="kpis"><div><b>${all.avg}</b><span>متوسط الفصل</span></div><div><b>${all.pInline}%</b><span>ضمن المتوقع أو أعلى (${HS.ATT.inline}+)</span></div><div><b>${all.pAbove}%</b><span>أعلى من المتوقع (${HS.ATT.above}+)</span></div><div><b>${all.pOk??"—"}${all.pOk!=null?"%":""}</b><span>تقدّم متوقع أو أعلى</span></div></div>\n        <div class="gb-judge"><div><span>حكم التحصيل</span><b>${all.att}</b></div><div><span>حكم التقدم</span><b>${all.prog}</b></div></div>\n        <div class="dist"><span>المستويات</span><div class="stack">${GB_BANDS.map((b,i)=>all.dist[i]?`<i style="width:${all.dist[i]/all.n*100}%;background:${b[3]}" title="${b[2]}">${b[1]} ${all.dist[i]}</i>`:"").join("")}</div></div>\n        <h2 style="margin-top:22px">حسب الفئات</h2>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>الفئة</th><th>العدد</th><th>المتوسط</th><th>ضمن المتوقع+</th><th>أعلى من المتوقع</th><th>حكم التحصيل</th><th>تقدم متوقع+</th><th>تقدم أعلى</th><th>حكم التقدم</th></tr></thead><tbody>\n          ${rows.map(([n,f])=>{const r=seg(f)
 if(!r)return""
 const few=r.n<GB_RULES.minGroup
-return`<tr><td>${n}</td><td>${r.n}</td><td>${r.avg}</td><td>${r.pInline}%</td><td>${r.pAbove}%</td><td><b>${few?`عدد قليل (${r.n})`:r.att}</b></td><td>${r.pOk??"—"}${r.pOk!=null?"%":""}</td><td>${r.pAp??"—"}${r.pAp!=null?"%":""}</td><td><b>${few?`عدد قليل (${r.n})`:r.prog}</b></td></tr>`}).join("")}\n        </tbody></table></div>\n        <p class="muted" style="font-size:.85rem">حكم التحصيل: متميز إذا بلغ 75% فأكثر «أعلى من المتوقع»، وجيد جدًا 61%، وجيد 50%، ومقبول إذا كان 75% «ضمن المتوقع أو أعلى»، وضعيف جدًا إذا لم يبلغ المتوقع إلا 15% أو أقل، وإلا ضعيف. حكم التقدم: بنسبة من تقدموا أعلى من المتوقع (75% متميز، 60% جيد جدًا، 50% جيد)، وإلا بنسبة من حافظوا على مستواهم أو تقدموا (75% مقبول، 15% ضعيف). لا يصدر حكم لمجموعة أقل من ${GB_RULES.minGroup} طلاب.</p>`:'<div class="empty"><strong>لا توجد درجات بعد</strong>أدخل درجات الفصل لتظهر التحليلات.</div>'}`}h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${clsId}">لوحة الفصل</a></div>\n        <h1>سجل الدرجات · ${esc(c.name)}</h1><p class="muted"><span dir="ltr">${GR(c.year_group)}</span> · ${c.track==="native"?"الناطقون بالعربية":"غير الناطقين"} · ${S.length} طالبًا</p>\n        <div class="term-tabs">${tabs.map(([k,n])=>`<a class="term-tab" style="text-decoration:none" href="#/gradebook?class=${clsId}&tab=${k}" aria-selected="${tab===k}">${n}</a>`).join("")}\n          <button class="btn btn-dawn btn-small" id="gbXlsx" style="margin-inline-start:auto" title="ملف حراء الاحترافي بكل أوراقه ومعادلاته ورسومه، مملوءًا ببيانات الفصل">تصدير بنموذج حراء (Excel)</button><button class="btn btn-ghost btn-small" id="gbXlsxQuick">تصدير سريع</button></div></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">${body}</div></section>`)
+return`<tr><td>${n}</td><td>${r.n}</td><td>${r.avg}</td><td>${r.pInline}%</td><td>${r.pAbove}%</td><td><b>${few?`عدد قليل (${r.n})`:r.att}</b></td><td>${r.pOk??"—"}${r.pOk!=null?"%":""}</td><td>${r.pAp??"—"}${r.pAp!=null?"%":""}</td><td><b>${few?`عدد قليل (${r.n})`:r.prog}</b></td></tr>`}).join("")}\n        </tbody></table></div>\n        <p class="muted" style="font-size:.85rem">حكم التحصيل: متميز إذا بلغ 75% فأكثر «أعلى من المتوقع»، وجيد جدًا 61%، وجيد 50%، ومقبول إذا كان 75% «ضمن المتوقع أو أعلى»، وضعيف جدًا إذا لم يبلغ المتوقع إلا 15% أو أقل، وإلا ضعيف. حكم التقدم: بنسبة من تقدموا أعلى من المتوقع (75% متميز، 60% جيد جدًا، 50% جيد)، وإلا بنسبة من كان تقدمهم ضمن المتوقع أو أعلى (75% مقبول، 15% ضعيف). لا يصدر حكم لمجموعة أقل من ${GB_RULES.minGroup} طلاب.</p>`:'<div class="empty"><strong>لا توجد درجات بعد</strong>أدخل درجات الفصل لتظهر التحليلات.</div>'}`}h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/teacher?class=${clsId}">لوحة الفصل</a></div>\n        <h1>سجل الدرجات · ${esc(c.name)}</h1><p class="muted"><span dir="ltr">${GR(c.year_group)}</span> · ${c.track==="native"?"الناطقون بالعربية":"غير الناطقين"} · ${S.length} طالبًا</p>\n        <div class="term-tabs">${tabs.map(([k,n])=>`<a class="term-tab" style="text-decoration:none" href="#/gradebook?class=${clsId}&tab=${k}" aria-selected="${tab===k}">${n}</a>`).join("")}\n          <button class="btn btn-dawn btn-small" id="gbXlsx" style="margin-inline-start:auto" title="ملف حراء الاحترافي بكل أوراقه ومعادلاته ورسومه، مملوءًا ببيانات الفصل">تصدير بنموذج حراء (Excel)</button><button class="btn btn-ghost btn-small" id="gbXlsxQuick">تصدير سريع</button></div></div></section>\n      <section class="section" style="padding-top:20px"><div class="wrap">${body}</div></section>`)
 const saveOne=async(sid,t,k,raw)=>{const mx=k==="fw"?80:["baseline","target"].includes(k)?100:20
 let v=raw===""||raw==null?null:Math.max(0,Math.min(mx,Number(raw)))
 if(raw!==""&&raw!=null&&isNaN(v))return false
@@ -26828,7 +26828,7 @@ const list=SS.filter(st=>R[st.id].total!=null)
 if(!confirm(`اعتماد محصلة التشخيصي خطًّا للأساس لـ ${list.length} طالبًا؟ يُستخدم في حساب التقدم.`))return
 let n=0
 for(const st of list){if(await saveOne(st.id,0,"baseline",R[st.id].total))n++}toast(`اعتُمد خط الأساس لـ ${n} طالبًا`)}
-document.getElementById("gbXlsx").onclick=()=>exportHiraWorkbook({c,S,val,clsId,teacher}).catch(e=>{console.error(e)
+document.getElementById("gbXlsx").onclick=()=>exportHiraWorkbook({c,S,val,clsId,teacher,baseline}).catch(e=>{console.error(e)
 toast("تعذّر إنشاء الملف: "+e.message)})
 document.getElementById("gbXlsxQuick")&&(document.getElementById("gbXlsxQuick").onclick=async()=>{if(!window.XLSX){await new Promise((res,rej)=>{const sc=document.createElement("script")
 sc.src=artUrl("art/lib/xlsx.full.min.js")
@@ -26849,7 +26849,7 @@ ws["!cols"]=head.map((x,i)=>({wch:i===1?26:14}))
 const wb=XLSX.utils.book_new()
 wb.Workbook={Views:[{RTL:true}]}
 XLSX.utils.book_append_sheet(wb,ws,`G${c.year_group}`)
-XLSX.writeFile(wb,`Hira_Gradebook_${c.name}_G${c.year_group}.xlsx`)})}async function exportHiraWorkbook({c,S,val,clsId,teacher}){toast("جارٍ إعداد الملف…")
+XLSX.writeFile(wb,`Hira_Gradebook_${c.name}_G${c.year_group}.xlsx`)})}async function exportHiraWorkbook({c,S,val,clsId,teacher,baseline}){toast("جارٍ إعداد الملف…")
 if(!window.JSZip)await new Promise((res,rej)=>{const sc=document.createElement("script")
 sc.src=artUrl("art/lib/jszip.min.js")
 sc.onload=res
@@ -26912,6 +26912,7 @@ let v=null
 if(a&&domCount[d]){const mine=ans.filter(x=>x.attempt_id===a.id&&qDom[x.question_id]===d)
 v=Math.round(mine.filter(x=>x.is_correct).length/domCount[d]*DW[d]*2)/2}else if(a)missingDom++
 await setCell("التشخيصي",col+r,v)}await setCell("التشخيصي","N"+r,val(s.id,0,"target"))
+await setCell("التشخيصي","P"+r,baseline(s.id))
 for(const t of[1,2,3])for(let j=0;j<7;j++)await setCell(`الفصل ${t}`,COMP_COLS[j]+r,val(s.id,t,COMP_KEYS[j]))}for(const n of Object.keys(sheets))zip.file(sheets[n].p,sheets[n].x)
 zip.file("xl/workbook.xml",wbXml.replace(/<calcPr([^>]*)\/>/,(m0,a1)=>`<calcPr${a1.replace(/ fullCalcOnLoad="[^"]*"/,"")} fullCalcOnLoad="1"/>`))
 if(zip.file("xl/calcChain.xml"))zip.remove("xl/calcChain.xml")
