@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="767af79441a2"
+window.__moreBuild="a224d723f162"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -26855,7 +26855,7 @@ sc.src=artUrl("art/lib/jszip.min.js")
 sc.onload=res
 sc.onerror=()=>rej(new Error("تعذّر تحميل أداة الملفات"))
 document.head.appendChild(sc)})
-const resp=await fetch("hira-gradebook-template.xlsx",{cache:"no-cache"})
+const resp=await fetch("hira-gradebook-template.xlsx?t="+Date.now(),{cache:"no-store"})
 if(!resp.ok)throw new Error("ملف النموذج غير موجود على الموقع")
 const zip=await JSZip.loadAsync(await resp.arrayBuffer())
 const wbXml=await zip.file("xl/workbook.xml").async("string"),rels=await zip.file("xl/_rels/workbook.xml.rels").async("string")
