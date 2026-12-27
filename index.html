@@ -8737,6 +8737,7 @@ html:root .tz-nav button[aria-selected="true"]{background:#1266BB;color:#fff}
 html[data-theme="dark"] .lp-tbl th{background:var(--stone-2);color:var(--ink)}
 html[data-theme="dark"] :is(.mdr-bar,.rlog-slots i:not(.on)){background:#26384B}
 @media(max-width:640px){.rlog-tb{font-size:13px;line-height:1.5}.rlog-tb th,.rlog-tb td{padding:8px 4px}.rlog-tb :is(th,td):first-child{display:none}.rlog-tb td .mdr-bar{min-width:0;width:100%}}
+.week-nums.rlog-sum{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
 
 
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
@@ -20922,9 +20923,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=985e25160e9a";
+    var s=document.createElement("script");s.src="app-more.js?v=8070bba35d7d";
     s.onload=function(){
-      if(window.__moreBuild==="985e25160e9a")return ok();
+      if(window.__moreBuild==="8070bba35d7d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
