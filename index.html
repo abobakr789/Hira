@@ -13708,17 +13708,17 @@ html.v2.v2-subj #ladder.mh-lad.nn .grade-tile { align-items: start; padding-bloc
 @media (max-width: 860px) { .mh-bdg { justify-content: center; } .mh-top .seg { margin-inline: auto; } .mh-top .gs-box { flex-basis: 100%; } html.v2.v2-subj #ladder.mh-lad.nn .grade-tile { align-content: start; row-gap: 5px; padding-inline: 6px !important; } html.v2.v2-subj #ladder.mh-lad.nn .grade-tile .v2-num { grid-row: auto; } html.v2.v2-subj #ladder.mh-lad .grade-tile .g { color: var(--ink); font-size: .82rem !important; } }
 
 
-.mh-ut { flex-wrap: wrap; } .grade-bar .mh-ut .term-tab { padding-inline: 14px; }
-@media (max-width: 860px) { .grade-bar .term-tabs.mh-ut { flex: none; width: 100%; display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); } .grade-bar .mh-ut .term-tab { min-height: 46px; padding-inline: 4px; white-space: normal; text-align: center; line-height: 1.4; } .grade-bar.mh .subj-more { padding: 10px 0 !important; } .grade-bar.mh .subj-more .btn { flex: 1; min-height: 46px; flex-direction: row; font-size: .9rem; } }
-.mh-level { padding-top: 26px !important; } .mh-level .mh-rev { margin: 0 0 18px; }
 html.v2.v2-subj #ladder.mh-lad .grade-tile .g { white-space: normal; line-height: 1.5; }
-.mh-uq { margin: 0; max-width: none; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 1.12rem; font-weight: 600; line-height: 1.85; color: var(--ink); } .mh-uq small { display: block; color: var(--hira); font-size: .84rem; font-weight: 700; }
-html.v2.v2-year .lesson-row.mh-lr { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 62px; } .mh-lr .t { line-height: 1.7; }
-.mh-lr .idx { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--mh-s); font-variant-numeric: tabular-nums; } .mh-lr.nx .idx { background: var(--paper); } .mh-lr.ex .idx { background: none; } .mh-lr.ex .t { font-weight: 500; }
-.mh-lr .mh-lamp { width: 17px; height: 23px; } .mh-lr .meta { gap: 14px; }
-html.v2.v2-year .lesson-row.mh-lr.nx { background: #E3F3FF !important; }
+.mh-find { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; } .mh-find .lsrch { flex: 1 1 320px; } .mh-pdfs { display: flex; gap: 8px; } .mh-pdfs .btn { min-height: 42px; background: var(--paper); color: #0D4C8C; border: 1px solid #B9DAF5; border-radius: 8px; box-shadow: none; } .mh-pdfs .btn:hover { background: #E9F5FF; border-color: #1266BB; }
+@media (max-width: 720px) { .mh-find .lsrch { flex-basis: 100%; } .mh-pdfs { flex: 1 1 100%; } .mh-pdfs .btn { flex: 1; justify-content: center; } }
+.mh-level .mh-rev { margin: 0 0 18px; } .mh-level .unit { scroll-margin-top: 90px; }
+.mh .mh-uq { display: block; max-width: none; padding: 12px 18px; border-bottom: 1px solid var(--stone-2); color: var(--ink); text-decoration: none; line-height: 1.8; } a.mh-uq:hover { background: var(--stone); } .mh-uq small { display: block; color: var(--hira); font-size: .84rem; font-weight: 700; } .mh-uq b { display: block; font-size: 1.05rem; font-weight: 600; }
+.mh-level .lesson-row .t { line-height: 1.7; } .mh-level .lesson-row .meta .mh-lamp { width: 17px; height: 23px; } .mh-level .tp-term h3 { font-weight: 800; }
+html.v2.v2-year .lesson-row.mh-nx { background: #E3F3FF !important; }
 .mh-shut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 26px 18px; color: var(--ink); } .mh-shut .lock-ic { width: 22px; height: 22px; }
-@media (max-width: 600px) { html.v2.v2-year .lesson-row.mh-lr { grid-template-columns: 34px minmax(0, 1fr); padding-inline: 12px !important; } .mh-lr .meta { grid-column: 2; } .mh-lr .meta:empty { display: none; } }
+
+
+.mh-as { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); } .mh-as :is(iframe, video) { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; background: #0B2F52; } .mh-as.worksheet iframe { aspect-ratio: auto; height: min(1100px, 82vh); background: #fff; } .mh-as-h { display: flex; justify-content: flex-end; margin: 0 0 10px; }
 
 
 .mh-hm > span:not(.mh-audio)+span:not(.mh-audio)::before { content: "·"; margin-inline-end: 12px; }
@@ -13738,10 +13738,11 @@ html.v2 .page-head.lesson-hero h1.mh-tk { line-height: 1.8; } .lesson-hero h1:fo
 .mh-read .mh-rev { margin: 0 0 14px; }
 
 
+:root[data-theme="dark"] .mh-pdfs .btn { color: #CFE6FB; border-color: #2B567F; } :root[data-theme="dark"] .mh-pdfs .btn:hover { background: #17395A; } :root[data-theme="dark"] .mh :is(.lsrch-res) { background: var(--paper); } :root[data-theme="dark"] .mh .lsrch-row:hover { background: var(--mh-s); }
 .page-head.subject-hero:has(.mh-hs) :is(.crumbs, .crumbs a:not(.pg-back)) { color: #041B30 !important; } 
 :root[data-theme="dark"] .mh .gs-box input, :root[data-theme="dark"] .mh .gs-list { background: var(--paper); border-color: var(--line); color: var(--ink); } :root[data-theme="dark"] .mh .gs-list b { color: var(--ink); } :root[data-theme="dark"] .mh :is(.gs-count, .gs-wait, .gs-none, .gs-meta) { color: var(--muted); } :root[data-theme="dark"] .mh .gs-none { background: var(--paper); border-color: var(--line); } :root[data-theme="dark"] .mh .gs-list a:is(:hover, :focus) { background: var(--mh-s); } :root[data-theme="dark"] .mh .gs-list li+li { border-color: var(--line); }
-:root[data-theme="dark"] .mh-hb i { background: #17395A; color: #CFE6FB; } :root[data-theme="dark"].v2.v2-year .lesson-row.mh-lr.nx { background: #15304A !important; } :root[data-theme="dark"].v2.v2-subj #ladder .grade-tile .mh-st { color: #FFB454; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mh-hb i { background: #17395A; color: #CFE6FB; } :root:not([data-theme="light"]).v2.v2-year .lesson-row.mh-lr.nx { background: #15304A !important; } :root:not([data-theme="light"]).v2.v2-subj #ladder .grade-tile .mh-st { color: #FFB454; } }
+:root[data-theme="dark"] .mh-hb i { background: #17395A; color: #CFE6FB; } :root[data-theme="dark"].v2.v2-year .lesson-row.mh-nx { background: #15304A !important; } :root[data-theme="dark"].v2.v2-subj #ladder .grade-tile .mh-st { color: #FFB454; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mh-hb i { background: #17395A; color: #CFE6FB; } :root:not([data-theme="light"]).v2.v2-year .lesson-row.mh-nx { background: #15304A !important; } :root:not([data-theme="light"]).v2.v2-subj #ladder .grade-tile .mh-st { color: #FFB454; } }
 :root[data-theme="dark"] .mh { --mh-on: #FFB454; --mh-of: #6F7F92; } :root[data-theme="dark"] .mh-rev { background: #3A2708; color: #FFD9A0; }
 :root[data-theme="dark"] .mh :is(.mh-words, .mh-figs, .mh-strip, .mh-say) img { background: #fff; border-radius: 10px; padding: 4px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mh { --mh-on: #FFB454; --mh-of: #6F7F92; } :root:not([data-theme="light"]) .mh-rev { background: #3A2708; color: #FFD9A0; } :root:not([data-theme="light"]) .mh :is(.mh-words, .mh-figs, .mh-strip, .mh-say) img { background: #fff; border-radius: 10px; padding: 4px; } }
@@ -21053,9 +21054,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=ece791c1573d";
+    var s=document.createElement("script");s.src="app-more.js?v=77ced5ab1e1d";
     s.onload=function(){
-      if(window.__moreBuild==="ece791c1573d")return ok();
+      if(window.__moreBuild==="77ced5ab1e1d")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24168,6 +24169,7 @@ try{const{data}=await sb.rpc("my_held_tests")
 return(data||[]).map(x=>({assessment_id:x.assessment_id,submitted_at:x.submitted_at,score:null,max_score:null,held:true}))}catch(e){return[]}}
 ;
 ;const SS_BOOKS={"10-1":[[1,"الكتاب الأساسي","Main book","العمق التاريخي للفكر الاتحادي","The Historical Depth of Federal Thought"],[4,"كتاب القراءة · الفصل الأول","Reading book · Chapter 1","الفيدرالية في الإمارات","Federalism in the UAE"]],"10-2":[[1,"الكتاب الأساسي","Main book","التنمية المستدامة","Sustainable Development"],[5,"كتاب القراءة · الفصل الثاني","Reading book · Chapter 2","الفيدرالية في الإمارات","Federalism in the UAE"]],"10-3":[[1,"الكتاب الأساسي","Main book","الاتجاهات المستقبلية للطاقة","Future Energy Trends"],[7,"كتاب القراءة · الفصل الثالث","Reading book · Chapter 3","الفيدرالية في الإمارات","Federalism in the UAE"]],"11-1":[[1,"الكتاب الأساسي","Main book","نهج زايد الأخلاقي","Zayed's Ethical Approach"],[2,"كتاب القراءة · الفصول 1–4","Reading book · Chapters 1–4","الجزر الثلاث المحتلة","The Three Occupied Islands"],[3,"قراءة","Reading","الأحداث الجارية والقراءة الخارجية","Current events and wider reading"]],"11-2":[[1,"الكتاب الأساسي","Main book","مواقع العين الثقافية","Cultural Sites of Al Ain"],[6,"كتاب القراءة · الفصول 5–8","Reading book · Chapters 5–8","الجزر الثلاث المحتلة","The Three Occupied Islands"]],"11-3":[[1,"الكتاب الأساسي","Main book","أمن الماء والغذاء في الخليج العربي","Water and Food Security in the Arabian Gulf"],[6,"كتاب القراءة","Reading book","التربية الأخلاقية في العصر الرقمي","Moral Education in the Digital Age"],[12,"كتاب القراءة · الفصول 9–11","Reading book · Chapters 9–11","الجزر الثلاث المحتلة","The Three Occupied Islands"],[13,"قراءة","Reading","الأحداث الجارية","Current events"]],"12-1":[[1,"الكتاب الأساسي","Main book","سرد الذات","My Early Life"],[4,"كتابا القراءة","Reading books","بقوة الاتحاد، والتاريخ الطبيعي لطائر الحبارى الآسيوي","With United Strength, and The Natural History of the Asian Houbara"],[6,"قراءة","Reading","الأحداث الجارية","Current events"]]}
+;
 ;
 ;const TT_ALL=[["arabic","📖","اللغة العربية","Arabic"],["islamic","🕌","التربية الإسلامية","Islamic Education"],["social","🌍","الدراسات الاجتماعية","Social Studies"],["ittihad","🇦🇪","الهوية الوطنية","National Identity"],["sanaa","🤝","السنع الإماراتي","Emirati Sanaa"]]
 ;
@@ -29989,7 +29991,11 @@ const MH_TTL=150*6e4
 ;
 ;
 ;;;
-;;;
+;;
+;
+;const MH_AS=[["slides","العرض التقديمي","Presentation"],["worksheet","ورقة العمل","Worksheet"],["video","الفيديو","Video"]]
+;
+;;;;;
 ;const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
 const ECA_ABOUT={prayer:["يتوضأ الطالب ويصلي بخطوات صحيحة، ويفهم ما يفعله.","Students perform wudu and prayer correctly and understand each step."],tajweed:["يقرأ الطالب من المصحف مطبّقًا أحكام التجويد حكمًا بعد حكم.","Students recite from the Mushaf, learning one tajweed rule at a time."],seerah:["رحلة في حياة النبي ﷺ من مكة إلى المدينة، بأحداثها ودروسها.","A journey through the life of the Prophet ﷺ, its events and its lessons."],nabati:["يسمع الطالب القصيدة النبطية ويفهمها ويلقيها في مجلس.","Students listen to Nabati poems, understand them and recite in a majlis."],speech:["من جملة أمام زميل إلى كلمة كاملة أمام جمهور.","From one sentence to a friend to a full talk before an audience."],reading:["يختار الطالب كتبه، ويناقشها، ويقنع غيره بقراءتها.","Students choose books, discuss them and persuade others to read them."],writing:["من فكرة صغيرة إلى نص يُنشر في كتاب النادي.","From a small idea to a text published in the club book."],identity:["رموز الوطن وعاداته وحكايات أهله، يقدّمها الطلاب بأنفسهم.","National symbols, customs and family stories, presented by the students."],arabic:["خط واضح، وإملاء سليم، وجملة مضبوطة.","Clear handwriting, sound spelling and well-formed sentences."],custom:["نادٍ يبني المشرف جلساته بنفسه.","A club whose sessions the supervisor writes."]}
 const ECA_DAYS=[["الأحد","Sun"],["الاثنين","Mon"],["الثلاثاء","Tue"],["الأربعاء","Wed"],["الخميس","Thu"],["الجمعة","Fri"],["السبت","Sat"]]
