@@ -16354,7 +16354,15 @@ if(n<MIN_N||k<5)return null
 const items=ids.map((id,j)=>{const p=difficulty(M.map(r=>r[j])),r=pointBiserial(M,j)
 return{id,p,r,flag:p>.95?"easy":p<.15?"hard":r==null||r<.1?"disc":null}})
 return{n,k,alpha:alpha(M),items,weak:items.filter(x=>x.flag),solid:n>=SOLID_N}}
-return{BASE,guessPct,optCount,rangeTxt,guessTxt,PROG,MASTER,CUTS:{GAIN_EXP,GAIN_ABOVE,POST_ABOVE,POST_EXP,CEIL_ABOVE,HOLD,DROP},pct,baseBand,gain,gTxt,progress,groupGain,rubricKeys,reciteMax,reciteMarks,reciteProgress,finalPost,anchorShare,outcomeLevel,alpha,difficulty,pointBiserial,itemStats}})();(function(root){"use strict"
+const nearLessons=(rows,ref)=>{const R=typeof ref==="function"?ref:()=>ref
+const key=r=>{const L=r.lessons,u=L&&L.units,q=R(r.outcome_id)||{}
+if(!u)return null
+const y=+q.y||0,t=+q.t||0,g=+u.year_group||0,m=+u.term||0
+return[y?Math.abs(g-y):0,g,t?m===t?0:m<t?t-m:2+m-t:m,String(L.code||"")]}
+return(rows||[]).map(r=>[key(r),r]).sort(([a],[b])=>{if(!a||!b)return a?-1:b?1:0
+for(let i=0;i<4;i++)if(a[i]!==b[i])return a[i]<b[i]?-1:1
+return 0}).map(x=>x[1])}
+return{nearLessons,BASE,guessPct,optCount,rangeTxt,guessTxt,PROG,MASTER,CUTS:{GAIN_EXP,GAIN_ABOVE,POST_ABOVE,POST_EXP,CEIL_ABOVE,HOLD,DROP},pct,baseBand,gain,gTxt,progress,groupGain,rubricKeys,reciteMax,reciteMarks,reciteProgress,finalPost,anchorShare,outcomeLevel,alpha,difficulty,pointBiserial,itemStats}})();(function(root){"use strict"
 const TR=typeof TermRules!=="undefined"?TermRules:require("./termrules.js"),C=TR.CUTS
 const EPS=1e-9,num=x=>x==null||x===""||!isFinite(+x)?null:+x,clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const CMP={below:["دون المتوقع","Below expected"],in_line:["ضمن المتوقع","In line with expected"],above:["أعلى من المتوقع","Above expected"]}
@@ -20948,9 +20956,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=8070bba35d7d";
+    var s=document.createElement("script");s.src="app-more.js?v=e67d4a351149";
     s.onload=function(){
-      if(window.__moreBuild==="8070bba35d7d")return ok();
+      if(window.__moreBuild==="e67d4a351149")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};

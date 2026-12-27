@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="8070bba35d7d"
+window.__moreBuild="e67d4a351149"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -7168,8 +7168,8 @@ return m>=7&&m<=9?0:m>=10||m<=1?1:2}
 var niOf=f=>NI_ST.find(x=>x[4]===f.kind&&x[5]===f.term)||NI_ST[0]
 var ttTerm=(sid,t)=>sid===6?t===3?3:1:t
 var ttFormName=(f,sid,en)=>sid===6?(x=>en?`${x[1]} (${x[3]})`:`${x[0]} (${x[2]})`)(niOf(f)):`${f.kind==="post"?en?"Post-test":"الاختبار البعدي":en?"Diagnostic":"الاختبار التشخيصي"} · ${TERMS[f.term]}`
-var supLessons=(ids,sid)=>{const q=sb.from(sid===6?"outcome_support_lessons":"lesson_outcomes").select(`outcome_id, lessons${sid===6?"!inner":""}(code, title_ar, title_en, units(track, term, year_group))`).in("outcome_id",ids)
-return sid===6?q.order("sort_order"):q}
+var supLessons=(ids,sid,ref)=>{const q=sb.from(sid===6?"outcome_support_lessons":"lesson_outcomes").select(`outcome_id, lessons${sid===6?"!inner":""}(code, title_ar, title_en, units(track, term, year_group))`).in("outcome_id",ids)
+return sid===6?q.order("sort_order"):q.then(r=>({...r,data:TermRules.nearLessons(r.data,ref)}))}
 var ttDiagTerm=(sid,t)=>sid===6?1:t
 var ttFormChoices=sid=>{const d=new Date,y0=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1,W=[];[1,2,3].forEach(t=>["diagnostic","post"].forEach(k=>{if(sid===6&&(t===2||t===3&&k==="diagnostic"))return
 W.push({id:`t${t}${k[0]}`,term:t,kind:k,code:`T${t}${k==="post"?"P":"D"}`,academic_year:`${y0}-${y0+1}`,name_ar:sid===6?ttFormName({kind:k,term:t},6):`${k==="post"?"البعدي":"التشخيصي"} · ${TERMS[t]}`,name_en:sid===6?ttFormName({kind:k,term:t},6,true):`${k==="post"?"Post-test":"Diagnostic"} · Term ${t}`})}))
@@ -20758,7 +20758,7 @@ const outs=Object.values(byOut).sort((x,y)=>x.o.sort_order-y.o.sort_order)
 const weakIds=outs.filter(x=>!isPerfO(x.o)&&levelOf(x.ok/x.n)!=="mastered").map(x=>x.o.id)
 let reBy={}
 if(weakIds.length&&a&&["diagnostic","post"].includes(a.kind)){const{data:rr}=await sb.from("recheck_results").select("outcome_id, n, ok, created_at").eq("form_id",id).eq("student_id",me).order("created_at",{ascending:false});(rr||[]).forEach(r=>{if(!reBy[r.outcome_id])reBy[r.outcome_id]=r})}let lessonsFor={}
-if(weakIds.length){const{data:lo}=await supLessons(weakIds,a.subject_id);(lo||[]).forEach(r=>{if(r.lessons&&r.lessons.units&&r.lessons.units.track===a.track)(lessonsFor[r.outcome_id]=lessonsFor[r.outcome_id]||[]).push(r.lessons)})}let pre=null
+if(weakIds.length){const{data:lo}=await supLessons(weakIds,a.subject_id,{y:a.year_group,t:a.term});(lo||[]).forEach(r=>{if(r.lessons&&r.lessons.units&&r.lessons.units.track===a.track)(lessonsFor[r.outcome_id]=lessonsFor[r.outcome_id]||[]).push(r.lessons)})}let pre=null
 if(a&&a.kind==="post"){const{data:d}=await sb.from("assessments").select("id").eq("kind","diagnostic").eq("year_group",a.year_group).eq("subject_id",a.subject_id).eq("track",a.track).eq("term",ttDiagTerm(a.subject_id,a.term)).limit(1)
 if(d&&d[0]){const{data:pa}=await sb.from("attempts").select("id, score, max_score").eq("assessment_id",d[0].id).eq("student_id",me).not("submitted_at","is",null).limit(1)
 if(pa&&pa[0]){const{data:pans}=await sb.from("attempt_answers").select("question_id, is_correct").eq("attempt_id",pa[0].id)
@@ -20785,7 +20785,7 @@ if(rows.length<2)return""
 return`<div class="card" style="margin:0 0 18px;padding:16px 18px"><h3 style="margin:0 0 4px">${nnR?"Skills profile":"ملفّ المهارات"}</h3><p class="muted" style="margin:0 0 10px">${nnR?"Each skill is measured by 3 or more questions.":"كل مهارة مقيسة بثلاثة أسئلة أو أكثر."}</p>\n            ${rows.map(([d,e])=>{const p=Math.round(e.ok/e.n*100),lv=levelOf(e.ok/e.n)
 return`<div style="display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:10px;align-items:center;margin:6px 0"><span>${esc(nnR?DOMS_AR[d][1]:DOMS_AR[d][0])}</span><span style="height:10px;border-radius:6px;background:var(--line);overflow:hidden"><span class="lv ${lv}" style="display:block;height:100%;width:${p}%;padding:0;border-radius:6px"></span></span><small><b>${e.ok}/${e.n}</b> · <span class="lv ${lv}">${LEVEL_AR[lv]}</span></small></div>`}).join("")}</div>`})()}\n        <div class="legend"><span class="lv mastered">أتقن</span><span class="lv developing">قريب من الإتقان</span><span class="lv needs_support">يحتاج دعمًا</span>${outs.some(x=>isPerfO(x.o))?`<span class="lv prep" title="${PREP_TIP}">${PREP_AR}</span>`:""}</div>\n        <div class="mastery-list">${outs.map(x=>{if(isPerfO(x.o))return`<div class="m-item prep"><div class="m-head"><span><span class="lv prep">${PREP_AR}</span> <small class="muted">${x.ok}/${x.n}</small></span><code>${esc(x.o.code)}</code></div><p>${esc(nnR&&x.o.statement_en?x.o.statement_en:OT(x.o))}</p><p class="muted">${PREP_TIP}</p></div>`
 const lv=levelOf(x.ok/x.n)
-const ls=(lessonsFor[x.o.id]||[]).filter((v,k,arr)=>arr.findIndex(y=>y.code===v.code)===k)
+const ls=(lessonsFor[x.o.id]||[]).filter((v,k,arr)=>arr.findIndex(y=>y.code===v.code)===k).slice(0,3)
 const pb=pre&&pre.byOut[x.o.id]
 const plv=pb?levelOf(pb.ok/pb.n):null
 return`<div class="m-item ${lv}"><div class="m-head"><span>${lv==="mastered"?'<span class="badge-star" aria-hidden="true">⭐</span>':""}${plv&&plv!==lv?`<span class="lv ${plv}">${LEVEL_AR[plv]}</span> ← `:""}<span class="lv ${lv}">${LEVEL_AR[lv]}</span>${x.n===1?` <small class="muted" title="${nnR?"Measured by one question only; the re-check adds evidence.":"قيس بسؤال واحد فقط؛ إعادة القياس تضيف أدلة."}">· ${nnR?"1 question: early indicator":"سؤال واحد: مؤشر أولي"}</small>`:""}</span><code>${esc(x.o.code)}</code></div>\n            <p>${esc(nnR&&x.o.statement_en?x.o.statement_en:OT(x.o))}</p>\n            ${reBy[x.o.id]?(()=>{const r=reBy[x.o.id],good=r.n>=2&&r.ok/r.n>=TermRules.MASTER
@@ -22835,7 +22835,13 @@ const dP=(sid2,d)=>{const e=dd[sid2]&&dd[sid2][d]
 return e&&e[1]>=3?Math.round(e[0]/e[1]*100):null}
 const domI=DKEYS.map(d=>({d,r:benchInsp(took.map(s2=>dP(s2.id,d)))})).filter(x=>x.r)
 let weak=Object.keys(oc).filter(o=>oc[o][1]>=10).map(o=>({id:o,code:OI[o].code,st_ar:OI[o].statement_ar,st_en:OI[o].statement_en,pct:Math.round(oc[o][0]/oc[o][1]*100)})).filter(o=>o.pct<60).sort((a,b)=>a.pct-b.pct).slice(0,8)
-if(weak.length){const{data:lo}=await supLessons(weak.map(o=>o.id),sid)
+if(weak.length){const ygOf={},wy={}
+S.forEach(s=>{ygOf[s.id]=s.yg})
+ans.forEach(x=>{const o=qO[x.question_id],y=ygOf[postAtt[x.attempt_id]]
+if(!o||!y||x.is_correct)return
+const e=wy[o]=wy[o]||{}
+e[y]=(e[y]||0)+1})
+const{data:lo}=await supLessons(weak.map(o=>o.id),sid,o=>({y:+(Object.entries(wy[o]||{}).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0]||[0])[0],t:term}))
 weak=weak.map(o=>({...o,les:((lo||[]).find(x=>x.outcome_id===o.id&&x.lessons)||{}).lessons||null}))}const TN=["","الأول","الثاني","الثالث"],y0=(new Date).getMonth()>=7?(new Date).getFullYear():(new Date).getFullYear()-1
 const w={id:null,name_ar:NI?NI_ST[term===3?2:1][0]:`الفصل الدراسي ${TN[term]}`,name_en:NI?NI_ST[term===3?2:1][1]:`Term ${term}`,academic_year:`${y0}-${y0+1}`},pw={name_ar:"التشخيصي",name_en:"the diagnostic test"}
 const r=tot.r
@@ -29458,7 +29464,7 @@ const{data:keys}=qs.length?await sb.from("question_keys").select("question_id, c
 const key={};(keys||[]).forEach(k=>{key[k.question_id]=typeof k.correct==="string"?k.correct:k.correct&&k.correct.model?k.correct.model:String(k.correct)})
 const outIds=[...new Set(qs.map(q=>q.outcome_id).filter(Boolean))]
 const lessonsFor={}
-if(outIds.length){const{data:lo}=await supLessons(outIds,a.subject_id);(lo||[]).forEach(r=>{const L=r.lessons
+if(outIds.length){const{data:lo}=await supLessons(outIds,a.subject_id,{y:a.year_group,t:a.term});(lo||[]).forEach(r=>{const L=r.lessons
 if(!L||!L.units||L.units.track!==a.track||L.units.year_group!==a.year_group)return
 if(a.kind!=="lesson_quiz"&&a.subject_id!==6&&L.units.term!==a.term)return
 const arr=lessonsFor[r.outcome_id]=lessonsFor[r.outcome_id]||[]
@@ -29848,7 +29854,7 @@ const ids=(el.dataset.gst||"").split(",").filter(Boolean)
 const done=ids.filter(id=>last[id+"|"+el.dataset.gout]),ok=done.filter(id=>{const r=last[id+"|"+el.dataset.gout]
 return r.n>=2&&r.ok/r.n>=TermRules.MASTER})
 box.innerHTML=done.length?`🔁 إعادة القياس: <b>${ok.length} من ${ids.length}</b> أتقنوا الآن${ok.length?` (${ok.map(id=>esc(nm[id]||"")).join("، ")})`:""}${done.length>ok.length?` · ${done.length-ok.length} يحتاجون دعمًا آخر`:""}${ids.length>done.length?` · ${ids.length-done.length} لم يُعيدوا بعد`:""}`:'<span class="muted small">🔁 بعد الورقة العلاجية، يُعيد الطالب القياس من صفحة نتيجته (3 أسئلة جديدة لكل ناتج).</span>'})},()=>{})
-if((gEls.length||tEls.length)&&cls){supLessons([...new Set([...gEls.map(x=>x.dataset.gout),...tEls.map(x=>x.dataset.tgout)])],test&&test.subject_id===6?6:0).then(({data:lo})=>{const L={};(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!L[x.outcome_id])L[x.outcome_id]=x.lessons})
+if((gEls.length||tEls.length)&&cls){supLessons([...new Set([...gEls.map(x=>x.dataset.gout),...tEls.map(x=>x.dataset.tgout)])],test&&test.subject_id===6?6:0,{y:cls.year_group,t:test&&test.term}).then(({data:lo})=>{const L={};(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!L[x.outcome_id])L[x.outcome_id]=x.lessons})
 const codes=[]
 gEls.forEach(el=>{const les=L[el.dataset.gout],box=el.querySelector(".g-rem")
 if(!les||!box)return
@@ -29866,7 +29872,7 @@ const weak=mOuts.filter(o=>{const c=state._res.cell[sid+"|"+o.id]
 return!c||levelOf(c.ok/c.n)!=="mastered"})
 const mastered=mOuts.length-weak.length
 let lessons={}
-if(weak.length){const{data:lo}=await supLessons(weak.map(o=>o.id),test&&test.subject_id);(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!lessons[x.outcome_id])lessons[x.outcome_id]=x.lessons})}const pre=state._res.preScore[sid]
+if(weak.length){const{data:lo}=await supLessons(weak.map(o=>o.id),test&&test.subject_id,{y:cls.year_group,t:test&&test.term});(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!lessons[x.outcome_id])lessons[x.outcome_id]=x.lessons})}const pre=state._res.preScore[sid]
 const lines=["السلام عليكم ورحمة الله وبركاته،",`تقرير الطالب/ة: ${r.name}`,`${test.title_ar}: ${at.score} من ${at.max_score} (${Math.round(at.score/at.max_score*100)}%)`,(state._res.listen||[]).includes(sid)?"أُدّي الاختبار بتكييف الاستماع الصوتي.":"",pre!==undefined?`التقدم مقارنة بالاختبار التشخيصي: من ${pre}% إلى ${Math.round(at.score/at.max_score*100)}%`:"",state._res.HK&&!state._res.POST?`نقطة الانطلاق قبل التدريس: ${TermRules.baseBand(state._res.mcqOf(sid)).ar}`:"",state._res.MK[sid]?`التلاوة: ${state._res.MK[sid].til} من 10${state._res.MK[sid].hifz!=null?` · الحفظ: ${state._res.MK[sid].hifz} من 10`:""}`:"",mOuts.length?`أتقن ${mastered} من ${mOuts.length} نواتج تعلم.`:"",!mOuts.length?"\nنواتج هذا الاختبار نواتج أداء يقيّمها المعلم بقائمة التقييم.":weak.length?"\nيحتاج إلى مراجعة في البيت:":"\nما شاء الله، أتقن جميع النواتج. بارك الله فيه.",...weak.map(o=>`• ${OT(o)}${lessons[o.id]?`\n  الدرس: ${lessons[o.id].title_ar}\n  ${appUrl()}#/lesson/${lessons[o.id].code}`:""}`),"\nمع خالص التحية،","منصة حراء التعليمية"].filter(Boolean)
 w.location="https://wa.me/?text="+encodeURIComponent(lines.join("\n"))}catch(e){w.close()
 toast("تعذّر إنشاء التقرير")}}))
@@ -29892,7 +29898,7 @@ const pdf=document.getElementById("pdfAll")
 if(pdf)pdf.onclick=async()=>{const R=state._res
 const weakIds=R.outs.map(o=>o.id)
 const lessons={}
-if(weakIds.length){const{data:lo}=await supLessons(weakIds,test&&test.subject_id);(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!lessons[x.outcome_id])lessons[x.outcome_id]=x.lessons})}let area=document.getElementById("printArea")
+if(weakIds.length){const{data:lo}=await supLessons(weakIds,test&&test.subject_id,{y:cls.year_group,t:test&&test.term});(lo||[]).forEach(x=>{if(x.lessons&&x.lessons.units&&x.lessons.units.track===cls.track&&!lessons[x.outcome_id])lessons[x.outcome_id]=x.lessons})}let area=document.getElementById("printArea")
 if(!area){area=document.createElement("div")
 area.id="printArea"
 area.className="print-area"
