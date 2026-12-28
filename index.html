@@ -20965,9 +20965,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=4a500f37f25f";
+    var s=document.createElement("script");s.src="app-more.js?v=5c928085b068";
     s.onload=function(){
-      if(window.__moreBuild==="4a500f37f25f")return ok();
+      if(window.__moreBuild==="5c928085b068")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24130,7 +24130,7 @@ const NI_ST=[["بداية العام","Start of year","تشخيصي","Diagnostic
 ;
 ;
 ;
-;;;;;;;;;const RT_SK={tilawa:["تلاوة","Recitation"],hifz:["حفظ وتسميع","Memorisation"],tafsir:["تفسير وفهم","Meaning"]}
+;;;;;;;;;;const RT_SK={tilawa:["تلاوة","Recitation"],hifz:["حفظ وتسميع","Memorisation"],tafsir:["تفسير وفهم","Meaning"]}
 const RT_RUB={tilawa:["مخارج الحروف","أحكام التجويد","الطلاقة","الوقف والابتداء","ضبط الحركات"],hifz:["حفظ متقن","تردد يسير","أخطاء في الكلمات","يحتاج إلى مراجعة","ترتيب الآيات"],tafsir:["معاني المفردات","المعنى الإجمالي","الدروس المستفادة","الربط بالواقع"]}
 const RT_PLAN={"مخارج الحروف":"تدريب قصير على مخارج الحروف التي أخطأ فيها: الاستماع لقارئ متقن، ثم النطق الفردي حرفًا في كلمات من المقطع.","أحكام التجويد":"مراجعة الحكم الذي تكرّر الخطأ فيه بأمثلة من المقطع نفسه، ثم قراءة فردية يتابعها المعلم أو زميل متقن.",الطلاقة:"قراءة متكررة للمقطع نفسه (3 مرات) مع زميل، والاستماع لتسجيل متقن قبل كل قراءة.","الوقف والابتداء":"تمرين على علامات الوقف في المصحف: يقف الطالب ويبتدئ في المواضع الصحيحة من المقطع.","ضبط الحركات":"قراءة بطيئة مع تتبّع الحركات بالإصبع، ثم تصحيح الكلمات التي تكرّر فيها الخطأ.","تردد يسير":"مراجعة يومية قصيرة للمقطع، وتسميعه لزميل قبل إعادة التقييم.","أخطاء في الكلمات":"كتابة الكلمات التي أخطأ فيها ومراجعة معانيها، ثم تسميع المقطع مرتين.","يحتاج إلى مراجعة":"جدول مراجعة لثلاثة أيام متتالية، ثم إعادة التسميع.","ترتيب الآيات":"ربط أوائل الآيات بأواخرها، وتسميع المقطع آيةً آية ثم متصلًا.","معاني المفردات":"مراجعة بطاقات المفردات في الدرس، واستعمال كل كلمة في جملة.","المعنى الإجمالي":"تلخيص المقطع بجملة واحدة بلغة الطالب، ثم مقارنتها بالمعنى في الدرس.","الدروس المستفادة":"استخراج درس واحد من كل آية في جدول قصير.","الربط بالواقع":"نشاط «موقف وقرار» في الدرس، ثم ذكر موقف من حياة الطالب يطبّق فيه المعنى."}
 const rtTermNow=()=>{const m=(new Date).getMonth()
@@ -25877,6 +25877,7 @@ const IG_AOSPLIT={a:{AO1:1},b:{AO1:1},c:{AO1:.5,AO2:.5},d:{AO2:.5,AO3:.5}}
 ;;const IG_TIP={a:["Learn the key terms and facts for each topic.","#/igcse-cards"],b:["Give a point and add detail (who, what, when, how).","#/igcse-questions?p=b"],c:["Make three points and develop each with 'because… this means…'.","#/igcse-guide"],d:["Argue both sides, quote the set passage and finish with a justified conclusion.","#/igcse-passages?m=cloze"]}
 ;let igSetCache=null
 ;;;;;
+;
 const TT_DAYS=["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"]
 const TT_DAYS_EN=["Monday","Tuesday","Wednesday","Thursday","Friday"]
 ;
