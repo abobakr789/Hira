@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="563687edb507"
+window.__moreBuild="402ab3820dc5"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -9970,7 +9970,8 @@ toast(fnErr(error))
 return}const F=D.form,en=F.t==="non_native"&&F.s!==2,T=(a,b)=>en?b:a,ST=Object.fromEntries(D.stims.map(s=>[s.id,s])),L=en?"abcd":"أبجد",kid=F.y<=2,NM={paper:T("ورقة الطالب","Student paper"),key:T("نموذج الإجابة","Answer key"),blueprint:T("جدول المواصفات","Blueprint")}[mode],sN=SUBJECTS[SUBJECT_BY_ID[F.s]]||{}
 let last=null
 const seen=new Set
-const stim=q=>{if(!q.stim||q.stim===last)return""
+const stim=q=>{if(!q.stim){last=null
+return""}if(q.stim===last)return""
 last=q.stim
 const s=ST[q.stim]
 if(s&&seen.has(q.stim))return stimRef(s,en)
@@ -24335,7 +24336,8 @@ if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","All
 return}const en=P.t==="non_native"&&P.s!==2,T=(a,e)=>en?e:a,L=en?"abcd":"أبجد",ST=Object.fromEntries((P.stims||[]).map(s=>[s.id,s])),z={l:1.18,xl:1.35}[(window.__sup||{}).size]||1
 let last=null
 const seen=new Set
-const stim=q=>{if(!q.stim||q.stim===last)return""
+const stim=q=>{if(!q.stim){last=null
+return""}if(q.stim===last)return""
 last=q.stim
 const s=ST[q.stim]
 if(s&&seen.has(q.stim))return stimRef(s,en)
