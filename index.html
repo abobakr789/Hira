@@ -13629,6 +13629,42 @@ html[data-theme="dark"] .trk-exam { background: #15304A; } html[data-theme="dark
 html[data-theme="dark"] .trk :is(.ico-lead, .aq-n, .aq-term, .ig-tn, .trk-count > b, .trk-more summary) { color: #CFE6FB !important; } html[data-theme="dark"] .ig-vc { border-color: #2B567F; }
 
 
+.intl-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.intl-strip > div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.intl-strip b { display: block; font-size: .96rem; margin-bottom: 3px; color: var(--ink); }
+.intl-strip small { display: block; color: var(--muted); line-height: 1.55; }
+.intl-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; padding: 10px 12px; border-radius: 12px; background: var(--stone); border: 1px solid var(--line); font-size: .86rem; color: var(--ink); }
+.intl-tiers span { display: inline-flex; align-items: center; gap: 5px; }
+.intl-b { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; vertical-align: middle; margin-inline-start: 6px; }
+.intl-b.free { background: #E6F6EE; color: #0F6B43; }
+.intl-b.pro { background: #FEF3D6; color: #8A5600; }
+html[data-theme="dark"] .intl-b.free { background: #123828; color: #7CE4B5; }
+html[data-theme="dark"] .intl-b.pro { background: #3C2D0F; color: #F8CF6A; }
+.intl-gate { background: var(--paper); border: 1.5px solid var(--dawn, #D9A93A); border-radius: 16px; padding: 16px 18px; margin: 12px 0; }
+.intl-gate.big { padding: 26px 24px; }
+.intl-gate h2 { margin: 8px 0 6px; font-size: 1.35rem; }
+.intl-gate p { margin: 6px 0 10px; color: var(--muted); }
+.intl-gl { margin: 10px 0 16px; padding-inline-start: 20px; line-height: 1.8; }
+.intl-gacts { display: flex; gap: 10px; flex-wrap: wrap; }
+.intl-ai-rem { margin-top: 8px; font-size: .84rem; color: var(--muted); }
+.intl-ai-rem a { color: var(--hira); font-weight: 700; }
+.intl-goal-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 14px 0; }
+.intl-goal-bar select { min-height: 38px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--stone); color: var(--ink); font: inherit; font-weight: 700; }
+.intl-pr-wrap { max-width: 1040px; margin-inline: auto; }
+.intl-pr-hero { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+.intl-pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+.intl-pr-card { text-align: start; background: var(--paper); border: 2px solid var(--line); border-radius: 16px; padding: 16px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s; }
+.intl-pr-card:hover:not(:disabled) { border-color: var(--hira); transform: translateY(-2px); }
+.intl-pr-card.on { border-color: var(--hira); background: var(--stone); }
+.intl-pr-card:disabled { opacity: .65; cursor: default; }
+.intl-pr-code { display: inline-block; width: fit-content; background: #102A4C; color: #fff; font-weight: 700; font-size: .78rem; padding: 2px 9px; border-radius: 999px; letter-spacing: .3px; }
+.intl-pr-price { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 1.15rem; font-weight: 700; color: var(--hira); }
+.intl-pr-price small { font-weight: 400; font-size: .82rem; color: var(--muted); }
+.intl-pr-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
+.intl-pr-feats div { background: var(--stone); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
+.intl-pr-feats b { display: block; margin-bottom: 3px; }
+
+
 .abj{margin:22px 0;border:1px solid #B9D3EA;border-radius:16px;background:var(--paper);padding:0 18px}.abj summary{cursor:pointer;padding:16px 0;min-height:44px;display:flex;align-items:center;gap:12px;list-style:none}.abj summary::-webkit-details-marker{display:none}.abj summary::after{content:"";flex:none;margin-inline-start:auto;width:9px;height:9px;border:solid #0D4C8C;border-width:0 2px 2px 0;transform:rotate(45deg)}.abj[open] summary::after{transform:rotate(-135deg)}.abj summary b{display:block;font-size:1.15rem;color:#0D4C8C}.abj summary small{font-size:.95rem;color:var(--muted)}
 .abj-shut{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#EFF8FF;color:#14304D}.abj-shut a{color:#0D4C8C;text-decoration:underline}
 .abj-l{list-style:none;margin:0 0 16px;padding:0}.abj-l li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}.abj-n{flex:1 1 200px;min-width:0}.abj-n b{display:block}.abj-n small{color:var(--muted);font-size:.95rem}.abj-a,.abj-p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.abj-p{flex:1 1 100%}.abj .btn{min-height:44px;padding-block:6px}.abj .btn[disabled]{opacity:.6}.abj-ok{color:#1B6B3A;font-weight:700}
@@ -21054,9 +21090,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=77ced5ab1e1d";
+    var s=document.createElement("script");s.src="app-more.js?v=82f04a52e6f2";
     s.onload=function(){
-      if(window.__moreBuild==="77ced5ab1e1d")return ok();
+      if(window.__moreBuild==="82f04a52e6f2")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -22536,21 +22572,52 @@ const AR_EXAM={igcse:{first:"2027-05-10",code:"4AA1",rows:[["الورقة 1: ا�
 const AQ_COURSE={},AQ_UNITS={}
 const AR_CMD={igcse:[["اذكر · ما · بمَ · متى · كم","سؤال بنقاط: كل معلومة صحيحة درجة. أجب بإيجاز وبكلماتك ما لم يُطلب الاقتباس. (Pearson: «Identify» للأسئلة ذات النقاط، درجة لكل معلومة.)","1–2 درجة"],["لماذا · كيف · بمَ (مع «ادعم إجابتك»)","اذكر الفكرة ثم الدليل من النص. الفكرة بلا دليل ناقصة، والاقتباس بلا تعليق ناقص.","2 درجتان"],["وضّح كيف … مستشهدًا بدليل","سؤال مستويات: اشرح الفكرة بوضوح مع دليل، ولا تكتفِ بنقل العبارة؛ فالاقتباس وحده بداية الجواب لا الجواب كله.","4 درجات"],["كيف استخدم الكاتب اللغة والأساليب…؟","حلّل: اقتباس ← الأسلوب ← الأثر في القارئ. وأضف نوع النص وغرضه ونبرته وأدوات الربط والتراكيب. السؤال عن «كيف»، فلا تعدّد الأساليب من غير أن تشرح عملها.","10 درجات"],["قارن …","قارن بين النصّين في النوع والنبرة واللغة والتركيز، واستشهد منهما معًا. (Pearson: السؤال 9 تحليل أدبي وبلاغي للمقارنة، ويُصحَّح بشبكة درجات.)","15 درجة"],["لخّص","الجزء الثاني من الورقة 1: النقاط الرئيسة بوضوح وبأسلوبك لا بنسخ النص، وقد يُطلب فيها ذكر معلومات محددة كالأسماء والتواريخ. (Pearson: «Summarise» في الجزء الثاني من الورقة 1.)","6 درجات"],["استخرج · املأ · حوّل · اختر الإعراب","قواعد (AO3): طبّق القاعدة على الكلمة المطلوبة، وراجع الحركات وآخر الكلمة.","AO3"],["اكتب مقالًا · رسالة · كلمة · قصة · مقترحًا","الورقة 2: حدّد الغرض أولًا (تجادل، تسرد، تصف، تقنع، تُعلِم، تشرح)، ثم اختر الشكل المناسب له. (Pearson: الأوامر تعكس ستة أغراض للكتابة.)","25 درجة"]],gcse:[["Read · اقرأ","اقرأ النص أولًا، ثم أجب من النص نفسه، ولا تضف معلومة من عندك.","الورقة 3"],["Choose · اختر","اختر الإجابة الصحيحة بحسب النص، وانتبه للخيار الذي يشبه النص لفظًا ويخالفه معنًى.","الورقة 3"],["Translate into English · Arabic","ترجم المعنى كاملًا وجملةً جملة، ولا تحذف كلمة صعبة. وراجع التذكير والتأنيث والأزمنة.","الورقتان 3 و4"],["تكتب · اكتب نحو … كلمة","اكتب في كل النقاط المطلوبة، والتزم بعدد الكلمات تقريبًا، وراجع الإملاء والهمزات.","الورقة 4"]],alevel:[["أجب بأسلوبك","أجب بكلماتك لا بنقل العبارات، وبقدر الدرجات المخصصة لكل فقرة.","الورقة 1"],["ترجم","ترجمة دقيقة للمعنى والتركيب بين العربية والإنجليزية.","الورقتان 1 و2"],["استنادًا إلى النص وإلى بحثك … إلى أي مدى","سؤال البحث: اعرض رأيًا مدعومًا بأدلة من النص ومن بحثك، ثم وازن واختم بحكم.","الورقة 1"],["حلّل …","المقال الأدبي: أطروحة ثم فقرات (فكرة + مشهد أو اقتباس + تحليل + ربط بالسؤال).","الورقة 2"],["تابع البرنامج ثم لخّص بالعربية","استمع ودوّن النقاط، ثم اكتب الجواب بالعربية بكلماتك.","الورقة 3"]]}
 ;
-;;;;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_listen","#/ar-listen/gcse"],["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
+;;;;
+;;const AR_PLAN={igcse:{warm:["ar_sprint","#/ar-ig-sprint"],skill:[["ar_technique","#/ar-ig-technique"],["ar_grammar","#/ar-ig-grammar"],["ar_summary","#/ar-ig-summary"],["ar_beat","#/ar-ig-beat"],["ar_compare","#/ar-ig-compare"]],write:[["ar_writing","#/ar-ig-paragraph"],["ar_analysis","#/ar-paragraph/analysis"]]},gcse:{warm:["ar_words","#/ar-words/gcse"],skill:[["ar_listen","#/ar-listen/gcse"],["ar_sprint","#/ar-sprint/gcse"],["ar_translate","#/ar-translate/gcse"],["ar_speak","#/ar-speak/gcse"]],write:[["ar_writing","#/ar-paragraph/gcse"]]},alevel:{warm:["ar_words","#/ar-words/alevel"],skill:[["ar_sprint","#/ar-sprint/alevel"],["ar_translate","#/ar-translate/alevel"],["ar_lit","#/ar-evidence/alevel"]],write:[["ar_writing","#/ar-paragraph/alevel"]]}}
 ;;;;const AR_AI={}
 let arAiN=0
+const INTL_FREE_AI=3
+const isSoloIntl=()=>!!(state.session&&isStudent()&&(!state.profile||!state.profile.school_id||state.independent))
+const intlQualOf=x=>{x=String(x||"")
+if(/^(islamic|igcse|gcse|alevel)$/.test(x))return x
+if(/^GC-|1AA0/i.test(x))return"gcse"
+if(/^AL-|9AA0/i.test(x))return"alevel"
+if(/^IG-|4AA1/i.test(x))return"igcse"
+if(/^(P\d|HM\d|G\d|X-|U\d|4IS1)/i.test(x))return"islamic"
+return"igcse"}
+const intlHasAccess=q=>{if(isStaff()||isSuper()||isEditor())return true
+if(state.session&&isStudent()&&state.profile&&state.profile.school_id&&!state.independent)return true
+const P=state.plan||{}
+if(P.all_grades)return true
+const qk=intlQualOf(q)
+return(P.items||[]).some(i=>qk==="islamic"?+i.s===4:+i.s===2&&i.t===qk)}
+const intlAiKey=()=>"hiraa.intlAi."+(state.session&&state.session.user?state.session.user.id:"g")
+const intlAiUsed=()=>{try{return Math.max(0,parseInt(localStorage.getItem(intlAiKey())||"0",10)||0)}catch(e){return 0}}
+const intlAiLeft=q=>intlHasAccess(q)?Infinity:Math.max(0,INTL_FREE_AI-intlAiUsed())
+const intlAiBump=()=>{try{localStorage.setItem(intlAiKey(),String(intlAiUsed()+1))}catch(e){}}
+;
+;
+;
+const intlAiGateHtml=(q,ar)=>{const u="#/pricing?for=intl&q="+encodeURIComponent(intlQualOf(q))
+return`<div class="intl-gate" dir="${ar?"rtl":"ltr"}"><b>${ar?"أتممتَ المحاولات المجانية الثلاث للممتحن الذكي (AI)":"You have used your 3 free AI Examiner markings"}</b><p>${ar?"اشترك في هذا المسار لفتح ملاحظات الممتحن الذكي دون حدّ، مع جميع الامتحانات التجريبية الكاملة وتقرير الجاهزية لولي الأمر.":"Subscribe to this pathway for unlimited AI Examiner feedback, all full mock papers, and the parent readiness report."}</p><a class="btn btn-primary btn-small" href="${u}">${ar?"عرض باقة المسارات الدولية":"View International Pathways plans"}</a></div>`}
+;
 ;
 ;function arAiHtml(r){const f=r.feedback||{},d=r.detail||{},li=(a,c)=>(a||[]).length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""
 const G=d.grids||[],lv=G.length>1?`<span>${G.map(g=>`${esc(g.t.split(" · ").pop())} ${g.got} / ${g.max}`).join(" · ")}</span>`:G.length?`<span>المستوى ${G[0].level}</span>`:""
-return`<div class="ig-ai-res" dir="rtl"><div class="ig-ai-top"><b>${r.got} / ${r.max}</b>${lv}<small>ممتحن آلي</small></div>\n      ${f.why?`<p>${esc(f.why)}</p>`:""}${(f.strengths||[]).length?`<h5>ما أحسنتَ فيه</h5>${li(f.strengths,"ok")}`:""}${(f.improve||[]).length?`<h5>لتصل إلى المستوى التالي</h5>${li(f.improve,"go")}`:""}\n      ${(f.missing||[]).length?`<h5>ما يمكن أن تضيفه</h5>${li(f.missing,"add")}`:""}${(f.errors||[]).length?`<h5>أخطاء لغوية</h5>${li(f.errors,"err")}`:""}\n      ${f.rewrite?`<h5>جرّب أن تكتبها هكذا</h5><p class="ig-model">${esc(f.rewrite)}</p>`:""}\n      <p class="muted small">تقدير بجداول مستويات الامتحان. درجة معلمك هي المعتمدة.</p></div>`}async function arAiRun(box){const o=AR_AI[box.dataset.arai]
+return`<div class="ig-ai-res" dir="rtl"><div class="ig-ai-top"><b>${r.got} / ${r.max}</b>${lv}<small>ممتحن آلي</small></div>\n      ${f.why?`<p>${esc(f.why)}</p>`:""}${(f.strengths||[]).length?`<h5>ما أحسنتَ فيه</h5>${li(f.strengths,"ok")}`:""}${(f.improve||[]).length?`<h5>لتصل إلى المستوى التالي</h5>${li(f.improve,"go")}`:""}\n      ${(f.missing||[]).length?`<h5>ما يمكن أن تضيفه</h5>${li(f.missing,"add")}`:""}${(f.errors||[]).length?`<h5>أخطاء لغوية</h5>${li(f.errors,"err")}`:""}\n      ${f.rewrite?`<h5>جرّب أن تكتبها هكذا</h5><p class="ig-model">${esc(f.rewrite)}</p>`:""}\n      <p class="muted small">${isSoloIntl()?"تقدير بجداول مستويات الامتحان للتدريب الذاتي.":"تقدير بجداول مستويات الامتحان. درجة معلمك هي المعتمدة."}</p></div>`}async function arAiRun(box){const o=AR_AI[box.dataset.arai]
 if(!o)return
-const btn=box.querySelector("[data-araigo]")
+const qk=intlQualOf(o.item)
+if(!intlHasAccess(qk)&&intlAiLeft(qk)<=0){box.innerHTML=intlAiGateHtml(qk,true)
+return}const btn=box.querySelector("[data-araigo]")
 btn.disabled=true
 btn.textContent="يُصحَّح الآن…"
 let r,j={}
 try{const tok=(await sb.auth.getSession()).data.session.access_token
 r=await fetch(cfg.supabaseUrl+"/functions/v1/ar-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+tok},body:JSON.stringify(o)})
-j=await r.json()}catch(e){}if(r&&r.ok&&j.max){box.innerHTML=arAiHtml(j)
+j=await r.json()}catch(e){}if(r&&r.ok&&j.max){let rem=""
+if(!intlHasAccess(qk)){intlAiBump()
+const left=intlAiLeft(qk)
+rem=`<p class="intl-ai-rem">${left>0?`تبقّت لك <b>${left}</b> ${left===1?"محاولة مجانية":"محاولتان مجانيتان"} للممتحن الذكي · `:"استهلكت المحاولات المجانية الثلاث · "}<a href="#/pricing?for=intl&q=${qk}">افتح الممتحن الذكي بلا حدود</a></p>`}box.innerHTML=arAiHtml(j)+rem
 box.dispatchEvent(new CustomEvent("arai",{bubbles:true,detail:j}))
 return j}const msg={limit:"استهلكت ملاحظات الممتحن لهذه الساعة (20 في الساعة، 60 في اليوم). حاول لاحقًا.",short:"اكتب إجابة أطول أولًا.",no_credit:"ملاحظات الممتحن متوقفة الآن. قارن إجابتك بجدول المستويات.",auth:"سجّل الدخول من جديد."}[j.error]||"تعذّر تحميل الملاحظات. حاول مرة أخرى."
 box.innerHTML=`<p class="form-error small">${esc(msg)}</p>`
@@ -22597,7 +22664,7 @@ let tutN=0
 ;function tutOpen(box){const o=TUT[box.dataset.tut]
 if(!o||box.querySelector(".tut-chat"))return
 const ar=o.subject==="ar"
-box.insertAdjacentHTML("beforeend",`<div class="tut-chat"><div class="tut-log"></div><form class="tut-form"><input maxlength="500" placeholder="${ar?"اكتب سؤالك، مثل: من أين أبدأ؟":"Ask, e.g. Where do I start?"}" aria-label="${ar?"سؤالك":"Your question"}"><button class="btn btn-primary btn-small">${ar?"أرسل":"Send"}</button></form><small class="muted">${ar?"يراه معلمك.":"Your teacher can see this chat."}</small></div>`)
+box.insertAdjacentHTML("beforeend",`<div class="tut-chat"><div class="tut-log"></div><form class="tut-form"><input maxlength="500" placeholder="${ar?"اكتب سؤالك، مثل: من أين أبدأ؟":"Ask, e.g. Where do I start?"}" aria-label="${ar?"سؤالك":"Your question"}"><button class="btn btn-primary btn-small">${ar?"أرسل":"Send"}</button></form><small class="muted">${isSoloIntl()?ar?"محادثة تدريب ذاتي.":"Self-study hint chat.":ar?"يراه معلمك.":"Your teacher can see this chat."}</small></div>`)
 const log=box.querySelector(".tut-log"),form=box.querySelector(".tut-form"),inp=form.querySelector("input")
 const add=(who,txt)=>{log.insertAdjacentHTML("beforeend",`<p class="tut-${who}">${esc(txt)}</p>`)
 log.scrollTop=log.scrollHeight}
@@ -24140,7 +24207,7 @@ const at=document.querySelector("#main .page-head")
 if(!data||!data.invite||!at||document.getElementById("vInv"))return
 at.insertAdjacentHTML("afterend",`<div class="wrap no-tr" id="vInv"><div class="mv-inv"><img src="art/home/sky/plane.webp" alt="" width="455" height="240"><p><b>${CT("مرّ شهر معًا. كيف وجدت حراء؟","A month together. How has Hiraa been?")}</b> ${CT("سطران منك يفيدان معلمًا يفكّر في التجربة.","Two lines from you would help another teacher decide.")}</p><a class="btn btn-primary btn-small" href="#/my-voice">${CT("اكتب رأيك","Write to us")}</a><button type="button" class="btn btn-ghost btn-small">${CT("لا، شكرًا","No, thank you")}</button></div></div>`)
 document.querySelector("#vInv button").onclick=()=>{document.getElementById("vInv").remove()
-sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",lead:["اختر المسار المناسب لمتابعة الدروس والمقررات من الروضة حتى الصف 12.","Choose a track to explore lessons and units from KG to Grade 12."],items:[{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For Arabic speakers · KG–G12",em:"islamic",bd:"ar",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers · KG–G12",em:"islamic_nn",bd:"en",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",lead:["مسار للناطقين بالعربية حتى الصف 12، ومسار لغير الناطقين حتى الصف 10.","A native track up to Grade 12, and a non-native track up to Grade 10."],items:[{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For native speakers · KG–G12",em:"arabic",bd:"ar",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers · KG–G10",em:"arabic_nn",bd:"en",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",lead:["الهوية الوطنية والتاريخ والجغرافيا والسنع الإماراتي ومسار MSC.","National identity, history, geography, Emirati Sanaa, and MSC."],items:[{ar:"الدراسات الاجتماعية",en:"Social Studies (Arabic)",sub:"باللغة العربية · روضة – صف 12",se:"In Arabic · KG–G12",em:"social",bd:"ar",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",en:"Emirati Sanaa",sub:"العادات والقيم والهوية الوطنية",se:"Customs, values & national identity",em:"sanaa",bd:"heritage",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social & Cultural Studies",em:"msc",bd:"en",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International Pathways",lead:["مسارات IGCSE وGCSE وA Level برموزها الرسمية ومواردها المتخصصة.","IGCSE, GCSE, and A Level pathways with dedicated curriculum resources."],items:[{ar:"IGCSE Islamic Studies",code:"4IS1",sub:"Taught in English",em:"ig_islamic",bd:"en",c:"international",lang:"en",href:"#/igcse"},{ar:"IGCSE Arabic",code:"4AA1",sub:"For Arabic speakers",em:"ig_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/igcse"},{ar:"GCSE Arabic",code:"1AA0",sub:"For learners of Arabic",em:"gcse_arabic",bd:"G9–10",c:"international",lang:"en",href:"#/arq/gcse"},{ar:"A Level Arabic",code:"9AA0",sub:"Language, literature and film",em:"alevel_arabic",bd:"G11–12",c:"international",lang:"en",href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,lead:["يظهر للمشرف وحده · العربية والتربية الإسلامية في 12 مستوى، ومعهما مسار أبجد.","Visible to the super admin only · Arabic and Islamic Education in 12 levels, with the Abjad track."],items:[]}}
+sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",lead:["اختر المسار المناسب لمتابعة الدروس والمقررات من الروضة حتى الصف 12.","Choose a track to explore lessons and units from KG to Grade 12."],items:[{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For Arabic speakers · KG–G12",em:"islamic",bd:"ar",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers · KG–G12",em:"islamic_nn",bd:"en",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",lead:["مسار للناطقين بالعربية حتى الصف 12، ومسار لغير الناطقين حتى الصف 10.","A native track up to Grade 12, and a non-native track up to Grade 10."],items:[{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For native speakers · KG–G12",em:"arabic",bd:"ar",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers · KG–G10",em:"arabic_nn",bd:"en",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",lead:["الهوية الوطنية والتاريخ والجغرافيا والسنع الإماراتي ومسار MSC.","National identity, history, geography, Emirati Sanaa, and MSC."],items:[{ar:"الدراسات الاجتماعية",en:"Social Studies (Arabic)",sub:"باللغة العربية · روضة – صف 12",se:"In Arabic · KG–G12",em:"social",bd:"ar",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",en:"Emirati Sanaa",sub:"العادات والقيم والهوية الوطنية",se:"Customs, values & national identity",em:"sanaa",bd:"heritage",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social & Cultural Studies",em:"msc",bd:"en",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International Pathways",lead:["مسارات IGCSE وGCSE وA Level برموزها الرسمية ومواردها المتخصصة.","IGCSE, GCSE, and A Level pathways with dedicated curriculum resources."],items:[{ar:"IGCSE Islamic Studies",en:"IGCSE Islamic Studies",code:"4IS1",sub:"التربية الإسلامية بالإنجليزية · الصفان 9–10",se:"Taught in English · Grades 9–10",em:"ig_islamic",bd:"en",c:"international",href:"#/igcse"},{ar:"IGCSE Arabic",en:"IGCSE Arabic",code:"4AA1",sub:"العربية للناطقين بها · الصفان 9–10",se:"For Arabic speakers · Grades 9–10",em:"ig_arabic",bd:"G9–10",c:"international",href:"#/arq/igcse"},{ar:"GCSE Arabic",en:"GCSE Arabic",code:"1AA0",sub:"العربية لغير الناطقين بها · الصفان 9–10",se:"For learners of Arabic · Grades 9–10",em:"gcse_arabic",bd:"G9–10",c:"international",href:"#/arq/gcse"},{ar:"A Level Arabic",en:"A Level Arabic",code:"9AA0",sub:"اللغة والأدب والسينما · الصفان 11–12",se:"Language, literature and film · Grades 11–12",em:"alevel_arabic",bd:"G11–12",c:"international",href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,lead:["يظهر للمشرف وحده · العربية والتربية الإسلامية في 12 مستوى، ومعهما مسار أبجد.","Visible to the super admin only · Arabic and Islamic Education in 12 levels, with the Abjad track."],items:[]}}
 const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky",igcse:"ig-islamic-sky"}[k]||{igcse:"arabic-ig-sky",gcse:"arabic-gc-sky",alevel:"arabic-al-sky"}[k==="arabic"?track:""]||(k==="igcse"?"ig-islamic-sky":"")||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
@@ -25865,9 +25932,10 @@ return data||[]};
 ;;;;;;const IG_AI={}
 let igAiN=0
 ;function igAiHtml(r,o){const f=r.feedback||{},li=(a,c)=>(a||[]).length?`<ul class="${c}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""
-return`<div class="ig-ai-res"><div class="ig-ai-top"><b>${r.got} / ${r.max}</b><span>Level ${r.level} of 3</span><small>AI examiner</small></div>\n      ${f.why?`<p>${esc(f.why)}</p>`:""}${(f.strengths||[]).length?`<h5>What works</h5>${li(f.strengths,"ok")}`:""}${(f.improve||[]).length?`<h5>To reach the next level</h5>${li(f.improve,"go")}`:""}\n      ${(f.missing||[]).length?`<h5>Points you could add</h5>${li(f.missing,"add")}`:""}${(f.errors||[]).length?`<h5>Check these</h5>${li(f.errors,"err")}`:""}\n      ${f.rewrite?`<h5>Try it like this</h5><p class="ig-model">${esc(f.rewrite)}</p>`:""}\n      <p class="muted small">An estimate using the Pearson level descriptors. Your teacher's mark is the one that counts.</p></div>`}async function igAiRun(box){const o=IG_AI[box.dataset.ai]
+return`<div class="ig-ai-res"><div class="ig-ai-top"><b>${r.got} / ${r.max}</b><span>Level ${r.level} of 3</span><small>AI examiner</small></div>\n      ${f.why?`<p>${esc(f.why)}</p>`:""}${(f.strengths||[]).length?`<h5>What works</h5>${li(f.strengths,"ok")}`:""}${(f.improve||[]).length?`<h5>To reach the next level</h5>${li(f.improve,"go")}`:""}\n      ${(f.missing||[]).length?`<h5>Points you could add</h5>${li(f.missing,"add")}`:""}${(f.errors||[]).length?`<h5>Check these</h5>${li(f.errors,"err")}`:""}\n      ${f.rewrite?`<h5>Try it like this</h5><p class="ig-model">${esc(f.rewrite)}</p>`:""}\n      <p class="muted small">${isSoloIntl()?"An estimate using the Pearson level descriptors for self-study.":"An estimate using the Pearson level descriptors. Your teacher's mark is the one that counts."}</p></div>`}async function igAiRun(box){const o=IG_AI[box.dataset.ai]
 if(!o)return
-const btn=box.querySelector("[data-aigo]")
+if(!intlHasAccess("islamic")&&intlAiLeft("islamic")<=0){box.innerHTML=intlAiGateHtml("islamic",false)
+return}const btn=box.querySelector("[data-aigo]")
 btn.disabled=true
 btn.textContent="Marking…"
 const tn=o.pt.tn||o.q.topic.split(" ")[0],S=igSetCache||{},pas=o.part==="d"?S[tn]&&S[tn].en&&S[tn].en.join(" ")||IG_HADITH[tn]||o.q.passage||"":""
@@ -25875,7 +25943,10 @@ const body={item:o.item,part:o.part,question:o.pt.q,topic:o.q.topic,passage:(o.q
 let r,j={}
 try{const tok=(await sb.auth.getSession()).data.session.access_token
 r=await fetch(cfg.supabaseUrl+"/functions/v1/ig-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+tok},body:JSON.stringify(body)})
-j=await r.json()}catch(e){}if(r&&r.ok&&j.max){box.innerHTML=igAiHtml(j,o)
+j=await r.json()}catch(e){}if(r&&r.ok&&j.max){let rem=""
+if(!intlHasAccess("islamic")){intlAiBump()
+const left=intlAiLeft("islamic")
+rem=`<p class="intl-ai-rem">${left>0?`<b>${left}</b> free AI marking${left===1?"":"s"} left · `:"You have used your 3 free AI markings · "}<a href="#/pricing?for=intl&q=islamic">Unlock unlimited AI Examiner</a></p>`}box.innerHTML=igAiHtml(j,o)+rem
 box.dispatchEvent(new CustomEvent("igai",{bubbles:true,detail:j}))
 return j}const msg={limit:"You have used your AI feedback for now (20 an hour, 60 a day). Try again later.",short:"Write at least 15 words first.",no_credit:"AI feedback is paused at the moment. Compare your answer with the model and the level descriptor.",auth:"Please sign in again."}[j.error]||"Feedback could not be loaded. Please try again."
 box.innerHTML=`<p class="form-error small">${esc(msg)}</p>`
@@ -27514,14 +27585,14 @@ b.onclick=famBack
 document.body.appendChild(b)};;
 ;;const ITEM_SUBJ=[[1,"التربية الإسلامية","Islamic Education"],[3,"الدراسات الاجتماعية","Social Studies"],[2,"اللغة العربية","Arabic"]]
 const ITEM_TRACK={native:["ناطقون بالعربية","Arabic speakers"],non_native:["غير الناطقين","Non-Arabic speakers"],igcse:["مسار IGCSE","IGCSE track"],gcse:["مسار GCSE","GCSE track"],alevel:["مسار A-Level","A-Level track"],launch:["أبجد","Abjad"]}
-const ITEM_INTL=[[2,"igcse","العربية IGCSE","Arabic IGCSE",[9,10]],[2,"gcse","العربية GCSE","Arabic GCSE",[9,10]],[2,"alevel","العربية A-Level","Arabic A-Level",[11,12]],[4,"non_native","التربية الإسلامية IGCSE","Islamic Studies IGCSE",[10]]]
+const ITEM_INTL=[[2,"igcse","العربية IGCSE (4AA1)","Arabic IGCSE (4AA1)",[9,10]],[2,"gcse","العربية GCSE (1AA0)","Arabic GCSE (1AA0)",[9,10]],[2,"alevel","العربية A Level (9AA0)","Arabic A Level (9AA0)",[11,12]],[4,"non_native","التربية الإسلامية IGCSE (4IS1)","Islamic Studies IGCSE (4IS1)",[9,10]]]
 ;
 ;
 ;
 ;
 ;
-function pricingHead(aud){const lead={student:CT("اختر الصف، ثم المواد التي تحتاجها. وتدفع لما اخترته فقط.","Choose the grade, then the subjects you need. You pay only for what you choose."),teacher:CT("اختر صفوفك، وكل 3 صفوف باقة واحدة تفتح دروسها وألعابها واختباراتها. ويُفتح لك أول درس في الصف الذي تختاره عند التسجيل مجانًا.","Choose your grades: every 3 grades make one bundle that opens their lessons, games and tests. The first lesson of the grade you choose at sign-up is free."),school:CT("اختر عدد المواد لمدرستك. السعر للطالب في السنة، والمعلمون والإدارة مجانًا.","Choose how many subjects your school needs. Prices are per student per year; teachers and admins are free.")}[aud]
-return`<section class="page-head"><div class="wrap"><h1>${CT("الاشتراكات","Plans")}</h1>\n        <p class="muted">${lead}</p>\n        <nav class="seg prep-terms" aria-label="${CT("لمن الاشتراك؟","Who is the plan for?")}">${[["student","#/pricing",CT("طالب أو ولي أمر","Student or parent")],["teacher","#/pricing?for=teacher",CT("معلم مستقل","Independent teacher")],["school","#/pricing?for=school",CT("مدرسة","School")]].map(([k,u,t])=>`<a href="${u}"${k===aud?' class="on" aria-current="page"':""}>${t}</a>`).join("")}</nav></div></section>`};;;;;const HFONT_FILES=["alexandria-arabic","alexandria-latin","alexandria-latin-ext","alexandria-symbols"]
+function pricingHead(aud){const lead={student:CT("اختر الصف، ثم المواد التي تحتاجها. وتدفع لما اخترته فقط.","Choose the grade, then the subjects you need. You pay only for what you choose."),intl:CT("مسارات IGCSE وGCSE وA Level (4IS1 · 4AA1 · 1AA0 · 9AA0) للطلاب المستقلين والمدارس. ابدأ بالامتحان الأول مجانًا، ثم افتح جميع الأوراق والممتحن الذكي.","IGCSE, GCSE and A Level pathways (4IS1 · 4AA1 · 1AA0 · 9AA0) for solo candidates and schools. Start with Mock 1 free, then unlock all papers and the AI Examiner."),teacher:CT("اختر صفوفك، وكل 3 صفوف باقة واحدة تفتح دروسها وألعابها واختباراتها. ويُفتح لك أول درس في الصف الذي تختاره عند التسجيل مجانًا.","Choose your grades: every 3 grades make one bundle that opens their lessons, games and tests. The first lesson of the grade you choose at sign-up is free."),school:CT("اختر عدد المواد لمدرستك. السعر للطالب في السنة، والمعلمون والإدارة مجانًا.","Choose how many subjects your school needs. Prices are per student per year; teachers and admins are free.")}[aud]
+return`<section class="page-head"><div class="wrap"><h1>${CT("الاشتراكات","Plans")}</h1>\n        <p class="muted">${lead}</p>\n        <nav class="seg prep-terms" aria-label="${CT("لمن الاشتراك؟","Who is the plan for?")}">${[["student","#/pricing",CT("طالب أو ولي أمر","Student or parent")],["intl","#/pricing?for=intl",CT("المسارات الدولية","International Pathways")],["teacher","#/pricing?for=teacher",CT("معلم مستقل","Independent teacher")],["school","#/pricing?for=school",CT("مدرسة","School")]].map(([k,u,t])=>`<a href="${u}"${k===aud?' class="on" aria-current="page"':""}>${t}</a>`).join("")}</nav></div></section>`};;;;;;const HFONT_FILES=["alexandria-arabic","alexandria-latin","alexandria-latin-ext","alexandria-symbols"]
 function hPrint(w){const go=()=>setTimeout(()=>{try{w.print()}catch(e){}},150),F=w.document.fonts;(F&&F.load?Promise.race([Promise.all([F.load("400 14px Alexandria","حراء"),F.load("700 14px Alexandria","Hiraa 123")]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(go,go)}window.HiraaPrint={fonts:()=>hFonts(),go:w=>hPrint(w)}
 function hFonts(){const u=x=>new URL("art/fonts/"+x+".woff2",location.href.split("#")[0]).href,X=[["88%","U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC"],["94%","U+0000-00FF,U+0131,U+0152-0153,U+02C6-02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"],["94%","U+0100-0130,U+0132-0151,U+0154-024F,U+02B0-02C5,U+0300-036F,U+1E00-1EFF"],["94%","U+2070-20A0,U+2116,U+2126,U+2150-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-22FF,U+25A0-25CA"]]
 return HFONT_FILES.map((f,i)=>`@font-face{font-family:Alexandria;src:url("${u(f)}") format("woff2");font-weight:100 900;font-display:block;size-adjust:${X[i][0]};unicode-range:${X[i][1]}}`).join("")+`@font-face{font-family:Amiri;src:url("${u("amiri-400")}") format("woff2");font-display:block}`}function hasIslamic(){const P=state.plan||{},ids=(P.items||[]).map(x=>x.s).concat(P.subjects||[]),mine=ids.length?ids:state.myClassSubjs||[]
