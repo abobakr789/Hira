@@ -12528,7 +12528,7 @@ html .enr-hero .enr-bq { max-width: 620px; margin: 10px 0 0; padding: 0; border:
 .enr-path summary:focus-visible { outline: 3px solid var(--hira); outline-offset: -3px; }
 .enr-path .enr-mn { flex: none; width: 34px; height: 34px; background: color-mix(in srgb, var(--hira) 12%, var(--paper)); color: var(--hira); } .enr-path .done .enr-mn { background: var(--hira); color: var(--on-hira, #fff); }
 .enr-p3 { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 16px; padding: 14px 18px; border-top: 1px solid var(--line); } .enr-pl { display: flex; align-items: flex-start; gap: 8px; line-height: 26px; color: var(--ink); } .enr-pl svg { flex: none; }
-.enr-nn { display: grid; gap: 12px; } .enr-nn p { margin: 0; } .enr-nn .enr-nh { font-weight: 700; color: var(--ink); margin-top: 4px; } .enr-wc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .enr-wc li, .enr-ns { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, #fff); line-height: 1.6; min-width: 0; overflow-wrap: anywhere; } .enr-nn b[lang="ar"] { font-size: 19px; line-height: 1.9; font-weight: 600; color: var(--ink); } .enr-nn i { font-style: normal; font-size: 14px; color: var(--muted); } [dir="ltr"] .enr-nn b[lang="ar"] { text-align: left; }
+.enr-nn { display: grid; gap: 12px; } .enr-nn p { margin: 0; } .enr-nn .enr-nh { font-weight: 700; color: var(--ink); margin-top: 4px; } .enr-wc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .enr-wc li, .enr-ns { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); line-height: 1.6; min-width: 0; overflow-wrap: anywhere; } .enr-nn b[lang="ar"] { font-size: 19px; line-height: 1.9; font-weight: 600; color: var(--ink); } .enr-nn i { font-style: normal; font-size: 14px; color: var(--muted); } [dir="ltr"] .enr-nn b[lang="ar"] { text-align: left; }
 .enr-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .enr-pts li { position: relative; padding-inline-start: 18px; } .enr-pts li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .82em; width: 7px; height: 7px; border-radius: 50%; background: var(--hira); }
 .enr-p3 :is(p, .enr-in, .enr-ref) { margin: 0; padding: 0; background: none; border-radius: 0; line-height: 1.95; font-weight: 400; } .enr-p3 .enr-ref { min-width: 0; } .enr-wrap textarea { box-sizing: border-box; max-width: 100%; } .enr-p3 .enr-ref textarea { margin-top: 10px; padding: 10px 12px; border-radius: 12px; }
 .enr-path .enr-m > .btn { margin: 0 18px 18px; margin-inline-start: 130px; }
@@ -26101,7 +26101,7 @@ const COMP_CONTENT={seerah:[["محاور مسابقة السيرة النبوي�
 ;
 ;
 const ENRICH=[],ENRICH_AR=[],ENRICH_SS=[],ENRICH_AN=[]
-const ENR_URL="art/enrich/units.json?v=dfc19e7a91"
+const ENR_URL="art/enrich/units.json?v=dff2d62a04"
 const ENR_ALL=()=>[...ENRICH,...ENRICH_AR,...ENRICH_SS,...ENRICH_AN]
 let _enrP=null
 const enrReady=()=>_enrP||(_enrP=fetch(ENR_URL).then(r=>{if(!r.ok)throw new Error("enrich "+r.status)
