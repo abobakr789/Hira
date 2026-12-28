@@ -11918,7 +11918,7 @@ html[data-theme="dark"] .footer-tagline .hsl-en em{color:#8CC8FF}html[data-theme
 .footer-tagline .hsl{font-size:1.32rem}.footer-tagline .hsl-en{display:none}html[lang="en"] .footer-tagline .hsl{display:none}html[lang="en"] .footer-tagline .hsl-en{display:block}
 
 .hh{height:clamp(610px,50vw,960px);background:#DFF3FF;position:relative;isolation:isolate;overflow:hidden;text-align:center;display:flex;align-items:center;justify-content:center;color:#103251}
-.hh::before,.hh::after{content:"";position:absolute;inset:0;background:url(art/home/hero-salem-salama.webp) center bottom/100% 100% no-repeat;z-index:-1}.hh::after{display:none}
+.hh::before,.hh::after{content:"";position:absolute;inset:0;background:url(art/home/hero-sky.webp) center bottom/100% 100% no-repeat;z-index:-1}.hh::after{display:none}
 .hh-in{padding-bottom:4vw}.hh h1{margin:0 auto;font-size:clamp(38px,4.32vw,85px);line-height:1.58;color:#103251}.hh h1.hsl{display:grid;width:fit-content}
 .hh h1.hh-en{font-size:clamp(34px,3.7vw,72px);line-height:1.4;font-weight:700;text-align:center}.hh h1 em{font-style:normal;color:#1066B8;background:none}.hh h1 em+em,.hh h1 em~em{color:#007E80}
 .hh-in>p{font-size:clamp(16px,1.36vw,25px);line-height:1.75;color:#345673;margin:1.45em auto 1.25em;max-width:none}.hh-in>p bdi{white-space:nowrap}
@@ -11946,6 +11946,10 @@ html[data-theme="dark"] .footer-tagline .hsl-en em{color:#8CC8FF}html[data-theme
 .gd-hab .hmd{--md:#7FE3DF;color:#fff;font-size:1.5rem;line-height:2.05;display:inline-block}
 html[data-theme="dark"] .hmd{--md:#6FD3D3;color:#EAF4FF}
 html[lang="en"] .hmd-o.s{width:3.4em;inset-inline:0;margin-inline:auto}html[lang="en"] .ab-md .hmd{font-size:1.75rem}@media(max-width:480px){html[lang="en"] .ab-md .hmd{font-size:1.4rem}}
+
+.hh-fly{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}.hh-in{position:relative;z-index:1}
+.hh-tl{opacity:.6}.hh-tr,.hh-tl{fill:none;stroke:#2F8E98;stroke-width:2;stroke-dasharray:8 5;stroke-linecap:round}
+@media(max-width:1200px){.hh-fly{inset:auto auto 66px 0;height:50vw}}@media(max-width:640px){.hh-fly{bottom:58px;width:146%;height:73vw}}
 
 
 html.v2 :is(.v2-subjects, .em-page, .gx-s) { --em-ink: #0F2B4D; --em-title: #0D4C8C; --em-sub: #35516F; --em-glass: rgba(255,255,255,.72); --em-rim: rgba(255,255,255,.95); }
@@ -24010,7 +24014,63 @@ hs.style.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3))}
 if("IntersectionObserver"in window){const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting
 hs.classList.toggle("away",!vis)
 if(!hs.isConnected)io.disconnect()})
-io.observe(hs)}tm=setInterval(tick,7600)}function subjInit(){const nav=document.querySelector("#hh .hh-subj")
+io.observe(hs)}tm=setInterval(tick,7600)}const PLANE_SVG=`<svg class="hh-fly" viewBox="0 0 1500 750" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="hhM" maskUnits="userSpaceOnUse" x="0" y="200" width="400" height="300"><path class="hh-mk" fill="none" stroke="#fff" stroke-width="12" d="M28 432C45 396 82 381 128 368C158 359 175 345 173 331C170 314 144 314 141 333C139 350 160 363 190 361C206 359 218 351 228 342"/></mask></defs>\n      <path class="hh-tr" mask="url(#hhM)" d="M28 432C45 396 82 381 128 368C158 359 175 345 173 331C170 314 144 314 141 333C139 350 160 363 190 361C206 359 218 351 228 342"/><path class="hh-go" fill="none"/><path class="hh-tl"/>\n      <g class="hh-pl" transform="translate(228 342)"><g><g transform="translate(-27.6 -58.7) scale(.08455)" stroke-width="13" stroke-linejoin="round"><path d="M340 420L1122 38L465 490L380 670Z" fill="#9FC0E8" stroke="#6C8FBE"/><path d="M465 490L380 670L560 545Z" fill="#4FA0D4" stroke="#4A86B8"/><path d="M50 302L1122 38L340 420Z" fill="#FFFDFA" stroke="#8E9DB8"/><path d="M465 490L1122 38L682 608Z" fill="#F7F8FB" stroke="#8E9DB8"/></g></g></g></svg>`
+function planeInit(){const hh=document.getElementById("hh"),svg=hh&&hh.querySelector(".hh-fly")
+if(!svg||matchMedia("(prefers-reduced-motion: reduce)").matches)return
+const tr=svg.querySelector(".hh-tr"),mk=svg.querySelector(".hh-mk"),go=svg.querySelector(".hh-go"),pl=svg.querySelector(".hh-pl")
+const ease=p=>p<.5?2*p*p:1-(2-2*p)**2/2
+const table=(path,end)=>{const len=path.getTotalLength(),n=90,a=[]
+for(let i=0;i<=n;i++){const u=path.getPointAtLength(Math.max(0,len*i/n-4)),v=path.getPointAtLength(Math.min(len,len*i/n+4))
+let t=Math.atan2(v.y-u.y,v.x-u.x)*180/Math.PI
+if(i)while(t-a[i-1]>180)t-=360
+if(i)while(t-a[i-1]<-180)t+=360
+a.push(t)}const z=end?a[n]:a[0]
+return p=>{const q=path.getPointAtLength(len*p),i=Math.min(n-1,Math.floor(p*n)),f=p*n-i
+return[q.x,q.y,a[i]+(a[i+1]-a[i])*f-z]}}
+const phone=matchMedia("(max-width:640px)"),mid=matchMedia("(max-width:1200px)"),tl=svg.querySelector(".hh-tl")
+let out,G=0,dash=[]
+const lay=()=>{go.setAttribute("d",phone.matches?"M228 342C290 290 350 315 420 368S590 450 690 396S880 290 1100 252":mid.matches?"M228 342C300 288 360 345 440 435S640 572 800 568S1085 492 1170 395S1345 292 1590 250":"M228 342C278 294 268 178 372 122S640 74 800 74S1080 76 1170 160S1270 296 1375 298S1510 258 1600 210")
+out=table(go,false)
+G=go.getTotalLength()
+dash=[]
+for(let k=0;k+8<G;k+=13){const a=go.getPointAtLength(k),b=go.getPointAtLength(k+8)
+dash.push(`M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`)}}
+lay()
+phone.addEventListener("change",lay)
+mid.addEventListener("change",lay)
+const inn=table(tr,true),L=tr.getTotalLength()
+const put=([x,y,r],z,o)=>{pl.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${z.toFixed(3)})`)
+pl.style.opacity=o}
+mk.style.strokeDasharray=`${L} ${L+20}`
+const T=[3200,4700,8900,9900]
+let t=0,last=0,vis=true
+const draw=()=>{const rest=t>=T[0]&&t<T[1]
+if(t<T[0]){const u=t/T[0],p=u<.8?u/.9:1-(1-u)**2/.36
+mk.style.strokeDashoffset=L*(1-p)
+tr.style.opacity=1
+tl.setAttribute("d","")
+put(inn(p),.26+.74*p**3,Math.min(1,t/300))}else if(rest){mk.style.strokeDashoffset=0
+const q=inn(1)
+q[1]-=7*Math.sin(Math.PI*(t-T[0])/(T[1]-T[0]))**2
+put(q,1,1)}else if(t<T[2]){const u=(t-T[1])/(T[2]-T[1]),p=u<.3?u*u/.51:(.6*u-.09)/.51
+tr.style.opacity=Math.max(0,1-u*2.5)
+put(out(p),1,1)
+tl.setAttribute("d",dash.slice(Math.max(0,Math.ceil((G*p-190)/13)),Math.max(0,Math.floor((G*p-12)/13))).join(""))}else{pl.style.opacity=0
+tr.style.opacity=0
+const c=G+190*(t-T[2])/500
+tl.setAttribute("d",dash.slice(Math.max(0,Math.ceil((c-190)/13))).join(""))}}
+const step=now=>{if(!svg.isConnected)return
+if(!vis){last=0
+return}if(last)t=(t+Math.min(60,now-last))%T[3]
+last=now
+draw()
+requestAnimationFrame(step)}
+if("IntersectionObserver"in window){const io=new IntersectionObserver(([e])=>{if(!svg.isConnected)return io.disconnect()
+const v=e.isIntersecting
+if(v&&!vis){vis=v
+requestAnimationFrame(step)}vis=v})
+io.observe(hh)}draw()
+requestAnimationFrame(step)}function subjInit(){const nav=document.querySelector("#hh .hh-subj")
 if(!nav)return
 const ln=[...nav.querySelectorAll("a")]
 let at=0,hold=false
@@ -24026,9 +24086,10 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
 const tm=setInterval(()=>{if(!nav.isConnected)return clearInterval(tm)
 if(!hold&&!document.hidden)show((at+1)%ln.length,true)},7600)}async function pageHome(){const h=navH()
 setNav("")
-h(`\n    <section class="hh no-tr" id="hh">\n      <div class="hh-in">\n        ${CT(`<h1 class="hsl" aria-label="نشرح الدرس حتى يُفهَم، ونرافق الطالب حتى يُتقِن."><span class="hsl-a">نشـــــرح الدرس</span><span class="hsl-m">حتّى</span><span class="hsl-f">يُفهَم،</span><span class="hsl-b">ونرافق الطالب</span><span class="hsl-t">يُتقِن.</span></h1>`,`<h1 class="hh-en">Lessons taught <em>for understanding</em>,<br>and guided <em>to mastery</em>.</h1>`)}\n        <p>${CT(`دروس تراعي نواتج التعلّم من الروضة إلى الصف الثاني عشر، <br>للناطقين بالعربية وغير الناطقين بها، مع مسارات <bdi dir="ltr">IGCSE · GCSE · A Level</bdi>`,`Lessons aligned to learning outcomes from KG to Grade 12, <br>for Arabic speakers and non-speakers, plus IGCSE · GCSE · A Level`)}</p>\n        <div class="hh-act">\n          <a href="${state.session?homeHash():"#/try"}">${state.session?CT("افتح لوحتي","Open my dashboard"):CT("جرّب مجانًا","Try free")}<i aria-hidden="true">${CT("←","→")}</i></a>\n          <a href="#/grades" data-goto="sections">${CT("تصفّح الصفوف","Browse grades")}</a>\n        </div>\n      </div>\n      <nav class="hs-subj hh-subj no-tr" aria-label="${CT("المواد","Subjects")}">${SKY.map((x,i)=>`<a href="${x.go}"${i?"":' class="on"'}>${CT(x.ar,x.en)}</a>`).join("")}</nav>\n    </section>\n\n    <section class="hs-facts"><div class="wrap">\n      <ul>\n      <li><span class="hf hf-s" aria-hidden="true">${["islamic-0","arabic-2","social-0","international-1"].map(k=>`<img src="art/home/sky/b-${k}.webp" alt="" width="152" height="152" loading="lazy">`).join("")}</span><b class="no-tr">${CT("المواد الأساسية والمسارات الدولية","Core subjects and international pathways")}</b><p class="no-tr">${CT("التربية الإسلامية واللغة العربية والدراسات الاجتماعية والقيم والهوية الوطنية.","Islamic Education, Arabic, Social Studies, values and national identity.")}</p></li>\n      <li><span class="hf hf-g no-tr" aria-hidden="true"><i></i><i></i><i></i><i></i><em>${CT("الروضة","KG")}</em><em>12</em><img class="hf-sal" src="art/home/journey/salem-cheer.webp" alt="" loading="lazy"></span><b>من الروضة إلى الصف الثاني عشر</b><p>الدروس مرتّبة، فصلًا بعد فصل.</p></li>\n      <li><span class="hf hf-t no-tr" aria-hidden="true"><i lang="ar" dir="rtl">الصِّدْق</i><i lang="en" dir="ltr">Honesty</i></span><b>للناطقين بالعربية ولغير الناطقين بها</b><p>يختار الطالب مساره، فيجد دروسًا تناسب لغته ومستواه.</p></li>\n      <li><span class="hf hf-l" aria-hidden="true">${["off","on","done"].map(k=>`<img src="art/home/journey/lamp-${k}.webp" alt="" loading="lazy">`).join("")}</span><b>تقدّمٌ يُرى ويُقاس</b><p>نعرف نقطة البداية، نتابع فهم كل درس، ونوثّق النموّ آخر الفصل.</p></li>\n    </ul></div></section>\n\n    ${HiraNums.html(LANG==="en")}\n\n    ${partnersHtml("mkPartnersTop",true)}\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>جولة قصيرة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour${CT("","-en")}.mp4?v=3" poster="art/home/hiraa-tour${CT("","-en")}.webp?v=3" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      ${WORLD.html()}\n    </div></section>\n\n    <section class="section see-sec" id="seeSec"><div class="wrap">${seeHtml()}</div></section>\n\n\n    <section class="section st-sec">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الروضة إلى الصف الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        ${state.session?"":`<p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>`}\n      </div>\n    </section>\n\n    ${lettersHtml("mkVoices")}\n    ${partnersHtml("mkPartners")}\n\n\n\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta hx-cta-duo">\n      <div class="hx-duo" aria-hidden="true"><img src="art/salem/pose-welcome.webp" alt="" width="370" height="595" loading="lazy"><img src="art/salama/pose-welcome.webp" alt="" width="363" height="556" loading="lazy"></div>\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
+h(`\n    <section class="hh no-tr" id="hh">\n      ${PLANE_SVG}\n      <div class="hh-in">\n        ${CT(`<h1 class="hsl" aria-label="نشرح الدرس حتى يُفهَم، ونرافق الطالب حتى يُتقِن."><span class="hsl-a">نشـــــرح الدرس</span><span class="hsl-m">حتّى</span><span class="hsl-f">يُفهَم،</span><span class="hsl-b">ونرافق الطالب</span><span class="hsl-t">يُتقِن.</span></h1>`,`<h1 class="hh-en">Lessons taught <em>for understanding</em>,<br>and guided <em>to mastery</em>.</h1>`)}\n        <p>${CT(`دروس تراعي نواتج التعلّم من الروضة إلى الصف الثاني عشر، <br>للناطقين بالعربية وغير الناطقين بها، مع مسارات <bdi dir="ltr">IGCSE · GCSE · A Level</bdi>`,`Lessons aligned to learning outcomes from KG to Grade 12, <br>for Arabic speakers and non-speakers, plus IGCSE · GCSE · A Level`)}</p>\n        <div class="hh-act">\n          <a href="${state.session?homeHash():"#/try"}">${state.session?CT("افتح لوحتي","Open my dashboard"):CT("جرّب مجانًا","Try free")}<i aria-hidden="true">${CT("←","→")}</i></a>\n          <a href="#/grades" data-goto="sections">${CT("تصفّح الصفوف","Browse grades")}</a>\n        </div>\n      </div>\n      <nav class="hs-subj hh-subj no-tr" aria-label="${CT("المواد","Subjects")}">${SKY.map((x,i)=>`<a href="${x.go}"${i?"":' class="on"'}>${CT(x.ar,x.en)}</a>`).join("")}</nav>\n    </section>\n\n    <section class="hs-facts"><div class="wrap">\n      <ul>\n      <li><span class="hf hf-s" aria-hidden="true">${["islamic-0","arabic-2","social-0","international-1"].map(k=>`<img src="art/home/sky/b-${k}.webp" alt="" width="152" height="152" loading="lazy">`).join("")}</span><b class="no-tr">${CT("المواد الأساسية والمسارات الدولية","Core subjects and international pathways")}</b><p class="no-tr">${CT("التربية الإسلامية واللغة العربية والدراسات الاجتماعية والقيم والهوية الوطنية.","Islamic Education, Arabic, Social Studies, values and national identity.")}</p></li>\n      <li><span class="hf hf-g no-tr" aria-hidden="true"><i></i><i></i><i></i><i></i><em>${CT("الروضة","KG")}</em><em>12</em><img class="hf-sal" src="art/home/journey/salem-cheer.webp" alt="" loading="lazy"></span><b>من الروضة إلى الصف الثاني عشر</b><p>الدروس مرتّبة، فصلًا بعد فصل.</p></li>\n      <li><span class="hf hf-t no-tr" aria-hidden="true"><i lang="ar" dir="rtl">الصِّدْق</i><i lang="en" dir="ltr">Honesty</i></span><b>للناطقين بالعربية ولغير الناطقين بها</b><p>يختار الطالب مساره، فيجد دروسًا تناسب لغته ومستواه.</p></li>\n      <li><span class="hf hf-l" aria-hidden="true">${["off","on","done"].map(k=>`<img src="art/home/journey/lamp-${k}.webp" alt="" loading="lazy">`).join("")}</span><b>تقدّمٌ يُرى ويُقاس</b><p>نعرف نقطة البداية، نتابع فهم كل درس، ونوثّق النموّ آخر الفصل.</p></li>\n    </ul></div></section>\n\n    ${HiraNums.html(LANG==="en")}\n\n    ${partnersHtml("mkPartnersTop",true)}\n\n    <section class="section hx-tour"><div class="wrap">\n      <div class="section-head"><h2>جولة قصيرة داخل حراء</h2></div>\n      <video class="tour-v" src="art/home/hiraa-tour${CT("","-en")}.mp4?v=3" poster="art/home/hiraa-tour${CT("","-en")}.webp?v=3" controls playsinline preload="none" width="1280" height="720"></video>\n    </div></section>\n\n    <section class="section hx-aud"><div class="wrap">\n      <div class="section-head"><h2>لكلٍّ مكانه في حراء</h2></div>\n      ${WORLD.html()}\n    </div></section>\n\n    <section class="section see-sec" id="seeSec"><div class="wrap">${seeHtml()}</div></section>\n\n\n    <section class="section st-sec">\n      <div class="wrap">\n        <div class="section-head"><h2>ابدأ في ثلاث خطوات</h2></div>\n        <ol class="steps3">\n          <li><span>1</span><h3>اختر صفك</h3><p>من الروضة إلى الصف الثاني عشر، للناطقين بالعربية أو غير الناطقين بها.</p></li>\n          <li><span>2</span><h3>جرّب الدرس الأول مجانًا</h3><p>درس كامل بشرائحه وملخصه ولعبته، لترى بنفسك قبل أن تقرّر.</p></li>\n          <li><span>3</span><h3>اشترك في صفك</h3><p>تُفتح لك كل دروس الصف وتدريباته واختباراته، وتتابع تقدّمك أولًا بأول.</p></li>\n        </ol>\n        ${state.session?"":`<p class="steps-cta"><a class="btn btn-dawn" href="#/try">جرّب مجانًا</a></p>`}\n      </div>\n    </section>\n\n    ${lettersHtml("mkVoices")}\n    ${partnersHtml("mkPartners")}\n\n\n\n\n    <section class="section hx-cta-sec"><div class="wrap"><div class="hx-cta hx-cta-duo">\n      <div class="hx-duo" aria-hidden="true"><img src="art/salem/pose-welcome.webp" alt="" width="370" height="595" loading="lazy"><img src="art/salama/pose-welcome.webp" alt="" width="363" height="556" loading="lazy"></div>\n      <div><h2 class="no-brand">هل تريد حراء في مدرستك؟</h2><p>نجهّز لك عرضًا على صفوف مدرستك ومساراتها، ونجيب عن أسئلة فريقك.</p></div>\n      <a class="btn btn-dawn" href="#/demo">اطلب عرضًا لمدرستك</a>\n    </div></div></section>`)
 const AUD={student:{k:1,h:"تفهم درسك، تتدرّب بحب، وتدخل الامتحان مطمئنًّا",p:"شرحٌ واضح لكل درس، ألعاب تثبّت المعنى، واختبار تجريبي قبل الامتحان.",pts:["رحلة القنديل: تذاكر في البيت، ويرى معلمك أين وصلت","ملخّص وبطاقات وألعاب لكل درس","دفتر أخطاء تراجع منه ما أخطأت فيه","اختبار تجريبي بدرجة متوقعة"],cta:["جرّب الدرس الأول مجانًا","#/try","btn-primary"],cap:"رحلة القنديل في درس سورة الانفطار: عرض مختصر، سبع محطات من عشر"},teacher:{k:2,h:"حصّتك جاهزة قبل أن تدخل الصف",p:"عرضك وورقة عملك جاهزان، واختبارك يُبنى في دقائق ويُصحَّح تلقائيًا.",pts:["ورقة عمل بالمستويات الأربعة، جاهزة للطباعة","اختبار لأي درس من بنك الأسئلة","تحليل لكل سؤال يقول أيّ فكرة تعيد شرحها","ربط بالهوية الوطنية ونواتج التعلّم"],cta:["ابدأ كمعلم",state.session?"#/tests/new":"#/signup?as=teacher","btn-primary"],cap:"حصة سورة الانفطار للصف الخامس، من عرضها وأوراقها الحقيقية"},parent:{k:3,h:"تطمئنّ على ابنك في دقيقة",p:"ترى دروسه وحفظه، وتعرف أين يتميّز وأين يحتاج يدك.",pts:["الدرس والواجب ونتيجته أولًا بأول","أين يتميّز ابنك، وأين يحتاج مساعدتك","ماذا حفظ من القرآن هذا الأسبوع","اشتراك لصف ابنك أو لأكثر من صف"],cta:["سجّل وتابع أبناءك",state.session?"#/my":"#/signup?as=parent","btn-primary"],cap:"نموذج ببيانات افتراضية، وسؤال المائدة من الدرس نفسه"},school:{k:4,h:"منهجٌ متكامل، وأثرٌ موثّق",p:"دروس متوافقة مع نواتج التعلّم من الروضة إلى الصف 12 بالمسارين، وتقارير واضحة جاهزة للتقييم المدرسي.",pts:["حساب واحد للمواد الثلاث: الإسلامية والعربية والاجتماعيات",CT(`مساران للناطقين بالعربية وغير الناطقين، ومسارات <bdi dir="ltr">IGCSE · GCSE · A Level</bdi>`,"Tracks for Arabic and non-Arabic speakers, plus IGCSE, GCSE and A Level"),"اختبار تشخيصي وبعدي في كل فصل دراسي","تقرير يبيّن تقدّم كل فصل من أول الفصل الدراسي إلى آخره"],cta:["اطلب عرضًا لمدرستك","#/demo","btn-primary"],cap:"تقرير التقدّم، نموذج ببيانات افتراضية",more:["تعرّف على حراء للمدارس","#/schools"]}}
 subjInit()
+planeInit()
 seeInit()
 WORLD.mount(AUD)
 HiraNums.mount(LANG==="en",{fresh:sb.rpc("site_numbers").then(x=>x.data),img:rdImgUrl})
