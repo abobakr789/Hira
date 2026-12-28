@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="dfea55a5bdae"
+window.__moreBuild="01fb6b767e33"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -4854,6 +4854,8 @@ const q=params&&params.get?params.get("subject"):null
 let v=OK.includes(q)?q:null
 if(!v){try{v=localStorage.getItem("hubSubj")}catch(e){}}if(!OK.includes(v))v="islamic"
 if(BASE.includes(v)){try{localStorage.setItem("hubSubj",v)}catch(e){}}return v}function hubTabs(route,cur,extra){return`<div class="hub-tabs" role="tablist">${(String(route).startsWith("bench")?HUB_SUBJ.concat(hubBench()):HUB_SUBJ).map(([k,ic,ar,en])=>`<a role="tab" class="hub-tab ${k===cur?"on":""}" aria-selected="${k===cur}" href="#/${route}?subject=${k}${extra||""}">${LANG==="en"?en:ar}</a>`).join("")}</div>`}function hubSoon(ar,en){return`<div class="empty"><strong>${LANG==="en"?"Coming soon":"قريبًا"}</strong>${LANG==="en"?en:ar}</div>`}var clsBySubj=(q,sid)=>sid===6?q.in("subject_id",[1,2,3]):q.eq("subject_id",sid)
+var hubName=k=>{const x=HUB_SUBJ.concat(hubBench()).find(y=>y[0]===k)
+return x?LANG==="en"?x[3]:x[2]:""}
 var mkWords=s=>{const t=mkN(s)
 return t?t.split(" ").length:0}
 var mkHas=(t,alts)=>alts.some(a=>{const k=mkN(a)
@@ -21081,7 +21083,12 @@ var enrStep=w=>{const M=w&&w.missions||{},mi=[0,1,2,3].map(i=>!!(M[i]&&M[i].done
 return{S,n,mi:mi.filter(Boolean).length,ck,sent,to:sent?"rub":back?"prod":i<4?"mis":i===4?"chk":"prod",next:sent?"":back?ET("تحسين المنتج","Improve your product"):i<4?ET("المهمة "+(i+1),"Mission "+(i+1)):i===4?ET("الفحص المعرفي","Knowledge check"):ET("المنتج النهائي","Final product")}}
 var enrBar=S=>`<span class="enr-seg" aria-hidden="true">${S.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span>`
 var hubTabsFor=(route,subj,mine)=>!mine?hubTabs(route,subj):mine.length>1?hubTabs(route,subj).replace(new RegExp('<a role="tab"[^>]*href="#\\/'+route+'\\?subject=(\\w+)[^"]*">[^<]*<\\/a>',"g"),(m,k)=>mine.includes(k)?m:""):""
-async function pageEnrich(params){const h=navH()
+function hubScope(route,params,subj){const y=params&&params.get?+params.get("y"):0,on=!!(params&&params.get&&params.get("g")==="1"&&y>=1&&y<=12)
+if(!on){delete HUB_SC[route]
+return null}const tr=params.get("track")==="non_native"?"non_native":"native",en=LANG==="en"||state.myTrack==="non_native"
+HUB_SC[route]={subj,y,href:location.hash}
+const nm=en?hubName(subj)&&(HUB_SUBJ.find(x=>x[0]===subj)||[])[3]:(HUB_SUBJ.find(x=>x[0]===subj)||[])[2]
+return{y,tr,label:en?`${nm} · Grade ${y}`:`${nm} · الصف ${ORD_GRADE[y]||y}`,crumb:`<div class="crumbs"><a href="#/year/${y}?subject=${subj}&track=${tr}">${en?`${nm} · Grade ${y}`:`الصف ${ORD_GRADE[y]||y} · ${nm}`}</a></div>`}}async function pageEnrich(params){const h=navH()
 try{await enrReady()}catch(e){h(`<div class="wrap" style="padding:40px 0"><div class="empty err"><strong>${CT("تعذّر تحميل المنهج الإثرائي","Could not load the enrichment curriculum")}</strong>${CT("تحقق من الاتصال ثم أعد فتح الصفحة.","Check your connection and open the page again.")}</div></div>`)
 return}setNav("enrich")
 const stuOnly=!!(state.session&&isStudent())
