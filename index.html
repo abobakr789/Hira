@@ -13664,6 +13664,26 @@ html[data-theme="dark"] .intl-b.pro { background: #3C2D0F; color: #F8CF6A; }
 .intl-pr-feats div { background: var(--stone); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: .92rem; }
 .intl-pr-feats b { display: block; margin-bottom: 3px; }
 
+.intl-guide-card { margin-top: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.intl-guide-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.intl-guide-head h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.intl-guide-head p { margin: 0; color: var(--muted); font-size: .94rem; }
+.intl-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.intl-guide-item { background: var(--stone); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: inherit; transition: border-color .15s; }
+.intl-guide-item:hover { border-color: #1266BB; }
+.intl-guide-item strong { font-size: 1rem; color: var(--ink); }
+.intl-guide-item small { color: var(--muted); line-height: 1.55; font-size: .88rem; }
+.intl-guide-who { font-size: .82rem; font-weight: 700; color: #1266BB; }
+html[data-theme="dark"] .intl-guide-who { color: #7DBBF5; }
+.intl-su-box { margin-top: 16px; padding: 14px 16px; border: 1px solid #B9DAF5; background: #F4FAFF; border-radius: 14px; }
+html[data-theme="dark"] .intl-su-box { border-color: #2B567F; background: #13283D; }
+.intl-su-box h3 { margin: 0 0 4px; font-size: 1rem; }
+.intl-su-box p { margin: 0 0 10px; font-size: .88rem; color: var(--muted); }
+.intl-su-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.intl-su-chips a, .intl-su-chips button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: .86rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.intl-su-chips a:hover, .intl-su-chips button:hover, .intl-su-chips button[aria-pressed="true"] { border-color: #1266BB; background: #1266BB; color: #fff; }
+.intl-su-chips span { font-size: .76rem; opacity: .85; }
+
 
 .abj{margin:22px 0;border:1px solid #B9D3EA;border-radius:16px;background:var(--paper);padding:0 18px}.abj summary{cursor:pointer;padding:16px 0;min-height:44px;display:flex;align-items:center;gap:12px;list-style:none}.abj summary::-webkit-details-marker{display:none}.abj summary::after{content:"";flex:none;margin-inline-start:auto;width:9px;height:9px;border:solid #0D4C8C;border-width:0 2px 2px 0;transform:rotate(45deg)}.abj[open] summary::after{transform:rotate(-135deg)}.abj summary b{display:block;font-size:1.15rem;color:#0D4C8C}.abj summary small{font-size:.95rem;color:var(--muted)}
 .abj-shut{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#EFF8FF;color:#14304D}.abj-shut a{color:#0D4C8C;text-decoration:underline}
@@ -21090,9 +21110,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=82f04a52e6f2";
+    var s=document.createElement("script");s.src="app-more.js?v=a31a414fd9c4";
     s.onload=function(){
-      if(window.__moreBuild==="82f04a52e6f2")return ok();
+      if(window.__moreBuild==="a31a414fd9c4")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -22594,7 +22614,8 @@ return(P.items||[]).some(i=>qk==="islamic"?+i.s===4:+i.s===2&&i.t===qk)}
 const intlAiKey=()=>"hiraa.intlAi."+(state.session&&state.session.user?state.session.user.id:"g")
 const intlAiUsed=()=>{try{return Math.max(0,parseInt(localStorage.getItem(intlAiKey())||"0",10)||0)}catch(e){return 0}}
 const intlAiLeft=q=>intlHasAccess(q)?Infinity:Math.max(0,INTL_FREE_AI-intlAiUsed())
-const intlAiBump=()=>{try{localStorage.setItem(intlAiKey(),String(intlAiUsed()+1))}catch(e){}}
+const intlAiBump=srvLeft=>{try{localStorage.setItem(intlAiKey(),String(typeof srvLeft==="number"?Math.max(0,INTL_FREE_AI-srvLeft):intlAiUsed()+1))}catch(e){}}
+const INTL_SU={islamic:{code:"4IS1",g:9,t:"non_native",href:"#/igcse",ar:"التربية الإسلامية IGCSE (4IS1)",en:"IGCSE Islamic Studies (4IS1)"},igcse:{code:"4AA1",g:9,t:"native",href:"#/arq/igcse",ar:"العربية IGCSE للناطقين (4AA1)",en:"IGCSE Arabic First Language (4AA1)"},gcse:{code:"1AA0",g:9,t:"non_native",href:"#/arq/gcse",ar:"العربية GCSE لغير الناطقين (1AA0)",en:"GCSE Arabic Foreign Language (1AA0)"},alevel:{code:"9AA0",g:11,t:"native",href:"#/arq/alevel",ar:"العربية A Level (9AA0)",en:"A Level Arabic (9AA0)"}}
 ;
 ;
 ;
@@ -22615,11 +22636,13 @@ let r,j={}
 try{const tok=(await sb.auth.getSession()).data.session.access_token
 r=await fetch(cfg.supabaseUrl+"/functions/v1/ar-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+tok},body:JSON.stringify(o)})
 j=await r.json()}catch(e){}if(r&&r.ok&&j.max){let rem=""
-if(!intlHasAccess(qk)){intlAiBump()
-const left=intlAiLeft(qk)
+if(!intlHasAccess(qk)){if(!j.cached)intlAiBump(j.free_left)
+const left=typeof j.free_left==="number"?j.free_left:intlAiLeft(qk)
 rem=`<p class="intl-ai-rem">${left>0?`تبقّت لك <b>${left}</b> ${left===1?"محاولة مجانية":"محاولتان مجانيتان"} للممتحن الذكي · `:"استهلكت المحاولات المجانية الثلاث · "}<a href="#/pricing?for=intl&q=${qk}">افتح الممتحن الذكي بلا حدود</a></p>`}box.innerHTML=arAiHtml(j)+rem
 box.dispatchEvent(new CustomEvent("arai",{bubbles:true,detail:j}))
-return j}const msg={limit:"استهلكت ملاحظات الممتحن لهذه الساعة (20 في الساعة، 60 في اليوم). حاول لاحقًا.",short:"اكتب إجابة أطول أولًا.",no_credit:"ملاحظات الممتحن متوقفة الآن. قارن إجابتك بجدول المستويات.",auth:"سجّل الدخول من جديد."}[j.error]||"تعذّر تحميل الملاحظات. حاول مرة أخرى."
+return j}if(j.error==="intl_paywall"||r&&r.status===402){intlAiBump(0)
+box.innerHTML=intlAiGateHtml(qk,true)
+return}const msg={limit:"استهلكت ملاحظات الممتحن لهذه الساعة (20 في الساعة، 60 في اليوم). حاول لاحقًا.",short:"اكتب إجابة أطول أولًا.",no_credit:"ملاحظات الممتحن متوقفة الآن. قارن إجابتك بجدول المستويات.",auth:"سجّل الدخول من جديد."}[j.error]||"تعذّر تحميل الملاحظات. حاول مرة أخرى."
 box.innerHTML=`<p class="form-error small">${esc(msg)}</p>`
 if(j.error!=="limit"&&j.error!=="no_credit")box.insertAdjacentHTML("beforeend",'<button type="button" class="btn btn-ghost btn-small" data-araigo>حاول مرة أخرى</button>')}document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-araigo]")
 if(b){e.preventDefault()
@@ -25944,11 +25967,13 @@ let r,j={}
 try{const tok=(await sb.auth.getSession()).data.session.access_token
 r=await fetch(cfg.supabaseUrl+"/functions/v1/ig-ai-mark",{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supabaseKey,Authorization:"Bearer "+tok},body:JSON.stringify(body)})
 j=await r.json()}catch(e){}if(r&&r.ok&&j.max){let rem=""
-if(!intlHasAccess("islamic")){intlAiBump()
-const left=intlAiLeft("islamic")
+if(!intlHasAccess("islamic")){if(!j.cached)intlAiBump(j.free_left)
+const left=typeof j.free_left==="number"?j.free_left:intlAiLeft("islamic")
 rem=`<p class="intl-ai-rem">${left>0?`<b>${left}</b> free AI marking${left===1?"":"s"} left · `:"You have used your 3 free AI markings · "}<a href="#/pricing?for=intl&q=islamic">Unlock unlimited AI Examiner</a></p>`}box.innerHTML=igAiHtml(j,o)+rem
 box.dispatchEvent(new CustomEvent("igai",{bubbles:true,detail:j}))
-return j}const msg={limit:"You have used your AI feedback for now (20 an hour, 60 a day). Try again later.",short:"Write at least 15 words first.",no_credit:"AI feedback is paused at the moment. Compare your answer with the model and the level descriptor.",auth:"Please sign in again."}[j.error]||"Feedback could not be loaded. Please try again."
+return j}if(j.error==="intl_paywall"||r&&r.status===402){intlAiBump(0)
+box.innerHTML=intlAiGateHtml("islamic",false)
+return}const msg={limit:"You have used your AI feedback for now (20 an hour, 60 a day). Try again later.",short:"Write at least 15 words first.",no_credit:"AI feedback is paused at the moment. Compare your answer with the model and the level descriptor.",auth:"Please sign in again."}[j.error]||"Feedback could not be loaded. Please try again."
 box.innerHTML=`<p class="form-error small">${esc(msg)}</p>`
 if(j.error!=="limit"&&j.error!=="no_credit"){box.insertAdjacentHTML("beforeend",'<button type="button" class="btn btn-ghost btn-small" data-aigo>Try again</button>')}}document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-aigo]")
 if(b){e.preventDefault()
