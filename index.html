@@ -13766,7 +13766,7 @@ html.v2.v2-year .lesson-row.mh-nx { background: #E3F3FF !important; }
 .mh-shut { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 26px 18px; color: var(--ink); } .mh-shut .lock-ic { width: 22px; height: 22px; }
 
 
-.mh-as { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); } .mh-as :is(iframe, video) { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; background: #0B2F52; } .mh-as.worksheet iframe { aspect-ratio: auto; height: min(1100px, 82vh); background: #fff; } .mh-as-h { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+.mh-as { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); } .mh-as :is(iframe, video) { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; background: #0B2F52; } .mh-as.worksheet iframe { aspect-ratio: auto; height: min(1100px, 82vh); background: #fff; } .mh-as.slides { direction: ltr; aspect-ratio: 1280 / 826; } .mh-as.slides iframe { width: 1280px; height: 826px; max-width: none; aspect-ratio: auto; transform: scale(var(--k, .6)); transform-origin: 0 0; } .mh-as.doc iframe { aspect-ratio: auto; height: min(1100px, 82vh); background: #fff; } .mh-as-h { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
 
 
 .mh-hm > span:not(.mh-audio)+span:not(.mh-audio)::before { content: "·"; margin-inline-end: 12px; }
@@ -20965,9 +20965,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=01fb6b767e33";
+    var s=document.createElement("script");s.src="app-more.js?v=4a500f37f25f";
     s.onload=function(){
-      if(window.__moreBuild==="01fb6b767e33")return ok();
+      if(window.__moreBuild==="4a500f37f25f")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -23271,7 +23271,7 @@ const lc=(String(src).match(/\/([A-Z]{2,4}-[A-Z0-9-]+)\/[^/]*\.html/)||[])[1]||n
 fr.contentWindow.__hiraa={sb,staff:isStaff(),uid:state.session?state.session.user.id:null,lesson:lc,deck:String(src).split("?")[0],joinUrl:appUrl()+"#/live",lang:LANG}
 const rest=()=>{if(lc&&/^AR-Y\d+-(NN|GC)-/.test(lc))deckGoals(lc,fr)
 if(lc&&!/^IE-Y[1-4]-/.test(lc)){const tl=d.createElement("script")
-tl.src=new URL("hiraa/presenter/tools.js?v=4",location.href.split("#")[0]).href
+tl.src=new URL("hiraa/presenter/tools.js?v=5",location.href.split("#")[0]).href
 tl.async=false
 d.head.appendChild(tl)}const s=d.createElement("script")
 s.src=new URL("hiraa/presenter/hbar.js?v=20261226zb",location.href.split("#")[0]).href
@@ -29916,7 +29916,7 @@ const ABJAD_PATH={L1:["الناطقون بالعربية","Arabic speakers"],L2:
 ;;
 ;
 ;;const MANHAJ_OPEN=false
-const MH={cat:null,books:{},teach:{},rows:null,uid:"",en:false}
+const MH={cat:null,books:{},teach:{},files:{},rows:null,uid:"",en:false}
 const MH_TTL=150*6e4
 ;
 ;
@@ -29937,9 +29937,10 @@ const MH_TTL=150*6e4
 ;;;
 ;;
 ;
-;const MH_AS=[["slides","العرض التقديمي","Presentation"],["worksheet","ورقة العمل","Worksheet"],["video","الفيديو","Video"]]
+;const MH_AS=[["slides","العرض التقديمي","Presentation"],["worksheet","ورقة العمل","Worksheet"],["video","الفيديو","Video"],["review","لعبة المراجعة","Review"],["plan","بطاقة المعلم","Lesson Plan"]]
 ;
-;;;;;
+;
+;;;;;;
 ;const ECA_ART={prayer:"y6-salat",tajweed:"y1-quran",seerah:"y10-makki",nabati:"ar-y11-t2-nabati",speech:"ar-y10-t2-debate",reading:"ar-y10-t1-reading-cure",writing:"ar-y10-t3-letter-writer",identity:"ss-y2-identity",arabic:"ar-y1-t1-nashid-arabic",custom:"ar-y10-t3-writer-talk"}
 const ECA_ABOUT={prayer:["يتوضأ الطالب ويصلي بخطوات صحيحة، ويفهم ما يفعله.","Students perform wudu and prayer correctly and understand each step."],tajweed:["يقرأ الطالب من المصحف مطبّقًا أحكام التجويد حكمًا بعد حكم.","Students recite from the Mushaf, learning one tajweed rule at a time."],seerah:["رحلة في حياة النبي ﷺ من مكة إلى المدينة، بأحداثها ودروسها.","A journey through the life of the Prophet ﷺ, its events and its lessons."],nabati:["يسمع الطالب القصيدة النبطية ويفهمها ويلقيها في مجلس.","Students listen to Nabati poems, understand them and recite in a majlis."],speech:["من جملة أمام زميل إلى كلمة كاملة أمام جمهور.","From one sentence to a friend to a full talk before an audience."],reading:["يختار الطالب كتبه، ويناقشها، ويقنع غيره بقراءتها.","Students choose books, discuss them and persuade others to read them."],writing:["من فكرة صغيرة إلى نص يُنشر في كتاب النادي.","From a small idea to a text published in the club book."],identity:["رموز الوطن وعاداته وحكايات أهله، يقدّمها الطلاب بأنفسهم.","National symbols, customs and family stories, presented by the students."],arabic:["خط واضح، وإملاء سليم، وجملة مضبوطة.","Clear handwriting, sound spelling and well-formed sentences."],custom:["نادٍ يبني المشرف جلساته بنفسه.","A club whose sessions the supervisor writes."]}
 const ECA_DAYS=[["الأحد","Sun"],["الاثنين","Mon"],["الثلاثاء","Tue"],["الأربعاء","Wed"],["الخميس","Thu"],["الجمعة","Fri"],["السبت","Sat"]]

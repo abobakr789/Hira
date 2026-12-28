@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="01fb6b767e33"
+window.__moreBuild="4a500f37f25f"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -26142,6 +26142,7 @@ return data}function mhUser(){const u=state.session&&state.session.user&&state.s
 if(MH.uid!==u){MH.cat=null
 MH.books={}
 MH.teach={}
+MH.files={}
 MH.rows=null
 MH.uid=u}return u}async function mhCat(){mhUser()
 if(!MH.cat)MH.cat=(await mhCall({op:"catalog"})).catalog
@@ -26298,11 +26299,31 @@ if(b.type==="heading"||/^\*\*|^(حين أتقن|النحو:|When I )/.test(mhBar
 continue}add(t)}if(out.length)return out}const m=u.pages.find(p=>/أتقنت|Mastered/i.test(mhBare(p.title)))
 if(m){const T=m.blocks.filter(b=>b.type==="text").map(b=>b.text),i=T.findIndex(t=>/فانوس|lantern/i.test(mhBare(t)))
 T.slice(i+1).forEach(t=>{const x=t.replace(/^\*\*[^*]+\*\*\s*/,"").trim()
-if(x&&!/[؟?:]$|\.{4}/.test(x)&&x.length>5)add(x)})}return out}var mhUrl=u=>{try{const x=u&&new URL(String(u).trim(),location.href.split("#")[0])
+if(x&&!/[؟?:]$|\.{4}/.test(x)&&x.length>5)add(x)})}return out}var mhPlan=D=>D.access.teacher===true&&D.access.plan!==false
+var mhUrl=u=>{try{const x=u&&new URL(String(u).trim(),location.href.split("#")[0])
 return x&&(x.protocol==="https:"||x.origin===location.origin)?x.href:""}catch(e){return""}}
-function mhAssets(u,l){const a=u&&u.assets&&l&&u.assets[l]||{}
+function mhAssets(u,l,plan){const A=u&&u.assets||{},a={...A["*"],...l&&A[l]||{}}
 return MH_AS.map(([k,ar,en])=>{const v=typeof a[k]==="string"?{url:a[k]}:a[k]||{}
-return{...v,k,ar,en,url:mhUrl(v.url)}}).filter(x=>x.url)}function mhAsset(box,a){const own=new URL(a.url).origin===location.origin,t=esc(mhT(a.ar,a.en)),yt=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(a.url),full=`<a class="btn btn-ghost btn-small" href="${esc(a.url)}" target="_blank" rel="noopener">${mhT("افتح بملء الشاشة","Open full screen")}</a>`
+return{ar,en,...v,k,url:mhUrl(v.url),file:typeof v.file==="string"?v.file:""}}).filter(x=>(x.url||x.file)&&(x.k!=="plan"||plan))}async function mhFile(box,a,id,unit){const t=esc(mhT(a.ar,a.en)),k=`${id}/${unit}/${a.file}`,mine=()=>box.isConnected&&box.dataset.tab===a.k
+box.innerHTML=`<p class="muted">${mhT("لحظة من فضلك","One moment")}</p>`
+try{mhUser()
+let c=MH.files[k]
+if(!c||Date.now()-c.t>MH_TTL)c=MH.files[k]={html:(await mhCall({op:"asset",id,unit,file:a.file})).html,t:Date.now()}
+if(!mine())return
+box.innerHTML=`<div class="mh-as-h">${a.pdf?`<button type="button" class="btn btn-ghost btn-small" data-ap>${mhT("نسخة الطباعة PDF","Printable PDF")}</button>`:""}<button type="button" class="btn btn-ghost btn-small" data-af>${mhT("ملء الشاشة","Full screen")}</button></div><div class="mh-as ${a.k==="slides"?"slides":"doc"}"><iframe title="${t}" sandbox="allow-scripts allow-modals allow-popups allow-downloads" allow="fullscreen; clipboard-write" allowfullscreen></iframe></div>`
+const fr=box.querySelector("iframe")
+fr.srcdoc=c.html
+const w=fr.parentNode
+if(a.k==="slides")new ResizeObserver(()=>w.style.setProperty("--k",w.clientWidth/1280)).observe(w)
+const p=box.querySelector("[data-ap]")
+if(p)p.onclick=async()=>{p.disabled=true
+try{const l=document.createElement("a")
+l.href=(await mhCall({op:"asset",id,unit,file:a.pdf})).url
+l.rel="noopener"
+document.body.appendChild(l)
+l.click()
+l.remove()}catch(e){toast(mhErr(e))}p.disabled=false}}catch(e){if(mine())box.innerHTML=`<div class="empty"><strong>${esc(mhErr(e))}</strong></div>`}}function mhAsset(box,a,id,unit){if(!a.url)return mhFile(box,a,id,unit)
+const own=new URL(a.url).origin===location.origin,t=esc(mhT(a.ar,a.en)),yt=/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(a.url),full=`<a class="btn btn-ghost btn-small" href="${esc(a.url)}" target="_blank" rel="noopener">${mhT("افتح بملء الشاشة","Open full screen")}</a>`
 if(a.k==="video")box.innerHTML=yt?`<div class="mh-as v"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${t}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<div class="mh-as v"><video src="${esc(a.url)}" controls playsinline preload="metadata" aria-label="${t}"></video></div>`
 else if(a.k==="worksheet"&&a.code&&a.lid){box.innerHTML=`<div class="wsl-box" data-code="${esc(a.code)}" data-lid="${esc(a.lid)}" data-url="${esc(a.url)}"></div><div class="mh-as-h">${full}</div>`
 wslMount(box.firstChild).catch(()=>{})}else box.innerHTML=`<div class="mh-as-h">${full}</div><div class="mh-as ${a.k}"><iframe src="${esc(a.url)}" title="${t}" loading="lazy" allowfullscreen${own?"":' sandbox="allow-scripts allow-same-origin allow-popups allow-forms"'}></iframe></div>`}function mhFind(id,U,tName){const inp=document.getElementById("mhFind"),box=document.getElementById("mhFindR")
@@ -26359,8 +26380,8 @@ const more=`<div class="subj-more">${yearLinks(subj,nnT?"non_native":"native",gy
 const pdfs=full?`<div class="mh-pdfs"><button type="button" class="btn btn-small btn-ghost" data-pdf="student">${mhT("كتاب الطالب PDF","Student book PDF")}</button>${guide?`<button type="button" class="btn btn-small btn-ghost" data-pdf="teacher">${mhT("دليل المعلم PDF","Teacher guide PDF")}</button>`:""}</div>`:""
 const goals=units.map(u=>[u,book(mhUnitNo(u))]).filter(x=>x[1]).map(([u,x])=>[u,mhGoals(x)]).filter(x=>x[1].length),gN=goals.reduce((a,x)=>a+x[1].length,0)
 const card=u=>{const n=mhUnitNo(u),X=book(n),S=X?mhSteps(X):[],ls=S.filter(s=>s.lesson),pre=S.find(s=>s.pre),end=S.filter(s=>!s.lesson&&!s.pre),got=ls.reduce((a,s)=>a+lit(n,s.lesson),0),nx=stu&&saves&&ls.find(s=>lit(n,s.lesson)<3)
-const rowOf=s=>{const A=mhAssets(X,s.lesson).map(a=>a.k),g=lit(n,s.lesson),on=s===nx,dot=(a,t)=>`<span class="res-dot ${A.includes(a)?"on":""}" title="${t}"></span>`
-return`<a class="lesson-row${on?" mh-nx":""}" href="${pg(n,s)}"><span class="idx">${s.lesson}</span><span><span class="t" dir="${mhDir(s.title)}">${esc(s.title)}</span></span><span class="meta">${s.strand&&s.strand!==s.title?`<span class="pill axis d0">${esc(s.strand)}</span>`:""}${stu||g?saves?lamps(g):"":`<span class="res-dots" aria-label="${mhT("المواد المتاحة","Available materials")}">${MH_AS.map(a=>dot(a[0],mhT(a[1],a[2]))).join("")}</span>`}${on?`<span class="btn btn-dawn btn-small um-go">${row(n,s.lesson)?mhT("أكمل الدرس","Continue"):mhT("ابدأ هنا","Start here")}</span>`:""}</span></a>`}
+const rowOf=s=>{const A=mhAssets(X,s.lesson,mhPlan(D)).map(a=>a.k),g=lit(n,s.lesson),on=s===nx,dot=(a,t)=>`<span class="res-dot ${A.includes(a)?"on":""}" title="${t}"></span>`
+return`<a class="lesson-row${on?" mh-nx":""}" href="${pg(n,s)}"><span class="idx">${s.lesson}</span><span><span class="t" dir="${mhDir(s.title)}">${esc(s.title)}</span></span><span class="meta">${s.strand&&s.strand!==s.title?`<span class="pill axis d0">${esc(s.strand)}</span>`:""}${stu||g?saves?lamps(g):"":`<span class="res-dots" aria-label="${mhT("المواد المتاحة","Available materials")}">${MH_AS.filter(a=>a[0]!=="plan"||mhPlan(D)).map(a=>dot(a[0],mhT(a[1],a[2]))).join("")}</span>`}${on?`<span class="btn btn-dawn btn-small um-go">${row(n,s.lesson)?mhT("أكمل الدرس","Continue"):mhT("ابدأ هنا","Start here")}</span>`:""}</span></a>`}
 const q=u.question?`<b dir="${mhDir(u.question)}">${esc(u.question)}</b>`:"",ends=S.length&&!ls.length?S:end
 return`<div class="unit" id="mhU${n}"><div class="unit-head"><span class="n">${u.kind==="unit"?u.number:"+"}</span><div class="uh-t"><h2 dir="auto">${esc(u.title)}</h2><small class="uh-s"><span>${u.lessons?cnt(u.lessons):mhT("ملحق الكتاب","End of the book")}</span></small></div>${saves&&ls.length&&(stu||got)?`<span class="um-t${got===ls.length*3?" full":""}">${mhT(`${got} من ${ls.length*3} فانوسًا`,`${got} of ${ls.length*3} lanterns`)}</span>`:""}</div>\n          ${q?(X&&pre?`<a class="mh-uq" href="${pg(n,pre)}">`:`<div class="mh-uq">`)+`<small>${mhT("سؤال الوحدة","Unit question")}</small>${q}`+(X&&pre?"</a>":"</div>"):""}\n          ${!X?`<div class="mh-shut">${lockIcon}<b>${mhT("تُفتح هذه الوحدة مع الاشتراك","This unit opens with a subscription")}</b><a class="btn btn-primary btn-small" href="#/pricing">${mhT("اشترك الآن","Subscribe")}</a></div>`:`${ls.map(rowOf).join("")}${ls.length?end.length?`<a class="lesson-row unit-review" href="${pg(n,end[0])}"><span class="idx">📝</span><span><span class="t">${mhT("مراجعة الوحدة وتقويمها","Unit review and assessment")}</span><span class="muted" style="font-size:.85rem"> ${end.map(s=>`<bdi>${esc(s.title)}</bdi>`).join(" · ")}</span></span><span class="meta"><span class="pill">${mhT("نهاية الوحدة","End of unit")}</span></span></a>`:"":ends.map((s,i)=>`<a class="lesson-row" href="${pg(n,s)}"><span class="idx">${i+1}</span><span><span class="t" dir="${mhDir(s.title)}">${esc(s.title)}</span></span><span class="meta"></span></a>`).join("")}`}</div>`}
 const tests=()=>`<div class="tp-grid">${T3.map(t=>`<div class="tp-term"><h3>${tName(t)}</h3>${units.filter(u=>u.kind==="unit"&&mhTerm(u.number)===t).map(u=>{const X=book(u.number),S=X?mhSteps(X).filter(s=>!s.lesson):[],a=S.find(s=>/تقويم|assessment/i.test(mhBare(s.title))),s=a||S.find(x=>/أتقنت|mastered/i.test(mhBare(x.title)))
@@ -26384,7 +26405,7 @@ if(!bx||!t)return
 bx.innerHTML=`<div class="tp-card post"><div class="tp-head"><strong>${esc(t.title||mhT("اختبار المستوى","Level test"))}</strong><span class="muted">${mhT("للمعلم · مع الإجابات والإرشادات","For the teacher · with answers and guidance")}</span></div><a class="btn btn-ghost btn-small" href="#/manhaj/${id}/u6?tab=guide&s=test">${mhT("افتح الاختبار","Open the test")}</a></div>`}).catch(()=>{})
 return}const n=mhUnitNo(U),S=mhSteps(U),want=+(params&&params.get("p"))||0,all=B.student_units,at=all.indexOf(U),guide=D.access.teacher
 let s=Math.max(0,S.findIndex(x=>x.pages.some(p=>p.book_page===want))),tab="lesson"
-const tabsOf=x=>[["lesson",mhT("الكتاب","Book")],...mhAssets(U,x.lesson).map(a=>[a.k,mhT(a.ar,a.en)]),...guide?[["guide",mhT("دليل المعلم","Teacher guide")]]:[]]
+const tabsOf=x=>[["lesson",mhT("الكتاب","Book")],...mhAssets(U,x.lesson,mhPlan(D)).map(a=>[a.k,mhT(a.ar,a.en)]),...guide?[["guide",mhT("دليل المعلم","Teacher guide")]]:[]]
 h(`<section class="page-head lesson-hero"${ltr}><div class="wrap"><div class="lh-txt">${mhCrumbs([sName,"#/manhaj/"+k],[mhLv(lv),"#/manhaj/"+id],[mhUnitName(U,E),`#/manhaj/${id}?u=${n}`])}<h1></h1><div class="lh-meta mh-hm"></div></div></div></section>\n      <section class="lesson-bar mh"${ltr}><div class="wrap"><div class="lesson-tabs" role="tablist" aria-label="${mhT("أقسام الدرس","Lesson sections")}"></div></div></section>\n      <div class="wrap mh mh-read"${ltr}><div class="mh-cols"><nav class="mh-nav" aria-label="${mhT("دروس الوحدة","Unit lessons")}"></nav><section class="panel" id="mhPanel" role="tabpanel" ></section></div></div>`)
 const nav=document.querySelector(".mh-nav"),panel=document.getElementById("mhPanel"),h1=document.querySelector("#main .lesson-hero h1"),hm=document.querySelector(".mh-hm")
 const drawNav=()=>{nav.innerHTML=`<p class="mh-nh">${esc(U.title)}</p><ol>${S.map((x,i)=>`<li><button type="button" data-s="${i}"${i===s?' aria-current="step"':""}><span class="mh-nn" dir="ltr">${x.lesson||"·"}</span><span class="mh-nt" dir="${mhDir(mhStepName(x))}">${esc(mhStepName(x))}</span>${x.lesson&&saves?lamps(lit(n,x.lesson)):""}</button></li>`).join("")}</ol>`
@@ -26429,7 +26450,7 @@ document.querySelector(".mh-read").classList.toggle("mh-gd",t==="guide")}
 const openTab=(t,test)=>{setTab(t)
 if(t==="guide")mhGuide(panel,id,n,test)
 else if(t==="lesson")drawBody()
-else mhAsset(panel,mhAssets(U,S[s].lesson).find(a=>a.k===t))}
+else mhAsset(panel,mhAssets(U,S[s].lesson,mhPlan(D)).find(a=>a.k===t),id,n)}
 const drawTabs=()=>{bar.innerHTML=tabsOf(S[s]).map(([t,x])=>`<button type="button" class="lesson-tab" role="tab" id="tab-${t}" aria-controls="mhPanel" aria-selected="${t==="lesson"}" data-k="${t}">${x}</button>`).join("")
 bar.querySelectorAll(".lesson-tab").forEach(b=>b.onclick=()=>{if(b.dataset.k!==tab)openTab(b.dataset.k)})}
 function go(i,user){s=i
