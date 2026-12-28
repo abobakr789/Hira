@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="62cbc78efbfc"
+window.__moreBuild="2199bbc8f937"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -14137,6 +14137,8 @@ const g=`<bdi dir="ltr">${d>0?"+":d<0?"−":""}${Math.abs(Math.round(d))}</bdi>`
 if(v==="reliable_gain")return`<b class="mr-up">${g}</b> ${en?"Reliable gain":"تقدّم موثوق"}`
 if(v==="reliable_decline")return`<b class="mr-dn">${g}</b> ${en?"Reliable decline":"تراجع موثوق"}`
 return`${g} <span class="mr-ins">${en?"Insufficient evidence":"لا يكفي الدليل"}</span>`}
+var hrbOrfHtml=(t,cell)=>{let n=0
+return raWords(t).map(ln=>`<p>${ln.map(w=>w.x?esc(w.w):cell(w.w,++n)).join(" ")}</p>`).join("")}
 var hrbFmtCode=c=>{const s=String(c||"").replace(/[^A-Z0-9]/gi,"").toUpperCase()
 return s.length===8?s.slice(0,4)+"-"+s.slice(4):s}
 async function hrbPrintPasses(res){if(!res||!(res.passes||[]).length){toast("لا بطاقات للطباعة")
@@ -14175,7 +14177,7 @@ try{const q=JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}
 pcOn=!!(q.t&&!q.closed)}catch(e){}if(pcOn){h(`<div class="wrap loading">${X("على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب.","This device is running the attendance sheet, so student cards cannot be opened on it.")} <a href="#/proctor?mode=reading">${X("ارجع إلى الكشف","Back to sheet")}</a></div>`)
 return}let pass=hrbReadPass()
 let sessId=pass&&pass.session?pass.session:null
-let pollTmr=null,brkTmr=null,awayStart=null,onBreak=false,curStage=0,pStart=Date.now(),stream=null
+let pollTmr=null,brkTmr=null,awayStart=null,onBreak=false,curStage=0,pStart=Date.now(),stream=null,supOpts={}
 const stopAll=()=>{if(pollTmr){clearTimeout(pollTmr)
 pollTmr=null}if(brkTmr){clearInterval(brkTmr)
 brkTmr=null}if(stream){stream.getTracks().forEach(t=>t.stop())
@@ -14189,6 +14191,7 @@ if(fn==="submit")return sb.rpc("rp_submit",{p_session:sessId,p_stage:args.stage,
 if(fn==="support")return sb.rpc("rp_ext_my_support",{p_session:sessId})
 if(fn==="break")return sb.rpc("rp_ext_break",{p_session:sessId,p_fn:args.fn||"get"})
 if(fn==="integrity")return sb.rpc("rp_ext_log_integrity",{p_session:sessId,p_away:args.away||[],p_passage_ms:args.passage_ms||{}})
+if(fn==="orf")return sb.rpc("rp_ext_orf_text",{p_session:sessId})
 if(fn==="fluency")return sb.rpc("rp_fluency_submit",{p_session:sessId,p_passage_code:args.passage_code,p_words_total:args.words_total,p_audio_path:args.audio_path,p_duration_sec:args.duration_sec})
 return{data:null,error:{message:"unknown"}}}
 const GONE=X("توقفت جلستك هنا: أُغلق الاختبار أو فُتحت بطاقتك على جهاز آخر. أخبر المراقب.","Your session stopped here: the test was closed or your card was opened on another device. Tell the proctor.")
@@ -14286,9 +14289,12 @@ if((buf.away||[]).length||Object.keys(buf.pms||{}).length){await callRpc("integr
 hrbClearBuf(sessId)}hrbSavePass(null)
 const FLU_ON=false
 const canUpload=!!(state&&state.session)
-h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("تم التسليم","Submitted")}</span>\n        <h1>${X("أحسنت! أنهيت اختبار القراءة بنجاح","Well done! You completed the reading test")}</h1>\n        <p>${X("حُفظت إجاباتك كاملةً، ولا تظهر الدرجة أو المستوى في هذه الشاشة. يمكنك الآن إغلاق الجهاز.","Your answers are saved. Scores and levels are not shown on this screen. You may close the device now.")}</p>\n        ${FLU_ON?`<div class="hrb-flu" id="hrbFluBox">\n          <h3>${X("الطلاقة الجهرية (اختياري)","Oral fluency sample (optional)")}</h3>\n          <p class="muted small">${X("لا يُعتمد التسجيل إلا بتصحيح بشري مزدوج من معلمَين. أقصى مدة 90 ثانية ومحاولتان فقط.","Recordings are marked strictly by two independent human raters. Max 90 seconds, 2 takes.")}</p>\n          <div class="row-actions">\n            <button class="btn btn-ghost btn-small" id="hfRec" type="button">${X("ابدأ التسجيل","Start recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfAgain" type="button" hidden>${X("إعادة المحاولة","Retake")}</button>\n            <button class="btn btn-primary btn-small" id="hfSend" type="button" hidden>${canUpload?X("رفع التسجيل","Upload recording"):X("تنزيل التسجيل للمراقب","Download clip for proctor")}</button>\n            <span id="hfTime" dir="ltr" class="muted">0:00</span>\n          </div>\n          <audio id="hfAu" controls hidden style="margin-top:10px;width:100%"></audio>\n          <p id="hfMsg" class="muted small"></p>\n        </div>`:""}\n        <button class="btn btn-ghost" type="button" id="htExit" style="margin-top:14px">${X("العودة إلى صفحة البداية","Back to start")}</button>\n      </div></section>`)
+let orf=null
+if(FLU_ON&&sessId){const{data:od,error:oe}=await callRpc("orf",{})
+if(!oe&&od&&od.text_ar)orf=od}const oSize=supOpts.size===1.4?"1.6rem":supOpts.size===1.2?"1.45rem":""
+h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("تم التسليم","Submitted")}</span>\n        <h1>${X("أحسنت! أنهيت اختبار القراءة بنجاح","Well done! You completed the reading test")}</h1>\n        <p>${X("حُفظت إجاباتك كاملةً، ولا تظهر الدرجة أو المستوى في هذه الشاشة. يمكنك الآن إغلاق الجهاز.","Your answers are saved. Scores and levels are not shown on this screen. You may close the device now.")}</p>\n        ${orf?`<div class="hrb-flu${supOpts.gap?" gap":""}" id="hrbFluBox"${oSize?` style="--hrb-ofs:${oSize}"`:""}>\n          <h3>${X("الطلاقة الجهرية (اختياري)","Oral fluency sample (optional)")}</h3>\n          <p>${X("اضغط «ابدأ التسجيل»، ثم اقرأ النص بصوت واضح من أوله.","Press “Start recording”, then read the text aloud clearly from the beginning.")}</p>\n          <article class="hrb-orf" dir="rtl" lang="ar"><h4>${esc(orf.title)}</h4>${hrbOrfHtml(orf.text_ar,w=>esc(w))}</article>\n          <p class="muted small">${X("لا يُعتمد التسجيل إلا بتصحيح بشري مزدوج من معلمَين. أقصى مدة 90 ثانية ومحاولتان فقط.","Recordings are marked strictly by two independent human raters. Max 90 seconds, 2 takes.")}</p>\n          <div class="row-actions">\n            <button class="btn btn-ghost btn-small" id="hfRec" type="button">${X("ابدأ التسجيل","Start recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfAgain" type="button" hidden>${X("إعادة المحاولة","Retake")}</button>\n            <button class="btn btn-primary btn-small" id="hfSend" type="button" hidden>${canUpload?X("رفع التسجيل","Upload recording"):X("تنزيل التسجيل للمراقب","Download clip for proctor")}</button>\n            <span id="hfTime" dir="ltr" class="muted">0:00</span>\n          </div>\n          <audio id="hfAu" controls hidden style="margin-top:10px;width:100%"></audio>\n          <p id="hfMsg" class="muted small"></p>\n        </div>`:""}\n        <button class="btn btn-ghost" type="button" id="htExit" style="margin-top:14px">${X("العودة إلى صفحة البداية","Back to start")}</button>\n      </div></section>`)
 document.getElementById("htExit").onclick=()=>{location.hash="#/"}
-if(!FLU_ON)return
+if(!orf)return
 let rec=null,chunks=[],blob=null,takes=0,t0=0,durS=0,iv=null
 const btn=document.getElementById("hfRec"),ag=document.getElementById("hfAgain"),sn=document.getElementById("hfSend"),au=document.getElementById("hfAu"),tt=document.getElementById("hfTime"),msg=document.getElementById("hfMsg")
 const stopRec=()=>{if(iv){clearInterval(iv)
@@ -14335,11 +14341,12 @@ const uid=state.session.user.id,path=`${uid}/hrb-${(sessId||"s").slice(0,8)}-${D
 const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
 if(up.error){sn.disabled=false
 msg.textContent=X("تعذّر رفع التسجيل. حاول مجددًا.","Could not upload clip. Try again.")
-return}const{error:fe}=await callRpc("fluency",{passage_code:"ORF-EXT",words_total:120,audio_path:path,duration_sec:Math.min(90,dur)})
+return}const{error:fe}=await callRpc("fluency",{passage_code:orf.code,words_total:orf.words_total,audio_path:path,duration_sec:Math.min(90,dur)})
 msg.textContent=fe?X("تعذّر حفظ التسجيل.","Could not save recording."):X("حُفظ تسجيل الطلاقة بانتظار التصحيح البشري المزدوج.","Fluency recording saved for double human marking.")
 sn.hidden=true
 ag.hidden=true}}
-const renderStage=async(st,sup)=>{if(st&&st.done)return renderDone()
+const renderStage=async(st,sup)=>{supOpts=sup&&sup.opts||{}
+if(st&&st.done)return renderDone()
 if(st&&st.expired){hrbSavePass(null)
 return renderLogin(X("انتهت مهلة الجلسة (7 أيام).","This session expired (7-day limit)."))}if(!st||!(st.texts||[]).length)return dropPass(GONE)
 sessId=st.session||sessId
@@ -14348,7 +14355,7 @@ pStart=Date.now()
 const lap=()=>{const n=Date.now(),d=Math.max(0,n-pStart)
 pStart=n
 return d}
-const opts=sup&&sup.opts||{}
+const opts=supOpts
 const cls=["section","hrb-t",opts.contrast?"hrb-hc":"",opts.focus?"hrb-focus":"",opts.gap?"hrb-gap":""].filter(Boolean).join(" ")
 const fSize=opts.size===1.4?"1.35rem":opts.size===1.2?"1.18rem":""
 const buf=hrbReadBuf(sessId)
@@ -14509,16 +14516,68 @@ document.querySelectorAll(".hrb-fm-open").forEach(b=>b.onclick=async()=>{const f
 panel.hidden=false
 let aUrl=""
 if(!demo&&ap){const{data:su}=await sb.storage.from("bench-audio").createSignedUrl(ap,3600)
-aUrl=su&&su.signedUrl||""}panel.innerHTML=`<h3>${X("نموذج التقدير البشري المستقل","Independent human marking form")}</h3>\n          ${aUrl?`<audio controls src="${esc(aUrl)}" style="width:100%;margin-bottom:10px"></audio>`:`<p class="muted small">${X("لا رابط صوتي في وضع المعاينة.","No audio clip in preview mode.")}</p>`}\n          <div class="hrb-grid">\n            <label><span>${X("آخر كلمة مقروءة (0–"+wt+")","Last word read (0–"+wt+")")}</span><input id="hfmLast" type="number" min="0" max="${wt}" value="${Math.min(wt,80)}"></label>\n            <label><span>${X("أرقام الكلمات الخاطئة (مفصولة بفاصلة)","Error word numbers (comma-separated)")}</span><input id="hfmErr" dir="ltr" placeholder="5, 12"></label>\n            <label><span>${X("التنغيم (1–4)","Prosody (1–4)")}</span><select id="hfmPro"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>\n            <label><span>${X("ملاحظة","Note")}</span><input id="hfmNote"></label>\n          </div>\n          <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="hfmUn" type="checkbox"><span>${X("غير قابل للتقدير (ضوضاء/صمت)","Unscorable (noise/silence)")}</span></label>\n          <button class="btn btn-primary btn-small" id="hfmSave" type="button">${X("اعتماد التقدير","Submit mark")}</button>`
-document.getElementById("hfmSave").onclick=async ev=>{if(demo){toast(X("وضع العيّنة: لم يُحفظ التقدير.","Sample mode: not saved."))
-return}const un=document.getElementById("hfmUn").checked
-const errs=document.getElementById("hfmErr").value.split(/[,،\s]+/).map(x=>parseInt(x,10)).filter(x=>x>0)
-ev.target.disabled=true
-const{data:mr,error:me}=await sb.rpc("rp_fluency_mark",{p_fluency:fid,p_last_word:un?null:parseInt(document.getElementById("hfmLast").value,10),p_err_words:errs,p_prosody:un?null:parseInt(document.getElementById("hfmPro").value,10),p_note:document.getElementById("hfmNote").value.trim()||null,p_unscorable:un})
+aUrl=su&&su.signedUrl||""}let T=null
+if(demo)T=HRB_DEMO.orf()
+else{const{data:td}=await sb.rpc("rp_fluency_text",{p_fluency:fid})
+T=td&&td.text_ar?td:null}const E=new Set
+let last=null,mode="err",s0=null,hit60=false
+panel.innerHTML=`<h3>${X("نموذج التقدير البشري المستقل","Independent human marking form")}${T?` · <bdi lang="ar">${esc(T.title)}</bdi>`:""}</h3>\n          ${aUrl?`<audio id="hfmAu" controls src="${esc(aUrl)}" style="width:100%;margin-bottom:10px"></audio>`:`<p class="muted small">${X("لا رابط صوتي في وضع المعاينة.","No audio clip in preview mode.")}</p>`}\n          ${aUrl&&T?`<div class="row-actions hrb-mt"><button class="btn btn-ghost btn-small" id="hfmS0" type="button">${X("بدأ القراءة الآن","Reading starts now")}</button><button class="btn btn-ghost btn-small" id="hfmS1" type="button" disabled>${X("أنهى النص الآن","Finished the text now")}</button><span id="hfmClk" class="muted small" aria-live="polite">${X("علّم أول كلمة، فيتوقف الصوت عند الثانية 60.","Mark the first word; the audio then pauses at second 60.")}</span></div>`:""}\n          ${T?`<div class="seg hrb-mode" role="group" aria-label="${X("ما تعلّمه اللمسة","What a tap marks")}"><button type="button" data-m="err" aria-pressed="true">${X("كلمة خاطئة","Error word")}</button><button type="button" data-m="last" aria-pressed="false">${X("آخر كلمة بلغها","Last word reached")}</button></div>\n          <div class="hrb-orf mark" dir="rtl" lang="ar" id="hfmTx">${hrbOrfHtml(T.text_ar,(w,n)=>`<button type="button" class="hrb-w" data-w="${n}" aria-pressed="false" aria-label="${n}: ${esc(w)}"><span>${esc(w)}</span><i aria-hidden="true">${n}</i></button>`)}</div>`:`<p class="muted small">${X("نص هذا التسجيل غير متاح، فقدّره بأرقام الكلمات.","This recording has no stored text; mark it by word numbers.")}</p>`}\n          <div class="hrb-grid">\n            <label><span>${X("آخر كلمة بلغها عند الثانية 60 (من "+wt+")","Last word reached at second 60 (of "+wt+")")}</span><input id="hfmLast" type="number" min="0" max="${wt}"></label>\n            <label id="hfmSecL" hidden><span>${X("أنهى النص: زمن قراءته بالثواني (5–60)","Finished: reading time in seconds (5–60)")}</span><input id="hfmSec" type="number" min="5" max="60" step="0.1"></label>\n            <label><span>${X("أرقام الكلمات الخاطئة (مفصولة بفاصلة)","Error word numbers (comma-separated)")}</span><input id="hfmErr" dir="ltr" placeholder="5, 12"></label>\n            <label><span>${X("التنغيم (1–4)","Prosody (1–4)")}</span><select id="hfmPro"><option value="">${X("اختر","Choose")}</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>\n            <label><span>${X("ملاحظة","Note")}</span><input id="hfmNote"></label>\n          </div>\n          <p id="hfmSum" class="muted" aria-live="polite"></p>\n          ${T&&(T.retell_prompts||[]).length?`<div class="hrb-rt" id="hfmRt"><h4>${X("أسئلة إعادة الحكي (للمصحّح وحده)","Retell questions (rater only)")}</h4><ol dir="rtl" lang="ar">${T.retell_prompts.map((q,i)=>`<li>${esc(q)}<small>${esc((T.retell_look_for||[])[i]||"")}</small></li>`).join("")}</ol></div>`:""}\n          <label style="display:flex;flex-direction:row;gap:8px;align-items:center;margin:8px 0"><input id="hfmUn" type="checkbox"><span>${X("غير قابل للتقدير (ضوضاء/صمت)","Unscorable (noise/silence)")}</span></label>\n          <button class="btn btn-primary btn-small" id="hfmSave" type="button">${X("اعتماد التقدير","Submit mark")}</button>`
+const $=id=>document.getElementById(id),au=$("hfmAu"),sec=()=>parseFloat($("hfmSec").value)
+const paint=()=>{panel.querySelectorAll(".hrb-w").forEach(w=>{const n=+w.dataset.w,bad=E.has(n)&&(last==null||n<=last)
+w.classList.toggle("bad",bad)
+w.classList.toggle("off",last!=null&&n>last)
+w.classList.toggle("end",n===last)
+w.setAttribute("aria-pressed",String(bad))})
+const done=last===wt,er=[...E].filter(n=>last!=null&&n<=last).length,ok=last==null?0:last-er
+$("hfmSecL").hidden=!done
+if(!done)$("hfmSec").value=""
+$("hfmSum").textContent=last==null?"":X(`قرأ ${last} كلمة، منها ${er} خاطئة.`,`Read ${last} words, ${er} wrong.`)+(done&&sec()>=5?X(` الصحيحة في الدقيقة: ${Math.round(ok*60/sec())}.`,` Correct per minute: ${Math.round(ok*60/sec())}.`):"")}
+const setLast=v=>{last=Number.isFinite(v)?Math.max(0,Math.min(wt,v)):null
+$("hfmLast").value=last==null?"":last
+paint()}
+const syncErr=()=>{$("hfmErr").value=[...E].sort((x,y)=>x-y).join(", ")
+paint()}
+const setMode=m=>{mode=m
+panel.querySelectorAll(".hrb-mode button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.m===m)))}
+panel.querySelectorAll(".hrb-mode button").forEach(x=>x.onclick=()=>setMode(x.dataset.m))
+panel.querySelectorAll(".hrb-w").forEach(w=>w.onclick=()=>{const n=+w.dataset.w
+if(mode==="last"){setLast(n)
+setMode("err")}else{if(E.has(n))E.delete(n)
+else E.add(n)
+syncErr()}})
+$("hfmLast").onchange=ev=>setLast(parseInt(ev.target.value,10))
+$("hfmSec").oninput=paint
+$("hfmErr").onchange=ev=>{E.clear()
+ev.target.value.split(/[,،\s]+/).map(x=>parseInt(x,10)).filter(x=>x>0&&x<=wt).forEach(x=>E.add(x))
+syncErr()}
+if(au&&$("hfmS0")){const clk=$("hfmClk")
+$("hfmS0").onclick=()=>{s0=au.currentTime
+hit60=false
+$("hfmS1").disabled=false
+clk.textContent=X("بدأ العدّ.","Timing started.")}
+$("hfmS1").onclick=()=>{const d=Math.round((au.currentTime-s0)*10)/10
+if(d<5||d>60){clk.textContent=X("الزمن خارج 5–60 ثانية. أعد تعليم البداية.","Time is outside 5–60 seconds. Mark the start again.")
+return}au.pause()
+setLast(wt)
+$("hfmSec").value=d
+clk.textContent=X(`أنهى النص في ${d} ثانية.`,`Finished in ${d} seconds.`)
+paint()}
+au.ontimeupdate=()=>{if(s0!=null&&!hit60&&au.currentTime-s0>=60){hit60=true
+au.pause()
+setMode("last")
+clk.textContent=X("الثانية 60: المس آخر كلمة بلغها.","Second 60: tap the last word reached.")}}}$("hfmSave").onclick=async ev=>{const un=$("hfmUn").checked,done=last===wt,pr=parseInt($("hfmPro").value,10)
+if(!un&&last==null){toast(X("حدّد آخر كلمة بلغها.","Mark the last word reached."))
+return}if(!un&&done&&T&&!(sec()>=5&&sec()<=60)){toast(X("أنهى النص: اكتب زمن قراءته بالثواني (5–60).","Text finished: enter the reading time in seconds (5–60)."))
+return}if(!un&&!(pr>=1)){toast(X("اختر درجة التنغيم.","Choose a prosody score."))
+return}if(demo){toast(X("وضع العيّنة: لم يُحفظ التقدير.","Sample mode: not saved."))
+return}ev.target.disabled=true
+const{data:mr,error:me}=await sb.rpc("rp_fluency_mark",{p_fluency:fid,p_last_word:un?null:last,p_err_words:un?[]:[...E].filter(n=>n<=last).sort((x,y)=>x-y),p_prosody:un?null:pr,p_note:$("hfmNote").value.trim()||null,p_unscorable:un,...!un&&done&&T?{p_sec_elapsed:sec()}:{}})
 if(me){ev.target.disabled=false
 toast(X("تعذّر الحفظ: ","Failed: ")+me.message)
 return}toast(X("حُفظ التقدير · الحالة: ","Saved · status: ")+(mr&&mr.status))
-pageMaeyarReading(params)}})
+pageMaeyarReading(params)}
+paint()
+panel.scrollIntoView({block:"start"})})
 return}if(view==="cal"){const wins=data&&data.windows||[],bk=data&&data.bank||{}
 wrapDoc(X("المعايرة وإعادة الاحتساب · معيار القراءة","Calibration & Rescoring · Reading Benchmark"),`<header class="mr-cover"><h2>${X("لوحة المعايرة الإحصائية (للمشرف العام وحده)","Statistical calibration console (Super Admin only)")}</h2><p>${X("بنود نصوص الجسر محمية تلقائيًا (fixed = true). يُنصح بالتشغيل التجريبي (dry-run) قبل أي تطبيق.","Anchor passage items are auto-locked (fixed = true). Always run a dry-run before applying.")}</p></header>\n        <div class="kpis"><div><b>${bk.total||0}</b><span>${X("إجمالي النصوص","Total passages")}</span></div><div><b>${bk.anchors||0}</b><span>${X("نصوص جسر محمية","Locked anchors")}</span></div><div><b dir="ltr">${bk.l1||0} / ${bk.l2||0}</b><span>L1 / L2</span></div></div>\n        <div class="hrb-form">\n          <h3>1. ${X("تصدير الاستجابات مجهولة الهوية","Export anonymised responses")}</h3>\n          <div class="hrb-grid">\n            <label><span>${X("النافذة","Window")}</span><select id="hcWin"><option value="">${X("الكل","All")}</option>${wins.map(w=>`<option value="${w.id}">${esc(en?w.name_en||w.name_ar:w.name_ar||w.name_en)}</option>`).join("")}</select></label>\n            <label><span>${X("المسار","Track")}</span><select id="hcTr"><option value="">${X("الكل","All")}</option><option value="L1">L1</option><option value="L2">L2</option></select></label>\n          </div>\n          <button class="btn btn-primary btn-small" id="hcExp" type="button">${X("تصدير JSON للمعايرة","Export JSON")}</button>\n        </div>\n        <div class="hrb-form" style="margin-top:14px">\n          <h3>2. ${X("تطبيق معاملات المعايرة الجديدة (rp_cal_apply)","Apply calibrated item parameters")}</h3>\n          <textarea id="hcJson" rows="5" dir="ltr" placeholder='[{"item_id":"...","b":510.2,"irt_se":12.4,"infit":0.98,"outfit":1.02}]'></textarea>\n          <div class="row-actions" style="margin-top:8px">\n            <button class="btn btn-ghost btn-small" id="hcDry" type="button">${X("معاينة تجريبية (Dry-run)","Dry-run")}</button>\n            <button class="btn btn-primary btn-small" id="hcApply" type="button">${X("تطبيق فعلي","Apply")}</button>\n          </div>\n        </div>\n        <div class="hrb-form" style="margin-top:14px">\n          <h3>3. ${X("إعادة احتساب نافذة بأثر رجعي (rp_rescore_window)","Rescore window retroactively")}</h3>\n          <div class="hrb-grid">\n            <label><span>${X("النافذة","Window")}</span><select id="hrWin">${wins.map(w=>`<option value="${w.id}">${esc(en?w.name_en||w.name_ar:w.name_ar||w.name_en)}</option>`).join("")}</select></label>\n            <label><span>${X("إصدار النموذج","Model version")}</span><input id="hrMod" dir="ltr" value="rp-ext-2"></label>\n          </div>\n          <div class="row-actions" style="margin-top:8px">\n            <button class="btn btn-ghost btn-small" id="hrDry" type="button">${X("معاينة الأثر (Dry-run)","Dry-run")}</button>\n            <button class="btn btn-primary btn-small" id="hrApply" type="button">${X("إعادة احتساب فعلية","Rescore")}</button>\n          </div>\n        </div>\n        <pre id="hcOut" class="hrb-out" dir="ltr" hidden></pre>`)
 const out=document.getElementById("hcOut"),show=obj=>{out.hidden=false

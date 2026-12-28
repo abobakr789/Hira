@@ -8574,6 +8574,10 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .hrb-foot{max-width:860px;margin:16px auto;text-align:center}.hrb-brk{position:fixed;inset:0;background:rgba(10,20,36,.88);z-index:99;display:grid;place-items:center}.hrb-brk>div{background:#fff;color:#142033;padding:28px 34px;border-radius:16px;text-align:center}
 .hrb-pulse{width:38px;height:38px;border:3px solid #cbd5e1;border-top-color:#0D4C8C;border-radius:50%;margin:18px auto;animation:spin 1s linear infinite}
 .hrb-flu{margin-top:16px;padding-top:14px;border-top:1px solid #e5edf5}.hrb-form{background:#f8fafc;border:1px solid #dbe4ef;border-radius:12px;padding:14px 16px;margin-top:14px}.hrb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px}
+
+.hrb-orf{font-family:Alexandria,var(--font-ui),sans-serif;background:#F4F9FE;border:1px solid #D5E3F0;border-radius:14px;padding:14px 18px;margin:12px 0;color:#14243F;text-align:right}.hrb-orf h4{margin:0 0 6px;font-size:1.1rem;color:#0D4C8C}.hrb-orf p{font-size:var(--hrb-ofs,1.3rem);line-height:2.2;margin:0 0 16px}.hrb-orf p:last-child{margin-bottom:0}.hrb-flu.gap .hrb-orf p{line-height:2.8}
+.hrb-orf.mark p{display:flex;flex-wrap:wrap;gap:4px 2px;line-height:1.7}.hrb-w{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:48px;padding:2px 6px;border:0;border-radius:8px;background:none;font:inherit;color:#14243F;cursor:pointer}.hrb-w i{font:500 .72rem/1.2 Alexandria,sans-serif;color:#53657A}.hrb-w:hover{background:#DCEDFC}.hrb-w:focus-visible{outline:3px solid #2F8FDB}.hrb-w.bad{background:#FBE0DB;color:#8E2415}.hrb-w.bad i{color:#8E2415}.hrb-w.off{color:#5F7083}.hrb-w.end{box-shadow:inset 0 -4px #0F5CA8}
+.hrb-mt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.hrb-mode{margin:4px 0}.hrb-rt{background:#fff;border:1px solid #dbe4ef;border-radius:12px;padding:12px 16px;margin:10px 0}.hrb-rt h4{margin:0 0 8px}.hrb-rt ol{margin:0;padding-inline-start:22px;font-size:1.05rem;line-height:1.9}.hrb-rt small{display:block;color:#1C5E31;font-size:.95rem}@media (max-width:640px){.hrb-orf{padding:12px}.hrb-orf p{font-size:var(--hrb-ofs,1.18rem)}}
 .hrb-form label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}.hrb-form :is(input,select,textarea){padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.hrb-out{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem;margin-top:12px}
 .mr-sure{border:1.5px solid #c96a1b;background:#fffaf3;color:#142033;border-radius:12px;padding:14px 18px;margin:18px 0}.mr-sure h3{margin-top:0}
 .mxc>.mr-demo{position:absolute;top:0;left:0;right:0;margin:0;border-radius:0;z-index:5;padding:5px;font-size:11pt}
@@ -21058,9 +21062,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=62cbc78efbfc";
+    var s=document.createElement("script");s.src="app-more.js?v=2199bbc8f937";
     s.onload=function(){
-      if(window.__moreBuild==="62cbc78efbfc")return ok();
+      if(window.__moreBuild==="2199bbc8f937")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -25515,9 +25519,12 @@ const inspect=()=>({provisional:true,school:sch,window:win,phases:[{ph:2,track:"
 const klass=()=>({class:{id:"demo",name:"5A",year_group:5,track:"L1"},window:win,has_library:false,provisional:true,students:Array.from({length:10},(_,i)=>({student_id:"d"+i,session_id:"ds"+i,name:"طالب تجريبي "+(i+1),name_en:"Sample Student "+(i+1),status:"done",non_standard:i===9,theta:440+i*24,margin:45,level12:Math.min(12,Math.max(4,Math.floor((440+i*24-245)/45)+2)),phase:i<2?2:i<6?3:i<9?4:5,delta_theta:i%3===0?118:i%3===1?35:-12,delta_threshold:104,growth_verdict:i%3===0?"reliable_gain":"insufficient",reading_band:[395+i*24,450+i*24],away_count:i===2?2:0,rapid_count:i===4?1:0,released:i<4?"2026-12-28T10:00:00Z":null,fluency:i<3?{status:"scored",wcpm:68+i*9,acc:93+i,prosody:3,barking:false}:null}))})
 const student=()=>({viewer:"parent",has_library:false,provisional:true,notice_ar:"تقدير تمهيدي قبل المعايرة الميدانية — بيانات عيّنة اصطناعية.",notice_en:"Preliminary pre-calibration estimate — synthetic sample data.",current:{window:win.name_ar,window_en:win.name_en,phase:3,theta:508,margin:45,level12:7,reading_band:[463,518],delta_theta:38,delta_threshold:108,growth_verdict:"insufficient",fluency:{wcpm:76,acc:96,prosody:3}},history:[{window:"بداية العام",window_en:"Start of Year",theta:470,phase:3},{window:"منتصف العام",window_en:"Mid-Year",theta:508,phase:3}]})
 const passes=()=>({schools:[sch],classes:[{id:"dc1",name:"5A",year_group:5,track:"native",students:24},{id:"dc2",name:"6B",year_group:6,track:"non_native",students:18}],windows:[win]})
-const fluency=()=>[{id:"df1",track:"L1",passage_code:"HRB-ORF-L1-5",words_total:120,audio_path:"",duration_sec:60,status:"pending",marks_count:0,created_at:"2026-12-28T09:00:00Z"},{id:"df2",track:"L1",passage_code:"HRB-ORF-L1-6",words_total:135,audio_path:"",duration_sec:60,status:"adjudicate",marks_count:2,created_at:"2026-12-28T09:15:00Z"},{id:"df3",track:"L2",passage_code:"HRB-ORF-L2-4",words_total:90,audio_path:"",duration_sec:60,status:"scored",marks_count:2,official_wcpm:62.5,official_acc:94,official_prosody:3,barking_flag:false,adjudicated:false,created_at:"2026-12-28T09:30:00Z"}]
+const orf=()=>{const t="هَذَا نَصٌّ مُصْطَنَعٌ لِلْعَيِّنَةِ. يَرَاهُ الْمُصَحِّحُ كَلِمَةً كَلِمَةً، وَلِكُلِّ كَلِمَةٍ رَقْمٌ.\n\nهَذِهِ فِقْرَةٌ ثَانِيَةٌ. هَلْ يَسْتَمِرُّ التَّرْقِيمُ بَعْدَهَا؟ نَعَمْ، يَسْتَمِرُّ بِلَا فَرَاغٍ!"
+return{code:"SAMPLE-A",title:"نص العيّنة",text_ar:t,words_total:t.split(/\s+/).length,track:"L1",tier_or_grade:3,retell_prompts:["كَمْ فِقْرَةً فِي النَّصِّ؟","مَاذَا لِكُلِّ كَلِمَةٍ؟"],retell_look_for:["فِقْرَتَانِ","رَقْمٌ"]}}
+const fluency=()=>[{id:"df1",track:"L1",passage_code:"SAMPLE-A",words_total:orf().words_total,audio_path:"",duration_sec:60,status:"pending",marks_count:0,created_at:"2026-12-28T09:00:00Z"},{id:"df2",track:"L1",passage_code:"SAMPLE-B",words_total:orf().words_total,audio_path:"",duration_sec:60,status:"adjudicate",marks_count:2,created_at:"2026-12-28T09:15:00Z"},{id:"df3",track:"L2",passage_code:"SAMPLE-C",words_total:orf().words_total,audio_path:"",duration_sec:60,status:"scored",marks_count:2,official_wcpm:62.5,official_acc:94,official_prosody:3,barking_flag:false,adjudicated:false,created_at:"2026-12-28T09:30:00Z"}]
 const cal=()=>({windows:[win],bank:{total:108,l1:60,l2:48,anchors:18}})
-return{school,inspect,class:klass,student,passes,fluency,cal}})()
+return{school,inspect,class:klass,student,passes,fluency,orf,cal}})()
+;
 ;
 ;
 ;
