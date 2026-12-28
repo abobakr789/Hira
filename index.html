@@ -21820,7 +21820,7 @@ let rdSndCur=null
 ;
 ;
 ;
-const rdCoverImg=R=>((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
+const rdCoverImg=R=>R&&R.cover_img||((R&&R.pages||[]).find(p=>p&&p.img)||{}).img
 ;
 ;
 ;
