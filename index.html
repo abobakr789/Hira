@@ -11862,7 +11862,9 @@ html[dir="ltr"] .unit-race{grid-template-columns:264px minmax(0,1fr) auto;paddin
 .va-bar.va-bar.open .va-cur { display: none !important; }
 .va-bar.va-bar .va-tog::after { content: "▾"; font-size: .8em; }
 .va-bar.va-bar.open .va-tog::after { content: "▴"; }
-.va-bar.va-bar .va-x { margin-inline-start: auto; }
+
+.va-bar.va-bar { padding-inline-end: max(44px, calc((100% - 1180px) / 2)); }
+.va-bar.va-bar .va-x { position: absolute; inset-inline-end: 8px; top: 3px; margin: 0; }
 .va-bar.va-bar .va-maint { background: transparent; border: 1px solid rgba(255, 255, 255, .4); padding: 1px 10px; }
 .va-bar.va-bar select { color: #142033; background: #fff; }
 body.has-va, body:has(.va-bar) { padding-bottom: 0 !important; }
@@ -11994,6 +11996,26 @@ html[dir="ltr"] .wd[data-at="1"]{--h:416px}html[dir="ltr"] .wd-min b{font-size:.
 .hsl-to{position:relative;display:inline-block;line-height:1.3}.hsl-to::after{content:"";position:absolute;left:50%;top:calc(50% + .647em);width:4.935em;height:.624em;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 43'%3E%3Cpath fill='%231167b0' d='M0 14 Q114 -8 170 27 L170 33 Q113 1 0 14 M72 20 Q127 11 163 36 Q120 17 72 20'/%3E%3Cpath fill='%23007d7d' d='M340 14 Q226 -8 170 27 L170 33 Q227 1 340 14 M268 20 Q213 11 177 36 Q220 17 268 20'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
 .footer-tagline .hsl-en{font-size:1.22rem;padding-bottom:.5em}html[lang="en"] .footer-tagline{max-width:none}html[data-theme="dark"] .footer-tagline .hsl-en{color:#EAF4FF}html[data-theme="dark"] .footer-tagline .hsl-en em{color:#8CC8FF}html[data-theme="dark"] .footer-tagline .hsl-en em~em{color:#6FD3D3}html[data-theme="dark"] .footer-tagline .hsl-to::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 43'%3E%3Cpath fill='%238CC8FF' d='M0 14 Q114 -8 170 27 L170 33 Q113 1 0 14 M72 20 Q127 11 163 36 Q120 17 72 20'/%3E%3Cpath fill='%236FD3D3' d='M340 14 Q226 -8 170 27 L170 33 Q227 1 340 14 M268 20 Q213 11 177 36 Q220 17 268 20'/%3E%3C/svg%3E")}
 .hh h1.hh-en{font-size:clamp(38px,4.1vw,82px);padding-bottom:.3em}@media(max-width:900px){.hh h1.hh-en{font-size:5.9vw}}@media(max-width:640px){.hh h1.hh-en{font-size:6.3vw}}
+
+
+html .sj-em.sj-em { --em-w: 80px; display: block; flex: none; width: var(--em-w); max-width: 100%; min-width: 0; margin: 0; padding: 0; background: none; }
+.sj-em .em-svg { width: 100%; }
+html :is(.kg-subs, .sb2-pic) .sj-em.sj-em { --em-w: 72px; }
+html .sh-ms .sj-em.sj-em { --em-w: 90px; }
+html :is(.kd-subs, .kj .sh-subs) .sj-em.sj-em { --em-w: 100px; }
+html .kh-subj .sj-em.sj-em, html .sj .sj-em.sj-em, html .ttc .sj-em.sj-em { --em-w: 124px; }
+html .kh-nav .sj-em.sj-em { --em-w: 52px; }
+html .dm-five .sj-em.sj-em { --em-w: 92px; margin-bottom: 6px; }
+html .v2-sc .sj-em.sj-em { --em-w: 230px; margin: 10px 0 14px; }
+.sj .sj-em, .kh-s .sj-em { margin-bottom: 6px; }
+html .sb2-pic .sj-em + .sj-em { margin-inline-start: -10px !important; }
+@media (max-width: 640px) {
+  html .sj-em.sj-em { --em-w: 64px; }
+  html :is(.kd-subs, .kj .sh-subs, .sj, .ttc) .sj-em.sj-em { --em-w: 88px; }
+  html .sh-ms .sj-em.sj-em { --em-w: 78px; }
+  html .v2-sc .sj-em.sj-em { --em-w: 170px; }
+  html .sb2-pic .sj-em.sj-em { --em-w: 56px; }
+}
 
 
 html.v2 :is(.v2-subjects, .em-page, .gx-s) { --em-ink: #0F2B4D; --em-title: #0D4C8C; --em-sub: #35516F; --em-glass: rgba(255,255,255,.72); --em-rim: rgba(255,255,255,.95); }
@@ -14159,6 +14181,9 @@ dialog.nh{padding-bottom:0}.nh h2{font-size:1.4rem;margin:0 0 14px;outline:0}.nh
 .hw-rb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hw-rb input{flex:1 1 180px;min-width:0;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper,#fff);color:var(--ink);font:inherit}.hw-rp{flex:1 0 100%;margin:0;padding:8px 12px;border-inline-start:3px solid #1467C1;background:var(--stone,#EFF8FF);border-radius:8px;line-height:1.8;overflow-wrap:anywhere}
 .hw-lg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#1467C1;font-weight:600}.hw-lg ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hw-lg li{display:grid;gap:2px;padding-inline-start:12px;border-inline-start:3px solid var(--line)}.hw-lg li.k-mark{border-color:#E3C94B}.hw-lg li.k-reply{border-color:#1467C1}.hw-lg time{color:var(--muted,#4C6178);font-size:.9rem}.hw-lg span{overflow-wrap:anywhere;line-height:1.8}
 .hw-rb .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:root[data-theme="dark"] .hw-lg summary{color:#8CC4F5}.ev-fb td{vertical-align:top;overflow-wrap:anywhere}
+.sh-wk0{margin:14px 0 0;padding:16px;border-radius:12px;background:#EAF5FF;color:#0D4C8C;font-weight:600;line-height:1.7}:root[data-theme="dark"] .sh-wk0{background:#1B3249;color:#DCE9F5}
+.sh-wk li{gap:7px}
+@media(max-width:760px){.sh-wk{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sh-wk li{display:flex;justify-content:center;padding:12px 8px}}
 
 
 :root{--hs-sky:#E1F0FE;--hs-deep:#0D4C8C;--hs-ln:#CFE4F7}:root[data-theme="dark"]{--hs-sky:#152C44;--hs-deep:#9CCFF9;--hs-ln:#2B4865}
@@ -21062,9 +21087,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=2199bbc8f937";
+    var s=document.createElement("script");s.src="app-more.js?v=262a5a47fbc2";
     s.onload=function(){
-      if(window.__moreBuild==="2199bbc8f937")return ok();
+      if(window.__moreBuild==="262a5a47fbc2")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21371,6 +21396,13 @@ return v.replace(/\s*\(\d+\)/g,"").replace(/^(صحيح|سنن|مسند) /,"رو�
 const hadGr=(s,g)=>/^رواه (البخاري|مسلم|البخاري ومسلم)(، واللفظ لمسلم)?$/.test(hadSrc(s))?"":g||""
 const hadTx=b=>String(b||"").replace(/\[((?:صحيح|سنن|مسند|رواه) [^\[\]\n]{2,110})\]/g,(m,x)=>{const[a,...g]=x.split(" · "),gr=hadGr(a,g.join(" · "))
 return"["+hadSrc(a)+(gr?" · "+gr:"")+"]"})
+function fName(s){const all=String(s??"").trim(),w=all.replace(/^(?:(?:أ|د|م|أد)\s*\.\s*)+/,"").replace(/^(?:(?:الأستاذة?|أستاذة?|الدكتورة?|دكتورة?|المعلمة?|المهندسة?|الشيخ)\s+|(?:Mr|Mrs|Ms|Miss|Dr|Prof)\b\.?\s*|[أد]\s+(?=\S))+/i,"").split(/\s+/).filter(Boolean)
+if(!w.length)return all.split(/\s+/)[0]||""
+const b=x=>String(x||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا"),p=b(w[0]),q=b(w[1])
+if(w.length<2)return w[0]
+if(p==="عبد"&&q==="رب"&&w[2])return w.slice(0,3).join(" ")
+if(/^(?:عبد|ابو|ابا|ام|ابن|ال|ذو|امة|abd|abdul|abdel|abdal|abu|al|el|umm|ibn)$/i.test(p)||/^(?:الله|الدين|الاسلام|الحق|الرب)$/.test(q))return w[0]+" "+w[1]
+return w[0]};
 const esc=s=>latQ(String(s??"")).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 ;
 ;
@@ -22799,6 +22831,10 @@ const cntAr=(n,w,acc)=>{n=Number(n)||0
 const k=n%100
 return n===1?w[acc?5:0]||w[0]:n===2?w[acc?6:1]||w[1]:`${n} ${k>=3&&k<=10?w[2]:k>10?w[3]:w[4]}`}
 const booksAr=(n,acc)=>cntAr(n,["كتاب واحد","كتابان","كتب","كتابًا","كتاب","كتابًا واحدًا","كتابين"],acc),qsAr=(n,acc)=>cntAr(n,["سؤال واحد","سؤالان","أسئلة","سؤالًا","سؤال","سؤالًا واحدًا","سؤالين"],acc),daysAr=(n,acc)=>cntAr(n,["يوم واحد","يومان","أيام","يومًا","يوم","يومًا واحدًا","يومين"],acc)
+const ptsAr=(n,acc)=>cntAr(n,["نقطة واحدة","نقطتان","نقاط","نقطة","نقطة","نقطة واحدة","نقطتين"],acc),lessonsAr=(n,acc)=>cntAr(n,["درس واحد","درسان","دروس","درسًا","درس","درسًا واحدًا","درسين"],acc)
+const nounAr=(n,w)=>{n=Math.abs(Number(n))||0
+const k=n%100
+return n===2?w[1]:k>=3&&k<=10?w[2]:k>10?w[3]:w[0]},PTS_AR=["نقطة","نقطتان","نقاط","نقطة"]
 ;
 ;
 const ORD_GRADE=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر"]
@@ -23452,7 +23488,7 @@ const d=e.data
 if(!fr||e.source!==fr.contentWindow||e.origin!==location.origin||!d||!JR_L)return
 if(d.type==="hiraa-journey-ready"){let st=null
 if(isStudent()&&state.session){try{const{data}=await sb.from("journey_progress").select("state").eq("lesson_id",JR_L.id).eq("student_id",state.session.user.id).maybeSingle()
-st=data&&data.state}catch(er){}}const nm=String(state.profile&&(state.profile.full_name_ar||state.profile.full_name)||"").trim().split(/\s+/)[0]||""
+st=data&&data.state}catch(er){}}const nm=fName(state.profile&&(state.profile.full_name_ar||state.profile.full_name)||"")||""
 let book=null
 try{const{data:bt}=await sb.from("lesson_book_texts").select("kind, title, body, audio, glossary").eq("lesson_id",JR_L.id).maybeSingle()
 if(bt&&bt.body){const au=bt.audio?/^https?:/i.test(bt.audio)?bt.audio:rdSndBase()+String(bt.audio).split("/").map(encodeURIComponent).join("/"):null
@@ -24257,6 +24293,7 @@ at.insertAdjacentHTML("afterend",`<div class="wrap no-tr" id="vInv"><div class="
 document.querySelector("#vInv button").onclick=()=>{document.getElementById("vInv").remove()
 sb.rpc("voice_invite_close").then(()=>{},()=>{})}};;;const SECTIONS={kg:{ar:"الروضة",en:"Kindergarten",items:[{ar:"الروضة الأولى (KG1)",en:"KG1",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kgn"},{ar:"KG1",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kgnn"},{ar:"الروضة الثانية (KG2)",en:"KG2",sub:"للناطقين بالعربية",art:"kg",c:"kg",href:"#/section/kg2n"},{ar:"KG2",sub:"For non-Arabic speakers",art:"kg",c:"kg",lang:"en",href:"#/section/kg2nn"}]},kgn:{ar:"الروضة",en:"Kindergarten",items:[]},kgnn:{ar:"Kindergarten",en:"Kindergarten",items:[]},kg2n:{ar:"الروضة",en:"Kindergarten",items:[]},kg2nn:{ar:"Kindergarten",en:"Kindergarten",items:[]},islamic:{ar:"التربية الإسلامية",en:"Islamic Education",lead:["اختر المسار المناسب لمتابعة الدروس والمقررات من الروضة حتى الصف 12.","Choose a track to explore lessons and units from KG to Grade 12."],items:[{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For Arabic speakers · KG–G12",em:"islamic",bd:"ar",c:"islamic",href:"#/grades?subject=islamic&track=native"},{ar:"Islamic Education",sub:"For non-Arabic speakers · KG–G12",em:"islamic_nn",bd:"en",c:"islamic",lang:"en",href:"#/grades?subject=islamic&track=non_native"}]},arabic:{ar:"اللغة العربية",en:"Arabic Language",lead:["مسار للناطقين بالعربية حتى الصف 12، ومسار لغير الناطقين حتى الصف 10.","A native track up to Grade 12, and a non-native track up to Grade 10."],items:[{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · روضة – صف 12",se:"For native speakers · KG–G12",em:"arabic",bd:"ar",c:"arabic",href:"#/grades?subject=arabic&track=native"},{ar:"Arabic Language",sub:"For non-native speakers · KG–G10",em:"arabic_nn",bd:"en",c:"arabic",lang:"en",href:"#/grades?subject=arabic&track=non_native"}]},social:{ar:"الدراسات الاجتماعية",en:"Social Studies",lead:["الهوية الوطنية والتاريخ والجغرافيا والسنع الإماراتي ومسار MSC.","National identity, history, geography, Emirati Sanaa, and MSC."],items:[{ar:"الدراسات الاجتماعية",en:"Social Studies (Arabic)",sub:"باللغة العربية · روضة – صف 12",se:"In Arabic · KG–G12",em:"social",bd:"ar",c:"social",href:"#/grades?subject=social&track=native"},{ar:"السنع الإماراتي",en:"Emirati Sanaa",sub:"العادات والقيم والهوية الوطنية",se:"Customs, values & national identity",em:"sanaa",bd:"heritage",c:"sanaa",href:"#/grades?subject=sanaa"},{ar:"MSC",sub:"Moral, Social & Cultural Studies",em:"msc",bd:"en",c:"social",lang:"en",href:"#/grades?subject=social&track=non_native"}]},international:{ar:"المسارات الدولية",en:"International Pathways",lead:["مسارات IGCSE وGCSE وA Level برموزها الرسمية ومواردها المتخصصة.","IGCSE, GCSE, and A Level pathways with dedicated curriculum resources."],items:[{ar:"IGCSE Islamic Studies",en:"IGCSE Islamic Studies",code:"4IS1",sub:"التربية الإسلامية بالإنجليزية · الصفان 9–10",se:"Taught in English · Grades 9–10",em:"ig_islamic",bd:"en",c:"international",href:"#/igcse"},{ar:"IGCSE Arabic",en:"IGCSE Arabic",code:"4AA1",sub:"العربية للناطقين بها · الصفان 9–10",se:"For Arabic speakers · Grades 9–10",em:"ig_arabic",bd:"G9–10",c:"international",href:"#/arq/igcse"},{ar:"GCSE Arabic",en:"GCSE Arabic",code:"1AA0",sub:"العربية لغير الناطقين بها · الصفان 9–10",se:"For learners of Arabic · Grades 9–10",em:"gcse_arabic",bd:"G9–10",c:"international",href:"#/arq/gcse"},{ar:"A Level Arabic",en:"A Level Arabic",code:"9AA0",sub:"اللغة والأدب والسينما · الصفان 11–12",se:"Language, literature and film · Grades 11–12",em:"alevel_arabic",bd:"G11–12",c:"international",href:"#/arq/alevel"}]},hiraa:{ar:"منهج حراء",en:"Hiraa Curriculum",superOnly:1,lead:["يظهر للمشرف وحده · العربية والتربية الإسلامية في 12 مستوى، ومعهما مسار أبجد.","Visible to the super admin only · Arabic and Islamic Education in 12 levels, with the Abjad track."],items:[]}}
 const subjPic=(k,track)=>"art/subjects/"+(track==="non_native"&&{islamic:"islamic-nn",arabic:"arabic-nn",social:"msc-sky",igcse:"ig-islamic-sky"}[k]||{igcse:"arabic-ig-sky",gcse:"arabic-gc-sky",alevel:"arabic-al-sky"}[k==="arabic"?track:""]||(k==="igcse"?"ig-islamic-sky":"")||(/^(islamic|arabic|social|sanaa|international)$/.test(k)?k+"-sky":k))+".webp"
+;
 const sectionOf=subject=>subject==="sanaa"?"social":subject==="igcse"?"international":SECTIONS[subject]?subject:""
 const HERO_ART=new Set(["islamic","arabic","social","sanaa","international"])
 ;
@@ -24880,6 +24917,7 @@ else m.prepend(s)}const shTools=()=>/^#\/my\?(.*&)?tools=1/.test(location.hash)
 const shEn=()=>state.myTrack==="non_native"||LANG==="en"
 ;
 ;
+;
 ;const EF_SEL=".tch-tools,.table-wrap,.memo-tabs,.term-tabs,.chips,.v2-unav,.hw-tabs,.lesson-tabs,.cal-f"
 const efOne=e=>{const o=e.scrollWidth-e.clientWidth>6&&/auto|scroll/.test(getComputedStyle(e).overflowX),x=Math.abs(e.scrollLeft)
 e.classList.toggle("ef-end",o&&x<e.scrollWidth-e.clientWidth-6)
@@ -25117,7 +25155,7 @@ return{L,kids:data.kids||[],t}}
 const calNear=(x,t)=>{if(x.starts<=t)return x.ends>t?CT("الآن","Now"):CT("اليوم","Today")
 const n=Math.round((ttParse(x.starts)-ttParse(t))/864e5)
 return n===1?CT("غدًا","Tomorrow"):n===2?CT("بعد غد","In 2 days"):n<=10?CT(`بعد ${n} أيام`,`In ${n} days`):n<=14?CT(`بعد ${n} يومًا`,`In ${n} days`):""}
-const calKs=x=>x.kind==="hol"?CT("إجازة","Holiday"):CT(...CAL_K[x.kind])+(x.subj?" · "+calS(x.subj):""),calWho=(x,F)=>F.kids.length<2||x.kids.length===F.kids.length?"":x.kids.map(k=>esc(((F.kids.find(q=>q.id===k)||{}).name||"").split(" ")[0])).join(CT("، ",", "))
+const calKs=x=>x.kind==="hol"?CT("إجازة","Holiday"):CT(...CAL_K[x.kind])+(x.subj?" · "+calS(x.subj):""),calWho=(x,F)=>F.kids.length<2||x.kids.length===F.kids.length?"":x.kids.map(k=>esc(fName((F.kids.find(q=>q.id===k)||{}).name||""))).join(CT("، ",", "))
 ;async function calStrip(){const at0=location.hash.split("?")[0]
 if(!state.session||isStaff()||document.getElementById("calNx"))return
 const F=await calFam(120)
@@ -25261,7 +25299,7 @@ return data||{key:C.key,starts_on:C.start,days:C.days}}const szToday=S=>Math.flo
 ;;;async function rmKidBox(el,sid,name){for(const C of[SZ.ramadan,SZ.ashr]){const S=await szSeason(C),t=szToday(S)
 if(t<-C.pre||t>S.days+C.post)continue
 if(!await hpSubOk(sid))return
-const en=LANG==="en",T=(a,b)=>en?b:a,first=String(name||"").split(" ")[0]
+const en=LANG==="en",T=(a,b)=>en?b:a,first=fName(String(name||""))
 const{data:L}=await sb.from("ramadan_log").select("day, fast, task").eq("student_id",sid).eq("season",C.key)
 const tasks=(L||[]).filter(r=>r.task).length,fasted=(L||[]).filter(r=>r.fast===2).length
 el.innerHTML=`<div class="hp-mini rm-mini"><h3>${C.ic} ${T(C.t[0],C.t[1])}</h3>\n        <p>${t<1?T(`يبدأ بعد ${1-t} يومًا.${first?` جهّز ${first} من الآن.`:""}`,`Starts in ${1-t} days.`):t<=S.days?T(`اليوم ${t}${fasted?` · صام ${fasted}`:""} · ${tasks} مهمة`,`Day ${t} · ${tasks} tasks`):T(`أنجز ${tasks} مهمة من ${C.DAYS.length}`,`${tasks}/${C.DAYS.length} tasks`)}</p>\n        <a class="btn btn-dawn btn-small" href="#/${C.route}${sid&&!isStudent()?"?student="+sid:""}">${T("افتح البرنامج","Open the programme")}</a></div>`
@@ -26197,7 +26235,7 @@ const kids=kidIds.map(id=>({student_id:id,profiles:(kp||[]).find(x=>x.id===id)})
 for(const k of kids){const since=new Date(Date.now()-7*864e5).toISOString()
 const[{count:lv},{data:la}]=await Promise.all([sb.from("lesson_views").select("lesson_id",{count:"exact",head:true}).eq("student_id",k.student_id).gte("last_seen",since),sb.from("attempts").select("score, max_score, submitted_at, assessments(title_ar)").eq("student_id",k.student_id).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1)])
 const nm=k.profiles&&k.profiles.full_name_ar||"",l0=(la||[])[0]
-cards.push(`<div class="now-card kid"><span class="now-ic">👦</span><div><b>${esc(nm.split(" ")[0])}</b><small>📖 ${CT(!lv?"لا دروس هذا الأسبوع":lv===1?"درس واحد هذا الأسبوع":lv===2?"درسان هذا الأسبوع":`${lv} ${arN(lv,"دروس","درسًا")} هذا الأسبوع`,`${lv||0} ${lv===1?"lesson":"lessons"} this week`)}</small><small>📝 ${l0?`${CT("آخر نتيجة","Last result")}: ${l0.max_score?Math.round(l0.score/l0.max_score*100):0}% — ${esc(trEN(l0.assessments&&l0.assessments.title_ar||""))}`:CT("لا اختبارات بعد","No tests yet")}</small></div></div>`)}}else if(isStaff()){const{data:wp}=await sb.from("weekly_plans").select("lesson_id, lessons(id, code, title_ar, title_en)").eq("teacher_id",me).order("sent_at",{ascending:false}).limit(1)
+cards.push(`<div class="now-card kid"><span class="now-ic">👦</span><div><b>${esc(fName(nm))}</b><small>📖 ${CT(!lv?"لا دروس هذا الأسبوع":lv===1?"درس واحد هذا الأسبوع":lv===2?"درسان هذا الأسبوع":`${lv} ${arN(lv,"دروس","درسًا")} هذا الأسبوع`,`${lv||0} ${lv===1?"lesson":"lessons"} this week`)}</small><small>📝 ${l0?`${CT("آخر نتيجة","Last result")}: ${l0.max_score?Math.round(l0.score/l0.max_score*100):0}% — ${esc(trEN(l0.assessments&&l0.assessments.title_ar||""))}`:CT("لا اختبارات بعد","No tests yet")}</small></div></div>`)}}else if(isStaff()){const{data:wp}=await sb.from("weekly_plans").select("lesson_id, lessons(id, code, title_ar, title_en)").eq("teacher_id",me).order("sent_at",{ascending:false}).limit(1)
 let ls=wp&&wp[0]&&wp[0].lessons
 if(!ls){try{ls=JSON.parse(localStorage.getItem("tdLast")||"null")}catch(e){}}if(ls)cards.push(card("▶️",CT("حصة الأسبوع","This week's lesson"),esc(ls.title_ar||ls.t||""),"#/lesson/"+ls.code,CT("افتح الدرس والعرض","Open lesson & deck")))
 try{const{data:tn}=await sb.rpc("tt_now")
@@ -30217,7 +30255,7 @@ const par=isParent(),stf=isStaff(),en=LANG==="en"||!par&&state.myTrack==="non_na
 const s=document.createElement("section")
 s.className="ec-home"
 if(en){s.dir="ltr"
-s.lang="en"}const row=c=>`<li><span><b>${esc(ecaName(c))}${par?` <small>${esc(String(c.name||"").split(" ")[0])}</small>`:""}</b> <small>${[ecaNextLbl(c.day),ecaAt(c)].filter(Boolean).join(" · ")}</small></span><a class="btn btn-primary btn-small" href="#/eca/${c.id}${par?"?kid="+c.s:stf&&!c.saved?"?tab=attendance":""}">${stf&&!c.saved?CT("سجّل الحضور","Take attendance"):CT("افتح النادي","Open the club")}</a></li>`
+s.lang="en"}const row=c=>`<li><span><b>${esc(ecaName(c))}${par?` <small>${esc(fName(String(c.name||"")))}</small>`:""}</b> <small>${[ecaNextLbl(c.day),ecaAt(c)].filter(Boolean).join(" · ")}</small></span><a class="btn btn-primary btn-small" href="#/eca/${c.id}${par?"?kid="+c.s:stf&&!c.saved?"?tab=attendance":""}">${stf&&!c.saved?CT("سجّل الحضور","Take attendance"):CT("افتح النادي","Open the club")}</a></li>`
 if(en)LANG="en"
 let rows=""
 try{rows=L.slice(0,4).map(row).join("")}finally{LANG=lg}s.innerHTML=`<div class="wrap"><div class="ec-today"><h2>${stf?T("ناديك اليوم","Your club today"):par?T("لقاءات أندية الأبناء","Your children's club meetings"):T("لقاء ناديك","Your club meeting")}</h2><ul>${rows}</ul></div></div>`
@@ -31778,7 +31816,7 @@ tabs.className="v2-kid-tabs"
 tabs.setAttribute("role","group")
 tabs.setAttribute("aria-label",T2("اختر الابن","Choose a child"))
 tabs.innerHTML=cards.map(c=>{const k=(kids||[]).find(x=>x.id===idOf(c))||{},nm=k.full_name_ar||(c.querySelector(".kid-top h2")||{}).textContent||""
-return`<button type="button" data-kt="${idOf(c)}"><b>${esc(String(nm).split(" ")[0])}</b>${k.year_group?`<small>${T2(`الصف ${ORD[k.year_group]||k.year_group}`,`Grade ${k.year_group}`)}</small>`:""}</button>`}).join("")
+return`<button type="button" data-kt="${idOf(c)}"><b>${esc(fName(String(nm)))}</b>${k.year_group?`<small>${T2(`الصف ${ORD[k.year_group]||k.year_group}`,`Grade ${k.year_group}`)}</small>`:""}</button>`}).join("")
 const show=id=>{cards.forEach(c=>{c.hidden=c.dataset.kt!==id})
 tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kt===id))
 try{sessionStorage.setItem("hira-pkid",id)}catch(e){}}
@@ -31789,7 +31827,7 @@ cards[0].before(tabs)
 show(cur)}cards.forEach(card=>{const kidId=card.querySelector("[data-kid-week]").dataset.kidWeek
 const k=(kids||[]).find(x=>x.id===kidId)||{}
 const name=k.full_name_ar||(card.querySelector(".kid-top h2")||{}).textContent||""
-const first=String(name).split(" ")[0]
+const first=fName(String(name))
 const f=/^f/i.test(k.gender||""),V=(m,fe)=>f?fe:m
 const nL=n=>n===1?"درسًا واحدًا":n===2?"درسين":n<=10?`${n} دروس`:`${n} درسًا`
 const kv=(views||[]).filter(v=>v.student_id===kidId&&v.lessons),ka=(atts||[]).filter(a=>a.student_id===kidId&&a.max_score)
