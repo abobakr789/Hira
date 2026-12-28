@@ -21001,9 +21001,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=cedd217152e6";
+    var s=document.createElement("script");s.src="app-more.js?v=81ca5803372a";
     s.onload=function(){
-      if(window.__moreBuild==="cedd217152e6")return ok();
+      if(window.__moreBuild==="81ca5803372a")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -24400,7 +24400,9 @@ e.preventDefault()
 rtFromBtn(b)})
 ;;
 ;
-;;;;;const HZ_ST={done:["أتقن الحفظ","#0F7A55","#DDF3E6"],rev:["يحتاج مراجعة","#A8741F","#FFF3CF"],prac:["يتدرّب","#3D6FB6","#E4EEFB"],none:["لم يبدأ","#8A8F98","#F3F1EC"]}
+;const RS_BAND=x=>x*10>=HS.ATT.above?2:x*10>=HS.ATT.inline?1:0,RS_LV=["دون المتوقع","ضمن المتوقع","أعلى من المتوقع"]
+;;
+;;;;const HZ_ST={done:["أتقن الحفظ","#0F7A55","#DDF3E6"],rev:["يحتاج مراجعة","#A8741F","#FFF3CF"],prac:["يتدرّب","#3D6FB6","#E4EEFB"],none:["لم يبدأ","#8A8F98","#F3F1EC"]}
 ;;
 ;;;;const HP_PRE={juz30:[78,114],juz29:[67,77],juz28:[58,66]}
 const HP_INT=[1,3,7,14,30,60]
