@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="81ca5803372a"
+window.__moreBuild="e7b36a7742ef"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -4296,11 +4296,11 @@ return`<ol class="tpq-r">${c.map((x,i)=>`<li><span>${esc(x)}</span><button type=
 if(q.qtype==="short")return`<textarea class="tpq-w ln" data-w rows="${+q.pts>=12?16:+q.pts>=6?9:4}" aria-label="${T("إجابتي","My answer")}" placeholder="${T("أكتب إجابتي بأسلوبي","Write my answer")}">${esc(v||"")}</textarea>`
 return`<div class="tpq-o" role="group" aria-label="${T("الخيارات","Options")}">${q.opts.map(o=>`<button type="button" data-o="${esc(o.id)}" aria-pressed="${v===o.id}"><i aria-hidden="true"></i><bdi>${esc(o.text)}</bdi></button>`).join("")}</div>`}
 const pName=(p,i)=>p.k==="r"?T("التلاوة","Recitation"):`${T("الصفحة","Page")} ${i+1}`
-const term=["diagnostic","post"].includes(a.kind),kind=a.kind==="post"?T("اختبار بعدي","Post-test"):term?T("اختبار تشخيصي","Diagnostic test"):a.kind==="unit_test"?T("اختبار الوحدة","Unit test"):a.kind==="final"?T("الاختبار النهائي","Final exam"):T("اختبار","Test"),sN=SUBJECTS[SUBJECT_BY_ID[a.subject_id]]||{},subj=nn?sN.en||sN.name||"":sN.name||""
+const term=["diagnostic","post"].includes(a.kind),kind=a.kind==="post"?T("اختبار بعدي","Post-test"):term?T("اختبار تشخيصي","Diagnostic test"):a.kind==="unit_test"?T("اختبار الوحدة","Unit test"):a.kind==="final"?T("الاختبار النهائي","Final exam"):a.kind==="prep"?T("تدريب","Practice"):T("اختبار","Test"),sN=SUBJECTS[SUBJECT_BY_ID[a.subject_id]]||{},subj=nn?sN.en||sN.name||"":sN.name||""
 const head=term?`${kind}${subj?": "+subj:""}`:nn&&a.title_en||tTitle(a)
 const sub=`${subj&&!term?esc(subj)+" · ":""}${nn&&a.year_group>0?"Grade "+a.year_group:GR(a.year_group)}${a.term&&a.kind!=="teacher_test"?" · "+T(TERMS[a.term]||"","Term "+a.term):""} · ${all.length} ${T(arN(all.length,"أسئلة","سؤالًا"),all.length===1?"question":"questions")}`
-h(`<section class="tpx no-tr ${small?"kid":""}${focus?" fc":""}" dir="${dir}" data-no-tilawa>\n      <div class="tpx-bar"><div class="tpx-in"><div class="tpx-t"><strong><bdi>${esc(nn&&a.title_en||tTitle(a))}</bdi></strong><span><span id="tpN" aria-live="polite"></span> · <span id="xSave" class="x-save ok"></span></span></div>\n        <span id="xTime" class="x-time"${X.hideClock&&X.hideClock()?" hidden":""}>${clock()}</span>${brk?`<button type="button" class="btn btn-ghost" data-brk hidden></button>`:""}<button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم","Done, hand in")}</button></div>\n        <nav class="tpx-nav" aria-label="${T("صفحات الورقة","Pages")}">${P.map((p,i)=>`<button type="button" data-p="${i}">${pName(p,i)}</button>`).join("")}</nav></div>\n      ${P.map((p,i)=>{const tl=p.k!=="s"&&p.k!=="r"&&stimTitle?String(stimTitle(p.q[0])||"").replace(/^[\s–—-]+$/,""):""
-return`<section class="tpx-sheet tpx-p" id="tpP${i}" data-c="${i%4}">\n        <header class="tpx-h"><div>${i?`<b>${esc(head)}</b>`:`<h1>${esc(head)}</h1>`}${i?"":`<p>${sub}</p>`}</div><span class="tpx-pg">${P.length>1?`${pName(p,i)}${p.k==="r"?"":T(` من ${P.length}`,` of ${P.length}`)}`:T("ورقة واحدة","One page")}</span>${tpLogo()}</header>\n        ${i?"":`<p class="tpx-nm"><span>${T("الاسم","Name")}: <b>${esc(nn&&state.profile.full_name_en||state.profile.full_name_ar||"")}</b></span><span>${T("التاريخ","Date")}: <b>${(new Date).toLocaleDateString(nn?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</b></span></p>\n        ${a.kind==="diagnostic"?`<p class="tpx-goal">${T("هذا الاختبار ليعرف معلمك ما تعرفه الآن. أجب بما تراه صوابًا.","This shows your teacher what you already know. Choose what you think is right.")}</p>`:""}`}\n        ${tl?`<h2 class="tpx-ti"><bdi>${esc(tl)}</bdi></h2>`:""}${p.k!=="s"&&p.k!=="r"?stimHtml(p.q[0]):""}\n        ${p.q.map(q=>`<article class="tpq" data-q="${q.id}"><div class="tpq-h"><b class="tpq-n">${no[q.id]}</b><h2>${emphNeg(esc(nn&&q.stem_en?q.stem_en:q.stem_ar))}${q.qtype==="short"&&+q.pts>1?` <small>(${+q.pts===2?T("درجتان","2 marks"):+q.pts+T(" درجات"," marks")})</small>`:""}</h2>${q.audio_url?`<button type="button" class="speak-btn small has-audio" data-sp aria-label="${T("استمع للسؤال","Read aloud")}">${spk}</button>`:""}</div>${body(q)}</article>`).join("")}\n        ${i===P.length-1?`<footer class="tpx-f"><div id="tpMiss" aria-live="polite"></div><button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم الورقة لمعلمي","Done, send it to my teacher")}</button></footer>`:""}</section>`}).join("")}\n      ${focus?`<nav class="tpx-fc" aria-label="${T("التنقل بين الأسئلة","Questions")}"><button type="button" class="btn btn-ghost" data-fs="-1">${T("السابق","Previous")}</button><span id="tpF" aria-live="polite"></span><button type="button" class="btn btn-primary" data-fs="1">${T("التالي","Next")}</button></nav>`:""}${brk?`<div class="tpx-brk" id="tpBrk" role="dialog" aria-modal="true" aria-label="${T("استراحة","Break")}" hidden></div>`:""}</section>`)
+h(`<section class="tpx no-tr ${small?"kid":""}${focus?" fc":""}" dir="${dir}" data-no-tilawa>\n      <div class="tpx-bar"><div class="tpx-in"><div class="tpx-t"><strong><bdi>${esc(nn&&a.title_en||tTitle(a))}</bdi></strong><span><span id="tpN" aria-live="polite"></span> · <span id="xSave" class="x-save ok"></span></span></div>\n        <span id="xTime" class="x-time"${X.hideClock&&X.hideClock()?" hidden":""}>${clock()}</span>${brk?`<button type="button" class="btn btn-ghost" data-brk hidden></button>`:""}${X.print?`<button type="button" class="btn btn-ghost tpx-prn" data-prn>${T("اطبع","Print")}</button>`:""}<button type="button" class="btn btn-primary" data-done>${T("تم، أسلّم","Done, hand in")}</button></div>\n        <nav class="tpx-nav" aria-label="${T("صفحات الورقة","Pages")}">${P.map((p,i)=>`<button type="button" data-p="${i}">${pName(p,i)}</button>`).join("")}</nav></div>\n      ${P.map((p,i)=>{const tl=p.k!=="s"&&p.k!=="r"&&stimTitle?String(stimTitle(p.q[0])||"").replace(/^[\s–—-]+$/,""):""
+return`<section class="tpx-sheet tpx-p" id="tpP${i}" data-c="${i%4}">\n        <header class="tpx-h"><div>${i?`<b>${esc(head)}</b>`:`<h1>${esc(head)}</h1>`}${i?"":`<p>${sub}</p>`}</div><span class="tpx-pg">${P.length>1?`${pName(p,i)}${p.k==="r"?"":T(` من ${P.length}`,` of ${P.length}`)}`:T("ورقة واحدة","One page")}</span>${tpLogo()}</header>\n        ${i?"":`<p class="tpx-nm"><span>${T("الاسم","Name")}: <b>${esc(nn&&state.profile.full_name_en||state.profile.full_name_ar||"")}</b></span><span>${T("التاريخ","Date")}: <b>${(new Date).toLocaleDateString(nn?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}</b></span></p>\n        ${a.kind==="diagnostic"?`<p class="tpx-goal">${T("هذا الاختبار ليعرف معلمك ما تعرفه الآن. أجب بما تراه صوابًا.","This shows your teacher what you already know. Choose what you think is right.")}</p>`:""}`}\n        ${tl?`<h2 class="tpx-ti"><bdi>${esc(tl)}</bdi></h2>`:""}${p.k!=="s"&&p.k!=="r"?stimHtml(p.q[0]):""}\n        ${p.q.map(q=>`<article class="tpq" data-q="${q.id}"><div class="tpq-h"><b class="tpq-n">${no[q.id]}</b><h2>${emphNeg(esc(nn&&q.stem_en?q.stem_en:q.stem_ar))}${q.qtype==="short"&&+q.pts>1?` <small>(${+q.pts===2?T("درجتان","2 marks"):+q.pts+T(" درجات"," marks")})</small>`:""}</h2>${q.audio_url?`<button type="button" class="speak-btn small has-audio" data-sp aria-label="${T("استمع للسؤال","Read aloud")}">${spk}</button>`:""}</div>${body(q)}</article>`).join("")}\n        ${i===P.length-1?`<footer class="tpx-f"><div id="tpMiss" aria-live="polite"></div><button type="button" class="btn btn-primary" data-done>${X.done||T("تم، أسلّم الورقة لمعلمي","Done, send it to my teacher")}</button>${X.print?` <button type="button" class="btn btn-ghost" data-prn>${T("اطبع الورقة","Print the paper")}</button>`:""}</footer>`:""}</section>`}).join("")}\n      ${focus?`<nav class="tpx-fc" aria-label="${T("التنقل بين الأسئلة","Questions")}"><button type="button" class="btn btn-ghost" data-fs="-1">${T("السابق","Previous")}</button><span id="tpF" aria-live="polite"></span><button type="button" class="btn btn-primary" data-fs="1">${T("التالي","Next")}</button></nav>`:""}${brk?`<div class="tpx-brk" id="tpBrk" role="dialog" aria-modal="true" aria-label="${T("استراحة","Break")}" hidden></div>`:""}</section>`)
 const root=main.querySelector(".tpx"),$=s=>root.querySelector(s),byId=Object.fromEntries(qs.map(q=>[q.id,q]))
 {const hd=document.querySelector(".site-header")
 root.style.setProperty("--tpx-top",(hd?hd.offsetHeight:0)+"px")
@@ -4390,7 +4390,8 @@ b.closest("ol").outerHTML=body(q)
 changed(q)
 const f=root.querySelector(`[data-q="${q.id}"] [data-mv="${k+d}"][data-d="${d}"]`)
 if(f&&!f.disabled)f.focus()
-return}if(b.dataset.fs)return show(cur+ +b.dataset.fs,true)
+return}if("prn"in b.dataset)return X.print()
+if(b.dataset.fs)return show(cur+ +b.dataset.fs,true)
 if("brk"in b.dataset){b.disabled=true
 await brkRun("on")
 b.disabled=false
@@ -7489,7 +7490,7 @@ const tc={}
 T.filter(r=>r.term===term&&r.skill===k).forEach(r=>tagsOf(r.note,k).forEach(t=>{tc[t]=(tc[t]||0)+1}))
 const tags=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,3)
 return{k,n,kk,pc,pAbove,pInline,att:attJudge(pAbove,pInline),pr,tags}})
-if(!R.some(r=>r.n))return`<h2>بلغة التقييم المدرسي</h2><p class="muted">يظهر هنا حكم التحصيل والتقدم في التلاوة والحفظ والفهم بعد أول تقييمات للفصل ${TN[term-1]}.</p>`
+if(!R.some(r=>r.n))return`<h2>بلغة التقييم المدرسي</h2><p class="muted">يظهر هنا حكم التحصيل ومسار الأداء في التلاوة والحفظ والفهم بعد أول تقييمات للفصل ${TN[term-1]}.</p>`
 const sk=k=>RT_SK[k][0]
 const skAl={tilawa:"التلاوة",hifz:"الحفظ والتسميع",tafsir:"التفسير والفهم"}
 const nSt=n=>n===1?"طالب واحد":n===2?"طالبان":n<=10?n+" طلاب":n+" طالبًا"
@@ -9810,7 +9811,6 @@ return k?CT(...FN_ERR[k]):CT("تعذّر تنفيذ الطلب. حاول مرة 
 var fnRpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a)
 if(error){toast(fnErr(error))
 return{err:error}}return{data}}
-var fnGaps=g=>(g||[]).map(x=>`<li>${CT(...FN_GAP[x.k]||[x.k,x.k])}${x.n!=null?` <bdi>${esc(Array.isArray(x.n)?x.n.join("/"):x.n)}${x.need!=null?" ← "+esc(Array.isArray(x.need)?x.need.join("/"):x.need):""}</bdi>`:""}</li>`).join("")
 var fnRub=(crit,lv,max)=>{let s=0,w=0
 for(const c of crit){const v=lv[c.k]
 if(v==null)return null
@@ -9977,7 +9977,7 @@ const stem=q=>esc(en&&q.stem_en?q.stem_en:q.stem_ar),pt=n=>`<span class="pt">(<b
 const rub=R=>`<table><tr><th>${T("المعيار","Criterion")}</th>${FN_LV.map((l,i)=>`<th>${i} · ${T(...l)}</th>`).join("")}<th>${T("الوزن","Weight")}</th></tr>${(R||[]).map(x=>`<tr><td>${esc(en&&x.en?x.en:x.ar)}</td>${[0,1,2,3].map(i=>`<td>${esc((x.lv||[])[i]||"")}</td>`).join("")}<td>${+x.w}</td></tr>`).join("")}</table>`
 const perf=D.parts.length&&mode!=="blueprint"?`<h2>${T("الأداء (مع المعلم)","Performance (with the teacher)")}</h2>${D.parts.map(p=>`<div class="q"><b>${esc(T(p.ar,p.en))}</b> ${pt(p.max)}<p>${esc((D.perf||{})[p.k]||"")}</p>${mode==="key"?`<p>${p.crit.map(x=>`${esc(T(x.ar,x.en))} <bdi>${+x.w}</bdi>`).join(" · ")}</p>`:""}</div>`).join("")}`:""
 const items=mode==="blueprint"?`<table class="bp"><tr>${[["م","No."],["النوع","Type"],["الدرس","Lesson"],["الناتج","Outcome"],["المستوى","Level"],["الصعوبة","Difficulty"],["الدرجة","Marks"]].map(x=>`<th>${T(...x)}</th>`).join("")}</tr>${D.items.map(q=>`<tr><td>${q.n}</td><td>${q.sec==="obj"?T("اختيار","Choice"):T("مقالي","Essay")}</td><td>${esc(q.lesson_ar||q.lesson||"")}</td><td><bdi>${esc(q.outcome||"")}</bdi></td><td>${esc(q.cog||"")}</td><td>${q.diff}</td><td>${+q.pts}</td></tr>`).join("")}${D.parts.map(p=>`<tr><td>—</td><td>${T("أداء","Performance")}</td><td colspan="4">${esc(T(p.ar,p.en))}</td><td>${+p.max}</td></tr>`).join("")}<tr><th colspan="6">${T("المجموع","Total")}</th><th>${D.items.reduce((a,q)=>a+ +q.pts,0)+D.parts.reduce((a,p)=>a+ +p.max,0)}</th></tr></table>`:D.items.map(q=>`${stim(q)}<div class="q"><p class="s"><b>${q.n}.</b> ${stem(q)} ${pt(q.pts)}</p>${q.sec==="obj"?`<ol class="o">${(q.options||[]).map((o,i)=>`<li class="${mode==="key"&&o.id===q.key?"k":""}"><i>${L[i]}</i> ${esc(o.text)}${mode==="key"?o.id===q.key?" ✓":(q.dis||{})[o.id]?`<small>${esc(q.dis[o.id])}</small>`:"":""}</li>`).join("")}</ol>${mode==="key"&&q.why?`<p class="w">${esc(q.why)}</p>`:""}`:mode==="key"?`<p class="w"><b>${T("نموذج الإجابة","Model answer")}:</b> ${esc(q.model||"")}</p>${rub(q.rubric)}`:`<div class="ln">${"<i></i>".repeat(q.pts>=20?16:q.pts>=15?12:8)}</div>`}</div>`).join("")+perf
-w.document.write(`<!doctype html><html lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>${NM} ${esc(F.code)}</title><style>${hFonts()}@page{size:A4;margin:12mm 13mm}body{font-family:Alexandria,system-ui,sans-serif;font-size:${kid?14:11.5}pt;line-height:1.85;color:#12263A;margin:0}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #12263A;padding-bottom:6px}header img{height:40px}h1{font-size:15pt;line-height:1.5;margin:0}h2{font-size:13pt;line-height:1.5}.nm{display:flex;gap:26px;margin:8px 0 12px}.nm span{flex:1;border-bottom:1px dotted #667}.q{break-inside:avoid;margin:0 0 12px}.s{margin:0 0 4px;font-weight:600}.pt{font-weight:400;color:#445}.o{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:${mode==="key"?"1fr":"1fr 1fr"};gap:3px 18px}.o i{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;border:1px solid #556;border-radius:50%;text-align:center;font-style:normal;font-size:.85em}.k{font-weight:700}.o small{display:block;color:#445}.w{margin:4px 0;color:#234}.st{border:1px solid #889;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid}.st p{margin:4px 0}.ln i{display:block;height:9mm;border-bottom:1px solid #99a}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #889;padding:3px 7px;text-align:start}.wrap,.wrap>tbody>tr>td,.wrap>tfoot>tr>td{border:0;padding:0}.wrap{font-size:1em}.sp{height:11mm}.ft{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-between;border-top:1px solid #889;font-size:9pt;background:#fff;padding-top:2px}tr{break-inside:avoid}.wrap>tbody>tr{break-inside:auto}</style></head><body>\n      <div class="ft"><span>${NM}</span><b dir="ltr" data-code>${esc(F.code)}</b></div><table class="wrap"><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td><header><div><h1>${esc(en&&F.title_en?F.title_en:F.title_ar)}</h1><div>${NM} · ${esc(T(sN.name||"",sN.en||""))} · ${en?"Grade "+F.y:GR(F.y)} · ${T(TERMS[F.term],"Term "+F.term)} · ${F.min} ${T("دقيقة","minutes")} · ${T("من 100","out of 100")}</div></div><img src="art/brand/hiraa-lockup-light.svg" alt="حراء"></header>\n      ${mode==="paper"?`<div class="nm"><span>${T("الاسم","Name")}:</span><span>${T("الفصل","Class")}: ${esc(c&&c.name||"")}</span><span>${T("التاريخ","Date")}:</span></div>`:""}${items}</td></tr></tbody></table></body></html>`)
+w.document.write(`<!doctype html><html lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>${NM} ${esc(F.code)}</title><style>${hFonts()}${hAyaCss()}@page{size:A4;margin:12mm 13mm}body{font-family:Alexandria,system-ui,sans-serif;font-size:${kid?14:11.5}pt;line-height:1.85;color:#12263A;margin:0}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #12263A;padding-bottom:6px}header img{height:40px}h1{font-size:15pt;line-height:1.5;margin:0}h2{font-size:13pt;line-height:1.5}.nm{display:flex;gap:26px;margin:8px 0 12px}.nm span{flex:1;border-bottom:1px dotted #667}.q{break-inside:avoid;margin:0 0 12px}.s{margin:0 0 4px;font-weight:600}.pt{font-weight:400;color:#445}.o{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:${mode==="key"?"1fr":"1fr 1fr"};gap:3px 18px}.o i{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;border:1px solid #556;border-radius:50%;text-align:center;font-style:normal;font-size:.85em}.k{font-weight:700}.o small{display:block;color:#445}.w{margin:4px 0;color:#234}.st{border:1px solid #889;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid}.st p{margin:4px 0}.ln i{display:block;height:9mm;border-bottom:1px solid #99a}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{border:1px solid #889;padding:3px 7px;text-align:start}.wrap,.wrap>tbody>tr>td,.wrap>tfoot>tr>td{border:0;padding:0}.wrap{font-size:1em}.sp{height:11mm}.ft{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-between;border-top:1px solid #889;font-size:9pt;background:#fff;padding-top:2px}tr{break-inside:avoid}.wrap>tbody>tr{break-inside:auto}</style></head><body>\n      <div class="ft"><span>${NM}</span><b dir="ltr" data-code>${esc(F.code)}</b></div><table class="wrap"><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td><header><div><h1>${esc(en&&F.title_en?F.title_en:F.title_ar)}</h1><div>${NM} · ${esc(T(sN.name||"",sN.en||""))} · ${en?"Grade "+F.y:GR(F.y)} · ${T(TERMS[F.term],"Term "+F.term)} · ${F.min} ${T("دقيقة","minutes")} · ${T("من 100","out of 100")}</div></div><img src="art/brand/hiraa-lockup-light.svg" alt="حراء"></header>\n      ${mode==="paper"?`<div class="nm"><span>${T("الاسم","Name")}:</span><span>${T("الفصل","Class")}: ${esc(c&&c.name||"")}</span><span>${T("التاريخ","Date")}:</span></div>`:""}${hAya(items)}</td></tr></tbody></table></body></html>`)
 w.document.close()
 hPrint(w)}async function finalResult(id,a,sid,h){const{data:R}=await sb.rpc("final_my_result",{p_form:id,p_student:sid||null}),en=LANG==="en"||a.track==="non_native"&&a.subject_id!==2,T=(x,y)=>en?y:x,me=isStudent()
 if(!R||R.held!==false){h(`<section class="section"><div class="wrap"><div class="form-card empty held-box" ${en?'dir="ltr"':""}><strong>${R&&R.held?"✓ "+T("وصلت إجاباتك","Your answers were handed in"):T("لا نتيجة بعد","No result yet")}</strong><p>${esc(tTitle(a))}</p><p>${T("تظهر النتيجة هنا بعد أن يعلنها المعلم.","The result appears here after the teacher releases it.")}</p><p><a class="btn btn-primary btn-small" href="#/my">${T("العودة إلى صفحتي","Back to my page")}</a></p></div></div></section>`)
@@ -17529,6 +17529,7 @@ setNav("my")
 if(!state.session){location.hash="#/login"
 return}if(!isStudent()){location.hash="#/my"
 return}loading()
+await prepLoad()
 const subj=hubSubj(params),sid=HUB_SID[subj]
 const me=state.session.user.id,g=myGradeNow(),tr=state.myTrack||"native",en=tr==="non_native"||LANG==="en"
 if(!g){h(`<div class="wrap loading">${CT("لم يُحدَّد صفّك بعد","Your grade is not set")}</div>`)
@@ -17553,7 +17554,7 @@ const unitIds=[...new Set(L.filter(t=>t.unit_id&&(t.kind==="unit_test"||t.kind==
 const all=L.length,fin=L.filter(t=>done[t.id]).length
 return`<section class="mt-term"><header><h2>${CT(TERMS[n],"Term "+n)}</h2><span class="mt-prog"><i style="width:${all?Math.round(fin/all*100):0}%"></i></span><small class="muted">${fin}/${all}</small></header>\n        ${diag.map(t=>card(t,CT("الاختبار التشخيصي · بداية الفصل","Diagnostic · start of term"),"🧭")).join("")}\n        ${unitIds.map(uid=>`<div class="mt-unit"><p class="mt-ut">${esc(uTitle({unit_id:uid}))}</p>${L.filter(t=>t.unit_id===uid&&t.kind==="unit_practice").map(t=>card(t,CT("تدريب الوحدة","Unit practice"),"✏️")).join("")}${L.filter(t=>t.unit_id===uid&&t.kind==="unit_test").map(t=>card(t,CT("اختبار الوحدة","Unit test"),"📘")).join("")}</div>`).join("")}\n        ${exitCards(EXM.filter(x=>x.term===n),en)}\n        ${tt.map(t=>card(t,en&&t.title_en?t.title_en:t.title_ar,"👩‍🏫")).join("")}\n        ${post.map(t=>card(t,CT("الاختبار البعدي · نهاية الفصل","Post-test · end of term"),"🏁")).join("")}\n        ${L.filter(t=>t.kind==="final").map(t=>card(t,CT("الاختبار النهائي","Final exam"),"🎓")).join("")}\n        ${!all&&!EXM.some(x=>x.term===n)?`<p class="muted">—</p>`:""}</section>`}
 const nowTerm=typeof bookTermNow==="function"?bookTermNow():1
-h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${CT("صفحتي","My page")}</a></div><h1>${CT("اختباراتي","My tests")}</h1>${hubTabs("my-tests",subj)}\n        <p class="muted">${CT("هنا تجد كل اختباراتك.","All your tests are here.")}</p></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">${testsTabs("mine")}\n        <div class="mt-stats"><div><b>${doneList.length}</b><span>${CT("اختبارًا أنجزته","tests done")}</span></div><div><b>${avg==null?"—":avg+"%"}</b><span>${CT("متوسط درجاتي","my average")}</span></div><div><b>${GR(g)}</b><span>${tr==="non_native"?CT("غير الناطقين","Non-Arabic speakers"):CT("الناطقون","Arabic speakers")}</span></div></div>\n        <div class="mt-big">${!prepOn()?"":`<a class="mt-feat prep" href="#/prep"><span>🎯</span><div><strong>${CT("الاختبار التجريبي النهائي","Final mock exam")}</strong><small>${CT("اختبار شامل يعطيك درجتك المتوقعة وخطة مراجعة","A full exam with your predicted grade and a revision plan")}</small></div></a>`}\n          <a class="mt-feat bench" href="#/term-tests"><span>📊</span><div><strong>${CT("الاختبارات التشخيصية والبعدية","Diagnostic & post-tests")}</strong><small>${CT("في بداية كل فصل ونهايته لقياس تقدّمك","At the start and end of each term to measure your progress")}</small></div></a></div>\n        <div class="mt-tabs">${[1,2,3].map(n=>`<button data-mt="${n}" aria-pressed="${n===nowTerm}">${CT(TERMS[n],"Term "+n)}</button>`).join("")}</div>\n        <div id="mtBody">${term(nowTerm)}</div></div></section>`)
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/my">${CT("صفحتي","My page")}</a></div><h1>${CT("اختباراتي","My tests")}</h1>${hubTabs("my-tests",subj)}\n        <p class="muted">${CT("هنا تجد كل اختباراتك.","All your tests are here.")}</p></div></section>\n      <section class="section" style="padding-top:22px"><div class="wrap">${testsTabs("mine")}\n        <div class="mt-stats"><div><b>${doneList.length}</b><span>${CT("اختبارًا أنجزته","tests done")}</span></div><div><b>${avg==null?"—":avg+"%"}</b><span>${CT("متوسط درجاتي","my average")}</span></div><div><b>${GR(g)}</b><span>${tr==="non_native"?CT("غير الناطقين","Non-Arabic speakers"):CT("الناطقون","Arabic speakers")}</span></div></div>\n        <div class="mt-big">${!prepOn()?"":`<a class="mt-feat prep" href="#/prep"><span>🎯</span><div><strong>${CT("استعد للامتحان","Get ready for your exam")}</strong><small>${CT("اختبار تجريبي بزمن، وتدريب على نقاط ضعفك، وشرح لكل إجابة","A timed mock exam, practice on your weak points, and an explanation for every answer")}</small></div></a>`}\n          <a class="mt-feat bench" href="#/term-tests"><span>📊</span><div><strong>${CT("الاختبارات التشخيصية والبعدية","Diagnostic & post-tests")}</strong><small>${CT("في بداية كل فصل ونهايته لقياس تقدّمك","At the start and end of each term to measure your progress")}</small></div></a></div>\n        <div class="mt-tabs">${[1,2,3].map(n=>`<button data-mt="${n}" aria-pressed="${n===nowTerm}">${CT(TERMS[n],"Term "+n)}</button>`).join("")}</div>\n        <div id="mtBody">${term(nowTerm)}</div></div></section>`)
 document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-mt]").forEach(x=>x.setAttribute("aria-pressed",x===b))
 document.getElementById("mtBody").innerHTML=term(+b.dataset.mt)})}var igNorm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ")
 var igHit=(txt,kws)=>kws.some(k=>txt.includes(igNorm(k)))
@@ -18483,8 +18484,8 @@ if(error){sb2.disabled=false
 toast(error.message)
 return}sb2.textContent=isSoloIntl()?"✓ Self-assessment saved":"✓ Sent to your teacher"
 toast(isSoloIntl()?"Self-assessment saved ✓":"Self-assessment sent ✓")}}
-render()}var prepOn=()=>isSuper()
-var testsTabs=on=>!prepOn()?"":`<div class="tt-tabs"><a href="#/my-tests" class="${on==="mine"?"on":""}">📝 ${CT("كل اختباراتي","All my tests")}</a><a href="#/prep" class="${on==="prep"?"on":""}">🎯 ${CT("الاستعداد للامتحان","Exam preparation")}</a></div>`
+render()}var prepOn=()=>!!(state._prep&&state._prep.L.length&&state.session&&state._prep.u===state.session.user.id&&!state.viewAs)
+var testsTabs=on=>!prepOn()?"":`<div class="tt-tabs"><a href="#/my-tests" class="${on==="mine"?"on":""}">${CT("كل اختباراتي","All my tests")}</a><a href="#/prep" class="${on==="prep"?"on":""}">${CT("الاستعداد للامتحان","Exam preparation")}</a></div>`
 var ttDay=d=>(LANG==="en"?TT_DAYS_EN:TT_DAYS)[d-1]||""
 var ttWk=w=>w==="A"?CT("أسبوع A","Week A"):w==="B"?CT("أسبوع B","Week B"):CT("كل الأسابيع","Every week")
 async function ttLoad(){try{const[{data,error},{data:st}]=await Promise.all([sb.rpc("tt_get"),sb.rpc("tt_settings_get")])
@@ -24192,120 +24193,180 @@ const{data,error}=await sb.rpc("submit_book",{p_book:id,p_reflection:ref,p_answe
 if(error){send.disabled=false
 e.textContent=/short/.test(error.message)?T2("اكتب جملتين على الأقل.","Write at least two sentences."):/marked/.test(error.message)?T2("اعتمد معلمك تقييمك بالفعل.","Your teacher has already marked it."):error.message
 return}toast(data&&data.max?T2(`أُرسلت ✓ نتيجتك في الأسئلة: ${data.score}/${data.max}`,`Sent ✓ Your quiz score: ${data.score}/${data.max}`):T2("أُرسلت إلى معلمك ✓","Sent to your teacher ✓"))
-pageBook(id,params)}}var prepN=g=>g<=3?15:g<=6?20:30
-var shuffleArr=arr=>{const x=arr.slice()
+pageBook(id,params)}}var shuffleArr=arr=>{const x=arr.slice()
 for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+var pxErr=e=>{const m=e&&e.message||"",k=Object.keys(PX_ERR).find(x=>m.includes(x))
+return k?CT(...PX_ERR[k]):fnErr(e)}
+var pxRpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a)
+if(error){toast(pxErr(error))
+return{err:error}}return{data}}
+async function prepLoad(){const u=state.session&&isStudent()&&!state.viewAs?state.session.user.id:null
+if(!u){state._prep=null
+return[]}if(state._prep&&state._prep.u===u)return state._prep.L
+const{data,error}=await sb.rpc("prep_open")
+if(error)return[]
+state._prep={u,L:data||[]}
+return state._prep.L}var pxEst=(e,T)=>!e?"":e.lo==null?`<p class="pv2-est0">${T("أكمل تدريبًا آخر لنعطيك تقديرًا.","Do one more practice and we will give you an estimate.")}</p><p class="muted">${T(`أجبت عن ${e.n} من 20 سؤالًا جديدًا.`,`You have answered ${e.n} of 20 new questions.`)}</p>`:`<p class="pv2-est">${T(`بين <bdi dir="ltr">${e.lo}</bdi> و<bdi dir="ltr">${e.hi}%</bdi>`,`Between <bdi dir="ltr">${e.lo}</bdi> and <bdi dir="ltr">${e.hi}%</bdi>`)}</p><div class="pv2-bar" role="img" aria-label="${T(`بين ${e.lo} و${e.hi} من 100`,`Between ${e.lo} and ${e.hi} out of 100`)}"><i style="inset-inline-start:${e.lo}%;width:${Math.max(2,e.hi-e.lo)}%"></i></div><p class="muted">${T("تقدير من تدريبك في الأسئلة الموضوعية، وليس درجة الامتحان.","An estimate from your practice in the multiple-choice questions. It is not your exam mark.")}</p>`
+var pxLes=(L,T,en,b)=>!L.length?"":`<ul class="pv2-les">${L.map(l=>{const r=l.ok/l.n,c=r>=.75?"ok":r>=.6?"mid":"low"
+return`<li><span><a href="#/lesson/${esc(l.code)}">${esc(en&&l.en?l.en:l.ar)}</a><small class="${c}">${c==="ok"?T("أتقنته","Secure"):c==="mid"?T("قريب","Nearly there"):T("راجعه","Review it")}</small></span>${b?`<a class="btn btn-ghost btn-small" href="#/prep?go=weak&b=${b}&l=${l.id}">${T("تدرّب عليه","Practise it")}</a>`:""}</li>`}).join("")}</ul>`
 async function pagePrep(params){const h=navH()
 setNav("prep")
-if(!state.session||!isStudent()){h(`<div class="wrap loading">${CT("هذه الصفحة للطلاب.","This page is for students.")} <a href="#/login">${CT("تسجيل الدخول","Sign in")}</a></div>`)
+if(isSuper()&&!state.viewAs)return pagePrepBank(params)
+if(!state.session||!isStudent()){h(`<div class="wrap loading">${CT("هذه الصفحة للطلاب.","This page is for students.")} ${state.session?"":`<a href="#/login">${CT("تسجيل الدخول","Sign in")}</a>`}</div>`)
 return}loading()
-const en=state.myTrack==="non_native"||LANG==="en",T2=(ar,e)=>en?e:ar
-const g=myGradeNow()||7,term=+(params.get("term")||bookTermNow()),N=prepN(g)
-if(!await hpSubOk(state.session.user.id))return prepPaywall(en)
-const{data:runs}=await sb.from("prep_runs").select("*").eq("student_id",state.session.user.id).order("created_at",{ascending:false}).limit(8)
-const last=(runs||[]).find(r=>r.term===term)
-const{data:pp}=last?await sb.from("prep_plans").select("days").eq("run_id",last.id).maybeSingle():{data:null}
-const plan=pp&&pp.days||(()=>{try{return JSON.parse(localStorage.getItem("hiraa.prep."+(last?last.id:""))||"null")}catch(e){return null}})()
-h(`<section class="page-head prep-head"><div class="wrap">${isStudent()?testsTabs("prep"):""}<h1>${T2("استعدّ للامتحان بثقة","Prepare for your exam with confidence")}</h1>\n      <p class="muted">${T2("اختبار تجريبي على نمط الامتحان، يكشف مستواك الآن ويدلّك على ما تراجعه.","A mock test in the style of the exam. It shows your level now and points you to what to revise.")}</p>\n      <div class="seg prep-terms">${[1,2,3].map(t=>`<a href="#/prep?term=${t}" class="${t===term?"on":""}">${T2("الفصل","Term")} ${t}</a>`).join("")}</div></div></section>\n      <section class="section"><div class="wrap" style="max-width:860px">\n        <div class="prep-start"><div><b>${N} ${T2("سؤالًا","questions")}</b><span>${Math.round(N*1.2)} ${T2("دقيقة","min")}</span></div><div><b dir="ltr">${GR(g)}</b><span>${T2("الفصل الدراسي","Term")} ${term}</span></div>\n          <button class="btn btn-dawn" id="prepGo">${last?T2("اختبار تجريبي جديد","New mock exam"):T2("ابدأ الاختبار التجريبي","Start the mock exam")}</button></div>\n        ${last?`<div id="prepLast"></div>`:""}\n        ${(runs||[]).length>1?`<h3>${T2("محاولاتك السابقة","Your previous attempts")}</h3><div class="prep-hist">${runs.slice().reverse().map(r=>`<div title="${fmtD(r.created_at)}"><i style="height:${Math.round(r.score/r.max_score*100)}%"></i><span>${Math.round(r.score/r.max_score*100)}%</span></div>`).join("")}</div>`:""}\n      </div></section>`)
-document.getElementById("prepGo").onclick=()=>prepExam(term,N,en)
-if(last)prepReport(last,plan,en,document.getElementById("prepLast"))}async function prepLessonsMap(ids){const{data}=ids.length?await sb.from("lessons").select("id, code, title_ar, title_en").in("id",ids):{data:[]}
-const m={};(data||[]).forEach(l=>{m[l.id]=l})
-return m}function prepWeak(run){const bl=run.by_lesson||{}
-const rows=Object.entries(bl).map(([id,v])=>({id,ok:v.ok,n:v.n,wrong:v.n-v.ok})).filter(r=>r.wrong>0).sort((a,b)=>b.wrong-a.wrong||a.ok/a.n-b.ok/b.n)
-const top=rows.slice(0,3),gain=top.reduce((s,r)=>s+r.wrong,0)
-const pct=Math.round(run.score/run.max_score*100),after=Math.min(100,Math.round((run.score+gain*.8)/run.max_score*100))
-return{rows,top,pct,after}}async function prepWeakQuizzes(run,skip){const{data}=await sb.from("attempts").select("score, max_score, assessments!inner(kind, subject_id, term, lesson_id)").eq("student_id",run.student_id).not("submitted_at","is",null).eq("assessments.kind","lesson_quiz").eq("assessments.subject_id",1).eq("assessments.term",run.term).limit(300)
-const best={};(data||[]).forEach(a=>{const l=a.assessments&&a.assessments.lesson_id
-if(!l||!a.max_score)return
-best[l]=Math.max(best[l]||0,a.score/a.max_score)})
-return Object.entries(best).filter(([id,v])=>v<.7&&!(skip||[]).includes(id)).sort((a,b)=>a[1]-b[1]).map(([id])=>id)}function prepPaywall(en){const T2=(ar,e)=>en?e:ar
-h(`<section class="page-head prep-head"><div class="wrap">${isStudent()?testsTabs("prep"):""}<h1>${T2("استعدّ للامتحان بثقة","Prepare for your exam with confidence")}</h1></div></section>\n      <section class="section"><div class="wrap hp-main"><div class="hp-card hp-gold hp-pay"><h2>${T2("الاستعداد للامتحان ضمن اشتراك حراء","Exam preparation is part of the Hiraa subscription")}</h2>\n        <div class="hp-pts">${[["🎯",T2("اختبار تجريبي يحاكي الامتحان","A mock exam like the real one"),T2("تخرج منه بدرجتك المتوقعة في التربية الإسلامية.","You leave with your predicted grade in Islamic Education.")],["🚀",T2("الدروس التي ترفع درجتك","The lessons that raise your grade"),T2("من أخطائك في الاختبار التجريبي وفي اختبارات الدروس.","From your mistakes in the mock and in lesson quizzes.")],["📅",T2("خطة مراجعة لأسبوع","A one-week revision plan"),T2("مهمة كل يوم مع تدريب من 10 أسئلة، ثم اختبار جديد يقيس تقدّمك.","A task each day with 10 practice questions, then a new mock to measure progress.")],["👨‍👧",T2("ولي أمرك معك","Your parent is with you"),T2("يرى درجتك المتوقعة وخطتك يومًا بيوم، ويرسل لك التشجيع.","They see your predicted grade and plan day by day, and can send encouragement.")]].map(([i,t,d])=>`<div><span>${i}</span><b>${t}</b><small>${d}</small></div>`).join("")}</div>\n        <div class="hp-acts"><a class="btn btn-dawn" href="#/pricing?for=family">${T2("اشترك الآن","Subscribe now")}</a> <a class="btn btn-ghost" href="#/pricing">${T2("الباقات والأسعار","Plans & prices")}</a></div></div></div></section>`)}async function prepKidBox(el,sid,name){const en=LANG==="en",T2=(ar,e)=>en?e:ar,first=String(name||"").split(" ")[0]
-if(!await hpSubOk(sid))return
-const{data:runs}=await sb.from("prep_runs").select("*").eq("student_id",sid).order("created_at",{ascending:false}).limit(1)
-const run=(runs||[])[0]
-if(!run&&!prepOn())return
-if(!run){el.innerHTML=`<div class="hp-mini"><h3>🎯 ${T2("الاستعداد للامتحان","Exam preparation")}</h3><p class="muted">${T2(`لم يؤدِّ ${first} اختبارًا تجريبيًا بعد. اقترح عليه أن يبدأ من «استعد للامتحان» ليعرف درجته المتوقعة وتصله خطة مراجعة لأسبوع.`,`${first} hasn't taken a mock exam yet. Suggest «Prepare for your exam» to see a predicted grade and get a one-week plan.`)}</p></div>`
-return}const{data:pp}=await sb.from("prep_plans").select("days, updated_at").eq("run_id",run.id).maybeSingle()
-const W=prepWeak(run),P=pp&&pp.days||[],ids=[...new Set(W.top.map(r=>r.id).concat(P.filter(d=>d.id).map(d=>d.id)))],L=await prepLessonsMap(ids)
-const nm=id=>{const l=L[id]||{}
-return esc(en&&l.title_en?l.title_en:l.title_ar||"")}
-const band=bandOf(W.pct),done=P.filter(d=>d.done).length,nx=P.find(d=>!d.done)
-const lbl=d=>d.id?nm(d.id):d.k==="mix"?T2("مراجعة شاملة","Mixed review"):T2("اختبار تجريبي جديد","New mock exam")
-el.innerHTML=`<div class="hp-mini prep-kid"><h3>🎯 ${T2("الاستعداد للامتحان","Exam preparation")} <small class="muted">· ${T2("الفصل","Term")} ${run.term} · ${new Date(run.created_at).toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn")}</small></h3>\n      <p><b style="color:${band.c}">${W.pct}%</b> ${T2("الدرجة المتوقعة","predicted grade")} · ${esc(CT(band.ar,band.en))}${W.top.length?` · ${T2("ترتفع إلى","can rise to")} <b>${W.after}%</b> ${T2("بالمراجعة","with revision")}`:""}</p>\n      ${P.length?`<div class="pk-days">${P.map((d,i)=>`<span class="${d.done?"on":""}" title="${lbl(d)}">${d.done?"✓":i+1}</span>`).join("")}</div>\n        <p class="muted">${T2(`أنجز ${done} من ${P.length} أيام`,`${done} of ${P.length} days done`)}${nx?` · ${T2("التالي:","Next:")} ${lbl(nx)}`:` · 🎉 ${T2("أتمّ الخطة","plan complete")}`}</p>`:`<p class="muted">${T2("لم يفتح خطته بعد.","The plan hasn't been opened yet.")}</p>`}\n      ${W.top.length?`<p class="week-help">💡 <b>${T2("راجع معه:","Revise together:")}</b> ${W.top.map(r=>`<a href="#/lesson/${esc((L[r.id]||{}).code||"")}">${nm(r.id)}</a>`).join("، ")}</p>`:""}\n      <button class="btn btn-ghost btn-small" data-cheer>💪 ${T2(`أرسل تشجيعًا لـ${first}`,`Send ${first} encouragement`)}</button></div>`
+if(!(await prepLoad()).length){location.replace("#/my-tests")
+return}if(params.get("r"))return prepResult(params.get("r"))
+const{data:H,error}=await sb.rpc("prep_home")
+if(error||!(H||[]).length){if(error)h(`<div class="wrap loading">${pxErr(error)}</div>`)
+else location.replace("#/my-tests")
+return}const b=H.find(x=>x.bank===params.get("b"))||H.find(x=>x.term===bookTermNow())||H[0],en=pxEn(b),T=(a,e)=>en?e:a,go=params.get("go")
+if((go==="mock"||go==="weak")&&b.sub&&!(b.open&&b.open.over))return prepTake(b,go,params.get("l"))
+const les=b.lessons||[],O=b.open,mins=Math.round(b.min*(1+(+b.extra||0)/100)),left=b.sets-(b.mocks||[]).length
+h(`<section class="page-head prep-head"><div class="wrap"${en?' dir="ltr"':""}>${testsTabs("prep")}<h1>${T("استعد للامتحان","Get ready for your exam")}</h1><p class="muted">${esc(PX_SUB(b.s,en))} · ${en?"Grade "+b.y:GR(b.y)} · ${T(TERMS[b.term],"Term "+b.term)}</p>\n        ${H.length>1?`<div class="seg prep-terms">${H.map(x=>`<a href="#/prep?b=${x.bank}" class="${x===b?"on":""}">${esc(PX_SUB(x.s,en))} · ${T(TERMS[x.term],"Term "+x.term)}</a>`).join("")}</div>`:""}</div></section>\n      <section class="section"><div class="wrap pv2"${en?' dir="ltr"':""}>${!b.sub?`<div class="pv2-card"><h2>${T("هذا التدريب ضمن اشتراك حراء","This practice is part of the Hiraa subscription")}</h2><p>${T("اختبارات تجريبية بزمن الامتحان، وتدريب على نقاط ضعفك، وشرح لكل إجابة.","Mock exams with real timing, practice on your weak points, and an explanation for every answer.")}</p><a class="btn btn-dawn" href="#/pricing?for=family">${T("الباقات والأسعار","Plans and prices")}</a></div>`:`\n        <div class="pv2-card pv2-now"><h2>${T("مستواك الآن","Where you are now")}</h2>${pxEst(b.est,T)}</div>\n        ${O&&O.over?`<div class="pv2-card pv2-warn"><h2>${T("انتهى وقت اختبارك التجريبي","Time is up on your mock exam")}</h2><p>${T("إجاباتك محفوظة.","Your answers are saved.")}</p><button class="btn btn-dawn" data-end="${O.id}">${T("اعرض نتيجتي","Show my result")}</button></div>`:""}\n        <div class="pv2-two"><div class="pv2-card"><h2>${T("اختبار تجريبي بزمن","Timed mock exam")}</h2><p>${T(`${b.q} سؤالًا${b.essays?" وأسئلة مقالية":""} في ${mins} دقيقة، مثل الاختبار النهائي.`,`${b.q} questions${b.essays?" and the essays":""} in ${mins} minutes, just like the final exam.`)}</p>${left>0?`<p class="muted">${T(`أمامك ${left===1?"نموذج جديد":left===2?"نموذجان جديدان":left+" نماذج جديدة"}.`,`${left} new ${left===1?"paper":"papers"} left.`)}</p>`:`<p class="muted">${T("حللت كل النماذج. ستعود إليك أسئلة رأيتها من قبل.","You have done every paper, so you will see some questions again.")}</p>`}\n            ${O&&O.over?"":`<a class="btn btn-dawn" href="#/prep?go=mock&b=${b.bank}">${O&&O.mode==="mock"?T("أكمل اختبارك","Continue your exam"):T("ابدأ الاختبار","Start the exam")}</a>`}</div>\n          <div class="pv2-card"><h2>${T("تدريب على نقاط ضعفي","Practise my weak points")}</h2><p>${T("10 أسئلة بلا زمن: ما أخطأت فيه أولًا، ثم أضعف دروسك.","10 questions with no timer: your mistakes first, then your weakest lessons.")}</p>${O&&O.mode==="mock"?`<p class="muted">${T("يُفتح بعد أن تسلّم اختبارك التجريبي.","It opens after you hand in your mock exam.")}</p>`:`<a class="btn btn-primary" href="#/prep?go=weak&b=${b.bank}">${T("ابدأ التدريب","Start practising")}</a>`}</div></div>\n        ${les.length?`<div class="pv2-card"><h2>${T("دروسي","My lessons")}</h2>${pxLes(les,T,en,O&&O.mode==="mock"?"":b.bank)}</div>`:""}\n        ${(b.mocks||[]).length?`<div class="pv2-card"><h2>${T("اختباراتي التجريبية","My mock exams")}</h2><ul class="pv2-les">${b.mocks.map((m,i)=>`<li><span>${T("الاختبار","Mock exam")} ${i+1}<small>${new Date(m.at).toLocaleDateString(en?"en-GB":"ar-AE-u-nu-latn",{day:"numeric",month:"long"})}</small></span><a class="btn btn-ghost btn-small" href="#/prep?r=${m.id}">${T("راجع إجاباتي","Review my answers")}</a></li>`).join("")}</ul></div>`:""}`}</div></section>`)
+const e=main.querySelector("[data-end]")
+if(e)e.onclick=async()=>{e.disabled=true
+const r=await pxRpc("prep_submit",{p_run:e.dataset.end,p_answers:{}})
+if(r.err)e.disabled=false
+else location.hash="#/prep?r="+e.dataset.end}}async function prepTake(b,mode,lesson){loading()
+const{data:P,err}=await pxRpc("prep_start",{p_bank:b.bank,p_mode:mode,p_lesson:lesson||null})
+if(err){location.replace("#/prep?b="+b.bank)
+return}await(state._supP||0)
+const en=P.t==="non_native"&&P.s!==2,T=(a,e)=>en?e:a,STIM=Object.fromEntries((P.stims||[]).map(s=>[s.id,s])),KEY="hira-prep-"+P.run
+const qs=P.items.map(q=>({id:q.id,stem_ar:q.stem,stem_en:en?q.stem:null,qtype:q.sec==="obj"?"mcq":"short",pts:q.sec==="obj"?1:10,stimulus_id:q.stim,options:q.options,opts:q.options||[],rightSh:null}))
+const au=Object.entries(P.audio||{})
+if(au.length)try{const{data:U}=await sb.storage.from("support-audio").createSignedUrls(au.map(x=>x[1]),21600)
+const by={};(U||[]).forEach(u=>{if(u.signedUrl)by[u.path]=u.signedUrl})
+qs.forEach(q=>{const p=(P.audio||{})[q.id]
+if(by[p])q.audio_url=by[p]})}catch(e){}let pen={}
+try{pen=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}const answers={...P.draft||{},...pen},off=new Date(P.now).getTime()-Date.now(),end=P.ends?new Date(P.ends).getTime():null,here=()=>/^#\/prep\?/.test(location.hash)&&/go=/.test(location.hash)&&main.querySelector(".tpx")
+const left=()=>end?Math.max(0,Math.floor((end-Date.now()-off)/1e3)):null,mm=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`
+let st="ok",tm=0,done=false,busy=false,warned={}
+const paint=()=>{const e=document.getElementById("xSave")
+if(!e)return
+e.className="x-save "+(st==="off"?"off":"ok")
+e.textContent=st==="off"?T("سنحفظ إجاباتك حين يعود الاتصال","Your answers will be saved when you are back online"):T("محفوظ","Saved")}
+const keep=()=>{try{Object.keys(pen).length?localStorage.setItem(KEY,JSON.stringify(pen)):localStorage.removeItem(KEY)}catch(e){}}
+const flush=async()=>{if(done||busy||!Object.keys(pen).length)return
+busy=true
+const part={...pen}
+const{error}=await sb.rpc("prep_save",{p_run:P.run,p_answers:part})
+busy=false
+if(error){st=/time up|already/.test(error.message)?"ok":"off"
+paint()
+return}Object.keys(part).forEach(k=>{if(pen[k]===part[k])delete pen[k]})
+keep()
+st="ok"
+paint()}
+const persist=q=>{pen[q]=answers[q]==null?"":String(answers[q])
+keep()
+clearTimeout(tm)
+tm=setTimeout(flush,700)}
+const finish=async auto=>{if(done)return true
+const A={}
+qs.forEach(q=>{if(answers[q.id]!=null)A[q.id]=String(answers[q.id])})
+const{error}=await sb.rpc("prep_submit",{p_run:P.run,p_answers:A})
+if(error&&!/already submitted/.test(error.message)){st="off"
+paint()
+if(auto)setTimeout(()=>here()&&finish(true),5e3)
+else toast(T("تعذّر الإرسال، حاول مرة أخرى","Could not submit, please try again"))
+return false}done=true
+try{localStorage.removeItem(KEY)}catch(e){}if(auto)toast(T("انتهى الوقت، وأُرسلت إجاباتك.","Time is up; your answers were submitted."))
+location.replace("#/prep?r="+P.run)
+return true}
+const nm=mode==="mock"?T("اختبار تجريبي","Mock exam"):T("تدريب على نقاط ضعفي","Practise my weak points"),ttl=`${nm} · ${PX_SUB(P.s,en)}`
+termPaper({id:P.run,a:{kind:"prep",title_ar:ttl,title_en:ttl,track:P.t,year_group:P.y,subject_id:P.s,term:P.term},qs,answers,persist,finish:()=>finish(false),T,nn:en,stimHtml:q=>{const s=STIM[q.stimulus_id]
+return!s?"":s.is_audio?`<div class="bench-stim audio"><h2>${esc(s.title_ar)}</h2>${s.audio_url?`<audio controls preload="none" src="${esc(s.audio_url)}"></audio>`:""}<p class="muted small">${T("استمع إلى النص، ثم أجب.","Listen to the text, then answer.")}</p></div>`:stimCard(s)},stimTitle:q=>STIM[q.stimulus_id]&&!STIM[q.stimulus_id].is_audio?STIM[q.stimulus_id].title_ar:"",reciteCard:()=>"",clock:()=>end?"⏱ "+mm(left()):"",hideClock:()=>!end||supNoClock()&&left()>300,paintSave:paint,focus:!!(window.__sup&&window.__sup.focus),brk:null,done:T("تم، أرني الشرح","Done, show me the answers"),print:()=>prepPrint({...P,nm},false)})
+const tick=setInterval(()=>{if(done||!here()){clearInterval(tick)
+return}if(!end)return
+const s=left(),e=document.getElementById("xTime")
+if(e){e.hidden=supNoClock()&&s>300
+e.textContent="⏱ "+mm(s)
+e.className="x-time"+(s<=60?" last":s<=300?" warn":"")}for(const[m,a,x]of[[5,"بقيت 5 دقائق","5 minutes left"],[1,"بقيت دقيقة واحدة","1 minute left"]])if(s<=m*60&&s>0&&!warned[m]){warned[m]=1
+toast(T(a,x))
+break}if(s===0){clearInterval(tick)
+finish(true)}},1e3)
+const again=setInterval(()=>{if(done||!here()){clearInterval(again)
+return}flush()},15e3)
+if(Object.keys(pen).length)flush()}async function prepResult(id){const h=navH()
+loading()
+const{data:R,error}=await sb.rpc("prep_result",{p_run:id})
+if(error){location.replace("#/prep")
+return}const en=R.t==="non_native"&&R.s!==2,T=(a,e)=>en?e:a,ST=Object.fromEntries((R.stims||[]).map(s=>[s.id,s])),obj=R.items.filter(q=>q.sec==="obj"),ess=R.items.filter(q=>q.sec!=="obj"),L=en?"abcd":"أبجد",mock=R.mode==="mock"
+let last=null
+const stim=q=>{if(!q.stim||q.stim===last)return""
+last=q.stim
+const s=ST[q.stim]
+return!s?"":s.is_audio?`<div class="bench-stim audio"><h2>${esc(s.title_ar)}</h2>${s.audio_url?`<audio controls preload="none" src="${esc(s.audio_url)}"></audio>`:""}</div>`:stimCard(s)},src=q=>q.src?`<p class="pv2-src">${T("المصدر","Source")}: ${esc(q.src)}</p>`:""
+const oneO=(q,i)=>{const ok=q.mine===q.key,no=!q.mine
+return`${stim(q)}<article class="pv2-q ${ok?"ok":"no"}" data-ok="${ok?1:0}"><header><b>${i+1}</b><span class="pv2-t">${ok?T("إجابتك صحيحة","Your answer is right"):no?T("لم تُجب","Not answered"):T("إجابتك غير صحيحة","Your answer is not right")}</span><a href="#/lesson/${esc(q.lesson||"")}">${esc(en&&q.lesson_en||q.lesson_ar||"")}</a></header><p class="pv2-s">${emphNeg(esc(q.stem))}</p>\n        <ul>${(q.options||[]).map((o,k)=>{const y=o.id===q.key,m=o.id===q.mine
+return`<li class="${y?"y":m?"m":""}"><i>${L[k]}</i><div><p>${esc(o.text)}${y?` <b>${T("الصحيح","Correct")}</b>`:""}${m&&!y?` <b>${T("اختيارك","Your choice")}</b>`:""}</p><small>${esc(y?q.why||"":(q.dis||{})[o.id]||"")}</small></div></li>`}).join("")}</ul>${src(q)}</article>`}
+const oneE=(q,i)=>{const lv=(R.essays||{})[q.id]||{}
+return`${stim(q)}<article class="pv2-q pv2-e" data-e="${q.id}"><header><b>${obj.length+i+1}</b><span class="pv2-t">${T("سؤال مقالي","Essay question")}</span></header><p class="pv2-s">${esc(q.stem)}</p><h3>${T("إجابتي","My answer")}</h3><p class="fn-ans">${esc(q.mine||"")||T("لم تكتب إجابة.","You did not write an answer.")}</p>\n        <h3>${T("نموذج إجابة","A model answer")}</h3><p class="fn-ans">${esc(q.model||"")}</p><h3>${T("قارن إجابتك بالمعايير","Compare your answer with the criteria")}</h3><p class="muted">${T("اختر الوصف الأقرب إلى إجابتك. هذا لك وحدك، ولا يدخل التقدير.","Choose the description closest to your answer. It is only for you and does not change the estimate.")}</p>\n        ${(q.rubric||[]).map(c=>`<div class="pv2-cr" role="radiogroup" aria-label="${esc(en&&c.en?c.en:c.ar)}" data-c="${esc(c.k)}"><b>${esc(en&&c.en?c.en:c.ar)}</b>${[3,2,1,0].map(v=>`<button type="button" role="radio" aria-checked="${lv[c.k]===v}" data-v="${v}">${esc((c.lv||[])[v]||"")}</button>`).join("")}</div>`).join("")}<p class="pv2-ok" aria-live="polite"></p>\n        <details><summary>${T("إجابات أخرى للمقارنة","Other answers to compare")}</summary><ol class="pv2-sm">${(q.samples||[]).map((s,k)=>`<li><b>${T(...FN_LV[k])}</b><p>${esc(s)}</p></li>`).reverse().join("")}</ol></details>${src(q)}</article>`}
+const nOk=obj.filter(q=>q.mine===q.key).length,bad=obj.length-nOk
+h(`<section class="page-head prep-head"><div class="wrap"${en?' dir="ltr"':""}><div class="crumbs"><a href="#/prep">${T("استعد للامتحان","Get ready for your exam")}</a></div><h1>${mock?T("مراجعة اختباري التجريبي","My mock exam review"):T("مراجعة تدريبي","My practice review")}</h1><p class="muted">${esc(PX_SUB(R.s,en))} · ${en?"Grade "+R.y:GR(R.y)} · ${T(TERMS[R.term],"Term "+R.term)}</p></div></section>\n      <section class="section"><div class="wrap pv2"${en?' dir="ltr"':""}><div class="pv2-card pv2-now"><h2>${T("مستواك الآن","Where you are now")}</h2>${pxEst(R.est,T)}<p>${T(`أجبت إجابة صحيحة عن ${nOk} من ${obj.length} في هذه المرة.`,`You got ${nOk} of ${obj.length} right this time.`)}</p>\n          <div class="fn-acts"><a class="btn btn-primary btn-small" href="#/prep">${T("تدرّب مرة أخرى","Practise again")}</a><button class="btn btn-ghost btn-small" data-pr>${T("اطبع المراجعة","Print this review")}</button></div></div>\n        ${mock&&(R.lessons||[]).length?`<div class="pv2-card"><h2>${T("دروسي","My lessons")}</h2>${pxLes(R.lessons,T,en,"")}</div>`:""}\n        <div class="pv2-fl"><h2>${T("الإجابات وشرحها","Answers and explanations")}</h2>${bad&&nOk?`<label><input type="checkbox" id="prBad"> ${T(`أخطائي فقط (${bad})`,`Only my mistakes (${bad})`)}</label>`:""}</div>${obj.map(oneO).join("")}${ess.map(oneE).join("")}</div></section>`)
+const f=document.getElementById("prBad")
+if(f)f.onchange=()=>main.querySelectorAll(".pv2-q[data-ok]").forEach(x=>{x.hidden=f.checked&&x.dataset.ok==="1"})
+main.querySelector("[data-pr]").onclick=()=>prepPrint({...R,nm:mock?T("اختبار تجريبي","Mock exam"):T("تدريب","Practice")},true)
+main.querySelectorAll(".pv2-cr").forEach(g=>{const B=[...g.querySelectorAll("button")],cur=()=>Math.max(0,B.findIndex(x=>x.getAttribute("aria-checked")==="true"))
+const tab=()=>B.forEach((x,i)=>{x.tabIndex=i===cur()?0:-1})
+tab()
+const pick=async b=>{B.forEach(x=>x.setAttribute("aria-checked",x===b))
+tab()
+b.focus()
+const el=g.closest(".pv2-e"),lv={}
+el.querySelectorAll(".pv2-cr").forEach(x=>{const c=x.querySelector('[aria-checked="true"]')
+if(c)lv[x.dataset.c]=+c.dataset.v})
+if(Object.keys(lv).length<el.querySelectorAll(".pv2-cr").length)return
+const r=await pxRpc("prep_essay_self",{p_run:id,p_q:el.dataset.e,p_levels:lv})
+if(!r.err)el.querySelector(".pv2-ok").textContent=T("حُفظت مقارنتك.","Your comparison is saved.")}
+B.forEach((b,i)=>{b.onclick=()=>pick(b)
+b.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,ArrowLeft:en?-1:1,ArrowRight:en?1:-1}[e.key]
+if(d){e.preventDefault()
+pick(B[(i+d+B.length)%B.length])}}})})}function prepPrint(P,key){const w=window.open("","_blank")
+if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","Allow pop-ups to print"))
+return}const en=P.t==="non_native"&&P.s!==2,T=(a,e)=>en?e:a,L=en?"abcd":"أبجد",ST=Object.fromEntries((P.stims||[]).map(s=>[s.id,s])),z={l:1.18,xl:1.35}[(window.__sup||{}).size]||1
+let last=null
+const stim=q=>{if(!q.stim||q.stim===last)return""
+last=q.stim
+const s=ST[q.stim]
+return s?`<div class="st"><b>${esc(s.title_ar||"")}</b>${s.is_audio?`<p>${T("استمع إلى النص، ثم أجب.","Listen to the text, then answer.")}</p>`:(s.paras||[]).map(p=>`<p>${esc(typeof p==="string"?p:p.t||"")}</p>`).join("")}</div>`:""}
+const it=(q,i)=>`${stim(q)}<div class="q"><p class="s"><b>${i+1}.</b> ${esc(q.stem)}</p>${q.sec==="obj"?`<ol class="o">${(q.options||[]).map((o,k)=>`<li class="${key&&o.id===q.key?"k":""}"><i>${L[k]}</i> ${esc(o.text)}${key?(o.id===q.key?" ✓":"")+(o.id===q.mine&&o.id!==q.key?` (${T("اختيارك","your choice")})`:"")+`<small>${esc(o.id===q.key?q.why||"":(q.dis||{})[o.id]||"")}</small>`:""}</li>`).join("")}</ol>`:key?`<p class="w"><b>${T("إجابتي","My answer")}:</b> ${esc(q.mine||"—")}</p><p class="w"><b>${T("نموذج إجابة","A model answer")}:</b> ${esc(q.model||"")}</p>`:`<div class="ln">${"<i></i>".repeat(9)}</div>`}${key&&q.src?`<p class="w">${T("المصدر","Source")}: ${esc(q.src)}</p>`:""}</div>`
+w.document.write(`<!doctype html><html lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}"><head><meta charset="utf-8"><base href="${esc(document.baseURI)}"><title>${esc(P.nm)}</title><style>${hFonts()}${hAyaCss()}@page{size:A4;margin:12mm 13mm}body{font-family:Alexandria,system-ui,sans-serif;font-size:${(P.y<=2?14:11.5)*z}pt;line-height:1.85;color:#12263A;margin:0}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #12263A;padding-bottom:6px;margin-bottom:12px}header img{height:40px}h1{font-size:15pt;line-height:1.5;margin:0}.nm{display:flex;gap:26px;margin:8px 0 12px}.nm span{flex:1;border-bottom:1px dotted #667}.q{break-inside:avoid;margin:0 0 12px}.s{margin:0 0 4px;font-weight:600}.o{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:${key?"1fr":"1fr 1fr"};gap:3px 18px}.o i{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;border:1px solid #556;border-radius:50%;text-align:center;font-style:normal;font-size:.85em}.k{font-weight:700}.o small{display:block;color:#445;font-weight:400}.w{margin:4px 0;color:#234}.st{border:1px solid #889;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid}.st p{margin:4px 0}.ln i{display:block;height:9mm;border-bottom:1px solid #99a}</style></head><body>\n      <header><div><h1>${esc(P.nm)}</h1><div>${esc(PX_SUB(P.s,en))} · ${en?"Grade "+P.y:GR(P.y)} · ${T(TERMS[P.term],"Term "+P.term)}</div></div><img src="art/brand/hiraa-lockup-light.svg" alt="حراء"></header>${key?"":`<div class="nm"><span>${T("الاسم","Name")}:</span><span>${T("التاريخ","Date")}:</span></div>`}${hAya(P.items.map(it).join(""))}</body></html>`)
+w.document.close()
+hPrint(w)}async function prepKidBox(el,sid,name){const{data:K,error}=await sb.rpc("prep_kid",{p_student:sid})
+if(error||!(K||[]).length)return
+const en=LANG==="en",T=(a,e)=>en?e:a,first=String(name||"").split(" ")[0],ls=L=>L.map(l=>`<a href="#/lesson/${esc(l.code)}">${esc(en&&l.en?l.en:l.ar)}</a>`).join(en?", ":"، ")
+el.innerHTML=`<div class="hp-mini prep-kid"><h3>${T("الاستعداد للامتحان","Exam preparation")}</h3>${K.map(k=>`<div class="pk-s"><b>${esc(PX_SUB(k.s,en))} · ${T(TERMS[k.term],"Term "+k.term)}</b>${!k.good.length&&!k.weak.length?`<p class="muted">${T(`لم يبدأ ${esc(first)} التدريب بعد. يجده في «اختباراتي»، ثم «الاستعداد للامتحان».`,`${esc(first)} has not started yet. It is under «My tests», then «Exam preparation».`)}</p>`:`${k.good.length?`<p>${T("يتقن","Secure in")}: ${ls(k.good)}</p>`:""}${k.weak.length?`<p>${T("راجع معه","Review together")}: ${ls(k.weak)}</p>`:`<p class="muted">${T("لا دروس تحتاج مراجعة عاجلة.","No lessons need urgent review.")}</p>`}`}</div>`).join("")}<button class="btn btn-ghost btn-small" data-cheer>${T(`أرسل تشجيعًا لـ${esc(first)}`,`Send ${esc(first)} encouragement`)}</button></div>`
 el.querySelector("[data-cheer]").onclick=async e=>{const b=e.currentTarget
 b.disabled=true
-const{error}=await sb.rpc("prep_cheer",{p_student:sid})
-if(error){toast(/too many/.test(error.message)?T2("أرسلت تشجيعين اليوم، أحسنت 🌟","You've sent two today, well done 🌟"):error.message)
-return}b.textContent="✓ "+T2("وصلته رسالتك","Sent")}}async function prepReport(run,plan,en,box){const T2=(ar,e)=>en?e:ar,W=prepWeak(run),L=await prepLessonsMap(W.rows.map(r=>r.id))
-const nm=id=>{const l=L[id]||{}
-return esc(en&&l.title_en?l.title_en:l.title_ar||"")}
-const band=bandOf(W.pct)
-let P=plan
-if(!P){P=[]
-W.top.forEach(r=>P.push({k:"lesson",id:r.id,done:false}))
-try{const fix=await prepWeakQuizzes(run,P.map(d=>d.id))
-fix.slice(0,2).forEach(id=>P.push({k:"fix",id,done:false}))
-Object.assign(L,await prepLessonsMap(fix.slice(0,2)))}catch(e){}W.rows.slice(3,5).forEach(r=>{if(P.length<5&&!P.some(d=>d.id===r.id))P.push({k:"lesson",id:r.id,done:false})})
-while(P.length<6)P.push({k:"mix",done:false})
-P=P.slice(0,6)
-P.push({k:"mock",done:false})}let svT=0
-const save=()=>{try{localStorage.setItem("hiraa.prep."+run.id,JSON.stringify(P))}catch(e){}clearTimeout(svT)
-svT=setTimeout(()=>sb.rpc("prep_plan_save",{p_run:run.id,p_days:P}).then(({error})=>{if(error)console.warn("prep plan",error.message)}),400)}
-save()
-const draw=()=>{box.innerHTML=`<div class="prep-result"><div class="prep-score" style="--bc:${band.c}"><span>${T2("درجتك المتوقعة","Your predicted grade")}</span><b>${W.pct}%</b><small>${esc(CT(band.ar,band.en))}</small></div>\n        ${W.top.length?`<div class="prep-up"><p>${T2("لو راجعت هذه الدروس ترتفع درجتك المتوقعة إلى","Review these lessons and your predicted grade rises to")} <b>${W.after}%</b> 🚀</p>\n          <ol>${W.top.map(r=>`<li><a href="#/lesson/${esc((L[r.id]||{}).code||"")}">${nm(r.id)}</a> <span class="muted">(${r.ok}/${r.n})</span></li>`).join("")}</ol></div>`:`<p class="prep-up">🌟 ${T2("ممتاز! أجبت إجابات صحيحة في كل الدروس.","Excellent! You answered every lesson correctly.")}</p>`}</div>\n        <h3>📅 ${T2("خطة مراجعة لأسبوع","One-week revision plan")}</h3>\n        <div class="prep-plan">${P.map((d,i)=>`<div class="pp-day ${d.done?"done":""}"><span class="pp-n">${T2("اليوم","Day")} ${i+1}</span>\n          <div>${d.k==="lesson"?`<b>${nm(d.id)}</b><small>${T2("اقرأ ملخص الدرس ثم تدرّب على 10 أسئلة","Read the lesson summary, then practise 10 questions")}</small>`:d.k==="fix"?`<b>${nm(d.id)}</b><small>${T2("أخطأت فيه في اختبار الدرس: راجعه ثم تدرّب","You slipped on its lesson quiz: revise it, then practise")}</small>`:d.k==="mix"?`<b>${T2("مراجعة شاملة","Mixed review")}</b><small>${T2("10 أسئلة من كل دروس الفصل","10 questions from the whole term")}</small>`:`<b>${T2("اختبار تجريبي جديد","New mock exam")}</b><small>${T2("قِس تقدّمك بعد المراجعة","Measure your progress after revising")}</small>`}</div>\n          <div class="pp-acts">${d.id?`<a class="btn btn-ghost btn-small" href="#/lesson/${esc((L[d.id]||{}).code||"")}">📖</a>`:""}${d.k!=="mock"?`<button class="btn btn-primary btn-small" data-drill="${i}">${T2("تدرّب","Practise")}</button>`:`<button class="btn btn-dawn btn-small" data-mock="1">${T2("ابدأ","Start")}</button>`}\n          <label class="pp-chk"><input type="checkbox" data-done="${i}" ${d.done?"checked":""}> ✓</label></div></div>`).join("")}</div>\n        <p class="muted small">${T2("الدرجة المتوقعة تقدير مبني على هذا الاختبار، وتتحسّن دقّتها كلما تدرّبت أكثر.","The predicted grade is an estimate from this test; it gets more accurate the more you practise.")}</p>`
-box.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>{P[+c.dataset.done].done=c.checked
-save()
-draw()})
-box.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>{const d=P[+b.dataset.drill]
-prepExam(run.term,10,en,d.id?[d.id]:null,()=>{d.done=true
-save()})})
-const mk=box.querySelector("[data-mock]")
-if(mk)mk.onclick=()=>prepExam(run.term,prepN(myGradeNow()||7),en)}
-draw()}async function prepExam(term,N,en,lessons,onDone){const T2=(ar,e)=>en?e:ar,drill=!!(lessons||onDone)
+const{error:x}=await sb.rpc("prep_cheer",{p_student:sid})
+if(x){toast(/too many/.test(x.message)?T("أرسلت تشجيعين اليوم، أحسنت.","You have sent two today, well done."):fnErr(x))
+return}b.textContent=T("وصلته رسالتك ✓","Sent ✓")}}var pxName=b=>`${PX_SUB(b.s,LANG==="en")} · ${GR(b.y)} · ${b.t==="native"?CT("الناطقون","Arabic speakers"):CT("غير الناطقين","Non-native")} · ${CT(TERMS[b.term],"Term "+b.term)}`
+async function pagePrepBank(params){const h=navH(),id=params.get("sheet")
 loading()
-const{data:qs,error}=await sb.rpc("prep_questions",{p_term:term,p_n:N,p_lessons:lessons||null})
-if(error||!(qs||[]).length){toast(T2("لا توجد أسئلة كافية بعد","Not enough questions yet"))
-pagePrep(new URLSearchParams("term="+term))
-return}const Q=qs.map(q=>({...q,opts:shuffleArr(q.options||[])})),ans={}
-const secs=drill?0:Math.round(N*72)
-let left=secs,tmr=null
-h(`<section class="section"><div class="wrap prep-exam" style="max-width:820px">\n      <div class="prep-bar"><b>${drill?T2("تدريب","Practice"):T2("الاختبار التجريبي","Mock exam")} · ${Q.length} ${T2("سؤالًا","questions")}</b>${secs?`<span id="prepT" dir="ltr">--:--</span>`:""}<span id="prepA">0/${Q.length}</span></div>\n      ${Q.map((q,i)=>`<div class="prep-q" id="pq${i}"><p><b>${i+1}.</b> ${esc(q.stem)}</p><div class="prep-opts">${q.opts.map(o=>`<button type="button" data-q="${i}" data-o="${esc(o.id)}">${esc(o.text)}</button>`).join("")}</div></div>`).join("")}\n      <button class="btn btn-dawn" id="prepSend">${T2("سلّم الإجابات","Submit answers")}</button></div></section>`)
-const cnt=()=>{document.getElementById("prepA").textContent=Object.keys(ans).length+"/"+Q.length}
-document.querySelectorAll(".prep-opts [data-q]").forEach(b=>b.onclick=()=>{const i=+b.dataset.q
-ans[Q[i].id]=b.dataset.o
-b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))
-cnt()})
-const send=async()=>{if(tmr)clearInterval(tmr)
-const btn=document.getElementById("prepSend")
-if(btn)btn.disabled=true
-const full={}
-Q.forEach(q=>{full[q.id]=ans[q.id]||"-"})
-const{data:r,error:e2}=await sb.rpc("prep_grade",{p_term:term,p_answers:full,p_save:!drill})
-if(e2){toast(e2.message)
-if(btn)btn.disabled=false
-return}Q.forEach((q,i)=>{const it=r.items[q.id]||{}
-const box=document.getElementById("pq"+i)
-box.classList.add(it.ok?"ok":"bad")
-box.querySelectorAll("button").forEach(b=>{b.disabled=true
-if(b.dataset.o===it.correct)b.classList.add("right")
-else if(b.classList.contains("on"))b.classList.add("wrong")})})
-const pct=Math.round(r.score/Math.max(1,r.max)*100)
-const res=document.createElement("div")
-res.className="prep-done"
-res.innerHTML=`<b>${r.score}/${r.max} · ${pct}%</b>${drill?`<a class="btn btn-primary" href="#/prep?term=${term}">${T2("العودة إلى خطتي","Back to my plan")}</a>`:`<a class="btn btn-dawn" href="#/prep?term=${term}">${T2("اعرض درجتي المتوقعة وخطتي","See my predicted grade and plan")}</a>`}`
-document.querySelector(".prep-bar").after(res)
-window.scrollTo({top:0,behavior:"smooth"})
-if(onDone)onDone()
-if(btn)btn.remove()}
-document.getElementById("prepSend").onclick=()=>{if(Object.keys(ans).length<Q.length&&!confirm(T2("لم تجب عن كل الأسئلة. هل تريد التسليم؟","You haven't answered every question. Submit anyway?")))return
-send()}
-if(secs){const t=document.getElementById("prepT")
-tmr=setInterval(()=>{left--
-t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`
-if(left<=60)t.classList.add("warn")
-if(left<=0){clearInterval(tmr)
-toast(T2("انتهى الوقت","Time is up"))
-send()}},1e3)}}var lvPose=(who,pose)=>`<img class="lv-kid ${who}" src="/art/${who}/pose-${pose}.webp" alt="">`
+const{data:D,error}=await(id?sb.rpc("prep_bank_sheet",{p_bank:id}):sb.rpc("prep_bank_list"))
+if(error){h(`<div class="wrap loading">${fnErr(error)}</div>`)
+return}const again=()=>pagePrepBank(params)
+if(!id){h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/finals">${CT("الاختبار النهائي","Final exam")}</a></div><h1>${CT("بنك «استعد للامتحان»","Exam preparation bank")}</h1><p class="muted">${CT("لا يظهر الرابط لأي طالب قبل أن يكتمل بنك مادته وصفه ويُفتح.","No student sees the link until the bank for their subject and grade is complete and opened.")}</p></div></section><section class="section fn"><div class="wrap"><p><label class="btn btn-ghost btn-small">${CT("ارفع بنكًا (JSON)","Upload a bank (JSON)")}<input type="file" id="prUp" accept=".json,application/json" hidden></label></p>\n        ${(D||[]).length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>${CT("البنك","Bank")}</th><th>${CT("الأسئلة","Questions")}</th><th>${CT("الحال","Status")}</th><th>${CT("النواقص","Missing")}</th><th></th></tr></thead><tbody>${D.map(b=>`<tr><td>${esc(pxName(b))}</td><td>${fnN(b.n)}</td><td>${CT(...PX_ST[b.status])}</td><td>${b.gaps.length?`<ul class="fn-gap">${pxGaps(b.gaps)}</ul>`:"✓"}</td><td><a class="btn btn-ghost btn-small" href="#/prep?sheet=${b.id}">${CT("راجع","Review")}</a></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><strong>${CT("لا بنوك بعد","No banks yet")}</strong>${CT("ارفع ملف البنك ليبدأ.","Upload a bank file to start.")}</div>`}</div></section>`)
+document.getElementById("prUp").onchange=async e=>{let p
+try{p=JSON.parse(await e.target.files[0].text())}catch(x){toast(CT("الملف ليس JSON صحيحًا.","This file is not valid JSON."))
+return}for(const x of p.banks||[p]){const r=await pxRpc("prep_bank_save",{p:x})
+if(r.err)return again()}toast(CT("حُفظ البنك مسودةً","Saved as a draft"))
+again()}
+return}const ST=Object.fromEntries(D.stims.map(s=>[s.id,s])),en=D.t==="non_native"&&D.s!==2,on=D.status==="live"
+h(`<section class="page-head"><div class="wrap"><div class="crumbs"><a href="#/prep">${CT("بنك «استعد للامتحان»","Exam preparation bank")}</a></div><h1>${esc(pxName(D))}</h1><p class="muted">${CT(...PX_ST[D.status])}</p></div></section><section class="section fn"><div class="wrap"><div class="fn-gate ${D.gaps.length?"":"ok"}"><h2>${D.gaps.length?CT("قبل الفتح للطلاب","Before it opens to students"):CT("البنك مكتمل","The bank is complete")}</h2>${D.gaps.length?`<ul class="fn-gap">${pxGaps(D.gaps)}</ul>`:""}<button class="btn ${on?"btn-ghost":"btn-dawn"} btn-small" id="prOpen" ${!on&&D.gaps.length?"disabled":""}>${on?CT("أغلقه عن الطلاب","Close it to students"):CT("افتحه للطلاب","Open it to students")}</button></div>\n      ${D.items.map((q,i)=>{const r=q.rev
+return`<article class="fn-q" data-q="${q.id}">${q.stim?fnStim(ST[q.stim]):""}<header><b>${i+1}</b> <span>${q.sec==="obj"?`${CT("المجموعة","Set")} ${q.set}`:CT("مقالي","Essay")} · ${CT("الصعوبة","Difficulty")} ${q.diff} · ${esc(q.lesson_ar||"")} · <bdi>${esc(q.outcome||"")}</bdi></span></header><p class="fn-stem"${en?' dir="ltr"':""}>${esc(q.stem)}</p>\n        ${q.sec==="obj"?`<ul class="fn-op"${en?' dir="ltr"':""}>${(q.options||[]).map(o=>`<li class="${o.id===q.key?"ok":""}">${esc(o.text)}<small>${esc(o.id===q.key?q.why||"":(q.dis||{})[o.id]||"")}</small></li>`).join("")}</ul>`:`${fnRubT(q.rubric,en)}<p><b>${CT("نموذج الإجابة","Model answer")}:</b> ${esc(q.model||"")}</p><details><summary>${CT("أمثلة المستويات","Sample answers by level")}</summary><ol start="0">${(q.samples||[]).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>`}${q.src?`<p class="muted">${CT("المصدر","Source")}: ${esc(q.src)}</p>`:""}\n        <footer>${r?`<span class="fn-rv ${r.st}${r.old?" old":""}">${r.old?CT("تغيّر النص بعد المراجعة","Changed since review"):r.st==="ok"?CT("روجع","Reviewed"):CT("يحتاج تعديلًا","Needs a change")}${r.note?" · "+esc(r.note):""}</span>`:`<span class="muted">${CT("لم يُراجَع","Not reviewed")}</span>`}${q.mine?"":`<button class="btn btn-ghost btn-small" data-rv="ok">${CT("صحيح","Correct")}</button><button class="btn btn-ghost btn-small" data-rv="fix">${CT("يحتاج تعديلًا","Needs a change")}</button>`}</footer></article>`}).join("")}</div></section>`)
+document.getElementById("prOpen").onclick=async()=>{if(!on&&!confirm(CT("فتح هذا البنك لكل طلاب الصف والمسار؟","Open this bank to every student in this grade and track?")))return
+const r=await pxRpc("prep_bank_open",{p_bank:id,p_on:!on})
+if(!r.err)again()}
+main.querySelectorAll("[data-rv]").forEach(b=>{b.onclick=()=>{const el=b.closest(".fn-q"),save=async n=>{const r=await pxRpc("prep_review_set",{p_q:el.dataset.q,p_status:b.dataset.rv,p_note:n})
+if(r.err)return false
+const s=el.querySelector("footer>span")
+s.className="fn-rv "+b.dataset.rv
+s.textContent=b.dataset.rv==="ok"?CT("روجع","Reviewed"):CT("يحتاج تعديلًا","Needs a change")+(n?" · "+n:"")
+return true}
+if(b.dataset.rv==="ok")save(null)
+else fnDialog(CT("ما الذي يحتاج تعديلًا؟","What needs to change?"),`<textarea name="n" rows="3" required></textarea>`,CT("احفظ","Save"),d=>save(d.querySelector("textarea").value))}})}var lvPose=(who,pose)=>`<img class="lv-kid ${who}" src="/art/${who}/pose-${pose}.webp" alt="">`
 var lvClock=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`
 var lvPlayers=n=>LANG==="en"?`${n} ${n===1?"player":"players"}`:n===1?"لاعب واحد":n===2?"لاعبان":`${n} ${n%100>=3&&n%100<=10?"لاعبين":"لاعبًا"}`
 var liveUrl=()=>appUrl()+"#/live"
