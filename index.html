@@ -8560,10 +8560,21 @@ section:has(#rdBox .rd-top){padding-top:12px}
 .mr-bar{display:flex;height:26px;min-width:210px;border-radius:7px;overflow:hidden;direction:inherit}
 .mr-bar i{display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:700;color:#fff;min-width:0;border-inline-end:1px solid #fff}
 .mr-bar i:last-child{border:0}
-.mr-bar .l1,.mr-key .l1,.mr-bar .l12,.mr-key .l12{background:#a8481f}.mr-bar .l2,.mr-key .l2{background:#f0b45c}.mr-bar i.l2{color:#3a2500}.mr-bar .l3,.mr-key .l3{background:#2f7fb5}.mr-bar .l4,.mr-key .l4{background:#0f3f72}
+.mr-bar .l1,.mr-key .l1,.mr-bar .l12,.mr-key .l12{background:#a8481f}.mr-bar .l2,.mr-key .l2{background:#f0b45c}.mr-bar i.l2{color:#3a2500}.mr-bar .l3,.mr-key .l3{background:#2f7fb5}.mr-bar .l4,.mr-key .l4{background:#0f3f72}.mr-bar .l5,.mr-key .l5{background:#0b7a5b}
 .mr-key{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.88rem;margin:8px 0 12px}.mr-key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-inline-end:6px;vertical-align:-2px}.mr-key small{color:var(--muted,#4b5b5b)}
 .mr-up{color:#1f6b36}.mr-dn{color:#a0221b}.mr-ins{color:#5b6472;font-size:.92em}
 .mr-pts{line-height:1.9;margin:12px 0 0}.mr-acts{margin-top:20px}.mr-bc{min-width:230px}
+
+.hrb-t{--hrb-fs:1.05rem}.hrb-card{background:#fff;border:1px solid #d5e0ec;border-radius:14px;padding:18px 20px;margin:14px 0;max-width:860px;margin-inline:auto}
+.hrb-hc{background:#0b1220;color:#f8fafc}.hrb-hc .hrb-card{background:#111a2e;color:#f8fafc;border-color:#94a3b8}.hrb-hc .hrb-opt{border-color:#64748b}.hrb-hc .btn-ghost{color:#f8fafc;background:#111a2e;border-color:#94a3b8}.hrb-hc .err{color:#fca5a5}.hrb-hc .muted,.hrb-hc small,.hrb-hc #htNet{color:#cbd5e1}
+.hrb-focus .hrb-top-acts>span{display:none}.hrb-gap .hrb-txt p{line-height:2.3}
+.hrb-top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:860px;margin:0 auto 12px;flex-wrap:wrap}.hrb-top-acts{display:flex;align-items:center;gap:10px}
+.hrb-txt p{font-size:var(--hrb-fs);line-height:2;margin:0 0 12px}.hrb-q{border:0;padding:10px 0;margin:0 0 10px;border-top:1px solid #e5edf5}.hrb-q legend{font-size:var(--hrb-fs);margin-bottom:8px}
+.hrb-opts{display:grid;gap:8px}.hrb-opt{display:flex;gap:10px;align-items:center;min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:var(--hrb-fs)}.hrb-opt:has(input:checked){border-color:#0D4C8C;background:#eff6ff;color:#0f2a4a}
+.hrb-foot{max-width:860px;margin:16px auto;text-align:center}.hrb-brk{position:fixed;inset:0;background:rgba(10,20,36,.88);z-index:99;display:grid;place-items:center}.hrb-brk>div{background:#fff;color:#142033;padding:28px 34px;border-radius:16px;text-align:center}
+.hrb-pulse{width:38px;height:38px;border:3px solid #cbd5e1;border-top-color:#0D4C8C;border-radius:50%;margin:18px auto;animation:spin 1s linear infinite}
+.hrb-flu{margin-top:16px;padding-top:14px;border-top:1px solid #e5edf5}.hrb-form{background:#f8fafc;border:1px solid #dbe4ef;border-radius:12px;padding:14px 16px;margin-top:14px}.hrb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px}
+.hrb-form label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}.hrb-form :is(input,select,textarea){padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.hrb-out{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;font-size:.82rem;margin-top:12px}
 .mr-sure{border:1.5px solid #c96a1b;background:#fffaf3;color:#142033;border-radius:12px;padding:14px 18px;margin:18px 0}.mr-sure h3{margin-top:0}
 .mxc>.mr-demo{position:absolute;top:0;left:0;right:0;margin:0;border-radius:0;z-index:5;padding:5px;font-size:11pt}
 
@@ -20965,9 +20976,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=5c928085b068";
+    var s=document.createElement("script");s.src="app-more.js?v=aae2b5801552";
     s.onload=function(){
-      if(window.__moreBuild==="5c928085b068")return ok();
+      if(window.__moreBuild==="aae2b5801552")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21100,6 +21111,8 @@ function pagePlacement(...a){return __lazy(()=>pagePlacement(...a))}
 function pagePlacementTake(...a){return __lazy(()=>pagePlacementTake(...a))}
 function pageDarnaReport(...a){return __lazy(()=>pageDarnaReport(...a))}
 function pageMaeyarInspect(...a){return __lazy(()=>pageMaeyarInspect(...a))}
+function pageHrbTest(...a){return __lazy(()=>pageHrbTest(...a))}
+function pageMaeyarReading(...a){return __lazy(()=>pageMaeyarReading(...a))}
 function pageLibHome(...a){return __lazy(()=>pageLibHome(...a))}
 function pageLevels(...a){return __lazy(()=>pageLevels(...a))}
 function pageLevelCheck(...a){return __lazy(()=>pageLevelCheck(...a))}
@@ -21336,8 +21349,8 @@ addEventListener("hashchange",wait)
 addEventListener("hiraa:playend",wait)})}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1
 const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true
 let LANG="ar"
-try{LANG=localStorage.getItem("hira-lang")||"ar"}catch(e){}const LINK_LANG_RX=/^(#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?lang=)(en|ar)(?=&|$)/
-const sampleLink=()=>/^#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?demo=1(?=&|$)/.test(location.hash)
+try{LANG=localStorage.getItem("hira-lang")||"ar"}catch(e){}const LINK_LANG_RX=/^(#\/(?:darna-report|maeyar-inspect|maeyar-reading|hrb-test)\?(?:[^#]*&)?lang=)(en|ar)(?=&|$)/
+const sampleLink=()=>/^#\/(?:darna-report|maeyar-inspect|maeyar-reading)\?(?:[^#]*&)?demo=1(?=&|$)/.test(location.hash)
 const sampleExit=en=>en?"/en/maeyar/":"/maeyar/"
 const linkLang=()=>(location.hash.match(LINK_LANG_RX)||[])[2]||null
 let LANG_SAVED=LANG
@@ -25109,7 +25122,7 @@ const MS_ERR={forbidden:"الإرسال للمشرف العام وحده. ادخ
 const MS_ST={sent:"أُرسل",failed:"لم يُرسل",unknown:"غير مؤكد",sending:"جارٍ الإرسال"},MS_KIND={school:"تقرير المدرسة",inspect:"صفحة التفتيش",class:"تقرير الشعبة"}
 ;const PC_ST={present:["حاضر","Present"],late:["متأخر","Late"],absent:["غائب","Absent"]},PC_AT={in:["دخل","Signed in"],live:["يؤدي الآن","Testing"],done:["سلّم","Submitted"]}
 const PC_WHY={device:["تعطّل الجهاز","Device problem"],net:["انقطعت الشبكة","Lost connection"],other:["سبب آخر","Another reason"]}
-const PC_SUB={7:["الهوية الوطنية (دارنا)","National Identity"],8:["التربية الإسلامية","Islamic Education"],9:["اللغة العربية","Arabic"],10:["الدراسات الاجتماعية","Social Studies"]}
+const PC_SUB={7:["الهوية الوطنية (دارنا)","National Identity"],8:["التربية الإسلامية","Islamic Education"],9:["اللغة العربية","Arabic"],10:["الدراسات الاجتماعية","Social Studies"],11:["معيار حراء للقراءة","Hiraa Reading Benchmark"]}
 const PC_ART=`<svg class="pc-art" aria-hidden="true" viewBox="0 0 360 160" fill="none"><circle cx="168" cy="83" r="72" fill="#fff" opacity=".21"/><circle cx="168" cy="83" r="57" stroke="#fff" stroke-opacity=".8"/><path d="M-10 130Q130 87 76 59T52 110Q80 132 150 80T360 44" stroke="#469cc4" stroke-width="2" stroke-dasharray="5 7"/><g transform="rotate(-11 167 83)"><rect x="128" y="33" width="80" height="104" rx="10" fill="#469bc2"/><rect x="125" y="29" width="80" height="104" rx="10" fill="white" stroke="#78b7df"/><rect x="146" y="23" width="38" height="13" rx="6" fill="#0d4c8c"/><path d="M140 57l4 4 7-9m-11 26 4 4 7-9m-11 26 4 4 7-9" stroke="#0A7E86" stroke-width="3"/><path d="M160 57h30m-30 21h30m-30 21h20" stroke="#8bc4ec" stroke-width="4" stroke-linecap="round"/></g><path d="M213 55l83-37-38 57-11-18z" fill="white"/><path d="M247 57l49-39-56 32-3 17z" fill="#7bb7e0"/><circle cx="205" cy="114" r="22" fill="#0a7e86" stroke="white" stroke-width="3"/><path d="M194 114l8 7 14-16" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>`
 ;
 ;
@@ -25323,7 +25336,30 @@ const MXI_CUR={british:["بريطاني","British"],american:["أمريكي","Am
 ;
 ;
 ;;
-const TCC={}
+const HRB_PH={1:["التهيئة","Foundation"],2:["الانطلاق","Launch"],3:["البناء","Building"],4:["التوسّع","Expanding"],5:["الإتقان","Mastery"]}
+const HRB_SK={ret:["الاسترجاع","Retrieval"],inf:["الاستنتاج","Inference"],int:["التفسير والدمج","Interpretation"],eva:["التقويم","Evaluation"]}
+const HRB_INC={any:["استعمل تكييفًا واحدًا على الأقل","Used at least one accommodation"],extra:["وقت إضافي","Extra time"],size:["خط كبير أو أسطر متباعدة","Large text or wider spacing"],contrast:["تباين عالٍ","High contrast"],focus:["وضع التركيز أو إخفاء العدّاد","Focus mode or hidden timer"],breaks:["استراحات قصيرة","Short breaks"],blocked_audio:["حجب الصوت تلقائيًّا لحماية صدق القياس الصامت","Audio blocked to protect silent reading validity"],reader_non_std:["قارئ بشري (إدارة غير قياسية)","Human reader (non-standard)"]}
+const HRB_DEMO=(()=>{const win={id:"demo-win",code:"MOY",name_ar:"نافذة منتصف العام (عيّنة)",name_en:"Mid-Year Window (Sample)",year:"2026-2027"}
+const sch={id:"demo",name_ar:"مدرسة العيّنة (افتراضية)",name_en:"Sample School (Fictional)"}
+const school=()=>({released:true,provisional:true,school:sch,window:win,assigned:240,submitted:232,rows:[{year_group:3,track:"L1",n:42,hid:false,mean_theta:472.4,se_mean:8.1,mean_delta:28.5,n_delta:38,n_band:0,n_floor:1,phases:[2,8,22,9,1],skills:{ret:72,inf:64,int:58,eva:51},groups:[{g:"male",n:22,mean_theta:468,hid:false},{g:"female",n:20,mean_theta:477,hid:false},{g:"emirati",n:18,mean_theta:470,hid:false},{g:"non_emirati",n:24,mean_theta:474,hid:false}]},{year_group:5,track:"L1",n:56,hid:false,mean_theta:534.2,se_mean:7.4,mean_delta:36.1,n_delta:50,n_band:0,n_floor:0,phases:[0,5,19,24,8],skills:{ret:76,inf:69,int:61,eva:55},groups:[{g:"male",n:29,mean_theta:528,hid:false},{g:"female",n:27,mean_theta:541,hid:false},{g:"pod",hid:true}]},{year_group:8,track:"L1",n:64,hid:false,mean_theta:598.6,se_mean:6.9,mean_delta:41,n_delta:60,n_band:0,n_floor:0,phases:[0,1,10,26,27],skills:{ret:79,inf:72,int:66,eva:60},groups:[{g:"male",n:31,mean_theta:591,hid:false},{g:"female",n:33,mean_theta:606,hid:false}]},{year_group:6,track:"L2",n:36,hid:false,mean_theta:446.8,se_mean:9.2,mean_delta:22.4,n_delta:30,n_band:0,n_floor:2,phases:[4,12,16,4,0],skills:{ret:68,inf:59,int:52,eva:46},groups:[{g:"male",n:19,mean_theta:443,hid:false},{g:"female",n:17,mean_theta:451,hid:false}]}],inclusion:[{k:"any",n:14},{k:"extra",n:11},{k:"size",n:8},{k:"breaks",n:6},{k:"blocked_audio",n:-1}],fluency:{scored:48,mean_wcpm:74.2,barking:-1}})
+const inspect=()=>({provisional:true,school:sch,window:win,phases:[{ph:2,track:"L1",n:98,hid:false,mean_theta:507.6,skills:{ret:74,inf:67,int:60,eva:53},groups:[{g:"male",n:51,mean_theta:502,hid:false},{g:"female",n:47,mean_theta:513,hid:false}]},{ph:3,track:"L1",n:64,hid:false,mean_theta:598.6,skills:{ret:79,inf:72,int:66,eva:60},groups:[{g:"male",n:31,mean_theta:591,hid:false},{g:"female",n:33,mean_theta:606,hid:false}]},{ph:2,track:"L2",n:36,hid:false,mean_theta:446.8,skills:{ret:68,inf:59,int:52,eva:46},groups:[]}],trend:[{year:"2026-2027",code:"BOY",n:224,mean_theta:501.3},{year:"2026-2027",code:"MOY",n:232,mean_theta:533.8}],prior:[{id:"dp1",year:"2025-2026",code:"EOY",n:210,pin:64,pab:22,mean_theta:512,source:"سجل داخلي (عيّنة)",source_en:"Internal record (sample)"}]})
+const klass=()=>({class:{id:"demo",name:"5A",year_group:5,track:"L1"},window:win,has_library:false,provisional:true,students:Array.from({length:10},(_,i)=>({student_id:"d"+i,session_id:"ds"+i,name:"طالب تجريبي "+(i+1),name_en:"Sample Student "+(i+1),status:"done",non_standard:i===9,theta:440+i*24,margin:45,level12:Math.min(12,Math.max(4,Math.floor((440+i*24-245)/45)+2)),phase:i<2?2:i<6?3:i<9?4:5,delta_theta:i%3===0?118:i%3===1?35:-12,delta_threshold:104,growth_verdict:i%3===0?"reliable_gain":"insufficient",reading_band:[395+i*24,450+i*24],away_count:i===2?2:0,rapid_count:i===4?1:0,released:i<4?"2026-12-28T10:00:00Z":null,fluency:i<3?{status:"scored",wcpm:68+i*9,acc:93+i,prosody:3,barking:false}:null}))})
+const student=()=>({viewer:"parent",has_library:false,provisional:true,notice_ar:"تقدير تمهيدي قبل المعايرة الميدانية — بيانات عيّنة اصطناعية.",notice_en:"Preliminary pre-calibration estimate — synthetic sample data.",current:{window:win.name_ar,window_en:win.name_en,phase:3,theta:508,margin:45,level12:7,reading_band:[463,518],delta_theta:38,delta_threshold:108,growth_verdict:"insufficient",fluency:{wcpm:76,acc:96,prosody:3}},history:[{window:"بداية العام",window_en:"Start of Year",theta:470,phase:3},{window:"منتصف العام",window_en:"Mid-Year",theta:508,phase:3}]})
+const passes=()=>({schools:[sch],classes:[{id:"dc1",name:"5A",year_group:5,track:"native",students:24},{id:"dc2",name:"6B",year_group:6,track:"non_native",students:18}],windows:[win]})
+const fluency=()=>[{id:"df1",track:"L1",passage_code:"HRB-ORF-L1-5",words_total:120,audio_path:"",duration_sec:60,status:"pending",marks_count:0,created_at:"2026-12-28T09:00:00Z"},{id:"df2",track:"L1",passage_code:"HRB-ORF-L1-6",words_total:135,audio_path:"",duration_sec:60,status:"adjudicate",marks_count:2,created_at:"2026-12-28T09:15:00Z"},{id:"df3",track:"L2",passage_code:"HRB-ORF-L2-4",words_total:90,audio_path:"",duration_sec:60,status:"scored",marks_count:2,official_wcpm:62.5,official_acc:94,official_prosody:3,barking_flag:false,adjudicated:false,created_at:"2026-12-28T09:30:00Z"}]
+const cal=()=>({windows:[win],bank:{total:108,l1:60,l2:48,anchors:18}})
+return{school,inspect,class:klass,student,passes,fluency,cal}})()
+;
+;
+;
+;const HRB_PASS_KEY="hiraa.hrbPass"
+;
+;
+;
+;
+;
+;
+;;const TCC={}
 const tcLoad=s=>TCC[s]||(TCC[s]=sb.from("tafsir_cards").select("*").eq("surah",s).order("a1").then(({data})=>data||[]))
 const tcFor=(L,a1,a2)=>L.filter(c=>c.a1<=a2&&c.a2>=a1)
 const tcAyText=(ay,c)=>{const t=[]
@@ -31794,7 +31830,7 @@ if(p0==="manage"){setTimeout(voiceInvite,3e3)
 return pageManage(params)}if(p0==="buddy-log")return pageBuddyLog(params)
 if(p0==="test"&&parts[1])return pageTest(parts[1])
 if(p0==="result"&&parts[1])return pageResult(parts[1],params)
-if(state.session&&isStaff()&&!isSuper()&&!sample&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"&&p0!=="maeyar-recite"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
+if(state.session&&isStaff()&&!isSuper()&&!sample&&(/^(maeyar|darna)/.test(p0)&&p0!=="maeyar-angoff"&&p0!=="maeyar-recite"&&p0!=="maeyar-reading"||p0==="bench-external"&&params.get("mx")||p0==="bench-live"&&params.get("dn"))){setNav("")
 navH()(`<div class="wrap loading">${CT("هذه الصفحة غير متاحة لحسابك.","This page is not available for your account.")} <a href="#/manage">${CT("ارجع إلى صفحتك","Back to your page")}</a></div>`)
 return}if(p0==="darna-done"&&parts[1])return pageDarnaDone(parts[1])
 if(p0==="darna")return pageDarnaAdmin(params)
@@ -31807,7 +31843,9 @@ if(p0==="maeyar-ops")return pageMaeyarOps()
 if(p0==="maeyar-attend")return pageMaeyarAttend(parts[1])
 if(p0==="maeyar-practice")return pageMaeyarPractice()
 if(p0==="maeyar-inspect"){if(!isSuper()&&!sample){navH()(`<div class="wrap loading">${CT("هذه الصفحة لفريق حراء.","This page is for the Hiraa team.")}</div>`)
-return}return pageMaeyarInspect(params)}if(p0==="maeyar-angoff")return pageMaeyarAngoff()
+return}return pageMaeyarInspect(params)}if(p0==="maeyar-reading")return pageMaeyarReading(params)
+if(p0==="hrb-test")return pageHrbTest(params)
+if(p0==="maeyar-angoff")return pageMaeyarAngoff()
 if(p0==="maeyar-class"){if(!isSuper()){navH()('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}return pageMaeyarClass(params)}if(p0==="maeyar-scale")return pageMaeyarScale()
 if(p0==="maeyar-makeup"&&parts[1])return pageMaeyarMakeup(parts[1],params)

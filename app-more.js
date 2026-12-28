@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="5c928085b068"
+window.__moreBuild="aae2b5801552"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
 var mixDir=t=>{const o=mixOut(t),n=r=>(o.match(r)||[]).length,en=n(/[A-Za-z]/g),ar=n(/[\u0621-\u064A]/g)
@@ -11700,10 +11700,12 @@ async function pageProctor(params){const h=navH()
 setNav("")
 const KEY="hiraa.proctor",rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")||{}}catch(e){return{}}},wr=o=>{try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}}
 let S=rd()
-const t=params&&params.get("t")
-if(t){if(S.t!==t)S={t,pend:{}}
+const t=params&&params.get("t"),md=params&&params.get("mode")==="reading"?"reading":""
+if(t){if(S.t!==t||md&&S.mode!==md)S={t,mode:md,pend:{}}
 wr(S)
-history.replaceState(null,"",location.pathname+location.search+"#/proctor")}if(!S.t){h(`<div class="wrap loading">${CT("امسح رمز كشف الحضور من ورقة المراقب.","Scan the attendance code on the proctor sheet.")}</div>`)
+history.replaceState(null,"",location.pathname+location.search+"#/proctor")}else if(md&&S.mode!==md){S.mode=md
+wr(S)}const pcRpc=()=>S.mode==="reading"?"rp_proctor":"mx_proctor"
+if(!S.t){h(`<div class="wrap loading">${CT("امسح رمز كشف الحضور من ورقة المراقب.","Scan the attendance code on the proctor sheet.")}</div>`)
 return}S.pend=S.pend||{}
 const my=pageProctor.run=(pageProctor.run||0)+1,here=()=>my===pageProctor.run&&location.hash.startsWith("#/proctor")
 let en=S.en==null?LANG==="en":S.en,D=null,off=false,busy=false
@@ -11745,7 +11747,7 @@ lang()
 const tx=document.getElementById("pcT"),out=document.getElementById("pcE"),save=async()=>{const v=tx.value.trim()
 out.className=""
 out.textContent="…"
-const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"note",p_args:{note:v}})
+const{data,error}=await sb.rpc(pcRpc(),{p_t:S.t,p_fn:"note",p_args:{note:v}})
 if(error||!data){out.className="err"
 out.textContent=T("لم تُحفظ. تأكّد من الشبكة وحاول مرة أخرى.","Not saved. Check the connection and try again.")
 return}D=data
@@ -11771,7 +11773,7 @@ if(name.length<3){E(T("اكتب اسم المراقب.","Write the proctor's nam
 ni.focus()
 return}if(tc==null)return E(T("أجب: هل تدرّس هذه الشعبة هذه المادة؟","Answer: do you teach this subject to this class?"))
 b.disabled=true
-const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"pledge",p_args:{name,teaches:!!tc}})
+const{data,error}=await sb.rpc(pcRpc(),{p_t:S.t,p_fn:"pledge",p_args:{name,teaches:!!tc}})
 if(error){b.disabled=false
 E(T("لا اتصال بالشبكة. حاول مرة أخرى.","No connection. Try again."))
 return}if(!data)return gone()
@@ -11871,7 +11873,7 @@ const got=x=>{D=x
 skew=Date.parse(x.now)-Date.now()}
 const clock=()=>{const s=Math.floor((Date.parse(D.started_at)+(D.minutes||0)*6e4-Date.now()-skew)/1e3)
 return!D.minutes?"":s<=0?T("انتهى الوقت","Time is up"):`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
-const call=async(fn,args)=>{const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:fn,p_args:args||{}})
+const call=async(fn,args)=>{const{data,error}=await sb.rpc(pcRpc(),{p_t:S.t,p_fn:fn,p_args:args||{}})
 if(error)return/unmarked/.test(error.message)?T("بقي طلاب لم تحدّد حالتهم.","Some students are not marked yet."):/no time/.test(error.message)?T("لا يمكن إضافة وقت لهذا الطالب: سلّم اختباره، أو أخذ 15 دقيقة.","Time cannot be added: the student has submitted, or already has 15 extra minutes."):/none ready/.test(error.message)?T("لا جهاز جاهز بعد.","No device is ready yet."):T("لم يتم. تأكّد من الشبكة وحاول مرة أخرى.","That did not work. Check the connection and try again.")
 if(!data){gone()
 return""}got(data)
@@ -11880,7 +11882,7 @@ paint()
 return""}
 const flush=async()=>{if(busy){while(busy)await new Promise(r=>setTimeout(r,120))
 if(!Object.keys(S.pend).length)return}busy=true
-try{for(const id of Object.keys(S.pend)){const v=JSON.stringify(S.pend[id]),{data,error}=await sb.rpc("mx_proctor",{p_t:S.t,p_fn:"mark",p_args:{sid:id,...S.pend[id]}})
+try{for(const id of Object.keys(S.pend)){const v=JSON.stringify(S.pend[id]),{data,error}=await sb.rpc(pcRpc(),{p_t:S.t,p_fn:"mark",p_args:{sid:id,...S.pend[id]}})
 if(error){if(/not allowed|bad mark/.test(error.message)){delete S.pend[id]
 wr(S)
 continue}off=true
@@ -11895,7 +11897,7 @@ break}}}finally{busy=false}if(D&&!typing())paint()}
 const typing=()=>{const a=document.activeElement
 return!!(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.id!=="pcQ"&&main.contains(a))}
 const load=async()=>{if(busy)return
-const{data,error}=await sb.rpc("mx_proctor",{p_t:S.t})
+const{data,error}=await sb.rpc(pcRpc(),{p_t:S.t})
 if(!here())return
 if(error){if(!D){h(`<div class="wrap loading">${netMsg()}</div>`)}else if(!off){off=true
 if(!typing())paint()}return}off=false
@@ -12996,7 +12998,9 @@ setNav("teacher")
 if(!state.session){location.hash="#/login"
 return}if(!isSuper()){h('<div class="wrap loading">هذه الصفحة لفريق حراء.</div>')
 return}loading()
-const[{data:D,error},{data:SC}]=await Promise.all([sb.rpc("maeyar_ops_state"),sb.rpc("mx_scale_status")])
+const[{data:D,error},{data:SC},RP]=await Promise.all([sb.rpc("maeyar_ops_state"),sb.rpc("mx_scale_status"),sb.rpc("rp_ops_state").then(r=>r,()=>({data:null}))])
+const RS=RP&&RP.data||null
+const RP_MAP={};(RS&&RS.schools||[]).forEach(x=>{RP_MAP[x.id]=x})
 if(error||!D){h(`<div class="wrap"><div class="empty err"><strong>تعذّر تحميل لوحة التشغيل</strong>${errLine(error||{})}</div></div>`)
 return}const fd=iso=>iso?new Date(iso).toLocaleDateString("ar-AE",{day:"numeric",month:"long",year:"numeric"}):"—"
 const W={};(D.windows||[]).forEach(w=>{W[w.id]=w})
@@ -13011,7 +13015,8 @@ const RD=Object.keys(OPS_T).map(t=>{const x=(D.tests||{})[t]||{},L=(SC||[]).filt
 return{t,cuts:x.cuts||0,need:x.cuts_need||HS.SPEC.angoff,st:L.length,full,max:L.reduce((m,r)=>Math.max(m,r.n||0),0),au:x.audio_missing||0,at:x.audio_total||0}}),auAll=RD.reduce((a,r)=>a+r.au,0)
 const td=(ok,v)=>`<td class="${ok?"ok":"no"}">${ok?"✔":"✕"} ${v}</td>`
 const ready=`<h2>قائمة التحقق قبل الإطلاق</h2>${HiraaCharts.renderMaeyarReadinessBars(RD.map(r=>({name:OPS_T[r.t].split(" (")[0],cuts:r.cuts,cutsNeed:r.need,stages:r.full,stagesNeed:r.st,audioMissing:r.au,audioTotal:r.at})),{en:LANG==="en"})}<div class="table-wrap"><table class="admin-table rdy"><thead><tr><th>الاختبار</th><th>درجات القطع (أنغوف)</th><th>معايرة راش: مراحل بلغت ${HS.SPEC.rasch} مستجيبًا</th><th>التسجيلات الناقصة</th></tr></thead><tbody>${RD.map(r=>`<tr><td>${OPS_T[r.t]}</td>${td(r.cuts>=r.need,`<bdi dir="ltr">${r.cuts} / ${r.need}</bdi>`)}${td(r.st&&r.full===r.st,`<bdi dir="ltr">${r.full} / ${r.st}</bdi> <small class="muted">أكثر مرحلة: ${r.max}</small>`)}${td(!r.au,r.au?r.at?`${r.au} من ${r.at}`:r.au:"مكتملة")}</tr>`).join("")}</tbody><tfoot><tr><td colspan="3">مجموع التسجيلات الناقصة</td><td class="${auAll?"no":"ok"}">${auAll}</td></tr></tfoot></table></div><p class="muted small">يكتمل عمود راش بعد التجربة الميدانية، فلا يمنع بدءها. أما درجات القطع والتسجيلات فتُستكمل قبلها. ${HS.TXT.kg[0]}</p>`
-h(`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a> / <a href="#/darna">إدارة الجلسات</a></div>\n        <h1>تشغيل معيار حراء</h1><p>ما يلزم قبل كل نافذة: المدارس المشاركة، وتفعيل النماذج، والتسجيلات، ودرجات القطع.</p></div></section>\n      <section class="section"><div class="wrap">\n        <ol class="ops-steps">\n          <li><b>أضف المدرسة</b><span>إلى المدارس المشاركة في أسفل الصفحة.</span></li>\n          <li><b>فعّل الاختبار</b><span>التفعيل وحده لا يفتح شيئًا: يلزم الطالب نافذة مفتوحة، وشعبة فُتح لها النموذج، وبطاقة دخول.</span></li>\n          <li><b>افتح الجلسات</b><span>من <a href="#/darna">إدارة الجلسات</a> اختر المدرسة، وافتح النموذج لكل شعبة، وأصدر بطاقات الدخول واطبعها.</span></li>\n          <li><b>درّب المدرسة</b><span>أصدر <a href="#/maeyar-practice">جلسة تدريبية</a> قصيرة قبل الموعد، ليجرّب الطلاب والمراقبون أجهزتهم.</span></li>\n          <li><b>يوم الاختبار</b><span>يمسح الطالب بطاقته وينتظر، ويبدأ المراقب الاختبار للجميع. وتتابع أنت من <a href="#/maeyar-attend">كشوف الحضور</a>.</span></li>\n        </ol>\n        <h2>الاختبارات</h2>\n        <div class="ops-g">${rows}</div>\n        <p class="muted">${HS.TXT.darnaBench[0]}</p>\n        ${ready}\n        <p class="ops-note">التسجيلات من <a href="#/maeyar-media">استوديو الوسائط</a>، ودرجات القطع من <a href="#/maeyar-angoff">لجنة أنغوف</a>. قبل اعتماد درجات القطع تعمل التقارير بالنسب للمعلمين، ولا يصدر تقرير للطالب أو لولي الأمر.</p>\n        <h2>المدارس المشاركة (${sch.length})</h2>\n        ${sch.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>المدرسة</th><th>الرمز</th><th>العام</th><th>الشعب</th><th>الطلاب</th><th>المنهج</th><th>أرقام eSIS</th><th>سنوات العربية</th><th>المواطنة مسجّلة</th><th title="رفض وليّ الأمر الاختبار / التسجيل الصوتي">رفض الموافقة</th><th></th></tr></thead><tbody>\n          ${sch.map(s=>`<tr><td>${esc(s.name||"")}</td><td dir="ltr">${esc(s.code||"")}</td><td>${esc(s.year||"")}</td><td>${s.classes}</td><td>${s.students}</td>\n            <td><select class="ops-cur" data-id="${s.id}"><option value="">—</option>${Object.entries(MXI_CUR).map(([k,v])=>`<option value="${k}" ${s.curriculum===k?"selected":""}>${v}</option>`).join("")}</select></td>\n            <td>${s.sis||0}/${s.students}</td><td>${s.arabic||0}</td><td>${s.citizen||0}/${s.students}</td><td>${s.no_test||0} / ${s.no_audio||0}</td>\n            <td><a class="btn btn-ghost btn-small" href="#/darna?school=${s.id}">إدارة الجلسات</a> <label class="btn btn-ghost btn-small" title="ملف Excel أو CSV: اسم المستخدم، ورقم eSIS، واختياريًّا تاريخ بدء تعلّم العربية أو دخول الدولة أو عدد السنوات، وموافقة ولي الأمر على الاختبار وعلى التسجيل الصوتي (نعم/لا)">رفع ملف الطلاب<input type="file" class="ops-sis" data-id="${s.id}" accept=".xlsx,.xls,.csv" hidden></label> <button class="btn btn-ghost btn-small ops-rm" type="button" data-id="${s.id}" data-n="${esc(s.name||"")}">إزالة</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">لا مدارس مشاركة بعد. أضف مدرسة لتظهر في إدارة الجلسات.</div>'}\n        <div class="ops-add"><label for="opsQ">أضف مدرسة</label> <input id="opsQ" placeholder="اسم المدرسة أو رمزها" autocomplete="off"> <span id="opsHits"></span></div>\n      </div></section>`)
+const hrbCard=RS?`<article class="ops-c${RS.ext_open?" on":""}" id="hrbOpsCard"><header><h3>معيار حراء للقراءة الخارجي (HRB v1.0)</h3><span class="ops-st">${RS.ext_open?"مفتوح للمدارس المرخّصة":"مقفل"}</span></header>\n      <p>بنك غير منشور: <b>${RS.bank.total||0}</b> نصًا (<bdi dir="ltr">L1: ${RS.bank.l1||0}</bdi> · <bdi dir="ltr">L2: ${RS.bank.l2||0}</bdi> · نصوص جسر: ${RS.bank.anchors||0})</p>\n      <ul><li class="${(RS.ext_pilot_schools||[]).length?"ok":""}"><span>مدارس التجربة</span><b>${(RS.ext_pilot_schools||[]).length}</b></li>\n        <li><span>جلسات المراقبة النشطة / المغلقة</span><b><bdi dir="ltr">${RS.proctor&&RS.proctor.live||0} / ${RS.proctor&&RS.proctor.closed||0}</bdi></b></li>\n        <li><span>نطاق المستويات المغطّى</span><b><bdi dir="ltr">L1: ${RS.bank.levels_l1||0}/10 · L2: ${RS.bank.levels_l2||0}/8</bdi></b></li></ul>\n      <button class="btn ${RS.ext_open?"btn-ghost":"btn-primary"}" type="button" id="hrbGateBtn" data-open="${RS.ext_open?0:1}">${RS.ext_open?"أغلق البوّابة العامة":"افتح البوّابة العامة للمدارس المرخّصة"}</button>\n      <div class="row-actions" style="margin-top:8px"><a class="btn btn-ghost btn-small" href="#/maeyar-reading?view=passes">إصدار البطاقات</a> <a class="btn btn-ghost btn-small" href="#/maeyar-reading?view=fluency">طابور الطلاقة</a> <a class="btn btn-ghost btn-small" href="#/maeyar-reading?view=cal">المعايرة</a> <a class="btn btn-ghost btn-small" href="#/maeyar-reading?demo=1">معاينة التقارير</a></div></article>`:""
+h(`<section class="page-head bench-hero slim"><div class="wrap"><div class="crumbs"><a href="#/maeyar">الاختبارات المعيارية الخارجية</a> / <a href="#/darna">إدارة الجلسات</a></div>\n        <h1>تشغيل معيار حراء</h1><p>ما يلزم قبل كل نافذة: المدارس المشاركة، وتفعيل النماذج، والتسجيلات، ودرجات القطع.</p></div></section>\n      <section class="section"><div class="wrap">\n        <ol class="ops-steps">\n          <li><b>أضف المدرسة</b><span>إلى المدارس المشاركة في أسفل الصفحة.</span></li>\n          <li><b>فعّل الاختبار</b><span>التفعيل وحده لا يفتح شيئًا: يلزم الطالب نافذة مفتوحة، وشعبة فُتح لها النموذج، وبطاقة دخول.</span></li>\n          <li><b>افتح الجلسات</b><span>من <a href="#/darna">إدارة الجلسات</a> اختر المدرسة، وافتح النموذج لكل شعبة، وأصدر بطاقات الدخول واطبعها.</span></li>\n          <li><b>درّب المدرسة</b><span>أصدر <a href="#/maeyar-practice">جلسة تدريبية</a> قصيرة قبل الموعد، ليجرّب الطلاب والمراقبون أجهزتهم.</span></li>\n          <li><b>يوم الاختبار</b><span>يمسح الطالب بطاقته وينتظر، ويبدأ المراقب الاختبار للجميع. وتتابع أنت من <a href="#/maeyar-attend">كشوف الحضور</a>.</span></li>\n        </ol>\n        <h2>الاختبارات</h2>\n        <div class="ops-g">${rows}${hrbCard}</div>\n        <p class="muted">${HS.TXT.darnaBench[0]}</p>\n        ${ready}\n        <p class="ops-note">التسجيلات من <a href="#/maeyar-media">استوديو الوسائط</a>، ودرجات القطع من <a href="#/maeyar-angoff">لجنة أنغوف</a>. قبل اعتماد درجات القطع تعمل التقارير بالنسب للمعلمين، ولا يصدر تقرير للطالب أو لولي الأمر.</p>\n        <h2>المدارس المشاركة (${sch.length})</h2>\n        ${sch.length?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>المدرسة</th><th>الرمز</th><th>العام</th><th>الشعب</th><th>الطلاب</th><th>المنهج</th><th>أرقام eSIS</th><th>سنوات العربية</th><th>المواطنة مسجّلة</th><th title="رفض وليّ الأمر الاختبار / التسجيل الصوتي">رفض الموافقة</th><th></th></tr></thead><tbody>\n          ${sch.map(s=>`<tr><td>${esc(s.name||"")}</td><td dir="ltr">${esc(s.code||"")}</td><td>${esc(s.year||"")}</td><td>${s.classes}</td><td>${s.students}</td>\n            <td><select class="ops-cur" data-id="${s.id}"><option value="">—</option>${Object.entries(MXI_CUR).map(([k,v])=>`<option value="${k}" ${s.curriculum===k?"selected":""}>${v}</option>`).join("")}</select>${RS?`<br><button class="btn btn-small ${((RP_MAP[s.id]||{}).products||[]).includes("maeyar_reading")?"btn-primary":"btn-ghost"} ops-hrb" type="button" data-id="${s.id}">${((RP_MAP[s.id]||{}).products||[]).includes("maeyar_reading")?"معيار القراءة: مفعّل":"تفعيل معيار القراءة"}</button>`:""}</td>\n            <td>${s.sis||0}/${s.students}</td><td>${s.arabic||0}</td><td>${s.citizen||0}/${s.students}</td><td>${s.no_test||0} / ${s.no_audio||0}</td>\n            <td><a class="btn btn-ghost btn-small" href="#/darna?school=${s.id}">إدارة الجلسات</a> <label class="btn btn-ghost btn-small" title="ملف Excel أو CSV: اسم المستخدم، ورقم eSIS، واختياريًّا تاريخ بدء تعلّم العربية أو دخول الدولة أو عدد السنوات، وموافقة ولي الأمر على الاختبار وعلى التسجيل الصوتي (نعم/لا)">رفع ملف الطلاب<input type="file" class="ops-sis" data-id="${s.id}" accept=".xlsx,.xls,.csv" hidden></label> <button class="btn btn-ghost btn-small ops-rm" type="button" data-id="${s.id}" data-n="${esc(s.name||"")}">إزالة</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">لا مدارس مشاركة بعد. أضف مدرسة لتظهر في إدارة الجلسات.</div>'}\n        <div class="ops-add"><label for="opsQ">أضف مدرسة</label> <input id="opsQ" placeholder="اسم المدرسة أو رمزها" autocomplete="off"> <span id="opsHits"></span></div>\n      </div></section>`)
 document.querySelectorAll(".ops-pub").forEach(b=>b.onclick=async()=>{const t=b.closest("[data-t]").dataset.t,on=b.dataset.on==="1"
 if(!confirm(on?`${(()=>{const r=RD.find(z=>z.t===t)
 return r.cuts<r.need||r.au?`لم تكتمل الجاهزية: درجات القطع ${r.cuts} من ${r.need}، والتسجيلات الناقصة ${r.au}. `:""})()}تفعيل «${OPS_T[t]}» للتطبيق؟ لن يبدأ طالب إلا داخل النافذة وبشعبة مفتوحة وبطاقة دخول.`:`إيقاف «${OPS_T[t]}»؟ لن يستطيع أي طالب بدء الاختبار.`))return
@@ -13028,6 +13033,24 @@ return}toast("أُزيلت")
 pageMaeyarOps()})
 document.querySelectorAll(".ops-cur").forEach(sl=>sl.onchange=async()=>{const{error:e}=await sb.rpc("maeyar_ops_curriculum",{p_school:sl.dataset.id,p_curriculum:sl.value})
 toast(e?"تعذّر: "+e.message:"حُفظ المنهج")})
+const hgb=document.getElementById("hrbGateBtn")
+if(hgb)hgb.onclick=async()=>{const open=hgb.dataset.open==="1"
+if(!confirm(open?"فتح معيار حراء للقراءة الخارجي للمدارس المرخّصة بالمنتج فقط؟":"إغلاق البوّابة العامة لمعيار حراء للقراءة الخارجي؟"))return
+hgb.disabled=true
+const{error:e}=await sb.rpc("rp_ops_gate",{p_open:open})
+if(e){hgb.disabled=false
+toast("تعذّر: "+e.message)
+return}toast(open?"فُتحت البوّابة العامة":"أُغلقت البوّابة العامة")
+pageMaeyarOps()}
+document.querySelectorAll(".ops-hrb").forEach(b=>b.onclick=async()=>{const id=b.dataset.id,cur=((RP_MAP[id]||{}).products||["darna","maeyar_ie","maeyar_ar","maeyar_ss"]).slice(),has=cur.includes("maeyar_reading")
+const next=has?cur.filter(x=>x!=="maeyar_reading"):cur.concat("maeyar_reading")
+if(!next.length){toast("يجب إبقاء منتج واحد على الأقل للمدرسة")
+return}b.disabled=true
+const{error:e}=await sb.rpc("maeyar_ops_products",{p_school:id,p_products:next})
+if(e){b.disabled=false
+toast("تعذّر: "+e.message)
+return}toast(has?"أُوقف معيار القراءة لهذه المدرسة":"فُعّل معيار القراءة لهذه المدرسة")
+pageMaeyarOps()})
 document.querySelectorAll(".ops-sis").forEach(inp=>inp.onchange=async()=>{const f=inp.files&&inp.files[0]
 if(!f)return
 if(!window.XLSX)await new Promise(res=>{const sc=document.createElement("script")
@@ -13926,7 +13949,423 @@ if(e){toast(fail+e.message)
 return}toast(X("حُفظ","Saved"))
 pageMaeyarInspect(params)}}var mrLvTable=en=>{const X=(a,b)=>en?b:a,L=HS.BENCH_LV,two=x=>en?x[1]:`<b>${x[0]}</b><br><small class="muted" dir="ltr" lang="en">${x[1]}</small>`
 return`<h3>${X("معيار حراء: المنازل الأربع","Hiraa Benchmark: the four levels")}</h3><div class="table-wrap"><table class="admin-table xw-t"><thead><tr><th>${X("المنزلة","Level")}</th><th>${X("التربية الإسلامية والعربية والدراسات","Islamic Education, Arabic and Social Studies")}</th><th>${X("الهوية الوطنية (دارنا)","National Identity (Darna)")}</th><th>${X("بلغة التفتيش","In inspection language")}</th></tr></thead><tbody>${[0,1,2,3].map(i=>`<tr><td><b>${i+1}</b></td><td>${two(L.std[i])}</td><td>${two(L.darna[i])}</td><td>${two(HS.CMP[L.cmp[i]])}</td></tr>`).join("")}</tbody></table></div>`}
-async function isdRun(box,l,items,pool,u,en){const T=(a,e)=>en?e:a,dr=en?' dir="ltr"':""
+var hrbBar=(phases,en)=>{const tot=(phases||[]).reduce((a,b)=>a+b,0)||1
+return`<div class="mr-bar" role="img">${(phases||[]).map((n,i)=>n?`<i class="l${i+1}" style="flex:${n}" title="${HRB_PH[i+1][en?1:0]}: ${n}">${Math.round(n*100/tot)>=8?Math.round(n*100/tot)+"%":""}</i>`:"").join("")}</div>`}
+var hrbGv=(v,d,t,en)=>{if(d==null)return"—"
+const g=`<bdi dir="ltr">${d>0?"+":d<0?"−":""}${Math.abs(Math.round(d))}</bdi>`
+if(v==="reliable_gain")return`<b class="mr-up">${g}</b> ${en?"Reliable gain":"تقدّم موثوق"}`
+if(v==="reliable_decline")return`<b class="mr-dn">${g}</b> ${en?"Reliable decline":"تراجع موثوق"}`
+return`${g} <span class="mr-ins">${en?"Insufficient evidence":"لا يكفي الدليل"}</span>`}
+var hrbFmtCode=c=>{const s=String(c||"").replace(/[^A-Z0-9]/gi,"").toUpperCase()
+return s.length===8?s.slice(0,4)+"-"+s.slice(4):s}
+async function hrbPrintPasses(res){if(!res||!(res.passes||[]).length){toast("لا بطاقات للطباعة")
+return}const QR=await loadQr()
+const sch=res.school||{},cl=res.class||{},wn=res.window||{}
+const EN=cardLang()==="en",C2=(a,b)=>EN?b:a
+const url0=appUrl().replace(/^https?:\/\//,"")
+const proctorUrl=appUrl()+"#/proctor?mode=reading&t="+encodeURIComponent(res.token||"")
+let area=document.getElementById("printArea")
+if(!area){area=document.createElement("div")
+area.id="printArea"
+area.className="print-area"
+document.body.appendChild(area)}const LI=(a,b)=>`<li><div>${a}<small dir="ltr">${b}</small></div></li>`
+const sheet=`<div class="bp-roster px-pro"><div class="px-pt">${hbName(false)}<b>${esc(sch.name_ar||sch.name_en||"")}</b></div>\n      <div class="px-ph"><b>معيار حراء للقراءة الخارجي · <bdi dir="ltr">Hiraa Reading Benchmark</bdi></b><h2>ورقة المراقب <small dir="ltr">Proctor sheet</small></h2>\n        <p>${cl.year_group?"الصف "+cl.year_group:""}، الشعبة <bdi>${esc(cl.name||"")}</bdi> · ${esc(wn.name_ar||wn.code||"")}</p></div>\n      <div class="px-pp"><span>${res.passes.length} بطاقة</span><span>3 مراحل متكيّفة</span><span>40 دقيقة تقديرية</span></div>\n      <div class="px-pq"><div><b>امسح الرمز لتفتح كشف الحضور</b><span dir="ltr">Scan to open the attendance sheet</span><p>للمراقب وحده · <bdi dir="ltr">Proctor only</bdi></p></div>${hbQr(QR,proctorUrl)}</div>\n      <ol>${LI("أجلس الطلاب بترتيب بطاقاتهم، ثم وزّعها. يمسح كل طالب بطاقته وينتظر.","Seat students in card order, then hand out the cards. Each student scans their own and waits.")}${LI(`من لا تعمل كاميرته يفتح <bdi dir="ltr">${esc(url0)}#/hrb-test</bdi> ويكتب ما على بطاقته.`,`No camera? Open ${esc(url0)}#/hrb-test and type the card details.`)}${LI("سجّل الغائب والمتأخر، ثم اضغط «ابدأ الاختبار». لا يبدأ أحد قبلك.","Mark absent and late students, then press Start. No one begins before you.")}${LI("حين ينهي الجميع تُقفل الجلسة وحدها، أو تُنهيها أنت.","The session closes when everyone finishes, or when you end it.")}</ol>\n      <p class="px-pw">في الكشف أسماء الطلاب، فلا تصوّر هذه الورقة ولا تتركها في القاعة. <small dir="ltr">This code opens student names. Do not photograph or leave this sheet.</small></p>\n      <div class="px-pf"><bdi>Hiraa.ae</bdi><span>${esc(wn.name_ar||"")}</span></div></div>`
+const cards=`<div class="bp-sheet" style='--px-top:${hbUri(hbCardTop()).replace(/'/g,"%27")}'>${res.passes.map((s,k)=>{const nm=String((EN?s.name_en||s.name:s.name||s.name_en)||""),un=String(s.username||"")
+const line=[cl.year_group?C2("الصف ","Grade ")+cl.year_group:"",cl.name?C2("الشعبة ","Section ")+`<bdi>${esc(cl.name)}</bdi>`:""].filter(Boolean).join(" · ")
+const cardUrl=appUrl()+"#/hrb-test?t="+encodeURIComponent(s.token||"")
+return`${k%8?"":`${k?"</div>":""}<div class="bp-pg">`}<div class="px-card" dir="${EN?"ltr":"rtl"}" lang="${EN?"en":"ar"}"><div class="px-in">\n        <div class="px-top">${hbName(EN)}<span>${C2("بطاقة دخول الطالب","Student Login Card")}</span></div>\n        <div class="px-mid"><div class="px-who">\n          <b class="px-sub">${C2("معيار حراء للقراءة","Hiraa Reading Benchmark")}</b>\n          <div class="px-name${nm.length>36?" xl":nm.length>21?" long":""}" dir="auto">${esc(nm)}</div>\n          <div class="px-line">${line}</div>\n          <dl class="px-codes${un.length>13?" long":""}"><div><dt>${C2("اسم المستخدم","Username")}</dt><dd dir="ltr">${esc(un)}</dd></div><div><dt>${C2("كلمة المرور","Password")}</dt><dd dir="ltr">${esc(hrbFmtCode(s.code))}</dd></div></dl></div>\n          <div class="px-qr">${hbQr(QR,cardUrl)}<b>${C2("امسح لبدء الاختبار","Scan to start")}</b></div></div>\n        <div class="px-foot"><span>${esc(C2(sch.name_ar||sch.name_en||"",sch.name_en||sch.name_ar||""))}</span><b dir="ltr">Hiraa.ae</b><span>${C2("احفظ بياناتك ولا تعطها لأحد.","Keep your login details private.")}</span></div></div></div>`}).join("")}</div></div>`
+area.innerHTML=sheet+cards
+document.body.classList.add("printing-bp")
+setTimeout(()=>{window.print()
+setTimeout(()=>{document.body.classList.remove("printing-bp")
+area.innerHTML=""},800)},400)}var hrbReadPass=()=>{try{return JSON.parse(localStorage.getItem(HRB_PASS_KEY)||"null")}catch(e){return null}}
+var hrbSavePass=o=>{try{if(o)localStorage.setItem(HRB_PASS_KEY,JSON.stringify(o))
+else localStorage.removeItem(HRB_PASS_KEY)}catch(e){}}
+var hrbBufKey=sid=>"hiraa.hrbBuf."+sid
+var hrbReadBuf=sid=>{try{return JSON.parse(localStorage.getItem(hrbBufKey(sid))||"null")||{ans:{},away:[],pms:{}}}catch(e){return{ans:{},away:[],pms:{}}}}
+var hrbSaveBuf=(sid,b)=>{try{localStorage.setItem(hrbBufKey(sid),JSON.stringify(b))}catch(e){}}
+var hrbClearBuf=sid=>{try{localStorage.removeItem(hrbBufKey(sid))}catch(e){}}
+async function pageHrbTest(params){const h=navH()
+setNav("")
+const en=params&&params.get("lang")?params.get("lang")==="en":LANG==="en"
+const X=(a,b)=>en?b:a
+let pcOn=false
+try{const q=JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}
+pcOn=!!(q.t&&!q.closed)}catch(e){}if(pcOn){h(`<div class="wrap loading">${X("على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب.","This device is running the attendance sheet, so student cards cannot be opened on it.")} <a href="#/proctor?mode=reading">${X("ارجع إلى الكشف","Back to sheet")}</a></div>`)
+return}let pass=hrbReadPass()
+let sessId=pass&&pass.session?pass.session:null
+let pollTmr=null,brkTmr=null,awayStart=null,onBreak=false,curStage=0,pStart=Date.now(),stream=null
+const stopAll=()=>{if(pollTmr){clearTimeout(pollTmr)
+pollTmr=null}if(brkTmr){clearInterval(brkTmr)
+brkTmr=null}if(stream){stream.getTracks().forEach(t=>t.stop())
+stream=null}}
+const callRpc=async(fn,args)=>{args=args||{}
+if(pass&&pass.k){const r=await sb.rpc("rp_pass_rpc",{p_k:pass.k,p_fn:fn,p_args:args})
+return!r.error&&r.data==null?{data:null,error:{message:"pass gone",gone:true}}:r}if(fn==="gate")return sb.rpc("rp_ext_gate",{p_session:sessId,p_done:!!args.done})
+if(fn==="start")return sb.rpc("rp_ext_start",{p_window:params&&params.get("window")||null})
+if(fn==="stage")return sb.rpc("rp_stage",{p_session:sessId})
+if(fn==="submit")return sb.rpc("rp_submit",{p_session:sessId,p_stage:args.stage,p_answers:args.answers||[],p_final:args.final!==false})
+if(fn==="support")return sb.rpc("rp_ext_my_support",{p_session:sessId})
+if(fn==="break")return sb.rpc("rp_ext_break",{p_session:sessId,p_fn:args.fn||"get"})
+if(fn==="integrity")return sb.rpc("rp_ext_log_integrity",{p_session:sessId,p_away:args.away||[],p_passage_ms:args.passage_ms||{}})
+if(fn==="fluency")return sb.rpc("rp_fluency_submit",{p_session:sessId,p_passage_code:args.passage_code,p_words_total:args.words_total,p_audio_path:args.audio_path,p_duration_sec:args.duration_sec})
+return{data:null,error:{message:"unknown"}}}
+const GONE=X("توقفت جلستك هنا: أُغلق الاختبار أو فُتحت بطاقتك على جهاز آخر. أخبر المراقب.","Your session stopped here: the test was closed or your card was opened on another device. Tell the proctor.")
+const isNet=e=>!!e&&!e.gone&&!e.code
+const dropPass=msg=>{hrbSavePass(null)
+pass=null
+return renderLogin(msg)}
+const renderOffline=again=>{stopAll()
+h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card"><h1>${X("لا اتصال الآن","No connection right now")}</h1><p>${X("إجاباتك محفوظة على هذا الجهاز. سنكمل من حيث توقفت حين يعود الاتصال.","Your answers are saved on this device. We will continue where you stopped when the connection returns.")}</p><button class="btn btn-primary" id="htRetry" type="button">${X("حاول الآن","Try now")}</button></div></section>`)
+const go=()=>{if(pollTmr){clearTimeout(pollTmr)
+pollTmr=null}if(document.getElementById("htRetry"))again()}
+document.getElementById("htRetry").onclick=go
+pollTmr=setTimeout(go,5e3)}
+const renderLogin=msg=>{stopAll()
+h(`<section class="section ps hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap form-card">\n        <div class="ps-hero">${PC_ART}<b>${hbName(en)}</b><h1>${X("معيار حراء للقراءة الخارجي","Hiraa Reading Benchmark")}</h1></div>\n        <div class="ps-tabs" role="group">\n          <button type="button" id="htT1" aria-pressed="true">${X("بيانات البطاقة","Card details")}</button>\n          <button type="button" id="htCam" aria-pressed="false">${X("مسح الرمز QR","Scan QR")}</button>\n        </div>\n        <div id="htForm">\n          <label><span>${X("اسم المستخدم","Username")}</span><input id="htUser" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false"></label>\n          <label><span>${X("كلمة المرور","Password")}</span><input id="htCode" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="9"></label>\n          <button class="btn btn-primary" id="htGo" type="button">${X("ابدأ","Start")}</button>\n          ${state.session&&!isStaff()?`<button class="btn btn-ghost" id="htAcct" type="button" style="margin-top:8px">${X("الدخول بحسابي المسجّل","Continue with my account")}</button>`:""}\n        </div>\n        <div id="htCamBox" hidden><video id="htVid" playsinline muted></video><p>${X("قرّب رمز بطاقتك من الكاميرا.","Hold your card QR code up to the camera.")}</p>\n          <button class="btn btn-ghost" id="htCamStop" type="button">${X("إلغاء","Cancel")}</button></div>\n        <div id="htOut">${msg?`<p class="err">${esc(msg)}</p>`:""}</div>\n      </div></section>`)
+const uEl=document.getElementById("htUser"),cEl=document.getElementById("htCode"),out=document.getElementById("htOut")
+const openPass=async args=>{out.innerHTML=`<p class="muted">${X("جارٍ التحقق من البطاقة…","Checking card…")}</p>`
+const{data:o,error:e}=await sb.rpc("rp_pass_open",args)
+if(e){out.innerHTML=`<p class="err">${X("تعذّر الاتصال. تأكد من الشبكة ثم حاول مجددًا.","Connection failed. Check your network and try again.")}</p>`
+return}if(!o){out.innerHTML=`<p class="err">${X("اسم المستخدم أو كلمة المرور غير صحيحين، أو انتهت صلاحية البطاقة.","Invalid username or password, or card expired.")}</p>`
+return}if(o.blocked==="staff"){out.innerHTML=`<p class="err">${X("هذه بطاقة طالب ولا تُفتح من حساب كادر المدرسة.","This is a student card and cannot be opened from a staff account.")}</p>`
+return}if(o.blocked){out.innerHTML=`<p class="err">${o.blocked==="done"?X("أنهيت هذا الاختبار بالفعل.","You have already completed this test."):X("انتهت جلسة الاختبار. أخبر المراقب.","This test session has ended. Tell the proctor.")}</p>`
+return}pass=o
+sessId=o.session
+hrbSavePass(o)
+enterGate()}
+document.getElementById("htGo").onclick=()=>{const u=uEl.value.trim(),c=cEl.value.toUpperCase().replace(/[^A-Z0-9]/g,"")
+if(!u||c.length!==8){out.innerHTML=`<p class="err">${X("اكتب اسم المستخدم وكلمة المرور المكوّنة من 8 خانات.","Enter your username and 8-character password.")}</p>`
+return}openPass({p_username:u,p_code:c})}
+const acct=document.getElementById("htAcct")
+if(acct)acct.onclick=async()=>{pass=null
+hrbSavePass(null)
+const{data:st,error:se}=await sb.rpc("rp_ext_status",{p_window:params&&params.get("window")||null})
+if(se||!st){out.innerHTML=`<p class="err">${X("لا جلسة خارجية مفتوحة لحسابك حاليًا.","No open reading benchmark session for your account.")}</p>`
+return}startExam()}
+const camBtn=document.getElementById("htCam"),t1Btn=document.getElementById("htT1"),fBox=document.getElementById("htForm"),cBox=document.getElementById("htCamBox"),vid=document.getElementById("htVid")
+const stopCam=()=>{if(stream){stream.getTracks().forEach(t=>t.stop())
+stream=null}cBox.hidden=true
+fBox.hidden=false
+camBtn.setAttribute("aria-pressed","false")
+t1Btn.setAttribute("aria-pressed","true")}
+t1Btn.onclick=stopCam
+document.getElementById("htCamStop").onclick=stopCam
+camBtn.onclick=async()=>{if(!("BarcodeDetector"in window)||!navigator.mediaDevices){out.innerHTML=`<p class="err">${X("المتصفح لا يدعم المسح المباشر؛ اكتب بيانات البطاقة يدويًا.","Camera QR scan is not supported here; type the card details.")}</p>`
+return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})}catch(e){out.innerHTML=`<p class="err">${X("تعذّر تشغيل الكاميرا. اكتب البيانات يدويًا.","Could not open camera. Type details manually.")}</p>`
+return}fBox.hidden=true
+cBox.hidden=false
+camBtn.setAttribute("aria-pressed","true")
+t1Btn.setAttribute("aria-pressed","false")
+vid.srcObject=stream
+await vid.play()
+const det=new BarcodeDetector({formats:["qr_code"]})
+const scan=async()=>{if(!stream)return
+try{const codes=await det.detect(vid)
+if(codes&&codes.length){const raw=String(codes[0].rawValue||"")
+const m=raw.match(/[?&]t=([^&#]+)/)
+stopCam()
+if(m)return openPass({p_token:decodeURIComponent(m[1])})
+out.innerHTML=`<p class="err">${X("الرمز لا يخص معيار القراءة.","This QR code is not a reading card.")}</p>`
+return}}catch(e){}pollTmr=setTimeout(scan,350)}
+scan()}}
+const renderWait=stName=>{stopAll()
+h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("غرفة الانتظار","Waiting room")}</span>\n        <h1>${stName==="late"?X("بانتظار إذن المراقب للدخول","Waiting for proctor admission"):X("أهلًا! بانتظار بدء المراقب","Welcome! Waiting for the proctor to start")}</h1>\n        <p>${pass&&pass.name?esc(en?pass.name_en||pass.name:pass.name)+" · ":""}${X("ستبدأ الشاشة تلقائيًا فور إعلان المراقب بدء الاختبار. أبقِ هذه الصفحة مفتوحة.","Your test will begin automatically as soon as the proctor starts. Keep this page open.")}</p>\n        <div class="hrb-pulse" aria-hidden="true"></div>\n        <button class="btn btn-ghost btn-small" id="htResetCard" type="button">${X("تغيير البطاقة","Change card")}</button>\n      </div></section>`)
+document.getElementById("htResetCard").onclick=()=>{stopAll()
+hrbSavePass(null)
+pass=null
+sessId=null
+renderLogin()}
+const tick=async()=>{if(!document.getElementById("htResetCard"))return
+const{data:g,error:te}=await callRpc("gate",{done:false})
+if(te&&te.gone)return dropPass(GONE)
+if(g&&(g.state==="open"||g.state==="free"))return startExam()
+if(g&&(g.state==="closed"||g.state==="done")){stopAll()
+hrbSavePass(null)
+return renderLogin(X("أُغلقت الجلسة أو اكتمل الاختبار.","Session closed or already completed."))}pollTmr=setTimeout(tick,6e3)}
+pollTmr=setTimeout(tick,4500)}
+const enterGate=async()=>{const{data:g,error:ge}=await callRpc("gate",{done:false})
+if(isNet(ge))return renderOffline(enterGate)
+if(ge||!g){return dropPass(X("انتهت صلاحية البطاقة أو تعذّر التحقق.","Card expired or could not be verified."))}if(g.state==="wait"||g.state==="late")return renderWait(g.state)
+if(g.state==="closed"||g.state==="done"){hrbSavePass(null)
+pass=null
+return renderLogin(X("أُغلقت الجلسة أو انتهى الاختبار.","Session closed or finished."))}startExam()}
+const attachIntegrity=sid=>{const onVis=()=>{if(!document.getElementById("hrbStageBox")){document.removeEventListener("visibilitychange",onVis)
+return}if(onBreak)return
+if(document.hidden)awayStart=Date.now()
+else if(awayStart){const sec=Math.round((Date.now()-awayStart)/1e3)
+awayStart=null
+if(sec>=2){const buf=hrbReadBuf(sid)
+buf.away.push({t:(new Date).toISOString(),s:sec,stage:curStage||1})
+hrbSaveBuf(sid,buf)}}}
+document.addEventListener("visibilitychange",onVis)}
+const renderDone=async()=>{stopAll()
+if(sessId){const buf=hrbReadBuf(sessId)
+if((buf.away||[]).length||Object.keys(buf.pms||{}).length){await callRpc("integrity",{away:buf.away||[],passage_ms:buf.pms||{}}).then(()=>{},()=>{})}await callRpc("gate",{done:true}).then(()=>{},()=>{})
+hrbClearBuf(sessId)}hrbSavePass(null)
+const FLU_ON=false
+const canUpload=!!(state&&state.session)
+h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("تم التسليم","Submitted")}</span>\n        <h1>${X("أحسنت! أنهيت اختبار القراءة بنجاح","Well done! You completed the reading test")}</h1>\n        <p>${X("حُفظت إجاباتك كاملةً، ولا تظهر الدرجة أو المستوى في هذه الشاشة. يمكنك الآن إغلاق الجهاز.","Your answers are saved. Scores and levels are not shown on this screen. You may close the device now.")}</p>\n        ${FLU_ON?`<div class="hrb-flu" id="hrbFluBox">\n          <h3>${X("الطلاقة الجهرية (اختياري)","Oral fluency sample (optional)")}</h3>\n          <p class="muted small">${X("لا يُعتمد التسجيل إلا بتصحيح بشري مزدوج من معلمَين. أقصى مدة 90 ثانية ومحاولتان فقط.","Recordings are marked strictly by two independent human raters. Max 90 seconds, 2 takes.")}</p>\n          <div class="row-actions">\n            <button class="btn btn-ghost btn-small" id="hfRec" type="button">${X("ابدأ التسجيل","Start recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfAgain" type="button" hidden>${X("إعادة المحاولة","Retake")}</button>\n            <button class="btn btn-primary btn-small" id="hfSend" type="button" hidden>${canUpload?X("رفع التسجيل","Upload recording"):X("تنزيل التسجيل للمراقب","Download clip for proctor")}</button>\n            <span id="hfTime" dir="ltr" class="muted">0:00</span>\n          </div>\n          <audio id="hfAu" controls hidden style="margin-top:10px;width:100%"></audio>\n          <p id="hfMsg" class="muted small"></p>\n        </div>`:""}\n        <button class="btn btn-ghost" type="button" id="htExit" style="margin-top:14px">${X("العودة إلى صفحة البداية","Back to start")}</button>\n      </div></section>`)
+document.getElementById("htExit").onclick=()=>{location.hash="#/"}
+if(!FLU_ON)return
+let rec=null,chunks=[],blob=null,takes=0,t0=0,durS=0,iv=null
+const btn=document.getElementById("hfRec"),ag=document.getElementById("hfAgain"),sn=document.getElementById("hfSend"),au=document.getElementById("hfAu"),tt=document.getElementById("hfTime"),msg=document.getElementById("hfMsg")
+const stopRec=()=>{if(iv){clearInterval(iv)
+iv=null}if(rec&&rec.state==="recording")rec.stop()
+if(stream){stream.getTracks().forEach(t=>t.stop())
+stream=null}}
+btn.onclick=async()=>{if(rec&&rec.state==="recording"){stopRec()
+return}if(takes>=2)return
+if(!window.MediaRecorder||!navigator.mediaDevices){msg.textContent=X("الميكروفون غير مدعوم على هذا الجهاز.","Microphone is not supported on this device.")
+return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){msg.textContent=X("تعذّر الوصول إلى الميكروفون.","Could not access microphone.")
+return}chunks=[]
+blob=null
+rec=new MediaRecorder(stream)
+rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)}
+rec.onstop=()=>{durS=Math.max(1,Math.round((Date.now()-t0)/100)/10)
+blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"})
+au.src=URL.createObjectURL(blob)
+au.hidden=false
+sn.hidden=false
+ag.hidden=takes>=2
+btn.hidden=true}
+rec.start()
+takes++
+t0=Date.now()
+btn.textContent=X("إيقاف التسجيل","Stop recording")
+iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3)
+tt.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`
+if(s>=90)stopRec()},250)}
+ag.onclick=()=>{blob=null
+au.hidden=true
+sn.hidden=true
+btn.hidden=false
+btn.textContent=X("ابدأ التسجيل","Start recording")
+tt.textContent="0:00"}
+sn.onclick=async()=>{if(!blob)return
+const dur=durS
+if(!canUpload){const a=document.createElement("a")
+a.href=URL.createObjectURL(blob)
+a.download=`hrb-fluency-${(sessId||"clip").slice(0,8)}.webm`
+a.click()
+msg.textContent=X("تم تنزيل المقطع. سلّمه للمراقب إن طُلب منك.","Clip downloaded. Hand it to your proctor if requested.")
+return}sn.disabled=true
+const uid=state.session.user.id,path=`${uid}/hrb-${(sessId||"s").slice(0,8)}-${Date.now()}.webm`
+const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
+if(up.error){sn.disabled=false
+msg.textContent=X("تعذّر رفع التسجيل. حاول مجددًا.","Could not upload clip. Try again.")
+return}const{error:fe}=await callRpc("fluency",{passage_code:"ORF-EXT",words_total:120,audio_path:path,duration_sec:Math.min(90,dur)})
+msg.textContent=fe?X("تعذّر حفظ التسجيل.","Could not save recording."):X("حُفظ تسجيل الطلاقة بانتظار التصحيح البشري المزدوج.","Fluency recording saved for double human marking.")
+sn.hidden=true
+ag.hidden=true}}
+const renderStage=async(st,sup)=>{if(st&&st.done)return renderDone()
+if(st&&st.expired){hrbSavePass(null)
+return renderLogin(X("انتهت مهلة الجلسة (7 أيام).","This session expired (7-day limit)."))}if(!st||!(st.texts||[]).length)return dropPass(GONE)
+sessId=st.session||sessId
+curStage=st.stage||1
+pStart=Date.now()
+const lap=()=>{const n=Date.now(),d=Math.max(0,n-pStart)
+pStart=n
+return d}
+const opts=sup&&sup.opts||{}
+const cls=["section","hrb-t",opts.contrast?"hrb-hc":"",opts.focus?"hrb-focus":"",opts.gap?"hrb-gap":""].filter(Boolean).join(" ")
+const fSize=opts.size===1.4?"1.35rem":opts.size===1.2?"1.18rem":""
+const buf=hrbReadBuf(sessId)
+const texts=st.texts||[]
+attachIntegrity(sessId)
+const brkBtn=opts.breaks?`<button class="btn btn-ghost btn-small" id="htBrk" type="button">${X("استراحة قصيرة","Short break")}</button>`:""
+h(`<section class="${cls}" id="hrbStageBox" dir="${X("rtl","ltr")}" lang="${X("ar","en")}" style="${fSize?"--hrb-fs:"+fSize:""}">\n        <div class="wrap">\n          <div class="hrb-top">\n            <div><b>${X("معيار حراء للقراءة","Hiraa Reading Benchmark")}</b> · <span>${X(`المرحلة ${curStage} من ${st.of||3}`,`Stage ${curStage} of ${st.of||3}`)}</span></div>\n            <div class="hrb-top-acts">${brkBtn}<span id="htNet" class="muted small"></span></div>\n          </div>\n          <div id="htBrkOv" class="hrb-brk" hidden><div><h2>${X("استراحة معتمدة","Approved break")}</h2><p id="htBrkCnt" dir="ltr">3:00</p><button class="btn btn-primary" id="htBrkEnd" type="button">${X("العودة إلى الاختبار","Resume test")}</button></div></div>\n          ${texts.map((t,ti)=>`<article class="hrb-card hrb-pass">\n            <header><h2>${X(`النص ${t.n||ti+1}`,`Passage ${t.n||ti+1}`)}</h2></header>\n            <div class="hrb-txt" dir="rtl" lang="ar">${(t.pages||[]).map(pg=>`<p>${esc(typeof pg==="string"?pg:pg.t||"")}</p>`).join("")}</div>\n            <div class="hrb-qs">${(t.questions||[]).map((q,qi)=>{const chosen=buf.ans[q.id]!=null?buf.ans[q.id]:q.c
+return`<fieldset class="hrb-q" data-qid="${q.id}"><legend><b>${qi+1}.</b> ${esc(q.q)}</legend>\n                <div class="hrb-opts">${(q.o||[]).map((op,oi)=>`<label class="hrb-opt"><input type="radio" name="q_${q.id}" value="${oi}" ${chosen===oi?"checked":""}><span>${esc(op)}</span></label>`).join("")}</div>\n              </fieldset>`}).join("")}</div>\n          </article>`).join("")}\n          <div class="hrb-foot">\n            <p id="htErr" class="err" role="alert"></p>\n            <button class="btn btn-primary" id="htNext" type="button" style="min-height:44px">${curStage>=(st.of||3)?X("تسليم الاختبار","Submit test"):X("المرحلة التالية","Next stage")}</button>\n          </div>\n        </div>\n      </section>`)
+const netEl=document.getElementById("htNet")
+const saveLocal=(qid,c)=>{const b=hrbReadBuf(sessId)
+b.ans[qid]=c
+hrbSaveBuf(sessId,b)}
+document.querySelectorAll(".hrb-q input[type=radio]").forEach(inp=>inp.onchange=async()=>{const qid=inp.closest("[data-qid]").dataset.qid,val=parseInt(inp.value,10)
+const bm=hrbReadBuf(sessId)
+bm.ms=bm.ms||{}
+const qms=bm.ms[qid]=(bm.ms[qid]||0)+lap()
+hrbSaveBuf(sessId,bm)
+saveLocal(qid,val)
+const{error:se}=await callRpc("submit",{stage:curStage,answers:[{id:qid,c:val,ms:qms}],final:false})
+if(netEl)netEl.textContent=se&&se.gone?X("توقفت الجلسة. أخبر المراقب.","Session stopped. Tell the proctor."):se?X("محفوظ محليًا (بانتظار الشبكة)","Saved locally (offline)"):X("محفوظ","Saved")})
+const brkBtnEl=document.getElementById("htBrk"),brkOv=document.getElementById("htBrkOv"),brkEnd=document.getElementById("htBrkEnd"),brkCnt=document.getElementById("htBrkCnt")
+const endBreak=async()=>{if(brkTmr){clearInterval(brkTmr)
+brkTmr=null}onBreak=false
+brkOv.hidden=true
+pStart=Date.now()
+await callRpc("break",{fn:"off"}).then(()=>{},()=>{})}
+if(brkBtnEl)brkBtnEl.onclick=async()=>{const{data:br,error:be}=await callRpc("break",{fn:"on"})
+if(be||!br||!br.open){toast(X("لا استراحات متبقية (الحد 3 × 3 دقائق).","No breaks remaining (max 3 x 3 min)."))
+return}const bl=hrbReadBuf(sessId)
+bl.lead=(bl.lead||0)+lap()
+hrbSaveBuf(sessId,bl)
+onBreak=true
+brkOv.hidden=false
+const endAt=br.until?Date.parse(br.until):Date.now()+18e4
+const upd=()=>{const left=Math.max(0,Math.ceil((endAt-Date.now())/1e3))
+brkCnt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`
+if(left<=0)endBreak()}
+upd()
+brkTmr=setInterval(upd,500)}
+if(brkEnd)brkEnd.onclick=endBreak
+document.getElementById("htNext").onclick=async e=>{const b=hrbReadBuf(sessId),errEl=document.getElementById("htErr")
+const answers=[],missing=[]
+const bms=b.ms||{}
+texts.forEach(t=>{b.pms["s"+curStage+"p"+(t.n||1)]=(t.questions||[]).reduce((a,q)=>a+(bms[q.id]||0),0);(t.questions||[]).forEach(q=>{const c=b.ans[q.id]!=null?b.ans[q.id]:q.c
+if(c==null)missing.push(q.id)
+else answers.push({id:q.id,c,ms:bms[q.id]||0})})})
+hrbSaveBuf(sessId,b)
+if(missing.length){errEl.textContent=X(`أجب عن جميع الأسئلة قبل المتابعة (المتبقي: ${missing.length}).`,`Answer all questions before continuing (${missing.length} remaining).`)
+return}errEl.textContent=""
+e.target.disabled=true
+await callRpc("integrity",{away:b.away||[],passage_ms:b.pms||{}}).then(()=>{},()=>{})
+const{data:nxt,error:ne}=await callRpc("submit",{stage:curStage,answers,final:true})
+if(ne&&ne.gone)return dropPass(GONE)
+if(ne){e.target.disabled=false
+errEl.textContent=X("تعذّر الإرسال مؤقتًا. إجاباتك محفوظة محليًا؛ حاول بعد قليل.","Submission failed temporarily. Your answers are saved locally; retry shortly.")
+return}if(nxt&&nxt.missing){e.target.disabled=false
+errEl.textContent=X(`ما زالت هناك ${nxt.missing} أسئلة بلا إجابة.`,`${nxt.missing} questions still unanswered.`)
+return}renderStage(nxt,sup)}}
+const startExam=async()=>{loading()
+const{data:st,error:se}=await callRpc("start",{})
+if(isNet(se))return renderOffline(startExam)
+if(se&&se.gone)return dropPass(GONE)
+if(se){if(/session wait/.test(se.message||""))return renderWait("wait")
+if(/session closed/.test(se.message||"")){hrbSavePass(null)
+return renderLogin(X("أُغلقت الجلسة.","Session closed."))}return renderLogin(se.message||X("تعذّر بدء الاختبار.","Could not start test."))}if(!st){hrbSavePass(null)
+return renderLogin(X("لا جلسة قراءة نشطة.","No active reading session."))}sessId=st.session||sessId
+const{data:sup}=await callRpc("support",{}).then(r=>r,()=>({data:null}))
+renderStage(st,sup)}
+const qt=params&&params.get("t")
+if(qt){loading()
+try{history.replaceState(null,"",location.pathname+location.search+"#/hrb-test"+(params.get("lang")?"?lang="+(en?"en":"ar"):""))}catch(e){}const openQt=()=>sb.rpc("rp_pass_open",{p_token:qt})
+let{data:o,error:e}=await openQt()
+for(let i=0;i<2&&isNet(e);i++){await new Promise(r=>setTimeout(r,1500));({data:o,error:e}=await openQt())}if(isNet(e))return renderLogin(X("تعذّر الاتصال. امسح بطاقتك مرة أخرى حين يعود.","Connection failed. Scan your card again when it returns."))
+if(e||!o||o.blocked)return renderLogin(o&&o.blocked==="staff"?X("بطاقة طالب: لا تُفتح من حساب كادر المدرسة.","Student card: cannot open from staff account."):X("تعذّر فتح البطاقة أو انتهت صلاحيتها.","Could not open card or it expired."))
+pass=o
+sessId=o.session
+hrbSavePass(o)
+return enterGate()}if(pass&&pass.k)return enterGate()
+if(state.session&&!isStaff()){const{data:st}=await sb.rpc("rp_ext_status",{p_window:params&&params.get("window")||null}).then(r=>r,()=>({data:null}))
+if(st)return startExam()}renderLogin()}async function pageMaeyarReading(params){const h=navH()
+const ALL_V=["school","inspect","class","student","passes","fluency","cal"]
+const view=ALL_V.includes(params.get("view"))?params.get("view"):"school"
+const demo=params.get("demo")==="1"
+const en=params.get("lang")?params.get("lang")==="en":LANG==="en"
+const X=(a,b)=>en?b:a
+setNav(state.session?"teacher":"")
+if(!state.session&&!demo){location.hash="#/login"
+return}loading()
+const u=o=>`#/maeyar-reading?${Object.entries({view,demo:demo?"1":"",lang:en?"en":"ar",school:params.get("school")||"",class:params.get("class")||"",student:params.get("student")||"",...o}).filter(([,v])=>v).map(([k,v])=>k+"="+encodeURIComponent(v)).join("&")}`
+const tabsList=[["school",X("تقرير المدرسة","School")],["inspect",X("التفتيش","Inspection")],["class",X("الشعبة","Class")],["student",X("الطالب/ولي الأمر","Student/Parent")],["passes",X("إصدار البطاقات","Passes")],...demo||isSuper()?[["fluency",X("تصحيح الطلاقة","Fluency")],["cal",X("المعايرة","Calibration")]]:[]]
+const hdr=`<section class="page-head bench-hero slim no-print no-tr" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap">\n      <div class="crumbs"><a href="${demo?sampleExit(en):"#/maeyar-ops"}">${X("معيار حراء","Hiraa Benchmark")}</a></div>\n      <h1>${X("معيار حراء للقراءة الخارجي","Hiraa Reading Benchmark")}</h1>\n      <p>${X("اختبار قراءة معياري مستقل متكيّف على مقياس حراء (200–750)، مع الطلاقة الجهرية والدمج.","Independent adaptive Arabic reading benchmark on the Hiraa Scale (200–750), with oral fluency and inclusion.")}</p>\n      <div class="bh-actions">\n        <a class="btn btn-ghost btn-small" href="${u({lang:en?"ar":"en"})}">${X("English version","النسخة العربية")}</a>\n        <a class="btn btn-ghost btn-small" href="${u({demo:demo?"":"1"})}">${demo?X("إغلاق العيّنة","Close sample"):X("معاينة عيّنة","Preview sample")}</a>\n        <button class="btn btn-primary btn-small" type="button" onclick="hiraPrintMain()">${X("تصدير PDF / طباعة","Export PDF / Print")}</button>\n      </div>\n      <div class="seg" style="margin-top:10px">\n        ${tabsList.map(([k,l])=>`<a role="button" href="${u({view:k})}" aria-pressed="${view===k}">${l}</a>`).join("")}\n      </div></div></section>`
+const banner=`${demo?mrStrip(en):""}<div class="mx-status"><b>${X("تقدير تمهيدي قبل المعايرة الميدانية","Preliminary pre-calibration estimate")}</b> ${X("تُعرض الدرجات والأطوار بوضوح بوصفها تمهيدية حتى تكتمل المعايرة الميدانية (100 استجابة لكل بند فأكثر).","Scores and phases are labelled preliminary until empirical calibration (100+ responses per item) is complete.")}</div>`
+const wrapDoc=(title,body)=>h(`${hdr}<section class="section" style="padding-top:22px"><div class="wrap print-main idoc dr-rep mr-doc no-tr" dir="${X("rtl","ltr")}" lang="${X("ar","en")}" data-t="${esc(title)}">${banner}${body}</div></section>`)
+let data=null,err=null
+if(demo){data=HRB_DEMO[view]()}else if(view==="school"){const sch=params.get("school")||state.profile&&state.profile.school_id;({data,error:err}=await sb.rpc("rp_ext_school_report",{p_school:sch}))}else if(view==="inspect"){const sch=params.get("school")||state.profile&&state.profile.school_id;({data,error:err}=await sb.rpc("rp_ext_inspect",{p_school:sch}))}else if(view==="class"){({data,error:err}=await sb.rpc("rp_ext_class_report",{p_class:params.get("class")}))}else if(view==="student"){({data,error:err}=await sb.rpc("rp_ext_student_report",{p_student:params.get("student")||null}))}else if(view==="passes"){const rs=isSuper()?await sb.rpc("rp_ops_state").then(r=>r,()=>({data:null})):{data:null}
+const S1=((rs&&rs.data&&rs.data.schools||[])[0]||{}).id
+const sch=params.get("school")||isSuper()&&S1||state.profile&&state.profile.school_id
+const cls=sch?await sb.rpc("rp_ops_classes",{p_school:sch}):{data:null,error:{message:"no_school"}}
+data={schools:rs&&rs.data&&rs.data.schools||[],classes:cls&&cls.data&&cls.data.classes||[],windows:cls&&cls.data&&cls.data.windows||[],school:sch}
+err=cls&&cls.error}else if(view==="fluency"){if(!isSuper()){wrapDoc(X("تصحيح الطلاقة","Fluency Marking"),`<div class="empty">${X("هذه الصفحة للمشرف العام فقط.","This view is for the platform team only.")}</div>`)
+return}({data,error:err}=await sb.rpc("rp_fluency_queue",{p_window:params.get("window")||null}))}else if(view==="cal"){if(!isSuper()){wrapDoc(X("المعايرة","Calibration"),`<div class="empty">${X("هذه الصفحة للمشرف العام فقط.","This view is for the platform team only.")}</div>`)
+return}({data,error:err}=await sb.rpc("rp_ops_state"))}if(err||!data){wrapDoc(X("معيار القراءة","Reading Benchmark"),`<div class="empty"><strong>${X("لا بيانات متاحة لهذا العرض بعد","No data available for this view yet")}</strong><p>${X("افتح «معاينة عيّنة» للاطلاع على شكل التقرير الكامل.","Open “Preview sample” to view the complete report layout.")}</p></div>`)
+return}if(view==="school"){const R=data,rows=R.rows||[],part=R.assigned?Math.round(R.submitted*100/R.assigned):0
+const inc=(R.inclusion||[]).map(x=>`<tr><td>${esc((HRB_INC[x.k]||[x.k,x.k])[en?1:0])}</td><td>${x.n===-1?X("أقل من 5","Fewer than 5"):x.n}</td></tr>`).join("")
+wrapDoc(X("تقرير المدرسة · معيار القراءة","School Report · Reading Benchmark"),`<header class="mr-cover"><h2>${esc((en?R.school.name_en:R.school.name_ar)||"")}</h2><p>${esc((en&&R.window?R.window.name_en:(R.window||{}).name_ar)||"")}</p></header>\n        <div class="kpis"><div><b>${R.submitted||0}</b><span>${X(`من ${R.assigned||0} طالبًا`,`of ${R.assigned||0} students`)}</span></div><div><b>${part}%</b><span>${X("المشاركة","Participation")}</span></div><div><b>${R.fluency&&R.fluency.mean_wcpm!=null?R.fluency.mean_wcpm:"—"}</b><span>${X("متوسط الطلاقة (كلمة/د)","Mean fluency (WCPM)")}</span></div></div>\n        <h3>1. ${X("النتائج لكل صف ومسار","Results by grade and track")}</h3>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("الصف","Grade")}</th><th>${X("المسار","Track")}</th><th>${X("الطلاب","Students")}</th><th>${X("متوسط الدرجة","Mean score")}</th><th>${X("توزيع الأطوار الخمسة","Five-phase distribution")}</th><th>${X("المهارات الأربع","Skills")}</th></tr></thead><tbody>\n        ${rows.map(r=>r.hid?`<tr><td>${r.year_group}</td><td>${r.track}</td><td>${X("أقل من 5","&lt;5")}</td><td colspan="3">${mrHid(en)}</td></tr>`:`<tr><td>${r.year_group}</td><td>${r.track}</td><td>${r.n}</td><td><bdi dir="ltr"><b>${Math.round(r.mean_theta)}</b> ±${Math.round(r.se_mean||0)}</bdi></td><td class="mr-bc">${hrbBar(r.phases,en)}</td><td>${Object.entries(r.skills||{}).map(([k,v])=>`${HRB_SK[k][en?1:0]}: ${Math.round(v)}%`).join(" · ")}</td></tr>`).join("")}\n        </tbody></table></div>\n        <h3>2. ${X("الدمج والتكييفات","Inclusion and accommodations")}</h3>\n        ${inc?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("التكييف","Accommodation")}</th><th>${X("الطلاب","Students")}</th></tr></thead><tbody>${inc}</tbody></table></div>`:`<p class="muted">${X("لا تكييفات مسجّلة في هذه النافذة.","No accommodations recorded in this window.")}</p>`}`)
+return}if(view==="inspect"){const R=data,schId=R.school&&R.school.id||params.get("school")||state.profile&&state.profile.school_id
+wrapDoc(X("صفحة التفتيش · معيار القراءة","Inspection Page · Reading Benchmark"),`<header class="mr-cover"><h2>${esc((en?R.school.name_en:R.school.name_ar)||"")}</h2><p>${X("ملخص التحصيل والمهارات والاتجاه عبر النوافذ.","Summary of attainment, reading skills and trend across windows.")}</p></header>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("المرحلة","Phase")}</th><th>${X("المسار","Track")}</th><th>${X("الطلاب","Students")}</th><th>${X("متوسط الدرجة","Mean score")}</th><th>${X("المهارات","Skills")}</th></tr></thead><tbody>\n        ${(R.phases||[]).map(p=>p.hid?`<tr><td>${p.ph}</td><td>${p.track}</td><td>&lt;5</td><td colspan="2">${mrHid(en)}</td></tr>`:`<tr><td>${X("المرحلة ","Phase ")}${p.ph}</td><td>${p.track}</td><td>${p.n}</td><td><bdi dir="ltr">${Math.round(p.mean_theta)}</bdi></td><td>${Object.entries(p.skills||{}).map(([k,v])=>`${HRB_SK[k][en?1:0]}: ${Math.round(v)}%`).join(" · ")}</td></tr>`).join("")}\n        </tbody></table></div>\n        <h3>${X("الاتجاه عبر النوافذ","Trend across windows")}</h3>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("العام","Year")}</th><th>${X("النافذة","Window")}</th><th>${X("الطلاب","Students")}</th><th>${X("متوسط الدرجة","Mean score")}</th></tr></thead><tbody>\n        ${(R.trend||[]).map(t=>`<tr><td><bdi dir="ltr">${esc(t.year)}</bdi></td><td>${esc(t.code)}</td><td>${t.n}</td><td><bdi dir="ltr">${Math.round(t.mean_theta)}</bdi></td></tr>`).join("")}\n        </tbody></table></div>\n        <h3>${X("الاتجاه السابق للمدرسة (مدخل يدوي)","School prior trend (manual entry)")}</h3>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("العام","Year")}</th><th>${X("النافذة","Window")}</th><th>${X("العدد","N")}</th><th>${X("ضمن التوقع%","In line %")}</th><th>${X("فوق التوقع%","Above %")}</th><th>${X("المتوسط","Mean")}</th><th>${X("المصدر","Source")}</th><th class="no-print"></th></tr></thead><tbody>\n        ${(R.prior||[]).map(t=>`<tr><td><bdi dir="ltr">${esc(t.year)}</bdi></td><td>${esc(t.code)}</td><td>${t.n}</td><td>${t.pin!=null?t.pin+"%":"—"}</td><td>${t.pab!=null?t.pab+"%":"—"}</td><td>${t.mean_theta!=null?Math.round(t.mean_theta):"—"}</td><td>${esc(en&&t.source_en||t.source||"")}</td><td class="no-print"><button class="btn btn-ghost btn-small hrb-tr-del" type="button" data-id="${t.id}">${X("حذف","Delete")}</button></td></tr>`).join("")||`<tr><td colspan="8" class="muted">${X("لا سجلات سابقة بعد.","No prior records yet.")}</td></tr>`}\n        </tbody></table></div>\n        <form id="hrbTrendForm" class="hrb-form no-print">\n          <h4>${X("إضافة أو تحديث سجل سابق","Add or update prior trend")}</h4>\n          <div class="hrb-grid">\n            <label><span>${X("العام","Year")}</span><input id="htrY" dir="ltr" placeholder="2025-2026" required></label>\n            <label><span>${X("النافذة","Window")}</span><select id="htrC"><option value="BOY">BOY</option><option value="MOY">MOY</option><option value="EOY">EOY</option></select></label>\n            <label><span>${X("الطلاب (>=5)","Students (>=5)")}</span><input id="htrN" type="number" min="5" value="30" required></label>\n            <label><span>${X("ضمن التوقع %","In line %")}</span><input id="htrIn" type="number" min="0" max="100"></label>\n            <label><span>${X("فوق التوقع %","Above %")}</span><input id="htrAb" type="number" min="0" max="100"></label>\n            <label><span>${X("المتوسط","Mean score")}</span><input id="htrMt" type="number" min="150" max="850" step="0.1"></label>\n            <label><span>${X("المصدر","Source")}</span><input id="htrSr" placeholder="${X("تقرير داخلي","Internal report")}" required></label>\n          </div>\n          <button class="btn btn-primary btn-small" type="submit">${X("حفظ الاتجاه","Save trend")}</button>\n        </form>`)
+const tf=document.getElementById("hrbTrendForm")
+if(tf)tf.onsubmit=async e=>{e.preventDefault()
+if(demo){toast(X("وضع العيّنة: لا يُحفظ شيء.","Sample mode: nothing saved."))
+return}const{error:te}=await sb.rpc("rp_ext_trend_save",{p_school:schId,p_year:document.getElementById("htrY").value.trim(),p_code:document.getElementById("htrC").value,p_n:parseInt(document.getElementById("htrN").value,10),p_inline:document.getElementById("htrIn").value===""?null:parseInt(document.getElementById("htrIn").value,10),p_above:document.getElementById("htrAb").value===""?null:parseInt(document.getElementById("htrAb").value,10),p_source:document.getElementById("htrSr").value.trim(),p_mean_theta:document.getElementById("htrMt").value===""?null:parseFloat(document.getElementById("htrMt").value)})
+if(te){toast(X("تعذّر الحفظ: ","Save failed: ")+te.message)
+return}toast(X("حُفظ السجل","Saved"))
+pageMaeyarReading(params)}
+document.querySelectorAll(".hrb-tr-del").forEach(b=>b.onclick=async()=>{if(demo){toast(X("وضع العيّنة: لا يُحذف شيء.","Sample mode: nothing deleted."))
+return}const{error:de}=await sb.rpc("rp_ext_trend_delete",{p_id:b.dataset.id})
+if(de){toast(X("تعذّر الحذف: ","Delete failed: ")+de.message)
+return}toast(X("حُذف السجل","Deleted"))
+pageMaeyarReading(params)})
+return}if(view==="class"){const R=data,doneIds=(R.students||[]).filter(s=>s.session_id&&s.status==="done").map(s=>s.session_id)
+wrapDoc(X("تقرير الشعبة · معيار القراءة","Class Report · Reading Benchmark"),`<header class="mr-cover"><h2>${esc(R.class.name||"")} · ${R.class.track}</h2><p>${R.has_library?X("توصيات مرتبطة مباشرة بمكتبة حراء (1,450 كتابًا).","Direct Hiraa library links (1,450 books)."):X("مدرسة مستقلة: نطاق قرائية محايد موجّه لكل طالب.","Standalone school: neutral guided reading band per student.")}</p></header>\n        ${doneIds.length?`<div class="row-actions no-print" style="margin-bottom:10px"><button class="btn btn-primary btn-small" id="hrbRelAll" type="button">${X("إتاحة جميع النتائج لولي الأمر","Release all to parents")}</button></div>`:""}\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("الطالب","Student")}</th><th>${X("الطور","Phase")}</th><th>${X("الدرجة","Score")}</th><th>${X("النمو","Growth")}</th><th>${X("نطاق القراءة","Reading band")}</th><th>${X("الطلاقة","Fluency")}</th><th>${X("ملاحظات","Flags")}</th><th class="no-print">${X("ولي الأمر","Parent")}</th></tr></thead><tbody>\n        ${(R.students||[]).map(s=>`<tr><td>${esc((en?s.name_en:s.name)||s.name||"")}</td><td>${s.phase?HRB_PH[s.phase][en?1:0]:"—"}</td><td>${s.theta!=null?`<bdi dir="ltr">${s.theta} ±${s.margin}</bdi>`:"—"}</td><td>${hrbGv(s.growth_verdict,s.delta_theta,s.delta_threshold,en)}</td><td>${s.reading_band?`<bdi dir="ltr">${s.reading_band[0]}–${s.reading_band[1]}</bdi>`:"—"}</td><td>${s.fluency&&s.fluency.wcpm!=null?`${s.fluency.wcpm} (${s.fluency.acc}%)`:"—"}</td><td>${[s.non_standard?X("إدارة غير قياسية","Non-standard"):"",s.away_count?X(`خروج: ${s.away_count}`,`Away: ${s.away_count}`):"",s.rapid_count?X("سرعة غير طبيعية","Rapid"):""].filter(Boolean).join(" · ")||"—"}</td><td class="no-print">${s.session_id&&s.status==="done"?`<button class="btn btn-small ${s.released?"btn-ghost":"btn-primary"} hrb-rel" type="button" data-sid="${s.session_id}" data-on="${s.released?0:1}">${s.released?X("إخفاء","Hide"):X("إتاحة","Release")}</button>`:"—"}</td></tr>`).join("")}\n        </tbody></table></div>`)
+const ra=document.getElementById("hrbRelAll")
+if(ra)ra.onclick=async()=>{if(demo){toast(X("وضع العيّنة: تمت محاكاة الإتاحة.","Sample mode: release simulated."))
+return}ra.disabled=true
+const{error:re}=await sb.rpc("rp_ext_release",{p_sessions:doneIds,p_release:true})
+if(re){ra.disabled=false
+toast(X("تعذّرت الإتاحة: ","Release failed: ")+re.message)
+return}toast(X("أُتيحت النتائج لأولياء الأمور","Results released to parents"))
+pageMaeyarReading(params)}
+document.querySelectorAll(".hrb-rel").forEach(b=>b.onclick=async()=>{if(demo){toast(X("وضع العيّنة: تمت محاكاة التغيير.","Sample mode: toggled."))
+return}b.disabled=true
+const on=b.dataset.on==="1"
+const{error:re}=await sb.rpc("rp_ext_release",{p_sessions:[b.dataset.sid],p_release:on})
+if(re){b.disabled=false
+toast(X("تعذّر التحديث: ","Update failed: ")+re.message)
+return}toast(on?X("أُتيحت النتيجة لولي الأمر","Released to parent"):X("حُجبت النتيجة","Hidden"))
+pageMaeyarReading(params)})
+return}if(view==="passes"){const R=data
+wrapDoc(X("إصدار البطاقات · معيار القراءة","Issue Passes · Reading Benchmark"),`<header class="mr-cover"><h2>${X("إصدار بطاقات الدخول وورقة المراقب","Issue student login cards and proctor sheet")}</h2><p>${X("تظهر الرموز الورقية مرة واحدة فقط عند الطباعة. يُحفظ التجزئة SHA-256 فقط في القاعدة.","Fallback codes are shown once for printing. Only SHA-256 hashes are stored.")}</p></header>\n        <div class="hrb-form">\n          <div class="hrb-grid">\n            ${(R.schools||[]).length?`<label><span>${X("المدرسة","School")}</span><select id="hpSch">${R.schools.map(s=>`<option value="${s.id}" ${s.id===R.school?"selected":""}>${esc((en?s.name_en||s.name_ar:s.name_ar||s.name_en)||s.name||"")}</option>`).join("")}</select></label>`:""}\n            <label><span>${X("الشعبة","Class")}</span><select id="hpCls">${(R.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)} (${X("الصف ","G")}${c.year_group} · ${c.students||0})</option>`).join("")}</select></label>\n            <label><span>${X("النافذة","Window")}</span><select id="hpWin">${(R.windows||[]).map(w=>`<option value="${w.id}">${esc(en?w.name_en||w.name_ar:w.name_ar||w.name_en)}</option>`).join("")}</select></label>\n            <label><span>${X("صلاحية البطاقة (ساعات)","Validity (hours)")}</span><input id="hpHrs" type="number" min="1" max="168" value="48"></label>\n          </div>\n          <button class="btn btn-primary" id="hpIssue" type="button">${X("إصدار وطباعة البطاقات + رابط المراقب","Issue & print cards + proctor link")}</button>\n        </div>\n        <div id="hpRes" style="margin-top:16px"></div>`)
+const schSel=document.getElementById("hpSch")
+if(schSel)schSel.onchange=()=>{location.hash=u({view:"passes",school:schSel.value})}
+document.getElementById("hpIssue").onclick=async e=>{const box=document.getElementById("hpRes")
+if(demo){box.innerHTML=`<div class="empty"><b>${X("معاينة عيّنة:","Sample preview:")}</b> ${X("رابط المراقب يفتح","Proctor link opens")} <code dir="ltr">#/proctor?mode=reading&amp;t=DEMO</code> ${X("وبطاقة الطالب تفتح","and student card opens")} <code dir="ltr">#/hrb-test?t=DEMO</code></div>`
+return}const cid=document.getElementById("hpCls").value,wid=document.getElementById("hpWin").value,hrs=parseInt(document.getElementById("hpHrs").value,10)||48
+if(!cid||!wid){toast(X("اختر الشعبة والنافذة أولًا.","Choose class and window first."))
+return}e.target.disabled=true
+const{data:res,error:ie}=await sb.rpc("rp_proctor_issue",{p_class:cid,p_window:wid,p_expires_hours:hrs})
+e.target.disabled=false
+if(ie||!res){box.innerHTML=`<p class="err">${esc(ie&&ie.message||X("تعذّر الإصدار","Issue failed"))}</p>`
+return}const pLink=appUrl()+"#/proctor?mode=reading&t="+encodeURIComponent(res.token||"")
+box.innerHTML=`<div class="mr-sure"><h3>${X("تم إصدار البطاقات بنجاح","Passes issued")} (${(res.passes||[]).length})</h3>\n          <p>${X("رابط كشف المراقب:","Proctor sheet link:")} <a href="${pLink}" dir="ltr">${esc(pLink)}</a></p>\n          <button class="btn btn-primary btn-small" id="hpReprint" type="button">${X("إعادة الطباعة","Print again")}</button></div>`
+document.getElementById("hpReprint").onclick=()=>hrbPrintPasses(res)
+hrbPrintPasses(res)}
+return}if(view==="fluency"){const Q=Array.isArray(data)?data:[]
+wrapDoc(X("طابور تصحيح الطلاقة · معيار القراءة","Fluency Marking Queue · Reading Benchmark"),`<header class="mr-cover"><h2>${X("التصحيح البشري المزدوج للطلاقة الجهرية","Double-human marking for oral fluency")}</h2><p>${X("كل تسجيل يصحّحه معلمان مستقلّان بلا اطّلاع متبادل؛ وعند التباين يُحال إلى محكّم ثالث. صفر ذكاء اصطناعي.","Every recording is marked independently by two human raters; discrepancies go to a third adjudicator. Zero AI scores.")}</p></header>\n        <div class="table-wrap"><table class="admin-table"><thead><tr><th>${X("النص","Passage")}</th><th>${X("المسار","Track")}</th><th>${X("الكلمات","Words")}</th><th>${X("الحالة","Status")}</th><th>${X("التقديرات","Marks")}</th><th>${X("النتيجة","Official")}</th><th class="no-print"></th></tr></thead><tbody>\n        ${Q.map(f=>`<tr><td dir="ltr">${esc(f.passage_code)}</td><td>${f.track}</td><td>${f.words_total}</td><td>${esc(f.status)}</td><td>${f.marks_count||0}</td><td>${f.official_wcpm!=null?`${f.official_wcpm} WCPM · ${f.official_acc}% · P${f.official_prosody}`:"—"}</td><td class="no-print">${["pending","one_marked","adjudicate"].includes(f.status)?`<button class="btn btn-primary btn-small hrb-fm-open" type="button" data-id="${f.id}" data-words="${f.words_total}" data-path="${esc(f.audio_path||"")}">${X("تصحيح","Mark")}</button>`:"—"}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">${X("الطابور فارغ.","Queue is empty.")}</td></tr>`}\n        </tbody></table></div>\n        <div id="hfPanel" class="hrb-form" hidden></div>`)
+const panel=document.getElementById("hfPanel")
+document.querySelectorAll(".hrb-fm-open").forEach(b=>b.onclick=async()=>{const fid=b.dataset.id,wt=parseInt(b.dataset.words,10)||120,ap=b.dataset.path
+panel.hidden=false
+let aUrl=""
+if(!demo&&ap){const{data:su}=await sb.storage.from("bench-audio").createSignedUrl(ap,3600)
+aUrl=su&&su.signedUrl||""}panel.innerHTML=`<h3>${X("نموذج التقدير البشري المستقل","Independent human marking form")}</h3>\n          ${aUrl?`<audio controls src="${esc(aUrl)}" style="width:100%;margin-bottom:10px"></audio>`:`<p class="muted small">${X("لا رابط صوتي في وضع المعاينة.","No audio clip in preview mode.")}</p>`}\n          <div class="hrb-grid">\n            <label><span>${X("آخر كلمة مقروءة (0–"+wt+")","Last word read (0–"+wt+")")}</span><input id="hfmLast" type="number" min="0" max="${wt}" value="${Math.min(wt,80)}"></label>\n            <label><span>${X("أرقام الكلمات الخاطئة (مفصولة بفاصلة)","Error word numbers (comma-separated)")}</span><input id="hfmErr" dir="ltr" placeholder="5, 12"></label>\n            <label><span>${X("التنغيم (1–4)","Prosody (1–4)")}</span><select id="hfmPro"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>\n            <label><span>${X("ملاحظة","Note")}</span><input id="hfmNote"></label>\n          </div>\n          <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="hfmUn" type="checkbox"><span>${X("غير قابل للتقدير (ضوضاء/صمت)","Unscorable (noise/silence)")}</span></label>\n          <button class="btn btn-primary btn-small" id="hfmSave" type="button">${X("اعتماد التقدير","Submit mark")}</button>`
+document.getElementById("hfmSave").onclick=async ev=>{if(demo){toast(X("وضع العيّنة: لم يُحفظ التقدير.","Sample mode: not saved."))
+return}const un=document.getElementById("hfmUn").checked
+const errs=document.getElementById("hfmErr").value.split(/[,،\s]+/).map(x=>parseInt(x,10)).filter(x=>x>0)
+ev.target.disabled=true
+const{data:mr,error:me}=await sb.rpc("rp_fluency_mark",{p_fluency:fid,p_last_word:un?null:parseInt(document.getElementById("hfmLast").value,10),p_err_words:errs,p_prosody:un?null:parseInt(document.getElementById("hfmPro").value,10),p_note:document.getElementById("hfmNote").value.trim()||null,p_unscorable:un})
+if(me){ev.target.disabled=false
+toast(X("تعذّر الحفظ: ","Failed: ")+me.message)
+return}toast(X("حُفظ التقدير · الحالة: ","Saved · status: ")+(mr&&mr.status))
+pageMaeyarReading(params)}})
+return}if(view==="cal"){const wins=data&&data.windows||[],bk=data&&data.bank||{}
+wrapDoc(X("المعايرة وإعادة الاحتساب · معيار القراءة","Calibration & Rescoring · Reading Benchmark"),`<header class="mr-cover"><h2>${X("لوحة المعايرة الإحصائية (للمشرف العام وحده)","Statistical calibration console (Super Admin only)")}</h2><p>${X("بنود نصوص الجسر محمية تلقائيًا (fixed = true). يُنصح بالتشغيل التجريبي (dry-run) قبل أي تطبيق.","Anchor passage items are auto-locked (fixed = true). Always run a dry-run before applying.")}</p></header>\n        <div class="kpis"><div><b>${bk.total||0}</b><span>${X("إجمالي النصوص","Total passages")}</span></div><div><b>${bk.anchors||0}</b><span>${X("نصوص جسر محمية","Locked anchors")}</span></div><div><b dir="ltr">${bk.l1||0} / ${bk.l2||0}</b><span>L1 / L2</span></div></div>\n        <div class="hrb-form">\n          <h3>1. ${X("تصدير الاستجابات مجهولة الهوية","Export anonymised responses")}</h3>\n          <div class="hrb-grid">\n            <label><span>${X("النافذة","Window")}</span><select id="hcWin"><option value="">${X("الكل","All")}</option>${wins.map(w=>`<option value="${w.id}">${esc(en?w.name_en||w.name_ar:w.name_ar||w.name_en)}</option>`).join("")}</select></label>\n            <label><span>${X("المسار","Track")}</span><select id="hcTr"><option value="">${X("الكل","All")}</option><option value="L1">L1</option><option value="L2">L2</option></select></label>\n          </div>\n          <button class="btn btn-primary btn-small" id="hcExp" type="button">${X("تصدير JSON للمعايرة","Export JSON")}</button>\n        </div>\n        <div class="hrb-form" style="margin-top:14px">\n          <h3>2. ${X("تطبيق معاملات المعايرة الجديدة (rp_cal_apply)","Apply calibrated item parameters")}</h3>\n          <textarea id="hcJson" rows="5" dir="ltr" placeholder='[{"item_id":"...","b":510.2,"irt_se":12.4,"infit":0.98,"outfit":1.02}]'></textarea>\n          <div class="row-actions" style="margin-top:8px">\n            <button class="btn btn-ghost btn-small" id="hcDry" type="button">${X("معاينة تجريبية (Dry-run)","Dry-run")}</button>\n            <button class="btn btn-primary btn-small" id="hcApply" type="button">${X("تطبيق فعلي","Apply")}</button>\n          </div>\n        </div>\n        <div class="hrb-form" style="margin-top:14px">\n          <h3>3. ${X("إعادة احتساب نافذة بأثر رجعي (rp_rescore_window)","Rescore window retroactively")}</h3>\n          <div class="hrb-grid">\n            <label><span>${X("النافذة","Window")}</span><select id="hrWin">${wins.map(w=>`<option value="${w.id}">${esc(en?w.name_en||w.name_ar:w.name_ar||w.name_en)}</option>`).join("")}</select></label>\n            <label><span>${X("إصدار النموذج","Model version")}</span><input id="hrMod" dir="ltr" value="rp-ext-2"></label>\n          </div>\n          <div class="row-actions" style="margin-top:8px">\n            <button class="btn btn-ghost btn-small" id="hrDry" type="button">${X("معاينة الأثر (Dry-run)","Dry-run")}</button>\n            <button class="btn btn-primary btn-small" id="hrApply" type="button">${X("إعادة احتساب فعلية","Rescore")}</button>\n          </div>\n        </div>\n        <pre id="hcOut" class="hrb-out" dir="ltr" hidden></pre>`)
+const out=document.getElementById("hcOut"),show=obj=>{out.hidden=false
+out.textContent=JSON.stringify(obj,null,2)}
+document.getElementById("hcExp").onclick=async()=>{if(demo)return show({dry:true,rows:0,note:"sample mode"})
+const{data:d,error:e}=await sb.rpc("rp_cal_export",{p_window:document.getElementById("hcWin").value||null,p_track:document.getElementById("hcTr").value||null})
+if(e)return show({error:e.message})
+const a=document.createElement("a")
+a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}))
+a.download=`hrb-cal-export-${(new Date).toISOString().slice(0,10)}.json`
+a.click()
+show({exported_rows:d&&d.rows?d.rows.length:0})}
+const runApply=async dry=>{if(demo)return show({dry,would_update:0,skipped_fixed:0,bad:0})
+let arr
+try{arr=JSON.parse(document.getElementById("hcJson").value||"[]")}catch(e){return show({error:"Invalid JSON"})}if(!dry&&!confirm(X("تطبيق معاملات المعايرة الجديدة على البنود غير المقفولة؟","Apply new parameters to unlocked external items?")))return
+const{data:d,error:e}=await sb.rpc("rp_cal_apply",{p_items:arr,p_dry:dry})
+show(e?{error:e.message}:d)}
+document.getElementById("hcDry").onclick=()=>runApply(true)
+document.getElementById("hcApply").onclick=()=>runApply(false)
+const runRescore=async dry=>{if(demo)return show({dry,sessions:0,mean_abs_shift:0,max_abs_shift:0})
+const wid=document.getElementById("hrWin").value,mod=document.getElementById("hrMod").value.trim()||"rp-ext-2"
+if(!dry&&!confirm(X("إعادة احتساب نتائج هذه النافذة بأثر رجعي؟","Retroactively rescore all sessions in this window?")))return
+const{data:d,error:e}=await sb.rpc("rp_rescore_window",{p_window:wid,p_model_version:mod,p_dry:dry})
+show(e?{error:e.message}:d)}
+document.getElementById("hrDry").onclick=()=>runRescore(true)
+document.getElementById("hrApply").onclick=()=>runRescore(false)
+return}const c=data.current||{}
+wrapDoc(X("تقرير القراءة","Reading Report"),`<header class="mr-cover"><h2>${X("طور القراءة: ","Reading Phase: ")}${c.phase?HRB_PH[c.phase][en?1:0]:"—"}</h2><p>${esc(en?data.notice_en:data.notice_ar)}</p></header>\n      ${c.theta!=null?`<div class="kpis"><div><b dir="ltr">${c.theta} ±${c.margin}</b><span>${X("الدرجة الموحّدة","Scale score")}</span></div><div><b dir="ltr">${c.reading_band?c.reading_band[0]+"–"+c.reading_band[1]:"—"}</b><span>${X("نطاق الكتب المناسب","Guided reading band")}</span></div><div><b>${c.fluency?c.fluency.wcpm:"—"}</b><span>${X("الطلاقة (كلمة/د)","Fluency (WCPM)")}</span></div></div>`:`<p>${X("ابدأ بالقراءة في نطاقك المناسب مع معلمك.","Start reading at your guided band with your teacher.")}</p>`}`)}async function isdRun(box,l,items,pool,u,en){const T=(a,e)=>en?e:a,dr=en?' dir="ltr"':""
 const me=state.session&&state.session.user.id,stu=!!me&&isStudent()&&!state.viewAs,school=state.profile&&state.profile.school_id
 const qHtml=x=>(x.kind==="quran"?`<span class="td-quran isd-q">﴿${esc(x.quote_ar)}﴾</span>`:`<span class="isd-h">«${esc(x.quote_ar)}»</span>`)+(en&&x.quote_en?`<span class="isd-en" dir="ltr">${esc(x.quote_en)}</span>`:"")
 const seeded=seed=>{let h=0
