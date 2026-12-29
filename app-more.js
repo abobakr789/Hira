@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="bcb683ea0ec1"
+window.__moreBuild="43eabf54fcc3"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -12410,6 +12410,8 @@ d.showModal()}}var pcIc=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill
 var pcUrl=t=>appUrl()+"#/proctor?t="+encodeURIComponent(t)
 async function pageProctor(params){const h=navH()
 setNav("")
+const en0=params&&params.get("lang")?params.get("lang")==="en":LANG==="en"
+document.title=en0?"Hiraa | Proctor Portal":"حراء | بوابة المراقب"
 const KEY="hiraa.proctor",rd=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")||{}}catch(e){return{}}},wr=o=>{try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}}
 let S=rd()
 const t=params&&params.get("t"),md=params&&params.get("mode")==="reading"?"reading":""
@@ -12417,7 +12419,8 @@ if(t){if(S.t!==t||md&&S.mode!==md)S={t,mode:md,pend:{}}
 wr(S)
 history.replaceState(null,"",location.pathname+location.search+"#/proctor")}else if(md&&S.mode!==md){S.mode=md
 wr(S)}const pcRpc=()=>S.mode==="reading"?"rp_proctor":"mx_proctor"
-if(!S.t){h(`<div class="wrap loading">${CT("امسح رمز كشف الحضور من ورقة المراقب.","Scan the attendance code on the proctor sheet.")}</div>`)
+if(!S.t){const T0=(a,b)=>en0?b:a
+h(`<section class="section ps" dir="${en0?"ltr":"rtl"}" lang="${en0?"en":"ar"}"><div class="wrap form-card"><div class="ps-hero">${PC_ART}<b>${hbName(en0)}</b><h1>${T0("بوابة المراقب · كشف الحضور","Proctor Portal · Attendance Register")}</h1></div><p class="muted" style="text-align:center;margin:8px auto 18px">${T0("امسح رمز كشف الحضور من ورقة المراقب لفتح الجلسة.","Scan the attendance code on the proctor sheet to open the session.")}</p><div style="text-align:center"><a class="btn btn-ghost" href="#/">${T0("العودة إلى الرئيسية","Back to Home")}</a></div></div></section>`)
 return}S.pend=S.pend||{}
 const my=pageProctor.run=(pageProctor.run||0)+1,here=()=>my===pageProctor.run&&location.hash.startsWith("#/proctor")
 let en=S.en==null?LANG==="en":S.en,D=null,off=false,busy=false
@@ -13534,7 +13537,7 @@ Y.forEach(r=>r.outcomes.forEach(o=>O[o.c]=O[o.c]||o))
 const L=[]
 EL.forEach((e,i)=>Object.values(O).filter(o=>o.e===i).sort((a,b)=>a.c<b.c?-1:1).forEach(o=>L.push(o)))
 let pe=0
-return`<h4>${ttl}</h4><div class="table-wrap"><table class="admin-table mx-oc"><thead><tr><th>${T("ناتج التعلم","Learning outcome")}</th>${Y.map(r=>`<th>${+r.year_group?T("ص","G")+r.year_group:T("الروضة","KG")}${lv(r)}</th>`).join("")}</tr></thead><tbody>${L.map(o=>{const hd=o.e!==pe?`<tr class="oc-h"><th colspan="${Y.length+1}">${EL[o.e]}</th></tr>`:""
+return`<h4>${ttl}</h4>${Y.length>=6?`<p class="muted small mx-oc-hint no-print">${T("مرّر الجدول أفقيًا لعرض جميع الصفوف.","Scroll the table horizontally to view all grades.")}</p>`:""}<div class="table-wrap mx-oc-wrap"><table class="admin-table mx-oc"><thead><tr><th>${T("ناتج التعلم","Learning outcome")}</th>${Y.map(r=>`<th>${+r.year_group?T("ص","G")+r.year_group:T("الروضة","KG")}${lv(r)}</th>`).join("")}</tr></thead><tbody>${L.map(o=>{const hd=o.e!==pe?`<tr class="oc-h"><th colspan="${Y.length+1}">${EL[o.e]}</th></tr>`:""
 pe=o.e
 return hd+`<tr><td>${esc(en?o.en:o.ar)}</td>${Y.map(r=>{const x=r.outcomes.find(z=>z.c===o.c)
 return x?`<td${x.pct<50?' class="dr-low"':""}>${Math.round(x.pct)}% ${mxCnt(x.n,r.n,en)}</td>`:"<td>—</td>"}).join("")}</tr>`}).join("")}</tbody></table></div>`}
@@ -14407,7 +14410,8 @@ let b=[0,.25,.5,.75,1].map(q=>k.ln(P(q*mx),y0-2,P(q*mx),y1,q?MC_C.grid:MC_C.axis
 L.forEach((r,i)=>{const y=y0+i*rh,by=k.N?y+20:y+6,h=k.N?14:18,c=i===o.low?MC_C.warn:MC_C.blue
 b+=k.box(P(0),P(r.v),by,h,c)+k.t(P(r.v)+(k.R?-6:6),by+h-3,f(r.v),{a:k.S,b:1,halo:1})+(k.N?k.t(k.at(4),y+14,r.l,{a:k.S,b:i===o.low,halo:1})+k.t(k.at(336),y+14,r.s,{a:k.E,z:11,c:MC_C.mut,halo:1}):k.t(k.at(212),by+14,r.l,{a:k.E,b:i===o.low})+k.t(k.at(716),by+14,r.s,{a:k.E,z:11.5,c:MC_C.mut}))})
 return[y1+4,b]},o.note)}function mcGroups(L,en,title,note){const X=(a,b)=>en?b:a,H=X("محجوب (أقل من 5 طلاب)","Withheld (fewer than 5 students)"),gap=r=>Math.round(r.a.v)-Math.round(r.b.v),big=r=>Math.abs(gap(r))>=10
-const gt=r=>r.free?X("يُقرأ كل مسار وحده","Read each track alone"):big(r)?X(`فجوة ${Math.abs(gap(r))} نقطة`,`Gap: ${Math.abs(gap(r))} points`):X(`الفرق ${Math.abs(gap(r))}`,`Difference: ${Math.abs(gap(r))}`)
+const gt=r=>{const d=Math.abs(gap(r))
+return r.free?X("يُقرأ كل مسار وحده","Read each track alone"):big(r)?X(`فجوة ${d} ${d>=3&&d<=10?"نقاط":"نقطة"}`,`Gap: ${d} ${d===1?"point":"points"}`):X(`الفرق ${d}`,`Difference: ${d}`)}
 return mcFig("groups",en,title,L.map(r=>r.hid?`${r.a.l}, ${r.b.l}: ${H}`:`${r.a.l} ${Math.round(r.a.v)}%, ${r.b.l} ${Math.round(r.b.v)}%, ${gt(r)}`).join("; "),k=>{const bh=k.N?34:24,rh=bh*2+(k.N?34:16),y0=20,P=k.N?k.map(0,100,4,290):k.map(0,100,200,480),y1=y0+L.length*rh
 let b=[0,25,50,75,100].map(v=>k.ln(P(v),y0-2,P(v),y1,v?MC_C.grid:MC_C.axis)+(k.N&&v%50?"":k.t(P(v),12,v+"%",{z:11,c:MC_C.mut,a:k.N&&!v?k.S:"middle"}))).join("")
 L.forEach((r,i)=>{const y=y0+i*rh+4
@@ -14703,6 +14707,7 @@ async function pageHrbTest(params){const h=navH()
 setNav("")
 const en=params&&params.get("lang")?params.get("lang")==="en":LANG==="en"
 const X=(a,b)=>en?b:a
+document.title=X("حراء | معيار حراء للقراءة الخارجي","Hiraa | Hiraa Reading Benchmark")
 let pcOn=false
 try{const q=JSON.parse(localStorage.getItem("hiraa.proctor")||"null")||{}
 pcOn=!!(q.t&&!q.closed)}catch(e){}if(pcOn){h(`<div class="wrap loading">${X("على هذا الجهاز كشف حضور مفتوح، فلا تُفتح منه بطاقات الطلاب.","This device is running the attendance sheet, so student cards cannot be opened on it.")} <a href="#/proctor?mode=reading">${X("ارجع إلى الكشف","Back to sheet")}</a></div>`)
