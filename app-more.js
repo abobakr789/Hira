@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="262a5a47fbc2"
+window.__moreBuild="6bed6bcd23b5"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -6893,7 +6893,8 @@ setTheme()
 if(/^kg2?n+$/.test(id)){location.replace(`#/year/${id.startsWith("kg2")?0:-1}?subject=islamic&track=${id.endsWith("nn")?"non_native":"native"}`)
 return}const en=LANG==="en",title=en?S.en:S.ar
 const intlGuide=id!=="international"?"":`<div class="intl-guide-card">\n      <div class="intl-guide-head"><div><h2>${CT("أيّ مسار دولي يناسب ابنك أو طالبك؟","Which International Pathway fits best?")}</h2><p>${CT("الفرق سريعًا بين المسارات الأربعة المعتمدة وفق مواصفات Pearson Edexcel — ابدأ بالامتحان التجريبي الأول مجانًا في أي مسار.","Quick guide to the four Pearson Edexcel pathways — try Mock 1 free in any pathway before subscribing.")}</p></div>\n        <a class="btn btn-primary btn-small" href="#/pricing?for=intl">${CT("خطط واشتراكات المسارات الدولية","International Pathways plans")}</a></div>\n      <div class="intl-guide-grid">\n        <a class="intl-guide-item" href="#/arq/igcse"><span class="intl-pr-code" dir="ltr">4AA1</span><strong>${CT("العربية IGCSE (لغة أولى)","IGCSE Arabic (First Language)")}</strong><span class="intl-guide-who">${CT("للناطقين بالعربية · الصفان 9 و10","Native Arabic speakers · Grades 9–10")}</span><small>${CT("قراءة نصوص أدبية، تحليل بلاغي، مقارنة، تلخيص، قواعد، وكتابة مطوّلة (ورقتان).","Literary reading, stylistic analysis, comparison, summary, grammar & extended writing (2 papers).")}</small></a>\n        <a class="intl-guide-item" href="#/arq/gcse"><span class="intl-pr-code" dir="ltr">1AA0</span><strong>${CT("العربية GCSE (لغة أجنبية)","GCSE Arabic (Foreign Language)")}</strong><span class="intl-guide-who">${CT("لغير الناطقين بالعربية · الصفان 9 و10","Learners of Arabic · Grades 9–10")}</span><small>${CT("المستويان الأساسي والأعلى: استماع بـ 102 تسجيل، محادثة، قراءة، وكتابة مع ترجمة (June 2027).","Foundation & Higher tiers: Listening, Speaking, Reading & Writing with translation (June 2027 format).")}</small></a>\n        <a class="intl-guide-item" href="#/arq/alevel"><span class="intl-pr-code" dir="ltr">9AA0</span><strong>${CT("العربية A Level","A Level Arabic")}</strong><span class="intl-guide-who">${CT("للمرحلة الثانوية العليا · الصفان 11 و12","Sixth Form / Senior · Grades 11–12")}</span><small>${CT("ترجمة متقدمة، بحث مستقل، نقد أعمال أدبية وسينمائية، واستماع (الأوراق 1–3 · سلّم A*–E).","Advanced translation, independent research, literature & film essays, and listening (Papers 1–3 · A*–E).")}</small></a>\n        <a class="intl-guide-item" href="#/igcse"><span class="intl-pr-code" dir="ltr">4IS1</span><strong>${CT("التربية الإسلامية IGCSE","IGCSE Islamic Studies")}</strong><span class="intl-guide-who">${CT("تُدرَّس بالإنجليزية · الصفان 9 و10","Taught in English · Grades 9–10")}</span><small>${CT("27 موضوعًا مع النصوص المقرّرة، 7 أوراق حراء + أوراق تجريبية، وتصحيح ممتحن ذكي لأسئلة 6 و12 درجة.","All 27 topics with set passages, 7 Hiraa practice papers + mocks, and AI Examiner for 6 & 12-mark questions.")}</small></a>\n      </div></div>`
-if(S.lead)h(`<section class="section sec-page em-page" data-sec="${id}"><div class="wrap">${secBack()}${secHead(S)}\n        ${trackCards(S.items)}${intlGuide}</div></section>`)
+const abjBar=id!=="arabic"||!abjadOn()?"":`<div class="hc-abj mh-abj no-brand"><span class="hc-abj-pic">${window.HiraaEmblems.hiraa}</span><div class="hc-abj-t"><h2>${CT("أبجد · مسار الدعم والتأسيس","Abjad · Support & Foundation Track")}</h2><p>${CT("تأسيس سريع في العربية، يبدؤه الطالب من أي صف، من 2 إلى 12.","Fast Arabic foundation, starting from any grade (2–12).")}</p></div>\n      <div class="hc-paths"><a class="hc-path" href="#/abjad/l1"><b>${CT("للناطقين بالعربية","For Arabic Speakers")}</b><small>${CT("القراءة والطلاقة والإملاء","Reading, fluency & dictation")}</small><span class="hc-go">${CT("24 محطة","24 Stations")}</span></a>\n        <a class="hc-path" href="#/abjad"><b>${CT("لغير الناطقين","For Non-Native Learners")}</b><small>${CT("من الحروف إلى الجمل","From letters to sentences")}</small><span class="hc-go">${CT("24 درسًا","24 Lessons")}</span></a></div></div>`
+if(S.lead)h(`<section class="section sec-page em-page" data-sec="${id}"><div class="wrap">${secBack()}${secHead(S)}\n        ${trackCards(S.items)}${abjBar}${intlGuide}</div></section>`)
 else h(`<section class="section sec-page" data-sec="${id}"><div class="wrap">${secBack()}<div class="v2-sh"><h1 class="v2-ink">${esc(title)}</h1></div>\n        <div class="sec-grid n${S.items.length}">${S.items.map((it,i)=>{const L=it.lang==="en",d=L?"ltr":"rtl"
 return`<a class="v2-sc sec-card no-brand" data-subj="${it.c}" href="${it.href}" lang="${L?"en":"ar"}" style="--i:${i}">${subjEm(it.art)}<b dir="${d}">${esc(en&&it.en?it.en:it.ar)}</b><small dir="${d}">${esc(it.sub)}</small></a>`}).join("")}</div>\n      </div></section>`)
 document.title=(en?"Hiraa | ":"حراء | ")+title}async function pageGradesIndex(){const h=navH()
@@ -7032,7 +7033,8 @@ setNav("grades")
 state.pageBand=ageBand(year)
 if(false){const g=state.myGrades[0]
 h(`<div class="wrap"><div class="form-card empty"><strong>${LANG==="en"?"This content is for another grade":"هذا المحتوى لصفٍّ آخر"}</strong>\n        ${LANG==="en"?"You can open the lessons of your own grade.":"تستطيع فتح دروس صفّك."}\n        <a class="btn btn-primary" style="margin-top:12px" href="#/year/${g}?track=${state.myTrack||"native"}">${LANG==="en"?"Go to my grade":"اذهب إلى دروس صفّي"} · ${GR(g)}</a></div></div>`)
-return}const track=params.get("track")==="gcse"?"gcse":params.get("track")==="igcse"?"igcse":params.get("track")==="launch"?"launch":params.get("track")==="alevel"?"alevel":params.get("track")==="non_native"?"non_native":params.get("track")==="native"?"native":isStudent()&&state.myTrack||(LANG==="en"?"non_native":"native")
+return}const track=params.get("track")==="gcse"?"gcse":params.get("track")==="igcse"?"igcse":params.get("track")==="launch"?"launch":params.get("track")==="abjad_l1"?"abjad_l1":params.get("track")==="alevel"?"alevel":params.get("track")==="non_native"?"non_native":params.get("track")==="native"?"native":isStudent()&&state.myTrack||(LANG==="en"?"non_native":"native")
+const isAbj=track==="launch"||track==="abjad_l1"
 const testsView=params.get("term")==="tests"
 const term=["1","2","3"].includes(params.get("term"))?Number(params.get("term")):1
 const subject=subjOf(params)
@@ -7079,9 +7081,9 @@ return b?b.reduce((k,x,i)=>u.sort_order>=x[0]?i:k,0):-1}
 const bookN=(t,i)=>units.reduce((n,u)=>n+(u.term===t&&bookIx(t,u)===i?(u.lessons||[]).length:0),0)
 const termCount=t=>{const main1=booksOf(t)?bookN(t,0):0,rest=counts[t]-main1
 return!main1||!rest?`<span class="muted">(${counts[t]})</span>`:`<span class="muted tb-n">${main1} <span class="tb-x">+ ${rest} ${CT("قراءة","reading")}</span></span>`}
-const fromY=track==="launch"&&Number(params.get("from"))>=1&&Number(params.get("from"))<=12?Number(params.get("from")):0
+const fromY=isAbj&&Number(params.get("from"))>=1&&Number(params.get("from"))<=12?Number(params.get("from")):0
 const navYear=fromY||year
-const href=(t,tr,d)=>`#/year/${tr==="launch"?year:navYear}?subject=${subject}&track=${tr}&term=${t}${tr==="launch"&&fromY?"&from="+fromY:""}${(d===undefined?domain:d)?"&domain="+(d===undefined?domain:d):""}${d===undefined&&tr===track&&params.get("mdr")==="1"?"&mdr=1":""}${ctl&&tr===track?"&ctl="+ctl.id:""}`
+const href=(t,tr,d)=>`#/year/${tr==="launch"||tr==="abjad_l1"?year:navYear}?subject=${subject}&track=${tr}&term=${t}${(tr==="launch"||tr==="abjad_l1")&&fromY?"&from="+fromY:""}${(d===undefined?domain:d)?"&domain="+(d===undefined?domain:d):""}${d===undefined&&tr===track&&params.get("mdr")==="1"?"&mdr=1":""}${ctl&&tr===track?"&ctl="+ctl.id:""}`
 const domainOf=c=>(state.axes.find(a=>a.code===c)||{}).domain_id
 const termLessons=termUnits.flatMap(u=>u.lessons||[])
 const dCounts={}
@@ -7142,7 +7144,7 @@ const outFold=!isStaff()
 const gTools=outFold?"":`<div class="g-tools">${chipsHtml?`<button type="button" class="lh-more" aria-expanded="false" aria-controls="gtDom">${CT("المجال:","Domain:")} <b>${mdrMode?CT("كتاب مدارج القراءة","Madarij reading book"):esc(domain?(d=>d?CT(d.name_ar,d.name_en||EN[d.name_ar]||d.name_ar):CT("الكل","All"))(subjDomains.find(d=>d.id===domain)):CT("الكل","All"))}</b></button>`:""}<button type="button" class="lh-more" aria-expanded="false" aria-controls="gtOut">${CT("نواتج الصف","Grade outcomes")} <span>${outcomes.length}</span></button></div>${chipsHtml?`<div class="g-pane" id="gtDom" hidden>${chipsHtml}</div>`:""}<div class="g-pane g-out" id="gtOut" hidden>${outcomesHtml}</div>`
 const subjMine=await stuSubjs(),subjLocked=!!(subjMine&&!subjMine.includes(subject))
 const qual={igcse:"Pearson Edexcel International GCSE Arabic (4AA1)",gcse:"Pearson Edexcel GCSE Arabic (1AA0)",alevel:"Pearson Edexcel A Level Arabic (9AA0)"}[track]||""
-const hTitle=track==="launch"?"أبجد":LANG==="en"?kg?"KG"+(Number(year)+2):"Grade "+year:kg?Number(year)===0?"الروضة الثانية":"الروضة الأولى":`الصف ${ORD_GRADE[year]||year}`
+const hTitle=track==="abjad_l1"?CT("أبجد · للناطقين بالعربية","Abjad · Arabic Speakers"):track==="launch"?CT("أبجد · لغير الناطقين","Abjad · Non-Native Learners"):LANG==="en"?kg?"KG"+(Number(year)+2):"Grade "+year:kg?Number(year)===0?"الروضة الثانية":"الروضة الأولى":`الصف ${ORD_GRADE[year]||year}`
 const hSub=subjName(subject,track,LANG==="en")+(qual?" · "+qual:"")
 const nextL=mstNext&&!testsView&&!mdrMode?termLessons.find(l=>l.id===mstNext):null,begun=!!mst&&termLessons.some(l=>mst[l.id]!=null)
 const hNext=nextL?`<a class="grade-hero-go" href="#/lesson/${esc(nextL.code)}"><span>${begun?CT("تابع من حيث توقفت","Continue where you stopped"):CT("ابدأ من هنا","Start here")}</span><b>${esc((nn||LANG==="en")&&nextL.title_en?nextL.title_en:nextL.title_ar)}</b></a>`:""
@@ -7150,9 +7152,9 @@ const extras=!kg&&/^(islamic|arabic|social)$/.test(subject)&&/^(native|non_nativ
 const libHref=!subjDomains.length?"":subject==="social"?lxOn()?`#/maktaba?by=curriculum&subject=social&g=${kg?"KG"+(Number(year)+2):year}&tr=${track==="non_native"?"NN":"N"}`:"":subject==="arabic"||subject==="islamic"?`#/library/${subject==="arabic"?"AR-":""}${kg?"KG"+(Number(year)+2):"Y"+year}-${{native:"N",non_native:"NN",launch:"LA",gcse:"GC",igcse:"IG",alevel:"AL"}[track]||"N"}`:""
 const idpLink=subject==="social"&&+year>=4&&state.session?`<a class="btn btn-small btn-ghost" href="#/identity-passport">${CT("جواز الهوية","Identity passport")}</a>`:""
 const libLink=libHref?`<a class="btn btn-small btn-ghost no-brand" href="${libHref}" title="${CT("كتب حراء لدروس هذا الصف","Hiraa books for this grade")}${subject==="arabic"?CT("، وقصص بمستواك",", and stories at your level"):""}">📚 ${CT("مكتبة حراء","Hiraa Library")}</a>`:""
-const controls=`<div class="controls">\n        <div class="seg" role="group" aria-label="المسار"${track==="launch"||/^(native|non_native)$/.test(params.get("track")||"")?" hidden":""}>\n          <a href="${testsView?`#/year/${navYear}?subject=${subject}&track=native&term=tests`:href(term,"native")}" aria-current="${track==="native"}">${TRACKS.native}</a>\n          <a href="${testsView?`#/year/${navYear}?subject=${subject}&track=non_native&term=tests`:href(term,"non_native")}" aria-current="${track==="non_native"}">${subject==="social"?"MSC":TRACKS.non_native}</a>\n          ${subject==="arabic"&&[11,12].includes(navYear)&&track==="alevel"?`<a href="${testsView?`#/year/${navYear}?subject=${subject}&track=alevel&term=tests`:href(term,"alevel")}" aria-current="${track==="alevel"}" dir="ltr">A Level</a>`:""}\n          ${subject==="arabic"&&[9,10].includes(navYear)&&(track==="gcse"||track==="igcse")?`<a href="${testsView?`#/year/${navYear}?subject=${subject}&track=gcse&term=tests`:href(term,"gcse")}" aria-current="${track==="gcse"}" dir="ltr" title="GCSE Arabic (1AA0): العربية لغة أجنبية">GCSE</a><a href="${testsView?`#/year/${navYear}?subject=${subject}&track=igcse&term=tests`:href(term,"igcse")}" aria-current="${track==="igcse"}" dir="ltr" title="International GCSE Arabic (4AA1): للناطقين بالعربية">IGCSE</a>`:""}\n        </div>\n        <div class="term-tabs" role="tablist">\n          ${[1,2,3].map(t=>`<a class="term-tab" role="tab" href="${href(t,track,0)}" aria-selected="${!testsView&&t===term}" style="text-decoration:none">${(isStudent()||ctl)&&counts[t]&&!termOpen[t]?lockIcon+" ":""}${TERMS[t]} ${termCount(t)}</a>`).join("")}\n          <a class="term-tab tests-tab"${kg?' hidden style="display:none"':""} role="tab" href="#/year/${year}?subject=${subject}&track=${track}&term=tests${fromY?"&from="+fromY:""}" aria-selected="${testsView}" style="text-decoration:none">${lockIcon} ${LANG==="en"?"Tests":"الاختبارات"}</a>\n        </div>\n        ${extras||libLink?`<div class="subj-more">${extras}${idpLink}${libLink}</div>`:""}\n      </div>`
-h(`\n    ${GradeHero({key:qual?"international":subject,title:hTitle,sub:hSub,note:track==="launch"?CT("تأسيس سريع في العربية من الصف 2 إلى الصف 12 · يسير إلى جانب دروس الصف","Fast foundation in Arabic for Grades 2–12 · runs alongside the class lessons"):"",action:hNext,nav:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/grades?subject=${subject}">${SUBJECTS[subject].name}</a>${track==="launch"?" / أبجد":""}</div>`})}\n    <section class="grade-bar"><div class="wrap">${controls}</div></section>\n    ${kgY?`<nav class="kg-subs" aria-label="${CT("مواد الروضة","Kindergarten subjects")}"><div class="wrap">${[["islamic",CT("التربية الإسلامية","Islamic Education"),"islamic"],["arabic",CT("اللغة العربية","Arabic"),"arabic"],["social",CT("الدراسات الاجتماعية","Social Studies"),"social"]].map(([k,t,i])=>`<a href="#/year/${year}?subject=${k}&track=${track}&term=${term}"${k===subject?' aria-current="page"':""}>${subjEm(i,track)}${esc(t)}</a>`).join("")}</div></nav>`:""}\n    <section class="lsrch-bar"${kgY&&isStudent()?" hidden":""}><div class="wrap"><div class="lsrch">\n      <label class="lsrch-box"><span aria-hidden="true">🔎</span>\n        <input type="search" id="lsrchIn" autocomplete="off" placeholder="${LANG==="en"?"Search for a lesson by name…":"ابحث عن درس بالاسم في الفصول الثلاثة…"}" aria-label="${LANG==="en"?"Search lessons":"البحث عن درس"}">\n      </label>\n      <div class="lsrch-res" id="lsrchRes" hidden></div>\n    </div></div></section>\n    ${subject==="arabic"&&(track==="igcse"||track==="gcse"||track==="alevel")?`<section class="section" style="padding-top:26px;padding-bottom:0"><div class="wrap" id="arMocksPane" data-q="${track}"></div></section>${(()=>{setTimeout(fillArMocks,0)
-return""})()}`:""}\n    ${isStudent()&&!testsView&&!mdrMode&&!kg&&(subject==="arabic"||subject==="islamic")&&(track==="launch"||Number(year)===Number(myGradeNow()))?'<section id="sbTools"></section>':""}\n      ${testsView?`<section class="section" style="padding-top:36px"><div class="wrap" id="testsPane"><div class="loading">جارٍ التحميل…</div></div></section>`:`<section class="section" style="padding-top:44px"><div class="wrap layout-2 one-col">\n      <div>${ctlBar}${!state.session?visitorGate(term,LANG==="en"):gradeClosed?`<div class="grade-gate">${accessBox(gAcc,year).replace('class="empty locked-box access-box"','class="gate-in"')}</div>`:""}${!gradeClosed&&isStudent()&&termAll&&!termOpenN?`<div class="notice locked-note">${lockIcon} ${seq?CT("تُفتح دروس هذا الفصل بعد أن تنهي ما قبلها.","Lessons of this term open after you finish the ones before them."):LANG==="en"?"Lessons of this term open one by one when your teacher starts them.":"دروس هذا الفصل الدراسي تُفتح تباعًا حين يبدؤها معلمك."}</div>`:""}${gradeClosed||mdrMode?"":seqTop(seq,units,nn||LANG==="en")}${outFold?chipsHtml:gTools}${mdrMode?"":mstNote}${unitsBlock}${outFold?`<details class="out-fold"><summary><span class="out-fold-t">${CT("نواتج التعلم لهذا الصف","Learning outcomes for this grade")}</span><small>${CT("للمعلم وولي الأمر","For teachers and parents")} · ${outcomes.length}</small></summary><div class="out-fold-b">${outcomesHtml}</div></details>`:""}</div>\n    </div></section>`}`)
+const controls=`<div class="controls">\n        <div class="seg" role="group" aria-label="المسار"${isAbj||/^(native|non_native)$/.test(params.get("track")||"")?" hidden":""}>\n          <a href="${testsView?`#/year/${navYear}?subject=${subject}&track=native&term=tests`:href(term,"native")}" aria-current="${track==="native"}">${TRACKS.native}</a>\n          <a href="${testsView?`#/year/${navYear}?subject=${subject}&track=non_native&term=tests`:href(term,"non_native")}" aria-current="${track==="non_native"}">${subject==="social"?"MSC":TRACKS.non_native}</a>\n          ${subject==="arabic"&&[11,12].includes(navYear)&&track==="alevel"?`<a href="${testsView?`#/year/${navYear}?subject=${subject}&track=alevel&term=tests`:href(term,"alevel")}" aria-current="${track==="alevel"}" dir="ltr">A Level</a>`:""}\n          ${subject==="arabic"&&[9,10].includes(navYear)&&(track==="gcse"||track==="igcse")?`<a href="${testsView?`#/year/${navYear}?subject=${subject}&track=gcse&term=tests`:href(term,"gcse")}" aria-current="${track==="gcse"}" dir="ltr" title="GCSE Arabic (1AA0): العربية لغة أجنبية">GCSE</a><a href="${testsView?`#/year/${navYear}?subject=${subject}&track=igcse&term=tests`:href(term,"igcse")}" aria-current="${track==="igcse"}" dir="ltr" title="International GCSE Arabic (4AA1): للناطقين بالعربية">IGCSE</a>`:""}\n        </div>\n        <div class="term-tabs" role="tablist">\n          ${[1,2,3].map(t=>`<a class="term-tab" role="tab" href="${href(t,track,0)}" aria-selected="${!testsView&&t===term}" style="text-decoration:none">${(isStudent()||ctl)&&counts[t]&&!termOpen[t]?lockIcon+" ":""}${TERMS[t]} ${termCount(t)}</a>`).join("")}\n          <a class="term-tab tests-tab"${kg?' hidden style="display:none"':""} role="tab" href="#/year/${year}?subject=${subject}&track=${track}&term=tests${fromY?"&from="+fromY:""}" aria-selected="${testsView}" style="text-decoration:none">${lockIcon} ${LANG==="en"?"Tests":"الاختبارات"}</a>\n        </div>\n        ${extras||libLink?`<div class="subj-more">${extras}${idpLink}${libLink}</div>`:""}\n      </div>`
+h(`\n    ${GradeHero({key:qual?"international":subject,title:hTitle,sub:hSub,note:isAbj?CT("تأسيس سريع في العربية من الصف 2 إلى الصف 12 · يسير إلى جانب دروس الصف","Fast foundation in Arabic for Grades 2–12 · runs alongside the class lessons"):"",action:hNext,nav:`<div class="crumbs"><a href="#/">الرئيسية</a> / <a href="${isAbj?"#/section/arabic":"#/grades?subject="+subject}">${SUBJECTS[subject].name}</a>${isAbj?" / أبجد":""}</div>`})}\n    <section class="grade-bar"><div class="wrap">${controls}</div></section>\n    ${kgY?`<nav class="kg-subs" aria-label="${CT("مواد الروضة","Kindergarten subjects")}"><div class="wrap">${[["islamic",CT("التربية الإسلامية","Islamic Education"),"islamic"],["arabic",CT("اللغة العربية","Arabic"),"arabic"],["social",CT("الدراسات الاجتماعية","Social Studies"),"social"]].map(([k,t,i])=>`<a href="#/year/${year}?subject=${k}&track=${track}&term=${term}"${k===subject?' aria-current="page"':""}>${subjEm(i,track)}${esc(t)}</a>`).join("")}</div></nav>`:""}\n    <section class="lsrch-bar"${kgY&&isStudent()?" hidden":""}><div class="wrap"><div class="lsrch">\n      <label class="lsrch-box"><span aria-hidden="true">🔎</span>\n        <input type="search" id="lsrchIn" autocomplete="off" placeholder="${LANG==="en"?"Search for a lesson by name…":"ابحث عن درس بالاسم في الفصول الثلاثة…"}" aria-label="${LANG==="en"?"Search lessons":"البحث عن درس"}">\n      </label>\n      <div class="lsrch-res" id="lsrchRes" hidden></div>\n    </div></div></section>\n    ${subject==="arabic"&&(track==="igcse"||track==="gcse"||track==="alevel")?`<section class="section" style="padding-top:26px;padding-bottom:0"><div class="wrap" id="arMocksPane" data-q="${track}"></div></section>${(()=>{setTimeout(fillArMocks,0)
+return""})()}`:""}\n    ${isStudent()&&!testsView&&!mdrMode&&!kg&&(subject==="arabic"||subject==="islamic")&&(isAbj||Number(year)===Number(myGradeNow()))?'<section id="sbTools"></section>':""}\n      ${testsView?`<section class="section" style="padding-top:36px"><div class="wrap" id="testsPane"><div class="loading">جارٍ التحميل…</div></div></section>`:`<section class="section" style="padding-top:44px"><div class="wrap layout-2 one-col">\n      <div>${ctlBar}${!state.session?visitorGate(term,LANG==="en"):gradeClosed?`<div class="grade-gate">${accessBox(gAcc,year).replace('class="empty locked-box access-box"','class="gate-in"')}</div>`:""}${!gradeClosed&&isStudent()&&termAll&&!termOpenN?`<div class="notice locked-note">${lockIcon} ${seq?CT("تُفتح دروس هذا الفصل بعد أن تنهي ما قبلها.","Lessons of this term open after you finish the ones before them."):LANG==="en"?"Lessons of this term open one by one when your teacher starts them.":"دروس هذا الفصل الدراسي تُفتح تباعًا حين يبدؤها معلمك."}</div>`:""}${gradeClosed||mdrMode?"":seqTop(seq,units,nn||LANG==="en")}${outFold?chipsHtml:gTools}${mdrMode?"":mstNote}${unitsBlock}${outFold?`<details class="out-fold"><summary><span class="out-fold-t">${CT("نواتج التعلم لهذا الصف","Learning outcomes for this grade")}</span><small>${CT("للمعلم وولي الأمر","For teachers and parents")} · ${outcomes.length}</small></summary><div class="out-fold-b">${outcomesHtml}</div></details>`:""}</div>\n    </div></section>`}`)
 main.querySelectorAll(".g-tools .lh-more").forEach(b=>{b.onclick=()=>main.querySelectorAll(".g-tools .lh-more").forEach(x=>{const pn=document.getElementById(x.getAttribute("aria-controls")),on=x===b&&pn.hidden
 pn.hidden=!on
 x.setAttribute("aria-expanded",String(on))})})
@@ -14294,15 +14296,15 @@ if(sessId){const buf=hrbReadBuf(sessId)
 if((buf.away||[]).length||Object.keys(buf.pms||{}).length){await callRpc("integrity",{away:buf.away||[],passage_ms:buf.pms||{}}).then(()=>{},()=>{})}await callRpc("gate",{done:true}).then(()=>{},()=>{})
 hrbClearBuf(sessId)}hrbSavePass(null)
 const FLU_ON=false
-const canUpload=!!(state&&state.session)
+const cardK=pass&&pass.k
 let orf=null
 if(FLU_ON&&sessId){const{data:od,error:oe}=await callRpc("orf",{})
 if(!oe&&od&&od.text_ar)orf=od}const oSize=supOpts.size===1.4?"1.6rem":supOpts.size===1.2?"1.45rem":""
-h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("تم التسليم","Submitted")}</span>\n        <h1>${X("أحسنت! أنهيت اختبار القراءة بنجاح","Well done! You completed the reading test")}</h1>\n        <p>${X("حُفظت إجاباتك كاملةً، ولا تظهر الدرجة أو المستوى في هذه الشاشة. يمكنك الآن إغلاق الجهاز.","Your answers are saved. Scores and levels are not shown on this screen. You may close the device now.")}</p>\n        ${orf?`<div class="hrb-flu${supOpts.gap?" gap":""}" id="hrbFluBox"${oSize?` style="--hrb-ofs:${oSize}"`:""}>\n          <h3>${X("الطلاقة الجهرية (اختياري)","Oral fluency sample (optional)")}</h3>\n          <p>${X("اضغط «ابدأ التسجيل»، ثم اقرأ النص بصوت واضح من أوله.","Press “Start recording”, then read the text aloud clearly from the beginning.")}</p>\n          <article class="hrb-orf" dir="rtl" lang="ar"><h4>${esc(orf.title)}</h4>${hrbOrfHtml(orf.text_ar,w=>esc(w))}</article>\n          <p class="muted small">${X("لا يُعتمد التسجيل إلا بتصحيح بشري مزدوج من معلمَين. أقصى مدة 90 ثانية ومحاولتان فقط.","Recordings are marked strictly by two independent human raters. Max 90 seconds, 2 takes.")}</p>\n          <div class="row-actions">\n            <button class="btn btn-ghost btn-small" id="hfRec" type="button">${X("ابدأ التسجيل","Start recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfAgain" type="button" hidden>${X("إعادة المحاولة","Retake")}</button>\n            <button class="btn btn-primary btn-small" id="hfSend" type="button" hidden>${canUpload?X("رفع التسجيل","Upload recording"):X("تنزيل التسجيل للمراقب","Download clip for proctor")}</button>\n            <span id="hfTime" dir="ltr" class="muted">0:00</span>\n          </div>\n          <audio id="hfAu" controls hidden style="margin-top:10px;width:100%"></audio>\n          <p id="hfMsg" class="muted small"></p>\n        </div>`:""}\n        <button class="btn btn-ghost" type="button" id="htExit" style="margin-top:14px">${X("العودة إلى صفحة البداية","Back to start")}</button>\n      </div></section>`)
+h(`<section class="section hrb-t" dir="${X("rtl","ltr")}" lang="${X("ar","en")}"><div class="wrap hrb-card">\n        <span class="dn-sk">${X("تم التسليم","Submitted")}</span>\n        <h1>${X("أحسنت! أنهيت اختبار القراءة بنجاح","Well done! You completed the reading test")}</h1>\n        <p>${X("حُفظت إجاباتك كاملةً، ولا تظهر الدرجة أو المستوى في هذه الشاشة. يمكنك الآن إغلاق الجهاز.","Your answers are saved. Scores and levels are not shown on this screen. You may close the device now.")}</p>\n        ${orf?`<div class="hrb-flu${supOpts.gap?" gap":""}" id="hrbFluBox"${oSize?` style="--hrb-ofs:${oSize}"`:""}>\n          <h3>${X("الطلاقة الجهرية (اختياري)","Oral fluency sample (optional)")}</h3>\n          <p>${X("اضغط «ابدأ التسجيل»، ثم اقرأ النص بصوت واضح من أوله.","Press “Start recording”, then read the text aloud clearly from the beginning.")}</p>\n          <article class="hrb-orf" dir="rtl" lang="ar"><h4>${esc(orf.title)}</h4>${hrbOrfHtml(orf.text_ar,w=>esc(w))}</article>\n          <p class="muted small">${X("لا يُعتمد التسجيل إلا بتصحيح بشري مزدوج من معلمَين. أقصى مدة 90 ثانية ومحاولتان فقط.","Recordings are marked strictly by two independent human raters. Max 90 seconds, 2 takes.")}</p>\n          <div class="row-actions">\n            <button class="btn btn-ghost btn-small" id="hfRec" type="button">${X("ابدأ التسجيل","Start recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfAgain" type="button" hidden>${X("إعادة المحاولة","Retake")}</button>\n            <button class="btn btn-primary btn-small" id="hfSend" type="button" hidden>${X("رفع التسجيل","Upload recording")}</button>\n            <button class="btn btn-ghost btn-small" id="hfDl" type="button" hidden>${X("تنزيل نسخة احتياطية للمراقب","Download a backup for the proctor")}</button>\n            <span id="hfTime" dir="ltr" class="muted">0:00</span>\n          </div>\n          <audio id="hfAu" controls hidden style="margin-top:10px;width:100%"></audio>\n          <p id="hfMsg" class="muted small" role="status"></p>\n        </div>`:""}\n        <button class="btn btn-ghost" type="button" id="htExit" style="margin-top:14px">${X("العودة إلى صفحة البداية","Back to start")}</button>\n      </div></section>`)
 document.getElementById("htExit").onclick=()=>{location.hash="#/"}
 if(!orf)return
-let rec=null,chunks=[],blob=null,takes=0,t0=0,durS=0,iv=null
-const btn=document.getElementById("hfRec"),ag=document.getElementById("hfAgain"),sn=document.getElementById("hfSend"),au=document.getElementById("hfAu"),tt=document.getElementById("hfTime"),msg=document.getElementById("hfMsg")
+let rec=null,chunks=[],blob=null,takes=0,t0=0,durS=0,iv=null,sentPath=""
+const btn=document.getElementById("hfRec"),ag=document.getElementById("hfAgain"),sn=document.getElementById("hfSend"),au=document.getElementById("hfAu"),tt=document.getElementById("hfTime"),msg=document.getElementById("hfMsg"),dl=document.getElementById("hfDl")
 const stopRec=()=>{if(iv){clearInterval(iv)
 iv=null}if(rec&&rec.state==="recording")rec.stop()
 if(stream){stream.getTracks().forEach(t=>t.stop())
@@ -14317,6 +14319,7 @@ rec=new MediaRecorder(stream)
 rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)}
 rec.onstop=()=>{durS=Math.max(1,Math.round((Date.now()-t0)/100)/10)
 blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"})
+sentPath=""
 au.src=URL.createObjectURL(blob)
 au.hidden=false
 sn.hidden=false
@@ -14332,23 +14335,48 @@ if(s>=90)stopRec()},250)}
 ag.onclick=()=>{blob=null
 au.hidden=true
 sn.hidden=true
+dl.hidden=true
+msg.textContent=""
 btn.hidden=false
 btn.textContent=X("ابدأ التسجيل","Start recording")
 tt.textContent="0:00"}
+const clipExt=()=>/mp4|aac/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm"
+const cardUp=async()=>{const fd=new FormData
+fd.append("k",cardK)
+fd.append("code",orf.code)
+fd.append("file",blob,"clip."+clipExt())
+const ac=new AbortController,tm=setTimeout(()=>ac.abort(),6e4)
+try{const r=await fetch(cfg.supabaseUrl+"/functions/v1/hrb-fluency-upload",{method:"POST",body:fd,signal:ac.signal})
+const j=await r.json().then(x=>x,()=>null)
+return r.ok&&j&&j.path?{path:j.path}:{why:r.status>=500?"net":j&&j.error||"net"}}catch(e){return{why:"net"}}finally{clearTimeout(tm)}}
+dl.onclick=()=>{if(!blob)return
+const a=document.createElement("a")
+a.href=URL.createObjectURL(blob)
+a.download=`hrb-fluency-${(sessId||"clip").slice(0,8)}.${clipExt()}`
+a.click()
+msg.textContent=X("نُزّلت النسخة الاحتياطية. أخبر المراقب بها.","Backup downloaded. Tell your proctor about it.")}
 sn.onclick=async()=>{if(!blob)return
 const dur=durS
-if(!canUpload){const a=document.createElement("a")
-a.href=URL.createObjectURL(blob)
-a.download=`hrb-fluency-${(sessId||"clip").slice(0,8)}.webm`
-a.click()
-msg.textContent=X("تم تنزيل المقطع. سلّمه للمراقب إن طُلب منك.","Clip downloaded. Hand it to your proctor if requested.")
-return}sn.disabled=true
-const uid=state.session.user.id,path=`${uid}/hrb-${(sessId||"s").slice(0,8)}-${Date.now()}.webm`
-const up=await sb.storage.from("bench-audio").upload(path,blob,{contentType:blob.type||"audio/webm",upsert:false})
-if(up.error){sn.disabled=false
-msg.textContent=X("تعذّر رفع التسجيل. حاول مجددًا.","Could not upload clip. Try again.")
-return}const{error:fe}=await callRpc("fluency",{passage_code:orf.code,words_total:orf.words_total,audio_path:path,duration_sec:Math.min(90,dur)})
-msg.textContent=fe?X("تعذّر حفظ التسجيل.","Could not save recording."):X("حُفظ تسجيل الطلاقة بانتظار التصحيح البشري المزدوج.","Fluency recording saved for double human marking.")
+const lost=()=>{sn.disabled=false
+ag.hidden=takes>=2
+dl.hidden=false
+msg.textContent=X("انقطع الاتصال ولم يصل التسجيل. حاول مجددًا، أو نزّل نسخة احتياطية للمراقب.","Connection lost and the recording did not arrive. Try again, or download a backup for the proctor.")}
+sn.disabled=true
+ag.hidden=true
+dl.hidden=true
+msg.textContent=X("جارٍ رفع التسجيل…","Uploading…")
+if(!sentPath&&cardK){const u=await cardUp()
+if(u.why==="net")return lost()
+if(u.why){sn.hidden=true
+if(u.why==="limit")dl.hidden=false
+msg.textContent=u.why==="limit"?X("انتهت محاولات الرفع. نزّل نسخة احتياطية وأخبر المراقب.","No upload attempts left. Download a backup and tell your proctor."):u.why==="marked"?X("صُحّح تسجيلك من قبل، فلا يُستبدل.","Your recording has already been marked, so it cannot be replaced."):["type","size","empty"].includes(u.why)?X("لم يُقبل ملف التسجيل. أخبر المراقب.","The recording file was not accepted. Tell your proctor."):X("انتهى وقت رفع التسجيل. أخبر المراقب.","The time for uploading has ended. Tell your proctor.")
+return}sentPath=u.path}else if(!sentPath){const path=`${state.session.user.id}/hrb-${(sessId||"s").slice(0,8)}-${Date.now()}.${clipExt()}`
+const type=(blob.type||"audio/webm").split(";")[0]
+const up=await sb.storage.from("bench-audio").upload(path,blob.slice(0,blob.size,type),{contentType:type,upsert:false})
+if(up.error)return lost()
+sentPath=path}const{error:fe}=await callRpc("fluency",{passage_code:orf.code,words_total:orf.words_total,audio_path:sentPath,duration_sec:Math.min(90,dur)})
+if(isNet(fe))return lost()
+msg.textContent=fe?X("تعذّر حفظ التسجيل. أخبر المراقب.","Could not save the recording. Tell your proctor."):X("حُفظ تسجيل الطلاقة بانتظار التصحيح البشري المزدوج.","Fluency recording saved for double human marking.")
 sn.hidden=true
 ag.hidden=true}}
 const renderStage=async(st,sup)=>{supOpts=sup&&sup.opts||{}
@@ -14441,7 +14469,8 @@ sessId=o.session
 hrbSavePass(o)
 return enterGate()}if(pass&&pass.k)return enterGate()
 if(state.session&&!isStaff()){const{data:st}=await sb.rpc("rp_ext_status",{p_window:params&&params.get("window")||null}).then(r=>r,()=>({data:null}))
-if(st)return startExam()}renderLogin()}async function pageMaeyarReading(params){const h=navH()
+if(st)return startExam()
+if(isStudent())return renderLogin(X("لا اختبار قراءة مفتوحًا لحسابك الآن. إن كانت معك بطاقة فادخل بها.","No reading test is open for your account now. If you have a card, use it to enter."))}renderLogin()}async function pageMaeyarReading(params){const h=navH()
 const ALL_V=["school","inspect","class","student","passes","fluency","cal"]
 const view=ALL_V.includes(params.get("view"))?params.get("view"):"school"
 const demo=params.get("demo")==="1"
@@ -26856,23 +26885,40 @@ return k?CT(...ABJAD_ERR[k]):CT("تعذّر الحفظ. حاول مرة أخرى
 var abjadCrumb=en=>`<div class="crumbs"><a href="#/">${en?"Home":"الرئيسية"}</a> / ${isStudent()?`<span>${en?"Abjad":"أبجد"}</span>`:`<a href="#/abjad">${en?"Abjad":"أبجد"}</a>`}</div>`
 async function abjadTeacher(cls,roster){const box=document.getElementById("abjBox")
 if(!box||!abjadOn())return
-const ready=cls.track==="non_native"
-let on={},note=null,pick=null,stop=null
+const ready=/^(native|non_native)$/.test(cls.track)
+let on={},note=null,pick=null,stop=null,cbmS=null,probes=null,hist={},cbmMsg="",cbmTm=null
+const stopTm=()=>{if(cbmTm){clearInterval(cbmTm)
+cbmTm=null}}
 const load=async()=>{if(!ready)return true
 const{data,error}=await sb.rpc("abjad_list",{p_class:cls.id})
 if(error){box.innerHTML=`<p class="muted">${esc(abjadErr(error))}</p>`
 return false}on={};(data||[]).forEach(r=>{on[r.student_id]=r})
 return true}
+const loadCbm=async sid=>{if(!probes){const r=await sb.rpc("abjad_cbm_probes",{p_class:cls.id})
+probes=r.data||[]}const h=await sb.rpc("abjad_cbm_history",{p_class:cls.id,p_student:sid})
+hist[sid]=h.data||[]}
+const decLbl=d=>d==="promote"?CT("4 نقاط >= الهدف · جاهز للترقية","4 points >= target · ready to advance"):d==="adjust"?CT("4 نقاط دون الهدف · عدّل الجرعة","4 points below target · adjust support"):CT("متابعة مستمرة","Ongoing monitoring")
 const day=d=>new Date(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"long"})
 const where=r=>{const g=r.progress||{}
 return[g.next?CT(`المحطة ${g.next.n} من ${g.total}`,`Station ${g.next.n} of ${g.total}`):CT("أتمّ المحطات كلها","All stations done"),g.last?CT(`آخر نشاط: ${day(g.last)}`,`Last activity: ${day(g.last)}`):CT("لم يبدأ بعد","Not started yet")].join(" · ")}
+const cbmPanel=s=>{const H=hist[s]||[],P=probes||[],p0=P[0]
+const hHtml=H.length?`<div class="muted" style="font-size:.86rem;margin:6px 0">${H.slice(-4).map(x=>`<span style="display:inline-block;margin-inline-end:8px">${esc(x.probe_code)}: <b>${x.wcpm}</b> WCPM (${x.accuracy_pct}%${x.maze_correct!=null?` · Maze ${x.maze_correct}/6`:""})</span>`).join("")}</div>`:`<p class="muted" style="font-size:.86rem;margin:4px 0">${CT("لا قياسات طلاقة مسجّلة بعد.","No CBM fluency logs yet.")}</p>`
+return`<div class="abj-cbm" data-cbm-box="${s}" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)">\n        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><b>${CT("قياس الطلاقة كل أسبوعين (CBM · تقييم المعلم)","Biweekly Fluency Probe (CBM · Human-Scored)")}</b><button type="button" class="btn btn-ghost btn-small" data-ab="cbm-close" data-s="${s}">${CT("إغلاق","Close")}</button></div>\n        ${hHtml}\n        ${cbmMsg?`<p class="abj-ok" style="margin:6px 0">${esc(cbmMsg)}</p>`:""}\n        ${P.length?`<div style="display:grid;gap:8px;margin-top:8px">\n          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">\n            <select data-cbm-sel="${s}" style="flex:1;min-width:200px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit">${P.map(p=>`<option value="${esc(p.code)}">${CT(`م${p.stage}`,`S${p.stage}`)} · ${esc(p.code)} — ${esc(p.title_ar)} (${p.word_count} ${CT("كلمة","w")})</option>`).join("")}</select>\n            <button type="button" class="btn btn-ghost btn-small" data-ab="cbm-tm" data-s="${s}">${CT("ابدأ مؤقت 60 ثانية","Start 60s timer")}</button>\n            <span data-cbm-clk="${s}" style="font-variant-numeric:tabular-nums;font-weight:700">60s</span>\n          </div>\n          <p data-cbm-txt="${s}" style="margin:0;padding:10px 12px;border-radius:8px;background:var(--stone);line-height:2;font-size:1.02rem">${esc(p0?p0.passage_ar:"")}</p>\n          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:end">\n            <label style="font-size:.84rem">${CT("الثواني","Sec")}<br><input type="number" min="10" max="180" value="60" data-cbm-sec="${s}" style="width:74px;padding:5px;border:1px solid var(--line);border-radius:6px"></label>\n            <label style="font-size:.84rem">${CT("الكلمات المقروءة","Words read")}<br><input type="number" min="0" max="300" value="${p0?p0.word_count:40}" data-cbm-w="${s}" style="width:92px;padding:5px;border:1px solid var(--line);border-radius:6px"></label>\n            <label style="font-size:.84rem">${CT("الأخطاء","Errors")}<br><input type="number" min="0" max="100" value="0" data-cbm-e="${s}" style="width:74px;padding:5px;border:1px solid var(--line);border-radius:6px"></label>\n            <label style="font-size:.84rem">${CT("Maze (م3 /6)","Maze (S3 /6)")}<br><input type="number" min="0" max="6" placeholder="—" data-cbm-m="${s}" style="width:82px;padding:5px;border:1px solid var(--line);border-radius:6px"></label>\n            <input type="text" placeholder="${CT("ملاحظة المعلم (اختياري)","Teacher note (optional)")}" data-cbm-n="${s}" style="flex:1;min-width:140px;padding:6px 8px;border:1px solid var(--line);border-radius:6px">\n            <button type="button" class="btn btn-primary btn-small" data-ab="cbm-save" data-s="${s}">${CT("حفظ القياس","Save log")}</button>\n          </div></div>`:`<p class="muted">${CT("تعذّر تحميل النماذج.","Could not load probes.")}</p>`}\n      </div>`}
 const row=s=>{const r=on[s.id],id=esc(s.id),nm=esc(s.name)
-const act=!ready?`<button type="button" class="btn btn-ghost btn-small" disabled aria-label="${CT("أبجد","Abjad")}: ${nm}">${CT("أبجد · قيد الإعداد","Abjad · coming soon")}</button>`:!r?`<button type="button" class="btn btn-ghost btn-small" data-ab="add" data-s="${id}" aria-label="${CT("أبجد","Abjad")}: ${nm}">${CT("أبجد","Abjad")}</button>`:stop===s.id?`<span class="abj-q">${CT("نوقف أبجد لهذا الطالب؟ يبقى تقدّمه محفوظًا.","Stop Abjad for this student? Progress is kept.")}</span><button type="button" class="btn btn-primary btn-small" data-ab="stop" data-s="${id}">${CT("نعم، أوقفه","Yes, stop")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="keep" data-s="${id}">${CT("إلغاء","Cancel")}</button>`:note===s.id?`<span class="abj-ok">✓ ${CT("أُضيف إلى أبجد","Added to Abjad")}</span><button type="button" class="btn btn-ghost btn-small" data-ab="stop" data-s="${id}">${CT("تراجع","Undo")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="path" data-s="${id}" aria-expanded="${pick===s.id}">${CT("غيّر المسار","Change path")}</button>`:`<button type="button" class="btn btn-ghost btn-small" data-ab="path" data-s="${id}" aria-expanded="${pick===s.id}">${CT("غيّر المسار","Change path")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="ask" data-s="${id}">${CT("إيقاف","Stop")}</button>`
-return`<li class="${r?"on":""}" data-row="${id}"><span class="abj-n"><b>${nm}</b>${r?`<small>${where(r)}</small>`:""}</span><span class="abj-a">${act}</span>${r&&pick===s.id?`<span class="abj-p" role="group" aria-label="${CT("المسار","Path")}">${["L2","L1"].map(k=>`<button type="button" class="btn btn-small ${r.path===k?"btn-primary":"btn-ghost"}" data-ab="set" data-k="${k}" data-s="${id}" aria-pressed="${r.path===k}"${k==="L1"?" disabled":""}>${CT(...ABJAD_PATH[k])}${k==="L1"?CT(" · قيد الإعداد"," · coming soon"):""}</button>`).join("")}</span>`:""}</li>`}
-const draw=focus=>{const list=[...roster].sort((a,b)=>(on[b.id]?1:0)-(on[a.id]?1:0)||String(a.name).localeCompare(String(b.name),"ar"))
+const act=!ready?`<button type="button" class="btn btn-ghost btn-small" disabled aria-label="${CT("أبجد","Abjad")}: ${nm}">${CT("أبجد · قيد الإعداد","Abjad · coming soon")}</button>`:!r?`<button type="button" class="btn btn-ghost btn-small" data-ab="add" data-s="${id}" aria-label="${CT("أبجد","Abjad")}: ${nm}">${CT("أبجد","Abjad")}</button>`:stop===s.id?`<span class="abj-q">${CT("نوقف أبجد لهذا الطالب؟ يبقى تقدّمه محفوظًا.","Stop Abjad for this student? Progress is kept.")}</span><button type="button" class="btn btn-primary btn-small" data-ab="stop" data-s="${id}">${CT("نعم، أوقفه","Yes, stop")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="keep" data-s="${id}">${CT("إلغاء","Cancel")}</button>`:note===s.id?`<span class="abj-ok">✓ ${CT("أُضيف إلى أبجد","Added to Abjad")}</span><button type="button" class="btn btn-ghost btn-small" data-ab="stop" data-s="${id}">${CT("تراجع","Undo")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="path" data-s="${id}" aria-expanded="${pick===s.id}">${CT("غيّر المسار","Change path")}</button>`:`${r.path==="L1"?`<button type="button" class="btn btn-ghost btn-small" data-ab="cbm" data-s="${id}" aria-expanded="${cbmS===s.id}">${CT("قياس الطلاقة CBM","CBM Fluency")}</button>`:""}<button type="button" class="btn btn-ghost btn-small" data-ab="path" data-s="${id}" aria-expanded="${pick===s.id}">${CT("غيّر المسار","Change path")}</button><button type="button" class="btn btn-ghost btn-small" data-ab="ask" data-s="${id}">${CT("إيقاف","Stop")}</button>`
+return`<li class="${r?"on":""}" data-row="${id}"><span class="abj-n"><b>${nm}</b>${r?`<small>${where(r)}</small>`:""}</span><span class="abj-a">${act}</span>${r&&pick===s.id?`<span class="abj-p" role="group" aria-label="${CT("المسار","Path")}">${["L2","L1"].map(k=>`<button type="button" class="btn btn-small ${r.path===k?"btn-primary":"btn-ghost"}" data-ab="set" data-k="${k}" data-s="${id}" aria-pressed="${r.path===k}">${CT(...ABJAD_PATH[k])}</button>`).join("")}</span>`:""}${r&&cbmS===s.id?cbmPanel(id):""}</li>`}
+const draw=focus=>{stopTm()
+const list=[...roster].sort((a,b)=>(on[b.id]?1:0)-(on[a.id]?1:0)||String(a.name).localeCompare(String(b.name),"ar"))
 box.innerHTML=`<ul class="abj-l">${list.map(row).join("")}</ul>`
 if(focus){const f=box.querySelector(`[data-row="${focus}"] button:not([disabled])`)
 if(f)f.focus()}}
+box.onchange=e=>{const sel=e.target.closest("[data-cbm-sel]")
+if(!sel||!probes)return
+const s=sel.dataset.cbmSel,p=probes.find(x=>x.code===sel.value)
+if(!p)return
+const tEl=box.querySelector(`[data-cbm-txt="${s}"]`),wEl=box.querySelector(`[data-cbm-w="${s}"]`)
+if(tEl)tEl.textContent=p.passage_ar
+if(wEl)wEl.value=p.word_count}
 box.onclick=async e=>{const b=e.target.closest("[data-ab]")
 if(!b||b.disabled)return
 const s=b.dataset.s,k=b.dataset.ab
@@ -26880,8 +26926,39 @@ if(k==="path"){pick=pick===s?null:s
 return draw(s)}if(k==="ask"){stop=s
 pick=null
 return draw(s)}if(k==="keep"){stop=null
+return draw(s)}if(k==="cbm"){cbmMsg=""
+if(cbmS===s){cbmS=null
+return draw(s)}cbmS=s
+await loadCbm(s)
+return draw(s)}if(k==="cbm-close"){cbmS=null
+cbmMsg=""
+return draw(s)}if(k==="cbm-tm"){const clk=box.querySelector(`[data-cbm-clk="${s}"]`),secIn=box.querySelector(`[data-cbm-sec="${s}"]`)
+if(cbmTm){stopTm()
+b.textContent=CT("ابدأ مؤقت 60 ثانية","Start 60s timer")
+return}let el=0
+b.textContent=CT("أوقف المؤقت","Stop timer")
+cbmTm=setInterval(()=>{el+=1
+const rem=Math.max(0,60-el)
+if(clk)clk.textContent=`${rem}s`
+if(secIn)secIn.value=el
+if(el>=60){stopTm()
+b.textContent=CT("انتهت الدقيقة (60s)","Time up (60s)")}},1e3)
+return}if(k==="cbm-save"){stopTm()
+b.disabled=true
+const probe=(box.querySelector(`[data-cbm-sel="${s}"]`)||{}).value
+const sec=Math.max(10,Math.min(180,Number((box.querySelector(`[data-cbm-sec="${s}"]`)||{}).value||60)))
+const words=Math.max(0,Number((box.querySelector(`[data-cbm-w="${s}"]`)||{}).value||0))
+const errs=Math.max(0,Number((box.querySelector(`[data-cbm-e="${s}"]`)||{}).value||0))
+const mRaw=(box.querySelector(`[data-cbm-m="${s}"]`)||{}).value
+const maze=mRaw===""||mRaw==null?null:Math.max(0,Math.min(6,Number(mRaw)))
+const nTxt=(box.querySelector(`[data-cbm-n="${s}"]`)||{}).value||""
+const{data,error}=await sb.rpc("abjad_cbm_record",{p_class:cls.id,p_student:s,p_probe:probe,p_sec:sec,p_words:words,p_errors:errs,p_maze:maze,p_notes:nTxt})
+if(error){toast(abjadErr(error))
+b.disabled=false
+return}cbmMsg=`✓ ${data.probe_code}: ${data.wcpm} WCPM · ${data.accuracy_pct}% · ${decLbl(data.decision)}`
+await loadCbm(s)
 return draw(s)}box.querySelectorAll("button").forEach(x=>{x.disabled=true})
-const{error}=k==="add"?await sb.rpc("abjad_add",{p_class:cls.id,p_student:s,p_path:"L2"}):k==="stop"?await sb.rpc("abjad_stop",{p_class:cls.id,p_student:s}):await sb.rpc("abjad_path_set",{p_class:cls.id,p_student:s,p_path:b.dataset.k})
+const{error}=k==="add"?await sb.rpc("abjad_add",{p_class:cls.id,p_student:s,p_path:cls.track==="native"?"L1":"L2"}):k==="stop"?await sb.rpc("abjad_stop",{p_class:cls.id,p_student:s}):await sb.rpc("abjad_path_set",{p_class:cls.id,p_student:s,p_path:b.dataset.k})
 if(error)toast(abjadErr(error))
 else{note=k==="add"?s:null
 stop=null
@@ -26944,8 +27021,8 @@ async function manhajHome(S,h){setNav("grades")
 state.pageSubject=null
 MH.en=false
 setTheme()
-const soon=`<span class="hc-soon">${CT("قيد الإعداد","Coming Soon")}</span>`,C=(k,x)=>({...x,href:"#/manhaj/"+k})
-h(`<section class="section sec-page em-page mh" data-sec="hiraa"><div class="wrap">${secBack()}${secHead(S)}\n        <h2 class="mh-gt">${CT("منهج حراء العالمي","Hiraa Global Curriculum")}</h2>\n        ${trackCards([C("ar-n",{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · 12 مستوى",se:"For native speakers · 12 levels",em:"arabic",bd:"ar",c:"arabic"}),C("ar-nn",{ar:"Arabic Language",sub:"For non-native speakers · 12 levels",em:"arabic_nn",bd:"en",c:"arabic",lang:"en"}),C("ie-ar",{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"بالعربية · 12 مستوى",se:"In Arabic · 12 levels",em:"islamic",bd:"ar",c:"islamic"}),C("ie-en",{ar:"Islamic Education",sub:"In English · 12 levels",em:"islamic_nn",bd:"en",c:"islamic",lang:"en"})])}\n        ${mhRev()}\n        <div class="hc-abj mh-abj no-brand"><span class="hc-abj-pic">${window.HiraaEmblems.hiraa}</span><div class="hc-abj-t"><h2>${CT("أبجد · مسار الدعم والتأسيس","Abjad · Support & Foundation Track")}</h2><p>${CT("تأسيس سريع في العربية، يبدؤه الطالب من أي صف، من 2 إلى 12.","Fast Arabic foundation, starting from any grade (2–12).")}</p></div>\n          <div class="hc-paths"><div class="hc-path off"><b>${CT("للناطقين بالعربية","For Arabic Speakers")}</b><small>${CT("القراءة والطلاقة والإملاء","Reading, fluency & dictation")}</small>${soon}</div>\n            <a class="hc-path" href="#/abjad"><b>${CT("لغير الناطقين","For Non-Native Learners")}</b><small>${CT("من الحروف إلى الجمل","From letters to sentences")}</small><span class="hc-go">${CT("24 درسًا","24 Lessons")}</span></a></div></div>\n      </div></section>`)
+const C=(k,x)=>({...x,href:"#/manhaj/"+k})
+h(`<section class="section sec-page em-page mh" data-sec="hiraa"><div class="wrap">${secBack()}${secHead(S)}\n        <h2 class="mh-gt">${CT("منهج حراء العالمي","Hiraa Global Curriculum")}</h2>\n        ${trackCards([C("ar-n",{ar:"اللغة العربية",en:"Arabic Language (Native)",sub:"للناطقين بالعربية · 12 مستوى",se:"For native speakers · 12 levels",em:"arabic",bd:"ar",c:"arabic"}),C("ar-nn",{ar:"Arabic Language",sub:"For non-native speakers · 12 levels",em:"arabic_nn",bd:"en",c:"arabic",lang:"en"}),C("ie-ar",{ar:"التربية الإسلامية",en:"Islamic Education (Arabic)",sub:"بالعربية · 12 مستوى",se:"In Arabic · 12 levels",em:"islamic",bd:"ar",c:"islamic"}),C("ie-en",{ar:"Islamic Education",sub:"In English · 12 levels",em:"islamic_nn",bd:"en",c:"islamic",lang:"en"})])}\n        ${mhRev()}\n      </div></section>`)
 document.title=CT("حراء | ","Hiraa | ")+CT(S.ar,S.en)}var mhTrkOf=id=>Object.keys(MH_TRK).find(k=>id.startsWith(MH_TRK[k][0]+"-LV"))
 var mhSubj=s=>s==="islamic"?mhT("التربية الإسلامية","Islamic Education"):mhT("اللغة العربية","Arabic Language")
 var mhCrumbs=(...x)=>`<div class="crumbs"><a href="#/">${mhT("الرئيسية","Home")}</a> / <a href="#/section/hiraa">${mhT("منهج حراء","Hiraa Curriculum")}</a>${x.map(([t,u])=>` / ${u?`<a href="${u}">${esc(t)}</a>`:esc(t)}`).join("")}</div>`
