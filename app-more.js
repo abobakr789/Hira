@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="1732b7f6186f"
+window.__moreBuild="ae067135da87"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -1885,7 +1885,7 @@ a.href="#/my-voice"+(name?"?student="+sid:"")
 a.innerHTML=`<b>${esc(t)}</b><small>${RA_N(n,LANG==="en","كتاب واحد","كتابان","كتب","book","books").replace(/^(\d{2,}) كتاب واحد$/,"$1 كتابًا")}</small>`
 const more=el.querySelector(":scope>details.v2-kid-more")
 if(more)more.before(a)
-else el.appendChild(a)}var wsUrl=code=>new URL(`resources/${/^(SS|SN|EH)-/.test(code)?"ssd/"+code:/^AR-/.test(code)?"ar/"+code:/^IG-/.test(code)?"ie/"+code:"ie/IE-"+code}/worksheets-A4.html`,location.href.split("#")[0]).href
+else el.appendChild(a)}var wsUrl=code=>new URL(`resources/${/^(SS|SN|EH)-/.test(code)?"ssd/"+code:/^(AR|GLB-ABJ)-/.test(code)?"ar/"+code:/^IG-/.test(code)?"ie/"+code:"ie/IE-"+code}/worksheets-A4.html`,location.href.split("#")[0]).href
 var wsEn=code=>isStaff()?LANG==="en":/-NN-/.test(code)||LANG==="en"
 var wsSubj=(cls,les)=>cls===les||les===5&&cls===3||les===4&&cls===1
 var WS_COLS="sheet, lesson_id, unit_id, student_id, status, round, score, submitted_at, reviewed_at, replied_at, updated_at"
@@ -2353,13 +2353,16 @@ document.body.append(o)
 g.focus()}async function wscTeacher(box,L){const en=LANG==="en",t=(a,e)=>en?e:a,stu=n=>t(n===1?"طالب واحد":n===2?"طالبان":n<=10?`${n} طلاب`:`${n} طالبًا`,n===1?"1 student":`${n} students`),stuG=n=>t(n===1?"طالب واحد":n===2?"طالبين":n<=10?`${n} طلاب`:`${n} طالبًا`,n===1?"1 student":`${n} students`)
 const li=n=>(n>2?"لـ ":"ل")+stuG(n)
 const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, archived)").eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived&&c.year_group===L.year&&c.track===L.track&&wsSubj(c.subject_id,L.subject))
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",L.year).eq("track",L.track).in("subject_id",L.subject===5?[5,3]:[L.subject]).limit(20)
+const abj=L.track==="launch"?"L2":L.track==="abjad_l1"?"L1":"",mem={}
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived&&(abj?c.subject_id===2:c.year_group===L.year&&c.track===L.track&&wsSubj(c.subject_id,L.subject)))
+if(abj){await Promise.all(cls.map(async c=>{const{data}=await sb.rpc("abjad_list",{p_class:c.id})
+mem[c.id]=new Set((data||[]).filter(x=>x.path===abj).map(x=>x.student_id))}))
+cls=cls.filter(c=>mem[c.id].size)}if(!abj&&!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",L.year).eq("track",L.track).in("subject_id",L.subject===5?[5,3]:[L.subject]).limit(20)
 cls=data||[]}if(!cls.length){box.innerHTML=""
 return}let cur=cls[0].id,full3=false
 const draw=async()=>{const PF=wscPref()
 const{data:ro}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
-const SS=(ro||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||""})).sort((a,b)=>a.name.localeCompare(b.name,"ar")),ids=SS.map(s=>s.id),nm=Object.fromEntries(SS.map(s=>[s.id,s.name]))
+const SS=(ro||[]).filter(r=>!abj||mem[cur].has(r.student_id)).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||""})).sort((a,b)=>a.name.localeCompare(b.name,"ar")),ids=SS.map(s=>s.id),nm=Object.fromEntries(SS.map(s=>[s.id,s.name]))
 const{data}=ids.length?await sb.from("ws_crit").select(WSC_COLS+", qs, tx, self, history").eq("lesson_id",L.lid).in("student_id",ids):{data:[]}
 const R={};(data||[]).forEach(r=>{(R[r.student_id]=R[r.student_id]||{})[r.page]=r})
 const of=s=>Object.values(R[s.id]||{}),wait=r=>r.status==="submitted"||wsHasReply(r),at=p=>SS.filter(s=>R[s.id]&&R[s.id][p]&&R[s.id][p].status==="submitted").map(s=>({s,p,r:R[s.id][p]}))
