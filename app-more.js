@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="c412f739f47c"
+window.__moreBuild="424436a24d73"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -192,7 +192,7 @@ if(status==="seq"){const f=state._seqFront
 return`<div class="empty locked-box">${lockIcon}<strong>${en?"This lesson opens after the ones before it":"يُفتح هذا الدرس بعد أن تنهي ما قبله"}</strong>${f?`${en?"Your lesson now:":"درسك الآن:"} ${esc(en&&f.en?f.en:f.ar)}<br><a class="btn btn-primary" style="margin-top:12px" href="#/lesson/${esc(f.code)}">${en?"Go to your lesson":"انتقل إلى درسك"}</a>`:""}</div>`}if(status==="locked")return`<div class="empty locked-box">${lockIcon}<strong>${en?"This lesson is not open yet":"لم يُفتح هذا الدرس بعد"}</strong>${en?"Your teacher will open it when it is time.":"سيفتحه معلمك عندما يحين موعده."}</div>`
 if(status==="need_sub"){const used=state.plan&&state.plan.trial_used
 return`<div class="empty locked-box access-box">${lockIcon}<strong>${en?"This lesson is part of the subscription":"هذا الدرس ضمن الاشتراك"}</strong>${en?"The first lesson of your grade is free. Subscribe to open all lessons.":"الدرس الأول من صفك مجاني. اشترك لتفتح كل الدروس والألعاب والاختبارات."}\n        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dawn" href="#/pricing?g=${year}">${en?"Subscribe to ":"اشترك في "}${gLbl(year)}</a><a class="btn btn-ghost" href="#/pricing?for=family">${en?"See plans":"الباقات"}</a></div></div>`}if(status==="school_nosub")return`<div class="empty locked-box access-box">${lockIcon}<strong>${en?"Your school's subscription does not include this":"اشتراك مدرستك لا يشمل هذا المحتوى"}</strong>${en?"Your school's administrator can request a demo or a subscription.":state.teacherSchool?"الدرس الأول من صف تجربتك مجاني. اشترك في باقة المعلم (3 صفوف) لتفتح بقية المحتوى لك ولطلاب فصولك.":"يستطيع مدير المدرسة طلب عرض أو اشتراك من صفحة الباقات."}\n        <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${isSchoolAdmin()&&state.teacherSchool?`<a class="btn btn-dawn" href="#/pricing?for=teacher">${en?"Teacher plans (3 grades)":"باقات المعلم (3 صفوف)"}</a>`:""}<a class="btn btn-ghost" href="#/pricing?for=${state.teacherSchool?"teacher":"school"}">${en?"See plans":"الباقات"}</a></div></div>`
-return`<div class="empty locked-box access-box">${lockIcon}<strong>${en?"This grade is not active on your account yet":"هذا الصف غير مفعّل لحسابك بعد"}</strong>${en?"Ask your teacher or the platform to open "+gLbl(year)+" for you.":"اطلب من معلمك أو من إدارة المنصة فتح محتوى "+GR(year)+" لك."}\n      <button class="btn btn-dawn" style="margin-top:12px" data-req-access="${year}">${en?"Ask to open "+gLbl(year):"اطلب فتح "+GR(year)}</button></div>`}var isLocked=(locks,lessonId,year,subjectId)=>!!(locks&&locks.seqOpen&&!locks.seqOpen.has(lessonId))||(locks||[]).some(c=>c.year_group===year&&c.subject_id===subjectId&&!(c.class_lesson_unlocks||[]).some(k=>k.lesson_id===lessonId&&new Date(k.unlock_at).getTime()<=Date.now()))
+return`<div class="empty locked-box access-box">${lockIcon}<strong>${en?"This grade is not active on your account yet":"هذا الصف غير مفعّل لحسابك بعد"}</strong>${en?"Ask your teacher or the platform to open "+gLbl(year)+" for you.":"اطلب من معلمك أو من إدارة المنصة فتح محتوى "+GR(year)+" لك."}\n      <button class="btn btn-dawn" style="margin-top:12px" data-req-access="${year}">${en?"Ask to open "+gLbl(year):"اطلب فتح "+GR(year)}</button></div>`}var isLocked=(locks,lessonId,year,subjectId)=>!!(locks&&locks.seqOpen&&!locks.seqOpen.has(lessonId))||(locks||[]).some(c=>c.year_group===year&&sjFit(c.subject_id,subjectId)&&!(c.class_lesson_unlocks||[]).some(k=>k.lesson_id===lessonId&&new Date(k.unlock_at).getTime()<=Date.now()))
 var subjName=(subject,track,en)=>subject==="social"&&track==="non_native"?"MSC":en?SUBJECTS[subject].en||SUBJECTS[subject].name:SUBJECTS[subject].name
 var listedSubjects=current=>Object.keys(SUBJECTS).filter(k=>!PREVIEW_SUBJECTS.includes(k)||k===current)
 var subjectSeg=(current,hrefFn)=>`<div class="seg" role="group" aria-label="المادة">${listedSubjects(current).filter(k=>k!=="igcse").map(k=>`<a href="${hrefFn(k)}" aria-current="${k===current}">${SUBJECTS[k].name}</a>`).join("")}</div>`
@@ -1523,9 +1523,9 @@ if(ed)ed.onclick=()=>rdEdit(box,l,R,staff)
 const rep=box.querySelector("#rdRep")
 if(!isStaff()||!state.session||R._lb){rep.innerHTML=""
 return}const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id, school_id, schools(name_ar, name_en))").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-const mine=c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id
+const mine=c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id)
 let cls=(tc||[]).map(x=>x.classes).filter(mine)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, school_id, schools(name_ar, name_en)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, school_id, schools(name_ar, name_en)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=(data||[]).filter(mine)}{const nm={},sn={}
 cls.forEach(c=>{nm[c.name]=(nm[c.name]||0)+1})
 cls.forEach(c=>{const s=c.schools||{}
@@ -2090,8 +2090,8 @@ blob=null}}}
 const report=async()=>{const rep=box.querySelector("#mdrRep")
 if(!rep||!state.session)return
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){rep.innerHTML=`<div class="mdr-card muted">لا توجد فصول مرتبطة بك في هذا الصف، فلا يوجد تقرير بعد.</div>`
 return}let cur=cls[0].id
 const drawR=async()=>{const{data:roster}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
@@ -2275,8 +2275,8 @@ return D.grids.map((g,i)=>`<p class="ews-band">📊 ${esc(g.t)}: <b>${M.gs?M.gs[
 return`<span class="${v?"ok":"no"}">${v?"✔":"✘"} ${esc(p.split(":")[0])}</span>`}).join("")}</div>`}\n        ${mine.t_note?`<p class="mdr-task">🧑‍🏫 ${esc(mine.t_note)}</p>`:""}\n        <details open><summary>📝 إجابة نموذجية (${wordN(X.model_words)})${LV?" · من النقاط المقبولة: "+esc(X.points.map(p=>p.split(":")[0]).join("، ")):""}</summary><p class="ews-ans" lang="ar-content" dir="rtl">${esc(X.model)}</p></details></div>`}
 draw()}async function ewsTeacher(el,D,l,u){if(!el)return
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){el.innerHTML=`<div class="mdr-card muted">لا توجد فصول مرتبطة بك في هذا المسار، فلا توجد إجابات لتصحيحها.</div>`
 return}let cur=cls[0].id
 const draw=async()=>{const{data:ro}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)
@@ -4728,8 +4728,21 @@ if(i<P.q.length&&!S.q[i]){const q=m.P[i].d.querySelector(".lpt-q"),p=q&&q.queryS
 if(p&&!p.textContent){p.className="lpt-fb no"
 p.textContent="أجب عن سؤال الخطوة أولًا."}if(q)q.scrollIntoView({behavior:"smooth",block:"nearest"})
 return}nx0()}
-m.on=()=>m.sync()},done:x=>x.k==="slides"?!!S.pre:x.k==="read"?allQ():x.k==="wrap"?!!S.end:x.k==="test"?!!ans:x.k==="work"?sentAny():false}}async function lpResult(id,correct){const{data:a}=await sb.from("assessments").select("kind, lessons(code, success_criteria(part, sort_order, statement_ar))").eq("id",id).maybeSingle(),l=a&&a.lessons,P=l&&LPATH[l.code]
-if(!P||a.kind!=="lesson_quiz"||LANG==="en")return
+m.on=()=>m.sync()},done:x=>x.k==="slides"?!!S.pre:x.k==="read"?allQ():x.k==="wrap"?!!S.end:x.k==="test"?!!ans:x.k==="work"?sentAny():false}}function tkResult(a,l,correct){const u=l.units||{},en=LANG==="en"||u.track==="non_native"&&(u.subject_id!==2||u.year_group<=0),t=(x,y)=>en?y:x,T={},C=wsCritOf(l.success_criteria,en),host=main.querySelector(".mastery-list")||main.querySelector(".section .wrap"),acts=main.querySelector(".res-acts")
+const href=`#/lesson/${esc(l.code)}`
+if(acts&&!acts.querySelector("[data-back]"))acts.insertAdjacentHTML("beforeend",`<a class="btn btn-ghost" data-back href="${href}">${t("أعود إلى الدرس","Back to the lesson")}</a>`);(a.assessment_questions||[]).forEach(q=>{if(!q.crit)return
+const x=T[q.crit]=T[q.crit]||{n:0,ok:0}
+x.n++
+if(correct[q.question_id])x.ok++})
+if(!host||C.length!==4||![1,2,3,4].every(c=>T[c]))return
+const d=document.createElement("section")
+d.className="lpt-res"
+d.dir=en?"ltr":"rtl"
+d.innerHTML=`<h2>${t("نتيجتي في معايير الدرس","My result for each criterion")}</h2><ol>${C.map((c,i)=>{const x=T[i+1],ok=x.ok/x.n>=.8
+return`<li class="s-${ok?"m":"r"}"><b>${i+1}</b><span>${esc(c)} <small><bdi>${x.ok}/${x.n}</bdi></small></span>${ok?`<small>${t("أتقنته","Mastered")}</small>`:wsByCrit(l.code)?`<a class="btn btn-primary btn-small" href="${href}?tab=work&wc=${i+1}">${t("أراجعه في ورقة العمل","Review it in the worksheet")}</a>`:`<small>${t("أراجعه","Review it")}</small>`}</li>`}).join("")}</ol>`
+host.before(d)}async function lpResult(id,correct){const{data:a}=await sb.from("assessments").select("kind, assessment_questions(question_id, crit), lessons(code, units(subject_id, track, year_group), success_criteria(part, sort_order, statement_ar, statement_en))").eq("id",id).maybeSingle(),l=a&&a.lessons,P=l&&LPATH[l.code]
+if(!l||a.kind!=="lesson_quiz")return
+if(!P||LANG==="en")return tkResult(a,l,correct)
 const K=lpCrit(P,{q:{}},correct,null),C=(l.success_criteria||[]).slice().sort((x,y)=>(x.part||0)-(y.part||0)||(x.sort_order||0)-(y.sort_order||0)),host=main.querySelector(".mastery-list")||main.querySelector(".section .wrap")
 if(!host)return
 const d=document.createElement("section")
@@ -5240,8 +5253,8 @@ host.querySelector("#fcHard").onclick=async e=>{const bt=e.currentTarget,out=hos
 bt.disabled=true
 out.innerHTML=`<p class="muted">${T2("جارٍ التحميل…","Loading…")}</p>`
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}bt.disabled=false
 if(!cls.length){out.innerHTML=`<p>${T2("لا يوجد فصل لك في هذه المادة والصف.","You have no class for this subject and year.")}</p>`
 return}const draw=async cid=>{const o=out.querySelector("#fcHL")
@@ -7030,10 +7043,10 @@ var kgBridge=(l,u)=>{const ok=r=>{if(r.error)throw r.error
 return r.data||[]}
 let clsP=null
 const classes=()=>clsP||(clsP=(async()=>{if(!isStaff())return[]
-const fit=c=>c&&!c.archived&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id
+const fit=c=>c&&!c.archived&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id)
 const mine=ok(await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, archived)").eq("teacher_id",state.session.user.id)).map(x=>x.classes).filter(fit)
 if(mine.length||!isSchoolAdmin())return mine.map(c=>({id:c.id,name:c.name,own:true}))
-return ok(await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name").limit(30)).map(c=>({id:c.id,name:c.name,own:false}))})().catch(e=>{clsP=null
+return ok(await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).order("name").limit(30)).map(c=>({id:c.id,name:c.name,own:false}))})().catch(e=>{clsP=null
 throw e}))
 return{classes,async roster(cid){const[cs,mk]=await Promise.all([sb.from("class_students").select("profiles(id, full_name_ar, full_name_en)").eq("class_id",cid),sb.from("skill_rubric_marks").select("student_id, marks").eq("lesson_id",l.id).eq("class_id",cid).eq("kind","kg_obs")])
 const M={}
@@ -11462,7 +11475,7 @@ d.querySelector("#gwLdP").onclick=()=>gwPrint(N.t,body)
 d.showModal()}async function gwFarPick(l,u){const en=u.track==="non_native"
 let last=null,lastBy=""
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-const cl=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id).map(c=>c.id)
+const cl=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id)).map(c=>c.id)
 const day=n=>ttAdd(ttToday(),-n)
 if(cl.length){const{data}=await sb.from("class_lesson_taught").select("lesson_id, taught_on").in("class_id",cl).gte("taught_on",day(12)).lte("taught_on",day(5)).neq("lesson_id",l.id).order("taught_on",{ascending:false}).limit(1)
 if((data||[]).length){last=data[0].lesson_id
@@ -15194,8 +15207,8 @@ const markDone=()=>{if(stu&&items.every(x=>done[x.id])&&state._lsDone)state._lsD
 if(stu){const{data}=await sb.from("istidlal_attempts").select("item_id, first_ok, explain_ar").eq("student_id",me).eq("lesson_id",l.id);(data||[]).forEach(r=>{done[r.item_id]=r})
 markDone()}let cls=[],clsId=null
 if(isStaff()&&me&&u){const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",me)
-cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}clsId=cls[0]?cls[0].id:null}const staffBox=()=>isStaff()?`<details class="isd-staff" ${box.dataset.open==="0"?"":"open"}><summary>🧑‍🏫 ${CT("من أتمّ النشاط؟","Who finished the activity?")}</summary>\n      ${cls.length>1?`<select id="isdCls" class="input">${cls.map(c=>`<option value="${c.id}" ${c.id===clsId?"selected":""}>${esc(c.name)}</option>`).join("")}</select>`:""}<div id="isdRes"><p class="muted">⏳</p></div></details>`:""
 let i=0,firstOk=true,answered=false
 const intro=`<p class="muted isd-intro"${dr}>${T("لكل فكرة من الدرس دليل من القرآن الكريم أو السنة النبوية. اضغط الدليل الذي تقوم عليه الفكرة (أو اضغط رقمه 1–4 على لوحة المفاتيح)، ثم اكتب بجملة واحدة كيف يدلّ عليها، وقارن بالإجابة النموذجية.","Each idea in the lesson is based on evidence from the Holy Qur'an or the Sunnah. Tap the evidence the idea is based on (or press its number 1–4), then write one sentence explaining how it proves the idea, and compare with the model answer.")}</p>`
@@ -16008,8 +16021,8 @@ if(ds)ds.ontoggle=()=>{if(ds.open&&!ds.dataset.on){ds.dataset.on=1
 evdStaff(ds.lastElementChild,l,u,D)}}}async function evdStaff(rb,l,u,D){const me=state.session.user.id,last=D.items.length
 rb.innerHTML=`<p class="muted">${CT("جارٍ التحميل…","Loading…")}</p>`
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",me)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){rb.innerHTML=`<p class="muted">${CT("لا فصل لك في هذا الصف والمادة.","You have no class in this grade and subject.")}</p>`
 return}const draw=async cid=>{const{data:cs,error:e1}=await sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cid)
 const ros=(cs||[]).map(r=>({id:r.student_id,name:r.profiles&&r.profiles.full_name_ar||"—"})).sort((a,b)=>a.name.localeCompare(b.name,"ar"))
@@ -16526,7 +16539,7 @@ const srcCtx={l,u,en:nn,sm:summary&&summary.content,ev,sc:l.success_criteria||[]
 const srcHtml=lockedForMe?lockedMsg:`${isStaff()&&summary?`<p style="margin:0 0 12px"><button class="btn btn-dawn btn-small pp-open" data-kind="src">🖨️ ${CT("طباعة ورقة المصادر أو تعديلها","Print or edit the source sheet")}</button> <span class="muted">${CT("قسما HPL ومتطلبات الوزارة يظهران للمعلم فقط.","The HPL and ministry sections are visible to teachers only.")}</span></p>`:""}<div class="pp-tab">${tdSourcesHtml(srcCtx,isStaff())}</div>`
 let REL={slides:true,work:true,grp:true,cls:null}
 if(state.session&&isStudent()&&!state.viewAs){const{data:mc}=await sb.from("class_students").select("class_id, classes(year_group, subject_id)").eq("student_id",state.session.user.id)
-const mine=(mc||[]).find(x=>x.classes&&x.classes.year_group===u.year_group&&x.classes.subject_id===u.subject_id)
+const mine=(mc||[]).find(x=>x.classes&&x.classes.year_group===u.year_group&&sjFit(x.classes.subject_id,u.subject_id))
 if(mine){const{data:rr}=await sb.from("class_releases").select("slides, work, grp").eq("class_id",mine.class_id).eq("lesson_id",l.id).maybeSingle()
 REL={slides:!!(rr&&rr.slides),work:true,grp:true,cls:mine.class_id}
 if(lxOn()){try{const{data:gh,error:ge}=await sb.from("class_releases").select("grp_hidden").eq("class_id",mine.class_id).eq("lesson_id",l.id).maybeSingle()
@@ -16869,7 +16882,7 @@ if(state.session&&isStudent()&&!lockedForMe&&siraItems.length&&document.getEleme
 if(state.session&&isStudent()&&!lockedForMe&&document.getElementById("tab-recite"))sb.from("recitations").select("id",{count:"exact",head:true}).eq("student_id",state.session.user.id).eq("lesson_id",l.id).then(({count})=>{if(count)state._lsDone("recite")},()=>{})
 let lsCls=null
 const lsStaffCount=async()=>{const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-const cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id).slice(0,8)
+const cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id)).slice(0,8)
 if(!cls.length)return
 const R=await Promise.all(cls.map(c=>sb.rpc("class_lesson_steps",{p_class:c.id,p_lesson:l.id})))
 if(R.some(r=>r.error))return
@@ -17041,16 +17054,18 @@ if(tdb)tdb.onclick=()=>todaySession(l,{en:nnEn,os:tdObjSC(l,summary&&summary.con
 const hb=document.getElementById("hwBtn")
 const hwOpen=ws=>hwDialog(l,u,!!(ticket&&(ticket.assessment_questions||[]).length),gameItems.length>0,!!mdrId,undefined,{ws,crit:wsCrit,book:!!reader,work:res.some(r=>["worksheet","file","interactive","link"].includes(r.kind))||!!summary&&!NEWAR&&!IEPACK,group:res.some(r=>r.kind==="group_pack")})
 if(hb)hb.onclick=()=>hwOpen()
-if(tkCrit&&wsCrit&&!LP)main.addEventListener("click",e=>{const b=e.target.closest("[data-tkc]")
-if(!b)return
-const i=+b.dataset.tkc,tb=LX?null:[...main.querySelectorAll(".lesson-tab")].find(x=>/أوراق العمل|Worksheet/i.test(x.textContent))
+const tkWork=i=>{const tb=LX?null:[...main.querySelectorAll(".lesson-tab")].find(x=>/أوراق العمل|Worksheet/i.test(x.textContent))
 if(LX)lxOpen("work")
 else if(tb)tb.click()
 let k=0
 const w=setInterval(()=>{const x=[...main.querySelectorAll(".wsl-box[data-crit]")].find(z=>z._wslOpen)
 if(x||++k>40){clearInterval(w)
-if(x)x._wslOpen(i)}},150)})
-if(hb&&wsCrit)main.querySelectorAll("section.panel, #panel").forEach(p=>p.addEventListener("click",e=>{const b=e.target.closest("[data-ws-send]")
+if(x)x._wslOpen(i)}},150)}
+state._tkWork=isStudent()&&wsCrit?tkWork:null
+if(!window.__tkDeleg){window.__tkDeleg=1
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tkc]")
+if(b&&state._tkWork)state._tkWork(+b.dataset.tkc)})}{const wc=new URLSearchParams(location.hash.split("?")[1]||"").get("wc")
+if(state._tkWork&&/^[1-4]$/.test(wc||""))setTimeout(()=>tkWork(+wc-1),400)}if(hb&&wsCrit)main.querySelectorAll("section.panel, #panel").forEach(p=>p.addEventListener("click",e=>{const b=e.target.closest("[data-ws-send]")
 if(!b)return
 const f=b.closest(".ws-lvl-card").querySelector("iframe.htmlv"),i=f&&f._gpCur&&f._gpMode()!=="all"?f._gpCur():-1
 hwOpen(i>=0&&i<4?String(i+1):"any")}))
@@ -21120,7 +21135,7 @@ schools=r.data||[]}const myClassesBySchool={};(allClasses||[]).forEach(c=>{(myCl
 const LETTERS=["A","B","C","D","E","F"]
 const createHtml=!canCreate?"":`<details class="msgs quick-setup" ${classes.length?"":"open"}><summary><strong>${classes.length?"إضافة فصول":"إعداد سريع: مدرستك وفصولك"}</strong></summary>\n      <div class="qs-body">\n        ${schools.length?schools.length>1?`<div class="field"><label for="qsSchool">المدرسة</label><select id="qsSchool">${schools.map(x=>`<option value="${x.id}">${esc(x.name_ar)}</option>`).join("")}</select></div>`:`<input type="hidden" id="qsSchool" value="${schools[0].id}"><p class="qs-school">المدرسة: <strong>${esc(schools[0].name_ar)}</strong></p>`:`<div class="field"><label for="qsNewSchool">اسم مدرستك</label><input id="qsNewSchool" placeholder="مثال: مدرسة النور الخاصة"></div><div class="field"><label for="qsEmi">الإمارة</label><select id="qsEmi">${emiOpts()}</select></div>`}\n        <p class="pref-label">1. اختر الصفوف</p>\n        <div class="qs-grades">${[-1,0].concat(Array.from({length:12},(_,i)=>i+1)).map(g=>`<button type="button" class="qs-g" data-g="${g}" aria-pressed="false">${g<=0?`KG${g+2}`:g}</button>`).join("")}</div>\n        <div class="qs-row">\n          <div><p class="pref-label">2. كم شعبة في كل صف؟</p>\n            <div class="seg">${[1,2,3,4,5,6].map(n=>`<button type="button" data-sec="${n}" aria-pressed="${n===1}">${n}</button>`).join("")}</div></div>\n          <div><p class="pref-label">3. المسار</p>\n            <div class="seg"><button type="button" data-tr="native" aria-pressed="true">الناطقون بالعربية</button><button type="button" data-tr="non_native" aria-pressed="false">غير الناطقين</button><button type="button" data-tr="both" aria-pressed="false">كلاهما</button></div></div>\n          <div><p class="pref-label">4. المادة</p>\n            <div class="seg">${Object.keys(SUBJECTS).map((k,i)=>`<button type="button" data-sub="${SUBJECTS[k].id}" aria-pressed="${i===0}">${SUBJECTS[k].name}</button>`).join("")}</div></div>\n        </div>\n        <div class="qs-preview" id="qsPreview"><span class="muted">اختر صفًا واحدًا على الأقل.</span></div>\n        <button class="btn btn-primary" id="qsGo" disabled>إنشاء الفصول</button>\n      </div></details>`
 let lessonsHtml=""
-if(cls){const[{data:units},{data:unl}]=await Promise.all([sb.from("units").select("id, term, sort_order, title_ar, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",cls.year_group).eq("track",cls.track).eq("subject_id",cls.subject_id).eq("term",term).order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").eq("class_id",cls.id)])
+if(cls){const[{data:units},{data:unl}]=await Promise.all([sb.from("units").select("id, term, sort_order, title_ar, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",cls.year_group).eq("track",cls.track).in("subject_id",cls.subject_id===3?[3,5]:[cls.subject_id]).eq("term",term).order("subject_id").order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").eq("class_id",cls.id)])
 const now=Date.now()
 const open=new Set((unl||[]).filter(x=>new Date(x.unlock_at).getTime()<=now).map(x=>x.lesson_id))
 const sched={};(unl||[]).forEach(x=>{if(new Date(x.unlock_at).getTime()>now)sched[x.lesson_id]=x.unlock_at})
@@ -21228,7 +21243,7 @@ const r=await sb.from("schools").insert({name_ar:name,code,emirate:emi}).select(
 if(!r.error)made=r.data.id
 else if(!/duplicate|unique/i.test(r.error.message)){toast("تعذّر إنشاء المدرسة: "+r.error.message)
 qsDraw()
-return}}schoolId=made}const rows=qsPlan().filter(x=>!x.dup).map(x=>({school_id:schoolId,name:x.name,year_group:x.year_group,track:x.track,subject_id:x.subject_id,academic_year:"2025-2026"}))
+return}}schoolId=made}const rows=qsPlan().filter(x=>!x.dup).map(x=>({school_id:schoolId,name:x.name,year_group:x.year_group,track:x.track,subject_id:x.subject_id,academic_year:`${eduYear()}-${eduYear()+1}`}))
 const r2=await sb.from("classes").insert(rows).select("id")
 if(r2.error){toast("تعذّر إنشاء الفصول: "+r2.error.message)
 qsDraw()
@@ -22086,10 +22101,25 @@ if(a&&a.year_group<=2&&draw._started&&q.audio_url)setTimeout(()=>speak(nn&&q.ste
 wireSay(main)
 if(q.qtype==="recite")wireRecite(q)
 else qTypeWire(q,answers,()=>persist(q.id),draw)
-main.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{draw._started=true
+main.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{if(draw._mv)return
+draw._started=true
 answers[q.id]=b.dataset.opt
 persist(q.id)
-if(i<qs.length-1){i++}draw()})
+if(i>=qs.length-1)return draw()
+main.querySelectorAll("[data-opt]").forEach(x=>x.classList.toggle("sel",x===b))
+const at=i
+draw._mv=setTimeout(()=>{draw._mv=0
+if(!b.isConnected||i!==at)return
+i++
+draw._at=Date.now()
+draw()
+const o=main.querySelector(".q-opts")
+if(o){o.classList.add("q-new")
+const off=()=>{o.classList.remove("q-new")
+document.removeEventListener("pointermove",off)
+document.removeEventListener("keydown",off)}
+setTimeout(()=>{document.addEventListener("pointermove",off)
+document.addEventListener("keydown",off)},60)}},380)})
 main.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{const sid=+b.dataset.sec
 const firstOpen=qs.findIndex(x=>xam.secOf[x.id]===sid&&!qAnswered(x,answers[x.id]))
 i=firstOpen>=0?firstOpen:qs.findIndex(x=>xam.secOf[x.id]===sid)
@@ -22101,7 +22131,8 @@ const pv=document.getElementById("prevQ")
 if(pv)pv.onclick=()=>{i--
 draw()}
 const nx=document.getElementById("nextQ")
-if(nx)nx.onclick=()=>{i++
+if(nx)nx.onclick=()=>{if(draw._mv||Date.now()-(draw._at||0)<900)return
+i++
 draw()}
 const fn=document.getElementById("finish")
 if(fn)fn.onclick=async()=>{const miss=qs.map((x,k)=>x.qtype==="recite"||qAnswered(x,answers[x.id])?-1:k).filter(k=>k>=0)
@@ -23970,8 +24001,8 @@ var lesA=(code,label)=>!code?"—":benchOnlyPlan()?`<a href="#/remedy/${esc(code
 async function remResults(box,l,Q,many){if(!box)return
 const u=l.units
 const{data:tc}=await sb.from("class_teachers").select("classes(id, name, year_group, track, subject_id, archived)").eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, archived").eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name").limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&!c.archived&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, archived").eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).order("name").limit(20)
 cls=(data||[]).filter(c=>!c.archived)}if(!cls.length)return
 const num=id=>{const i=Q.findIndex(q=>q.id===id)
 return i<0?0:i+1},en=LANG==="en",nm=s=>esc(en&&s.en||s.ar||s.en||"")
@@ -27218,8 +27249,8 @@ const S={correct:tap,streak:tap,bonus:tap,wrong:low,join:tap,tick:()=>note(1e3,0
 box.dataset.done=1
 const T=(a,b)=>en?b:a
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id, academic_year, schools(name_ar))").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, academic_year, schools(name_ar)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id, academic_year, schools(name_ar)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){box.remove()
 return}const{data:rel,error}=await sb.from("class_releases").select("class_id, grp_hidden").eq("lesson_id",l.id).in("class_id",cls.map(c=>c.id))
 if(error){box.innerHTML=`<p class="muted lx-grp">${T("إعداد إظهار العمل الجماعي لكل فصل غير مفعّل بعد على قاعدة البيانات.","Per-class group-work visibility is not enabled on the database yet.")}</p>`
@@ -27233,8 +27264,8 @@ box.dataset.done=1
 const T=(a,b)=>en?b:a
 box.innerHTML=`<p class="muted">${T("جارٍ التحميل…","Loading…")}</p>`
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){box.innerHTML=`<div class="empty">${T("لا يوجد فصل لك في هذه المادة والصف.","You have no class for this subject and year.")}</div>`
 return}const alt=LXT.filter(t=>t.kind==="alt").map(t=>t.parts[0])
 const core=LXT.filter(t=>t.kind==="core"&&t.k!=="test")
@@ -27259,8 +27290,8 @@ draw(cls[0].id)}async function classStepsBoard(box,l,u,G,keys){if(!box||box.data
 box.dataset.done=1
 box.innerHTML=`<p class="muted">${CT("جارٍ التحميل…","Loading…")}</p>`
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&(isSchoolAdmin()||isSuper())){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){box.innerHTML=`<div class="empty">${CT("لا يوجد فصل لك في هذه المادة والصف.","You have no class for this subject and year.")}</div>`
 return}const steps=[["learn",CT("أتعلّم","Learn")],["practice",CT("أتدرّب","Practise")],["check",CT("أتحقّق","Check")]]
 const tot={}
@@ -27379,8 +27410,8 @@ h(`${head(CT("تقييم معلمك","Your teacher's assessment"))}<section clas
 return`<div class="rub-row"><b>${esc(x[0])}</b><span class="rub-lv l${v||0}">${v?RUB_LV[v-1]:"—"}</span>${v&&v<=3?`<small class="muted">${esc(x[v])}</small>`:""}</div>`}).join("")}${m.note?`<p>💬 ${esc(m.note)}</p>`:""}</div>`).join(""):`<div class="empty"><strong>${CT("لم يقيّم معلمك هذا العمل بعد.","Not assessed yet.")}</strong></div>`}${guide}</div></section>`)
 return}const u=l.units||{}
 const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(30)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(30)
 cls=data||[]}if(!cls.length){h(`${head(CT("لا توجد فصول مرتبطة بك في هذا الصف.","You have no classes in this grade."))}<section class="section"><div class="wrap">${guide}</div></section>`)
 return}const cur=params.get("class")&&cls.find(c=>c.id===params.get("class"))?params.get("class"):cls[0].id
 const[{data:cs},{data:ex}]=await Promise.all([sb.from("class_students").select("profiles(id, full_name_ar)").eq("class_id",cur),sb.from("skill_rubric_marks").select("student_id, marks, note").eq("lesson_id",l.id).eq("class_id",cur)])
@@ -28791,7 +28822,7 @@ const saved=await Promise.all(writes)
 if(!ownsRound(me)||!box.isConnected)return""
 if(saved.length!==max||!saved.every(Boolean))return T2("لم نتأكد من حفظ كل الإجابات. راجع اتصالك.","Some answers could not be confirmed. Check your connection.")
 if(mission){try{localStorage.setItem(stamp,today)}catch{}return badge}return n?`<b>+${n*2}</b> ${T2("نقطة خبرة","XP")} · ${T2("حُفظ تقدّمك في الصناديق","Your boxes are updated")}`:T2("حُفظ تقدّمك في الصناديق","Your boxes are updated")}})}async function gameReport(rep,l,en){const T=(a,b)=>en?b:a,u=l.units||{},me=state.session.user.id
-const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name")
+const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).order("name")
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
 const head=`<h3>📊 ${T("تقرير ألعاب الفصل","Class game report")}</h3><p class="muted">${T("من لعب هذا الدرس، ونسبة الإتقان، وأكثر ما أخطأ فيه الطلاب.","Who played this lesson, their mastery, and what the class got wrong most.")}</p>`
 if(!mine.length){rep.innerHTML=head+`<p class="muted">${T("لا فصول لك في هذا الصف والمسار.","You have no classes in this grade and track.")}</p>`
@@ -29028,7 +29059,7 @@ return L.length<2?"":`<details class="hw-lg"><summary>${en?`Homework record (${L
 var hwRe=s=>!!(s&&s.graded_at&&s.content&&s.status==="submitted")
 async function hwDialog(l,u,hasTicket,hasGame,hasReading,onlyReading,more){more=more||{}
 const me=state.session.user.id
-const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).order("name")
+const{data:all}=await sb.from("classes").select("id, name, class_teachers(teacher_id)").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).order("name")
 const mine=state.profile.role==="teacher"?(all||[]).filter(c=>(c.class_teachers||[]).some(x=>x.teacher_id===me)):all||[]
 let d=document.getElementById("hwDlg")
 if(!d){d=document.createElement("dialog")

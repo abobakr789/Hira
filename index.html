@@ -466,7 +466,7 @@ dialog::backdrop { background: rgba(10, 15, 22, .55); }
 .q-stem { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.6; margin-bottom: 24px; }
 .q-opts { display: grid; gap: 12px; }
 .q-opt { font: inherit; font-size: 1.15rem; text-align: start; padding: 18px 20px; border-radius: var(--radius-l); border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
-.q-opt:hover { border-color: var(--hira); }
+.q-opt:hover { border-color: var(--hira); } .q-new .q-opt:not(.sel):hover { border-color: var(--line); }
 .q-opt.sel { border-color: var(--hira); background: var(--hira-soft); font-weight: 600; }
 .test-nav { display: flex; justify-content: space-between; margin: 26px 0 18px; }
 .q-dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
@@ -21468,9 +21468,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=c412f739f47c";
+    var s=document.createElement("script");s.src="app-more.js?v=424436a24d73";
     s.onload=function(){
-      if(window.__moreBuild==="c412f739f47c")return ok();
+      if(window.__moreBuild==="424436a24d73")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -22084,7 +22084,7 @@ const ids=[me,...kids]
 const{data:g}=await sb.from("access_grants").select("year_group, expires_at").in("user_id",ids).eq("subject_id",subjectId)
 if((g||[]).some(x=>(x.year_group==null||x.year_group===Number(year))&&(!x.expires_at||new Date(x.expires_at)>new Date)))return"grant"
 if(isParent()){const{data:cs}=kids.length?await sb.from("class_students").select("classes(year_group, subject_id)").in("student_id",kids):{data:[]}
-if((cs||[]).some(r=>r.classes&&r.classes.year_group===Number(year)&&r.classes.subject_id===subjectId))return"class"}const{data:q}=await sb.from("access_requests").select("id").eq("user_id",me).eq("year_group",year).eq("status","pending")
+if((cs||[]).some(r=>r.classes&&r.classes.year_group===Number(year)&&sjFit(r.classes.subject_id,subjectId)))return"class"}const{data:q}=await sb.from("access_requests").select("id").eq("user_id",me).eq("year_group",year).eq("status","pending")
 return(q||[]).length?"pending":"none"};const SM_OBJ={kaaba:1,quranstand:1,crescent:1,allah:1,mosque2:1}
 const SM_EMO=[[/صلاة|الصلاة|الوضوء|الطهارة|الجمعة|التيمم|سجود|prayer|wudu/i,"🕌"],[/دعاء|الذكر|الأذكار|الاستغفار|Du'?a/i,"🤲"],[/الوالدين|الأم |الأمهات|بر |برّ|الأسرة|parents|mother|family/i,"👨‍👩‍👧"],[/الأخوة|صلة الرحم|الجار|الأصدقاء|الصداقة|المجتمع|neighbour|friends/i,"🤝"],[/الوطن|الإمارات|الهوية|زايد|الاتحاد|المواطنة|homeland|UAE|Zayed/i,"🇦🇪"],[/النمر|الحيوان|حيوانات|الانقراض|animal/i,"🐆"],[/البيئة|النبات|الشجر|الماء|الأرض|environment|nature/i,"🌿"],[/الرياضة|الصحة|الجسم|الغذاء|النظافة|health|sport/i,"⚽"],[/الشتاء|المطر|الطقس/i,"🌧️"],[/الكتاب|القراءة|اقرأ|reading|book/i,"📚"],[/المدرسة|school/i,"🏫"],[/الدعوة|النصيحة|advice/i,"💬"],[/الحلم|أحلام|حلم/i,"🌠"],[/الشهيد|الشهداء/i,"🇦🇪"]]
 const IX_LATER=/^#?\/?(\?|$|(section|igcse|arq|pricing|login|signup|try|about|schools|contact)(\/|\?|$))/.test(location.hash)
@@ -22172,6 +22172,7 @@ if(error){toast(LANG==="en"?"Could not send the request":"تعذّر إرسال 
 b.disabled=false
 return}toast(data==="granted"?LANG==="en"?"You already have access":"لديك الإذن بالفعل":LANG==="en"?"Request sent":"أُرسل طلبك، وسيُفتح المحتوى بعد الموافقة")
 route()})
+const sjFit=(cls,les)=>cls===les||les===5&&cls===3,sjIn=les=>les===5?[5,3]:[les]
 ;
 const lockIcon='<svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 const unlockIcon='<svg class="lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>'
@@ -22210,8 +22211,8 @@ box.innerHTML=`<div class="loading">${T2("جارٍ التحميل…","Loading�
 const ids=await progIds(l)
 if(!ids.pre){box.innerHTML=`<div class="empty"><strong>${T2("أنشئ بطاقة خروج للدرس أولًا: يُبنى القياس من أول خمسة أسئلة فيها.","Create the lesson's exit ticket first: the check uses its first five questions.")}</strong></div>`
 return}const{data:tc}=await sb.from("class_teachers").select("classes!inner(id, name, year_group, track, subject_id)").eq("classes.archived",false).eq("teacher_id",state.session.user.id)
-let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&c.subject_id===u.subject_id)
-if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).eq("subject_id",u.subject_id).limit(20)
+let cls=(tc||[]).map(x=>x.classes).filter(c=>c&&c.year_group===u.year_group&&c.track===u.track&&sjFit(c.subject_id,u.subject_id))
+if(!cls.length&&isSchoolAdmin()){const{data}=await sb.from("classes").select("id, name, year_group, track, subject_id").eq("archived",false).eq("year_group",u.year_group).eq("track",u.track).in("subject_id",sjIn(u.subject_id)).limit(20)
 cls=data||[]}if(!cls.length){box.innerHTML=`<div class="empty"><strong>${T2("لا توجد فصول مرتبطة بك في هذا الصف.","You have no classes in this grade.")}</strong><a class="btn btn-ghost" href="#/preview/${ids.pre}">${T2("معاينة الأسئلة","Preview the questions")}</a></div>`
 return}let cur=box.dataset.cls&&cls.find(c=>c.id===box.dataset.cls)?box.dataset.cls:cls[0].id
 const draw=async()=>{const[{data:open},{data:roster}]=await Promise.all([sb.from("class_assessments").select("class_id, assessment_id").in("class_id",cls.map(c=>c.id)).in("assessment_id",[ids.pre,ids.post]),sb.from("class_students").select("student_id, profiles(full_name_ar)").eq("class_id",cur)])
@@ -22647,7 +22648,7 @@ const lpIc={n:"",p:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',t:'<
 const lpSt={n:"لم أبدأ",p:"أتقدّم",t:"عند معلمي",r:"أراجعه",m:"أتقنته"}
 ;
 ;
-;;;;
+;;;;;
 ;;
 ;
 const fbTitle=s=>String(s||"").replace(/^\s*(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)[\u064B-\u0652]*ا?[\u064B-\u0652]*\s*[:：]\s*/,"").replace(/^\s*([^:]{4,40}):\s*/,(m,a)=>/^الرؤية \S+(?: عشرة)?$/.test(fbNorm(a).trim())?"":m)
@@ -25587,7 +25588,7 @@ return}if(S.who==="some"&&!S.st.size){e.textContent=CT("اختر طالبًا و
 return}S.step=2
 draw()}}async function two(nf){const c=C()[0],k=key(c)+S.cls.join()
 if(!U[k]){put(`${head(CT("أي درس؟","Which lesson?"))}<p class="muted" role="status">${CT("جارٍ تحميل الدروس…","Loading lessons…")}</p>${foot("")}`)
-const[{data:us},{data:op},{data:as}]=await Promise.all([sb.from("units").select("id, term, sort_order, title_ar, title_en, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",c.year_group).eq("track",c.track).eq("subject_id",c.subject_id).order("term").order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").in("class_id",S.cls),sb.from("assignments").select("lesson_id").in("class_id",S.cls).not("lesson_id","is",null)])
+const[{data:us},{data:op},{data:as}]=await Promise.all([sb.from("units").select("id, subject_id, term, sort_order, title_ar, title_en, lessons(id, code, sort_order, title_ar, title_en)").eq("year_group",c.year_group).eq("track",c.track).in("subject_id",c.subject_id===3?[3,5]:[c.subject_id]).order("term").order("subject_id").order("sort_order"),sb.from("class_lesson_unlocks").select("lesson_id, unlock_at").in("class_id",S.cls),sb.from("assignments").select("lesson_id").in("class_id",S.cls).not("lesson_id","is",null)])
 const now=Date.now(),O=(op||[]).filter(x=>new Date(x.unlock_at)<=now).sort((a,b)=>new Date(b.unlock_at)-new Date(a.unlock_at))
 U[k]={us:us||[],sent:new Set((as||[]).map(x=>x.lesson_id)),last:O[0]&&O[0].lesson_id}
 const lu=U[k].us.find(u=>(u.lessons||[]).some(l=>l.id===(o.lesson||U[k].last)))
@@ -25595,7 +25596,7 @@ if(lu)S.term=lu.term
 if(S.step!==2||!d.open)return
 if(o.lesson&&!S.l)S.l=U[k].us.flatMap(u=>u.lessons||[]).find(l=>l.id===o.lesson)||null}const D=U[k],nz=t=>String(t||"").replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase()
 const list=()=>{const us=D.us.filter(u=>nz(S.q.trim())||u.term===S.term).map(u=>({u,L:(u.lessons||[]).slice().sort((a,b)=>a.sort_order-b.sort_order).filter(l=>!nz(S.q.trim())||nz(l.title_ar+" "+(l.title_en||"")).includes(nz(S.q.trim())))})).filter(x=>x.L.length)
-return us.length?us.map(x=>`<h3>${esc(LANG==="en"&&x.u.title_en?uT(x.u.title_en):uT(x.u.title_ar))}</h3><ul>${x.L.map(l=>`<li><button type="button" data-l="${l.id}"${S.l&&S.l.id===l.id?' aria-current="true"':""}><b>${esc(lt(l))}</b>${l.id===D.last?`<small>${CT("آخر درس فتحته","Last one you opened")}</small>`:""}${D.sent.has(l.id)?`<small>${CT("أُرسل من قبل","Sent before")}</small>`:""}</button></li>`).join("")}</ul>`).join(""):`<p>${CT("لا درس بهذا الاسم.","No lesson with this name.")}</p>`}
+return us.length?us.map(x=>`<h3>${x.u.subject_id===5?CT("السنع: ","Sanaa: "):""}${esc(LANG==="en"&&x.u.title_en?uT(x.u.title_en):uT(x.u.title_ar))}</h3><ul>${x.L.map(l=>`<li><button type="button" data-l="${l.id}"${S.l&&S.l.id===l.id?' aria-current="true"':""}><b>${esc(lt(l))}</b>${l.id===D.last?`<small>${CT("آخر درس فتحته","Last one you opened")}</small>`:""}${D.sent.has(l.id)?`<small>${CT("أُرسل من قبل","Sent before")}</small>`:""}</button></li>`).join("")}</ul>`).join(""):`<p>${CT("لا درس بهذا الاسم.","No lesson with this name.")}</p>`}
 put(`${head(CT("أي درس؟","Which lesson?"))}<p class="nh-to">${CT("إلى","To")}: ${names()}</p><label class="nh-q"><span>${CT("ابحث باسم الدرس","Search by lesson name")}</span><input type="search" id="nhQ" value="${esc(S.q)}" autocomplete="off"></label>\n        <div class="nh-w nh-3" role="group" aria-label="${CT("الفصل الدراسي","Term")}">${[1,2,3].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===S.term}">${CT("الفصل "+t,"Term "+t)}</button>`).join("")}</div><div class="nh-l" id="nhL">${list()}</div>${foot("")}`,nf)
 const wire=()=>d.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.l=D.us.flatMap(u=>u.lessons||[]).find(l=>l.id===b.dataset.l)
 S.ts=null
