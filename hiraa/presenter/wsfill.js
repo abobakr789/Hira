@@ -395,7 +395,7 @@ sg.classList.toggle("lk",!!x.look)
 ta.style.height="auto"
 ta.style.height=Math.max(40,ta.scrollHeight+4)+"px"}
 FB[k]=function(){var c=ta.value.trim()
-return st.m==null&&!c?null:{m:st.m,c}}}else{h=(m.m!=null?'<span class="tag m'+m.m+'">'+MK[m.m]+"</span> ":"")+(m.c?'<div><b class="h">'+T("ملاحظة معلمي:","My teacher's comment:")+"</b> "+esc(m.c)+"</div>":"")+(o.mode==="reply"&&(m.c||m.m!==2)?'<textarea class="wf" rows="1" maxlength="1000" dir="auto" placeholder="'+T("ردّي على الملاحظة: ماذا فهمت؟ وماذا سأحسّن؟","My reply: what did I understand, and what will I improve?")+'"></textarea>':re?'<div class="re"><b class="h">'+T("ردّ الطالب:","Student's reply:")+"</b> "+esc(re)+"</div>":"")
+return st.m==null&&!c?null:{m:st.m,c}}}else{h=(m.m!=null?'<span class="tag m'+m.m+'">'+MK[m.m]+"</span> ":"")+(m.c?'<div><b class="h">'+(o.who||T("ملاحظة معلمي:","My teacher's comment:"))+"</b> "+esc(m.c)+"</div>":"")+(o.mode==="reply"&&(m.c||m.m!==2)?'<textarea class="wf" rows="1" maxlength="1000" dir="auto" placeholder="'+T("ردّي على الملاحظة: ماذا فهمت؟ وماذا سأحسّن؟","My reply: what did I understand, and what will I improve?")+'"></textarea>':re?'<div class="re"><b class="h">'+T("ردّ الطالب:","Student's reply:")+"</b> "+esc(re)+"</div>":"")
 b.innerHTML=h
 var t2=b.querySelector("textarea")
 if(t2){t2.value=re||""

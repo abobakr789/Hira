@@ -8809,6 +8809,246 @@ html[data-theme="dark"] .rdy td.no{color:#FFB4AB}
 html[data-theme="dark"] .rdy td.ok{color:#7DD3A0}
 
 
+.gp-kit{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.gp-kit-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;font-size:.86rem;color:var(--ink)}
+.gp-kit-h .pill{font-size:.72rem;padding:2px 8px}
+.gp-kit-l{display:flex;flex-direction:column;gap:6px}
+.gp-kit-btn{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:start;text-decoration:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.gp-kit-btn:hover{border-color:var(--hira);background:var(--hira-soft)}
+.gp-kit-btn[aria-pressed="true"]{background:var(--hira);border-color:var(--hira);color:var(--on-hira,#fff)}
+.gp-note{background:var(--hira-soft,#E8F4FD);border:1px solid color-mix(in srgb,var(--hira) 25%,transparent);border-radius:10px;padding:9px 14px;margin:0 0 10px;font-size:.92rem;color:var(--ink);line-height:1.6}
+.gp-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:6px;margin:0 0 12px}
+.gp-tab{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 10px;min-height:38px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-align:center;transition:background .15s,border-color .15s,box-shadow .15s}
+.gp-tab:hover{border-color:var(--hira);background:var(--hira-soft)}
+.gp-tab[aria-pressed="true"]{background:var(--hira);border-color:var(--hira);color:var(--on-hira,#fff)}
+html[data-theme="dark"] .gp-kit-btn,html[data-theme="dark"] .gp-tab{background:#16283B;border-color:#2D4A68;color:#EAF2FA}
+html[data-theme="dark"] .gp-kit-btn[aria-pressed="true"],html[data-theme="dark"] .gp-tab[aria-pressed="true"]{background:var(--hira);color:#041B30}
+html[data-theme="dark"] .gp-note{background:#142638;border-color:#2D4A68;color:#EAF2FA}
+
+
+.sm-card .qf,.sm-pt .qf,.mus-after .qf,.bk-read .qf{font-size:.94em;line-height:1.95;display:inline;white-space:normal}
+.mus-load{min-height:220px;display:grid;place-items:center;color:var(--muted);font-size:1rem;background:var(--hira-soft,#F4F9FD);border-radius:14px;border:1px dashed var(--line)}
+@media (min-width:640px){.sm-learn.sm-learn-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+a.sm-ev-link{display:block;text-decoration:none;color:#fff;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+a.sm-ev-link:hover{background:#0A3D73;box-shadow:none}
+a.sm-ev-link .sm-ev-cta{font-weight:700}
+
+
+.ma-card{margin-top:18px;background:var(--paper,#fff);border:1px solid #C8E0F4;border-radius:16px;padding:18px 20px;box-shadow:none}
+.ma-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #E3F0FB}
+.ma-badge{background:#0D4C8C;color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px}
+.ma-hd h3{margin:0;font-size:1.15rem;color:#0F2E4D}
+.ma-body{display:flex;flex-direction:column;gap:12px}
+.ma-lead{margin:0;font-size:1.0625rem;line-height:1.95;color:var(--ink);padding:10px 14px;background:#F6FAFE;border-inline-start:4px solid #32AAFF;border-radius:10px}
+.ma-step{background:#FBFDFF;border:1px solid #D9EAFA;border-radius:12px;padding:12px 16px}
+.ma-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ma-sn{width:28px;height:28px;border-radius:50%;background:#0F5CA8;color:#fff;font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ma-sh h4{margin:0;font-size:1.02rem;color:#0D4C8C;flex:1}
+.ma-rg{appearance:none;border:1px solid #9ECBF0;font:inherit;font-size:.8rem;font-weight:700;color:#0F5CA8;background:#E3F2FE;border-radius:999px;padding:3px 12px;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ma-rg:hover,.ma-rg[aria-pressed="true"]{background:#0F5CA8;color:#fff;border-color:#0F5CA8}
+.mus-ay.ma-hl{background:rgba(50,170,255,.26)!important;box-shadow:0 0 0 3px rgba(50,170,255,.16);border-radius:6px}
+.ws-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:6px;background:var(--hira-soft,#EDF6FE);border-radius:12px;border:1px solid var(--line)}
+.ws-tab{flex:1 1 auto;border:0;background:transparent;color:var(--ink);border-radius:9px;padding:9px 14px;min-height:42px;font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ws-tab:hover{background:rgba(255,255,255,.65)}
+.ws-tab[aria-selected="true"]{background:var(--paper,#fff);color:var(--hira-deep,#0D4C8C);font-weight:700;box-shadow:0 2px 8px rgba(13,76,140,.12)}
+#isdBox,#mwqBox,#siraBox,#arcBox{min-height:240px}
+@keyframes hPanelIn{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+#panel>*{animation:hPanelIn .18s ease-out}
+@media (prefers-reduced-motion:reduce){#panel>*{animation:none}}
+html[data-theme="dark"] .ws-tabs{background:#142638;border-color:#2D4A68}
+html[data-theme="dark"] .ws-tab[aria-selected="true"]{background:#1D3852;color:#9FD1FF}
+.ws-stu-hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#EAF5FF;border:1px solid #B9DAF5;border-radius:10px;padding:8px 14px;margin:0 0 10px;font-size:.9rem;color:#0B2F52}
+html[data-theme="dark"] .ws-stu-hint{background:#142638;border-color:#2D4A68;color:#EAF2FA}
+
+
+.lesson-lay.on .form-card.btx-wide,.lesson-lay.on .form-card:has(.mus[data-mus-on]){max-width:100%}
+@media (min-width:1120px){
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after):not(:has(> .mg-q)) > .mus-after{grid-row:1 / span 2!important}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,.92fr);grid-template-rows:auto 1fr;gap:14px 20px;align-items:start}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mus{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;position:sticky;top:calc(var(--ll-top,66px) + 14px)}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mus > .mus-box{flex:1;display:flex;flex-direction:column}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mus .mus-page{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 22px 14px}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) .mus-flow,.lesson-lay.on .mg-one:has(.mus):has(.mus-after) .mus-ar,.lesson-lay.on .mg-one:has(.mus):has(.mus-after) .mus-bsm{font-size:calc(var(--mfs,1)*clamp(19px,1.55vw,23px));line-height:1.95}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mus-after{grid-column:2;grid-row:2;margin-top:0;display:flex;flex-direction:column}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mus-after .ma-body{gap:12px}
+  .lesson-lay.on .mg-one:has(.mus):has(.mus-after) > .mg-q{grid-column:2;grid-row:1;margin-top:0;align-self:start}
+}
+.htmlv-card.gp-deck-on iframe.htmlv{height:min(82vh,820px)}
+.ma-step p{margin:6px 0 0;font-size:1.0625rem;line-height:1.95;color:var(--ink)}
+.ma-take,.ma-life{border:1px solid #B9DAF5;border-radius:12px;padding:12px 16px;background:#EAF5FF}
+.ma-take b,.ma-life b{display:inline-block;font-size:.85rem;color:#0D4C8C;background:#fff;border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.ma-take p,.ma-life p{margin:0;font-size:1.0625rem;line-height:1.95;color:#0B2F52}
+.ma-life{background:var(--paper,#fff)}
+.ma-life b{background:#DDF0FF}
+
+
+.sm-mopts button .qf{font-size:1.3em;line-height:1.9;color:#0B2F52}
+.sm-mqs .qf{font-size:1.15em;line-height:1.95}
+.btx-ed{margin:14px auto 0}
+.btx-ed>summary{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid #B9DAF5;border-radius:10px;background:var(--paper);color:#0D4C8C;font-weight:600;cursor:pointer;list-style:none}
+.btx-ed>summary::-webkit-details-marker{display:none}
+.btx-ed>summary:hover,.btx-ed[open]>summary{background:#DDF0FF}
+.btx-ed>.form-card{margin-top:12px}
+.lh-tools .gp-kit{margin:6px 0 0;padding:10px 4px 2px;border-top:1px solid var(--line)}
+.lh-tools .gp-kit-h{padding-inline:8px}
+.lh-acts .lh-tools>div>a{display:flex;align-items:center;min-height:42px;padding:8px 12px;border-radius:8px;color:var(--ink);font-size:.95rem;font-weight:500;text-decoration:none}
+.lh-acts .lh-tools>div>a:hover,.lh-acts .lh-tools>div>a:focus-visible{background:#E9F5FF}
+@media (max-width:1060px){.lh-acts:has(.lh-tools){flex-wrap:nowrap}.lh-tools>div{width:min(300px,calc(100vw - 32px))}}
+.enr-ls-link{border-color:#B9DAF5;background:#EAF5FF}
+@media (min-width:1061px){main:has(.lesson-lay.on) .page-head.lesson-hero>.wrap,main:has(.lesson-lay.on)>.wrap{width:min(1440px,100% - 48px)}html:has(.lesson-lay.on) .site-header .wrap{width:min(1440px,100% - 48px)}}
+html[data-theme="dark"] .enr-ls-link{background:#142638;border-color:#2D4A68}
+html[data-theme="dark"] .sm-mopts button .qf{color:#EAF5FF}
+html[data-theme="dark"] .btx-ed>summary{background:#16283B;border-color:#2D4A68;color:#CFE6FB}
+html[data-theme="dark"] .lh-acts .lh-tools>div>a:hover{background:#17395A}
+.lx-src>summary{gap:10px;list-style:none;padding:8px 16px;border:1px solid #B9DAF5;border-radius:10px;background:var(--paper);color:#0D4C8C}
+.lx-src>summary::-webkit-details-marker{display:none}
+.lx-src>summary::after{content:"";width:8px;height:8px;margin-inline-start:auto;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.lx-src[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.lx-src{margin-top:14px;border-top:0;padding-top:0}
+.gp-kit-h .pill{background:#DDF0FF;color:#0D4C8C;border-color:#B9DAF5}
+.lh-acts .lh-tools .gp-kit-btn{border:0;background:none;font-size:.95rem;font-weight:500;padding:8px 12px;min-height:42px}
+#panel .sm-card .lv-dots{background:#EAF5FF}
+#panel .sm-card .lv-dots i{background:#B9DAF5}
+#panel .sm-card .lv-dots i.on{background:#1266BB}
+#panel .sm-explain .sm-ic{background:#EAF5FF;color:#0D4C8C}
+.lesson-lay.on #panel>.form-card.btx-wide{margin-top:4px;margin-bottom:0}
+.lx-id,.lx-jr .jr-hero{box-shadow:none}
+.lx-jr .jr-hero{border:1px solid #B9DAF5;background:#EAF5FF}
+@media (min-width:701px){.lx-jr .jr-hero{display:flex!important}.lx-jr .jr-hero h3{font-size:1.5rem}}
+html[data-theme="dark"] .lx-src>summary{background:#16283B;border-color:#2D4A68;color:#CFE6FB}
+html[data-theme="dark"] .gp-kit-h .pill{background:#1D3852;border-color:#2D4A68;color:#9FD1FF}
+html[data-theme="dark"] #panel .sm-card .lv-dots{background:#142638}
+html[data-theme="dark"] #panel .sm-card .lv-dots i{background:#2D4A68}
+html[data-theme="dark"] #panel .sm-card .lv-dots i.on{background:#5BB6FF}
+html[data-theme="dark"] #panel .sm-explain .sm-ic{background:#142638;color:#9FD1FF}
+html[data-theme="dark"] .lx-jr .jr-hero{background:#142638;border-color:#2D4A68}
+html[data-theme="dark"] .lx-jr .jr-hero h3{color:#EAF5FF}
+html[data-theme="dark"] .lx-jr .jr-hero .btn-ghost{color:#CFE6FB;border-color:#2D4A68}
+#panel .pill.warn{background:#DDF0FF;color:#0D4C8C;border-color:#B9DAF5}
+html[data-theme="dark"] #panel .pill.warn{background:#1D3852;border-color:#2D4A68;color:#9FD1FF}
+
+
+.ma-card[data-st]{display:flex;flex-direction:column;padding:20px 22px 18px;border-color:#B9DAF5}
+.ma-card[data-st] .ma-hd{margin-bottom:16px;padding-bottom:0;border:0}
+.ma-path{display:flex;align-items:center;margin-bottom:18px}
+.ma-path button{position:relative;flex:1;display:flex;justify-content:flex-start;padding:6px 0;border:0;background:none;cursor:pointer}
+.ma-path button:last-child{flex:none}
+.ma-path button:not(:last-child)::before{content:"";position:absolute;inset-inline:36px 0;top:50%;height:2px;background:#D3E8FA}
+.ma-path button.done::before{background:#1266BB}
+.ma-path i{position:relative;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:2px solid #B9DAF5;background:#fff;color:#0D4C8C;font-style:normal;font-weight:700;font-size:.95rem;line-height:1;box-sizing:border-box}
+.ma-path button.done i{background:#DDF0FF;border-color:#1266BB}
+.ma-path button:hover i{background:#EAF5FF}
+.ma-path button[aria-selected="true"] i{background:#1266BB;border-color:#1266BB;color:#fff;box-shadow:0 0 0 4px #DDF0FF}
+.ma-path button:focus-visible{outline:0}.ma-path button:focus-visible i{outline:3px solid #0D4C8C;outline-offset:3px}
+.ma-card[data-st] .ma-body{flex:1;gap:0!important}
+.ma-pane{display:none}.ma-pane.on{display:flex;flex-direction:column;gap:14px;animation:hPanelIn .2s ease-out}
+.ma-card[data-st] :is(.ma-step,.ma-lead){padding:0;border:0;border-radius:0;background:none}
+.ma-card[data-st] .ma-sn{display:none}
+.ma-card[data-st] .ma-sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:10px}
+.ma-k{grid-column:1;color:#1266BB;font-size:.88rem;font-weight:600}
+.ma-card[data-st] .ma-sh h4{grid-column:1;font-size:1.4rem;line-height:1.5;color:#0B2F52}
+.ma-card[data-st] .ma-rg{grid-column:2;grid-row:1 / span 2}
+.ma-card[data-st] :is(.ma-step p,.ma-lead,.ma-take p,.ma-life p){font-size:1.15rem;line-height:2.05}
+.ma-card[data-st] .mg-q{margin:0;padding:14px 18px;border-radius:12px;background:#EAF5FF}
+.ma-card[data-st] .mg-q p{font-size:1.15rem}
+.ma-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.ma-ft button{min-height:46px;padding:8px 18px;border-radius:10px;border:1px solid #B9DAF5;background:#fff;color:#0D4C8C;font:inherit;font-weight:600;cursor:pointer}
+.ma-ft button:hover{background:#EAF5FF}
+.ma-ft .ma-nx{background:#1266BB;border-color:#1266BB;color:#fff}.ma-ft .ma-nx:hover{background:#0D4C8C}
+.ma-ft .ma-nx.end{background:#fff;color:#0D4C8C;border-color:#B9DAF5}
+@media (min-width:1120px){
+  .lesson-lay.on .mg-one:has(.mus):has(.ma-card[data-st]){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto;align-items:stretch}
+  .lesson-lay.on .mg-one:has(.mus):has(.ma-card[data-st])>.mus{grid-row:1;position:static}
+  .lesson-lay.on .mg-one:has(.mus):has(.ma-card[data-st])>.ma-card{grid-column:2;grid-row:1!important;align-self:start;position:sticky;top:calc(var(--ll-top,66px) + 14px);min-height:min(100%,calc(100vh - var(--ll-top,66px) - 28px));box-sizing:border-box}
+}
+@media (max-width:600px){.ma-card[data-st]{padding:16px 14px}.ma-path i{width:32px;height:32px}.ma-path button:not(:last-child)::before{inset-inline-start:32px}.ma-card[data-st] .ma-sh h4{font-size:1.2rem}.ma-card[data-st] :is(.ma-step p,.ma-lead,.ma-take p,.ma-life p){font-size:1.0625rem}.ma-ft .ma-nx{flex:1}}
+@media print{.ma-pane{display:block!important}.ma-path,.ma-ft{display:none!important}}
+
+
+html.v2.v2-lesson #panel .sm-card:not(.kid-sm){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#panel .sm-card:not(.kid-sm)>*{grid-column:1 / -1;margin:0!important}
+#panel .sm-card:not(.kid-sm)>:is(.sm-scene,.sm-idea,.sm-b-words,.sm-b-do){grid-column:auto}
+#panel .sm-card:not(.kid-sm)>:is(.sm-scene,.sm-idea,.sm-b-words,.sm-b-do):only-of-type{grid-column:1 / -1}
+#panel .sm-card:not(.kid-sm):not(:has(>.sm-scene))>.sm-idea,#panel .sm-card:not(.kid-sm):not(:has(>.sm-b-words))>.sm-b-do{grid-column:1 / -1}
+html.v2.v2-lesson #panel .sm-card:not(.kid-sm)>:is(.sm-blk,.sm-scene,.sm-idea,.sm-deep){background:var(--paper)!important;border:1px solid #CFE5F8!important;border-radius:16px!important;padding:18px 22px!important}
+html.v2.v2-lesson #panel .sm-card:not(.kid-sm)>.sm-top{grid-template-columns:minmax(0,300px) minmax(0,1fr)!important;margin:0!important;padding:18px 26px;border:0;border-radius:18px;background:#DDF0FF}
+#panel .sm-card:not(.kid-sm)>.sm-top .sm-hookart{background:none!important}
+#panel .sm-card:not(.kid-sm)>.sm-top .sm-banner img{mix-blend-mode:multiply}
+html.v2.v2-lesson #panel .sm-card:not(.kid-sm) .sm-hook{font-size:clamp(1.4rem,2.2vw,2rem)!important;color:#0B2F52;text-wrap:balance}
+html.v2.v2-lesson #panel .sm-card:not(.kid-sm) .sm-blk>.sm-h{border:0;padding:0;margin:0 0 12px}
+#panel .sm-scene>b,#panel .sm-idea>b{font-size:1.1rem;color:#0D4C8C}
+#panel .sm-card:not(.kid-sm) :is(.sm-scene p,.sm-idea p){max-width:none;font-size:1.05rem;line-height:1.9;margin-top:6px}
+#panel .sm-b-learn .sm-learn{gap:4px 28px}
+html.v2.v2-lesson #panel .sm-b-learn .sm-learn .sm-pt{border:0!important;background:none!important;padding:8px 0!important}
+#panel .sm-b-learn .sm-ev{margin:14px 0 0;padding:10px 18px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#panel .sm-b-learn .sm-ev .sm-ev-t{font-size:1.15rem;line-height:1.8}
+#panel .sm-b-words .sm-words{display:grid;gap:0}
+#panel .sm-b-words .sm-w{display:grid;grid-template-columns:minmax(80px,30%) 1fr;gap:12px;padding:9px 0;border-radius:0;background:none;border-bottom:1px solid #E3F0FB}
+#panel .sm-b-words .sm-w:last-child,#panel .sm-b-do .sm-chk:last-child{border-bottom:0!important}
+#panel .sm-b-do .sm-do{gap:0}
+#panel .sm-b-do .sm-chk{border:0;border-bottom:1px solid #E3F0FB;border-radius:0;padding:9px 0;background:none}
+#panel .sm-b-do input{accent-color:#1266BB}
+#panel .sm-b-chk .sm-quiz{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px}
+#panel .sm-b-chk .sm-q{border:1px solid #CFE5F8;border-radius:12px;padding:10px 14px}
+#panel .sm-b-chk .sm-q button{border-width:1px;border-color:#B9DAF5;border-radius:10px;min-height:40px}
+#panel .sm-b-chk .sm-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 24px}
+#panel .sm-b-chk .sm-mopts button{border-color:#CFE5F8;border-radius:10px;min-height:44px}
+html.v2.v2-lesson #main .lh-goal~#panel .sl-box.stu{border:0!important;background:none;padding:0}
+#panel .sl-box.stu>.sl-h{margin:4px 2px 10px}
+@media (max-width:760px){html.v2.v2-lesson #panel .sm-card:not(.kid-sm){grid-template-columns:minmax(0,1fr)}#panel .sm-card:not(.kid-sm)>*{grid-column:1!important}html.v2.v2-lesson #panel .sm-card:not(.kid-sm)>.sm-top{grid-template-columns:minmax(0,1fr)!important;padding:14px 16px 18px}html.v2.v2-lesson #panel .sm-card:not(.kid-sm)>:is(.sm-blk,.sm-scene,.sm-idea,.sm-deep){padding:16px!important}}
+@media (min-width:1061px){.lesson-lay.on .lx-extra:has(.lx-id):has(.lx-jr){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:stretch}.lx-extra .jr-hero{height:100%;box-sizing:border-box;margin:0;padding:16px 20px}}
+html[data-theme="dark"].v2.v2-lesson #panel .sm-card:not(.kid-sm)>.sm-top{background:#12324D}
+html[data-theme="dark"].v2.v2-lesson #panel .sm-card:not(.kid-sm) .sm-hook{color:#EAF5FF}
+html[data-theme="dark"] #panel .sm-card:not(.kid-sm)>.sm-top .sm-banner img{mix-blend-mode:normal}
+html[data-theme="dark"].v2.v2-lesson #panel .sm-card:not(.kid-sm)>:is(.sm-blk,.sm-scene,.sm-idea,.sm-deep){border-color:#2D4A68!important}
+html[data-theme="dark"] #panel :is(.sm-scene>b,.sm-idea>b,.sm-w b){color:#9FD1FF}
+html[data-theme="dark"] #panel :is(.sm-w,.sm-chk,.sm-q,.sm-q button,.sm-mopts button){border-color:#2D4A68!important}
+.ma-ft{position:sticky;bottom:0;margin:20px -22px -18px;padding:12px 22px 16px;background:linear-gradient(#ffffff00,#fff 14px);border-radius:0 0 16px 16px}
+.ma-ft button{font-size:1rem;line-height:1.5}
+@media (max-width:600px){.ma-ft{position:static;margin:18px 0 0;padding:0}}
+#panel .sm-card:not(.kid-sm)>.sm-idea{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;column-gap:10px}
+#panel .sm-card:not(.kid-sm)>.sm-idea>.sm-pic{float:none;margin:0}#panel .sm-card:not(.kid-sm)>.sm-idea>p{grid-column:1 / -1}#panel .sm-card:not(.kid-sm)>.sm-idea::after{display:none}
+.lh-goal~#panel.panel{padding-bottom:0}.lh-goal~.lx-extra{margin-top:14px}.lx-jr{display:grid}
+.lesson-lay #panel>.form-card.btx-wide{margin-top:4px;margin-bottom:0}
+.lesson-lay.on #panel>.form-card.btx-wide{padding:18px}
+html[data-theme="dark"] #panel .sm-explain textarea{background:#0F1D2B;color:#EAF2FA;border-color:#2D4A68}
+html[data-theme="dark"] #panel .sm-pt .sm-num{background:#1D3852;color:#9FD1FF}
+.form-card.btx>h3.btx-same{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.lx-jr .jr-hero{margin:0!important}
+.lx-extra>.lx-jr{margin:0}
+
+
+@font-face{font-family:"HiraaSurah";src:url("art/fonts/uthmanic-hafs.woff2") format("woff2");font-display:swap}
+.srn{font-family:"HiraaSurah","Amiri Quran",Amiri,serif;font-weight:400;font-size:1.16em;line-height:1;letter-spacing:0}
+.srn-t{font-size:1em;white-space:nowrap;unicode-bidi:isolate}.sn-ok .srn-t>span{font-size:0}
+.sn-ok .srn-t::before{content:attr(data-n) / "";font-family:"qcf-sn";font-size:1.75em;line-height:.7;vertical-align:-.14em;direction:ltr;unicode-bidi:isolate;font-weight:400}
+
+.wsl-cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:10px 0 4px}
+.wsl-cr button{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;text-align:start;padding:14px;border:1px solid #B9DAF5;border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.wsl-cr button:hover,.wsl-cr button:focus-visible{border-color:#1266BB;background:#EAF5FF}
+.wsl-cr i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#DDF0FF;color:#0D4C8C;font-style:normal;font-weight:700;line-height:1}
+.wsl-cr span{line-height:1.75;font-weight:500}
+.wsl-cr small{grid-column:2;color:#1266BB;font-weight:600;font-size:.88rem}
+.wsl-cr em{font-style:normal;background:#1266BB;color:#fff;border-radius:999px;padding:1px 10px;margin-inline-end:8px}
+.wsl-cr .req{border:2px solid #1266BB;order:-1}.wsl-cr .req i{background:#1266BB;color:#fff}
+.hw-ws{border:1px solid #B9DAF5;border-radius:12px;padding:8px 14px;margin:8px 0;display:grid;gap:2px}
+.hw-ws legend{padding:0 6px;font-weight:600;color:#0D4C8C}
+.hw-ws label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.hw-ws input{margin-top:6px;accent-color:#1266BB}.hw-ws b{display:block;font-weight:600}.hw-ws small{display:block;color:var(--muted,#4C6178);line-height:1.7}
+html[data-theme="dark"] .wsl-cr button,html[data-theme="dark"] .hw-ws{border-color:#2D4A68}
+html[data-theme="dark"] .wsl-cr button:hover{background:#142638}
+html[data-theme="dark"] .wsl-cr i{background:#1D3852;color:#9FD1FF}html[data-theme="dark"] :is(.wsl-cr small,.hw-ws legend){color:#9FD1FF}
+.wsl-cr em{display:inline-block;line-height:1.8;padding:0 10px}
+.ws-see{margin-top:14px}.ws-see>summary{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid #B9DAF5;border-radius:10px;background:var(--paper);color:#0D4C8C;font-weight:600;cursor:pointer;list-style:none}
+.ws-see>summary::-webkit-details-marker{display:none}.ws-see>summary:hover,.ws-see[open]>summary{background:#DDF0FF}.ws-see>.pdfv-card{margin-top:12px}
+html[data-theme="dark"] .ws-see>summary{background:#16283B;border-color:#2D4A68;color:#CFE6FB}
+.arc-few>:nth-child(n+7){display:none!important}.arc-more{display:block;margin:16px auto 0}
+.lx-sec[data-part="quiz"]:has(>.ticket-box)>.lx-sh{display:none}
+.ma-jump{display:none}
+@media (max-width:1119px){.ma-jump{display:block;width:100%;min-height:46px;margin:0 0 12px;border:1px solid #B9DAF5;border-radius:10px;background:#EAF5FF;color:#0D4C8C;font:inherit;font-size:1rem;font-weight:600;cursor:pointer}.ma-card{scroll-margin-top:70px}}
+#maBack{position:fixed;z-index:60;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content}
+
+
 .arc { --arc-r: 18px; --arc-gold: #7AB6EA; --arc-frame: #2F8FDB; --arc-green: #4F94D7; --arc-coral: #60A2DF; --arc-bad: #186ABE; font-family: var(--font-ui); color: var(--ink); }
 .arc button { font: inherit; color: inherit; }
 .arc-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; margin-bottom: 14px; }
@@ -12230,6 +12470,52 @@ html[data-theme=dark] .kgr-lamp{stroke:#D8E4F2}html[data-theme=dark] .kgr-lamp .
 @media print{@page kgr{size:A4 landscape;margin:10mm}.kgr-page{page:kgr}html:root body:has(.kgr-page){color-scheme:light;background:#fff!important;color:#142033;--ink:#142033;--paper:#fff;--muted:#4F5B69;--line:#C9D3DE}body:has(.kgr-page)>main{display:block!important}.kgr-page .page-head{background:none!important}.kgr-page .page-head::after,.kgr-page .page-head svg,.kgr-page .page-head img{display:none!important}body:has(.kgr-page) :is(.kgr-bar,.kgr-tabs,.kgr-add,.kgr-local,.kgr-fill,.kgr-x,.crumbs,.pg-back,.site-header,.site-footer){display:none!important}.kgr-page .section,.kgr-page .page-head{padding:0!important}.kgr-lv{gap:0}.kgr-lv button{width:auto;height:auto;border:0;background:none!important}.kgr-lv button[aria-pressed=false]{display:none}.kgr-t{-webkit-print-color-adjust:exact;print-color-adjust:exact}.kgr-t thead th{position:static}.kgr-t tr{break-inside:avoid}.kgr-t th,.kgr-t td{padding:4px 8px}}
 
 
+.lpt-cr{order:9;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.lpt-cr h2{margin:0 6px 8px;font-size:1rem;line-height:1.5;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.lpt-cr h2 span{font-size:.84rem;font-weight:500;color:#2B567F;white-space:nowrap}
+.lpt-cr ol,.lpt-res ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lpt-cr button{width:100%;display:grid;grid-template-columns:32px 1fr;gap:0 10px;align-items:center;text-align:start;padding:8px 6px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.lpt-cr button.lpt-ask{display:block;width:auto;margin:10px 0 0;padding:9px 18px;border:1px solid #B9DAF5;border-radius:10px;background:#fff;color:#0D4C8C;font-weight:600;font-size:.95rem;line-height:1.6;text-align:center}.lpt-cr button.lpt-ask[hidden]{display:none}html[data-theme="dark"] .lpt-cr button.lpt-ask{background:#142638;border-color:#2D4A68;color:#9FD1FF}
+.lpt-cr button:hover{background:#E3F2FF}.lpt-cr button:focus-visible{outline:3px solid #1266BB;outline-offset:1px}
+.lpt-cr i{grid-row:1 / span 2;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:2px solid #B9DAF5;background:#fff;color:#0D4C8C;font-style:normal;font-weight:700;line-height:1;box-sizing:border-box}.lpt-cr svg{width:18px;height:18px}
+.lpt-cr span{font-size:.92rem;line-height:1.6;font-weight:500}.lpt-cr small{font-size:.8rem;color:#2B567F}
+.lpt-cr .s-m i{background:#1266BB;border-color:#1266BB;color:#fff}.lpt-cr .s-p i,.lpt-cr .s-t i{background:#DDF0FF;border-color:#1266BB}.lpt-cr .s-r i{background:#0B2F52;border-color:#0B2F52;color:#fff}.lpt-cr .s-r small{font-weight:700;color:#0B2F52}
+html.lpt #lsAll,html.lpt .lx-extra,html.lpt.lpt-ex .enr-ls-wrap,html.lpt .lesson-tab .lx-opt,html.lpt #duelFab{display:none!important}
+html.lpt:not(.lpt-ex) .lx-extra{display:grid!important}
+html.lpt .lesson-lay:has(#panel:not([data-lx="test"])) #lsLamp{display:none}
+html.lpt .lh-goal{display:none}
+#panel[data-lx="slides"].lpt-on .sm-card>:is(.sm-idea,.sm-b-learn,.sm-b-words,.sm-b-do,.sm-b-chk,.sm-deep,.sm-next){display:none!important}
+#panel[data-lx="wrap"].lpt-on .sm-card>:is(.sm-top,.sm-scene,.sm-idea,.sm-b-do,.sm-b-chk){display:none!important}
+#panel[data-lx="slides"].lpt-on .sm-scene{grid-column:1 / -1!important}#panel.lpt-on .sm-b-words{grid-column:1 / -1!important}
+.lpt-pre,.lpt-end{display:grid;gap:12px;justify-items:start;grid-column:1 / -1;padding:20px 22px;border:1px solid #CFE5F8;border-radius:16px;background:var(--paper)}.lpt-end{margin-bottom:14px}
+.lpt-pre label,.lpt-end label{display:grid;gap:4px}.lpt-pre label b,.lpt-end b{font-size:1.15rem;color:#0D4C8C;line-height:1.6}.lpt-pre label span{color:#2B567F;line-height:1.8}
+.lpt-pre textarea,.lpt-end textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #9CC7EE;border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:1.05rem;line-height:1.9}
+.lpt-two{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.lpt-two>div{padding:14px 18px;border-radius:12px;background:#EAF5FF}.lpt-two p{margin:6px 0 0;line-height:1.9}
+.lpt-q{margin-top:6px;padding:16px 18px;border-radius:14px;background:#EAF5FF;color:#0B2F52}
+.lpt-k{color:#1266BB;font-size:.9rem}.lpt-q .lpt-s{margin:4px 0 12px;font-size:1.1rem;font-weight:600;line-height:1.85}
+.lpt-o{display:grid;gap:8px}.lpt-o button{display:flex;gap:10px;align-items:center;text-align:start;min-height:46px;padding:9px 14px;border:1px solid #B9DAF5;border-radius:10px;background:#fff;color:#0B2F52;font:inherit;font-size:1.02rem;line-height:1.75;cursor:pointer}
+.lpt-o button:not(:disabled):hover{border-color:#1266BB}.lpt-o button:focus-visible{outline:3px solid #1266BB;outline-offset:1px}
+.lpt-o i{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:2px solid #9CC7EE;font-style:normal;font-weight:700;font-size:.85rem;line-height:1;box-sizing:border-box}
+.lpt-o [aria-pressed="true"] i{background:#1266BB;border-color:#1266BB;color:#fff}
+.lpt-o .ok{border:2px solid #1266BB;background:#DDF0FF;font-weight:600}.lpt-o .ok i:empty{background:#1266BB;border-color:#1266BB}.lpt-o .ok i:empty::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.lpt-o .no{opacity:.6}
+.lpt-fb,#panel .lpt-q .lpt-fb,#panel .ma-card .lpt-q .lpt-fb{margin:12px 0 0;font-size:1.02rem!important;line-height:1.85!important;font-weight:500!important;color:#0D4C8C}.lpt-fb:empty{display:none}.lpt-fb.no{color:#0B2F52}
+.lpt-wait .ma-nx{background:#fff!important;color:#0D4C8C!important;border-color:#B9DAF5!important}
+.ma-path button:disabled{cursor:default}.ma-path button:disabled i{opacity:.55}
+.lpt-nx{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;padding-block:14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#F1F8FF00,#F1F8FF 28%)}
+.lpt-nx[hidden]{display:none}.lpt-nx span{font-weight:600;color:#2B567F}.lpt-nx .btn{min-height:50px;padding-inline:26px;font-size:1.05rem}
+.lpt-res{margin:0 0 22px;padding:20px 22px;border:1px solid #CFE5F8;border-radius:16px;background:var(--paper)}.lpt-res h2{margin:0 0 12px;font-size:1.25rem}.lpt-res ol{margin-bottom:14px}
+.lpt-res li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #E3F0FB}.lpt-res li>b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#DDF0FF;color:#0D4C8C;line-height:1}.lpt-res .s-m>b{background:#1266BB;color:#fff}.lpt-res small{color:#2B567F;font-weight:600}
+@media (max-width:1060px){.lpt-cr{margin-top:4px;padding-top:8px}.lpt-cr ol{grid-template-columns:repeat(4,1fr);gap:6px}.lpt-cr button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:6px 2px;gap:3px}.lpt-cr button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lpt-cr i{grid-row:auto}.lpt-cr h2{margin-bottom:2px;font-size:.95rem}.lpt-cr{padding-bottom:8px}}
+@media (max-width:640px){html.lpt .lesson-hero .crumbs{display:none}html.lpt .page-head.lesson-hero>.wrap{padding-block:10px!important}html.lpt .lesson-hero h1{font-size:1.2rem!important;margin:0}html.lpt .lh-meta{display:none}.lpt-nx{flex-direction:column;gap:2px;padding-inline:14px}.lpt-nx .btn{width:100%}.lpt-nx span{font-size:.88rem}.lpt-res li{grid-template-columns:34px 1fr}.lpt-res li>:last-child{grid-column:2;justify-self:start}html.lpt #hSalem,html.lpt .mascot{display:none}}
+html[data-theme="dark"] .lpt-cr button:hover{background:#142638}html[data-theme="dark"] .lpt-cr i{background:#142638;border-color:#2D4A68;color:#9FD1FF}html[data-theme="dark"] .lpt-cr .s-m i{background:#5BB6FF;border-color:#5BB6FF;color:#0B1B2B}html[data-theme="dark"] .lpt-cr .s-r i{background:#EAF5FF;border-color:#EAF5FF;color:#0B2F52}
+html[data-theme="dark"] :is(.lpt-cr small,.lpt-cr h2 span,.lpt-pre label span,.lpt-nx span,.lpt-res small,.lpt-cr .s-r small){color:#BBD9F2}html[data-theme="dark"] :is(.lpt-pre label b,.lpt-end b,.lpt-pre .lpt-fb,.lpt-end .lpt-fb){color:#9FD1FF}
+html[data-theme="dark"] :is(.lpt-pre,.lpt-end,.lpt-res,.lpt-pre textarea,.lpt-end textarea){border-color:#2D4A68}html[data-theme="dark"] .lpt-two>div{background:#142638}html[data-theme="dark"] .lpt-nx{background:linear-gradient(#0C172200,#0C1722 28%)}
+#panel.lpt-on .ma-pane .mg-q{display:none}
+
+html.lpt #buddyFab:not(.open){display:none!important}
+@media (max-width:1060px){.lpt-cr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}.lpt-cr h2{justify-content:flex-start;gap:12px}.lpt-cr ol{grid-column:1 / -1}.lpt-cr button.lpt-ask{grid-row:1;grid-column:2;margin:0;padding:6px 14px;min-height:40px;font-size:.88rem}}
+
+
 .wsl{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;background:var(--hira-soft);border-radius:16px;padding:16px 22px;margin:0 0 14px;color:var(--ink)}
 .wsl>div{flex:1 1 280px}.wsl b{font-size:1.12rem}.wsl p{margin:4px 0 0;color:var(--muted)}.wsl .btn{min-height:46px}
 .wsl-pill{display:inline-block;margin-inline:10px;padding:1px 12px;border-radius:14px;font-size:.84rem;background:var(--paper);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
@@ -12259,7 +12545,38 @@ html[data-theme=dark] .kgr-lamp{stroke:#D8E4F2}html[data-theme=dark] .kgr-lamp .
 .wsl-les li{display:grid;grid-template-columns:minmax(110px,170px) 56px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:4px 0;border-top:1px solid #E6F0FA;font-size:.94rem;color:#3D5873}.wsl-les li b{color:#14304D}.wsl-les .pc{font-weight:700;color:#4C6178}.wsl-les .pc.ok{color:#146B3C}.wsl-les .pc.lo{color:#9A3B12}
 @media(max-width:640px){.wsl-les li{grid-template-columns:minmax(0,1fr) 52px}.wsl-les li>span:nth-of-type(2){grid-column:1/-1}.wsl-les li>.btn{grid-column:1/-1;justify-self:start}}
 .utr{background:var(--hira-soft);border-radius:16px;padding:16px 22px;margin:18px 0;color:var(--ink)}.utr fieldset{border:0;padding:0;margin:0 0 12px}.utr legend,.utr label.pl{font-weight:700;display:block;margin-bottom:6px;padding:0}.utr .op{display:flex;flex-wrap:wrap;gap:8px}.utr .op label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer}.utr textarea{width:100%;font:inherit;font-size:16px;border:1.6px solid #9CC7EE;border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);box-sizing:border-box}
-.utr ul{margin:8px 0 0;padding-inline-start:20px}
+.utr ul{margin:8px 0 0;padding-inline-start:20px}.wsl-pg .chip[aria-pressed="true"]{background:#1266BB;border-color:#1266BB;color:#fff}
+
+.wsc-d{display:inline-flex;gap:6px;justify-self:end}.wsc-d button,.wsc-lg span{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;border-radius:50%;border:1.5px solid #CFE1F2;background:#fff;color:#0D4C8C;font:inherit;font-weight:600;line-height:1;cursor:pointer}
+.wsc-d button:disabled{cursor:default;color:#4C6178;background:transparent}.wsc-d .draft{border-style:dashed}
+:is(.wsc-d,.wsc-lg) .sub{background:#1266BB;border-color:#1266BB;color:#fff}:is(.wsc-d,.wsc-lg) .ret{background:#DDF0FF;border:2px solid #1266BB;color:#0D4C8C}:is(.wsc-d,.wsc-lg) .done{background:#0B2F52;border-color:#0B2F52;color:#fff}
+.wsc-d button:focus-visible{outline:3px solid #2F9BF0;outline-offset:2px}
+.wsl-list.wsc-l li{grid-template-columns:minmax(0,1fr) auto}
+.wsc-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 12px;font-size:.9rem;color:var(--muted)}.wsc-lg span{width:24px;height:24px;font-size:.78rem;cursor:default}.wsc-lg span:not(:first-child){margin-inline-start:12px}
+.wsc-k{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.wsc-k li{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;min-height:44px}.wsc-k i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--hira-blue,#1266BB);font-style:normal;font-weight:700;line-height:1}.wsc-k small{color:var(--muted);font-size:.9rem}
+.wsl-cr .st-returned{border:2px solid #1266BB;background:#EAF5FF;order:-2}.wsl-cr .st-returned i{background:#1266BB;color:#fff}.wsl-cr .st-done i{background:#0B2F52;color:#fff}.wsl-cr .st-submitted small{color:#4C6178}
+html[data-theme="dark"] .wsl-cr .st-returned{background:#142638;border-color:#5BB6FF}html[data-theme="dark"] .wsl-cr .st-done i{background:#EAF5FF;color:#0B2F52}html[data-theme="dark"] .wsl-cr .st-submitted small{color:#BBD9F2}
+html[data-theme="dark"] .wsc-d button:disabled{border-color:#2D4A68;color:#9DB6CE}html[data-theme="dark"] :is(.wsc-d,.wsc-lg) .done{background:#EAF5FF;color:#0B2F52}
+.wsl-pg [data-cr] small{font-size:.8rem;opacity:.85}
+@media(max-width:640px){.wsl-list.wsc-l li{grid-template-columns:1fr}.wsl-list.wsc-l li>span:first-child{grid-column:auto}.wsc-d{justify-self:start}.wsc-d button{width:40px;height:40px}.wsc-k li{grid-template-columns:32px 1fr;padding:6px 0}.wsc-k small,.wsc-k .btn{grid-column:2;justify-self:start}}
+html[data-theme="dark"] .wsc-k i{background:#1D3852;color:#9FD1FF}
+
+.tk-cr{grid-template-columns:repeat(4,minmax(0,1fr))}.tk-cr .tk-c{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;text-align:start;padding:14px;border:1px solid #B9DAF5;border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;text-decoration:none}
+a.tk-c:hover,a.tk-c:focus-visible,button.tk-c:hover{border-color:#1266BB;background:#EAF5FF}.tk-cr .ok i{background:#0B2F52;color:#fff}.tk-cr .tk-c.low{border:2px solid #1266BB;padding:13px}
+.tk-go{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:14px 0 0}.tk-go span{color:var(--muted)}
+@media(max-width:1200px){.tk-cr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tk-cr{grid-template-columns:1fr}}
+html[data-theme="dark"] .tk-cr .tk-c{border-color:#2D4A68}html[data-theme="dark"] :is(a,button).tk-c:hover{background:#142638}html[data-theme="dark"] .tk-cr .ok i{background:#EAF5FF;color:#0B2F52}
+
+.wsc-do{display:grid;gap:10px;margin:12px 0}.wsc-do section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.wsc-do h3{margin:0 0 4px;font-size:1.08rem;line-height:1.6}.wsc-do p{margin:0 0 10px;line-height:1.8;color:var(--muted)}
+.wsc-do .nm{display:flex;flex-wrap:wrap;gap:6px}.wsc-do .nm span{padding:4px 12px;border-radius:999px;background:var(--hira-soft);color:var(--ink)}.wsc-do .nm small{color:var(--muted)}
+.wsc-do textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;border:1px solid #9CC7EE;border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;line-height:1.8}
+.wsc-a{border:0;background:none;color:#1266BB;font:inherit;font-weight:600;min-height:44px;padding:0 10px;cursor:pointer}.wsc-do ul{list-style:none;margin:0;padding:0}.wsc-do .w4 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.wsc-do .w4 li p{margin:2px 0;color:var(--ink)}.wsc-do .w4 li p small{display:block;color:var(--muted)}.wsc-do .w4 li>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wsc-do .w4 .btn{min-height:44px}
+.wsl-t .wsc-more summary,.wsl-t .wsc-set summary{font-size:1rem;font-weight:600;color:#1266BB}.wsc-ft{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-top:12px}.wsc-set label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.wsc-set select{font:inherit;padding:6px 10px;border:1px solid #9CC7EE;border-radius:10px;background:var(--paper);color:var(--ink);min-height:40px}.wsc-set input{width:20px;height:20px}
+.wsl-cr .by{display:block;color:#4C6178;font-weight:500;font-size:.84rem;line-height:1.6}.wsc-ck{display:grid;gap:10px;margin:12px 0;font-size:1rem}.wsc-ck label{display:flex;gap:10px;align-items:center;min-height:40px}.wsc-ck input{width:22px;height:22px;flex:none}.wsl-cf .btn:disabled{opacity:.45;cursor:default}
+.wsc-tm{position:fixed;inset:0;z-index:2147482500;background:#EAF5FF;color:#0B2F52;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}.wsc-tm .wsl-x{position:absolute;top:18px;inset-inline-start:18px}.wsc-tm h2{margin:0;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.5}.wsc-tm p{margin:0;font-size:clamp(1.1rem,2.6vw,1.9rem);line-height:1.8}.wsc-tm b{font-size:clamp(4rem,16vw,10rem);line-height:1.2;font-variant-numeric:tabular-nums;color:#1266BB}.wsc-tm div{display:flex;gap:12px;flex-wrap:wrap}
+html[data-theme="dark"] :is(.wsc-a,.wsl-t .wsc-more summary,.wsl-t .wsc-set summary){color:#9FD1FF}html[data-theme="dark"] .wsl-cr .by{color:#BBD9F2}html[data-theme="dark"] :is(.wsc-do textarea,.wsc-set select){border-color:#2D4A68}
+@media(max-width:640px){.wsc-do .w4 li{grid-template-columns:1fr}}
+
 
 
 
@@ -12753,9 +13070,9 @@ html[data-theme="dark"].v2.v2-lesson :is(.sm-scene, .sm-idea, .sm-learn .sm-pt) 
 
 
 .ll-tg { display: none; }
-.lesson-lay.on { --ll-w: 228px; display: grid; grid-template-columns: var(--ll-w) minmax(0, 1fr); gap: 28px; align-items: start; width: min(1180px, 100% - 40px); margin-inline: auto; padding-top: 20px; }
+.lesson-lay.on { --ll-w: 228px; display: grid; grid-template-columns: var(--ll-w) minmax(0, 1fr); gap: 28px; align-items: start; width: min(1440px, 100% - 48px); margin-inline: auto; padding-top: 20px; }
 .lesson-lay.on .ll-main { min-width: 0; } .lesson-lay.on .ll-main .wrap { width: 100%; max-width: none; margin-inline: 0; }
-html.v2.v2-lesson .lesson-lay.on #panel.panel { max-width: 1180px; }
+html.v2.v2-lesson .lesson-lay.on #panel.panel { max-width: none; }
 .lesson-lay.on .lh-goal .lx-out { margin-top: 0; }
 .lesson-lay.on .lesson-bar { position: sticky; top: calc(var(--ll-top, 66px) + 18px); z-index: 6; max-height: calc(100vh - var(--ll-top, 66px) - 36px); overflow: hidden auto; scrollbar-width: thin; border: 0; background: none; }
 .lesson-lay.on .lesson-bar > .wrap { display: flex; flex-direction: column; width: 100%; }
@@ -13242,6 +13559,23 @@ html[data-theme="dark"] .live-stage .lv-second:hover { background: #17395A; }
 .fk-ft, .fk-end, .fk-staff, .fk-cls { color: #14304D; } .fk-staff h3, .fk-cend h2 { color: #0D4C8C; } .fk-staff p, .fk-end p, .fk-end li span { color: #14304D; }
 .fk-page { padding: 24px 0 40px; } .fk-page h1 { margin: 0 0 4px; font-size: 1.7rem; } .fk-page .fk-lead { margin: 0 0 18px; } .fk-page .wrap > .fk-none { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; background: #fff; color: #14304D; border: 1px solid #B9D3EA; border-radius: 16px; padding: 24px; max-width: 880px; margin: 0 auto; } .fk-none img { height: 190px; } .fk-none > div { flex: 1 1 260px; min-width: 0; }
 a.dc-home { display: flex; align-items: center; gap: 14px 18px; margin: 18px 0; padding: 14px 18px; min-height: 76px; border-radius: 16px; border: 1px solid #B9D3EA; background: #EFF8FF; color: #14304D; text-decoration: none; } .dc-home .fk-lamp { flex: none; } .dc-home > span { flex: 1; min-width: 0; } .dc-home b { display: block; font-size: 1.2rem; color: #0D4C8C; } .dc-home small { font-size: 1rem; color: #4C6178; } .dc-home i { flex: none; font-style: normal; }
+
+
+.fg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fg-c{display:grid;border:1px solid #B9DAF5;border-radius:14px;background:var(--paper);color:var(--ink);min-height:118px;transition:background .2s,border-color .2s}
+.fg-c>*{grid-area:1/1;box-sizing:border-box;padding:14px}.fg-f{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;text-align:start;border:0;border-radius:13px;background:none;color:inherit;font:inherit;cursor:pointer}
+.fg-f i{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#DDF0FF;color:#0D4C8C;font-style:normal;font-weight:700;line-height:1}.fg-f span{font-size:1.2rem;font-weight:700;line-height:1.7;overflow-wrap:anywhere}.fg-f span.s{font-size:1.02rem}.fg-f small{grid-column:2;color:#1266BB;font-weight:600;font-size:.88rem}
+.fg-c:hover,.fg-c:focus-within{border-color:#1266BB}.fg-f:focus-visible,.fg-b button:focus-visible{outline:3px solid #2F9BF0;outline-offset:1px}
+.fg-b{display:flex;flex-direction:column;visibility:hidden;opacity:0}.fg-c.on .fg-f{visibility:hidden}.fg-c.on .fg-b{visibility:visible;opacity:1;transition:opacity .2s}.fg-c.on{background:#EAF5FF;border-color:#1266BB}
+.fg-b b{color:#1266BB;font-size:.92rem;line-height:1.7}.fg-b p{margin:2px 0 8px;font-weight:600;line-height:1.8;overflow-wrap:anywhere}.fg-b div{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.fg-b button{min-height:44px;padding:4px 14px;border:1px solid #B9DAF5;border-radius:10px;background:var(--paper);color:#0D4C8C;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}.fg-b button[data-k="1"]{background:#1266BB;border-color:#1266BB;color:#fff}
+.fg-c.ok .fg-f i{background:#0B2F52;color:#fff}.fg-c.re{border:2px solid #1266BB}.fg-c.re>*{padding:13px}
+.fg-go{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:14px 0 0}.fg-go span{color:var(--muted)}.fg-back{margin:0 0 12px}
+@media(max-width:1200px){.fg-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.fg-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.fg-g{grid-template-columns:1fr}}
+@media(max-width:560px){.fg-c>*{padding:12px}.fg-f{grid-template-columns:1fr}.fg-f small{grid-column:1}.fg-b button{flex:1 1 auto;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.fg-c,.fg-c.on .fg-b{transition:none}}
+html[data-theme="dark"] .fg-c{border-color:#2D4A68}html[data-theme="dark"] .fg-c.on{background:#142638;border-color:#5BB6FF}html[data-theme="dark"] .fg-f i{background:#1D3852;color:#9FD1FF}html[data-theme="dark"] :is(.fg-f small,.fg-b b,.fg-b button){color:#9FD1FF}html[data-theme="dark"] .fg-b button[data-k="1"]{color:#fff}html[data-theme="dark"] .fg-c.ok .fg-f i{background:#EAF5FF;color:#0B2F52}
+#fcBox.fc2:has(.fg){max-width:none;width:100%}@media(max-width:560px){.fg-go span{flex-basis:100%}}
+
+.fg-g.wide{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.fg-g.wide{grid-template-columns:1fr}}
 
 
 .hn { padding: 26px 0 18px; } .hn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
@@ -16279,7 +16613,37 @@ x0=null
 if(flipped&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){sw=true
 advance(dx>0!==!!o.en?true:false)}}
 tap.onclick=()=>{if(!sw)flip()}}if(!o.round&&!data.words.length&&!data.quiz.length){box.innerHTML=""
-return}start()}function classMode(list,o){o=o||{}
+return}start()}function grid(box,data,o){o=o||{}
+const en=o.en,W=data.words,T=texts(en,o.grade),L=(a,b)=>en?b:o.grade&&o.grade>4?bare(a):a,st=new Map,prog=Object.assign({},o.prog||{})
+if(W.length<2)return run(box,data,o)
+const test=()=>{const pr=Object.assign({},prog)
+W.forEach(w=>{if(st.get(w)===0)pr[w.id]=Object.assign({},pr[w.id],{box:1,due:0})})
+box.innerHTML=`<div class="fg-back" dir="${en?"ltr":"rtl"}"><button type="button" class="fk-b w">${L("أَرْجِعُ إِلى الْبِطاقاتِ","Back to the cards")}</button></div><div></div>`
+box.querySelector(".fg-back button").onclick=draw
+run(box.lastElementChild,data,Object.assign({},o,{prog:pr,onItem:(it,ok,p)=>{prog[it.id]=p
+if(o.onItem)o.onItem(it,ok,p)}}))
+const f=box.querySelector(".fk-act button")
+if(f)f.focus({preventScroll:true})
+box.scrollIntoView({block:"nearest"})}
+const foot=()=>{const n=W.filter(w=>st.has(w)).length,k=W.filter(w=>st.get(w)===1).length,p=box.querySelector(".fg-go span")
+if(p)p.textContent=n?L("عَرَفْتَ","You knew")+` ${k} `+L("مِنْ","of")+` ${W.length}`:L("اِقْلِبِ الْبِطاقاتِ أَوَّلًا، ثُمَّ اخْتَبِرْ نَفْسَكَ.","Flip the cards first, then test yourself.")}
+function draw(){box.innerHTML=`<div class="fg" dir="${en?"ltr":"rtl"}"><div class="fg-g${W.some(w=>w.m.length>90)?" wide":""}">${W.map((w,i)=>`<div class="fg-c${st.get(w)===1?" ok":st.get(w)===0?" re":""}" data-i="${i}"><button type="button" class="fg-f" aria-expanded="false"><i aria-hidden="true">${st.get(w)===1?"✓":i+1}</i><span class="${w.w.length>22?"s":""}">${D(w.w)}</span><small>${T.flip}</small></button><div class="fg-b" inert><b>${D(w.w)}</b><p>${D(w.m)}</p><div><button type="button" data-k="1">${T.know}</button><button type="button" data-k="0">${L("أُعيدُها","Again")}</button></div></div></div>`).join("")}</div>\n        <p class="fg-go"><button type="button" class="fk-b">${L("أَخْتَبِرُ نَفْسي","Test myself")}</button><span role="status"></span></p></div>`
+const turn=(c,on)=>{c.classList.toggle("on",on)
+const f=c.querySelector(".fg-f"),b=c.querySelector(".fg-b")
+f.setAttribute("aria-expanded",String(on))
+f.inert=on
+b.inert=!on;(on?b.querySelector("button"):f).focus({preventScroll:true})}
+box.querySelectorAll(".fg-c").forEach(c=>{const w=W[+c.dataset.i]
+c.querySelector(".fg-f").onclick=()=>turn(c,true)
+c.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const v=+b.dataset.k
+st.set(w,v)
+c.classList.toggle("ok",v===1)
+c.classList.toggle("re",v===0)
+c.querySelector("i").textContent=v?"✓":+c.dataset.i+1
+turn(c,false)
+foot()})})
+box.querySelector(".fg-go .fk-b").onclick=test
+foot()}draw()}function classMode(list,o){o=o||{}
 if(!list.length)return
 const en=o.en,L=(a,b)=>en?b:a,T=texts(en,o.grade)
 let i=0,open=false,left=null,iv=null
@@ -16339,7 +16703,7 @@ ov.querySelectorAll("[data-a]").forEach(b=>b.onclick=A[b.dataset.a])
 const f=ov.querySelector('[data-a="open"], [data-a="next"], [data-a="re"], [data-a="x"]')
 if(f)f.focus({preventScroll:true})}host.appendChild(ov)
 document.addEventListener("keydown",key,true)
-draw()}return{build,round,daily,fixKey,lamp,run,classMode,nextBox,DAYS,picKey,clean,nrm}}()
+draw()}return{build,round,daily,fixKey,lamp,run,grid,classMode,nextBox,DAYS,picKey,clean,nrm}}()
 window.HiraGap=function(){"use strict"
 let IDX=null
 const get=async u=>{const r=await fetch(u)
@@ -19277,7 +19641,16 @@ launch.textContent=T("ابدأ ←","Start →")
 tag.append(launch)
 if(k==="memory"||k==="spot")tile.querySelector(".arc-n")?.remove()}for(const key of["scenario","spot","links"]){const tile=grid.querySelector(`[data-g="${key}"]`)
 if(tile)grid.prepend(tile)}if(grid.children.length)lessonHub(grid)
-if(!grid.children.length)head.querySelector("p").textContent=T("لا تتوفر تحديات كافية لهذا الدرس بعد.","This lesson has no available challenges yet.")}function conceptLocks(){const seenK=new Set,seenL=new Set
+if(!full&&grid.children.length>7){const more=document.createElement("button"),rest=grid.children.length-6
+more.type="button"
+more.className="arc-btn arc-more"
+more.textContent=T(`أعرض بقية التحديات (${rest})`,`Show the other ${rest} challenges`)
+grid.classList.add("arc-few")
+grid.after(more)
+const open=()=>{grid.classList.remove("arc-few")
+more.remove()}
+more.onclick=open
+grid.parentElement.addEventListener("click",e=>{if(e.target.closest(".lesson-hub [aria-pressed]"))open()})}if(!grid.children.length)head.querySelector("p").textContent=T("لا تتوفر تحديات كافية لهذا الدرس بعد.","This lesson has no available challenges yet.")}function conceptLocks(){const seenK=new Set,seenL=new Set
 const list=shuffle(concepts).filter(p=>!seenK.has(p.k)&&!seenL.has(labelKey(p))&&seenK.add(p.k)&&seenL.add(labelKey(p)))
 const count=Math.min(advanced?3:2,Math.floor(list.length/3))
 if(!count)return menu()
@@ -21087,9 +21460,9 @@ var __more=null;
 function __loadMore(){
   if(__more)return __more;
   return __more=new Promise(function(ok,no){
-    var s=document.createElement("script");s.src="app-more.js?v=ae02f66336a9";
+    var s=document.createElement("script");s.src="app-more.js?v=bcb683ea0ec1";
     s.onload=function(){
-      if(window.__moreBuild==="ae02f66336a9")return ok();
+      if(window.__moreBuild==="bcb683ea0ec1")return ok();
       var k="hira-more-reload";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}
       no(new Error("app-more version"))};
     s.onerror=function(){s.remove();__more=null;no(new Error("app-more load"))};
@@ -21724,6 +22097,8 @@ const SMI={star:'<path d="M12 1.800v2.200M8.300 7.600C8.600 5.300 10 4 12 4s3.40
 ;
 ;
 ;
+;
+;
 function lvDots(n){n=Math.max(1,Math.min(3,n|0))
 return`<span class="lv-dots" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</span>`};
 ;
@@ -22237,7 +22612,7 @@ const HW_FDATA={}
 ;;
 ;;;
 ;;;;const WS_OFF=/\/(SS|SN|EH)-/
-;
+const wsOk=url=>!WS_OFF.test(url||"")&&/resources\/(ie\/(IE-Y\d+-NN?|IG-NN)-T\d-L\d+|ssd\/((SS|SN|EH)-Y\d+-(NN-)?T\d-L\d+))\/worksheets-A4\.(html|pdf)$/.test(url||"")
 ;
 ;
 ;
@@ -22248,7 +22623,22 @@ const WS_COLS="sheet, lesson_id, unit_id, student_id, status, round, score, subm
 ;
 ;
 ;;;;
-;;;;;;;;
+;;;;;;;const WSC_COLS="lesson_id, student_id, page, status, round, score, submitted_at, reviewed_at, reviewed_by, replied_at, updated_at, help, support, hide"
+const wscAuto=p=>p<2,wscTeach=r=>(r&&r.history||[]).filter(h=>!h.auto)
+const WSC_PREF="hira-wsc-pref",wscPref=()=>{let v={}
+try{v=JSON.parse(localStorage.getItem(WSC_PREF)||"{}")}catch(e){}return{share:3,rounds:1,hide:false,...v}}
+;
+;
+;
+;
+;
+;
+;;;;;;;const LPATH={"Y7-N-T1-L01":{q:[{c:1,s:"ما الذي استبعده المشركون في الآية 3؟",o:["أن يعودوا أحياء بعد أن يصيروا ترابًا","أن يخرج النبات من الأرض","أن تكون السماء بلا شقوق"],w:["","اقرأ الآية 3: عن أي رجوع يتحدثون؟","السماء دليل جاء بعد ذلك في الآية 6. ارجع إلى الآية 3."],y:"أحسنت. أنكروا البعث، والبعث حق."},{c:2,s:"قالوا: كيف نعود وقد صرنا ترابًا؟ فبمَ ردّت الآية 4؟",o:["الله يعلم ما تأكله الأرض منهم، وكل ذلك محفوظ في كتاب","الأرض لا تأكل من أجسادهم شيئًا","سيرون ذلك بأعينهم في الدنيا"],w:["","اقرأ الآية 4: هل نفت أن الأرض تنقص منهم؟","لم تذكر الآية هذا. ابحث فيها عن كلمة تدل على العلم."],y:"نعم. من علم أين ذهبت كل ذرة لا يعجزه أن يجمعها."},{c:2,s:"ما وجه الدليل في قوله تعالى: ﴿كَذَٰلِكَ ٱلۡخُرُوجُ﴾؟",o:["الذي يخرج الزرع من أرض ميتة يخرج الناس من قبورهم","المطر رزق يحتاج إليه الناس كل عام","الأرض تصير أجمل بعد نزول المطر"],w:["","هذا صحيح في نفسه، لكنه ليس وجه الدليل. ما الذي يشبه خروج الزرع؟","الآية تشبّه شيئًا بشيء. ما الذي يشبه خروج الزرع؟"],y:"أحسنت. ربطت الدليل بما يدل عليه."},{c:3,s:"رتّب خطوات الحوار كما جاءت في الآيات.",ord:["كشف الخطأ في كلامهم","دليل يراه كل إنسان","التذكير بعاقبة من كذّب"],w:"راجع أرقام الآيات: كلامهم في 2–5، ثم ماذا في 6–11؟ ثم ماذا في 12–15؟",y:"هذه هي طريقة الحوار: نفهم، ثم نستدل، ثم نذكّر."}],t:{"0037812e":[1,0],c9a8589f:[1,3],"0149319c":[2,2],e18e2bfd:[2,2],"3f9f22c6":[2,2],"42bd1861":[3,1],aa24a657:[3,3],a1fb1ad6:[3,3],"6fd7dc38":[4,4],"46e162a9":[4,4]}}}
+const lpIc={n:"",p:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',t:'<path d="M4 12h12M11 7l5 5-5 5M20 5v14"/>',r:'<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>',m:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'}
+const lpSt={n:"لم أبدأ",p:"أتقدّم",t:"عند معلمي",r:"أراجعه",m:"أتقنته"}
+;
+;
+;;;;
 ;;
 ;
 const fbTitle=s=>String(s||"").replace(/^\s*(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)[\u064B-\u0652]*ا?[\u064B-\u0652]*\s*[:：]\s*/,"").replace(/^\s*([^:]{4,40}):\s*/,(m,a)=>/^الرؤية \S+(?: عشرة)?$/.test(fbNorm(a).trim())?"":m)
@@ -22397,6 +22787,7 @@ obTick()
 if(!/^#\/read\//.test(location.hash))route()}window.addEventListener("online",()=>setTimeout(obBack,800))
 setInterval(()=>{if(state.obOff&&!document.hidden)obBack()},2e4)
 ;;;;;;;;;;;const fcPics={}
+;
 ;let fcFixP=null
 ;
 ;
@@ -22491,8 +22882,8 @@ if(!t)return""
 return e.hide?`<button type="button" class="rd-en-b" lang="en" onclick="this.nextElementSibling.hidden=false;this.remove()">EN</button><i class="rd-en" dir="ltr" lang="en" hidden>${esc(t)}</i>`:`<i class="rd-en" dir="ltr" lang="en">${esc(t)}</i>`}
 function bkGlossHtml(g,en,noH,enMap){const rows=bkGlRows(g)
 if(!rows.length)return""
-const ws=rows.filter(r=>!bkGlSrc(r[0])),src=rows.filter(r=>bkGlSrc(r[0]))
-return(ws.length?`${noH?"":`<h3 class="bk-gl-h">🔤 ${en?"Word meanings":"مَعاني الْكَلِماتِ"}</h3>`}<div class="bk-gl">${ws.map(r=>`<div><b>${esc(bkPlain(r[0]))}</b><span>${esc(r[1])}</span>${bkEnOf(enMap,r)}</div>`).join("")}</div>`:"")+(src.length?`<p class="bk-src">${src.map(r=>esc(r[1])).join(" · ")}</p>`:"")};;document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.closest(".mg-text .bk-key")
+const ws=rows.filter(r=>!bkGlSrc(r[0]))
+return ws.length?`${noH?"":`<h3 class="bk-gl-h">🔤 ${en?"Word meanings":"مَعاني الْكَلِماتِ"}</h3>`}<div class="bk-gl">${ws.map(r=>`<div><b>${esc(bkPlain(r[0]))}</b><span>${esc(r[1])}</span>${bkEnOf(enMap,r)}</div>`).join("")}</div>`:""};;document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.closest(".mg-text .bk-key")
 const old=document.querySelector(".mg-pop")
 if(old&&!(ev.target.closest&&ev.target.closest(".mg-pop")))old.remove()
 if(!m)return
@@ -23366,11 +23757,146 @@ box._go(-1)}})
 document.addEventListener("load",e=>{const f=e.target
 if(!f||!f.matches||!f.matches("iframe.htmlv"))return
 try{const d=f.contentDocument
-if(!d||!d.querySelector(".page > .fit")||d.getElementById("hv-fit"))return
+if(!d||!d.querySelector(".page > .fit")&&!d.querySelector("section.pg")&&!d.querySelector(".page")||d.getElementById("hv-fit"))return
+const sj=document.documentElement.dataset.subj||""
+const PAL={islamic:["#0E6B5C","#E9F7F3","#A5DACA"],arabic:["#1D4ED8","#ECF2FF","#B6CCF9"],social:["#A36814","#FDF6E7","#E8CF9C"],sanaa:["#A36814","#FDF6E7","#E8CF9C"],igcse:["#3B3A99","#EFF0FC","#C2C5F2"]}[sj]||["#0F5CA8","#EAF5FF","#BBDDF8"]
 const s=d.createElement("style")
 s.id="hv-fit"
-s.textContent="@media screen{.pb{display:none!important}}@media screen and (max-width:740px){html,body{overflow-x:hidden}.page{width:auto!important;height:auto!important;overflow:visible!important;margin:0 0 12px!important;padding:0 8px!important}.fit{zoom:1!important;transform:none!important;width:auto!important;padding-bottom:0!important}.hd{flex-wrap:wrap;gap:6px}.hd img{width:104px!important;height:42px!important}.strip{flex-wrap:wrap}.strip div{flex:1 1 40%!important}.nm{flex-wrap:wrap;gap:4px 14px}.self{position:static!important;flex-wrap:wrap;gap:4px 12px;padding:8px 0}table{max-width:100%}}"
-d.head.appendChild(s)}catch(er){}},true)
+s.textContent=`:root{--hp:${PAL[0]};--hp-soft:${PAL[1]};--hp-bd:${PAL[2]}}\n        body{-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#14243B}\n        .hd{background:linear-gradient(135deg,var(--hp-soft) 0%,#FAFDFE 100%)!important;border:1.5px solid var(--hp-bd)!important;border-top:4px solid var(--hp)!important;border-radius:14px!important}\n        .hd .t{color:#0B2F52!important}\n        .hd .pill{background:var(--hp)!important}\n        .page:nth-of-type(2) .hd .pill{background:#0A7E86!important}.page:nth-of-type(3) .hd .pill{background:#1B3F72!important}.page:nth-of-type(4) .hd .pill{background:#0D4C8C!important}\n        .strip div{background:#FAFBFD;border-color:#D5E3F0!important}.strip div.on{border-color:var(--hp)!important;background:var(--hp-soft)!important;color:#0B2F52!important}\n        .goal{background:#EAF5FF!important;border:1.2px solid #BBDDF8!important;border-inline-start:5px solid #1266BB!important;border-right-color:#1266BB!important;color:#0B2F52!important}\n        .txt{background:#FFFDF4!important;border:1.6px solid #80BDF0!important;outline:3px solid #E2F1FD;outline-offset:-6px;border-radius:12px!important}\n        .txt .h{color:var(--hp)!important}\n        .chips span{background:#fff!important;border:1px solid var(--hp-bd)!important;color:#14243B!important}\n        .q{border-color:#D5E3F0!important;border-radius:12px!important;background:#fff}\n        .qh .n{background:var(--hp)!important}\n        .ln{height:28px!important;border-bottom-color:#9AB0C7!important}\n        table th,.t th{background:var(--hp-soft)!important;color:#0B2F52!important;border-color:var(--hp-bd)!important}\n        table td,.t td{border-color:#C8D9EA!important}\n        section.pg>header{background:linear-gradient(135deg,var(--hp-soft) 0%,#FAFDFE 100%)!important;border:1.5px solid var(--hp-bd)!important;border-top:4px solid var(--hp)!important;border-radius:12px!important;padding:8px 14px!important;margin-bottom:10px!important}\n        section.pg>header b{color:#0B2F52!important}section.pg>header .g{background:var(--hp)!important}\n        section.pg .meta{background:var(--hp-soft)!important;border:1px solid var(--hp-bd)!important}\n        section.pg .al{background:#EAF5FF!important;border:1px solid #BBDDF8!important}\n        section.pg .ch{border-color:#1266BB!important;background:#F7FBFF!important}\n        section.pg .me{border-color:#0E6B5C!important;background:#F4FBF9!important}\n        section.pg .card{border:1.6px dashed var(--hp-bd)!important;border-radius:12px!important}\n        @media screen{body{background:#F4F7FB!important;margin:0;padding:10px}.page,.pg{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;margin:0 0 14px!important;padding:16px 20px!important;overflow:visible!important;box-shadow:0 4px 20px rgba(11,47,82,.08)!important;border-radius:12px}.fit{zoom:1!important;transform:none!important;padding-bottom:0!important}.self{position:static!important;margin-top:12px;padding-top:8px}.pb,.pbtn{display:none!important}\n          body.gp-single .page,body.gp-single .pg{display:none!important}\n          body.gp-single .gp-cur{display:block!important;width:100%!important;max-width:100%!important;margin:0 0 12px!important}\n          body.gp-deck{overflow-x:hidden!important;padding:14px 0 24px!important;perspective:1500px;position:relative;min-height:760px}\n          body.gp-deck .gp-stage{position:relative;width:100%;min-height:740px;display:flex;align-items:flex-start;justify-content:center}\n          body.gp-deck .page,body.gp-deck .pg{position:absolute!important;top:0;left:50%;width:min(740px,68vw)!important;max-width:740px!important;margin:0!important;transform-origin:center top;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease,filter .32s ease;opacity:0;pointer-events:none;z-index:1;box-shadow:0 14px 40px rgba(11,47,82,.14)!important}\n          body.gp-deck .gp-cur{opacity:1!important;pointer-events:auto!important;z-index:5!important;transform:none!important;position:relative!important;left:auto!important}\n          body.gp-deck .gp-prev{opacity:.72!important;pointer-events:auto!important;cursor:pointer;z-index:3!important;transform:translateX(calc(-50% + 58%)) scale(.82) rotateY(-14deg)!important;filter:saturate(.85)}\n          body.gp-deck .gp-next{opacity:.72!important;pointer-events:auto!important;cursor:pointer;z-index:3!important;transform:translateX(calc(-50% - 58%)) scale(.82) rotateY(14deg)!important;filter:saturate(.85)}\n          body.gp-deck .gp-prev:hover,body.gp-deck .gp-next:hover{opacity:.92!important;z-index:4!important}\n          .gp-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:44px;height:44px;border-radius:50%;border:1.5px solid #BBDDF8;background:rgba(255,255,255,.95);color:#0D4C8C;font:700 22px/1 Alexandria,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(11,47,82,.16);display:none;align-items:center;justify-content:center;transition:background .15s,transform .15s}\n          .gp-nav:hover{background:#0F5CA8;color:#fff;border-color:#0F5CA8}\n          .gp-nav.gp-np{right:14px}.gp-nav.gp-nn{left:14px}\n          body.gp-deck .gp-nav{display:inline-flex}.gp-nav:disabled{opacity:.3;cursor:default}\n          body.gp-deck .gp-nav:disabled:hover{background:rgba(255,255,255,.95);color:#0D4C8C;border-color:#BBDDF8}\n        }\n        @media print{.gp-nav{display:none!important}body.gp-deck .gp-stage{display:block!important;min-height:0!important}body.gp-deck .page,body.gp-deck .pg{position:static!important;transform:none!important;opacity:1!important;width:auto!important;max-width:none!important;box-shadow:none!important;filter:none!important}}\n        @media (min-width:520px),print{.opts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}.opts span{display:flex;align-items:flex-start;gap:4px;border-color:#CBD9E8!important;background:#FCFDFE}}\n        @media screen and (max-width:740px){html,body{overflow-x:hidden}.page,.pg{width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0 0 12px!important;padding:8px!important;border-radius:0!important}.fit{zoom:1!important;transform:none!important;width:auto!important;padding-bottom:0!important}.hd{flex-wrap:wrap;gap:6px}.hd img{width:104px!important;height:42px!important}.strip{flex-wrap:wrap}.strip div{flex:1 1 40%!important}.nm{flex-wrap:wrap;gap:4px 14px}.self{position:static!important;flex-wrap:wrap;gap:4px 12px;padding:8px 0}table{max-width:100%}}`
+d.head.appendChild(s)
+const card=f.closest(".gp-card, .ws-lvl-card")
+if(card){const isWs=card.classList.contains("ws-lvl-card")
+const sel=isWs?".page":d.querySelector("section.pg")?"section.pg":".page"
+const pgs=[...d.querySelectorAll(sel)]
+const bar=card.querySelector(".gp-tabs")
+if(bar&&pgs.length>1){const en=card.dataset.en==="1"
+const lbl=(p,i)=>{if(isWs){if(p.classList.contains("enr"))return en?"Evidence & values":"الاستدلال والقيم"
+const sub=en?["Recall","Explain","Analyse","Apply"][i]:["أتذكّر","أبيّن","أحلّل","أطبّق"][i]
+return(en?"Criterion ":"المعيار ")+(i+1)+(sub?" · "+sub:"")}const g=p.querySelector("header .g, .hd .pill")
+if(g&&g.textContent.trim())return g.textContent.trim()
+const b=p.querySelector("header b, .hd .t")
+if(b&&/خروج|exit/i.test(b.textContent))return en?"Exit ticket":"بطاقة الخروج"
+return(en?"Page ":"صفحة ")+(i+1)}
+bar.innerHTML=`<button type="button" class="gp-tab" data-gp-pg="all" data-gp-sel="${sel}" aria-pressed="false">${en?`All (${pgs.length})`:`الكل (${pgs.length})`}</button>`+pgs.map((p,i)=>`<button type="button" class="gp-tab" data-gp-pg="${i}" data-gp-sel="${sel}" aria-pressed="false">${esc(lbl(p,i))}</button>`).join("")
+bar.hidden=false
+const stg=d.createElement("div")
+stg.className="gp-stage"
+pgs[0].parentNode.insertBefore(stg,pgs[0])
+pgs.forEach((p,i)=>{p.dataset.gpIdx=i
+stg.appendChild(p)})
+const bPrev=d.createElement("button")
+bPrev.type="button"
+bPrev.className="gp-nav gp-np"
+bPrev.setAttribute("aria-label",en?"Previous":"السابق")
+bPrev.textContent="→"
+const bNext=d.createElement("button")
+bNext.type="button"
+bNext.className="gp-nav gp-nn"
+bNext.setAttribute("aria-label",en?"Next":"التالي")
+bNext.textContent="←"
+d.body.append(bPrev,bNext)
+let curIdx=0,curMode="single"
+const setView=(mode,idx)=>{if(typeof idx==="number")curIdx=Math.max(0,Math.min(pgs.length-1,idx))
+curMode=mode
+const isDeck=mode==="deck",isSingle=mode==="single"
+d.body.classList.toggle("gp-deck",isDeck)
+d.body.classList.toggle("gp-single",isSingle)
+card.classList.toggle("gp-deck-on",isDeck)
+let fst=d.getElementById("gp-flt")
+if(!fst){fst=d.createElement("style")
+fst.id="gp-flt"
+d.head.appendChild(fst)}pgs.forEach((p,i)=>{p.classList.toggle("gp-cur",(isDeck||isSingle)&&i===curIdx)
+p.classList.toggle("gp-prev",isDeck&&i===curIdx-1)
+p.classList.toggle("gp-next",isDeck&&i===curIdx+1)})
+bPrev.disabled=curIdx<=0
+bNext.disabled=curIdx>=pgs.length-1
+if(isDeck||isSingle){fst.textContent=`@media print{${sel}{display:none!important}${sel}:nth-of-type(${curIdx+1}){display:block!important;page-break-after:auto!important}}`
+bar.querySelectorAll("[data-gp-pg]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.gpPg===String(curIdx))))}else{fst.textContent=""
+bar.querySelectorAll("[data-gp-pg]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.gpPg==="all")))}const pbtn=card.querySelector('[data-htmlv="print"]')
+if(pbtn)pbtn.textContent=isDeck||isSingle?en?"Print selected":"طباعة المحدّد":en?"Print all":"طباعة الكل"
+const mbtn=card.querySelector("[data-gp-mode]")
+if(mbtn)mbtn.textContent=isDeck?en?"Single view":"عرض صفحة واحدة":en?"Horizontal cards":"عرض أفقي"
+const abtn=card.querySelector("[data-ws-ans]")
+if(abtn)abtn.textContent=isDeck||isSingle?en?`Answer «${lbl(pgs[curIdx],curIdx)}» now`:`أجيب عن «${lbl(pgs[curIdx],curIdx)}» الآن`:en?"Answer the worksheet now":"أجيب على الورقة الآن"
+if(f.contentWindow)f.contentWindow.scrollTo(0,0)}
+f._gpSetView=setView
+f._gpCur=()=>curIdx
+f._gpMode=()=>curMode
+bPrev.onclick=()=>setView("deck",curIdx-1)
+bNext.onclick=()=>setView("deck",curIdx+1)
+stg.addEventListener("click",ev=>{if(!d.body.classList.contains("gp-deck"))return
+const p=ev.target.closest(".gp-prev, .gp-next")
+if(!p)return
+ev.preventDefault()
+setView("deck",+p.dataset.gpIdx)})
+setView("single",0)}}}catch(er){}},true)
+document.addEventListener("click",e=>{const tb=e.target.closest("[data-gp-pg]")
+if(!tb)return
+const card=tb.closest(".gp-card, .ws-lvl-card"),f=card&&card.querySelector("iframe.htmlv")
+if(!f)return
+const v=tb.dataset.gpPg
+if(f._gpSetView){f._gpSetView(v==="all"?"all":"single",v==="all"?undefined:+v)
+return}card.querySelectorAll("[data-gp-pg]").forEach(b=>b.setAttribute("aria-pressed",String(b===tb)))
+try{const d=f.contentDocument
+if(!d)return
+let st=d.getElementById("gp-flt")
+if(!st){st=d.createElement("style")
+st.id="gp-flt"
+d.head.appendChild(st)}const sel=tb.dataset.gpSel||"section.pg"
+st.textContent=v==="all"?"":`${sel}{display:none!important}${sel}:nth-of-type(${+v+1}){display:block!important;page-break-after:auto!important}`
+const pbtn=card.querySelector('[data-htmlv="print"]')
+if(pbtn){const en=card.dataset.en==="1"
+pbtn.textContent=v==="all"?en?"Print all":"طباعة الكل":en?"Print selected":"طباعة المحدّد"}if(f.contentWindow)f.contentWindow.scrollTo(0,0)}catch(er){}})
+document.addEventListener("click",e=>{const mb=e.target.closest("[data-gp-mode]")
+if(!mb)return
+const card=mb.closest(".gp-card, .ws-lvl-card"),f=card&&card.querySelector("iframe.htmlv")
+if(!f||!f._gpSetView)return
+const isDeck=f._gpMode&&f._gpMode()==="deck"
+f._gpSetView(isDeck?"single":"deck",f._gpCur?f._gpCur():0)})
+document.addEventListener("click",e=>{const ab=e.target.closest("[data-ws-ans]")
+if(!ab)return
+const card=ab.closest(".ws-lvl-card"),f=card&&card.querySelector("iframe.htmlv")
+const box=card&&card.previousElementSibling&&card.previousElementSibling.classList.contains("wsl-box")?card.previousElementSibling:null
+const pg=f&&f._gpCur&&f._gpMode&&f._gpMode()!=="all"?f._gpCur():undefined
+if(box&&box._wslOpen)box._wslOpen(typeof pg==="number"?Math.min(pg,4):pg)
+else if(box){const b=box.querySelector("button")
+if(b)b.click()}})
+document.addEventListener("click",e=>{const wb=e.target.closest("[data-ws-tab]")
+if(!wb)return
+const deck=wb.closest(".ws-deck")
+if(!deck)return
+const idx=+wb.dataset.wsTab
+deck.querySelectorAll("[data-ws-tab]").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.wsTab===idx)))
+deck.querySelectorAll(":scope > .ws-pane").forEach((p,i)=>{p.hidden=i!==idx})})
+;;document.addEventListener("click",e=>{const rb=e.target.closest("[data-ma-rg]")
+if(!rb)return
+const m=String(rb.dataset.maRg||"").match(/(\d+)\s*[-–]\s*(\d+)/)
+if(!m)return
+const a1=+m[1],a2=+m[2],btx=rb.closest(".btx")||document
+const mus=btx.querySelector(".mus[data-mus-on]")
+if(!mus)return
+mus.querySelectorAll(".mus-ay.ma-hl").forEach(x=>x.classList.remove("ma-hl"))
+const hits=[...mus.querySelectorAll(".mus-ay[data-a]")].filter(x=>{const n=+x.dataset.a
+return n>=a1&&n<=a2})
+if(!hits.length)return
+hits.forEach(x=>x.classList.add("ma-hl"))
+hits[0].scrollIntoView({behavior:"smooth",block:"center"})
+const mc=rb.closest(".ma-card")
+if(mc&&matchMedia("(max-width:1119px)").matches&&!document.getElementById("maBack")){const bk=document.createElement("button")
+bk.id="maBack"
+bk.type="button"
+bk.className="btn btn-primary"
+bk.textContent=LANG==="en"?"Back to the explanation":"أعود إلى الشرح"
+const off=()=>{bk.remove()
+window.removeEventListener("hashchange",off)}
+bk.onclick=()=>{off()
+mc.scrollIntoView({behavior:"smooth",block:"start"})}
+window.addEventListener("hashchange",off)
+document.body.append(bk)}rb.closest(".ma-card")&&rb.closest(".ma-card").querySelectorAll("[data-ma-rg]").forEach(b=>b.setAttribute("aria-pressed",String(b===rb)))})
+document.addEventListener("click",e=>{const jb=e.target.closest(".gp-jump")
+if(!jb)return
+const t=document.querySelector('.lx-tool[data-k="group"]')
+if(t)t.click()})
 document.addEventListener("click",e=>{const b=e.target.closest("[data-htmlv]")
 if(!b)return
 const f=b.closest(".htmlv-card")&&b.closest(".htmlv-card").querySelector("iframe.htmlv")
@@ -24842,7 +25368,7 @@ if(p.done)return
 const k=(a.tasks||[]).find(x=>!p.t[x]),d=a.due_at?nxDays(a.due_at):99,past=a.due_at&&new Date(a.due_at)<new Date
 if(!k||past&&d<-14)return
 const left=(a.tasks||[]).filter(x=>!p.t[x]).length,c=cBy[a.class_id]
-add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"hw",{due:a.due_at,k:a.id,h:hwTitle(a,en),s:c&&c.subject_id,u:k==="drill"?swGo(a,(p.drill||[]).find(x=>!x.fin)||{code:""}):hwHref(a,k),hw:a.id,w:`${hwAgn(a)?T("فرصة ثانية من معلمك","A second chance from your teacher"):T("واجب","Homework")}: ${T(HW_TASKS[k][0],HW_TASKS[k][1])}${left>1?T(`، وبعدها ${left===2?"مهمة أخرى":left===3?"مهمتان":`${left-1} مهام`}`,`, then ${left-1} more`):""}. ${past?T("فات موعده، ويمكنك إكماله الآن.","It is overdue, but you can still finish it."):a.due_at?dueTxt(a.due_at)+".":""}`,c:T("أكمل الواجب","Do the homework")})})},async()=>{const c=await rvCounts()
+add(past?84:d<=1?86-d:56-Math.min(d,20)/10,"hw",{due:a.due_at,k:a.id,h:hwTitle(a,en),s:c&&c.subject_id,u:k==="drill"?swGo(a,(p.drill||[]).find(x=>!x.fin)||{code:""}):hwHref(a,k),hw:a.id,w:`${hwAgn(a)?T("فرصة ثانية من معلمك","A second chance from your teacher"):T("واجب","Homework")}: ${T(k==="work"&&hwWs(a)?hwWsT(hwWs(a),false):HW_TASKS[k][0],k==="work"&&hwWs(a)?hwWsT(hwWs(a),true):HW_TASKS[k][1])}${left>1?T(`، وبعدها ${left===2?"مهمة أخرى":left===3?"مهمتان":`${left-1} مهام`}`,`, then ${left-1} more`):""}. ${past?T("فات موعده، ويمكنك إكماله الآن.","It is overdue, but you can still finish it."):a.due_at?dueTxt(a.due_at)+".":""}`,c:T("أكمل الواجب","Do the homework")})})},async()=>{const c=await rvCounts()
 if(c.due)add(65,"review",{k:"day",h:T(`راجع ${nxCards(c.due)}`,`Review ${c.due} ${c.due===1?"card":"cards"}`),u:"#/review",w:T("أسئلة أخطأت فيها من قبل، وحان وقتها اليوم حتى تثبت.","Questions you missed before. Today is the right time to see them again."),c:T("ابدأ المراجعة","Start the review")})},async()=>{const{data:F}=await sb.rpc("my_fix_plan")
 if(!F)return
 const tt=x=>x.tr==="non_native"&&x.subj!==2&&x.t_en?x.t_en:x.t_ar;(F.outs||[]).filter(o=>o.lesson||o.form&&o.subj!==6).forEach((o,i)=>{const e=o.tr==="non_native"&&o.subj!==2,st=e&&o.st_en?o.st_en:o.st_ar
@@ -25078,20 +25604,26 @@ d.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.term=+b.dataset.t
 d.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
 re()})}async function three(){if(!info){put(`${head(CT("ما المطلوب؟ ومتى؟","What to do, and by when?"))}<p class="muted" role="status">${CT("جارٍ التحميل…","Loading…")}</p>${foot("")}`)
 const id=S.l.id
-const[t,g,r]=await Promise.all([sb.from("assessments").select("id, assessment_questions(question_id)").eq("kind","lesson_quiz").eq("lesson_id",id).limit(1),sb.from("game_items").select("id").eq("lesson_id",id).limit(1),sb.from("lesson_readers").select("lesson_id").eq("lesson_id",id).limit(1)])
+const[t,g,r,w,cr]=await Promise.all([sb.from("assessments").select("id, assessment_questions(question_id)").eq("kind","lesson_quiz").eq("lesson_id",id).limit(1),sb.from("game_items").select("id").eq("lesson_id",id).limit(1),sb.from("lesson_readers").select("lesson_id").eq("lesson_id",id).limit(1),sb.from("lesson_resources").select("url").eq("lesson_id",id).eq("kind","worksheet"),sb.from("success_criteria").select("part, sort_order, statement_ar, statement_en").eq("lesson_id",id)])
 if(S.step!==3||!S.l||S.l.id!==id)return
-info={ticket:!!((t.data||[])[0]&&(t.data[0].assessment_questions||[]).length),game:!!(g.data||[]).length,book:!!(r.data||[]).length}
-S.ts=new Set(["lesson",...info.ticket?["ticket"]:[]])}const T=["lesson",...["ticket","game","book"].filter(k=>info[k]),...C()[0].subject_id===1?["recite"]:[],"written"],Q=[[1,CT("غدًا","Tomorrow")],[3,CT("بعد 3 أيام","In 3 days")],[7,CT("بعد أسبوع","In a week")]]
-put(`${head(CT("ما المطلوب؟ ومتى؟","What to do, and by when?"))}<p class="nh-to"><b>${esc(lt(S.l))}</b><br>${CT("إلى","To")}: ${names()}</p>\n        <fieldset class="nh-t"><legend>${CT("المطلوب من الطالب","Tasks")}</legend>${T.map(k=>`<label><input type="checkbox" data-k="${k}"${S.ts.has(k)?" checked":""}> <span>${esc(CT(...HW_TASKS[k]))}</span></label>`).join("")}</fieldset>\n        <div class="field" id="nhQw"${S.ts.has("written")?"":" hidden"}><label for="nhWq">${CT("السؤال المكتوب","Written question")}</label><textarea id="nhWq" rows="2" maxlength="500">${esc(S.wq)}</textarea></div>\n        <fieldset class="nh-d"><legend>${CT("آخر موعد","Due")}</legend><div class="nh-w nh-3">${Q.map(([n,t])=>`<button type="button" data-d="${day(n)}" aria-pressed="${S.due===day(n)}">${t}</button>`).join("")}</div><label class="nh-q"><span>${CT("أو اختر التاريخ","Or pick a date")}</span><input type="date" id="nhD" min="${day(0)}" max="${day(60)}" value="${S.due}"></label></fieldset>\n        <div class="field"><label for="nhI">${CT("ملاحظة للطالب (اختيارية)","Note to students (optional)")}</label><input id="nhI" maxlength="300" value="${esc(S.note)}"></div>\n        <p class="muted nh-h">${S.who==="some"?CT("يصل الواجب إلى الطلاب المختارين وأولياء أمورهم وحدهم، ويُفتح الدرس للفصل كله.","Only the selected students and their parents see the homework. The lesson opens for the whole class."):CT("يُفتح الدرس للطلاب، ويظهر الواجب لهم ولأولياء أمورهم.","The lesson opens for the students, and they and their parents see the homework.")}</p>${foot(CT("أرسل الواجب","Send homework"))}`)
+info={ticket:!!((t.data||[])[0]&&(t.data[0].assessment_questions||[]).length),game:!!(g.data||[]).length,book:!!(r.data||[]).length,work:(w.data||[]).some(x=>wsOk(x.url))}
+const cs=(cr.data||[]).slice().sort((a,b)=>(a.part||0)-(b.part||0)||(a.sort_order||0)-(b.sort_order||0))
+info.crit=cs.length===4&&(w.data||[]).some(x=>/\/ie\/IE-Y\d+-NN?-T\d-L\d+\/worksheets-A4\.html$/.test(x.url||""))?cs.map(x=>LANG==="en"&&x.statement_en||x.statement_ar):null
+S.ws=""
+S.ts=new Set(["lesson",...info.ticket?["ticket"]:[]])}const T=["lesson",...["ticket","game","book"].filter(k=>info[k]),...info.work&&(S.who==="all"||info.crit)?["work"]:[],...C()[0].subject_id===1?["recite"]:[],"written"],Q=[[1,CT("غدًا","Tomorrow")],[3,CT("بعد 3 أيام","In 3 days")],[7,CT("بعد أسبوع","In a week")]]
+put(`${head(CT("ما المطلوب؟ ومتى؟","What to do, and by when?"))}<p class="nh-to"><b>${esc(lt(S.l))}</b><br>${CT("إلى","To")}: ${names()}</p>\n        <fieldset class="nh-t"><legend>${CT("المطلوب من الطالب","Tasks")}</legend>${T.map(k=>`<label><input type="checkbox" data-k="${k}"${S.ts.has(k)?" checked":""}> <span>${esc(CT(...HW_TASKS[k]))}</span></label>`).join("")}</fieldset>\n        ${info.crit&&T.includes("work")?`<div id="nhWs"${S.ts.has("work")?"":" hidden"}>${hwWsPick("nhWsF",info.crit)}</div>`:""}<div class="field" id="nhQw"${S.ts.has("written")?"":" hidden"}><label for="nhWq">${CT("السؤال المكتوب","Written question")}</label><textarea id="nhWq" rows="2" maxlength="500">${esc(S.wq)}</textarea></div>\n        <fieldset class="nh-d"><legend>${CT("آخر موعد","Due")}</legend><div class="nh-w nh-3">${Q.map(([n,t])=>`<button type="button" data-d="${day(n)}" aria-pressed="${S.due===day(n)}">${t}</button>`).join("")}</div><label class="nh-q"><span>${CT("أو اختر التاريخ","Or pick a date")}</span><input type="date" id="nhD" min="${day(0)}" max="${day(60)}" value="${S.due}"></label></fieldset>\n        <div class="field"><label for="nhI">${CT("ملاحظة للطالب (اختيارية)","Note to students (optional)")}</label><input id="nhI" maxlength="300" value="${esc(S.note)}"></div>\n        <p class="muted nh-h">${S.who==="some"?CT("يصل الواجب إلى الطلاب المختارين وأولياء أمورهم وحدهم، ويُفتح الدرس للفصل كله.","Only the selected students and their parents see the homework. The lesson opens for the whole class."):CT("يُفتح الدرس للطلاب، ويظهر الواجب لهم ولأولياء أمورهم.","The lesson opens for the students, and they and their parents see the homework.")}</p>${foot(CT("أرسل الواجب","Send homework"))}`)
 const $=s=>d.querySelector(s),save=()=>{S.wq=$("#nhWq").value
 S.note=$("#nhI").value
-S.due=$("#nhD").value}
+S.due=$("#nhD").value
+const wr=$("#nhWsF :checked")
+S.ws=wr&&S.ts.has("work")?wr.value:""}
 const b0=$("#nhB").onclick
 $("#nhB").onclick=()=>{save()
 b0()}
 d.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{if(x.checked)S.ts.add(x.dataset.k)
 else S.ts.delete(x.dataset.k)
-$("#nhQw").hidden=!S.ts.has("written")})
+$("#nhQw").hidden=!S.ts.has("written")
+if($("#nhWs"))$("#nhWs").hidden=!S.ts.has("work")})
 const mark=()=>d.querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.d===$("#nhD").value)))
 $("#nhD").onchange=mark
 d.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{$("#nhD").value=x.dataset.d
@@ -25105,8 +25637,8 @@ return}e.textContent=""
 sv.disabled=true
 let er=null,lk=null
 const me=state.session.user.id
-try{if(S.who==="some")er=(await sb.rpc("homework_for_students",{p_class:S.cls[0],p_lesson:S.l.id,p_students:[...S.st],p_tasks:ts,p_due:S.due,p_note:note||null,p_question:ts.includes("written")?wq:null})).error
-else{er=(await sb.from("assignments").insert(C().map(c=>({school_id:c.school_id,teacher_id:me,class_id:c.id,title_ar:S.l.title_ar,lesson_id:S.l.id,tasks:ts,instructions_ar:[note,ts.includes("written")?"السؤال: "+wq:""].filter(Boolean).join("\n")||null,due_at:new Date(S.due+"T23:59:00").toISOString()})))).error
+try{if(S.who==="some")er=(await sb.rpc("homework_for_students",{p_class:S.cls[0],p_lesson:S.l.id,p_students:[...S.st],p_tasks:ts,p_due:S.due,p_note:note||null,p_question:ts.includes("written")?wq:null,...S.ws?{p_ws:S.ws}:{}})).error
+else{er=(await sb.from("assignments").insert(C().map(c=>({school_id:c.school_id,teacher_id:me,class_id:c.id,title_ar:S.l.title_ar,lesson_id:S.l.id,tasks:ts,instructions_ar:[note,ts.includes("written")?"السؤال: "+wq:"",S.ws?"WS: "+S.ws:""].filter(Boolean).join("\n")||null,due_at:new Date(S.due+"T23:59:00").toISOString()})))).error
 if(!er)lk=(await sb.from("class_lesson_unlocks").upsert(S.cls.map(c=>({class_id:c,lesson_id:S.l.id,unlocked_by:me,unlock_at:(new Date).toISOString()})),{onConflict:"class_id,lesson_id"})).error}}catch(x){er=x}if(er){e.textContent=CT("لم يُرسل الواجب. تحقق من الاتصال وأعد المحاولة.","The homework was not sent. Check your connection and try again.")
 sv.disabled=false
 return}const to=S.who==="some"?nhN(S.st.size):S.cls.length===1?C()[0].name:S.cls.length===2?CT("فصلين","2 classes"):CT(`${S.cls.length} فصول`,`${S.cls.length} classes`)
@@ -29167,8 +29699,30 @@ const isAy=x=>/^﴿([^﴿﴾]+)﴾\s*\(\s*(\d+)\s*\)$/.test(x)
 let last=0
 L.forEach((x,i)=>{if(i&&isAy(x))last=i})
 const tail=L.slice(last+1).filter((x,k)=>!(k===0&&!/[\u0600-\u06FF]/.test(x)))
-const after=tail.length?`<div class="mus-after bk-read" dir="rtl">${tail.map(x=>`<p dir="auto">${hx(x)}</p>`).join("")}</div>`:""
-return`<div class="mus" data-no-tilawa data-mus="${a}-${z}" data-mus-q="${hx(JSON.stringify(ay.slice(0,4).map(x=>x[1])))}"${o.tr?` data-mus-tr="${hx(o.tr)}"`:""}${o.en?' data-mus-en="1"':""}${o.compact?' data-mus-c="1"':""}>${fallback||""}</div>`+after}function refOf(body){const h=musHtml(body,"")
+const musAfterHtml=rows=>{if(!rows.length)return""
+const nz=x=>String(x||"").replace(/[\u064B-\u065F\u0670]/g,"").trim()
+const isHead=s=>s.length<=85&&(/^(?:الخطوة|اولا|ثانيا|ثالثا|رابعا|المعنى|الفكرة|الهداية|الدرس|الوقفات|ملخص|خلاصة)/.test(nz(s))||/\(\s*\d+\s*[-–]\s*\d+\s*\)\s*$/.test(s))
+let title="",i=0
+if(rows[0].length<=80&&!/[.!؟]$/.test(rows[0])){title=rows[0]
+i=1}const blocks=[]
+let cur=null
+for(;i<rows.length;i++){const s=rows[i],ns=nz(s)
+if(isHead(s)){cur={h:s,ps:[]}
+blocks.push(cur)}else if(/^(?:ماذا نتعلم|الخلاصة|وهكذا نتعلم|نستفيد من|الفائدة)/.test(ns)){cur=null
+blocks.push({take:s})}else if(/^(?:من حياتي|في حياتي|تطبيق عملي|نشاط عملي|اطبق في حياتي)/.test(ns)){cur=null
+blocks.push({life:s})}else if(cur)cur.ps.push(s)
+else blocks.push({p:s})}let step=0
+const inner=blocks.map(b=>{if(b.take)return`<div class="ma-take"><b>خلاصة الفهم</b><p dir="auto">${hx(b.take)}</p></div>`
+if(b.life)return`<div class="ma-life"><b>من حياتي</b><p dir="auto">${hx(b.life.replace(/^من حياتي\s*[:：]\s*/,""))}</p></div>`
+if(b.h){step++
+const rg=b.h.match(/\(\s*(\d+\s*[-–]\s*\d+)\s*\)\s*$/)
+const hd=rg?b.h.slice(0,rg.index).trim():b.h
+return`<div class="ma-step"><div class="ma-sh"><span class="ma-sn">${step}</span><h4>${hx(hd)}</h4>${rg?`<button type="button" class="ma-rg" data-ma-rg="${hx(rg[1])}" aria-pressed="false" title="ظلّل هذه الآيات في المصحف">الآيات <bdi>${hx(rg[1])}</bdi></button>`:""}</div>${b.ps.map(p=>`<p dir="auto">${hx(p)}</p>`).join("")}</div>`}return`<p class="ma-lead" dir="auto">${hx(b.p)}</p>`}).join("")
+return`<div class="mus-after ma-card bk-read" dir="rtl">${title?`<div class="ma-hd"><span class="ma-badge">شرح وتدبّر</span><h3>${hx(title.replace(/^شرح حراء:\s*/,""))}</h3></div>`:""}<div class="ma-body">${inner}</div></div>`}
+const after=musAfterHtml(tail)
+const loadMsg=`<div class="mus-load" dir="${o.en?"ltr":"rtl"}">${o.en?"Opening the Mushaf…":"جارٍ فتح المصحف…"}</div>`
+const fb=fallback?`<div class="mus-fb" hidden>${fallback}</div>`:""
+return`<div class="mus" data-no-tilawa data-mus="${a}-${z}" data-mus-q="${hx(JSON.stringify(ay.slice(0,4).map(x=>x[1])))}"${o.tr?` data-mus-tr="${hx(o.tr)}"`:""}${o.en?' data-mus-en="1"':""}${o.compact?' data-mus-c="1"':""}>${loadMsg}${fb}</div>`+after}function refOf(body){const h=musHtml(body,"")
 if(!h)return Promise.resolve(null)
 const x=document.createElement("div")
 x.innerHTML=h
@@ -29183,20 +29737,26 @@ if(k<=from||k>to)return""
 return`<span style="font-family:'qcf-p${p}'"${i>=w&&i<w+n?' class="rvm-w"':""}>${hx(g)}</span>`}).join(" ")}${to<all?" …":""}</span>`})}function musMount(el){el.setAttribute("data-mus-on","1")
 const[la,lz]=el.dataset.mus.split("-").map(Number)
 let q=[]
-try{q=JSON.parse(el.dataset.musQ||"[]")}catch(e){}ready().then(()=>{let s=+el.dataset.musS||0
+try{q=JSON.parse(el.dataset.musQ||"[]")}catch(e){}const showFb=()=>{const ld=el.querySelector(".mus-load"),fb=el.querySelector(".mus-fb")
+if(ld)ld.remove()
+if(fb)fb.hidden=false}
+ready().then(()=>{let s=+el.dataset.musS||0
 for(let k=0;k<q.length&&!s;k++){const r=find(q[k],{s:new Set,n:la+k,prev:null})
-if(r&&r[0]===r[1]&&IX.keys[r[0]][1]===la+k)s=IX.keys[r[0]][0]}if(!s||!TM.st[s-1])return
-const zz=lz||TM.st[s-1].length
-if(TM.st[s-1].length<zz)return
-const rr=(el.dataset.musR||"").split("-").map(Number)
+if(r&&r[0]===r[1]&&IX.keys[r[0]][1]===la+k)s=IX.keys[r[0]][0]}if(!s||!TM.st[s-1]){showFb()
+return}const zz=lz||TM.st[s-1].length
+if(TM.st[s-1].length<zz){showFb()
+return}const rr=(el.dataset.musR||"").split("-").map(Number)
 const st={s,la,lz:zz,a1:rr[0]||la,a2:rr[1]||zz,N:TM.st[s-1].length,en:!!el.dataset.musEn,compact:!!el.dataset.musC,tools:!el.dataset.musC,tr:MS.tr!==undefined?MS.tr:el.dataset.musTr||"",lat:MS.lat!==undefined?!!MS.lat:false,fs:MS.fs||1}
 el._mus=st
-musRender(el)}).catch(e=>{try{console.error("TIL mushaf",e&&e.stack)}catch(x){}})}function musRender(el){const st=el._mus,d=el.ownerDocument,T=(ar,en)=>st.en?en:ar,s=st.s
+musRender(el)}).catch(e=>{showFb()
+try{console.error("TIL mushaf",e&&e.stack)}catch(x){}})}function musRender(el){const st=el._mus,d=el.ownerDocument,T=(ar,en)=>st.en?en:ar,s=st.s
 const need=["ar/"+s+".json","ar/1.json"]
 if(st.lat)need.push("lat/"+s+".json")
 if(st.tr)need.push("tr/"+st.tr+"/"+s+".json")
 const qa=st.noQcf?Promise.resolve(null):qAyahs(d,s,st.a1,st.a2,st.a1===1&&s!==1&&s!==9).catch(e=>{try{console.warn("TIL qcf",e&&e.message)}catch(x){}return null})
-Promise.all([...need.map(getQ),getW(s),qa]).then(([ar,ar1,...rest])=>{const Q=rest.pop()
+const snOk=st.noQcf?Promise.resolve(false):qFont(d,0).then(()=>true).catch(()=>false)
+Promise.all([...need.map(getQ),getW(s),qa,snOk]).then(([ar,ar1,...rest])=>{const hasSn=rest.pop()
+const Q=rest.pop()
 rest.pop()
 const lat=st.lat?rest.shift():null,tr=st.tr?rest.shift():null,rtl=st.tr==="ur"
 if(el._bar&&E.bar===el._bar)stop()
@@ -29204,7 +29764,8 @@ const opt=v=>Array.from({length:st.N},(_,i)=>`<option value="${i+1}"${i+1===v?" 
 const Bt=(a,t,on,ti)=>`<button type="button" class="mus-b${on?" sel":""}" data-m="${a}"${ti?` title="${hx(ti)}"`:""}>${t}</button>`
 const lesson=st.a1===st.la&&st.a2===st.lz,rows=!!(lat||tr)
 const optBtn=st.compact?`<button type="button" class="mus-b mus-opt${st.tools?" sel":""}" dir="${st.en?"ltr":"rtl"}" aria-expanded="${st.tools}">⚙️ ${T("خيارات العرض","Display options")} ${st.tools?"▴":"▾"}</button>`:""
-let h=`<div class="mus-hd"><span class="mus-ttl">${hx("سُورَةُ "+TM.names[s-1][0])}</span>${optBtn}</div>\n          <div class="mus-tools" dir="${st.en?"ltr":"rtl"}"${st.tools?"":" hidden"}>\n            <span class="mus-g"><label>${T("من الآية","From ayah")} <select class="mus-a1">${opt(st.a1)}</select></label><label>${T("إلى","to")} <select class="mus-a2">${opt(st.a2)}</select></label>\n            ${Bt("lesson",T("آيات الدرس","Lesson ayat")+" "+iso(st.la===st.lz?st.la:st.la+"–"+st.lz),lesson)}\n            ${st.lz<st.N?Bt("rest",T("أكمل السورة","Rest of surah"),st.a1===st.la&&st.a2===st.N&&!lesson):""}\n            ${st.la>1||st.lz<st.N?Bt("all",T("السورة كاملة","Whole surah"),st.a1===1&&st.a2===st.N&&!lesson):""}</span>\n            <span class="mus-g"><label>${T("الترجمة","Translation")} <select class="mus-tr"><option value="">${T("بلا ترجمة","None")}</option>${LANGS.map(([c,n])=>`<option value="${c}"${c===st.tr?" selected":""}>${n}</option>`).join("")}</select></label>\n            ${Bt("lat",(st.lat?"✓ ":"")+T("حروف لاتينية","Transliteration"),st.lat,T("قراءة الآيات بالحروف اللاتينية","The ayat in Latin letters"))}\n            ${Bt("fs-","A−",false,T("تصغير الخط","Smaller text"))}${Bt("fs+","A+",false,T("تكبير الخط","Larger text"))}</span>\n          </div><div class="mus-page${rows?" mus-rows":""}" style="font-size:${(st.fs*100).toFixed(0)}%">`
+const ttlHtml=hasSn?`<span class="mus-ttl mus-ttl-qcf" title="${hx("سورة "+TM.names[s-1][0])}" aria-label="${hx("سورة "+TM.names[s-1][0])}">${String(s).padStart(3,"0")}</span>`:`<span class="mus-ttl">${hx("سُورَةُ "+TM.names[s-1][0])}</span>`
+let h=`<div class="mus-hd">${ttlHtml}${optBtn}</div>\n          <div class="mus-tools" dir="${st.en?"ltr":"rtl"}"${st.tools?"":" hidden"}>\n            <span class="mus-g"><label>${T("من الآية","From ayah")} <select class="mus-a1">${opt(st.a1)}</select></label><label>${T("إلى","to")} <select class="mus-a2">${opt(st.a2)}</select></label>\n            ${Bt("lesson",T("آيات الدرس","Lesson ayat")+" "+iso(st.la===st.lz?st.la:st.la+"–"+st.lz),lesson)}\n            ${st.lz<st.N?Bt("rest",T("أكمل السورة","Rest of surah"),st.a1===st.la&&st.a2===st.N&&!lesson):""}\n            ${st.la>1||st.lz<st.N?Bt("all",T("السورة كاملة","Whole surah"),st.a1===1&&st.a2===st.N&&!lesson):""}</span>\n            <span class="mus-g"><label>${T("الترجمة","Translation")} <select class="mus-tr"><option value="">${T("بلا ترجمة","None")}</option>${LANGS.map(([c,n])=>`<option value="${c}"${c===st.tr?" selected":""}>${n}</option>`).join("")}</select></label>\n            ${Bt("lat",(st.lat?"✓ ":"")+T("حروف لاتينية","Transliteration"),st.lat,T("قراءة الآيات بالحروف اللاتينية","The ayat in Latin letters"))}\n            ${Bt("fs-","A−",false,T("تصغير الخط","Smaller text"))}${Bt("fs+","A+",false,T("تكبير الخط","Larger text"))}</span>\n          </div><div class="mus-page${rows?" mus-rows":""}" style="font-size:${(st.fs*100).toFixed(0)}%">`
 if(st.a1===1&&s!==1&&s!==9)h+=Q&&Q.bsm?`<div class="mus-bsm mus-q" style="font-family:'qcf-p1'">${Q.bsm.map(hx).join(" ")}</div>`:`<div class="mus-bsm">${hx(mtext(ar1[0]))}</div>`
 let flow=""
 for(let a=st.a1;a<=st.a2;a++){const qw=Q&&Q.ay[a]
@@ -29269,7 +29830,7 @@ if(!st)return
 o.push(QB+"ar/"+st.s+".json",QB+"ar/1.json",QB+"lat/"+st.s+".json")
 if(st.tr)o.push(QB+"tr/"+st.tr+"/"+st.s+".json")})
 return[...new Set(o)]}
-const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#F3F9FF;border-radius:16px;padding:12px 18px 16px}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid #D3E6F8}\n.mus-ttl{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-weight:700;font-size:1.3rem;line-height:1.5;color:#0D4C8C}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#fff;font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#14243F;font-size:100%}\n.mus-flow,.mus-ar,.mus-bsm{font-size:calc(var(--mfs,1)*clamp(24px,2.6vw,34px));line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(47,155,240,.1)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(47,155,240,.16);box-shadow:none}.mus-row.til-now{background:rgba(47,155,240,.07)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:Alexandria,"Noto Sans","Noto Nastaliq Urdu",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.mus-box{padding:10px 10px 12px}.mus-hd{justify-content:center}.mus-ttl{flex:1 1 100%;text-align:center}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
+const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#DDF0FF;border-radius:16px;padding:12px;box-shadow:0 8px 26px rgba(16,60,110,.12),inset 0 0 0 1px #B9DAF5}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:8px 14px;background:linear-gradient(90deg,#CFE7FA,#EAF5FF 18%,#EAF5FF 82%,#CFE7FA);border:1.5px solid #80BDF0;border-radius:10px;box-shadow:inset 0 0 0 3px #F7FBFF,inset 0 0 0 4px #A5D0F3}\n.mus-ttl{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-weight:700;font-size:1.18rem;line-height:1.4;color:#1B1B1B;background:#FFFDF4;border:1px solid #80BDF0;border-radius:999px;padding:2px 18px}\n.mus-ttl-qcf{font-family:"qcf-sn",serif;font-weight:400;font-size:2.05rem;line-height:.88;padding:3px 22px 2px;direction:ltr;display:inline-flex;align-items:center;justify-content:center}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFFDF4;border:1px solid #B9DAF5;font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#1B1B1B;font-size:100%;background:#FFFDF4;border:2px solid #80BDF0;outline:5px solid #D3E9FB;outline-offset:-9px;border-radius:8px;padding:22px 26px 18px}\n.mus-flow,.mus-ar,.mus-bsm{font-size:calc(var(--mfs,1)*clamp(24px,2.6vw,34px));line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(128,189,240,.16)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(50,170,255,.24);box-shadow:0 0 0 .08em rgba(50,170,255,.24)}.mus-row.til-now{background:rgba(50,170,255,.1)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:Alexandria,"Noto Sans","Noto Nastaliq Urdu",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.mus-box{padding:10px 10px 12px}.mus-hd{justify-content:center}.mus-ttl{flex:1 1 100%;text-align:center}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
 const QC=new URL("art/qcf/",document.baseURI).href
 const QF="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/qcf/"
 let pPG=null
@@ -30338,7 +30899,12 @@ const[{count:due},{count:all},{count:done}]=await Promise.all([sb.from("review_c
 return{due:due||0,all:all||0,done:done||0}};;;;;;;;const HW_TASKS={lesson:["افتح الدرس وراجع مواده","Open the lesson"],ticket:["حلّ بطاقة الخروج","Do the exit ticket"],game:["العب لعبة الدرس","Play the lesson game"],reading:["اقرأ نص «مدارج القراءة» وأجب عن أسئلته","Read the reading text and answer"],rexpr:["اكتب التعبير الكتابي لنص القراءة","Write the reading response"],book:["اقرأ كتاب حراء للدرس وأجب عن أسئلته","Read the lesson book and answer its questions"],recite:["سجّل التسميع","Record your recitation"],written:["أجب عن السؤال كتابةً","Write your answer"],work:["افتح أوراق العمل وأنجزها","Do the worksheets"],group:["شارك في مهمة العمل الجماعي","Take part in the group task"],mrec:["سمّع المقطع من المصحف وسجّله","Recite the passage in the Mushaf"],igpaper:["حلّ ورقة IGCSE وأرسلها","Sit the IGCSE paper and submit it"],armock:["حلّ الامتحان التجريبي وأرسله","Sit the mock exam and submit it"],drill:["تدرّب على ما اختاره لك معلمك","Practise what your teacher chose for you"]}
 const hwIgPaper=a=>{const m=String(a.instructions_ar||"").match(/^(?:IGCSE|MOCK): (\S+)$/m)
 return m?m[1]:null}
-const hwInstr=t=>String(t||"").split("\n").filter(x=>!x.startsWith("السؤال: ")&&!x.startsWith("IGCSE: ")&&!x.startsWith("MOCK: ")&&!x.startsWith("HIDE: ")&&!x.startsWith("LIVE: ")&&!x.startsWith("REMOTE: ")).join(" ")
+const hwWs=a=>{const m=String(a&&a.instructions_ar||"").match(/^WS: ([1-4]|any)$/m)
+return m?m[1]:null}
+const hwWsT=(v,en)=>v==="any"?en?"Answer one worksheet criterion of your choice":"اختر معيارًا واحدًا من ورقة العمل وأجب عنه":en?`Answer worksheet criterion ${v}`:`أجب عن المعيار ${v} في ورقة العمل`
+;
+const hwWsPick=(id,crit)=>`<fieldset class="hw-ws" id="${id}"><legend>${CT("ماذا يجيب الطالب من ورقة العمل؟","Which part of the worksheet?")}</legend>${[["3",CT("المعيار 3 (مقترح)","Criterion 3 (suggested)"),(crit||[])[2]||""],...[1,2,4].map(n=>[String(n),CT("المعيار ","Criterion ")+n,(crit||[])[n-1]||""]),["any",CT("معيار يختاره الطالب","One the student chooses"),""],["",CT("الورقة كلها","The whole worksheet"),""]].map(([v,t,s])=>`<label><input type="radio" name="${id}r" value="${v}"${v==="3"?" checked":""}> <span><b>${t}</b>${s?`<small>${esc(s)}</small>`:""}</span></label>`).join("")}</fieldset>`
+const hwInstr=t=>String(t||"").split("\n").filter(x=>!x.startsWith("السؤال: ")&&!x.startsWith("WS: ")&&!x.startsWith("IGCSE: ")&&!x.startsWith("MOCK: ")&&!x.startsWith("HIDE: ")&&!x.startsWith("LIVE: ")&&!x.startsWith("REMOTE: ")).join(" ")
 ;
 const HWL={answer:["إجابة الطالب","Answer"],mark:["تقييم المعلم","Teacher's mark"],reply:["ردّ الطالب","Student's reply"]}
 ;
@@ -30360,6 +30926,7 @@ const igA=assignments.filter(a=>(a.tasks||[]).includes("igpaper")),amA=assignmen
 const[{data:igAtt},{data:amAtt}]=await Promise.all([igA.length?sb.from("igcse_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]},amA.length?sb.from("ar_mock_attempts").select("student_id, paper, created_at").in("student_id",studentIds).gte("created_at",since):{data:[]}])
 const wgA=assignments.filter(a=>(a.tasks||[]).some(k=>k==="work"||k==="group"))
 const{data:wsw}=wgA.length?await sb.from("ws_work").select("student_id, lesson_id, submitted_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds).not("submitted_at","is",null):{data:[]}
+const{data:wsk}=wgA.length?await sb.from("ws_crit").select("student_id, lesson_id, page, submitted_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds).not("submitted_at","is",null):{data:[]}
 const{data:tsn}=wgA.length?await sb.from("lesson_tabs_seen").select("student_id, lesson_id, tabs, updated_at").in("lesson_id",[...new Set(wgA.map(a=>a.lesson_id))]).in("student_id",studentIds):{data:[]}
 const tgA=assignments.filter(a=>a.targeted)
 const{data:tgR}=tgA.length?await sb.from("assignment_targets").select("assignment_id, student_id").in("assignment_id",tgA.map(a=>a.id)).in("student_id",studentIds):{data:[]}
@@ -30369,7 +30936,7 @@ return v.length?Math.max(...v):null}
 const out={}
 assignments.forEach(a=>{studentIds.forEach(s=>{if(a.targeted&&!(tgR||[]).some(x=>x.assignment_id===a.id&&x.student_id===s))return
 const t={}
-const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="work"||k==="group")t[k]=(tsn||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&(r.tabs||[]).includes(k)&&after(r.updated_at))||k==="work"&&(wsw||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.submitted_at))});(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
+const after=d=>d&&d>=a.created_at;(a.tasks||[]).forEach(k=>{if(k==="work"||k==="group")t[k]=!(k==="work"&&hwWs(a))&&(tsn||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&(r.tabs||[]).includes(k)&&after(r.updated_at))||k==="work"&&((wsw||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.submitted_at))||(wsk||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.submitted_at)&&(!/^[1-4]$/.test(hwWs(a)||"")||r.page===+hwWs(a)-1)))});(a.tasks||[]).forEach(k=>{if(k==="lesson")t[k]=(views||[]).some(v=>v.student_id===s&&v.lesson_id===a.lesson_id&&after(v.last_seen))
 if(k==="ticket")t[k]=(tickets||[]).some(x=>x.lesson_id===a.lesson_id&&(x.attempts||[]).some(y=>y.student_id===s&&after(y.submitted_at)))
 if(k==="recite")t[k]=(recs||[]).some(r=>r.student_id===s&&r.lesson_id===a.lesson_id&&after(r.created_at))
 if(k==="game")t[k]=(plays||[]).some(p=>p.user_id===s&&p.lesson_id===a.lesson_id&&after(p.played_at))
@@ -31470,7 +32037,7 @@ q.className="v2-q"
 q.innerHTML=`<small>${T2("السؤال المحوري","Big question")}</small>`
 hook.parentNode.insertBefore(q,hook)
 q.appendChild(hook)}const code=decodeURIComponent((/#\/lesson\/([^?]+)/.exec(location.hash)||[])[1]||"")
-if(!code||card.querySelector(".v2-wtn")||card.dataset.v2id===code)return
+if(!code||document.querySelector("#lxExtra .lx-id")||card.querySelector(".v2-wtn")||card.dataset.v2id===code)return
 card.dataset.v2id=code
 sb.from("lessons").select("lesson_identity_links(connection_ar, connection_en, identity_tags(pillar, name_ar, name_en))").eq("code",code).maybeSingle().then(({data})=>{const L=data&&(data.lesson_identity_links||[]).find(x=>x.connection_ar||x.connection_en)
 if(!L||card.querySelector(".v2-wtn"))return
@@ -32585,9 +33152,54 @@ sp.className="qf"
 sp.textContent=x
 f.appendChild(sp)}else f.appendChild(document.createTextNode(x))})
 t.parentNode.replaceChild(f,t)})}
+const SU=(()=>{let RX=null
+return()=>{if(RX)return RX
+const tk="[\\u064B-\\u0652\\u0670\\u0653]*",V=x=>[...x].map(c=>(c===" "?"\\s+":c)+(c===" "?"":tk)).join("")
+const N=TD_SURAHS.map((n,i)=>[n,i+1]).sort((a,b)=>b[0].length-a[0].length)
+RX={re:new RegExp("(^|[^\\u0621-\\u0652])(و\\u064E?|[بلك]\\u0650?)?("+V("سورة")+"\\s+("+N.map(x=>V(x[0])).join("|")+"))(?![\\u0621-\\u0652])","g"),no:t=>{const z=t.replace(/[\u064B-\u0653\u0670]/g,"").replace(/\s+/g," ").trim()
+const f=N.find(x=>x[0]===z)
+return f?f[1]:0}}
+return RX}})()
+let snOk=0
+const snLoad=()=>{if(snOk)return
+snOk=1
+try{new FontFace("qcf-sn",`url("https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/qcf/sura_names.woff2") format("woff2")`).load().then(f=>{document.fonts.add(f)
+document.documentElement.classList.add("sn-ok")},()=>{})}catch(e){}}
+const SNSKIP=QSKIP+", .srn, .mus, .tmz, .mf-shb, .til-bar, select, option, title, iframe, .g-card, [data-no-srn]"
+const swrap=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/س\u064F?و\u0652?ر\u064E?ة/.test(n.nodeValue)&&n.parentElement&&!n.parentElement.closest(SNSKIP)?1:3})
+const list=[]
+let n
+while(n=w.nextNode())list.push(n)
+if(!list.length)return
+const S=SU()
+list.forEach(t=>{const v=t.nodeValue
+let at=0,m
+const f=document.createDocumentFragment()
+S.re.lastIndex=0
+const cs=getComputedStyle(t.parentElement),big=parseFloat(cs.fontSize)>=21
+while(m=S.re.exec(v)){const pre=m[2]||"",no=S.no(m[4])
+if(!no)continue
+const st=m.index+m[1].length,bare=!pre||/^و/.test(pre),from=bare?st+pre.length:st
+f.append(v.slice(at,from))
+const sp=document.createElement("span")
+sp.className="srn"
+const tx=v.slice(from,S.re.lastIndex)
+sp.textContent=no===50||no===38||no===36?tx.replace(/(ق|ص|س)([\u064B-\u0652]*)$/,"$1ٓ"):tx
+if(big&&bare){sp.classList.add("srn-t")
+const inn=document.createElement("span")
+inn.textContent=sp.textContent
+sp.textContent=""
+sp.append(inn)
+sp.dataset.n=String(no).padStart(3,"0")
+snLoad()}f.append(sp)
+at=S.re.lastIndex}if(!at)return
+f.append(v.slice(at))
+if(/flex|grid/.test(cs.display)){const box=document.createElement("span")
+box.append(f)
+t.replaceWith(box)}else t.replaceWith(f)})}
 const run=()=>{q=false
 document.querySelectorAll(".btn, h3, h4, summary, .sl-ic, .ls-n, .ico-lead, .now-ic, .rd-lib-chip, .rd-lib, .rd-lib-l, .lib-h1").forEach(el=>{if(!el.closest(SKIP))fix(el)})
-try{qwrap(document.getElementById("app")||document.body)}catch(e){}}
+try{qwrap(document.getElementById("app")||document.body)}catch(e){}try{swrap(document.getElementById("app")||document.body)}catch(e){}}
 new MutationObserver(()=>{if(!q){q=true
 requestAnimationFrame(run)}}).observe(document.documentElement,{childList:true,subtree:true})
 run()})();(function(){const H=window.__HIC
