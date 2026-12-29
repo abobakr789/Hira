@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="e26df76725e2"
+window.__moreBuild="c412f739f47c"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -4498,7 +4498,16 @@ Object.values(Q).forEach(c=>{n[c]=(n[c]||0)+1})
 const pc=(id,c)=>n[c]?Math.round(100*((V[id]||{})[c]||[0])[0]/n[c]):null
 const out={}
 Object.entries(F).forEach(([s,[x,y]])=>{out[s]={first:[1,2,3,4].map(c=>pc(x.id,c)),last:[1,2,3,4].map(c=>pc(y.id,c)),again:x.id!==y.id}})
-return out}catch(e){return null}}async function wscReport(w,o){const en=LANG==="en",t=(a,e)=>en?e:a,ids=o.SS.map(s=>s.id)
+return out}catch(e){return null}}async function tkByCrit(ticket,my){const Q={},T={};(ticket.assessment_questions||[]).forEach(q=>{if(q.crit){Q[q.question_id]=q.crit;(T[q.crit]=T[q.crit]||{n:0,ok:0}).n++}})
+if(![1,2,3,4].every(c=>T[c]))return null
+if(!my)return T
+const{data,error}=await sb.from("attempt_answers").select("question_id, is_correct").eq("attempt_id",my.id)
+if(error||!(data||[]).some(x=>Q[x.question_id]))return T
+data.forEach(x=>{if(Q[x.question_id]&&x.is_correct)T[Q[x.question_id]].ok++})
+T.done=1
+return T}function tkCritHtml(o){const{T,C,en}=o,t=(a,e)=>en?e:a,nq=n=>en?`${n} question${n>1?"s":""}`:n===1?"سؤال واحد":n===2?"سؤالان":n<=10?`${n} أسئلة`:`${n} سؤالًا`
+return`<div class="tk"${en?' dir="ltr"':""}><div class="wsl-cr tk-cr">${C.map((c,i)=>{const x=T[i+1],ok=T.done&&x.ok/x.n>=.8,low=T.done&&!ok,b=low&&o.work
+return`<${b?`button type="button" data-tkc="${i}"`:"div"} class="tk-c${ok?" ok":low?" low":""}"><i aria-hidden="true">${ok?"✓":i+1}</i><span>${esc(c)}</span><small>${!T.done?nq(x.n):`<bdi>${x.ok}/${x.n}</bdi>${ok?"":` · ${b?t("أراجعه في ورقة العمل","Review it in the worksheet"):t("أراجعه","Review it")}`}`}</small></${b?"button":"div"}>`}).join("")}</div>\n      <p class="tk-go"><a class="btn ${o.my?"btn-ghost":"btn-primary"}" href="#/test/${o.id}">${o.my?t("أعيد بطاقة الخروج","Try the exit ticket again"):t("أبدأ بطاقة الخروج","Start the exit ticket")}</a>${o.my?`<a class="btn btn-ghost" href="#/result/${o.id}">${t("خريطة إتقاني","My mastery map")}</a><span>${t("نتيجتي الأخيرة","Last result")} <bdi>${o.my.score}/${o.my.max_score}</bdi></span>`:`<span>${t(`${nq(o.nq)}، وتظهر نتيجتك في كل معيار.`,`${nq(o.nq)}. You will see your result for each criterion.`)}</span>`}</p></div>`}async function wscReport(w,o){const en=LANG==="en",t=(a,e)=>en?e:a,ids=o.SS.map(s=>s.id)
 w.document.write(`<p style="font-family:sans-serif;padding:20px">${t("يُجهَّز السجل…","Preparing…")}</p>`)
 const{data,error}=await sb.from("ws_crit").select("*").eq("lesson_id",o.lid).in("student_id",ids).neq("status","draft").order("page")
 if(error)throw error
@@ -16449,13 +16458,14 @@ const gcOuts=e=>!gcBil||!outs.length?"":`<h3 style="margin-top:22px">${e?"Learni
 const outHtml=`\n      ${subject==="igcse"||gcBil?"":`<h3>${QUAL_TRACKS.includes(u.track)?"نواتج التعلم":"نواتج التعلم من الإطار الوطني"}</h3>\n      ${outs.length?outs.map(o=>`<p class="outcome">${esc(OT(o))} <code>${esc(o.code)}</code></p>`).join(""):'<p class="muted">لا توجد نواتج مرتبطة.</p>'}`}\n      ${(()=>{const part=e=>{const os=tdObjSC(l,summary&&summary.content,sc,e)
 return`\n      <h3 style="margin-top:28px">${e?"Lesson objective":"هدف الدرس"}</h3><p class="outcome">🎯 ${esc(os.obj)}</p>\n      <h3 style="margin-top:22px">${e?"Success criteria":"معايير النجاح"} <span class="pill">${e?"Ordered by SOLO":"مرتّبة حسب سولو"}</span></h3>\n      <p class="solo-legend">${[1,2,3,4].map(k=>`${soloIcon(k,e,16)} ${soloName(k,e)}`).join(" · ")}</p>\n      ${os.list.length?`<ol class="sc-solo">${os.list.map(x=>`<li>${soloIcon(x.lv,e,18)} ${esc(x.can)}</li>`).join("")}</ol>`:'<div class="empty"><strong>لم تُكتب معايير النجاح بعد</strong></div>'}${gcOuts(e)}`}
 return hiIsBil(u,sc)&&l.objective_en?hiBil(part(false),part(true),LANG==="en"&&gcBil):part(nn||LANG==="en")})()}`
-const{data:tk}=await sb.from("assessments").select("id, title_ar, title_en, assessment_questions(question_id)").eq("kind","lesson_quiz").eq("lesson_id",l.id).limit(1)
+const{data:tk}=await sb.from("assessments").select("id, title_ar, title_en, assessment_questions(question_id, crit)").eq("kind","lesson_quiz").eq("lesson_id",l.id).limit(1)
 const ticket=(tk||[])[0]
 let myTicket=null
-if(ticket&&isStudent()){const{data:ma}=await sb.from("attempts").select("score, max_score, submitted_at").eq("assessment_id",ticket.id).eq("student_id",state.session.user.id).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1)
-myTicket=(ma||[])[0]||null}const nq=ticket?(ticket.assessment_questions||[]).length:0
+if(ticket&&isStudent()){const{data:ma}=await sb.from("attempts").select("id, score, max_score, submitted_at").eq("assessment_id",ticket.id).eq("student_id",state.session.user.id).not("submitted_at","is",null).order("submitted_at",{ascending:false}).limit(1)
+myTicket=(ma||[])[0]||null}const tkCrit=ticket&&isStudent()&&!lockedForMe?await tkByCrit(ticket,myTicket):null
+const nq=ticket?(ticket.assessment_questions||[]).length:0
 const supBox=u.subject_id===3&&u.track==="non_native"&&+u.year_group>=1&&state.session&&!lockedForMe&&!benchOnlyPlan()?isStaff()?`<div class="ticket-box sup-box"><h3>${CT("ورقة الدعم","Support sheet")}</h3><p class="muted">${CT("خمسة أسئلة يحلّها الطالب على الشاشة بعد الدرس، ومعها نسخة للطباعة بالمفتاح ونتائج فصلك.","Five questions that students answer on the screen after the lesson, with a printed copy, a key and your class results.")}</p><a class="btn btn-ghost" href="#/remedy/${esc(l.code)}">${CT("افتح الورقة والنتائج","Open the sheet and results")}</a></div>`:`<div class="ticket-box sup-box"><h3>Need more practice?</h3><p class="muted">Answer five questions about this lesson. You see the reason for each answer.</p><a class="btn btn-ghost" href="#/remedy/${esc(l.code)}">Open the support sheet</a></div>`:""
-const quizHtml=(lockedForMe?lockedMsg:!state.session?`<div class="empty"><strong>بطاقة الخروج للطلاب المسجلين</strong><a class="btn btn-primary" style="margin-top:12px" href="#/login">تسجيل الدخول</a></div>`:isStaff()?`<div class="ticket-box"><h3>بطاقة الخروج</h3>\n          <p class="muted">${ticket&&nq?`فيها ${nq} ${nq===1?"سؤال":"أسئلة"}. يجيب عنها الطالب في آخر الحصة، وتُحدَّث خريطة إتقانه تلقائيًا.`:"لم تُعدّ بطاقة خروج لهذا الدرس بعد."}${nq&&nq<3?" يُفضّل أن تكون 3 أسئلة.":""}</p>\n          <div style="display:flex;gap:8px;flex-wrap:wrap">${isSuper()?`<button class="btn btn-primary" id="editTicket">${ticket&&nq?"تحرير بطاقة الخروج":"إنشاء بطاقة خروج"}</button>`:""}\n          ${ticket&&nq?`<a class="btn btn-ghost" href="#/preview/${ticket.id}">معاينة مع الإجابات</a>`:""}</div></div>`:ticket&&nq?`<div class="tk"><div class="wsl-cr tk-cr"><a class="tk-c" href="#/test/${ticket.id}"><i aria-hidden="true">${nq}</i><span>${nn?"Exit ticket":"بطاقة الخروج"}</span>\n          <small>${myTicket?`${nn?"Last result":"نتيجتي الأخيرة"} <bdi>${myTicket.score}/${myTicket.max_score}</bdi> · ${nn?"try again":"أعيد المحاولة"}`:+u.year_group<=0?nnEn?"A grown-up reads each question to you":"يقرأ لك الكبير السؤال، وتختار أنت":nn?`${nq} quick questions · start`:`${nq===1?"سؤال سريع":nq===2?"سؤالان سريعان":`${nq} ${arN(nq,"أسئلة سريعة","سؤالًا سريعًا")}`} · أبدأ`}</small></a>\n          ${myTicket?`<a class="tk-c" href="#/result/${ticket.id}"><i aria-hidden="true">✓</i><span>${nn?"My mastery map":"خريطة إتقاني"}</span><small>${nn?"See what I know":"أرى ما أتقنته وما أراجعه"}</small></a>`:""}</div></div>`:`<div class="empty"><strong>${nn?"No exit ticket for this lesson yet":"لا توجد بطاقة خروج لهذا الدرس بعد"}</strong></div>`)+supBox
+const quizHtml=(lockedForMe?lockedMsg:!state.session?`<div class="empty"><strong>بطاقة الخروج للطلاب المسجلين</strong><a class="btn btn-primary" style="margin-top:12px" href="#/login">تسجيل الدخول</a></div>`:isStaff()?`<div class="ticket-box"><h3>بطاقة الخروج</h3>\n          <p class="muted">${ticket&&nq?`فيها ${nq} ${nq===1?"سؤال":"أسئلة"}. يجيب عنها الطالب في آخر الحصة، وتُحدَّث خريطة إتقانه تلقائيًا.`:"لم تُعدّ بطاقة خروج لهذا الدرس بعد."}${nq&&nq<3?" يُفضّل أن تكون 3 أسئلة.":""}</p>\n          <div style="display:flex;gap:8px;flex-wrap:wrap">${isSuper()?`<button class="btn btn-primary" id="editTicket">${ticket&&nq?"تحرير بطاقة الخروج":"إنشاء بطاقة خروج"}</button>`:""}\n          ${ticket&&nq?`<a class="btn btn-ghost" href="#/preview/${ticket.id}">معاينة مع الإجابات</a>`:""}</div></div>`:ticket&&nq&&tkCrit&&l.success_criteria&&l.success_criteria.length===4?tkCritHtml({T:tkCrit,C:wsCritOf(l.success_criteria,nnEn||LANG==="en"||nn),id:ticket.id,my:myTicket,nq,en:nn||LANG==="en",work:!!wsCrit}):ticket&&nq?`<div class="tk"><div class="wsl-cr tk-cr"><a class="tk-c" href="#/test/${ticket.id}"><i aria-hidden="true">${nq}</i><span>${nn?"Exit ticket":"بطاقة الخروج"}</span>\n          <small>${myTicket?`${nn?"Last result":"نتيجتي الأخيرة"} <bdi>${myTicket.score}/${myTicket.max_score}</bdi> · ${nn?"try again":"أعيد المحاولة"}`:+u.year_group<=0?nnEn?"A grown-up reads each question to you":"يقرأ لك الكبير السؤال، وتختار أنت":nn?`${nq} quick questions · start`:`${nq===1?"سؤال سريع":nq===2?"سؤالان سريعان":`${nq} ${arN(nq,"أسئلة سريعة","سؤالًا سريعًا")}`} · أبدأ`}</small></a>\n          ${myTicket?`<a class="tk-c" href="#/result/${ticket.id}"><i aria-hidden="true">✓</i><span>${nn?"My mastery map":"خريطة إتقاني"}</span><small>${nn?"See what I know":"أرى ما أتقنته وما أراجعه"}</small></a>`:""}</div></div>`:`<div class="empty"><strong>${nn?"No exit ticket for this lesson yet":"لا توجد بطاقة خروج لهذا الدرس بعد"}</strong></div>`)+supBox
 const RECITE_ON=(()=>{if(subject==="islamic")return["1.1","2.1"].includes(l.axis_code)
 if(subject==="igcse")return true
 if(subject==="arabic")return bookTx&&bookTx.kind==="poem"||/\(شعر\)|^النشيد|^نشيد|^الأنشودة|^أنشودة|قصيدة|المحفوظات/.test(String(l.title_ar||"").replace(/[ً-ْٰـ]/g,""))
@@ -17031,6 +17041,15 @@ if(tdb)tdb.onclick=()=>todaySession(l,{en:nnEn,os:tdObjSC(l,summary&&summary.con
 const hb=document.getElementById("hwBtn")
 const hwOpen=ws=>hwDialog(l,u,!!(ticket&&(ticket.assessment_questions||[]).length),gameItems.length>0,!!mdrId,undefined,{ws,crit:wsCrit,book:!!reader,work:res.some(r=>["worksheet","file","interactive","link"].includes(r.kind))||!!summary&&!NEWAR&&!IEPACK,group:res.some(r=>r.kind==="group_pack")})
 if(hb)hb.onclick=()=>hwOpen()
+if(tkCrit&&wsCrit&&!LP)main.addEventListener("click",e=>{const b=e.target.closest("[data-tkc]")
+if(!b)return
+const i=+b.dataset.tkc,tb=LX?null:[...main.querySelectorAll(".lesson-tab")].find(x=>/أوراق العمل|Worksheet/i.test(x.textContent))
+if(LX)lxOpen("work")
+else if(tb)tb.click()
+let k=0
+const w=setInterval(()=>{const x=[...main.querySelectorAll(".wsl-box[data-crit]")].find(z=>z._wslOpen)
+if(x||++k>40){clearInterval(w)
+if(x)x._wslOpen(i)}},150)})
 if(hb&&wsCrit)main.querySelectorAll("section.panel, #panel").forEach(p=>p.addEventListener("click",e=>{const b=e.target.closest("[data-ws-send]")
 if(!b)return
 const f=b.closest(".ws-lvl-card").querySelector("iframe.htmlv"),i=f&&f._gpCur&&f._gpMode()!=="all"?f._gpCur():-1
