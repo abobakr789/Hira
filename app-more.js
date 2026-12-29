@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="3b609d12844a"
+window.__moreBuild="1732b7f6186f"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -3016,7 +3016,7 @@ let v=OK.includes(q)?q:null
 if(!v){try{v=localStorage.getItem("hubSubj")}catch(e){}}if(!OK.includes(v))v="islamic"
 if(BASE.includes(v)){try{localStorage.setItem("hubSubj",v)}catch(e){}}return v}function hubTabs(route,cur,extra){return`<div class="hub-tabs" role="tablist">${(String(route).startsWith("bench")?HUB_SUBJ.concat(hubBench()):HUB_SUBJ).map(([k,ic,ar,en])=>`<a role="tab" class="hub-tab ${k===cur?"on":""}" aria-selected="${k===cur}" href="#/${route}?subject=${k}${extra||""}">${LANG==="en"?en:ar}</a>`).join("")}</div>`}var hubName=k=>{const x=HUB_SUBJ.concat(hubBench()).find(y=>y[0]===k)
 return x?LANG==="en"?x[3]:x[2]:""}
-var arDeckCode=c=>/^(AR-Y\d+-[A-Z]+-T[123]-L\d\d|GLB-ABJ-L1-(?:0[1-9]|1[0-6]))$/.test(c||"")
+var arDeckCode=c=>/^(AR-Y\d+-[A-Z]+-T[123]-L\d\d|GLB-ABJ-L1-(?:0[1-9]|1\d|2[0-4]))$/.test(c||"")
 var isAbjT=t=>t==="launch"||t==="abjad_l1"
 var TRACKS={native:"الناطقون بالعربية",non_native:"غير الناطقين",alevel:"A Level",launch:"أبجد",abjad_l1:"أبجد · للناطقين",gcse:"GCSE",igcse:"IGCSE"}
 var KG_TO_12=[-1,0,1,2,3,4,5,6,7,8,9,10,11,12]
