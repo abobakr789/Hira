@@ -1,13 +1,23 @@
-const VERSION="hira-v1629"
+const VERSION="hira-v1630"
 const DECKS="hira-decks"
 const BOOKS="hira-books"
 const FONTS="hira-fonts"
 const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
 const CURRICULUM=/\/rest\/v1\/(units|lessons|learning_outcomes|lesson_outcomes|fw_domains|fw_axes|fw_standards|evidences|identity_tags|lesson_identity_links|success_criteria|lesson_book_texts|lesson_readers|game_items|reader_word_en)\b/
-self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(new Request(u,{cache:"reload"})))).then(async()=>{const r=await c.match("./index.html"),m=r&&/app-more\.js\?v=[0-9a-f]+/.exec(await r.text())
-if(m){const u=new URL("./"+m[0],self.registration.scope).href,x=await fetch(u,{cache:"reload"}).catch(()=>null)
-if(x)await keep(c,u,x)}const f=await caches.open(FONTS)
+self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(SHELL.map(u=>c.add(new Request(u,{cache:"reload"})))).then(async()=>{const r=await c.match("./index.html")
+if(r){const abs=u=>new URL("./"+u,self.registration.scope).href,old=async u=>{for(const k of await caches.keys()){const h=await(await caches.open(k)).match(u,{ignoreVary:true})
+if(h)return h}}
+const get=async u=>{let x=await old(u)
+if(!x){x=await fetch(u).catch(()=>null)
+if(x)await keep(c,u,x.clone())
+if(!await c.match(u)){x=await fetch(u,{cache:"reload"}).catch(()=>null)
+if(x)await keep(c,u,x.clone())}}else await keep(c,u,x.clone())
+return x}
+const A=[...new Set((await r.text()).match(/app(?:-core|-lib)?(?:\.[0-9a-f]{12})?\.(?:js|css)(?:\?v=[0-9a-f]+)?/g)||[])],got=await Promise.all(A.map(u=>get(abs(u))))
+const k=A.findIndex(u=>/^app-core/.test(u)),t=k>=0&&got[k]?await got[k].text():""
+for(const n of["more","rest"]){const m=new RegExp('"app-'+n+'\\.js","([0-9a-f]{12})"').exec(t)
+if(m)await get(abs("app-"+n+".js?v="+m[1]))}}const f=await caches.open(FONTS)
 await Promise.allSettled(["arabic","latin"].map(async n=>{const u=new URL("./art/fonts/alexandria-"+n+".woff2",self.registration.scope).href
 if(!await f.match(u,{ignoreVary:true}))await f.add(new Request(u,{cache:"no-cache"}))})).catch(()=>{})})).then(()=>self.skipWaiting()))})
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS&&k!==TASMEE&&k!==BOOKS&&k!==FONTS).map(k=>caches.delete(k)))).then(async()=>{const c=await caches.open(FONTS)
@@ -23,7 +33,7 @@ const appShell=(e,req)=>{const net=networkFirst(req,"./index.html")
 e.waitUntil(net.catch(()=>{}))
 e.respondWith((async()=>{const hit=await(await caches.open(VERSION)).match("./index.html")
 if(!hit)return net
-return Promise.race([net,new Promise(done=>setTimeout(()=>done(hit),3500))])})())}
+return Promise.race([net,new Promise(done=>setTimeout(()=>done(hit),2e3))])})())}
 const cacheFirst=async req=>{const cache=await caches.open(FONTS)
 const hit=await cache.match(req,{ignoreVary:true})||await caches.match(req)
 if(hit)return hit
@@ -31,8 +41,8 @@ const res=await(LOCAL_FONT.test(req.url)?fetch(req,{cache:"no-cache"}):fetch(req
 if(res.ok||res.type==="opaque")cache.put(req,res.clone())
 return res}
 const keep=async(cache,req,res)=>{if(res.status!==200)return
-const m=/\/app-more\.js\?v=([0-9a-f]+)/.exec(typeof req==="string"?req:req.url)
-if(m&&!(await res.clone().text()).slice(0,200).includes(`__moreBuild="${m[1]}"`))return
+const m=/\/app-(more|rest)\.js\?v=([0-9a-f]+)/.exec(typeof req==="string"?req:req.url)
+if(m&&!(await res.clone().text()).slice(0,200).includes(`__${m[1]}Build="${m[2]}"`))return
 await cache.put(req,res.clone()).catch(()=>{})}
 const anyCopy=async(req,err)=>{const hit=await caches.match(req,{ignoreSearch:true,ignoreVary:true})
 if(hit)return hit
@@ -48,6 +58,7 @@ return res})
 if(hit){e.waitUntil(net.catch(()=>{}))
 return hit}return net.catch(err=>anyCopy(req,err))}
 const HASHED=/[?&]v=(?!\d{13}(?:&|$))[0-9a-f]+/i
+const APP_FILE=/\/app(-core|-lib)?\.[0-9a-f]{12}\.(js|css)$/
 const LOCAL_FONT=/\/art\/fonts\/(?!amiri-quran)[^/]*\.woff2$/i
 const ART_IMG=/\/art\/.*\.(webp|png|jpe?g|svg|avif)$/i
 const STATIC_JSON=/\/art\/igcse\/[^/]*\.json$|\/resources\/mocks\/index\.json$|\/art\/(icon-registry|hook\/index|kidstory\/index|kidpic\/index)\.json$/
@@ -61,7 +72,7 @@ if(req.method!=="GET")return
 const url=new URL(req.url)
 if(url.origin===location.origin&&req.mode!=="navigate"&&!req.headers.has("range")){if(STATIC_JSON.test(url.pathname)){e.respondWith(staleWhileRevalidate(e,req))
 return}if(!/\/(resources|hiraa\/presenter|art\/madarij\/audio|art\/tasmee)\//.test(url.pathname)&&!/\.(mp4|webm|mov|m4a|mp3|pdf)$/i.test(url.pathname)){if(LOCAL_FONT.test(url.pathname)){e.respondWith(cacheFirst(req))
-return}if(HASHED.test(url.search)){e.respondWith(versioned(e,req))
+return}if(HASHED.test(url.search)||APP_FILE.test(url.pathname)){e.respondWith(versioned(e,req))
 return}if(ART_IMG.test(url.pathname)){e.respondWith(staleWhileRevalidate(e,req))
 return}}}if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/hiraa/presenter/"))&&!req.headers.has("range")&&!/\.(mp4|webm|mov|pdf|m4a)$/i.test(url.pathname)){e.respondWith(deckFile(req))
 return}if(url.origin===location.origin&&(url.pathname.includes("/resources/")||url.pathname.includes("/art/madarij/audio/")||url.pathname.includes("/art/tasmee/")&&!/engine\.min\.js$/.test(url.pathname)))return
