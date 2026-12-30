@@ -1,5 +1,5 @@
 "use strict"
-window.__restBuild="3ab2602375b5"
+window.__restBuild="24e433c42f72"
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -10940,10 +10940,10 @@ const head=`<section class="page-head"><div class="wrap"><div class="crumbs"><a 
 if(!/^[A-Z0-9-]{5,40}$/.test(code)){h(head+`<section class="section"><div class="wrap"><p>افتح الصفحة من لوحة التحكم بكتابة رمز الدرس.</p></div></section>`)
 return}const{data:l}=await sb.from("lessons").select("id, code, title_ar, title_en").eq("code",code).maybeSingle()
 if(!l){h(head+`<section class="section"><div class="wrap"><div class="empty"><strong>لا يوجد درس بهذا الرمز: ${esc(code)}</strong></div></div></section>`)
-return}const gm=/Y(\d+)-/.exec(code),gr=gm?gm[1]:""
+return}const gm=/Y(\d+)-/.exec(code),gr=gm?"g"+gm[1]:/(^|-)KG[12]-/.test(code)?"kg":""
 const[sm,db]=await Promise.all([sb.from("lesson_summaries").select("content").eq("lesson_id",l.id).maybeSingle(),sb.from("fc_card_images").select("card_key, kind, file").eq("lesson_code",code)])
 let man={}
-try{const r=await fetch("art/fc/88-g"+gr+".json",{cache:"no-cache"})
+try{const r=await fetch("art/fc/88-"+gr+".json",{cache:"no-cache"})
 if(r.ok)man=(await r.json())[code]||{}}catch(e){}const c=sm.data&&sm.data.content||{},strip=t=>String(t||"").replace(/\s*\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*\s*$/u,"").trim()
 const cards=[];(c.words||[]).forEach(w=>{if(w&&w[0]&&w[1])cards.push({kind:"w",f:strip(w[0]),b:strip(w[1])})});(c.quiz||[]).forEach(q=>{if(q&&q[0])cards.push({kind:"q",f:String(q[0]),b:q[1]?"صح":"خطأ"})})
 const list=cards.slice(0,24).map(x=>({...x,key:fcNorm(x.f)})).filter(x=>x.key)

@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="ae067135da87"
+window.__moreBuild="775f6dd942f1"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -2893,9 +2893,9 @@ el.hidden=false}var fcPics={}
 var fcNoPic=y=>+y>=4
 async function fcPicsOf(code){if(fcNoPic((String(code).match(/Y(\d+)-/)||[])[1]))return{}
 if(fcPics[code])return fcPics[code]
-const g=(String(code).match(/Y(\d+)-/)||[])[1],cf=window.HIRAA_CONFIG||{},out={}
+const g=/(^|-)KG[12]-/.test(code)?"kg":(String(code).match(/Y(\d+)-/)||[])[1],cf=window.HIRAA_CONFIG||{},out={}
 const quick=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),4e3))]).catch(()=>null)
-const[m,d]=await Promise.all([g?quick(fetch("art/fc/88-g"+g+".json").then(r=>r.ok?r.json():null)):null,quick(sb.from("fc_card_images").select("card_key, file").eq("lesson_code",code).then(r=>r.data))])
+const[m,d]=await Promise.all([g?quick(fetch("art/fc/88-"+(g==="kg"?g:"g"+g)+".json").then(r=>r.ok?r.json():null)):null,quick(sb.from("fc_card_images").select("card_key, file").eq("lesson_code",code).then(r=>r.data))])
 Object.entries(m&&m[code]||{}).forEach(([k,v])=>{out[k]="art/fc/"+v[0]});(d||[]).forEach(x=>{out[x.card_key]=cf.supabaseUrl+"/storage/v1/object/public/fc-images/"+String(x.file).split("/").map(encodeURIComponent).join("/")})
 if(m||d)fcPics[code]=out
 return out}var fcFixes=()=>fcFixP||(fcFixP=Promise.race([fetch("art/fc/fix.json").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>{fcFixP=null
