@@ -1,5 +1,5 @@
 "use strict"
-window.__restBuild="491971f54fbc"
+window.__restBuild="78d8b568c3b7"
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -6895,7 +6895,7 @@ const TRIP={},SKN={find:T("يميّزه وسط الحروف","Spots it among let
 const tripJs=()=>window.HiraKG?Promise.resolve():new Promise((ok,no)=>{let s=document.getElementById("kgpJs")
 if(!s){s=document.createElement("script")
 s.id="kgpJs"
-s.src="art/kgp/kgplay.js?v=27"
+s.src="art/kgp/kgplay.js?v=28"
 document.head.appendChild(s)}s.addEventListener("load",ok)
 s.addEventListener("error",()=>{s.remove()
 no()})})

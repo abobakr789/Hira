@@ -176,7 +176,7 @@ b.onclick=()=>{if(Date.now()-t0>500)end()}
 later(end,14e3)}
 const after=()=>{w.querySelector(".kgr-g").innerHTML=pics(line)
 hint(S.hear)
-m.innerHTML=`<button type="button" class="kgr-k" data-m>${PLAY}${X(S.mine)}</button>${model?`<button type="button" class="kgr-k" data-s aria-label="استمع إلى القراءة"><img alt="" src="art/salem/think.webp" style="height:44px">${PLAY}</button>`:""}<button type="button" class="kgr-k" data-a>${AG}${X(S.again)}</button><button type="button" class="kgr-k go" data-n>${X(S.next)}${OK}</button>`
+m.innerHTML=`<button type="button" class="kgr-k" data-m>${PLAY}${X(S.mine)}</button>${model?`<button type="button" class="kgr-k" data-s aria-label="استمع إلى القراءة">${c.ICON.hear}</button>`:""}<button type="button" class="kgr-k" data-a>${AG}${X(S.again)}</button><button type="button" class="kgr-k go" data-n>${X(S.next)}${OK}</button>`
 const q=s=>m.querySelector(s),mine=()=>{hush()
 if(au)au.pause()
 au=new Audio(url)
