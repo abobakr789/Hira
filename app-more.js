@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="c8514dd05896"
+window.__moreBuild="fc24f9a5a5ca"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -2084,7 +2084,7 @@ const boot=()=>{try{const w=fr.contentWindow,d=fr.contentDocument
 if(!d||!d.querySelector(".page,.pg")){say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 return}if(w.__ws)return
 const s=d.createElement("script")
-s.src=new URL("hiraa/presenter/wsfill.js?v=5",location.href.split("#")[0]).href
+s.src=new URL("hiraa/presenter/wsfill.js?v=6",location.href.split("#")[0]).href
 s.onload=ready
 s.onerror=()=>say(t("تعذّر فتح الورقة","The worksheet could not be opened"))
 d.head.appendChild(s)}catch(e){say(e.message)}}
