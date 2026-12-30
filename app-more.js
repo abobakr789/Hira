@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="775f6dd942f1"
+window.__moreBuild="c8514dd05896"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -2890,7 +2890,6 @@ if(!G||!el.isConnected)return
 const T=(a,b)=>en?b:a
 el.innerHTML=`${prLamp(G.n/G.target)}<span>${G.n>=G.target?T("اِكْتَمَلَ ضَوْءُ قِنْديلِ الْفَصْلِ","Your class lantern is fully lit"):T("قِنْديلُ فَصْلي الْآنَ","My class lantern now")} <b><bdi dir="ltr">${G.n}/${G.target}</bdi></b></span>`
 el.hidden=false}var fcPics={}
-var fcNoPic=y=>+y>=4
 async function fcPicsOf(code){if(fcNoPic((String(code).match(/Y(\d+)-/)||[])[1]))return{}
 if(fcPics[code])return fcPics[code]
 const g=/(^|-)KG[12]-/.test(code)?"kg":(String(code).match(/Y(\d+)-/)||[])[1],cf=window.HIRAA_CONFIG||{},out={}
@@ -2912,7 +2911,7 @@ const[pics,fixes,pr]=await Promise.all([fcNoPic(u.year_group)?{}:fcPicsOf(l.code
 if(!box.isConnected)return
 const D=HF.build(content||{},{code:l.code,fixes,pics,pairs,subject,noCloze:fcQuote(subject,l)}),prog={}
 pr.forEach(x=>{prog[x.card]={box:x.box,due:x.due_at,n:x.reviews}})
-HF[fcNoPic(u.year_group)?"grid":"run"](box,D,{en,grade:u.year_group,prog,cheer:fcNoPic(u.year_group)?"":window.HiraDress.dir(/[13579]$/.test(l.code)?"salama":"salem")+"/pose-cheer.webp",onItem:(it,ok,p)=>{if(st)fcSave(me,deck,it.id,p)}})
+HF[fcGrid(u.year_group)?"grid":"run"](box,D,{en,grade:u.year_group,prog,cheer:fcGrid(u.year_group)?"":window.HiraDress.dir(/[13579]$/.test(l.code)?"salama":"salem")+"/pose-cheer.webp",onItem:(it,ok,p)=>{if(st)fcSave(me,deck,it.id,p)}})
 if(isStaff()&&!state.viewAs)fcStaff(box,l,u,D,en)}var dcDue=(me,sel,opt)=>sb.from("memo_progress").select(sel,opt).eq("user_id",me).like("deck","lesson:%").lte("due_at",(new Date).toISOString())
 async function dcHome(){if(!state.session||!isStudent()||!window.HiraFlash||document.getElementById("dcHome"))return
 const{count}=await dcDue(state.session.user.id,"card",{count:"exact",head:true})
