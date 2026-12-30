@@ -1433,23 +1433,26 @@ q.fix=own?{k:"own",t:own}:fix(q.s,words,S,{subject:o.subject,idea:c.idea})}})
 const seen=new Set
 quiz.forEach(q=>{if(q.img&&seen.has(q.img))q.img=""
 seen.add(q.img)})
-return{words,quiz}}function deepOf(words,w,g,r,last){const others=f=>shuffle(uniq(words.filter(x=>x!==w&&nrm(x.m)!==nrm(w.m)&&(!f||f(x))),f||(x=>nrm(x.w))).filter(x=>!f||f(x)!==f(w)),r).slice(0,2)
+return{words,quiz}}const young=g=>g!=null&&g!==""&&+g<=3
+const pictured=g=>young(g)||+g>=4&&+g<=8
+const tall=g=>young(g)||+g>=4
+function deepOf(words,w,g,r,last){const others=f=>shuffle(uniq(words.filter(x=>x!==w&&nrm(x.m)!==nrm(w.m)&&(!f||f(x))),f||(x=>nrm(x.w))).filter(x=>!f||f(x)!==f(w)),r).slice(0,2)
 const op={},o2=others(),op2=others(x=>x.img)
 if(w.img&&op2.length===2)op.pic={t:"pic",w,o:shuffle([w].concat(op2),r)}
-if(w.img&&g&&g<=3&&words.filter(x=>x.img===w.img).length===1)op.name={t:"name",w}
+if(w.img&&young(g)&&words.filter(x=>x.img===w.img).length===1)op.name={t:"name",w}
 if(w.cz&&o2.length===2)op.cloze={t:"cloze",w,o:shuffle([w].concat(o2),r)}
 if(o2.length===2)op.rev={t:"rev",w,o:shuffle([w].concat(o2),r)}
-const pref=g&&g<=3?["name","pic","cloze","rev"]:["cloze","rev","pic"],av=pref.filter(k=>op[k])
+const pref=young(g)?["name","pic","cloze","rev"]:pictured(g)?["pic","cloze","rev"]:["cloze","rev","pic"],av=pref.filter(k=>op[k])
 if(!av.length)return{t:"recall",w}
 av.sort((a,b)=>(last[a]||0)-(last[b]||0)||pref.indexOf(a)-pref.indexOf(b))
 last[av[0]]=(last[av[0]]||0)+1
 return op[av[0]]}function daily(L,o){o=o||{}
-const last={},per=L.map(x=>{const S=new Set(x.due),W=x.data.words.filter(w=>S.has(w.id)).map(w=>Object.assign(deepOf(x.data.words,w,+o.grade||0,o.rng,last),{item:w})),Q=x.data.quiz.filter(q=>S.has(q.id)).map(q=>({t:"tf",q,item:q}))
+const last={},per=L.map(x=>{const S=new Set(x.due),W=x.data.words.filter(w=>S.has(w.id)).map(w=>Object.assign(deepOf(x.data.words,w,o.grade,o.rng,last),{item:w})),Q=x.data.quiz.filter(q=>S.has(q.id)).map(q=>({t:"tf",q,item:q}))
 return W.concat(Q)})
 const steps=[]
 for(let i=0;steps.length<(o.max||8)&&per.some(p=>p.length>i);i++)per.forEach(p=>{if(p[i]&&steps.length<(o.max||8))steps.push(p[i])})
 return{items:steps.map(s=>s.item),steps}}function round(D,o){o=o||{}
-const P=o.prog||{},g=+o.grade||0,r=o.rng,now=o.now||Date.now()
+const P=o.prog||{},g=o.grade,r=o.rng,now=o.now||Date.now()
 const rank=x=>{const p=P[x.id]
 if(!p)return 1
 if(p.box<=1)return 0
@@ -1468,7 +1471,7 @@ steps.forEach(s=>{s.item=s.w||s.q})
 return{items:W.concat(Q),steps}}const nextBox=(prev,ok)=>ok?Math.min(5,Math.max(1,prev||1)+1):1
 const DAYS=[1,1,3,7,14,30]
 const E=t=>String(t==null?"":t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))
-const D=t=>`<bdi${/[\u0657-\u065E\u0671\u06D6-\u06ED]/.test(t)?' class="fk-mh"':""}>${E(t)}</bdi>`
+const D=t=>`<bdi${/[\u0657-\u065E\u0671\u06D6-\u06ED]/.test(t)?' class="fk-mh"':""}>${E(t).replace(/ﷺ/g,'<span class="fk-mh">ﷺ</span>')}</bdi>`
 const lamp=n=>`<svg class="fk-lamp s${n}" viewBox="0 0 48 72" aria-hidden="true">${n===2?'<ellipse class="h" cx="24" cy="39" rx="24" ry="25"/>':""}<circle class="r" cx="24" cy="5.500" r="3.500"/><path class="c" d="M13 20.500C13 14 17.500 11 24 8.500C30.500 11 35 14 35 20.500Z"/><rect class="c" x="9.500" y="19.500" width="29" height="4.500" rx="2.250"/><path class="g" d="M12.500 27H35.500L39 57Q24 63.500 9 57Z"/><path class="f" d="M24 32C30 39.500 31.500 43 31.500 46.500A7.500 7.500 0 0 1 16.500 46.500C16.500 43 18 39.500 24 32Z"/>${n===2?'<path class="i" d="M24 42C26.500 45.200 27.200 46.600 27.200 48.200A3.200 3.200 0 0 1 20.800 48.200C20.800 46.600 21.500 45.200 24 42Z"/>':""}<rect class="c" x="15.500" y="63.500" width="17" height="4" rx="2"/></svg>`
 const EAR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>'
 function texts(en,grade){const v=(a,b)=>en?b:grade&&grade>4?bare(a):a
@@ -1476,7 +1479,8 @@ return{ask:v("ما مَعْناها؟ قُلْهُ بِصَوْتِكَ أَوَ
 u.lang=isAr(t)?"ar-SA":"en-GB"
 u.rate=.85
 speechSynthesis.cancel()
-speechSynthesis.speak(u)}catch(e){}}const VK="hira-fk-voice",vOn=()=>{try{return localStorage.getItem(VK)!=="0"}catch(e){return true}}
+speechSynthesis.speak(u)}catch(e){}}const VK="hira-fk-voice",voiceOn=def=>{try{const v=localStorage.getItem(VK)
+return v==null?def:v!=="0"}catch(e){return def}}
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}}
 function say(list){hush()
 try{list.filter(t=>t&&!/[﴿﴾]/.test(t)).forEach(t=>{const u=new SpeechSynthesisUtterance(String(t).replace(/ﷺ/g," صلى الله عليه وسلم "))
@@ -1484,11 +1488,14 @@ u.lang=isAr(t)?"ar-SA":"en-GB"
 u.rate=.85
 speechSynthesis.speak(u)})}catch(e){}}if(typeof addEventListener==="function")addEventListener("hashchange",hush)
 const spoken=w=>isAr(w)?forms(w).find(f=>isAr(f)&&!/[(（]/.test(f))||w:w
+const kidSize=t=>{const z=sizeOf(t),n=Math.max(0,...(String(t).match(/[A-Za-z'’-]+/g)||[]).map(x=>x.length))
+if(z==="xs"||z==="s")return z
+return n>10?"s":n>8?"m":z}
 const sizeOf=t=>t.length>60?"xs":t.length>28?"s":t.length>14?"m":"l"
 function run(box,data,o){o=o||{}
 const T=texts(o.en,o.grade)
 let R,q,miss,cnt,off,prog=Object.assign({},o.prog||{}),flipped=false,ok=null,busy=false,woke=false
-const kid=+o.grade>=1&&+o.grade<=3
+const kid=tall(o.grade),vOn=()=>voiceOn(young(o.grade))
 const start=()=>{R=o.round?o.round():round(data,{prog,grade:o.grade})
 q=R.steps.slice()
 miss=new Set
@@ -1524,7 +1531,7 @@ const tell=wait=>{if(!kid||!woke||!vOn())return
 const s=q[0],f=flipped
 setTimeout(()=>{if(box.isConnected&&q[0]===s&&flipped===f)say(lines(s,f))},wait||0)}
 const front=s=>{const w=s.w,X=`<div class="fk-txt">${inLamps()}`
-if(s.t==="word")return`${w.img?`<img class="fk-img" src="${E(w.img)}" alt="">`:""}${X}<div class="fk-big ${sizeOf(w.w)}">${D(w.w)}</div><p class="fk-ask">${T.ask}</p></div>`
+if(s.t==="word")return`${w.img?`<img class="fk-img" src="${E(w.img)}" alt="">`:""}${X}<div class="fk-big ${kid?kidSize(w.w):sizeOf(w.w)}">${D(w.w)}</div><p class="fk-ask">${T.ask}</p></div>`
 if(s.t==="name")return`<img class="fk-img" src="${E(w.img)}" alt="">${X}<p class="fk-ask fk-q">${T.name}</p></div>`
 if(s.t==="pic")return`${X}<p class="fk-ask">${T.pic}</p><div class="fk-big s">${D(w.w)}</div><div class="fk-pics">${s.o.map((x,i)=>`<button type="button" data-o="${i}" aria-label="${i+1}"><img src="${E(x.img)}" alt=""></button>`).join("")}</div></div>`
 if(s.t==="cloze")return`${X}<div class="fk-big xs"><bdi>${E(w.cz.a)}<span class="fk-nb"><span class="fk-gap" role="img" aria-label="${T.blank}"></span>${E(w.cz.b.match(/^\S*/)[0])}</span>${E(w.cz.b.replace(/^\S*/,""))}</bdi></div><p class="fk-ask">${T.cloze} ${D(w.m)}</p></div>`
@@ -1581,7 +1588,7 @@ box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(s.o[+b.dataset.
 if(had){const f=a.querySelector("button")
 if(f)f.focus({preventScroll:true})}}function draw(){if(!q.length)return finish()
 const s=q[0],had=box.contains(document.activeElement)
-box.innerHTML=`<div class="fk${o.grade&&o.grade<=3?" kid":""}" dir="${o.en?"ltr":"rtl"}">${kid?`<div class="fk-top"></div>`:""}<div class="fk-stage n${Math.min(3,q.length)}"><div class="fk-card"><div class="fk-face fk-ft t-${s.t}">${front(s)}</div><div class="fk-face fk-bk">${backOf(s)}</div></div>\n        <button type="button" class="fk-tap" tabindex="-1" aria-hidden="true"></button>${s.t==="word"||kid?`<button type="button" class="fk-ear" aria-label="${T.hear}">${EAR}</button>`:""}</div><div class="fk-act"></div></div>`
+box.innerHTML=`<div class="fk${kid?" kid":""}" dir="${o.en?"ltr":"rtl"}">${kid?`<div class="fk-top"></div>`:""}<div class="fk-stage n${Math.min(3,q.length)}"><div class="fk-card"><div class="fk-face fk-ft t-${s.t}">${front(s)}</div><div class="fk-face fk-bk">${backOf(s)}</div></div>\n        <button type="button" class="fk-tap" tabindex="-1" aria-hidden="true"></button>${s.t==="word"||kid?`<button type="button" class="fk-ear" aria-label="${T.hear}">${EAR}</button>`:""}</div><div class="fk-act"></div></div>`
 paint()
 if(had){const f=box.querySelector(".fk-act button, .fk-pics button")
 if(f)f.focus({preventScroll:true})}const ear=box.querySelector(".fk-ear")
