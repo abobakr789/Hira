@@ -11,8 +11,8 @@ function __get(f,id,tag){
     s.onerror=function(){s.remove();no(new Error(f+" load"))};
     document.head.appendChild(s)})
 }
-function __loadMore(){return __more=__more||__get("app-more.js","c8514dd05896","__moreBuild").catch(function(e){__more=null;throw e})}
-function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","24e433c42f72","__restBuild")]).catch(function(e){__rest=null;throw e})}
+function __loadMore(){return __more=__more||__get("app-more.js","acd7040a0b1e","__moreBuild").catch(function(e){__more=null;throw e})}
+function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","f349c2362c2a","__restBuild")]).catch(function(e){__rest=null;throw e})}
 function __lazy(run,rest){
   var seq=state.navSeq;
   return (rest?__loadRest():__loadMore()).then(function(){if(state.navSeq===seq)return run()},function(e){
@@ -1071,8 +1071,8 @@ const RD_DAYS=["يوم واحد","يومان","أيام","يومًا","day","day
 ;
 ;;;;;;
 ;
-;
-;
+const spNorm=s=>String(s||"").replace(/[ً-ْٰـ]/g,"").replace(/\s+/g," ").trim()
+const SP_BANK=[["التاء المربوطة والتاء المفتوحة","1–2","مَدْرَسَة شَجَرَة حَديقَة سَيّارَة فاطِمَة بَنات مُعَلِّمات أَصْوات بُيوت بِنْت"],["اللام الشمسية واللام القمرية","1–2","الشَّمْس القَمَر النّور الكِتاب السَّماء البَحْر الدَّرْس الوَلَد الطّالِب الزَّهْرَة"],["همزة القطع وهمزة الوصل","2–4","أَحْمَد إِسْلام أُمّ أُخْت إِبْريق اِسْتَمِعْ اِنْطَلَقَ اُكْتُبْ اِبْن اِمْرَأَة"],["الهمزة المتوسطة","3–5","سُؤال مُؤْمِن بِئْر ذِئْب رَأْس فَأْس سَأَلَ يَسْأَلُ رِئَة مُؤَدَّب"],["الهمزة المتطرفة","3–6","سَماء شاطِئ بُطْء لُؤْلُؤ مَلْجَأ هُدوء شَيْء دِفْء قَرَأَ مُبْتَدَأ"],["الألف اللينة في آخر الكلمة","3–5","دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],["تنوين الفتح","2–4","كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب","4–6","هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]]
 ;
 ;
 let SP_VOICE
@@ -1082,7 +1082,13 @@ const vs=speechSynthesis.getVoices()
 if(!vs.length)return null
 return SP_VOICE=vs.find(v=>/^ar/i.test(v.lang))||null}
 if(window.speechSynthesis){try{speechSynthesis.onvoiceschanged=()=>{SP_VOICE=undefined
-spVoice()}}catch(e){}};
+spVoice()}}catch(e){}}const SP_AUD={}
+SP_BANK.forEach((b,i)=>b[2].split(/\s+/).forEach((w,j)=>{const p=`games/sp/r${i}-${j}.mp3`
+SP_AUD[w]=SP_AUD[spNorm(w)]=p}))
+let spEl=null
+;
+;
+;
 ;;;
 ;
 ;
@@ -1135,7 +1141,7 @@ const grN=v=>`<bdi dir="ltr">${v}</bdi>`,grBk=n=>CT(booksAr(n),`${n} book${n===1
 ;;
 ;;
 ;;;
-;;;;const wsOk=url=>/resources\/(ie\/(IE-Y\d+-NN?|IG-NN)-T\d-L\d+|ssd\/((SS|SN|EH)-Y\d+-(NN-)?T\d-L\d+))\/worksheets-A4\.(html|pdf)$|resources\/ar\/(AR-Y\d+-NN?-T\d-[LG]\d+B?|GLB-ABJ-L[12]-\d\d)\/worksheets-A4\.html$/.test(url||"")
+;;;;const wsOk=url=>/resources\/(ie\/(IE-Y\d+-NN?|IG-NN)-T\d-L\d+|ssd\/((SS|SN|EH)-Y\d+-(NN-)?T\d-L\d+))\/worksheets-A4\.(html|pdf)$|resources\/ar\/(AR-Y\d+-NN?-T\d-[LG]\d+B?|AR-Y6-LA-T\d-L\d\d|GLB-ABJ-L[12]-\d\d)\/worksheets-A4\.html$/.test(url||"")
 const wsByCrit=code=>/^(Y\d|IE-Y\d|AR-Y|SS-Y|SN-Y|GLB-ABJ-)/.test(code||"")&&!wsUnit(code)
 const wsCritOf=(rows,en)=>(rows||[]).slice().sort((a,b)=>(a.part||0)-(b.part||0)||(a.sort_order||0)-(b.sort_order||0)).map(c=>en&&c.statement_en||c.statement_ar)
 ;
@@ -1312,7 +1318,7 @@ obTick()
 if(!/^#\/read\//.test(location.hash))route()}window.addEventListener("online",()=>setTimeout(obBack,800))
 setInterval(()=>{if(state.obOff&&!document.hidden)obBack()},2e4)
 ;;;;;;;;;;;;
-const fcGrid=y=>+y>=4,fcNoPic=y=>+y>=4&&+y!==7
+const fcGrid=y=>+y>=4,fcNoPic=y=>+y>=9
 ;let fcFixP=null
 ;
 ;
@@ -3830,11 +3836,15 @@ let seqCtx=null
 ;;;;;;;
 ;const HS_LV=[10,25,45,70],HS_DAYS=40
 ;
+const HS_FROM=[["يُلحّ في الطلب","Nags for things","🙋","يطلب مرة واحدة وينتظر بهدوء","Asks once and waits calmly","شكرًا لأنك طلبت مرة وانتظرت بهدوء","Thank you for asking once and waiting calmly",1],["يصرخ حين يغضب","Shouts when upset","🗣️","يتكلّم بصوت هادئ حين يغضب","Uses a calm voice when angry","أعجبني أنك تكلّمت بهدوء وأنت غاضب","I loved how you spoke calmly while upset",1],["يضرب أخاه","Hits his sibling","🤝","يستعمل كلامه بدل يديه","Uses words, not hands","قلتَ لأخيك ما يضايقك بكلامك، هذا تصرّف الكبار","You used your words with your brother: that's grown-up",1],["ينام متأخرًا","Sleeps late","🌙","يذهب إلى فراشه في موعده","Goes to bed on time","ذهبتَ إلى فراشك في موعدك دون تذكير كثير","You went to bed on time without many reminders",1],["الألعاب في كل مكان","Toys everywhere","🧸","يرتّب ألعابه بعد اللعب","Tidies toys after playing","رتّبت ألعابك وحدك، والغرفة صارت جميلة","You tidied your toys by yourself: the room looks great",1],["يرفض إغلاق الشاشة","Won't turn the screen off","📵","يغلق الشاشة حين ينتهي الوقت دون جدال","Turns the screen off when time's up","أغلقت الشاشة في وقتها دون جدال، شكرًا","You switched off on time without arguing: thank you",1],["يقوم عن المائدة قبل أن ينتهي","Leaves the table","🍽️","يجلس على المائدة حتى ينتهي","Stays at the table until done","جلستَ معنا حتى انتهيت، وسمّيت الله","You stayed with us until you finished",1],["لا يستجيب حين نطلب منه","Doesn't listen","👂","يستجيب من أول مرة نطلب فيها","Responds the first time we ask","استجبتَ من أول مرة، هذا يسعدني","You did it the first time I asked: that makes me happy",1],["يؤجّل الواجب","Puts off homework","📚","يبدأ واجبه في وقته المحدد","Starts homework at the set time","بدأت واجبك في وقته بنفسك","You started your homework on time by yourself",5],["يتأخر عن الصلاة","Delays prayer","🕌","يصلّي الصلاة في وقتها","Prays on time","صلّيت في الوقت، تقبّل الله منك","You prayed on time: may Allah accept it",5],["ردوده جافة مع الكبار","Rude replies to elders","🤲","يردّ على الكبار بأدب","Answers elders politely","ردّك على جدّك كان مؤدبًا وجميلًا","Your reply to grandpa was polite and kind",5],["كثير الشكوى","Complains a lot","🤲","يقول الحمد لله ويذكر نعمة كل يوم","Names one blessing every day","ذكرتَ نعمة اليوم، الحمد لله على نعمه","You named a blessing today",5]]
 ;
 ;
 ;
 ;
-;
+const HS_AUD={}
+HS_FROM.forEach((b,i)=>{HS_AUD[b[3]]=`games/hs/${i}-ar.mp3`
+HS_AUD[b[4]]=`games/hs/${i}-en.mp3`})
+let hsEl=null
 ;;;
 ;;;;;;;;;const PR={coop:["التعاون","Teamwork","icons-v13/handshake","مع من تعاونت اليوم؟ وماذا أنجزتما؟","Who did you work with today, and what did you do together?"],help:["مساعدة الآخرين","Helping others","icons-v13/heart","من ساعدت اليوم؟ وكيف كان شعوره؟","Who did you help today? How did they feel?"],honest:["الصدق","Honesty","icons-v13/speaking","متى يكون قول الصدق صعبًا؟","When is it hard to tell the truth?"],listen:["حسن الاستماع","Good listening","icons-v13/ear","ما أجمل شيء سمعته في الصف اليوم؟","What was the best thing you heard in class today?"],effort:["الاجتهاد والمحاولة","Trying hard","icons-v13/strength","ما الشيء الذي حاولت فيه أكثر من مرة؟","What did you try more than once?"],tidy:["النظافة والترتيب","Clean and tidy","icons-v13/broom","ماذا رتّبت في الصف اليوم؟","What did you tidy in class today?"],idea:["فكرة جميلة","A great idea","icons-v16/light-bulb","ما الفكرة التي قلتها اليوم؟","What idea did you share today?"],read:["إتقان القراءة","Beautiful reading","icons-v13/open-book","هل تقرأ لنا ما قرأته في الصف؟","Will you read to us what you read in class?"],speak:["التحدث بالفصحى","Speaking clear Arabic","icons-v13/speaking","ماذا قلت بالعربية الفصحى اليوم؟","What did you say in Arabic today?"],write:["جمال الكتابة","Neat writing","icons-v13/writing","هل ترينا شيئًا كتبته اليوم؟","Will you show us something you wrote today?"],uae:["معلومة عن الإمارات","A fact about the UAE","icons-v13/uae-flag","ما المعلومة التي شاركتها عن الإمارات؟","What did you share about the UAE?"],ask:["سؤال ذكي","A smart question","icons-v15/raised-hand","ما السؤال الذي سألته اليوم؟","What question did you ask today?"],greet:["حسن التحية","A warm greeting","icons-v13/dove","كيف نحيّي من نلقاه؟","How do we greet the people we meet?"],elder:["احترام الكبير","Respecting elders","icons-v13/grandfather","كيف نحترم من هو أكبر منا؟","How do we respect our elders?"],own:["","","icons-v17/qandeel","حدّثنا عن هذه الإشادة.","Tell us about this praise."],lesson:["","","icons-v13/seedling","كيف طبّقت ما تعلّمته في الدرس؟","How did you use what you learned?"]}
 ;
@@ -5377,7 +5387,7 @@ const myGradeNow=()=>(state.myGrades||[])[0]??(state.profile||{}).year_group??nu
 ;
 ;
 const ENRICH=[],ENRICH_AR=[],ENRICH_SS=[],ENRICH_AN=[]
-const ENR_URL="art/enrich/units.json?v=4514e4683c"
+const ENR_URL="art/enrich/units.json?v=80e7d1ea22"
 const ENR_ALL=()=>[...ENRICH,...ENRICH_AR,...ENRICH_SS,...ENRICH_AN]
 let _enrP=null
 const enrReady=()=>_enrP||(_enrP=fetch(ENR_URL).then(r=>{if(!r.ok)throw new Error("enrich "+r.status)
