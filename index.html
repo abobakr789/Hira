@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="art/brand/hiraa-favicon-32.png">
   <link rel="preload" as="font" type="font/woff2" href="art/fonts/alexandria-arabic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="art/fonts/alexandria-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="app.bb3994b12dec.css" onerror="var l=this,n=l.dataset.n=(+l.dataset.n||0)+1;if(n<6)setTimeout(function(){l.href='app.bb3994b12dec.css'+('app.bb3994b12dec.css'.indexOf('?')<0?'?':'&')+'r='+Date.now()},n*600)">
+  <link rel="stylesheet" href="app.736e630a4858.css" onerror="var l=this,n=l.dataset.n=(+l.dataset.n||0)+1;if(n<6)setTimeout(function(){l.href='app.736e630a4858.css'+('app.736e630a4858.css'.indexOf('?')<0?'?':'&')+'r='+Date.now()},n*600)">
   <script>/* 27 Dec 2026: page language and direction before the first paint: ?lang on the two report links, then the saved language */try{var hl=(location.hash.match(/^#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?lang=(en|ar)(?=&|$)/)||[])[1]||localStorage.getItem("hira-lang");if(hl==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("lang-boot");setTimeout(function(){document.documentElement.classList.remove("lang-boot")},6000)}}catch(e){}</script>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -42,8 +42,9 @@
       </a>
       <nav class="main-nav" aria-label="القائمة الرئيسية">
         <a href="#/my" data-nav="my" class="my-link" hidden>صفحتي</a>
+        <a href="#/homework" data-nav="homework" class="homework-link" hidden>واجباتي</a>
         <a href="#/maktaba" data-nav="lib">المكتبة</a>
-        <a href="#/memorize" data-nav="memo" class="memo-link" hidden>احفظ</a>
+        <a href="#/mushaf" data-nav="mushaf" class="mushaf-link" hidden>المصحف</a>
         <a href="#/prep" data-nav="prep" class="prep-link" hidden>استعد للامتحان</a>
         <a href="#/live" data-nav="live" class="live-link">تحدٍّ مباشر</a>
         <a href="#/dive" data-nav="dive" class="dive-link" hidden>الغوص اليومي</a>
@@ -54,12 +55,13 @@
         <a href="#/grades" data-nav="grades">الصفوف</a>
         <a href="#/competitions" data-nav="comps">المسابقات</a>
         <a href="#/eca" data-nav="eca" class="eca-link">الأنشطة اللاصفية</a>
-        <a href="#/term-tests" data-nav="bench" class="bench-link">التشخيصي والبعدي</a>
         <a href="#/maeyar" data-nav="maeyar" class="maeyar-link">معيار حراء</a>
         <a href="#/pricing" data-nav="pricing" class="pricing-link">الباقات والأسعار</a>
         <a href="#/about" data-nav="about" class="about-link">من نحن</a>
         <a href="#/tools" data-nav="tools">أدوات حراء</a>
         <a href="#/schools" data-nav="schools">للمدارس</a>
+        <a href="#/dept-lead" data-nav="dept" class="dept-link" hidden>قسمي</a>
+        <a href="#/overview" data-nav="overview" class="overview-link" hidden>نظرة على المدرسة</a>
         <a href="#/teacher" data-nav="teacher" class="staff-link" hidden>فصولي</a>
         <a href="#/tests" data-nav="tests" class="tests-link" hidden>اختباراتي</a>
         <a href="#/ar-levels" data-nav="arl" class="arl-link" hidden>مستويات العربية</a>
@@ -72,7 +74,6 @@
       <button class="btn btn-ghost btn-small lang-btn" id="langBtn" type="button" lang="en">English</button>
       <div class="bell-wrap" id="bellWrap" hidden><button class="icon-btn bell-btn" id="bellBtn" aria-label="الإشعارات" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bell-n" id="bellN" hidden></span></button>
         <div class="bell-panel" id="bellPanel" hidden></div></div>
-      <a class="btn btn-dawn btn-small contact-btn" href="#/contact">تواصل معنا</a>
       <div class="auth-slot" id="authSlot">
         <a class="btn btn-ghost" href="#/login">تسجيل الدخول</a>
       </div>
@@ -122,9 +123,9 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
   
   <script>window.__miss=[]</script>
   <script src="app-lib.a3755703cde4.js" onerror="__miss.push(this.src)"></script>
-  <script src="app-core.393c17817d53.js" onerror="__miss.push(this.src)"></script>
+  <script src="app-core.a4e50f39bb52.js" onerror="__miss.push(this.src)"></script>
   <script>
-if(__miss.length)(function(){var A=["app-lib.a3755703cde4.js","app-core.393c17817d53.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
+if(__miss.length)(function(){var A=["app-lib.a3755703cde4.js","app-core.a4e50f39bb52.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
 function one(i){if(i>=A.length)return;var s=document.createElement("script");s.src=A[i]+(A[i].indexOf("?")<0?"?":"&")+"r="+Date.now();s.onload=function(){n=0;one(i+1)};s.onerror=function(){s.remove();if(++n<6)setTimeout(function(){one(i)},n*1500);else bad()};document.head.appendChild(s)}
 function bad(){var m=document.getElementById("main");if(m)m.innerHTML='<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>تأكد من الاتصال ثم حدّثها.<br><button class="btn btn-primary btn-small" style="margin-top:12px" onclick="location.reload()">حدّث الصفحة</button></div></div></section>'}
 if(A.length)setTimeout(function(){one(0)},800);else{var k="hira-core-reload",c=+(sessionStorage.getItem(k)||0);if(c<4){sessionStorage.setItem(k,c+1);setTimeout(function(){location.reload()},1500*(c+1))}else{sessionStorage.removeItem(k);bad()}}})();

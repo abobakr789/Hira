@@ -11,8 +11,8 @@ function __get(f,id,tag){
     s.onerror=function(){s.remove();no(new Error(f+" load"))};
     document.head.appendChild(s)})
 }
-function __loadMore(){return __more=__more||__get("app-more.js","46aeb33aee81","__moreBuild").catch(function(e){__more=null;throw e})}
-function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","491971f54fbc","__restBuild")]).catch(function(e){__rest=null;throw e})}
+function __loadMore(){return __more=__more||__get("app-more.js","c3288c2b0acf","__moreBuild").catch(function(e){__more=null;throw e})}
+function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","92c9f220dd7b","__restBuild")]).catch(function(e){__rest=null;throw e})}
 function __lazy(run,rest){
   var seq=state.navSeq;
   return (rest?__loadRest():__loadMore()).then(function(){if(state.navSeq===seq)return run()},function(e){
@@ -445,7 +445,7 @@ return trAny(t)||m}
 {const _c=window.confirm.bind(window),_p=window.prompt.bind(window)
 window.confirm=m=>_c(trEN(m))
 window.prompt=(m,d)=>_p(trEN(m),d)}function translateTree(root){if(LANG!=="en"||!root)return
-if(state.intlEn&&root.closest(".site-header, .site-footer"))return
+if(state.intlEn&&!state.autoEn&&root.closest(".site-header, .site-footer"))return
 root.querySelectorAll(".hero-copy p").forEach(p=>{if(!p.closest(".hero-actions"))p.textContent=HERO_EN_P})
 root.querySelectorAll("p, h1, h2, h3, h4, li, span, a, button, strong, b, small, label, legend, option").forEach(el=>{if(el.children.length>3||el.closest("script, style, textarea, .no-tr, [lang='ar-content'], svg"))return
 if(el.querySelector("a, button, input, select, textarea, img"))return
@@ -472,7 +472,8 @@ const b=document.getElementById("langBtn")
 if(b)b.textContent=LANG==="en"?"عربي":"English"
 if(LANG==="en"){translateTree(document.querySelector(".site-header"))
 translateTree(document.querySelector(".site-footer"))
-document.querySelectorAll(".skip-link, a[href='#main']").forEach(x=>{if(/تخط/.test(x.textContent))x.textContent="Skip to content"})}document.documentElement.classList.remove("lang-boot")}function setLang(l){try{localStorage.setItem("hira-lang",l)}catch(e){}if(linkLang())history.replaceState(history.state,"",location.hash.replace(LINK_LANG_RX,"$1"+l))
+document.querySelectorAll(".skip-link, a[href='#main']").forEach(x=>{if(/تخط/.test(x.textContent))x.textContent="Skip to content"})}document.documentElement.classList.remove("lang-boot")}function setLang(l){try{localStorage.setItem("hira-lang",l)
+sessionStorage.setItem("hira-lang-manual",l)}catch(e){}if(linkLang())history.replaceState(history.state,"",location.hash.replace(LINK_LANG_RX,"$1"+l))
 location.reload()};
 let _trQ=null
 const watchLang=()=>{if(LANG!=="en"||watchLang.on)return
@@ -1071,8 +1072,8 @@ const RD_DAYS=["يوم واحد","يومان","أيام","يومًا","day","day
 ;
 ;;;;;;
 ;
-;
-;
+const spNorm=s=>String(s||"").replace(/[ً-ْٰـ]/g,"").replace(/\s+/g," ").trim()
+const SP_BANK=[["التاء المربوطة والتاء المفتوحة","1–2","مَدْرَسَة شَجَرَة حَديقَة سَيّارَة فاطِمَة بَنات مُعَلِّمات أَصْوات بُيوت بِنْت"],["اللام الشمسية واللام القمرية","1–2","الشَّمْس القَمَر النّور الكِتاب السَّماء البَحْر الدَّرْس الوَلَد الطّالِب الزَّهْرَة"],["همزة القطع وهمزة الوصل","2–4","أَحْمَد إِسْلام أُمّ أُخْت إِبْريق اِسْتَمِعْ اِنْطَلَقَ اُكْتُبْ اِبْن اِمْرَأَة"],["الهمزة المتوسطة","3–5","سُؤال مُؤْمِن بِئْر ذِئْب رَأْس فَأْس سَأَلَ يَسْأَلُ رِئَة مُؤَدَّب"],["الهمزة المتطرفة","3–6","سَماء شاطِئ بُطْء لُؤْلُؤ مَلْجَأ هُدوء شَيْء دِفْء قَرَأَ مُبْتَدَأ"],["الألف اللينة في آخر الكلمة","3–5","دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],["تنوين الفتح","2–4","كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب","4–6","هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]]
 ;
 ;
 let SP_VOICE
@@ -1082,7 +1083,13 @@ const vs=speechSynthesis.getVoices()
 if(!vs.length)return null
 return SP_VOICE=vs.find(v=>/^ar/i.test(v.lang))||null}
 if(window.speechSynthesis){try{speechSynthesis.onvoiceschanged=()=>{SP_VOICE=undefined
-spVoice()}}catch(e){}};
+spVoice()}}catch(e){}}const SP_AUD={}
+SP_BANK.forEach((b,i)=>b[2].split(/\s+/).forEach((w,j)=>{const p=`games/sp/r${i}-${j}.mp3`
+SP_AUD[w]=SP_AUD[spNorm(w)]=p}))
+let spEl=null
+;
+;
+;
 ;;;
 ;
 ;
@@ -1741,7 +1748,8 @@ let SPR=null
 ;;
 ;
 ;;;;;;;;
-;
+const idName=(t,en)=>t==="launch"||t==="abjad_l1"?en?"Our Values":"قيمنا":en?"National identity":"الهوية الوطنية"
+const isAbjT=t=>t==="launch"||t==="abjad_l1"
 ;
 const TRACK_SHORT={native:"عربي",non_native:"Non-native",gcse:"GCSE · 1AA0",igcse:"IGCSE · 4AA1",alevel:"A Level · 9AA0",launch:"أبجد",abjad_l1:"أبجد · للناطقين"}
 const QUAL_TRACKS=["gcse","igcse","alevel"]
@@ -2736,7 +2744,48 @@ playIn(a.getAttribute("href"),a.dataset.play,a)})
 document.addEventListener("click",e=>{const b=e.target.closest("[data-present]")
 if(b&&!b.dataset.file)present(b.dataset.present,b.dataset.title)})
 ;
-const MFA_START=new Date("2026-11-30T00:00:00+04:00")
+const INTL_TRACKS=["igcse","gcse","alevel"]
+function studentLock(){if(!state.session||!isStudent())return null
+const p=state.profile||{}
+const track=state.myTrack||p.track||"native"
+const rawG=state.myGrades&&state.myGrades.length?state.myGrades.slice():myGradeNow()!=null?[myGradeNow()]:[]
+const grades=[...new Set(rawG.map(Number).filter(x=>!Number.isNaN(x)))].sort((a,b)=>a-b)
+const grade=grades.length?grades[0]:null
+const isIntl=INTL_TRACKS.includes(track)
+const P=state.plan||{},pIds=(P.items||[]).map(x=>x.s).concat(P.subjects||[])
+const pick=L=>[...new Set(L.map(x=>SUBJECT_BY_ID[x]).filter(k=>/^(islamic|arabic|social)$/.test(k||"")))]
+const subA=pick(pIds),subB=pick(state.myClassSubjs||[])
+const subjects=subA.length?subA:subB.length?subB:null
+return{track,grades,grade,subjects,isIntl}}function lockGradeHref(subj){const lk=studentLock()
+if(!lk)return"#/grades"+(subj?"?subject="+subj:"")
+if(lk.grade==null)return"#/my"
+const s=subj||lk.subjects&&lk.subjects[0]||"islamic"
+return`#/year/${lk.grade}?subject=${s}&track=${lk.track}`}function roleLabelAr(){if(!state.session||!state.profile)return""
+if(isSuper())return CT("المشرف العام","Super admin")
+if(isEditor())return CT("محرّر محتوى","Content editor")
+if(isSchoolAdmin()&&!state.teacherSchool)return CT("إدارة المدرسة","School leadership")
+if(isHodAny()&&!state.teacherSchool)return CT("رئيس قسم","Head of department")
+if(isStaff())return CT("معلم","Teacher")
+if(isParent())return CT("وليّ أمر","Parent")
+return CT("طالب","Student")}function applyAutoStudentLang(){if(!state.session||!isStudent())return false
+const lk=studentLock()
+if(!lk)return false
+const wantsEn=["non_native","gcse","igcse","alevel"].includes(lk.track)
+if(!wantsEn)return false
+let manual=null
+try{manual=sessionStorage.getItem("hira-lang-manual")}catch(e){}if(manual==="ar")return false
+if(LANG_USER==="en"&&LANG==="en"&&document.documentElement.dir==="ltr")return false
+state.autoEn=true
+state.intlEn=false
+LANG_SAVED="en"
+LANG_USER="en"
+LANG="en"
+document.documentElement.lang="en"
+document.documentElement.dir="ltr"
+applyLangChrome()
+return true}function userMenuIcon(k){const H=window.__HIC
+if(H&&H.P&&H.P[k])return`<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${H.P[k]}</svg>`
+return""}const MFA_START=new Date("2026-11-30T00:00:00+04:00")
 async function loadProfile(){state.lpBusy=(state.lpBusy||0)+1
 try{return await loadProfileRun()}finally{state.lpBusy--}}async function loadProfileRun(){const{data}=await sb.auth.getSession()
 state.session=data.session
@@ -2759,8 +2808,9 @@ try{await sb.auth.signOut({scope:"local"})}catch(e){}setTimeout(()=>toast(CT("ه
 return}state.profile=p||null
 if(p)void flushRounds()
 state.editorUntil=euR&&euR.data?new Date(euR.data):null
-const[dgR,scR,csR]=await Promise.all([p&&p.role==="teacher"?soft(()=>sb.rpc("dept_deleg_mine")):null,p&&p.school_id?sb.from("schools").select("is_open, code").eq("id",p.school_id).maybeSingle():null,p&&p.role==="student"?sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id):null])
+const[dgR,scR,csR,ctR]=await Promise.all([p&&p.role==="teacher"?soft(()=>sb.rpc("dept_deleg_mine")):null,p&&p.school_id?sb.from("schools").select("is_open, code").eq("id",p.school_id).maybeSingle():null,p&&p.role==="student"?sb.from("class_students").select("classes(year_group, track, subject_id)").eq("student_id",p.id):null,p&&(p.role==="teacher"||p.role==="school_admin")?soft(()=>sb.from("class_teachers").select("classes(subject_id)").eq("teacher_id",p.id)):null])
 state.myDeleg=dgR&&!dgR.error&&Array.isArray(dgR.data)?dgR.data:[]
+state.myClassSubjs=ctR&&Array.isArray(ctR.data)?[...new Set(ctR.data.flatMap(r=>r.classes&&r.classes.subject_id?r.classes.subject_id===6?[1,2,3]:[r.classes.subject_id]:[]))]:[]
 if(p&&!state.hasMfa){if(p.role==="super_admin")state.mfaRequired=true
 else if(p.role==="school_admin"){state.mfaDue=new Date(Math.max(+new Date(p.created_at||MFA_START),+MFA_START)+14*864e5)
 state.mfaRequired=Date.now()>=+state.mfaDue}}state.myGrades=[]
@@ -2779,6 +2829,7 @@ state.myGrades=[...g].sort((a,b)=>a-b)
 const t=(cs||[]).map(r=>r.classes&&r.classes.track).find(Boolean)
 if(t)state.myTrack=t}}supLoad()
 applyViewAs()
+applyAutoStudentLang()
 renderAuthSlot()
 syncTilawaPrefs()}let tpTimer=null
 function syncTilawaPrefs(){try{if(!TIL.prefs)return}catch(e){return}const uid=state.session&&state.profile&&!state.viewAs?state.session.user.id:null
@@ -2835,7 +2886,7 @@ bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null},{hod:"#/dept-lead",coord:"#/teacher",teacher:"#/teacher",student:"#/my",parent:"#/my"}[r]||"#/admin")})
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null},{school_admin:"#/manage",hod:"#/dept-lead",coord:"#/teacher",teacher:"#/teacher",student:"#/my",parent:"#/my"}[r]||"#/admin")})
 const vs=bar.querySelector("#vaSubj"),vst=bar.querySelector("#vaStage"),vk=bar.querySelector("#vaKit")
 const upd2=()=>setViewAs({role,subj:+vs.value,stage:vst?vst.value:"p1",kit:vk?!!vk.value:false});[vs,vst,vk].forEach(x=>{if(x)x.onchange=upd2})
 const vsc=bar.querySelector("#vaSchool")
@@ -2864,9 +2915,9 @@ btn.setAttribute("aria-expanded","true")
 panel.innerHTML='<p class="muted" style="padding:12px">…</p>'
 const{data}=await sb.from("notifications").select("*").eq("user_id",state.session.user.id).lte("deliver_at",(new Date).toISOString()).order("deliver_at",{ascending:false}).limit(25)
 const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4)
-return m<1?"الآن":m<60?`قبل ${m} د`:m<1440?`قبل ${Math.round(m/60)} س`:new Date(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short"})}
-const IC={signup:"👤",payment:"💳",trial:"🎁",activated:"✅",lead:"🏫",access:"🔓",support:"🤝",notes:"📒",attendance:"📋"}
-panel.innerHTML=`<div class="bell-h"><strong>${LANG==="en"?"Notifications":"الإشعارات"}</strong>${(data||[]).some(x=>!x.read_at)?`<button class="linklike" id="bellAll">${LANG==="en"?"Mark all read":"تحديد الكل مقروءًا"}</button>`:""}</div>\n      ${(data||[]).map(x=>`<a class="bell-item ${x.read_at?"":"unread"}" href="${esc(x.link||"#/")}" data-nid="${x.id}"><span class="bi-ic">${IC[x.kind]||"🔔"}</span><span><b>${esc(x.kind==="eca"?ecaNoteEn(x.title):x.title)}</b>${x.body?`<small>${esc(x.kind==="eca"?ecaNoteEn(x.body):x.body)}</small>`:""}<em>${ago(x.created_at)}</em></span></a>`).join("")||`<p class="muted" style="padding:14px">${LANG==="en"?"No notifications":"لا إشعارات بعد"}</p>`}`
+return m<1?CT("الآن","Just now"):m<60?CT(`قبل ${m} د`,`${m}m ago`):m<1440?CT(`قبل ${Math.round(m/60)} س`,`${Math.round(m/60)}h ago`):new Date(d).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short"})}
+const IC={signup:"user",payment:"cards",trial:"gift",activated:"check",lead:"door",access:"unlock",support:"users",notes:"book",attendance:"clip"}
+panel.innerHTML=`<div class="bell-h"><strong>${LANG==="en"?"Notifications":"الإشعارات"}</strong>${(data||[]).some(x=>!x.read_at)?`<button class="linklike" id="bellAll">${LANG==="en"?"Mark all read":"تحديد الكل مقروءًا"}</button>`:""}</div>\n      ${(data||[]).map(x=>`<a class="bell-item ${x.read_at?"":"unread"}" href="${esc(x.link||"#/")}" data-nid="${x.id}"><span class="bi-ic">${userMenuIcon(IC[x.kind]||"bell")}</span><span><b>${esc(x.kind==="eca"?ecaNoteEn(x.title):trEN(x.title))}</b>${x.body?`<small>${esc(x.kind==="eca"?ecaNoteEn(x.body):trEN(x.body))}</small>`:""}<em>${ago(x.created_at)}</em></span></a>`).join("")||`<p class="muted" style="padding:14px">${LANG==="en"?"No notifications":"لا إشعارات بعد"}</p>`}`
 panel.querySelectorAll("[data-nid]").forEach(a=>a.onclick=()=>{sb.from("notifications").update({read_at:(new Date).toISOString()}).eq("id",a.dataset.nid).then(refreshBell)
 panel.hidden=true})
 const all=document.getElementById("bellAll")
@@ -2880,48 +2931,82 @@ function renderAuthSlot(){document.documentElement.classList.toggle("in-acc",!!s
 refreshBell()
 if(!bellTimer)bellTimer=setInterval(()=>{if(!document.hidden)refreshBell()},6e4)
 const slot=document.getElementById("authSlot")
-document.querySelector(".admin-link").hidden=!(isSuper()||isEditor())
-document.querySelector(".staff-link").hidden=!isStaff()
-document.querySelector(".manage-link").hidden=!isSchoolAdmin()
-const learner=!!(state.session&&(isStudent()||isParent()))
+const role=!state.session?"visitor":isSuper()?"super":isEditor()?"editor":isSchoolAdmin()&&!state.teacherSchool?"admin":isStaff()&&!state.teacherSchool&&isHodAny()?"hod":isStaff()?"teacher":isParent()?"parent":"student"
 const q=c=>document.querySelector(c)
-if(q(".my-link"))q(".my-link").hidden=!learner
-if(q(".memo-link"))q(".memo-link").hidden=!(state.session&&isStudent())
-if(q(".books-link"))q(".books-link").hidden=!state.session
-if(q(".prep-link"))q(".prep-link").hidden=!(state.session&&isStudent())
-if(q(".dive-link")){q(".dive-link").hidden=!(state.session&&isStudent()&&Object.keys(DIVE_SID).some(hasDive))
-divePlace()}if(q(".divereport-link"))q(".divereport-link").hidden=!(state.session&&isStaff())
-if(q(".ach-link"))q(".ach-link").hidden=!state.session
-if(q(".tests-link"))q(".tests-link").hidden=!(state.session&&isStaff())
-if(q(".arl-link"))q(".arl-link").hidden=!(state.session&&isStaff())
-if(q(".eca-link"))q(".eca-link").hidden=false
-if(q(".about-link"))q(".about-link").hidden=!!state.session
-if(q(".bench-link"))q(".bench-link").hidden=true
-if(q(".maeyar-link"))q(".maeyar-link").hidden=!isSuper()
-const pl=document.querySelector(".pricing-link")
-if(pl)pl.hidden=!!(state.session&&(isStaff()&&!state.teacherSchool||isSuper()))
+const show=(c,on)=>{const el=q(c)
+if(el)el.hidden=!on}
+show(".admin-link",role==="super"||role==="editor")
+show(".staff-link",role==="super"||role==="admin"||role==="hod"||role==="teacher")
+show(".manage-link",isSchoolAdmin()||role==="hod")
+show(".dept-link",role==="hod"||role==="super"||role==="admin"&&!state.teacherSchool)
+show(".overview-link",role==="admin"||role==="super")
+show(".my-link",role==="student"||role==="parent")
+show(".homework-link",role==="student"||role==="teacher"||role==="hod")
+show(".mushaf-link",role==="student")
+show(".prep-link",role==="student"||role==="super")
+show(".live-link",role!=="parent"&&role!=="admin"&&role!=="editor")
+if(q(".dive-link")){q(".dive-link").hidden=!(role==="student"&&Object.keys(DIVE_SID).some(hasDive))
+divePlace()}show(".divereport-link",role==="teacher"||role==="hod"||role==="admin"||role==="super")
+show(".ach-link",role==="student"||role==="teacher"||role==="hod"||role==="super")
+show(".tests-link",role==="teacher"||role==="hod"||role==="admin"||role==="super")
+show(".arl-link",role==="teacher"||role==="hod"||role==="admin"||role==="super")
+show(".eca-link",role==="parent"||role==="super")
+show('[data-nav="comps"]',role==="student"||role==="parent"||role==="teacher"||role==="hod"||role==="admin"||role==="super")
+show('[data-nav="enrich"]',role==="visitor"||role==="student"||role==="super")
+const wsqOk=role==="student"||role==="parent"||role==="admin"||role==="super"||isStaff()&&((state.myClassSubjs||[]).includes(1)||hodSubs().includes(1))
+show('[data-nav="wasabiqu"]',wsqOk)
+show('[data-nav="schools"]',role==="visitor")
+show('[data-nav="tools"]',role==="visitor"||role==="super")
+show(".about-link",role==="visitor")
+show('[data-nav="lib"]',role!=="visitor"&&role!=="editor")
+show(".maeyar-link",role==="super")
+const pActive=!!(state.plan&&(state.plan.active||state.plan.status==="active"||state.plan.status==="trial"||(state.plan.items||[]).length))
+show(".pricing-link",role==="visitor"||!!state.teacherSchool||role==="parent"&&!pActive)
+const br=document.querySelector(".site-header .brand")
+if(br)br.setAttribute("href",state.session&&!(isSuper()&&/[?&]public=1/.test(location.hash))?homeHash():"#/")
+const gl=document.querySelector('[data-nav="grades"]')
+if(gl)gl.setAttribute("href",role==="student"?lockGradeHref():"#/grades")
 setTimeout(()=>{navLayout()
 document.documentElement.classList.remove("auth-wait")},0)
-const gl=document.querySelector('[data-nav="grades"]')
-if(gl)gl.setAttribute("href",isStudent()&&state.myGrades&&state.myGrades.length===1?`#/year/${state.myGrades[0]}?track=${state.myTrack||"native"}`:"#/grades")
-if(state.session){const name=state.profile?state.profile.full_name_ar:state.session.user.email
-slot.innerHTML=`${state.profile?`<button type="button" class="uav-btn no-tr" id="uavBtn" title="${CT("صورتي","My picture")}" aria-label="${CT("صورتي","My picture")}">${avatarHtml(state.profile)}</button>`:""}${state.profile&&state.profile.role!=="student"?`<a class="user-chip" href="#/security" title="${CT("أمان الحساب","Account security")}" style="text-decoration:none">🔒 ${esc(name)}</a>`:`<span class="user-chip">${esc(name)}</span>`}<button class="btn btn-ghost btn-small" id="logoutBtn">خروج</button>`
-document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut()
+if(state.session){const fullName=state.profile?LANG==="en"&&state.profile.full_name_en?state.profile.full_name_en:state.profile.full_name_ar:state.session.user.email
+const shortNm=state.profile?fName(fullName):fullName
+const subRole=roleLabelAr()
+const canInst=!!installEvt&&!isStandalone()
+slot.innerHTML=`<div class="um-wrap" id="userMenuWrap">\n        <button type="button" class="um-btn no-tr" id="userMenuBtn" aria-expanded="false" aria-controls="userMenu" aria-label="${CT("قائمة الحساب","Account menu")}">${state.profile?avatarHtml(state.profile):""}<span class="um-name">${esc(shortNm)}</span><svg class="um-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>\n        <div class="um-menu" id="userMenu" hidden>\n          <div class="um-head">${state.profile?avatarHtml(state.profile):""}<div><b>${esc(fullName)}</b>${subRole?`<small>${esc(subRole)}</small>`:""}</div></div>\n          ${state.profile?`<button type="button" class="um-item" id="uavBtn"><span class="um-ic">${userMenuIcon("user")}</span><span>${CT("صورتي","My picture")}</span></button>`:""}\n          <button type="button" class="um-item" data-um-proxy="prefsBtn"><span class="um-ic">Aa</span><span>${CT("راحة القراءة","Reading comfort")}</span></button>\n          <button type="button" class="um-item" data-um-proxy="sndMute" data-um-snd><span class="um-ic">${userMenuIcon("vol")}</span><span class="um-snd-lbl">${SND.mute?CT("تشغيل الصوت","Unmute sound"):CT("كتم الصوت","Mute sound")}</span></button>\n          <button type="button" class="um-item" data-um-proxy="langBtn"><span class="um-ic">${LANG==="en"?"ع":"En"}</span><span>${LANG==="en"?"العربية":"English"}</span></button>\n          ${canInst?`<button type="button" class="um-item" data-um-proxy="installBtn"><span class="um-ic">${userMenuIcon("down")}</span><span>${CT("تثبيت التطبيق","Install app")}</span></button>`:""}\n          ${state.profile&&state.profile.role!=="student"?`<a class="um-item" href="#/security"><span class="um-ic">${userMenuIcon("lock")}</span><span>${CT("أمان الحساب","Account security")}</span></a>`:""}\n          <div class="um-sep" role="separator"></div>\n          <button type="button" class="um-item um-out" id="logoutBtn"><span class="um-ic">${userMenuIcon("door")}</span><span>${CT("تسجيل الخروج","Sign out")}</span></button>\n        </div>\n      </div>`
+const btn=document.getElementById("userMenuBtn"),menu=document.getElementById("userMenu")
+const closeUm=()=>{if(menu&&!menu.hidden){menu.hidden=true
+if(btn)btn.setAttribute("aria-expanded","false")}}
+if(btn&&menu){btn.onclick=e=>{e.stopPropagation()
+if(window.matchMedia("(max-width:720px)").matches){openAvatarPicker()
+return}const open=menu.hidden
+menu.hidden=!open
+btn.setAttribute("aria-expanded",String(open))}
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeUm))
+menu.querySelectorAll("[data-um-proxy]").forEach(b=>b.onclick=()=>{const target=document.getElementById(b.dataset.umProxy)
+if(b.hasAttribute("data-um-snd")){if(target)target.click()
+setTimeout(()=>{const lb=b.querySelector(".um-snd-lbl")
+if(lb)lb.textContent=SND.mute?CT("تشغيل الصوت","Unmute sound"):CT("كتم الصوت","Mute sound")},30)
+return}closeUm()
+if(target)target.click()})
+const uav=document.getElementById("uavBtn")
+if(uav)uav.addEventListener("click",closeUm)
+if(!renderAuthSlot._umWired){renderAuthSlot._umWired=true
+document.addEventListener("click",e=>{const w=document.getElementById("userMenuWrap"),m=document.getElementById("userMenu"),bt=document.getElementById("userMenuBtn")
+if(m&&!m.hidden&&(!w||!w.contains(e.target))){m.hidden=true
+if(bt)bt.setAttribute("aria-expanded","false")}})
+document.addEventListener("keydown",e=>{const m=document.getElementById("userMenu"),bt=document.getElementById("userMenuBtn")
+if(e.key==="Escape"&&m&&!m.hidden){m.hidden=true
+if(bt){bt.setAttribute("aria-expanded","false")
+bt.focus()}}})
+window.addEventListener("hashchange",()=>{const m=document.getElementById("userMenu"),bt=document.getElementById("userMenuBtn")
+if(m&&!m.hidden){m.hidden=true
+if(bt)bt.setAttribute("aria-expanded","false")}})}}document.getElementById("logoutBtn").onclick=async()=>{closeUm()
+try{sessionStorage.removeItem("hira-lang-manual")}catch(e){}state.autoEn=false
+await sb.auth.signOut()
 await loadProfile()
 location.hash="#/"
-toast("خرجت من حسابك. نراك قريبًا")}}else{slot.innerHTML='<a class="btn btn-ghost" href="#/login">تسجيل الدخول</a>'}translateTree(slot)
-translateTree(document.querySelector(".main-nav"))}function stageGroups(){return[{title:"الحلقة الأولى",sub:"Grade 1 – Grade 4",years:[1,2,3,4]},{title:"الحلقة الثانية",sub:"Grade 5 – Grade 8",years:[5,6,7,8]},{title:"الحلقة الثالثة",sub:"Grade 9 – Grade 12",years:[9,10,11,12]}]}async function readyYears(subject){const{data,error}=await sb.from("units").select("year_group, track").eq("subject_id",SUBJECTS[subject].id)
-if(error)toast("تعذّر تحميل الصفوف: "+error.message)
-const map={};(data||[]).forEach(u=>{(map[u.year_group]=map[u.year_group]||new Set).add(u.track)})
-return map}function gradeLadder(ready,subject){const tq=(/[?&]track=(native|non_native)\b/.exec(location.hash)||[])[1],trk=tq?"&track="+tq:""
-const only=null
-const kgSubj=subject==="islamic"||subject==="arabic"||subject==="social"
-const kgStage=!kgSubj?"":`<div class="stage st-kg">\n        <div class="stage-title"><h3>${LANG==="en"?"Kindergarten":"رياض الأطفال"}</h3></div>\n        <div class="grade-row">${[[-1,"KG1","الروضة الأولى"],[0,"KG2","الروضة الثانية"]].map(([y,k,ar])=>`<a class="grade-tile ready kg-tile" data-gs="${subject}" href="#/year/${y}?subject=${subject}${trk}"><span class="v2-num" aria-hidden="true" dir="ltr">${k}</span><span class="g">${LANG==="en"?"Kindergarten "+k.slice(2):ar}</span></a>`).join("")}</div>\n      </div>`
-return kgStage+stageGroups().filter(s=>!only||s.years.some(y=>only.has(y))).map((s,si)=>`\n      <div class="stage st${si+1}">\n        <div class="stage-title"><h3>${s.title}</h3>${LANG==="en"?`<span dir="ltr">${s.sub}</span>`:""}</div>\n        <div class="grade-row">\n          ${s.years.filter(y=>!only||only.has(y)).map(y=>{const tr=ready[y]
-const ok=!!tr
-const g=`الصف ${ORD_GRADE[y]||y}`
-const status=ok?"المحتوى متاح":"قيد الإعداد"
-return`<a class="grade-tile ${ok?"ready":"soon"}" data-gs="${subject}" href="#/year/${y}?subject=${subject}${trk}">\n              <span class="g">${g}</span>\n              ${ok?"":`<span class="status">${status}</span>`}</a>`}).join("")}\n        </div>\n      </div>`).join("")}const smp=f=>`samples/${LANG==="en"?"en/":""}${f}-m.webp`,wld=f=>`art/home/world/${f}${LANG==="en"?"-en":""}.webp`
+toast(CT("خرجت من حسابك. نراك قريبًا","Signed out. See you soon."))}}else{slot.innerHTML='<a class="btn btn-ghost" href="#/login">تسجيل الدخول</a>'}translateTree(slot)
+translateTree(document.querySelector(".main-nav"))};;;const smp=f=>`samples/${LANG==="en"?"en/":""}${f}-m.webp`,wld=f=>`art/home/world/${f}${LANG==="en"?"-en":""}.webp`
 const SEE_DOCS=[{k:"lesson-plan",t:["خطة الدرس","Lesson plan"],who:["للمعلم وقائد المدرسة","For teachers and school leaders"],d:["معايير نجاح متدرّجة، ومراحل الدرس بالدقائق، وأنشطة للربط بالواقع ومهارات التفكير.","Graded success criteria, lesson stages in minutes, and activities for real-life links and thinking skills."],n:2},{k:"worksheet",t:["ورقة العمل","Worksheet"],who:["للطالب","For the student"],d:["أربعة مستويات من التحدّي، من التذكّر إلى التطبيق، ولكل مستوى هدف واضح يقيسه.","Four levels of challenge, from remembering to applying, each checking one clear goal."],n:4},{k:"sources",t:["ورقة المصادر والمفاهيم","Sources and concepts"],who:["للطالب","For the student"],d:["الآيات بخط المصحف، ومعاني الكلمات، وأفكار الدرس وهداياته في صفحة واحدة.","The verses, word meanings and the lesson's ideas on one page."],n:1},{k:"group",t:["مهام المجموعات","Group tasks"],who:["للمعلم","For the teacher"],d:["لكل مجموعة معيار ومهمة ووقت، ولكل طالب دور، ومعها ورقة يقيّم بها الزملاء والمعلم.","A criterion, a task and a time for each group, a role for every student, and a peer and teacher rubric."],n:3}]
 const SEE_GUIDES=[["#/guide/parents",["art/salama/pose-welcome.webp",429,600],["دليل ولي الأمر","Parent guide"],["كيف تتابع ابنك في حراء، وأدوات تجمع الأسرة على التعلّم.","How to follow your child on Hiraa, and tools that bring the family together."]],["#/guide/schools",["art/salem/pose-point.webp",347,600],["حراء للمدارس","Hiraa for schools"],["ما تغطيه حراء، وما يجده المعلم، وكيف نقيس التقدّم، وكيف نبدأ معكم.","What Hiraa covers, what teachers get, how progress is measured, and how we start."]]]
 ;
@@ -3260,14 +3345,6 @@ WORLD.mount(AUD)
 HiraNums.mount(LANG==="en",{fresh:sb.rpc("site_numbers").then(x=>x.data),img:rdImgUrl})
 loadVoices("mkVoices")
 loadPartners("mkPartners","mkPartnersTop")
-const lad=document.getElementById("ladder")
-const loadLadder=async subject=>{if(!lad)return
-document.querySelectorAll("#homeSubj button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.subj===subject)))
-const ready=await readyYears(subject)
-lad.classList.remove("loading")
-lad.innerHTML=gradeLadder(ready,subject)}
-document.querySelectorAll("#homeSubj button").forEach(b=>b.addEventListener("click",()=>loadLadder(b.dataset.subj)))
-loadLadder("islamic")
 try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("rv-in")
 io.unobserve(e.target)}}),{threshold:.12})
 void io}}catch(e){}}const MD_SVG=(c,vb,d)=>`<svg class="hmd-o ${c}" viewBox="${vb}" aria-hidden="true" focusable="false">${d}</svg>`
@@ -3830,11 +3907,15 @@ let seqCtx=null
 ;;;;;;;
 ;const HS_LV=[10,25,45,70],HS_DAYS=40
 ;
+const HS_FROM=[["يُلحّ في الطلب","Nags for things","🙋","يطلب مرة واحدة وينتظر بهدوء","Asks once and waits calmly","شكرًا لأنك طلبت مرة وانتظرت بهدوء","Thank you for asking once and waiting calmly",1],["يصرخ حين يغضب","Shouts when upset","🗣️","يتكلّم بصوت هادئ حين يغضب","Uses a calm voice when angry","أعجبني أنك تكلّمت بهدوء وأنت غاضب","I loved how you spoke calmly while upset",1],["يضرب أخاه","Hits his sibling","🤝","يستعمل كلامه بدل يديه","Uses words, not hands","قلتَ لأخيك ما يضايقك بكلامك، هذا تصرّف الكبار","You used your words with your brother: that's grown-up",1],["ينام متأخرًا","Sleeps late","🌙","يذهب إلى فراشه في موعده","Goes to bed on time","ذهبتَ إلى فراشك في موعدك دون تذكير كثير","You went to bed on time without many reminders",1],["الألعاب في كل مكان","Toys everywhere","🧸","يرتّب ألعابه بعد اللعب","Tidies toys after playing","رتّبت ألعابك وحدك، والغرفة صارت جميلة","You tidied your toys by yourself: the room looks great",1],["يرفض إغلاق الشاشة","Won't turn the screen off","📵","يغلق الشاشة حين ينتهي الوقت دون جدال","Turns the screen off when time's up","أغلقت الشاشة في وقتها دون جدال، شكرًا","You switched off on time without arguing: thank you",1],["يقوم عن المائدة قبل أن ينتهي","Leaves the table","🍽️","يجلس على المائدة حتى ينتهي","Stays at the table until done","جلستَ معنا حتى انتهيت، وسمّيت الله","You stayed with us until you finished",1],["لا يستجيب حين نطلب منه","Doesn't listen","👂","يستجيب من أول مرة نطلب فيها","Responds the first time we ask","استجبتَ من أول مرة، هذا يسعدني","You did it the first time I asked: that makes me happy",1],["يؤجّل الواجب","Puts off homework","📚","يبدأ واجبه في وقته المحدد","Starts homework at the set time","بدأت واجبك في وقته بنفسك","You started your homework on time by yourself",5],["يتأخر عن الصلاة","Delays prayer","🕌","يصلّي الصلاة في وقتها","Prays on time","صلّيت في الوقت، تقبّل الله منك","You prayed on time: may Allah accept it",5],["ردوده جافة مع الكبار","Rude replies to elders","🤲","يردّ على الكبار بأدب","Answers elders politely","ردّك على جدّك كان مؤدبًا وجميلًا","Your reply to grandpa was polite and kind",5],["كثير الشكوى","Complains a lot","🤲","يقول الحمد لله ويذكر نعمة كل يوم","Names one blessing every day","ذكرتَ نعمة اليوم، الحمد لله على نعمه","You named a blessing today",5]]
 ;
 ;
 ;
 ;
-;
+const HS_AUD={}
+HS_FROM.forEach((b,i)=>{HS_AUD[b[3]]=`games/hs/${i}-ar.mp3`
+HS_AUD[b[4]]=`games/hs/${i}-en.mp3`})
+let hsEl=null
 ;;;
 ;;;;;;;;;const PR={coop:["التعاون","Teamwork","icons-v13/handshake","مع من تعاونت اليوم؟ وماذا أنجزتما؟","Who did you work with today, and what did you do together?"],help:["مساعدة الآخرين","Helping others","icons-v13/heart","من ساعدت اليوم؟ وكيف كان شعوره؟","Who did you help today? How did they feel?"],honest:["الصدق","Honesty","icons-v13/speaking","متى يكون قول الصدق صعبًا؟","When is it hard to tell the truth?"],listen:["حسن الاستماع","Good listening","icons-v13/ear","ما أجمل شيء سمعته في الصف اليوم؟","What was the best thing you heard in class today?"],effort:["الاجتهاد والمحاولة","Trying hard","icons-v13/strength","ما الشيء الذي حاولت فيه أكثر من مرة؟","What did you try more than once?"],tidy:["النظافة والترتيب","Clean and tidy","icons-v13/broom","ماذا رتّبت في الصف اليوم؟","What did you tidy in class today?"],idea:["فكرة جميلة","A great idea","icons-v16/light-bulb","ما الفكرة التي قلتها اليوم؟","What idea did you share today?"],read:["إتقان القراءة","Beautiful reading","icons-v13/open-book","هل تقرأ لنا ما قرأته في الصف؟","Will you read to us what you read in class?"],speak:["التحدث بالفصحى","Speaking clear Arabic","icons-v13/speaking","ماذا قلت بالعربية الفصحى اليوم؟","What did you say in Arabic today?"],write:["جمال الكتابة","Neat writing","icons-v13/writing","هل ترينا شيئًا كتبته اليوم؟","Will you show us something you wrote today?"],uae:["معلومة عن الإمارات","A fact about the UAE","icons-v13/uae-flag","ما المعلومة التي شاركتها عن الإمارات؟","What did you share about the UAE?"],ask:["سؤال ذكي","A smart question","icons-v15/raised-hand","ما السؤال الذي سألته اليوم؟","What question did you ask today?"],greet:["حسن التحية","A warm greeting","icons-v13/dove","كيف نحيّي من نلقاه؟","How do we greet the people we meet?"],elder:["احترام الكبير","Respecting elders","icons-v13/grandfather","كيف نحترم من هو أكبر منا؟","How do we respect our elders?"],own:["","","icons-v17/qandeel","حدّثنا عن هذه الإشادة.","Tell us about this praise."],lesson:["","","icons-v13/seedling","كيف طبّقت ما تعلّمته في الدرس؟","How did you use what you learned?"]}
 ;
@@ -4863,7 +4944,7 @@ return LB_MAP}let done
 lbMapP=new Promise(ok=>done=ok)
 const g=f=>fetch("art/banner/"+f,{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}));[LB_MAP,BK_MAP]=await Promise.all([g("index.json"),g("books.json")])
 done()
-lbMapP=null}return LB_MAP};;;;;const staffHome=()=>state.profile&&state.profile.role==="school_admin"?"#/manage":"#/teacher"
+lbMapP=null}return LB_MAP};;;;;const staffHome=()=>effRole()==="school_admin"&&!state.teacherSchool?"#/manage":isHodAny()&&!state.teacherSchool?"#/dept-lead":"#/teacher"
 const homeHash=()=>isSuper()?"#/admin":isStaff()?staffHome():isStudent()||isParent()?"#/my":"#/"
 ;const TURNSTILE_SITEKEY=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"1x00000000000000000000AA":"0x4AAAAAAGbYIuekdwXTOcKG"
 let tsLoad=null,tsWidget=null,tsBox=null
@@ -4909,7 +4990,7 @@ if(!u)return false
 return(u.identities||[]).some(i=>i.provider==="google"||i.provider==="azure")||["google","azure"].includes((u.app_metadata||{}).provider)};;function setRecovery(on){state._recovery=!!on
 try{on?sessionStorage.setItem("hira-recovery","1"):sessionStorage.removeItem("hira-recovery")}catch(e){}};;async function pageLogin(schoolCode){const h=navH()
 setNav("")
-if(state.session){location.hash=isSuper()?"#/admin":isStaff()?staffHome():"#/"
+if(state.session){location.hash=homeHash()
 return}let school=null
 if(schoolCode){const r=await sb.rpc("school_by_code",{p_code:schoolCode})
 school=(r.data||[])[0]||null}const mode=schoolCode?"student":"staff"
@@ -5044,7 +5125,7 @@ function kcSet(keep){const R=document.documentElement,on=kcOn(),row=document.que
 let b=document.getElementById("kcBtn")
 R.classList.toggle("kc",on)
 if(!keep)R.classList.remove("kc-adult")
-if(br)br.setAttribute("href",on?"#/my":"#/")
+if(br)br.setAttribute("href",on?"#/my":state.session&&!(isSuper()&&/[?&]public=1/.test(location.hash))?homeHash():"#/")
 if(!on){if(b)b.remove()
 return}if(!b&&row){b=document.createElement("button")
 b.type="button"
@@ -5761,12 +5842,12 @@ const h0=pick(hadith)[0]||(P!==2?hadith[0]:null)
 if(h0)S.push({t:"verse",d:{title:tdT(en,"من السنة النبوية","From the Sunnah"),text:h0.text_ar,tr:en?h0.translation_en||"":"",ref:h0.source||"",tags:[]},n:""})
 if(words.length)S.push({t:"vocab",d:{title:tdT(en,"مفردات جديدة","New vocabulary"),cols:[tdT(en,"الكلمة","Word"),tdT(en,"معناها","Meaning")],rows:words.slice(0,6).map(w=>[w[0],w[1]])},n:tdT(en,"اطلب من الطلاب توظيف كل مفردة في جملة من عندهم.","Ask students to use each word in a sentence of their own.")})
 const tasks=sc.length?sc:learn.map(tdLabel)
-if(tasks.length)S.push({t:"groups",d:{title:tdT(en,"مهام المجموعات","Group tasks"),time:tdT(en,"15 دقيقة","15 minutes"),include:tdT(en,"يشمل: دليل من القرآن والسنة · الهوية الوطنية · مواقف من الحياة · HPL","Include: Qur'an & Hadith evidence · National Identity · Real-life situations · HPL"),groups:tdGroupTasks(tasks,c,l,en,learn,P),steps:[tdT(en,"عرض المجموعة","Present (group)"),tdT(en,"تغذية راجعة من المجموعات","Group feedback"),tdT(en,"تغذية المعلم","Teacher feedback"),tdT(en,"الإجابة النموذجية","Model answer")]},n:tdT(en,"كل مجموعتين على معيار واحد. تعرض كل مجموعة، وتقيّمها مجموعة أخرى، ثم الإجابة النموذجية.","Two groups per criterion; each presents, another gives feedback, then the model answer.")})
+if(tasks.length)S.push({t:"groups",d:{title:tdT(en,"مهام المجموعات","Group tasks"),time:tdT(en,"15 دقيقة","15 minutes"),include:isAbjT(ctx.u.track)?tdT(en,"يشمل: كلمات الدرس · قيمنا · مواقف من الحياة · HPL","Include: lesson words · Our Values · Real-life situations · HPL"):tdT(en,"يشمل: دليل من القرآن والسنة · الهوية الوطنية · مواقف من الحياة · HPL","Include: Qur'an & Hadith evidence · National Identity · Real-life situations · HPL"),groups:tdGroupTasks(tasks,c,l,en,learn,P),steps:[tdT(en,"عرض المجموعة","Present (group)"),tdT(en,"تغذية راجعة من المجموعات","Group feedback"),tdT(en,"تغذية المعلم","Teacher feedback"),tdT(en,"الإجابة النموذجية","Model answer")]},n:tdT(en,"كل مجموعتين على معيار واحد. تعرض كل مجموعة، وتقيّمها مجموعة أخرى، ثم الإجابة النموذجية.","Two groups per criterion; each presents, another gives feedback, then the model answer.")})
 if(learn.length)S.push({t:"model",d:{title:tdT(en,"الإجابة النموذجية","Model answer"),sub:P===1||!P?c.idea||"":"",items:learn.map(x=>({h:tdLabel(x),b:tdRest(x)}))},n:tdT(en,"اكشف إجابة كل معيار بعد عرض المجموعات، وقارن بما كتبه الطلاب.","Reveal each answer after the groups present and compare with students' work.")})
 const ids=(ctx.identity||[]).filter(x=>x.connection_ar||x.connection_en)
 const uaeLearn=learnAll.find((_,i)=>((c.learn||[])[i]||[])[0]==="🇦🇪")
 const idItems=ids.length?ids.slice(0,3).map(x=>({h:x.identity_tags&&!en?x.identity_tags.name_ar:"",b:en?x.connection_en||x.connection_ar:x.connection_ar})):uaeLearn?[{h:"",b:uaeLearn}]:[]
-if(P!==1||!two)S.push({t:"identity",d:{title:tdT(en,"الهوية الوطنية","National identity"),items:idItems.length?idItems:[{h:"",b:tdT(en,"كيف يظهر هذا الدرس في قيم مجتمع الإمارات وقوانينه ومبادراته؟","How does this lesson appear in the UAE's values, laws and initiatives?")}],hpl:tdT(en,"HPL · الربط","ACP: Linking")},n:tdT(en,"اربط الدرس بقيمة إماراتية أو مبادرة وطنية، واطلب مثالًا من الطلاب.","Link the lesson to a UAE value or initiative and ask students for an example.")})
+if(P!==1||!two)S.push({t:"identity",d:{title:idName(ctx.u.track,en),abj:isAbjT(ctx.u.track),items:idItems.length?idItems:[{h:"",b:isAbjT(ctx.u.track)?tdT(en,"سمِّ قيمة من هذا الدرس، وهات مثالًا عليها من يومك.","Name one value from this lesson and give an example from your day."):tdT(en,"كيف يظهر هذا الدرس في قيم مجتمع الإمارات وقوانينه ومبادراته؟","How does this lesson appear in the UAE's values, laws and initiatives?")}],hpl:tdT(en,"HPL · الربط","ACP: Linking")},n:tdT(en,"اربط الدرس بقيمة إماراتية أو مبادرة وطنية، واطلب مثالًا من الطلاب.","Link the lesson to a UAE value or initiative and ask students for an example.")})
 if(quiz.length||c.think)S.push({t:"critique",d:{title:tdT(en,"أتأمّل بعمق وأنقد","I reflect deeply & critique"),cards:(P===2?quiz.slice().reverse():quiz).map(q=>({s:q[0],ok:!!q[1]})),think:c.think||"",hpl:tdT(en,"HPL · التفكير فوق المعرفي","ACP: Meta-thinking")},n:tdT(en,"يحكم الطلاب على كل عبارة ويذكرون الدليل، ثم انقر البطاقة لكشف الحكم. اختم بسؤال التفكير.","Students judge each statement with evidence; click to reveal. Close with the thinking question.")})
 if(c.deep&&c.deep.q&&(ctx.grade||9)>=9&&P!==1){const KL={case:tdT(en,"فكّر أعمق: حالة للتحليل","Think deeper: case analysis"),compare:tdT(en,"فكّر أعمق: قارن وحلّل","Think deeper: compare & analyse"),debate:tdT(en,"فكّر أعمق: حوار مع أم ضد؟","Think deeper: agree or disagree?")}
 S.push({t:"critique",d:{title:KL[c.deep.k]||KL.case,cards:[],think:c.deep.q,hpl:tdT(en,"HPL · التفكير الناقد والتجريد الممتد","ACP: Critical thinking · Extended abstract")},n:tdT(en,"نشاط تفكير عليا (8 دقائق): فكّر منفردًا، ثم ناقش في أزواج، ثم شارك. موجّه للمعلم: ","Higher-order task (8 min): think, pair, share. Teacher guide: ")+(c.deep.hint||"")})}if(doL.length&&P!==1)S.push({t:"apply",d:{title:tdT(en,"أطبّق في حياتي","I apply it in my life"),items:doL.slice(0,3),badge:c.badge||"",hpl:tdT(en,"HPL · التطبيق والإنجاز","ACP: Realising")},n:""})
@@ -5893,7 +5974,7 @@ case"strategy":b=head("🧩")+`<ol class="td-steps">${(d.steps||[]).map((x,j)=>`
 break
 case"afl":b=head("🚦")+`<p class="td-aflhow">${X(d.how)}</p><div class="td-cards c3">${(d.cards||[]).map((k,j)=>`<div class="td-card tf" data-ok="${k.ok?1:0}" data-j="${j}"><p>«<span ${tdE(0,`cards.${j}.s`)}>${X(k.s)}</span>»</p><span class="rv td-verdict ${k.ok?"ok":"no"}">${k.ok?tdT(en,"✓ صحيحة","✓ Correct"):tdT(en,"✗ خاطئة","✗ Incorrect")}</span></div>`).join("")}</div>`
 break
-case"identity":b=head("🇦🇪")+(d.axis?`<div class="td-idfw"><span><b>${tdT(en,"المحور","Axis")}</b>${X(d.axis)}</span><span><b>${tdT(en,"المجال","Element")}</b>${X(d.el)}</span><p><b>${tdT(en,"ناتج الهوية الوطنية:","Identity outcome:")}</b> ${X(d.out)}</p></div>`:"")+`<div class="td-id">${(d.items||[]).map((g,j)=>`<div class="td-idc rv">${g.h?`<h4 ${tdE(0,`items.${j}.h`)}>${X(g.h)}</h4>`:""}<p ${tdE(0,`items.${j}.b`)}>${X(g.b)}</p></div>`).join("")}</div>`
+case"identity":b=head(d.abj?"":"🇦🇪")+(d.axis?`<div class="td-idfw"><span><b>${tdT(en,"المحور","Axis")}</b>${X(d.axis)}</span><span><b>${tdT(en,"المجال","Element")}</b>${X(d.el)}</span><p><b>${tdT(en,"ناتج الهوية الوطنية:","Identity outcome:")}</b> ${X(d.out)}</p></div>`:"")+`<div class="td-id">${(d.items||[]).map((g,j)=>`<div class="td-idc rv">${g.h?`<h4 ${tdE(0,`items.${j}.h`)}>${X(g.h)}</h4>`:""}<p ${tdE(0,`items.${j}.b`)}>${X(g.b)}</p></div>`).join("")}</div>`
 break
 case"critique":b=head("🧐")+`<div class="td-cards c2">${(d.cards||[]).map((k,j)=>`<div class="td-card tf" data-ok="${k.ok?1:0}" data-j="${j}"><p>«<span ${tdE(0,`cards.${j}.s`)}>${X(k.s)}</span>»</p><span class="rv td-verdict ${k.ok?"ok":"no"}">${k.ok?tdT(en,"✓ صحيحة","✓ Correct"):tdT(en,"✗ خاطئة","✗ Incorrect")}</span></div>`).join("")}</div>\n        ${d.think?`<div class="td-think rv">💭 <span ${tdE(0,"think")}>${X(d.think)}</span></div>`:""}`
 break
@@ -6596,7 +6677,7 @@ const os=tdObjSC(l,c,ctx.sc,en),title=ctx.lessonTitle
 const doL=c.do||[],prevThink=(ctx.prev||[]).map(p=>p.think).find(Boolean)
 const ref=(ctx.ev||[]).find(e=>e.kind==="quran")
 const id=(ctx.identity||[])[0]
-const half=`<div class="half">\n      <div class="hd"><h1>${X(title)}</h1><span>${en?"Date:":"التاريخ:"} ________</span></div>\n      <div class="box blue"><div class="lbl grn">${en?"Lesson objective:":"هدف الدرس:"}</div><div>${X(os.obj)}</div>\n        ${os.list.map((x,i)=>`<div>${soloIcon(x.lv,en,12)} ${tdOrd(i,en)} ${X(x.can)}</div>`).join("")}</div>\n      <div class="strip"><span>☎️ ${en?"Official Fatwa Centre:":"المركز الرسمي للإفتاء:"} <bdi dir="ltr">8002422</bdi></span><span title="${en?"UAE":"الإمارات"}">🇦🇪</span></div>\n      <div class="box"><span class="lbl red">${en?"Living the Lesson:":"عِشِ الدرس:"}</span> ${X(en?`A real situation calls for «${doL[0]||title}». What do you do, and which evidence guides you${ref?" ("+ref.source+")":""}?`:`موقف حقيقي يتطلّب منك «${doL[0]||title}». ماذا تفعل؟ وما الدليل الذي يوجّهك${ref?" ("+ref.source+")":""}؟`)}<div class="ln"></div><div class="ln"></div></div>\n      <div class="box"><span class="lbl red">${en?"Retrieval Practice:":"ممارسة استرجاعية:"}</span> ${X(prevThink?(en?"From the previous lesson: ":"من الدرس السابق: ")+prevThink:en?"Write two things you remember from the previous lesson.":"اكتب فكرتين تتذكّرهما من الدرس السابق.")}<div class="ln"></div></div>\n      <div class="box"><span class="lbl red">${en?"National Identity Connection:":"ربط بالهوية الوطنية:"}</span> ${X(id?en?(id.connection_en||id.connection_ar)+" How does this link to the lesson?":id.connection_ar+" كيف يرتبط ذلك بالدرس؟":en?"How does the UAE live the values of this lesson?":"كيف تعيش الإمارات قيم هذا الدرس؟")}<div class="ln"></div></div>\n      <div class="box hpl"><img class="wheel-img" src="${HPL_WHEEL}" alt="High Performance Learning"><div><div class="lbl grn">${en?"I used:":"استخدمت:"}</div>\n        ${os.list.slice(0,4).map(x=>`<div><span class="pur">${X(tdHpl(x.t,true))}:</span> ${X(tdLabel(x.t))}</div>`).join("")}</div></div>\n      <div class="box"><div class="lbl grn">${en?"WWW, What Went Well:":"ما الذي أجدته (WWW):"}</div>\n        <ul class="chk">${(en?["I achieved the lesson objective.","I contributed to the discussion.","I learned something new today.","I connected the lesson to my daily life."]:["حقّقتُ هدف الدرس.","شاركتُ في النقاش.","تعلّمتُ شيئًا جديدًا اليوم.","ربطتُ الدرس بحياتي اليومية."]).map(x=>`<li>${x}</li>`).join("")}</ul>\n        <div class="lbl pink">${en?"EBI, Even Better If:":"يكون أفضل لو (EBI):"}</div>\n        <ul class="chk">${(en?["I need more practice.","I need to improve my participation.","I need to review today's learning.","I need help with some concepts."]:["أحتاج إلى مزيد من التدريب.","أحتاج إلى تحسين مشاركتي.","أحتاج إلى مراجعة تعلّم اليوم.","أحتاج إلى مساعدة في بعض المفاهيم."]).map(x=>`<li>${x}</li>`).join("")}</ul></div>\n    </div>`
+const half=`<div class="half">\n      <div class="hd"><h1>${X(title)}</h1><span>${en?"Date:":"التاريخ:"} ________</span></div>\n      <div class="box blue"><div class="lbl grn">${en?"Lesson objective:":"هدف الدرس:"}</div><div>${X(os.obj)}</div>\n        ${os.list.map((x,i)=>`<div>${soloIcon(x.lv,en,12)} ${tdOrd(i,en)} ${X(x.can)}</div>`).join("")}</div>\n      <div class="strip"><span>☎️ ${en?"Official Fatwa Centre:":"المركز الرسمي للإفتاء:"} <bdi dir="ltr">8002422</bdi></span><span title="${en?"UAE":"الإمارات"}">🇦🇪</span></div>\n      <div class="box"><span class="lbl red">${en?"Living the Lesson:":"عِشِ الدرس:"}</span> ${X(en?`A real situation calls for «${doL[0]||title}». What do you do, and which evidence guides you${ref?" ("+ref.source+")":""}?`:`موقف حقيقي يتطلّب منك «${doL[0]||title}». ماذا تفعل؟ وما الدليل الذي يوجّهك${ref?" ("+ref.source+")":""}؟`)}<div class="ln"></div><div class="ln"></div></div>\n      <div class="box"><span class="lbl red">${en?"Retrieval Practice:":"ممارسة استرجاعية:"}</span> ${X(prevThink?(en?"From the previous lesson: ":"من الدرس السابق: ")+prevThink:en?"Write two things you remember from the previous lesson.":"اكتب فكرتين تتذكّرهما من الدرس السابق.")}<div class="ln"></div></div>\n      <div class="box"><span class="lbl red">${isAbjT(ctx.u.track)?idName(ctx.u.track,en)+":":en?"National Identity Connection:":"ربط بالهوية الوطنية:"}</span> ${X(id?en?(id.connection_en||id.connection_ar)+" How does this link to the lesson?":id.connection_ar+" كيف يرتبط ذلك بالدرس؟":isAbjT(ctx.u.track)?en?"Name one value from this lesson and give an example from your day.":"سمِّ قيمة من هذا الدرس، وهات مثالًا عليها من يومك.":en?"How does the UAE live the values of this lesson?":"كيف تعيش الإمارات قيم هذا الدرس؟")}<div class="ln"></div></div>\n      <div class="box hpl"><img class="wheel-img" src="${HPL_WHEEL}" alt="High Performance Learning"><div><div class="lbl grn">${en?"I used:":"استخدمت:"}</div>\n        ${os.list.slice(0,4).map(x=>`<div><span class="pur">${X(tdHpl(x.t,true))}:</span> ${X(tdLabel(x.t))}</div>`).join("")}</div></div>\n      <div class="box"><div class="lbl grn">${en?"WWW, What Went Well:":"ما الذي أجدته (WWW):"}</div>\n        <ul class="chk">${(en?["I achieved the lesson objective.","I contributed to the discussion.","I learned something new today.","I connected the lesson to my daily life."]:["حقّقتُ هدف الدرس.","شاركتُ في النقاش.","تعلّمتُ شيئًا جديدًا اليوم.","ربطتُ الدرس بحياتي اليومية."]).map(x=>`<li>${x}</li>`).join("")}</ul>\n        <div class="lbl pink">${en?"EBI, Even Better If:":"يكون أفضل لو (EBI):"}</div>\n        <ul class="chk">${(en?["I need more practice.","I need to improve my participation.","I need to review today's learning.","I need help with some concepts."]:["أحتاج إلى مزيد من التدريب.","أحتاج إلى تحسين مشاركتي.","أحتاج إلى مراجعة تعلّم اليوم.","أحتاج إلى مساعدة في بعض المفاهيم."]).map(x=>`<li>${x}</li>`).join("")}</ul></div>\n    </div>`
 return`<div class="pp no-tr land" dir="${en?"ltr":"rtl"}">${half}${half}</div>`}function tdGroupsHtml(ctx,part){const{l,en}=ctx,c=ctx.sm||{},X=v=>esc(v==null?"":v)
 const os=tdObjSC(l,c,ctx.sc,en),two=(l.periods||1)>1
 const sc=os.list.map((x,i)=>({...x,n:i+1})).filter(x=>!two||x.part===part)
@@ -6607,7 +6688,7 @@ const gen=tasks.length?tdGroupTasks(tasks,c,l,en,learn,two?part:0):[]
 const cards=gen.map((g,k)=>{const s=sc[k%Math.max(sc.length,1)]
 return{h:`${X(g.h)}${s?` • SC${s.n}`:""}`,hpl:g.hpl,a:g.b,b:"★ "+(en?"Challenge: ":"تحدٍّ: ")+g.ch}})
 const four=cards.slice(0,4)
-return`<div class="pp no-tr port" dir="${en?"ltr":"rtl"}">\n      <div class="gh"><b style="font-size:13pt">${X(ctx.schoolName||(en?"Hiraa":"حراء"))}</b>\n        <div class="t"><b>${en?"Group Tasks":"مهام المجموعات"}</b>${X(`${en?"Grade "+ctx.grade:"الصف "+(ORD_GRADE[ctx.grade]||ctx.grade)} • ${ctx.lessonTitle}${two?en?` • Part ${part} of ${l.periods}`:` • الحصة ${part===1?"الأولى":"الثانية"}`:""}`)}</div>\n        <span class="tm">⏱ ${en?"15 minutes":"15 دقيقة"}</span></div>\n      <div class="inc">${en?"Answer in your notebook • Source sheet • Qur'an & Hadith evidence • National Identity • Real-life situations • HPL":"أجب في دفترك • ورقة المصادر • دليل من القرآن والسنة • الهوية الوطنية • مواقف من الحياة • HPL"}</div>\n      <div class="gg">${four.map((g,i)=>`<div class="gc c${i}"><h3>${g.h}<span class="hplt" style="background:#ffffff33;color:#fff">${X(g.hpl)}</span></h3><p>${X(g.a)}</p><p class="star">${X(g.b)}</p></div>`).join("")}</div>\n      <div class="steps"><span style="background:#1F7A55">1. ${en?"Present (group)":"عرض المجموعة"}</span><span style="background:#2E86AB">2. ${en?"Group feedback (WWW + EBI)":"تغذية من المجموعات (WWW + EBI)"}</span><span style="background:#D63384">3. ${en?"Teacher feedback":"تغذية المعلم"}</span><span style="background:#C8941A">4. ${en?"Model answer":"الإجابة النموذجية"}</span></div>\n    </div>`}function tdSourcesHtml(ctx,staff){const{l,en}=ctx,c=ctx.sm||{},X=v=>esc(v==null?"":v)
+return`<div class="pp no-tr port" dir="${en?"ltr":"rtl"}">\n      <div class="gh"><b style="font-size:13pt">${X(ctx.schoolName||(en?"Hiraa":"حراء"))}</b>\n        <div class="t"><b>${en?"Group Tasks":"مهام المجموعات"}</b>${X(`${en?"Grade "+ctx.grade:"الصف "+(ORD_GRADE[ctx.grade]||ctx.grade)} • ${ctx.lessonTitle}${two?en?` • Part ${part} of ${l.periods}`:` • الحصة ${part===1?"الأولى":"الثانية"}`:""}`)}</div>\n        <span class="tm">⏱ ${en?"15 minutes":"15 دقيقة"}</span></div>\n      <div class="inc">${isAbjT(ctx.u.track)?en?"Answer in your notebook • Lesson words • Our Values • Real-life situations • HPL":"أجب في دفترك • كلمات الدرس • قيمنا • مواقف من الحياة • HPL":en?"Answer in your notebook • Source sheet • Qur'an & Hadith evidence • National Identity • Real-life situations • HPL":"أجب في دفترك • ورقة المصادر • دليل من القرآن والسنة • الهوية الوطنية • مواقف من الحياة • HPL"}</div>\n      <div class="gg">${four.map((g,i)=>`<div class="gc c${i}"><h3>${g.h}<span class="hplt" style="background:#ffffff33;color:#fff">${X(g.hpl)}</span></h3><p>${X(g.a)}</p><p class="star">${X(g.b)}</p></div>`).join("")}</div>\n      <div class="steps"><span style="background:#1F7A55">1. ${en?"Present (group)":"عرض المجموعة"}</span><span style="background:#2E86AB">2. ${en?"Group feedback (WWW + EBI)":"تغذية من المجموعات (WWW + EBI)"}</span><span style="background:#D63384">3. ${en?"Teacher feedback":"تغذية المعلم"}</span><span style="background:#C8941A">4. ${en?"Model answer":"الإجابة النموذجية"}</span></div>\n    </div>`}function tdSourcesHtml(ctx,staff){const{l,en}=ctx,c=ctx.sm||{},X=v=>esc(v==null?"":v)
 const os=tdObjSC(l,c,ctx.sc,en)
 const ev=(ctx.ev||[]).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))
 const theme=e=>{const t=String(e.translation_en||"")
@@ -6640,7 +6721,7 @@ const acps=[...new Set(os.list.map(x=>tdHpl(x.t,true)))]
 const words=(c.words||[]).slice(0,4).map(w=>w[0]).join("، ")
 const ev=(ctx.ev||[]).find(e=>e.kind==="quran")||(ctx.ev||[]).find(e=>e.kind==="hadith")
 const row=(ic,t,body)=>`<tr><th>${ic} ${t}</th><td>${body}</td></tr>`
-return`<div class="pp no-tr port wp" dir="${en?"ltr":"rtl"}">\n      <div class="wp-head"><div><h1>${T("الخطة الأسبوعية","Weekly plan")}</h1><div class="wp-sub">${X(T("التربية الإسلامية","Islamic Education"))} · ${T("الصف "+(ORD_GRADE[ctx.grade]||ctx.grade),"Grade "+ctx.grade)} · ${X(T(ctx.u.track==="non_native"?"غير الناطقين":"الناطقون",ctx.u.track==="non_native"?"Non-Arabic speakers":"Arabic speakers"))}</div></div>\n        <div class="wp-meta"><div>${T("الأسبوع","Week")}: ${fd(sun)} – ${fd(thu)}</div><div>${T("المعلم","Teacher")}: ${X(ctx.teacherName)}</div>${ctx.schoolName?`<div>${X(ctx.schoolName)}</div>`:""}</div></div>\n      <table class="wp-t">\n        ${row("✅",T("ما تمّ الانتهاء منه","Completed last week"),X(ctx.prevTitle||T("بداية الوحدة","Start of the unit")))}\n        ${row("📘",T("درس هذا الأسبوع","This week's lesson"),`<b>${X(ctx.lessonTitle)}</b>${two?`<br><small>${T("حصتان","Two lessons")}</small>`:""}`)}\n        ${row("🎯",T("هدف الدرس","Lesson objective"),X(os.obj))}\n        ${row("📏",T("معايير النجاح","Success criteria"),`<ol class="wp-sc">${os.list.map(x=>`<li>${soloIcon(x.lv,en,12)} ${X(x.can)}</li>`).join("")}</ol>`)}\n        ${row("🇦🇪",T("الهوية الوطنية","National identity"),ids.length?ids.map(x=>X(en?x.connection_en||x.connection_ar:x.connection_ar)).join("<br>"):T("ربط قيم الدرس بقيم المجتمع الإماراتي وقيادته الرشيدة.","Linking the lesson's values to UAE society and its leadership."))}\n        ${row("🧠","HPL",`${acps.map(x=>`<span class="wp-tag">${X(x)}</span>`).join(" ")} <span class="wp-tag v">VAA: Hard-working</span> <span class="wp-tag v">VAA: Empathetic</span>`)}\n        ${row("🔤",T("مفردات الأسبوع","Key words"),X(words||"—"))}\n        ${ev?row("📖",T("الدليل المطلوب حفظه","Evidence to memorise"),`<span class="wp-ar">${X(ev.text_ar)}</span> <small>(${X(ev.source||"")})</small>`):""}\n        ${row("➡️",T("الحصة القادمة سندرس","Next lesson we will study"),nx?`<b>${X(nxT)}</b>`:T("مراجعة الوحدة","Unit review"))}\n        ${row("📝",T("المطلوب من الطالب","What the student needs to do"),`<ul class="wp-todo"><li>${T("مراجعة ملخص الدرس على منصة حراء.","Review the lesson summary on Hiraa.")}</li><li>${T("حلّ بطاقة الخروج ولعبة الدرس.","Complete the exit ticket and the lesson game.")}</li>${ev?`<li>${T("حفظ الدليل وتسميعه.","Memorise and recite the evidence.")}</li>`:""}${nx?`<li>${T(`قراءة درس «${nxT}» قبل الحصة القادمة.`,`Read «${nxT}» before the next lesson.`)}</li>`:""}<li>${T("إحضار الدفتر.","Bring the notebook.")}</li></ul>`)}\n        ${row("👪",T("رسالة لولي الأمر","Note to parents"),T("نشكر متابعتكم، ونرجو تشجيع أبنائكم على مراجعة الدرس وتطبيق قيمه في البيت.","Thank you for your support. Please encourage your child to review the lesson and live its values at home."))}\n      </table>\n      <div class="wp-foot">${T("توقيع المعلم","Teacher's signature")}: ............  ·  ${T("توقيع ولي الأمر","Parent's signature")}: ............</div></div>`}async function wpSendDialog(host,ctx,html){const old=host.querySelector("#wpPop")
+return`<div class="pp no-tr port wp" dir="${en?"ltr":"rtl"}">\n      <div class="wp-head"><div><h1>${T("الخطة الأسبوعية","Weekly plan")}</h1><div class="wp-sub">${isAbjT(ctx.u.track)?T("أبجد","Abjad"):`${X(ctx.u.subject_id===2?T("اللغة العربية","Arabic"):ctx.u.subject_id===3?T("الدراسات الاجتماعية","Social Studies"):T("التربية الإسلامية","Islamic Education"))} · ${T("الصف "+(ORD_GRADE[ctx.grade]||ctx.grade),"Grade "+ctx.grade)} · ${X(T(ctx.u.track==="non_native"?"غير الناطقين":"الناطقون",ctx.u.track==="non_native"?"Non-Arabic speakers":"Arabic speakers"))}`}</div></div>\n        <div class="wp-meta"><div>${T("الأسبوع","Week")}: ${fd(sun)} – ${fd(thu)}</div><div>${T("المعلم","Teacher")}: ${X(ctx.teacherName)}</div>${ctx.schoolName?`<div>${X(ctx.schoolName)}</div>`:""}</div></div>\n      <table class="wp-t">\n        ${row("✅",T("ما تمّ الانتهاء منه","Completed last week"),X(ctx.prevTitle||T("بداية الوحدة","Start of the unit")))}\n        ${row("📘",T("درس هذا الأسبوع","This week's lesson"),`<b>${X(ctx.lessonTitle)}</b>${two?`<br><small>${T("حصتان","Two lessons")}</small>`:""}`)}\n        ${row("🎯",T("هدف الدرس","Lesson objective"),X(os.obj))}\n        ${row("📏",T("معايير النجاح","Success criteria"),`<ol class="wp-sc">${os.list.map(x=>`<li>${soloIcon(x.lv,en,12)} ${X(x.can)}</li>`).join("")}</ol>`)}\n        ${row(isAbjT(ctx.u.track)?"":"🇦🇪",idName(ctx.u.track,en),isAbjT(ctx.u.track)&&!ids.length?T("يسمّي الطالب قيمة من الدرس ومثالًا عليها من يومه.","The student names one value from the lesson with an example from their day."):ids.length?ids.map(x=>X(en?x.connection_en||x.connection_ar:x.connection_ar)).join("<br>"):T("ربط قيم الدرس بقيم المجتمع الإماراتي وقيادته الرشيدة.","Linking the lesson's values to UAE society and its leadership."))}\n        ${row("🧠","HPL",`${acps.map(x=>`<span class="wp-tag">${X(x)}</span>`).join(" ")} <span class="wp-tag v">VAA: Hard-working</span> <span class="wp-tag v">VAA: Empathetic</span>`)}\n        ${row("🔤",T("مفردات الأسبوع","Key words"),X(words||"—"))}\n        ${ev?row("📖",T("الدليل المطلوب حفظه","Evidence to memorise"),`<span class="wp-ar">${X(ev.text_ar)}</span> <small>(${X(ev.source||"")})</small>`):""}\n        ${row("➡️",T("الحصة القادمة سندرس","Next lesson we will study"),nx?`<b>${X(nxT)}</b>`:T("مراجعة الوحدة","Unit review"))}\n        ${row("📝",T("المطلوب من الطالب","What the student needs to do"),`<ul class="wp-todo"><li>${T("مراجعة ملخص الدرس على منصة حراء.","Review the lesson summary on Hiraa.")}</li><li>${T("حلّ بطاقة الخروج ولعبة الدرس.","Complete the exit ticket and the lesson game.")}</li>${ev?`<li>${T("حفظ الدليل وتسميعه.","Memorise and recite the evidence.")}</li>`:""}${nx?`<li>${T(`قراءة درس «${nxT}» قبل الحصة القادمة.`,`Read «${nxT}» before the next lesson.`)}</li>`:""}<li>${T("إحضار الدفتر.","Bring the notebook.")}</li></ul>`)}\n        ${row("👪",T("رسالة لولي الأمر","Note to parents"),T("نشكر متابعتكم، ونرجو تشجيع أبنائكم على مراجعة الدرس وتطبيق قيمه في البيت.","Thank you for your support. Please encourage your child to review the lesson and live its values at home."))}\n      </table>\n      <div class="wp-foot">${T("توقيع المعلم","Teacher's signature")}: ............  ·  ${T("توقيع ولي الأمر","Parent's signature")}: ............</div></div>`}async function wpSendDialog(host,ctx,html){const old=host.querySelector("#wpPop")
 if(old){old.remove()
 return}const box=document.createElement("div")
 box.id="wpPop"
@@ -6841,21 +6922,20 @@ btn.focus()}})
 window.addEventListener("hashchange",shut)}const menu=more.querySelector(".nav-more-menu")
 const all=[...document.querySelectorAll(".main-nav [data-nav], .nav-more-menu [data-nav]")]
 const by=k=>all.find(x=>x.dataset.nav===k)
-const role=!state.session?"visitor":isSuper()?"super":isEditor()?"editor":isSchoolAdmin()&&!state.teacherSchool?"admin":isStaff()?"teacher":isParent()?"parent":"student"
-const P0={visitor:["grades","about","pricing","live"],student:["my","lib","prep","live"],parent:["my","ach","grades","pricing"],teacher:["teacher","grades","tests","live"],admin:["manage","teacher","tests","grades"],super:["admin","manage","teacher","grades"],editor:["admin"]}[role]
-const P=role==="teacher"&&isHodAny()?["manage"].concat(P0.filter(x=>x!=="manage")).slice(0,4):P0
-const L={lib:role==="student"?CT("المكتبة","Library"):CT("مكتبة حراء","Hiraa Library"),my:role==="parent"?CT("أبنائي","My children"):CT("صفحتي","My page"),grades:role==="teacher"||role==="admin"||role==="super"?CT("الدروس","Lessons"):CT("الصفوف","Grades"),about:CT("كيف نعمل","How it works"),bench:CT("التشخيصي والبعدي","Diagnostic & post-tests"),pricing:CT("الباقات والأسعار","Plans & pricing"),tests:CT("اختبارات فصولي","My class tests")}
-if(/^(teacher|admin|super|editor)$/.test(role))L.ach=CT("لوحة نقاط الفصل","Class points board")
+const role=!state.session?"visitor":isSuper()?"super":isEditor()?"editor":isSchoolAdmin()&&!state.teacherSchool?"admin":isStaff()&&!state.teacherSchool&&isHodAny()?"hod":isStaff()?"teacher":isParent()?"parent":"student"
+const P0={visitor:["grades","schools","about","pricing"],student:["my","grades","homework","lib"],parent:["my","lib","grades"],teacher:["teacher","grades","homework","tests"],hod:["dept","teacher","grades","tests"],admin:["manage","overview","tests","grades"],super:["admin","manage","teacher","grades"],editor:["admin"]}[role]
+const P=role==="admin"&&(state.myClassSubjs||[]).length?["manage","overview","tests","teacher"]:P0
+const L={lib:role==="student"?CT("المكتبة","Library"):CT("مكتبة حراء","Hiraa Library"),my:role==="parent"?CT("أبنائي","My children"):CT("صفحتي","My page"),homework:role==="student"?CT("واجباتي","My homework"):CT("الواجبات","Homework"),mushaf:CT("المصحف","Mushaf"),dept:CT("قسمي","My department"),overview:CT("نظرة على المدرسة","School overview"),manage:role==="hod"?CT("إدارة القسم والمدرسة","Department & school"):role==="admin"?CT("مدرستي","My school"):CT("إدارة المدرسة","School management"),grades:role==="student"?CT("دروسي","My lessons"):role==="teacher"||role==="hod"||role==="admin"||role==="super"?CT("الدروس","Lessons"):CT("الصفوف","Grades"),about:CT("كيف نعمل","How it works"),pricing:CT("الباقات والأسعار","Plans & pricing"),tests:role==="admin"?CT("اختبارات المدرسة","School tests"):CT("اختباراتي","My tests")}
+if(/^(teacher|hod|admin|super|editor)$/.test(role))L.ach=CT("لوحة نقاط الفصل","Class points board")
 Object.keys(L).forEach(k=>{const el=by(k)
 if(el)el.textContent=L[k]})
 const pe=by("prep")
 if(pe){if(role==="student"){pe.href="#/my-tests"
-pe.textContent=CT("اختباراتي","My tests")}else{pe.href="#/prep"}}const NIC={lib:"book",schools:"door",my:"home",grades:"book",about:"bulb",pricing:"cards",live:"bolt",dive:"play",cup:"medal",divereport:"chart",memo:"mic",prep:"write",ach:"medal",enrich:"star",wasabiqu:"sprout",tests:"check",bench:"chart",maeyar:"scale",tools:"tool",arl:"type",manage:"users",teacher:"teach",admin:"eye",comps:"target",eca:"compass",books:"book",league:"medal",duel:"shuffle"}
+pe.textContent=CT("اختباراتي","My tests")}else{pe.href="#/prep"}}const NIC={lib:"book",schools:"door",my:"home",homework:"write",mushaf:"book",dept:"compass",overview:"eye",grades:"book",about:"bulb",pricing:"cards",live:"bolt",dive:"play",cup:"medal",divereport:"chart",prep:"write",ach:"medal",enrich:"star",wasabiqu:"sprout",tests:"check",maeyar:"scale",tools:"tool",arl:"type",manage:"users",teacher:"teach",admin:"eye",comps:"target",eca:"compass",league:"medal",duel:"shuffle"}
 const nicSvg=k=>{const H=window.__HIC
 return H&&H.P&&H.P[k]?`<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${H.P[k]}</svg>`:""}
 P.forEach(k=>{const el=by(k)
-if(el){el.hidden=false
-nav.appendChild(el)}})
+if(el&&!el.hidden)nav.appendChild(el)})
 all.filter(x=>!P.includes(x.dataset.nav)).forEach(x=>{menu.appendChild(x)
 const ic=nicSvg(NIC[x.dataset.nav])
 if(ic&&!x.querySelector(":scope > .nm-ic"))x.insertAdjacentHTML("afterbegin",`<span class="nm-ic">${ic}</span>`)})
@@ -6865,8 +6945,6 @@ if(i)i.remove()})
 fitHeader.ic=k=>nicSvg(NIC[k])
 rdGroupMore(role,menu)
 more.hidden=![...menu.children].some(x=>!x.hidden&&!x.classList.contains("rd-hide")&&!x.classList.contains("nm-h"))
-const cb=document.querySelector(".contact-btn")
-if(cb)cb.hidden=!!state.session
 let tb=document.getElementById("tryBtn")
 const slot=document.getElementById("authSlot")
 if(!state.session&&slot&&!tb){tb=document.createElement("a")
@@ -6875,14 +6953,8 @@ tb.className="btn btn-dawn btn-small"
 tb.href="#/try"
 tb.textContent=CT("جرّب مجانًا","Try free")
 slot.before(tb)}if(tb)tb.hidden=!!state.session
-let db=document.getElementById("demoBtn")
-if(!state.session&&tb&&!db){db=document.createElement("a")
-db.id="demoBtn"
-db.className="btn btn-ghost btn-small hdr-demo"
-db.href="#/demo"
-db.textContent=CT("اطلب عرضًا","Request a demo")
-tb.before(db)}if(db)db.hidden=!!state.session
-if(cb&&!state.session)cb.hidden=true
+const db=document.getElementById("demoBtn")
+if(db)db.remove()
 mobileMenu()
 fitHeader()}function fitHeader(){const row=document.querySelector(".site-header .header-row"),nav=row&&row.querySelector(".main-nav"),menu=document.querySelector(".nav-more-menu")
 if(!nav||!menu||getComputedStyle(nav).display==="none")return
@@ -6910,7 +6982,7 @@ function rdOn(){try{const h=location.hash
 if(/[?&]rd=1/.test(h))localStorage.setItem("hira-rd","1")
 if(/[?&]rd=0/.test(h))localStorage.setItem("hira-rd","0")
 const v=localStorage.getItem("hira-rd")
-return v==="1"||RD_DEFAULT&&v!=="0"}catch(e){return RD_DEFAULT}}const RD_MORE={student:[["تعلّم أكثر","Learn more",["enrich"]],["ألعاب وتحدّيات","Games & challenges",["dive","live","comps","ach"]],["أحفظ وأتعبّد","Memorise & worship",["memo","wasabiqu"]]],parent:[["مع ابني","With my child",["lib","ach","memo","wasabiqu"]],["الأنشطة","Activities",["comps","eca"]]],teacher:[["المتابعة","Follow up",["lib","arl","ach"]],["المنافسات","Competitions",["comps"]],["رفيق العبادة","Worship companion",["wasabiqu"]]],visitor:[["في حراء","Inside Hiraa",["enrich"]],["المدارس والتقييم","Schools & assessment",["schools","tools"]],["عن حراء","About Hiraa",["about","pricing"]]],super:[["التعلّم","Learning",["lib","enrich","arl","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","comps","ach","eca"]],["رفيق العبادة","Worship companion",["memo","wasabiqu"]],["الاختبارات","Tests",["maeyar","tests","prep"]]],admin:[["المتابعة والتقارير","Follow-up & reports",["lib","tests","arl","divereport"]],["المنافسات","Competitions",["comps"]]]}
+return v==="1"||RD_DEFAULT&&v!=="0"}catch(e){return RD_DEFAULT}}const RD_MORE={visitor:[["في حراء","Inside Hiraa",["enrich","tools","live"]]],student:[["اختباراتي وتحدياتي","Tests & challenges",["prep","live","dive","comps","ach"]],["تعلّم أكثر","Learn more",["enrich"]],["المصحف والعبادة","Mushaf & worship",["mushaf","wasabiqu"]]],parent:[["مع أبنائي","With my children",["wasabiqu","comps","eca"]],["الاشتراك","Subscription",["pricing"]]],teacher:[["في الحصة والمتابعة","In class & follow-up",["live","lib","arl","divereport","ach"]],["المنافسات والعبادة","Competitions & worship",["comps","wasabiqu"]],["الاشتراك","Subscription",["pricing"]]],hod:[["إدارة القسم","Department management",["manage"]],["في الحصة والمتابعة","In class & follow-up",["homework","live","lib","arl","divereport","ach"]],["المنافسات والعبادة","Competitions & worship",["comps","wasabiqu"]]],admin:[["المتابعة والتقارير","Follow-up & reports",["teacher","lib","arl","divereport"]],["المنافسات","Competitions",["comps"]]],super:[["التعلّم","Learning",["lib","enrich","arl","tools","divereport"]],["المنافسات والأنشطة","Competitions & activities",["live","comps","ach","eca"]],["رفيق العبادة","Worship companion",["wasabiqu"]],["الاختبارات","Tests",["maeyar","tests"]]]}
 function rdGroupMore(role,menu){document.documentElement.classList.toggle("rd",rdOn())
 menu.querySelectorAll(".nm-h").forEach(x=>x.remove())
 menu.querySelectorAll(".rd-hide").forEach(x=>x.classList.remove("rd-hide"))
@@ -9268,6 +9340,12 @@ const abjadBannerHtml=()=>!abjadOn()?"":`<div class="hc-abj mh-abj no-brand"><sp
 ;
 ;
 ;
+;let abjObs=null
+;;
+;
+;
+;
+;
 ;;;;;
 ;;;
 ;
@@ -9673,9 +9751,10 @@ sec.className="section lj-my"
 sec.innerHTML=`<div class="wrap"><h2>${CT("رحلتي في الحصص المباشرة","My live-lesson journey")}</h2>\n      <p class="muted">${CT("هذه صفحتك وحدك: ما أجبت به في الحصص المباشرة، وتقدّمك فيها. لا يراها زملاؤك.","This is just for you: your answers in live lessons and your progress. Classmates can't see it.")}</p>\n      <div class="lj-tiles"><div><b>${L.length}</b><span>${CT("حصة شاركت فيها","lessons joined")}</span></div>${n?`<div><b>${Math.round(ok*100/n)}%</b><span>${CT("إجاباتي الصحيحة","my correct answers")}</span></div>`:""}${gr.length?`<div class="g"><b>${up}/${gr.length}</b><span>${CT("حصص زاد فيها فهمي","lessons where my understanding grew")}</span></div>`:""}</div>\n      <div class="lj-list">${rows}</div></div>`
 const ph=m.querySelector(".page-head")
 if(ph)ph.after(sec)
-else m.prepend(sec)}function wsqShortcut(staff){if(!state.session)return
+else m.prepend(sec)}function wsqShortcut(staff){if(!state.session||!staff)return
+if(!(isSchoolAdmin()||isSuper()||(state.myClassSubjs||[]).includes(1)||hodSubs().includes(1)))return
 const m=document.getElementById("main")
-if(!m||m.querySelector(".wsq-short")||!staff)return
+if(!m||m.querySelector(".wsq-short"))return
 let extra=""
 if(!staff&&window.HiraaWasabiquMini){try{const mi=window.HiraaWasabiquMini(state.session.user.id)||{}
 if(mi.due)extra=`<b>${mi.due}</b> ${CT("مراجعة مستحقّة اليوم","reviews due today")}`}catch(e){}}const sec=document.createElement("section")
@@ -10479,7 +10558,8 @@ resumeCard(more,key)
 {const gs=main.querySelector(".gs-sec"),q2=main.querySelector(".v2-quals")
 const after=q2||ladderSec
 if(gs&&after&&after.parentNode)after.after(gs)}trackFirst(key,ladderSec)}async function trackFirst(key,ladderSec){if(!ladderSec)return
-const TWO={islamic:1,arabic:1,social:1},hasTrk=/[?&]track=(native|non_native)\b/.test(location.hash)
+if(state.session&&isStudent()){document.documentElement.classList.remove("v2-trk-pick")
+return}const TWO={islamic:1,arabic:1,social:1},hasTrk=/[?&]track=(native|non_native)\b/.test(location.hash)
 let f=null
 if(!(TWO[key]&&!hasTrk)){try{f=await subjectFacts(key)}catch(e){}}else f={native:[1],nn:[1]}
 if(!f||!f.native.length||!f.nn.length){document.documentElement.classList.remove("v2-trk-pick")
@@ -10522,7 +10602,8 @@ const p=h1.nextElementSibling
 if(p&&p.tagName==="P"&&/^الصف/.test(p.textContent.trim()))p.remove()}const side=main.querySelector(".side-card")
 if(side){side.setAttribute("tabindex","0")
 side.setAttribute("role","region")
-side.setAttribute("aria-label",T2("نواتج التعلم للصف","Grade learning outcomes"))}unitNav()}function trkCrumb(hsh){const tq=(/^#\/year\/.*[?&]track=(native|non_native)\b/.exec(hsh)||[])[1],sq=(/[?&]subject=([a-z]+)/.exec(hsh)||[])[1]
+side.setAttribute("aria-label",T2("نواتج التعلم للصف","Grade learning outcomes"))}unitNav()}function trkCrumb(hsh){if(state.session&&isStudent())return
+const tq=(/^#\/year\/.*[?&]track=(native|non_native)\b/.exec(hsh)||[])[1],sq=(/[?&]subject=([a-z]+)/.exec(hsh)||[])[1]
 const cr=main.querySelector(".page-head .crumbs")
 if(!tq||!sq||!cr||cr.querySelector(".v2-trk-crumb"))return
 const a=document.createElement("a")
@@ -10726,7 +10807,7 @@ const dTests=dash.querySelector(".dash-tests")
 let testsCard=null
 if(dTests){testsCard=document.createElement("div")
 testsCard.className="v2-tests"
-testsCard.innerHTML=`<h2>${T2("اختبارات الفصل","Class tests")}</h2>`
+testsCard.innerHTML=`<h2>${T2("التشخيصي والبعدي","Diagnostic & post-tests")}</h2>`
 testsCard.appendChild(dTests)
 const tn=String(rtTermNow()),rest=[...dTests.children].filter(r=>{const m=r.firstElementChild&&r.firstElementChild.textContent.match(/(\d)\s*$/),b=r.querySelector("[data-topen]")
 return m&&m[1]!==tn&&b&&b.dataset.on!=="true"})
@@ -10804,7 +10885,8 @@ if(!ul){const pp=at.querySelector("p")
 if(pp)pp.remove()
 ul=document.createElement("ul")
 at.appendChild(ul)}ul.insertAdjacentHTML("beforeend",M.map(m=>{const lbl=m.label||String(m.key).split("|").slice(1).join("|").replace(/#/g,"…")
-return`<li>📌 ${esc(lbl)} <span class="muted">· ${T2("أسنده إليك","Assigned by")} ${esc(m.by||"")}${m.due?" · "+T2("الموعد","due")+" "+esc(new Date(m.due).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})):""}</span></li>`}).join(""))
+const pinIc=`<svg class="v2-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`
+return`<li>${pinIc}${esc(lbl)} <span class="muted">· ${T2("أسنده إليك","Assigned by")} ${esc(m.by||"")}${m.due?" · "+T2("الموعد","due")+" "+esc(new Date(m.due).toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{weekday:"long",day:"numeric",month:"long"})):""}</span></li>`}).join(""))
 attnAdd("")},()=>{})
 const curChip=bar.querySelector('[aria-current="true"]')
 const clsId=curChip?((curChip.getAttribute("href")||"").match(/class=([\w-]+)/)||[])[1]||"":""
@@ -10818,7 +10900,8 @@ const{data:sc}=await sb.from("lesson_self_checks").select("student_id, level").e
 const help=(sc||[]).filter(x=>x.level===1).map(x=>(roster.find(r=>r.id===x.student_id)||{}).name).filter(Boolean)
 const n=(sc||[]).length,at=wrap.querySelector(".v2-attn")
 if(!at||!n)return
-const line=`<li>🏮 <a href="#/lanterns?class=${esc(clsId)}">${T2(`قناديل درس اليوم: اختارها ${n} من ${roster.length}`,`Today's lanterns: ${n} of ${roster.length} chose`)}</a>${help.length?` · <b>${T2("يحتاجون مساعدة","Need help")}:</b> ${help.map(esc).join("، ")}`:""}</li>`
+const lanIc=`<svg class="v2-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M8.3 7.6C8.6 5.3 10 4 12 4s3.4 1.3 3.7 3.6M6.8 7.6h10.4l-1.7 10.8h-7zM8 21.5h8"/></svg>`
+const line=`<li>${lanIc}<a href="#/lanterns?class=${esc(clsId)}">${T2(`قناديل درس اليوم: اختارها ${n} من ${roster.length}`,`Today's lanterns: ${n} of ${roster.length} chose`)}</a>${help.length?` · <b>${T2("يحتاجون مساعدة","Need help")}:</b> ${help.map(esc).join("، ")}`:""}</li>`
 let ul=at.querySelector("ul")
 if(!ul){at.querySelector("p")&&at.querySelector("p").remove()
 ul=document.createElement("ul")
@@ -10924,7 +11007,7 @@ const nL=n=>n===1?"درسًا واحدًا":n===2?"درسين":n<=10?`${n} در�
 const kv=(views||[]).filter(v=>v.student_id===kidId&&v.lessons),ka=(atts||[]).filter(a=>a.student_id===kidId&&a.max_score)
 const head=document.createElement("div")
 head.className="v2-kid-head"
-head.innerHTML=`<span class="v2-av" aria-hidden="true">${esc(first.slice(0,1))}</span><div><h2>${esc(name)}</h2><small>${k.year_group?T2(`الصف ${ORD[k.year_group]||k.year_group}`,`Grade ${k.year_group}`):""}${k.track?" · "+(k.track==="native"?T2("الناطقون بالعربية","Arabic speakers"):T2("غير الناطقين بالعربية","Non-Arabic speakers")):""}</small></div>`
+head.innerHTML=`<span class="v2-av" aria-hidden="true">${esc(first.slice(0,1))}</span><div><h2>${esc(name)}</h2><small>${k.year_group?T2(`الصف ${ORD[k.year_group]||k.year_group}`,`Grade ${k.year_group}`):""}${k.track?" · "+(k.track==="native"?T2("الناطقون بالعربية","Arabic speakers"):T2("غير الناطقين بالعربية","Non-Arabic speakers")):""}</small><div><a class="v2-kid-ach" href="#/achievements?student=${encodeURIComponent(kidId)}">${T2(`سجل إنجازات ${esc(first)} ←`,`${esc(first)}'s achievements →`)}</a></div></div>`
 const go=card.querySelector(".kid-go")
 if(go)head.appendChild(go)
 const status=document.createElement("p")
@@ -10962,7 +11045,8 @@ const em=sup.querySelector(".v2-empty")
 if(em)em.remove()
 let ul=sup.querySelector("ul")
 if(!ul){ul=document.createElement("ul")
-sup.appendChild(ul)}ul.insertAdjacentHTML("afterbegin",L.map(x=>`<li>🏮 <a href="#/lesson/${esc(x.lessons.code)}">${esc(LANG==="en"&&x.lessons.title_en?x.lessons.title_en:x.lessons.title_ar)}</a> <span class="muted">${T2(`${V("اختار","اختارت")} «أحتاج مساعدة» بعد الدرس`,"chose «I need help» after the lesson")}</span></li>`).join(""))},()=>{})
+sup.appendChild(ul)}const lanIc=`<svg class="v2-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M8.3 7.6C8.6 5.3 10 4 12 4s3.4 1.3 3.7 3.6M6.8 7.6h10.4l-1.7 10.8h-7zM8 21.5h8"/></svg>`
+ul.insertAdjacentHTML("afterbegin",L.map(x=>`<li>${lanIc}<a href="#/lesson/${esc(x.lessons.code)}">${esc(LANG==="en"&&x.lessons.title_en?x.lessons.title_en:x.lessons.title_ar)}</a> <span class="muted">${T2(`${V("اختار","اختارت")} «أحتاج مساعدة» بعد الدرس`,"chose «I need help» after the lesson")}</span></li>`).join(""))},()=>{})
 enrKids.then(R=>{const r=R.filter(x=>x.student_id===kidId),box=grid.querySelector(".v2-prog")
 if(!r.length||!box)return
 const of=st=>r.filter(x=>x.status===st),D=of("assessed"),S=of("submitted"),W=of("progress"),nU=n=>n===1?"وحدة واحدة":n===2?"وحدتين":n%100>=3&&n%100<=10?`${n} وحدات`:`${n} وحدة`,eU=n=>`${n} unit${n===1?"":"s"}`
@@ -11099,10 +11183,12 @@ if(state.shellKey!==k){state.shellKey=k
 if(!(p0==="grades"))rtShell(p0,parts,params)}}if(p0==="complete")return pageComplete()
 if(p0==="mfa")return pageMfa()
 if(p0==="security")return pageSecurity()
-if(p0===""&&kcOn()){location.replace("#/my")
+if(p0===""&&state.session&&!(isSuper()&&/[?&]public=1/.test(location.hash))){location.replace(homeHash())
 return}if(p0==="")return pageHome()
 if(p0==="section"&&parts[1])return pageSection(decodeURIComponent(parts[1]))
-if(p0==="grades"&&!params.get("subject")&&!params.get("track"))return pageGradesIndex()
+if(p0==="grades"&&studentLock()){const sx=params.get("subject")
+location.replace(lockGradeHref(/^(islamic|arabic|social)$/.test(sx||"")?sx:undefined))
+return}if(p0==="grades"&&!params.get("subject")&&!params.get("track"))return pageGradesIndex()
 if(p0==="grades"&&!/^(native|non_native)$/.test(params.get("track")||"")&&/^(islamic|arabic|social)$/.test(params.get("subject")||"islamic")){location.replace("#/section/"+(params.get("subject")||"islamic"))
 return}if(p0==="grades")return pageGrades(params)
 if(p0==="year"&&/^(\d+|-1)$/.test(parts[1]||"")){const y=Number(parts[1])
@@ -11139,8 +11225,8 @@ if(p0==="my"){await pageMy()
 if(isParent())fmBadge(document.getElementById("main")).catch(()=>{})
 await arMyCard()
 plMyCard().catch(()=>{})
-if(isStudent()){wsqShortcut(false)
-hpShortcut().catch(()=>{})}liveJourneyCard().catch(()=>{})
+if(isStudent())hpShortcut().catch(()=>{})
+liveJourneyCard().catch(()=>{})
 setTimeout(()=>{try{installCard()}catch(e){}},1800)
 await injectNow()
 calStrip().catch(()=>{})
@@ -11540,8 +11626,12 @@ if(q.length<2){out.innerHTML=""
 return}const my=++seq
 const{data}=await sb.from("lessons").select("code, title_ar, title_en, units(year_group, term, track, subject_id, title_ar)").ilike("search_norm",`%${q}%`).eq("is_published",true).limit(300)
 if(my!==seq)return
-const rows=srchSort((data||[]).filter(l=>l.units),q,l=>({title:en&&l.title_en?l.title_en:l.title_ar,alt:en?l.title_ar:l.title_en,year:l.units.year_group,term:l.units.term,track:l.units.track,subj:l.units.subject_id})).slice(0,30)
-out.innerHTML=rows.length?rows.map(l=>`<a class="s-item" href="#/lesson/${esc(l.code)}"><strong>${esc(en&&l.title_en?l.title_en:l.title_ar)}</strong>\n          <span class="muted">${esc(subjLabel(l.units.subject_id,en))} · ${l.units.year_group<=0?l.units.year_group===0?en?"KG2":"الروضة الثانية":en?"KG1":"الروضة الأولى":en?"Grade "+l.units.year_group:"الصف "+(ORD_GRADE[l.units.year_group]||l.units.year_group)} · ${en?"Term "+l.units.term:TERMS[l.units.term]} · ${en?l.units.track==="native"?"Arabic speakers":l.units.track==="non_native"?"Non-Arabic speakers":String(l.units.track).toUpperCase():{native:"الناطقون بالعربية",non_native:"غير الناطقين"}[l.units.track]||TRACK_SHORT[l.units.track]||l.units.track}</span></a>`).join(""):`<p class="muted" style="padding:14px">${en?"No lessons found.":"لا توجد دروس بهذا الاسم."}</p>`
+const lk=studentLock()
+const rows=srchSort((data||[]).filter(l=>{if(!l.units)return false
+if(lk){if(l.units.track!==lk.track)return false
+if(lk.grades.length&&!lk.grades.includes(Number(l.units.year_group)))return false
+if(lk.subjects&&!lk.subjects.includes(SUBJECT_BY_ID[l.units.subject_id]))return false}return true}),q,l=>({title:en&&l.title_en?l.title_en:l.title_ar,alt:en?l.title_ar:l.title_en,year:l.units.year_group,term:l.units.term,track:l.units.track,subj:l.units.subject_id})).slice(0,30)
+out.innerHTML=rows.length?rows.map(l=>`<a class="s-item" href="#/lesson/${esc(l.code)}"><strong>${esc(en&&l.title_en?l.title_en:l.title_ar)}</strong>\n          <span class="muted">${esc(subjLabel(l.units.subject_id,en))} · ${l.units.year_group<=0?l.units.year_group===0?en?"KG2":"الروضة الثانية":en?"KG1":"الروضة الأولى":en?"Grade "+l.units.year_group:"الصف "+(ORD_GRADE[l.units.year_group]||l.units.year_group)} · ${en?"Term "+l.units.term:TERMS[l.units.term]}${lk?"":` · ${en?l.units.track==="native"?"Arabic speakers":l.units.track==="non_native"?"Non-Arabic speakers":String(l.units.track).toUpperCase():{native:"الناطقون بالعربية",non_native:"غير الناطقين"}[l.units.track]||TRACK_SHORT[l.units.track]||l.units.track}`}</span></a>`).join(""):`<p class="muted" style="padding:14px">${en?"No lessons found.":"لا توجد دروس بهذا الاسم."}</p>`
 out.querySelectorAll("a").forEach(x=>x.onclick=()=>d.close())},250)}
 inp.focus()}
 applyLangChrome();(function liveNow(){let busy=false,dismissed={}
@@ -11560,7 +11650,7 @@ b.id="lnBar"
 b.setAttribute("role","alert")
 b.style.cssText="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;max-width:94vw;display:flex;align-items:center;gap:10px;background:#0F6E72;color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 8px 26px rgba(0,0,0,.28);font:700 14px/1.4 inherit"
 document.body.appendChild(b)}b.dir=en?"ltr":"rtl"
-b.innerHTML=`<span>🔴 ${en?"Live lesson now:":"حصة مباشرة الآن:"} <b>${esc(L.title||"")}</b></span><button id="lnGo" style="border:0;border-radius:99px;padding:7px 16px;font:800 14px inherit;background:#FFD25C;color:#3A2A00;cursor:pointer">${en?"Join":"ادخل"}</button><button id="lnX" aria-label="x" style="border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">✕</button>`
+b.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#FF6B6B"/></svg>${en?"Live lesson now:":"حصة مباشرة الآن:"} <b>${esc(L.title||"")}</b></span><button id="lnGo" style="border:0;border-radius:99px;padding:7px 16px;font:800 14px inherit;background:#FFD25C;color:#3A2A00;cursor:pointer">${en?"Join":"ادخل"}</button><button id="lnX" aria-label="x" style="border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer">✕</button>`
 document.getElementById("lnX").onclick=()=>{dismissed[L.id]=1
 hide()}
 document.getElementById("lnGo").onclick=async()=>{const r=await sb.rpc("dl_join_mine",{p_live:L.id})
