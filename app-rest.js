@@ -1,5 +1,5 @@
 "use strict"
-window.__restBuild="78d8b568c3b7"
+window.__restBuild="097e1fc548f8"
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -508,8 +508,6 @@ var arSubOk=sid=>{const k=(state.session?state.session.user.id:"")+":"+sid
 if(ARS[k])return ARS[k]
 return ARS[k]=sb.rpc("ar_sub_ok",{p_student:sid}).then(({data,error})=>{if(error){delete ARS[k]
 return false}return!!data})}
-var spNorm=s=>String(s||"").replace(/[ً-ْٰـ]/g,"").replace(/\s+/g," ").trim()
-var SP_BANK=[["التاء المربوطة والتاء المفتوحة","1–2","مَدْرَسَة شَجَرَة حَديقَة سَيّارَة فاطِمَة بَنات مُعَلِّمات أَصْوات بُيوت بِنْت"],["اللام الشمسية واللام القمرية","1–2","الشَّمْس القَمَر النّور الكِتاب السَّماء البَحْر الدَّرْس الوَلَد الطّالِب الزَّهْرَة"],["همزة القطع وهمزة الوصل","2–4","أَحْمَد إِسْلام أُمّ أُخْت إِبْريق اِسْتَمِعْ اِنْطَلَقَ اُكْتُبْ اِبْن اِمْرَأَة"],["الهمزة المتوسطة","3–5","سُؤال مُؤْمِن بِئْر ذِئْب رَأْس فَأْس سَأَلَ يَسْأَلُ رِئَة مُؤَدَّب"],["الهمزة المتطرفة","3–6","سَماء شاطِئ بُطْء لُؤْلُؤ مَلْجَأ هُدوء شَيْء دِفْء قَرَأَ مُبْتَدَأ"],["الألف اللينة في آخر الكلمة","3–5","دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],["تنوين الفتح","2–4","كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب","4–6","هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]]
 var spMonday=d=>{const x=new Date((d||rdDay(0))+"T12:00:00Z"),w=x.getUTCDay()
 x.setUTCDate(x.getUTCDate()+(w===6?2:w===0?1:1-w))
 return x.toISOString().slice(0,10)}
@@ -517,7 +515,18 @@ var spWeekLbl=wk=>{const a=new Date(wk+"T12:00:00Z"),b=new Date(a)
 b.setUTCDate(b.getUTCDate()+4)
 const f=x=>x.toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short",timeZone:"UTC"})
 return`${f(a)} – ${f(b)}`}
-var spSay=t=>{const v=spVoice()
+var spClip=t=>SP_AUD[String(t||"").trim()]||SP_AUD[spNorm(t)]||""
+var spHasAudio=t=>!!(spClip(t)||spVoice())
+var spSay=t=>{const p=spClip(t)
+if(p){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(spEl)spEl.pause()}catch(e){}const a=spEl=new Audio(rdSndBase()+p)
+a.play().catch(()=>{const v=spVoice()
+if(v){speechSynthesis.cancel()
+const u=new SpeechSynthesisUtterance(t)
+u.voice=v
+u.lang=v.lang
+u.rate=.8
+speechSynthesis.speak(u)}})
+return true}const v=spVoice()
 if(!v)return false
 speechSynthesis.cancel()
 const u=new SpeechSynthesisUtterance(t)
@@ -596,17 +605,18 @@ if(mode==="fix")return spFix(stage,l.tries[0].results.filter(r=>!r.ok).map(r=>l.
 return spSelf(stage,l,sid,params)};(document.getElementById("main")||document).querySelectorAll("[data-spm]").forEach(b=>b.onclick=()=>run(b.dataset.spm,Ls.find(x=>x.id===b.dataset.l)))}var spClose=`<button class="btn btn-ghost btn-small sp-x" onclick="this.closest('#spStage').innerHTML=''">✕</button>`
 var spSpk=(t,lbl)=>`<button class="btn btn-ghost btn-small" data-say="${esc(t)}">🔊 ${lbl}</button>`
 var spWireSay=el=>el.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{if(!spSay(b.dataset.say))toast(CT("لا يتوفّر صوت عربي في هذا الجهاز؛ اطلب من أحد أفراد أسرتك أن يقرأ.","No Arabic voice on this device; ask a family member to read."))})
-function spStudy(st,l){st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("ادرس الكلمات","Study the words")}</h2><p class="muted">${CT("اقرأ كل كلمة، ولاحظ طريقة كتابتها، ثم اكتبها مرتين على ورقة.","Read each word, notice how it is written, then copy it twice.")}</p>\n      <div class="sp-study">${l.words.map(w=>`<div><b>${esc(w.w)}</b>${w.s?`<small>${esc(w.s)}</small>`:""}${spVoice()?spSpk(w.w,""):""}</div>`).join("")}</div></div>`
+function spStudy(st,l){st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("ادرس الكلمات","Study the words")}</h2><p class="muted">${CT("اقرأ كل كلمة، ولاحظ طريقة كتابتها، ثم اكتبها مرتين على ورقة.","Read each word, notice how it is written, then copy it twice.")}</p>\n      <div class="sp-study">${l.words.map(w=>`<div><b>${esc(w.w)}</b>${w.s?`<small>${esc(w.s)}</small>`:""}${spHasAudio(w.w)?spSpk(w.w,""):""}</div>`).join("")}</div></div>`
 spWireSay(st)}function spSelf(st,l,sid,params){const W=l.words,ans=[]
 let i=0
 const hasV=!!spVoice()
 const step=()=>{if(i>=W.length)return finish()
 const w=W[i]
-st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("اختبر نفسي","Test myself")} <small class="muted"><bdi dir="ltr">${i+1}/${W.length}</bdi></small></h2>\n        <div class="sp-prog"><i style="width:${Math.round(i/W.length*100)}%"></i></div>\n        ${hasV?`<div class="sp-say">${spSpk(w.w,CT("استمع للكلمة","Hear the word"))}${w.s?spSpk(w.s,CT("الجملة","Sentence")):""}</div>`:`<p class="sp-noav">🔇 ${CT("لا يتوفّر صوت عربي في هذا الجهاز. اطلب من أحد أفراد أسرتك أن يقرأ لك الكلمة رقم","No Arabic voice. Ask someone to read word number")} <b>${i+1}</b>${CT("، أو استعمل «إملاء مع الأسرة».",", or use Family dictation.")}</p>`}\n        <input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${esc(CT("اكتب الكلمة هنا","Type the word"))}">\n        <div class="sp-acts"><button class="btn btn-dawn" id="spNx">${i+1<W.length?CT("التالي ←","Next →"):CT("صحّح ✔","Check ✔")}</button></div></div>`
+const hw=spHasAudio(w.w)
+st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("اختبر نفسي","Test myself")} <small class="muted"><bdi dir="ltr">${i+1}/${W.length}</bdi></small></h2>\n        <div class="sp-prog"><i style="width:${Math.round(i/W.length*100)}%"></i></div>\n        ${hw?`<div class="sp-say">${spSpk(w.w,CT("استمع للكلمة","Hear the word"))}${w.s&&spHasAudio(w.s)?spSpk(w.s,CT("الجملة","Sentence")):""}</div>`:`<p class="sp-noav">🔇 ${CT("لا يتوفّر صوت عربي في هذا الجهاز. اطلب من أحد أفراد أسرتك أن يقرأ لك الكلمة رقم","No Arabic voice. Ask someone to read word number")} <b>${i+1}</b>${CT("، أو استعمل «إملاء مع الأسرة».",", or use Family dictation.")}</p>`}\n        <input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${esc(CT("اكتب الكلمة هنا","Type the word"))}">\n        <div class="sp-acts"><button class="btn btn-dawn" id="spNx">${i+1<W.length?CT("التالي ←","Next →"):CT("صحّح ✔","Check ✔")}</button></div></div>`
 spWireSay(st)
 const inp=document.getElementById("spIn")
 inp.focus()
-if(hasV)setTimeout(()=>spSay(w.w),250)
+if(hw)setTimeout(()=>spSay(w.w),250)
 const go=()=>{ans[i]={i,typed:inp.value}
 i++
 step()}
@@ -5115,14 +5125,14 @@ try{cards=await ftLoad(sid)}catch(e){return}const c=cards[0]
 if(!c)return
 const S=c.saved||{}
 el.innerHTML=`<div class="hp-mini ft-mini"><h3>🍽️ ${T("حديث المائدة","Dinner talk")} ${S.talked?`<small class="hp-tag ok">✓ ${T("تحدّثتم","done")}</small>`:""}</h3>\n      <p>🗣️ «${esc(c.think||"")}»</p><p class="muted">${T("من درس","From")}: ${esc(en&&c.title_en?c.title_en:c.title_ar)} · ${T(ftSub(c,0),ftSub(c,1))}</p>\n      <a class="btn ${S.talked?"btn-ghost":"btn-dawn"} btn-small" href="#/family-talk?student=${sid}">${S.talked?T("افتح البطاقة","Open the card"):T(`تحدّث مع ${first} الليلة`,`Talk with ${first} tonight`)}</a></div>`}var HS_ICONS=["⭐","🙋","🌙","🧸","🍽️","🤲","🗣️","📵","🦷","📚","🤝","🕌","📖","🏫","👂"]
-var HS_FROM=[["يُلحّ في الطلب","Nags for things","🙋","يطلب مرة واحدة وينتظر بهدوء","Asks once and waits calmly","شكرًا لأنك طلبت مرة وانتظرت بهدوء","Thank you for asking once and waiting calmly",1],["يصرخ حين يغضب","Shouts when upset","🗣️","يتكلّم بصوت هادئ حين يغضب","Uses a calm voice when angry","أعجبني أنك تكلّمت بهدوء وأنت غاضب","I loved how you spoke calmly while upset",1],["يضرب أخاه","Hits his sibling","🤝","يستعمل كلامه بدل يديه","Uses words, not hands","قلتَ لأخيك ما يضايقك بكلامك، هذا تصرّف الكبار","You used your words with your brother: that's grown-up",1],["ينام متأخرًا","Sleeps late","🌙","يذهب إلى فراشه في موعده","Goes to bed on time","ذهبتَ إلى فراشك في موعدك دون تذكير كثير","You went to bed on time without many reminders",1],["الألعاب في كل مكان","Toys everywhere","🧸","يرتّب ألعابه بعد اللعب","Tidies toys after playing","رتّبت ألعابك وحدك، والغرفة صارت جميلة","You tidied your toys by yourself: the room looks great",1],["يرفض إغلاق الشاشة","Won't turn the screen off","📵","يغلق الشاشة حين ينتهي الوقت دون جدال","Turns the screen off when time's up","أغلقت الشاشة في وقتها دون جدال، شكرًا","You switched off on time without arguing: thank you",1],["يقوم عن المائدة قبل أن ينتهي","Leaves the table","🍽️","يجلس على المائدة حتى ينتهي","Stays at the table until done","جلستَ معنا حتى انتهيت، وسمّيت الله","You stayed with us until you finished",1],["لا يستجيب حين نطلب منه","Doesn't listen","👂","يستجيب من أول مرة نطلب فيها","Responds the first time we ask","استجبتَ من أول مرة، هذا يسعدني","You did it the first time I asked: that makes me happy",1],["يؤجّل الواجب","Puts off homework","📚","يبدأ واجبه في وقته المحدد","Starts homework at the set time","بدأت واجبك في وقته بنفسك","You started your homework on time by yourself",5],["يتأخر عن الصلاة","Delays prayer","🕌","يصلّي الصلاة في وقتها","Prays on time","صلّيت في الوقت، تقبّل الله منك","You prayed on time: may Allah accept it",5],["ردوده جافة مع الكبار","Rude replies to elders","🤲","يردّ على الكبار بأدب","Answers elders politely","ردّك على جدّك كان مؤدبًا وجميلًا","Your reply to grandpa was polite and kind",5],["كثير الشكوى","Complains a lot","🤲","يقول الحمد لله ويذكر نعمة كل يوم","Names one blessing every day","ذكرتَ نعمة اليوم، الحمد لله على نعمه","You named a blessing today",5]]
 var HS_GIFTS=[["كراسة رسم","A drawing book"],["نزهة مع الأب","An outing with Dad"],["يختار عشاء الجمعة","Chooses Friday dinner"],["قصة إضافية قبل النوم","An extra bedtime story"],["لعبة يختارها مع الأسرة","A family game they choose"],["رحلة إلى الحديقة","A trip to the park"],["يطبخ مع الأم","Cooks with Mum"],["زيارة الجد والجدة","Visit to grandparents"]]
 var HS_TIPS=[["«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ»","رواه مسلم"],["«إِنَّ اللهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ»","رواه البخاري"],["«إن الرفق لا يكون في شيء إلا زانه. ولا ينزع من شيء إلا شانه»","رواه مسلم"],["«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»","رواه البخاري"],["«مَنْ لَا يَرْحَمُ لَا يُرْحَمُ»","رواه البخاري"],["قال أنس رضي الله عنه: «خَدَمْتُ النَّبِيَّ ﷺ عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ، وَلَا لِمَ صَنَعْتَ، وَلَا أَلَّا صَنَعْتَ»","رواه البخاري"],["«كُلُّكُمْ رَاعٍ، وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ»","رواه البخاري"],["«يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا»","رواه البخاري"],["«وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»","رواه البخاري"]]
 var hsDay=(s,n)=>{const x=new Date(s+"T12:00:00Z")
 x.setUTCDate(x.getUTCDate()+n)
 return x.toISOString().slice(0,10)}
 var hsLevel=st=>HS_LV.filter(v=>st>=v).length
-function hsSay(text,en){if(!window.speechSynthesis){toast(CT("القراءة الصوتية غير متاحة في هذا المتصفح","Read-aloud is not available in this browser"))
+function hsSay(text,en){const p=HS_AUD[String(text||"").trim()]
+const tts=()=>{if(!window.speechSynthesis){toast(CT("القراءة الصوتية غير متاحة في هذا المتصفح","Read-aloud is not available in this browser"))
 return}speechSynthesis.cancel()
 const u=new SpeechSynthesisUtterance(text),ar=!en&&/[؀-ۿ]/.test(text)
 const V=speechSynthesis.getVoices()||[],v=ar?V.find(x=>/^ar(-|_|$)/i.test(x.lang)&&/google|natural|online/i.test(x.name))||V.find(x=>/^ar(-|_|$)/i.test(x.lang)):null
@@ -5130,7 +5140,10 @@ u.lang=ar?"ar-SA":"en-GB"
 if(v)u.voice=v
 u.rate=.85
 speechSynthesis.speak(u)
-if(ar&&!v&&V.length)toast(CT("لا يوجد صوت عربي في هذا الجهاز؛ جرّبوا من الجوال.","No Arabic voice on this device; try a phone."))}function hsFridge(D,first){const w=window.open("","_blank")
+if(ar&&!v&&V.length)toast(CT("لا يوجد صوت عربي في هذا الجهاز؛ جرّبوا من الجوال.","No Arabic voice on this device; try a phone."))}
+if(p){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(hsEl)hsEl.pause()}catch(e){}const a=hsEl=new Audio(rdSndBase()+p)
+a.play().catch(tts)
+return}tts()}function hsFridge(D,first){const w=window.open("","_blank")
 if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","Allow pop-ups to print"))
 return}const days=["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],st=D.steps||[],lv=hsLevel(D.stars),g=(D.gifts||[])[lv]
 w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الثلاجة · ${esc(first)}</title><style>\n      @font-face{font-family:Alexandria;src:url(${location.origin}/art/fonts/alexandria-arabic.woff2);font-weight:100 900;font-display:swap;size-adjust:88%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:Alexandria;src:url(${location.origin}/art/fonts/alexandria-latin.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6-02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}@font-face{font-family:Alexandria;src:url(${location.origin}/art/fonts/alexandria-latin-ext.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+0100-0130,U+0132-0151,U+0154-024F,U+02B0-02C5,U+0300-036F,U+1E00-1EFF}@font-face{font-family:Alexandria;src:url(${location.origin}/art/fonts/alexandria-symbols.woff2);font-weight:100 900;font-display:swap;size-adjust:94%;unicode-range:U+2070-20A0,U+2116,U+2126,U+2150-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-22FF,U+25A0-25CA}h1,.n,td.b,th{font-family:Alexandria,system-ui,-apple-system,sans-serif}\n      @page{size:A4 landscape;margin:10mm}body{font-family:Alexandria,system-ui,-apple-system,sans-serif;color:#142033;margin:0}\n      h1{text-align:center;font-size:30pt;margin:0 0 2mm}.sub{text-align:center;font-size:14pt;margin:0 0 6mm;color:#555}\n      table{width:100%;border-collapse:separate;border-spacing:3mm}th{font-size:15pt}td.b{font-size:17pt;font-weight:700;width:30%;border:2px solid #2F8FDB;border-radius:12px;padding:3mm}\n      td.b small{display:block;font-size:11pt;font-weight:400;color:#555;margin-top:1mm}td.c{text-align:center;vertical-align:middle}.o{width:21mm;height:21mm;border:2.5px dashed #2F8FDB;border-radius:50%;margin:auto}\n      .ic{font-size:26pt}.foot{display:flex;justify-content:space-between;font-size:13pt;margin-top:5mm}.gift{border:2px solid #2F8FDB;border-radius:12px;padding:3mm 6mm;background:#EBF4FB}</style></head><body>\n      <h1>قناديل ${esc(first)} هذا الأسبوع ⭐</h1><p class="sub">ارسم قنديلًا في الدائرة كل يوم تفعلها فيه 🌟 والقنديل لا يُمسح أبدًا</p>\n      <table><thead><tr><th></th>${days.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>\n      ${(st.length?st:[{icon:"⭐",title:""}]).map(s=>`<tr><td class="b"><span class="ic">${esc(s.icon||"⭐")}</span> ${esc(s.title)}${s.praise?`<small>«${esc(s.praise)}»</small>`:""}</td>${days.map(()=>'<td class="c"><div class="o"></div></td>').join("")}</tr>`).join("")}\n      </tbody></table><div class="foot"><span class="gift">🎁 ${g?`هديتي القادمة: ${esc(g)}`:"هديتي القادمة: ______________"}</span><span>⭐ ${D.stars} قنديل حتى الآن · منصة حراء</span></div>\n      <script>onload=()=>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise((r)=>setTimeout(r,2500))]).then(()=>setTimeout(()=>print(),200))<\/script></body></html>`)
