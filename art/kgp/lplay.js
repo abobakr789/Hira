@@ -972,7 +972,7 @@ if(m[1]==="2")return m[2]==="1"&&FAM[n-1]?[...FAM[n-1]]:null
 const at=n%5?ABC[n-1-Math.floor(n/5)]:null
 return n<=34&&at?[at]:null}
 const needLetter=()=>window.HiraKGLetter?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script")
-s.src="art/kgp/letter.js?v=1"
+s.src="art/kgp/letter.js?v=2"
 s.onload=ok
 s.onerror=()=>{s.remove()
 no()}

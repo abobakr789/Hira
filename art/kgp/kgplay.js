@@ -1,4 +1,4 @@
-window.HiraKG=function(){const V="15"
+window.HiraKG=function(){const V="16"
 let DATA={},VOICE={},run=0,audio=null,said="",saidF="",mineSay=0
 let voiceP
 const load=sub=>DATA[sub]||(DATA[sub]=Promise.all([fetch("art/kgp/data"+(sub?"-"+sub:"")+".json?v="+V).then(r=>{if(!r.ok)throw 0
@@ -939,7 +939,7 @@ s.onload=y
 s.onerror=()=>{s.remove()
 no()}
 document.head.append(s)})
-const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=3",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=7",()=>window.HiraKGL)])
+const needLetter=()=>Promise.all([js("art/kgp/letter.js?v=4",()=>window.HiraKGLetter),js("art/kgp/lplay.js?v=8",()=>window.HiraKGL)])
 function letterTile(host,o,Z){const b=document.createElement("button"),one=Z.length===1
 b.type="button"
 b.className="kgp-trip"
@@ -959,7 +959,7 @@ b.querySelector("small").textContent=o.en?"Could not open. Check the internet an
 host.querySelector(".kgp-hero").after(b)}const ACTS="1-07 1-08 1-09 1-10 1-11 1-12 1-14 1-22 1-23 1-24 2-07 2-08 2-09 2-10 2-11 2-12 2-14 2-23 2-24".split(" ")
 const actKey=code=>{const m=/^KG([12])-NN?-T1-L(\d+)$/.exec(code||""),k=m&&m[1]+"-"+m[2]
 return ACTS.includes(k)?k:null}
-const needAct=()=>js("art/kgp/act.js?v=4",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=7",()=>window.HiraKGL))
+const needAct=()=>js("art/kgp/act.js?v=5",()=>window.HiraKGAct).then(()=>js("art/kgp/lplay.js?v=8",()=>window.HiraKGL))
 const ACT={m:"hiraa.kga.",i:"؟",t:"ماذا تفعل؟",s:"مواقف نختار فيها التصرّف الحسن",te:"What should you do?",se:"Choose the kind thing to do",sub:"ie",g:"do",get:(k,en)=>needAct().then(()=>window.HiraKGAct.load("ie-"+k,en))}
 const ACT12={"Y1-N":{"1-03":"sidq","1-12":"hayawan","2-03":"nazafa","2-04":"awn","2-05":"usra","2-10":"birr","3-01":"makhluqat","3-04":"taam","3-06":"tasamuh","3-07":"ziraa"},"Y1-NN":{"1-03":"sidq","1-12":"hayawan","2-03":"nazafa","2-04":"awn","2-05":"usra","2-11":"birr","3-01":"makhluqat","3-04":"taam","3-07":"tasamuh","3-08":"ziraa"},"Y2-N":{"1-05":"khayr","2-05":"amana","2-11":"taam","3-02":"najwa","3-05":"ihtiram","3-08":"nabat","3-10":"jiran"}}
 ACT12["Y2-NN"]=ACT12["Y2-N"]
@@ -970,7 +970,7 @@ const THEN={...ACT,m:"hiraa.kgh.",i:`<img alt="" src="art/icons-v13/clock.webp" 
 const WORK={...THEN,m:"hiraa.kgw.",i:`<img alt="" src="art/icons-v13/boat.webp" style="width:62px;margin-top:8px">`,t:"مهن أجدادي",s:"نعرف كيف عمل الأجداد في البحر"},SOUQ={...THEN,m:"hiraa.kgq.",i:`<img alt="" src="art/icons-v15/shopping-bags.webp" style="width:62px;margin-top:8px">`,t:"السوق قديمًا والآن",s:"أين نشتري حاجاتنا؟",te:"The souq, then and now",se:"Where do we buy what we need?"}
 const TALE={...ACT,m:"hiraa.kgt.",i:`<img alt="" src="art/icons-v13/open-book.webp" style="width:62px;margin-top:8px">`,t:"أرتّب القصة",s:"نرتّب أحداث القصة، ثم نجيب عن سؤالين",te:"",se:"",sub:"ar",get:k=>needAct().then(()=>window.HiraKGAct.load("ar-"+k))}
 const SOC={"SS-KG2-N-T2-L08":[THEN,"ss-08"],"SS-KG2-NN-T2-L08":[THEN,"ss-08"],"SS-Y2-T3-L10":[THEN,"ss-10"],"SS-Y2-T3-L11":[THEN,"ss-12"],"SS-Y2-T3-L12":[THEN,"ss-12"],"SS-Y1-T2-L01":[THEN,"ss-naql"],"SS-Y1-T2-L02":[THEN,"ss-naql"],"SS-Y1-T2-L03":[THEN,"ss-naql"],"SS-Y1-T2-L04":[WORK,"ss-mihan"],"SS-Y1-T2-L06":[WORK,"ss-mihan"],"SS-Y1-NN-T2-L14":[THEN,"ss-madi"],"SS-Y1-NN-T3-L06":[SOUQ,"ss-souq"]}
-const need2=(f,ok)=>js(`art/kgp/${f}.js?v=1`,ok).then(()=>js("art/kgp/lplay.js?v=7",()=>window.HiraKGL))
+const need2=(f,ok)=>js(`art/kgp/${f}.js?v=1`,ok).then(()=>js("art/kgp/lplay.js?v=8",()=>window.HiraKGL))
 const SURAH={m:"hiraa.kgs.",i:`<img alt="" src="art/icons-v13/open-book.webp" style="width:62px;margin-top:8px">`,t:"أرتّب السورة",s:"نستمع إلى السورة، ثم نرتّب آياتها",te:"Order the surah",se:"Listen, then put the ayahs in order",sub:"ie",g:"surah",get:k=>need2("surah",()=>window.HiraKGSurah).then(()=>window.HiraKGSurah.load(k))}
 const READ={m:"hiraa.kgr.",i:`<img alt="" src="art/icons-v13/pencil.webp" style="width:58px;margin-top:8px">`,t:"أركّب وأقرأ",s:"نركّب الكلمة من مقاطعها، ثم نقرؤها",te:"Build and read",se:"Build the word from its parts, then read it",sub:"ar",g:"mk",q:["rd"],get:k=>need2("read",()=>window.HiraKGRead).then(()=>window.HiraKGRead.load(k))}
 const VOX={...READ,m:"hiraa.kgv.",i:`<img alt="" src="art/icons-v13/speaking.webp" style="width:62px;margin-top:8px">`,t:"أقرأ بصوتي",s:"أقرأ وأسمع صوتي. لا يُحفظ التسجيل ولا يُرسل",te:"Read in my voice",se:"Read, then hear yourself. Nothing is saved or sent",g:"vo",q:[]}
@@ -1035,7 +1035,7 @@ return`<tr><th scope="row">${esc(x.n)}</th>${r?`<td>${vo?T(`${r.total} جمل`,`
 const s=box.querySelector("select")
 if(s)s.onchange=()=>draw(s.value)}
 draw()}}const mapKey=code=>({"SS-KG1-N-T2-L05":"1-05","SS-KG2-N-T2-L05":"2-05","SS-KG1-NN-T2-L05":"1-05","SS-KG2-NN-T2-L05":"2-05","SS-Y1-NN-T3-L01":"2-05"}[code]||null)
-const needMap=()=>js("art/kgp/map.js?v=2",()=>window.HiraKGMap).then(()=>js("art/kgp/lplay.js?v=7",()=>window.HiraKGL))
+const needMap=()=>js("art/kgp/map.js?v=3",()=>window.HiraKGMap).then(()=>js("art/kgp/lplay.js?v=8",()=>window.HiraKGL))
 const guestKey=code=>{const m=/^SN-Y[12]-T2-L0([235])$/.exec(code||"")
 return m?"sn-0"+m[1]:null}
 function tile(host,o){const C=cards(o.code,o.en),Z=letters(o.code)

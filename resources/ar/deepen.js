@@ -27,7 +27,7 @@ im.onload=()=>{clearTimeout(t)
 r(1)}
 im.onerror=()=>{clearTimeout(t)
 r(0)}
-im.src="../../../resources/slides/img/"+CODE+"-cover.webp"})
+im.src="../../../art/reader/"+CODE+"-cover.webp"})
 return{cover,l,sc:sc.data||[],sm:(sm.data||{}).content||{},bt:bt.data||[],idl:idl.data||[],bank:bank&&bank.data||[]}}function build(D){const stage=document.getElementById("stage"),S=[...stage.querySelectorAll(".sl")]
 const ref=S.find(s=>s.querySelector(".hlogo"))||S[0]
 LOGO=(S[1]||ref).querySelector(".hlogo")?(S[1]||ref).querySelector(".hlogo").innerHTML:""
@@ -92,7 +92,7 @@ cur=[]
 n=0}cur.push(p)
 n+=bare(p).length+15})
 if(cur.length)pages.push(cur)}const tt=String(t.title||"اِقْرَأْ").split(" — "),mainT=E(tt[0]),auth=tt.slice(1).join(" — ")
-const pill=t.kind==="study"?"📘 نَصُّ الدَّرْسِ":"📖 اِقْرَأْ",src=t.kind==="study"?"📘 نَصٌّ مِنْ إِعْدادِ حِراءٍ"+(t.pages?" · 📖 كِتابُ الطّالِبِ ص "+E(t.pages):""):"📖 كِتابُ الطّالِبِ "+E(t.pages?"ص "+t.pages:""),COVER="../../../resources/slides/img/"+CODE+"-cover.webp"
+const pill=t.kind==="study"?"📘 نَصُّ الدَّرْسِ":"📖 اِقْرَأْ",src=t.kind==="study"?"📘 نَصٌّ مِنْ إِعْدادِ حِراءٍ"+(t.pages?" · 📖 كِتابُ الطّالِبِ ص "+E(t.pages):""):"📖 كِتابُ الطّالِبِ "+E(t.pages?"ص "+t.pages:""),COVER="../../../art/reader/"+CODE+"-cover.webp"
 if(pages.length>1){pre.push(slide(`d-text${ti}`,mainT,pill,`<div class="rdk" data-ia>`+pages.map((pg,pi)=>{SEEN=new Set
 const ln=pg.reduce((a,p)=>a+bare(p).length,0),mx=Math.max(...pg.map(p=>bare(p).length)),rf=t.kind==="poem"?pg.length<=4&&mx<60?50:pg.length<=5&&mx<70?44:pg.length<=6?38:34:ln<=230?44:ln<=300?40:ln<=370?36:ln<=430?33:30
 return`<div class="rdp${pi===0?" on":""}${t.kind==="poem"?" poem":""}${D.cover?"":" nopic"}" style="--rf:${rf}px">`+(D.cover?`<div class="sp2"><img src="${COVER}" alt=""></div>`:"")+`<div class="stx">`+pg.map(p=>`<p>${GLX(p)}</p>`).join("")+`</div></div>`}).join("")+`</div><div class="rdnav"><button data-ia onclick="hxRd(this,-1)">→ السّابِقُ</button><span class="rdc" dir="ltr">1 / ${pages.length}</span><button data-ia onclick="hxRd(this,1)">التّالي ←</button><span class="rdnote">${src}${auth?` · ✍️ ${E(auth)}`:""}</span>`+(GM.size?`<span class="rdnote" style="right:auto;left:0">✨ اُنْقُرِ الْكَلِمَةَ الْمُظَلَّلَةَ لِمَعْناها</span>`:"")+`</div>`,"[القراءة] قراءة نموذجية ثم قراءة الطلاب صفحةً صفحة بزرّي السابق والتالي، مع النقر على الكلمات المظلّلة لعرض معانيها.",8))

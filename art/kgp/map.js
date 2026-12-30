@@ -112,7 +112,7 @@ b.onclick=()=>{b.onclick=null
 c.noHelp()
 burst(b)
 act("big")
-later(c.done,900)}}}}}const load=async(key,en,base="art/kgp/")=>{const r=await fetch(base+"map.json?v=2")
+later(c.done,900)}}}}}const load=async(key,en,base="art/kgp/")=>{const r=await fetch(base+"map.json?v=3")
 if(!r.ok)throw new Error(key)
 const D=await r.json()
 if(!D.lv[key])throw new Error(key)

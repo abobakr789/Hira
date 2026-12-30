@@ -231,7 +231,7 @@ b.onclick=()=>{b.onclick=null
 c.noHelp()
 burst(b)
 act("big")
-later(c.done,900)}}}}}const load=async(key,en,base="art/kgp/")=>{const r=await fetch(`${base}act-${key}${en?"-en":""}.json?v=3`)
+later(c.done,900)}}}}}const load=async(key,en,base="art/kgp/")=>{const r=await fetch(`${base}act-${key}${en?"-en":""}.json?v=4`)
 if(!r.ok)throw new Error(key)
 const D=await r.json()
 TXT=D.txt

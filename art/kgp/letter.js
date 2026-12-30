@@ -326,7 +326,7 @@ wait[pid]=setTimeout(()=>sync(pid),900)}
 const LV={a:{t:"الروضة الأولى",g:["lsee","lfind","lwrite"]},b:{t:"الروضة الثانية والصف الأول",g:ORDER,rest:3}}
 const ABC=[..."أبتثجحخدذرزسشصضطظعغفقكلمنهوي"]
 async function journey(host,{base="art/kgp/",pid,level,letters,back}){pid=pid||"guest"
-const V="?v=1",get=async f=>{const r=await fetch(base+f+V)
+const V="?v=2",get=async f=>{const r=await fetch(base+f+V)
 if(!r.ok)throw new Error(f)
 return r.json()},CUR=`hiraa.kgl.cur.${pid}`
 let ALL;[ALL,TXT]=await Promise.all([get("letters.json"),get("letter-txt.json")])
