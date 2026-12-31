@@ -570,3 +570,26 @@ button,select,textarea{font-family:inherit;color:inherit}
   .hv-stage-wrap.is-overlay-open:not(:fullscreen) .hv-hs{display:none}
   .hv-stage-wrap:not(:fullscreen) .hv-hs{padding:12px 22px 12px 16px;font-size:26px}
 }
+
+/* ---------- Hiraa Cinema v4: Rapid Multi-Shot 2D Animation & 2-Voice Dialogue ---------- */
+.hv-cinema-stage{position:absolute;inset:0;overflow:hidden;background:#0B1D36}
+.hv-cshot{position:absolute;inset:0;overflow:hidden;will-change:opacity}
+.hv-cshot-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;will-change:transform}
+.hv-cshot-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .35s ease;pointer-events:none}
+.hv-spk-pill{
+  position:absolute;top:114px;inset-inline-start:44px;z-index:4;
+  display:flex;align-items:center;gap:12px;padding:9px 24px;border-radius:99px;
+  background:rgba(10,27,50,0.82);color:#fff;border:2px solid #2CC0C9;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:26px;font-weight:700;transition:opacity .25s ease,border-color .25s ease;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,0.55);
+}
+.hv-spk-pill.is-boy{border-color:#F7C948}
+.hv-spk-pill.is-boy .hv-eq i{background:#F7C948}
+.hv-cshot-callout{
+  position:absolute;top:112px;left:50%;transform:translateX(-50%);z-index:4;
+  background:rgba(10,27,50,0.82);color:#F4F7FB;border:2px solid rgba(44,192,201,0.68);
+  border-radius:99px;padding:10px 34px;font-size:32px;font-weight:700;white-space:nowrap;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 32px -12px rgba(0,0,0,0.55);transition:opacity .28s ease;
+}

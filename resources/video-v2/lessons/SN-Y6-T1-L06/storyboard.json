@@ -6,14 +6,14 @@
     "titlePlain": "آداب المجالس",
     "subject": "الدراسات الاجتماعية والسنع",
     "grade": "الصف السادس",
-    "track": "الحلقة الثانية",
-    "theme": "g5_g8",
+    "track": "سينما حراء التفاعلية v4",
+    "theme": "g9_g12",
     "dir": "rtl",
     "bilingual": false,
     "audioFile": "lessons/SN-Y6-T1-L06/audio.mp3",
     "engineOffset": 0,
     "duration": 57.23,
-    "status": "رسوم كتب حراء + Kore حيّ"
+    "status": "سينما حراء التفاعلية v4 + Kore حيّ"
   },
   "chapters": [
     {
@@ -22,7 +22,15 @@
     },
     {
       "t": 12.49,
-      "label": "4 محطات لدخول المجلس"
+      "label": "الاستئذان: هود / هدا"
+    },
+    {
+      "t": 19.2,
+      "label": "السلام والجلوس"
+    },
+    {
+      "t": 27.4,
+      "label": "القهوة والإنصات"
     },
     {
       "t": 32.13,
@@ -33,6 +41,21 @@
       "label": "المجالس مدارس"
     }
   ],
+  "pulsePolls": [
+    {
+      "id": "p_hood",
+      "at": 31.58,
+      "title": "توقّف تفاعلي سريع",
+      "question": "ماذا يردّ أهل المجلس على من يستأذن عند الباب قائلًا: «هود»؟",
+      "options": [
+        "هَدا",
+        "أَتَرَخَّصُ",
+        "آمُرْ"
+      ],
+      "correct": 0,
+      "explain": "«هود!» استئذان مهذّب قبل الدخول، و«هَدا!» ترحيب وإذن بالدخول."
+    }
+  ],
   "camera": [
     [
       0,
@@ -41,10 +64,10 @@
       0
     ],
     [
-      12.49,
-      1.03,
+      32.13,
+      1.02,
       0,
-      -6
+      -4
     ],
     [
       57.23,
@@ -59,8 +82,20 @@
       "whoosh"
     ],
     [
-      12.99,
+      7.2,
       "pop"
+    ],
+    [
+      12.790000000000001,
+      "spark"
+    ],
+    [
+      19.2,
+      "pop"
+    ],
+    [
+      27.4,
+      "chime"
     ],
     [
       32.63,
@@ -423,67 +458,122 @@
   ],
   "scenes": [
     {
-      "id": "sn6_s1",
-      "type": "editorial_hook",
+      "id": "sn6_cinema",
+      "type": "cinema_story",
       "start": 0.0,
-      "end": 12.49,
-      "first": true,
-      "kicker": "السَّنَعُ · الصَّفُّ السّادِسُ",
-      "headline": "امْتِحانٌ بِلا وَرَقَةٍ وَلا قَلَمٍ",
-      "subline": "كَيْفَ تَنْجَحُ في أَوَّلِ زِيارَةٍ لِمَجْلِسٍ كَبيرٍ مَعَ جَدِّكَ؟",
-      "chips": [
-        "هود / هَدا",
-        "الْإِنْصاتُ",
-        "أَتَرَخَّصُ"
-      ],
-      "art": {
-        "src": "assets/book_art/sn6_majlis.webp"
-      }
-    },
-    {
-      "id": "sn6_s2",
-      "type": "interactive_map_timeline",
-      "start": 12.49,
       "end": 32.13,
-      "heading": "أَرْبَعُ مَحَطّاتٍ لِآدابِ الْمَجْلِسِ",
-      "hubs": [],
-      "milestones": [
+      "first": true,
+      "shots": [
         {
-          "id": "s1",
-          "year": "1",
-          "at": 12.89,
-          "title": "عند الباب",
-          "detail": "ينادي «هود!» وينتظر الإذن «هدا» قبل الدخول ولو كان الباب مفتوحًا."
+          "id": "c1",
+          "start": 0.0,
+          "end": 7.2,
+          "first": true,
+          "image": "assets/book_art/sn6v4_01_intro.webp",
+          "pan": "right",
+          "zoomFrom": 1.02,
+          "zoomTo": 1.09,
+          "speaker": "الجدّ وراشد",
+          "speakerRole": "grandfather",
+          "callout": "امْتِحانٌ بِلا وَرَقَةٍ وَلا قَلَمٍ"
         },
         {
-          "id": "s2",
-          "year": "2",
-          "at": 16.490000000000002,
-          "title": "السلام",
-          "detail": "يسلّم بصوت مسموع، يصافح صاحب المجلس ثم اليمين فاليسار."
+          "id": "c2",
+          "start": 7.2,
+          "end": 12.49,
+          "image": "assets/book_art/sn6v4_02_rashid_ask.webp",
+          "pan": "left",
+          "zoomFrom": 1.01,
+          "zoomTo": 1.1,
+          "speaker": "راشد",
+          "speakerRole": "rashid",
+          "callout": "كَيْفَ أَنْجَحُ في أَدَبِ الْمَجْلِسِ؟"
         },
         {
-          "id": "s3",
-          "year": "3",
-          "at": 19.990000000000002,
-          "title": "الحديث",
-          "detail": "يتجنب الحديث الجانبي والضحك، ويخالف الرأي بهدوء."
+          "id": "c3",
+          "start": 12.49,
+          "end": 19.2,
+          "image": "assets/book_art/sn6v4_03_door_hood.webp",
+          "pan": "right",
+          "zoomFrom": 1.02,
+          "zoomTo": 1.1,
+          "speaker": "المحطة 1 · عند الباب",
+          "speakerRole": "grandfather",
+          "callout": "«هود!» ← الاستئذان  ·  «هَدا!» ← الإذن"
         },
         {
-          "id": "s4",
-          "year": "4",
-          "at": 23.490000000000002,
-          "title": "الخروج",
-          "detail": "لا يطيل الجلوس، ويقف مستأذنًا بقوله: «أترخص»."
+          "id": "c4",
+          "start": 19.2,
+          "end": 23.4,
+          "image": "assets/book_art/sn6v4_04_greeting.webp",
+          "pan": "left",
+          "zoomFrom": 1.02,
+          "zoomTo": 1.09,
+          "speaker": "المحطة 2 · السلام",
+          "speakerRole": "grandfather",
+          "callout": "السَّلامُ وَالْمُصافَحَةُ بِأَدَبٍ"
+        },
+        {
+          "id": "c5",
+          "start": 23.4,
+          "end": 27.4,
+          "image": "assets/book_art/sn6v4_05_seating.webp",
+          "pan": "right",
+          "zoomFrom": 1.02,
+          "zoomTo": 1.09,
+          "speaker": "المحطة 2 · الجلوس",
+          "speakerRole": "rashid",
+          "callout": "اجْلِسْ حَيْثُ انْتَهى بِكَ الْمَجْلِسُ"
+        },
+        {
+          "id": "c6",
+          "start": 27.4,
+          "end": 32.13,
+          "last": true,
+          "image": "assets/book_art/sn6v4_06_coffee_listen.webp",
+          "pan": "left",
+          "zoomFrom": 1.02,
+          "zoomTo": 1.09,
+          "speaker": "المحطة 3 · الإنصات",
+          "speakerRole": "grandfather",
+          "callout": "الْإِنْصاتُ وَعَدَمُ الْمُقاطَعَةِ"
         }
       ],
-      "hint": "انقر على أي محطة لعرض أدبها الموثّق."
+      "hotspots": [
+        {
+          "id": "hs_door",
+          "x": 14,
+          "y": 70,
+          "at": 13.0,
+          "end": 19.0,
+          "label": "أدب الباب",
+          "title": "الاستئذان بـ «هود»",
+          "detail": "ننادي «هود!» عند الباب وننتظر الردّ «هَدا!» ولو كان الباب مفتوحًا حفظًا لخصوصية أهل البيت."
+        },
+        {
+          "id": "hs_coffee",
+          "x": 84,
+          "y": 70,
+          "at": 27.6,
+          "end": 32.13,
+          "label": "أدب القهوة والإنصات",
+          "title": "الدلّة في اليسار والفنجان في اليمين",
+          "detail": "من سنع القهوة العربية الإمساك بالدلّة باليسار وتقديم الفنجان باليمين، والإنصات للكبار بلا مقاطعة."
+        }
+      ]
     },
     {
       "id": "sn6_s3",
       "type": "compare_matrix",
       "start": 32.13,
       "end": 43.9,
+      "backdrop": {
+        "src": "assets/book_art/sn6v4_07_rulers_majlis.webp",
+        "pan": "right",
+        "zoomFrom": 1.02,
+        "zoomTo": 1.09,
+        "scrim": "dark"
+      },
       "heading": "عِباراتُ مَجالِسِ الْحُكّامِ وَالشُّيوخِ",
       "columns": [
         "الْمَوْقِفُ",
@@ -568,9 +658,11 @@
       "start": 43.9,
       "end": 57.23,
       "backdrop": {
-        "src": "assets/book_art/sn6_majlis.webp",
+        "src": "assets/book_art/sn6v4_08_leave_closing.webp",
         "pan": "left",
-        "scrim": "light"
+        "zoomFrom": 1.02,
+        "zoomTo": 1.09,
+        "scrim": "dark"
       },
       "quote": "«الْمَجالِسُ مَدارِسُ» — تَتَعَلَّمُ فيها الْإِنْصاتَ وَالْحِوارَ وَاحْتِرامَ الدَّوْرِ.",
       "pillars": [
@@ -578,21 +670,28 @@
           "num": "1",
           "title": "اسْتِئْذانٌ",
           "desc": "عند الدخول وعند الخروج.",
-          "at": 44.699999999999996
+          "at": 44.699999999999996,
+          "highlightAt": 45.1,
+          "highlightEnd": 48.1
         },
         {
           "num": "2",
           "title": "إِنْصاتٌ",
           "desc": "بلا حديث جانبي أو مقاطعة.",
-          "at": 46.1
+          "at": 46.1,
+          "highlightAt": 48.1,
+          "highlightEnd": 51.1
         },
         {
           "num": "3",
           "title": "هُدوءٌ",
           "desc": "في عرض الرأي المختلف.",
-          "at": 47.5
+          "at": 47.5,
+          "highlightAt": 51.1,
+          "highlightEnd": 57.23
         }
       ],
+      "debateCta": "اختبر فهمك في التحدّي",
       "endCardAt": 56.029999999999994
     }
   ],
@@ -622,7 +721,7 @@
           "عند الباب واقفًا"
         ],
         "correct": 1,
-        "reviewAt": 16.490000000000002,
+        "reviewAt": 23.5,
         "explanation": "جلس حيث انتهى به المجلس."
       },
       {
@@ -634,7 +733,7 @@
           "الإنصات وانتظار الدور"
         ],
         "correct": 2,
-        "reviewAt": 19.990000000000002,
+        "reviewAt": 27.5,
         "explanation": "احترام الدور والإنصات أساس نجاح المجلس والصف."
       }
     ]
