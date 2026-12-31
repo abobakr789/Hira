@@ -44,7 +44,9 @@ if(GLYPH[k])return GLYPH[k]
 if(DRAWN[k])return DRAWN[k]
 if(window.HiraGP&&window.HiraGP[k])return window.HiraGP[k]
 if(PICS[k]&&window.HI)return window.HI.pic(PICS[k],{size:48})
-return""}const SKIP="hg-i, script, style, svg, textarea, input, select, option, [contenteditable], .mf, .quran-ref"
+return""}const plain=tok=>tok.replace(/[\uFE0E\uFE0F]|[\u{1F3FB}-\u{1F3FF}]/gu,"").replace(/\u200D[\u2640\u2642]/g,"")
+function pic(tok){const v=window.HiraGPI&&window.HiraGPI[plain(tok)]
+return v?`<img src="${new URL("art/"+(/^qpic/.test(v)?v:"icons-"+v+".webp"),location.href.split("#")[0]).href}" alt="" draggable="false">`:art(tok)}const SKIP="hg-i, script, style, svg, textarea, input, select, option, [contenteditable], .mf, .quran-ref"
 function swap(node){const par=node.parentElement
 if(!par||par.closest(SKIP))return
 const t=node.nodeValue
@@ -54,7 +56,7 @@ RE.lastIndex=0
 const frag=document.createDocumentFragment()
 let last=0,m,hit=false
 while(m=RE.exec(t)){if(m[0]==="×"&&t.trim()!=="×")continue
-const a=art(m[0])
+const a=pic(m[0])
 if(!a)continue
 const el=document.createElement("hg-i")
 if(GLYPH[m[0].replace(/[\uFE0E\uFE0F]/g,"")])el.className="ink"
@@ -69,13 +71,17 @@ if(root.nodeType!==1||root.closest(SKIP))return
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[]
 let n
 while(n=w.nextNode())list.push(n)
-list.forEach(swap)}const seen=new WeakSet
+list.forEach(swap)}function redo(el){const b=el.lastElementChild,k=b&&b.tagName==="B"?b.textContent:""
+if(!k||!(window.HiraGPI&&window.HiraGPI[plain(k)])||el.querySelector("img"))return
+el.innerHTML=pic(k)+"<b></b>"
+el.lastChild.textContent=k}const seen=new WeakSet
 function watch(root){if(!root||seen.has(root))return
 seen.add(root)
 new MutationObserver(muts=>muts.forEach(m=>{if(m.type==="characterData")swap(m.target)
 else m.addedNodes.forEach(scan)})).observe(root,{childList:true,subtree:true,characterData:true})
 scan(root)
-pictures(()=>scan(root))}let loading=null
+pictures(()=>{root.querySelectorAll("hg-i:not(.hg-pic):not(.ink)").forEach(redo)
+scan(root)})}let loading=null
 function pictures(done){if(window.HiraGP||!window.HIRA_PICS_URL)return
 if(!loading)loading=new Promise((ok,no)=>{const el=document.createElement("script")
 el.src=window.HIRA_PICS_URL
@@ -84,4 +90,4 @@ el.onerror=()=>{el.remove()
 loading=null
 no()}
 document.head.append(el)})
-loading.then(done,()=>{})}return{watch,art}}()
+loading.then(done,()=>{})}return{watch,art,pic}}()
