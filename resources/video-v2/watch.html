@@ -31,6 +31,7 @@
     .seek-ticks{position:absolute;inset:0;pointer-events:none;direction:ltr}
     .seek-tick{position:absolute;top:7px;width:2px;height:8px;background:rgba(255,255,255,.55);border-radius:2px;transform:translateX(-50%)}
     .seek-tick.is-act{top:5px;width:6px;height:12px;background:#7EE0E6;border:1px solid #fff;border-radius:3px}
+    .seek-tick.is-pulse{top:4px;width:7px;height:14px;background:#F7C948;border:1px solid #0B1D36;border-radius:4px}
     .ctrl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
     .ctrl-l,.ctrl-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .cbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}
@@ -63,7 +64,7 @@
     .ed-st.is-err{color:var(--bad)}
     html.is-embed body{background:transparent;min-height:0}
     html.is-embed .shell{max-width:100%;padding:0}
-    html.is-embed .topbar,html.is-embed .ed{display:none !important}
+    html.is-embed .topbar,html.is-embed .ed,html.is-embed .theme-grp{display:none !important}
     html.is-embed .player-card{border-radius:16px;box-shadow:none}
     html.is-embed .panel{margin-top:10px}
   </style>
@@ -129,7 +130,7 @@
           <button type="button" class="chip is-active" id="modeStu">طالب ذاتي</button>
           <button type="button" class="chip" id="modeCls">وضع الصف</button>
         </div>
-        <div class="grp">
+        <div class="grp theme-grp">
           <span class="lbl">السمة:</span>
           <button type="button" class="chip" data-th="kg_g4">KG–G4</button>
           <button type="button" class="chip" data-th="g5_g8">G5–G8</button>
@@ -244,6 +245,7 @@
           (d.chapters || []).forEach((c) => { const t = document.createElement('span'); t.className = 'seek-tick'; t.style.left = Math.min(100, (c.t / dur) * 100) + '%'; seekTicks.appendChild(t); });
           const ms = (d.scenes || []).find((x) => x.activeTask);
           if (ms) { const t = document.createElement('span'); t.className = 'seek-tick is-act'; t.style.left = Math.min(100, (ms.activeTask.triggerAt / dur) * 100) + '%'; seekTicks.appendChild(t); }
+          (d.pulsePolls || []).forEach((pp) => { const t = document.createElement('span'); t.className = 'seek-tick is-pulse'; t.style.left = Math.min(100, (pp.at / dur) * 100) + '%'; seekTicks.appendChild(t); });
           chaptersGrid.innerHTML = '';
           (d.chapters || []).forEach((c) => {
             const b = document.createElement('button'); b.type = 'button'; b.className = 'ch-btn'; b.dataset.t = String(c.t);

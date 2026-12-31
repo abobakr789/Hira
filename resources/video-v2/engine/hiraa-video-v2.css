@@ -410,3 +410,139 @@ button,select,textarea{font-family:inherit;color:inherit}
 .trace-status{font-size:14px;font-weight:700;color:var(--navy);padding:6px 16px;border-radius:99px;background:#FBF7EE;border:1px solid var(--line)}
 .trace-status.is-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
 .trace-status.is-warn{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+
+/* ---------- Hiraa Video v3: Backdrops, Glass Cards, Spotlight, Hotspots, Pulse Poll & Debate Vote ---------- */
+.hv-bg-backdrop{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:#0B1D36}
+.hv-bg-backdrop-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;will-change:transform}
+.hv-bg-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,19,36,0.56) 0%,rgba(7,19,36,0.34) 44%,rgba(7,19,36,0.68) 100%)}
+.hv-bg-scrim.is-warm{background:linear-gradient(180deg,rgba(16,32,52,0.52) 0%,rgba(28,36,42,0.28) 46%,rgba(12,26,44,0.68) 100%)}
+.hv-bg-scrim.is-light{background:linear-gradient(180deg,rgba(250,246,236,0.72) 0%,rgba(250,246,236,0.58) 52%,rgba(242,235,221,0.82) 100%)}
+.hv-scene.has-backdrop > *:not(.hv-bg-backdrop):not(.hv-hotspots){position:relative;z-index:2}
+
+/* Elevated frosted glass styling when running over a full-bleed documentary painting */
+.theme-g9_g12 .has-backdrop .mx-row,
+.theme-g9_g12 .has-backdrop .lx-branch,
+.theme-g9_g12 .has-backdrop .lx-synth,
+.theme-g9_g12 .has-backdrop .mp-map-card,
+.theme-g9_g12 .has-backdrop .mp-callout,
+.theme-g9_g12 .has-backdrop .ps-pillar,
+.theme-g9_g12 .has-backdrop .eh-card,
+.theme-g9_g12 .has-backdrop .qh-card,
+.theme-g9_g12 .has-backdrop .qh-meaning,
+.theme-g9_g12 .has-backdrop .qh-guide{
+  background:rgba(10,27,50,0.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-color:rgba(191,236,238,0.32);box-shadow:0 22px 46px -18px rgba(0,0,0,0.52);
+}
+.theme-g9_g12 .has-backdrop .mx-head{background:rgba(10,126,134,0.44);border-color:rgba(44,192,201,0.72)}
+.theme-g9_g12 .has-backdrop .hv-head{background:rgba(10,27,50,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.theme-g9_g12 .has-backdrop .lx-note-bar{background:rgba(10,27,50,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#EBF4FA}
+.theme-g9_g12 .has-backdrop .mp-node strong,.theme-g9_g12 .has-backdrop .mp-node span{text-shadow:0 2px 10px rgba(0,0,0,0.8)}
+.theme-g9_g12 .has-backdrop .ps-quote{
+  background:rgba(10,27,50,0.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:20px;padding:20px 40px;box-shadow:0 20px 44px -16px rgba(0,0,0,0.5);
+}
+
+.theme-g5_g8 .has-backdrop .mx-row,
+.theme-g5_g8 .has-backdrop .lx-branch,
+.theme-g5_g8 .has-backdrop .lx-synth,
+.theme-g5_g8 .has-backdrop .mp-map-card,
+.theme-g5_g8 .has-backdrop .mp-callout,
+.theme-g5_g8 .has-backdrop .ps-pillar,
+.theme-g5_g8 .has-backdrop .eh-card{
+  background:rgba(255,252,245,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-color:rgba(221,212,192,0.92);box-shadow:0 18px 40px -18px rgba(16,42,76,0.28);
+}
+.theme-g5_g8 .has-backdrop .ps-quote{
+  background:rgba(255,252,245,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:20px;padding:20px 40px;
+}
+
+.is-wcag .has-backdrop .mx-row,
+.is-wcag .has-backdrop .lx-branch,
+.is-wcag .has-backdrop .mp-callout,
+.is-wcag .has-backdrop .ps-pillar,
+.is-wcag .has-backdrop .eh-hero-glass{background:rgba(7,19,36,0.96) !important;color:#fff !important}
+
+/* Hero Documentary Glass Card (editorial_hook with full-bleed backdrop) */
+.eh-hero-glass{
+  max-width:1240px;width:100%;margin:0 auto;padding:44px 56px;border-radius:30px;text-align:center;
+  background:rgba(10,27,50,0.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:2px solid rgba(44,192,201,0.52);box-shadow:0 28px 64px -20px rgba(0,0,0,0.6);
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.theme-g5_g8 .eh-hero-glass,.theme-kg_g4 .eh-hero-glass{
+  background:rgba(255,252,245,0.88);border-color:#0A7E86;color:#102A4C;
+}
+.eh-hero-glass .eh-headline{font-size:68px;margin-bottom:4px;line-height:1.32}
+.eh-hero-glass .eh-subline{font-size:32px;margin-bottom:10px;line-height:1.5;max-width:1020px}
+.eh-hero-glass .eh-kicker{margin-bottom:4px}
+
+/* Synced Spotlight on matrix rows, lexicon branches/synthesis & synthesis pillars */
+.mx-body,.lx-branch,.lx-synth,.ps-pillar{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,opacity .28s ease,background-color .28s ease}
+.mx-body.is-spot,.lx-branch.is-spot,.lx-synth.is-spot,.ps-pillar.is-spot{
+  transform:scale(1.028) translateY(-4px) !important;
+  border-color:#2CC0C9 !important;
+  box-shadow:0 26px 54px -16px rgba(44,192,201,0.48),0 0 0 4px rgba(44,192,201,0.34) !important;
+  z-index:3;opacity:1 !important;
+}
+.theme-g9_g12 .mx-body.is-spot,.theme-g9_g12 .lx-branch.is-spot,.theme-g9_g12 .ps-pillar.is-spot{
+  background:rgba(12,72,94,0.84) !important;
+}
+.theme-g5_g8 .mx-body.is-spot,.theme-g5_g8 .lx-branch.is-spot,.theme-g5_g8 .ps-pillar.is-spot{
+  background:#E7F7F8 !important;
+}
+.mx-body.is-dim,.lx-branch.is-dim{opacity:0.52 !important}
+
+/* Interactive Synced Visual Hotspots */
+.hv-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hv-hs{
+  position:absolute;transform:translate(-50%,-50%);pointer-events:auto;
+  display:flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;border-radius:99px;
+  background:rgba(10,27,50,0.84);color:#fff;border:2px solid #2CC0C9;cursor:pointer;
+  font-size:21px;font-weight:700;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 12px 28px -8px rgba(0,0,0,0.55);transition:transform .2s,background .2s,opacity .35s;
+}
+.hv-hs:hover{transform:translate(-50%,-50%) scale(1.06);background:rgba(10,126,134,0.92)}
+.hv-hs.is-visited{border-color:#9ADADF;background:rgba(10,27,50,0.72)}
+.hv-hs-dot{position:relative;width:14px;height:14px;border-radius:50%;background:#2CC0C9;display:block;flex-shrink:0}
+.hv-hs-dot::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #2CC0C9;
+  animation:hvBeacon 1.9s ease-out infinite;
+}
+.is-wcag .hv-hs-dot::after{animation:none}
+@keyframes hvBeacon{0%{transform:scale(0.8);opacity:0.9}100%{transform:scale(2.1);opacity:0}}
+.hv-hs-lbl{white-space:nowrap}
+.hv-hs-pop{
+  position:absolute;z-index:6;width:430px;max-width:44vw;pointer-events:auto;
+  background:rgba(10,27,50,0.94);color:#F4F7FB;border:2px solid #2CC0C9;border-radius:20px;
+  padding:18px 22px;box-shadow:0 24px 52px -14px rgba(0,0,0,0.68);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:start;
+}
+.hv-hs-pop[hidden]{display:none}
+.hv-hs-pop-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.hv-hs-pop-top strong{font-size:25px;color:#7EE0E6}
+.hv-hs-close{background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer;flex-shrink:0}
+.hv-hs-pop p{font-size:22px;line-height:1.55;font-weight:500;color:#EAF2FA}
+
+/* Mid-Video Active Pulse Poll & Debate CTA */
+.hv-pulse-dialog{width:min(640px,100%);border:2px solid var(--teal)}
+.hv-pulse-badge{display:inline-block;background:var(--mint-soft);color:var(--teal-dark);border:1px solid var(--teal);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700;margin-bottom:8px}
+.hv-pulse-q{font-size:16.5px;font-weight:700;line-height:1.6;margin-bottom:14px;color:var(--navy)}
+.ps-debate-cta{margin-top:6px;box-shadow:0 16px 34px -12px rgba(10,126,134,0.6)}
+
+/* Interactive Debate Vote Card inside Challenge Overlay */
+.db-side-btn{
+  background:rgba(255,255,255,0.08);color:#F4F7FB;border:2px solid rgba(191,236,238,0.25);
+  border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.6;text-align:start;cursor:pointer;
+  transition:border-color .18s,background .18s,transform .18s;
+}
+.db-side-btn:hover{border-color:#2CC0C9;background:rgba(44,192,201,0.16)}
+.db-side-btn.is-picked{border-color:#2CC0C9;background:rgba(10,126,134,0.52);color:#fff;box-shadow:0 0 0 2px rgba(44,192,201,0.35)}
+.db-side-btn strong{display:block;color:#7EE0E6;font-size:11.5px;margin-bottom:3px}
+.db-reason-inp{
+  width:100%;margin-top:10px;border-radius:10px;border:1px solid rgba(191,236,238,0.32);
+  background:rgba(255,255,255,0.1);color:#fff;padding:9px 12px;font-size:12.5px;outline:none;font-family:inherit;
+}
+.db-reason-inp::placeholder{color:rgba(226,236,245,0.62)}
+.db-reason-inp:focus{border-color:#2CC0C9;background:rgba(255,255,255,0.14)}
+.db-voted{margin-top:8px;font-size:12px;color:#7EE0E6;font-weight:700}

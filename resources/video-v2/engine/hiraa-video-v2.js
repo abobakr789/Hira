@@ -98,6 +98,10 @@ this.currentTime=0
 this.lastPerf=0
 this.rafId=null
 this.firedSfx=new Set
+this.firedPulses=new Set
+this.pulseOpen=false
+this.pulsePoll=null
+this.pulsePick=undefined
 this.taskTriggered=false
 this.taskOpen=false
 this.taskPicks={}
@@ -105,6 +109,8 @@ this.taskRevealed=false
 this.chTriggered=false
 this.chOpen=false
 this.answers={}
+this.debateVote=null
+this.debateReason=""
 this.traceOpen=false
 this.foley=new FoleyEngine
 this.scenes=[]
@@ -153,15 +159,18 @@ if(!env||!env.samples||!env.samples.length)return.25
 const idx=Math.max(0,(engineT-this._off())*(env.rate||20))
 const i0=Math.floor(idx),i1=Math.min(env.samples.length-1,i0+1)
 if(i0>=env.samples.length)return 0
-return mix(env.samples[i0],env.samples[i1],idx-i0)/100}getState(){return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),overlayOpen:this.taskOpen||this.chOpen||this.traceOpen}}loadLesson(sbObj,opts){this.pause()
+return mix(env.samples[i0],env.samples[i1],idx-i0)/100}getState(){return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),overlayOpen:this.taskOpen||this.chOpen||this.traceOpen||this.pulseOpen}}loadLesson(sbObj,opts){this.pause()
 this.sb=JSON.parse(JSON.stringify(sbObj))
 this.theme=opts&&opts.theme||this.sb.meta&&this.sb.meta.theme||"kg_g4"
 this.firedSfx.clear()
+this.firedPulses.clear()
 this.taskTriggered=false
 this.chTriggered=false
 this.taskPicks={}
 this.taskRevealed=false
 this.answers={}
+this.debateVote=null
+this.debateReason=""
 this.closeOverlay(false)
 const af=this.sb.meta&&this.sb.meta.audioFile
 this.useAudio=!!(af&&this.audio)
@@ -215,7 +224,7 @@ const engT=target+this._off()
 this.firedSfx.clear()
 if(this.sb&&this.sb.sfx)this.sb.sfx.forEach((c,i)=>{if(c[0]<=engT)this.firedSfx.add(i)})
 const ms=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
-if(ms&&target<ms.activeTask.triggerAt-1)this.taskTriggered=false
+if(ms&&target<ms.activeTask.triggerAt-1)this.taskTriggered=false;(this.sb&&this.sb.pulsePolls||[]).forEach(pp=>{if(target<pp.at-1)this.firedPulses.delete(pp.id)})
 if(this.sb&&this.sb.challenges&&target<this.sb.challenges.triggerAt-1)this.chTriggered=false
 if(this.useAudio&&this.audio){try{this.audio.currentTime=target}catch(e){}}this.renderAt(engT)
 this.onStateChange(this.getState())}_startLoop(){if(this.rafId!=null)return
@@ -228,7 +237,10 @@ const engT=this.currentTime+this._off()
 if(this.sfxEnabled&&this.sb&&this.sb.sfx&&this.currentTime>prev&&this.currentTime-prev<.6){this.sb.sfx.forEach((c,i)=>{if(c[0]>prevEng&&c[0]<=engT&&!this.firedSfx.has(i)){this.firedSfx.add(i)
 this.foley.play(c[1])}})}this.renderAt(engT)
 const ms=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
-if(this.mode==="student"&&ms&&!this.taskTriggered&&!this.taskOpen&&prev<ms.activeTask.triggerAt&&this.currentTime>=ms.activeTask.triggerAt){this.taskTriggered=true
+if(this.mode==="student"&&!this.pulseOpen&&!this.taskOpen&&!this.chOpen&&!this.traceOpen){const pp=(this.sb&&this.sb.pulsePolls||[]).find(p=>!this.firedPulses.has(p.id)&&prev<p.at&&this.currentTime>=p.at)
+if(pp){this.firedPulses.add(pp.id)
+this.openPulsePoll(pp)
+return}}if(this.mode==="student"&&ms&&!this.taskTriggered&&!this.taskOpen&&prev<ms.activeTask.triggerAt&&this.currentTime>=ms.activeTask.triggerAt){this.taskTriggered=true
 this.openTask()
 return}if(this.mode==="student"&&this.sb&&this.sb.challenges&&!this.chTriggered&&!this.chOpen&&prev<this.sb.challenges.triggerAt&&this.currentTime>=this.sb.challenges.triggerAt){this.chTriggered=true
 this.openChallenge()
@@ -365,7 +377,54 @@ if(spec.finalPrompt)this._addActor(s,`<div class="hv-card hv-final-prompt"><img 
 if(spec.chars&&spec.chars.left)this._addPresenter(s,"سلامة",spec.chars.left.poses,{in:spec.start+.15})}_build_outro_celebration(s,spec){this._addActor(s,`<div class="hv-card hv-praise">${esc(this.text(spec.praise))}</div>`,960,455,{in:spec.praiseAt,d:.55})
 for(let i=0;i<(spec.lampCount||3);i++){this._addActor(s,`<div class="hv-lantern-wrap"><div class="hv-lantern-glow"></div><img src="${esc(spec.lampImage||"assets/shared/lamp-done.webp")}" alt="" style="width:146px;display:block;position:relative"></div>`,760+i*200,755,{in:spec.praiseAt+.35+i*.22,idle:"sway",from:"down"})}if(spec.mascotImage){this._addActor(s,'<div class="hv-contact-shadow" style="width:180px;height:28px"></div>',960,1020,{in:spec.praiseAt+.2,from:"fade"})
 this._addActor(s,`<img src="${esc(spec.mascotImage)}" alt="" class="hv-hero-cutout" style="width:228px;display:block">`,960,1012,{in:spec.praiseAt+.2,jump:34,cls:"hv-scenic"})}if(spec.chars&&spec.chars.left)this._addGrounded(s,360,1004,540,spec.chars.left.poses,{in:spec.praiseAt-.3})
-if(spec.chars&&spec.chars.right)this._addGrounded(s,1560,1004,540,spec.chars.right.poses,{in:spec.praiseAt-.2})}_build_story_scene(s,spec){const frame=el(s.el,"div","hv-story-frame","",`<img src="${esc(spec.image)}" alt="" class="hv-story-img">`+`<div class="hv-story-vignette"></div>`+(spec.heading?`<div class="hv-story-topcard">${esc(this.text(spec.heading))}</div>`:"")+(spec.badge?`<div class="hv-story-badge">${esc(this.text(spec.badge))}</div>`:""))
+if(spec.chars&&spec.chars.right)this._addGrounded(s,1560,1004,540,spec.chars.right.poses,{in:spec.praiseAt-.2})}_attachBackdrop(s,spec){const bd=spec&&spec.backdrop
+if(!bd||!bd.src)return
+s.el.classList.add("has-backdrop")
+const scrimCls=bd.scrim==="light"?"is-light":bd.scrim==="warm"?"is-warm":""
+const wrap=document.createElement("div")
+wrap.className="hv-bg-backdrop"
+wrap.innerHTML=`<img src="${esc(bd.src)}" alt="" class="hv-bg-backdrop-img"><div class="hv-bg-scrim ${scrimCls}"></div>`
+s.el.insertBefore(wrap,s.el.firstChild)
+const img=wrap.querySelector(".hv-bg-backdrop-img")
+const dirSign=bd.pan==="left"?-1:bd.pan==="right"?1:0
+const zFrom=bd.zoomFrom||1.02
+const zTo=bd.zoomTo||1.1
+this.hooks.push(t=>{if(this.wcag){img.style.transform="none"
+return}const p=io(pr(t,spec.start,Math.max(1,spec.end-spec.start)))
+const z=mix(zFrom,zTo,p)
+const px=dirSign*mix(-20,20,p)
+const py=mix(6,-8,p)
+img.style.transform=`translate(${px}px,${py}px) scale(${z})`})}_attachHotspots(s,spec){const hs=spec&&spec.hotspots
+if(!Array.isArray(hs)||!hs.length)return
+const layer=el(s.el,"div","hv-hotspots")
+const pop=el(layer,"div","hv-hs-pop")
+pop.hidden=true
+let resumedAfterPop=false
+const closePop=()=>{pop.hidden=true
+if(resumedAfterPop){resumedAfterPop=false
+this.play()}}
+const pins=hs.map(h=>{const b=el(layer,"button","hv-hs",`left:${h.x}%;top:${h.y}%`,`<i class="hv-hs-dot"></i><span class="hv-hs-lbl">${esc(this.text(h.label||h.title||""))}</span>`)
+b.type="button"
+b.onclick=e=>{e.stopPropagation()
+this.foley.unlock()
+this.foley.play("pop")
+b.classList.add("is-visited")
+const wasPlaying=this.playing
+if(wasPlaying){this.pause()
+resumedAfterPop=true}const popLeft=Math.min(72,Math.max(14,Number(h.x)||50))
+const popTop=Number(h.y)>58?Math.max(14,Number(h.y)-24):Math.min(68,Number(h.y)+12)
+pop.style.left=popLeft+"%"
+pop.style.top=popTop+"%"
+pop.style.transform="translateX(-50%)"
+pop.innerHTML=`<div class="hv-hs-pop-top"><strong>${esc(this.text(h.title||h.label||""))}</strong><button type="button" class="hv-hs-close" aria-label="إغلاق">×</button></div><p>${esc(this.text(h.detail||""))}</p>`
+pop.hidden=false
+pop.querySelector(".hv-hs-close").onclick=ev=>{ev.stopPropagation()
+closePop()}}
+return{el:b,at:h.at!=null?h.at:spec.start,end:h.end!=null?h.end:spec.end}})
+this.hooks.push(t=>{pins.forEach(pin=>{const on=t>=pin.at-.15&&t<pin.end
+pin.el.style.opacity=on?"1":"0"
+pin.el.style.pointerEvents=on?"auto":"none"})
+if(t<spec.start-.2||t>spec.end+.2)pop.hidden=true})}_build_story_scene(s,spec){const frame=el(s.el,"div","hv-story-frame","",`<img src="${esc(spec.image)}" alt="" class="hv-story-img">`+`<div class="hv-story-vignette"></div>`+(spec.heading?`<div class="hv-story-topcard">${esc(this.text(spec.heading))}</div>`:"")+(spec.badge?`<div class="hv-story-badge">${esc(this.text(spec.badge))}</div>`:""))
 const img=frame.querySelector(".hv-story-img")
 if(spec.motionClip){attachMotionClip(frame,spec.motionClip,img)}const dirSign=spec.pan==="left"?-1:spec.pan==="right"?1:0
 const zFrom=spec.zoomFrom||1.02
@@ -376,17 +435,26 @@ const z=mix(zFrom,zTo,p)
 const px=dirSign*mix(-22,22,p)
 const py=mix(6,-10,p)
 img.style.transform=`translate(${px}px,${py}px) scale(${z})`})
-if(spec.presenter){this._addPresenter(s,spec.presenter.name||"سلامة",spec.presenter.poses,{in:spec.start+.2})}}_build_editorial_hook(s,spec){if(spec.art&&spec.art.src){const wrap=el(s.el,"div","hv-hook-split","",`<div class="hv-hook-copy">`+`<div class="eh-kicker">${esc(this.text(spec.kicker))}</div>`+`<h2 class="eh-headline">${esc(this.text(spec.headline))}</h2>`+`<div class="eh-subline">${esc(this.text(spec.subline))}</div>`+(spec.chips?`<div class="qh-vocab-row" style="justify-content:flex-start">${spec.chips.map(c=>`<span class="eh-tag eh-tag-teal">${esc(this.text(c))}</span>`).join("")}</div>`:"")+`</div>`+`<div class="hv-inline-art hv-hook-art"><img src="${esc(spec.art.src)}" alt=""></div>`)
+if(spec.presenter){this._addPresenter(s,spec.presenter.name||"سلامة",spec.presenter.poses,{in:spec.start+.2})}this._attachHotspots(s,spec)}_build_editorial_hook(s,spec){this._attachBackdrop(s,spec)
+if(spec.art&&spec.art.src){const wrap=el(s.el,"div","hv-hook-split","",`<div class="hv-hook-copy">`+`<div class="eh-kicker">${esc(this.text(spec.kicker))}</div>`+`<h2 class="eh-headline">${esc(this.text(spec.headline))}</h2>`+`<div class="eh-subline">${esc(this.text(spec.subline))}</div>`+(spec.chips?`<div class="qh-vocab-row" style="justify-content:flex-start">${spec.chips.map(c=>`<span class="eh-tag eh-tag-teal">${esc(this.text(c))}</span>`).join("")}</div>`:"")+`</div>`+`<div class="hv-inline-art hv-hook-art"><img src="${esc(spec.art.src)}" alt=""></div>`)
 const img=wrap.querySelector(".hv-inline-art img")
 if(spec.art.motionClip)attachMotionClip(wrap.querySelector(".hv-inline-art"),spec.art.motionClip,img)
 this.hooks.push(t=>{if(this.wcag){img.style.transform="none"
 return}const p=io(pr(t,spec.start,Math.max(1,spec.end-spec.start)))
 img.style.transform=`scale(${mix(1.01,1.09,p)}) translateX(${mix(-10,10,p)}px)`})
+this._attachHotspots(s,spec)
+return}if(spec.backdrop&&!spec.leftCard){const glass=el(s.el,"div","eh-hero-glass","",`<div class="eh-kicker">${esc(this.text(spec.kicker))}</div>`+`<h2 class="eh-headline">${esc(this.text(spec.headline))}</h2>`+`<div class="eh-subline">${esc(this.text(spec.subline))}</div>`+(spec.chips?`<div class="qh-vocab-row" style="justify-content:center">${spec.chips.map(c=>`<span class="eh-tag eh-tag-teal">${esc(this.text(c))}</span>`).join("")}</div>`:""))
+this.hooks.push(t=>{const p=out(pr(t,spec.start+.15,.7))
+glass.style.opacity=String(p)
+glass.style.transform=`translateY(${(1-p)*22}px)`})
+this._attachHotspots(s,spec)
 return}const wrap=el(s.el,"div","eh-wrap","",`<div class="eh-kicker">${esc(this.text(spec.kicker))}</div>`+`<h2 class="eh-headline">${esc(this.text(spec.headline))}</h2>`+`<div class="eh-subline">${esc(this.text(spec.subline))}</div>`+`<div class="eh-grid">`+`<div class="eh-card"><div class="eh-card-title">${esc(this.text(spec.leftCard.title))}</div><ul class="eh-list">${spec.leftCard.items.map(x=>`<li>${esc(this.text(x))}</li>`).join("")}</ul><span class="eh-tag">${esc(this.text(spec.leftCard.tag))}</span></div>`+`<div class="eh-vs">${this._dir()==="ltr"?"VS":"مقابل"}</div>`+`<div class="eh-card"><div class="eh-card-title">${esc(this.text(spec.rightCard.title))}</div><ul class="eh-list">${spec.rightCard.items.map(x=>`<li>${esc(this.text(x))}</li>`).join("")}</ul><span class="eh-tag eh-tag-teal">${esc(this.text(spec.rightCard.tag))}</span></div>`+`</div>`)
 const cards=wrap.querySelectorAll(".eh-card")
 this.hooks.push(t=>cards.forEach((c,i)=>{const p=out(pr(t,spec.start+1+i*1.4,.6))
 c.style.opacity=String(p)
-c.style.transform=`translateY(${(1-p)*24}px)`}))}_build_syntax_rhetoric_lab(s,spec){const wrap=el(s.el,"div","lx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="lx-stage">`+`<svg class="lx-arcs" viewBox="0 0 1400 300" aria-hidden="true"><path class="lx-ar" d="M700 62 C700 150 1050 105 1050 218" fill="none" stroke="#2CC0C9" stroke-width="5" stroke-dasharray="560" stroke-dashoffset="560"/><path class="lx-al" d="M700 62 C700 150 350 105 350 218" fill="none" stroke="#2CC0C9" stroke-width="5" stroke-dasharray="560" stroke-dashoffset="560"/></svg>`+`<button type="button" class="lx-root" data-note="${esc(this.text(spec.root.note||""))}"><span class="lx-root-label">${esc(this.text(spec.root.label))}</span><strong class="lx-root-letters">${esc(spec.root.letters)}</strong></button>`+`<div class="lx-branches">${spec.branches.map(b=>`<button type="button" class="lx-branch" data-at="${b.revealAt}" data-note="${esc(this.text(b.note||""))}"><span class="lx-src">${esc(this.text(b.source))}</span><strong class="lx-word">${esc(this.text(b.word))}</strong><span class="lx-ex">${esc(this.text(b.example))}</span></button>`).join("")}</div>`+`<div class="lx-synth"><span>${esc(this.text(spec.synthesis.parts[0]))}</span><em class="lx-op">+</em><span>${esc(this.text(spec.synthesis.parts[1]))}</span><em class="lx-op">=</em><strong class="lx-res">${esc(this.text(spec.synthesis.result))}</strong></div>`+`<div class="lx-note-bar">${esc(this.text(spec.hint||""))}</div>`+`</div>`)
+c.style.transform=`translateY(${(1-p)*24}px)`}))
+this._attachHotspots(s,spec)}_build_syntax_rhetoric_lab(s,spec){this._attachBackdrop(s,spec)
+const wrap=el(s.el,"div","lx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="lx-stage">`+`<svg class="lx-arcs" viewBox="0 0 1400 300" aria-hidden="true"><path class="lx-ar" d="M700 62 C700 150 1050 105 1050 218" fill="none" stroke="#2CC0C9" stroke-width="5" stroke-dasharray="560" stroke-dashoffset="560"/><path class="lx-al" d="M700 62 C700 150 350 105 350 218" fill="none" stroke="#2CC0C9" stroke-width="5" stroke-dasharray="560" stroke-dashoffset="560"/></svg>`+`<button type="button" class="lx-root" data-note="${esc(this.text(spec.root.note||""))}"><span class="lx-root-label">${esc(this.text(spec.root.label))}</span><strong class="lx-root-letters">${esc(spec.root.letters)}</strong></button>`+`<div class="lx-branches">${spec.branches.map(b=>`<button type="button" class="lx-branch" data-at="${b.revealAt}" data-ha="${b.highlightAt!=null?b.highlightAt:""}" data-he="${b.highlightEnd!=null?b.highlightEnd:""}" data-note="${esc(this.text(b.note||""))}"><span class="lx-src">${esc(this.text(b.source))}</span><strong class="lx-word">${esc(this.text(b.word))}</strong><span class="lx-ex">${esc(this.text(b.example))}</span></button>`).join("")}</div>`+`<div class="lx-synth"><span>${esc(this.text(spec.synthesis.parts[0]))}</span><em class="lx-op">+</em><span>${esc(this.text(spec.synthesis.parts[1]))}</span><em class="lx-op">=</em><strong class="lx-res">${esc(this.text(spec.synthesis.result))}</strong></div>`+`<div class="lx-note-bar">${esc(this.text(spec.hint||""))}</div>`+`</div>`)
 const ar=wrap.querySelector(".lx-ar"),al=wrap.querySelector(".lx-al"),bs=wrap.querySelectorAll(".lx-branch"),sy=wrap.querySelector(".lx-synth"),nb=wrap.querySelector(".lx-note-bar")
 wrap.querySelectorAll(".lx-root, .lx-branch").forEach(b=>{b.onclick=e=>{e.stopPropagation()
 if(b.dataset.note){nb.textContent=b.dataset.note
@@ -395,17 +463,37 @@ this.foley.unlock()
 this.foley.play("pop")}}})
 this.hooks.push(t=>{ar.setAttribute("stroke-dashoffset",String(560*(1-out(pr(t,spec.start+1.4,.85)))))
 al.setAttribute("stroke-dashoffset",String(560*(1-out(pr(t,spec.start+3.2,.85)))))
+let anySpot=false
 bs.forEach(b=>{const p=out(pr(t,Number(b.dataset.at),.55))
 b.style.opacity=String(p)
-b.style.transform=`translateY(${(1-p)*20}px)`})
-sy.style.opacity=String(out(pr(t,spec.synthesis.revealAt,.6)))})}_build_compare_matrix(s,spec){const wrap=el(s.el,"div","mx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="mx-table"><div class="mx-row mx-head">${spec.columns.map(c=>`<div>${esc(this.text(c))}</div>`).join("")}</div>`+spec.rows.map(r=>`<div class="mx-row mx-body" data-at="${r.revealAt}" style="--row-accent:${r.accent||"#0A7E86"}"><div class="mx-name"><i class="mx-dot"></i><span>${esc(this.text(r.name))}</span></div><div>${esc(this.text(r.who))}</div><div>${esc(this.text(r.effect))}</div></div>`).join("")+`</div>`+(spec.activeTask?`<button type="button" class="mx-task-cta">${esc(this.text(spec.activeTask.ctaLabel||(this._dir()==="ltr"?"Open In-Scene Interactive Activity":"افتح النشاط التفاعلي داخل المشهد")))}</button>`:""))
+b.style.transform=`translateY(${(1-p)*20}px)`
+const ha=b.dataset.ha!==""?Number(b.dataset.ha):null
+const he=b.dataset.he!==""?Number(b.dataset.he):null
+const isS=ha!=null&&he!=null&&t>=ha&&t<he
+if(isS)anySpot=true
+b.classList.toggle("is-spot",isS)})
+bs.forEach(b=>b.classList.toggle("is-dim",anySpot&&!b.classList.contains("is-spot")))
+sy.style.opacity=String(out(pr(t,spec.synthesis.revealAt,.6)))
+const sha=spec.synthesis.highlightAt,she=spec.synthesis.highlightEnd
+sy.classList.toggle("is-spot",sha!=null&&she!=null&&t>=sha&&t<she)})
+this._attachHotspots(s,spec)}_build_compare_matrix(s,spec){this._attachBackdrop(s,spec)
+const wrap=el(s.el,"div","mx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="mx-table"><div class="mx-row mx-head">${spec.columns.map(c=>`<div>${esc(this.text(c))}</div>`).join("")}</div>`+spec.rows.map(r=>`<div class="mx-row mx-body" data-at="${r.revealAt}" data-ha="${r.highlightAt!=null?r.highlightAt:""}" data-he="${r.highlightEnd!=null?r.highlightEnd:""}" style="--row-accent:${r.accent||"#0A7E86"}"><div class="mx-name"><i class="mx-dot"></i><span>${esc(this.text(r.name))}</span></div><div>${esc(this.text(r.who))}</div><div>${esc(this.text(r.effect))}</div></div>`).join("")+`</div>`+(spec.activeTask?`<button type="button" class="mx-task-cta">${esc(this.text(spec.activeTask.ctaLabel||(this._dir()==="ltr"?"Open In-Scene Interactive Activity":"افتح النشاط التفاعلي داخل المشهد")))}</button>`:""))
 const rows=wrap.querySelectorAll(".mx-body")
 const cta=wrap.querySelector(".mx-task-cta")
 if(cta)cta.onclick=e=>{e.stopPropagation()
 this.openTask()}
-this.hooks.push(t=>rows.forEach(r=>{const p=out(pr(t,Number(r.dataset.at),.5))
+this.hooks.push(t=>{let anySpot=false
+rows.forEach(r=>{const p=out(pr(t,Number(r.dataset.at),.5))
 r.style.opacity=String(p)
-r.style.transform=`translateX(${(1-p)*22}px)`}))}_build_interactive_map_timeline(s,spec){const hasMap=Array.isArray(spec.hubs)&&spec.hubs.length>0
+r.style.transform=`translateX(${(1-p)*22}px)`
+const ha=r.dataset.ha!==""?Number(r.dataset.ha):null
+const he=r.dataset.he!==""?Number(r.dataset.he):null
+const isS=ha!=null&&he!=null&&t>=ha&&t<he
+if(isS)anySpot=true
+r.classList.toggle("is-spot",isS)})
+rows.forEach(r=>r.classList.toggle("is-dim",anySpot&&!r.classList.contains("is-spot")))})
+this._attachHotspots(s,spec)}_build_interactive_map_timeline(s,spec){this._attachBackdrop(s,spec)
+const hasMap=Array.isArray(spec.hubs)&&spec.hubs.length>0
 const mapHtml=hasMap?`<div class="mp-map-card"><svg viewBox="0 0 880 390" class="mp-svg"><path d="M90 340 L160 280 L255 268 L345 256 L455 246 L555 208 L645 148 L725 118 L790 155 L750 280 L675 342 L90 342 Z" fill="rgba(44,192,201,0.12)" stroke="rgba(44,192,201,0.52)" stroke-width="3"/><path d="M675 248 Q560 218 440 268" fill="none" stroke="#2CC0C9" stroke-width="3.5" stroke-dasharray="10 8"/><path d="M440 268 Q330 170 230 118" fill="none" stroke="#2CC0C9" stroke-width="3.5" stroke-dasharray="10 8"/>${spec.hubs.map(h=>`<g class="mp-hub" data-hub="${h.id}" transform="translate(${h.x} ${h.y})"><circle class="mp-ring" r="24" fill="none" stroke="#2CC0C9" stroke-width="2.5" opacity="0.5"/><circle r="10" fill="#2CC0C9" stroke="#fff" stroke-width="3"/><text y="-32" text-anchor="middle" class="mp-label">${esc(h.name)}</text></g>`).join("")}</svg></div>`:""
 const wrap=el(s.el,"div","mp-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="mp-main ${hasMap?"":"is-journey"}">${mapHtml}<div class="mp-callout"><span class="mp-yr"></span><h3 class="mp-ctitle"></h3><p class="mp-cdesc"></p><span class="mp-hint">${esc(this.text(spec.hint||""))}</span></div></div>`+`<div class="mp-timeline"><div class="mp-tl-line"></div>${spec.milestones.map((m,i)=>`<button type="button" class="mp-node" data-idx="${i}"><i class="mp-ndot"></i><strong>${esc(m.year)}</strong><span>${esc(this.text(m.title))}</span></button>`).join("")}</div>`)
 const yr=wrap.querySelector(".mp-yr"),ti=wrap.querySelector(".mp-ctitle"),ds=wrap.querySelector(".mp-cdesc")
@@ -421,7 +509,9 @@ yr.textContent=cur.year
 ti.textContent=this.text(cur.title)
 ds.textContent=this.text(cur.detail)
 nodes.forEach((n,i)=>n.classList.toggle("is-active",i===act))
-hubs.forEach(h=>h.classList.toggle("is-active",h.dataset.hub===cur.hub))})}_build_quran_hadith_stage(s,spec){const wrap=el(s.el,"div","qh-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="qh-card">`+`<div class="qh-meta"><span>${esc(spec.kind||"آية كريمة")}</span>${spec.humanRecitationSlot?`<span class="qh-slot">موضع تلاوة بشرية معتمدة</span>`:""}</div>`+`<div class="qh-verse">${esc(spec.text)}</div>`+`<div class="qh-ref">${esc(spec.reference||"")}</div>`+`</div>`+(spec.vocab&&spec.vocab.length?`<div class="qh-vocab-row">${spec.vocab.map(v=>`<button type="button" class="qh-chip" data-m="${esc(v.meaning)}">${esc(v.word)}</button>`).join("")}</div><div class="qh-meaning">انقر على أي مفردة أعلاه لعرض معناها.</div>`:"")+(spec.guidance&&spec.guidance.length?`<div class="qh-guides">${spec.guidance.map(g=>`<div class="qh-guide">${esc(this.text(g))}</div>`).join("")}</div>`:""))
+hubs.forEach(h=>h.classList.toggle("is-active",h.dataset.hub===cur.hub))})
+this._attachHotspots(s,spec)}_build_quran_hadith_stage(s,spec){this._attachBackdrop(s,spec)
+const wrap=el(s.el,"div","qh-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="qh-card">`+`<div class="qh-meta"><span>${esc(spec.kind||"آية كريمة")}</span>${spec.humanRecitationSlot?`<span class="qh-slot">موضع تلاوة بشرية معتمدة</span>`:""}</div>`+`<div class="qh-verse">${esc(spec.text)}</div>`+`<div class="qh-ref">${esc(spec.reference||"")}</div>`+`</div>`+(spec.vocab&&spec.vocab.length?`<div class="qh-vocab-row">${spec.vocab.map(v=>`<button type="button" class="qh-chip" data-m="${esc(v.meaning)}">${esc(v.word)}</button>`).join("")}</div><div class="qh-meaning">انقر على أي مفردة أعلاه لعرض معناها.</div>`:"")+(spec.guidance&&spec.guidance.length?`<div class="qh-guides">${spec.guidance.map(g=>`<div class="qh-guide">${esc(this.text(g))}</div>`).join("")}</div>`:""))
 const chips=wrap.querySelectorAll(".qh-chip")
 const mEl=wrap.querySelector(".qh-meaning")
 chips.forEach(c=>{c.onclick=e=>{e.stopPropagation()
@@ -429,17 +519,43 @@ chips.forEach(x=>x.classList.remove("is-active"))
 c.classList.add("is-active")
 if(mEl)mEl.textContent=c.textContent+": "+c.dataset.m
 this.foley.unlock()
-this.foley.play("pop")}})}_build_principle_synthesis(s,spec){const wrap=el(s.el,"div","ps-wrap","",`<blockquote class="ps-quote">${esc(this.text(spec.quote))}</blockquote>`+`<div class="ps-pillars">${spec.pillars.map(p=>`<div class="ps-pillar" data-at="${p.at}"><span class="ps-pnum">${esc(p.num)}</span><h3>${esc(this.text(p.title))}</h3><p>${esc(this.text(p.desc))}</p></div>`).join("")}</div>`)
+this.foley.play("pop")}})}_build_principle_synthesis(s,spec){this._attachBackdrop(s,spec)
+const wrap=el(s.el,"div","ps-wrap","",`<blockquote class="ps-quote">${esc(this.text(spec.quote))}</blockquote>`+`<div class="ps-pillars">${spec.pillars.map(p=>`<div class="ps-pillar" data-at="${p.at}" data-ha="${p.highlightAt!=null?p.highlightAt:""}" data-he="${p.highlightEnd!=null?p.highlightEnd:""}"><span class="ps-pnum">${esc(p.num)}</span><h3>${esc(this.text(p.title))}</h3><p>${esc(this.text(p.desc))}</p></div>`).join("")}</div>`+(spec.debateCta&&this.sb&&this.sb.challenges?`<button type="button" class="mx-task-cta ps-debate-cta">${esc(this.text(spec.debateCta))}</button>`:""))
 const ps=wrap.querySelectorAll(".ps-pillar")
+const dBtn=wrap.querySelector(".ps-debate-cta")
+if(dBtn)dBtn.onclick=e=>{e.stopPropagation()
+this.openChallenge()}
 this.hooks.push(t=>ps.forEach(p=>{const v=out(pr(t,Number(p.dataset.at),.55))
 p.style.opacity=String(v)
-p.style.transform=`translateY(${(1-v)*24}px)`}))}closeOverlay(resume){this.taskOpen=false
+p.style.transform=`translateY(${(1-v)*24}px)`
+const ha=p.dataset.ha!==""?Number(p.dataset.ha):null
+const he=p.dataset.he!==""?Number(p.dataset.he):null
+p.classList.toggle("is-spot",ha!=null&&he!=null&&t>=ha&&t<he)}))
+this._attachHotspots(s,spec)}closeOverlay(resume){this.taskOpen=false
 this.chOpen=false
 this.traceOpen=false
+this.pulseOpen=false
 this.overlay.hidden=true
 this.overlay.innerHTML=""
 if(resume)this.play()
-this.onStateChange(this.getState())}openTracePad(){this.pause()
+this.onStateChange(this.getState())}openPulsePoll(poll){if(!poll)return
+this.pause()
+this.pulseOpen=true
+this.pulsePoll=poll
+this.pulsePick=undefined
+this.overlay.hidden=false
+this._renderPulsePoll()
+this.onStateChange(this.getState())}_renderPulsePoll(){const p=this.pulsePoll
+if(!p)return
+const done=this.pulsePick!==undefined
+const ok=done&&this.pulsePick===p.correct
+this.overlay.innerHTML=`<div class="hv-dialog hv-pulse-dialog" dir="${this._dir()}">`+`<div class="hv-dtop"><div><span class="hv-pulse-badge">${esc(p.title||(this._dir()==="ltr"?"Quick Pulse Check":"توقّف تفاعلي سريع"))}</span><h3>${esc(this.text(p.question))}</h3></div></div>`+`<div class="tk-cats" style="margin-bottom:12px">${(p.options||[]).map((o,i)=>`<button type="button" class="tk-cat ${done?i===p.correct?"is-correct":i===this.pulsePick?"is-wrong":"":""}" data-po="${i}" ${done?"disabled":""}>${esc(this.text(o))}</button>`).join("")}</div>`+(done?`<div class="tk-why ${ok?"is-ok":"is-bad"}">${esc(this.text(p.explain||""))}</div>`:"")+`<div class="hv-dfoot">${!done?`<button type="button" class="hv-btn hv-btn-ghost" data-a="skip">${this._dir()==="ltr"?"Skip":"تخطّي الآن"}</button>`:"<span></span>"}<button type="button" class="hv-btn hv-btn-primary" data-a="go">${this._dir()==="ltr"?"Continue Lesson":"متابعة الدرس"}</button></div>`+`</div>`
+this.overlay.querySelectorAll("[data-po]").forEach(b=>{b.onclick=()=>{this.pulsePick=Number(b.dataset.po)
+this.foley.play(this.pulsePick===p.correct?"spark":"pop")
+this._renderPulsePoll()}})
+const sk=this.overlay.querySelector('[data-a="skip"]')
+if(sk)sk.onclick=()=>this.closeOverlay(true)
+this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)}openTracePad(){this.pause()
 this.traceOpen=true
 this.overlay.hidden=false
 this.overlay.innerHTML=`<div class="hv-dialog"><div class="hv-dtop"><div><h3>تدرّب على كتابة حرف الألف</h3><p>اسحب بإصبعك أو بالماوس من النقطة العلوية نزولًا إلى خط الأساس</p></div><span class="hv-score">تفاعل يدوي</span></div>`+`<div class="trace-pad-wrap"><canvas class="trace-canvas" id="hvTraceCanvas" width="460" height="360"></canvas><div class="trace-status" id="hvTraceStatus">ابدأ من النقطة الخضراء في الأعلى.</div></div>`+`<div class="hv-dfoot"><button type="button" class="hv-btn hv-btn-ghost" data-a="clr">مسح وإعادة</button><button type="button" class="hv-btn hv-btn-primary" data-a="go">إغلاق والمتابعة</button></div></div>`
@@ -533,17 +649,24 @@ let okC=0
 const qHtml=qs.map((q,i)=>{const pk=this.answers[q.id],done=pk!==undefined,ok=done&&pk===q.correct
 if(ok)okC++
 return`<div class="tk-item"><div class="tk-text">${i+1}. ${esc(q.prompt)}</div><div class="tk-cats">${q.options.map((o,oi)=>`<button type="button" class="tk-cat ${done?oi===q.correct?"is-correct":oi===pk?"is-wrong":"":""}" data-q="${q.id}" data-o="${oi}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>${done?`<div class="tk-why ${ok?"is-ok":"is-bad"}" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(q.explanation||"")}</span>${!ok?`<button type="button" class="hv-rev-btn" data-rev="${q.reviewAt}">${this._dir()==="ltr"?"Review":"راجع"} (${formatTime(q.reviewAt)})</button>`:""}</div>`:""}</div>`}).join("")
-const deb=ch.debate?`<div class="db-box"><h4>${esc(ch.debate.title)}</h4><div class="db-sides"><div>${esc(ch.debate.sideA)}</div><div>${esc(ch.debate.sideB)}</div></div><p>${esc(ch.debate.prompt)}</p></div>`:""
+const deb=ch.debate?`<div class="db-box"><h4>${esc(ch.debate.title)}</h4>`+`<div class="db-sides">`+`<button type="button" class="db-side-btn ${this.debateVote==="A"?"is-picked":""}" data-vote="A"><strong>${this.debateVote==="A"?"تم اختيار هذا الرأي":"اختر هذا الموقف"}</strong>${esc(ch.debate.sideA)}</button>`+`<button type="button" class="db-side-btn ${this.debateVote==="B"?"is-picked":""}" data-vote="B"><strong>${this.debateVote==="B"?"تم اختيار هذا الرأي":"اختر هذا الموقف"}</strong>${esc(ch.debate.sideB)}</button>`+`</div>`+`<p>${esc(ch.debate.prompt)}</p>`+`<input type="text" class="db-reason-inp" maxlength="160" value="${esc(this.debateReason||"")}" placeholder="اكتب دليلك في سطر واحد (اختياري)...">`+(this.debateVote?`<div class="db-voted">تم تسجيل موقفك في المناظرة (${this.debateVote==="A"?"الموقف الأول":"الموقف الثاني"}).</div>`:"")+`</div>`:""
 this.overlay.innerHTML=`<div class="hv-dialog" dir="${this._dir()}"><div class="hv-dtop"><div><h3>${esc(ch.title)}</h3><p>${esc(ch.subtitle||"")}</p></div><span class="hv-score">${okC}/${qs.length}</span></div><div class="tk-list">${qHtml}${deb}</div><div class="hv-dfoot"><button type="button" class="hv-btn hv-btn-ghost" data-a="rst">${this._dir()==="ltr"?"Retry":"إعادة المحاولة"}</button><button type="button" class="hv-btn hv-btn-primary" data-a="go">${this._dir()==="ltr"?"Continue":"متابعة للختام"}</button></div></div>`
 this.overlay.querySelectorAll("[data-q]").forEach(b=>{b.onclick=()=>{const q=qs.find(x=>x.id===b.dataset.q)
 this.answers[q.id]=Number(b.dataset.o)
 this.foley.play(q.correct===Number(b.dataset.o)?"spark":"pop")
 this._renderChallenge()}})
+this.overlay.querySelectorAll("[data-vote]").forEach(b=>{b.onclick=()=>{this.debateVote=b.dataset.vote
+this.foley.play("spark")
+this._renderChallenge()}})
+const dinp=this.overlay.querySelector(".db-reason-inp")
+if(dinp)dinp.oninput=e=>{this.debateReason=e.target.value}
 this.overlay.querySelectorAll("[data-rev]").forEach(b=>{b.onclick=()=>{const tgt=Number(b.dataset.rev)||0
 this.closeOverlay(false)
 this.seek(tgt)
 this.play()}})
 this.overlay.querySelector('[data-a="rst"]').onclick=()=>{this.answers={}
+this.debateVote=null
+this.debateReason=""
 this._renderChallenge()}
 this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)}renderAt(t){const vl=this.voiceLevel(t)
 const cam=this._sampleCam(t)
