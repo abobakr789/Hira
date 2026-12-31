@@ -154,14 +154,23 @@ a.addEventListener("ended",()=>{if(!this.useAudio)return
 this.playing=false
 this._stopLoop()
 this.renderAt(this._engineEnd())
-this.onStateChange(this.getState())})
+if(this.mode==="student"&&this.hasFinale()&&!this.chTriggered){this.chTriggered=true
+this.openChallenge()
+return}this.onStateChange(this.getState())})
 a.addEventListener("loadedmetadata",()=>this.onStateChange(this.getState()))}_off(){return this.sb&&this.sb.meta&&typeof this.sb.meta.engineOffset==="number"?this.sb.meta.engineOffset:0}_dur(){if(this.useAudio&&this.audio&&isFinite(this.audio.duration)&&this.audio.duration>0)return this.audio.duration
 return this.sb&&this.sb.meta&&this.sb.meta.duration||90}_engineEnd(){return this._off()+this._dur()}_dir(){return this.sb&&this.sb.meta&&this.sb.meta.dir==="ltr"?"ltr":"rtl"}text(s){return this._dir()==="ltr"||this.showTashkeel?String(s==null?"":s):stripTashkeel(s)}voiceLevel(engineT){const env=this.sb&&this.sb.voiceEnv
 if(!env||!env.samples||!env.samples.length)return.25
 const idx=Math.max(0,(engineT-this._off())*(env.rate||20))
 const i0=Math.floor(idx),i1=Math.min(env.samples.length-1,i0+1)
 if(i0>=env.samples.length)return 0
-return mix(env.samples[i0],env.samples[i1],idx-i0)/100}getState(){return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),overlayOpen:this.taskOpen||this.chOpen||this.traceOpen||this.pulseOpen||this.hsModalOpen}}loadLesson(sbObj,opts){this.pause()
+return mix(env.samples[i0],env.samples[i1],idx-i0)/100}hasFinale(){return!!(this.sb&&(this.sb.challenges||(this.sb.scenes||[]).some(x=>x.activeTask)||(this.sb.pulsePolls||[]).length>0))}replayCurrentCaption(){if(!this.caps||!this.caps.length){this.seek(0)
+this.play()
+return}const engT=this.currentTime+this._off()
+let idx=this.curCap>=0?this.curCap:-1
+if(idx<0){for(let i=0;i<this.caps.length;i++){if(this.caps[i].a<=engT+.05)idx=i}}if(idx<0)idx=0
+const target=Math.max(0,this.caps[idx].a-this._off())
+this.seek(target)
+this.play()}getState(){return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),hasFinale:this.hasFinale(),overlayOpen:this.taskOpen||this.chOpen||this.traceOpen||this.pulseOpen||this.hsModalOpen}}loadLesson(sbObj,opts){this.pause()
 this.sb=JSON.parse(JSON.stringify(sbObj))
 this.theme=opts&&opts.theme||this.sb.meta&&this.sb.meta.theme||"kg_g4"
 this.firedSfx.clear()
@@ -190,6 +199,7 @@ this.renderAt(this.currentTime+this._off())
 this.onStateChange(this.getState())}setMode(m){this.mode=m==="classroom"?"classroom":"student"
 this._updateHud()
 if(this.taskOpen)this._renderTask()
+if(this.chOpen)this._renderChallenge()
 this.onStateChange(this.getState())}setWcag(on){this.wcag=!!on
 this._syncClasses()
 this.renderAt(this.currentTime+this._off())
@@ -228,7 +238,7 @@ this.firedSfx.clear()
 if(this.sb&&this.sb.sfx)this.sb.sfx.forEach((c,i)=>{if(c[0]<=engT)this.firedSfx.add(i)})
 const ms=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
 if(ms&&target<ms.activeTask.triggerAt-1)this.taskTriggered=false;(this.sb&&this.sb.pulsePolls||[]).forEach(pp=>{if(target<pp.at-1)this.firedPulses.delete(pp.id)})
-if(this.sb&&this.sb.challenges&&target<this.sb.challenges.triggerAt-1)this.chTriggered=false
+if(target<this._dur()-2)this.chTriggered=false
 if(this.useAudio&&this.audio){try{this.audio.currentTime=target}catch(e){}}this.renderAt(engT)
 this.onStateChange(this.getState())}_startLoop(){if(this.rafId!=null)return
 const tick=now=>{if(!this.playing){this.rafId=null
@@ -239,16 +249,9 @@ this.currentTime=Math.min(this._dur(),this.currentTime+dt)}const prevEng=prev+th
 const engT=this.currentTime+this._off()
 if(this.sfxEnabled&&this.sb&&this.sb.sfx&&this.currentTime>prev&&this.currentTime-prev<.6){this.sb.sfx.forEach((c,i)=>{if(c[0]>prevEng&&c[0]<=engT&&!this.firedSfx.has(i)){this.firedSfx.add(i)
 this.foley.play(c[1])}})}this.renderAt(engT)
-const ms=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
-if(this.mode==="student"&&!this.pulseOpen&&!this.taskOpen&&!this.chOpen&&!this.traceOpen){const pp=(this.sb&&this.sb.pulsePolls||[]).find(p=>!this.firedPulses.has(p.id)&&prev<p.at&&this.currentTime>=p.at)
-if(pp){this.firedPulses.add(pp.id)
-this.openPulsePoll(pp)
-return}}if(this.mode==="student"&&ms&&!this.taskTriggered&&!this.taskOpen&&prev<ms.activeTask.triggerAt&&this.currentTime>=ms.activeTask.triggerAt){this.taskTriggered=true
-this.openTask()
-return}if(this.mode==="student"&&this.sb&&this.sb.challenges&&!this.chTriggered&&!this.chOpen&&prev<this.sb.challenges.triggerAt&&this.currentTime>=this.sb.challenges.triggerAt){this.chTriggered=true
-this.openChallenge()
-return}if(!this.useAudio&&this.currentTime>=this._dur()){this.pause()
-return}this.onStateChange(this.getState())
+if(!this.useAudio&&this.currentTime>=this._dur()){this.pause()
+if(this.mode==="student"&&this.hasFinale()&&!this.chTriggered){this.chTriggered=true
+this.openChallenge()}return}this.onStateChange(this.getState())
 this.rafId=requestAnimationFrame(tick)}
 this.rafId=requestAnimationFrame(tick)}_stopLoop(){if(this.rafId!=null){cancelAnimationFrame(this.rafId)
 this.rafId=null}}_updateHud(){if(!this.sb||!this.sb.meta)return
@@ -533,11 +536,8 @@ sy.style.opacity=String(out(pr(t,spec.synthesis.revealAt,.6)))
 const sha=spec.synthesis.highlightAt,she=spec.synthesis.highlightEnd
 sy.classList.toggle("is-spot",sha!=null&&she!=null&&t>=sha&&t<she)})
 this._attachHotspots(s,spec)}_build_compare_matrix(s,spec){this._attachBackdrop(s,spec)
-const wrap=el(s.el,"div","mx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="mx-table"><div class="mx-row mx-head">${spec.columns.map(c=>`<div>${esc(this.text(c))}</div>`).join("")}</div>`+spec.rows.map(r=>`<div class="mx-row mx-body" data-at="${r.revealAt}" data-ha="${r.highlightAt!=null?r.highlightAt:""}" data-he="${r.highlightEnd!=null?r.highlightEnd:""}" style="--row-accent:${r.accent||"#0A7E86"}"><div class="mx-name"><i class="mx-dot"></i><span>${esc(this.text(r.name))}</span></div><div>${esc(this.text(r.who))}</div><div>${esc(this.text(r.effect))}</div></div>`).join("")+`</div>`+(spec.activeTask?`<button type="button" class="mx-task-cta">${esc(this.text(spec.activeTask.ctaLabel||(this._dir()==="ltr"?"Open In-Scene Interactive Activity":"افتح النشاط التفاعلي داخل المشهد")))}</button>`:""))
+const wrap=el(s.el,"div","mx-wrap","",`<div class="hv-head hv-flow-head">${esc(this.text(spec.heading))}</div>`+`<div class="mx-table"><div class="mx-row mx-head">${spec.columns.map(c=>`<div>${esc(this.text(c))}</div>`).join("")}</div>`+spec.rows.map(r=>`<div class="mx-row mx-body" data-at="${r.revealAt}" data-ha="${r.highlightAt!=null?r.highlightAt:""}" data-he="${r.highlightEnd!=null?r.highlightEnd:""}" style="--row-accent:${r.accent||"#0A7E86"}"><div class="mx-name"><i class="mx-dot"></i><span>${esc(this.text(r.name))}</span></div><div>${esc(this.text(r.who))}</div><div>${esc(this.text(r.effect))}</div></div>`).join("")+`</div>`)
 const rows=wrap.querySelectorAll(".mx-body")
-const cta=wrap.querySelector(".mx-task-cta")
-if(cta)cta.onclick=e=>{e.stopPropagation()
-this.openTask()}
 this.hooks.push(t=>{let anySpot=false
 rows.forEach(r=>{const p=out(pr(t,Number(r.dataset.at),.5))
 r.style.opacity=String(p)
@@ -576,11 +576,8 @@ c.classList.add("is-active")
 if(mEl)mEl.textContent=c.textContent+": "+c.dataset.m
 this.foley.unlock()
 this.foley.play("pop")}})}_build_principle_synthesis(s,spec){this._attachBackdrop(s,spec)
-const wrap=el(s.el,"div","ps-wrap","",`<blockquote class="ps-quote">${esc(this.text(spec.quote))}</blockquote>`+`<div class="ps-pillars">${spec.pillars.map(p=>`<div class="ps-pillar" data-at="${p.at}" data-ha="${p.highlightAt!=null?p.highlightAt:""}" data-he="${p.highlightEnd!=null?p.highlightEnd:""}"><span class="ps-pnum">${esc(p.num)}</span><h3>${esc(this.text(p.title))}</h3><p>${esc(this.text(p.desc))}</p></div>`).join("")}</div>`+(spec.debateCta&&this.sb&&this.sb.challenges?`<button type="button" class="mx-task-cta ps-debate-cta">${esc(this.text(spec.debateCta))}</button>`:""))
+const wrap=el(s.el,"div","ps-wrap","",`<blockquote class="ps-quote">${esc(this.text(spec.quote))}</blockquote>`+`<div class="ps-pillars">${spec.pillars.map(p=>`<div class="ps-pillar" data-at="${p.at}" data-ha="${p.highlightAt!=null?p.highlightAt:""}" data-he="${p.highlightEnd!=null?p.highlightEnd:""}"><span class="ps-pnum">${esc(p.num)}</span><h3>${esc(this.text(p.title))}</h3><p>${esc(this.text(p.desc))}</p></div>`).join("")}</div>`)
 const ps=wrap.querySelectorAll(".ps-pillar")
-const dBtn=wrap.querySelector(".ps-debate-cta")
-if(dBtn)dBtn.onclick=e=>{e.stopPropagation()
-this.openChallenge()}
 this.hooks.push(t=>ps.forEach(p=>{const v=out(pr(t,Number(p.dataset.at),.55))
 p.style.opacity=String(v)
 p.style.transform=`translateY(${(1-v)*24}px)`
@@ -682,14 +679,7 @@ this.overlay.querySelector('[data-a="clr"]').onclick=()=>{drawGuide()
 st.className="trace-status"
 st.textContent="ابدأ من النقطة الخضراء في الأعلى."}
 this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)
-this.onStateChange(this.getState())}openTask(){const ms=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
-if(!ms)return
-this.pause()
-this.taskOpen=true
-this.overlay.hidden=false
-this._syncOverlayClass()
-this._renderTask()
-this.onStateChange(this.getState())}_renderTask(){const task=(this.sb.scenes||[]).find(x=>x.activeTask).activeTask
+this.onStateChange(this.getState())}openTask(){this.openChallenge()}_renderTask(){const task=(this.sb.scenes||[]).find(x=>x.activeTask).activeTask
 const isCls=this.mode==="classroom"
 let okC=0
 const items=task.items.map(it=>{const ch=this.taskRevealed?it.answer:this.taskPicks[it.id]
@@ -708,22 +698,48 @@ const rs=this.overlay.querySelector('[data-a="rst"]')
 if(rs)rs.onclick=()=>{this.taskPicks={}
 this.taskRevealed=false
 this._renderTask()}
-this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)}openChallenge(){if(!this.sb||!this.sb.challenges)return
+this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)}openChallenge(){if(!this.sb||!this.hasFinale())return
 this.pause()
 this.chOpen=true
 this.overlay.hidden=false
 this._syncOverlayClass()
 this._renderChallenge()
-this.onStateChange(this.getState())}_renderChallenge(){const ch=this.sb.challenges,qs=ch.questions||[]
+this.onStateChange(this.getState())}_renderChallenge(){const isEn=this._dir()==="ltr"
+const isCls=this.mode==="classroom"
+const ch=this.sb&&this.sb.challenges||null
+const chQuestions=(ch&&ch.questions||[]).slice()
+const allQs=chQuestions.slice()
+if(!chQuestions.length){(this.sb&&this.sb.pulsePolls||[]).forEach(pp=>{allQs.push({id:"pp_"+pp.id,prompt:pp.question,options:pp.options||[],correct:pp.correct,explanation:pp.explain||"",reviewAt:Math.max(0,(pp.at||0)-4)})})}const taskScene=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
+const task=taskScene?taskScene.activeTask:null
 let okC=0
-const qHtml=qs.map((q,i)=>{const pk=this.answers[q.id],done=pk!==undefined,ok=done&&pk===q.correct
+const qHtml=allQs.map((q,i)=>{const pk=this.taskRevealed?q.correct:this.answers[q.id]
+const done=pk!==undefined,ok=done&&pk===q.correct
 if(ok)okC++
-return`<div class="tk-item"><div class="tk-text">${i+1}. ${esc(q.prompt)}</div><div class="tk-cats">${q.options.map((o,oi)=>`<button type="button" class="tk-cat ${done?oi===q.correct?"is-correct":oi===pk?"is-wrong":"":""}" data-q="${q.id}" data-o="${oi}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>${done?`<div class="tk-why ${ok?"is-ok":"is-bad"}" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(q.explanation||"")}</span>${!ok?`<button type="button" class="hv-rev-btn" data-rev="${q.reviewAt}">${this._dir()==="ltr"?"Review":"راجع"} (${formatTime(q.reviewAt)})</button>`:""}</div>`:""}</div>`}).join("")
-const deb=ch.debate?`<div class="db-box"><h4>${esc(ch.debate.title)}</h4>`+`<div class="db-sides">`+`<button type="button" class="db-side-btn ${this.debateVote==="A"?"is-picked":""}" data-vote="A"><strong>${this.debateVote==="A"?"تم اختيار هذا الرأي":"اختر هذا الموقف"}</strong>${esc(ch.debate.sideA)}</button>`+`<button type="button" class="db-side-btn ${this.debateVote==="B"?"is-picked":""}" data-vote="B"><strong>${this.debateVote==="B"?"تم اختيار هذا الرأي":"اختر هذا الموقف"}</strong>${esc(ch.debate.sideB)}</button>`+`</div>`+`<p>${esc(ch.debate.prompt)}</p>`+`<input type="text" class="db-reason-inp" maxlength="160" value="${esc(this.debateReason||"")}" placeholder="اكتب دليلك في سطر واحد (اختياري)...">`+(this.debateVote?`<div class="db-voted">تم تسجيل موقفك في المناظرة (${this.debateVote==="A"?"الموقف الأول":"الموقف الثاني"}).</div>`:"")+`</div>`:""
-this.overlay.innerHTML=`<div class="hv-dialog" dir="${this._dir()}"><div class="hv-dtop"><div><h3>${esc(ch.title)}</h3><p>${esc(ch.subtitle||"")}</p></div><span class="hv-score">${okC}/${qs.length}</span></div><div class="tk-list">${qHtml}${deb}</div><div class="hv-dfoot"><button type="button" class="hv-btn hv-btn-ghost" data-a="rst">${this._dir()==="ltr"?"Retry":"إعادة المحاولة"}</button><button type="button" class="hv-btn hv-btn-primary" data-a="go">${this._dir()==="ltr"?"Continue":"متابعة للختام"}</button></div></div>`
-this.overlay.querySelectorAll("[data-q]").forEach(b=>{b.onclick=()=>{const q=qs.find(x=>x.id===b.dataset.q)
+const revBtn=!ok&&!this.taskRevealed&&q.reviewAt!=null?`<button type="button" class="hv-rev-btn" data-rev="${q.reviewAt}">${isEn?"Review":"راجع"} (${formatTime(q.reviewAt)})</button>`:""
+return`<div class="tk-item"><div class="tk-text">${i+1}. ${esc(this.text(q.prompt))}</div><div class="tk-cats">${(q.options||[]).map((o,oi)=>`<button type="button" class="tk-cat ${done?oi===q.correct?"is-correct":oi===pk?"is-wrong":"":""}" data-q="${esc(q.id)}" data-o="${oi}" ${!isCls&&done?"disabled":""}>${esc(this.text(o))}</button>`).join("")}</div>${done?`<div class="tk-why ${ok?"is-ok":"is-bad"}" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(this.text(q.explanation||""))}</span>${revBtn}</div>`:""}</div>`}).join("")
+let taskHtml=""
+if(task&&Array.isArray(task.items)&&task.items.length){const itemsHtml=task.items.map(it=>{const picked=this.taskRevealed?it.answer:this.taskPicks[it.id]
+const done=picked!==undefined,ok=done&&picked===it.answer
+if(ok)okC++
+return`<div class="tk-item"><div class="tk-text">${esc(this.text(it.text))}</div><div class="tk-cats">${(task.categories||[]).map(c=>`<button type="button" class="tk-cat ${done?c.id===it.answer?"is-correct":c.id===picked?"is-wrong":"":""}" data-i="${esc(it.id)}" data-c="${esc(c.id)}" ${!isCls&&done?"disabled":""}>${esc(this.text(c.label))}</button>`).join("")}</div>${done?`<div class="tk-why ${ok?"is-ok":"is-bad"}">${esc(this.text(it.why||""))}</div>`:""}</div>`}).join("")
+taskHtml=`<div class="hv-sec-hd"><h4>${esc(this.text(task.title||(isEn?"Classification Activity":"نشاط التصنيف")))}</h4>${task.prompt?`<p>${esc(this.text(task.prompt))}</p>`:""}</div>${itemsHtml}`}const deb=ch&&ch.debate?`<div class="db-box"><h4>${esc(this.text(ch.debate.title))}</h4>`+`<div class="db-sides">`+`<button type="button" class="db-side-btn ${this.debateVote==="A"?"is-picked":""}" data-vote="A"><strong>${this.debateVote==="A"?isEn?"Selected":"تم اختيار هذا الرأي":isEn?"Choose Position A":"اختر هذا الموقف"}</strong>${esc(this.text(ch.debate.sideA))}</button>`+`<button type="button" class="db-side-btn ${this.debateVote==="B"?"is-picked":""}" data-vote="B"><strong>${this.debateVote==="B"?isEn?"Selected":"تم اختيار هذا الرأي":isEn?"Choose Position B":"اختر هذا الموقف"}</strong>${esc(this.text(ch.debate.sideB))}</button>`+`</div>`+`<p>${esc(this.text(ch.debate.prompt))}</p>`+`<input type="text" class="db-reason-inp" maxlength="160" value="${esc(this.debateReason||"")}" placeholder="${isEn?"Write your evidence in one line (optional)...":"اكتب دليلك في سطر واحد (اختياري)..."}">`+(this.debateVote?`<div class="db-voted">${isEn?"Your position was recorded ("+(this.debateVote==="A"?"Position A":"Position B")+").":"تم تسجيل موقفك في المناظرة ("+(this.debateVote==="A"?"الموقف الأول":"الموقف الثاني")+")."}</div>`:"")+`</div>`:""
+const totalItems=allQs.length+(task&&Array.isArray(task.items)?task.items.length:0)
+const title=ch&&ch.title||(isEn?"End-of-Lesson Review":"اختبر فهمك للدرس")
+const rawSub=ch&&ch.subtitle||""
+const hasCountWord=/الثلاثة|السؤالين|two|three/i.test(rawSub)
+const subtitle=task&&(!rawSub||hasCountWord)?isEn?"Complete the quick check and activity.":"أجب عن الأسئلة ثم أكمل النشاط التفاعلي.":rawSub||(isEn?"Answer these quick questions after watching the video.":"أجب عن الأسئلة والنشاط بعد مشاهدة الدرس كاملًا.")
+const scoreLbl=isCls?isEn?"Classroom":"وضع الصف":`${okC}/${totalItems}`
+this.overlay.innerHTML=`<div class="hv-dialog" dir="${this._dir()}">`+`<div class="hv-dtop"><div><h3>${esc(this.text(title))}</h3><p>${esc(this.text(subtitle))}</p></div><span class="hv-score">${esc(scoreLbl)}</span></div>`+`<div class="tk-list">${qHtml}${taskHtml}${deb}</div>`+`<div class="hv-dfoot">`+`<div class="hv-dfoot-grp">`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="replay">${isEn?"Replay":"إعادة المشاهدة"}</button>`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="rst">${isEn?"Retry":"إعادة المحاولة"}</button>`+(isCls?`<button type="button" class="hv-btn hv-btn-ghost" data-a="rev">${this.taskRevealed?isEn?"Hide":"إخفاء":isEn?"Reveal":"اكشف الإجابات"}</button>`:"")+`</div>`+`<button type="button" class="hv-btn hv-btn-primary" data-a="go">${isEn?"Done":"إغلاق"}</button>`+`</div>`+`</div>`
+this.overlay.querySelectorAll("[data-q]").forEach(b=>{b.onclick=()=>{const q=allQs.find(x=>String(x.id)===b.dataset.q)
+if(!q)return
 this.answers[q.id]=Number(b.dataset.o)
 this.foley.play(q.correct===Number(b.dataset.o)?"spark":"pop")
+this._renderChallenge()}})
+this.overlay.querySelectorAll("[data-i][data-c]").forEach(b=>{b.onclick=()=>{if(!task)return
+const it=task.items.find(x=>String(x.id)===b.dataset.i)
+if(!it)return
+this.taskPicks[it.id]=b.dataset.c
+this.foley.play(it.answer===b.dataset.c?"spark":"pop")
 this._renderChallenge()}})
 this.overlay.querySelectorAll("[data-vote]").forEach(b=>{b.onclick=()=>{this.debateVote=b.dataset.vote
 this.foley.play("spark")
@@ -734,11 +750,19 @@ this.overlay.querySelectorAll("[data-rev]").forEach(b=>{b.onclick=()=>{const tgt
 this.closeOverlay(false)
 this.seek(tgt)
 this.play()}})
+this.overlay.querySelector('[data-a="replay"]').onclick=()=>{this.closeOverlay(false)
+this.seek(0)
+this.play()}
 this.overlay.querySelector('[data-a="rst"]').onclick=()=>{this.answers={}
+this.taskPicks={}
+this.taskRevealed=false
 this.debateVote=null
 this.debateReason=""
 this._renderChallenge()}
-this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(true)}renderAt(t){const vl=this.voiceLevel(t)
+const revAll=this.overlay.querySelector('[data-a="rev"]')
+if(revAll)revAll.onclick=()=>{this.taskRevealed=!this.taskRevealed
+this._renderChallenge()}
+this.overlay.querySelector('[data-a="go"]').onclick=()=>this.closeOverlay(false)}renderAt(t){const vl=this.voiceLevel(t)
 const cam=this._sampleCam(t)
 this.camRig.style.transform=`translate(${cam.panX}px,${cam.panY}px) scale(${cam.zoom})`
 if(this.theme==="kg_g4"){this.world.cloudsLayer.style.transform=`translate(${cam.panX*.16}px,${cam.panY*.12}px)`
