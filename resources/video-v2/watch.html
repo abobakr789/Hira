@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حراء | مصنع الفيديو التفاعلي v2</title>
+  <link rel="stylesheet" href="engine/hiraa-video-v2.css">
+  <style>
+    .shell{max-width:1200px;margin:0 auto;padding:16px 18px 48px}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(16,42,76,.2)}
+    .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .brand img{height:36px;display:block}
+    .sep{width:1px;height:28px;background:var(--line)}
+    .tblock h1{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .tblock span{font-size:12px;color:var(--muted);display:block}
+    .id-badge{background:#0B1D36;color:#7EE0E6;font-size:11px;padding:2px 9px;border-radius:99px;direction:ltr}
+    .nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nbtn{background:#FBF7EE;color:var(--navy);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
+    .nbtn:hover{border-color:var(--teal);background:var(--mint-soft);color:var(--teal-dark)}
+    .size-pill{background:var(--mint-soft);border:1px solid #9ADADF;border-radius:10px;padding:6px 11px;font-size:12px;color:var(--teal-dark);font-weight:700;unicode-bidi:isolate}
+
+    .player-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 50px -24px rgba(16,42,76,.34)}
+    .play-cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8%;background:rgba(7,19,36,0.18);cursor:pointer;z-index:8;transition:opacity .2s}
+    .play-cover.is-hidden{opacity:0;pointer-events:none}
+    .play-cover-btn{display:flex;align-items:center;gap:12px;background:#0A7E86;color:#fff;border:2px solid #BFECEE;border-radius:99px;padding:14px 30px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 14px 32px rgba(0,0,0,0.38)}
+
+    .controls{background:#0B1D36;color:#fff;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+    .seek-row{position:relative;display:flex;align-items:center;height:22px}
+    .seek-input{width:100%;appearance:none;-webkit-appearance:none;height:7px;border-radius:99px;background:rgba(255,255,255,.22);outline:none;cursor:pointer;direction:ltr}
+    .seek-input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#BFECEE;border:2px solid #0A7E86;cursor:pointer}
+    .seek-ticks{position:absolute;inset:0;pointer-events:none;direction:ltr}
+    .seek-tick{position:absolute;top:7px;width:2px;height:8px;background:rgba(255,255,255,.55);border-radius:2px;transform:translateX(-50%)}
+    .seek-tick.is-act{top:5px;width:6px;height:12px;background:#7EE0E6;border:1px solid #fff;border-radius:3px}
+    .ctrl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .ctrl-l,.ctrl-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .cbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}
+    .cbtn:hover,.cbtn.is-primary{background:var(--teal);border-color:var(--teal)}
+    .cbtn[hidden]{display:none}
+    .ctime{font-size:13px;font-variant-numeric:tabular-nums;color:#E2ECF5;direction:ltr}
+    .csel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px 10px;font-size:13px}
+    .csel option{color:#102A4C;background:#fff}
+
+    .panel{margin-top:14px;display:grid;gap:12px}
+    .strip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .lbl{font-size:12.5px;font-weight:700;color:var(--muted)}
+    .chip{background:#FBF7EE;color:var(--navy);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+    .chip.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .chip.is-teal.is-active{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .chip[hidden]{display:none}
+    .chapters{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+    .ch-btn{background:#FBF7EE;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:7px}
+    .ch-btn .ct{font-size:11.5px;color:var(--teal-dark);font-weight:700;direction:ltr}
+    .ch-btn.is-active{background:var(--mint-soft);border-color:var(--teal);font-weight:700}
+
+    .ed{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .ed summary{list-style:none;cursor:pointer;padding:13px 18px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;background:#FDFBF5}
+    .ed summary::-webkit-details-marker{display:none}
+    .ed-in{padding:14px 18px 18px;border-top:1px solid var(--line)}
+    .json-area{width:100%;height:260px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#0B1D36;color:#E7F7F8;border:1px solid #244875;border-radius:12px;padding:12px;resize:vertical}
+    .ed-acts{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .ed-st{font-size:12.5px;color:var(--teal-dark);font-weight:600}
+    .ed-st.is-err{color:var(--bad)}
+    html.is-embed body{background:transparent;min-height:0}
+    html.is-embed .shell{max-width:100%;padding:0}
+    html.is-embed .topbar,html.is-embed .ed{display:none !important}
+    html.is-embed .player-card{border-radius:16px;box-shadow:none}
+    html.is-embed .panel{margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/shared/hiraa-lockup-light.svg" alt="منصة حراء">
+        <div class="sep"></div>
+        <div class="tblock">
+          <h1><span id="lTitle">جاري تحميل الدرس...</span><span class="id-badge" id="lId">—</span></h1>
+          <span id="lMeta">مصنع فيديو حراء v2</span>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="gallery.html" class="nbtn">كل الدروس (10)</a>
+        <a id="prevLink" href="#" class="nbtn">السابق</a>
+        <a id="nextLink" href="#" class="nbtn">التالي</a>
+        <span class="size-pill" id="sizePill">—</span>
+      </div>
+    </header>
+
+    <section class="player-card">
+      <div class="hv-stage-wrap" id="stageWrap">
+        <div class="play-cover" id="playCover">
+          <button type="button" class="play-cover-btn" id="playCoverBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span id="coverLabel">تشغيل الدرس التفاعلي</span>
+          </button>
+        </div>
+      </div>
+      <audio id="lessonAudio" preload="metadata"></audio>
+      <div class="controls">
+        <div class="seek-row">
+          <input type="range" id="seekBar" class="seek-input" min="0" max="100" step="0.05" value="0">
+          <div class="seek-ticks" id="seekTicks"></div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-l">
+            <button type="button" class="cbtn is-primary" id="playBtn">تشغيل</button>
+            <button type="button" class="cbtn" id="back10Btn">-10 ث</button>
+            <button type="button" class="cbtn" id="fwd10Btn">+10 ث</button>
+            <span class="ctime" id="timeDisplay">00:00 / 00:00</span>
+          </div>
+          <div class="ctrl-r">
+            <button type="button" class="cbtn" id="traceBtn" hidden>تدرّب على الكتابة</button>
+            <button type="button" class="cbtn" id="taskBtn" hidden>النشاط التفاعلي</button>
+            <button type="button" class="cbtn" id="chBtn" hidden>التقييم والمناظرة</button>
+            <select id="speedSel" class="csel">
+              <option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+            </select>
+            <button type="button" class="cbtn" id="fsBtn">ملء الشاشة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="strip">
+        <div class="grp">
+          <span class="lbl">الوضع:</span>
+          <button type="button" class="chip is-active" id="modeStu">طالب ذاتي</button>
+          <button type="button" class="chip" id="modeCls">وضع الصف</button>
+        </div>
+        <div class="grp">
+          <span class="lbl">السمة:</span>
+          <button type="button" class="chip" data-th="kg_g4">KG–G4</button>
+          <button type="button" class="chip" data-th="g5_g8">G5–G8</button>
+          <button type="button" class="chip" data-th="g9_g12">G9–G12</button>
+        </div>
+        <div class="grp">
+          <button type="button" class="chip is-teal" id="wcagBtn">WCAG</button>
+          <button type="button" class="chip is-teal is-active" id="tashBtn">التشكيل</button>
+          <button type="button" class="chip is-teal is-active" id="biBtn" hidden>الترجمة EN</button>
+          <button type="button" class="chip is-teal is-active" id="sfxBtn">المؤثرات</button>
+        </div>
+      </div>
+      <div class="strip">
+        <span class="lbl" style="width:100%">فصول الدرس:</span>
+        <div class="chapters" id="chaptersGrid"></div>
+      </div>
+    </section>
+
+    <details class="ed">
+      <summary><span>محرّر JSON الحيّ (تعديل فوري بلا إعادة رندر)</span><span id="edMeta" style="font-size:12px;color:var(--teal-dark)">—</span></summary>
+      <div class="ed-in">
+        <textarea id="jsonArea" class="json-area" spellcheck="false"></textarea>
+        <div class="ed-acts">
+          <button type="button" class="hv-btn hv-btn-primary" id="applyBtn">طبّق التعديل فورًا</button>
+          <button type="button" class="hv-btn hv-btn-ghost" id="restoreBtn">استعادة الأصلي</button>
+          <span class="ed-st" id="edSt">جاهز.</span>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <script src="lessons/registry.js"></script>
+  <script src="engine/hiraa-video-v2.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const p = new URLSearchParams(location.search);
+      const isEmbed = p.get('embed') === '1';
+      if (isEmbed) document.documentElement.classList.add('is-embed');
+      let lastH = 0;
+      const postH = () => {
+        if (!isEmbed || window.parent === window) return;
+        const h = Math.ceil(document.documentElement.scrollHeight);
+        if (Math.abs(h - lastH) > 2) {
+          lastH = h;
+          try { window.parent.postMessage({ type: 'hv2-height', h }, location.origin); } catch (_) {}
+        }
+      };
+      if (isEmbed) {
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver(() => postH());
+          ro.observe(document.documentElement);
+          if (document.body) ro.observe(document.body);
+        }
+        window.addEventListener('load', () => { postH(); setTimeout(postH, 300); setTimeout(postH, 1000); });
+      }
+      const reg = window.HIRAA_REGISTRY || [];
+      const lessonId = p.get('lesson') || (reg[0] && reg[0].id) || 'AR-Y1-N-T1-L01';
+      const idx = Math.max(0, reg.findIndex((x) => x.id === lessonId));
+      const prev = reg[(idx - 1 + reg.length) % reg.length];
+      const next = reg[(idx + 1) % reg.length];
+      document.getElementById('prevLink').href = 'watch.html?lesson=' + encodeURIComponent(prev.id);
+      document.getElementById('nextLink').href = 'watch.html?lesson=' + encodeURIComponent(next.id);
+
+      const s = document.createElement('script');
+      s.src = 'lessons/' + encodeURIComponent(lessonId) + '/storyboard.js';
+      s.onload = () => boot((window.HIRAA_LESSONS || {})[lessonId], reg[idx]);
+      s.onerror = () => { document.getElementById('lTitle').textContent = 'تعذّر تحميل الدرس: ' + lessonId; };
+      document.head.appendChild(s);
+
+      function boot(sb, metaRec) {
+        if (!sb) return;
+        const orig = JSON.parse(JSON.stringify(sb));
+        document.title = 'حراء | ' + sb.meta.titlePlain + ' (' + sb.meta.id + ')';
+        document.getElementById('lTitle').textContent = sb.meta.titlePlain;
+        document.getElementById('lId').textContent = sb.meta.id;
+        document.getElementById('lMeta').textContent = sb.meta.subject + ' · ' + sb.meta.grade + ' · ' + (sb.meta.audioFile ? 'صوت MP3 متزامن + voiceEnv' : 'موقّت ذاتي 60fps جاهز للصوت');
+        const kb = ((metaRec && metaRec.jsonBytes) || 0) / 1024;
+        const mb = ((metaRec && metaRec.mp3Bytes) || 0) / 1024 / 1024;
+        const oldMb = ((metaRec && metaRec.legacyMp4Bytes) || 0) / 1024 / 1024;
+        document.getElementById('sizePill').textContent = mb > 0
+          ? (oldMb > 0 ? `MP3+JSON: ${(mb + kb / 1024).toFixed(2)} MB (بدل ${oldMb.toFixed(1)} MB)` : `Kore MP3+JSON: ${(mb + kb / 1024).toFixed(2)} MB`)
+          : `JSON فقط: ${kb.toFixed(1)} KB`;
+        document.getElementById('coverLabel').textContent = 'تشغيل الدرس (' + window.HiraaFormatTime(sb.meta.duration) + ')';
+        document.getElementById('edMeta').textContent = ((metaRec && metaRec.jsonBytes) || 0).toLocaleString('en-US') + ' بايت';
+
+        const player = new window.HiraaVideoV2({
+          stageWrap: document.getElementById('stageWrap'),
+          audio: document.getElementById('lessonAudio'),
+          theme: p.get('theme') || sb.meta.theme,
+          mode: p.get('mode') || 'student',
+          wcag: p.get('wcag') === '1',
+          showTashkeel: p.get('tashkeel') !== '0',
+          showBilingual: p.get('bi') !== '0',
+          sfxEnabled: true,
+          onStateChange: sync
+        });
+
+        const playCover = document.getElementById('playCover');
+        const playBtn = document.getElementById('playBtn');
+        const seekBar = document.getElementById('seekBar');
+        const seekTicks = document.getElementById('seekTicks');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const chaptersGrid = document.getElementById('chaptersGrid');
+        const jsonArea = document.getElementById('jsonArea');
+        const edSt = document.getElementById('edSt');
+
+        function buildChapters(d) {
+          const dur = (d.meta && d.meta.duration) || 90;
+          seekBar.max = String(dur);
+          seekTicks.innerHTML = '';
+          (d.chapters || []).forEach((c) => { const t = document.createElement('span'); t.className = 'seek-tick'; t.style.left = Math.min(100, (c.t / dur) * 100) + '%'; seekTicks.appendChild(t); });
+          const ms = (d.scenes || []).find((x) => x.activeTask);
+          if (ms) { const t = document.createElement('span'); t.className = 'seek-tick is-act'; t.style.left = Math.min(100, (ms.activeTask.triggerAt / dur) * 100) + '%'; seekTicks.appendChild(t); }
+          chaptersGrid.innerHTML = '';
+          (d.chapters || []).forEach((c) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'ch-btn'; b.dataset.t = String(c.t);
+            b.innerHTML = `<span class="ct">${window.HiraaFormatTime(c.t)}</span><span>${c.label}</span>`;
+            b.onclick = () => { playCover.classList.add('is-hidden'); player.seek(c.t + 0.15); };
+            chaptersGrid.appendChild(b);
+          });
+        }
+
+        function sync(st) {
+          playBtn.textContent = st.playing ? 'إيقاف مؤقت' : 'تشغيل';
+          if (st.playing || st.time > 0.1 || st.overlayOpen) playCover.classList.add('is-hidden');
+          timeDisplay.textContent = window.HiraaFormatTime(st.time) + ' / ' + window.HiraaFormatTime(st.duration);
+          if (!seekBar.matches(':active')) seekBar.value = String(st.time);
+          document.getElementById('modeStu').classList.toggle('is-active', st.mode === 'student');
+          document.getElementById('modeCls').classList.toggle('is-active', st.mode === 'classroom');
+          document.querySelectorAll('[data-th]').forEach((b) => b.classList.toggle('is-active', b.dataset.th === st.theme));
+          document.getElementById('wcagBtn').classList.toggle('is-active', st.wcag);
+          document.getElementById('tashBtn').classList.toggle('is-active', st.showTashkeel);
+          document.getElementById('biBtn').hidden = !st.bilingual;
+          document.getElementById('biBtn').classList.toggle('is-active', st.showBilingual);
+          document.getElementById('sfxBtn').classList.toggle('is-active', st.sfxEnabled);
+          document.getElementById('traceBtn').hidden = !st.hasTrace;
+          document.getElementById('taskBtn').hidden = !st.hasTask;
+          document.getElementById('chBtn').hidden = !st.hasChallenge;
+          const cbs = chaptersGrid.querySelectorAll('.ch-btn'); let act = 0;
+          cbs.forEach((b, i) => { if (st.time >= Number(b.dataset.t) - 0.15) act = i; });
+          cbs.forEach((b, i) => b.classList.toggle('is-active', i === act));
+        }
+
+        player.loadLesson(orig, { theme: p.get('theme') || orig.meta.theme });
+        buildChapters(orig);
+        jsonArea.value = JSON.stringify(orig, null, 2);
+        if (isEmbed) { postH(); setTimeout(postH, 150); setTimeout(postH, 600); }
+
+        const t0 = parseFloat(p.get('t') || '0');
+        if (t0 > 0) { player.seek(t0); playCover.classList.add('is-hidden'); }
+        if (p.get('trace') === '1') { playCover.classList.add('is-hidden'); player.openTracePad(); }
+        if (p.get('task') === '1') { playCover.classList.add('is-hidden'); player.openTask(); }
+        if (p.get('challenge') === '1') { playCover.classList.add('is-hidden'); player.openChallenge(); }
+
+        playCover.onclick = () => { playCover.classList.add('is-hidden'); player.play(); };
+        playBtn.onclick = () => { playCover.classList.add('is-hidden'); player.togglePlay(); };
+        document.getElementById('back10Btn').onclick = () => player.seek(player.getState().time - 10);
+        document.getElementById('fwd10Btn').onclick = () => player.seek(player.getState().time + 10);
+        seekBar.addEventListener('input', () => { playCover.classList.add('is-hidden'); player.seek(parseFloat(seekBar.value)); });
+        document.getElementById('speedSel').onchange = (e) => player.setPlaybackRate(e.target.value);
+        document.getElementById('fsBtn').onclick = () => { const sw = document.getElementById('stageWrap'); if (!document.fullscreenElement) sw.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); };
+        document.getElementById('traceBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openTracePad(); };
+        document.getElementById('taskBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openTask(); };
+        document.getElementById('chBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openChallenge(); };
+        document.getElementById('modeStu').onclick = () => player.setMode('student');
+        document.getElementById('modeCls').onclick = () => player.setMode('classroom');
+        document.querySelectorAll('[data-th]').forEach((b) => { b.onclick = () => player.setTheme(b.dataset.th); });
+        document.getElementById('wcagBtn').onclick = () => player.setWcag(!player.getState().wcag);
+        document.getElementById('tashBtn').onclick = () => player.setTashkeel(!player.getState().showTashkeel);
+        document.getElementById('biBtn').onclick = () => player.setBilingual(!player.getState().showBilingual);
+        document.getElementById('sfxBtn').onclick = () => player.setSfxEnabled(!player.getState().sfxEnabled);
+        document.getElementById('applyBtn').onclick = () => {
+          try { const parsed = JSON.parse(jsonArea.value); player.loadLesson(parsed, { preserveTime: true, keepAudioSrc: true }); buildChapters(parsed); edSt.className = 'ed-st'; edSt.textContent = 'تم التطبيق فورًا.'; }
+          catch (err) { edSt.className = 'ed-st is-err'; edSt.textContent = 'خطأ JSON: ' + err.message; }
+        };
+        document.getElementById('restoreBtn').onclick = () => { jsonArea.value = JSON.stringify(orig, null, 2); player.loadLesson(orig, { preserveTime: true, keepAudioSrc: true }); buildChapters(orig); edSt.className = 'ed-st'; edSt.textContent = 'تمت الاستعادة.'; };
+      }
+    })();
+  </script>
+</body>
+</html>

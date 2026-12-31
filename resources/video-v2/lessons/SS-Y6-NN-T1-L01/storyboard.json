@@ -1,0 +1,762 @@
+{
+  "schema": "lesson-video-v2",
+  "meta": {
+    "id": "SS-Y6-NN-T1-L01",
+    "title": "You Cut, I Choose",
+    "titlePlain": "You Cut, I Choose",
+    "subject": "Social Studies (MSC)",
+    "grade": "Grade 6",
+    "track": "Non-Native English",
+    "theme": "g5_g8",
+    "dir": "ltr",
+    "bilingual": false,
+    "audioFile": "lessons/SS-Y6-NN-T1-L01/audio.mp3",
+    "engineOffset": 0,
+    "duration": 54.17,
+    "status": "Hiraa Art + Kore EN"
+  },
+  "chapters": [
+    {
+      "t": 0.0,
+      "label": "The Last Piece of Honey Cake"
+    },
+    {
+      "t": 13.39,
+      "label": "Grandfather’s Fairness Rule"
+    },
+    {
+      "t": 31.83,
+      "label": "Fairness Matrix"
+    },
+    {
+      "t": 43.47,
+      "label": "Key Takeaway"
+    }
+  ],
+  "camera": [
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      13.39,
+      1.03,
+      0,
+      -6
+    ],
+    [
+      54.17,
+      1,
+      0,
+      0
+    ]
+  ],
+  "sfx": [
+    [
+      0.4,
+      "whoosh"
+    ],
+    [
+      13.89,
+      "spark"
+    ],
+    [
+      32.33,
+      "pop"
+    ],
+    [
+      43.97,
+      "lantern"
+    ]
+  ],
+  "voiceEnv": {
+    "rate": 20,
+    "samples": [0, 0, 0, 0, 0, 51, 78, 80, 70, 68, 65, 82, 92, 88, 75, 59, 43, 32, 19, 9, 7, 14, 31, 50, 52, 51, 42, 45, 37, 24, 14, 34, 27, 23, 13, 40, 60, 60, 63, 50, 50, 58, 55, 47, 54, 55, 51, 48, 29, 22, 31, 38, 43, 31, 24, 17, 8, 4, 14, 19, 22, 60, 82, 44, 24, 25, 13, 39, 49, 36, 21, 45, 57, 66, 73, 69, 51, 50, 77, 76, 64, 55, 46, 42, 38, 21, 25, 42, 42, 31, 41, 41, 31, 28, 45, 35, 24, 21, 40, 46, 36, 61, 70, 60, 50, 47, 34, 21, 11, 5, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 22, 65, 82, 91, 85, 44, 24, 56, 53, 34, 43, 52, 51, 37, 18, 16, 16, 17, 29, 65, 84, 92, 80, 64, 45, 35, 34, 19, 32, 32, 18, 12, 28, 54, 67, 58, 38, 18, 21, 11, 9, 9, 7, 6, 5, 4, 3, 3, 31, 69, 84, 54, 79, 89, 95, 89, 80, 44, 61, 75, 65, 61, 54, 43, 40, 32, 57, 61, 58, 54, 49, 44, 34, 28, 24, 23, 24, 14, 7, 4, 3, 2, 1, 1, 1, 1, 0, 0, 3, 26, 38, 23, 22, 43, 34, 23, 49, 65, 53, 29, 19, 63, 84, 83, 65, 73, 69, 59, 60, 44, 24, 12, 6, 3, 2, 1, 19, 29, 16, 8, 16, 26, 34, 63, 69, 59, 31, 29, 49, 58, 55, 49, 49, 43, 42, 40, 36, 38, 30, 17, 8, 4, 2, 1, 0, 0, 0, 0, 0, 0, 17, 63, 83, 92, 64, 53, 41, 23, 44, 57, 52, 64, 49, 31, 22, 28, 46, 62, 72, 54, 58, 70, 73, 43, 23, 13, 18, 37, 61, 83, 82, 50, 51, 40, 30, 29, 23, 12, 8, 6, 4, 3, 2, 1, 1, 1, 20, 64, 82, 92, 90, 50, 38, 72, 85, 76, 81, 70, 51, 40, 34, 47, 46, 49, 55, 55, 50, 37, 28, 13, 24, 34, 40, 22, 11, 5, 3, 20, 48, 73, 79, 63, 43, 36, 50, 68, 67, 40, 29, 14, 7, 11, 22, 38, 43, 45, 36, 25, 22, 13, 7, 4, 2, 1, 1, 1, 0, 0, 0, 0, 1, 15, 33, 63, 71, 69, 71, 52, 35, 43, 49, 32, 16, 21, 23, 60, 79, 75, 54, 26, 22, 22, 22, 15, 7, 3, 2, 1, 1, 5, 34, 46, 59, 62, 57, 40, 19, 9, 4, 2, 52, 78, 79, 75, 74, 60, 48, 46, 43, 37, 44, 47, 34, 17, 8, 5, 3, 18, 62, 83, 89, 58, 44, 35, 24, 23, 23, 18, 9, 4, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 11, 39, 67, 59, 76, 88, 75, 61, 59, 54, 39, 20, 13, 9, 6, 4, 3, 2, 1, 11, 24, 48, 76, 89, 95, 97, 71, 54, 43, 35, 24, 28, 55, 74, 86, 55, 31, 24, 24, 41, 74, 84, 73, 51, 39, 55, 59, 55, 52, 32, 15, 7, 21, 42, 59, 71, 85, 65, 33, 43, 65, 72, 75, 79, 72, 47, 73, 80, 65, 42, 20, 13, 12, 14, 25, 41, 66, 85, 67, 34, 34, 61, 65, 72, 71, 58, 51, 45, 65, 69, 62, 35, 33, 31, 52, 64, 40, 19, 32, 49, 63, 82, 75, 60, 71, 64, 64, 62, 69, 74, 83, 71, 50, 26, 18, 14, 11, 8, 6, 4, 2, 8, 46, 76, 87, 57, 67, 64, 58, 31, 15, 7, 36, 71, 87, 94, 95, 92, 72, 54, 26, 17, 22, 27, 27, 67, 85, 60, 67, 80, 84, 74, 83, 92, 94, 73, 55, 37, 29, 16, 15, 18, 20, 13, 6, 3, 1, 1, 0, 0, 0, 0, 0, 0, 14, 34, 70, 87, 94, 97, 60, 32, 23, 40, 59, 56, 45, 54, 61, 76, 82, 89, 63, 41, 32, 47, 67, 66, 45, 35, 38, 25, 12, 5, 32, 54, 63, 76, 89, 95, 98, 89, 81, 53, 38, 60, 62, 50, 53, 73, 69, 83, 81, 52, 47, 61, 37, 33, 18, 15, 41, 50, 37, 29, 14, 13, 52, 75, 89, 86, 59, 28, 17, 8, 5, 3, 2, 2, 1, 1, 1, 32, 59, 44, 51, 62, 62, 53, 47, 76, 89, 89, 77, 74, 79, 52, 53, 60, 50, 55, 36, 26, 36, 52, 49, 43, 34, 18, 11, 8, 6, 3, 2, 1, 1, 1, 19, 48, 55, 75, 83, 80, 81, 64, 65, 54, 52, 43, 73, 80, 80, 76, 62, 54, 53, 52, 37, 41, 45, 60, 52, 32, 57, 73, 68, 63, 39, 18, 12, 18, 35, 38, 28, 14, 14, 24, 34, 31, 40, 44, 43, 41, 32, 20, 35, 20, 15, 39, 50, 39, 23, 18, 10, 8, 9, 8, 7, 6, 5, 3, 2, 1, 44, 75, 64, 69, 86, 83, 52, 31, 44, 55, 50, 47, 38, 45, 35, 40, 52, 63, 56, 73, 74, 40, 19, 9, 4, 2, 1, 1, 17, 26, 50, 54, 61, 64, 59, 55, 59, 63, 35, 29, 49, 61, 50, 36, 18, 8, 4, 2, 1, 0, 0, 0, 0, 0, 0, 21, 29, 37, 51, 75, 81, 71, 64, 33, 15, 26, 42, 74, 88, 93, 82, 79, 60, 46, 33, 16, 8, 4, 31, 56, 70, 87, 90, 82, 70, 66, 48, 27, 29, 45, 41, 50, 62, 68, 64, 58, 42, 41, 46, 45, 44, 37, 31, 29, 48, 65, 54, 27, 13, 6, 16, 15, 7, 4, 2, 1, 1, 2, 18, 57, 69, 79, 82, 82, 88, 89, 95, 87, 78, 88, 63, 66, 72, 66, 44, 23, 20, 31, 46, 73, 67, 52, 39, 54, 74, 77, 60, 51, 57, 48, 40, 27, 17, 18, 22, 20, 18, 18, 36, 55, 54, 47, 51, 53, 65, 68, 78, 77, 55, 29, 18, 13, 9, 6, 4, 31, 38, 50, 39, 18, 47, 63, 52, 26, 19, 34, 59, 67, 82, 82, 84, 81, 75, 61, 54, 74, 79, 80, 51, 25, 14, 9, 7, 4, 3, 2, 1, 1, 30, 56, 68, 73, 57, 36, 57, 73, 52, 26, 18, 12, 10, 38, 46, 49, 53, 45, 54, 51, 39, 28, 14, 7, 13, 27, 17, 45, 59, 59, 40, 47, 46, 35, 47, 48, 33, 20, 24, 25, 17, 12, 8, 4, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "captions": [
+    {
+      "id": "s1",
+      "a": 0.25,
+      "b": 13.44,
+      "words": [
+        [
+          "One",
+          0.25
+        ],
+        [
+          "last",
+          0.65
+        ],
+        [
+          "piece",
+          1.05
+        ],
+        [
+          "of",
+          1.45
+        ],
+        [
+          "golden",
+          1.85
+        ],
+        [
+          "honey",
+          2.26
+        ],
+        [
+          "cake",
+          2.66
+        ],
+        [
+          "sits",
+          3.06
+        ],
+        [
+          "between",
+          3.46
+        ],
+        [
+          "Zain",
+          3.86
+        ],
+        [
+          "and",
+          4.26
+        ],
+        [
+          "his",
+          4.66
+        ],
+        [
+          "sister",
+          5.06
+        ],
+        [
+          "Lulu.",
+          5.47
+        ],
+        [
+          "Both",
+          5.87
+        ],
+        [
+          "of",
+          6.27
+        ],
+        [
+          "them",
+          6.67
+        ],
+        [
+          "pull",
+          7.07
+        ],
+        [
+          "at",
+          7.47
+        ],
+        [
+          "the",
+          7.87
+        ],
+        [
+          "plate,",
+          8.28
+        ],
+        [
+          "and",
+          8.68
+        ],
+        [
+          "Grandfather",
+          9.08
+        ],
+        [
+          "smiles:",
+          9.48
+        ],
+        [
+          "if",
+          9.88
+        ],
+        [
+          "you",
+          10.28
+        ],
+        [
+          "keep",
+          10.68
+        ],
+        [
+          "fighting,",
+          11.08
+        ],
+        [
+          "the",
+          11.48
+        ],
+        [
+          "cat",
+          11.89
+        ],
+        [
+          "will",
+          12.29
+        ],
+        [
+          "win!",
+          12.69
+        ]
+      ]
+    },
+    {
+      "id": "s2",
+      "a": 13.64,
+      "b": 31.880000000000003,
+      "words": [
+        [
+          "Instead",
+          13.64
+        ],
+        [
+          "of",
+          14.18
+        ],
+        [
+          "choosing",
+          14.72
+        ],
+        [
+          "for",
+          15.27
+        ],
+        [
+          "them,",
+          15.81
+        ],
+        [
+          "Grandfather",
+          16.35
+        ],
+        [
+          "shares",
+          16.89
+        ],
+        [
+          "an",
+          17.43
+        ],
+        [
+          "ancient",
+          17.98
+        ],
+        [
+          "rule:",
+          18.52
+        ],
+        [
+          "one",
+          19.06
+        ],
+        [
+          "of",
+          19.6
+        ],
+        [
+          "you",
+          20.15
+        ],
+        [
+          "cuts,",
+          20.69
+        ],
+        [
+          "and",
+          21.23
+        ],
+        [
+          "the",
+          21.77
+        ],
+        [
+          "other",
+          22.31
+        ],
+        [
+          "one",
+          22.86
+        ],
+        [
+          "chooses.",
+          23.4
+        ],
+        [
+          "Suddenly",
+          23.94
+        ],
+        [
+          "Zain",
+          24.48
+        ],
+        [
+          "stops",
+          25.02
+        ],
+        [
+          "rushing",
+          25.57
+        ],
+        [
+          "and",
+          26.11
+        ],
+        [
+          "measures",
+          26.65
+        ],
+        [
+          "carefully",
+          27.19
+        ],
+        [
+          "like",
+          27.74
+        ],
+        [
+          "an",
+          28.28
+        ],
+        [
+          "engineer,",
+          28.82
+        ],
+        [
+          "counting",
+          29.36
+        ],
+        [
+          "all",
+          29.9
+        ],
+        [
+          "seven",
+          30.45
+        ],
+        [
+          "walnuts!",
+          30.99
+        ]
+      ]
+    },
+    {
+      "id": "s3",
+      "a": 32.08,
+      "b": 43.52,
+      "words": [
+        [
+          "When",
+          32.08
+        ],
+        [
+          "the",
+          32.44
+        ],
+        [
+          "person",
+          32.8
+        ],
+        [
+          "who",
+          33.15
+        ],
+        [
+          "cuts",
+          33.51
+        ],
+        [
+          "knows",
+          33.87
+        ],
+        [
+          "the",
+          34.23
+        ],
+        [
+          "other",
+          34.58
+        ],
+        [
+          "gets",
+          34.94
+        ],
+        [
+          "first",
+          35.3
+        ],
+        [
+          "pick,",
+          35.66
+        ],
+        [
+          "the",
+          36.02
+        ],
+        [
+          "rule",
+          36.37
+        ],
+        [
+          "balances",
+          36.73
+        ],
+        [
+          "itself.",
+          37.09
+        ],
+        [
+          "Neither",
+          37.45
+        ],
+        [
+          "side",
+          37.8
+        ],
+        [
+          "needs",
+          38.16
+        ],
+        [
+          "an",
+          38.52
+        ],
+        [
+          "adult",
+          38.88
+        ],
+        [
+          "to",
+          39.23
+        ],
+        [
+          "police",
+          39.59
+        ],
+        [
+          "the",
+          39.95
+        ],
+        [
+          "plate,",
+          40.31
+        ],
+        [
+          "and",
+          40.67
+        ],
+        [
+          "both",
+          41.02
+        ],
+        [
+          "halves",
+          41.38
+        ],
+        [
+          "end",
+          41.74
+        ],
+        [
+          "up",
+          42.1
+        ],
+        [
+          "truly",
+          42.45
+        ],
+        [
+          "equal.",
+          42.81
+        ]
+      ]
+    },
+    {
+      "id": "s4",
+      "a": 43.72,
+      "b": 53.92,
+      "words": [
+        [
+          "Great",
+          43.72
+        ],
+        [
+          "rules",
+          44.19
+        ],
+        [
+          "do",
+          44.66
+        ],
+        [
+          "not",
+          45.13
+        ],
+        [
+          "rely",
+          45.6
+        ],
+        [
+          "on",
+          46.07
+        ],
+        [
+          "luck",
+          46.53
+        ],
+        [
+          "—",
+          47.0
+        ],
+        [
+          "they",
+          47.47
+        ],
+        [
+          "motivate",
+          47.94
+        ],
+        [
+          "everyone",
+          48.41
+        ],
+        [
+          "to",
+          48.88
+        ],
+        [
+          "listen,",
+          49.35
+        ],
+        [
+          "respect",
+          49.82
+        ],
+        [
+          "one",
+          50.29
+        ],
+        [
+          "another,",
+          50.76
+        ],
+        [
+          "and",
+          51.22
+        ],
+        [
+          "act",
+          51.69
+        ],
+        [
+          "fairly",
+          52.16
+        ],
+        [
+          "without",
+          52.63
+        ],
+        [
+          "resentment.",
+          53.1
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "msc_s1",
+      "type": "editorial_hook",
+      "start": 0.0,
+      "end": 13.39,
+      "first": true,
+      "kicker": "SOCIAL STUDIES (MSC) · GRADE 6",
+      "headline": "If you fight, the cat wins.",
+      "subline": "One piece of golden honey cake between Zain and Lulu.",
+      "chips": [
+        "Honesty",
+        "Fair Rules",
+        "Respect"
+      ],
+      "art": {
+        "src": "assets/book_art/ss6_cake.webp"
+      }
+    },
+    {
+      "id": "msc_s2",
+      "type": "syntax_rhetoric_lab",
+      "start": 13.39,
+      "end": 31.83,
+      "heading": "Grandfather’s Ancient Fairness Rule",
+      "root": {
+        "letters": "THE RULE",
+        "label": "Self-Balancing System",
+        "note": "Neither sibling needs Grandfather to measure the cake for them."
+      },
+      "branches": [
+        {
+          "id": "b1",
+          "revealAt": 14.39,
+          "source": "STEP 1",
+          "word": "One Cuts",
+          "example": "Zain becomes an engineer",
+          "note": "He measures both halves with extreme care."
+        },
+        {
+          "id": "b2",
+          "revealAt": 16.89,
+          "source": "STEP 2",
+          "word": "Other Chooses",
+          "example": "Lulu picks first",
+          "note": "If Zain cheats, Lulu takes the larger piece."
+        }
+      ],
+      "synthesis": {
+        "parts": [
+          "No cheating incentive",
+          "Equal halves"
+        ],
+        "result": "FAIRNESS",
+        "revealAt": 19.39
+      },
+      "hint": "Click any card to read the story reasoning."
+    },
+    {
+      "id": "msc_s3",
+      "type": "compare_matrix",
+      "start": 31.83,
+      "end": 43.47,
+      "heading": "Solving Everyday Disputes",
+      "columns": [
+        "Approach",
+        "Who Decides?",
+        "Outcome"
+      ],
+      "rows": [
+        {
+          "id": "pull",
+          "revealAt": 32.23,
+          "name": "Pulling the plate",
+          "who": "No rule",
+          "effect": "A corner falls to the cat",
+          "accent": "#B03232"
+        },
+        {
+          "id": "boss",
+          "revealAt": 34.23,
+          "name": "Adult decides",
+          "who": "Grandfather",
+          "effect": "One child stays upset",
+          "accent": "#516276"
+        },
+        {
+          "id": "rule",
+          "revealAt": 36.23,
+          "name": "Cut & Choose",
+          "who": "Shared rule",
+          "effect": "Both halves are truly equal",
+          "accent": "#0A7E86"
+        }
+      ],
+      "activeTask": {
+        "triggerAt": 42.97,
+        "title": "Check Your Understanding",
+        "prompt": "Match each statement:",
+        "ctaLabel": "Try the Fairness Sort",
+        "categories": [
+          {
+            "id": "fair",
+            "label": "Fair Rule"
+          },
+          {
+            "id": "unfair",
+            "label": "Dispute"
+          }
+        ],
+        "items": [
+          {
+            "id": "m1",
+            "text": "Both children pull at the plate",
+            "answer": "unfair",
+            "why": "Fighting wastes the cake."
+          },
+          {
+            "id": "m2",
+            "text": "Zain cuts carefully because Lulu picks first",
+            "answer": "fair",
+            "why": "The rule motivates precision."
+          }
+        ]
+      }
+    },
+    {
+      "id": "msc_s4",
+      "type": "principle_synthesis",
+      "start": 43.47,
+      "end": 54.17,
+      "quote": "A fair rule does not rely on luck — it motivates everyone to be honest.",
+      "pillars": [
+        {
+          "num": "1",
+          "title": "Listen",
+          "desc": "Hear both sides calmly.",
+          "at": 44.269999999999996
+        },
+        {
+          "num": "2",
+          "title": "Design",
+          "desc": "Pick a rule both accept.",
+          "at": 45.67
+        },
+        {
+          "num": "3",
+          "title": "Respect",
+          "desc": "Share without resentment.",
+          "at": 47.07
+        }
+      ],
+      "endCardAt": 52.97
+    }
+  ],
+  "challenges": {
+    "triggerAt": 52.57,
+    "title": "Quick Check: Fairness",
+    "subtitle": "Test your understanding",
+    "questions": [
+      {
+        "id": "mq1",
+        "prompt": "Why did Zain suddenly measure the cake like an engineer?",
+        "options": [
+          "To hide the walnuts",
+          "Lulu was going to choose first",
+          "Grandfather took the knife"
+        ],
+        "correct": 1,
+        "reviewAt": 13.39,
+        "explanation": "If one piece were bigger, Lulu would take it."
+      },
+      {
+        "id": "mq2",
+        "prompt": "Why did Grandfather refuse to choose?",
+        "options": [
+          "He disliked cake",
+          "He could not see well",
+          "One sibling would be angry with him"
+        ],
+        "correct": 2,
+        "reviewAt": 31.83,
+        "explanation": "He wanted a rule that keeps peace."
+      }
+    ]
+  }
+}

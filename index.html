@@ -28,7 +28,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="art/brand/hiraa-favicon-32.png">
   <link rel="preload" as="font" type="font/woff2" href="art/fonts/alexandria-arabic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="art/fonts/alexandria-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="app.935b1263b19c.css" onerror="var l=this,n=l.dataset.n=(+l.dataset.n||0)+1;if(n<6)setTimeout(function(){l.href='app.935b1263b19c.css'+('app.935b1263b19c.css'.indexOf('?')<0?'?':'&')+'r='+Date.now()},n*600)">
+  <link rel="stylesheet" href="app.02465e43bba5.css" onerror="var l=this,n=l.dataset.n=(+l.dataset.n||0)+1;if(n<6)setTimeout(function(){l.href='app.02465e43bba5.css'+('app.02465e43bba5.css'.indexOf('?')<0?'?':'&')+'r='+Date.now()},n*600)">
   <script>/* 27 Dec 2026: page language and direction before the first paint: ?lang on the two report links, then the saved language */try{var hl=(location.hash.match(/^#\/(?:darna-report|maeyar-inspect)\?(?:[^#]*&)?lang=(en|ar)(?=&|$)/)||[])[1]||localStorage.getItem("hira-lang");if(hl==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.documentElement.classList.add("lang-boot");setTimeout(function(){document.documentElement.classList.remove("lang-boot")},6000)}}catch(e){}</script>
   <script>/* 13 Dec 2026: a saved sign-in hides the guest links until the account is read, so a refresh does not flash the visitor's bar */try{for(var k in localStorage)if(/^sb-.+-auth-token$/.test(k)){document.documentElement.classList.add("auth-wait");setTimeout(function(){document.documentElement.classList.remove("auth-wait")},8000);break}}catch(e){}</script>
 </head>
@@ -123,9 +123,9 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
   
   <script>window.__miss=[]</script>
   <script src="app-lib.a3755703cde4.js" onerror="__miss.push(this.src)"></script>
-  <script src="app-core.7ad2fb16a13b.js" onerror="__miss.push(this.src)"></script>
+  <script src="app-core.e867be120f51.js" onerror="__miss.push(this.src)"></script>
   <script>
-if(__miss.length)(function(){var A=["app-lib.a3755703cde4.js","app-core.7ad2fb16a13b.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
+if(__miss.length)(function(){var A=["app-lib.a3755703cde4.js","app-core.e867be120f51.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
 function one(i){if(i>=A.length)return;var s=document.createElement("script");s.src=A[i]+(A[i].indexOf("?")<0?"?":"&")+"r="+Date.now();s.onload=function(){n=0;one(i+1)};s.onerror=function(){s.remove();if(++n<6)setTimeout(function(){one(i)},n*1500);else bad()};document.head.appendChild(s)}
 function bad(){var m=document.getElementById("main");if(m)m.innerHTML='<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>تأكد من الاتصال ثم حدّثها.<br><button class="btn btn-primary btn-small" style="margin-top:12px" onclick="location.reload()">حدّث الصفحة</button></div></div></section>'}
 if(A.length)setTimeout(function(){one(0)},800);else{var k="hira-core-reload",c=+(sessionStorage.getItem(k)||0);if(c<4){sessionStorage.setItem(k,c+1);setTimeout(function(){location.reload()},1500*(c+1))}else{sessionStorage.removeItem(k);bad()}}})();
