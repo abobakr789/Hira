@@ -11,8 +11,8 @@ function __get(f,id,tag){
     s.onerror=function(){s.remove();no(new Error(f+" load"))};
     document.head.appendChild(s)})
 }
-function __loadMore(){return __more=__more||__get("app-more.js","c3cd2abbf14e","__moreBuild").catch(function(e){__more=null;throw e})}
-function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","bf455dae3450","__restBuild")]).catch(function(e){__rest=null;throw e})}
+function __loadMore(){return __more=__more||__get("app-more.js","337cdf9960a6","__moreBuild").catch(function(e){__more=null;throw e})}
+function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","df5380a73c93","__restBuild")]).catch(function(e){__rest=null;throw e})}
 function __lazy(run,rest){
   var seq=state.navSeq;
   return (rest?__loadRest():__loadMore()).then(function(){if(state.navSeq===seq)return run()},function(e){
@@ -1154,6 +1154,7 @@ const wsUnit=code=>/-U\d+$/.test(code||"")
 ;
 ;
 ;
+;
 ;;;;
 ;;;;;;;;
 const wscAuto=p=>p<2,wscTeach=r=>(r&&r.history||[]).filter(h=>!h.auto)
@@ -1170,7 +1171,7 @@ try{v=JSON.parse(localStorage.getItem(WSC_PREF)||"{}")}catch(e){}return{share:3,
 ;
 ;
 ;
-;;;;;
+;;;;;;;;;;;;;;;
 ;;
 ;
 const fbTitle=s=>String(s||"").replace(/^\s*(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)[\u064B-\u0652]*ا?[\u064B-\u0652]*\s*[:：]\s*/,"").replace(/^\s*([^:]{4,40}):\s*/,(m,a)=>/^الرؤية \S+(?: عشرة)?$/.test(fbNorm(a).trim())?"":m)
@@ -2391,7 +2392,8 @@ f._gpSetView(isDeck?"single":"deck",f._gpCur?f._gpCur():0)})
 document.addEventListener("click",e=>{const ab=e.target.closest("[data-ws-ans]")
 if(!ab)return
 const card=ab.closest(".ws-lvl-card"),f=card&&card.querySelector("iframe.htmlv")
-const box=card&&card.previousElementSibling&&card.previousElementSibling.classList.contains("wsl-box")?card.previousElementSibling:null
+const host=card&&(card.closest(".ws-see")||card)
+const box=host&&host.previousElementSibling&&host.previousElementSibling.classList.contains("wsl-box")?host.previousElementSibling:null
 const pg=f&&f._gpCur&&f._gpMode&&f._gpMode()!=="all"?f._gpCur():undefined
 if(box&&box._wslOpen)box._wslOpen(typeof pg==="number"?Math.min(pg,4):pg)
 else if(box){const b=box.querySelector("button")
@@ -11630,7 +11632,8 @@ const lk=studentLock()
 const rows=srchSort((data||[]).filter(l=>{if(!l.units)return false
 if(lk){if(l.units.track!==lk.track)return false
 if(lk.grades.length&&!lk.grades.includes(Number(l.units.year_group)))return false
-if(lk.subjects&&!lk.subjects.includes(SUBJECT_BY_ID[l.units.subject_id]))return false}return true}),q,l=>({title:en&&l.title_en?l.title_en:l.title_ar,alt:en?l.title_ar:l.title_en,year:l.units.year_group,term:l.units.term,track:l.units.track,subj:l.units.subject_id})).slice(0,30)
+const sk=SUBJECT_BY_ID[l.units.subject_id]
+if(lk.subjects&&!lk.subjects.includes(sk)&&!(sk==="sanaa"&&lk.track==="native"&&lk.subjects.includes("social")))return false}return true}),q,l=>({title:en&&l.title_en?l.title_en:l.title_ar,alt:en?l.title_ar:l.title_en,year:l.units.year_group,term:l.units.term,track:l.units.track,subj:l.units.subject_id})).slice(0,30)
 out.innerHTML=rows.length?rows.map(l=>`<a class="s-item" href="#/lesson/${esc(l.code)}"><strong>${esc(en&&l.title_en?l.title_en:l.title_ar)}</strong>\n          <span class="muted">${esc(subjLabel(l.units.subject_id,en))} · ${l.units.year_group<=0?l.units.year_group===0?en?"KG2":"الروضة الثانية":en?"KG1":"الروضة الأولى":en?"Grade "+l.units.year_group:"الصف "+(ORD_GRADE[l.units.year_group]||l.units.year_group)} · ${en?"Term "+l.units.term:TERMS[l.units.term]}${lk?"":` · ${en?l.units.track==="native"?"Arabic speakers":l.units.track==="non_native"?"Non-Arabic speakers":String(l.units.track).toUpperCase():{native:"الناطقون بالعربية",non_native:"غير الناطقين"}[l.units.track]||TRACK_SHORT[l.units.track]||l.units.track}`}</span></a>`).join(""):`<p class="muted" style="padding:14px">${en?"No lessons found.":"لا توجد دروس بهذا الاسم."}</p>`
 out.querySelectorAll("a").forEach(x=>x.onclick=()=>d.close())},250)}
 inp.focus()}

@@ -1,5 +1,5 @@
 /* Hira service worker: app shell offline, curriculum data cached for offline reading */
-const VERSION = "hira-v1676";
+const VERSION = "hira-v1677";
 const DECKS = "hira-decks"; // عروض المعلم المحفوظة للعمل دون إنترنت: لا تُحذف عند تحديث الإصدار
 const BOOKS = "hira-books"; // كتب الطالب المحفوظة للقراءة بلا إنترنت: لا تُحذف عند تحديث الإصدار
 const FONTS = "hira-fonts"; // الخطوط والمكتبات الثابتة: تبقى بعد التحديث حتى تعمل بلا إنترنت
