@@ -547,13 +547,15 @@
             "id": "s1",
             "text": "أرتب كتبي وأسقي النباتات",
             "answer": "help",
-            "why": "المساعدة اليومية تُفرح الأسرة وتُنمّي المسؤولية."
+            "why": "المساعدة اليومية تُفرح الأسرة وتُنمّي المسؤولية.",
+            "audioFile": "lessons/SS-Y1-T1-L01/qa/t_s1.mp3"
           },
           {
             "id": "s2",
             "text": "أترك ألعابي في وسط الغرفة",
             "answer": "wait",
-            "why": "نحافظ على نظام البيت ليرتاح الجميع."
+            "why": "نحافظ على نظام البيت ليرتاح الجميع.",
+            "audioFile": "lessons/SS-Y1-T1-L01/qa/t_s2.mp3"
           }
         ]
       }
@@ -601,7 +603,8 @@
         ],
         "correct": 2,
         "reviewAt": 12.06,
-        "explanation": "الأب والأم وراشد ونورة والأخ الرضيع = 5 أفراد."
+        "explanation": "الأب والأم وراشد ونورة والأخ الرضيع = 5 أفراد.",
+        "audioFile": "lessons/SS-Y1-T1-L01/qa/q_ssq1.mp3"
       },
       {
         "id": "ssq2",
@@ -612,8 +615,105 @@
         ],
         "correct": 0,
         "reviewAt": 41.72,
-        "explanation": "تختلف الأعداد لكن تجمعها المحبة والتعاون."
+        "explanation": "تختلف الأعداد لكن تجمعها المحبة والتعاون.",
+        "audioFile": "lessons/SS-Y1-T1-L01/qa/q_ssq2.mp3"
       }
     ]
-  }
+  },
+  "glossary": [
+    {
+      "id": "mutaawina",
+      "word": "المُتَعاوِنَة",
+      "forms": [
+        "المتعاونة",
+        "متعاونة",
+        "متعاون"
+      ],
+      "syllables": "الـ · مُـ · تَـ · عا · وِ · نَـ · ةُ",
+      "meaning": "الَّتي يُساعِدُ أَفْرادُها بَعْضُهُمْ بَعْضًا بِمَحَبَّةٍ.",
+      "simple": "نساعد بعضنا",
+      "en": "cooperative / helping each other",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_mutaawina.mp3"
+    },
+    {
+      "id": "afrad",
+      "word": "أَفْراد",
+      "forms": [
+        "أفراد",
+        "أفرادها",
+        "فرد"
+      ],
+      "syllables": "أَفْـ · راد",
+      "meaning": "الأَشْخاصُ الَّذينَ يَعيشونَ مَعًا في أُسْرَةٍ واحِدَةٍ.",
+      "simple": "أعضاء البيت",
+      "en": "members (of a family)",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_afrad.mp3"
+    },
+    {
+      "id": "radeea",
+      "word": "الرَّضيع",
+      "forms": [
+        "الرضيع",
+        "رضيع"
+      ],
+      "syllables": "الـ · رَّ · ضيـ · عُ",
+      "meaning": "الطِّفْلُ الصَّغيرُ جِدًّا الَّذي ما زالَ في شُهورِهِ الأُولى.",
+      "simple": "طفل صغير جدًا",
+      "en": "baby / infant",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_radeea.mp3"
+    },
+    {
+      "id": "yatahadathun",
+      "word": "يَتَحادَثون",
+      "forms": [
+        "يتحادثون",
+        "تتحادث"
+      ],
+      "syllables": "يَـ · تَـ · حا · دَ · ثو · نَ",
+      "meaning": "يَتَكَلَّمونَ مَعًا وَيَسْتَمِعُ بَعْضُهُمْ لِبَعْضٍ.",
+      "simple": "يتكلمون معًا",
+      "en": "talking together",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_yatahadathun.mp3"
+    },
+    {
+      "id": "saqy",
+      "word": "سَقْي",
+      "forms": [
+        "سقي",
+        "نسقي"
+      ],
+      "syllables": "سَقْـ · يُ",
+      "meaning": "تَزْويدُ النَّباتاتِ بِالماءِ حَتّى تَنْمُوَ وَتَعيشَ.",
+      "simple": "إعطاء الماء للنبات",
+      "en": "watering (plants)",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_saqy.mp3"
+    },
+    {
+      "id": "taawun",
+      "word": "التَّعاوُن",
+      "forms": [
+        "التعاون",
+        "تعاون",
+        "يتعاون"
+      ],
+      "syllables": "الـ · تَّـ · عا · وُ · نُ",
+      "meaning": "العَمَلُ مَعًا بِروحِ الفَريقِ لِإِنْجازِ شَيْءٍ مُفيدٍ.",
+      "simple": "نعمل يدًا بيد",
+      "en": "cooperation / teamwork",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_taawun.mp3"
+    },
+    {
+      "id": "ihtiram",
+      "word": "الِاحْتِرام",
+      "forms": [
+        "الاحترام",
+        "احترام"
+      ],
+      "syllables": "الِاحْـ · تِـ · را · مُ",
+      "meaning": "مُعامَلَةُ الآخَرينَ بِأَدَبٍ وَلُطْفٍ وَتَقْديرٍ.",
+      "simple": "الأدب مع الآخرين",
+      "en": "respect",
+      "audioFile": "lessons/SS-Y1-T1-L01/qa/w_ihtiram.mp3"
+    }
+  ]
 }

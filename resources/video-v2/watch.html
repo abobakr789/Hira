@@ -229,6 +229,7 @@
         <div class="grp">
           <button type="button" class="chip is-teal" id="wcagBtn">WCAG</button>
           <button type="button" class="chip is-teal is-active" id="tashBtn">التشكيل</button>
+          <button type="button" class="chip is-teal is-active" id="vocabBtn" hidden>معاني الكلمات</button>
           <button type="button" class="chip is-teal is-active" id="biBtn" hidden>EN</button>
           <button type="button" class="chip is-teal is-active" id="sfxBtn">المؤثرات</button>
         </div>
@@ -319,6 +320,7 @@
           document.getElementById('modeCls').textContent = en ? 'Classroom' : 'وضع الصف';
           document.getElementById('tashBtn').textContent = en ? 'Diacritics' : 'التشكيل';
           document.getElementById('tashBtn').hidden = en;
+          document.getElementById('vocabBtn').textContent = en ? 'Word Help' : 'معاني الكلمات';
           document.getElementById('sfxBtn').textContent = en ? 'Sound FX' : 'المؤثرات';
           document.getElementById('biBtn').textContent = en ? 'Translation' : 'الترجمة EN';
           document.getElementById('chaptersLabel').textContent = en ? 'Lesson Chapters:' : 'فصول الدرس:';
@@ -425,6 +427,8 @@
           document.getElementById('wcagBtn').classList.toggle('is-active', st.wcag);
           document.getElementById('tashBtn').hidden = en;
           document.getElementById('tashBtn').classList.toggle('is-active', st.showTashkeel);
+          document.getElementById('vocabBtn').hidden = !st.hasGlossary;
+          document.getElementById('vocabBtn').classList.toggle('is-active', st.showVocab);
           document.getElementById('biBtn').hidden = !st.bilingual;
           document.getElementById('biBtn').classList.toggle('is-active', st.showBilingual);
           document.getElementById('sfxBtn').classList.toggle('is-active', st.sfxEnabled);
@@ -485,6 +489,7 @@
         document.querySelectorAll('[data-th]').forEach((b) => { b.onclick = () => player.setTheme(b.dataset.th); });
         document.getElementById('wcagBtn').onclick = () => player.setWcag(!player.getState().wcag);
         document.getElementById('tashBtn').onclick = () => player.setTashkeel(!player.getState().showTashkeel);
+        document.getElementById('vocabBtn').onclick = () => player.setVocab(!player.getState().showVocab);
         document.getElementById('biBtn').onclick = () => player.setBilingual(!player.getState().showBilingual);
         document.getElementById('sfxBtn').onclick = () => player.setSfxEnabled(!player.getState().sfxEnabled);
         document.getElementById('applyBtn').onclick = () => {

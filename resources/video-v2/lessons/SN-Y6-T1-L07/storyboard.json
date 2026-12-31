@@ -583,7 +583,8 @@
         ],
         "correct": 1,
         "reviewAt": 12.14,
-        "explanation": "تكون مرة أو مرتين أو ثلاثًا بحركة خفيفة ودون مد اليد."
+        "explanation": "تكون مرة أو مرتين أو ثلاثًا بحركة خفيفة ودون مد اليد.",
+        "audioFile": "lessons/SN-Y6-T1-L07/qa/q_mwq1.mp3"
       },
       {
         "id": "mwq2",
@@ -595,8 +596,104 @@
         ],
         "correct": 2,
         "reviewAt": 34.82,
-        "explanation": "احترامًا لآداب ديننا وعاداتنا."
+        "explanation": "احترامًا لآداب ديننا وعاداتنا.",
+        "audioFile": "lessons/SN-Y6-T1-L07/qa/q_mwq2.mp3"
       }
     ]
-  }
+  },
+  "glossary": [
+    {
+      "id": "muwayaha",
+      "word": "المُوايَهَة",
+      "forms": [
+        "الموايهة",
+        "موايهة"
+      ],
+      "syllables": "الْـ · مُـ · وا · يَـ · هَـ · ةُ",
+      "meaning": "تَحِيَّةٌ إِماراتِيَّةٌ أَصيلَةٌ تَكونُ بِمُلامَسَةِ طَرَفِ الأَنْفِ مَعَ كَلِمَةِ تَرْحيبٍ.",
+      "simple": "تحية الوجه بالوجه",
+      "en": "traditional Emirati nose greeting",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_muwayaha.mp3"
+    },
+    {
+      "id": "khashm",
+      "word": "الخَشْم",
+      "forms": [
+        "الخشم",
+        "بالخشوم",
+        "خشم"
+      ],
+      "syllables": "الْـ · خَشْـ · مُ",
+      "meaning": "كَلِمَةٌ عَرَبِيَّةٌ فُصْحى وَمَحَلِّيَّةٌ تَعْني: الأَنْفُ.",
+      "simple": "الأنف",
+      "en": "nose (heritage Arabic word)",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_khashm.mp3"
+    },
+    {
+      "id": "dafia",
+      "word": "دافِئَة",
+      "forms": [
+        "دافئة",
+        "دافئ"
+      ],
+      "syllables": "دا · فِـ · ئَـ · ةٍ",
+      "meaning": "مَليئَةٌ بِالمَحَبَّةِ وَالصِّدْقِ وَالتَّرْحيبِ القَلْبيِّ.",
+      "simple": "ودودة ومليئة بالمحبة",
+      "en": "warm / heartfelt",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_dafia.mp3"
+    },
+    {
+      "id": "tarhib",
+      "word": "تَرْحيب",
+      "forms": [
+        "ترحيب",
+        "الترحيب"
+      ],
+      "syllables": "تَرْ · حيـ · بٍ",
+      "meaning": "قَوْلُ كَلِماتٍ طَيِّبَةٍ تُشْعِرُ الضَّيْفَ بِالسُّرورِ وَالقُبولِ.",
+      "simple": "قول أهلًا ومرحبًا",
+      "en": "warm welcome",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_tarhib.mp3"
+    },
+    {
+      "id": "musafaha",
+      "word": "المُصافَحَة",
+      "forms": [
+        "المصافحة",
+        "للمصافحة",
+        "صافحك"
+      ],
+      "syllables": "الْـ · مُـ · صا · فَـ · حَـ · ةِ",
+      "meaning": "تَبادُلُ التَّحِيَّةِ بِمَسْكِ اليَدِ اليُمْنى بِلُطْفٍ وَابْتِسامَةٍ.",
+      "simple": "السلام باليد",
+      "en": "handshake",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_musafaha.mp3"
+    },
+    {
+      "id": "sanaa",
+      "word": "السَّنَع",
+      "forms": [
+        "السنع",
+        "سنع"
+      ],
+      "syllables": "الـ · سَّـ · نَـ · عُ",
+      "meaning": "آدابُ المُجْتَمَعِ الإِماراتِيِّ وَحُسْنُ التَّصَرُّفِ مَعَ النّاسِ في كُلِّ مَوْقِفٍ.",
+      "simple": "الأدب وحسن التصرف",
+      "en": "Sanaa (Emirati etiquette & conduct)",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_sanaa.mp3"
+    },
+    {
+      "id": "nuhrij",
+      "word": "نُحْرِجَ",
+      "forms": [
+        "نحرج",
+        "يحرج"
+      ],
+      "syllables": "نُحْـ · رِ · جَ",
+      "meaning": "نَجْعَلَ شَخْصًا يَشْعُرُ بِالخَجَلِ أَوِ الضّيقِ بِسَبَبِ خَطَأٍ غَيْرِ مَقْصودٍ.",
+      "simple": "نُخجِل أو نضايق غيرنا",
+      "en": "embarrass someone",
+      "audioFile": "lessons/SN-Y6-T1-L07/qa/w_nuhrij.mp3"
+    }
+  ]
 }

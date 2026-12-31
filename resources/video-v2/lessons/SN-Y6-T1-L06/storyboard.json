@@ -638,19 +638,22 @@
             "id": "m1",
             "text": "«هود!»",
             "answer": "door",
-            "why": "استئذان قبل الدخول ويُرد عليه بـ «هدا»."
+            "why": "استئذان قبل الدخول ويُرد عليه بـ «هدا».",
+            "audioFile": "lessons/SN-Y6-T1-L06/qa/t_m1.mp3"
           },
           {
             "id": "m2",
             "text": "«أترخص»",
             "answer": "leave",
-            "why": "طلب الإذن عند مغادرة المجلس."
+            "why": "طلب الإذن عند مغادرة المجلس.",
+            "audioFile": "lessons/SN-Y6-T1-L06/qa/t_m2.mp3"
           },
           {
             "id": "m3",
             "text": "«آمر يا طويل العمر»",
             "answer": "call",
-            "why": "تلبية مهذّبة للنداء في مجالس الشيوخ."
+            "why": "تلبية مهذّبة للنداء في مجالس الشيوخ.",
+            "audioFile": "lessons/SN-Y6-T1-L06/qa/t_m3.mp3"
           }
         ]
       }
@@ -713,7 +716,8 @@
         ],
         "correct": 0,
         "reviewAt": 12.49,
-        "explanation": "هود استئذان وهدا إذن بالدخول."
+        "explanation": "هود استئذان وهدا إذن بالدخول.",
+        "audioFile": "lessons/SN-Y6-T1-L06/qa/q_s6q1.mp3"
       },
       {
         "id": "s6q2",
@@ -725,7 +729,8 @@
         ],
         "correct": 1,
         "reviewAt": 23.5,
-        "explanation": "جلس حيث انتهى به المجلس."
+        "explanation": "جلس حيث انتهى به المجلس.",
+        "audioFile": "lessons/SN-Y6-T1-L06/qa/q_s6q2.mp3"
       },
       {
         "id": "s6q3",
@@ -737,8 +742,116 @@
         ],
         "correct": 2,
         "reviewAt": 27.5,
-        "explanation": "احترام الدور والإنصات أساس نجاح المجلس والصف."
+        "explanation": "احترام الدور والإنصات أساس نجاح المجلس والصف.",
+        "audioFile": "lessons/SN-Y6-T1-L06/qa/q_s6q3.mp3"
       }
     ]
-  }
+  },
+  "glossary": [
+    {
+      "id": "majlis",
+      "word": "مَجْلِسًا",
+      "forms": [
+        "مجلسا",
+        "مجلس",
+        "المجلس",
+        "مجالس",
+        "المجالس"
+      ],
+      "syllables": "مَجْـ · لِـ · سًا",
+      "meaning": "مَكانُ الْتِقاءِ الأُسْرَةِ وَالضُّيوفِ لِلسَّلامِ وَالحَديثِ وَالتَّعَلُّمِ.",
+      "simple": "مكان اجتماع الناس والضيوف",
+      "en": "majlis / gathering hall",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_majlis.mp3"
+    },
+    {
+      "id": "tataaqab",
+      "word": "تَتَعاقَبُ",
+      "forms": [
+        "تتعاقب",
+        "تتعاقب"
+      ],
+      "syllables": "تَـ · تَـ · عا · قَـ · بُ",
+      "meaning": "تَأْتي واحِدَةً بَعْدَ الأُخْرى بِتَرْتيبٍ واضِحٍ.",
+      "simple": "تأتي بالترتيب",
+      "en": "follow in sequence",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_tataaqab.mp3"
+    },
+    {
+      "id": "hood",
+      "word": "هود!",
+      "forms": [
+        "هود"
+      ],
+      "syllables": "هود!",
+      "meaning": "نِداءُ اسْتِئْذانٍ تُراثيٌّ قَبْلَ دُخولِ المَجْلِسِ أَوِ البَيْتِ.",
+      "simple": "كلمة استئذان عند الباب",
+      "en": "traditional call asking permission to enter",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_hood.mp3"
+    },
+    {
+      "id": "hada",
+      "word": "هَدا",
+      "forms": [
+        "هدا"
+      ],
+      "syllables": "هَـ · دا",
+      "meaning": "رَدُّ أَهْلِ المَجْلِسِ الَّذي يَعْني: تَفَضَّلْ بِالدُّخولِ، الطَّريقُ جاهِزٌ.",
+      "simple": "تفضل بالدخول",
+      "en": "welcome, you may enter",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_hada.mp3"
+    },
+    {
+      "id": "yunsit",
+      "word": "يُنْصِتُ",
+      "forms": [
+        "ينصت",
+        "الإنصات",
+        "إنصات"
+      ],
+      "syllables": "يُنْـ · صِـ · تُ",
+      "meaning": "يَسْتَمِعُ بِتَرْكيزٍ وَاهْتِمامٍ دونَ مُقاطَعَةِ المُتَحَدِّثِ.",
+      "simple": "يسمع بانتباه",
+      "en": "listens attentively",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_yunsit.mp3"
+    },
+    {
+      "id": "atarakhas",
+      "word": "أَتَرَخَّصُ",
+      "forms": [
+        "أترخص"
+      ],
+      "syllables": "أَ · تَـ · رَخَّـ · صُ",
+      "meaning": "عِبارَةُ اسْتِئْذانٍ مُهَذَّبَةٌ تُقالُ عِنْدَ الرَّغْبَةِ في مُغادَرَةِ المَجْلِسِ.",
+      "simple": "أستأذن بالانصراف",
+      "en": "excuse me, I take my leave",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_atarakhas.mp3"
+    },
+    {
+      "id": "istidhan",
+      "word": "الِاسْتِئْذان",
+      "forms": [
+        "الاستئذان",
+        "استئذان"
+      ],
+      "syllables": "الِاسْـ · تِئْـ · ذا · نُ",
+      "meaning": "طَلَبُ الإِذْنِ بِأَدَبٍ قَبْلَ الدُّخولِ أَوِ الخُروجِ أَوِ الكَلامِ.",
+      "simple": "طلب الإذن بأدب",
+      "en": "asking permission politely",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_istidhan.mp3"
+    },
+    {
+      "id": "taqdir",
+      "word": "التَّقْدير",
+      "forms": [
+        "تقدير",
+        "التقدير"
+      ],
+      "syllables": "الـ · تَّقْـ · ديـ · رِ",
+      "meaning": "إِظْهارُ الِاحْتِرامِ وَالمَكانَةِ لِلكِبارِ وَالحُكّامِ بِالكَلِمَةِ الطَّيِّبَةِ.",
+      "simple": "الاحترام الكبير",
+      "en": "esteem / high respect",
+      "audioFile": "lessons/SN-Y6-T1-L06/qa/w_taqdir.mp3"
+    }
+  ]
 }

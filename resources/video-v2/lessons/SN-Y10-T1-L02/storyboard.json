@@ -773,19 +773,22 @@
             "id": "act1",
             "text": "رَبْطُ حِزامِ الْأَمانِ",
             "answer": "law",
-            "why": "تُلزم به الدولة ويُعاقب مخالفه."
+            "why": "تُلزم به الدولة ويُعاقب مخالفه.",
+            "audioFile": "lessons/SN-Y10-T1-L02/qa/t_act1.mp3"
           },
           {
             "id": "act2",
             "text": "اخْتِيارُ لَوْنِ الْقَميصِ",
             "answer": "taste",
-            "why": "قرار شخصي يختلف من فرد لآخر."
+            "why": "قرار شخصي يختلف من فرد لآخر.",
+            "audioFile": "lessons/SN-Y10-T1-L02/qa/t_act2.mp3"
           },
           {
             "id": "act3",
             "text": "الْقِيامُ لِكَبِيرٍ دَخَلَ الْمَجْلِسَ",
             "answer": "sanaa",
-            "why": "عرف مجتمعي متوارث يعكس التقدير."
+            "why": "عرف مجتمعي متوارث يعكس التقدير.",
+            "audioFile": "lessons/SN-Y10-T1-L02/qa/t_act3.mp3"
           }
         ]
       }
@@ -937,7 +940,8 @@
         ],
         "correct": 1,
         "reviewAt": 14.58,
-        "explanation": "السنيع هو الجميل، والسنائع هي الطرق في الجبال."
+        "explanation": "السنيع هو الجميل، والسنائع هي الطرق في الجبال.",
+        "audioFile": "lessons/SN-Y10-T1-L02/qa/q_gq1.mp3"
       },
       {
         "id": "gq2",
@@ -949,7 +953,8 @@
         ],
         "correct": 2,
         "reviewAt": 35.47,
-        "explanation": "القانون تفرضه الدولة والسنع عرف مجتمعي."
+        "explanation": "القانون تفرضه الدولة والسنع عرف مجتمعي.",
+        "audioFile": "lessons/SN-Y10-T1-L02/qa/q_gq2.mp3"
       },
       {
         "id": "gq3",
@@ -961,7 +966,8 @@
         ],
         "correct": 0,
         "reviewAt": 68.53999999999999,
-        "explanation": "أُدرجت المجالس والأفلاج وسباقات الهجن عام 2020."
+        "explanation": "أُدرجت المجالس والأفلاج وسباقات الهجن عام 2020.",
+        "audioFile": "lessons/SN-Y10-T1-L02/qa/q_gq3.mp3"
       }
     ],
     "debate": {
@@ -970,5 +976,110 @@
       "sideB": "رأي 2: «ما لا ندرّسه ننساه.»",
       "prompt": "أيهما أقنعك؟ وما دليلك؟"
     }
-  }
+  },
+  "glossary": [
+    {
+      "id": "turammim",
+      "word": "تُرَمِّمُ",
+      "forms": [
+        "ترمم"
+      ],
+      "syllables": "تُـ · رَمِّـ · مُ",
+      "meaning": "تُصْلِحُ المَبانيَ التّاريخِيَّةَ وَتُعيدُها قَوِيَّةً كَما كانَتْ.",
+      "simple": "تصلح وتحافظ على المبنى",
+      "en": "restore / repair",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_turammim.mp3"
+    },
+    {
+      "id": "mujam",
+      "word": "المُعْجَم",
+      "forms": [
+        "المعجم",
+        "معجم"
+      ],
+      "syllables": "الْـ · مُعْـ · جَـ · مِ",
+      "meaning": "كِتابٌ يُفَسِّرُ مَعانيَ الكَلِماتِ وَأُصولَها اللُّغَوِيَّةَ.",
+      "simple": "قاموس معاني الكلمات",
+      "en": "lexicon / dictionary",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_mujam.mp3"
+    },
+    {
+      "id": "sanaa10",
+      "word": "السَّنَع",
+      "forms": [
+        "السنع",
+        "للسنع",
+        "سنع"
+      ],
+      "syllables": "الـ · سَّـ · نَـ · عُ",
+      "meaning": "جَمالُ القَوْلِ وَالفِعْلِ، وَالمَسارُ الأَخْلاقيُّ الَّذي تَوارَثَتْهُ الأَجْيالُ.",
+      "simple": "الجمال والطريق المتوارث",
+      "en": "Sanaa (refined conduct & heritage)",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_sanaa10.mp3"
+    },
+    {
+      "id": "sanaia",
+      "word": "السَّنائِع",
+      "forms": [
+        "السنائع"
+      ],
+      "syllables": "الـ · سَّـ · نا · ئِـ · عُ",
+      "meaning": "الطُّرُقُ وَالمَمَرّاتُ الجَبَلِيَّةُ الَّتي تَسْلُكُها القَوافِلُ وَالنّاسُ.",
+      "simple": "الطرق في الجبال",
+      "en": "mountain paths",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_sanaia.mp3"
+    },
+    {
+      "id": "qanun",
+      "word": "القانون",
+      "forms": [
+        "القانون",
+        "قانون"
+      ],
+      "syllables": "الْـ · قا · نو · نُ",
+      "meaning": "قاعِدَةٌ رَسْمِيَّةٌ تَضَعُها الدَّوْلَةُ وَتَفْرِضُ عُقوبَةً عَلى مُخالَفَتِها.",
+      "simple": "قاعدة رسمية ملزمة",
+      "en": "law (state-enforced rule)",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_qanun.mp3"
+    },
+    {
+      "id": "dhawq",
+      "word": "الذَّوْق",
+      "forms": [
+        "الذوق",
+        "ذوق"
+      ],
+      "syllables": "الـ · ذَّوْ · قُ",
+      "meaning": "اخْتِيارُ الشَّخْصِ لِما يُحِبُّهُ في أُسْلوبِهِ أَوْ لِباسِهِ ما لَمْ يُؤْذِ غَيْرَهُ.",
+      "simple": "تفضيل شخصي",
+      "en": "personal taste",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_dhawq.mp3"
+    },
+    {
+      "id": "aflaj",
+      "word": "الأَفْلاج",
+      "forms": [
+        "الأفلاج",
+        "أفلاج"
+      ],
+      "syllables": "الْـ · أَفْـ · لا · جُ",
+      "meaning": "نِظامُ رَيٍّ تَقْليديٌّ عَريقٌ يَنْقُلُ الماءَ مِنَ اليَنابيعِ إِلى المَزارِعِ.",
+      "simple": "قنوات ري تقليدية",
+      "en": "aflaj (traditional irrigation channels)",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_aflaj.mp3"
+    },
+    {
+      "id": "hujn",
+      "word": "الهُجْن",
+      "forms": [
+        "الهجن",
+        "هجن"
+      ],
+      "syllables": "الْـ · هُجْـ · نِ",
+      "meaning": "الإِبِلُ السَّريعَةُ المُدَرَّبَةُ عَلى السِّباقاتِ التُّراثِيَّةِ الأَصيلَةِ.",
+      "simple": "إبل السباق الأصيلة",
+      "en": "racing camels",
+      "audioFile": "lessons/SN-Y10-T1-L02/qa/w_hujn.mp3"
+    }
+  ]
 }

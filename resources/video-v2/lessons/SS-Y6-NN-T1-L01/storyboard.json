@@ -690,13 +690,15 @@
             "id": "m1",
             "text": "Both children pull at the plate",
             "answer": "unfair",
-            "why": "Fighting wastes the cake."
+            "why": "Fighting wastes the cake.",
+            "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/t_m1.mp3"
           },
           {
             "id": "m2",
             "text": "Zain cuts carefully because Lulu picks first",
             "answer": "fair",
-            "why": "The rule motivates precision."
+            "why": "The rule motivates precision.",
+            "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/t_m2.mp3"
           }
         ]
       }
@@ -750,7 +752,8 @@
         ],
         "correct": 1,
         "reviewAt": 13.39,
-        "explanation": "If one piece were bigger, Lulu would take it."
+        "explanation": "If one piece were bigger, Lulu would take it.",
+        "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/q_mq1.mp3"
       },
       {
         "id": "mq2",
@@ -762,8 +765,97 @@
         ],
         "correct": 2,
         "reviewAt": 31.47,
-        "explanation": "He wanted a rule that keeps peace."
+        "explanation": "He wanted a rule that keeps peace.",
+        "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/q_mq2.mp3"
       }
     ]
-  }
+  },
+  "glossary": [
+    {
+      "id": "ancient",
+      "word": "ancient",
+      "forms": [
+        "ancient"
+      ],
+      "syllables": "an · cient",
+      "meaning": "Very old; passed down from long ago.",
+      "simple": "Very old and timeless",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_ancient.mp3"
+    },
+    {
+      "id": "measure",
+      "word": "measure",
+      "forms": [
+        "measures",
+        "measure"
+      ],
+      "syllables": "mea · sure",
+      "meaning": "To check the exact size carefully before acting.",
+      "simple": "Checks the exact size",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_measure.mp3"
+    },
+    {
+      "id": "engineer",
+      "word": "engineer",
+      "forms": [
+        "engineer"
+      ],
+      "syllables": "en · gi · neer",
+      "meaning": "A person who plans and designs with precision.",
+      "simple": "Careful planner and builder",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_engineer.mp3"
+    },
+    {
+      "id": "balances",
+      "word": "balances",
+      "forms": [
+        "balances",
+        "balance"
+      ],
+      "syllables": "bal · an · ces",
+      "meaning": "Makes both sides fair and equal automatically.",
+      "simple": "Keeps both sides equal",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_balances.mp3"
+    },
+    {
+      "id": "police",
+      "word": "police",
+      "forms": [
+        "police"
+      ],
+      "syllables": "po · lice",
+      "meaning": "Here it means to supervise closely and enforce fairness.",
+      "simple": "Watch over and guard",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_police.mp3"
+    },
+    {
+      "id": "motivate",
+      "word": "motivate",
+      "forms": [
+        "motivate"
+      ],
+      "syllables": "mo · ti · vate",
+      "meaning": "To encourage someone to want to do the right thing.",
+      "simple": "Encourage to act well",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_motivate.mp3"
+    },
+    {
+      "id": "resentment",
+      "word": "resentment",
+      "forms": [
+        "resentment"
+      ],
+      "syllables": "re · sent · ment",
+      "meaning": "Anger or unfair feelings after being treated unequally.",
+      "simple": "Feeling upset by unfairness",
+      "en": "",
+      "audioFile": "lessons/SS-Y6-NN-T1-L01/qa/w_resentment.mp3"
+    }
+  ]
 }
