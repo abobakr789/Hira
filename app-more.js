@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="e63ff88d7593";
+window.__moreBuild="331573e5187d";
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -1665,28 +1665,23 @@ staff()}
 var ewsWc=s=>(String(s||"").trim().match(/\S+/g)||[]).length
 function ewsAud(D,k,showT){const A=D.audio&&D.audio[k]
 if(!A)return""
-return`<div class="mdr-card ews-aud" data-k="${k}"><div class="ews-aud-b"><button class="btn btn-primary ews-play">🔊 ${D.audio.mode==="speak"?"استمع إلى الحوار النموذجي":"استمع"}</button><button class="btn btn-ghost btn-small ews-stop">⏹ إيقاف</button><span class="muted ews-pc">${D.audio.mode==="speak"?"استمع، ثم ردّد إجابات الطالب بصوتك.":k==="exam"&&D.audio.plays?`في الامتحان تسمع كل مقطع ${D.audio.plays===2?"مرتين":D.audio.plays+" مرات"}.`:"تتحكّم في التسجيل: أوقفه وأعده كما تشاء."}</span></div>\n      ${showT?`<details class="ews-tr"${k==="ex"?" open":""}><summary>📄 ${D.audio.mode==="speak"?"نص الحوار":"نص التسجيل"}${k==="exam"&&isStaff()?" (للمعلم: اقرأه بصوتك إن لم يعمل الصوت)":""}</summary>${A.map(x=>`<p><b>${ewsSpk(x.s,D.audio.mode==="speak")}:</b> <span lang="ar-content" dir="auto">${esc(x.t)}</span></p>`).join("")}</details>`:`<p class="muted">يظهر نص التسجيل بعد أن تسلّم إجاباتك.</p>`}</div>`}
-function ewsAudWire(root,D){let V=[]
-const lv=()=>{try{V=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){V=[]}}
-lv()
-try{speechSynthesis.onvoiceschanged=lv}catch(e){}root.querySelectorAll(".ews-aud").forEach(el=>{const lines=D.audio[el.dataset.k],max=el.dataset.k==="exam"?D.audio.plays||0:0,pc=el.querySelector(".ews-pc"),pb=el.querySelector(".ews-play")
+const url=D.audio&&D.audio[k+"_url"]||A&&A.url||""
+const ctl=url?`<div class="ews-aud-b"><button type="button" class="btn btn-primary ews-play">${D.audio.mode==="speak"?CT("استمع إلى الحوار النموذجي","Listen to the model dialogue"):CT("استمع","Listen")}</button><button type="button" class="btn btn-ghost btn-small ews-stop">${CT("إيقاف","Stop")}</button><span class="muted ews-pc">${D.audio.mode==="speak"?CT("استمع، ثم ردّد إجابات الطالب بصوتك.","Listen, then repeat the student turns aloud."):k==="exam"&&D.audio.plays?CT(`في الامتحان تسمع كل مقطع ${D.audio.plays===2?"مرتين":D.audio.plays+" مرات"}.`,`In the exam each clip plays ${D.audio.plays} times.`):CT("تتحكّم في التسجيل: أوقفه وأعده كما تشاء.","Pause and replay the recording as you like.")}</span></div>`:`<p class="muted ews-pc" style="margin:0">${CT("اقرأ النص مع المعلم أو راجع نص التسجيل أدناه.","Read with your teacher or review the transcript below.")}</p>`
+return`<div class="mdr-card ews-aud" data-k="${k}">${ctl}\n      ${showT?`<details class="ews-tr"${k==="ex"?" open":""}><summary>${D.audio.mode==="speak"?CT("نص الحوار","Dialogue script"):CT("نص التسجيل","Transcript")}${k==="exam"&&isStaff()?CT(" (للمعلم: اقرأه بصوتك إن لم يتوفّر تسجيل)"," (teacher: read aloud if no recording)"):""}</summary>${A.map(x=>`<p><b>${ewsSpk(x.s,D.audio.mode==="speak")}:</b> <span lang="ar-content" dir="auto">${esc(x.t)}</span></p>`).join("")}</details>`:`<p class="muted">${CT("يظهر نص التسجيل بعد أن تسلّم إجاباتك.","The transcript appears after you submit.")}</p>`}</div>`}
+function ewsAudWire(root,D){let cur=null
+const stop=()=>{if(cur){try{cur.pause()
+cur.currentTime=0}catch(e){}cur=null}}
+root.querySelectorAll(".ews-aud").forEach(el=>{const k=el.dataset.k,A=D.audio&&D.audio[k],url=D.audio&&D.audio[k+"_url"]||A&&A.url||""
+if(!url)return
+const max=k==="exam"?D.audio.plays||0:0,pc=el.querySelector(".ews-pc"),pb=el.querySelector(".ews-play"),sbBtn=el.querySelector(".ews-stop")
 let n=0
-pb.onclick=()=>{if(!("speechSynthesis"in window)){pc.textContent="لا يدعم هذا المتصفح القراءة الصوتية؛ اطلب من معلمك قراءة النص."
-return}lv()
-if(!V.length){pc.textContent="لا يتوفّر صوت عربي في هذا الجهاز؛ جرّب Chrome أو Edge، أو اطلب من معلمك قراءة النص."
-return}if(max&&n>=max)return
-speechSynthesis.cancel()
+if(pb)pb.onclick=()=>{if(max&&n>=max)return
+stop()
 n++
-const vm=V[0],vf=V[1]||V[0]
-lines.forEach(ln=>{const u=new SpeechSynthesisUtterance(ln.t)
-u.voice=ln.s==="f"?vf:vm
-u.lang=u.voice.lang
-u.rate=.9
-u.pitch=vf===vm?ln.s==="f"?1.25:ln.s==="m"?.85:1:1
-speechSynthesis.speak(u)})
-pc.textContent=max?`الاستماع ${n} من ${max}`:`الاستماع ${n}`
+try{cur=new Audio(url)
+cur.play().catch(()=>{})}catch(e){}if(pc)pc.textContent=max?CT(`الاستماع ${n} من ${max}`,`Play ${n} of ${max}`):CT(`الاستماع ${n}`,`Play ${n}`)
 if(max&&n>=max)pb.disabled=true}
-el.querySelector(".ews-stop").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}}})}
+if(sbBtn)sbBtn.onclick=stop})}
 var ewsQ=t=>esc(t).split("\n").map((x,i)=>i?`<br><small dir="ltr">${x}</small>`:x).join("")
 async function ewsRun(box,l,u){const D=await ewsGet(l.code)
 const W=D.where
@@ -4986,18 +4981,10 @@ const v=t.split(" * ")
 out.push(v.length===2?`<p class="dn-v" dir="rtl"><span>${esc(v[0])}</span> <span>${esc(v[1])}</span></p>`:`<p dir="auto">${esc(t)}</p>`)})
 flush()
 return out.join("")}
-function darnaSay(text){const en=!!document.querySelector(".dn[lang=en]"),no=()=>toast(en?"Ask your teacher to read it to you.":"اطلب من معلمك أن يقرأ لك")
-if(!("speechSynthesis"in window)){no()
-return}const v=speechSynthesis.getVoices().find(x=>(en?/^en/i:/^ar/i).test(x.lang))
-if(!v){no()
-return}speechSynthesis.cancel()
-const u=new SpeechSynthesisUtterance(text)
-u.voice=v
-u.lang=v.lang
-u.rate=.9
-speechSynthesis.speak(u)}
+function darnaSay(){const en=!!document.querySelector(".dn[lang=en]")
+toast(en?"Ask your teacher to read it to you.":"اطلب من معلمك أن يقرأ لك")}
 function darnaStop(){if(darnaAudio){darnaAudio.pause()
-darnaAudio=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
+darnaAudio=null}}
 function darnaPlay(list,fallback){darnaStop()
 const L=list.filter(Boolean)
 if(!L.length){fallback()
@@ -7901,18 +7888,7 @@ return`<div class="myt-r ${x.kind}"><strong>${x.kind==="post"?CT("الاختبا
 function speak(text,lang,audioUrl){if(audioUrl){supHeard(audioUrl)
 try{if(speak._a)speak._a.pause()
 speak._a=new Audio(audioUrl)
-speak._a.play().catch(()=>{})}catch(e){}}return
-try{speechSynthesis.cancel()}catch(e){}if(audioUrl){new Audio(audioUrl).play().catch(()=>{})
-return}if(!("speechSynthesis"in window)){toast("جهازك لا يدعم القراءة الصوتية")
-return}const voices=speechSynthesis.getVoices()
-const want=lang==="en"?"en":"ar"
-const v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith(want))
-if(!v&&voices.length&&!ttsWarned){ttsWarned=true
-toast(want==="ar"?"لا يوجد صوت عربي مثبّت على هذا الجهاز":"No English voice installed on this device")}const u=new SpeechSynthesisUtterance(String(text).replace(/[﴿﴾«»]/g,""))
-u.lang=want==="ar"?"ar-SA":"en-GB"
-if(v)u.voice=v
-u.rate=.85
-speechSynthesis.speak(u)}
+speak._a.play().catch(()=>{})}catch(e){}}}
 var spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
 function rdStart(title,lead,steps,action){return`<div class="rd-start"><h2>${title}</h2><p class="muted">${lead}</p><ol>${steps.map(([t,d],i)=>`<li><span class="rd-sn">${i+1}</span><div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ol>${action?`<div class="rd-sa">${action}</div>`:""}</div>`}
 var emphNeg=html=>String(html).split(/(﴿[^﴾]*﴾|«[^»]*»|&quot;[^&]*&quot;)/).map((seg,k)=>k%2?seg:seg.replace(/(^|[\s(،:؛])(ما عدا|عدا|ليست|ليس|الخطأ|الخاطئة|غير الصحيحة|غير صحيحة|غير صحيح|NOT|EXCEPT)(?=[\s.،؛؟?:)!]|$)/g,'$1<b class="neg">$2</b>')).join("")

@@ -1,5 +1,5 @@
 "use strict"
-window.__restBuild="99d79731937c";
+window.__restBuild="358723f2e6bb";
 var safeHtml=html=>{const t=document.createElement("template")
 t.innerHTML=String(html??"")
 t.content.querySelectorAll("script,iframe,frame,frameset,object,embed,applet,base,meta,link,style,form,input,button,textarea,select,foreignObject,animate,set,audio,video,source,portal").forEach(x=>x.remove())
@@ -553,25 +553,11 @@ b.setUTCDate(b.getUTCDate()+4)
 const f=x=>x.toLocaleDateString(LANG==="en"?"en-GB":"ar-AE",{day:"numeric",month:"short",timeZone:"UTC"})
 return`${f(a)} – ${f(b)}`}
 var spClip=t=>SP_AUD[String(t||"").trim()]||SP_AUD[spNorm(t)]||""
-var spHasAudio=t=>!!(spClip(t)||spVoice())
+var spHasAudio=t=>!!spClip(t)
 var spSay=t=>{const p=spClip(t)
-if(p){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(spEl)spEl.pause()}catch(e){}const a=spEl=new Audio(rdSndBase()+p)
-a.play().catch(()=>{const v=spVoice()
-if(v){speechSynthesis.cancel()
-const u=new SpeechSynthesisUtterance(t)
-u.voice=v
-u.lang=v.lang
-u.rate=.8
-speechSynthesis.speak(u)}})
-return true}const v=spVoice()
-if(!v)return false
-speechSynthesis.cancel()
-const u=new SpeechSynthesisUtterance(t)
-u.voice=v
-u.lang=v.lang
-u.rate=.8
-speechSynthesis.speak(u)
-return true}
+if(!p)return false
+try{if(spEl)spEl.pause()}catch(e){}try{const a=spEl=new Audio(rdSndBase()+p)
+a.play().catch(()=>{})}catch(e){return false}return true}
 async function pageSpellClass(params){const h=navH()
 setNav("")
 if(!state.session){location.hash="#/login"
@@ -648,7 +634,6 @@ function spStudy(st,l){st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h
 spWireSay(st)}
 function spSelf(st,l,sid,params){const W=l.words,ans=[]
 let i=0
-const hasV=!!spVoice()
 const step=()=>{if(i>=W.length)return finish()
 const w=W[i]
 const hw=spHasAudio(w.w)
@@ -671,7 +656,7 @@ function spFamily(st,l,sid,params){const W=l.words
 let i=0
 const step=()=>{if(i>=W.length)return mark()
 const w=W[i]
-st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("إملاء مع الأسرة","Family dictation")} <small class="muted"><bdi dir="ltr">${i+1}/${W.length}</bdi></small></h2>\n        <p class="muted">${CT("هذه الشاشة لمن يُملي فقط. يكتب الطفل على ورقة ولا يرى الشاشة.","This screen is for the person dictating. The child writes on paper without looking.")}</p>\n        <div class="sp-prog"><i style="width:${Math.round(i/W.length*100)}%"></i></div>\n        <div class="sp-big">${esc(w.w)}</div>${w.s?`<p class="sp-sent">${esc(w.s)}</p>`:""}\n        ${spVoice()?`<div class="sp-say" style="justify-content:center">${spSpk(w.w,CT("اقرأ الكلمة بصوت","Play the word"))}${w.s?spSpk(w.s,CT("الجملة","Sentence")):""}</div>`:""}\n        <div class="sp-acts">${i?`<button class="btn btn-ghost" id="spPv">${CT("→ السابقة","← Back")}</button>`:""}<button class="btn btn-dawn" id="spNx">${i+1<W.length?CT("الكلمة التالية ←","Next word →"):CT("انتهى الإملاء، صحّحوا ✔","Done, mark it ✔")}</button></div></div>`
+st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("إملاء مع الأسرة","Family dictation")} <small class="muted"><bdi dir="ltr">${i+1}/${W.length}</bdi></small></h2>\n        <p class="muted">${CT("هذه الشاشة لمن يُملي فقط. يكتب الطفل على ورقة ولا يرى الشاشة.","This screen is for the person dictating. The child writes on paper without looking.")}</p>\n        <div class="sp-prog"><i style="width:${Math.round(i/W.length*100)}%"></i></div>\n        <div class="sp-big">${esc(w.w)}</div>${w.s?`<p class="sp-sent">${esc(w.s)}</p>`:""}\n        ${spHasAudio(w.w)?`<div class="sp-say" style="justify-content:center">${spSpk(w.w,CT("اقرأ الكلمة بصوت","Play the word"))}${w.s&&spHasAudio(w.s)?spSpk(w.s,CT("الجملة","Sentence")):""}</div>`:""}\n        <div class="sp-acts">${i?`<button class="btn btn-ghost" id="spPv">${CT("→ السابقة","← Back")}</button>`:""}<button class="btn btn-dawn" id="spNx">${i+1<W.length?CT("الكلمة التالية ←","Next word →"):CT("انتهى الإملاء، صحّحوا ✔","Done, mark it ✔")}</button></div></div>`
 spWireSay(st)
 document.getElementById("spNx").onclick=()=>{i++
 step()}
@@ -697,7 +682,7 @@ document.getElementById("spRl").onclick=()=>pageSpell(params)}
 function spFix(st,words){let q=words.slice(),round=0
 const show=()=>{if(!q.length){st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<div class="sp-score full"><b>🌟</b><span>${CT("أتقنت كل الكلمات! أعد الاختبار لتُحسب نتيجتك.","All mastered! Retest to record your score.")}</span></div></div>`
 return}const w=q[0]
-st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("انظر، غطِّ، اكتب، تحقّق","Look, cover, write, check")} <small class="muted">${CT(`بقي ${q.length}`,`${q.length} left`)}</small></h2>\n        <p class="muted">① ${CT("انظر إلى الكلمة جيدًا وتهجَّ حروفها","Look and spell it out")}</p><div class="sp-big" id="spLk">${esc(w.w)}</div>\n        <div class="sp-acts"><button class="btn btn-dawn" id="spCv">② ${CT("غطِّها واكتبها","Cover and write")}</button>${spVoice()?spSpk(w.w,""):""}</div></div>`
+st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<h2>${CT("انظر، غطِّ، اكتب، تحقّق","Look, cover, write, check")} <small class="muted">${CT(`بقي ${q.length}`,`${q.length} left`)}</small></h2>\n        <p class="muted">① ${CT("انظر إلى الكلمة جيدًا وتهجَّ حروفها","Look and spell it out")}</p><div class="sp-big" id="spLk">${esc(w.w)}</div>\n        <div class="sp-acts"><button class="btn btn-dawn" id="spCv">② ${CT("غطِّها واكتبها","Cover and write")}</button>${spHasAudio(w.w)?spSpk(w.w,""):""}</div></div>`
 spWireSay(st)
 document.getElementById("spCv").onclick=()=>{st.querySelector(".sp-stage").innerHTML=`${spClose}<h2>③ ${CT("اكتب الكلمة","Write the word")}</h2><input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false"><div class="sp-acts"><button class="btn btn-dawn" id="spCk">④ ${CT("تحقّق","Check")}</button></div><p id="spFb"></p>`
 const inp=document.getElementById("spIn")
@@ -738,9 +723,9 @@ const sub=!!(S&&S.sub||R&&R.sub),first=fName(String(S&&S.name||R&&R.name||""))||
 const cefrTxt=v=>v&&HS.AR_CEFR&&HS.AR_CEFR[v]?`Level ${v} · CEFR ${HS.AR_CEFR[v]}`:"Not assessed yet"
 const arLvlCard=`<div class="wkp-card"><h2>Understanding Arabic B levels (1–9)</h2>\n      <p class="muted small">Hiraa tracks non-native Arabic across four skills (Listening, Speaking, Reading, Writing) on levels 1–9. Below is an approximate international reference guide (CEFR) to help you read your child's progress. It is Hiraa's internal reference and not officially endorsed by any external body.</p>\n      ${AL&&(AL.lvl_l||AL.lvl_s||AL.lvl_r||AL.lvl_w)?`<div class="arp-lv-me"><b>${esc(first)}'s current levels</b><ul>\n        <li><span>Listening</span><strong>${cefrTxt(AL.lvl_l)}</strong></li>\n        <li><span>Speaking</span><strong>${cefrTxt(AL.lvl_s)}</strong></li>\n        <li><span>Reading</span><strong>${cefrTxt(AL.lvl_r)}</strong></li>\n        <li><span>Writing</span><strong>${cefrTxt(AL.lvl_w)}</strong></li></ul></div>`:""}\n      <div class="lp-tw"><table class="lp-tbl arp-cefr-tb"><thead><tr><th>Hiraa / Arabic B</th><th>CEFR (approx.)</th></tr></thead><tbody>\n        ${Object.entries(HS.AR_CEFR||{}).map(([k,v])=>`<tr><td><b>Level ${k}</b></td><td><bdi dir="ltr">${v}</bdi></td></tr>`).join("")}\n      </tbody></table></div></div>`
 const L=S&&(S.lists||[]).find(x=>x.week===spMonday())||(S&&S.lists||[])[0],rule=L&&L.rule?SP_RULE_EN[L.rule.trim()]:null
-const talk=AR_TALK[(new Date).getUTCDate()%AR_TALK.length],hasV=!!spVoice()
+const talk=AR_TALK[(new Date).getUTCDate()%AR_TALK.length]
 const lock=`<div class="wkp-card hp-gold"><h2>Personal weekly guide, part of the Hiraa Arabic subscription</h2><ul class="rd-tips">\n      <li>This week's spelling rule explained in plain English, with each word read aloud.</li><li>Every word split letter by letter, so you can check your child's paper without reading Arabic.</li>\n      <li>Your child's daily reading and recordings, with questions you can ask in your own language.</li></ul><div class="hp-acts">${arSubLink(sid,"parent")}</div></div>`
-h(`<section class="page-head" dir="ltr" lang="en"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Arabic / 🌍 Parent companion</div>\n      <h1>Arabic at home: a guide for parents who do not read Arabic</h1>\n      <p class="muted">You do not need to read Arabic to help. Your interest, a fixed routine and ten minutes of listening each day make the biggest difference.</p>\n      ${LANG!=="en"?`<p class="muted" dir="rtl" lang="ar">هذه الصفحة بالإنجليزية لأولياء الأمور الذين لا يقرؤون العربية.</p>`:""}</div></section>\n      <section class="section" style="padding-top:16px" dir="ltr" lang="en"><div class="wrap sp-main arp">\n      ${!sid?"":!sub?lock:`\n        <div class="wkp-card"><h2>This week's spelling for <bdi>${esc(first)}</bdi></h2>\n          ${!L?`<p class="muted">The Arabic teacher has not set a list yet. You will be notified when they do.</p>`:`\n          <p><b>Rule:</b> <span dir="rtl" lang="ar">${esc(L.rule||L.title||"")}</span>${rule?` · <b>${esc(rule[0])}</b>`:""}</p>\n          ${rule?`<p>${arBidi(rule[1])}</p>`:`<p class="muted">Ask your child to explain this week's rule to you; teaching it back is one of the best ways to learn it.</p>`}\n          ${!hasV?`<p class="sp-noav">🔇 This device has no Arabic voice, so the 🔊 buttons will not play. On a phone, add an Arabic voice in the text-to-speech settings.</p>`:""}\n          <div class="arp-words">${L.words.map(w=>`<div><b dir="rtl" lang="ar">${esc(w.w)}</b><small dir="rtl" lang="ar">${esc(spLetters(w.w))}</small>${hasV?spSpk(w.w,""):""}</div>`).join("")}</div>\n          <p><b>How to dictate without reading Arabic:</b> open <a href="#/spell?student=${sid}">Weekly spelling</a> and choose <b>Family dictation</b>. Press 🔊 to play each word twice, your child writes it on paper, then compare their paper with the word and its letters shown above, letter by letter.</p>`}</div>\n        <div class="wkp-card"><h2>Daily reading</h2>\n          ${R?`<p>${R.streak?`🔥 ${esc(first)} has read ${R.streak} day${R.streak===1?"":"s"} in a row.`:`No reading logged for ${esc(first)} in the last few days.`} ${R.minutes} minutes in total.</p>`:""}\n          <p>Ask your child to read aloud to you for ten minutes, or listen to their recording, then press <b>Read with me</b> on the <a href="#/read-daily?student=${sid}">Daily reading</a> page.</p>\n          <p class="arp-q">💬 <b>Today's question</b> (in any language): ${esc(talk)}</p></div>`}\n      <div class="wkp-card"><h2>Five ways to help without reading Arabic</h2><ol class="rd-tips">\n        <li><b>Keep a ten-minute routine.</b> Same time each day, no screens, and you sitting nearby.</li>\n        <li><b>Be the audience.</b> Ask your child to read aloud and to tell you, in your language, what it means.</li>\n        <li><b>Let them teach you.</b> Ask for one new word a day; explaining it helps them remember it.</li>\n        <li><b>Talk about books in your home language.</b> Understanding a story builds the same skills in any language.</li>\n        <li><b>Praise effort, not perfection.</b> Celebrate streaks and improvements; let the teacher correct the details.</li></ol></div>\n      <div class="wkp-card"><h2>The Arabic letters</h2>\n        <p class="muted">Arabic is written right to left, and most letters join to the next one, so their shape changes a little at the start, middle or end of a word. Several letters share a shape and differ only in their dots (<bdi dir="rtl">ب ت ث</bdi>), so check the dots when you compare your child's writing.</p>\n        <div class="arp-abc">${AR_LETTERS.map(x=>`<div ${hasV?`data-say="${esc(x[1])}" role="button" tabindex="0"`:""}><b dir="rtl" lang="ar">${x[0]}</b><span>${esc(x[2])}</span><small>${esc(x[3])}</small></div>`).join("")}</div>\n        <p class="muted">Also: <b dir="rtl">ة</b> round taa (an "a/ah" ending), <b dir="rtl">ء</b> hamza (a short catch in the voice, like the break in "uh-oh"), <b dir="rtl">ى</b> long a at the end of some words.</p></div>\n      ${arLvlCard}\n      </div></section>`)
+h(`<section class="page-head" dir="ltr" lang="en"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Arabic / 🌍 Parent companion</div>\n      <h1>Arabic at home: a guide for parents who do not read Arabic</h1>\n      <p class="muted">You do not need to read Arabic to help. Your interest, a fixed routine and ten minutes of listening each day make the biggest difference.</p>\n      ${LANG!=="en"?`<p class="muted" dir="rtl" lang="ar">هذه الصفحة بالإنجليزية لأولياء الأمور الذين لا يقرؤون العربية.</p>`:""}</div></section>\n      <section class="section" style="padding-top:16px" dir="ltr" lang="en"><div class="wrap sp-main arp">\n      ${!sid?"":!sub?lock:`\n        <div class="wkp-card"><h2>This week's spelling for <bdi>${esc(first)}</bdi></h2>\n          ${!L?`<p class="muted">The Arabic teacher has not set a list yet. You will be notified when they do.</p>`:`\n          <p><b>Rule:</b> <span dir="rtl" lang="ar">${esc(L.rule||L.title||"")}</span>${rule?` · <b>${esc(rule[0])}</b>`:""}</p>\n          ${rule?`<p>${arBidi(rule[1])}</p>`:`<p class="muted">Ask your child to explain this week's rule to you; teaching it back is one of the best ways to learn it.</p>`}\n          <div class="arp-words">${L.words.map(w=>`<div><b dir="rtl" lang="ar">${esc(w.w)}</b><small dir="rtl" lang="ar">${esc(spLetters(w.w))}</small>${spHasAudio(w.w)?spSpk(w.w,""):""}</div>`).join("")}</div>\n          <p><b>How to dictate without reading Arabic:</b> open <a href="#/spell?student=${sid}">Weekly spelling</a> and choose <b>Family dictation</b>. Press 🔊 to play each word twice, your child writes it on paper, then compare their paper with the word and its letters shown above, letter by letter.</p>`}</div>\n        <div class="wkp-card"><h2>Daily reading</h2>\n          ${R?`<p>${R.streak?`🔥 ${esc(first)} has read ${R.streak} day${R.streak===1?"":"s"} in a row.`:`No reading logged for ${esc(first)} in the last few days.`} ${R.minutes} minutes in total.</p>`:""}\n          <p>Ask your child to read aloud to you for ten minutes, or listen to their recording, then press <b>Read with me</b> on the <a href="#/read-daily?student=${sid}">Daily reading</a> page.</p>\n          <p class="arp-q">💬 <b>Today's question</b> (in any language): ${esc(talk)}</p></div>`}\n      <div class="wkp-card"><h2>Five ways to help without reading Arabic</h2><ol class="rd-tips">\n        <li><b>Keep a ten-minute routine.</b> Same time each day, no screens, and you sitting nearby.</li>\n        <li><b>Be the audience.</b> Ask your child to read aloud and to tell you, in your language, what it means.</li>\n        <li><b>Let them teach you.</b> Ask for one new word a day; explaining it helps them remember it.</li>\n        <li><b>Talk about books in your home language.</b> Understanding a story builds the same skills in any language.</li>\n        <li><b>Praise effort, not perfection.</b> Celebrate streaks and improvements; let the teacher correct the details.</li></ol></div>\n      <div class="wkp-card"><h2>The Arabic letters</h2>\n        <p class="muted">Arabic is written right to left, and most letters join to the next one, so their shape changes a little at the start, middle or end of a word. Several letters share a shape and differ only in their dots (<bdi dir="rtl">ب ت ث</bdi>), so check the dots when you compare your child's writing.</p>\n        <div class="arp-abc">${AR_LETTERS.map(x=>`<div ${spHasAudio(x[1])?`data-say="${esc(x[1])}" role="button" tabindex="0"`:""}><b dir="rtl" lang="ar">${x[0]}</b><span>${esc(x[2])}</span><small>${esc(x[3])}</small></div>`).join("")}</div>\n        <p class="muted">Also: <b dir="rtl">ة</b> round taa (an "a/ah" ending), <b dir="rtl">ء</b> hamza (a short catch in the voice, like the break in "uh-oh"), <b dir="rtl">ى</b> long a at the end of some words.</p></div>\n      ${arLvlCard}\n      </div></section>`)
 spWireSay(document.getElementById("main")||document)}
 var AD_DAYS=[["📢","اقرأ بصوتك","Read aloud","اقرأ عشر دقائق بصوت مسموع أمام أحد أفراد أسرتك.","Read aloud for ten minutes to someone in your family.",null,"#/read-daily"],["✍️","أسماؤنا جميلة","Our beautiful names","اكتب اسمك وأسماء أفراد أسرتك بأجمل خطّك، وزيّن الورقة وعلّقها في البيت.","Write your name and your family's names in your best handwriting, decorate the page and hang it up.",null,null],["🍽️","عشاء بالفصحى","Fusha dinner","تحدّثوا على العشاء خمس دقائق بالعربية الفصحى.","Speak Standard Arabic for five minutes at dinner.","اكتب جملة قلتها أو سمعتها","Write one sentence you said or heard"],["🏷️","بيتي يتكلم العربية","My home speaks Arabic","اكتب أسماء خمسة أشياء في البيت على بطاقات بالعربية وألصقها عليها.","Label five things at home with their Arabic names.","ما الأشياء الخمسة؟","Which five things?"],["🔎","كلمة جديدة","A new word","ابحث في معجم أو كتاب عن كلمة جديدة، واستعملها في جملة ثلاث مرات اليوم.","Find a new word in a dictionary or book and use it three times today.","الكلمة وجملتها","The word and your sentence"],["✏️","إملاء الأسرة","Family dictation","أملِ على أحد أفراد أسرتك عشر كلمات، أو اطلب منه أن يمليها عليك، ثم صحّحا معًا.","Dictate ten words to a family member, or have them dictate to you, then check together.",null,"#/spell"],["👴","حكمة الكبار","Wisdom of the elders","اسأل جدّك أو جدّتك أو أحد الكبار عن مثلٍ عربي يحبه، واكتبه واشرح معناه.","Ask a grandparent or an older relative for an Arabic proverb they love; write it and explain it.","المثل ومعناه","The proverb and its meaning"],["💌","شكرًا بالعربية","Thank you in Arabic","اكتب بطاقة شكر بالعربية لمعلّم أو صديق أو أحد العاملين في مدرستك.","Write a thank-you card in Arabic to a teacher, a friend or a school staff member.","لمن كتبت؟ وماذا كتبت؟","Who was it for, and what did you write?"],["📚","احكِ لي","Tell me a story","احكِ قصة قرأتها لأحد أفراد أسرتك في دقيقتين بالعربية.","Retell a story you read to a family member in two minutes, in Arabic.",null,null],["💚","أحبّ العربية لأن…","I love Arabic because…","في اليوم العالمي للغة العربية: اكتب ثلاث جمل تبدأ بـ«أحبّ العربية لأنّ…».",'On World Arabic Language Day, write three sentences starting "I love Arabic because…".',"جملك الثلاث","Your three sentences"]]
 var adDate=(start,d)=>{const x=new Date(start+"T12:00:00Z")
@@ -1270,7 +1255,7 @@ show()}
 const show=()=>{if(i>=q.length){st.innerHTML=`<div class="wkp-card sp-stage">${spClose}<div class="sp-score ${right===q.length?"full":""}"><b><bdi dir="ltr">${right}/${q.length}</bdi></b><span>${right===q.length?CT("ممتاز! كل الكلمات صعدت درجة 🌟","Perfect! 🌟"):CT("أحسنت! الكلمات الخاطئة تعود إليك غدًا.","Well done! Missed words come back tomorrow.")}</span></div><div class="sp-acts"><button class="btn btn-ghost" id="mwDone">${CT("تم","Done")}</button></div></div>`
 document.getElementById("mwDone").onclick=()=>pageMyWords(params)
 return}const w=q[i],top=`${spClose}<h2>${CT("المراجعة","Review")} <small class="muted"><bdi dir="ltr">${i+1}/${q.length}</bdi></small></h2><div class="sp-prog"><i style="width:${Math.round(i/q.length*100)}%"></i></div>`
-if(w.k==="spell"){st.innerHTML=`<div class="wkp-card sp-stage">${top}<p class="muted">① ${CT("انظر إلى الكلمة جيدًا، ثم غطِّها واكتبها","Look carefully, then cover and write it")}</p><div class="sp-big">${esc(w.w)}</div><div class="sp-acts"><button class="btn btn-dawn" id="mwCv">② ${CT("غطِّها واكتبها","Cover and write")}</button>${spVoice()?spSpk(w.w,""):""}</div></div>`
+if(w.k==="spell"){st.innerHTML=`<div class="wkp-card sp-stage">${top}<p class="muted">① ${CT("انظر إلى الكلمة جيدًا، ثم غطِّها واكتبها","Look carefully, then cover and write it")}</p><div class="sp-big">${esc(w.w)}</div><div class="sp-acts"><button class="btn btn-dawn" id="mwCv">② ${CT("غطِّها واكتبها","Cover and write")}</button>${spHasAudio(w.w)?spSpk(w.w,""):""}</div></div>`
 spWireSay(st)
 document.getElementById("mwCv").onclick=()=>{st.querySelector(".sp-stage").innerHTML=`${top}<h3>③ ${CT("اكتب الكلمة","Write the word")}</h3><input id="spIn" class="sp-in" dir="rtl" lang="ar" autocomplete="off" spellcheck="false"><div class="sp-acts"><button class="btn btn-dawn" id="mwCk">④ ${CT("تحقّق","Check")}</button></div><p id="spFb"></p>`
 const inp=document.getElementById("spIn")
@@ -2292,35 +2277,12 @@ const m=p/100*B.max+1e-9
 for(const[g,b]of B.g)if(m>=b)return g
 return"U"}
 var mkGradeQ=(qual,p,id)=>qual==="9AA0"||qual==="alevel"?qbGrade("9AA0",p):qual==="4AA1"||qual==="igcse"?qbGrade("4AA1",p):qbGrade(/F$/.test(id||"")?"1AA0F":"1AA0H",p)
-function mkArVoice(){const v=window.speechSynthesis&&speechSynthesis.getVoices()||[]
-return v.find(x=>/^ar(-|_|$)/i.test(x.lang)&&/google|natural|online/i.test(x.name))||v.find(x=>/^ar(-|_|$)/i.test(x.lang))||null}
 var mkRecLoad=async()=>{if(MK_REC)return MK_REC
 try{MK_REC=new Set(await(await fetch(new URL("resources/mocks/audio/index.json",location.href.split("#")[0]).href,{cache:"no-cache"})).json())}catch(e){MK_REC=new Set}return MK_REC}
 function mkPlayRec(url,onEnd){try{if(mkAu)mkAu.pause()}catch(e){}mkAu=new Audio(url)
 mkAu.onended=()=>onEnd&&onEnd(true)
 mkAu.onerror=()=>onEnd&&onEnd(false)
 mkAu.play().catch(()=>onEnd&&onEnd(false))}
-function mkSpeak(lines,onEnd){if(!window.speechSynthesis){onEnd&&onEnd(false)
-return}speechSynthesis.cancel()
-const voice=mkArVoice()
-let i=0
-const next=()=>{if(i>=lines.length){onEnd&&onEnd(true)
-return}const L=lines[i++]
-const u=new SpeechSynthesisUtterance(L.t)
-u.lang=voice&&voice.lang||"ar-SA"
-if(voice)u.voice=voice
-u.rate=.88
-u.pitch=L.s==="f"?1.25:.8
-let done=false
-const go=d=>{if(done)return
-done=true
-clearTimeout(tm)
-setTimeout(next,d)}
-const tm=setTimeout(()=>go(0),Math.max(3e3,L.t.length*140))
-u.onend=()=>go(700)
-u.onerror=()=>go(300)
-speechSynthesis.speak(u)}
-next()}
 var mkOrder=(seed,n)=>{let h=2166136261
 for(const c of String(seed)){h^=c.charCodeAt(0)
 h=Math.imul(h,16777619)}const a=[...Array(n).keys()]
@@ -2549,17 +2511,7 @@ b.disabled=true
 b.textContent="🔊 يُسمَع…"
 mkPlayRec(new URL(`resources/mocks/audio/${recKey}.mp3`,location.href.split("#")[0]).href,()=>{b.textContent="▶ استمع"
 b.disabled=(ans._plays[n]||0)>=PL&&!isStaff()})
-return}if(!window.speechSynthesis){toast("المتصفح لا يدعم القراءة الصوتية. استخدم Chrome أو Edge أو الهاتف.")
-return}if(!mkArVoice())toast("لا يوجد صوت عربي على هذا الجهاز؛ قد تُقرأ الكلمات بنطق غير دقيق. جرّب Chrome أو Edge أو الهاتف.")
-if((ans._plays[n]||0)>=PL&&!isStaff())return
-ans._plays[n]=(ans._plays[n]||0)+1
-save()
-updPlays(n)
-b.disabled=true
-b.textContent="🔊 يُقرأ…"
-mkSpeak(q.audio,()=>{b.textContent="▶ استمع"
-b.disabled=(ans._plays[n]||0)>=PL&&!isStaff()})}})
-if(window.speechSynthesis)speechSynthesis.getVoices()
+return}toast(CT("لا يتوفّر تسجيل صوتي لهذا السؤال؛ يمكنك الاستعانة بنص التسجيل أو قراءة المعلم.","No recording is available for this question; use the transcript or ask your teacher to read it."))}})
 document.getElementById("amSend").onclick=()=>submit()}
 const t0=Date.now()
 state._amTm&&clearInterval(state._amTm)
@@ -2586,7 +2538,8 @@ marks[q.n]=m
 tot+=m.got
 mx+=m.max})
 if(!only&&state.session&&isStudent()){try{await sb.from("ar_mock_attempts").insert({paper:P.id,answers:ans,marks,total:tot,max:mx})}catch(e){}}clearInterval(state._amTm)
-try{speechSynthesis.cancel()}catch(e){}const pct=Math.round(tot/Math.max(1,mx)*100)
+try{if(mkAu){mkAu.pause()
+mkAu=null}}catch(e){}const pct=Math.round(tot/Math.max(1,mx)*100)
 let head="",foot=""
 if(only){const tr=mkTrk(id),good=tot>=mx,k=id+":"+only
 let msg="",nx=null
@@ -3594,8 +3547,8 @@ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){b.disabl
 toast(CT("اسمح للموقع باستخدام الميكروفون.","Please allow microphone access."))
 return}if(!box.isConnected){st.getTracks().forEach(t=>t.stop())
 return}const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)),mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32e3},mime?{mimeType:mime}:{})),ch=[],t0=Date.now(),r=SPR={mr,st}
-if(window.speechSynthesis)speechSynthesis.cancel()
-const au=box.querySelector("audio")
+try{if(mkAu){mkAu.pause()
+mkAu=null}}catch(e){}const au=box.querySelector("audio")
 if(au)au.remove()
 mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)}
 mr.onstop=()=>{const blob=new Blob(ch,{type:(mr.mimeType||"audio/webm").split(";")[0]}),s=Math.max(1,Math.round((Date.now()-t0)/1e3))
@@ -5662,18 +5615,9 @@ x.setUTCDate(x.getUTCDate()+n)
 return x.toISOString().slice(0,10)}
 var hsLevel=st=>HS_LV.filter(v=>st>=v).length
 function hsSay(text,en){const p=HS_AUD[String(text||"").trim()]
-const tts=()=>{if(!window.speechSynthesis){toast(CT("القراءة الصوتية غير متاحة في هذا المتصفح","Read-aloud is not available in this browser"))
-return}speechSynthesis.cancel()
-const u=new SpeechSynthesisUtterance(text),ar=!en&&/[؀-ۿ]/.test(text)
-const V=speechSynthesis.getVoices()||[],v=ar?V.find(x=>/^ar(-|_|$)/i.test(x.lang)&&/google|natural|online/i.test(x.name))||V.find(x=>/^ar(-|_|$)/i.test(x.lang)):null
-u.lang=ar?"ar-SA":"en-GB"
-if(v)u.voice=v
-u.rate=.85
-speechSynthesis.speak(u)
-if(ar&&!v&&V.length)toast(CT("لا يوجد صوت عربي في هذا الجهاز؛ جرّبوا من الجوال.","No Arabic voice on this device; try a phone."))}
-if(p){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}try{if(hsEl)hsEl.pause()}catch(e){}const a=hsEl=new Audio(rdSndBase()+p)
-a.play().catch(tts)
-return}tts()}
+if(!p){toast(CT("التسجيل الصوتي متاح للسلوكيات الجاهزة فقط.","Audio is available for preset habits only."))
+return}try{if(hsEl)hsEl.pause()}catch(e){}try{const a=hsEl=new Audio(rdSndBase()+p)
+a.play().catch(()=>toast(CT("تعذّر تشغيل التسجيل الصوتي الآن.","Could not play the recording right now.")))}catch(e){toast(CT("تعذّر تشغيل التسجيل الصوتي الآن.","Could not play the recording right now."))}}
 function hsFridge(D,first){const w=window.open("","_blank")
 if(!w){toast(CT("اسمح بالنوافذ المنبثقة للطباعة","Allow pop-ups to print"))
 return}const days=["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],st=D.steps||[],lv=hsLevel(D.stars),g=(D.gifts||[])[lv]
