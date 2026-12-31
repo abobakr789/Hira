@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="f106ae1ffe74"
+window.__moreBuild="0f8823823197"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -140,6 +140,16 @@ if(!tp)return
 root.querySelectorAll(".ky-story .ky-pic").forEach((p,i)=>{p.classList.add("ky-img")
 p.innerHTML=`<img src="art/kidstory/${tp}-${i+1}.webp" alt="" loading="lazy" width="360" height="360">`})
 if(/^kg[12]/.test(tp))root.querySelectorAll(".ky-fic").forEach((x,i)=>{x.innerHTML=`<img class="kid-dr" src="art/kidstory/${tp}-w${i+1}.webp" alt="" loading="lazy">`})})
+if(l&&l.code)Promise.all([kidStoryIndex(),kyPics(l.code)]).then(([ix,kp])=>{if(ix[l.code])return
+root.querySelectorAll(".ky-story .ky-pic").forEach((p,i)=>{const f=kp[kyHash(((c.learn||[])[i]||[])[1])]
+if(!f)return
+const im=new Image
+im.alt=""
+im.width=360
+im.height=240
+im.onload=()=>{p.classList.add("ky-img","ky-wide")
+p.replaceChildren(im)}
+im.src=kyPicUrl(f)})})
 const say=root.querySelector(".sm-say")
 if(say)say.onclick=()=>{if(!window.speechSynthesis){toast(t("القراءة الصوتية غير متاحة في هذا المتصفح","Read-aloud is not available in this browser"))
 return}speechSynthesis.cancel()
@@ -148,7 +158,16 @@ u.lang=en?"en-GB":"ar-SA"
 u.rate=.85
 speechSynthesis.speak(u)}
 root.querySelectorAll(".ky-flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"))
-Promise.all([kidPicP,hicPicP]).then(()=>(/^(SS-)?KG[12]-/.test(l&&l.code||"")?[]:root.querySelectorAll(".ky-fic[data-w]")).forEach(x=>{x.innerHTML=kidWordIc(x.dataset.w,x.dataset.m)}))
+Promise.all([kidPicP,hicPicP]).then(()=>(/^(SS-)?KG[12]-/.test(l&&l.code||"")?[]:root.querySelectorAll(".ky-fic[data-w]")).forEach(x=>{if(!x.classList.contains("ky-wp"))x.innerHTML=kidWordIc(x.dataset.w,x.dataset.m)}))
+if(l&&l.code)Promise.all([kidStoryIndex(),fcPicsOf(l.code)]).then(([ix,fp])=>{if(/^kg[12]/.test(ix[l.code]||""))return
+root.querySelectorAll(".ky-fic[data-w]").forEach(x=>{const u=fp[kyKey(x.dataset.w)]
+if(!u)return
+const im=new Image
+im.alt=""
+im.className="kid-dr"
+im.onload=()=>{x.classList.add("ky-wp")
+x.replaceChildren(im)}
+im.src=u})})
 root.querySelectorAll(".ky-star").forEach(b=>b.onclick=()=>{const i=+b.dataset.i
 got=got.includes(i)?got.filter(x=>x!==i):got.concat(i)
 try{localStorage.setItem(key,JSON.stringify(got))}catch(e){}b.classList.toggle("on")
@@ -3037,15 +3056,7 @@ const G=!error&&Array.isArray(data)&&data.find(x=>!x.over&&x.mine)
 if(!G||!el.isConnected)return
 const T=(a,b)=>en?b:a
 el.innerHTML=`${prLamp(G.n/G.target)}<span>${G.n>=G.target?T("اِكْتَمَلَ ضَوْءُ قِنْديلِ الْفَصْلِ","Your class lantern is fully lit"):T("قِنْديلُ فَصْلي الْآنَ","My class lantern now")} <b><bdi dir="ltr">${G.n}/${G.target}</bdi></b></span>`
-el.hidden=false}var fcPics={}
-async function fcPicsOf(code){if(fcNoPic((String(code).match(/Y(\d+)-/)||[])[1]))return{}
-if(fcPics[code])return fcPics[code]
-const g=/(^|-)KG[12]-/.test(code)?"kg":(String(code).match(/Y(\d+)-/)||[])[1],cf=window.HIRAA_CONFIG||{},out={}
-const quick=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),4e3))]).catch(()=>null)
-const[m,d]=await Promise.all([g?quick(fetch("art/fc/88-"+(g==="kg"?g:"g"+g)+".json").then(r=>r.ok?r.json():null)):null,quick(sb.from("fc_card_images").select("card_key, file").eq("lesson_code",code).then(r=>r.data))])
-Object.entries(m&&m[code]||{}).forEach(([k,v])=>{out[k]="art/fc/"+v[0]});(d||[]).forEach(x=>{out[x.card_key]=cf.supabaseUrl+"/storage/v1/object/public/fc-images/"+String(x.file).split("/").map(encodeURIComponent).join("/")})
-if(m||d)fcPics[code]=out
-return out}var fcFixes=()=>fcFixP||(fcFixP=Promise.race([fetch("art/fc/fix.json").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>{fcFixP=null
+el.hidden=false}var fcFixes=()=>fcFixP||(fcFixP=Promise.race([fetch("art/fc/fix.json").then(r=>r.ok?r.json():{}),new Promise(r=>setTimeout(()=>{fcFixP=null
 r({})},4e3))]).catch(()=>{fcFixP=null
 return{}}))
 var fcQuote=(subject,l)=>subject==="islamic"&&(/^(1\.1|2\.1)/.test(String(l.axis_code||""))||/سور[ةه]|حديث/.test(bareAr(l.title_ar||"")))
