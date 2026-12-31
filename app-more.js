@@ -1,5 +1,5 @@
 "use strict"
-window.__moreBuild="0f8823823197"
+window.__moreBuild="7ef17d1b7efe"
 var upErr=e=>/failed to fetch|networkerror|load failed/i.test(String(e&&e.message||e))?"انقطع الاتصال أثناء الرفع. اختر الملف مرة أخرى وأعد المحاولة.":/notreadable|notfound|could not be (read|found)/i.test(String(e&&e.name||"")+" "+String(e&&e.message||""))?"تعذّرت قراءة الملف من الجهاز (نُقل أو حُذف أو تغيّر بعد اختياره). أبقِه في مكانه ثم اختره مرة أخرى.":String(e&&e.message||e)
 var fVoc=s=>String(s).replace(/^أبو(?= )/,"أبا")
 var mixOut=t=>String(t??"").replace(/﴿[^﴾]*﴾|«[^»]*»/g," ")
@@ -32,12 +32,14 @@ var qfOpt=(x,stem)=>{const s=String(x||""),L=(s.match(/[\u0621-\u064A\u0671]/g)|
 return!/﴿/.test(s)&&L>6&&D/L>.45&&/آي|سورة|قوله|قرآن|verse|ayah|surah|qur/i.test(String(stem||"").replace(/[\u064B-\u0652]/g,""))?`<span class="qf">﴿${esc(s.trim())}﴾</span>`:qfIn(s)}
 var smIc=(k,cls)=>`<span class="sm-ic ${cls||""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${SMI[k]}</svg></span>`
 var isSkillW=w=>String(w||"").replace(/[\u064B-\u0652]/g,"").trim()==="مهارة"
-var hookImg=code=>LB_MAP&&LB_MAP[code]?`<span class="sm-buddy sm-hookart sm-banner"><img src="art/banner/${LB_MAP[code]}" alt="" width="720" height="480" decoding="async"></span>`:`<span class="sm-buddy sm-hookart"><img src="art/hook/${HOOK_IX[code]}" alt="" width="104" height="104"></span>`
+var lpSrc=code=>{const f=LP_MAP[code]
+return f?/^(bk|fc)-/.test(f)?"art/fc/"+f:/\//.test(f)?rdImgUrl(f):"art/banner/"+f:BK_MAP[code]?"art/banner/"+BK_MAP[code]:""}
+var hookImg=code=>LB_MAP&&(LB_MAP[code]||!HOOK_IX[code]&&lpSrc(code))?`<span class="sm-buddy sm-hookart sm-banner"><img src="${LB_MAP[code]?"art/banner/"+LB_MAP[code]:lpSrc(code)}" alt="" width="720" height="480" decoding="async"${LB_MAP[code]||!LP_MAP[code]||!/^(bk|fc)-|\//.test(LP_MAP[code])?"":' data-lp="1"'}></span>`:`<span class="sm-buddy sm-hookart"><img src="art/hook/${HOOK_IX[code]}" alt="" width="104" height="104"></span>`
 var hookSwap=()=>document.querySelectorAll(".sm-buddy[data-hk]").forEach(b=>{const c=b.dataset.hk
-if(LB_MAP&&LB_MAP[c]||HOOK_IX[c])b.outerHTML=hookImg(c)
+if(LB_MAP&&LB_MAP[c]||HOOK_IX[c]||LB_MAP&&lpSrc(c))b.outerHTML=hookImg(c)
 else b.removeAttribute("data-hk")})
 function smBuddy(l,c,g){const code=String(l&&l.code||"x"),hsh=[...code].reduce((s,ch)=>s+ch.charCodeAt(0),0)
-if(LB_MAP&&(LB_MAP[code]||HOOK_IX[code]))return hookImg(code)
+if(LB_MAP&&(LB_MAP[code]||HOOK_IX[code]||lpSrc(code)))return hookImg(code)
 setTimeout(()=>Promise.all([lbMap(),hookIxP]).then(hookSwap),0)
 const who=hsh%2?"salama":"salem",txt=[l&&l.title_ar,l&&l.title_en,c&&c.hook,c&&c.idea].join(" ").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إآ]/g,"أ")
 const pose=/[؟?]/.test(String(c&&c.hook||""))?"think":/أتوقع|أتوقّع|أكتشف|أستنتج|أبتكر|أبدع|predict|discover/.test(txt)?"idea":"full"
