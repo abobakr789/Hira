@@ -67,6 +67,26 @@
     html.is-embed .topbar,html.is-embed .ed,html.is-embed .theme-grp{display:none !important}
     html.is-embed .player-card{border-radius:16px;box-shadow:none}
     html.is-embed .panel{margin-top:10px}
+    .mob-opts-toggle{display:none;width:100%;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;justify-content:space-between;align-items:center}
+    @media (max-width: 680px){
+      .shell{padding:6px 6px 24px}
+      .play-cover-btn{padding:10px 20px;font-size:14px;gap:8px}
+      .controls{padding:8px 10px;gap:7px}
+      .seek-row{height:20px}
+      .ctrl-row{gap:6px}
+      .ctrl-l,.ctrl-r{width:100%;justify-content:space-between;gap:5px;flex-wrap:nowrap}
+      .cbtn{padding:6px 7.5px;font-size:11.5px;border-radius:8px;white-space:nowrap}
+      .csel{padding:5px 6px;font-size:11.5px;border-radius:8px}
+      .ctime{font-size:11.5px;white-space:nowrap}
+      #fsBtn{border-color:rgba(44,192,201,0.65);background:rgba(10,126,134,0.28)}
+      .panel{margin-top:8px;gap:8px}
+      .mob-opts-toggle{display:flex}
+      .strip-opts{display:none !important}
+      .strip-opts.is-open{display:flex !important}
+      .strip{padding:10px 12px;border-radius:12px;gap:8px}
+      .chapters{gap:6px}
+      .ch-btn{padding:6px 10px;font-size:12px;border-radius:10px}
+    }
   </style>
 </head>
 <body>
@@ -97,6 +117,7 @@
           </button>
         </div>
       </div>
+      <div class="hv-mob-cap" id="mobileCap" aria-live="polite" hidden></div>
       <audio id="lessonAudio" preload="metadata"></audio>
       <div class="controls">
         <div class="seek-row">
@@ -124,7 +145,8 @@
     </section>
 
     <section class="panel">
-      <div class="strip">
+      <button type="button" class="mob-opts-toggle" id="mobOptsBtn"><span>خيارات العرض (طالب ذاتي · التشكيل)</span><span id="mobOptsArr">▾</span></button>
+      <div class="strip strip-opts" id="stripOpts">
         <div class="grp">
           <span class="lbl">الوضع:</span>
           <button type="button" class="chip is-active" id="modeStu">طالب ذاتي</button>
@@ -220,6 +242,7 @@
         const player = new window.HiraaVideoV2({
           stageWrap: document.getElementById('stageWrap'),
           audio: document.getElementById('lessonAudio'),
+          mobileCapEl: document.getElementById('mobileCap'),
           theme: p.get('theme') || sb.meta.theme,
           mode: p.get('mode') || 'student',
           wcag: p.get('wcag') === '1',
@@ -256,6 +279,10 @@
         }
 
         function sync(st) {
+          const pCard = document.querySelector('.player-card');
+          if (pCard) pCard.dataset.theme = st.theme;
+          const mCap = document.getElementById('mobileCap');
+          if (mCap) mCap.setAttribute('dir', st.dir);
           playBtn.textContent = st.playing ? 'إيقاف مؤقت' : 'تشغيل';
           if (st.playing || st.time > 0.1 || st.overlayOpen) playCover.classList.add('is-hidden');
           timeDisplay.textContent = window.HiraaFormatTime(st.time) + ' / ' + window.HiraaFormatTime(st.duration);
@@ -271,9 +298,16 @@
           document.getElementById('traceBtn').hidden = !st.hasTrace;
           document.getElementById('taskBtn').hidden = !st.hasTask;
           document.getElementById('chBtn').hidden = !st.hasChallenge;
+          const mobBtn = document.getElementById('mobOptsBtn');
+          if (mobBtn && mobBtn.firstElementChild) {
+            const mTxt = st.mode === 'classroom' ? 'وضع الصف' : 'طالب ذاتي';
+            const tTxt = st.showTashkeel ? 'التشكيل' : 'بلا تشكيل';
+            mobBtn.firstElementChild.textContent = `خيارات العرض (${mTxt} · ${tTxt})`;
+          }
           const cbs = chaptersGrid.querySelectorAll('.ch-btn'); let act = 0;
           cbs.forEach((b, i) => { if (st.time >= Number(b.dataset.t) - 0.15) act = i; });
           cbs.forEach((b, i) => b.classList.toggle('is-active', i === act));
+          if (isEmbed) postH();
         }
 
         player.loadLesson(orig, { theme: p.get('theme') || orig.meta.theme });
@@ -293,7 +327,33 @@
         document.getElementById('fwd10Btn').onclick = () => player.seek(player.getState().time + 10);
         seekBar.addEventListener('input', () => { playCover.classList.add('is-hidden'); player.seek(parseFloat(seekBar.value)); });
         document.getElementById('speedSel').onchange = (e) => player.setPlaybackRate(e.target.value);
-        document.getElementById('fsBtn').onclick = () => { const sw = document.getElementById('stageWrap'); if (!document.fullscreenElement) sw.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); };
+        document.getElementById('fsBtn').onclick = () => {
+          const sw = document.getElementById('stageWrap');
+          if (!document.fullscreenElement) {
+            const req = sw.requestFullscreen ? sw.requestFullscreen() : (sw.webkitRequestFullscreen ? Promise.resolve(sw.webkitRequestFullscreen()) : Promise.resolve());
+            Promise.resolve(req).then(() => {
+              if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+            }).catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        };
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch (_) {}
+          }
+          if (isEmbed) { postH(); setTimeout(postH, 120); }
+        });
+        const mobOptsBtn = document.getElementById('mobOptsBtn');
+        const stripOpts = document.getElementById('stripOpts');
+        if (mobOptsBtn && stripOpts) {
+          mobOptsBtn.onclick = () => {
+            const open = stripOpts.classList.toggle('is-open');
+            const arr = document.getElementById('mobOptsArr');
+            if (arr) arr.textContent = open ? '▴' : '▾';
+            if (isEmbed) postH();
+          };
+        }
         document.getElementById('traceBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openTracePad(); };
         document.getElementById('taskBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openTask(); };
         document.getElementById('chBtn').onclick = () => { playCover.classList.add('is-hidden'); player.openChallenge(); };
