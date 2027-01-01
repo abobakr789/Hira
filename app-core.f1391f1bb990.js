@@ -11,8 +11,8 @@ function __get(f,id,tag){
     s.onerror=function(){s.remove();no(new Error(f+" load"))};
     document.head.appendChild(s)})
 }
-function __loadMore(){return __more=__more||__get("app-more.js","e63ff88d7593","__moreBuild").catch(function(e){__more=null;throw e})}
-function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","54b1671a691c","__restBuild")]).catch(function(e){__rest=null;throw e})}
+function __loadMore(){return __more=__more||__get("app-more.js","510fa4b0997a","__moreBuild").catch(function(e){__more=null;throw e})}
+function __loadRest(){return __rest=__rest||Promise.all([__loadMore(),__get("app-rest.js","2fa2d50b4e03","__restBuild")]).catch(function(e){__rest=null;throw e})}
 function __lazy(run,rest){
   var seq=state.navSeq;
   return (rest?__loadRest():__loadMore()).then(function(){if(state.navSeq===seq)return run()},function(e){
@@ -859,7 +859,7 @@ if(!f)return null
 return/^(https?|blob):/i.test(f)?f:rdSndBase()+String(f).split("/").map(encodeURIComponent).join("/")}
 ;
 ;
-let rdSndCur=null
+let rdSndCur=null,rdQCtrl=null
 ;
 ;;;
 ;
@@ -1119,14 +1119,7 @@ const spNorm=s=>String(s||"").replace(/[ً-ْٰـ]/g,"").replace(/\s+/g," ").tri
 const SP_BANK=[["التاء المربوطة والتاء المفتوحة","1–2","مَدْرَسَة شَجَرَة حَديقَة سَيّارَة فاطِمَة بَنات مُعَلِّمات أَصْوات بُيوت بِنْت"],["اللام الشمسية واللام القمرية","1–2","الشَّمْس القَمَر النّور الكِتاب السَّماء البَحْر الدَّرْس الوَلَد الطّالِب الزَّهْرَة"],["همزة القطع وهمزة الوصل","2–4","أَحْمَد إِسْلام أُمّ أُخْت إِبْريق اِسْتَمِعْ اِنْطَلَقَ اُكْتُبْ اِبْن اِمْرَأَة"],["الهمزة المتوسطة","3–5","سُؤال مُؤْمِن بِئْر ذِئْب رَأْس فَأْس سَأَلَ يَسْأَلُ رِئَة مُؤَدَّب"],["الهمزة المتطرفة","3–6","سَماء شاطِئ بُطْء لُؤْلُؤ مَلْجَأ هُدوء شَيْء دِفْء قَرَأَ مُبْتَدَأ"],["الألف اللينة في آخر الكلمة","3–5","دَعا سَما عَلا عَصا مَشى بَنى رَمى هُدى مُصْطَفى مُنى"],["تنوين الفتح","2–4","كِتابًا قَلَمًا بَيْتًا وَلَدًا شَجَرَةً سَماءً ماءً جُزْءًا مَساءً صَباحًا"],["حروف تُكتب ولا تُنطق، وحروف تُنطق ولا تُكتب","4–6","هٰذا هٰذِهِ ذٰلِكَ لٰكِنْ هٰؤُلاءِ أُولٰئِكَ عَمْرٌو أُولو ذَهَبوا الرَّحْمٰن"]]
 ;
 ;
-let SP_VOICE
-const spVoice=()=>{if(SP_VOICE!==undefined)return SP_VOICE
-if(!window.speechSynthesis)return SP_VOICE=null
-const vs=speechSynthesis.getVoices()
-if(!vs.length)return null
-return SP_VOICE=vs.find(v=>/^ar/i.test(v.lang))||null}
-if(window.speechSynthesis){try{speechSynthesis.onvoiceschanged=()=>{SP_VOICE=undefined
-spVoice()}}catch(e){}}const SP_AUD={}
+const SP_AUD={}
 SP_BANK.forEach((b,i)=>b[2].split(/\s+/).forEach((w,j)=>{const p=`games/sp/r${i}-${j}.mp3`
 SP_AUD[w]=SP_AUD[spNorm(w)]=p}))
 let spEl=null
@@ -1215,7 +1208,7 @@ try{v=JSON.parse(localStorage.getItem(WSC_PREF)||"{}")}catch(e){}return{share:3,
 ;
 ;
 ;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;
 const fbTitle=s=>String(s||"").replace(/^\s*(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)[\u064B-\u0652]*ا?[\u064B-\u0652]*\s*[:：]\s*/,"").replace(/^\s*([^:]{4,40}):\s*/,(m,a)=>/^الرؤية \S+(?: عشرة)?$/.test(fbNorm(a).trim())?"":m)
@@ -1519,10 +1512,10 @@ return{r,s:srchScore(qq,x.title,x.alt),g:myG.includes(x.year)?0:1,t:x.track===my
 ;
 ;
 ;
-;let MK_REC=null
+let MK_REC=null
 ;
 let mkAu=null
-;;;
+;;
 ;;;;;const MK_AUTO=["short","explain","mcq","pick","trans","extract","fill","transform"],mkTrk=id=>/^GC-/.test(id)?"gcse":/^AL-/.test(id)?"alevel":"igcse",mkRe={igcse:/^IG-/,gcse:/^GC-/,alevel:/^AL-/}
 const mkQs=n=>CT(n===1?"سؤال واحد":n===2?"سؤالان":n<=10?`${n} أسئلة`:`${n} سؤالًا`,`${n} question${n===1?"":"s"}`),mkIn=d=>CT(d<=1?"غدًا":d===2?"بعد يومين":`بعد ${d} أيام`,d<=1?"tomorrow":`in ${d} days`)
 ;;;;
@@ -1570,15 +1563,16 @@ if(/^(P\d|HM\d|G\d|X-|U\d|4IS1)/i.test(x))return"islamic"
 return"igcse"}
 const intlHasAccess=q=>{if(isStaff()||isSuper()||isEditor())return true
 if(state.session&&isStudent()&&state.profile&&state.profile.school_id&&!state.independent)return true
+const qk=intlQualOf(q)
+if(state.vaIntl)return state.vaIntl===qk
 const P=state.plan||{}
 if(P.all_grades)return true
-const qk=intlQualOf(q)
 return(P.items||[]).some(i=>qk==="islamic"?+i.s===4:+i.s===2&&i.t===qk)}
 const intlAiKey=()=>"hiraa.intlAi."+(state.session&&state.session.user?state.session.user.id:"g")
 const intlAiUsed=()=>{try{return Math.max(0,parseInt(localStorage.getItem(intlAiKey())||"0",10)||0)}catch(e){return 0}}
 const intlAiLeft=q=>intlHasAccess(q)?Infinity:Math.max(0,INTL_FREE_AI-intlAiUsed())
 const intlAiBump=srvLeft=>{try{localStorage.setItem(intlAiKey(),String(typeof srvLeft==="number"?Math.max(0,INTL_FREE_AI-srvLeft):intlAiUsed()+1))}catch(e){}}
-;
+const INTL_SU={islamic:{code:"4IS1",g:10,t:"non_native",href:"#/igcse",ar:"التربية الإسلامية IGCSE (4IS1)",en:"IGCSE Islamic Studies (4IS1)"},igcse:{code:"4AA1",g:10,t:"native",href:"#/arq/igcse",ar:"العربية IGCSE للناطقين (4AA1)",en:"IGCSE Arabic First Language (4AA1)"},gcse:{code:"1AA0",g:10,t:"non_native",href:"#/arq/gcse",ar:"العربية GCSE لغير الناطقين (1AA0)",en:"GCSE Arabic Foreign Language (1AA0)"},alevel:{code:"9AA0",g:11,t:"native",href:"#/arq/alevel",ar:"العربية A Level (9AA0)",en:"A Level Arabic (9AA0)"}}
 ;
 ;
 ;
@@ -2168,15 +2162,19 @@ cv.onpointerup=()=>{drawing=false}
 box.querySelector('[data-vc="clear"]').onclick=guide
 box.querySelector('[data-vc="ok"]').onclick=()=>{vcSound(true)
 result()}}
-const ask=()=>{const q=qs[i],opts=q.options||[]
-box.innerHTML=head+`<div class="vc-bar"><i style="width:${answered.size/qs.length*100}%"></i></div>\n        <div class="vc-stem" dir="auto">${esc(q.stem_ar)}</div>\n        ${kg&&window.speechSynthesis?`<div class="vc-acts"><button type="button" class="btn btn-ghost btn-small" data-vc="say">🔊 ${V("استمع إلى السؤال","Listen")}</button></div>`:""}\n        <div class="vc-opts">${opts.map(o=>`<button class="vc-opt${opts.some(x=>String(x.text||"").trim().replace(/[\u064B-\u0652\u0670]/g,"").length>4)?" vc-long":""}" data-id="${esc(o.id)}"><b dir="auto">${esc(o.text)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:""}</button>`).join("")}</div>\n        <div class="vc-msg"></div><div class="vc-acts"></div>`
+let vcAud=null
+const vcStopAud=()=>{if(vcAud){try{vcAud.pause()
+vcAud.currentTime=0}catch(e){}vcAud=null}}
+const ask=()=>{vcStopAud()
+const q=qs[i],opts=q.options||[]
+box.innerHTML=head+`<div class="vc-bar"><i style="width:${answered.size/qs.length*100}%"></i></div>\n        <div class="vc-stem" dir="auto">${esc(q.stem_ar)}</div>\n        ${q.audio_url?`<div class="vc-acts"><button type="button" class="btn btn-ghost btn-small" data-vc="say">${V("استمع إلى السؤال","Listen to the question")}</button></div>`:""}\n        <div class="vc-opts">${opts.map(o=>`<button class="vc-opt${opts.some(x=>String(x.text||"").trim().replace(/[\u064B-\u0652\u0670]/g,"").length>4)?" vc-long":""}" data-id="${esc(o.id)}"><b dir="auto">${esc(o.text)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:""}</button>`).join("")}</div>\n        <div class="vc-msg"></div><div class="vc-acts"></div>`
 const msg=box.querySelector(".vc-msg"),acts=box.querySelector(".vc-msg + .vc-acts")
 const say=box.querySelector('[data-vc="say"]')
-if(say)say.onclick=()=>{speechSynthesis.cancel();[q.stem_ar,...opts.map(o=>o.text)].forEach(t=>{const x=new SpeechSynthesisUtterance(String(t||""))
-x.lang=/[\u0600-\u06FF]/.test(x.text)?"ar-SA":"en-GB"
-x.rate=.8
-speechSynthesis.speak(x)})}
-box.querySelectorAll(".vc-opt").forEach(b=>b.onclick=async()=>{box.querySelectorAll(".vc-opt").forEach(x=>x.disabled=true)
+if(say)say.onclick=()=>{vcStopAud()
+try{vcAud=new Audio(q.audio_url)
+vcAud.play().catch(()=>{})}catch(e){}}
+box.querySelectorAll(".vc-opt").forEach(b=>b.onclick=async()=>{vcStopAud()
+box.querySelectorAll(".vc-opt").forEach(x=>x.disabled=true)
 const id=b.dataset.id,isFirst=!(q.id in first)
 if(isFirst)first[q.id]=id
 const{data,error}=await sb.rpc("video_check_answer",{p_question:q.id,p_response:id})
@@ -2804,12 +2802,12 @@ const track=state.myTrack||p.track||"native"
 const rawG=state.myGrades&&state.myGrades.length?state.myGrades.slice():myGradeNow()!=null?[myGradeNow()]:[]
 const grades=[...new Set(rawG.map(Number).filter(x=>!Number.isNaN(x)))].sort((a,b)=>a-b)
 const grade=grades.length?grades[0]:null
-const isIntl=INTL_TRACKS.includes(track)
+const isIntl=INTL_TRACKS.includes(track)||!!state.vaIntl
 const P=state.plan||{},pIds=(P.items||[]).map(x=>x.s).concat(P.subjects||[])
 const pick=L=>[...new Set(L.map(x=>SUBJECT_BY_ID[x]).filter(k=>/^(islamic|arabic|social)$/.test(k||"")))]
 const subA=pick(pIds),subB=pick(state.myClassSubjs||[])
 const subjects=subA.length?subA:subB.length?subB:null
-return{track,grades,grade,subjects,isIntl}}function lockGradeHref(subj){const lk=studentLock()
+return{track,grades,grade,subjects:state.vaIntl&&state.vaIntl!=="islamic"?["arabic"]:subjects,isIntl}}function lockGradeHref(subj){const lk=studentLock()
 if(!lk)return"#/grades"+(subj?"?subject="+subj:"")
 if(lk.grade==null)return"#/my"
 const s=subj||lk.subjects&&lk.subjects[0]||"islamic"
@@ -2895,16 +2893,22 @@ sb.from("user_prefs").select("tilawa").eq("user_id",uid).maybeSingle().then(({da
 if(data&&data.tilawa&&Object.keys(data.tilawa).length)TIL.prefs.set(data.tilawa)
 else{let local=null
 try{local=localStorage.getItem("hiraa-tilawa")||localStorage.getItem("hiraa-mushaf")}catch(e){}if(local)push()}},()=>{})}function applyViewAs(){let v=null
-try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"null")}catch(e){}if(!isRealSuper()||!v||!v.role||v.role==="super_admin"){state.viewAs=null
+try{v=JSON.parse(sessionStorage.getItem("hira-viewas")||"null")}catch(e){}state.vaIntl=null
+if(!isRealSuper()||!v||!v.role||v.role==="super_admin"){state.viewAs=null
 renderViewAs()
 return}state.viewAs=v.role
 if(v.role==="student"||v.role==="parent"){state.myGrades=[v.role==="parent"?Math.max(1,v.grade??7):v.grade??7]
-state.myTrack=v.track||"native"}state.vaSchool=v.role==="school_admin"?v.school||null:null
+state.myTrack=v.track||"native"}if(v.role==="student"&&VA_INTL[v.track]){const[q,ys]=VA_INTL[v.track]
+state.vaIntl=q
+state.myTrack=q==="islamic"?"non_native":q
+state.myGrades=[ys.includes(v.grade)?v.grade:ys[ys.length-1]]}state.vaSchool=v.role==="school_admin"?v.school||null:null
 state.vaSubs=v.role==="hod"?[v.subj||1]:null
 state.vaDeleg=v.role==="coord"?{subject_id:v.subj||1,grades:VA_STAGES[v.stage||"p1"][2],perms:v.kit?["classes","curr","tt","kit"]:["classes","curr","tt"],by:"معاينة"}:null
-renderViewAs()}const VA_STAGES={p1:["الحلقة الأولى (1–4)","Cycle 1 (1–4)",[1,2,3,4]],p2:["الحلقة الثانية (5–8)","Cycle 2 (5–8)",[5,6,7,8]],p3:["الحلقة الثالثة (9–12)","Cycle 3 (9–12)",[9,10,11,12]]}
+renderViewAs()}const VA_INTL={ig_islamic:["islamic",[10],"IGCSE الإسلامية","IGCSE Islamic Studies"],igcse:["igcse",[9,10],"IGCSE العربية","IGCSE Arabic"],gcse:["gcse",[9,10],"GCSE العربية","GCSE Arabic"],alevel:["alevel",[11,12],"A Level العربية","A Level Arabic"]}
+const VA_STAGES={p1:["الحلقة الأولى (1–4)","Cycle 1 (1–4)",[1,2,3,4]],p2:["الحلقة الثانية (5–8)","Cycle 2 (5–8)",[5,6,7,8]],p3:["الحلقة الثالثة (9–12)","Cycle 3 (9–12)",[9,10,11,12]]}
 function setViewAs(v,go){try{if(v&&v.role!=="super_admin")sessionStorage.setItem("hira-viewas",JSON.stringify(v))
 else sessionStorage.removeItem("hira-viewas")}catch(e){}if(!v||v.role==="super_admin"){state.viewAs=null
+state.vaIntl=null
 state.myGrades=[]
 state.myTrack=state.profile?state.profile.track:null}applyViewAs()
 renderAuthSlot()
@@ -2925,7 +2929,7 @@ bar.setAttribute("aria-label",en?"View as":"معاينة الموقع بدور")
 let open=false
 try{open=sessionStorage.getItem("hira-va-open")==="1"}catch(e){}bar.classList.toggle("open",open)
 const cur=R.find(x=>x[0]===role)||R[0]
-bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"معاينة الموقع بدور"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"معاينة الموقع بدور"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade" aria-label="${en?"Grade":"الصف"}">${Array.from({length:role==="student"?14:12},(_,i)=>role==="student"?i-1:i+1).map(y=>`<option value="${y}" ${state.myGrades[0]===y?"selected":""}>${y>0?GR(y):y?en?"KG1":"الروضة الأولى":en?"KG2":"الروضة الثانية"}</option>`).join("")}</select>\n        <select id="vaTrack"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option></select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
+bar.innerHTML=`<button type="button" class="va-tog" aria-expanded="${open}" aria-controls="viewAsBar" title="${en?"View as":"معاينة الموقع بدور"}">👁 <span class="va-cur">${en?cur[3]:cur[2]}</span></button><span class="va-t">👁 <span class="va-tl">${en?"View as":"معاينة الموقع بدور"}</span></span>${R.map(([k,i,a,e])=>`<button data-va="${k}" class="${k===role?"on":""}">${i} ${en?e:a}</button>`).join("")}\n      ${role==="student"||role==="parent"?`<select id="vaGrade" aria-label="${en?"Grade":"الصف"}">${Array.from({length:role==="student"?14:12},(_,i)=>role==="student"?i-1:i+1).filter(y=>!state.vaIntl||VA_INTL[v.track][1].includes(y)).map(y=>`<option value="${y}" ${state.myGrades[0]===y?"selected":""}>${y>0?GR(y):y?en?"KG1":"الروضة الأولى":en?"KG2":"الروضة الثانية"}</option>`).join("")}</select>\n        <select id="vaTrack" aria-label="${en?"Track":"المسار"}"><option value="native" ${(v.track||"native")==="native"?"selected":""}>${en?"Arabic speakers":"الناطقون"}</option><option value="non_native" ${v.track==="non_native"?"selected":""}>${en?"Non-Arabic speakers":"غير الناطقين"}</option>${role==="student"?`<optgroup label="${en?"International pathways":"المسارات الدولية"}">${Object.entries(VA_INTL).map(([k,x])=>`<option value="${k}" ${v.track===k?"selected":""}>${en?x[3]:x[2]}</option>`).join("")}</optgroup>`:""}</select>`:""}\n      ${role==="hod"||role==="coord"?`<select id="vaSubj" aria-label="${en?"Subject":"المادة"}">${DEPTS.map(d=>`<option value="${d[0]}" ${(v.subj||1)===d[0]?"selected":""}>${en?d[2]:d[1]}</option>`).join("")}</select>`:""}\n      ${role==="coord"?`<select id="vaStage" aria-label="${en?"Grades":"الصفوف"}">${Object.entries(VA_STAGES).map(([k,x])=>`<option value="${k}" ${(v.stage||"p1")===k?"selected":""}>${en?x[1]:x[0]}</option>`).join("")}</select>\n        <select id="vaKit" aria-label="${en?"Powers":"الصلاحيات"}"><option value="">${en?"Classes, curriculum, timetables":"الفصول والمنهج والجداول"}</option><option value="1" ${v.kit?"selected":""}>${en?"+ the whole kit":"+ العُدّة كاملة"}</option></select>`:""}\n      ${role==="school_admin"?`<select id="vaSchool" aria-label="${en?"School":"المدرسة"}"><option value="">${en?"— choose a school —":"— اختر مدرسة —"}</option>${(state.vaSchools||[]).map(x=>`<option value="${esc(x.id)}" ${v.school===x.id?"selected":""}>${esc(x.name_ar||x.name||"")}</option>`).join("")}</select>`:""}\n      ${role!=="super_admin"?`<span class="va-note">${en?"Preview only · you are still signed in as admin":"معاينة فقط · ما زلت مسجّلًا بحساب الإدارة"}</span>`:""}`
 vaMaintChip(bar)
 if(!bar.querySelector(".va-x")){const x=document.createElement("button")
 x.type="button"
@@ -2939,7 +2943,7 @@ bar.classList.toggle("open",o)
 bar.querySelector(".va-tog").setAttribute("aria-expanded",o)
 try{sessionStorage.setItem("hira-va-open",o?"1":"0")}catch(e){}}
 bar.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const r=b.dataset.va
-setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null},{school_admin:"#/manage",hod:"#/dept-lead",coord:"#/teacher",teacher:"#/teacher",student:"#/my",parent:"#/my"}[r]||"#/admin")})
+setViewAs(r==="super_admin"?null:{role:r,grade:v.grade??7,track:r!=="student"&&VA_INTL[v.track]?"native":v.track||"native",subj:v.subj||1,stage:v.stage||"p1",kit:!!v.kit,school:v.school||null},{school_admin:"#/manage",hod:"#/dept-lead",coord:"#/teacher",teacher:"#/teacher",student:"#/my",parent:"#/my"}[r]||"#/admin")})
 const vs=bar.querySelector("#vaSubj"),vst=bar.querySelector("#vaStage"),vk=bar.querySelector("#vaKit")
 const upd2=()=>setViewAs({role,subj:+vs.value,stage:vst?vst.value:"p1",kit:vk?!!vk.value:false});[vs,vst,vk].forEach(x=>{if(x)x.onchange=upd2})
 const vsc=bar.querySelector("#vaSchool")
@@ -2950,7 +2954,8 @@ state.vaSchoolsLoading=false
 if(state.viewAs==="school_admin")renderViewAs()},()=>{state.vaSchoolsLoading=false})}}const g=bar.querySelector("#vaGrade"),t=bar.querySelector("#vaTrack")
 const upd=()=>{const kg=role==="student"&&+g.value<=0
 if(kg&&location.hash!=="#/my")history.replaceState(null,"","#/my")
-setViewAs({role,grade:+g.value,track:t.value})}
+const q=(VA_INTL[t.value]||[])[0]
+setViewAs({role,grade:+g.value,track:t.value},q&&q!==state.vaIntl?INTL_SU[q].href:!q&&state.vaIntl?"#/my":undefined)}
 if(g)g.onchange=upd
 if(t)t.onchange=upd}let bellTimer=null
 async function refreshBell(){const wrap=document.getElementById("bellWrap")
@@ -3544,13 +3549,14 @@ if(b.dataset.rt==="ev"){items=[{t:String(b.dataset.rtT||"").replace(/[«»"]/g,"
 source="hadith"}else{const card=b.closest(".form-card")
 const ays=card?[...card.querySelectorAll(".mus-ay")]:[]
 if(ays.length){source="quran"
-items=ays.map(a=>({t:(a.querySelector(".mus-t")||a).textContent.trim(),n:+a.dataset.a}))
+const mst=(card.querySelector(".mus")||{})._mus
+items=ays.map(a=>{const n=+a.dataset.a
+return{t:(a.dataset.txt||mst&&mst.ar&&mst.ar[n-1]||(a.querySelector(".mus-t")||a).textContent||"").trim(),n}})
 const ttl=card.querySelector(".mus-ttl")
 const n1=items[0].n,n2=items[items.length-1].n
-const mst=(card.querySelector(".mus")||{})._mus
 if(mst&&mst.s){extra.surah=mst.s
 extra.a1=n1
-extra.a2=n2}ref=(ttl?ttl.textContent.trim():ref)+" ("+(n1===n2?n1:n1+"–"+n2)+")"}else if(card){const bk=card.querySelector(".bk-read")
+extra.a2=n2}ref=(ttl?(ttl.getAttribute("aria-label")||ttl.textContent).trim():ref)+" ("+(n1===n2?n1:n1+"–"+n2)+")"}else if(card){const bk=card.querySelector(".bk-read")
 if(bk&&bk.dataset.poem)extra.poem=true
 items=[...card.querySelectorAll(".bk-read p, .bk-read div")].map(p=>({t:p.textContent.trim()})).filter(x=>x.t)
 if(extra.poem)items=poemVerses(items.map(x=>x.t)).map(t=>({t}))}}items=items.filter(x=>x.t)
@@ -4777,7 +4783,8 @@ return t.join(" ۝ ")}
 function tcFromBtn(b){const card=b.closest(".form-card"),mus=card&&card.querySelector(".mus"),st=mus&&mus._mus
 if(!st){toast("انتظر حتى يظهر نص الآيات ثم حاول مرة أخرى.")
 return}const ay={}
-card.querySelectorAll(".mus-ay").forEach(a=>{ay[+a.dataset.a]=(a.querySelector(".mus-t")||a).textContent.trim()})
+card.querySelectorAll(".mus-ay").forEach(a=>{const n=+a.dataset.a
+ay[n]=(a.dataset.txt||st.ar&&st.ar[n-1]||(a.querySelector(".mus-t")||a).textContent||"").trim()})
 const ns=Object.keys(ay).map(Number)
 tcOpen({s:st.s,a1:Math.min(...ns),a2:Math.max(...ns),ay,en:b.dataset.rtEn==="1"})}async function tcOpen(o){const en=!!o.en,T=(a,e)=>en?e:a,staff=isStaff(),sup=isSuper()
 const d=document.createElement("dialog")
@@ -4785,16 +4792,35 @@ d.className="dialog rt-dlg tc-dlg"
 d.dir=en?"ltr":"rtl"
 d.setAttribute("data-no-tilawa","")
 d.innerHTML=`<div class="rt-top"><b>📘 ${T("افهم الآيات","Understand the ayat")}</b><span class="pill">${T("سورة ","Surah ")}${esc(TD_SURAHS[o.s-1])} (${o.a1}–${o.a2})</span>\n      <button type="button" class="btn btn-ghost btn-small rt-x">✕</button></div><div class="tc-body"><p class="muted">⏳</p></div>`
+let tcCtrl=null,tcBtn=null
+const tcPlayLbl=on=>on?`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>${T("إيقاف التلاوة","Stop recitation")}</span>`:`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>${T("استمع بصوت الطنيجي","Listen (Al-Tunaiji)")}</span>`
+const stopTc=()=>{if(tcCtrl){try{tcCtrl.stop()}catch(e){}tcCtrl=null}if(tcBtn){tcBtn.classList.remove("on")
+tcBtn.setAttribute("aria-pressed","false")
+tcBtn.innerHTML=tcPlayLbl(false)
+tcBtn=null}}
 document.body.appendChild(d)
 d.querySelector(".rt-x").onclick=()=>d.close()
-d.addEventListener("close",()=>d.remove())
+d.addEventListener("close",()=>{stopTc()
+d.remove()})
 d.addEventListener("click",e=>{if(e.target===d)d.close()})
 d.showModal()
 const draw=async()=>{delete TCC[o.s]
 const C=tcFor(await tcLoad(o.s),o.a1,o.a2),body=d.querySelector(".tc-body")
 if(!C.length){body.innerHTML=`<p class="muted">${staff?"لم تُكتب بطاقات المعاني لهذه الآيات بعد.":T("ستُضاف معاني هذه الآيات قريبًا بإذن الله.","The meanings of these ayat will be added soon, in sha Allah.")}</p>`
 return}const rev=C.filter(c=>c.status!=="approved").length
-body.innerHTML=(staff&&rev?`<div class="tc-revbar">🟡 ${rev} ${rev>2?"بطاقات":"بطاقة"} قيد المراجعة، لا يراها الطلاب حتى تُعتمد.${sup?` <button type="button" class="btn btn-primary btn-small" data-tcall>✓ اعتماد الكل</button>`:""}</div>`:"")+C.map(c=>`<article class="tc-card ${c.status!=="approved"?"tc-rev":""}" data-tc="${c.id}">\n          <div class="tc-ay rt-qt">﴿${esc(tcAyText(o.ay,c))}﴾ <span class="tc-n">(${c.a1===c.a2?c.a1:c.a1+"–"+c.a2})</span></div>\n          ${(c.words||[]).length?`<div class="tc-ws">${c.words.map(w=>`<span class="tc-w"><b>${esc(w.w)}</b>${esc(en&&w.en?w.en:w.ar)}</span>`).join("")}</div>`:""}\n          <p class="tc-m"><b>${T("المعنى:","Meaning:")}</b> ${esc(en&&c.meaning_en?c.meaning_en:c.meaning_ar)}</p>\n          ${c.benefit_ar?`<p class="tc-b">💡 <b>${T("أتعلّم:","I learn:")}</b> ${esc(en&&c.benefit_en?c.benefit_en:c.benefit_ar)}</p>`:""}\n          ${staff?`<details class="tc-src"><summary>نص «التفسير الميسر» ${c.status!=="approved"?'<span class="tc-badge">قيد المراجعة</span>':'<span class="tc-badge ok">معتمد</span>'}</summary><p>${esc(c.src_ar||"")}</p><small class="muted">${esc(c.src_ref||"")}</small>\n            ${sup?`<div class="tc-ed"><label>المعنى المبسّط<textarea data-f="meaning_ar" rows="2">${esc(c.meaning_ar)}</textarea></label><label>أتعلّم<textarea data-f="benefit_ar" rows="2">${esc(c.benefit_ar||"")}</textarea></label>\n              <label>Meaning (EN)<textarea data-f="meaning_en" rows="2" dir="ltr">${esc(c.meaning_en||"")}</textarea></label><label>I learn (EN)<textarea data-f="benefit_en" rows="2" dir="ltr">${esc(c.benefit_en||"")}</textarea></label>\n              <div class="rt-acts"><button type="button" class="btn btn-primary btn-small" data-tcok>${c.status==="approved"?"حفظ التعديل":"✓ حفظ واعتماد"}</button>${c.status==="approved"?'<button type="button" class="btn btn-ghost btn-small" data-tcback>إرجاع للمراجعة</button>':""}</div></div>`:""}</details>`:""}\n        </article>`).join("")+`<p class="muted tc-foot">${T("المعاني مبسّطة من «التفسير الميسر» (مجمع الملك فهد لطباعة المصحف الشريف)، ومعاني المفردات من نص الدرس.","Meanings simplified from «At-Tafsir Al-Muyassar» (King Fahd Complex); word meanings from the lesson text.")}</p>`
+body.innerHTML=(staff&&rev?`<div class="tc-revbar">🟡 ${rev} ${rev>2?"بطاقات":"بطاقة"} قيد المراجعة، لا يراها الطلاب حتى تُعتمد.${sup?` <button type="button" class="btn btn-primary btn-small" data-tcall>✓ اعتماد الكل</button>`:""}</div>`:"")+C.map(c=>`<article class="tc-card ${c.status!=="approved"?"tc-rev":""}" data-tc="${c.id}">\n          <div class="tc-ay rt-qt">﴿${esc(tcAyText(o.ay,c))}﴾ <span class="tc-n">(${c.a1===c.a2?c.a1:c.a1+"–"+c.a2})</span></div>\n          <div class="tc-play-row"><button type="button" class="btn btn-ghost btn-small tc-play" data-tca1="${c.a1}" data-tca2="${c.a2}" aria-pressed="false">${tcPlayLbl(false)}</button></div>\n          ${(c.words||[]).length?`<div class="tc-ws">${c.words.map(w=>`<span class="tc-w"><b>${esc(w.w)}</b>${esc(en&&w.en?w.en:w.ar)}</span>`).join("")}</div>`:""}\n          <p class="tc-m"><b>${T("المعنى:","Meaning:")}</b> ${esc(en&&c.meaning_en?c.meaning_en:c.meaning_ar)}</p>\n          ${c.benefit_ar?`<p class="tc-b">💡 <b>${T("أتعلّم:","I learn:")}</b> ${esc(en&&c.benefit_en?c.benefit_en:c.benefit_ar)}</p>`:""}\n          ${staff?`<details class="tc-src"><summary>نص «التفسير الميسر» ${c.status!=="approved"?'<span class="tc-badge">قيد المراجعة</span>':'<span class="tc-badge ok">معتمد</span>'}</summary><p>${esc(c.src_ar||"")}</p><small class="muted">${esc(c.src_ref||"")}</small>\n            ${sup?`<div class="tc-ed"><label>المعنى المبسّط<textarea data-f="meaning_ar" rows="2">${esc(c.meaning_ar)}</textarea></label><label>أتعلّم<textarea data-f="benefit_ar" rows="2">${esc(c.benefit_ar||"")}</textarea></label>\n              <label>Meaning (EN)<textarea data-f="meaning_en" rows="2" dir="ltr">${esc(c.meaning_en||"")}</textarea></label><label>I learn (EN)<textarea data-f="benefit_en" rows="2" dir="ltr">${esc(c.benefit_en||"")}</textarea></label>\n              <div class="rt-acts"><button type="button" class="btn btn-primary btn-small" data-tcok>${c.status==="approved"?"حفظ التعديل":"✓ حفظ واعتماد"}</button>${c.status==="approved"?'<button type="button" class="btn btn-ghost btn-small" data-tcback>إرجاع للمراجعة</button>':""}</div></div>`:""}</details>`:""}\n        </article>`).join("")+`<p class="muted tc-foot">${T("المعاني مبسّطة من «التفسير الميسر» (مجمع الملك فهد لطباعة المصحف الشريف)، ومعاني المفردات من نص الدرس.","Meanings simplified from «At-Tafsir Al-Muyassar» (King Fahd Complex); word meanings from the lesson text.")}</p>`
+body.querySelectorAll(".tc-play").forEach(b=>{b.onclick=async()=>{if(tcBtn===b){stopTc()
+return}stopTc()
+b.disabled=true
+const resolved=TIL.resolveRange?await TIL.resolveRange(o.s,+b.dataset.tca1,+b.dataset.tca2):null
+b.disabled=false
+if(!d.open||!resolved){if(d.open)toast(T("تعذّر تحميل التلاوة الآن","Could not load recitation right now"))
+return}tcBtn=b
+b.classList.add("on")
+b.setAttribute("aria-pressed","true")
+b.innerHTML=tcPlayLbl(true)
+tcCtrl=TIL.playQuote(resolved,{onEnd:()=>{if(tcBtn===b)stopTc()},onError:()=>{if(tcBtn===b)stopTc()}})
+if(!tcCtrl)stopTc()}})
 const save=async(art,status)=>{const row={status,updated_by:state.session.user.id,updated_at:(new Date).toISOString()}
 art.querySelectorAll("[data-f]").forEach(t=>row[t.dataset.f]=t.value.trim()||null)
 if(!row.meaning_ar){toast("المعنى المبسّط مطلوب")
@@ -5051,7 +5077,7 @@ if(state.session){location.hash=homeHash()
 return}let school=null
 if(schoolCode){const r=await sb.rpc("school_by_code",{p_code:schoolCode})
 school=(r.data||[])[0]||null}const mode=schoolCode?"student":"staff"
-h(`<div class="wrap"><div class="form-card">\n      ${school?`<p class="school-badge">${esc(school.name_ar)}</p>`:""}\n      <h1 style="font-size:1.6rem">تسجيل الدخول</h1>\n      ${/oauth=fail/.test(location.hash)?`<p class="form-error">${CT("لم يكتمل الدخول بحساب Google أو Microsoft. حاول مرة أخرى، أو ادخل بالبريد وكلمة المرور.","Google or Microsoft sign-in did not finish. Try again, or use your email and password.")}</p>`:""}\n      ${/expired=1/.test(location.hash)?`<p class="form-error">${CT("رابط إعادة التعيين انتهت صلاحيته أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟» وافتحه من الجهاز والمتصفح نفسيهما.","The reset link expired or was already used. Request a new one from «Forgot password?».")}</p>`:""}\n      <div class="seg" role="tablist" style="margin-bottom:20px">\n        <button type="button" data-mode="staff" aria-pressed="${mode==="staff"}">بالهاتف أو البريد</button>\n        <button type="button" data-mode="student" aria-pressed="${mode==="student"}">طالب مدرسة (اسم مستخدم)</button>\n      </div>\n      <div id="oauthBox" hidden></div>\n      <form id="loginForm" novalidate>\n        <div id="studentFields" ${mode==="staff"?"hidden":""}>\n          <div class="field" ${school?"hidden":""}><label for="sc">رمز المدرسة</label><input id="sc" dir="ltr" autocomplete="organization" value="${esc(schoolCode||"")}"></div>\n          <div class="field"><label for="su">اسم المستخدم</label><input id="su" dir="ltr" autocomplete="username" autocapitalize="none"></div>\n        </div>\n        <div id="staffFields" ${mode==="staff"?"":"hidden"}>\n          <div class="field"><label for="em">رقم الهاتف أو البريد الإلكتروني</label><input id="em" type="text" inputmode="email" dir="ltr" autocomplete="username" placeholder="05X XXX XXXX"></div>\n        </div>\n        <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"></div>\n        <p class="form-error" id="err"></p>\n        <button class="btn btn-primary" type="submit" style="width:100%" id="submitBtn">دخول</button>\n        <p class="forgot-row"><button type="button" class="link-btn" id="forgotBtn">نسيت كلمة المرور؟</button></p>\n      </form>\n      <div class="forgot-box" id="forgotBox" hidden>\n        <div id="forgotStaff"><strong>إعادة تعيين كلمة المرور</strong>\n          <p class="muted">اكتب بريدك الإلكتروني، وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.</p>\n          <div class="field"><input id="fpEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>\n          <button class="btn btn-dawn" type="button" id="fpSend" style="width:100%">أرسل رابط إعادة التعيين</button>\n          <p class="muted fp-msg" id="fpMsg"></p>\n          <button class="link-btn" type="button" id="fpResend" hidden>إعادة الإرسال</button></div>\n        <div id="forgotStudent" hidden><strong>نسيت كلمة المرور؟</strong>\n          <p class="muted">اطلب من معلمك أو إدارة مدرستك إعادة تعيينها. ولأبناء الحسابات المستقلة: يعيّنها ولي الأمر من صفحته.</p></div>\n      </div>\n      <div class="signup-cta"><strong>تتعلّم من البيت أو وليّ أمر؟</strong><span class="muted">أنشئ حسابًا مجانيًا.</span><a class="btn btn-dawn btn-small" href="#/signup">إنشاء حساب</a></div>\n      <p class="muted" style="margin-top:16px;font-size:.9rem">حسابات طلاب المدارس ومعلميها تُنشئها إدارة المدرسة. لحسابات المنزل: أدخل الرمز <b dir="ltr">hira</b> مع اسم مستخدم ابنك.</p>\n    </div></div>`)
+h(`<div class="wrap"><div class="form-card">\n      ${school?`<p class="school-badge">${esc(school.name_ar)}</p>`:""}\n      <h1 style="font-size:1.6rem">تسجيل الدخول</h1>\n      ${/oauth=fail/.test(location.hash)?`<p class="form-error">${CT("لم يكتمل الدخول بحساب Google أو Microsoft. حاول مرة أخرى، أو ادخل بالبريد وكلمة المرور.","Google or Microsoft sign-in did not finish. Try again, or use your email and password.")}</p>`:""}\n      ${/expired=1/.test(location.hash)?`<p class="form-error">${CT("رابط إعادة التعيين انتهت صلاحيته أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟» وافتحه من الجهاز والمتصفح نفسيهما.","The reset link expired or was already used. Request a new one from «Forgot password?».")}</p>`:""}\n      <div class="seg login-seg" role="tablist" style="margin-bottom:20px">\n        <button type="button" data-mode="staff" aria-pressed="${mode==="staff"}">بالهاتف أو البريد</button>\n        <button type="button" data-mode="student" aria-pressed="${mode==="student"}">طالب مدرسة (اسم مستخدم)</button>\n      </div>\n      <div id="oauthBox" hidden></div>\n      <form id="loginForm" novalidate>\n        <div id="studentFields" ${mode==="staff"?"hidden":""}>\n          <div class="field" ${school?"hidden":""}><label for="sc">رمز المدرسة</label><input id="sc" dir="ltr" autocomplete="organization" value="${esc(schoolCode||"")}"></div>\n          <div class="field"><label for="su">اسم المستخدم</label><input id="su" dir="ltr" autocomplete="username" autocapitalize="none"></div>\n        </div>\n        <div id="staffFields" ${mode==="staff"?"":"hidden"}>\n          <div class="field"><label for="em">رقم الهاتف أو البريد الإلكتروني</label><input id="em" type="text" inputmode="email" dir="ltr" autocomplete="username" placeholder="05X XXX XXXX"></div>\n        </div>\n        <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"></div>\n        <p class="form-error" id="err"></p>\n        <button class="btn btn-primary" type="submit" style="width:100%" id="submitBtn">دخول</button>\n        <p class="forgot-row"><button type="button" class="link-btn" id="forgotBtn">نسيت كلمة المرور؟</button></p>\n      </form>\n      <div class="forgot-box" id="forgotBox" hidden>\n        <div id="forgotStaff"><strong>إعادة تعيين كلمة المرور</strong>\n          <p class="muted">اكتب بريدك الإلكتروني، وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.</p>\n          <div class="field"><input id="fpEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>\n          <button class="btn btn-dawn" type="button" id="fpSend" style="width:100%">أرسل رابط إعادة التعيين</button>\n          <p class="muted fp-msg" id="fpMsg"></p>\n          <button class="link-btn" type="button" id="fpResend" hidden>إعادة الإرسال</button></div>\n        <div id="forgotStudent" hidden><strong>نسيت كلمة المرور؟</strong>\n          <p class="muted">اطلب من معلمك أو إدارة مدرستك إعادة تعيينها. ولأبناء الحسابات المستقلة: يعيّنها ولي الأمر من صفحته.</p></div>\n      </div>\n      <div class="signup-cta"><strong>تتعلّم من البيت أو وليّ أمر؟</strong><span class="muted">أنشئ حسابًا مجانيًا.</span><a class="btn btn-dawn btn-small" href="#/signup">إنشاء حساب</a></div>\n      <p class="muted" style="margin-top:16px;font-size:.9rem">حسابات طلاب المدارس ومعلميها تُنشئها إدارة المدرسة. لحسابات المنزل: أدخل الرمز <b dir="ltr">hira</b> مع اسم مستخدم ابنك.</p>\n    </div></div>`)
 let m=mode
 const setMode=k=>{m=k
 document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===k)))
@@ -5281,37 +5307,7 @@ box.innerHTML=`<p class="form-error small">${esc(msg)}</p>`
 if(j.error!=="limit"&&j.error!=="no_credit"){box.insertAdjacentHTML("beforeend",'<button type="button" class="btn btn-ghost btn-small" data-aigo>Try again</button>')}}document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-aigo]")
 if(b){e.preventDefault()
 igAiRun(b.closest("[data-ai]"))}})
-;;function igSayInit(){if(!window.speechSynthesis||window._igSay)return
-window._igSay=true
-const add=root=>root.querySelectorAll&&root.querySelectorAll(".ig-model:not([data-say])").forEach(p=>{if((p.textContent||"").length<60)return
-p.dataset.say="1"
-const b=document.createElement("button")
-b.type="button"
-b.className="ig-say no-print"
-b.textContent="🔊 Listen"
-b.setAttribute("aria-label","Read this model answer aloud")
-p.appendChild(b)})
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".ig-say")
-if(!b)return
-e.preventDefault()
-if(speechSynthesis.speaking){speechSynthesis.cancel()
-if(b.dataset.on){delete b.dataset.on
-b.textContent="🔊 Listen"
-return}}document.querySelectorAll(".ig-say[data-on]").forEach(x=>{delete x.dataset.on
-x.textContent="🔊 Listen"})
-const t=(b.parentElement.textContent||"").replace("🔊 Listen","").replace(/^[^:]{0,60}:\s*/,"").trim(),u=new SpeechSynthesisUtterance(t)
-const v=speechSynthesis.getVoices().find(x=>/^en-GB/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^en/i.test(x.lang))
-if(v)u.voice=v
-u.lang=v&&v.lang||"en-GB"
-u.rate=.95
-u.onend=()=>{delete b.dataset.on
-b.textContent="🔊 Listen"}
-b.dataset.on="1"
-b.textContent="⏹ Stop"
-speechSynthesis.speak(u)})
-const mo=new MutationObserver(()=>add(document.getElementById("main")||document))
-mo.observe(document.getElementById("main")||document.body,{childList:true,subtree:true})
-add(document)};
+;;function igSayInit(){};
 ;;
 ;
 ;
@@ -5474,9 +5470,7 @@ else main.prepend(sec)};;;;;
 if(d.matches&&d.matches("details.t-unit"))(state._tu=state._tu||{})[d.dataset.u]=d.open},true)
 ;;;
 ;
-;;let ttsWarned=false
-;try{speechSynthesis.getVoices()
-speechSynthesis.onvoiceschanged=()=>{}}catch(e){};
+;;;;
 ;;;;;
 ;
 ;
@@ -6922,7 +6916,7 @@ document.body.appendChild(b)};;
 ;
 ;
 ;
-function pricingHead(aud){const lead={student:CT("اختر الصف، ثم المواد التي تحتاجها. وتدفع لما اخترته فقط.","Choose the grade, then the subjects you need. You pay only for what you choose."),intl:CT('مسارات IGCSE وGCSE وA Level <bdi dir="ltr">(4IS1 · 4AA1 · 1AA0 · 9AA0)</bdi> للطلاب المستقلين والمدارس. ابدأ بالامتحان الأول مجانًا، ثم افتح جميع الأوراق والممتحن الذكي.',"IGCSE, GCSE and A Level pathways (4IS1 · 4AA1 · 1AA0 · 9AA0) for solo candidates and schools. Start with Mock 1 free, then unlock all papers and the AI Examiner."),teacher:CT("اختر صفوفك، وكل 3 صفوف باقة واحدة تفتح دروسها وألعابها واختباراتها. ويُفتح لك أول درس في الصف الذي تختاره عند التسجيل مجانًا.","Choose your grades: every 3 grades make one bundle that opens their lessons, games and tests. The first lesson of the grade you choose at sign-up is free."),school:CT("اختر عدد المواد لمدرستك. السعر للطالب في السنة، والمعلمون والإدارة مجانًا.","Choose how many subjects your school needs. Prices are per student per year; teachers and admins are free.")}[aud]
+function pricingHead(aud){const lead={student:CT("اختر الصف، ثم المواد التي تحتاجها. وتدفع لما اخترته فقط.","Choose the grade, then the subjects you need. You pay only for what you choose."),intl:CT('مسارات <bdi dir="ltr">IGCSE · GCSE · A Level</bdi> <bdi dir="ltr" style="white-space:nowrap">(4IS1 · 4AA1 · 1AA0 · 9AA0)</bdi> للطلاب المستقلين والمدارس. ابدأ بالامتحان الأول مجانًا، ثم افتح جميع الأوراق والممتحن الذكي.',"IGCSE, GCSE and A Level pathways (4IS1 · 4AA1 · 1AA0 · 9AA0) for solo candidates and schools. Start with Mock 1 free, then unlock all papers and the AI Examiner."),teacher:CT("اختر صفوفك، وكل 3 صفوف باقة واحدة تفتح دروسها وألعابها واختباراتها. ويُفتح لك أول درس في الصف الذي تختاره عند التسجيل مجانًا.","Choose your grades: every 3 grades make one bundle that opens their lessons, games and tests. The first lesson of the grade you choose at sign-up is free."),school:CT("اختر عدد المواد لمدرستك. السعر للطالب في السنة، والمعلمون والإدارة مجانًا.","Choose how many subjects your school needs. Prices are per student per year; teachers and admins are free.")}[aud]
 return`<section class="page-head"><div class="wrap"><h1>${CT("الباقات والأسعار","Plans & pricing")}</h1>\n        <p class="muted">${lead}</p>\n        <nav class="seg prep-terms" aria-label="${CT("لمن الاشتراك؟","Who is the plan for?")}">${[["student","#/pricing",CT("طالب أو ولي أمر","Student or parent")],["intl","#/pricing?for=intl",CT("المسارات الدولية","International Pathways")],["teacher","#/pricing?for=teacher",CT("معلم مستقل","Independent teacher")],["school","#/pricing?for=school",CT("مدرسة","School")]].map(([k,u,t])=>`<a href="${u}"${k===aud?' class="on" aria-current="page"':""}>${t}</a>`).join("")}</nav></div></section>`};;;;;;const HFONT_FILES=["alexandria-arabic","alexandria-latin","alexandria-latin-ext","alexandria-symbols"]
 function hPrint(w){const go=()=>setTimeout(()=>{try{w.print()}catch(e){}},150),F=w.document.fonts;(F&&F.load?Promise.race([Promise.all([F.load("400 14px Alexandria","حراء"),F.load("700 14px Alexandria","Hiraa 123"),F.load("400 14px HiraaQuran","ٱلۡ")]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>Promise.race([Promise.all([...w.document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,6e3))])).then(go,go)}window.HiraaPrint={fonts:()=>hFonts(),go:w=>hPrint(w)}
 function hFonts(){const u=x=>new URL("art/fonts/"+x+".woff2",location.href.split("#")[0]).href,X=[["88%","U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC"],["94%","U+0000-00FF,U+0131,U+0152-0153,U+02C6-02DC,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215"],["94%","U+0100-0130,U+0132-0151,U+0154-024F,U+02B0-02C5,U+0300-036F,U+1E00-1EFF"],["94%","U+2070-20A0,U+2116,U+2126,U+2150-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-22FF,U+25A0-25CA"]]
@@ -8412,6 +8406,7 @@ const snOk=st.noQcf?Promise.resolve(false):qFont(d,0).then(()=>true).catch(()=>f
 Promise.all([...need.map(getQ),getW(s),qa,snOk]).then(([ar,ar1,...rest])=>{const hasSn=rest.pop()
 const Q=rest.pop()
 rest.pop()
+st.ar=ar
 const lat=st.lat?rest.shift():null,tr=st.tr?rest.shift():null,rtl=st.tr==="ur"
 if(el._bar&&E.bar===el._bar)stop()
 const opt=v=>Array.from({length:st.N},(_,i)=>`<option value="${i+1}"${i+1===v?" selected":""}>${i+1}</option>`).join("")
@@ -8423,7 +8418,7 @@ let h=`<div class="mus-hd">${ttlHtml}${optBtn}</div>\n          <div class="mus-
 if(st.a1===1&&s!==1&&s!==9)h+=Q&&Q.bsm?`<div class="mus-bsm mus-q" style="font-family:'qcf-p1'">${Q.bsm.map(hx).join(" ")}</div>`:`<div class="mus-bsm">${hx(mtext(ar1[0]))}</div>`
 let flow=""
 for(let a=st.a1;a<=st.a2;a++){const qw=Q&&Q.ay[a]
-const ayah=qw?`<span class="mus-ay mus-q" data-a="${a}"><span class="mus-t">${qw.filter(x=>x[0]).map(x=>`<span data-qw="${x[0]}" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join(" ")}</span> ${qw.filter(x=>!x[0]).map(x=>`<span class="mus-n" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join("")}</span>`:`<span class="mus-ay" data-a="${a}"><span class="mus-t">${hx(mtext(ar[a-1]))}</span> <span class="mus-n">${adig(a)}</span></span>`
+const ayah=qw?`<span class="mus-ay mus-q" data-a="${a}" data-txt="${hx(mtext(ar[a-1]))}"><span class="mus-t">${qw.filter(x=>x[0]).map(x=>`<span data-qw="${x[0]}" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join(" ")}</span> ${qw.filter(x=>!x[0]).map(x=>`<span class="mus-n" style="font-family:'qcf-p${x[2]}'">${hx(x[1])}</span>`).join("")}</span>`:`<span class="mus-ay" data-a="${a}" data-txt="${hx(mtext(ar[a-1]))}"><span class="mus-t">${hx(mtext(ar[a-1]))}</span> <span class="mus-n">${adig(a)}</span></span>`
 if(!rows){flow+=ayah+" "
 continue}h+=`<div class="mus-row" data-a="${a}"><div class="mus-ar">${ayah}</div>`+(lat?`<div class="mus-lat" dir="ltr">${(lat[a-1]||[]).map((w,i)=>`<span data-w="${i+1}">${hx(w)}</span>`).join(" ")} <span class="mus-ln">(${a})</span></div>`:"")+(tr?`<div class="mus-trn" dir="${rtl?"rtl":"ltr"}" lang="${st.tr}">${hx(tr[a-1]||"")} <span class="mus-ln">(${a})</span></div>`:"")+`</div>`}if(!rows)h+=`<div class="mus-flow">${flow}</div>`
 h+=`</div>`+(tr?`<div class="mus-src" dir="${st.en?"ltr":"rtl"}">${T("الترجمة: ","Translation: ")}${hx(TRBY[st.tr]||"")}${T(" — معاني القرآن الكريم، وليست قرآنًا."," — a translation of the meanings, not the Qur'an itself.")}</div>`:"")
@@ -8484,7 +8479,7 @@ if(!st)return
 o.push(QB+"ar/"+st.s+".json",QB+"ar/1.json",QB+"lat/"+st.s+".json")
 if(st.tr)o.push(QB+"tr/"+st.tr+"/"+st.s+".json")})
 return[...new Set(o)]}
-const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#DDF0FF;border-radius:16px;padding:12px;box-shadow:0 8px 26px rgba(16,60,110,.12),inset 0 0 0 1px #B9DAF5}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:8px 14px;background:linear-gradient(90deg,#CFE7FA,#EAF5FF 18%,#EAF5FF 82%,#CFE7FA);border:1.5px solid #80BDF0;border-radius:10px;box-shadow:inset 0 0 0 3px #F7FBFF,inset 0 0 0 4px #A5D0F3}\n.mus-ttl{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-weight:700;font-size:1.18rem;line-height:1.4;color:#1B1B1B;background:#FFFDF4;border:1px solid #80BDF0;border-radius:999px;padding:2px 18px}\n.mus-ttl-qcf{font-family:"qcf-sn",serif;font-weight:400;font-size:2.05rem;line-height:.88;padding:3px 22px 2px;direction:ltr;display:inline-flex;align-items:center;justify-content:center}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFFDF4;border:1px solid #B9DAF5;font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#1B1B1B;font-size:100%;background:#FFFDF4;border:2px solid #80BDF0;outline:5px solid #D3E9FB;outline-offset:-9px;border-radius:8px;padding:22px 26px 18px}\n.mus-flow,.mus-ar,.mus-bsm{font-size:calc(var(--mfs,1)*clamp(24px,2.6vw,34px));line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(128,189,240,.16)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(50,170,255,.24);box-shadow:0 0 0 .08em rgba(50,170,255,.24)}.mus-row.til-now{background:rgba(50,170,255,.1)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:Alexandria,"Noto Sans","Noto Nastaliq Urdu",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.mus-box{padding:10px 10px 12px}.mus-hd{justify-content:center}.mus-ttl{flex:1 1 100%;text-align:center}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
+const MCSS=`@font-face{font-family:"HiraaMushaf";src:url("${FONT}") format("woff2");font-display:swap}\n.form-card:has(.mus[data-mus-on]){max-width:min(1000px,100%)}\n.mus-box{background:#DDF0FF;border-radius:16px;padding:12px;box-shadow:0 8px 26px rgba(16,60,110,.12),inset 0 0 0 1px #B9DAF5}\n.mus-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 10px;padding:8px 14px;background:linear-gradient(90deg,#CFE7FA,#EAF5FF 18%,#EAF5FF 82%,#CFE7FA);border:1.5px solid #80BDF0;border-radius:10px;box-shadow:inset 0 0 0 3px #F7FBFF,inset 0 0 0 4px #A5D0F3}\n.mus-ttl{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-weight:700;font-size:1.18rem;line-height:1.4;color:#1B1B1B;background:#FFFDF4;border:1px solid #80BDF0;border-radius:999px;padding:2px 18px}\n.mus-ttl-qcf{font-family:"qcf-sn",serif;font-weight:400;font-size:2.05rem;line-height:.88;padding:3px 22px 2px;direction:ltr;display:inline-flex;align-items:center;justify-content:center}\n.mus-tools{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#FFFDF4;border:1px solid #B9DAF5;font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#102A4C}\n.mus-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.mus-tools label{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}\n.mus-tools select{font:inherit;padding:.25em .4em;border-radius:.6em;border:1px solid rgba(16,42,76,.25);background:#fff;color:#102A4C;max-width:11em}\n.mus-b{appearance:none;font:inherit;cursor:pointer;padding:.3em .75em;border-radius:999px;border:1px solid rgba(16,42,76,.22);background:#fff;color:#102A4C;white-space:nowrap}\n.mus-b:hover{background:#EAF5FF}.mus-b.sel{background:#DDF0FF;border-color:#1266BB;color:#0D4C8C;font-weight:700}\n.mus-page{font-family:"HiraaMushaf","HiraaQuran","Amiri Quran",serif;color:#1B1B1B;font-size:100%;background:#FFFDF4;border:2px solid #80BDF0;outline:5px solid #D3E9FB;outline-offset:-9px;border-radius:8px;padding:22px 26px 18px}\n.mus-flow,.mus-ar,.mus-bsm{font-size:calc(var(--mfs,1)*clamp(24px,2.6vw,34px));line-height:2.15;font-weight:400}\n.mus-flow{text-align:justify;text-align-last:center}.mus-q{word-spacing:.05em}.mus-page .mus-q .mus-n{color:inherit}.mus-bsm{text-align:center;margin-bottom:.1em}\n.mus-n{font-family:"HiraaMushaf",serif;color:#1266BB;white-space:nowrap}\n.mus-ay{cursor:pointer;border-radius:.3em;transition:background .2s}.mus-ay:hover{background:rgba(128,189,240,.16)}\n.mus-ay.til-now,.mus-row.til-now .mus-ay{background:rgba(50,170,255,.24);box-shadow:0 0 0 .08em rgba(50,170,255,.24)}.mus-row.til-now{background:rgba(50,170,255,.1)}\n.mus-row{padding:.35em .55em;border-bottom:1px solid #DCEBF9}.mus-row:last-child{border-bottom:0}\n.mus-lat{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-style:italic;font-size:17px;color:#0F5CA8;line-height:1.7;text-align:left;margin:.1em 0}\n.mus-trn{font-family:Alexandria,"Noto Sans","Noto Nastaliq Urdu",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.75;color:#2B3B55;margin:.15em 0 .2em}\n.mus-trn[dir=ltr]{text-align:left}.mus-ln{opacity:.55;font-style:normal;font-size:.85em}\n.mus-src{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:12.5px;opacity:.7;text-align:center;margin-top:6px}\n.mus-box .til-bar.mus-bar{margin:0;padding:0;border:0;background:none;font-size:15px;gap:.5em}\n.mus-box .mus-bar .til-b.til-ic{border-color:#BFDCF5;color:#0D4C8C}.mus-box .mus-bar .til-b.til-ic:hover,.mus-box .mus-bar.open .til-more{background:#DDF0FF;border-color:#1266BB}\n.mus-box .mus-bar .til-b.til-play{width:46px;height:46px;min-width:46px;background:#1266BB;border-color:#1266BB;color:#fff}.mus-box .mus-bar .til-b.til-play:hover{background:#0D4C8C;border-color:#0D4C8C;color:#fff}\n.mus-box .mus-bar .til-mus{background:#fff}.mus-box .mus-bar :is(.til-rep.sel,.til-more.has){border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-bd{background:#1266BB}\n.mus-box .mus-bar .til-more.has::after{background:#1266BB}.mus-box .mus-bar .til-b:focus-visible{outline-color:#1266BB}\n.mus-box .mus-bar :is(.til-mi,.til-c).sel{background:#DDF0FF!important;border-color:#1266BB;color:#0D4C8C}.mus-box .mus-bar .til-mi:hover{background:#EFF7FE}\n@media (max-width:600px){.form-card:has(.mus[data-mus-on]){padding:10px 8px}.mus-box{padding:8px 8px 10px}.mus-hd{justify-content:center;padding:6px 10px}.mus-ttl{flex:1 1 100%;text-align:center}.mus-page{padding:14px 12px 12px;outline-width:3px;outline-offset:-6px;overflow:hidden}.mus-flow,.mus-ar{font-size:calc(var(--mfs,1)*clamp(17.5px,5vw,22px));line-height:2.05}.mus-bsm{font-size:calc(var(--mfs,1)*clamp(15.5px,4.5vw,21px));line-height:1.9;white-space:nowrap;margin-bottom:.15em}.mus-box .til-bar.mus-bar{gap:.35em}}\n.mus-box .til-bar.mus-bar .til-menu,.mus-box .til-bar.mus-bar .til-rp,.mus-box .til-bar.mus-bar .til-cap{bottom:auto;top:calc(100% + .35em)}\n.mus-tools[hidden]{display:none!important}\n.mus-opt{font-family:Alexandria,system-ui,-apple-system,sans-serif;font-size:14px;color:#0D4C8C;border-color:#BFDCF5}\n@media print{.mus-tools,.mus-opt{display:none}.mus-box{box-shadow:none}}`
 const QC=new URL("art/qcf/",document.baseURI).href
 const QF="https://vsbktjbwjykgtkkqfblj.supabase.co/storage/v1/object/public/qcf/"
 let pPG=null
@@ -9170,11 +9165,9 @@ if(!k)return
 const t=k.dataset.t
 if(t==="x")tfClose(root)
 else if(t==="bk"){k.disabled=true
-mfBk(root,st.list[st.tfI]).then(()=>{if(el.isConnected&&st.tfOpen)tfOpen(root,st.tfI,true)})}else if(t==="wau"){const u=k.dataset.au
-if(u){if(E.on)stop()
-const au=st.wau||(st.wau=new Audio)
-au.src=u
-au.play().catch(()=>{})}}else if(t==="prev"||t==="next"){st.tfW=0
+mfBk(root,st.list[st.tfI]).then(()=>{if(el.isConnected&&st.tfOpen)tfOpen(root,st.tfI,true)})}else if(t==="wau"){const wk=String(k.dataset.wkey||"").split(":").map(Number)
+if(wk.length===3&&wk[0]&&wk[1]){if(E.on)stop()
+playWordTunaiji(wk[0],wk[1],wk[2])}}else if(t==="prev"||t==="next"){st.tfW=0
 tfOpen(root,st.tfI+(t==="next"?1:-1),true)}else if(t==="play"){const b=st.b
 if(!b)return
 const K=kOf(st.list[st.tfI]),bi=b._til.findIndex(x=>kOf(x)===K)
@@ -9185,11 +9178,11 @@ msave()}}
 const wd=el.querySelector(".mf-wd")
 if(wd){const ge=st.page.querySelector(`.mf-ay[data-k="${s}:${a}"][data-w="${st.tfW}"]`)
 wd.querySelector(".mf-wd-g").textContent=ge?ge.textContent:""
+wd.querySelector(".mf-wd-a").dataset.wkey=`${s}:${a}:${st.tfW}`
 qW(st.p).then(m=>{const r=m[s+":"+a+":"+st.tfW]
 if(!el.isConnected||!r)return
 wd.querySelector(".mf-wd-m").textContent=r[0]
-wd.querySelector(".mf-wd-t").textContent=r[1]
-wd.querySelector(".mf-wd-a").dataset.au="https://audio.qurancdn.com/wbw/"+(r[2]||`${String(s).padStart(3,"0")}_${String(a).padStart(3,"0")}_${String(st.tfW).padStart(3,"0")}`)+".mp3"}).catch(()=>{})}if(c==="tj"){tjBody(root,el,s,a)}else getT(c,s).then(rows=>{if(!el.isConnected||st.tfI!==i||!root._mf)return
+wd.querySelector(".mf-wd-t").textContent=r[1]}).catch(()=>{})}if(c==="tj"){tjBody(root,el,s,a)}else getT(c,s).then(rows=>{if(!el.isConnected||st.tfI!==i||!root._mf)return
 const r=rows[a-1]||[""]
 let a1=a,a2=a
 while(a1>1&&rows[a1-2]&&rows[a1-2][0]===r[0])a1--
@@ -9227,7 +9220,93 @@ window.addEventListener("hashchange",()=>stop())
 if(hasC())loadSaved().then(()=>BARS.forEach(paint))
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>hook(document))
 else hook(document)
-return{strip,tune,hideWords,tafsir:(c,s)=>getT(c,s),bar,start,stop,ready,musHtml,refOf,ayahHl,VC,mushaf,prefs,find:t=>IX?find(t,{s:new Set,n:0,prev:null}):null,keys:()=>IX&&IX.keys,skel}})()
+let qAu=null,qStopActive=null
+function stopQuoteAu(){if(qStopActive){try{qStopActive()}catch(e){}qStopActive=null}if(qAu){try{qAu.pause()}catch(e){}}}function playWordTunaiji(s,a,w){stopQuoteAu()
+return ready().then(()=>getW(s)).then(()=>{const sp=wordSpan([s,a,w,w])||span(s,a)
+if(!sp)return
+return srcFor(s).then(src=>{const au=qAu||(qAu=new Audio)
+au.preload="auto"
+const endAt=sp[1]
+let raf=0
+const stop=()=>{cancelAnimationFrame(raf)
+try{au.pause()}catch(e){}qStopActive=null}
+qStopActive=stop
+const tick=()=>{if(!au.paused&&au.currentTime>=endAt-.03)return stop()
+if(!au.paused)raf=requestAnimationFrame(tick)}
+const go=()=>{try{au.currentTime=sp[0]}catch(e){}au.playbackRate=1
+au.play().then(()=>{raf=requestAnimationFrame(tick)}).catch(stop)}
+if(au._u!==src){au._u=src
+au.src=src
+au.addEventListener("loadedmetadata",go,{once:true})
+au.load()}else go()})}).catch(()=>{})}function resolveQuote(quoteText,hintText){return ready().then(()=>{const clean=String(quoteText||"").replace(/[﴿﴾۝]/g," ").replace(/\s+/g," ").trim()
+if(!clean)return null
+const hs=surahHints(hintText||"")
+let r=findTrim(clean.replace(/\*/g," "),{s:hs,n:0,prev:null})
+if(!r&&clean.includes("*")){const parts=clean.split("*").map(x=>x.trim()).filter(Boolean)
+const allSegs=[]
+let s0=0
+for(const pt of parts){const rp=findTrim(pt,{s:hs,n:0,prev:null})
+if(rp){if(!s0)s0=IX.keys[rp[0]][0]
+if(IX.keys[rp[0]][0]===s0)allSegs.push(rp)}}if(allSegs.length){return getW(s0).then(()=>{const segs=[]
+allSegs.forEach(rp=>{for(let i=rp[0];i<=rp[1];i++){const k=[s0,IX.keys[i][1],i===rp[0]?rp[3]||0:0,i===rp[1]?rp[4]||0:0]
+const sp=(k[2]||k[3])&&wordSpan(k)?wordSpan(k):span(k[0],k[1])
+segs.push({s:k[0],a:k[1],t0:sp[0],t1:sp[1],wf:k[2]||1,wt:k[3]||0})}})
+return{s:s0,segs,reciter:"الشيخ خليفة الطنيجي"}})}}if(!r)return null
+const s=IX.keys[r[0]][0]
+return getW(s).then(()=>{const segs=[]
+for(let i=r[0];i<=r[1];i++){const k=[s,IX.keys[i][1],i===r[0]?r[3]||0:0,i===r[1]?r[4]||0:0]
+const sp=(k[2]||k[3])&&wordSpan(k)?wordSpan(k):span(k[0],k[1])
+segs.push({s:k[0],a:k[1],t0:sp[0],t1:sp[1],wf:k[2]||1,wt:k[3]||0})}return{s,segs,reciter:"الشيخ خليفة الطنيجي"}})}).catch(()=>null)}function resolveRange(s,a1,a2){return ready().then(()=>getW(s).then(()=>{const segs=[]
+for(let a=a1;a<=a2;a++){const sp=span(s,a)
+if(sp&&Number.isFinite(sp[0])&&Number.isFinite(sp[1])&&sp[1]>sp[0])segs.push({s,a,t0:sp[0],t1:sp[1],wf:1,wt:0})}return segs.length?{s,segs,reciter:"الشيخ خليفة الطنيجي"}:null})).catch(()=>null)}function playQuote(resolved,opts){opts=opts||{}
+if(!resolved||!Array.isArray(resolved.segs)||!resolved.segs.length)return null
+stopQuoteAu()
+if(E.on)stop()
+const au=qAu||(qAu=new Audio)
+au.preload="auto"
+let si=0,raf=0,stopped=false,paused=false,rate=Math.max(.7,Math.min(1.15,Number(opts.rate)||1))
+const wordOff=[]
+let totalW=0
+resolved.segs.forEach(seg=>{wordOff.push(totalW)
+const sg=segsOf(seg.s,seg.a)
+if(sg&&sg.length){const maxW=seg.wt||Math.max(...sg.map(x=>x[0]))
+totalW+=Math.max(1,maxW-(seg.wf||1)+1)}})
+const stop=()=>{if(stopped)return
+stopped=true
+cancelAnimationFrame(raf)
+try{au.pause()}catch(e){}if(qStopActive===stop)qStopActive=null}
+qStopActive=stop
+const tick=()=>{if(stopped||paused)return
+const seg=resolved.segs[si]
+if(!seg)return
+if(opts.onWord){const sg=segsOf(seg.s,seg.a)
+if(sg&&sg.length){const t=au.currentTime
+let w=seg.wf||1
+for(const x of sg){if(x[1]<=t+.04)w=x[0]
+else break}const wi=wordOff[si]+Math.max(0,w-(seg.wf||1))
+opts.onWord(wi)}}if(au.currentTime>=seg.t1-.03){if(si+1<resolved.segs.length){si++
+playSeg()
+return}stop()
+if(opts.onEnd)opts.onEnd()
+return}raf=requestAnimationFrame(tick)}
+const playSeg=()=>{const seg=resolved.segs[si]
+if(!seg||stopped)return
+au.playbackRate=rate
+try{au.currentTime=seg.t0}catch(e){}au.play().then(()=>{if(!stopped&&!paused)raf=requestAnimationFrame(tick)}).catch(e=>{stop()
+if(opts.onError)opts.onError(e)})}
+srcFor(resolved.s).then(src=>{if(stopped)return
+if(au._u!==src){au._u=src
+au.src=src
+au.addEventListener("loadedmetadata",()=>{if(!stopped&&!paused)playSeg()},{once:true})
+au.load()}else playSeg()}).catch(e=>{stop()
+if(opts.onError)opts.onError(e)})
+return{stop,pause:()=>{paused=true
+cancelAnimationFrame(raf)
+try{au.pause()}catch(e){}},resume:()=>{if(stopped)return
+paused=false
+au.playbackRate=rate
+au.play().then(()=>{if(!stopped&&!paused)raf=requestAnimationFrame(tick)}).catch(()=>{})},setRate:r=>{rate=Math.max(.7,Math.min(1.15,Number(r)||1))
+au.playbackRate=rate},isPlaying:()=>!stopped&&!paused&&!au.paused}}return{strip,tune,hideWords,tafsir:(c,s)=>getT(c,s),bar,start,stop,ready,musHtml,refOf,ayahHl,VC,mushaf,prefs,find:t=>IX?find(t,{s:new Set,n:0,prev:null}):null,keys:()=>IX&&IX.keys,skel,resolveQuote,resolveRange,playQuote}})()
 function classTags(list){const T={}
 list.forEach(c=>{const same=list.filter(x=>x.name===c.name)
 if(same.length<2)return
