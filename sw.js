@@ -1,6 +1,7 @@
-const VERSION="hira-v1713"
+const VERSION="hira-v1714"
 const DECKS="hira-decks"
 const BOOKS="hira-books"
+const LESSONS="hira-lessons"
 const FONTS="hira-fonts"
 const TASMEE="hira-tasmee-1"
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"]
@@ -20,7 +21,7 @@ for(const n of["more"]){const m=new RegExp('"app-'+n+'\\.js","([0-9a-f]{12})"').
 if(m)await get(abs("app-"+n+".js?v="+m[1]))}}const f=await caches.open(FONTS)
 await Promise.allSettled(["arabic","latin"].map(async n=>{const u=new URL("./art/fonts/alexandria-"+n+".woff2",self.registration.scope).href
 if(!await f.match(u,{ignoreVary:true}))await f.add(new Request(u,{cache:"no-cache"}))})).catch(()=>{})})).then(()=>self.skipWaiting()))})
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS&&k!==TASMEE&&k!==BOOKS&&k!==FONTS).map(k=>caches.delete(k)))).then(async()=>{const c=await caches.open(FONTS)
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==VERSION&&k!==DECKS&&k!==TASMEE&&k!==BOOKS&&k!==LESSONS&&k!==FONTS).map(k=>caches.delete(k)))).then(async()=>{const c=await caches.open(FONTS)
 for(const r of await c.keys())if(/amiri-quran/.test(r.url)){try{const n=await fetch(r.url,{cache:"reload"})
 if(n.ok)await c.put(r,n)}catch(e){}}}).catch(()=>{}).then(()=>self.clients.claim()))})
 const networkFirst=async(req,key)=>{const cache=await caches.open(VERSION)
