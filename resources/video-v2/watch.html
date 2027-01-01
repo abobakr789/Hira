@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>حراء | مصنع الفيديو التفاعلي v2</title>
-  <link rel="stylesheet" href="engine/hiraa-video-v2.css?v=4.4">
+  <link rel="stylesheet" href="engine/hiraa-video-v2.css?v=4.4.1">
   <style>
     .shell{max-width:1200px;margin:0 auto;padding:16px 18px 48px}
     .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(16,42,76,.2)}
@@ -258,8 +258,8 @@
     </details>
   </div>
 
-  <script src="lessons/registry.js?v=4.4"></script>
-  <script src="engine/hiraa-video-v2.js?v=4.4"></script>
+  <script src="lessons/registry.js?v=4.4.1"></script>
+  <script src="engine/hiraa-video-v2.js?v=4.4.1"></script>
   <script>
     (function () {
       'use strict';
@@ -300,7 +300,7 @@
       document.getElementById('prevLink').href = 'watch.html?lesson=' + encodeURIComponent(prev.id);
       document.getElementById('nextLink').href = 'watch.html?lesson=' + encodeURIComponent(next.id);
 
-      const HV2_VER = '4.4';
+      const HV2_VER = '4.4.1';
       const s = document.createElement('script');
       s.src = 'lessons/' + encodeURIComponent(lessonId) + '/storyboard.js?v=' + HV2_VER;
       s.onload = () => boot((window.HIRAA_LESSONS || {})[lessonId], reg[idx]);
@@ -510,6 +510,9 @@
           if (e.data.progress) player.hydrateProgress(e.data.progress);
         });
         window.__hv2Player = player;
+        if (isEmbed && window.parent !== window) {
+          try { window.parent.postMessage({ type: 'hv2-ready', lessonCode: sb.meta.id }, location.origin); } catch (_) {}
+        }
         jsonArea.value = JSON.stringify(orig, null, 2);
         if (isEmbed) { postH(); setTimeout(postH, 150); setTimeout(postH, 600); }
 

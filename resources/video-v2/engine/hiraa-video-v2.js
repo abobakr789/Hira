@@ -251,7 +251,7 @@ const watchOk=watchedPct>=85||this.everCompleted
 const allAnswered=totalItems>0?answeredCount>=totalItems:true
 return{totalItems,answeredCount,correctCount,watchedPct,watchOk,allAnswered,completed:watchOk&&allAnswered}}_checkCompletion(emitNow){const st=this.getFinaleStats()
 if(st.allAnswered&&st.totalItems>0){if(!this.firstScore)this.firstScore={ok:st.correctCount,total:st.totalItems}
-if(!this.bestScore||st.correctCount>this.bestScore.ok)this.bestScore={ok:st.correctCount,total:st.totalItems}}const payload={watchedPct:st.watchedPct,maxWatched:Math.round(this.maxWatched*10)/10,everCompleted:this.everCompleted,answeredCount:st.answeredCount,totalItems:st.totalItems,correctCount:st.correctCount,firstScore:this.firstScore,bestScore:this.bestScore,debateVote:this.debateVote,supportSignals:Object.assign({},this.supportSignals)}
+if(!this.bestScore||st.correctCount>this.bestScore.ok)this.bestScore={ok:st.correctCount,total:st.totalItems}}const payload={watchedPct:st.watchedPct,maxWatched:Math.round(this.maxWatched*10)/10,everCompleted:this.everCompleted,answeredCount:st.answeredCount,totalItems:st.totalItems,correctCount:st.correctCount,answers:Object.assign({},this.answers,this.taskPicks),firstScore:this.firstScore,bestScore:this.bestScore,debateVote:this.debateVote,supportSignals:Object.assign({},this.supportSignals)}
 if(st.completed&&!this.everCompleted){this.everCompleted=true
 payload.everCompleted=true
 this.foley.play("spark")
