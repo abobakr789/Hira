@@ -165,6 +165,54 @@
         "uae"
       ],
       "bytes": 1038003
+    },
+    {
+      "file": "lib_uae_transport_sky.mp4",
+      "poster": "uae_transport_sky.webp",
+      "desc": "Airplane soaring over UAE coastal road and arched bridge",
+      "tags": [
+        "transport",
+        "air",
+        "road",
+        "uae"
+      ],
+      "bytes": 474741
+    },
+    {
+      "file": "lib_uae_sea_dhow.mp4",
+      "poster": "uae_sea_dhow.webp",
+      "desc": "Traditional wooden Emirati dhow gliding at sunrise",
+      "tags": [
+        "sea",
+        "dhow",
+        "fishing",
+        "pearls"
+      ],
+      "bytes": 744849
+    },
+    {
+      "file": "lib_uae_souq_farm.mp4",
+      "poster": "uae_souq_farm.webp",
+      "desc": "Date-palm farm with falaj water, baskets, and pottery",
+      "tags": [
+        "farm",
+        "falaj",
+        "crafts",
+        "heritage"
+      ],
+      "bytes": 1087669
+    },
+    {
+      "file": "lib_uae_ramadan_table.mp4",
+      "poster": "uae_ramadan_table.webp",
+      "desc": "Twilight courtyard majlis with crescent moon, lanterns, and hospitality table",
+      "tags": [
+        "ramadan",
+        "majlis",
+        "food",
+        "evening"
+      ],
+      "bytes": 851976
     }
   ]
 }
