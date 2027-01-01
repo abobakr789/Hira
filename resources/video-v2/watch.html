@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>حراء | مصنع الفيديو التفاعلي v2</title>
-  <link rel="stylesheet" href="engine/hiraa-video-v2.css?v=4.3.2">
+  <link rel="stylesheet" href="engine/hiraa-video-v2.css?v=4.4">
   <style>
     .shell{max-width:1200px;margin:0 auto;padding:16px 18px 48px}
     .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-bottom:14px;box-shadow:0 10px 26px -18px rgba(16,42,76,.2)}
@@ -19,7 +19,7 @@
     .nbtn:hover{border-color:var(--teal);background:var(--mint-soft);color:var(--teal-dark)}
     .size-pill{background:var(--mint-soft);border:1px solid #9ADADF;border-radius:10px;padding:6px 11px;font-size:12px;color:var(--teal-dark);font-weight:700;unicode-bidi:isolate}
 
-    .player-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 50px -24px rgba(16,42,76,.34)}
+    .player-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 50px -24px rgba(16,42,76,.34)}
     .play-cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8%;background:rgba(7,19,36,0.16);cursor:pointer;z-index:8;transition:opacity .2s}
     .play-cover.is-hidden{opacity:0;pointer-events:none}
     .play-cover-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(10,126,134,.94);color:#fff;border:2px solid #BFECEE;border-radius:99px;padding:12px 24px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;direction:ltr;box-shadow:0 14px 32px rgba(0,0,0,0.38);transition:transform .16s ease,background .16s ease}
@@ -145,6 +145,7 @@
         </div>
       </div>
       <div class="hv-mob-cap" id="mobileCap" aria-live="polite" hidden></div>
+      <div class="hv-toast" id="hvToast" role="status" aria-live="polite" hidden></div>
       <audio id="lessonAudio" preload="metadata"></audio>
       <div class="controls">
         <div class="seek-row">
@@ -257,8 +258,8 @@
     </details>
   </div>
 
-  <script src="lessons/registry.js?v=4.3.2"></script>
-  <script src="engine/hiraa-video-v2.js?v=4.3.2"></script>
+  <script src="lessons/registry.js?v=4.4"></script>
+  <script src="engine/hiraa-video-v2.js?v=4.4"></script>
   <script>
     (function () {
       'use strict';
@@ -299,7 +300,7 @@
       document.getElementById('prevLink').href = 'watch.html?lesson=' + encodeURIComponent(prev.id);
       document.getElementById('nextLink').href = 'watch.html?lesson=' + encodeURIComponent(next.id);
 
-      const HV2_VER = '4.3.2';
+      const HV2_VER = '4.4';
       const s = document.createElement('script');
       s.src = 'lessons/' + encodeURIComponent(lessonId) + '/storyboard.js?v=' + HV2_VER;
       s.onload = () => boot((window.HIRAA_LESSONS || {})[lessonId], reg[idx]);
@@ -370,6 +371,17 @@
               ? savedEnSub === '1'
               : !!(sb.meta && sb.meta.bilingual);
 
+        const PROG_KEY = 'hiraa_hv2_prog_' + sb.meta.id;
+        const toastEl = document.getElementById('hvToast');
+        let toastTimer = null;
+        const showToast = (msg) => {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+        };
+
         const player = new window.HiraaVideoV2({
           stageWrap: document.getElementById('stageWrap'),
           audio: document.getElementById('lessonAudio'),
@@ -380,7 +392,21 @@
           showTashkeel: p.get('tashkeel') !== '0',
           showBilingual: initEnSub,
           sfxEnabled: true,
-          onStateChange: sync
+          onStateChange: sync,
+          onSkipBlocked: () => showToast(isEn ? 'Watch first to unlock free skipping.' : 'شاهد المقطع أولًا لفتح التنقل الحر.'),
+          onProgressEvent: (ev) => {
+            try {
+              localStorage.setItem(PROG_KEY, JSON.stringify({
+                everCompleted: ev.everCompleted,
+                maxWatched: ev.maxWatched,
+                firstScore: ev.firstScore,
+                bestScore: ev.bestScore
+              }));
+            } catch (_) {}
+            if (isEmbed && window.parent !== window) {
+              try { window.parent.postMessage(Object.assign({ lessonCode: sb.meta.id }, ev), location.origin); } catch (_) {}
+            }
+          }
         });
 
         const playCover = document.getElementById('playCover');
@@ -458,21 +484,37 @@
           document.getElementById('biBtn').classList.toggle('is-active', st.showBilingual);
           document.getElementById('sfxBtn').classList.toggle('is-active', st.sfxEnabled);
           document.getElementById('traceBtn').hidden = !st.hasTrace;
-          document.getElementById('chBtn').hidden = !st.hasFinale;
+          const chBtn = document.getElementById('chBtn');
+          chBtn.hidden = !st.hasFinale;
+          chBtn.classList.toggle('is-done', !!st.everCompleted);
           const cbs = chaptersGrid.querySelectorAll('.ch-btn');
           let act = 0;
           cbs.forEach((b, i) => { if (st.time >= Number(b.dataset.t) - 0.15) act = i; });
-          cbs.forEach((b, i) => b.classList.toggle('is-active', i === act));
+          cbs.forEach((b, i) => {
+            b.classList.toggle('is-active', i === act);
+            b.classList.toggle('is-locked', !!st.antiSkipActive && Number(b.dataset.t) > st.maxWatched + 1.5);
+          });
           if (isEmbed) postH();
         }
 
         player.loadLesson(orig, { theme: p.get('theme') || orig.meta.theme });
         buildChapters(orig);
+        if (p.get('reset') !== '1') {
+          try {
+            const savedRaw = localStorage.getItem(PROG_KEY);
+            if (savedRaw) player.hydrateProgress(JSON.parse(savedRaw));
+          } catch (_) {}
+        }
+        window.addEventListener('message', (e) => {
+          if (e.origin !== location.origin || !e.data || e.data.type !== 'hv2-init') return;
+          if (e.data.progress) player.hydrateProgress(e.data.progress);
+        });
+        window.__hv2Player = player;
         jsonArea.value = JSON.stringify(orig, null, 2);
         if (isEmbed) { postH(); setTimeout(postH, 150); setTimeout(postH, 600); }
 
         const t0 = parseFloat(p.get('t') || '0');
-        if (t0 > 0) { player.seek(t0); playCover.classList.add('is-hidden'); }
+        if (t0 > 0) { player.unlockUpTo(t0); player.seek(t0); playCover.classList.add('is-hidden'); }
         if (p.get('trace') === '1') { playCover.classList.add('is-hidden'); player.openTracePad(); }
         if (p.get('task') === '1' || p.get('challenge') === '1') { playCover.classList.add('is-hidden'); player.openChallenge(); }
 

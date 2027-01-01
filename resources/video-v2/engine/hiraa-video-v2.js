@@ -97,7 +97,17 @@ this.showCaptions=opts.showCaptions!==false
 this.showBilingual=opts.showBilingual!==false
 this.showVocab=opts.showVocab!==false
 this.sfxEnabled=opts.sfxEnabled!==false
+this.antiSkip=opts.antiSkip!==false
+this.onSkipBlocked=opts.onSkipBlocked||function(){}
+this.onProgressEvent=opts.onProgressEvent||function(){}
 this.playbackRate=1
+this.watchedSecs=new Set
+this.maxWatched=0
+this.everCompleted=false
+this.firstScore=null
+this.bestScore=null
+this.lastProgBucket=-1
+this.supportSignals={slowUsed:false,enSubUsed:false,vocabLookups:0,replays:0,qaAudioUsed:false}
 this.useAudio=false
 this.playing=false
 this.currentTime=0
@@ -165,6 +175,7 @@ if(this.overlay){this.overlay.querySelectorAll(".is-speaking").forEach(n=>n.clas
 if(this.activeSayId===id&&!this.qaAudio.paused){this.stopQaAudio()
 return}this.stopQaAudio()
 if(this.playing)this.pause()
+this.supportSignals.qaAudioUsed=true
 this.foley.unlock()
 this.activeSayId=id
 if(this.overlay){this.overlay.querySelectorAll(`[data-say-id="${id}"]`).forEach(n=>n.classList.add("is-speaking"))}this.qaAudio.src=src
@@ -197,6 +208,9 @@ this.onStateChange(this.getState())})
 a.addEventListener("ended",()=>{if(!this.useAudio)return
 this.playing=false
 this._stopLoop()
+const dur=this._dur()
+if(this.maxWatched>=dur-2.5&&dur>0){this.watchedSecs.add(Math.max(0,Math.floor(dur)-1))
+this.maxWatched=Math.max(this.maxWatched,dur)}this._checkCompletion(true)
 this.renderAt(this._engineEnd())
 if(this.mode==="student"&&this.hasFinale()&&!this.chTriggered){this.chTriggered=true
 this.openChallenge()
@@ -207,14 +221,54 @@ if(!env||!env.samples||!env.samples.length)return.25
 const idx=Math.max(0,(engineT-this._off())*(env.rate||20))
 const i0=Math.floor(idx),i1=Math.min(env.samples.length-1,i0+1)
 if(i0>=env.samples.length)return 0
-return mix(env.samples[i0],env.samples[i1],idx-i0)/100}hasFinale(){return!!(this.sb&&(this.sb.challenges||(this.sb.scenes||[]).some(x=>x.activeTask)||(this.sb.pulsePolls||[]).length>0))}replayCurrentCaption(){if(!this.caps||!this.caps.length){this.seek(0)
+return mix(env.samples[i0],env.samples[i1],idx-i0)/100}hasFinale(){return!!(this.sb&&(this.sb.challenges||(this.sb.scenes||[]).some(x=>x.activeTask)||(this.sb.pulsePolls||[]).length>0))}hydrateProgress(saved){if(!saved||typeof saved!=="object")return
+if(saved.everCompleted)this.everCompleted=true
+const mw=Number(saved.maxWatched)||0
+if(mw>this.maxWatched){this.maxWatched=cl(mw,0,this._dur())
+const cap=Math.floor(this.maxWatched)
+for(let i=0;i<cap;i++)this.watchedSecs.add(i)}if(saved.firstScore&&typeof saved.firstScore.ok==="number")this.firstScore=saved.firstScore
+if(saved.bestScore&&typeof saved.bestScore.ok==="number")this.bestScore=saved.bestScore
+this.onStateChange(this.getState())}unlockUpTo(sec){const s=cl(Number(sec)||0,0,this._dur())
+if(s>this.maxWatched)this.maxWatched=s}getWatchedPct(){const total=Math.max(1,Math.floor(this._dur()))
+const pct=Math.min(100,Math.round(this.watchedSecs.size/total*100))
+return this.everCompleted?Math.max(85,pct):pct}_getFinaleItems(){const ch=this.sb&&this.sb.challenges||null
+const chQuestions=(ch&&ch.questions||[]).slice()
+const allQs=chQuestions.slice()
+if(!chQuestions.length){(this.sb&&this.sb.pulsePolls||[]).forEach(pp=>{allQs.push({id:"pp_"+pp.id,prompt:pp.question,options:pp.options||[],correct:pp.correct,explanation:pp.explain||"",reviewAt:Math.max(0,(pp.at||0)-4)})})}const taskScene=(this.sb&&this.sb.scenes||[]).find(x=>x.activeTask)
+const task=taskScene?taskScene.activeTask:null
+return{ch,allQs,task}}getFinaleStats(){const{allQs,task}=this._getFinaleItems()
+const tItems=task&&Array.isArray(task.items)?task.items:[]
+const totalItems=allQs.length+tItems.length
+let answeredCount=0,correctCount=0
+allQs.forEach(q=>{const pk=this.answers[q.id]
+if(pk!==undefined){answeredCount++
+if(pk===q.correct)correctCount++}})
+tItems.forEach(it=>{const pk=this.taskPicks[it.id]
+if(pk!==undefined){answeredCount++
+if(pk===it.answer)correctCount++}})
+const watchedPct=this.getWatchedPct()
+const watchOk=watchedPct>=85||this.everCompleted
+const allAnswered=totalItems>0?answeredCount>=totalItems:true
+return{totalItems,answeredCount,correctCount,watchedPct,watchOk,allAnswered,completed:watchOk&&allAnswered}}_checkCompletion(emitNow){const st=this.getFinaleStats()
+if(st.allAnswered&&st.totalItems>0){if(!this.firstScore)this.firstScore={ok:st.correctCount,total:st.totalItems}
+if(!this.bestScore||st.correctCount>this.bestScore.ok)this.bestScore={ok:st.correctCount,total:st.totalItems}}const payload={watchedPct:st.watchedPct,maxWatched:Math.round(this.maxWatched*10)/10,everCompleted:this.everCompleted,answeredCount:st.answeredCount,totalItems:st.totalItems,correctCount:st.correctCount,firstScore:this.firstScore,bestScore:this.bestScore,debateVote:this.debateVote,supportSignals:Object.assign({},this.supportSignals)}
+if(st.completed&&!this.everCompleted){this.everCompleted=true
+payload.everCompleted=true
+this.foley.play("spark")
+this.onProgressEvent(Object.assign({type:"hv2-complete"},payload))
+return true}const bkt=Math.floor(st.watchedPct/10)
+if(emitNow||bkt>this.lastProgBucket){this.lastProgBucket=Math.max(this.lastProgBucket,bkt)
+this.onProgressEvent(Object.assign({type:"hv2-progress"},payload))}return false}replayCurrentCaption(){this.supportSignals.replays++
+if(!this.caps||!this.caps.length){this.seek(0,{bypassGuard:true})
 this.play()
 return}const engT=this.currentTime+this._off()
 let idx=this.curCap>=0?this.curCap:-1
 if(idx<0){for(let i=0;i<this.caps.length;i++){if(this.caps[i].a<=engT+.05)idx=i}}if(idx<0)idx=0
 const target=Math.max(0,this.caps[idx].a-this._off())
-this.seek(target)
-this.play()}getState(){return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasEnSub:!!(this.sb&&this._dir()!=="ltr"&&(this.sb.captions||[]).some(c=>c&&c.en)),showVocab:this.showVocab,hasGlossary:!!(this.sb&&Array.isArray(this.sb.glossary)&&this.sb.glossary.length>0),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),hasFinale:this.hasFinale(),overlayOpen:this.taskOpen||this.chOpen||this.traceOpen||this.pulseOpen||this.hsModalOpen||this.vocabOpen}}loadLesson(sbObj,opts){this.pause()
+this.seek(target,{bypassGuard:true})
+this.play()}getState(){const antiSkipActive=this.antiSkip&&this.mode==="student"&&!this.everCompleted
+const finaleStats=this.getFinaleStats()
+return{playing:this.playing,time:this.currentTime,duration:this._dur(),theme:this.theme,mode:this.mode,wcag:this.wcag,showTashkeel:this.showTashkeel,showCaptions:this.showCaptions,showBilingual:this.showBilingual,sfxEnabled:this.sfxEnabled,playbackRate:this.playbackRate,useAudio:this.useAudio,dir:this._dir(),bilingual:!!(this.sb&&this.sb.meta&&this.sb.meta.bilingual),hasEnSub:!!(this.sb&&this._dir()!=="ltr"&&(this.sb.captions||[]).some(c=>c&&c.en)),showVocab:this.showVocab,hasGlossary:!!(this.sb&&Array.isArray(this.sb.glossary)&&this.sb.glossary.length>0),hasTrace:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.interactiveTrace)),hasTask:!!(this.sb&&(this.sb.scenes||[]).some(x=>x.activeTask)),hasChallenge:!!(this.sb&&this.sb.challenges),hasFinale:this.hasFinale(),watchedPct:finaleStats.watchedPct,maxWatched:this.maxWatched,everCompleted:this.everCompleted,antiSkipActive,finaleStats,firstScore:this.firstScore,bestScore:this.bestScore,supportSignals:this.supportSignals,overlayOpen:this.taskOpen||this.chOpen||this.traceOpen||this.pulseOpen||this.hsModalOpen||this.vocabOpen}}loadLesson(sbObj,opts){this.pause()
 this.sb=JSON.parse(JSON.stringify(sbObj))
 this.theme=opts&&opts.theme||this.sb.meta&&this.sb.meta.theme||"kg_g4"
 this.firedSfx.clear()
@@ -226,7 +280,13 @@ this.taskRevealed=false
 this.answers={}
 this.debateVote=null
 this.debateReason=""
-this.stopQaAudio()
+if(!opts||!opts.preserveTime){this.watchedSecs.clear()
+this.maxWatched=0
+this.everCompleted=false
+this.firstScore=null
+this.bestScore=null
+this.lastProgBucket=-1
+this.supportSignals={slowUsed:false,enSubUsed:false,vocabLookups:0,replays:0,qaAudioUsed:false}}this.stopQaAudio()
 this.closeOverlay(false)
 const af=this.sb.meta&&this.sb.meta.audioFile
 this.useAudio=!!(af&&this.audio)
@@ -262,12 +322,14 @@ this.capEl.style.display=on?"":"none"
 if(this.mobileCapEl)this.mobileCapEl.hidden=!on||this.curCap<0
 this.renderAt(this.currentTime+this._off())
 this.onStateChange(this.getState())}setBilingual(on){this.showBilingual=!!on
+if(on)this.supportSignals.enSubUsed=true
 this.curCap=-1
 this.renderAt(this.currentTime+this._off())
 this.onStateChange(this.getState())}setSfxEnabled(on){this.sfxEnabled=!!on
 this.foley.enabled=!!on
 if(on)this.foley.unlock()
 this.onStateChange(this.getState())}setPlaybackRate(r){this.playbackRate=Number(r)||1
+if(this.playbackRate<1)this.supportSignals.slowUsed=true
 if(this.useAudio&&this.audio)this.audio.playbackRate=this.playbackRate
 this.onStateChange(this.getState())}play(){this.foley.unlock()
 this.stopQaAudio()
@@ -281,8 +343,11 @@ this.onStateChange(this.getState())}}pause(){this.playing=false
 this._stopLoop()
 if(this.useAudio&&this.audio&&!this.audio.paused)this.audio.pause()
 this.onStateChange(this.getState())}togglePlay(){if(this.playing)this.pause()
-else this.play()}seek(sec){const target=cl(Number(sec)||0,0,this._dur())
-this.currentTime=target
+else this.play()}seek(sec,opts){let target=cl(Number(sec)||0,0,this._dur())
+const guardActive=this.antiSkip&&this.mode==="student"&&!this.everCompleted&&!(opts&&opts.bypassGuard)
+if(guardActive&&target>this.maxWatched+1.5){const attempted=target
+target=this.maxWatched
+this.onSkipBlocked({attempted,allowed:this.maxWatched})}this.currentTime=target
 const engT=target+this._off()
 this.firedSfx.clear()
 if(this.sb&&this.sb.sfx)this.sb.sfx.forEach((c,i)=>{if(c[0]<=engT)this.firedSfx.add(i)})
@@ -297,9 +362,13 @@ if(this.useAudio&&this.audio){this.currentTime=this.audio.currentTime||0}else{co
 this.lastPerf=now
 this.currentTime=Math.min(this._dur(),this.currentTime+dt)}const prevEng=prev+this._off()
 const engT=this.currentTime+this._off()
-if(this.sfxEnabled&&this.sb&&this.sb.sfx&&this.currentTime>prev&&this.currentTime-prev<.6){this.sb.sfx.forEach((c,i)=>{if(c[0]>prevEng&&c[0]<=engT&&!this.firedSfx.has(i)){this.firedSfx.add(i)
+const delta=this.currentTime-prev
+if(delta>0&&delta<1.25){this.watchedSecs.add(Math.floor(this.currentTime))
+if(this.currentTime>this.maxWatched)this.maxWatched=this.currentTime
+this._checkCompletion(false)}if(this.sfxEnabled&&this.sb&&this.sb.sfx&&delta>0&&delta<.6){this.sb.sfx.forEach((c,i)=>{if(c[0]>prevEng&&c[0]<=engT&&!this.firedSfx.has(i)){this.firedSfx.add(i)
 this.foley.play(c[1])}})}this.renderAt(engT)
 if(!this.useAudio&&this.currentTime>=this._dur()){this.pause()
+this._checkCompletion(true)
 if(this.mode==="student"&&this.hasFinale()&&!this.chTriggered){this.chTriggered=true
 this.openChallenge()}return}this.onStateChange(this.getState())
 this.rafId=requestAnimationFrame(tick)}
@@ -658,6 +727,7 @@ this.overlay.innerHTML=""
 this._syncOverlayClass()
 if(resume)this.play()
 this.onStateChange(this.getState())}openVocabCard(entry){if(!entry)return
+this.supportSignals.vocabLookups++
 const isEn=this._dir()==="ltr"
 if(!this.vocabOpen)this.vocabWasPlaying=this.playing
 this.stopQaAudio()
@@ -814,20 +884,27 @@ const rawSub=ch&&ch.subtitle||""
 const hasCountWord=/الثلاثة|السؤالين|two|three/i.test(rawSub)
 const subtitle=task&&(!rawSub||hasCountWord)?isEn?"Complete the quick check and activity.":"أجب عن الأسئلة ثم أكمل النشاط التفاعلي.":rawSub||(isEn?"Answer these quick questions after watching the video.":"أجب عن الأسئلة والنشاط بعد مشاهدة الدرس كاملًا.")
 const scoreLbl=isCls?isEn?"Classroom":"وضع الصف":`${okC}/${totalItems}`
-this.overlay.innerHTML=`<div class="hv-dialog" dir="${this._dir()}">`+`<div class="hv-dtop"><div><h3>${esc(this.text(title))}</h3><p>${esc(this.text(subtitle))}</p></div><span class="hv-score">${esc(scoreLbl)}</span></div>`+`<div class="tk-list">${qHtml}${taskHtml}${deb}</div>`+`<div class="hv-dfoot">`+`<div class="hv-dfoot-grp">`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="replay">${isEn?"Replay":"إعادة المشاهدة"}</button>`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="rst">${isEn?"Retry":"إعادة المحاولة"}</button>`+(isCls?`<button type="button" class="hv-btn hv-btn-ghost" data-a="rev">${this.taskRevealed?isEn?"Hide":"إخفاء":isEn?"Reveal":"اكشف الإجابات"}</button>`:"")+`</div>`+`<button type="button" class="hv-btn hv-btn-primary" data-a="go">${isEn?"Done":"إغلاق"}</button>`+`</div>`+`</div>`
+const fStats=this.getFinaleStats()
+const rem=Math.max(0,fStats.totalItems-fStats.answeredCount)
+const progStrip=isCls?"":`<div class="hv-prog-strip">`+`<div class="hv-prog-pills">`+`<span class="hv-prog-pill ${fStats.watchOk?"is-ok":"is-warn"}">${isEn?"Watched":"المشاهدة"}: ${fStats.watchedPct}%</span>`+`<span class="hv-prog-pill ${fStats.allAnswered?"is-ok":""}">${isEn?"Answered":"الأسئلة"}: ${fStats.answeredCount}/${fStats.totalItems}</span>`+`</div>`+`<div class="hv-prog-msg ${fStats.completed?"is-done":!fStats.watchOk?"is-warn":""}">${fStats.completed?isEn?"Well done! You completed the video and all questions.":"أحسنت! أتممت مشاهدة الفيديو وأجبت عن جميع الأسئلة.":!fStats.watchOk?isEn?"Watch at least 85% of the video to record completion.":"أكمل مشاهدة الفيديو (85% فأكثر) لتسجيل الإتمام.":isEn?`${rem} item(s) left to complete.`:`بقيت ${rem} إجابة لإتمام الفيديو.`}</div>`+`</div>`
+this.overlay.innerHTML=`<div class="hv-dialog" dir="${this._dir()}">`+`<div class="hv-dtop"><div><h3>${esc(this.text(title))}</h3><p>${esc(this.text(subtitle))}</p></div><span class="hv-score">${esc(scoreLbl)}</span></div>`+progStrip+`<div class="tk-list">${qHtml}${taskHtml}${deb}</div>`+`<div class="hv-dfoot">`+`<div class="hv-dfoot-grp">`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="replay">${isEn?"Replay":"إعادة المشاهدة"}</button>`+`<button type="button" class="hv-btn hv-btn-ghost" data-a="rst">${isEn?"Retry":"إعادة المحاولة"}</button>`+(isCls?`<button type="button" class="hv-btn hv-btn-ghost" data-a="rev">${this.taskRevealed?isEn?"Hide":"إخفاء":isEn?"Reveal":"اكشف الإجابات"}</button>`:"")+`</div>`+`<button type="button" class="hv-btn hv-btn-primary" data-a="go">${isEn?"Done":"إغلاق"}</button>`+`</div>`+`</div>`
 this.overlay.querySelectorAll("[data-say-src]").forEach(b=>{b.onclick=e=>{e.stopPropagation()
 this.playQaAudio(b.dataset.saySrc,b.dataset.sayId)}})
 this.overlay.querySelectorAll("[data-q]").forEach(b=>{b.onclick=()=>{const q=allQs.find(x=>String(x.id)===b.dataset.q)
 if(!q)return
 this.answers[q.id]=Number(b.dataset.o)
 this.foley.play(q.correct===Number(b.dataset.o)?"spark":"pop")
-this._renderChallenge()}})
+this._checkCompletion(true)
+this._renderChallenge()
+this.onStateChange(this.getState())}})
 this.overlay.querySelectorAll("[data-i][data-c]").forEach(b=>{b.onclick=()=>{if(!task)return
 const it=task.items.find(x=>String(x.id)===b.dataset.i)
 if(!it)return
 this.taskPicks[it.id]=b.dataset.c
 this.foley.play(it.answer===b.dataset.c?"spark":"pop")
-this._renderChallenge()}})
+this._checkCompletion(true)
+this._renderChallenge()
+this.onStateChange(this.getState())}})
 this.overlay.querySelectorAll("[data-vote]").forEach(b=>{b.onclick=()=>{this.debateVote=b.dataset.vote
 this.foley.play("spark")
 this._renderChallenge()}})
@@ -835,10 +912,10 @@ const dinp=this.overlay.querySelector(".db-reason-inp")
 if(dinp)dinp.oninput=e=>{this.debateReason=e.target.value}
 this.overlay.querySelectorAll("[data-rev]").forEach(b=>{b.onclick=()=>{const tgt=Number(b.dataset.rev)||0
 this.closeOverlay(false)
-this.seek(tgt)
+this.seek(tgt,{bypassGuard:true})
 this.play()}})
 this.overlay.querySelector('[data-a="replay"]').onclick=()=>{this.closeOverlay(false)
-this.seek(0)
+this.seek(0,{bypassGuard:true})
 this.play()}
 this.overlay.querySelector('[data-a="rst"]').onclick=()=>{this.answers={}
 this.taskPicks={}

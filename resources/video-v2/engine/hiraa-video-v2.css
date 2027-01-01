@@ -655,3 +655,31 @@ button,select,textarea{font-family:inherit;color:inherit}
   background:#F4F7FB;color:#3E546C;border:1px solid #DCE5EE;
   border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;margin-bottom:12px;
 }
+
+/* Video v4.4: 2-Factor Verified Completion Strip + First-Watch Toast */
+.hv-prog-strip{
+  background:#FBF7EE;border:1px solid #DFD7C5;border-radius:12px;
+  padding:9px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;
+}
+.hv-prog-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hv-prog-pill{
+  font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;
+  background:#EEF3F8;color:#102A4C;border:1px solid #CFD9E3;font-variant-numeric:tabular-nums;
+}
+.hv-prog-pill.is-ok{background:#E6F5EC;color:#147A4B;border-color:#9AD3B3}
+.hv-prog-pill.is-warn{background:#FFF6DF;color:#8A5A00;border-color:#F0CF7A}
+.hv-prog-msg{font-size:12.5px;font-weight:600;color:#08646A;line-height:1.5}
+.hv-prog-msg.is-done{color:#147A4B;font-weight:700}
+.hv-prog-msg.is-warn{color:#8A5A00}
+
+.hv-toast{
+  position:absolute;left:50%;bottom:88px;transform:translateX(-50%);z-index:12;
+  max-width:calc(100% - 24px);padding:8px 16px;border-radius:99px;
+  background:rgba(11,29,54,.94);color:#FFFDF8;border:1.5px solid #F7C948;
+  font-size:12.5px;font-weight:700;text-align:center;pointer-events:none;
+  box-shadow:0 10px 24px rgba(0,0,0,.38);transition:opacity .2s ease;
+}
+.hv-toast[hidden]{display:none !important}
+.ch-btn.is-locked{opacity:.58;border-style:dashed}
+.ch-btn.is-locked .ct{color:#7B8C9F}
+.cicon-quiz.is-done::after{background:#18A664 !important}
