@@ -47,6 +47,7 @@
     .cicon{width:38px;height:38px;position:relative}
     .cicon svg{width:20px;height:20px;display:block}
     .cicon.is-primary{width:42px}
+    .cicon-en span{font-size:11.5px;font-weight:800;letter-spacing:.3px;line-height:1}
     .cicon-quiz::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#F7C948;border:1.5px solid #0B1D36}
     .ctime{font-size:12px;font-variant-numeric:tabular-nums;color:#D8E6F2;direction:ltr;white-space:nowrap;flex-shrink:0;min-width:74px;text-align:right}
     .csel{height:38px;background:rgba(255,255,255,.11);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;outline:none;flex-shrink:0}
@@ -77,7 +78,7 @@
     .ed-st{font-size:12.5px;color:var(--teal-dark);font-weight:600}
     .ed-st.is-err{color:var(--bad)}
 
-    html.is-embed body{background:transparent;min-height:0}
+    html.is-embed,html.is-embed body{background:transparent;height:auto !important;min-height:0 !important}
     html.is-embed .shell{max-width:100%;padding:0}
     html.is-embed .topbar,html.is-embed .ed,html.is-embed .theme-grp{display:none !important}
     html.is-embed .player-card{border-radius:16px;box-shadow:none}
@@ -91,12 +92,13 @@
       .seek-row{gap:8px;height:20px}
       .ctime{font-size:11px;min-width:66px}
       .ctrl-row{gap:4px}
-      .ctrl-l,.ctrl-r{gap:4px}
-      .cicon{width:34px;height:34px;border-radius:9px}
-      .cicon svg{width:18px;height:18px}
-      .cicon.is-primary{width:38px}
+      .ctrl-l,.ctrl-r{gap:3px}
+      .cicon{width:32px;height:32px;border-radius:9px}
+      .cicon svg{width:17px;height:17px}
+      .cicon.is-primary{width:36px}
+      .cicon-en span{font-size:10.5px}
       .cicon-quiz::after{top:4px;right:4px;width:6px;height:6px}
-      .csel{height:34px;padding:0 5px;font-size:11.5px;border-radius:9px}
+      .csel{height:32px;padding:0 4px;font-size:11px;border-radius:9px}
       #fsBtn{border-color:rgba(44,192,201,.55);background:rgba(10,126,134,.25)}
       .panel{margin-top:8px;gap:8px}
       html:not(.is-embed) .strip-opts{display:none}
@@ -106,9 +108,10 @@
       .ch-btn{padding:6px 10px;font-size:12px;border-radius:10px}
     }
     @media (max-width: 365px){
-      .cicon{width:31px;height:31px}
-      .cicon.is-primary{width:35px}
-      .csel{height:31px;font-size:11px;padding:0 4px}
+      .cicon{width:30px;height:30px}
+      .cicon.is-primary{width:34px}
+      .cicon-en span{font-size:10px}
+      .csel{height:30px;font-size:10.5px;padding:0 3px}
       .ctrl-l,.ctrl-r{gap:3px}
     }
   </style>
@@ -184,6 +187,7 @@
               <option value="1.25">1.25x</option>
               <option value="1.5">1.5x</option>
             </select>
+            <button type="button" class="cbtn cicon cicon-en" id="enSubBtn" hidden aria-label="الترجمة الإنجليزية" title="الترجمة الإنجليزية" aria-pressed="false"><span>EN</span></button>
             <button type="button" class="cbtn cicon" id="traceBtn" hidden aria-label="تدرّب على الكتابة" title="تدرّب على الكتابة">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 20h9"/>
@@ -267,21 +271,25 @@
       const isEmbed = p.get('embed') === '1';
       if (isEmbed) document.documentElement.classList.add('is-embed');
       let lastH = 0;
-      const postH = () => {
+      const getShellH = () => {
+        const sh = document.querySelector('.shell');
+        return Math.ceil((sh ? sh.getBoundingClientRect().height : document.body.scrollHeight) + 2);
+      };
+      const postH = (force) => {
         if (!isEmbed || window.parent === window) return;
-        const h = Math.ceil(document.documentElement.scrollHeight);
-        if (Math.abs(h - lastH) > 2) {
+        const h = getShellH();
+        if (force || Math.abs(h - lastH) > 1) {
           lastH = h;
           try { window.parent.postMessage({ type: 'hv2-height', h }, location.origin); } catch (_) {}
         }
       };
       if (isEmbed) {
-        if (window.ResizeObserver) {
+        const sh = document.querySelector('.shell');
+        if (window.ResizeObserver && sh) {
           const ro = new ResizeObserver(() => postH());
-          ro.observe(document.documentElement);
-          if (document.body) ro.observe(document.body);
+          ro.observe(sh);
         }
-        window.addEventListener('load', () => { postH(); setTimeout(postH, 300); setTimeout(postH, 1000); });
+        window.addEventListener('load', () => { postH(true); setTimeout(() => postH(), 250); setTimeout(() => postH(), 900); });
       }
       const reg = window.HIRAA_REGISTRY || [];
       const lessonId = p.get('lesson') || (reg[0] && reg[0].id) || 'AR-Y1-N-T1-L01';
@@ -323,6 +331,7 @@
           document.getElementById('vocabBtn').textContent = en ? 'Word Help' : 'معاني الكلمات';
           document.getElementById('sfxBtn').textContent = en ? 'Sound FX' : 'المؤثرات';
           document.getElementById('biBtn').textContent = en ? 'Translation' : 'الترجمة EN';
+          setLbl(document.getElementById('enSubBtn'), en ? 'English subtitles' : 'الترجمة الإنجليزية');
           document.getElementById('chaptersLabel').textContent = en ? 'Lesson Chapters:' : 'فصول الدرس:';
           setLbl(document.getElementById('playCoverBtn'), en ? 'Play lesson' : 'تشغيل الدرس');
           setLbl(document.getElementById('seekBar'), en ? 'Progress bar' : 'شريط التقدم');
@@ -349,6 +358,17 @@
         document.getElementById('coverDur').textContent = window.HiraaFormatTime(sb.meta.duration);
         document.getElementById('edMeta').textContent = ((metaRec && metaRec.jsonBytes) || 0).toLocaleString('en-US') + ' B';
 
+        const EN_SUB_KEY = 'hiraa_hv2_en_sub';
+        let savedEnSub = null;
+        try { savedEnSub = localStorage.getItem(EN_SUB_KEY); } catch (_) {}
+        const initEnSub = p.get('bi') === '1'
+          ? true
+          : p.get('bi') === '0'
+            ? false
+            : (savedEnSub === '1' || savedEnSub === '0')
+              ? savedEnSub === '1'
+              : !!(sb.meta && sb.meta.bilingual);
+
         const player = new window.HiraaVideoV2({
           stageWrap: document.getElementById('stageWrap'),
           audio: document.getElementById('lessonAudio'),
@@ -357,7 +377,7 @@
           mode: p.get('mode') || 'student',
           wcag: p.get('wcag') === '1',
           showTashkeel: p.get('tashkeel') !== '0',
-          showBilingual: p.get('bi') !== '0',
+          showBilingual: initEnSub,
           sfxEnabled: true,
           onStateChange: sync
         });
@@ -429,7 +449,11 @@
           document.getElementById('tashBtn').classList.toggle('is-active', st.showTashkeel);
           document.getElementById('vocabBtn').hidden = !st.hasGlossary;
           document.getElementById('vocabBtn').classList.toggle('is-active', st.showVocab);
-          document.getElementById('biBtn').hidden = !st.bilingual;
+          const enSubBtn = document.getElementById('enSubBtn');
+          enSubBtn.hidden = !st.hasEnSub;
+          enSubBtn.classList.toggle('is-active', st.showBilingual);
+          enSubBtn.setAttribute('aria-pressed', st.showBilingual ? 'true' : 'false');
+          document.getElementById('biBtn').hidden = !st.hasEnSub;
           document.getElementById('biBtn').classList.toggle('is-active', st.showBilingual);
           document.getElementById('sfxBtn').classList.toggle('is-active', st.sfxEnabled);
           document.getElementById('traceBtn').hidden = !st.hasTrace;
@@ -490,7 +514,14 @@
         document.getElementById('wcagBtn').onclick = () => player.setWcag(!player.getState().wcag);
         document.getElementById('tashBtn').onclick = () => player.setTashkeel(!player.getState().showTashkeel);
         document.getElementById('vocabBtn').onclick = () => player.setVocab(!player.getState().showVocab);
-        document.getElementById('biBtn').onclick = () => player.setBilingual(!player.getState().showBilingual);
+        const toggleEnSub = () => {
+          const next = !player.getState().showBilingual;
+          try { localStorage.setItem(EN_SUB_KEY, next ? '1' : '0'); } catch (_) {}
+          player.setBilingual(next);
+          if (isEmbed) { postH(); setTimeout(() => postH(), 120); }
+        };
+        document.getElementById('enSubBtn').onclick = toggleEnSub;
+        document.getElementById('biBtn').onclick = toggleEnSub;
         document.getElementById('sfxBtn').onclick = () => player.setSfxEnabled(!player.getState().sfxEnabled);
         document.getElementById('applyBtn').onclick = () => {
           try {

@@ -11,6 +11,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--navy);font-family:Alexandria,system-ui,-apple-system,sans-serif;direction:rtl;min-height:100%}
+html.is-embed,html.is-embed body{height:auto !important;min-height:0 !important}
 html[dir="ltr"],html[dir="ltr"] body{direction:ltr;text-align:left}
 button,select,textarea{font-family:inherit;color:inherit}
 
@@ -328,8 +329,8 @@ button,select,textarea{font-family:inherit;color:inherit}
   border-radius:20px;padding:10px 34px 13px;font-size:30px;line-height:1.48;white-space:normal;text-wrap:balance;font-weight:600;
   box-shadow:0 16px 32px -14px rgba(16,42,76,0.42);
 }
-.hv-cap-en{display:block;font-size:23px;color:#0A7E86;direction:ltr;margin-top:4px;font-weight:600}
-.theme-g9_g12 .hv-cap-en{color:#7EE0E6}
+.hv-cap-en{display:block;font-size:21px;line-height:1.45;color:#08646A;direction:ltr;unicode-bidi:isolate;margin-top:8px;padding-top:6px;border-top:1px solid rgba(10,126,134,.22);font-weight:600}
+.theme-g9_g12 .hv-cap-en{color:#8CE4EA;border-top-color:rgba(140,228,234,.28)}
 .w{border-radius:8px;padding:0 6px}
 .w.on{background:#BFECEE;color:#102A4C}
 .theme-g9_g12 .w.on{background:#0A7E86;color:#fff}
@@ -559,10 +560,10 @@ button,select,textarea{font-family:inherit;color:inherit}
   }
   .hv-mob-cap .w{border-radius:6px;padding:0 1px}
   .hv-mob-cap .w.on{background:#BFECEE;color:#102A4C;padding:0 5px}
-  .hv-mob-cap .hv-cap-en{display:block;font-size:13px;color:#0A7E86;direction:ltr;margin-top:4px;font-weight:600}
+  .hv-mob-cap .hv-cap-en{display:block;font-size:12.5px;line-height:1.5;color:#08646A;direction:ltr;unicode-bidi:isolate;margin-top:6px;padding-top:5px;border-top:1px solid rgba(10,126,134,.22);font-weight:600}
   .player-card[data-theme="g9_g12"] .hv-mob-cap{background:#0E2442;color:#F4F7FB;border-top-color:rgba(191,236,238,0.2)}
   .player-card[data-theme="g9_g12"] .hv-mob-cap .w.on{background:#0A7E86;color:#fff}
-  .player-card[data-theme="g9_g12"] .hv-mob-cap .hv-cap-en{color:#7EE0E6}
+  .player-card[data-theme="g9_g12"] .hv-mob-cap .hv-cap-en{color:#8CE4EA;border-top-color:rgba(140,228,234,.28)}
   .hv-stage-wrap.is-overlay-open:not(:fullscreen){aspect-ratio:auto;min-height:420px;height:auto}
   .hv-stage-wrap.is-overlay-open:not(:fullscreen) .hv-stage{opacity:0.16;pointer-events:none}
   .hv-stage-wrap.is-overlay-open:not(:fullscreen) .hv-overlay{position:relative;inset:auto;padding:12px;min-height:420px;align-items:flex-start}
