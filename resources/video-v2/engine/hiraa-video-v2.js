@@ -515,23 +515,34 @@ if(spec.chars&&spec.chars.left)this._addPresenter(s,"سلامة",spec.chars.left
 for(let i=0;i<(spec.lampCount||3);i++){this._addActor(s,`<div class="hv-lantern-wrap"><div class="hv-lantern-glow"></div><img src="${esc(spec.lampImage||"assets/shared/lamp-done.webp")}" alt="" style="width:146px;display:block;position:relative"></div>`,760+i*200,755,{in:spec.praiseAt+.35+i*.22,idle:"sway",from:"down"})}if(spec.mascotImage){this._addActor(s,'<div class="hv-contact-shadow" style="width:180px;height:28px"></div>',960,1020,{in:spec.praiseAt+.2,from:"fade"})
 this._addActor(s,`<img src="${esc(spec.mascotImage)}" alt="" class="hv-hero-cutout" style="width:228px;display:block">`,960,1012,{in:spec.praiseAt+.2,jump:34,cls:"hv-scenic"})}if(spec.chars&&spec.chars.left)this._addGrounded(s,360,1004,540,spec.chars.left.poses,{in:spec.praiseAt-.3})
 if(spec.chars&&spec.chars.right)this._addGrounded(s,1560,1004,540,spec.chars.right.poses,{in:spec.praiseAt-.2})}_attachBackdrop(s,spec){const bd=spec&&spec.backdrop
-if(!bd||!bd.src)return
+if(!bd||!bd.src&&!bd.video)return
 s.el.classList.add("has-backdrop")
 const scrimCls=bd.scrim==="light"?"is-light":bd.scrim==="warm"?"is-warm":""
 const wrap=document.createElement("div")
 wrap.className="hv-bg-backdrop"
-wrap.innerHTML=`<img src="${esc(bd.src)}" alt="" class="hv-bg-backdrop-img"><div class="hv-bg-scrim ${scrimCls}"></div>`
+wrap.innerHTML=(bd.src?`<img src="${esc(bd.src)}" alt="" class="hv-bg-backdrop-img">`:"")+(bd.video?`<video src="${esc(bd.video)}"${bd.src?` poster="${esc(bd.src)}"`:""} class="hv-bg-backdrop-vid" muted loop playsinline preload="metadata" style="opacity:0"></video>`:"")+`<div class="hv-bg-scrim ${scrimCls}"></div>`
 s.el.insertBefore(wrap,s.el.firstChild)
 const img=wrap.querySelector(".hv-bg-backdrop-img")
-const dirSign=bd.pan==="left"?-1:bd.pan==="right"?1:0
+const vid=wrap.querySelector(".hv-bg-backdrop-vid")
+let vidReady=false
+if(vid){vid.muted=true
+vid.setAttribute("muted","")
+vid.setAttribute("playsinline","")
+vid.addEventListener("canplay",()=>{vidReady=true
+if(!this.wcag)vid.style.opacity="1"})
+vid.addEventListener("error",()=>{vid.remove()})}const dirSign=bd.pan==="left"?-1:bd.pan==="right"?1:0
 const zFrom=bd.zoomFrom||1.02
 const zTo=bd.zoomTo||1.1
-this.hooks.push(t=>{if(this.wcag){img.style.transform="none"
+this.hooks.push(t=>{const isVis=t>=spec.start-.35&&t<spec.end+.35
+if(vid&&vid.isConnected){if(this.wcag){vid.style.opacity="0"
+if(!vid.paused)vid.pause()}else{if(vidReady)vid.style.opacity="1"
+if(isVis&&this.playing){vid.playbackRate=this.playbackRate||1
+if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused){vid.pause()}}}if(img){if(this.wcag){img.style.transform="none"
 return}const p=io(pr(t,spec.start,Math.max(1,spec.end-spec.start)))
 const z=mix(zFrom,zTo,p)
 const px=dirSign*mix(-20,20,p)
 const py=mix(6,-8,p)
-img.style.transform=`translate(${px}px,${py}px) scale(${z})`})}_attachHotspots(s,spec){const hs=spec&&spec.hotspots
+img.style.transform=`translate(${px}px,${py}px) scale(${z})`}})}_attachHotspots(s,spec){const hs=spec&&spec.hotspots
 if(!Array.isArray(hs)||!hs.length)return
 const layer=el(s.el,"div","hv-hotspots")
 const pop=el(layer,"div","hv-hs-pop")
@@ -562,12 +573,24 @@ return{el:b,at:h.at!=null?h.at:spec.start,end:h.end!=null?h.end:spec.end}})
 this.hooks.push(t=>{pins.forEach(pin=>{const on=t>=pin.at-.15&&t<pin.end
 pin.el.style.opacity=on?"1":"0"
 pin.el.style.pointerEvents=on?"auto":"none"})
-if(t<spec.start-.2||t>spec.end+.2)pop.hidden=true})}_build_story_scene(s,spec){const frame=el(s.el,"div","hv-story-frame","",`<img src="${esc(spec.image)}" alt="" class="hv-story-img">`+`<div class="hv-story-vignette"></div>`+(spec.heading?`<div class="hv-story-topcard">${esc(this.text(spec.heading))}</div>`:"")+(spec.badge?`<div class="hv-story-badge">${esc(this.text(spec.badge))}</div>`:""))
+if(t<spec.start-.2||t>spec.end+.2)pop.hidden=true})}_build_story_scene(s,spec){const vidSrc=spec.video||spec.motionClip||""
+const frame=el(s.el,"div","hv-story-frame","",`<img src="${esc(spec.image)}" alt="" class="hv-story-img">`+(vidSrc?`<video src="${esc(vidSrc)}" poster="${esc(spec.image)}" class="hv-bg-backdrop-vid" muted loop playsinline preload="metadata" style="opacity:0"></video>`:"")+`<div class="hv-story-vignette"></div>`+(spec.heading?`<div class="hv-story-topcard">${esc(this.text(spec.heading))}</div>`:"")+(spec.badge?`<div class="hv-story-badge">${esc(this.text(spec.badge))}</div>`:""))
 const img=frame.querySelector(".hv-story-img")
-if(spec.motionClip){attachMotionClip(frame,spec.motionClip,img)}const dirSign=spec.pan==="left"?-1:spec.pan==="right"?1:0
+const vid=frame.querySelector(".hv-bg-backdrop-vid")
+let vidReady=false
+if(vid){vid.muted=true
+vid.setAttribute("muted","")
+vid.setAttribute("playsinline","")
+vid.addEventListener("canplay",()=>{vidReady=true
+if(!this.wcag)vid.style.opacity="1"})
+vid.addEventListener("error",()=>{vid.remove()})}const dirSign=spec.pan==="left"?-1:spec.pan==="right"?1:0
 const zFrom=spec.zoomFrom||1.02
 const zTo=spec.zoomTo||1.11
-this.hooks.push(t=>{if(this.wcag){img.style.transform="none"
+this.hooks.push(t=>{const isVis=t>=spec.start-.35&&t<spec.end+.35
+if(vid&&vid.isConnected){if(this.wcag){vid.style.opacity="0"
+if(!vid.paused)vid.pause()}else{if(vidReady)vid.style.opacity="1"
+if(isVis&&this.playing){vid.playbackRate=this.playbackRate||1
+if(vid.paused)vid.play().catch(()=>{})}else if(!vid.paused){vid.pause()}}}if(this.wcag){img.style.transform="none"
 return}const p=io(pr(t,spec.start,Math.max(1,spec.end-spec.start)))
 const z=mix(zFrom,zTo,p)
 const px=dirSign*mix(-22,22,p)
@@ -989,7 +1012,7 @@ if(this.mobileCapEl){this.mobileCapEl.innerHTML='<div class="hv-mob-cap-in">'+th
 this.mobileCapEl.hidden=false}}}this.capEl.style.visibility=ci<0?"hidden":""
 if(ci>=0){const c=this.caps[ci]
 this.capEl.style.opacity=String(out(pr(t,c.a-.25,.25))*(1-pr(t,c.b-.25,.25)))
-this.capEl.style.transform=`translate(-50%,-50%)`
+this.capEl.style.transform=`translateX(-50%)`
 const syncWords=root=>{root.querySelectorAll(".w").forEach((w,wi,L)=>{const st=Number(w.dataset.t),nx=wi+1<L.length?Number(L[wi+1].dataset.t):st+.8
 w.classList.toggle("on",t>=st-.03&&t<nx+.05)})
 root.querySelectorAll(".wen").forEach((w,wi,L)=>{const st=Number(w.dataset.t),nx=wi+1<L.length?Number(L[wi+1].dataset.t):c.b

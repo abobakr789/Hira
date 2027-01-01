@@ -1,0 +1,122 @@
+{
+  "schema": "hiraa-motion-lib-v1",
+  "clips": [
+    {
+      "file": "sn6v4_clip_01.mp4",
+      "poster": "sn6v4_01_intro.webp",
+      "desc": "Grandfather and Rashid speaking in majlis courtyard",
+      "tags": [
+        "majlis",
+        "heritage",
+        "elder",
+        "dialogue"
+      ]
+    },
+    {
+      "file": "sn6v4_clip_03.mp4",
+      "poster": "sn6v4_03_door_hood.webp",
+      "desc": "Asking permission at traditional wooden door",
+      "tags": [
+        "visit",
+        "permission",
+        "hood",
+        "etiquette"
+      ]
+    },
+    {
+      "file": "sn6v4_clip_06.mp4",
+      "poster": "sn6v4_06_coffee_listen.webp",
+      "desc": "Listening attentively over coffee in majlis",
+      "tags": [
+        "majlis",
+        "listening",
+        "hospitality",
+        "etiquette"
+      ]
+    },
+    {
+      "file": "lib_home_sunlit.mp4",
+      "poster": "ss1_home.webp",
+      "desc": "Traditional Emirati sunlit courtyard home",
+      "tags": [
+        "home",
+        "neighborhood",
+        "uae",
+        "warm"
+      ],
+      "bytes": 964014
+    },
+    {
+      "file": "lib_family_living.mp4",
+      "poster": "ss1_family.webp",
+      "desc": "Emirati family sitting warmly in sunlit living room",
+      "tags": [
+        "family",
+        "parents",
+        "relatives",
+        "warm"
+      ],
+      "bytes": 622778
+    },
+    {
+      "file": "lib_family_helping.mp4",
+      "poster": "ss1_helping.webp",
+      "desc": "Brother watering plant and sister tidying books",
+      "tags": [
+        "cooperation",
+        "duties",
+        "home",
+        "helping"
+      ],
+      "bytes": 390563
+    },
+    {
+      "file": "lib_greeting_warm.mp4",
+      "poster": "sn6_greet.webp",
+      "desc": "Traditional respectful Emirati greeting",
+      "tags": [
+        "greeting",
+        "neighbors",
+        "relatives",
+        "sanaa"
+      ],
+      "bytes": 619612
+    },
+    {
+      "file": "lib_classroom_happy.mp4",
+      "poster": "arn1_class.webp",
+      "desc": "Sunlit wooden classroom desk by window",
+      "tags": [
+        "school",
+        "study",
+        "classroom",
+        "calm"
+      ],
+      "bytes": 473257
+    },
+    {
+      "file": "lib_uae_oasis.mp4",
+      "poster": "sn10_oasis.webp",
+      "desc": "UAE oasis falaj water channel and skyline at sunrise",
+      "tags": [
+        "uae",
+        "union",
+        "nature",
+        "geography"
+      ],
+      "bytes": 542600
+    },
+    {
+      "file": "lib_evening_majlis.mp4",
+      "poster": "sn10_evening_majlis.webp",
+      "desc": "Twilight traditional Emirati stone courtyard majlis",
+      "tags": [
+        "majlis",
+        "evening",
+        "heritage",
+        "calm"
+      ],
+      "bytes": 438460
+    }
+  ]
+}
