@@ -1,4 +1,4 @@
-const VERSION="hira-v1712"
+const VERSION="hira-v1713"
 const DECKS="hira-decks"
 const BOOKS="hira-books"
 const FONTS="hira-fonts"
@@ -16,7 +16,7 @@ if(x)await keep(c,u,x.clone())}}else await keep(c,u,x.clone())
 return x}
 const A=[...new Set((await r.text()).match(/app(?:-core|-lib)?(?:\.[0-9a-f]{12})?\.(?:js|css)(?:\?v=[0-9a-f]+)?/g)||[])],got=await Promise.all(A.map(u=>get(abs(u))))
 const k=A.findIndex(u=>/^app-core/.test(u)),t=k>=0&&got[k]?await got[k].text():""
-for(const n of["more","rest"]){const m=new RegExp('"app-'+n+'\\.js","([0-9a-f]{12})"').exec(t)
+for(const n of["more"]){const m=new RegExp('"app-'+n+'\\.js","([0-9a-f]{12})"').exec(t)
 if(m)await get(abs("app-"+n+".js?v="+m[1]))}}const f=await caches.open(FONTS)
 await Promise.allSettled(["arabic","latin"].map(async n=>{const u=new URL("./art/fonts/alexandria-"+n+".woff2",self.registration.scope).href
 if(!await f.match(u,{ignoreVary:true}))await f.add(new Request(u,{cache:"no-cache"}))})).catch(()=>{})})).then(()=>self.skipWaiting()))})
@@ -41,7 +41,7 @@ const res=await(LOCAL_FONT.test(req.url)?fetch(req,{cache:"no-cache"}):fetch(req
 if(res.ok||res.type==="opaque")cache.put(req,res.clone())
 return res}
 const keep=async(cache,req,res)=>{if(res.status!==200)return
-const m=/\/app-(more|rest)\.js\?v=([0-9a-f]+)/.exec(typeof req==="string"?req:req.url)
+const m=/\/app-(more|shared|rest|teacher|admin|intl|maeyar)\.js\?v=([0-9a-f]+)/.exec(typeof req==="string"?req:req.url)
 if(m&&!(await res.clone().text()).slice(0,200).includes(`__${m[1]}Build="${m[2]}"`))return
 await cache.put(req,res.clone()).catch(()=>{})}
 const anyCopy=async(req,err)=>{const hit=await caches.match(req,{ignoreSearch:true,ignoreVary:true})

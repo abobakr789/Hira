@@ -123,9 +123,9 @@ if(m&&!m.innerHTML.trim()){try{console.warn("[Hiraa]",e.message)}catch(x){}m.inn
   
   <script>window.__miss=[]</script>
   <script src="app-lib.6c2eafe9bbe8.js" onerror="__miss.push(this.src)"></script>
-  <script src="app-core.a86d2114988c.js" onerror="__miss.push(this.src)"></script>
+  <script src="app-core.4028f3a57004.js" onerror="__miss.push(this.src)"></script>
   <script>
-if(__miss.length)(function(){var A=["app-lib.6c2eafe9bbe8.js","app-core.a86d2114988c.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
+if(__miss.length)(function(){var A=["app-lib.6c2eafe9bbe8.js","app-core.4028f3a57004.js"],n=0,M=__miss.join(" ");A=/app-core/.test(M)?A.filter(function(u){return M.indexOf(u)>=0}):[];
 function one(i){if(i>=A.length)return;var s=document.createElement("script");s.src=A[i]+(A[i].indexOf("?")<0?"?":"&")+"r="+Date.now();s.onload=function(){n=0;one(i+1)};s.onerror=function(){s.remove();if(++n<6)setTimeout(function(){one(i)},n*1500);else bad()};document.head.appendChild(s)}
 function bad(){var m=document.getElementById("main");if(m)m.innerHTML='<section class="section"><div class="wrap"><div class="empty err"><strong>تعذّر فتح الصفحة</strong>تأكد من الاتصال ثم حدّثها.<br><button class="btn btn-primary btn-small" style="margin-top:12px" onclick="location.reload()">حدّث الصفحة</button></div></div></section>'}
 if(A.length)setTimeout(function(){one(0)},800);else{var k="hira-core-reload",c=+(sessionStorage.getItem(k)||0);if(c<4){sessionStorage.setItem(k,c+1);setTimeout(function(){location.reload()},1500*(c+1))}else{sessionStorage.removeItem(k);bad()}}})();
