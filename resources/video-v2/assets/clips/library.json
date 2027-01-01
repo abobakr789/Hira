@@ -117,6 +117,54 @@
         "calm"
       ],
       "bytes": 438460
+    },
+    {
+      "file": "lib_uae_flag_sky.mp4",
+      "poster": "uae_flag_sky.webp",
+      "desc": "UAE national flag waving over sunlit sandstone courtyard",
+      "tags": [
+        "flag",
+        "uae",
+        "union",
+        "national"
+      ],
+      "bytes": 591350
+    },
+    {
+      "file": "lib_uae_union_house.mp4",
+      "poster": "uae_union_house.webp",
+      "desc": "Coastal Emirati arched pavilion overlooking turquoise Gulf",
+      "tags": [
+        "union",
+        "coast",
+        "heritage",
+        "uae"
+      ],
+      "bytes": 733257
+    },
+    {
+      "file": "lib_uae_symbols_desk.mp4",
+      "poster": "uae_symbols_desk.webp",
+      "desc": "Sunlit desk with blank red booklet, ID card, jar, and coins",
+      "tags": [
+        "passport",
+        "id",
+        "money",
+        "saving"
+      ],
+      "bytes": 438658
+    },
+    {
+      "file": "lib_uae_national_fest.mp4",
+      "poster": "uae_national_fest.webp",
+      "desc": "Twilight Emirati courtyard with festive bunting and lanterns",
+      "tags": [
+        "national-day",
+        "celebration",
+        "evening",
+        "uae"
+      ],
+      "bytes": 1038003
     }
   ]
 }
