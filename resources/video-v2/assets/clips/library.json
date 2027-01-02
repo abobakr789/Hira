@@ -213,6 +213,54 @@
         "evening"
       ],
       "bytes": 851976
+    },
+    {
+      "file": "lib_uae_clean_park.mp4",
+      "poster": "uae_clean_park.webp",
+      "desc": "Sunlit UAE neighborhood park with three blank solid-color recycling bins",
+      "tags": [
+        "park",
+        "recycling",
+        "clean",
+        "environment"
+      ],
+      "bytes": 1221315
+    },
+    {
+      "file": "lib_uae_school_bus.mp4",
+      "poster": "uae_school_bus.webp",
+      "desc": "Unmarked plain yellow school bus outside traditional sandstone Emirati school gate",
+      "tags": [
+        "school",
+        "bus",
+        "safety",
+        "order"
+      ],
+      "bytes": 1072297
+    },
+    {
+      "file": "lib_uae_explorer_map.mp4",
+      "poster": "uae_explorer_map.webp",
+      "desc": "Antique parchment route map with brass compass and glowing lantern on rustic wood table",
+      "tags": [
+        "map",
+        "explorer",
+        "geography",
+        "compass"
+      ],
+      "bytes": 972621
+    },
+    {
+      "file": "lib_uae_ghaf_tree.mp4",
+      "poster": "uae_ghaf_tree.webp",
+      "desc": "Ancient Emirati Ghaf tree on golden desert dunes at sunrise",
+      "tags": [
+        "ghaf",
+        "desert",
+        "nature",
+        "tolerance"
+      ],
+      "bytes": 522541
     }
   ]
 }
